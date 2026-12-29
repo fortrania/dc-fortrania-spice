@@ -33,9 +33,9 @@ public unsafe partial class StatesMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STATES()
     {
-        byte* _state = _stateMemory.Allocate(672);
-        _state_STATES = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(672);
+        _state_STATES = __state;
+        return __state;
     }
 
     // $Procedure   STATES ( Compute state of one body relative to another )
@@ -251,33 +251,33 @@ public unsafe partial class StatesMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_STATES;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_STATES;
+        if (__state == null)
         {
-            _state = _load_STATES();
+            __state = _load_STATES();
         }
-        byte* contin = _state + 0;
-        byte* format = _state + 1;
-        byte* line = _state + 8;
-        byte* ephem = _state + 88;
-        byte* kernel = _state + 216;
-        byte* abcorr = _state + 344;
-        byte* frame = _state + 376;
-        byte* utc = _state + 408;
-        byte* utcbeg = _state + 440;
-        byte* utcend = _state + 472;
-        byte* obsrvr = _state + 504;
-        byte* target = _state + 536;
-        double* delta = (double*)(_state + 568);
-        double* et = (double*)(_state + 576);
-        double* etbeg = (double*)(_state + 584);
-        double* etend = (double*)(_state + 592);
-        double* lt = (double*)(_state + 600);
-        double* state = (double*)(_state + 608);
-        int* i = (int*)(_state + 656);
-        int* maxpts = (int*)(_state + 660);
-        int* prec = (int*)(_state + 664);
+        byte* contin = __state + 0;
+        byte* format = __state + 1;
+        byte* line = __state + 8;
+        byte* ephem = __state + 88;
+        byte* kernel = __state + 216;
+        byte* abcorr = __state + 344;
+        byte* frame = __state + 376;
+        byte* utc = __state + 408;
+        byte* utcbeg = __state + 440;
+        byte* utcend = __state + 472;
+        byte* obsrvr = __state + 504;
+        byte* target = __state + 536;
+        double* delta = (double*)(__state + 568);
+        double* et = (double*)(__state + 576);
+        double* etbeg = (double*)(__state + 584);
+        double* etend = (double*)(__state + 592);
+        double* lt = (double*)(__state + 600);
+        double* state = (double*)(__state + 608);
+        int* i = (int*)(__state + 656);
+        int* maxpts = (int*)(__state + 660);
+        int* prec = (int*)(__state + 664);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double et_value = *et;
@@ -287,22 +287,22 @@ public unsafe partial class StatesMain
         //
         // Introduction.
         //
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 8 /* "                Welcome to STATES" */, 33);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 48 /* "This program demonstrates the use of NAIF S- and P-" */, 51);
-        _SpiceLib.TOSTDO(_text + 104 /* "Kernel (SPK) files and subroutines by computing the" */, 51);
-        _SpiceLib.TOSTDO(_text + 160 /* "state of a target body as seen from an observing" */, 48);
-        _SpiceLib.TOSTDO(_text + 216 /* "body at a number of epochs within a given time" */, 46);
-        _SpiceLib.TOSTDO(_text + 264 /* "interval." */, 9);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 8 /* "                Welcome to STATES" */, 33);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 48 /* "This program demonstrates the use of NAIF S- and P-" */, 51);
+        _SpiceLib.TOSTDO(__text + 104 /* "Kernel (SPK) files and subroutines by computing the" */, 51);
+        _SpiceLib.TOSTDO(__text + 160 /* "state of a target body as seen from an observing" */, 48);
+        _SpiceLib.TOSTDO(__text + 216 /* "body at a number of epochs within a given time" */, 46);
+        _SpiceLib.TOSTDO(__text + 264 /* "interval." */, 9);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         //
         // Get all of the required inputs.
         //
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 280 /* "Enter the name of a leapseconds kernel file: " */, 45, kernel, 128);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 280 /* "Enter the name of a leapseconds kernel file: " */, 45, kernel, 128);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         //
         // First load the leapseconds file into the kernel pool, so
@@ -311,8 +311,8 @@ public unsafe partial class StatesMain
         //
         _SpiceLib.FURNSH(kernel, 128);
 
-        _SpiceLib.PROMPT(_text + 328 /* "Enter the name of a binary SPK ephemeris file: " */, 47, ephem, 128);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 328 /* "Enter the name of a binary SPK ephemeris file: " */, 47, ephem, 128);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         //
         // Load the binary SPK file containing the ephemeris data
@@ -320,54 +320,54 @@ public unsafe partial class StatesMain
         //
         _SpiceLib.FURNSH(ephem, 128);
 
-        _SpiceLib.PROMPT(_text + 376 /* "Enter the name of the observing body: " */, 38, obsrvr, 32);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 376 /* "Enter the name of the observing body: " */, 38, obsrvr, 32);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
-        _SpiceLib.PROMPT(_text + 416 /* "Enter the name of a target body: " */, 33, target, 32);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 416 /* "Enter the name of a target body: " */, 33, target, 32);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         while (maxpts_value <= 0)
         {
-            _SpiceLib.PROMPT(_text + 456 /* "Enter the number of states to be calculated: " */, 45, line, 80);
+            _SpiceLib.PROMPT(__text + 456 /* "Enter the number of states to be calculated: " */, 45, line, 80);
             _SpiceLib.PRSINT(line, 80, maxpts);
             maxpts_value = *maxpts;
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
             if (maxpts_value <= 0)
             {
-                _SpiceLib.TOSTDO(_text + 504 /* "The number of states must be greater than 0." */, 44);
-                _SpiceLib.TOSTDO(_text /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 504 /* "The number of states must be greater than 0." */, 44);
+                _SpiceLib.TOSTDO(__text /* " " */, 1);
             }
         }
 
         if (maxpts_value == 1)
         {
-            _SpiceLib.PROMPT(_text + 552 /* "Enter the UTC time: " */, 20, utcbeg, 32);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 552 /* "Enter the UTC time: " */, 20, utcbeg, 32);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
         }
         else
         {
-            _SpiceLib.PROMPT(_text + 576 /* "Enter the beginning UTC time: " */, 30, utcbeg, 32);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 576 /* "Enter the beginning UTC time: " */, 30, utcbeg, 32);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
-            _SpiceLib.PROMPT(_text + 608 /* "Enter the ending UTC time: " */, 27, utcend, 32);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 608 /* "Enter the ending UTC time: " */, 27, utcend, 32);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
         }
 
-        _SpiceLib.PROMPT(_text + 640 /* "Enter the inertial reference frame (eg:J2000): " */, 47, frame, 32);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 640 /* "Enter the inertial reference frame (eg:J2000): " */, 47, frame, 32);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
-        _SpiceLib.TOSTDO(_text + 688 /* "Type of correction                              Type of state" */, 61);
-        _SpiceLib.TOSTDO(_text + 752 /* "-------------------------------------------------------------" */, 61);
-        _SpiceLib.TOSTDO(_text + 816 /* "'LT+S'    Light-time and stellar aberration    Apparent state" */, 61);
-        _SpiceLib.TOSTDO(_text + 880 /* "'LT'      Light-time only                      True state" */, 57);
-        _SpiceLib.TOSTDO(_text + 944 /* "'NONE'    No correction                        Geometric state" */, 62);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 1008 /* "Enter LT+S, LT, or NONE: " */, 25, abcorr, 32);
+        _SpiceLib.TOSTDO(__text + 688 /* "Type of correction                              Type of state" */, 61);
+        _SpiceLib.TOSTDO(__text + 752 /* "-------------------------------------------------------------" */, 61);
+        _SpiceLib.TOSTDO(__text + 816 /* "'LT+S'    Light-time and stellar aberration    Apparent state" */, 61);
+        _SpiceLib.TOSTDO(__text + 880 /* "'LT'      Light-time only                      True state" */, 57);
+        _SpiceLib.TOSTDO(__text + 944 /* "'NONE'    No correction                        Geometric state" */, 62);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 1008 /* "Enter LT+S, LT, or NONE: " */, 25, abcorr, 32);
 
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 1040 /* "Working ... Please wait" */, 23);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 1040 /* "Working ... Please wait" */, 23);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         //
         // Convert the UTC time strings into DOUBLE PRECISION ETs.
@@ -435,58 +435,58 @@ public unsafe partial class StatesMain
             //
             // Display the results of the state calculation.
             //
-            Assign(line, 80, _text + 1064 /* "For time # of #, the state of:" */, 30);
+            Assign(line, 80, __text + 1064 /* "For time # of #, the state of:" */, 30);
             *i = i_value;
-            _SpiceLib.REPMI(line, 80, _text + 1096 /* "#" */, 1, i, line, 80);
+            _SpiceLib.REPMI(line, 80, __text + 1096 /* "#" */, 1, i, line, 80);
             i_value = *i;
-            _SpiceLib.REPMI(line, 80, _text + 1096 /* "#" */, 1, maxpts, line, 80);
+            _SpiceLib.REPMI(line, 80, __text + 1096 /* "#" */, 1, maxpts, line, 80);
             maxpts_value = *maxpts;
             _SpiceLib.TOSTDO(line, 80);
 
-            Assign(line, 80, _text + 1104 /* "Body            : #" */, 19);
-            _SpiceLib.REPMC(line, 80, _text + 1096 /* "#" */, 1, target, 32, line, 80);
+            Assign(line, 80, __text + 1104 /* "Body            : #" */, 19);
+            _SpiceLib.REPMC(line, 80, __text + 1096 /* "#" */, 1, target, 32, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            Assign(line, 80, _text + 1128 /* "Relative to body: #" */, 19);
-            _SpiceLib.REPMC(line, 80, _text + 1096 /* "#" */, 1, obsrvr, 32, line, 80);
+            Assign(line, 80, __text + 1128 /* "Relative to body: #" */, 19);
+            _SpiceLib.REPMC(line, 80, __text + 1096 /* "#" */, 1, obsrvr, 32, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            Assign(line, 80, _text + 1152 /* "In Frame        : #" */, 19);
-            _SpiceLib.REPMC(line, 80, _text + 1096 /* "#" */, 1, frame, 32, line, 80);
+            Assign(line, 80, __text + 1152 /* "In Frame        : #" */, 19);
+            _SpiceLib.REPMC(line, 80, __text + 1096 /* "#" */, 1, frame, 32, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            Assign(line, 80, _text + 1176 /* "At UTC time     : #" */, 19);
-            _SpiceLib.REPMC(line, 80, _text + 1096 /* "#" */, 1, utc, 32, line, 80);
+            Assign(line, 80, __text + 1176 /* "At UTC time     : #" */, 19);
+            _SpiceLib.REPMC(line, 80, __text + 1096 /* "#" */, 1, utc, 32, line, 80);
             _SpiceLib.TOSTDO(line, 80);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 1200 /* "                 Position (km)              Velocity (km/s)" */, 59);
-            _SpiceLib.TOSTDO(_text + 1264 /* "            -----------------------     -----------------------" */, 63);
-            var _writer1 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
-            _writer1.Write(_text + 1328 /* "        X: " */, 11);
-            _writer1.Write(state[0]);
-            _writer1.Write(state[3]);
-            _io.Require(_writer1.End());
-            var _writer2 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
-            _writer2.Write(_text + 1344 /* "        Y: " */, 11);
-            _writer2.Write(state[1]);
-            _writer2.Write(state[4]);
-            _io.Require(_writer2.End());
-            var _writer3 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
-            _writer3.Write(_text + 1360 /* "        Z: " */, 11);
-            _writer3.Write(state[2]);
-            _writer3.Write(state[5]);
-            _io.Require(_writer3.End());
-            var _writer4 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
-            _writer4.Write(_text + 1376 /* "MAGNITUDE: " */, 11);
-            _writer4.Write(_SpiceLib.VNORM(&state[0]));
-            _writer4.Write(_SpiceLib.VNORM(&state[3]));
-            _io.Require(_writer4.End());
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 1200 /* "                 Position (km)              Velocity (km/s)" */, 59);
+            _SpiceLib.TOSTDO(__text + 1264 /* "            -----------------------     -----------------------" */, 63);
+            var __writer1 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
+            __writer1.Write(__text + 1328 /* "        X: " */, 11);
+            __writer1.Write(state[0]);
+            __writer1.Write(state[3]);
+            _io.Require(__writer1.End());
+            var __writer2 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
+            __writer2.Write(__text + 1344 /* "        Y: " */, 11);
+            __writer2.Write(state[1]);
+            __writer2.Write(state[4]);
+            _io.Require(__writer2.End());
+            var __writer3 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
+            __writer3.Write(__text + 1360 /* "        Z: " */, 11);
+            __writer3.Write(state[2]);
+            __writer3.Write(state[5]);
+            _io.Require(__writer3.End());
+            var __writer4 = _io.BeginFormattedWrite(ProgramUnits.STATES.Value, 6, "(2X,A11,E23.16,5X,E23.16)"u8 /* D2COL */);
+            __writer4.Write(__text + 1376 /* "MAGNITUDE: " */, 11);
+            __writer4.Write(_SpiceLib.VNORM(&state[0]));
+            __writer4.Write(_SpiceLib.VNORM(&state[3]));
+            _io.Require(__writer4.End());
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
             if (i_value < maxpts_value)
             {
-                _SpiceLib.TOSTDO(_text /* " " */, 1);
-                _SpiceLib.PROMPT(_text + 1392 /* "Continue? (Enter Y or N): " */, 26, contin, 1);
+                _SpiceLib.TOSTDO(__text /* " " */, 1);
+                _SpiceLib.PROMPT(__text + 1392 /* "Continue? (Enter Y or N): " */, 26, contin, 1);
             }
 
             //
@@ -519,7 +519,7 @@ public unsafe partial class StatesMain
             i_value = i_value + 1;
         }
 
-        _SpiceLib.BYEBYE(_text + 1424 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 1424 /* "SUCCESS" */, 7);
         *delta = delta_value;
         *et = et_value;
         *i = i_value;
@@ -529,14 +529,14 @@ public unsafe partial class StatesMain
     private void _STATES_scoped()
     {
         // STATES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _STATES_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

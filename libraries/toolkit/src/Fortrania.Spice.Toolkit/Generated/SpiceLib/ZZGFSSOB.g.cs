@@ -33,16 +33,16 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFSSOB()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(88);
-        int* first = (int*)(_state + 84);
-        byte* svobs = _state + 0;
-        byte* svtarg = _state + 40;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(88);
+        int* first = (int*)(__state + 84);
+        byte* svobs = __state + 0;
+        byte* svtarg = __state + 40;
         first[0] = 1;
-        Assign(svobs, 36, _text + 488 /* " " */, 1);
-        Assign(svtarg, 36, _text + 488 /* " " */, 1);
-        _state_ZZGFSSOB = _state;
-        return _state;
+        Assign(svobs, 36, __text + 488 /* " " */, 1);
+        Assign(svtarg, 36, __text + 488 /* " " */, 1);
+        _state_ZZGFSSOB = __state;
+        return __state;
     }
 
     // $Procedure      ZZGFSSOB ( GF, state of sub-observer point )
@@ -350,59 +350,59 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tdelta = 1.0;
-        byte* _state = _state_ZZGFSSOB;
-        if (_state == null)
+        byte* __state = _state_ZZGFSSOB;
+        if (__state == null)
         {
-            _state = _load_ZZGFSSOB();
+            __state = _load_ZZGFSSOB();
         }
-        byte* svobs = _state + 0;
-        byte* svtarg = _state + 40;
-        int* prvobs = (int*)(_state + 76);
-        int* prvtrg = (int*)(_state + 80);
-        int* first = (int*)(_state + 84);
-        byte* _locals = _region.Start + 128;
+        byte* svobs = __state + 0;
+        byte* svtarg = __state + 40;
+        int* prvobs = (int*)(__state + 76);
+        int* prvtrg = (int*)(__state + 80);
+        int* first = (int*)(__state + 84);
+        byte* __locals = _region.Start + 128;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1744];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1744];
+            __locals = __onStack;
         }
-        double* acc = (double*)_locals;
-        double* corxfi = (double*)(_locals + 24);
-        double* corxfm = (double*)(_locals + 312);
-        double* dalt = (double*)(_locals + 600);
+        double* acc = (double*)__locals;
+        double* corxfi = (double*)(__locals + 24);
+        double* corxfm = (double*)(__locals + 312);
+        double* dalt = (double*)(__locals + 600);
         double dlt = 0;
-        double* fxosta = (double*)(_locals + 616);
-        double* fxpsta = (double*)(_locals + 664);
-        double* fxpvel = (double*)(_locals + 712);
-        double* fxtsta = (double*)(_locals + 736);
+        double* fxosta = (double*)(__locals + 616);
+        double* fxpsta = (double*)(__locals + 664);
+        double* fxpvel = (double*)(__locals + 712);
+        double* fxtsta = (double*)(__locals + 736);
         double lt = 0;
-        double* obspnt = (double*)(_locals + 784);
-        double* obssta = (double*)(_locals + 832);
-        double* obstrg = (double*)(_locals + 928);
-        double* pntsta = (double*)(_locals + 976);
-        double* raysta = (double*)(_locals + 1024);
-        double* sa = (double*)(_locals + 1072);
-        double* sastat = (double*)(_locals + 1096);
-        double* savel = (double*)(_locals + 1144);
+        double* obspnt = (double*)(__locals + 784);
+        double* obssta = (double*)(__locals + 832);
+        double* obstrg = (double*)(__locals + 928);
+        double* pntsta = (double*)(__locals + 976);
+        double* raysta = (double*)(__locals + 1024);
+        double* sa = (double*)(__locals + 1072);
+        double* sastat = (double*)(__locals + 1096);
+        double* savel = (double*)(__locals + 1144);
         double scale = 0;
-        double* spoint = (double*)(_locals + 1168);
-        double* srfvec = (double*)(_locals + 1192);
-        double* ssbobs = (double*)(_locals + 1216);
-        double* ssbtg0 = (double*)(_locals + 1264);
-        double* ssbtrg = (double*)(_locals + 1312);
-        double* stemp = (double*)(_locals + 1360);
+        double* spoint = (double*)(__locals + 1168);
+        double* srfvec = (double*)(__locals + 1192);
+        double* ssbobs = (double*)(__locals + 1216);
+        double* ssbtg0 = (double*)(__locals + 1264);
+        double* ssbtrg = (double*)(__locals + 1312);
+        double* stemp = (double*)(__locals + 1360);
         double t = 0;
         double trgepc = 0;
-        double* upos = (double*)(_locals + 1408);
-        double* xform = (double*)(_locals + 1432);
+        double* upos = (double*)(__locals + 1408);
+        double* xform = (double*)(__locals + 1432);
         int center = 0;
         int clssid = 0;
         int frclss = 0;
         int frcode = 0;
         int i = 0;
-        int* attblk = (int*)(_locals + 1720);
+        int* attblk = (int*)(__locals + 1720);
         int fnd = 0;
         int found = 0;
         int geom = 0;
@@ -410,9 +410,9 @@ public unsafe partial class SpiceLib
         int uselt = 0;
         int usestl = 0;
         int xmit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -427,7 +427,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+        _CHKIN_core(__text + 213752 /* "ZZGFSSOB" */, 8);
 
         if (first_value != 0 || (*trgid != *prvtrg))
         {
@@ -452,7 +452,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+            _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
             *first = first_value;
             return;
         }
@@ -467,20 +467,20 @@ public unsafe partial class SpiceLib
         // the "near point" or "surface intercept" method. Only
         // ellipsoids may be used a shape models for this computation.
         //
-        if (EQSTR(method, method_len, _text + 213768 /* "Near point: ellipsoid" */, 21))
+        if (EQSTR(method, method_len, __text + 213768 /* "Near point: ellipsoid" */, 21))
         {
             near = 1;
         }
-        else if (EQSTR(method, method_len, _text + 213792 /* "Intercept: ellipsoid" */, 20))
+        else if (EQSTR(method, method_len, __text + 213792 /* "Intercept: ellipsoid" */, 20))
         {
             near = 0;
         }
         else
         {
-            SETMSG(_text + 213816 /* "Sub-observer point computation method # is not supported by this routine." */, 73);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+            SETMSG(__text + 213816 /* "Sub-observer point computation method # is not supported by this routine." */, 73);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
             *first = first_value;
             return;
         }
@@ -497,29 +497,29 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                 *first = first_value;
                 return;
             }
 
             if (!(fnd != 0))
             {
-                SETMSG(_text + 213584 /* "Input reference frame # was not recognized." */, 43);
-                _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-                SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-                _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                SETMSG(__text + 213584 /* "Input reference frame # was not recognized." */, 43);
+                _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+                SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+                _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                 *first = first_value;
                 return;
             }
 
             if (center != *trgid)
             {
-                SETMSG(_text + 213632 /* "Input reference frame # is centered on body # instead of body #." */, 64);
-                _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &center);
-                _ERRINT_core(_text + 992 /* "#" */, 1, trgid);
-                SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                SETMSG(__text + 213632 /* "Input reference frame # is centered on body # instead of body #." */, 64);
+                _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &center);
+                _ERRINT_core(__text + 992 /* "#" */, 1, trgid);
+                SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                 *first = first_value;
                 return;
             }
@@ -535,7 +535,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                 *first = first_value;
                 return;
             }
@@ -544,7 +544,7 @@ public unsafe partial class SpiceLib
             // Compute the state of the observer with respect to the target
             // in the body-fixed frame.
             //
-            VMINUG(fxtsta, Arg(&_i1, 6), fxosta);
+            VMINUG(fxtsta, Arg(&__i1, 6), fxosta);
 
             //
             // Now we can obtain the surface velocity of the sub-observer
@@ -559,9 +559,9 @@ public unsafe partial class SpiceLib
 
                 if (!(found != 0))
                 {
-                    SETMSG(_text + 213896 /* "The sub-observer state could could not be computed because the velocity was not well defined. DNEARP returned \"not found.\"" */, 122);
-                    SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                    SETMSG(__text + 213896 /* "The sub-observer state could could not be computed because the velocity was not well defined. DNEARP returned \"not found.\"" */, 122);
+                    SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                    _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -574,7 +574,7 @@ public unsafe partial class SpiceLib
                 // the negative of the observer's position relative
                 // to the target center.
                 //
-                VMINUG(fxosta, Arg(&_i1, 6), raysta);
+                VMINUG(fxosta, Arg(&__i1, 6), raysta);
 
                 _SURFPV_core(fxosta, raysta, &radii[0], &radii[1], &radii[2], fxpsta, &found);
 
@@ -586,9 +586,9 @@ public unsafe partial class SpiceLib
                 //
                 if (!(found != 0))
                 {
-                    SETMSG(_text + 214024 /* "The sub-observer state could could not be computed because the velocity was not well defined. SURFPV returned \"not found.\"" */, 122);
-                    SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                    SETMSG(__text + 214024 /* "The sub-observer state could could not be computed because the velocity was not well defined. SURFPV returned \"not found.\"" */, 122);
+                    SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                    _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -662,19 +662,19 @@ public unsafe partial class SpiceLib
             // to the solar system barycenter at their respective epochs of
             // participation.
             //
-            SPKSSB(obsid, et, _text + 2944 /* "J2000" */, 5, ssbobs);
+            SPKSSB(obsid, et, __text + 2944 /* "J2000" */, 5, ssbobs);
             et_value = *et;
-            SPKSSB(trgid, &trgepc, _text + 2944 /* "J2000" */, 5, ssbtg0);
+            SPKSSB(trgid, &trgepc, __text + 2944 /* "J2000" */, 5, ssbtg0);
 
             //
             // Get the uncorrected J2000 to body-fixed to state
             // transformation at TRGEPC.
             //
-            SXFORM(_text + 2944 /* "J2000" */, 5, fixref, fixref_len, &trgepc, xform);
+            SXFORM(__text + 2944 /* "J2000" */, 5, fixref, fixref_len, &trgepc, xform);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                 *first = first_value;
                 return;
             }
@@ -684,8 +684,8 @@ public unsafe partial class SpiceLib
             // body-fixed frame. At this point we don't know the
             // point's velocity; set it to zero.
             //
-            MOVED(spoint, Arg(&_i1, 3), fxpsta);
-            CLEARD(Arg(&_i1, 3), &fxpsta[3]);
+            MOVED(spoint, Arg(&__i1, 3), fxpsta);
+            CLEARD(Arg(&__i1, 3), &fxpsta[3]);
 
             if (usestl != 0)
             {
@@ -700,12 +700,12 @@ public unsafe partial class SpiceLib
                     //
                     t = et_value + (2 * i - 3) * tdelta;
 
-                    SPKSSB(obsid, &t, _text + 2944 /* "J2000" */, 5, &obssta[i * 6 - 6]);
+                    SPKSSB(obsid, &t, __text + 2944 /* "J2000" */, 5, &obssta[i * 6 - 6]);
                 }
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                    _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -714,7 +714,7 @@ public unsafe partial class SpiceLib
                 // Compute the observer's acceleration using a quadratic
                 // approximation.
                 //
-                QDERIV(Arg(&_i1, 3), &obssta[3], &obssta[9], Arg(&_d1, tdelta), acc);
+                QDERIV(Arg(&__i1, 3), &obssta[3], &obssta[9], Arg(&__d1, tdelta), acc);
             }
 
             //
@@ -727,7 +727,7 @@ public unsafe partial class SpiceLib
             // pass yields a reasonable estimate. On the second pass,
             // we'll use the velocity derived on the first pass.
             //
-            CLEARD(Arg(&_i1, 3), fxpvel);
+            CLEARD(Arg(&__i1, 3), fxpvel);
 
             //
             // We'll also estimate the rate of change of light time
@@ -755,13 +755,13 @@ public unsafe partial class SpiceLib
                 // correct the velocity for the rate of change of light
                 // time.
                 //
-                MOVED(ssbtg0, Arg(&_i1, 3), ssbtrg);
+                MOVED(ssbtg0, Arg(&__i1, 3), ssbtrg);
                 VSCL(&scale, &ssbtg0[3], &ssbtrg[3]);
 
                 //
                 // Get the state of the target with respect to the observer.
                 //
-                VSUBG(ssbtrg, ssbobs, Arg(&_i1, 6), obstrg);
+                VSUBG(ssbtrg, ssbobs, Arg(&__i1, 6), obstrg);
 
                 //
                 // Correct the J2000 to body-fixed state transformation matrix
@@ -778,13 +778,13 @@ public unsafe partial class SpiceLib
                 //
                 // Convert the sub-observer point state to the J2000 frame.
                 //
-                MXVG(corxfi, fxpsta, Arg(&_i1, 6), Arg(&_i2, 6), pntsta);
+                MXVG(corxfi, fxpsta, Arg(&__i1, 6), Arg(&__i2, 6), pntsta);
 
                 //
                 // Find the J2000-relative state of the sub-observer
                 // point with respect to the target.
                 //
-                VADDG(obstrg, pntsta, Arg(&_i1, 6), obspnt);
+                VADDG(obstrg, pntsta, Arg(&__i1, 6), obspnt);
 
                 if (usestl != 0)
                 {
@@ -795,8 +795,8 @@ public unsafe partial class SpiceLib
                     //
                     _ZZSTELAB_core(&xmit, acc, &ssbobs[3], obspnt, sa, savel);
 
-                    MOVED(sa, Arg(&_i1, 3), sastat);
-                    MOVED(savel, Arg(&_i1, 3), &sastat[3]);
+                    MOVED(sa, Arg(&__i1, 3), sastat);
+                    MOVED(savel, Arg(&__i1, 3), &sastat[3]);
 
                     //
                     // Adding the stellar aberration state to the target center
@@ -804,23 +804,23 @@ public unsafe partial class SpiceLib
                     // respect to the observer, corrected for the aberrations
                     // applicable to the sub-observer point.
 
-                    VADDG(obstrg, sastat, Arg(&_i1, 6), stemp);
+                    VADDG(obstrg, sastat, Arg(&__i1, 6), stemp);
                 }
                 else
                 {
-                    MOVED(obstrg, Arg(&_i1, 6), stemp);
+                    MOVED(obstrg, Arg(&__i1, 6), stemp);
                 }
 
                 //
                 // Convert STEMP to the body-fixed reference frame.
                 //
-                MXVG(corxfm, stemp, Arg(&_i1, 6), Arg(&_i2, 6), fxtsta);
+                MXVG(corxfm, stemp, Arg(&__i1, 6), Arg(&__i2, 6), fxtsta);
 
                 //
                 // At long last, compute the state of the observer
                 // with respect to the target in the body-fixed frame.
                 //
-                VMINUG(fxtsta, Arg(&_i1, 6), fxosta);
+                VMINUG(fxtsta, Arg(&__i1, 6), fxosta);
 
                 //
                 // Now we can obtain the surface velocity of the
@@ -835,9 +835,9 @@ public unsafe partial class SpiceLib
 
                     if (!(found != 0))
                     {
-                        SETMSG(_text + 214152 /* "The sub-observer state could could not be computed because the velocity was not well defined.  DNEARP returned \"not found.\"" */, 123);
-                        SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                        _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                        SETMSG(__text + 214152 /* "The sub-observer state could could not be computed because the velocity was not well defined.  DNEARP returned \"not found.\"" */, 123);
+                        SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                        _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -849,7 +849,7 @@ public unsafe partial class SpiceLib
                     // point." The ray direction is simply the negative of the
                     // observer's position relative to the target center.
                     //
-                    VMINUG(fxosta, Arg(&_i1, 6), raysta);
+                    VMINUG(fxosta, Arg(&__i1, 6), raysta);
 
                     _SURFPV_core(fxosta, raysta, &radii[0], &radii[1], &radii[2], fxpsta, &found);
 
@@ -861,9 +861,9 @@ public unsafe partial class SpiceLib
                     //
                     if (!(found != 0))
                     {
-                        SETMSG(_text + 214024 /* "The sub-observer state could could not be computed because the velocity was not well defined. SURFPV returned \"not found.\"" */, 122);
-                        SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                        _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+                        SETMSG(__text + 214024 /* "The sub-observer state could could not be computed because the velocity was not well defined. SURFPV returned \"not found.\"" */, 122);
+                        SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                        _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -880,8 +880,8 @@ public unsafe partial class SpiceLib
                 // add the result to the state of the target center
                 // with respect to the observer.
                 //
-                MXVG(corxfi, fxpsta, Arg(&_i1, 6), Arg(&_i2, 6), pntsta);
-                VADDG(obstrg, pntsta, Arg(&_i1, 6), obspnt);
+                MXVG(corxfi, fxpsta, Arg(&__i1, 6), Arg(&__i2, 6), pntsta);
+                VADDG(obstrg, pntsta, Arg(&__i1, 6), obspnt);
 
                 //
                 // Now that we have an improved estimate of the
@@ -915,10 +915,10 @@ public unsafe partial class SpiceLib
             //
             // We should never get here.
             //
-            SETMSG(_text + 213704 /* "Aberration correction # was not recognized." */, 43);
-            _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+            SETMSG(__text + 213704 /* "Aberration correction # was not recognized." */, 43);
+            _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
             *first = first_value;
             return;
         }
@@ -926,9 +926,9 @@ public unsafe partial class SpiceLib
         //
         // Copy the computed state to the output argument STATE.
         //
-        MOVED(fxpsta, Arg(&_i1, 6), state);
+        MOVED(fxpsta, Arg(&__i1, 6), state);
 
-        _CHKOUT_core(_text + 213752 /* "ZZGFSSOB" */, 8);
+        _CHKOUT_core(__text + 213752 /* "ZZGFSSOB" */, 8);
         *first = first_value;
         return;
     }
@@ -937,14 +937,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFSSOB_scoped(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, double* radii, double* state)
     {
         // ZZGFSSOB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFSSOB_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, radii, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

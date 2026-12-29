@@ -199,32 +199,32 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1538296;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1538296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[560];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[560];
+            __locals = __onStack;
         }
-        byte* messge = _locals;
+        byte* messge = __locals;
         double rel = 0;
         int fail = 0;
-        byte* good = _locals + 320;
-        byte* bad = _locals + 440;
+        byte* good = __locals + 320;
+        byte* bad = __locals + 440;
         int valnan = 0;
         int expnan = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double val_value = *val;
         double exp_value = *exp;
         TSTSTY(good, 120, bad, 120);
-        TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
+        TSTLGS(__text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, __text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
         //
         // Set placeholder message.
         //
-        Assign(messge, 320, _text + 3744 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKSD bug." */, 95);
+        Assign(messge, 320, __text + 3744 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKSD bug." */, 95);
 
         fail = 0;
 
@@ -249,9 +249,9 @@ public unsafe partial class TestUtil
                 //
                 // Only EXP is NaN.
                 //
-                Assign(messge, 320, _text + 3840 /* "The value of # was #. The expected value was NaN." */, 49);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 3840 /* "The value of # was #. The expected value was NaN." */, 49);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
             }
             else if (!(expnan != 0))
@@ -259,129 +259,129 @@ public unsafe partial class TestUtil
                 //
                 // Only VAL is NaN.
                 //
-                Assign(messge, 320, _text + 3896 /* "The value of # was NaN. The expected value was #." */, 49);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 3896 /* "The value of # was NaN. The expected value was #." */, 49);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
             }
             else
             {
-                Assign(messge, 320, _text + 3952 /* "The value of # and the expected value were NaN." */, 47);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                Assign(messge, 320, __text + 3952 /* "The value of # and the expected value were NaN." */, 47);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 112 /* "=" */, 1))
+        else if (IsEqual(comp, comp_len, __text + 112 /* "=" */, 1))
         {
             fail = val_value != exp_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4000 /* "The value of # was not the value expected./cr The value was:         # /cr the expected value was #. /crThe difference between these is: # ." */, 140);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4000 /* "The value of # was not the value expected./cr The value was:         # /cr the expected value was #. /crThe difference between these is: # ." */, 140);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, Arg(&_d1, val_value - exp_value), Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, Arg(&__d1, val_value - exp_value), Arg(&__i1, 14), messge, 320);
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 392 /* "<" */, 1))
+        else if (IsEqual(comp, comp_len, __text + 392 /* "<" */, 1))
         {
             fail = val_value >= exp_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4144 /* "The value of # was not less than # as was expected. /cr The value was #. /cr This is greater than # by #. " */, 106);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4144 /* "The value of # was not less than # as was expected. /cr The value was #. /cr This is greater than # by #. " */, 106);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, Arg(&_d1, val_value - exp_value), Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, Arg(&__d1, val_value - exp_value), Arg(&__i1, 14), messge, 320);
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 256 /* ">" */, 1))
+        else if (IsEqual(comp, comp_len, __text + 256 /* ">" */, 1))
         {
             fail = val_value <= exp_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4256 /* "The value of # was not greater than # as was expected. /cr The value was #. /crThis is less than # by #. " */, 105);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4256 /* "The value of # was not greater than # as was expected. /cr The value was #. /crThis is less than # by #. " */, 105);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, Arg(&_d1, exp_value - val_value), Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, Arg(&__d1, exp_value - val_value), Arg(&__i1, 14), messge, 320);
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 528 /* ">=" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 528 /* ">=" */, 2))
         {
             fail = val_value < exp_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4368 /* "The value of # was not greater than # as was expected. /cr The value was #./cr This is less than # by #. " */, 105);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4368 /* "The value of # was not greater than # as was expected. /cr The value was #./cr This is less than # by #. " */, 105);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, Arg(&_d1, exp_value - val_value), Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, Arg(&__d1, exp_value - val_value), Arg(&__i1, 14), messge, 320);
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 680 /* "<=" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 680 /* "<=" */, 2))
         {
             fail = val_value > exp_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4480 /* "The value of # was not less than # as was expected. /cr The value was #./cr This is greater than # by #. " */, 105);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4480 /* "The value of # was not less than # as was expected. /cr The value was #./cr This is greater than # by #. " */, 105);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, Arg(&_d1, val_value - exp_value), Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, Arg(&__d1, val_value - exp_value), Arg(&__i1, 14), messge, 320);
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 832 /* "!=" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 832 /* "!=" */, 2))
         {
             fail = val_value == exp_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4592 /* "The value of # should have been different from #./cr It wasn't. " */, 64);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4592 /* "The value of # should have been different from #./cr It wasn't. " */, 64);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 1528 /* "~" */, 1))
+        else if (IsEqual(comp, comp_len, __text + 1528 /* "~" */, 1))
         {
             fail = *tol < Math.Abs(val_value - exp_value) ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4664 /* "The value of # was not within # of #. /cr The value was #./cr The difference between the actual and expected value was #. " */, 122);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4664 /* "The value of # was not within # of #. /cr The value was #./cr The difference between the actual and expected value was #. " */, 122);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, Arg(&_d1, val_value - exp_value), Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, Arg(&__d1, val_value - exp_value), Arg(&__i1, 14), messge, 320);
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 1672 /* "~/" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 1672 /* "~/" */, 2))
         {
             if (val_value == exp_value)
             {
@@ -396,47 +396,47 @@ public unsafe partial class TestUtil
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 4792 /* "The value of # was #.  The expected value was #. /cr The relative difference between # andits expected value was #./cr The maximum relative difference allowed for a successful test is #. " */, 187);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                Assign(messge, 320, __text + 4792 /* "The value of # was #.  The expected value was #. /cr The relative difference between # andits expected value was #./cr The maximum relative difference allowed for a successful test is #. " */, 187);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, &rel, Arg(&_i1, 14), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, &rel, Arg(&__i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 320);
             }
         }
         else
         {
             fail = 1;
 
-            Assign(messge, 320, _text + 3616 /* "The comparison # is not recognized. " */, 36);
-            _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
+            Assign(messge, 320, __text + 3616 /* "The comparison # is not recognized. " */, 36);
+            _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
         }
 
         if (!(fail != 0))
         {
             if (VERBOS())
             {
-                Assign(messge, 320, _text + 4984 /* "The comparison/cr/cr(3:) '# # #' /cr/cr(-3:) was satisfied to the specified tolerance: #./crThe value of # was #. " */, 114);
+                Assign(messge, 320, __text + 4984 /* "The comparison/cr/cr(3:) '# # #' /cr/cr(-3:) was satisfied to the specified tolerance: #./crThe value of # was #. " */, 114);
 
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, exp, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, exp, Arg(&__i1, 14), messge, 320);
                 exp_value = *exp;
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMD(messge, 320, _text + 240 /* "#" */, 1, val, Arg(&_i1, 14), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMD(messge, 320, __text + 240 /* "#" */, 1, val, Arg(&__i1, 14), messge, 320);
                 val_value = *val;
 
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 320, &fail);
             }
         }
         else
         {
-            _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+            _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
             _TSTLOG_core(messge, 320, &fail);
         }
 
@@ -450,14 +450,14 @@ public unsafe partial class TestUtil
     private void _CHCKSD_scoped(byte* name, int name_len, double* val, byte* comp, int comp_len, double* exp, double* tol, int* ok)
     {
         // CHCKSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKSD_core(name, name_len, val, comp, comp_len, exp, tol, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

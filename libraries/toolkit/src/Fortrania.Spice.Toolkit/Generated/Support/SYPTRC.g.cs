@@ -201,24 +201,24 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int loc = 0;
         int number = 0;
-        byte* _locals = _region.Start + 320;
+        byte* __locals = _region.Start + 320;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 56176 /* "SYPTRC" */, 6);
+            _SpiceLib._CHKIN_core(__text + 56176 /* "SYPTRC" */, 6);
         }
 
         //
@@ -228,7 +228,7 @@ public unsafe partial class Support
         // generate warnings if a variable isn't used.  So we touch
         // the values cell to fake out the compiler.
         //
-        *symval = *_SpiceLib.TOUCHC(_s1, 1, symval, symval_len);
+        *symval = *_SpiceLib.TOUCHC(__s1, 1, symval, symval_len);
 
         //
         // Now for the real work of this routine.
@@ -241,15 +241,15 @@ public unsafe partial class Support
             *found = 0;
             *ptr = 0;
             *n = 0;
-            _SpiceLib._CHKOUT_core(_text + 56176 /* "SYPTRC" */, 6);
+            _SpiceLib._CHKOUT_core(__text + 56176 /* "SYPTRC" */, 6);
             return;
         }
 
-        *ptr = _SpiceLib.SUMAI(&symptr[6], Arg(&_i1, loc - 1)) + 1;
+        *ptr = _SpiceLib.SUMAI(&symptr[6], Arg(&__i1, loc - 1)) + 1;
         *n = symptr[loc + 5];
         *found = 1;
 
-        _SpiceLib._CHKOUT_core(_text + 56176 /* "SYPTRC" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 56176 /* "SYPTRC" */, 6);
 
         return;
     }
@@ -258,14 +258,14 @@ public unsafe partial class Support
     private void _SYPTRC_scoped(byte* name, int name_len, byte* symnam, int symnam_len, int* symptr, byte* symval, int symval_len, int* ptr, int* n, int* found)
     {
         // SYPTRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SYPTRC_core(name, name_len, symnam, symnam_len, symptr, symval, symval_len, ptr, n, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

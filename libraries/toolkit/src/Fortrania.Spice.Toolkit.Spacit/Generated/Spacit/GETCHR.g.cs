@@ -181,14 +181,14 @@ public unsafe partial class SpacitMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 480;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 480;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* line = _locals;
+        byte* line = __locals;
         int inplen = 0;
         int inpbeg = 0;
         int inpend = 0;
@@ -203,7 +203,7 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 768 /* "GETCHR" */, 6);
+            _SpiceLib.CHKIN(__text + 768 /* "GETCHR" */, 6);
         }
 
         //
@@ -211,23 +211,23 @@ public unsafe partial class SpacitMain
         //
         length = value_len;
         *gotval = 0;
-        Assign(errmsg, errmsg_len, _text + 696 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 696 /* " " */, 1);
 
         //
         // Get the new value
         //
-        if (!IsEqual(prmpt, prmpt_len, _text + 696 /* " " */, 1))
+        if (!IsEqual(prmpt, prmpt_len, __text + 696 /* " " */, 1))
         {
             _SpiceLib.PROMPT(prmpt, prmpt_len, line, 255);
         }
         else
         {
-            _SpiceLib.PROMPT(_text + 776 /* "Value: " */, 7, line, 255);
+            _SpiceLib.PROMPT(__text + 776 /* "Value: " */, 7, line, 255);
         }
 
         _SpiceLib.LJUST(line, 255, line, 255);
 
-        if (!IsEqual(line, 255, _text + 696 /* " " */, 1))
+        if (!IsEqual(line, 255, __text + 696 /* " " */, 1))
         {
             inpbeg = _SpiceLib.FRSTNB(line, 255);
             inpend = _SpiceLib.LASTNB(line, 255);
@@ -241,12 +241,12 @@ public unsafe partial class SpacitMain
             else
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 784 /* "ERROR: Input string was too long, only # characters are allowed." */, 64);
-                _SpiceLib.REPMI(errmsg, errmsg_len, _text + 656 /* "#" */, 1, &length, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 784 /* "ERROR: Input string was too long, only # characters are allowed." */, 64);
+                _SpiceLib.REPMI(errmsg, errmsg_len, __text + 656 /* "#" */, 1, &length, errmsg, errmsg_len);
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 768 /* "GETCHR" */, 6);
+        _SpiceLib.CHKOUT(__text + 768 /* "GETCHR" */, 6);
         return;
     }
 
@@ -254,14 +254,14 @@ public unsafe partial class SpacitMain
     private void _GETCHR_scoped(byte* prmpt, int prmpt_len, byte* value, int value_len, int* gotval, int* error, byte* errmsg, int errmsg_len)
     {
         // GETCHR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETCHR_core(prmpt, prmpt_len, value, value_len, gotval, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

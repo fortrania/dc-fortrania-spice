@@ -191,33 +191,33 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int left = 1;
         const int right = 3;
         const int middle = 2;
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[232];
+            __locals = __onStack;
         }
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double limit = 0;
         double maxt = 0;
-        double* near = (double*)(_locals + 24);
-        double* offset = (double*)(_locals + 48);
-        double* plndst = (double*)(_locals + 72);
+        double* near = (double*)(__locals + 24);
+        double* offset = (double*)(__locals + 48);
+        double* plndst = (double*)(__locals + 72);
         double r = 0;
-        double* sphxpt = (double*)(_locals + 96);
-        double* sphvtx = (double*)(_locals + 120);
-        double* t = (double*)(_locals + 144);
-        double* udir = (double*)(_locals + 168);
-        double* vtemp = (double*)(_locals + 192);
-        int* sector = (int*)(_locals + 216);
+        double* sphxpt = (double*)(__locals + 96);
+        double* sphvtx = (double*)(__locals + 120);
+        double* t = (double*)(__locals + 144);
+        double* udir = (double*)(__locals + 168);
+        double* vtemp = (double*)(__locals + 192);
+        int* sector = (int*)(__locals + 216);
         int i = 0;
         int maxidx = 0;
         int sphfnd = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         //
         // Use discovery check-in.
@@ -237,10 +237,10 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(raydir))
         {
-            _CHKIN_core(_text + 235144 /* "ZZRAYBOX" */, 8);
-            SETMSG(_text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 235144 /* "ZZRAYBOX" */, 8);
+            _CHKIN_core(__text + 235144 /* "ZZRAYBOX" */, 8);
+            SETMSG(__text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 235144 /* "ZZRAYBOX" */, 8);
             return;
         }
 
@@ -251,13 +251,13 @@ public unsafe partial class SpiceLib
         //
         if (Math.Min(Math.Min(extent[0], extent[1]), extent[2]) <= 0.0)
         {
-            _CHKIN_core(_text + 235144 /* "ZZRAYBOX" */, 8);
-            SETMSG(_text + 235160 /* "All box extents should be strictly positive but the extents were #, #, #." */, 73);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &extent[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &extent[1]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &extent[2]);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 235144 /* "ZZRAYBOX" */, 8);
+            _CHKIN_core(__text + 235144 /* "ZZRAYBOX" */, 8);
+            SETMSG(__text + 235160 /* "All box extents should be strictly positive but the extents were #, #, #." */, 73);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &extent[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &extent[1]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &extent[2]);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 235144 /* "ZZRAYBOX" */, 8);
             return;
         }
 
@@ -428,7 +428,7 @@ public unsafe partial class SpiceLib
         // Compute the candidate intercept. Note that we're now working
         // in a frame centered at the box origin.
         //
-        VLCOM(Arg(&_d1, 1.0), sphvtx, &maxt, udir, xpt);
+        VLCOM(Arg(&__d1, 1.0), sphvtx, &maxt, udir, xpt);
 
         //
         // Decide whether XPT is actually on the surface of the box.
@@ -539,14 +539,14 @@ public unsafe partial class SpiceLib
     private void _ZZRAYBOX_scoped(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
     {
         // ZZRAYBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRAYBOX_core(vertex, raydir, boxori, extent, xpt, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

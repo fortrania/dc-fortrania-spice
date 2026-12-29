@@ -168,28 +168,28 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int wdsize = 32;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* result = _locals + 80;
-        byte* explin = _locals + 160;
-        byte* word = _locals + 240;
-        byte* wexp = _locals + 272;
-        byte* sub = _locals + 304;
+        byte* line = __locals;
+        byte* result = __locals + 80;
+        byte* explin = __locals + 160;
+        byte* word = __locals + 240;
+        byte* wexp = __locals + 272;
+        byte* sub = __locals + 304;
         int i = 0;
         double x = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 306216 /* "F_REPMX" */, 7);
+        _TestUtil.TOPEN(__text + 306216 /* "F_REPMX" */, 7);
 
         //
         // *****************************************************************
@@ -200,62 +200,62 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306224 /* "Character substitution  -- check REPMC" */, 38);
+        _TestUtil.TCASE(__text + 306224 /* "Character substitution  -- check REPMC" */, 38);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306288 /* "The value is 'ok'." */, 18);
-        Assign(sub, 32, _text + 306312 /* "ok" */, 2);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306288 /* "The value is 'ok'." */, 18);
+        Assign(sub, 32, __text + 306312 /* "ok" */, 2);
 
-        _SpiceLib.REPMC(line, 80, _text + 1000 /* "#" */, 1, sub, 32, result, 80);
+        _SpiceLib.REPMC(line, 80, __text + 1000 /* "#" */, 1, sub, 32, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 306320 /* "Character substitution in-place -- check REPMC" */, 46);
-
-        Assign(result, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306288 /* "The value is 'ok'." */, 18);
-        Assign(sub, 32, _text + 306312 /* "ok" */, 2);
-
-        _SpiceLib.REPMC(result, 80, _text + 1000 /* "#" */, 1, sub, 32, result, 80);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306368 /* "Character substitution truncated -- check REPMC" */, 47);
+        _TestUtil.TCASE(__text + 306320 /* "Character substitution in-place -- check REPMC" */, 46);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306416 /* "The value is 'a very long string indeed'." */, 41);
-        Assign(sub, 32, _text + 306464 /* "a very long string indeed" */, 25);
+        Assign(result, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306288 /* "The value is 'ok'." */, 18);
+        Assign(sub, 32, __text + 306312 /* "ok" */, 2);
 
-        _SpiceLib.REPMC(line, 80, _text + 1000 /* "#" */, 1, sub, 32, word, 32);
+        _SpiceLib.REPMC(result, 80, __text + 1000 /* "#" */, 1, sub, 32, result, 80);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 306368 /* "Character substitution truncated -- check REPMC" */, 47);
+
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306416 /* "The value is 'a very long string indeed'." */, 41);
+        Assign(sub, 32, __text + 306464 /* "a very long string indeed" */, 25);
+
+        _SpiceLib.REPMC(line, 80, __text + 1000 /* "#" */, 1, sub, 32, word, 32);
 
         Assign(wexp, 32, explin, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306504 /* "Character substitution in-place truncated -- check REPMC" */, 56);
+        _TestUtil.TCASE(__text + 306504 /* "Character substitution in-place truncated -- check REPMC" */, 56);
 
-        Assign(word, 32, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306416 /* "The value is 'a very long string indeed'." */, 41);
-        Assign(sub, 32, _text + 306464 /* "a very long string indeed" */, 25);
+        Assign(word, 32, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306416 /* "The value is 'a very long string indeed'." */, 41);
+        Assign(sub, 32, __text + 306464 /* "a very long string indeed" */, 25);
 
-        _SpiceLib.REPMC(word, 32, _text + 1000 /* "#" */, 1, sub, 32, word, 32);
+        _SpiceLib.REPMC(word, 32, __text + 1000 /* "#" */, 1, sub, 32, word, 32);
 
         Assign(wexp, 32, explin, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // *****************************************************************
@@ -266,30 +266,30 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306568 /* "Integer substitution -- check REPMI" */, 35);
+        _TestUtil.TCASE(__text + 306568 /* "Integer substitution -- check REPMI" */, 35);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306608 /* "The value is '3'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306608 /* "The value is '3'." */, 17);
         i = 3;
 
-        _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &i, result, 80);
+        _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &i, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306632 /* "Integer substitution in-place -- check REPMI" */, 44);
+        _TestUtil.TCASE(__text + 306632 /* "Integer substitution in-place -- check REPMI" */, 44);
 
-        Assign(result, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306608 /* "The value is '3'." */, 17);
+        Assign(result, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306608 /* "The value is '3'." */, 17);
         i = 3;
 
-        _SpiceLib.REPMI(result, 80, _text + 1000 /* "#" */, 1, &i, result, 80);
+        _SpiceLib.REPMI(result, 80, __text + 1000 /* "#" */, 1, &i, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // *****************************************************************
@@ -300,30 +300,30 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306680 /* "Double precision substitution (scientific) -- REPMD" */, 51);
+        _TestUtil.TCASE(__text + 306680 /* "Double precision substitution (scientific) -- REPMD" */, 51);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306736 /* "The value is '4.0E+00'." */, 23);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306736 /* "The value is '4.0E+00'." */, 23);
         x = 4.0;
 
-        _SpiceLib.REPMD(line, 80, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 2), result, 80);
+        _SpiceLib.REPMD(line, 80, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 2), result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306760 /* "Double precision substitution in-place (scientific) -- REPMD" */, 60);
+        _TestUtil.TCASE(__text + 306760 /* "Double precision substitution in-place (scientific) -- REPMD" */, 60);
 
-        Assign(result, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306736 /* "The value is '4.0E+00'." */, 23);
+        Assign(result, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306736 /* "The value is '4.0E+00'." */, 23);
         x = 4.0;
 
-        _SpiceLib.REPMD(line, 80, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 2), result, 80);
+        _SpiceLib.REPMD(line, 80, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 2), result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // *****************************************************************
@@ -334,30 +334,30 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306824 /* "Double precision substitution (float) -- REPMF" */, 46);
+        _TestUtil.TCASE(__text + 306824 /* "Double precision substitution (float) -- REPMF" */, 46);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306872 /* "The value is '4.0'." */, 19);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306872 /* "The value is '4.0'." */, 19);
         x = 4.0;
 
-        _SpiceLib.REPMF(line, 80, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 2), _text + 306896 /* "f" */, 1, result, 80);
+        _SpiceLib.REPMF(line, 80, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 2), __text + 306896 /* "f" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306904 /* "Double precision substitution in-place (float) -- REPMF" */, 55);
+        _TestUtil.TCASE(__text + 306904 /* "Double precision substitution in-place (float) -- REPMF" */, 55);
 
-        Assign(result, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306872 /* "The value is '4.0'." */, 19);
+        Assign(result, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306872 /* "The value is '4.0'." */, 19);
         x = 4.0;
 
-        _SpiceLib.REPMF(result, 80, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 2), _text + 306960 /* "g" */, 1, result, 80);
+        _SpiceLib.REPMF(result, 80, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 2), __text + 306960 /* "g" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // *****************************************************************
@@ -368,147 +368,147 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306968 /* "Logical value substitution (empty marker) -- check REPML" */, 56);
+        _TestUtil.TCASE(__text + 306968 /* "Logical value substitution (empty marker) -- check REPML" */, 56);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306264 /* "The value is '#'." */, 17);
 
-        _SpiceLib.REPML(line, 80, _text + 1072 /* " " */, 1, Arg(&_i1, 1), _text + 307032 /* "u" */, 1, result, 80);
+        _SpiceLib.REPML(line, 80, __text + 1072 /* " " */, 1, Arg(&__i1, 1), __text + 307032 /* "u" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 307040 /* "Logical value substitution (non-existent marker) -- check REPML" */, 63);
-
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306264 /* "The value is '#'." */, 17);
-
-        _SpiceLib.REPML(line, 80, _text + 307104 /* "abc" */, 3, Arg(&_i1, 1), _text + 307032 /* "u" */, 1, result, 80);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 307112 /* "Logical value substitution (first marker, TRUE) -- check REPML" */, 62);
+        _TestUtil.TCASE(__text + 307040 /* "Logical value substitution (non-existent marker) -- check REPML" */, 63);
 
-        Assign(line, 80, _text + 307176 /* "The values are '#' and '#'." */, 27);
-        Assign(explin, 80, _text + 307208 /* "The values are 'TRUE' and '#'." */, 30);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306264 /* "The value is '#'." */, 17);
 
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), _text + 307032 /* "u" */, 1, result, 80);
+        _SpiceLib.REPML(line, 80, __text + 307104 /* "abc" */, 3, Arg(&__i1, 1), __text + 307032 /* "u" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 307240 /* "Logical value substitution truncated -- check REPML" */, 51);
+        _TestUtil.TCASE(__text + 307112 /* "Logical value substitution (first marker, TRUE) -- check REPML" */, 62);
 
-        Assign(line, 80, _text + 307296 /* "The values are long '#' and '#'." */, 32);
-        Assign(explin, 80, _text + 307336 /* "The values are long 'TRUE' and '#'." */, 35);
+        Assign(line, 80, __text + 307176 /* "The values are '#' and '#'." */, 27);
+        Assign(explin, 80, __text + 307208 /* "The values are 'TRUE' and '#'." */, 30);
+
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), __text + 307032 /* "u" */, 1, result, 80);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 307240 /* "Logical value substitution truncated -- check REPML" */, 51);
+
+        Assign(line, 80, __text + 307296 /* "The values are long '#' and '#'." */, 32);
+        Assign(explin, 80, __text + 307336 /* "The values are long 'TRUE' and '#'." */, 35);
         Assign(wexp, 32, explin, 32);
 
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), _text + 307032 /* "u" */, 1, word, 32);
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), __text + 307032 /* "u" */, 1, word, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 307376 /* "Logical value substitution in-place (TRUE) -- check REPML" */, 57);
-
-        Assign(result, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 307440 /* "The value is 'TRUE'." */, 20);
-
-        _SpiceLib.REPML(result, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), _text + 307464 /* "U" */, 1, result, 80);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 307472 /* "Logical value substitution in-place  truncated -- check REPML" */, 61);
+        _TestUtil.TCASE(__text + 307376 /* "Logical value substitution in-place (TRUE) -- check REPML" */, 57);
 
-        Assign(word, 32, _text + 307536 /* "The value is '#' and '#'." */, 25);
-        Assign(explin, 80, _text + 307568 /* "The value is 'TRUE' and '#'." */, 28);
+        Assign(result, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 307440 /* "The value is 'TRUE'." */, 20);
+
+        _SpiceLib.REPML(result, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), __text + 307464 /* "U" */, 1, result, 80);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 307472 /* "Logical value substitution in-place  truncated -- check REPML" */, 61);
+
+        Assign(word, 32, __text + 307536 /* "The value is '#' and '#'." */, 25);
+        Assign(explin, 80, __text + 307568 /* "The value is 'TRUE' and '#'." */, 28);
         Assign(wexp, 32, explin, 32);
 
-        _SpiceLib.REPML(word, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), _text + 307464 /* "U" */, 1, word, 32);
+        _SpiceLib.REPML(word, 32, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), __text + 307464 /* "U" */, 1, word, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 307600 /* "Logical value substitution (True) -- check REPML" */, 48);
-
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 307656 /* "The value is 'True'." */, 20);
-
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), _text + 254408 /* "c" */, 1, result, 80);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 307680 /* "Logical value substitution (true) -- check REPML" */, 48);
+        _TestUtil.TCASE(__text + 307600 /* "Logical value substitution (True) -- check REPML" */, 48);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 307736 /* "The value is 'true'." */, 20);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 307656 /* "The value is 'True'." */, 20);
 
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), _text + 307760 /* "l" */, 1, result, 80);
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), __text + 254408 /* "c" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 307768 /* "Logical value substitution (FALSE) -- check REPML" */, 49);
-
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 307824 /* "The value is 'FALSE'." */, 21);
-
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 0), _text + 307032 /* "u" */, 1, result, 80);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 307848 /* "Logical value substitution (False) -- check REPML" */, 49);
+        _TestUtil.TCASE(__text + 307680 /* "Logical value substitution (true) -- check REPML" */, 48);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 307904 /* "The value is 'False'." */, 21);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 307736 /* "The value is 'true'." */, 20);
 
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 0), _text + 254408 /* "c" */, 1, result, 80);
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), __text + 307760 /* "l" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 307928 /* "Logical value substitution (false) -- check REPML" */, 49);
+        _TestUtil.TCASE(__text + 307768 /* "Logical value substitution (FALSE) -- check REPML" */, 49);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 307984 /* "The value is 'false'." */, 21);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 307824 /* "The value is 'FALSE'." */, 21);
 
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 0), _text + 307760 /* "l" */, 1, result, 80);
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 0), __text + 307032 /* "u" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 307848 /* "Logical value substitution (False) -- check REPML" */, 49);
+
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 307904 /* "The value is 'False'." */, 21);
+
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 0), __text + 254408 /* "c" */, 1, result, 80);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 307928 /* "Logical value substitution (false) -- check REPML" */, 49);
+
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 307984 /* "The value is 'false'." */, 21);
+
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 0), __text + 307760 /* "l" */, 1, result, 80);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // *****************************************************************
@@ -519,118 +519,118 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308008 /* "Cardinal text substitution (empty marker) -- check REPMCT" */, 57);
+        _TestUtil.TCASE(__text + 308008 /* "Cardinal text substitution (empty marker) -- check REPMCT" */, 57);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306264 /* "The value is '#'." */, 17);
         i = 55;
 
-        _SpiceLib.REPMCT(line, 80, _text + 1072 /* " " */, 1, &i, _text + 307032 /* "u" */, 1, result, 80);
+        _SpiceLib.REPMCT(line, 80, __text + 1072 /* " " */, 1, &i, __text + 307032 /* "u" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308072 /* "Cardinal text substitution (non-existent marker) -- check REPMCT" */, 64);
+        _TestUtil.TCASE(__text + 308072 /* "Cardinal text substitution (non-existent marker) -- check REPMCT" */, 64);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306264 /* "The value is '#'." */, 17);
         i = 55;
 
-        _SpiceLib.REPMCT(line, 80, _text + 307104 /* "abc" */, 3, &i, _text + 307032 /* "u" */, 1, result, 80);
+        _SpiceLib.REPMCT(line, 80, __text + 307104 /* "abc" */, 3, &i, __text + 307032 /* "u" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308144 /* "Cardinal text substitution, lowercase -- check REPMCT" */, 53);
+        _TestUtil.TCASE(__text + 308144 /* "Cardinal text substitution, lowercase -- check REPMCT" */, 53);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 308200 /* "The value is 'fifty-five'." */, 26);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 308200 /* "The value is 'fifty-five'." */, 26);
         i = 55;
 
-        _SpiceLib.REPMCT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 307760 /* "l" */, 1, result, 80);
+        _SpiceLib.REPMCT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 307760 /* "l" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308232 /* "Cardinal text substitution, uppercase -- check REPMCT" */, 53);
+        _TestUtil.TCASE(__text + 308232 /* "Cardinal text substitution, uppercase -- check REPMCT" */, 53);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 308288 /* "The value is 'FIFTY-FIVE'." */, 26);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 308288 /* "The value is 'FIFTY-FIVE'." */, 26);
         i = 55;
 
-        _SpiceLib.REPMCT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 307464 /* "U" */, 1, result, 80);
+        _SpiceLib.REPMCT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 307464 /* "U" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308320 /* "Cardinal text substitution, capitalized -- check REPMCT" */, 55);
+        _TestUtil.TCASE(__text + 308320 /* "Cardinal text substitution, capitalized -- check REPMCT" */, 55);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 308376 /* "The value is 'Fifty-five'." */, 26);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 308376 /* "The value is 'Fifty-five'." */, 26);
         i = 55;
 
-        _SpiceLib.REPMCT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 254408 /* "c" */, 1, result, 80);
+        _SpiceLib.REPMCT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 254408 /* "c" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308408 /* "Cardinal text substitution truncated -- check REPMCT" */, 52);
+        _TestUtil.TCASE(__text + 308408 /* "Cardinal text substitution truncated -- check REPMCT" */, 52);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 308464 /* "The value is 'seven hundred seven'." */, 35);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 308464 /* "The value is 'seven hundred seven'." */, 35);
         Assign(wexp, 32, explin, 32);
 
         i = 777777777;
 
-        _SpiceLib.REPMCT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 307760 /* "l" */, 1, word, 32);
+        _SpiceLib.REPMCT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 307760 /* "l" */, 1, word, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308504 /* "Cardinal text substitution in-place -- check REPMCT" */, 51);
+        _TestUtil.TCASE(__text + 308504 /* "Cardinal text substitution in-place -- check REPMCT" */, 51);
 
-        Assign(result, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 308200 /* "The value is 'fifty-five'." */, 26);
+        Assign(result, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 308200 /* "The value is 'fifty-five'." */, 26);
         i = 55;
 
-        _SpiceLib.REPMCT(result, 80, _text + 1000 /* "#" */, 1, &i, _text + 1360 /* "L" */, 1, result, 80);
+        _SpiceLib.REPMCT(result, 80, __text + 1000 /* "#" */, 1, &i, __text + 1360 /* "L" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308560 /* "Cardinal text substitution in-place truncated -- check REPMCT" */, 61);
+        _TestUtil.TCASE(__text + 308560 /* "Cardinal text substitution in-place truncated -- check REPMCT" */, 61);
 
-        Assign(word, 32, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 308464 /* "The value is 'seven hundred seven'." */, 35);
+        Assign(word, 32, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 308464 /* "The value is 'seven hundred seven'." */, 35);
         Assign(wexp, 32, explin, 32);
 
         i = 777777777;
 
-        _SpiceLib.REPMCT(word, 32, _text + 1000 /* "#" */, 1, &i, _text + 307760 /* "l" */, 1, word, 32);
+        _SpiceLib.REPMCT(word, 32, __text + 1000 /* "#" */, 1, &i, __text + 307760 /* "l" */, 1, word, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // *****************************************************************
@@ -641,118 +641,118 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308624 /* "Ordinal text substitution (empty marker) -- check REPMOT" */, 56);
+        _TestUtil.TCASE(__text + 308624 /* "Ordinal text substitution (empty marker) -- check REPMOT" */, 56);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306264 /* "The value is '#'." */, 17);
         i = 55;
 
-        _SpiceLib.REPMOT(line, 80, _text + 1072 /* " " */, 1, &i, _text + 307032 /* "u" */, 1, result, 80);
+        _SpiceLib.REPMOT(line, 80, __text + 1072 /* " " */, 1, &i, __text + 307032 /* "u" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308688 /* "Ordinal text substitution (non-existent marker) -- check REPMOT" */, 63);
+        _TestUtil.TCASE(__text + 308688 /* "Ordinal text substitution (non-existent marker) -- check REPMOT" */, 63);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
-        Assign(explin, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
+        Assign(explin, 80, __text + 306264 /* "The value is '#'." */, 17);
         i = 55;
 
-        _SpiceLib.REPMOT(line, 80, _text + 307104 /* "abc" */, 3, &i, _text + 307032 /* "u" */, 1, result, 80);
+        _SpiceLib.REPMOT(line, 80, __text + 307104 /* "abc" */, 3, &i, __text + 307032 /* "u" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308752 /* "Ordinal text substitution, lowercase -- check REPMOT" */, 52);
+        _TestUtil.TCASE(__text + 308752 /* "Ordinal text substitution, lowercase -- check REPMOT" */, 52);
 
-        Assign(line, 80, _text + 308808 /* "The '#' value is 55." */, 20);
-        Assign(explin, 80, _text + 308832 /* "The 'fifty-fifth' value is 55." */, 30);
+        Assign(line, 80, __text + 308808 /* "The '#' value is 55." */, 20);
+        Assign(explin, 80, __text + 308832 /* "The 'fifty-fifth' value is 55." */, 30);
         i = 55;
 
-        _SpiceLib.REPMOT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 307760 /* "l" */, 1, result, 80);
+        _SpiceLib.REPMOT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 307760 /* "l" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308864 /* "Ordinal text substitution, uppercase -- check REPMOT" */, 52);
+        _TestUtil.TCASE(__text + 308864 /* "Ordinal text substitution, uppercase -- check REPMOT" */, 52);
 
-        Assign(line, 80, _text + 308808 /* "The '#' value is 55." */, 20);
-        Assign(explin, 80, _text + 308920 /* "The 'FIFTY-FIFTH' value is 55." */, 30);
+        Assign(line, 80, __text + 308808 /* "The '#' value is 55." */, 20);
+        Assign(explin, 80, __text + 308920 /* "The 'FIFTY-FIFTH' value is 55." */, 30);
         i = 55;
 
-        _SpiceLib.REPMOT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 307464 /* "U" */, 1, result, 80);
+        _SpiceLib.REPMOT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 307464 /* "U" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 308952 /* "Ordinal text substitution, capitalized -- check REPMOT" */, 54);
+        _TestUtil.TCASE(__text + 308952 /* "Ordinal text substitution, capitalized -- check REPMOT" */, 54);
 
-        Assign(line, 80, _text + 308808 /* "The '#' value is 55." */, 20);
-        Assign(explin, 80, _text + 309008 /* "The 'Fifty-fifth' value is 55." */, 30);
+        Assign(line, 80, __text + 308808 /* "The '#' value is 55." */, 20);
+        Assign(explin, 80, __text + 309008 /* "The 'Fifty-fifth' value is 55." */, 30);
         i = 55;
 
-        _SpiceLib.REPMOT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 254408 /* "c" */, 1, result, 80);
+        _SpiceLib.REPMOT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 254408 /* "c" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 309040 /* "Ordinal text substitution truncated -- check REPMOT" */, 51);
+        _TestUtil.TCASE(__text + 309040 /* "Ordinal text substitution truncated -- check REPMOT" */, 51);
 
-        Assign(line, 80, _text + 309096 /* "The '#' value is 777 777 777." */, 29);
-        Assign(explin, 80, _text + 309128 /* "The 'seven hundred seventy-seven million'." */, 42);
+        Assign(line, 80, __text + 309096 /* "The '#' value is 777 777 777." */, 29);
+        Assign(explin, 80, __text + 309128 /* "The 'seven hundred seventy-seven million'." */, 42);
         Assign(wexp, 32, explin, 32);
 
         i = 777777777;
 
-        _SpiceLib.REPMOT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 307760 /* "l" */, 1, word, 32);
+        _SpiceLib.REPMOT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 307760 /* "l" */, 1, word, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 309176 /* "Ordinal text substitution in-place -- check REPMOT" */, 50);
+        _TestUtil.TCASE(__text + 309176 /* "Ordinal text substitution in-place -- check REPMOT" */, 50);
 
-        Assign(result, 80, _text + 309232 /* "The '#' value is 77." */, 20);
-        Assign(explin, 80, _text + 309256 /* "The 'seventy-seventh' value is 77." */, 34);
+        Assign(result, 80, __text + 309232 /* "The '#' value is 77." */, 20);
+        Assign(explin, 80, __text + 309256 /* "The 'seventy-seventh' value is 77." */, 34);
         i = 77;
 
-        _SpiceLib.REPMOT(result, 80, _text + 1000 /* "#" */, 1, &i, _text + 1360 /* "L" */, 1, result, 80);
+        _SpiceLib.REPMOT(result, 80, __text + 1000 /* "#" */, 1, &i, __text + 1360 /* "L" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 221144 /* "RESULT" */, 6, result, 80, _text + 1192 /* "=" */, 1, explin, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 221144 /* "RESULT" */, 6, result, 80, __text + 1192 /* "=" */, 1, explin, 80, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 309296 /* "Ordinal text substitution in-place truncated -- check REPMOT" */, 60);
+        _TestUtil.TCASE(__text + 309296 /* "Ordinal text substitution in-place truncated -- check REPMOT" */, 60);
 
-        Assign(word, 32, _text + 309232 /* "The '#' value is 77." */, 20);
-        Assign(explin, 80, _text + 309256 /* "The 'seventy-seventh' value is 77." */, 34);
+        Assign(word, 32, __text + 309232 /* "The '#' value is 77." */, 20);
+        Assign(explin, 80, __text + 309256 /* "The 'seventy-seventh' value is 77." */, 34);
         Assign(wexp, 32, explin, 32);
 
         i = 77;
 
-        _SpiceLib.REPMOT(word, 32, _text + 1000 /* "#" */, 1, &i, _text + 307760 /* "l" */, 1, word, 32);
+        _SpiceLib.REPMOT(word, 32, __text + 1000 /* "#" */, 1, &i, __text + 307760 /* "l" */, 1, word, 32);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, wexp, 32, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, wexp, 32, ok);
 
         //
         // *****************************************************************
@@ -763,14 +763,14 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 309360 /* "Cardinal text substitution (invalid case flag) -- check REPMCT" */, 62);
+        _TestUtil.TCASE(__text + 309360 /* "Cardinal text substitution (invalid case flag) -- check REPMCT" */, 62);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
         i = 55;
 
-        _SpiceLib.REPMCT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 309424 /* "n" */, 1, result, 80);
+        _SpiceLib.REPMCT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 309424 /* "n" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 309432 /* "SPICE(INVALIDCASE)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 309432 /* "SPICE(INVALIDCASE)" */, 18, ok);
 
         //
         // *****************************************************************
@@ -781,12 +781,12 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 309456 /* "Logical value substitution (invalid case flag) -- check REPML" */, 61);
+        _TestUtil.TCASE(__text + 309456 /* "Logical value substitution (invalid case flag) -- check REPML" */, 61);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
 
-        _SpiceLib.REPML(line, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), _text + 309424 /* "n" */, 1, result, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 309432 /* "SPICE(INVALIDCASE)" */, 18, ok);
+        _SpiceLib.REPML(line, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), __text + 309424 /* "n" */, 1, result, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 309432 /* "SPICE(INVALIDCASE)" */, 18, ok);
 
         //
         // *****************************************************************
@@ -797,14 +797,14 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 309520 /* "Ordinal text substitution (invalid case flag) -- check REPMOT" */, 61);
+        _TestUtil.TCASE(__text + 309520 /* "Ordinal text substitution (invalid case flag) -- check REPMOT" */, 61);
 
-        Assign(line, 80, _text + 306264 /* "The value is '#'." */, 17);
+        Assign(line, 80, __text + 306264 /* "The value is '#'." */, 17);
         i = 55;
 
-        _SpiceLib.REPMOT(line, 80, _text + 1000 /* "#" */, 1, &i, _text + 309424 /* "n" */, 1, result, 80);
+        _SpiceLib.REPMOT(line, 80, __text + 1000 /* "#" */, 1, &i, __text + 309424 /* "n" */, 1, result, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 309432 /* "SPICE(INVALIDCASE)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 309432 /* "SPICE(INVALIDCASE)" */, 18, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -814,14 +814,14 @@ public unsafe partial class TSpiceMain
     private void _F_REPMX_scoped(int* ok)
     {
         // F_REPMX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_REPMX_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

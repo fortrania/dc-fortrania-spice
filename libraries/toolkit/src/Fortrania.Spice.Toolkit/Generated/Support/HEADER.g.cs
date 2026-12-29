@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HEADER()
     {
-        byte* _state = _stateMemory.Allocate(640016);
-        int* first = (int*)(_state + 640008);
+        byte* __state = _stateMemory.Allocate(640016);
+        int* first = (int*)(__state + 640008);
         first[0] = 1;
-        _state_HEADER = _state;
-        return _state;
+        _state_HEADER = __state;
+        return __state;
     }
 
     // $Procedure      HEADER (HEADER for a report)
@@ -213,18 +213,18 @@ public unsafe partial class Support
     //
     public void SCOLMN(int* n, int* comp, byte* value, int value_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncol = 40;
         const int ncomp = 10;
-        byte* _state = _state_HEADER;
-        if (_state == null)
+        byte* __state = _state_HEADER;
+        if (__state == null)
         {
-            _state = _load_HEADER();
+            __state = _load_HEADER();
         }
-        byte* buffer = _state + 0;
-        int* i = (int*)(_state + 640000);
-        int* j = (int*)(_state + 640004);
-        int* first = (int*)(_state + 640008);
+        byte* buffer = __state + 0;
+        int* i = (int*)(__state + 640000);
+        int* j = (int*)(__state + 640004);
+        int* first = (int*)(__state + 640008);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int comp_value = *comp;
@@ -238,7 +238,7 @@ public unsafe partial class Support
             {
                 for (j_value = 1; j_value <= ncomp; j_value += 1)
                 {
-                    Assign(buffer + (i_value + j_value * 40 - 41) * 1600, 1600, _text + 48 /* " " */, 1);
+                    Assign(buffer + (i_value + j_value * 40 - 41) * 1600, 1600, __text + 48 /* " " */, 1);
                 }
             }
 
@@ -261,18 +261,18 @@ public unsafe partial class Support
     //
     public void GCOLMN(int* n, int* comp, byte* value, int value_len, int* wdth)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncol = 40;
         const int ncomp = 10;
-        byte* _state = _state_HEADER;
-        if (_state == null)
+        byte* __state = _state_HEADER;
+        if (__state == null)
         {
-            _state = _load_HEADER();
+            __state = _load_HEADER();
         }
-        byte* buffer = _state + 0;
-        int* i = (int*)(_state + 640000);
-        int* j = (int*)(_state + 640004);
-        int* first = (int*)(_state + 640008);
+        byte* buffer = __state + 0;
+        int* i = (int*)(__state + 640000);
+        int* j = (int*)(__state + 640004);
+        int* first = (int*)(__state + 640008);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int comp_value = *comp;
@@ -286,7 +286,7 @@ public unsafe partial class Support
             {
                 for (j_value = 1; j_value <= ncomp; j_value += 1)
                 {
-                    Assign(buffer + (i_value + j_value * 40 - 41) * 1600, 1600, _text + 48 /* " " */, 1);
+                    Assign(buffer + (i_value + j_value * 40 - 41) * 1600, 1600, __text + 48 /* " " */, 1);
                 }
             }
 
@@ -300,7 +300,7 @@ public unsafe partial class Support
         }
         else
         {
-            Assign(value, value_len, _text + 48 /* " " */, 1);
+            Assign(value, value_len, __text + 48 /* " " */, 1);
             *wdth = 1;
         }
 
@@ -312,17 +312,17 @@ public unsafe partial class Support
 
     public void CCOLMN()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncol = 40;
         const int ncomp = 10;
-        byte* _state = _state_HEADER;
-        if (_state == null)
+        byte* __state = _state_HEADER;
+        if (__state == null)
         {
-            _state = _load_HEADER();
+            __state = _load_HEADER();
         }
-        byte* buffer = _state + 0;
-        int* i = (int*)(_state + 640000);
-        int* j = (int*)(_state + 640004);
+        byte* buffer = __state + 0;
+        int* i = (int*)(__state + 640000);
+        int* j = (int*)(__state + 640004);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -330,7 +330,7 @@ public unsafe partial class Support
         {
             for (j_value = 1; j_value <= ncomp; j_value += 1)
             {
-                Assign(buffer + (i_value + j_value * 40 - 41) * 1600, 1600, _text + 48 /* " " */, 1);
+                Assign(buffer + (i_value + j_value * 40 - 41) * 1600, 1600, __text + 48 /* " " */, 1);
             }
         }
         *i = i_value;

@@ -167,7 +167,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int isopen = 0;
         int iostat = 0;
         int exists = 0;
@@ -183,18 +183,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 75872 /* "ISOPEN" */, 6);
+            CHKIN(__text + 75872 /* "ISOPEN" */, 6);
         }
 
         //
         // First we test to see if the filename is blank.
         //
-        if (IsEqual(file, file_len, _text + 488 /* " " */, 1))
+        if (IsEqual(file, file_len, __text + 488 /* " " */, 1))
         {
             isopen = 0;
-            SETMSG(_text + 28824 /* "The file name is blank. " */, 24);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            CHKOUT(_text + 75872 /* "ISOPEN" */, 6);
+            SETMSG(__text + 28824 /* "The file name is blank. " */, 24);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            CHKOUT(__text + 75872 /* "ISOPEN" */, 6);
             return isopen != 0;
         }
 
@@ -206,10 +206,10 @@ public unsafe partial class SpiceLib
         if (iostat != 0)
         {
             isopen = 0;
-            SETMSG(_text + 56704 /* "Value of IOSTAT was *." */, 22);
-            ERRINT(_text + 600 /* "*" */, 1, &iostat);
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            CHKOUT(_text + 75872 /* "ISOPEN" */, 6);
+            SETMSG(__text + 56704 /* "Value of IOSTAT was *." */, 22);
+            ERRINT(__text + 600 /* "*" */, 1, &iostat);
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            CHKOUT(__text + 75872 /* "ISOPEN" */, 6);
             return isopen != 0;
         }
 
@@ -229,7 +229,7 @@ public unsafe partial class SpiceLib
 
         isopen = myopen != 0 ? 1 : 0;
 
-        CHKOUT(_text + 75872 /* "ISOPEN" */, 6);
+        CHKOUT(__text + 75872 /* "ISOPEN" */, 6);
         return isopen != 0;
     }
 }

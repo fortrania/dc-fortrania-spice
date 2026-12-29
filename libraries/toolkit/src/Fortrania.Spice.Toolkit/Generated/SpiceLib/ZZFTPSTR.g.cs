@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZFTPSTR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(48);
-        int* first = (int*)(_state + 40);
-        byte* locdlm = _state + 0;
-        byte* loclnd = _state + 6;
-        byte* locrnd = _state + 12;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(48);
+        int* first = (int*)(__state + 40);
+        byte* locdlm = __state + 0;
+        byte* loclnd = __state + 6;
+        byte* locrnd = __state + 12;
         first[0] = 1;
         *locdlm = (byte)':';
-        Assign(loclnd, 6, _text + 201784 /* "FTPSTR" */, 6);
-        Assign(locrnd, 6, _text + 201792 /* "ENDFTP" */, 6);
-        _state_ZZFTPSTR = _state;
-        return _state;
+        Assign(loclnd, 6, __text + 201784 /* "FTPSTR" */, 6);
+        Assign(locrnd, 6, __text + 201792 /* "ENDFTP" */, 6);
+        _state_ZZFTPSTR = __state;
+        return __state;
     }
 
     // $Procedure ZZFTPSTR ( Private --- Fetch FTP Validation String )
@@ -331,7 +331,7 @@ public unsafe partial class SpiceLib
         // compatibility.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int int000 = 0;
         const int int010 = 10;
         const int int013 = 13;
@@ -339,31 +339,31 @@ public unsafe partial class SpiceLib
         const int int129 = 129;
         const int int206 = 206;
         const int numtst = 6;
-        byte* _state = _state_ZZFTPSTR;
-        if (_state == null)
+        byte* __state = _state_ZZFTPSTR;
+        if (__state == null)
         {
-            _state = _load_ZZFTPSTR();
+            __state = _load_ZZFTPSTR();
         }
-        byte* locdlm = _state + 0;
-        byte* loclnd = _state + 6;
-        byte* locrnd = _state + 12;
-        byte* locstr = _state + 24;
-        int* first = (int*)(_state + 40);
-        byte* _locals = _region.Start + 133096;
+        byte* locdlm = __state + 0;
+        byte* loclnd = __state + 6;
+        byte* locrnd = __state + 12;
+        byte* locstr = __state + 24;
+        int* first = (int*)(__state + 40);
+        byte* __locals = _region.Start + 133096;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* testsq = _locals;
-        byte* asc000 = _locals + 30;
-        byte* asc010 = _locals + 31;
-        byte* asc013 = _locals + 32;
-        byte* asc016 = _locals + 33;
-        byte* asc129 = _locals + 34;
-        byte* asc206 = _locals + 35;
+        byte* testsq = __locals;
+        byte* asc000 = __locals + 30;
+        byte* asc010 = __locals + 31;
+        byte* asc013 = __locals + 32;
+        byte* asc016 = __locals + 33;
+        byte* asc129 = __locals + 34;
+        byte* asc206 = __locals + 35;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -433,7 +433,7 @@ public unsafe partial class SpiceLib
             // Now build the local copy of TSTCOM, LOCSTR. First clear the
             // uninitialized contents.
             //
-            Assign(locstr, 16, _text + 488 /* " " */, 1);
+            Assign(locstr, 16, __text + 488 /* " " */, 1);
 
             for (i = 1; i <= numtst; i += 1)
             {
@@ -441,7 +441,7 @@ public unsafe partial class SpiceLib
                 // Append TESTSQ(I) to LOCSTR to properly construct the
                 // test component of the FTP validation string.
                 //
-                SUFFIX(testsq + (i - 1) * 5, 5, Arg(&_i1, 0), locstr, 16);
+                SUFFIX(testsq + (i - 1) * 5, 5, Arg(&__i1, 0), locstr, 16);
             }
 
             //
@@ -467,14 +467,14 @@ public unsafe partial class SpiceLib
     private void _ZZFTPSTR_scoped(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
     {
         // ZZFTPSTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZFTPSTR_core(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

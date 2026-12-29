@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASADI()
     {
-        byte* _state = _stateMemory.Allocate(1024);
-        _state_DASADI = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1024);
+        _state_DASADI = __state;
+        return __state;
     }
 
     // $Procedure DASADI ( DAS, add data, integer )
@@ -402,28 +402,28 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
         const int nwi = 256;
-        byte* _state = _state_DASADI;
-        if (_state == null)
+        byte* __state = _state_DASADI;
+        if (__state == null)
         {
-            _state = _load_DASADI();
+            __state = _load_DASADI();
         }
-        int* record = (int*)(_state + 0);
+        int* record = (int*)(__state + 0);
         int clbase = 0;
         int clsize = 0;
         int free = 0;
         int lasti = 0;
-        byte* _locals = _region.Start + 131496;
+        byte* __locals = _region.Start + 131496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* lastla = (int*)_locals;
-        int* lastrc = (int*)(_locals + 12);
-        int* lastwd = (int*)(_locals + 24);
+        int* lastla = (int*)__locals;
+        int* lastrc = (int*)(__locals + 12);
+        int* lastwd = (int*)(__locals + 24);
         int ncomc = 0;
         int ncomr = 0;
         int nresvc = 0;
@@ -432,8 +432,8 @@ public unsafe partial class SpiceLib
         int nwritn = 0;
         int recno = 0;
         int wordno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -445,7 +445,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 27560 /* "DASADI" */, 6);
+        _CHKIN_core(__text + 27560 /* "DASADI" */, 6);
 
         //
         // Get the file summary for this DAS.
@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 27560 /* "DASADI" */, 6);
+            _CHKOUT_core(__text + 27560 /* "DASADI" */, 6);
             return;
         }
 
@@ -477,7 +477,7 @@ public unsafe partial class SpiceLib
         //
         if (lasti >= 1)
         {
-            DASA2L(handle, Arg(&_i1, @int), &lasti, &clbase, &clsize, &recno, &wordno);
+            DASA2L(handle, Arg(&__i1, @int), &lasti, &clbase, &clsize, &recno, &wordno);
         }
         else
         {
@@ -521,7 +521,7 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    DASURI(handle, &recno, Arg(&_i1, wordno + 1), Arg(&_i2, wordno + numint), &data[nwritn + 1 - 1]);
+                    DASURI(handle, &recno, Arg(&__i1, wordno + 1), Arg(&__i2, wordno + numint), &data[nwritn + 1 - 1]);
                 }
 
                 nwritn = nwritn + numint;
@@ -559,9 +559,9 @@ public unsafe partial class SpiceLib
         // integer words.  DASCUD will also update the file summary
         // accordingly.
         //
-        _DASCUD_core(handle, Arg(&_i1, @int), &nwritn);
+        _DASCUD_core(handle, Arg(&__i1, @int), &nwritn);
 
-        _CHKOUT_core(_text + 27560 /* "DASADI" */, 6);
+        _CHKOUT_core(__text + 27560 /* "DASADI" */, 6);
         return;
     }
 
@@ -569,14 +569,14 @@ public unsafe partial class SpiceLib
     private void _DASADI_scoped(int* handle, int* n, int* data)
     {
         // DASADI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASADI_core(handle, n, data);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

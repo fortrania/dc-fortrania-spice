@@ -175,7 +175,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dptbas = 2;
         int colidx = 0;
         int ncols = 0;
@@ -189,7 +189,7 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
@@ -206,15 +206,15 @@ public unsafe partial class SpiceLib
         {
             recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            CHKIN(_text + 192888 /* "ZZEKSCDP" */, 8);
-            SETMSG(_text + 181424 /* "Column index = #; valid range is 1:#.SEGNO = #; RECNO = #; EK = #" */, 65);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &ncols);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 192888 /* "ZZEKSCDP" */, 8);
+            CHKIN(__text + 192888 /* "ZZEKSCDP" */, 8);
+            SETMSG(__text + 181424 /* "Column index = #; valid range is 1:#.SEGNO = #; RECNO = #; EK = #" */, 65);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &ncols);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 192888 /* "ZZEKSCDP" */, 8);
             return;
         }
 

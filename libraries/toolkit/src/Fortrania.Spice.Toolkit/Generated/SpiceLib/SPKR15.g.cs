@@ -241,23 +241,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int diff = 15;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        int* ic = (int*)(_locals + 16);
+        double* dc = (double*)__locals;
+        int* ic = (int*)(__locals + 16);
         int begin = 0;
         int end = 0;
         int type = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard Spice Error Handling.
@@ -267,12 +267,12 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 117824 /* "SPKR15" */, 6);
+        _CHKIN_core(__text + 117824 /* "SPKR15" */, 6);
 
         //
         // Unpack the segment descriptor.
         //
-        _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
         type = ic[3];
         begin = ic[4];
@@ -283,10 +283,10 @@ public unsafe partial class SpiceLib
         //
         if (type != 15)
         {
-            SETMSG(_text + 117832 /* "You are attempting to locate type 15 data in a type # data segment." */, 67);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            SIGERR(_text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
-            _CHKOUT_core(_text + 117824 /* "SPKR15" */, 6);
+            SETMSG(__text + 117832 /* "You are attempting to locate type 15 data in a type # data segment." */, 67);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            SIGERR(__text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
+            _CHKOUT_core(__text + 117824 /* "SPKR15" */, 6);
             return;
         }
 
@@ -296,11 +296,11 @@ public unsafe partial class SpiceLib
         //
         if (end - begin != diff)
         {
-            SETMSG(_text + 117904 /* "A type 15 segment should contain exactly 16 double precision values.  The segment supplied had #.  The segment is badly formed. " */, 128);
+            SETMSG(__text + 117904 /* "A type 15 segment should contain exactly 16 double precision values.  The segment supplied had #.  The segment is badly formed. " */, 128);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, end - begin + 1));
-            SIGERR(_text + 118040 /* "SPICE(MALFORMEDSEGMENT)" */, 23);
-            _CHKOUT_core(_text + 117824 /* "SPKR15" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, end - begin + 1));
+            SIGERR(__text + 118040 /* "SPICE(MALFORMEDSEGMENT)" */, 23);
+            _CHKOUT_core(__text + 117824 /* "SPKR15" */, 6);
             return;
         }
 
@@ -308,7 +308,7 @@ public unsafe partial class SpiceLib
         // Read the data for the record.
         //
         DAFGDA(handle, &begin, &end, record);
-        _CHKOUT_core(_text + 117824 /* "SPKR15" */, 6);
+        _CHKOUT_core(__text + 117824 /* "SPKR15" */, 6);
         return;
     }
 
@@ -316,14 +316,14 @@ public unsafe partial class SpiceLib
     private void _SPKR15_scoped(int* handle, double* descr, double* et, double* record)
     {
         // SPKR15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKR15_core(handle, descr, et, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

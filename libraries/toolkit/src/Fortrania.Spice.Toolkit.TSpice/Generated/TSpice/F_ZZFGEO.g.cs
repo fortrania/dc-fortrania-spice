@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZFGEO()
     {
-        byte* _state = _stateMemory.Allocate(504);
-        _state_F_ZZFGEO = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(504);
+        _state_F_ZZFGEO = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZFGEO ( Test private "fast" geometry routines )
@@ -171,39 +171,39 @@ public unsafe partial class TSpiceMain
         // platforms.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-13;
         const double tight = 1E-11;
-        byte* _state = _state_F_ZZFGEO;
-        if (_state == null)
+        byte* __state = _state_F_ZZFGEO;
+        if (__state == null)
         {
-            _state = _load_F_ZZFGEO();
+            __state = _load_F_ZZFGEO();
         }
-        byte* title = _state + 0;
-        double* @const = (double*)(_state + 240);
-        double* dir = (double*)(_state + 248);
-        double* plane = (double*)(_state + 272);
-        double* maxd = (double*)(_state + 304);
-        double* normal = (double*)(_state + 312);
-        double* r = (double*)(_state + 336);
-        double* scale = (double*)(_state + 344);
-        double* udir = (double*)(_state + 352);
-        double* unorml = (double*)(_state + 376);
-        double* vertex = (double*)(_state + 400);
-        double* xpt = (double*)(_state + 424);
-        double* xxpt = (double*)(_state + 448);
-        int* caseno = (int*)(_state + 472);
-        int* ncase = (int*)(_state + 476);
-        int* nxpts = (int*)(_state + 480);
-        int* seed = (int*)(_state + 484);
-        int* xnxpts = (int*)(_state + 488);
-        int* found = (int*)(_state + 492);
-        int* xfound = (int*)(_state + 496);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* @const = (double*)(__state + 240);
+        double* dir = (double*)(__state + 248);
+        double* plane = (double*)(__state + 272);
+        double* maxd = (double*)(__state + 304);
+        double* normal = (double*)(__state + 312);
+        double* r = (double*)(__state + 336);
+        double* scale = (double*)(__state + 344);
+        double* udir = (double*)(__state + 352);
+        double* unorml = (double*)(__state + 376);
+        double* vertex = (double*)(__state + 400);
+        double* xpt = (double*)(__state + 424);
+        double* xxpt = (double*)(__state + 448);
+        int* caseno = (int*)(__state + 472);
+        int* ncase = (int*)(__state + 476);
+        int* nxpts = (int*)(__state + 480);
+        int* seed = (int*)(__state + 484);
+        int* xnxpts = (int*)(__state + 488);
+        int* found = (int*)(__state + 492);
+        int* xfound = (int*)(__state + 496);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -218,7 +218,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TOPEN(_text + 510192 /* "F_ZZFGEO" */, 8);
+        _TestUtil.TOPEN(__text + 510192 /* "F_ZZFGEO" */, 8);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -236,19 +236,19 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510208 /* "ZZINRYPL: basic test with plane parallel to X-Y axes." */, 53);
+        _TestUtil.TCASE(__text + 510208 /* "ZZINRYPL: basic test with plane parallel to X-Y axes." */, 53);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
 
         *@const = 1.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 4.0), Arg(&_d3, 2.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), dir);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 4.0), Arg(&__d3, 2.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), dir);
 
         _SpiceLib.VHAT(dir, udir);
 
@@ -258,7 +258,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.NVC2PL(normal, @const, plane);
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -270,7 +270,7 @@ public unsafe partial class TSpiceMain
         xnxpts_value = *xnxpts;
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -280,7 +280,7 @@ public unsafe partial class TSpiceMain
 
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSI(_text + 510264 /* "ZNXPTS" */, 6, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 510264 /* "ZNXPTS" */, 6, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -297,7 +297,7 @@ public unsafe partial class TSpiceMain
         nxpts_value = *nxpts;
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -307,7 +307,7 @@ public unsafe partial class TSpiceMain
 
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -319,7 +319,7 @@ public unsafe partial class TSpiceMain
         {
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -333,20 +333,20 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510272 /* "ZZINRYPL: ray lies in plane." */, 28);
+        _TestUtil.TCASE(__text + 510272 /* "ZZINRYPL: ray lies in plane." */, 28);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
 
         *@const = 0.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 4.0), Arg(&_d3, 0.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 4.0), Arg(&__d3, 0.0), vertex);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dir);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dir);
 
         _SpiceLib.VHAT(dir, udir);
 
@@ -359,7 +359,7 @@ public unsafe partial class TSpiceMain
         nxpts_value = *nxpts;
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -372,7 +372,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -385,20 +385,20 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510304 /* "ZZINRYPL: ray vertex only lies in plane." */, 40);
+        _TestUtil.TCASE(__text + 510304 /* "ZZINRYPL: ray vertex only lies in plane." */, 40);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
 
         *@const = 0.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 4.0), Arg(&_d3, 0.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 4.0), Arg(&__d3, 0.0), vertex);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), dir);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), dir);
 
         _SpiceLib.VHAT(dir, udir);
 
@@ -411,7 +411,7 @@ public unsafe partial class TSpiceMain
         nxpts_value = *nxpts;
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -424,7 +424,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -436,7 +436,7 @@ public unsafe partial class TSpiceMain
         {
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, vertex, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, vertex, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -457,19 +457,19 @@ public unsafe partial class TSpiceMain
 
         *ncase = 10000;
 
-        int _last1 = *ncase;
-        for (caseno_value = 1; caseno_value <= _last1; caseno_value += 1)
+        int __last1 = *ncase;
+        for (caseno_value = 1; caseno_value <= __last1; caseno_value += 1)
         {
-            scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -10.0), Arg(&_d2, 10.0), seed));
+            scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -10.0), Arg(&__d2, 10.0), seed));
 
-            normal[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
-            normal[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
-            normal[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
+            normal[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
+            normal[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
+            normal[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
 
             _SpiceLib.VHAT(normal, unorml);
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -482,7 +482,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.NVC2PL(unorml, @const, plane);
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -490,14 +490,14 @@ public unsafe partial class TSpiceMain
             xnxpts_value = *xnxpts;
             found_value = *found;
 
-            dir[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
-            dir[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
-            dir[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
+            dir[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
+            dir[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
+            dir[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
 
             _SpiceLib.VHAT(dir, udir);
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -505,31 +505,31 @@ public unsafe partial class TSpiceMain
             xnxpts_value = *xnxpts;
             found_value = *found;
 
-            vertex[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) * scale_value;
-            vertex[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) * scale_value;
-            vertex[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) * scale_value;
+            vertex[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) * scale_value;
+            vertex[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) * scale_value;
+            vertex[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) * scale_value;
 
             //
             // --- Case --------------------------------------------------------
             //
-            Assign(title, 240, _text + 510352 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
+            Assign(title, 240, __text + 510352 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
 
             *scale = scale_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, scale, Arg(&_i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, scale, Arg(&__i1, 7), title, 240);
             scale_value = *scale;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &unorml[0], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &unorml[1], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &unorml[2], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, @const, Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &udir[0], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &udir[1], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &udir[2], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &vertex[0], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &vertex[1], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &vertex[2], Arg(&_i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &unorml[0], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &unorml[1], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &unorml[2], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, @const, Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &udir[0], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &udir[1], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &udir[2], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &vertex[0], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &vertex[1], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &vertex[2], Arg(&__i1, 7), title, 240);
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -550,7 +550,7 @@ public unsafe partial class TSpiceMain
             xnxpts_value = *xnxpts;
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -567,7 +567,7 @@ public unsafe partial class TSpiceMain
             nxpts_value = *nxpts;
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -579,7 +579,7 @@ public unsafe partial class TSpiceMain
             {
                 *scale = scale_value;
                 *caseno = caseno_value;
-                _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
                 ok_value = *ok;
                 scale_value = *scale;
                 caseno_value = *caseno;
@@ -591,7 +591,7 @@ public unsafe partial class TSpiceMain
                 {
                     *scale = scale_value;
                     *caseno = caseno_value;
-                    _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     scale_value = *scale;
                     caseno_value = *caseno;
@@ -613,14 +613,14 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510432 /* "Unit sphere, vertex at center" */, 29);
+        _TestUtil.TCASE(__text + 510432 /* "Unit sphere, vertex at center" */, 29);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
 
         dir[0] = 1.0;
         dir[1] = 0.0;
@@ -632,7 +632,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -642,7 +642,7 @@ public unsafe partial class TSpiceMain
 
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -650,13 +650,13 @@ public unsafe partial class TSpiceMain
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), xxpt);
 
         if (ok_value != 0 && found_value != 0)
         {
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -670,14 +670,14 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510464 /* "Unit sphere, vertex on Z axis at Z=2; DIR points in -Z direction." */, 65);
+        _TestUtil.TCASE(__text + 510464 /* "Unit sphere, vertex on Z axis at Z=2; DIR points in -Z direction." */, 65);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0), vertex);
 
         dir[0] = 0.0;
         dir[1] = 0.0;
@@ -689,7 +689,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -699,7 +699,7 @@ public unsafe partial class TSpiceMain
 
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -707,13 +707,13 @@ public unsafe partial class TSpiceMain
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xxpt);
 
         if (ok_value != 0 && found_value != 0)
         {
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -727,14 +727,14 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510536 /* "Unit sphere, vertex on line X=1,Y=2 at Z=2; DIR points in -Z direction. Miss expected." */, 86);
+        _TestUtil.TCASE(__text + 510536 /* "Unit sphere, vertex on line X=1,Y=2 at Z=2; DIR points in -Z direction. Miss expected." */, 86);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
         xnxpts_value = *xnxpts;
         found_value = *found;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 2.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 2.0), vertex);
 
         dir[0] = 0.0;
         dir[1] = 0.0;
@@ -746,7 +746,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -756,7 +756,7 @@ public unsafe partial class TSpiceMain
 
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -776,25 +776,25 @@ public unsafe partial class TSpiceMain
 
         *ncase = 10000;
 
-        int _last2 = *ncase;
-        for (caseno_value = 1; caseno_value <= _last2; caseno_value += 1)
+        int __last2 = *ncase;
+        for (caseno_value = 1; caseno_value <= __last2; caseno_value += 1)
         {
-            scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -10.0), Arg(&_d2, 10.0), seed));
+            scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -10.0), Arg(&__d2, 10.0), seed));
 
-            *r = _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 2.0), seed) * scale_value / 2;
+            *r = _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 2.0), seed) * scale_value / 2;
 
-            vertex[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) * scale_value;
-            vertex[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) * scale_value;
-            vertex[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) * scale_value;
+            vertex[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) * scale_value;
+            vertex[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) * scale_value;
+            vertex[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) * scale_value;
 
-            dir[0] = -vertex[0] + _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) / 2;
-            dir[1] = -vertex[1] + _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) / 2;
-            dir[2] = -vertex[2] + _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed) / 2;
+            dir[0] = -vertex[0] + _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) / 2;
+            dir[1] = -vertex[1] + _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) / 2;
+            dir[2] = -vertex[2] + _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed) / 2;
 
             _SpiceLib.VHAT(dir, udir);
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -805,24 +805,24 @@ public unsafe partial class TSpiceMain
             //
             // --- Case --------------------------------------------------------
             //
-            Assign(title, 240, _text + 510352 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
+            Assign(title, 240, __text + 510352 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
 
             *scale = scale_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, scale, Arg(&_i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, scale, Arg(&__i1, 7), title, 240);
             scale_value = *scale;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &unorml[0], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &unorml[1], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &unorml[2], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, @const, Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &udir[0], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &udir[1], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &udir[2], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &vertex[0], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &vertex[1], Arg(&_i1, 7), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &vertex[2], Arg(&_i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &unorml[0], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &unorml[1], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &unorml[2], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, @const, Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &udir[0], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &udir[1], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &udir[2], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &vertex[0], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &vertex[1], Arg(&__i1, 7), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &vertex[2], Arg(&__i1, 7), title, 240);
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -843,7 +843,7 @@ public unsafe partial class TSpiceMain
             xnxpts_value = *xnxpts;
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -857,7 +857,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SURFPT(vertex, udir, r, r, r, xxpt, xfound);
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -869,7 +869,7 @@ public unsafe partial class TSpiceMain
             found_value = *found;
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -881,7 +881,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *caseno = caseno_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, xfound, ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, xfound, ok);
             ok_value = *ok;
             scale_value = *scale;
             caseno_value = *caseno;
@@ -893,7 +893,7 @@ public unsafe partial class TSpiceMain
             {
                 *scale = scale_value;
                 *caseno = caseno_value;
-                _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 scale_value = *scale;
                 caseno_value = *caseno;

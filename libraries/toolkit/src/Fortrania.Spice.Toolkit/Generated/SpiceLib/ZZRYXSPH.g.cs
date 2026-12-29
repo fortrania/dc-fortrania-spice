@@ -183,19 +183,19 @@ public unsafe partial class SpiceLib
         //
 
         double cpar = 0;
-        byte* _locals = _region.Start + 105328;
+        byte* __locals = _region.Start + 105328;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* perp = (double*)_locals;
+        double* perp = (double*)__locals;
         double pmag2 = 0;
         double r2 = 0;
         double s = 0;
         double vmag2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double r_value = *r;
         *found = 0;
@@ -206,7 +206,7 @@ public unsafe partial class SpiceLib
         //
         cpar = VDOT(vertex, udir);
 
-        VLCOM(Arg(&_d1, 1.0), vertex, Arg(&_d2, -cpar), udir, perp);
+        VLCOM(Arg(&__d1, 1.0), vertex, Arg(&__d2, -cpar), udir, perp);
 
         pmag2 = VDOT(perp, perp);
         r2 = r_value * r_value;
@@ -275,14 +275,14 @@ public unsafe partial class SpiceLib
     private void _ZZRYXSPH_scoped(double* vertex, double* udir, double* r, double* xpt, int* found)
     {
         // ZZRYXSPH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRYXSPH_core(vertex, udir, r, xpt, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

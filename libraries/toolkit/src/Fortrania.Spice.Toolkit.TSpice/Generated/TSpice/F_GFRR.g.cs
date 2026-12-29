@@ -33,20 +33,20 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFRR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1121424);
-        byte* corr = _state + 280;
-        Assign(corr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 80, 80, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 160, 80, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 240, 80, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 320, 80, _text + 215432 /* " cn + s" */, 7);
-        Assign(corr + 400, 80, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 480, 80, _text + 215440 /* "XLT + S" */, 7);
-        Assign(corr + 560, 80, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 640, 80, _text + 141680 /* "XCN+S" */, 5);
-        _state_F_GFRR = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1121424);
+        byte* corr = __state + 280;
+        Assign(corr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 80, 80, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 160, 80, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 240, 80, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 320, 80, __text + 215432 /* " cn + s" */, 7);
+        Assign(corr + 400, 80, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 480, 80, __text + 215440 /* "XLT + S" */, 7);
+        Assign(corr + 560, 80, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 640, 80, __text + 141680 /* "XCN+S" */, 5);
+        _state_F_GFRR = __state;
+        return __state;
     }
 
     // $Procedure F_GFRR ( GFRR family tests )
@@ -179,42 +179,42 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 20000;
         const int nwrr = 5;
         const int ncorr = 9;
         const double cnvtol = 1E-06;
-        byte* _state = _state_F_GFRR;
-        if (_state == null)
+        byte* __state = _state_F_GFRR;
+        if (__state == null)
         {
-            _state = _load_F_GFRR();
+            __state = _load_F_GFRR();
         }
-        byte* relate = _state + 0;
-        byte* target = _state + 40;
-        byte* obsrvr = _state + 80;
-        byte* abcorr = _state + 120;
-        byte* title = _state + 200;
-        byte* corr = _state + 280;
-        double* adjust = (double*)(_state + 1000);
-        double* beg = (double*)(_state + 1008);
-        double* end = (double*)(_state + 1016);
-        double* left = (double*)(_state + 1024);
-        double* refval = (double*)(_state + 1032);
-        double* right = (double*)(_state + 1040);
-        double* step = (double*)(_state + 1048);
-        double* result = (double*)(_state + 1056);
-        double* cnfine = (double*)(_state + 161104);
-        double* work = (double*)(_state + 321152);
-        int* i = (int*)(_state + 1121392);
-        int* ndays = (int*)(_state + 1121396);
-        int* count = (int*)(_state + 1121400);
-        int* mw = (int*)(_state + 1121404);
-        int* nw = (int*)(_state + 1121408);
-        int* handl1 = (int*)(_state + 1121412);
-        int* handl2 = (int*)(_state + 1121416);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* relate = __state + 0;
+        byte* target = __state + 40;
+        byte* obsrvr = __state + 80;
+        byte* abcorr = __state + 120;
+        byte* title = __state + 200;
+        byte* corr = __state + 280;
+        double* adjust = (double*)(__state + 1000);
+        double* beg = (double*)(__state + 1008);
+        double* end = (double*)(__state + 1016);
+        double* left = (double*)(__state + 1024);
+        double* refval = (double*)(__state + 1032);
+        double* right = (double*)(__state + 1040);
+        double* step = (double*)(__state + 1048);
+        double* result = (double*)(__state + 1056);
+        double* cnfine = (double*)(__state + 161104);
+        double* work = (double*)(__state + 321152);
+        int* i = (int*)(__state + 1121392);
+        int* ndays = (int*)(__state + 1121396);
+        int* count = (int*)(__state + 1121400);
+        int* mw = (int*)(__state + 1121404);
+        int* nw = (int*)(__state + 1121408);
+        int* handl1 = (int*)(__state + 1121412);
+        int* handl2 = (int*)(__state + 1121416);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -222,11 +222,11 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 228736 /* "F_GFRR" */, 6);
+        _TestUtil.TOPEN(__text + 228736 /* "F_GFRR" */, 6);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.TCASE(_text + 228744 /* "Setup: create and load SPK and LSK files." */, 41);
+        _TestUtil.TCASE(__text + 228744 /* "Setup: create and load SPK and LSK files." */, 41);
         i_value = *i;
 
         //
@@ -235,124 +235,124 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TSTLSK();
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 228792 /* SPK = "gfrr.bsp" */, 8, Arg(&_i1, 0), handl1);
+        _TestUtil.TSTSPK(__text + 228792 /* SPK = "gfrr.bsp" */, 8, Arg(&__i1, 0), handl1);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 228792 /* SPK = "gfrr.bsp" */, 8);
+        _SpiceLib.FURNSH(__text + 228792 /* SPK = "gfrr.bsp" */, 8);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil.NATPCK(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&__i1, 0), Arg(&__i2, 1));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
+        _SpiceLib.FURNSH(__text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create the SPK for Nat's Solar System.
         //
-        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 0), handl2);
+        _TestUtil.NATSPK(__text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&__i1, 0), handl2);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _SpiceLib.FURNSH(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *left = 0.0;
         *right = 360 * _SpiceLib.SPD();
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
-        _SpiceLib.SSIZED(Arg(&_i1, 2), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
 
         _SpiceLib.WNINSD(left, right, cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Case 1
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 215480 /* "Invalid result window size" */, 26);
+        _TestUtil.TCASE(__text + 215480 /* "Invalid result window size" */, 26);
         i_value = *i;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 1), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 1), result);
 
         *step = 10.0;
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(relate, 36, _text + 7344 /* ">" */, 1);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(relate, 36, __text + 7344 /* ">" */, 1);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
 
-        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwrr), work, result);
+        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwrr), work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         i_value = *i;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 0), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 0), result);
 
-        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwrr), work, result);
+        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwrr), work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         i_value = *i;
 
         //
         // Case 2
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 215536 /* "Non-positive step size" */, 22);
+        _TestUtil.TCASE(__text + 215536 /* "Non-positive step size" */, 22);
         i_value = *i;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
-        _SpiceLib.SSIZED(Arg(&_i1, 2), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *step = 0.0;
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(relate, 36, _text + 7344 /* ">" */, 1);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(relate, 36, __text + 7344 /* ">" */, 1);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
 
-        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwrr), work, result);
+        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwrr), work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         i_value = *i;
 
         *step = -1.0;
-        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwrr), work, result);
+        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwrr), work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         i_value = *i;
 
         //
@@ -360,30 +360,30 @@ public unsafe partial class TSpiceMain
         //
 
         *i = i_value;
-        _TestUtil.TCASE(_text + 225944 /* "Invalid aberration correction specifier" */, 39);
+        _TestUtil.TCASE(__text + 225944 /* "Invalid aberration correction specifier" */, 39);
         i_value = *i;
 
         *step = 7 * _SpiceLib.SPD();
         *adjust = 0.0;
-        Assign(relate, 36, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(relate, 36, __text + 215048 /* "LOCMAX" */, 6);
         *refval = 0.0;
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *mw = maxwin;
         *nw = nwrr;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(left, right, cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(abcorr, 80, _text + 102184 /* "X" */, 1);
+        Assign(abcorr, 80, __text + 102184 /* "X" */, 1);
 
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
         //
@@ -391,26 +391,26 @@ public unsafe partial class TSpiceMain
         //
 
         *i = i_value;
-        _TestUtil.TCASE(_text + 225984 /* "Invalid relations operator" */, 26);
+        _TestUtil.TCASE(__text + 225984 /* "Invalid relations operator" */, 26);
         i_value = *i;
 
         *step = 7 * _SpiceLib.SPD();
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(relate, 36, _text + 215048 /* "LOCMAX" */, 6);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(relate, 36, __text + 215048 /* "LOCMAX" */, 6);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
         *mw = maxwin;
         *nw = nwrr;
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
 
-        Assign(relate, 36, _text + 75104 /* "!=" */, 2);
+        Assign(relate, 36, __text + 75104 /* "!=" */, 2);
 
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
         i_value = *i;
 
         //
@@ -418,35 +418,35 @@ public unsafe partial class TSpiceMain
         //
 
         *i = i_value;
-        _TestUtil.TCASE(_text + 226024 /* "Invalid body names" */, 18);
+        _TestUtil.TCASE(__text + 226024 /* "Invalid body names" */, 18);
         i_value = *i;
 
         *mw = maxwin;
         *nw = nwrr;
-        Assign(relate, 36, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(relate, 36, __text + 215048 /* "LOCMAX" */, 6);
 
-        Assign(target, 36, _text + 102184 /* "X" */, 1);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 102184 /* "X" */, 1);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(left, right, cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 102184 /* "X" */, 1);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 102184 /* "X" */, 1);
 
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
         //
@@ -454,13 +454,13 @@ public unsafe partial class TSpiceMain
         //
 
         *i = i_value;
-        _TestUtil.TCASE(_text + 215728 /* "Negative adjustment value" */, 25);
+        _TestUtil.TCASE(__text + 215728 /* "Negative adjustment value" */, 25);
         i_value = *i;
 
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(relate, 36, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(relate, 36, __text + 215048 /* "LOCMAX" */, 6);
         *refval = 0.0;
         *step = 7 * _SpiceLib.SPD();
         *mw = maxwin;
@@ -471,7 +471,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         i_value = *i;
 
         //
@@ -479,13 +479,13 @@ public unsafe partial class TSpiceMain
         //
 
         *i = i_value;
-        _TestUtil.TCASE(_text + 215848 /* "Ephemeris data unavailable" */, 26);
+        _TestUtil.TCASE(__text + 215848 /* "Ephemeris data unavailable" */, 26);
         i_value = *i;
 
-        Assign(target, 36, _text + 226048 /* "DAWN" */, 4);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(relate, 36, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(target, 36, __text + 226048 /* "DAWN" */, 4);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(relate, 36, __text + 215048 /* "LOCMAX" */, 6);
         *refval = 0.0;
         *adjust = 0.0;
         *step = 7 * _SpiceLib.SPD();
@@ -495,20 +495,20 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         i_value = *i;
 
         //
         // Case 8
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 228808 /* "Invalid value for MW, NW" */, 24);
+        _TestUtil.TCASE(__text + 228808 /* "Invalid value for MW, NW" */, 24);
         i_value = *i;
 
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(relate, 36, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(relate, 36, __text + 215048 /* "LOCMAX" */, 6);
         *refval = 0.0;
         *adjust = 0.0;
         *step = 7 * _SpiceLib.SPD();
@@ -522,7 +522,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         i_value = *i;
 
         //
@@ -531,13 +531,13 @@ public unsafe partial class TSpiceMain
         *mw = 1;
         *nw = nwrr;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(left, right, cnfine);
 
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         i_value = *i;
 
         //
@@ -554,7 +554,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
         i_value = *i;
 
         //
@@ -563,13 +563,13 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
         *nw = 4;
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(left, right, cnfine);
 
         _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         i_value = *i;
 
         //
@@ -578,8 +578,8 @@ public unsafe partial class TSpiceMain
         // Loops over aberration corrections for a configuration with
         // a known geometry and behavior.
         //
-        Assign(target, 36, _text + 219176 /* "ALPHA" */, 5);
-        Assign(obsrvr, 36, _text + 179448 /* "BETA" */, 4);
+        Assign(target, 36, __text + 219176 /* "ALPHA" */, 5);
+        Assign(obsrvr, 36, __text + 179448 /* "BETA" */, 4);
         *refval = 0.0;
         *adjust = 0.0;
         *step = 0.4 * _SpiceLib.SPD();
@@ -593,19 +593,19 @@ public unsafe partial class TSpiceMain
         *left = 0.0;
         *right = *ndays * _SpiceLib.SPD();
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(left, right, cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         for (i_value = 1; i_value <= ncorr; i_value += 1)
         {
             Assign(abcorr, 80, corr + (i_value - 1) * 80, 80);
 
-            Assign(relate, 36, _text + 215048 /* "LOCMAX" */, 6);
-            _SpiceLib.REPMC(_text + 226088 /* "# #" */, 3, _text + 1000 /* "#" */, 1, relate, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            Assign(relate, 36, __text + 215048 /* "LOCMAX" */, 6);
+            _SpiceLib.REPMC(__text + 226088 /* "# #" */, 3, __text + 1000 /* "#" */, 1, relate, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             _TestUtil.TCASE(title, 80);
             i_value = *i;
@@ -613,7 +613,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
 
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
 
             //
@@ -623,19 +623,19 @@ public unsafe partial class TSpiceMain
             *count = 0;
             *count = _SpiceLib.WNCARD(result);
             *i = i_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, ndays, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, ndays, Arg(&__i1, 0), ok);
             i_value = *i;
 
-            Assign(relate, 36, _text + 214872 /* "LOCMIN" */, 6);
-            _SpiceLib.REPMC(_text + 226088 /* "# #" */, 3, _text + 1000 /* "#" */, 1, relate, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            Assign(relate, 36, __text + 214872 /* "LOCMIN" */, 6);
+            _SpiceLib.REPMC(__text + 226088 /* "# #" */, 3, __text + 1000 /* "#" */, 1, relate, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             _TestUtil.TCASE(title, 80);
             i_value = *i;
 
             _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
 
             //
@@ -645,7 +645,7 @@ public unsafe partial class TSpiceMain
             *count = 0;
             *count = _SpiceLib.WNCARD(result);
             *i = i_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, ndays, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, ndays, Arg(&__i1, 0), ok);
             i_value = *i;
 
             //
@@ -655,18 +655,18 @@ public unsafe partial class TSpiceMain
             // exist where the sign of the range rate changes., i.e.
             // the range rate equals zero.
             //
-            Assign(relate, 36, _text + 1192 /* "=" */, 1);
+            Assign(relate, 36, __text + 1192 /* "=" */, 1);
             *refval = 0.0;
 
-            _SpiceLib.REPMC(_text + 226088 /* "# #" */, 3, _text + 1000 /* "#" */, 1, relate, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 226088 /* "# #" */, 3, __text + 1000 /* "#" */, 1, relate, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             _TestUtil.TCASE(title, 80);
             i_value = *i;
 
             _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, mw, nw, work, result);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
 
             //
@@ -676,14 +676,14 @@ public unsafe partial class TSpiceMain
             *count = 0;
             *count = _SpiceLib.WNCARD(result);
             *i = i_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2 * *ndays), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2 * *ndays), Arg(&__i2, 0), ok);
             i_value = *i;
         }
 
         //
         // Case 10
         //
-        Assign(title, 80, _text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
+        Assign(title, 80, __text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
         *i = i_value;
         _TestUtil.TCASE(title, 80);
         i_value = *i;
@@ -693,76 +693,76 @@ public unsafe partial class TSpiceMain
         // tolerance to a value that should cause a numerical error signal.
         //
 
-        Assign(target, 36, _text + 219176 /* "ALPHA" */, 5);
-        Assign(obsrvr, 36, _text + 179448 /* "BETA" */, 4);
+        Assign(target, 36, __text + 219176 /* "ALPHA" */, 5);
+        Assign(obsrvr, 36, __text + 179448 /* "BETA" */, 4);
         *refval = 0.0;
         *adjust = 0.0;
         *step = 0.4 * _SpiceLib.SPD();
-        Assign(relate, 36, _text + 214872 /* "LOCMIN" */, 6);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
+        Assign(relate, 36, __text + 214872 /* "LOCMIN" */, 6);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
 
         *left = 0.0;
         *right = 2.0 * _SpiceLib.SPD();
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.WNINSD(left, right, cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwrr), work, result);
+        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwrr), work, result);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *count = 0;
         *count = _SpiceLib.WNCARD(result);
         *i = i_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         i_value = *i;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Reset tol.
         //
 
-        _SpiceLib.GFSTOL(Arg(&_d1, 0.0001));
+        _SpiceLib.GFSTOL(Arg(&__d1, 0.0001));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwrr), work, result);
+        _SpiceLib.GFRR(target, 36, abcorr, 80, obsrvr, 36, relate, 36, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwrr), work, result);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *count = 0;
         *count = _SpiceLib.WNCARD(result);
         *i = i_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         i_value = *i;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -771,39 +771,39 @@ public unsafe partial class TSpiceMain
         // the first value in the first interval.
         //
         *i = i_value;
-        _TestUtil.CHCKSD(title, 80, beg, _text + 75104 /* "!=" */, 2, left, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(title, 80, beg, __text + 75104 /* "!=" */, 2, left, Arg(&__d1, 0.0), ok);
         i_value = *i;
 
         //
         // Reset the convergence tolerance.
         //
-        _SpiceLib.GFSTOL(Arg(&_d1, cnvtol));
+        _SpiceLib.GFSTOL(Arg(&__d1, cnvtol));
 
         //
         // Case n
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         i_value = *i;
 
         _SpiceLib.KCLEAR();
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 228792 /* SPK = "gfrr.bsp" */, 8);
+        _SpiceLib.DELFIL(__text + 228792 /* SPK = "gfrr.bsp" */, 8);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
+        _SpiceLib.DELFIL(__text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _TestUtil.T_SUCCESS(ok);

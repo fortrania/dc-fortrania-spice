@@ -254,7 +254,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double temp = 0;
         int i = 0;
         int j = 0;
@@ -330,33 +330,33 @@ public unsafe partial class SpiceLib
         //
         if (bsize_value < 1)
         {
-            CHKIN(_text + 151936 /* "XPOSBL" */, 6);
-            SETMSG(_text + 151944 /* "The block size is not positive. The block size is #." */, 52);
-            ERRINT(_text + 992 /* "#" */, 1, bsize);
+            CHKIN(__text + 151936 /* "XPOSBL" */, 6);
+            SETMSG(__text + 151944 /* "The block size is not positive. The block size is #." */, 52);
+            ERRINT(__text + 992 /* "#" */, 1, bsize);
             bsize_value = *bsize;
-            SIGERR(_text + 152000 /* "SPICE(BADBLOCKSIZE)" */, 19);
-            CHKOUT(_text + 151936 /* "XPOSBL" */, 6);
+            SIGERR(__text + 152000 /* "SPICE(BADBLOCKSIZE)" */, 19);
+            CHKOUT(__text + 151936 /* "XPOSBL" */, 6);
             return;
         }
 
         if (nrow_value < 1)
         {
-            CHKIN(_text + 151936 /* "XPOSBL" */, 6);
-            SETMSG(_text + 152024 /* "The number of rows in the matrix is not positive. The number of rows is #." */, 74);
-            ERRINT(_text + 992 /* "#" */, 1, nrow);
+            CHKIN(__text + 151936 /* "XPOSBL" */, 6);
+            SETMSG(__text + 152024 /* "The number of rows in the matrix is not positive. The number of rows is #." */, 74);
+            ERRINT(__text + 992 /* "#" */, 1, nrow);
             nrow_value = *nrow;
-            SIGERR(_text + 152104 /* "SPICE(BADROWCOUNT)" */, 18);
-            CHKOUT(_text + 151936 /* "XPOSBL" */, 6);
+            SIGERR(__text + 152104 /* "SPICE(BADROWCOUNT)" */, 18);
+            CHKOUT(__text + 151936 /* "XPOSBL" */, 6);
             return;
         }
 
         if (*ncol < 1)
         {
-            CHKIN(_text + 151936 /* "XPOSBL" */, 6);
-            SETMSG(_text + 152128 /* "The number of columns in the matrix is not positive. The number of columns is #." */, 80);
-            ERRINT(_text + 992 /* "#" */, 1, ncol);
-            SIGERR(_text + 152216 /* "SPICE(BADCOLUMNCOUNT)" */, 21);
-            CHKOUT(_text + 151936 /* "XPOSBL" */, 6);
+            CHKIN(__text + 151936 /* "XPOSBL" */, 6);
+            SETMSG(__text + 152128 /* "The number of columns in the matrix is not positive. The number of columns is #." */, 80);
+            ERRINT(__text + 992 /* "#" */, 1, ncol);
+            SIGERR(__text + 152216 /* "SPICE(BADCOLUMNCOUNT)" */, 21);
+            CHKOUT(__text + 151936 /* "XPOSBL" */, 6);
             return;
         }
 
@@ -365,16 +365,16 @@ public unsafe partial class SpiceLib
         //
         if ((*ncol % bsize_value != 0) || (nrow_value % bsize_value != 0))
         {
-            CHKIN(_text + 151936 /* "XPOSBL" */, 6);
-            SETMSG(_text + 152240 /* "The block size does not evenly divide both the number of rows and the number of columns. The block size is #; the number of rows is #; the number of columns is #. " */, 163);
+            CHKIN(__text + 151936 /* "XPOSBL" */, 6);
+            SETMSG(__text + 152240 /* "The block size does not evenly divide both the number of rows and the number of columns. The block size is #; the number of rows is #; the number of columns is #. " */, 163);
 
-            ERRINT(_text + 992 /* "#" */, 1, bsize);
+            ERRINT(__text + 992 /* "#" */, 1, bsize);
             bsize_value = *bsize;
-            ERRINT(_text + 992 /* "#" */, 1, nrow);
+            ERRINT(__text + 992 /* "#" */, 1, nrow);
             nrow_value = *nrow;
-            ERRINT(_text + 992 /* "#" */, 1, ncol);
-            SIGERR(_text + 152408 /* "SPICE(BLOCKSNOTEVEN)" */, 20);
-            CHKOUT(_text + 151936 /* "XPOSBL" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, ncol);
+            SIGERR(__text + 152408 /* "SPICE(BLOCKSNOTEVEN)" */, 20);
+            CHKOUT(__text + 151936 /* "XPOSBL" */, 6);
             return;
         }
 
@@ -382,24 +382,24 @@ public unsafe partial class SpiceLib
         // If we get to this point we are ready to do the transposes.
         // Cycle over all of the blocks in the matrix.
         //
-        int _step1 = bsize_value;
-        int _last1 = *ncol - 1;
+        int __step1 = bsize_value;
+        int __last1 = *ncol - 1;
         cb = 0;
-        for (int _count1 = (int)((_last1 - cb + _step1) / _step1); _count1 > 0; _count1--, cb += _step1)
+        for (int __count1 = (int)((__last1 - cb + __step1) / __step1); __count1 > 0; __count1--, cb += __step1)
         {
-            int _step2 = bsize_value;
-            int _last2 = nrow_value - 1;
+            int __step2 = bsize_value;
+            int __last2 = nrow_value - 1;
             rb = 0;
-            for (int _count2 = (int)((_last2 - rb + _step2) / _step2); _count2 > 0; _count2--, rb += _step2)
+            for (int __count2 = (int)((__last2 - rb + __step2) / __step2); __count2 > 0; __count2--, rb += __step2)
             {
                 //
                 // OK. Transpose block ( RB, CB ).
                 //
-                int _last3 = bsize_value;
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = bsize_value;
+                for (i = 1; i <= __last3; i += 1)
                 {
-                    int _last4 = i;
-                    for (j = 1; j <= _last4; j += 1)
+                    int __last4 = i;
+                    for (j = 1; j <= __last4; j += 1)
                     {
                         if (i == j)
                         {

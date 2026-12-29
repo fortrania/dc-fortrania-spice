@@ -259,7 +259,7 @@ public unsafe partial class SpiceLib
         // SPICELIB routines.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int afspc = 1;
         double alfdp = 0;
         double betdp = 0;
@@ -321,7 +321,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 166496 /* "ZZDSPR" */, 6);
+        CHKIN(__text + 166496 /* "ZZDSPR" */, 6);
 
         //
         // Local constants.
@@ -471,7 +471,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 166496 /* "ZZDSPR" */, 6);
+        CHKOUT(__text + 166496 /* "ZZDSPR" */, 6);
 
         *eccp = eccp_value;
         *inclp = inclp_value;

@@ -33,16 +33,16 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ERRACT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(40);
-        byte* actns = _state + 0;
-        Assign(actns, 7, _text + 54136 /* "ABORT  " */, 7);
-        Assign(actns + 7, 7, _text + 54144 /* "REPORT " */, 7);
-        Assign(actns + 14, 7, _text + 54152 /* "RETURN " */, 7);
-        Assign(actns + 21, 7, _text + 54160 /* "IGNORE " */, 7);
-        Assign(actns + 28, 7, _text + 6120 /* "DEFAULT" */, 7);
-        _state_ERRACT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(40);
+        byte* actns = __state + 0;
+        Assign(actns, 7, __text + 54136 /* "ABORT  " */, 7);
+        Assign(actns + 7, 7, __text + 54144 /* "REPORT " */, 7);
+        Assign(actns + 14, 7, __text + 54152 /* "RETURN " */, 7);
+        Assign(actns + 21, 7, __text + 54160 /* "IGNORE " */, 7);
+        Assign(actns + 28, 7, __text + 6120 /* "DEFAULT" */, 7);
+        _state_ERRACT = __state;
+        return __state;
     }
 
     // $Procedure ERRACT  ( Get/Set Default Error Action )
@@ -460,31 +460,31 @@ public unsafe partial class SpiceLib
         // Initial Values:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numact = 5;
-        byte* _state = _state_ERRACT;
-        if (_state == null)
+        byte* __state = _state_ERRACT;
+        if (__state == null)
         {
-            _state = _load_ERRACT();
+            __state = _load_ERRACT();
         }
-        byte* actns = _state + 0;
-        byte* _locals = _region.Start + 2176;
+        byte* actns = __state + 0;
+        byte* __locals = _region.Start + 2176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[88];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[88];
+            __locals = __onStack;
         }
-        byte* locop = _locals;
-        byte* locact = _locals + 3;
+        byte* locop = __locals;
+        byte* locact = __locals + 3;
         int iact = 0;
-        byte* _s1 = _locals + 10;
-        int _i1 = 0;
+        byte* __s1 = __locals + 10;
+        int __i1 = 0;
 
         //
         // Executable Code:
         //
 
-        _CHKIN_core(_text + 54168 /* "ERRACT" */, 6);
+        _CHKIN_core(__text + 54168 /* "ERRACT" */, 6);
 
         //
         // We convert the input values to upper case, as needed. Note: we
@@ -494,18 +494,18 @@ public unsafe partial class SpiceLib
         LJUST(op, op_len, locop, 3);
         UCASE(locop, 3, locop, 3);
 
-        if (IsEqual(locop, 3, _text + 54176 /* "GET" */, 3))
+        if (IsEqual(locop, 3, __text + 54176 /* "GET" */, 3))
         {
             GETACT(&iact);
 
             Assign(action, action_len, actns + (iact - 1) * 7, 7);
         }
-        else if (IsEqual(locop, 3, _text + 54184 /* "SET" */, 3))
+        else if (IsEqual(locop, 3, __text + 54184 /* "SET" */, 3))
         {
             LJUST(action, action_len, locact, 7);
             UCASE(locact, 7, locact, 7);
 
-            iact = ISRCHC(locact, 7, Arg(&_i1, numact), actns, 7);
+            iact = ISRCHC(locact, 7, Arg(&__i1, numact), actns, 7);
 
             if (iact > 0)
             {
@@ -518,9 +518,9 @@ public unsafe partial class SpiceLib
                 //
                 Assign(locact, 7, action, action_len);
 
-                SETMSG(Concat(_s1, 73).Add(_text + 54192 /* "ERRACT: An invalid value of ACTION was supplied.  The value was:  " */, 66).Add(locact, 7).End(&_i1), _i1);
+                SETMSG(Concat(__s1, 73).Add(__text + 54192 /* "ERRACT: An invalid value of ACTION was supplied.  The value was:  " */, 66).Add(locact, 7).End(&__i1), __i1);
 
-                SIGERR(_text + 54264 /* "SPICE(INVALIDACTION)" */, 20);
+                SIGERR(__text + 54264 /* "SPICE(INVALIDACTION)" */, 20);
             }
         }
         else
@@ -534,16 +534,16 @@ public unsafe partial class SpiceLib
             //
             Assign(locop, 3, op, op_len);
 
-            SETMSG(Concat(_s1, 65).Add(_text + 54288 /* "ERRACT: An invalid value of OP was supplied.  The value was:  " */, 62).Add(locop, 3).End(&_i1), _i1);
+            SETMSG(Concat(__s1, 65).Add(__text + 54288 /* "ERRACT: An invalid value of OP was supplied.  The value was:  " */, 62).Add(locop, 3).End(&__i1), __i1);
 
-            SIGERR(_text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
+            SIGERR(__text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
         }
 
         //
         // We've performed the requested operation, or signaled an
         // error.
         //
-        _CHKOUT_core(_text + 54168 /* "ERRACT" */, 6);
+        _CHKOUT_core(__text + 54168 /* "ERRACT" */, 6);
         return;
     }
 
@@ -551,14 +551,14 @@ public unsafe partial class SpiceLib
     private void _ERRACT_scoped(byte* op, int op_len, byte* action, int action_len)
     {
         // ERRACT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRACT_core(op, op_len, action, action_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

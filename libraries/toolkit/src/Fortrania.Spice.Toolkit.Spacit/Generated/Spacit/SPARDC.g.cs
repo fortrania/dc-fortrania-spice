@@ -194,27 +194,27 @@ public unsafe partial class SpacitMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int stdout = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[728];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[728];
+            __locals = __onStack;
         }
-        byte* arch = _locals;
-        byte* binfnm = _locals + 3;
-        byte* bfstat = _locals + 131;
-        byte* line = _locals + 134;
-        byte* prmpt = _locals + 389;
-        byte* separ = _locals + 469;
-        byte* type = _locals + 724;
+        byte* arch = __locals;
+        byte* binfnm = __locals + 3;
+        byte* bfstat = __locals + 131;
+        byte* line = __locals + 134;
+        byte* prmpt = __locals + 389;
+        byte* separ = __locals + 469;
+        byte* type = __locals + 724;
         int handle = 0;
         int numcom = 0;
         int ncom = 0;
         int eoc = 0;
         int fileok = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int logfil_value = *logfil;
 
@@ -227,26 +227,26 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 2744 /* "SPARDC" */, 6);
+            _SpiceLib.CHKIN(__text + 2744 /* "SPARDC" */, 6);
         }
 
         //
         // Initialize the separator.
         //
-        Assign(separ, 255, _text + 2752 /* "********************************************************************************" */, 80);
+        Assign(separ, 255, __text + 2752 /* "********************************************************************************" */, 80);
 
         //
         // Get the filename.
         //
-        Assign(bfstat, 3, _text + 1288 /* "OLD" */, 3);
+        Assign(bfstat, 3, __text + 1288 /* "OLD" */, 3);
         fileok = 0;
-        Assign(prmpt, 80, _text + 1304 /* "   Binary file  : " */, 18);
+        Assign(prmpt, 80, __text + 1304 /* "   Binary file  : " */, 18);
 
         _Support.GETFNM_1(prmpt, 80, bfstat, 3, binfnm, 128, &fileok);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+            _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
             return;
         }
 
@@ -254,54 +254,54 @@ public unsafe partial class SpacitMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+            _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
             return;
         }
 
-        if ((IsEqual(arch, 3, _text + 1328 /* "?" */, 1)) || (IsEqual(type, 4, _text + 1328 /* "?" */, 1)))
+        if ((IsEqual(arch, 3, __text + 1328 /* "?" */, 1)) || (IsEqual(type, 4, __text + 1328 /* "?" */, 1)))
         {
-            _SpiceLib.SETMSG(_text + 1336 /* "The architecture and type of the file '#' could not be determined." */, 66);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, binfnm, 128);
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(BADFILEFORMAT)" */, 20);
-            _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+            _SpiceLib.SETMSG(__text + 1336 /* "The architecture and type of the file '#' could not be determined." */, 66);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, binfnm, 128);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(BADFILEFORMAT)" */, 20);
+            _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
             return;
         }
-        else if ((!IsEqual(arch, 3, _text + 1432 /* "DAF" */, 3)) && (!IsEqual(arch, 3, _text + 1440 /* "DAS" */, 3)))
+        else if ((!IsEqual(arch, 3, __text + 1432 /* "DAF" */, 3)) && (!IsEqual(arch, 3, __text + 1440 /* "DAS" */, 3)))
         {
-            _SpiceLib.SETMSG(_text + 2840 /* "The file '#' was not a binary SPICE file. In order to read comments a file must be a binary CK, EK, PCK, or SPK file." */, 117);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, binfnm, 128);
-            _SpiceLib.SIGERR(_text + 1568 /* "SPICE(IMPROPERFILE)" */, 19);
-            _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+            _SpiceLib.SETMSG(__text + 2840 /* "The file '#' was not a binary SPICE file. In order to read comments a file must be a binary CK, EK, PCK, or SPK file." */, 117);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, binfnm, 128);
+            _SpiceLib.SIGERR(__text + 1568 /* "SPICE(IMPROPERFILE)" */, 19);
+            _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
             return;
         }
 
-        if (IsEqual(type, 4, _text + 2960 /* "PRE" */, 3))
+        if (IsEqual(type, 4, __text + 2960 /* "PRE" */, 3))
         {
-            Assign(type, 4, _text + 2968 /* EKTYP = "EK" */, 2);
+            Assign(type, 4, __text + 2968 /* EKTYP = "EK" */, 2);
         }
 
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(separ, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(separ, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             _SpiceLib.WRITLN(separ, 255, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
-        Assign(line, 255, _text + 2976 /* "Comments From File: #" */, 21);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, binfnm, 128, line, 255);
+        Assign(line, 255, __text + 2976 /* "Comments From File: #" */, 21);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, binfnm, 128, line, 255);
 
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
             _SpiceLib.WRITLN(line, 255, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
-        if ((IsEqual(type, 4, _text + 3000 /* CKTYP = "CK" */, 2)) || (IsEqual(type, 4, _text + 664 /* SPKTYP = "SPK" */, 3)) || (IsEqual(type, 4, _text + 3008 /* PCKTYP = "PCK" */, 3)))
+        if ((IsEqual(type, 4, __text + 3000 /* CKTYP = "CK" */, 2)) || (IsEqual(type, 4, __text + 664 /* SPKTYP = "SPK" */, 3)) || (IsEqual(type, 4, __text + 3008 /* PCKTYP = "PCK" */, 3)))
         {
             //
             // Open the binary file, read the comments, and close
@@ -312,7 +312,7 @@ public unsafe partial class SpacitMain
             {
                 _SpiceLib.RESET();
                 _SpiceLib.DAFCLS(&handle);
-                _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+                _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
                 return;
             }
 
@@ -338,14 +338,14 @@ public unsafe partial class SpacitMain
                 {
                     _SpiceLib.RESET();
                     _SpiceLib.DAFCLS(&handle);
-                    _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+                    _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
                     return;
                 }
 
                 if (!(eoc != 0))
                 {
                     numcom = numcom + 1;
-                    _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                    _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
                     if (logfil_value != 0)
                     {
                         _SpiceLib.WRITLN(line, 255, loglun);
@@ -355,20 +355,20 @@ public unsafe partial class SpacitMain
 
             if (numcom == 0)
             {
-                Assign(line, 255, _text + 3016 /* "There were no comments in the file." */, 35);
-                _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-                _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                Assign(line, 255, __text + 3016 /* "There were no comments in the file." */, 35);
+                _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+                _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
 
                 if (logfil_value != 0)
                 {
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
                     _SpiceLib.WRITLN(line, 255, loglun);
                 }
             }
 
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 2968 /* EKTYP = "EK" */, 2))
+        else if (IsEqual(type, 4, __text + 2968 /* EKTYP = "EK" */, 2))
         {
             //
             // Open the binary file, read the comments, and close
@@ -380,7 +380,7 @@ public unsafe partial class SpacitMain
             {
                 _SpiceLib.RESET();
                 _SpiceLib.DASCLS(&handle);
-                _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+                _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
                 return;
             }
 
@@ -389,20 +389,20 @@ public unsafe partial class SpacitMain
 
             while (!(eoc != 0))
             {
-                _SpiceLib.DASEC(&handle, Arg(&_i1, 1), &ncom, line, 255, &eoc);
+                _SpiceLib.DASEC(&handle, Arg(&__i1, 1), &ncom, line, 255, &eoc);
 
                 if (_SpiceLib.FAILED())
                 {
                     _SpiceLib.RESET();
                     _SpiceLib.DASCLS(&handle);
-                    _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+                    _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
                     return;
                 }
 
                 if (!(eoc != 0))
                 {
                     numcom = numcom + 1;
-                    _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                    _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
                     if (logfil_value != 0)
                     {
                         _SpiceLib.WRITLN(line, 255, loglun);
@@ -412,13 +412,13 @@ public unsafe partial class SpacitMain
 
             if (numcom == 0)
             {
-                Assign(line, 255, _text + 3016 /* "There were no comments in the file." */, 35);
-                _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-                _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                Assign(line, 255, __text + 3016 /* "There were no comments in the file." */, 35);
+                _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+                _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
 
                 if (logfil_value != 0)
                 {
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
                     _SpiceLib.WRITLN(line, 255, loglun);
                 }
             }
@@ -426,15 +426,15 @@ public unsafe partial class SpacitMain
             _SpiceLib.DASCLS(&handle);
         }
 
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(separ, 255, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(separ, 255, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             _SpiceLib.WRITLN(separ, 255, loglun);
         }
 
-        _SpiceLib.CHKOUT(_text + 2744 /* "SPARDC" */, 6);
+        _SpiceLib.CHKOUT(__text + 2744 /* "SPARDC" */, 6);
         return;
     }
 
@@ -442,14 +442,14 @@ public unsafe partial class SpacitMain
     private void _SPARDC_scoped(int* logfil, int* loglun)
     {
         // SPARDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPARDC_core(logfil, loglun);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

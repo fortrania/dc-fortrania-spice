@@ -402,23 +402,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double a2 = 0;
         double adegp1 = 0;
         double adegp2 = 0;
         double ai = 0;
         double c0 = 0;
-        byte* _locals = _region.Start + 150896;
+        byte* __locals = _region.Start + 150896;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* f = (double*)_locals;
+        double* f = (double*)__locals;
         double s = 0;
         double s2 = 0;
-        double* w = (double*)(_locals + 24);
-        double* z = (double*)(_locals + 48);
+        double* w = (double*)(__locals + 24);
+        double* z = (double*)(__locals + 48);
         int i = 0;
         int nterms = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -439,12 +439,12 @@ public unsafe partial class SpiceLib
         //
         if (degp_value < 0)
         {
-            _CHKIN_core(_text + 4472 /* "CHBIGR" */, 6);
-            SETMSG(_text + 4480 /* "Expansion degree must be non-negative but was #." */, 48);
-            _ERRINT_core(_text + 992 /* "#" */, 1, degp);
+            _CHKIN_core(__text + 4472 /* "CHBIGR" */, 6);
+            SETMSG(__text + 4480 /* "Expansion degree must be non-negative but was #." */, 48);
+            _ERRINT_core(__text + 992 /* "#" */, 1, degp);
             degp_value = *degp;
-            SIGERR(_text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
-            _CHKOUT_core(_text + 4472 /* "CHBIGR" */, 6);
+            SIGERR(__text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
+            _CHKOUT_core(__text + 4472 /* "CHBIGR" */, 6);
             *itgrlp = itgrlp_value;
             return;
         }
@@ -454,11 +454,11 @@ public unsafe partial class SpiceLib
         //
         if (x2s[1] <= 0.0)
         {
-            _CHKIN_core(_text + 4472 /* "CHBIGR" */, 6);
-            SETMSG(_text + 4560 /* "Interval radius must be positive but was #." */, 43);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &x2s[1]);
-            SIGERR(_text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
-            _CHKOUT_core(_text + 4472 /* "CHBIGR" */, 6);
+            _CHKIN_core(__text + 4472 /* "CHBIGR" */, 6);
+            SETMSG(__text + 4560 /* "Interval radius must be positive but was #." */, 43);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &x2s[1]);
+            SIGERR(__text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
+            _CHKOUT_core(__text + 4472 /* "CHBIGR" */, 6);
             *itgrlp = itgrlp_value;
             return;
         }
@@ -815,14 +815,14 @@ public unsafe partial class SpiceLib
     private void _CHBIGR_scoped(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
     {
         // CHBIGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHBIGR_core(degp, cp, x2s, x, p, itgrlp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

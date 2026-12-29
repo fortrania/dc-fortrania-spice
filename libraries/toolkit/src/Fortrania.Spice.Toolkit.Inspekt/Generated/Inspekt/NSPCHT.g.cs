@@ -106,26 +106,26 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 64176;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 64176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[304];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[304];
+            __locals = __onStack;
         }
-        byte* getfld = _locals + 80;
-        byte* getmod = _locals + 112;
-        byte* kervar = _locals + 144;
-        byte* mystr = _locals + 176;
+        byte* getfld = __locals + 80;
+        byte* getmod = __locals + 112;
+        byte* kervar = __locals + 144;
+        byte* mystr = __locals + 176;
         double et = 0;
-        double* moduli = (double*)_locals;
+        double* moduli = (double*)__locals;
         double ncmp = 0;
         int i = 0;
         int id = 0;
         int n = 0;
         int found = 0;
         int sclk = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int width_value = *width;
 
@@ -139,14 +139,14 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 6664 /* "NSPCHT" */, 6);
+        _SpiceLib.CHKIN(__text + 6664 /* "NSPCHT" */, 6);
 
-        if (_SpiceLib.EQSTR(format, format_len, _text + 3000 /* "MOSCLK" */, 6))
+        if (_SpiceLib.EQSTR(format, format_len, __text + 3000 /* "MOSCLK" */, 6))
         {
             id = -94;
             sclk = 1;
         }
-        else if (_SpiceLib.EQSTR(format, format_len, _text + 3008 /* "GLLSCLK" */, 7))
+        else if (_SpiceLib.EQSTR(format, format_len, __text + 3008 /* "GLLSCLK" */, 7))
         {
             id = -77;
             sclk = 1;
@@ -160,7 +160,7 @@ public unsafe partial class InspektMain
         // Set up an empty string for use in determining the lenght
         // associated with the input format.
         //
-        Assign(mystr, 128, _text + 16 /* " " */, 1);
+        Assign(mystr, 128, __text + 16 /* " " */, 1);
 
         //
         // If we want an SCLK string, check to see if an SCLK kernel has been
@@ -169,24 +169,24 @@ public unsafe partial class InspektMain
         //
         if (sclk != 0)
         {
-            Assign(kervar, 32, _text + 3016 /* "SCLK_DATA_TYPE_#" */, 16);
-            _SpiceLib.REPMI(kervar, 32, _text + 704 /* "#" */, 1, Arg(&_i1, -id), kervar, 32);
+            Assign(kervar, 32, __text + 3016 /* "SCLK_DATA_TYPE_#" */, 16);
+            _SpiceLib.REPMI(kervar, 32, __text + 704 /* "#" */, 1, Arg(&__i1, -id), kervar, 32);
 
             _SpiceLib.EXPOOL(kervar, 32, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 6672 /* "An SCLK kernel file for # was not loaded. You will need to load one before this time format can be used." */, 104);
-                _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, format, _SpiceLib.RTRIM(format, format_len));
-                _SpiceLib.SIGERR(_text + 3112 /* "SPICE(KERNELNOTLOADED)" */, 22);
-                _SpiceLib.CHKOUT(_text + 6664 /* "NSPCHT" */, 6);
+                _SpiceLib.SETMSG(__text + 6672 /* "An SCLK kernel file for # was not loaded. You will need to load one before this time format can be used." */, 104);
+                _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, format, _SpiceLib.RTRIM(format, format_len));
+                _SpiceLib.SIGERR(__text + 3112 /* "SPICE(KERNELNOTLOADED)" */, 22);
+                _SpiceLib.CHKOUT(__text + 6664 /* "NSPCHT" */, 6);
                 *width = width_value;
                 return;
             }
             else
             {
-                Concat(getfld, 32).Add(_text + 6784 /* "SCLK01_N_FIELDS_" */, 16).Add(kervar + 15, 17).Pad();
-                Concat(getmod, 32).Add(_text + 6808 /* "SCLK01_MODULI_" */, 14).Add(kervar + 15, 17).Pad();
+                Concat(getfld, 32).Add(__text + 6784 /* "SCLK01_N_FIELDS_" */, 16).Add(kervar + 15, 17).Pad();
+                Concat(getmod, 32).Add(__text + 6808 /* "SCLK01_MODULI_" */, 14).Add(kervar + 15, 17).Pad();
 
                 _SpiceLib.RTPOOL(getfld, 32, &n, &ncmp, &found);
                 _SpiceLib.RTPOOL(getmod, 32, &n, moduli, &found);
@@ -205,16 +205,16 @@ public unsafe partial class InspektMain
                 //
                 width_value = 3 + (int)ncmp;
 
-                int _last1 = n;
-                for (i = 1; i <= _last1; i += 1)
+                int __last1 = n;
+                for (i = 1; i <= __last1; i += 1)
                 {
-                    _SpiceLib.DPFMT(&moduli[i - 1], _text + 6824 /* "XXXXXXXXXXXX" */, 12, mystr, 128);
+                    _SpiceLib.DPFMT(&moduli[i - 1], __text + 6824 /* "XXXXXXXXXXXX" */, 12, mystr, 128);
                     _SpiceLib.LJUST(mystr, 128, mystr, 128);
                     width_value = width_value + _SpiceLib.RTRIM(mystr, 128);
-                    Assign(mystr, 128, _text + 16 /* " " */, 1);
+                    Assign(mystr, 128, __text + 16 /* " " */, 1);
                 }
 
-                _SpiceLib.CHKOUT(_text + 6664 /* "NSPCHT" */, 6);
+                _SpiceLib.CHKOUT(__text + 6664 /* "NSPCHT" */, 6);
                 *width = width_value;
                 return;
             }
@@ -226,13 +226,13 @@ public unsafe partial class InspektMain
             // to see if the leapseconds kernel file has been loaded. If not,
             // it's an error.
             //
-            _SpiceLib.EXPOOL(_text + 3136 /* "DELTET/DELTA_AT" */, 15, &found);
+            _SpiceLib.EXPOOL(__text + 3136 /* "DELTET/DELTA_AT" */, 15, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 3152 /* "The leapseconds kernel file was not loaded." */, 43);
-                _SpiceLib.SIGERR(_text + 3200 /* "SPICE(NOKERNELLOADED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 6664 /* "NSPCHT" */, 6);
+                _SpiceLib.SETMSG(__text + 3152 /* "The leapseconds kernel file was not loaded." */, 43);
+                _SpiceLib.SIGERR(__text + 3200 /* "SPICE(NOKERNELLOADED)" */, 21);
+                _SpiceLib.CHKOUT(__text + 6664 /* "NSPCHT" */, 6);
                 *width = width_value;
                 return;
             }
@@ -243,21 +243,21 @@ public unsafe partial class InspektMain
             // For some requested time formats we'll just use a format that
             // we know is correct.
             //
-            if (_SpiceLib.EQSTR(format, format_len, _text + 3224 /* "UTC" */, 3))
+            if (_SpiceLib.EQSTR(format, format_len, __text + 3224 /* "UTC" */, 3))
             {
-                _SpiceLib.TIMOUT(&et, _text + 3232 /* "YYYY-MON-DD HR:MN:SC ::RND" */, 26, mystr, 128);
+                _SpiceLib.TIMOUT(&et, __text + 3232 /* "YYYY-MON-DD HR:MN:SC ::RND" */, 26, mystr, 128);
             }
-            else if (_SpiceLib.EQSTR(format, format_len, _text + 3264 /* "JED" */, 3))
+            else if (_SpiceLib.EQSTR(format, format_len, __text + 3264 /* "JED" */, 3))
             {
-                _SpiceLib.TIMOUT(&et, _text + 3272 /* "JD.##### ::TDB ::RND" */, 20, mystr, 128);
+                _SpiceLib.TIMOUT(&et, __text + 3272 /* "JD.##### ::TDB ::RND" */, 20, mystr, 128);
             }
-            else if (_SpiceLib.EQSTR(format, format_len, _text + 3296 /* "ISO" */, 3))
+            else if (_SpiceLib.EQSTR(format, format_len, __text + 3296 /* "ISO" */, 3))
             {
-                _SpiceLib.TIMOUT(&et, _text + 3304 /* "YYYY-MM-DDTHR:MN:SC ::RND" */, 25, mystr, 128);
+                _SpiceLib.TIMOUT(&et, __text + 3304 /* "YYYY-MM-DDTHR:MN:SC ::RND" */, 25, mystr, 128);
             }
-            else if (_SpiceLib.EQSTR(format, format_len, _text + 3336 /* "ISODOY" */, 6))
+            else if (_SpiceLib.EQSTR(format, format_len, __text + 3336 /* "ISODOY" */, 6))
             {
-                _SpiceLib.TIMOUT(&et, _text + 3344 /* "YYYY-DOYTHR:MN:SC ::RND" */, 23, mystr, 128);
+                _SpiceLib.TIMOUT(&et, __text + 3344 /* "YYYY-DOYTHR:MN:SC ::RND" */, 23, mystr, 128);
             }
             else
             {
@@ -268,7 +268,7 @@ public unsafe partial class InspektMain
             width_value = _SpiceLib.RTRIM(mystr, 128);
         }
 
-        _SpiceLib.CHKOUT(_text + 6664 /* "NSPCHT" */, 6);
+        _SpiceLib.CHKOUT(__text + 6664 /* "NSPCHT" */, 6);
         *width = width_value;
         return;
     }
@@ -277,14 +277,14 @@ public unsafe partial class InspektMain
     private void _NSPCHT_scoped(byte* format, int format_len, int* width)
     {
         // NSPCHT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPCHT_core(format, format_len, width);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

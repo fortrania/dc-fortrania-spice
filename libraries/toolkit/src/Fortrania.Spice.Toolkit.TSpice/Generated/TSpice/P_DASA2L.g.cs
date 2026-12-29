@@ -33,15 +33,15 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_P_DASA2L()
     {
-        byte* _state = _stateMemory.Allocate(2264);
-        int* next = (int*)(_state + 1108);
-        int* prev = (int*)(_state + 1156);
-        int* nw = (int*)(_state + 1140);
-        int* rngloc = (int*)(_state + 1184);
-        int* tbbase = (int*)(_state + 1196);
-        int* tbfwrd = (int*)(_state + 1436);
-        int* tbmxad = (int*)(_state + 1596);
-        int* tbsize = (int*)(_state + 1836);
+        byte* __state = _stateMemory.Allocate(2264);
+        int* next = (int*)(__state + 1108);
+        int* prev = (int*)(__state + 1156);
+        int* nw = (int*)(__state + 1140);
+        int* rngloc = (int*)(__state + 1184);
+        int* tbbase = (int*)(__state + 1196);
+        int* tbfwrd = (int*)(__state + 1436);
+        int* tbmxad = (int*)(__state + 1596);
+        int* tbsize = (int*)(__state + 1836);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
@@ -58,8 +58,8 @@ public unsafe partial class TSpiceMain
         new Span<int>(tbfwrd, 20).Fill(-1);
         new Span<int>(tbmxad, 60).Fill(-1);
         new Span<int>(tbsize, 60).Fill(-1);
-        _state_P_DASA2L = _state;
-        return _state;
+        _state_P_DASA2L = __state;
+        return __state;
     }
 
     // $Procedure      P_DASA2L ( DAS, address to physical location )
@@ -494,63 +494,63 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @char = 1;
         const int @int = 3;
         const int maxfil = 20;
         const int nwi = 256;
         const int begdsc = 9;
         const int fwdloc = 2;
-        byte* _state = _state_P_DASA2L;
-        if (_state == null)
+        byte* __state = _state_P_DASA2L;
+        if (__state == null)
         {
-            _state = _load_P_DASA2L();
+            __state = _load_P_DASA2L();
         }
-        byte* access = _state + 0;
-        int* baserc = (int*)(_state + 12);
-        int* curtyp = (int*)(_state + 16);
-        int* dirrec = (int*)(_state + 20);
-        int* dscloc = (int*)(_state + 1044);
-        int* fidx = (int*)(_state + 1048);
-        int* free = (int*)(_state + 1052);
-        int* hiaddr = (int*)(_state + 1056);
-        int* i = (int*)(_state + 1060);
-        int* j = (int*)(_state + 1064);
-        int* lstrec = (int*)(_state + 1068);
-        int* lstwrd = (int*)(_state + 1080);
-        int* mxaddr = (int*)(_state + 1092);
-        int* ncomc = (int*)(_state + 1096);
-        int* ncomr = (int*)(_state + 1100);
-        int* ndirs = (int*)(_state + 1104);
-        int* next = (int*)(_state + 1108);
-        int* nfiles = (int*)(_state + 1120);
-        int* nrec = (int*)(_state + 1124);
-        int* nresvc = (int*)(_state + 1128);
-        int* nresvr = (int*)(_state + 1132);
-        int* ntypes = (int*)(_state + 1136);
-        int* nw = (int*)(_state + 1140);
-        int* nxtrec = (int*)(_state + 1152);
-        int* prev = (int*)(_state + 1156);
-        int* prvhan = (int*)(_state + 1168);
-        int* prvtyp = (int*)(_state + 1172);
-        int* range = (int*)(_state + 1176);
-        int* rngloc = (int*)(_state + 1184);
-        int* tbbase = (int*)(_state + 1196);
-        int* tbfwrd = (int*)(_state + 1436);
-        int* tbhan = (int*)(_state + 1516);
-        int* tbmxad = (int*)(_state + 1596);
-        int* tbsize = (int*)(_state + 1836);
-        int* ub = (int*)(_state + 2076);
-        int* unit = (int*)(_state + 2080);
-        int* fast = (int*)(_state + 2084);
-        int* known = (int*)(_state + 2088);
-        int* prvok = (int*)(_state + 2092);
-        int* tbfast = (int*)(_state + 2096);
-        int* tbrdon = (int*)(_state + 2176);
-        int* samfil = (int*)(_state + 2256);
-        int* segok = (int*)(_state + 2260);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* access = __state + 0;
+        int* baserc = (int*)(__state + 12);
+        int* curtyp = (int*)(__state + 16);
+        int* dirrec = (int*)(__state + 20);
+        int* dscloc = (int*)(__state + 1044);
+        int* fidx = (int*)(__state + 1048);
+        int* free = (int*)(__state + 1052);
+        int* hiaddr = (int*)(__state + 1056);
+        int* i = (int*)(__state + 1060);
+        int* j = (int*)(__state + 1064);
+        int* lstrec = (int*)(__state + 1068);
+        int* lstwrd = (int*)(__state + 1080);
+        int* mxaddr = (int*)(__state + 1092);
+        int* ncomc = (int*)(__state + 1096);
+        int* ncomr = (int*)(__state + 1100);
+        int* ndirs = (int*)(__state + 1104);
+        int* next = (int*)(__state + 1108);
+        int* nfiles = (int*)(__state + 1120);
+        int* nrec = (int*)(__state + 1124);
+        int* nresvc = (int*)(__state + 1128);
+        int* nresvr = (int*)(__state + 1132);
+        int* ntypes = (int*)(__state + 1136);
+        int* nw = (int*)(__state + 1140);
+        int* nxtrec = (int*)(__state + 1152);
+        int* prev = (int*)(__state + 1156);
+        int* prvhan = (int*)(__state + 1168);
+        int* prvtyp = (int*)(__state + 1172);
+        int* range = (int*)(__state + 1176);
+        int* rngloc = (int*)(__state + 1184);
+        int* tbbase = (int*)(__state + 1196);
+        int* tbfwrd = (int*)(__state + 1436);
+        int* tbhan = (int*)(__state + 1516);
+        int* tbmxad = (int*)(__state + 1596);
+        int* tbsize = (int*)(__state + 1836);
+        int* ub = (int*)(__state + 2076);
+        int* unit = (int*)(__state + 2080);
+        int* fast = (int*)(__state + 2084);
+        int* known = (int*)(__state + 2088);
+        int* prvok = (int*)(__state + 2092);
+        int* tbfast = (int*)(__state + 2096);
+        int* tbrdon = (int*)(__state + 2176);
+        int* samfil = (int*)(__state + 2256);
+        int* segok = (int*)(__state + 2260);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int type_value = *type;
         int addrss_value = *addrss;
@@ -767,18 +767,18 @@ public unsafe partial class TSpiceMain
         //
         // Make sure the data type is valid.
         //
-        T_PTHAPP(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15);
+        T_PTHAPP(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15);
 
         if ((type_value < @char) || (type_value > @int))
         {
-            _SpiceLib.CHKIN(_text + 625136 /* "P_DASA2L" */, 8);
+            _SpiceLib.CHKIN(__text + 625136 /* "P_DASA2L" */, 8);
             _SpiceLib.DASHLU(handle, unit);
-            _SpiceLib.SETMSG(_text + 625152 /* "Invalid data type: #. File was #" */, 32);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
+            _SpiceLib.SETMSG(__text + 625152 /* "Invalid data type: #. File was #" */, 32);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, type);
             type_value = *type;
-            _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
-            _SpiceLib.SIGERR(_text + 109536 /* "SPICE(DASINVALIDTYPE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 625136 /* "P_DASA2L" */, 8);
+            _SpiceLib.ERRFNM(__text + 1000 /* "#" */, 1, unit);
+            _SpiceLib.SIGERR(__text + 109536 /* "SPICE(DASINVALIDTYPE)" */, 21);
+            _SpiceLib.CHKOUT(__text + 625136 /* "P_DASA2L" */, 8);
             *clbase = clbase_value;
             *clsize = clsize_value;
             *baserc = baserc_value;
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                T_PTHAPP(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13);
+                T_PTHAPP(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13);
 
                 *nfiles = nfiles_value;
                 fidx_value = _SpiceLib.ISRCHI(handle, nfiles, tbhan);
@@ -842,13 +842,13 @@ public unsafe partial class TSpiceMain
 
             if (known_value != 0)
             {
-                T_PTHAPP(_text + 111112 /* SETTBF = "SET TBFAST" */, 10);
+                T_PTHAPP(__text + 111112 /* SETTBF = "SET TBFAST" */, 10);
 
                 fast_value = tbfast[fidx_value - 1] != 0 ? 1 : 0;
             }
             else
             {
-                T_PTHAPP(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12);
+                T_PTHAPP(__text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12);
 
                 //
                 // This file is not in our list. We'll buffer information
@@ -860,7 +860,7 @@ public unsafe partial class TSpiceMain
                 // Note that unused entries (those for which the DAS handle is
                 // 0) will drop out of the list automatically.
                 //
-                T_PTHAPP(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12);
+                T_PTHAPP(__text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12);
 
                 ub_value = Math.Min(nfiles_value, maxfil - 1);
 
@@ -882,7 +882,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Insert the new table entry at index 1.
                 //
-                T_PTHAPP(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16);
+                T_PTHAPP(__text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16);
 
                 nfiles_value = Math.Min(nfiles_value + 1, maxfil);
                 fidx_value = 1;
@@ -892,7 +892,7 @@ public unsafe partial class TSpiceMain
                 // Set FAST to .FALSE. until we find out whether the file
                 // is read-only and segregated.
                 //
-                T_PTHAPP(_text + 111112 /* SETTBF = "SET TBFAST" */, 10);
+                T_PTHAPP(__text + 111112 /* SETTBF = "SET TBFAST" */, 10);
 
                 fast_value = 0;
                 tbfast[fidx_value - 1] = fast_value != 0 ? 1 : 0;
@@ -907,7 +907,7 @@ public unsafe partial class TSpiceMain
                 // otherwise. The contents of the arrays TBBASE, TBSIZE, and
                 // TBMXAD are left undefined for slow files.
                 //
-                T_PTHAPP(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21);
+                T_PTHAPP(__text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21);
 
                 _SpiceLib.DASHAM(handle, access, 10);
 
@@ -945,7 +945,7 @@ public unsafe partial class TSpiceMain
                 //
                 // TBRDON(FIDX) indicates whether the file is read-only.
                 //
-                tbrdon[fidx_value - 1] = IsEqual(access, 10, _text + 103688 /* "READ" */, 4) ? 1 : 0;
+                tbrdon[fidx_value - 1] = IsEqual(access, 10, __text + 103688 /* "READ" */, 4) ? 1 : 0;
             }
 
             //
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
                 // maximum addresses are unknown. Get the current address
                 // range for the file.
                 //
-                T_PTHAPP(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20);
+                T_PTHAPP(__text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20);
 
                 _SpiceLib.DASHFS(handle, nresvr, nresvc, ncomr, ncomc, free, &tbmxad[fidx_value * 3 - 3], lstrec, lstwrd);
 
@@ -1009,7 +1009,7 @@ public unsafe partial class TSpiceMain
             //
             if ((!(known_value != 0)) && tbrdon[fidx_value - 1] != 0)
             {
-                T_PTHAPP(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17);
+                T_PTHAPP(__text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17);
 
                 //
                 // The file is read-only; we need to know whether it is
@@ -1024,7 +1024,7 @@ public unsafe partial class TSpiceMain
                 //
                 *nrec = tbfwrd[fidx_value - 1];
 
-                _SpiceLib.DASRRI(handle, nrec, Arg(&_i1, 1), Arg(&_i2, nwi), dirrec);
+                _SpiceLib.DASRRI(handle, nrec, Arg(&__i1, 1), Arg(&__i2, nwi), dirrec);
 
                 nxtrec_value = dirrec[1];
 
@@ -1089,7 +1089,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Update FAST and TBFAST based on the segregation check.
                     //
-                    T_PTHAPP(_text + 111112 /* SETTBF = "SET TBFAST" */, 10);
+                    T_PTHAPP(__text + 111112 /* SETTBF = "SET TBFAST" */, 10);
 
                     fast_value = segok_value != 0 ? 1 : 0;
                     tbfast[fidx_value - 1] = fast_value != 0 ? 1 : 0;
@@ -1116,7 +1116,7 @@ public unsafe partial class TSpiceMain
         // At this point we have the logical address ranges for the
         // file. Check the input address against them.
         //
-        T_PTHAPP(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19);
+        T_PTHAPP(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19);
 
         *mxaddr = tbmxad[type_value + fidx_value * 3 - 4];
 
@@ -1128,18 +1128,18 @@ public unsafe partial class TSpiceMain
             //
             tbhan[fidx_value - 1] = 0;
 
-            _SpiceLib.CHKIN(_text + 625136 /* "P_DASA2L" */, 8);
+            _SpiceLib.CHKIN(__text + 625136 /* "P_DASA2L" */, 8);
             _SpiceLib.DASHLU(handle, unit);
-            _SpiceLib.SETMSG(_text + 625192 /* "ADDRSS was #; valid range for type # is # to #.  File was #" */, 59);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, addrss);
+            _SpiceLib.SETMSG(__text + 625192 /* "ADDRSS was #; valid range for type # is # to #.  File was #" */, 59);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, addrss);
             addrss_value = *addrss;
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, type);
             type_value = *type;
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, Arg(&_i1, 1));
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, mxaddr);
-            _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
-            _SpiceLib.SIGERR(_text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23);
-            _SpiceLib.CHKOUT(_text + 625136 /* "P_DASA2L" */, 8);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, Arg(&__i1, 1));
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, mxaddr);
+            _SpiceLib.ERRFNM(__text + 1000 /* "#" */, 1, unit);
+            _SpiceLib.SIGERR(__text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23);
+            _SpiceLib.CHKOUT(__text + 625136 /* "P_DASA2L" */, 8);
             *clbase = clbase_value;
             *clsize = clsize_value;
             *baserc = baserc_value;
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
             //
             // The current file is "fast": read-only and segregated.
             //
-            T_PTHAPP(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28);
+            T_PTHAPP(__text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28);
 
             clbase_value = tbbase[type_value + fidx_value * 3 - 4];
             clsize_value = tbsize[type_value + fidx_value * 3 - 4];
@@ -1182,7 +1182,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            T_PTHAPP(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24);
+            T_PTHAPP(__text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24);
 
             //
             // If we're not looking at a "fast" file, find the cluster
@@ -1201,7 +1201,7 @@ public unsafe partial class TSpiceMain
             *nrec = tbfwrd[fidx_value - 1];
             ndirs_value = 1;
 
-            _SpiceLib.DASRRI(handle, nrec, &rngloc[type_value - 1], Arg(&_i1, rngloc[type_value - 1] + 1), range);
+            _SpiceLib.DASRRI(handle, nrec, &rngloc[type_value - 1], Arg(&__i1, rngloc[type_value - 1] + 1), range);
 
             while (range[1] < addrss_value)
             {
@@ -1212,13 +1212,13 @@ public unsafe partial class TSpiceMain
                 // covered by this next directory record.
                 //
                 *nxtrec = nxtrec_value;
-                _SpiceLib.DASRRI(handle, nrec, Arg(&_i1, fwdloc), Arg(&_i2, fwdloc), nxtrec);
+                _SpiceLib.DASRRI(handle, nrec, Arg(&__i1, fwdloc), Arg(&__i2, fwdloc), nxtrec);
                 nxtrec_value = *nxtrec;
 
                 *nrec = nxtrec_value;
                 ndirs_value = ndirs_value + 1;
 
-                _SpiceLib.DASRRI(handle, nrec, &rngloc[type_value - 1], Arg(&_i1, rngloc[type_value - 1] + 1), range);
+                _SpiceLib.DASRRI(handle, nrec, &rngloc[type_value - 1], Arg(&__i1, rngloc[type_value - 1] + 1), range);
 
                 if (_SpiceLib.FAILED())
                 {
@@ -1264,7 +1264,7 @@ public unsafe partial class TSpiceMain
             // the clusters whose descriptors we've seen. The variable HIADDR
             // will contain this address.
             //
-            _SpiceLib.DASRRI(handle, nrec, Arg(&_i1, 1), Arg(&_i2, nwi), dirrec);
+            _SpiceLib.DASRRI(handle, nrec, Arg(&__i1, 1), Arg(&__i2, nwi), dirrec);
 
             if (_SpiceLib.FAILED())
             {
@@ -1305,7 +1305,7 @@ public unsafe partial class TSpiceMain
             // this value with the number of the first data record of the
             // next cluster.
             //
-            T_PTHAPP(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28);
+            T_PTHAPP(__text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28);
 
             clbase_value = *nrec + 1;
 
@@ -1348,19 +1348,19 @@ public unsafe partial class TSpiceMain
                     //
                     tbhan[fidx_value - 1] = 0;
 
-                    _SpiceLib.CHKIN(_text + 625136 /* "P_DASA2L" */, 8);
-                    _SpiceLib.SETMSG(_text + 625256 /* "Directory record # in DAS file with handle # is probably corrupted. No high cluster address at or above the input address # was found, though it should have been. High address was #. Data type was #." */, 199);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, nrec);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, handle);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, addrss);
+                    _SpiceLib.CHKIN(__text + 625136 /* "P_DASA2L" */, 8);
+                    _SpiceLib.SETMSG(__text + 625256 /* "Directory record # in DAS file with handle # is probably corrupted. No high cluster address at or above the input address # was found, though it should have been. High address was #. Data type was #." */, 199);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, nrec);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, handle);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, addrss);
                     addrss_value = *addrss;
                     *hiaddr = hiaddr_value;
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, hiaddr);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, hiaddr);
                     hiaddr_value = *hiaddr;
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, type);
                     type_value = *type;
-                    _SpiceLib.SIGERR(_text + 109944 /* "SPICE(BADDASDIRECTORY)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 625136 /* "P_DASA2L" */, 8);
+                    _SpiceLib.SIGERR(__text + 109944 /* "SPICE(BADDASDIRECTORY)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 625136 /* "P_DASA2L" */, 8);
                     *clbase = clbase_value;
                     *clsize = clsize_value;
                     *baserc = baserc_value;
@@ -1436,7 +1436,7 @@ public unsafe partial class TSpiceMain
             //
         }
 
-        T_PTHAPP(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25);
+        T_PTHAPP(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25);
 
         //
         // At this point,

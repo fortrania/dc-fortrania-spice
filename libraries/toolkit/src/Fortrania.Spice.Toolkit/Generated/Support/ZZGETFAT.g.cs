@@ -423,19 +423,19 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recl = 1024;
         const int idlen = 12;
         const int minpch = 32;
         const int maxpch = 126;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        byte* idword = _locals;
-        byte* tmpwrd = _locals + 12;
+        byte* idword = __locals;
+        byte* tmpwrd = __locals + 12;
         int i = 0;
         int iostat = 0;
         int diropn = 0;
@@ -455,24 +455,24 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 60512 /* "ZZGETFAT" */, 8);
+            _SpiceLib._CHKIN_core(__text + 60512 /* "ZZGETFAT" */, 8);
         }
 
         //
         // Initialize the temporary storage variables that we use.
         //
-        Assign(idword, 12, _text + 48 /* " " */, 1);
+        Assign(idword, 12, __text + 48 /* " " */, 1);
         seqopn = 0;
         check = 1;
 
         //
         // If the filename we got is blank, signal an error and return.
         //
-        if (IsEqual(file, file_len, _text + 48 /* " " */, 1))
+        if (IsEqual(file, file_len, __text + 48 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 60528 /* "The file name is blank." */, 23);
-            _SpiceLib.SIGERR(_text + 36944 /* "SPICE(BLANKFILENAME)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+            _SpiceLib.SETMSG(__text + 60528 /* "The file name is blank." */, 23);
+            _SpiceLib.SIGERR(__text + 36944 /* "SPICE(BLANKFILENAME)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
             return;
         }
 
@@ -486,10 +486,10 @@ public unsafe partial class Support
         //
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 60552 /* "IOSTAT error in INQUIRE statement. IOSTAT = #." */, 46);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 60600 /* "SPICE(INQUIREERROR)" */, 19);
-            _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+            _SpiceLib.SETMSG(__text + 60552 /* "IOSTAT error in INQUIRE statement. IOSTAT = #." */, 46);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 60600 /* "SPICE(INQUIREERROR)" */, 19);
+            _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
             return;
         }
 
@@ -502,10 +502,10 @@ public unsafe partial class Support
         //
         if (!(exist != 0))
         {
-            _SpiceLib.SETMSG(_text + 60624 /* "The kernel file '#' does not exist." */, 35);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, file, file_len);
-            _SpiceLib.SIGERR(_text + 60664 /* "SPICE(NOSUCHFILE)" */, 17);
-            _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+            _SpiceLib.SETMSG(__text + 60624 /* "The kernel file '#' does not exist." */, 35);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, file, file_len);
+            _SpiceLib.SIGERR(__text + 60664 /* "SPICE(NOSUCHFILE)" */, 17);
+            _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
             return;
         }
 
@@ -514,10 +514,10 @@ public unsafe partial class Support
         //
         if (opened != 0)
         {
-            _SpiceLib.SETMSG(_text + 60688 /* "The kernel file '#' is already open." */, 36);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, file, file_len);
-            _SpiceLib.SIGERR(_text + 60728 /* "SPICE(FILECURRENTLYOPEN)" */, 24);
-            _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+            _SpiceLib.SETMSG(__text + 60688 /* "The kernel file '#' is already open." */, 36);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, file, file_len);
+            _SpiceLib.SIGERR(__text + 60728 /* "SPICE(FILECURRENTLYOPEN)" */, 24);
+            _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
             return;
         }
 
@@ -550,13 +550,13 @@ public unsafe partial class Support
             //
             if (iostat != 0)
             {
-                Assign(arch, arch_len, _text + 1304 /* "?" */, 1);
-                Assign(type, type_len, _text + 1304 /* "?" */, 1);
-                _SpiceLib.SETMSG(_text + 60760 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, file, file_len);
-                _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
-                _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+                Assign(arch, arch_len, __text + 1304 /* "?" */, 1);
+                Assign(type, type_len, __text + 1304 /* "?" */, 1);
+                _SpiceLib.SETMSG(__text + 60760 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, file, file_len);
+                _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
+                _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
                 return;
             }
         }
@@ -569,9 +569,9 @@ public unsafe partial class Support
         //
         if (diropn != 0)
         {
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
-            _reader1.Read(tmpwrd, 12, 1);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
+            __reader1.Read(tmpwrd, 12, 1);
+            iostat = __reader1.End();
 
             //
             // If we couldn't read from the file as a direct access file with
@@ -593,30 +593,30 @@ public unsafe partial class Support
                 //
                 if (iostat != 0)
                 {
-                    Assign(arch, arch_len, _text + 1304 /* "?" */, 1);
-                    Assign(type, type_len, _text + 1304 /* "?" */, 1);
-                    _SpiceLib.SETMSG(_text + 60760 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
-                    _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, file, file_len);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
-                    _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+                    Assign(arch, arch_len, __text + 1304 /* "?" */, 1);
+                    Assign(type, type_len, __text + 1304 /* "?" */, 1);
+                    _SpiceLib.SETMSG(__text + 60760 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
+                    _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, file, file_len);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+                    _SpiceLib.SIGERR(__text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
+                    _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
                     return;
                 }
 
                 //
                 // Try to read from the file.
                 //
-                var _reader2 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
-                _reader2.Read(tmpwrd, 12);
-                iostat = _reader2.End();
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+                __reader2.Read(tmpwrd, 12);
+                iostat = __reader2.End();
             }
         }
         else
         {
             seqopn = 1;
-            var _reader3 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
-            _reader3.Read(tmpwrd, 12);
-            iostat = _reader3.End();
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+            __reader3.Read(tmpwrd, 12);
+            iostat = __reader3.End();
         }
 
         //
@@ -624,14 +624,14 @@ public unsafe partial class Support
         //
         if (iostat != 0)
         {
-            Assign(arch, arch_len, _text + 1304 /* "?" */, 1);
-            Assign(type, type_len, _text + 1304 /* "?" */, 1);
+            Assign(arch, arch_len, __text + 1304 /* "?" */, 1);
+            Assign(type, type_len, __text + 1304 /* "?" */, 1);
             _io.Require(_io.Close(ProgramUnits.ZZGETFAT.Value, number_value));
-            _SpiceLib.SETMSG(_text + 60816 /* "Attempt to read from file '#' failed. IOSTAT = #." */, 49);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, file, file_len);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 4136 /* "SPICE(FILEREADFAILED)" */, 21);
-            _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+            _SpiceLib.SETMSG(__text + 60816 /* "Attempt to read from file '#' failed. IOSTAT = #." */, 49);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, file, file_len);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 4136 /* "SPICE(FILEREADFAILED)" */, 21);
+            _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
             return;
         }
 
@@ -660,40 +660,40 @@ public unsafe partial class Support
             _SpiceLib.UCASE(tmpwrd, 12, tmpwrd, 12);
             _SpiceLib.NEXTWD(tmpwrd, 12, idword, 12, tmpwrd, 12);
 
-            if (IsEqual(idword, 12, _text + 60872 /* "DAFETF" */, 6))
+            if (IsEqual(idword, 12, __text + 60872 /* "DAFETF" */, 6))
             {
                 //
                 // We have a DAF encoded transfer file.
                 //
-                Assign(arch, arch_len, _text + 3384 /* "XFR" */, 3);
-                Assign(type, type_len, _text + 3112 /* "DAF" */, 3);
+                Assign(arch, arch_len, __text + 3384 /* "XFR" */, 3);
+                Assign(type, type_len, __text + 3112 /* "DAF" */, 3);
                 check = 0;
             }
-            else if (IsEqual(idword, 12, _text + 60880 /* "DASETF" */, 6))
+            else if (IsEqual(idword, 12, __text + 60880 /* "DASETF" */, 6))
             {
                 //
                 // We have a DAS encoded transfer file.
                 //
-                Assign(arch, arch_len, _text + 3384 /* "XFR" */, 3);
-                Assign(type, type_len, _text + 3376 /* "DAS" */, 3);
+                Assign(arch, arch_len, __text + 3384 /* "XFR" */, 3);
+                Assign(type, type_len, __text + 3376 /* "DAS" */, 3);
                 check = 0;
             }
-            else if (IsEqual(idword, 10, _text + 60888 /* "'NAIF/DAF'" */, 10))
+            else if (IsEqual(idword, 10, __text + 60888 /* "'NAIF/DAF'" */, 10))
             {
                 //
                 // We have an old DAF decimal text file.
                 //
-                Assign(arch, arch_len, _text + 3496 /* "DEC" */, 3);
-                Assign(type, type_len, _text + 3112 /* "DAF" */, 3);
+                Assign(arch, arch_len, __text + 3496 /* "DEC" */, 3);
+                Assign(type, type_len, __text + 3112 /* "DAF" */, 3);
                 check = 0;
             }
-            else if (IsEqual(idword, 8, _text + 60904 /* "NAIF/DAS" */, 8))
+            else if (IsEqual(idword, 8, __text + 60904 /* "NAIF/DAS" */, 8))
             {
                 //
                 // We have a pre release DAS binary file.
                 //
-                Assign(arch, arch_len, _text + 3376 /* "DAS" */, 3);
-                Assign(type, type_len, _text + 4256 /* "PRE" */, 3);
+                Assign(arch, arch_len, __text + 3376 /* "DAS" */, 3);
+                Assign(type, type_len, __text + 4256 /* "PRE" */, 3);
                 check = 0;
             }
             else
@@ -703,7 +703,7 @@ public unsafe partial class Support
                 //
                 _SpiceLib._IDW2AT_core(idword, 8, arch, arch_len, type, type_len);
 
-                if ((IsEqual(arch, arch_len, _text + 3112 /* "DAF" */, 3)) && (IsEqual(type, type_len, _text + 1304 /* "?" */, 1)))
+                if ((IsEqual(arch, arch_len, __text + 3112 /* "DAF" */, 3)) && (IsEqual(type, type_len, __text + 1304 /* "?" */, 1)))
                 {
                     check = 0;
                 }
@@ -714,15 +714,15 @@ public unsafe partial class Support
                     //
                     if (seqopn != 0)
                     {
-                        var _reader4 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
-                        _reader4.Read(tmpwrd, 12);
-                        iostat = _reader4.End();
+                        var __reader4 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+                        __reader4.Read(tmpwrd, 12);
+                        iostat = __reader4.End();
                     }
                     else
                     {
-                        var _reader5 = _io.BeginUnformattedRead(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
-                        _reader5.Read(tmpwrd, 12, 1);
-                        iostat = _reader5.End();
+                        var __reader5 = _io.BeginUnformattedRead(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
+                        __reader5.Read(tmpwrd, 12, 1);
+                        iostat = __reader5.End();
                     }
 
                     //
@@ -731,20 +731,20 @@ public unsafe partial class Support
                     //
                     if (iostat < 0)
                     {
-                        Assign(arch, arch_len, _text + 1304 /* "?" */, 1);
-                        Assign(type, type_len, _text + 1304 /* "?" */, 1);
+                        Assign(arch, arch_len, __text + 1304 /* "?" */, 1);
+                        Assign(type, type_len, __text + 1304 /* "?" */, 1);
                         _io.Require(_io.Close(ProgramUnits.ZZGETFAT.Value, number_value));
-                        _SpiceLib.SETMSG(_text + 60920 /* "Encountered end-of-file of # before  finding known SPICE ID word." */, 65);
-                        _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, file, file_len);
-                        _SpiceLib.SIGERR(_text + 60992 /* "SPICE(ENDOFFILE)" */, 16);
-                        _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+                        _SpiceLib.SETMSG(__text + 60920 /* "Encountered end-of-file of # before  finding known SPICE ID word." */, 65);
+                        _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, file, file_len);
+                        _SpiceLib.SIGERR(__text + 60992 /* "SPICE(ENDOFFILE)" */, 16);
+                        _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
                         return;
                     }
                 }
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 60512 /* "ZZGETFAT" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 60512 /* "ZZGETFAT" */, 8);
         return;
     }
 
@@ -752,14 +752,14 @@ public unsafe partial class Support
     private void _ZZGETFAT_scoped(byte* file, int file_len, byte* arch, int arch_len, byte* type, int type_len, int* number)
     {
         // ZZGETFAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZGETFAT_core(file, file_len, arch, arch_len, type, type_len, number);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,76 +33,76 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CHGIRF()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(4048);
-        byte* frames = _state + 2048;
-        byte* bases = _state + 0;
-        byte* defs = _state + 336;
-        Assign(frames, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(bases, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs, 80, _text + 5112 /* "0.0  1" */, 6);
-        Assign(frames + 16, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(bases + 16, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 80, 80, _text + 5128 /* "1152.84248596724 3  -1002.26108439117  2  1153.04066200330  3" */, 61);
-        Assign(frames + 32, 16, _text + 5192 /* "FK4" */, 3);
-        Assign(bases + 32, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 160, 80, _text + 5200 /* "0.525  3" */, 8);
-        Assign(frames + 48, 16, _text + 5216 /* "DE-118" */, 6);
-        Assign(bases + 48, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 240, 80, _text + 5224 /* "0.53155  3" */, 10);
-        Assign(frames + 64, 16, _text + 5240 /* "DE-96" */, 5);
-        Assign(bases + 64, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 320, 80, _text + 5248 /* "0.4107  3" */, 9);
-        Assign(frames + 80, 16, _text + 5264 /* "DE-102" */, 6);
-        Assign(bases + 80, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 400, 80, _text + 5272 /* "0.1359  3" */, 9);
-        Assign(frames + 96, 16, _text + 5288 /* "DE-108" */, 6);
-        Assign(bases + 96, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 480, 80, _text + 5296 /* "0.4775  3" */, 9);
-        Assign(frames + 112, 16, _text + 5312 /* "DE-111" */, 6);
-        Assign(bases + 112, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 560, 80, _text + 5320 /* "0.5880  3" */, 9);
-        Assign(frames + 128, 16, _text + 5336 /* "DE-114" */, 6);
-        Assign(bases + 128, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 640, 80, _text + 5344 /* "0.5529  3" */, 9);
-        Assign(frames + 144, 16, _text + 5360 /* "DE-122" */, 6);
-        Assign(bases + 144, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 720, 80, _text + 5368 /* "0.5316  3" */, 9);
-        Assign(frames + 160, 16, _text + 5384 /* "DE-125" */, 6);
-        Assign(bases + 160, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 800, 80, _text + 5392 /* "0.5754  3" */, 9);
-        Assign(frames + 176, 16, _text + 5408 /* "DE-130" */, 6);
-        Assign(bases + 176, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 880, 80, _text + 5416 /* "0.5247  3" */, 9);
-        Assign(frames + 192, 16, _text + 5432 /* "GALACTIC" */, 8);
-        Assign(bases + 192, 16, _text + 5192 /* "FK4" */, 3);
-        Assign(defs + 960, 80, _text + 5448 /* "1177200.0  3  225360.0  1  1016100.0  3" */, 39);
-        Assign(frames + 208, 16, _text + 5488 /* "DE-200" */, 6);
-        Assign(bases + 208, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 1040, 80, _text + 5496 /* "0.0  3" */, 6);
-        Assign(frames + 224, 16, _text + 5504 /* "DE-202" */, 6);
-        Assign(bases + 224, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 1120, 80, _text + 5496 /* "0.0  3" */, 6);
-        Assign(frames + 240, 16, _text + 5512 /* "MARSIAU" */, 7);
-        Assign(bases + 240, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 1200, 80, _text + 5520 /* "324000.0D0 3 133610.4D0 2 -152348.4D0 3" */, 39);
-        Assign(frames + 256, 16, _text + 5560 /* "ECLIPJ2000" */, 10);
-        Assign(bases + 256, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 1280, 80, _text + 5576 /* "84381.448 1" */, 11);
-        Assign(frames + 272, 16, _text + 5592 /* "ECLIPB1950" */, 10);
-        Assign(bases + 272, 16, _text + 5120 /* "B1950" */, 5);
-        Assign(defs + 1360, 80, _text + 5608 /* "84404.836 1" */, 11);
-        Assign(frames + 288, 16, _text + 5624 /* "DE-140" */, 6);
-        Assign(bases + 288, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 1440, 80, _text + 5632 /* "1152.71013777252 3  -1002.25042010533  2  1153.75719544491  3" */, 61);
-        Assign(frames + 304, 16, _text + 5696 /* "DE-142" */, 6);
-        Assign(bases + 304, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 1520, 80, _text + 5704 /* "1152.72061453864 3  -1002.25052830351  2  1153.74663857521  3" */, 61);
-        Assign(frames + 320, 16, _text + 5768 /* "DE-143" */, 6);
-        Assign(bases + 320, 16, _text + 2944 /* "J2000" */, 5);
-        Assign(defs + 1600, 80, _text + 5776 /* "1153.03919093833, 3, -1002.24822382286, 2, 1153.42900222357, 3" */, 62);
-        _state_CHGIRF = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(4048);
+        byte* frames = __state + 2048;
+        byte* bases = __state + 0;
+        byte* defs = __state + 336;
+        Assign(frames, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(bases, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs, 80, __text + 5112 /* "0.0  1" */, 6);
+        Assign(frames + 16, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(bases + 16, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 80, 80, __text + 5128 /* "1152.84248596724 3  -1002.26108439117  2  1153.04066200330  3" */, 61);
+        Assign(frames + 32, 16, __text + 5192 /* "FK4" */, 3);
+        Assign(bases + 32, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 160, 80, __text + 5200 /* "0.525  3" */, 8);
+        Assign(frames + 48, 16, __text + 5216 /* "DE-118" */, 6);
+        Assign(bases + 48, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 240, 80, __text + 5224 /* "0.53155  3" */, 10);
+        Assign(frames + 64, 16, __text + 5240 /* "DE-96" */, 5);
+        Assign(bases + 64, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 320, 80, __text + 5248 /* "0.4107  3" */, 9);
+        Assign(frames + 80, 16, __text + 5264 /* "DE-102" */, 6);
+        Assign(bases + 80, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 400, 80, __text + 5272 /* "0.1359  3" */, 9);
+        Assign(frames + 96, 16, __text + 5288 /* "DE-108" */, 6);
+        Assign(bases + 96, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 480, 80, __text + 5296 /* "0.4775  3" */, 9);
+        Assign(frames + 112, 16, __text + 5312 /* "DE-111" */, 6);
+        Assign(bases + 112, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 560, 80, __text + 5320 /* "0.5880  3" */, 9);
+        Assign(frames + 128, 16, __text + 5336 /* "DE-114" */, 6);
+        Assign(bases + 128, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 640, 80, __text + 5344 /* "0.5529  3" */, 9);
+        Assign(frames + 144, 16, __text + 5360 /* "DE-122" */, 6);
+        Assign(bases + 144, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 720, 80, __text + 5368 /* "0.5316  3" */, 9);
+        Assign(frames + 160, 16, __text + 5384 /* "DE-125" */, 6);
+        Assign(bases + 160, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 800, 80, __text + 5392 /* "0.5754  3" */, 9);
+        Assign(frames + 176, 16, __text + 5408 /* "DE-130" */, 6);
+        Assign(bases + 176, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 880, 80, __text + 5416 /* "0.5247  3" */, 9);
+        Assign(frames + 192, 16, __text + 5432 /* "GALACTIC" */, 8);
+        Assign(bases + 192, 16, __text + 5192 /* "FK4" */, 3);
+        Assign(defs + 960, 80, __text + 5448 /* "1177200.0  3  225360.0  1  1016100.0  3" */, 39);
+        Assign(frames + 208, 16, __text + 5488 /* "DE-200" */, 6);
+        Assign(bases + 208, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 1040, 80, __text + 5496 /* "0.0  3" */, 6);
+        Assign(frames + 224, 16, __text + 5504 /* "DE-202" */, 6);
+        Assign(bases + 224, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 1120, 80, __text + 5496 /* "0.0  3" */, 6);
+        Assign(frames + 240, 16, __text + 5512 /* "MARSIAU" */, 7);
+        Assign(bases + 240, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 1200, 80, __text + 5520 /* "324000.0D0 3 133610.4D0 2 -152348.4D0 3" */, 39);
+        Assign(frames + 256, 16, __text + 5560 /* "ECLIPJ2000" */, 10);
+        Assign(bases + 256, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 1280, 80, __text + 5576 /* "84381.448 1" */, 11);
+        Assign(frames + 272, 16, __text + 5592 /* "ECLIPB1950" */, 10);
+        Assign(bases + 272, 16, __text + 5120 /* "B1950" */, 5);
+        Assign(defs + 1360, 80, __text + 5608 /* "84404.836 1" */, 11);
+        Assign(frames + 288, 16, __text + 5624 /* "DE-140" */, 6);
+        Assign(bases + 288, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 1440, 80, __text + 5632 /* "1152.71013777252 3  -1002.25042010533  2  1153.75719544491  3" */, 61);
+        Assign(frames + 304, 16, __text + 5696 /* "DE-142" */, 6);
+        Assign(bases + 304, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 1520, 80, __text + 5704 /* "1152.72061453864 3  -1002.25052830351  2  1153.74663857521  3" */, 61);
+        Assign(frames + 320, 16, __text + 5768 /* "DE-143" */, 6);
+        Assign(bases + 320, 16, __text + 2944 /* "J2000" */, 5);
+        Assign(defs + 1600, 80, __text + 5776 /* "1153.03919093833, 3, -1002.24822382286, 2, 1153.42900222357, 3" */, 62);
+        _state_CHGIRF = __state;
+        return __state;
     }
 
     // $Procedure CHGIRF ( Change inertial reference frames )
@@ -597,7 +597,7 @@ public unsafe partial class SpiceLib
         // undefined.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -608,43 +608,43 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 5840 /* "CHGIRF" */, 6);
+            CHKIN(__text + 5840 /* "CHGIRF" */, 6);
         }
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 5840 /* "CHGIRF" */, 6);
+        CHKOUT(__text + 5840 /* "CHGIRF" */, 6);
         return;
     }
 
     // $Procedure IRFROT ( Inertial reference frame rotation )
     public void IRFROT(int* refa, int* refb, double* rotab)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF;
-        if (_state == null)
+        byte* __state = _state_CHGIRF;
+        if (__state == null)
         {
-            _state = _load_CHGIRF();
+            __state = _load_CHGIRF();
         }
-        byte* bases = _state + 0;
-        byte* defs = _state + 336;
-        byte* error = _state + 2016;
-        byte* frames = _state + 2048;
-        byte* word = _state + 2384;
-        double* angle = (double*)(_state + 2416);
-        double* radang = (double*)(_state + 2424);
-        double* tmpmat = (double*)(_state + 2432);
-        double* trans = (double*)(_state + 2504);
-        int* axis = (int*)(_state + 4016);
-        int* b = (int*)(_state + 4020);
-        int* i = (int*)(_state + 4028);
-        int* j = (int*)(_state + 4032);
-        int* loc = (int*)(_state + 4036);
-        int* p = (int*)(_state + 4040);
-        int* ready = (int*)(_state + 4044);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* bases = __state + 0;
+        byte* defs = __state + 336;
+        byte* error = __state + 2016;
+        byte* frames = __state + 2048;
+        byte* word = __state + 2384;
+        double* angle = (double*)(__state + 2416);
+        double* radang = (double*)(__state + 2424);
+        double* tmpmat = (double*)(__state + 2432);
+        double* trans = (double*)(__state + 2504);
+        int* axis = (int*)(__state + 4016);
+        int* b = (int*)(__state + 4020);
+        int* i = (int*)(__state + 4028);
+        int* j = (int*)(__state + 4032);
+        int* loc = (int*)(__state + 4036);
+        int* p = (int*)(__state + 4040);
+        int* ready = (int*)(__state + 4044);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int j_value = *j;
@@ -946,11 +946,11 @@ public unsafe partial class SpiceLib
         //
         if (!(ready_value != 0))
         {
-            CHKIN(_text + 5872 /* "IRFROT" */, 6);
+            CHKIN(__text + 5872 /* "IRFROT" */, 6);
 
             for (*i = 1; *i <= maxf; *i += 1)
             {
-                ROTATE(Arg(&_d1, 0.0), Arg(&_i1, 1), &trans[*i * 9 - 9]);
+                ROTATE(Arg(&__d1, 0.0), Arg(&__i1, 1), &trans[*i * 9 - 9]);
 
                 for (j_value = WDCNT(defs + (*i - 1) * 80, 80); j_value >= 2; j_value -= 2)
                 {
@@ -959,22 +959,22 @@ public unsafe partial class SpiceLib
                     j_value = *j;
                     NPARSI(word, 25, axis, error, 25, p);
 
-                    NTHWD(defs + (*i - 1) * 80, 80, Arg(&_i1, j_value - 1), word, 25, loc);
+                    NTHWD(defs + (*i - 1) * 80, 80, Arg(&__i1, j_value - 1), word, 25, loc);
                     NPARSD(word, 25, angle, error, 25, p);
 
-                    CONVRT(angle, _text + 5880 /* "ARCSECONDS" */, 10, _text + 5896 /* "RADIANS" */, 7, radang);
+                    CONVRT(angle, __text + 5880 /* "ARCSECONDS" */, 10, __text + 5896 /* "RADIANS" */, 7, radang);
 
                     ROTMAT(&trans[*i * 9 - 9], radang, axis, tmpmat);
-                    MOVED(tmpmat, Arg(&_i1, 9), &trans[*i * 9 - 9]);
+                    MOVED(tmpmat, Arg(&__i1, 9), &trans[*i * 9 - 9]);
                 }
 
                 b_value = ISRCHC(bases + (*i - 1) * 16, 16, i, frames, 16);
 
                 MXM(&trans[*i * 9 - 9], &trans[b_value * 9 - 9], tmpmat);
-                MOVED(tmpmat, Arg(&_i1, 9), &trans[*i * 9 - 9]);
+                MOVED(tmpmat, Arg(&__i1, 9), &trans[*i * 9 - 9]);
             }
 
-            CHKOUT(_text + 5872 /* "IRFROT" */, 6);
+            CHKOUT(__text + 5872 /* "IRFROT" */, 6);
 
             ready_value = 1;
         }
@@ -999,27 +999,27 @@ public unsafe partial class SpiceLib
         //
         if (*refa < 1 || *refa > maxf)
         {
-            CHKIN(_text + 5872 /* "IRFROT" */, 6);
-            SETMSG(_text + 5904 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
-            ERRINT(_text + 992 /* "#" */, 1, refa);
-            ERRINT(_text + 992 /* "#" */, 1, refb);
-            ERRINT(_text + 992 /* "#" */, 1, refa);
-            SIGERR(_text + 6088 /* "SPICE(IRFNOTREC)" */, 16);
-            CHKOUT(_text + 5872 /* "IRFROT" */, 6);
+            CHKIN(__text + 5872 /* "IRFROT" */, 6);
+            SETMSG(__text + 5904 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
+            ERRINT(__text + 992 /* "#" */, 1, refa);
+            ERRINT(__text + 992 /* "#" */, 1, refb);
+            ERRINT(__text + 992 /* "#" */, 1, refa);
+            SIGERR(__text + 6088 /* "SPICE(IRFNOTREC)" */, 16);
+            CHKOUT(__text + 5872 /* "IRFROT" */, 6);
         }
         else if (*refb < 1 || *refb > maxf)
         {
-            CHKIN(_text + 5872 /* "IRFROT" */, 6);
-            SETMSG(_text + 5904 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
-            ERRINT(_text + 992 /* "#" */, 1, refa);
-            ERRINT(_text + 992 /* "#" */, 1, refb);
-            ERRINT(_text + 992 /* "#" */, 1, refb);
-            SIGERR(_text + 6088 /* "SPICE(IRFNOTREC)" */, 16);
-            CHKOUT(_text + 5872 /* "IRFROT" */, 6);
+            CHKIN(__text + 5872 /* "IRFROT" */, 6);
+            SETMSG(__text + 5904 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
+            ERRINT(__text + 992 /* "#" */, 1, refa);
+            ERRINT(__text + 992 /* "#" */, 1, refb);
+            ERRINT(__text + 992 /* "#" */, 1, refb);
+            SIGERR(__text + 6088 /* "SPICE(IRFNOTREC)" */, 16);
+            CHKOUT(__text + 5872 /* "IRFROT" */, 6);
         }
         else if (*refa == *refb)
         {
-            ROTATE(Arg(&_d1, 0.0), Arg(&_i1, 1), rotab);
+            ROTATE(Arg(&__d1, 0.0), Arg(&__i1, 1), rotab);
         }
         else
         {
@@ -1035,16 +1035,16 @@ public unsafe partial class SpiceLib
     // $Procedure IRFNUM ( Inertial reference frame number )
     public void IRFNUM(byte* name, int name_len, int* index)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF;
-        if (_state == null)
+        byte* __state = _state_CHGIRF;
+        if (__state == null)
         {
-            _state = _load_CHGIRF();
+            __state = _load_CHGIRF();
         }
-        byte* frames = _state + 2048;
-        int* dframe = (int*)(_state + 4024);
-        int _i1 = 0;
+        byte* frames = __state + 2048;
+        int* dframe = (int*)(__state + 4024);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -1269,19 +1269,19 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        if (IsEqual(name, name_len, _text + 2944 /* "J2000" */, 5) || IsEqual(name, name_len, _text + 6112 /* "j2000" */, 5))
+        if (IsEqual(name, name_len, __text + 2944 /* "J2000" */, 5) || IsEqual(name, name_len, __text + 6112 /* "j2000" */, 5))
         {
             *index = 1;
             return;
         }
 
-        if (EQSTR(name, name_len, _text + 6120 /* "DEFAULT" */, 7))
+        if (EQSTR(name, name_len, __text + 6120 /* "DEFAULT" */, 7))
         {
             *index = *dframe;
         }
         else
         {
-            *index = ESRCHC(name, name_len, Arg(&_i1, maxf), frames, 16);
+            *index = ESRCHC(name, name_len, Arg(&__i1, maxf), frames, 16);
         }
 
         return;
@@ -1290,14 +1290,14 @@ public unsafe partial class SpiceLib
     // $Procedure IRFNAM ( Inertial reference frame name )
     public void IRFNAM(int* index, byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF;
-        if (_state == null)
+        byte* __state = _state_CHGIRF;
+        if (__state == null)
         {
-            _state = _load_CHGIRF();
+            __state = _load_CHGIRF();
         }
-        byte* frames = _state + 2048;
+        byte* frames = __state + 2048;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int index_value = *index;
 
@@ -1516,33 +1516,33 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 6128 /* "IRFNAM" */, 6);
+            CHKIN(__text + 6128 /* "IRFNAM" */, 6);
         }
 
         if (index_value < 1 || index_value > maxf)
         {
-            Assign(name, name_len, _text + 488 /* " " */, 1);
+            Assign(name, name_len, __text + 488 /* " " */, 1);
         }
         else
         {
             Assign(name, name_len, frames + (index_value - 1) * 16, 16);
         }
 
-        CHKOUT(_text + 6128 /* "IRFNAM" */, 6);
+        CHKOUT(__text + 6128 /* "IRFNAM" */, 6);
         return;
     }
 
     // $Procedure IRFDEF ( Inertial reference frame, default )
     public void IRFDEF(int* index)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF;
-        if (_state == null)
+        byte* __state = _state_CHGIRF;
+        if (__state == null)
         {
-            _state = _load_CHGIRF();
+            __state = _load_CHGIRF();
         }
-        int* dframe = (int*)(_state + 4024);
+        int* dframe = (int*)(__state + 4024);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int index_value = *index;
 
@@ -1770,7 +1770,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 6136 /* "IRFDEF" */, 6);
+            CHKIN(__text + 6136 /* "IRFDEF" */, 6);
         }
 
         //
@@ -1778,18 +1778,18 @@ public unsafe partial class SpiceLib
         //
         if (index_value < 1 || index_value > maxf)
         {
-            SETMSG(_text + 6144 /* "The reference frame with id-code # is not a recognized inertial reference frame. " */, 81);
-            ERRINT(_text + 992 /* "#" */, 1, index);
+            SETMSG(__text + 6144 /* "The reference frame with id-code # is not a recognized inertial reference frame. " */, 81);
+            ERRINT(__text + 992 /* "#" */, 1, index);
             index_value = *index;
 
-            SIGERR(_text + 6088 /* "SPICE(IRFNOTREC)" */, 16);
+            SIGERR(__text + 6088 /* "SPICE(IRFNOTREC)" */, 16);
         }
         else
         {
             *dframe = index_value;
         }
 
-        CHKOUT(_text + 6136 /* "IRFDEF" */, 6);
+        CHKOUT(__text + 6136 /* "IRFDEF" */, 6);
         return;
     }
 }

@@ -214,15 +214,15 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 320;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 320;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* msg = _locals + 80;
+        byte* line = __locals;
+        byte* msg = __locals + 80;
         int itask = 0;
         int done = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -250,7 +250,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 37472 /* "GETOPT_1" */, 8);
+            _SpiceLib._CHKIN_core(__text + 37472 /* "GETOPT_1" */, 8);
         }
 
         //
@@ -260,11 +260,11 @@ public unsafe partial class Support
         //
         if (nopt_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 37232 /* "The number of options was not positive: #." */, 42);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nopt);
+            _SpiceLib.SETMSG(__text + 37232 /* "The number of options was not positive: #." */, 42);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nopt);
             nopt_value = *nopt;
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 37472 /* "GETOPT_1" */, 8);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 37472 /* "GETOPT_1" */, 8);
             return;
         }
 
@@ -275,11 +275,11 @@ public unsafe partial class Support
         //
         if (namlen_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 37488 /* "The length of the option names was not positive: #." */, 51);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, namlen);
+            _SpiceLib.SETMSG(__text + 37488 /* "The length of the option names was not positive: #." */, 51);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, namlen);
             namlen_value = *namlen;
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 37472 /* "GETOPT_1" */, 8);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 37472 /* "GETOPT_1" */, 8);
             return;
         }
 
@@ -290,11 +290,11 @@ public unsafe partial class Support
         //
         if (txtlen_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 37544 /* "The length of the option descriptions was not positive: #." */, 58);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, txtlen);
+            _SpiceLib.SETMSG(__text + 37544 /* "The length of the option descriptions was not positive: #." */, 58);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, txtlen);
             txtlen_value = *txtlen;
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 37472 /* "GETOPT_1" */, 8);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 37472 /* "GETOPT_1" */, 8);
             return;
         }
 
@@ -307,29 +307,29 @@ public unsafe partial class Support
             //
             // Display the menu title if it is non blank
             //
-            if (!IsEqual(title, title_len, _text + 48 /* " " */, 1))
+            if (!IsEqual(title, title_len, __text + 48 /* " " */, 1))
             {
-                Concat(line, 80).Add(_text + 37608 /* "                " */, 16).Add(title, title_len).Pad();
-                var _writer1 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-                _io.Require(_writer1.End());
-                var _writer2 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-                _writer2.Write(line, _SpiceLib.RTRIM(line, 80));
-                _io.Require(_writer2.End());
+                Concat(line, 80).Add(__text + 37608 /* "                " */, 16).Add(title, title_len).Pad();
+                var __writer1 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+                _io.Require(__writer1.End());
+                var __writer2 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+                __writer2.Write(line, _SpiceLib.RTRIM(line, 80));
+                _io.Require(__writer2.End());
             }
 
             //
             // Display the menu and read in an option.
             //
-            var _writer3 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-            _io.Require(_writer3.End());
+            var __writer3 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+            _io.Require(__writer3.End());
 
-            int _last1 = nopt_value;
-            for (itask = 1; itask <= _last1; itask += 1)
+            int __last1 = nopt_value;
+            for (itask = 1; itask <= __last1; itask += 1)
             {
-                Concat(line, 80).Add(_text + 37632 /* "        ( " */, 10).Add(optnam + (itask - 1) * optnam_len, namlen_value).Add(_text + 37648 /* " ) " */, 3).Add(opttxt + (itask - 1) * opttxt_len, txtlen_value).Pad();
-                var _writer4 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-                _writer4.Write(line, _SpiceLib.RTRIM(line, 80));
-                _io.Require(_writer4.End());
+                Concat(line, 80).Add(__text + 37632 /* "        ( " */, 10).Add(optnam + (itask - 1) * optnam_len, namlen_value).Add(__text + 37648 /* " ) " */, 3).Add(opttxt + (itask - 1) * opttxt_len, txtlen_value).Pad();
+                var __writer4 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+                __writer4.Write(line, _SpiceLib.RTRIM(line, 80));
+                _io.Require(__writer4.End());
             }
 
             //
@@ -337,11 +337,11 @@ public unsafe partial class Support
             //
             itask = 0;
 
-            var _writer5 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-            _io.Require(_writer5.End());
-            _SpiceLib.PROMPT(_text + 37656 /* "    Option: " */, 12, line, 80);
+            var __writer5 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+            _io.Require(__writer5.End());
+            _SpiceLib.PROMPT(__text + 37656 /* "    Option: " */, 12, line, 80);
 
-            if (!IsEqual(line, 80, _text + 48 /* " " */, 1))
+            if (!IsEqual(line, 80, __text + 48 /* " " */, 1))
             {
                 _SpiceLib.LJUST(line, 80, line, 80);
                 _SpiceLib.UCASE(line, 80, line, 80);
@@ -351,22 +351,22 @@ public unsafe partial class Support
 
                 if (itask == 0)
                 {
-                    Assign(msg, 80, _text + 37408 /* "'#' was not a valid option. Please try again." */, 45);
-                    _SpiceLib.REPMC(msg, 80, _text + 112 /* "#" */, 1, line, 80, msg, 80);
-                    var _writer6 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-                    _io.Require(_writer6.End());
-                    Assign(line, 80, _text + 37672 /* "    *****" */, 9);
-                    var _writer7 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-                    _writer7.Write(line, _SpiceLib.RTRIM(line, 80));
-                    _io.Require(_writer7.End());
-                    Concat(line, 80).Add(_text + 37688 /* "    ***** " */, 10).Add(msg, _SpiceLib.RTRIM(msg, 80)).Pad();
-                    var _writer8 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-                    _writer8.Write(line, _SpiceLib.RTRIM(line, 80));
-                    _io.Require(_writer8.End());
-                    Assign(line, 80, _text + 37672 /* "    *****" */, 9);
-                    var _writer9 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
-                    _writer9.Write(line, _SpiceLib.RTRIM(line, 80));
-                    _io.Require(_writer9.End());
+                    Assign(msg, 80, __text + 37408 /* "'#' was not a valid option. Please try again." */, 45);
+                    _SpiceLib.REPMC(msg, 80, __text + 112 /* "#" */, 1, line, 80, msg, 80);
+                    var __writer6 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+                    _io.Require(__writer6.End());
+                    Assign(line, 80, __text + 37672 /* "    *****" */, 9);
+                    var __writer7 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+                    __writer7.Write(line, _SpiceLib.RTRIM(line, 80));
+                    _io.Require(__writer7.End());
+                    Concat(line, 80).Add(__text + 37688 /* "    ***** " */, 10).Add(msg, _SpiceLib.RTRIM(msg, 80)).Pad();
+                    var __writer8 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+                    __writer8.Write(line, _SpiceLib.RTRIM(line, 80));
+                    _io.Require(__writer8.End());
+                    Assign(line, 80, __text + 37672 /* "    *****" */, 9);
+                    var __writer9 = _io.BeginListWrite(ProgramUnits.GETOPT_1.Value, 6);
+                    __writer9.Write(line, _SpiceLib.RTRIM(line, 80));
+                    _io.Require(__writer9.End());
                 }
                 else
                 {
@@ -376,7 +376,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 37472 /* "GETOPT_1" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 37472 /* "GETOPT_1" */, 8);
         return;
     }
 
@@ -384,14 +384,14 @@ public unsafe partial class Support
     private void _GETOPT_1_scoped(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, int* namlen, byte* opttxt, int opttxt_len, int* txtlen, byte* optval, int optval_len, byte* option, int option_len)
     {
         // GETOPT_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _GETOPT_1_core(title, title_len, nopt, optnam, optnam_len, namlen, opttxt, opttxt_len, txtlen, optval, optval_len, option, option_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

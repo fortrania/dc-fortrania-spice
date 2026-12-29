@@ -90,23 +90,23 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[352];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[352];
+            __locals = __onStack;
         }
-        byte* title = _locals + 60;
-        byte* lr = _locals + 192;
-        byte* name = _locals + 224;
-        byte* spcial = _locals + 256;
+        byte* title = __locals + 60;
+        byte* lr = __locals + 192;
+        byte* name = __locals + 224;
+        byte* spcial = __locals + 256;
         int count = 0;
         int freqf = 0;
         int freqh = 0;
         int freqt = 0;
         int i = 0;
-        int* id = (int*)_locals;
+        int* id = (int*)__locals;
         int k = 0;
         int lmarge = 0;
         int nitems = 0;
@@ -115,16 +115,16 @@ public unsafe partial class InspektMain
         int r = 0;
         int shift = 0;
         int skip = 0;
-        int* size = (int*)(_locals + 12);
+        int* size = (int*)(__locals + 12);
         int space = 0;
-        int* width = (int*)(_locals + 24);
+        int* width = (int*)(__locals + 24);
         int wdth = 0;
         int dotitl = 0;
         int found = 0;
-        int* justr = (int*)(_locals + 36);
-        int* presrv = (int*)(_locals + 48);
+        int* justr = (int*)(__locals + 36);
+        int* presrv = (int*)(__locals + 48);
         int prserv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int from_value = *from;
@@ -135,12 +135,12 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 6904 /* RNAME = "NSPFLG" */, 6);
+        _SpiceLib.CHKIN(__text + 6904 /* RNAME = "NSPFLG" */, 6);
 
         //
         // Determine whether we are in FLAGGED or FLAGGED PRESERVED format
         //
-        if (IsEqual(format, format_len, _text + 6912 /* "FLAGGED" */, 7))
+        if (IsEqual(format, format_len, __text + 6912 /* "FLAGGED" */, 7))
         {
             prserv = 0;
         }
@@ -157,55 +157,55 @@ public unsafe partial class InspektMain
         // If still, here, the page is wide enough to hold everything.
         // It is time to fetch and set all of the page attributes.
         //
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3752 /* "PAGEWIDTH" */, 9, &k, &pagewd);
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3768 /* "PAGEHEIGHT" */, 10, &k, &pageht);
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3896 /* "TITLEFREQUENCY" */, 14, &k, &freqt);
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 5408 /* "HEADERFREQUENCY" */, 15, &k, &freqh);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3752 /* "PAGEWIDTH" */, 9, &k, &pagewd);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3768 /* "PAGEHEIGHT" */, 10, &k, &pageht);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3896 /* "TITLEFREQUENCY" */, 14, &k, &freqt);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 5408 /* "HEADERFREQUENCY" */, 15, &k, &freqh);
 
         freqf = -1;
 
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6920 /* "PAGETITLE" */, 9, &k, title, 132);
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6936 /* "TITLEJUSTIFICATION" */, 18, &k, lr, 32);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6920 /* "PAGETITLE" */, 9, &k, title, 132);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6936 /* "TITLEJUSTIFICATION" */, 18, &k, lr, 32);
 
         r = _SpiceLib.RTRIM(title, 132);
-        dotitl = !IsEqual(title, 132, _text + 16 /* " " */, 1) ? 1 : 0;
+        dotitl = !IsEqual(title, 132, __text + 16 /* " " */, 1) ? 1 : 0;
 
-        if (IsEqual(lr, 32, _text + 1376 /* "LEFT" */, 4))
+        if (IsEqual(lr, 32, __text + 1376 /* "LEFT" */, 4))
         {
             shift = 0;
         }
-        else if (IsEqual(lr, 32, _text + 1368 /* "RIGHT" */, 5))
+        else if (IsEqual(lr, 32, __text + 1368 /* "RIGHT" */, 5))
         {
             shift = pagewd - r;
         }
-        else if (IsEqual(lr, 32, _text + 6960 /* "CENTER" */, 6))
+        else if (IsEqual(lr, 32, __text + 6960 /* "CENTER" */, 6))
         {
             shift = (pagewd - r) / 2;
         }
 
-        _SpiceLib.SHIFTR(title, 132, &shift, _text + 16 /* " " */, 1, title, 132);
+        _SpiceLib.SHIFTR(title, 132, &shift, __text + 16 /* " " */, 1, title, 132);
 
         _Support.PAGRST();
 
-        _Support.PAGSET(_text + 3896 /* "TITLEFREQUENCY" */, 14, &freqt);
-        _Support.PAGSET(_text + 5408 /* "HEADERFREQUENCY" */, 15, &freqh);
-        _Support.PAGSET(_text + 5424 /* "FOOTERFREQUENCY" */, 15, &freqt);
-        _Support.PAGSET(_text + 3752 /* "PAGEWIDTH" */, 9, &pagewd);
-        _Support.PAGSET(_text + 3768 /* "PAGEHEIGHT" */, 10, &pageht);
+        _Support.PAGSET(__text + 3896 /* "TITLEFREQUENCY" */, 14, &freqt);
+        _Support.PAGSET(__text + 5408 /* "HEADERFREQUENCY" */, 15, &freqh);
+        _Support.PAGSET(__text + 5424 /* "FOOTERFREQUENCY" */, 15, &freqt);
+        _Support.PAGSET(__text + 3752 /* "PAGEWIDTH" */, 9, &pagewd);
+        _Support.PAGSET(__text + 3768 /* "PAGEHEIGHT" */, 10, &pageht);
 
         if (dotitl != 0)
         {
-            _Support.PAGSCN(_text + 3976 /* "TITLE" */, 5);
-            _Support.PAGPUT(_text + 16 /* " " */, 1);
-            _Support.PAGPUT(_text + 16 /* " " */, 1);
+            _Support.PAGSCN(__text + 3976 /* "TITLE" */, 5);
+            _Support.PAGPUT(__text + 16 /* " " */, 1);
+            _Support.PAGPUT(__text + 16 /* " " */, 1);
             _Support.PAGPUT(title, 132);
-            _Support.PAGPUT(_text + 16 /* " " */, 1);
+            _Support.PAGPUT(__text + 16 /* " " */, 1);
         }
 
         //
         // Now set the output section to be the body of the report.
         //
-        _Support.PAGSCN(_text + 3984 /* "BODY" */, 4);
+        _Support.PAGSCN(__text + 3984 /* "BODY" */, 4);
 
         //
         // Next set up the non-volatile portions of the report.
@@ -216,8 +216,8 @@ public unsafe partial class InspektMain
         space = 0;
 
         wdth = 0;
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             CLGQAL(&idlist[i], name, 32);
             wdth = Math.Max(wdth, _SpiceLib.RTRIM(name, 32));
@@ -245,9 +245,9 @@ public unsafe partial class InspektMain
         presrv[1] = prserv != 0 ? 1 : 0;
         presrv[2] = prserv != 0 ? 1 : 0;
 
-        Assign(spcial, 32, _text + 16 /* " " */, 1);
-        Assign(spcial + 1 * 32, 32, _text + 16 /* " " */, 1);
-        Assign(spcial + 2 * 32, 32, _text + 16 /* " " */, 1);
+        Assign(spcial, 32, __text + 16 /* " " */, 1);
+        Assign(spcial + 1 * 32, 32, __text + 16 /* " " */, 1);
+        Assign(spcial + 2 * 32, 32, __text + 16 /* " " */, 1);
 
         size[0] = 1;
         size[1] = 1;
@@ -257,8 +257,8 @@ public unsafe partial class InspektMain
         //
         // Advance to the first row of the current scope of the query.
         //
-        int _last2 = from_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = from_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             CLADV(&found);
         }
@@ -272,8 +272,8 @@ public unsafe partial class InspektMain
             // zero and the ID. This will cause NSPFRP to fetch
             // the column alias, a separator and the column value.
             //
-            int _last3 = n_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = n_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 id[0] = -idlist[i];
                 id[1] = 0;
@@ -287,7 +287,7 @@ public unsafe partial class InspektMain
             //
             // Separate lines of the report by blank lines.
             //
-            _Support.PAGPUT(_text + 16 /* " " */, 1);
+            _Support.PAGPUT(__text + 16 /* " " */, 1);
 
             //
             // Now fetch the next row within the scope of the current
@@ -310,13 +310,13 @@ public unsafe partial class InspektMain
         //
         // Finally fill out the rest of the page.
         //
-        _Support.PAGSET(_text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&_i1, 0));
-        _Support.PAGSET(_text + 5408 /* "HEADERFREQUENCY" */, 15, Arg(&_i1, 0));
+        _Support.PAGSET(__text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&__i1, 0));
+        _Support.PAGSET(__text + 5408 /* "HEADERFREQUENCY" */, 15, Arg(&__i1, 0));
 
-        _Support.PAGPUT(_text + 16 /* " " */, 1);
-        _Support.PAGPUT(_text + 16 /* " " */, 1);
+        _Support.PAGPUT(__text + 16 /* " " */, 1);
+        _Support.PAGPUT(__text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 6904 /* RNAME = "NSPFLG" */, 6);
+        _SpiceLib.CHKOUT(__text + 6904 /* RNAME = "NSPFLG" */, 6);
         return;
     }
 
@@ -324,14 +324,14 @@ public unsafe partial class InspektMain
     private void _NSPFLG_scoped(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
         // NSPFLG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPFLG_core(idlist, n, from, to, every, format, format_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

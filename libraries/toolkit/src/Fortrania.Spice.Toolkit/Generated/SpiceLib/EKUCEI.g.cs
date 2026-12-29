@@ -269,19 +269,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        int* coldsc = (int*)_locals;
+        int* coldsc = (int*)__locals;
         int @class = 0;
         int dtype = 0;
         int recptr = 0;
-        int* segdsc = (int*)(_locals + 44);
+        int* segdsc = (int*)(__locals + 44);
         int isshad = 0;
 
         //
@@ -305,15 +305,15 @@ public unsafe partial class SpiceLib
 
         if (dtype != @int)
         {
-            _CHKIN_core(_text + 53120 /* "EKUCEI" */, 6);
-            SETMSG(_text + 53128 /* "Column # is of type #; EKUCEI only works with integer columns.  RECNO = #; SEGNO = #; EK = #." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, column_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
-            _CHKOUT_core(_text + 53120 /* "EKUCEI" */, 6);
+            _CHKIN_core(__text + 53120 /* "EKUCEI" */, 6);
+            SETMSG(__text + 53128 /* "Column # is of type #; EKUCEI only works with integer columns.  RECNO = #; SEGNO = #; EK = #." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, column_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
+            _CHKOUT_core(__text + 53120 /* "EKUCEI" */, 6);
             return;
         }
 
@@ -334,7 +334,7 @@ public unsafe partial class SpiceLib
         //
         if (isshad != 0)
         {
-            _ZZEKRBCK_core(_text + 53000 /* "UPDATE" */, 6, handle, segdsc, coldsc, recno);
+            _ZZEKRBCK_core(__text + 53000 /* "UPDATE" */, 6, handle, segdsc, coldsc, recno);
         }
 
         //
@@ -363,15 +363,15 @@ public unsafe partial class SpiceLib
             //
             *segno = segdsc[1];
 
-            _CHKIN_core(_text + 53120 /* "EKUCEI" */, 6);
-            SETMSG(_text + 48888 /* "Class # from input column descriptor is not a supported integer class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 113);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, column_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-            _CHKOUT_core(_text + 53120 /* "EKUCEI" */, 6);
+            _CHKIN_core(__text + 53120 /* "EKUCEI" */, 6);
+            SETMSG(__text + 48888 /* "Class # from input column descriptor is not a supported integer class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 113);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, column_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+            _CHKOUT_core(__text + 53120 /* "EKUCEI" */, 6);
             return;
         }
 
@@ -382,14 +382,14 @@ public unsafe partial class SpiceLib
     private void _EKUCEI_scoped(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, int* ivals, int* isnull)
     {
         // EKUCEI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKUCEI_core(handle, segno, recno, column, column_len, nvals, ivals, isnull);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

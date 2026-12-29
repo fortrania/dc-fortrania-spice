@@ -179,12 +179,12 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int size = 0;
         int card = 0;
         int moved = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Set up the error processing.
@@ -193,7 +193,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 18776 /* "COPYD" */, 5);
+        CHKIN(__text + 18776 /* "COPYD" */, 5);
 
         //
         // We need the cardinality of the input cell, and the size of
@@ -208,8 +208,8 @@ public unsafe partial class SpiceLib
         //
         moved = Math.Min(card, size);
 
-        int _last1 = moved;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = moved;
+        for (i = 1; i <= __last1; i += 1)
         {
             copy[i + 5] = cell[i + 5];
         }
@@ -221,13 +221,13 @@ public unsafe partial class SpiceLib
 
         if (card > size)
         {
-            EXCESS(Arg(&_i1, card - size), _text + 18672 /* "cell" */, 4);
-            SIGERR(_text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
-            CHKOUT(_text + 18776 /* "COPYD" */, 5);
+            EXCESS(Arg(&__i1, card - size), __text + 18672 /* "cell" */, 4);
+            SIGERR(__text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
+            CHKOUT(__text + 18776 /* "COPYD" */, 5);
             return;
         }
 
-        CHKOUT(_text + 18776 /* "COPYD" */, 5);
+        CHKOUT(__text + 18776 /* "COPYD" */, 5);
         return;
     }
 }

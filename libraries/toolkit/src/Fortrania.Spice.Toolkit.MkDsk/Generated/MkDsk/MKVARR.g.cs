@@ -33,9 +33,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MKVARR()
     {
-        byte* _state = _stateMemory.Allocate(8000);
-        _state_MKVARR = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8000);
+        _state_MKVARR = __state;
+        return __state;
     }
 
     // $Procedure MKVARR ( MKDSK: make vertex array from grid data )
@@ -378,23 +378,23 @@ public unsafe partial class MkDskMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recsys = 3;
         const int bufsiz = 1000;
-        byte* _state = _state_MKVARR;
-        if (_state == null)
+        byte* __state = _state_MKVARR;
+        if (__state == null)
         {
-            _state = _load_MKVARR();
+            __state = _load_MKVARR();
         }
-        double* values = (double*)(_state + 0);
+        double* values = (double*)(__state + 0);
         double ascale = 0;
-        byte* _locals = _region.Start + 3120;
+        byte* __locals = _region.Start + 3120;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* coords = (double*)_locals;
+        double* coords = (double*)__locals;
         double corscl = 0;
         double dscale = 0;
         double height = 0;
@@ -414,8 +414,8 @@ public unsafe partial class MkDskMain
         int row = 0;
         int total = 0;
         int done = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int rowmaj_value = *rowmaj;
         int topdwn_value = *topdwn;
@@ -428,17 +428,17 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 2240 /* "MKVARR" */, 6);
+        _SpiceLib.CHKIN(__text + 2240 /* "MKVARR" */, 6);
 
         //
         // Compute unit scales.
         //
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), aunits, aunits_len, _text + 1368 /* "RADIANS" */, 7, &ascale);
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), dunits, dunits_len, _text + 2248 /* "KM" */, 2, &dscale);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), aunits, aunits_len, __text + 1368 /* "RADIANS" */, 7, &ascale);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), dunits, dunits_len, __text + 2248 /* "KM" */, 2, &dscale);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+            _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
             return;
         }
 
@@ -472,11 +472,11 @@ public unsafe partial class MkDskMain
         //
         if (nv > *maxnv)
         {
-            _SpiceLib.SETMSG(_text + 2256 /* "Room for # vertices is needed; amount available is #." */, 53);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &nv);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, maxnv);
-            _SpiceLib.SIGERR(_text + 2312 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+            _SpiceLib.SETMSG(__text + 2256 /* "Room for # vertices is needed; amount available is #." */, 53);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &nv);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, maxnv);
+            _SpiceLib.SIGERR(__text + 2312 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
             return;
         }
 
@@ -484,11 +484,11 @@ public unsafe partial class MkDskMain
         // Fetch data from the input file; distribute it to the
         // vertex array. Grab the first buffer of data:
         //
-        _RDGRD5_core(infile, infile_len, Arg(&_i1, bufsiz), &n, values, &done);
+        _RDGRD5_core(infile, infile_len, Arg(&__i1, bufsiz), &n, values, &done);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+            _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
             return;
         }
 
@@ -499,8 +499,8 @@ public unsafe partial class MkDskMain
             //
             // Distribute the data we've buffered.
             //
-            int _last1 = n;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = n;
+            for (i = 1; i <= __last1; i += 1)
             {
                 total = total + 1;
 
@@ -629,7 +629,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+                    _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
                     return;
                 }
 
@@ -647,7 +647,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+                    _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
                     return;
                 }
             }
@@ -660,7 +660,7 @@ public unsafe partial class MkDskMain
             //
             if (!(done != 0))
             {
-                _RDGRD5_core(infile, infile_len, Arg(&_i1, bufsiz), &n, values, &done);
+                _RDGRD5_core(infile, infile_len, Arg(&__i1, bufsiz), &n, values, &done);
             }
             else
             {
@@ -669,7 +669,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+                _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
                 return;
             }
         }
@@ -680,19 +680,19 @@ public unsafe partial class MkDskMain
         //
         if (total != nv)
         {
-            _SpiceLib.SETMSG(_text + 2336 /* "Column count = #; row count = #. Expected height values for # vertices but found data for #. Setup file and data file  are inconsistent." */, 136);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, ncols);
+            _SpiceLib.SETMSG(__text + 2336 /* "Column count = #; row count = #. Expected height values for # vertices but found data for #. Setup file and data file  are inconsistent." */, 136);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, ncols);
             ncols_value = *ncols;
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrows);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrows);
             nrows_value = *nrows;
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &nv);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &total);
-            _SpiceLib.SIGERR(_text + 2480 /* "SPICE(INVALIDDATACOUNT)" */, 23);
-            _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &nv);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &total);
+            _SpiceLib.SIGERR(__text + 2480 /* "SPICE(INVALIDDATACOUNT)" */, 23);
+            _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 2240 /* "MKVARR" */, 6);
+        _SpiceLib.CHKOUT(__text + 2240 /* "MKVARR" */, 6);
         return;
     }
 
@@ -700,14 +700,14 @@ public unsafe partial class MkDskMain
     private void _MKVARR_scoped(byte* infile, int infile_len, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* rowmaj, int* topdwn, int* leftrt, int* corsys, double* corpar, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp, int* maxnv, double* verts)
     {
         // MKVARR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MKVARR_core(infile, infile_len, aunits, aunits_len, dunits, dunits_len, rowmaj, topdwn, leftrt, corsys, corpar, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp, maxnv, verts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -253,7 +253,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -273,11 +273,11 @@ public unsafe partial class SpiceLib
         //
         if (*update != 0)
         {
-            CHKIN(_text + 156904 /* "ZZCVPOOL" */, 8);
+            CHKIN(__text + 156904 /* "ZZCVPOOL" */, 8);
 
             CVPOOL(agent, agent_len, update);
 
-            CHKOUT(_text + 156904 /* "ZZCVPOOL" */, 8);
+            CHKOUT(__text + 156904 /* "ZZCVPOOL" */, 8);
         }
 
         return;

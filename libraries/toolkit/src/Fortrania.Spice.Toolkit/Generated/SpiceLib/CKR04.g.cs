@@ -420,7 +420,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ck4dtp = 4;
         const int qavsiz = 7;
         const double ck4pcd = 128.0;
@@ -433,25 +433,25 @@ public unsafe partial class SpiceLib
         double lbnd1 = 0;
         double lbnd2 = 0;
         double rbnd1 = 0;
-        byte* _locals = _region.Start + 152592;
+        byte* __locals = _region.Start + 152592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* dcd = (double*)_locals;
+        double* dcd = (double*)__locals;
         double clkout = 0;
         int numall = 0;
-        int* numcft = (int*)(_locals + 16);
-        int* icd = (int*)(_locals + 44);
+        int* numcft = (int*)(__locals + 16);
+        int* icd = (int*)(__locals + 44);
         int ends = 0;
         int indx = 0;
         int k = 0;
         int nrec = 0;
         int exist = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double sclkdp_value = *sclkdp;
         double tol_value = *tol;
@@ -467,7 +467,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 10600 /* "CKR04" */, 5);
+            _CHKIN_core(__text + 10600 /* "CKR04" */, 5);
         }
 
         //
@@ -489,17 +489,17 @@ public unsafe partial class SpiceLib
         //    ICD(5)  Initial address of segment data
         //    ICD(6)  Final address of segment data
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dcd, icd);
 
         //
         // Check if the segment is type 4. Signal an error if it's not.
         //
         if (icd[2] != ck4dtp)
         {
-            SETMSG(_text + 10608 /* "The segment is not a type 4 segment.  Type is #" */, 47);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
-            _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+            SETMSG(__text + 10608 /* "The segment is not a type 4 segment.  Type is #" */, 47);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
+            _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
             *found = found_value;
             return;
         }
@@ -512,9 +512,9 @@ public unsafe partial class SpiceLib
             //
             if (icd[3] != 1)
             {
-                SETMSG(_text + 10424 /* "Segment does not contain angular velocity data." */, 47);
-                SIGERR(_text + 10472 /* "SPICE(NOAVDATA)" */, 15);
-                _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+                SETMSG(__text + 10424 /* "Segment does not contain angular velocity data." */, 47);
+                SIGERR(__text + 10472 /* "SPICE(NOAVDATA)" */, 15);
+                _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
                 *found = found_value;
                 return;
             }
@@ -534,7 +534,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+            _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
             *found = found_value;
             return;
         }
@@ -551,7 +551,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+                _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
                 *found = found_value;
                 return;
             }
@@ -588,7 +588,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+                    _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
                     *found = found_value;
                     return;
                 }
@@ -636,7 +636,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+                    _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
                     *found = found_value;
                     return;
                 }
@@ -660,11 +660,11 @@ public unsafe partial class SpiceLib
                     // SCLKDP doesn't belong to current interval. Fetch the
                     // next packet.
                     //
-                    _SGFPKT_core(handle, descr, Arg(&_i1, indx + 1), Arg(&_i2, indx + 1), record, &ends);
+                    _SGFPKT_core(handle, descr, Arg(&__i1, indx + 1), Arg(&__i2, indx + 1), record, &ends);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+                        _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
                         *found = found_value;
                         return;
                     }
@@ -728,7 +728,7 @@ public unsafe partial class SpiceLib
             //
             // Decode numbers of polynomial coefficients.
             //
-            ZZCK4D2I(&record[2], Arg(&_i1, qavsiz), Arg(&_d1, ck4pcd), numcft);
+            ZZCK4D2I(&record[2], Arg(&__i1, qavsiz), Arg(&__d1, ck4pcd), numcft);
 
             //
             // Count total number of coefficients.
@@ -766,7 +766,7 @@ public unsafe partial class SpiceLib
         //
         // All done.
         //
-        _CHKOUT_core(_text + 10600 /* "CKR04" */, 5);
+        _CHKOUT_core(__text + 10600 /* "CKR04" */, 5);
 
         *found = found_value;
         return;
@@ -776,14 +776,14 @@ public unsafe partial class SpiceLib
     private void _CKR04_scoped(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* record, int* found)
     {
         // CKR04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKR04_core(handle, descr, sclkdp, tol, needav, record, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

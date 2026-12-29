@@ -261,46 +261,46 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numout = 256;
         const int numbff = 4;
         const int bigi3e = 1;
         const int vaxdfl = 4;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4096];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4096];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 5120;
+        byte* __large = _region.Start + 5120;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[2048];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[2048];
+            __large = __largeOnStack;
         }
-        byte* _e1 = _locals;
-        double* output = (double*)(_e1 + 0);
-        int* ioutp = (int*)(_e1 + 0);
-        byte* _e2 = _locals + 2048;
-        double* compar = (double*)(_e2 + 0);
-        int* icomp = (int*)(_e2 + 0);
-        byte* input = _large;
+        byte* __e1 = __locals;
+        double* output = (double*)(__e1 + 0);
+        int* ioutp = (int*)(__e1 + 0);
+        byte* __e2 = __locals + 2048;
+        double* compar = (double*)(__e2 + 0);
+        int* icomp = (int*)(__e2 + 0);
+        byte* input = __large;
         int i = 0;
         int inbff = 0;
         int j = 0;
         int space = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 469112 /* "F_XLATED" */, 8);
+        _TestUtil.TOPEN(__text + 469112 /* "F_XLATED" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469128 /* "INBFF out of range error" */, 24);
+        _TestUtil.TCASE(__text + 469128 /* "INBFF out of range error" */, 24);
 
         //
         // Setup the inputs and outputs for checking the lower bound.
@@ -322,12 +322,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 95808 /* "SPICE(BUG)" */, 10, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 95808 /* "SPICE(BUG)" */, 10, ok);
 
         //
         // Check to see that OUTPUT was unmodified.
         //
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, compar, Arg(&_i1, numout), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, compar, Arg(&__i1, numout), Arg(&__d1, 0.0), ok);
 
         //
         // Setup the inputs and outputs for checking the upper bound.
@@ -349,17 +349,17 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 95808 /* "SPICE(BUG)" */, 10, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 95808 /* "SPICE(BUG)" */, 10, ok);
 
         //
         // Check to see that OUTPUT was unmodified.
         //
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, compar, Arg(&_i1, numout), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, compar, Arg(&__i1, numout), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469160 /* "LTL-IEEE -- Bad Byte Count BIG-IEEE INPUT" */, 41);
+        _TestUtil.TCASE(__text + 469160 /* "LTL-IEEE -- Bad Byte Count BIG-IEEE INPUT" */, 41);
 
         //
         // Setup the inputs and outputs.
@@ -383,17 +383,17 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 95808 /* "SPICE(BUG)" */, 10, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 95808 /* "SPICE(BUG)" */, 10, ok);
 
         //
         // Check to see that OUTPUT was unmodified.
         //
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, compar, Arg(&_i1, numout), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, compar, Arg(&__i1, numout), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469208 /* "LTL-IEEE -- Not enough SPACE to store OUTPUT" */, 44);
+        _TestUtil.TCASE(__text + 469208 /* "LTL-IEEE -- Not enough SPACE to store OUTPUT" */, 44);
 
         //
         // Setup the inputs and outputs.
@@ -417,17 +417,17 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 95808 /* "SPICE(BUG)" */, 10, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 95808 /* "SPICE(BUG)" */, 10, ok);
 
         //
         // Check to see that OUTPUT was unmodified.
         //
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, compar, Arg(&_i1, numout), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, compar, Arg(&__i1, numout), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469256 /* "LTL-IEEE -- Unsupported INBFF" */, 29);
+        _TestUtil.TCASE(__text + 469256 /* "LTL-IEEE -- Unsupported INBFF" */, 29);
 
         //
         // Setup the inputs and outputs.
@@ -450,17 +450,17 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 95808 /* "SPICE(BUG)" */, 10, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 95808 /* "SPICE(BUG)" */, 10, ok);
 
         //
         // Check to see that OUTPUT was unmodified.
         //
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, compar, Arg(&_i1, numout), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, compar, Arg(&__i1, numout), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469288 /* "LTL-IEEE -- BIG-IEEE Extreme D.P. Values" */, 40);
+        _TestUtil.TCASE(__text + 469288 /* "LTL-IEEE -- BIG-IEEE Extreme D.P. Values" */, 40);
 
         //
         // Setup the inputs and outputs.
@@ -481,7 +481,7 @@ public unsafe partial class TSpiceMain
         //
         // Prepare the INPUT buffer.
         //
-        _T_XLTFWD_core(compar, Arg(&_i1, 2), &inbff, input, 16);
+        _T_XLTFWD_core(compar, Arg(&__i1, 2), &inbff, input, 16);
 
         //
         // Invoke the module.
@@ -491,17 +491,17 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception, we expect none.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check to see that OUTPUT is correct.
         //
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, compar, Arg(&_i1, numout), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, compar, Arg(&__i1, numout), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469336 /* "LTL-IEEE -- BIG-IEEE Bit-Cycle Sequence" */, 39);
+        _TestUtil.TCASE(__text + 469336 /* "LTL-IEEE -- BIG-IEEE Bit-Cycle Sequence" */, 39);
 
         //
         // Setup the inputs and outputs.
@@ -539,7 +539,7 @@ public unsafe partial class TSpiceMain
         //
         // Prepare the INPUT buffer.
         //
-        _T_XLTFWD_core(compar, Arg(&_i1, numout), &inbff, input, 2048);
+        _T_XLTFWD_core(compar, Arg(&__i1, numout), &inbff, input, 2048);
 
         //
         // Invoke the module.
@@ -549,7 +549,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check to see that OUTPUT is as expected.  We will perform
@@ -557,12 +557,12 @@ public unsafe partial class TSpiceMain
         // we inserted into the double precision arrays may not represent
         // real double precision numbers.
         //
-        _TestUtil._CHCKAI_core(_text + 469376 /* "IOUTP" */, 5, ioutp, _text + 1192 /* "=" */, 1, icomp, Arg(&_i1, 2 * numout), ok);
+        _TestUtil._CHCKAI_core(__text + 469376 /* "IOUTP" */, 5, ioutp, __text + 1192 /* "=" */, 1, icomp, Arg(&__i1, 2 * numout), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469384 /* "LTL-IEEE -- BIG-IEEE Byte-Cycle Sequence" */, 40);
+        _TestUtil.TCASE(__text + 469384 /* "LTL-IEEE -- BIG-IEEE Byte-Cycle Sequence" */, 40);
 
         //
         // Setup the inputs and outputs.
@@ -573,8 +573,8 @@ public unsafe partial class TSpiceMain
 
         for (j = 1; j <= 8; j += 1)
         {
-            int _last13 = space;
-            for (i = 1; i <= _last13; i += 1)
+            int __last13 = space;
+            for (i = 1; i <= __last13; i += 1)
             {
                 output[i - 1] = 0.0;
                 compar[i - 1] = 0.0;
@@ -582,16 +582,16 @@ public unsafe partial class TSpiceMain
 
             if (j <= 4)
             {
-                int _last14 = space;
-                for (i = 1; i <= _last14; i += 1)
+                int __last14 = space;
+                for (i = 1; i <= __last14; i += 1)
                 {
                     icomp[2 * i - 1 - 1] = Ishft((i - 1), 8 * (j - 1));
                 }
             }
             else
             {
-                int _last15 = space;
-                for (i = 1; i <= _last15; i += 1)
+                int __last15 = space;
+                for (i = 1; i <= __last15; i += 1)
                 {
                     icomp[2 * i - 1] = Ishft((i - 1), 8 * (j - 5));
                 }
@@ -610,18 +610,18 @@ public unsafe partial class TSpiceMain
             //
             // Check for the absence of an exception.
             //
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Verify that OUTPUT was converted properly.
             //
-            _TestUtil._CHCKAI_core(_text + 469376 /* "IOUTP" */, 5, ioutp, _text + 1192 /* "=" */, 1, icomp, Arg(&_i1, 2 * numout), ok);
+            _TestUtil._CHCKAI_core(__text + 469376 /* "IOUTP" */, 5, ioutp, __text + 1192 /* "=" */, 1, icomp, Arg(&__i1, 2 * numout), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 469432 /* "LTL-IEEE -- BIG-IEEE Miscellaneous Patterns" */, 43);
+        _TestUtil.TCASE(__text + 469432 /* "LTL-IEEE -- BIG-IEEE Miscellaneous Patterns" */, 43);
 
         //
         // Setup the inputs and outputs.
@@ -671,14 +671,14 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compare OUTPUT with the expected results.
         //
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, compar, Arg(&_i1, 15), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, compar, Arg(&__i1, 15), Arg(&__d1, 0.0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 469376 /* "IOUTP" */, 5, &ioutp[30], _text + 1192 /* "=" */, 1, &icomp[30], Arg(&_i1, 2 * numout - 30), ok);
+        _TestUtil._CHCKAI_core(__text + 469376 /* "IOUTP" */, 5, &ioutp[30], __text + 1192 /* "=" */, 1, &icomp[30], Arg(&__i1, 2 * numout - 30), ok);
 
         //
         // Close out the test family.
@@ -691,14 +691,14 @@ public unsafe partial class TSpiceMain
     private void _F_XLATED_scoped(int* ok)
     {
         // F_XLATED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_XLATED_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

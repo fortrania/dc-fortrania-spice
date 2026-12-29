@@ -178,17 +178,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int alen = 0;
         int blen = 0;
         int @short = 0;
-        byte* _locals = _region.Start + 150592;
+        byte* __locals = _region.Start + 150592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* temp = _locals;
+        byte* temp = __locals;
         int i = 0;
 
         //
@@ -201,8 +201,8 @@ public unsafe partial class SpiceLib
         //
         // Keep going until the end of the shorter string is reached.
         //
-        int _last1 = @short;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = @short;
+        for (i = 1; i <= __last1; i += 1)
         {
             *temp = *(a + i - 1);
             *(a + i - 1) = *(b + i - 1);
@@ -215,11 +215,11 @@ public unsafe partial class SpiceLib
         //
         if (alen > @short)
         {
-            Assign(a + @short + 1 - 1, a_len - (@short + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(a + @short + 1 - 1, a_len - (@short + 1) + 1, __text + 488 /* " " */, 1);
         }
         else if (blen > @short)
         {
-            Assign(b + @short + 1 - 1, b_len - (@short + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(b + @short + 1 - 1, b_len - (@short + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         return;
@@ -229,14 +229,14 @@ public unsafe partial class SpiceLib
     private void _SWAPC_scoped(byte* a, int a_len, byte* b, int b_len)
     {
         // SWAPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SWAPC_core(a, a_len, b, b_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

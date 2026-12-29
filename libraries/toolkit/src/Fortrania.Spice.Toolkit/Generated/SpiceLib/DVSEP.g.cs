@@ -379,27 +379,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double dvsep = 0;
         double denom = 0;
         double numr = 0;
-        byte* _locals = _region.Start + 912;
+        byte* __locals = _region.Start + 912;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        double* pcross = (double*)_locals;
-        double* u1 = (double*)(_locals + 24);
-        double* u2 = (double*)(_locals + 72);
-        double _d1 = 0;
+        double* pcross = (double*)__locals;
+        double* u1 = (double*)(__locals + 24);
+        double* u2 = (double*)(__locals + 72);
+        double __d1 = 0;
         if (RETURN())
         {
             dvsep = 0.0;
             return dvsep;
         }
 
-        _CHKIN_core(_text + 46848 /* "DVSEP" */, 5);
+        _CHKIN_core(__text + 46848 /* "DVSEP" */, 5);
 
         //
         // Compute the unit vectors and corresponding time derivatives
@@ -421,7 +421,7 @@ public unsafe partial class SpiceLib
         if (VZERO(pcross))
         {
             dvsep = 0.0;
-            _CHKOUT_core(_text + 46848 /* "DVSEP" */, 5);
+            _CHKOUT_core(__text + 46848 /* "DVSEP" */, 5);
             return dvsep;
         }
 
@@ -440,13 +440,13 @@ public unsafe partial class SpiceLib
         // ZZDIV checks for over- or underflow. Finite precision
         // arithmetic is a pain.
         //
-        dvsep = ZZDIV(Arg(&_d1, -numr), &denom);
+        dvsep = ZZDIV(Arg(&__d1, -numr), &denom);
 
         //
         // Return, the expectation exists that a FAILED() call
         // follows the DVSEP call.
         //
-        _CHKOUT_core(_text + 46848 /* "DVSEP" */, 5);
+        _CHKOUT_core(__text + 46848 /* "DVSEP" */, 5);
 
         return dvsep;
     }
@@ -455,14 +455,14 @@ public unsafe partial class SpiceLib
     private double _DVSEP_scoped(double* s1, double* s2)
     {
         // DVSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _DVSEP_core(s1, s2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

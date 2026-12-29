@@ -94,27 +94,27 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ni = 6;
         const int nd = 2;
         const int scale = 10000;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
+        double* dc = (double*)__locals;
         int i = 0;
-        int* ic = (int*)(_locals + 16);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* ic = (int*)(__locals + 16);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int segno_value = *segno;
-        _SpiceLib.CHKIN(_text + 631704 /* "T_CRCKDS" */, 8);
+        _SpiceLib.CHKIN(__text + 631704 /* "T_CRCKDS" */, 8);
 
-        _SpiceLib.CLEARI(Arg(&_i1, ni), ic);
-        _SpiceLib.CLEARD(Arg(&_i1, nd), dc);
+        _SpiceLib.CLEARI(Arg(&__i1, ni), ic);
+        _SpiceLib.CLEARD(Arg(&__i1, nd), dc);
 
         ic[0] = *inst;
 
@@ -135,23 +135,23 @@ public unsafe partial class TSpiceMain
         dc[0] = *start;
         dc[1] = *stop;
 
-        _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, descr);
+        _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, descr);
 
-        _SpiceLib.CHKOUT(_text + 631704 /* "T_CRCKDS" */, 8);
+        _SpiceLib.CHKOUT(__text + 631704 /* "T_CRCKDS" */, 8);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CRCKDS_scoped(int* segno, int* inst, double* start, double* stop, double* descr, int* gotav)
     {
         // T_CRCKDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CRCKDS_core(segno, inst, start, stop, descr, gotav);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

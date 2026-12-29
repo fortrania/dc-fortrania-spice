@@ -185,7 +185,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lbcell = -5;
         int size = 0;
         int card = 0;
@@ -193,7 +193,7 @@ public unsafe partial class SpiceLib
         int i = 0;
         int trunc = 0;
         int reqlen = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Set up the error processing.
@@ -202,7 +202,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 18664 /* "COPYC" */, 5);
+        CHKIN(__text + 18664 /* "COPYC" */, 5);
 
         //
         // We need the cardinality of the input cell, and the size of
@@ -222,8 +222,8 @@ public unsafe partial class SpiceLib
 
         moved = Math.Min(card, size);
 
-        int _last1 = moved;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = moved;
+        for (i = 1; i <= __last1; i += 1)
         {
             Assign(copy + (i + 5) * copy_len, copy_len, cell + (i + 5) * cell_len, cell_len);
 
@@ -261,9 +261,9 @@ public unsafe partial class SpiceLib
         //
         if (size < card)
         {
-            EXCESS(Arg(&_i1, card - size), _text + 18672 /* "cell" */, 4);
-            SIGERR(_text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
-            CHKOUT(_text + 18664 /* "COPYC" */, 5);
+            EXCESS(Arg(&__i1, card - size), __text + 18672 /* "cell" */, 4);
+            SIGERR(__text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
+            CHKOUT(__text + 18664 /* "COPYC" */, 5);
             return;
         }
 
@@ -273,16 +273,16 @@ public unsafe partial class SpiceLib
         //
         if (trunc != 0)
         {
-            SETMSG(_text + 18680 /* "Length of output cell is #.  Length required to contain result is #." */, 68);
+            SETMSG(__text + 18680 /* "Length of output cell is #.  Length required to contain result is #." */, 68);
 
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, copy_len));
-            ERRINT(_text + 992 /* "#" */, 1, &reqlen);
-            SIGERR(_text + 18752 /* "SPICE(ELEMENTSTOOSHORT)" */, 23);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, copy_len));
+            ERRINT(__text + 992 /* "#" */, 1, &reqlen);
+            SIGERR(__text + 18752 /* "SPICE(ELEMENTSTOOSHORT)" */, 23);
 
-            CHKOUT(_text + 18664 /* "COPYC" */, 5);
+            CHKOUT(__text + 18664 /* "COPYC" */, 5);
             return;
         }
-        CHKOUT(_text + 18664 /* "COPYC" */, 5);
+        CHKOUT(__text + 18664 /* "COPYC" */, 5);
         return;
     }
 }

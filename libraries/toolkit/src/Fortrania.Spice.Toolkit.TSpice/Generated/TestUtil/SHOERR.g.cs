@@ -73,7 +73,7 @@ public unsafe partial class TestUtil
         // $ Declarations
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         // $ Brief_I/O
         //
@@ -144,7 +144,7 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.ERRDEV(_text + 22552 /* "SET" */, 3, _text + 22560 /* "SCREEN" */, 6);
+        _SpiceLib.ERRDEV(__text + 22552 /* "SET" */, 3, __text + 22560 /* "SCREEN" */, 6);
         return;
     }
 }

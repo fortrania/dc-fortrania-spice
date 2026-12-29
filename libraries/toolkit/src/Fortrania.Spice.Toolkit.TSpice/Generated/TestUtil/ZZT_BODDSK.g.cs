@@ -237,7 +237,7 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlon = 1000;
         const int nlat = 500;
         int bodcde = 0;
@@ -247,14 +247,14 @@ public unsafe partial class TestUtil
         int frclid = 0;
         int surfid = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 204576 /* "ZZT_BODDSK" */, 10);
+        _SpiceLib.CHKIN(__text + 204576 /* "ZZT_BODDSK" */, 10);
 
         //
         // Get body ID code.
@@ -263,10 +263,10 @@ public unsafe partial class TestUtil
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 204592 /* "The body name # could not be mapped to an ID code." */, 50);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, body, body_len);
-            _SpiceLib.SIGERR(_text + 204648 /* "SPICE(BODYIDNOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 204576 /* "ZZT_BODDSK" */, 10);
+            _SpiceLib.SETMSG(__text + 204592 /* "The body name # could not be mapped to an ID code." */, 50);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, body, body_len);
+            _SpiceLib.SIGERR(__text + 204648 /* "SPICE(BODYIDNOTFOUND)" */, 21);
+            _SpiceLib.CHKOUT(__text + 204576 /* "ZZT_BODDSK" */, 10);
             return;
         }
 
@@ -277,10 +277,10 @@ public unsafe partial class TestUtil
 
         if (frcode == 0)
         {
-            _SpiceLib.SETMSG(_text + 204672 /* "The frame name # could not be mapped to an ID code." */, 51);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fixref, fixref_len);
-            _SpiceLib.SIGERR(_text + 54568 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _SpiceLib.CHKOUT(_text + 204576 /* "ZZT_BODDSK" */, 10);
+            _SpiceLib.SETMSG(__text + 204672 /* "The frame name # could not be mapped to an ID code." */, 51);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fixref, fixref_len);
+            _SpiceLib.SIGERR(__text + 54568 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _SpiceLib.CHKOUT(__text + 204576 /* "ZZT_BODDSK" */, 10);
             return;
         }
 
@@ -291,7 +291,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 204576 /* "ZZT_BODDSK" */, 10);
+            _SpiceLib.CHKOUT(__text + 204576 /* "ZZT_BODDSK" */, 10);
             return;
         }
 
@@ -300,22 +300,22 @@ public unsafe partial class TestUtil
             //
             // We really don't expect to get here, but....
             //
-            _SpiceLib.SETMSG(_text + 204672 /* "The frame name # could not be mapped to an ID code." */, 51);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fixref, fixref_len);
-            _SpiceLib.SIGERR(_text + 54568 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _SpiceLib.CHKOUT(_text + 204576 /* "ZZT_BODDSK" */, 10);
+            _SpiceLib.SETMSG(__text + 204672 /* "The frame name # could not be mapped to an ID code." */, 51);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fixref, fixref_len);
+            _SpiceLib.SIGERR(__text + 54568 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _SpiceLib.CHKOUT(__text + 204576 /* "ZZT_BODDSK" */, 10);
             return;
         }
 
         if (frcent != bodcde)
         {
-            _SpiceLib.SETMSG(_text + 204728 /* "The frame # is centered at #; the center must coincide with the body # which has ID #." */, 86);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fixref, fixref_len);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &frcent);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, body, body_len);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &bodcde);
-            _SpiceLib.SIGERR(_text + 204816 /* "SPICE(BADFRAMECENTER)" */, 21);
-            _SpiceLib.CHKOUT(_text + 204576 /* "ZZT_BODDSK" */, 10);
+            _SpiceLib.SETMSG(__text + 204728 /* "The frame # is centered at #; the center must coincide with the body # which has ID #." */, 86);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fixref, fixref_len);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &frcent);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, body, body_len);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &bodcde);
+            _SpiceLib.SIGERR(__text + 204816 /* "SPICE(BADFRAMECENTER)" */, 21);
+            _SpiceLib.CHKOUT(__text + 204576 /* "ZZT_BODDSK" */, 10);
             return;
         }
 
@@ -327,11 +327,11 @@ public unsafe partial class TestUtil
         //
         surfid = bodcde;
 
-        T_ELDS2Z(&bodcde, &surfid, fixref, fixref_len, Arg(&_i1, nlon), Arg(&_i2, nlat), dsk, dsk_len);
+        T_ELDS2Z(&bodcde, &surfid, fixref, fixref_len, Arg(&__i1, nlon), Arg(&__i2, nlat), dsk, dsk_len);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 204576 /* "ZZT_BODDSK" */, 10);
+            _SpiceLib.CHKOUT(__text + 204576 /* "ZZT_BODDSK" */, 10);
             return;
         }
 
@@ -350,7 +350,7 @@ public unsafe partial class TestUtil
             *handle = 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 204576 /* "ZZT_BODDSK" */, 10);
+        _SpiceLib.CHKOUT(__text + 204576 /* "ZZT_BODDSK" */, 10);
         return;
     }
 }

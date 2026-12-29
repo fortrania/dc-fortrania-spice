@@ -33,19 +33,19 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CLMGR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(433592);
-        int* first = (int*)(_state + 433428);
-        int* unprep = (int*)(_state + 433432);
-        byte* pvalue = _state + 232912;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(433592);
+        int* first = (int*)(__state + 433428);
+        int* unprep = (int*)(__state + 433432);
+        byte* pvalue = __state + 232912;
         first[0] = 1;
         unprep[0] = 1;
-        Assign(pvalue, 64, _text + 504 /* "CHARACTER*(#)" */, 13);
-        Assign(pvalue + 128, 64, _text + 520 /* "INTEGER" */, 7);
-        Assign(pvalue + 64, 64, _text + 528 /* "DOUBLE PRECISION" */, 16);
-        Assign(pvalue + 192, 64, _text + 552 /* "TIME" */, 4);
-        _state_CLMGR = _state;
-        return _state;
+        Assign(pvalue, 64, __text + 504 /* "CHARACTER*(#)" */, 13);
+        Assign(pvalue + 128, 64, __text + 520 /* "INTEGER" */, 7);
+        Assign(pvalue + 64, 64, __text + 528 /* "DOUBLE PRECISION" */, 16);
+        Assign(pvalue + 192, 64, __text + 552 /* "TIME" */, 4);
+        _state_CLMGR = __state;
+        return __state;
     }
 
     public void CLMGR(byte* name, int name_len, int* id, int* num, int* handle, int* @null, int* indx, int* ctype, int* csize, byte* attr, int attr_len, int* clen, int* iattr, byte* cattr, int cattr_len, int* found, byte* cols, int cols_len, byte* query, int query_len, byte* error, int error_len, int* wdth, byte* corctn, int corctn_len, int* widest)
@@ -259,7 +259,7 @@ public unsafe partial class InspektMain
     // $Procedure CLGAC ( Column, Get attribute character. )
     public void CLGAC(int* id, byte* attr, int attr_len, byte* cattr, int cattr_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
         const int time = 4;
@@ -267,40 +267,40 @@ public unsafe partial class InspektMain
         const int dp = 2;
         const int ch = 1;
         const int var = -1;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* fmts = _state + 8;
-        byte* justs = _state + 51208;
-        byte* aliass = _state + 54408;
-        byte* names = _state + 80008;
-        byte* tables = _state + 105608;
-        byte* cnames = _state + 131208;
-        int* nactiv = (int*)(_state + 156808);
-        int* lenths = (int*)(_state + 156812);
-        int* sizes = (int*)(_state + 158412);
-        int* types = (int*)(_state + 160012);
-        int* widths = (int*)(_state + 161612);
-        int* active = (int*)(_state + 163212);
-        int* indexd = (int*)(_state + 166412);
-        int* nullok = (int*)(_state + 168012);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        byte* pvalue = _state + 232912;
-        byte* tfmt = _state + 233176;
-        int* first = (int*)(_state + 433428);
-        byte* item = _state + 433440;
-        int* i = (int*)(_state + 433528);
-        int* j = (int*)(_state + 433532);
-        int* n = (int*)(_state + 433544);
-        int* start = (int*)(_state + 433556);
-        int* w = (int*)(_state + 433560);
-        int* gotone = (int*)(_state + 433572);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* fmts = __state + 8;
+        byte* justs = __state + 51208;
+        byte* aliass = __state + 54408;
+        byte* names = __state + 80008;
+        byte* tables = __state + 105608;
+        byte* cnames = __state + 131208;
+        int* nactiv = (int*)(__state + 156808);
+        int* lenths = (int*)(__state + 156812);
+        int* sizes = (int*)(__state + 158412);
+        int* types = (int*)(__state + 160012);
+        int* widths = (int*)(__state + 161612);
+        int* active = (int*)(__state + 163212);
+        int* indexd = (int*)(__state + 166412);
+        int* nullok = (int*)(__state + 168012);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        byte* pvalue = __state + 232912;
+        byte* tfmt = __state + 233176;
+        int* first = (int*)(__state + 433428);
+        byte* item = __state + 433440;
+        int* i = (int*)(__state + 433528);
+        int* j = (int*)(__state + 433532);
+        int* n = (int*)(__state + 433544);
+        int* start = (int*)(__state + 433556);
+        int* w = (int*)(__state + 433560);
+        int* gotone = (int*)(__state + 433572);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int id_value = *id;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -346,7 +346,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 560 /* "CLGAC" */, 5);
+        Assign(rname, 6, __text + 560 /* "CLGAC" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -354,9 +354,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -368,11 +368,11 @@ public unsafe partial class InspektMain
 
         if ((id_value < 1) || (id_value > maxnam))
         {
-            _SpiceLib.SETMSG(_text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, maxnam));
-            _SpiceLib.SIGERR(_text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, maxnam));
+            _SpiceLib.SIGERR(__text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -381,10 +381,10 @@ public unsafe partial class InspektMain
 
         if (!(active[id_value - 1] != 0))
         {
-            _SpiceLib.SETMSG(_text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.SIGERR(_text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
+            _SpiceLib.SIGERR(__text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -395,91 +395,91 @@ public unsafe partial class InspektMain
         // See which attribute is requested and load the value into
         // the output string.
         //
-        if (IsEqual(attr, attr_len, _text + 816 /* FMT = "FORMAT" */, 6))
+        if (IsEqual(attr, attr_len, __text + 816 /* FMT = "FORMAT" */, 6))
         {
-            if (IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7))
+            if (IsEqual(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7))
             {
                 if (types[id_value - 1] == time)
                 {
-                    Assign(item, 64, _text + 832 /* "TIMEFMT" */, 7);
+                    Assign(item, 64, __text + 832 /* "TIMEFMT" */, 7);
                 }
                 else if (types[id_value - 1] == @int)
                 {
-                    Assign(item, 64, _text + 840 /* "INTFMT" */, 6);
+                    Assign(item, 64, __text + 840 /* "INTFMT" */, 6);
                 }
                 else if (types[id_value - 1] == dp)
                 {
-                    Assign(item, 64, _text + 848 /* "DPFMT" */, 5);
+                    Assign(item, 64, __text + 848 /* "DPFMT" */, 5);
                 }
                 else if (types[id_value - 1] == ch)
                 {
-                    Assign(item, 64, _text + 856 /* "CHFMT" */, 5);
+                    Assign(item, 64, __text + 856 /* "CHFMT" */, 5);
                 }
 
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, item, 64, n, cattr, cattr_len);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, item, 64, n, cattr, cattr_len);
             }
             else
             {
                 Assign(cattr, cattr_len, fmts + (id_value - 1) * 128, 128);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 872 /* TYPE = "TYPE" */, 4))
+        else if (IsEqual(attr, attr_len, __text + 872 /* TYPE = "TYPE" */, 4))
         {
             if (lenths[id_value - 1] > 0)
             {
-                _SpiceLib.REPMI(pvalue + (types[id_value - 1] - 1) * 64, 64, _text + 704 /* "#" */, 1, &lenths[id_value - 1], cattr, cattr_len);
+                _SpiceLib.REPMI(pvalue + (types[id_value - 1] - 1) * 64, 64, __text + 704 /* "#" */, 1, &lenths[id_value - 1], cattr, cattr_len);
             }
             else
             {
-                _SpiceLib.REPMC(pvalue + (types[id_value - 1] - 1) * 64, 64, _text + 704 /* "#" */, 1, _text + 880 /* "*" */, 1, cattr, cattr_len);
+                _SpiceLib.REPMC(pvalue + (types[id_value - 1] - 1) * 64, 64, __text + 704 /* "#" */, 1, __text + 880 /* "*" */, 1, cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 888 /* CID = "ID" */, 2))
+        else if (IsEqual(attr, attr_len, __text + 888 /* CID = "ID" */, 2))
         {
             _SpiceLib.INTSTR(id, cattr, cattr_len);
             id_value = *id;
         }
-        else if (IsEqual(attr, attr_len, _text + 896 /* ALIAS = "ALIAS" */, 5))
+        else if (IsEqual(attr, attr_len, __text + 896 /* ALIAS = "ALIAS" */, 5))
         {
             Assign(cattr, cattr_len, aliass + (id_value - 1) * 64, 64);
         }
-        else if (IsEqual(attr, attr_len, _text + 904 /* TABVAL = "TABLE" */, 5))
+        else if (IsEqual(attr, attr_len, __text + 904 /* TABVAL = "TABLE" */, 5))
         {
             Assign(cattr, cattr_len, tables + (id_value - 1) * 64, 64);
         }
-        else if (IsEqual(attr, attr_len, _text + 912 /* JUST = "JUSTIFICATION" */, 13))
+        else if (IsEqual(attr, attr_len, __text + 912 /* JUST = "JUSTIFICATION" */, 13))
         {
             Assign(cattr, cattr_len, justs + (id_value - 1) * 8, 8);
         }
-        else if (IsEqual(attr, attr_len, _text + 928 /* CNAME = "COLNAM" */, 6))
+        else if (IsEqual(attr, attr_len, __text + 928 /* CNAME = "COLNAM" */, 6))
         {
             Assign(cattr, cattr_len, cnames + (id_value - 1) * 64, 64);
         }
-        else if (IsEqual(attr, attr_len, _text + 936 /* WIDTH = "WIDTH" */, 5))
+        else if (IsEqual(attr, attr_len, __text + 936 /* WIDTH = "WIDTH" */, 5))
         {
-            if (types[id_value - 1] == time && IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7) && widths[id_value - 1] < 0)
+            if (types[id_value - 1] == time && IsEqual(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7) && widths[id_value - 1] < 0)
             {
                 *w = 32;
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 832 /* "TIMEFMT" */, 7, n, tfmt, 128);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 832 /* "TIMEFMT" */, 7, n, tfmt, 128);
                 NSPCHT(tfmt, 128, w);
                 _SpiceLib.INTSTR(w, cattr, cattr_len);
             }
-            else if (IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7))
+            else if (IsEqual(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7))
             {
                 if (types[id_value - 1] == @int)
                 {
-                    Assign(item, 64, _text + 840 /* "INTFMT" */, 6);
+                    Assign(item, 64, __text + 840 /* "INTFMT" */, 6);
                 }
                 else if (types[id_value - 1] == dp)
                 {
-                    Assign(item, 64, _text + 848 /* "DPFMT" */, 5);
+                    Assign(item, 64, __text + 848 /* "DPFMT" */, 5);
                 }
                 else if (types[id_value - 1] == ch)
                 {
-                    Assign(item, 64, _text + 856 /* "CHFMT" */, 5);
+                    Assign(item, 64, __text + 856 /* "CHFMT" */, 5);
                 }
 
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, item, 64, n, tfmt, 128);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, item, 64, n, tfmt, 128);
 
                 *w = Math.Max(8, _SpiceLib.RTRIM(tfmt, 128));
 
@@ -490,51 +490,51 @@ public unsafe partial class InspektMain
                 _SpiceLib.INTSTR(&widths[id_value - 1], cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 944 /* INDXD = "INDEXED" */, 7))
+        else if (IsEqual(attr, attr_len, __text + 944 /* INDXD = "INDEXED" */, 7))
         {
             if (indexd[id_value - 1] != 0)
             {
-                Assign(cattr, cattr_len, _text + 952 /* "YES" */, 3);
+                Assign(cattr, cattr_len, __text + 952 /* "YES" */, 3);
             }
             else
             {
-                Assign(cattr, cattr_len, _text + 960 /* "NO" */, 2);
+                Assign(cattr, cattr_len, __text + 960 /* "NO" */, 2);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 968 /* NOK = "NULLOK" */, 6))
+        else if (IsEqual(attr, attr_len, __text + 968 /* NOK = "NULLOK" */, 6))
         {
             if (nullok[id_value - 1] != 0)
             {
-                Assign(cattr, cattr_len, _text + 952 /* "YES" */, 3);
+                Assign(cattr, cattr_len, __text + 952 /* "YES" */, 3);
             }
             else
             {
-                Assign(cattr, cattr_len, _text + 960 /* "NO" */, 2);
+                Assign(cattr, cattr_len, __text + 960 /* "NO" */, 2);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 976 /* SIZE = "SIZE" */, 4))
+        else if (IsEqual(attr, attr_len, __text + 976 /* SIZE = "SIZE" */, 4))
         {
             if (sizes[id_value - 1] == var)
             {
-                Assign(cattr, cattr_len, _text + 984 /* "VARIABLE" */, 8);
+                Assign(cattr, cattr_len, __text + 984 /* "VARIABLE" */, 8);
             }
             else
             {
                 _SpiceLib.INTSTR(&sizes[id_value - 1], cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 1000 /* HNDL = "HANDLES" */, 7))
+        else if (IsEqual(attr, attr_len, __text + 1000 /* HNDL = "HANDLES" */, 7))
         {
             i_value = 1;
-            Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+            Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
 
             //
             // Fetch the first handle associated with this ID.
             //
             _Support.SYPTRI(names + (id_value - 1) * 64, 64, nams, 64, ptrs, hndls, start, n, gotone);
 
-            int _last2 = *start + *n - 1;
-            for (i_value = *start; i_value <= _last2; i_value += 1)
+            int __last2 = *start + *n - 1;
+            for (i_value = *start; i_value <= __last2; i_value += 1)
             {
                 //
                 // Now as long as we get another handle, append it
@@ -543,23 +543,23 @@ public unsafe partial class InspektMain
                 //
                 *j = hndls[i_value + 5];
 
-                _SpiceLib.REPMC(cattr, cattr_len, _text + 704 /* "#" */, 1, _text + 1008 /* "," */, 1, cattr, cattr_len);
-                _SpiceLib.SUFFIX(_text + 704 /* "#" */, 1, Arg(&_i1, 1), cattr, cattr_len);
-                _SpiceLib.REPMI(cattr, cattr_len, _text + 704 /* "#" */, 1, j, cattr, cattr_len);
-                _SpiceLib.SUFFIX(_text + 704 /* "#" */, 1, Arg(&_i1, 0), cattr, cattr_len);
+                _SpiceLib.REPMC(cattr, cattr_len, __text + 704 /* "#" */, 1, __text + 1008 /* "," */, 1, cattr, cattr_len);
+                _SpiceLib.SUFFIX(__text + 704 /* "#" */, 1, Arg(&__i1, 1), cattr, cattr_len);
+                _SpiceLib.REPMI(cattr, cattr_len, __text + 704 /* "#" */, 1, j, cattr, cattr_len);
+                _SpiceLib.SUFFIX(__text + 704 /* "#" */, 1, Arg(&__i1, 0), cattr, cattr_len);
             }
 
-            _SpiceLib.REPMC(cattr, cattr_len, _text + 704 /* "#" */, 1, _text + 16 /* " " */, 1, cattr, cattr_len);
+            _SpiceLib.REPMC(cattr, cattr_len, __text + 704 /* "#" */, 1, __text + 16 /* " " */, 1, cattr, cattr_len);
         }
-        else if (IsEqual(attr, attr_len, _text + 1016 /* NAMVAL = "NAME" */, 4))
+        else if (IsEqual(attr, attr_len, __text + 1016 /* NAMVAL = "NAME" */, 4))
         {
             Assign(cattr, cattr_len, names + (id_value - 1) * 64, 64);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 1024 /* "The attribute requested, #, is not a recognized column attribute. " */, 66);
-            _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, attr, attr_len);
-            _SpiceLib.SIGERR(_text + 1096 /* "INSPEKT(UNKNOWNCOLATTRIBUTE)" */, 28);
+            _SpiceLib.SETMSG(__text + 1024 /* "The attribute requested, #, is not a recognized column attribute. " */, 66);
+            _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, attr, attr_len);
+            _SpiceLib.SIGERR(__text + 1096 /* "INSPEKT(UNKNOWNCOLATTRIBUTE)" */, 28);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -575,37 +575,37 @@ public unsafe partial class InspektMain
     // $Procedure CLGAI ( Column, get attribute integer )
     public void CLGAI(int* id, byte* attr, int attr_len, int* num, int* iattr)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
         const int time = 4;
         const int @int = 3;
         const int dp = 2;
         const int ch = 1;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* fmts = _state + 8;
-        byte* names = _state + 80008;
-        int* nactiv = (int*)(_state + 156808);
-        int* sizes = (int*)(_state + 158412);
-        int* types = (int*)(_state + 160012);
-        int* widths = (int*)(_state + 161612);
-        int* active = (int*)(_state + 163212);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        byte* tfmt = _state + 233176;
-        int* first = (int*)(_state + 433428);
-        byte* item = _state + 433440;
-        int* i = (int*)(_state + 433528);
-        int* n = (int*)(_state + 433544);
-        int* w = (int*)(_state + 433560);
-        int* gotone = (int*)(_state + 433572);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* fmts = __state + 8;
+        byte* names = __state + 80008;
+        int* nactiv = (int*)(__state + 156808);
+        int* sizes = (int*)(__state + 158412);
+        int* types = (int*)(__state + 160012);
+        int* widths = (int*)(__state + 161612);
+        int* active = (int*)(__state + 163212);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        byte* tfmt = __state + 233176;
+        int* first = (int*)(__state + 433428);
+        byte* item = __state + 433440;
+        int* i = (int*)(__state + 433528);
+        int* n = (int*)(__state + 433544);
+        int* w = (int*)(__state + 433560);
+        int* gotone = (int*)(__state + 433572);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int id_value = *id;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -653,7 +653,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 1128 /* "CLGAI" */, 5);
+        Assign(rname, 6, __text + 1128 /* "CLGAI" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -661,9 +661,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -675,11 +675,11 @@ public unsafe partial class InspektMain
 
         if ((id_value < 1) || (id_value > maxnam))
         {
-            _SpiceLib.SETMSG(_text + 1136 /* "The ID, #, used to specify a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 129);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 1136 /* "The ID, #, used to specify a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 129);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, maxnam));
-            _SpiceLib.SIGERR(_text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, maxnam));
+            _SpiceLib.SIGERR(__text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -689,10 +689,10 @@ public unsafe partial class InspektMain
 
         if (!(active[id_value - 1] != 0))
         {
-            _SpiceLib.SETMSG(_text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.SIGERR(_text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
+            _SpiceLib.SIGERR(__text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -708,38 +708,38 @@ public unsafe partial class InspektMain
         //
         *num = 1;
 
-        if (IsEqual(attr, attr_len, _text + 888 /* CID = "ID" */, 2))
+        if (IsEqual(attr, attr_len, __text + 888 /* CID = "ID" */, 2))
         {
             iattr[0] = id_value;
         }
-        else if (IsEqual(attr, attr_len, _text + 936 /* WIDTH = "WIDTH" */, 5))
+        else if (IsEqual(attr, attr_len, __text + 936 /* WIDTH = "WIDTH" */, 5))
         {
-            if (types[id_value - 1] == time && IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7) && widths[id_value - 1] < 0)
+            if (types[id_value - 1] == time && IsEqual(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7) && widths[id_value - 1] < 0)
             {
                 w_value = 32;
-                Assign(item, 64, _text + 832 /* "TIMEFMT" */, 7);
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, item, 64, n, tfmt, 128);
+                Assign(item, 64, __text + 832 /* "TIMEFMT" */, 7);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, item, 64, n, tfmt, 128);
                 *w = w_value;
                 NSPCHT(tfmt, 128, w);
                 w_value = *w;
                 iattr[0] = w_value;
             }
-            else if (IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7))
+            else if (IsEqual(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7))
             {
                 if (types[id_value - 1] == @int)
                 {
-                    Assign(item, 64, _text + 840 /* "INTFMT" */, 6);
+                    Assign(item, 64, __text + 840 /* "INTFMT" */, 6);
                 }
                 else if (types[id_value - 1] == dp)
                 {
-                    Assign(item, 64, _text + 848 /* "DPFMT" */, 5);
+                    Assign(item, 64, __text + 848 /* "DPFMT" */, 5);
                 }
                 else if (types[id_value - 1] == ch)
                 {
-                    Assign(item, 64, _text + 856 /* "CHFMT" */, 5);
+                    Assign(item, 64, __text + 856 /* "CHFMT" */, 5);
                 }
 
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, item, 64, n, tfmt, 128);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, item, 64, n, tfmt, 128);
 
                 w_value = Math.Max(8, _SpiceLib.RTRIM(tfmt, 128));
                 iattr[0] = w_value;
@@ -749,23 +749,23 @@ public unsafe partial class InspektMain
                 iattr[0] = widths[id_value - 1];
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 976 /* SIZE = "SIZE" */, 4))
+        else if (IsEqual(attr, attr_len, __text + 976 /* SIZE = "SIZE" */, 4))
         {
             iattr[0] = sizes[id_value - 1];
         }
-        else if (IsEqual(attr, attr_len, _text + 1000 /* HNDL = "HANDLES" */, 7))
+        else if (IsEqual(attr, attr_len, __text + 1000 /* HNDL = "HANDLES" */, 7))
         {
             _SpiceLib.SYGETI(names + (id_value - 1) * 64, 64, nams, 64, ptrs, hndls, num, iattr, gotone);
         }
-        else if (IsEqual(attr, attr_len, _text + 872 /* TYPE = "TYPE" */, 4))
+        else if (IsEqual(attr, attr_len, __text + 872 /* TYPE = "TYPE" */, 4))
         {
             iattr[0] = types[id_value - 1];
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 1272 /* "The attribute requested, #, is not a recognized integer column attribute. " */, 74);
-            _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, attr, attr_len);
-            _SpiceLib.SIGERR(_text + 1096 /* "INSPEKT(UNKNOWNCOLATTRIBUTE)" */, 28);
+            _SpiceLib.SETMSG(__text + 1272 /* "The attribute requested, #, is not a recognized integer column attribute. " */, 74);
+            _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, attr, attr_len);
+            _SpiceLib.SIGERR(__text + 1096 /* "INSPEKT(UNKNOWNCOLATTRIBUTE)" */, 28);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -783,7 +783,7 @@ public unsafe partial class InspektMain
     // $Procedure      CLNEW ( Allocate a new column )
     public void CLNEW(byte* name, int name_len, int* handle, int* ctype, int* clen, int* widest, int* csize, int* indx, int* @null, int* id)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
         const int ch = 1;
@@ -791,44 +791,44 @@ public unsafe partial class InspektMain
         const int time = 4;
         const int dp = 2;
         const int dwdth = 22;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* fmts = _state + 8;
-        byte* justs = _state + 51208;
-        byte* aliass = _state + 54408;
-        byte* names = _state + 80008;
-        byte* tables = _state + 105608;
-        byte* cnames = _state + 131208;
-        int* nactiv = (int*)(_state + 156808);
-        int* lenths = (int*)(_state + 156812);
-        int* sizes = (int*)(_state + 158412);
-        int* types = (int*)(_state + 160012);
-        int* widths = (int*)(_state + 161612);
-        int* active = (int*)(_state + 163212);
-        int* indexd = (int*)(_state + 166412);
-        int* nullok = (int*)(_state + 168012);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* amount = (int*)(_state + 229248);
-        int* aquery = (int*)(_state + 230848);
-        int* nqids = (int*)(_state + 430220);
-        int* first = (int*)(_state + 433428);
-        int* i = (int*)(_state + 433528);
-        int* n = (int*)(_state + 433544);
-        int* te = (int*)(_state + 433548);
-        int* nb = (int*)(_state + 433552);
-        int* start = (int*)(_state + 433556);
-        int* gotone = (int*)(_state + 433572);
-        int* gotfre = (int*)(_state + 433576);
-        int* ok = (int*)(_state + 433584);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* rname = __state + 0;
+        byte* fmts = __state + 8;
+        byte* justs = __state + 51208;
+        byte* aliass = __state + 54408;
+        byte* names = __state + 80008;
+        byte* tables = __state + 105608;
+        byte* cnames = __state + 131208;
+        int* nactiv = (int*)(__state + 156808);
+        int* lenths = (int*)(__state + 156812);
+        int* sizes = (int*)(__state + 158412);
+        int* types = (int*)(__state + 160012);
+        int* widths = (int*)(__state + 161612);
+        int* active = (int*)(__state + 163212);
+        int* indexd = (int*)(__state + 166412);
+        int* nullok = (int*)(__state + 168012);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* amount = (int*)(__state + 229248);
+        int* aquery = (int*)(__state + 230848);
+        int* nqids = (int*)(__state + 430220);
+        int* first = (int*)(__state + 433428);
+        int* i = (int*)(__state + 433528);
+        int* n = (int*)(__state + 433544);
+        int* te = (int*)(__state + 433548);
+        int* nb = (int*)(__state + 433552);
+        int* start = (int*)(__state + 433556);
+        int* gotone = (int*)(__state + 433572);
+        int* gotfre = (int*)(__state + 433576);
+        int* ok = (int*)(__state + 433584);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ctype_value = *ctype;
         int clen_value = *clen;
@@ -864,7 +864,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 1352 /* "CLNEW" */, 5);
+        Assign(rname, 6, __text + 1352 /* "CLNEW" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -872,9 +872,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             nactiv_value = 0;
 
@@ -943,7 +943,7 @@ public unsafe partial class InspektMain
             //
             if (ctype_value == ch)
             {
-                widths[id_value - 1] = _SpiceLib.BRCKTI(Arg(&_i1, Math.Max(widths[id_value - 1], *widest)), Arg(&_i2, 8), Arg(&_i3, 40));
+                widths[id_value - 1] = _SpiceLib.BRCKTI(Arg(&__i1, Math.Max(widths[id_value - 1], *widest)), Arg(&__i2, 8), Arg(&__i3, 40));
             }
 
             //
@@ -977,7 +977,7 @@ public unsafe partial class InspektMain
             //
             // We need to parse the table name from the from the column name.
             //
-            te_value = Index(name, name_len, _text + 1360 /* "." */, 1) - 1;
+            te_value = Index(name, name_len, __text + 1360 /* "." */, 1) - 1;
             nb_value = te_value + 2;
 
             if (te_value > 1)
@@ -986,10 +986,10 @@ public unsafe partial class InspektMain
             }
             else
             {
-                Assign(tables + (id_value - 1) * 64, 64, _text + 16 /* " " */, 1);
+                Assign(tables + (id_value - 1) * 64, 64, __text + 16 /* " " */, 1);
             }
 
-            _SpiceLib.SYPUTI(name, name_len, handle, Arg(&_i1, 1), nams, 64, ptrs, hndls);
+            _SpiceLib.SYPUTI(name, name_len, handle, Arg(&__i1, 1), nams, 64, ptrs, hndls);
 
             //
             // Finally, set the default values for this column
@@ -1007,36 +1007,36 @@ public unsafe partial class InspektMain
 
             if (ctype_value == @int)
             {
-                Assign(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7);
+                Assign(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7);
                 widths[id_value - 1] = Math.Max(8, _SpiceLib.RTRIM(fmts + (id_value - 1) * 128, 128));
-                Assign(justs + (id_value - 1) * 8, 8, _text + 1368 /* "RIGHT" */, 5);
+                Assign(justs + (id_value - 1) * 8, 8, __text + 1368 /* "RIGHT" */, 5);
             }
             else if (ctype_value == time)
             {
-                Assign(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7);
+                Assign(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7);
                 widths[id_value - 1] = -1;
-                Assign(justs + (id_value - 1) * 8, 8, _text + 1376 /* "LEFT" */, 4);
+                Assign(justs + (id_value - 1) * 8, 8, __text + 1376 /* "LEFT" */, 4);
             }
             else if (ctype_value == dp)
             {
-                Assign(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7);
+                Assign(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7);
                 widths[id_value - 1] = dwdth;
-                Assign(justs + (id_value - 1) * 8, 8, _text + 1368 /* "RIGHT" */, 5);
+                Assign(justs + (id_value - 1) * 8, 8, __text + 1368 /* "RIGHT" */, 5);
             }
             else if (ctype_value == ch)
             {
                 //
                 // This must be a character type of column.
-                widths[id_value - 1] = _SpiceLib.BRCKTI(widest, Arg(&_i1, 8), Arg(&_i2, 40));
-                Assign(fmts + (id_value - 1) * 128, 128, _text + 16 /* " " */, 1);
-                Assign(justs + (id_value - 1) * 8, 8, _text + 1376 /* "LEFT" */, 4);
+                widths[id_value - 1] = _SpiceLib.BRCKTI(widest, Arg(&__i1, 8), Arg(&__i2, 40));
+                Assign(fmts + (id_value - 1) * 128, 128, __text + 16 /* " " */, 1);
+                Assign(justs + (id_value - 1) * 8, 8, __text + 1376 /* "LEFT" */, 4);
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 1384 /* "The column type supplied is not one of the recognized column types. The value supplied was #. " */, 94);
-                _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, ctype);
+                _SpiceLib.SETMSG(__text + 1384 /* "The column type supplied is not one of the recognized column types. The value supplied was #. " */, 94);
+                _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, ctype);
                 ctype_value = *ctype;
-                _SpiceLib.SIGERR(_text + 1480 /* "INSPEKT(BADCOLUMNTYPE)" */, 22);
+                _SpiceLib.SIGERR(__text + 1480 /* "INSPEKT(BADCOLUMNTYPE)" */, 22);
                 _SpiceLib.CHKOUT(rname, 6);
                 *id = id_value;
                 *nactiv = nactiv_value;
@@ -1055,8 +1055,8 @@ public unsafe partial class InspektMain
             // The tables must be full.  There's nothing we can do but
             // signal an error.
             //
-            _SpiceLib.SETMSG(_text + 1504 /* "There is no room left for creating another column in the column manager.  To remedy this situation, you might try unloading some of the loaded E-kernels.  If this is not a viable option, the parameter, MAXNAM , (it controls the maximum number ofcolumns that can be maintained by the column manager) will need to be increased. Unfortunately, this means editing source code and rebuilding INSPEKT.  We at NAIF apologize for this inconvenience and ask that you notify us of this problem. " */, 485);
-            _SpiceLib.SIGERR(_text + 1992 /* "INSPEKT(COLUMNBUFFERFULL)" */, 25);
+            _SpiceLib.SETMSG(__text + 1504 /* "There is no room left for creating another column in the column manager.  To remedy this situation, you might try unloading some of the loaded E-kernels.  If this is not a viable option, the parameter, MAXNAM , (it controls the maximum number ofcolumns that can be maintained by the column manager) will need to be increased. Unfortunately, this means editing source code and rebuilding INSPEKT.  We at NAIF apologize for this inconvenience and ask that you notify us of this problem. " */, 485);
+            _SpiceLib.SIGERR(__text + 1992 /* "INSPEKT(COLUMNBUFFERFULL)" */, 25);
             _SpiceLib.CHKOUT(rname, 6);
             *id = id_value;
             *nactiv = nactiv_value;
@@ -1109,24 +1109,24 @@ public unsafe partial class InspektMain
     // $Procedure CLNID ( Column, Get N'th ID )
     public void CLNID(int* num, int* id, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        int* nactiv = (int*)(_state + 156808);
-        int* active = (int*)(_state + 163212);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* first = (int*)(_state + 433428);
-        int* count = (int*)(_state + 433512);
-        int* i = (int*)(_state + 433528);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        int* nactiv = (int*)(__state + 156808);
+        int* active = (int*)(__state + 163212);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* first = (int*)(__state + 433428);
+        int* count = (int*)(__state + 433512);
+        int* i = (int*)(__state + 433528);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int num_value = *num;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1174,7 +1174,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2024 /* "CLNID" */, 5);
+        Assign(rname, 6, __text + 2024 /* "CLNID" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -1182,9 +1182,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -1225,23 +1225,23 @@ public unsafe partial class InspektMain
     // $Procedure CLNUM ( Column, number active )
     public void CLNUM(int* num)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        int* nactiv = (int*)(_state + 156808);
-        int* active = (int*)(_state + 163212);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* first = (int*)(_state + 433428);
-        int* i = (int*)(_state + 433528);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        int* nactiv = (int*)(__state + 156808);
+        int* active = (int*)(__state + 163212);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* first = (int*)(__state + 433428);
+        int* i = (int*)(__state + 433528);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nactiv_value = *nactiv;
         int first_value = *first;
@@ -1286,7 +1286,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2032 /* "CLNUM" */, 5);
+        Assign(rname, 6, __text + 2032 /* "CLNUM" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -1294,9 +1294,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             nactiv_value = 0;
 
@@ -1318,24 +1318,24 @@ public unsafe partial class InspektMain
     // $Procedure CLN2ID ( Column, translate name to ID )
     public void CLN2ID(byte* name, int name_len, int* id, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* names = _state + 80008;
-        int* nactiv = (int*)(_state + 156808);
-        int* active = (int*)(_state + 163212);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* first = (int*)(_state + 433428);
-        int* i = (int*)(_state + 433528);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* names = __state + 80008;
+        int* nactiv = (int*)(__state + 156808);
+        int* active = (int*)(__state + 163212);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* first = (int*)(__state + 433428);
+        int* i = (int*)(__state + 433528);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         int i_value = *i;
@@ -1379,7 +1379,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2040 /* "CLN2ID" */, 6);
+        Assign(rname, 6, __text + 2040 /* "CLN2ID" */, 6);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -1387,9 +1387,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -1434,33 +1434,33 @@ public unsafe partial class InspektMain
     // $Procedure CLPAC ( Column, put attribute---character)
     public void CLPAC(int* id, byte* attr, int attr_len, byte* cattr, int cattr_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
         const int time = 4;
         const int @int = 3;
         const int dp = 2;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* fmts = _state + 8;
-        byte* justs = _state + 51208;
-        byte* aliass = _state + 54408;
-        int* nactiv = (int*)(_state + 156808);
-        int* types = (int*)(_state + 160012);
-        int* widths = (int*)(_state + 161612);
-        int* active = (int*)(_state + 163212);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        byte* tfmt = _state + 233176;
-        int* first = (int*)(_state + 433428);
-        int* i = (int*)(_state + 433528);
-        int* w = (int*)(_state + 433560);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* fmts = __state + 8;
+        byte* justs = __state + 51208;
+        byte* aliass = __state + 54408;
+        int* nactiv = (int*)(__state + 156808);
+        int* types = (int*)(__state + 160012);
+        int* widths = (int*)(__state + 161612);
+        int* active = (int*)(__state + 163212);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        byte* tfmt = __state + 233176;
+        int* first = (int*)(__state + 433428);
+        int* i = (int*)(__state + 433528);
+        int* w = (int*)(__state + 433560);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int id_value = *id;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1506,7 +1506,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2048 /* "CLPAC" */, 5);
+        Assign(rname, 6, __text + 2048 /* "CLPAC" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -1514,9 +1514,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -1531,11 +1531,11 @@ public unsafe partial class InspektMain
         //
         if ((id_value < 1) || (id_value > maxnam))
         {
-            _SpiceLib.SETMSG(_text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, maxnam));
-            _SpiceLib.SIGERR(_text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, maxnam));
+            _SpiceLib.SIGERR(__text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -1544,17 +1544,17 @@ public unsafe partial class InspektMain
 
         if (!(active[id_value - 1] != 0))
         {
-            _SpiceLib.SETMSG(_text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.SIGERR(_text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
+            _SpiceLib.SIGERR(__text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
             return;
         }
 
-        if (IsEqual(attr, attr_len, _text + 816 /* FMT = "FORMAT" */, 6))
+        if (IsEqual(attr, attr_len, __text + 816 /* FMT = "FORMAT" */, 6))
         {
             //
             // We shall adjust the widths of this column if the format
@@ -1568,9 +1568,9 @@ public unsafe partial class InspektMain
                 _SpiceLib.LJUST(cattr, cattr_len, tfmt, 128);
                 _SpiceLib.UCASE(tfmt, 128, tfmt, 128);
 
-                if (IsEqual(tfmt, 128, _text + 824 /* "DEFAULT" */, 7))
+                if (IsEqual(tfmt, 128, __text + 824 /* "DEFAULT" */, 7))
                 {
-                    Assign(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7);
+                    Assign(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7);
                     widths[id_value - 1] = -1;
                 }
                 else
@@ -1596,9 +1596,9 @@ public unsafe partial class InspektMain
                 _SpiceLib.LJUST(cattr, cattr_len, tfmt, 128);
                 _SpiceLib.UCASE(tfmt, 128, tfmt, 128);
 
-                if (IsEqual(tfmt, 128, _text + 824 /* "DEFAULT" */, 7))
+                if (IsEqual(tfmt, 128, __text + 824 /* "DEFAULT" */, 7))
                 {
-                    Assign(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7);
+                    Assign(fmts + (id_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7);
                     widths[id_value - 1] = -1;
                 }
                 else
@@ -1612,19 +1612,19 @@ public unsafe partial class InspektMain
                 Assign(fmts + (id_value - 1) * 128, 128, cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 896 /* ALIAS = "ALIAS" */, 5))
+        else if (IsEqual(attr, attr_len, __text + 896 /* ALIAS = "ALIAS" */, 5))
         {
             Assign(aliass + (id_value - 1) * 64, 64, cattr, cattr_len);
         }
-        else if (IsEqual(attr, attr_len, _text + 912 /* JUST = "JUSTIFICATION" */, 13))
+        else if (IsEqual(attr, attr_len, __text + 912 /* JUST = "JUSTIFICATION" */, 13))
         {
             Assign(justs + (id_value - 1) * 8, 8, cattr, cattr_len);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 2056 /* "The attribute specified, #, cannotbe set as a character column attribute. " */, 74);
-            _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, attr, attr_len);
-            _SpiceLib.SIGERR(_text + 2136 /* "INSPEKT(UNSETABLECHARATTR)" */, 26);
+            _SpiceLib.SETMSG(__text + 2056 /* "The attribute specified, #, cannotbe set as a character column attribute. " */, 74);
+            _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, attr, attr_len);
+            _SpiceLib.SIGERR(__text + 2136 /* "INSPEKT(UNSETABLECHARATTR)" */, 26);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -1640,24 +1640,24 @@ public unsafe partial class InspektMain
     // $Procedure CLPAI ( Column, put attribute---integer)
     public void CLPAI(int* id, byte* attr, int attr_len, int* iattr)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        int* nactiv = (int*)(_state + 156808);
-        int* widths = (int*)(_state + 161612);
-        int* active = (int*)(_state + 163212);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* first = (int*)(_state + 433428);
-        int* i = (int*)(_state + 433528);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        int* nactiv = (int*)(__state + 156808);
+        int* widths = (int*)(__state + 161612);
+        int* active = (int*)(__state + 163212);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* first = (int*)(__state + 433428);
+        int* i = (int*)(__state + 433528);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int id_value = *id;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1703,7 +1703,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2168 /* "CLPAI" */, 5);
+        Assign(rname, 6, __text + 2168 /* "CLPAI" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -1711,9 +1711,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -1725,11 +1725,11 @@ public unsafe partial class InspektMain
 
         if ((id_value < 1) || (id_value > maxnam))
         {
-            _SpiceLib.SETMSG(_text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, maxnam));
-            _SpiceLib.SIGERR(_text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, maxnam));
+            _SpiceLib.SIGERR(__text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -1738,25 +1738,25 @@ public unsafe partial class InspektMain
 
         if (!(active[id_value - 1] != 0))
         {
-            _SpiceLib.SETMSG(_text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
+            _SpiceLib.SETMSG(__text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
             id_value = *id;
-            _SpiceLib.SIGERR(_text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
+            _SpiceLib.SIGERR(__text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
             return;
         }
 
-        if (IsEqual(attr, attr_len, _text + 936 /* WIDTH = "WIDTH" */, 5))
+        if (IsEqual(attr, attr_len, __text + 936 /* WIDTH = "WIDTH" */, 5))
         {
             widths[id_value - 1] = iattr[0];
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 2176 /* "The attribute specified, #, cannot beset as an integer column attribute. " */, 73);
-            _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, attr, attr_len);
-            _SpiceLib.SIGERR(_text + 1096 /* "INSPEKT(UNKNOWNCOLATTRIBUTE)" */, 28);
+            _SpiceLib.SETMSG(__text + 2176 /* "The attribute specified, #, cannot beset as an integer column attribute. " */, 73);
+            _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, attr, attr_len);
+            _SpiceLib.SIGERR(__text + 1096 /* "INSPEKT(UNKNOWNCOLATTRIBUTE)" */, 28);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -1772,29 +1772,29 @@ public unsafe partial class InspektMain
     // $Procedure CLUNLD ( Column, unload )
     public void CLUNLD(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* names = _state + 80008;
-        int* nactiv = (int*)(_state + 156808);
-        int* active = (int*)(_state + 163212);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* first = (int*)(_state + 433428);
-        int* han = (int*)(_state + 433516);
-        int* i = (int*)(_state + 433528);
-        int* j = (int*)(_state + 433532);
-        int* n = (int*)(_state + 433544);
-        int* start = (int*)(_state + 433556);
-        int* gotone = (int*)(_state + 433572);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* names = __state + 80008;
+        int* nactiv = (int*)(__state + 156808);
+        int* active = (int*)(__state + 163212);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* first = (int*)(__state + 433428);
+        int* han = (int*)(__state + 433516);
+        int* i = (int*)(__state + 433528);
+        int* j = (int*)(__state + 433532);
+        int* n = (int*)(__state + 433544);
+        int* start = (int*)(__state + 433556);
+        int* gotone = (int*)(__state + 433572);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nactiv_value = *nactiv;
         int first_value = *first;
@@ -1842,7 +1842,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2256 /* "CLUNLD" */, 6);
+        Assign(rname, 6, __text + 2256 /* "CLUNLD" */, 6);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -1850,9 +1850,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             nactiv_value = 0;
 
@@ -1895,7 +1895,7 @@ public unsafe partial class InspektMain
                     // with this ID.
                     //
                     *j = j_value;
-                    _SpiceLib.SYTRNI(names + (i_value - 1) * 64, 64, Arg(&_i1, 1), j, nams, 64, ptrs, hndls);
+                    _SpiceLib.SYTRNI(names + (i_value - 1) * 64, 64, Arg(&__i1, 1), j, nams, 64, ptrs, hndls);
                     j_value = *j;
 
                     _SpiceLib.SYPOPI(names + (i_value - 1) * 64, 64, nams, 64, ptrs, hndls, han, gotone);
@@ -1923,68 +1923,68 @@ public unsafe partial class InspektMain
     // $Procedure CLSCOP ( Column set scope )
     public void CLSCOP(byte* cols, int cols_len, byte* query, int query_len, int* csize, int* iattr, int* num, byte* error, int error_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
         const int maxcol = 400;
         const int nkeep = 1;
         const int lastrd = 0;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* aliass = _state + 54408;
-        byte* names = _state + 80008;
-        int* nactiv = (int*)(_state + 156808);
-        int* active = (int*)(_state + 163212);
-        int* avail = (int*)(_state + 164812);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* aquery = (int*)(_state + 230848);
-        byte* errmsg = _state + 231880;
-        int* errptr = (int*)(_state + 232904);
-        int* scope = (int*)(_state + 233168);
-        int* currnt = (int*)(_state + 233172);
-        int* eqryi = (int*)(_state + 259428);
-        byte* eqryc = _state + 370928;
-        double* eqryd = (double*)(_state + 372928);
-        byte* marks = _state + 373728;
-        int* nmarks = (int*)(_state + 373732);
-        int* mrklen = (int*)(_state + 373736);
-        int* pnters = (int*)(_state + 373740);
-        int* qbeg = (int*)(_state + 373760);
-        int* qend = (int*)(_state + 375360);
-        int* ident = (int*)(_state + 376960);
-        int* ntokns = (int*)(_state + 378560);
-        int* keep = (int*)(_state + 378564);
-        byte* mycol = _state + 378568;
-        byte* myalis = _state + 378696;
-        byte* qcol = _state + 378760;
-        byte* lname = _state + 378824;
-        byte* qalias = _state + 378888;
-        byte* qcolmn = _state + 404488;
-        byte* table = _state + 430088;
-        byte* talias = _state + 430152;
-        int* colidx = (int*)(_state + 430216);
-        int* nqids = (int*)(_state + 430220);
-        int* qcids = (int*)(_state + 430224);
-        int* qtindx = (int*)(_state + 431824);
-        int* tabidx = (int*)(_state + 433424);
-        int* first = (int*)(_state + 433428);
-        int* unprep = (int*)(_state + 433432);
-        int* b = (int*)(_state + 433520);
-        int* e = (int*)(_state + 433524);
-        int* i = (int*)(_state + 433528);
-        int* j = (int*)(_state + 433532);
-        int* l = (int*)(_state + 433536);
-        int* myid = (int*)(_state + 433540);
-        int* start = (int*)(_state + 433556);
-        int* badqry = (int*)(_state + 433564);
-        int* gotit = (int*)(_state + 433568);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* aliass = __state + 54408;
+        byte* names = __state + 80008;
+        int* nactiv = (int*)(__state + 156808);
+        int* active = (int*)(__state + 163212);
+        int* avail = (int*)(__state + 164812);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* aquery = (int*)(__state + 230848);
+        byte* errmsg = __state + 231880;
+        int* errptr = (int*)(__state + 232904);
+        int* scope = (int*)(__state + 233168);
+        int* currnt = (int*)(__state + 233172);
+        int* eqryi = (int*)(__state + 259428);
+        byte* eqryc = __state + 370928;
+        double* eqryd = (double*)(__state + 372928);
+        byte* marks = __state + 373728;
+        int* nmarks = (int*)(__state + 373732);
+        int* mrklen = (int*)(__state + 373736);
+        int* pnters = (int*)(__state + 373740);
+        int* qbeg = (int*)(__state + 373760);
+        int* qend = (int*)(__state + 375360);
+        int* ident = (int*)(__state + 376960);
+        int* ntokns = (int*)(__state + 378560);
+        int* keep = (int*)(__state + 378564);
+        byte* mycol = __state + 378568;
+        byte* myalis = __state + 378696;
+        byte* qcol = __state + 378760;
+        byte* lname = __state + 378824;
+        byte* qalias = __state + 378888;
+        byte* qcolmn = __state + 404488;
+        byte* table = __state + 430088;
+        byte* talias = __state + 430152;
+        int* colidx = (int*)(__state + 430216);
+        int* nqids = (int*)(__state + 430220);
+        int* qcids = (int*)(__state + 430224);
+        int* qtindx = (int*)(__state + 431824);
+        int* tabidx = (int*)(__state + 433424);
+        int* first = (int*)(__state + 433428);
+        int* unprep = (int*)(__state + 433432);
+        int* b = (int*)(__state + 433520);
+        int* e = (int*)(__state + 433524);
+        int* i = (int*)(__state + 433528);
+        int* j = (int*)(__state + 433532);
+        int* l = (int*)(__state + 433536);
+        int* myid = (int*)(__state + 433540);
+        int* start = (int*)(__state + 433556);
+        int* badqry = (int*)(__state + 433564);
+        int* gotit = (int*)(__state + 433568);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int num_value = *num;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2062,7 +2062,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2264 /* "CLSCOP" */, 6);
+        Assign(rname, 6, __text + 2264 /* "CLSCOP" */, 6);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -2070,9 +2070,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -2092,8 +2092,8 @@ public unsafe partial class InspektMain
         {
             qcids[i_value - 1] = -1;
             qtindx[i_value - 1] = 0;
-            Assign(qalias + (i_value - 1) * 64, 64, _text + 2272 /* "<bad alias>" */, 11);
-            Assign(qcolmn + (i_value - 1) * 64, 64, _text + 16 /* " " */, 1);
+            Assign(qalias + (i_value - 1) * 64, 64, __text + 2272 /* "<bad alias>" */, 11);
+            Assign(qcolmn + (i_value - 1) * 64, 64, __text + 16 /* " " */, 1);
         }
 
         //
@@ -2110,7 +2110,7 @@ public unsafe partial class InspektMain
             *csize = 0;
             nqids_value = 0;
 
-            _SpiceLib.PREFIX(_text + 2288 /* "CLSCOP:" */, 7, Arg(&_i1, 1), error, error_len);
+            _SpiceLib.PREFIX(__text + 2288 /* "CLSCOP:" */, 7, Arg(&__i1, 1), error, error_len);
             _SpiceLib.CHKOUT(rname, 6);
             *num = num_value;
             *nqids = nqids_value;
@@ -2131,9 +2131,9 @@ public unsafe partial class InspektMain
         // that are requested.  There are two cases.  Wildcard requests
         // and explicit lists.
         //
-        if (IsEqual(cols, cols_len, _text + 880 /* "*" */, 1))
+        if (IsEqual(cols, cols_len, __text + 880 /* "*" */, 1))
         {
-            Assign(error, error_len, _text + 2296 /* "CLSCOP: Sorry but we can't handle SELECT * yet." */, 47);
+            Assign(error, error_len, __text + 2296 /* "CLSCOP: Sorry but we can't handle SELECT * yet." */, 47);
         }
         else
         {
@@ -2146,7 +2146,7 @@ public unsafe partial class InspektMain
             {
                 unprep_value = 0;
 
-                Assign(marks, 4, _text + 1008 /* "," */, 1);
+                Assign(marks, 4, __text + 1008 /* "," */, 1);
                 *nmarks = 1;
 
                 //
@@ -2161,9 +2161,9 @@ public unsafe partial class InspektMain
 
             if (*cols == ',')
             {
-                Concat(error, error_len).Add(_text + 2344 /* "There is a column name missing in the set of columns to fetch: \"<column missing here>" */, 85).Add(cols, cols_len).Pad();
+                Concat(error, error_len).Add(__text + 2344 /* "There is a column name missing in the set of columns to fetch: \"<column missing here>" */, 85).Add(cols, cols_len).Pad();
 
-                _SpiceLib.SUFFIX(_text + 2432 /* "\"" */, 1, Arg(&_i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(__text + 2432 /* "\"" */, 1, Arg(&__i1, 1), error, error_len);
                 num_value = 0;
                 *aquery = 0;
                 *csize = 0;
@@ -2185,8 +2185,8 @@ public unsafe partial class InspektMain
             }
 
             *start = 1;
-            _SpiceLib.SCAN(cols, cols_len, marks, 4, mrklen, pnters, Arg(&_i1, maxcol), start, ntokns, ident, qbeg, qend);
-            _Support.SCANSL(keep, Arg(&_i1, nkeep), ntokns, ident, qbeg, qend);
+            _SpiceLib.SCAN(cols, cols_len, marks, 4, mrklen, pnters, Arg(&__i1, maxcol), start, ntokns, ident, qbeg, qend);
+            _Support.SCANSL(keep, Arg(&__i1, nkeep), ntokns, ident, qbeg, qend);
 
             //
             // Now for each of the remaining tokens we should have
@@ -2195,8 +2195,8 @@ public unsafe partial class InspektMain
             // for table index, and name.
             //
 
-            int _last3 = *ntokns;
-            for (l_value = 1; l_value <= _last3; l_value += 1)
+            int __last3 = *ntokns;
+            for (l_value = 1; l_value <= __last3; l_value += 1)
             {
                 //
                 // Take apart this token to get the qualified column
@@ -2206,20 +2206,20 @@ public unsafe partial class InspektMain
                 e_value = qend[l_value - 1];
 
                 Assign(mycol, 128, cols + b_value - 1, e_value - b_value + 1);
-                Assign(myalis, 64, _text + 16 /* " " */, 1);
+                Assign(myalis, 64, __text + 16 /* " " */, 1);
 
-                if (IsEqual(mycol, 128, _text + 16 /* " " */, 1))
+                if (IsEqual(mycol, 128, __text + 16 /* " " */, 1))
                 {
                     if (b_value > 1)
                     {
-                        Concat(error, error_len).Add(_text + 2440 /* "There is a column name missing in the set of columns to fetch: \"" */, 64).Add(cols, b_value - 1).Add(_text + 2512 /* "<column missing here> " */, 22).Add(cols + b_value - 1, cols_len - b_value + 1).Pad();
+                        Concat(error, error_len).Add(__text + 2440 /* "There is a column name missing in the set of columns to fetch: \"" */, 64).Add(cols, b_value - 1).Add(__text + 2512 /* "<column missing here> " */, 22).Add(cols + b_value - 1, cols_len - b_value + 1).Pad();
                     }
                     else
                     {
-                        Concat(error, error_len).Add(_text + 2344 /* "There is a column name missing in the set of columns to fetch: \"<column missing here>" */, 85).Add(cols + b_value - 1, cols_len - b_value + 1).Pad();
+                        Concat(error, error_len).Add(__text + 2344 /* "There is a column name missing in the set of columns to fetch: \"<column missing here>" */, 85).Add(cols + b_value - 1, cols_len - b_value + 1).Pad();
                     }
 
-                    _SpiceLib.SUFFIX(_text + 2432 /* "\"" */, 1, Arg(&_i1, 1), error, error_len);
+                    _SpiceLib.SUFFIX(__text + 2432 /* "\"" */, 1, Arg(&__i1, 1), error, error_len);
                     num_value = 0;
                     *aquery = 0;
                     *csize = 0;
@@ -2265,7 +2265,7 @@ public unsafe partial class InspektMain
                     *csize = 0;
                     nqids_value = 0;
 
-                    _SpiceLib.PREFIX(_text + 2288 /* "CLSCOP:" */, 7, Arg(&_i1, 1), error, error_len);
+                    _SpiceLib.PREFIX(__text + 2288 /* "CLSCOP:" */, 7, Arg(&__i1, 1), error, error_len);
                     _SpiceLib.CHKOUT(rname, 6);
                     *num = num_value;
                     *nqids = nqids_value;
@@ -2287,8 +2287,8 @@ public unsafe partial class InspektMain
                 // it later when we start fetching data.
                 //
                 Assign(qcolmn + (l_value - 1) * 64, 64, lname, 64);
-                _SpiceLib.PREFIX(_text + 1360 /* "." */, 1, Arg(&_i1, 0), lname, 64);
-                _SpiceLib.PREFIX(table, 64, Arg(&_i1, 0), lname, 64);
+                _SpiceLib.PREFIX(__text + 1360 /* "." */, 1, Arg(&__i1, 0), lname, 64);
+                _SpiceLib.PREFIX(table, 64, Arg(&__i1, 0), lname, 64);
 
                 //
                 // Search for this guy in the list of loaded columns.
@@ -2312,10 +2312,10 @@ public unsafe partial class InspektMain
                 //
                 if (!(gotit_value != 0))
                 {
-                    Assign(error, error_len, _text + 2536 /* "A serious problem has occurred.  We got back the qualified name of a column from the EK library, but this column is not listed in the Column Manager's list of columns. This should never happen. The name of the column was: '#', the fully qualified name was: '#'. Please save your log file " */, 288);
+                    Assign(error, error_len, __text + 2536 /* "A serious problem has occurred.  We got back the qualified name of a column from the EK library, but this column is not listed in the Column Manager's list of columns. This should never happen. The name of the column was: '#', the fully qualified name was: '#'. Please save your log file " */, 288);
 
-                    _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, qcolmn + (l_value - 1) * 64, 64, error, error_len);
-                    _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, lname, 64, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 704 /* "#" */, 1, qcolmn + (l_value - 1) * 64, 64, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 704 /* "#" */, 1, lname, 64, error, error_len);
 
                     num_value = 0;
                     *aquery = 0;
@@ -2348,7 +2348,7 @@ public unsafe partial class InspektMain
                 qtindx[l_value - 1] = tabidx_value;
                 iattr[l_value - 1] = l_value;
 
-                if (!IsEqual(myalis, 64, _text + 16 /* " " */, 1))
+                if (!IsEqual(myalis, 64, __text + 16 /* " " */, 1))
                 {
                     //
                     // If the user supplied an alias in the query we use
@@ -2384,7 +2384,7 @@ public unsafe partial class InspektMain
             nqids_value = 0;
             *csize = 0;
 
-            _SpiceLib.PREFIX(_text + 2288 /* "CLSCOP:" */, 7, Arg(&_i1, 1), error, error_len);
+            _SpiceLib.PREFIX(__text + 2288 /* "CLSCOP:" */, 7, Arg(&__i1, 1), error, error_len);
             _SpiceLib.CHKOUT(rname, 6);
             *num = num_value;
             *nqids = nqids_value;
@@ -2441,32 +2441,32 @@ public unsafe partial class InspektMain
     //
     public void CLADV(int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        int* nactiv = (int*)(_state + 156808);
-        int* sizes = (int*)(_state + 158412);
-        int* active = (int*)(_state + 163212);
-        int* avail = (int*)(_state + 164812);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* amount = (int*)(_state + 229248);
-        int* aquery = (int*)(_state + 230848);
-        int* scope = (int*)(_state + 233168);
-        int* currnt = (int*)(_state + 233172);
-        int* nqids = (int*)(_state + 430220);
-        int* qcids = (int*)(_state + 430224);
-        int* first = (int*)(_state + 433428);
-        int* i = (int*)(_state + 433528);
-        int* myid = (int*)(_state + 433540);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        int* nactiv = (int*)(__state + 156808);
+        int* sizes = (int*)(__state + 158412);
+        int* active = (int*)(__state + 163212);
+        int* avail = (int*)(__state + 164812);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* amount = (int*)(__state + 229248);
+        int* aquery = (int*)(__state + 230848);
+        int* scope = (int*)(__state + 233168);
+        int* currnt = (int*)(__state + 233172);
+        int* nqids = (int*)(__state + 430220);
+        int* qcids = (int*)(__state + 430224);
+        int* first = (int*)(__state + 433428);
+        int* i = (int*)(__state + 433528);
+        int* myid = (int*)(__state + 433540);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int currnt_value = *currnt;
         int first_value = *first;
@@ -2486,7 +2486,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2832 /* "CLADV" */, 5);
+        Assign(rname, 6, __text + 2832 /* "CLADV" */, 5);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -2494,9 +2494,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -2527,8 +2527,8 @@ public unsafe partial class InspektMain
         // flag GOTONE outside the loop, but it's just not worth
         // the extra code.)
         //
-        int _last2 = *nqids;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *nqids;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             myid_value = qcids[i_value - 1];
             amount[myid_value - 1] = sizes[myid_value - 1];
@@ -2548,24 +2548,24 @@ public unsafe partial class InspektMain
 
     public void CLSROW(int* num, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        int* sizes = (int*)(_state + 158412);
-        int* active = (int*)(_state + 163212);
-        int* avail = (int*)(_state + 164812);
-        int* amount = (int*)(_state + 229248);
-        int* aquery = (int*)(_state + 230848);
-        int* scope = (int*)(_state + 233168);
-        int* currnt = (int*)(_state + 233172);
-        int* nqids = (int*)(_state + 430220);
-        int* qcids = (int*)(_state + 430224);
-        int* i = (int*)(_state + 433528);
-        int* myid = (int*)(_state + 433540);
+        byte* rname = __state + 0;
+        int* sizes = (int*)(__state + 158412);
+        int* active = (int*)(__state + 163212);
+        int* avail = (int*)(__state + 164812);
+        int* amount = (int*)(__state + 229248);
+        int* aquery = (int*)(__state + 230848);
+        int* scope = (int*)(__state + 233168);
+        int* currnt = (int*)(__state + 233172);
+        int* nqids = (int*)(__state + 430220);
+        int* qcids = (int*)(__state + 430224);
+        int* i = (int*)(__state + 433528);
+        int* myid = (int*)(__state + 433540);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int num_value = *num;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2584,7 +2584,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2840 /* "CLSROW" */, 6);
+        Assign(rname, 6, __text + 2840 /* "CLSROW" */, 6);
         _SpiceLib.CHKIN(rname, 6);
 
         //
@@ -2619,8 +2619,8 @@ public unsafe partial class InspektMain
         //
         // Set the availability and amounts for each of the columns.
         //
-        int _last1 = *nqids;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nqids;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             myid_value = qcids[i_value - 1];
             avail[myid_value - 1] = active[myid_value - 1] != 0 ? 1 : 0;
@@ -2636,31 +2636,31 @@ public unsafe partial class InspektMain
     // $Procedure CLNCMP ( Column, number of components )
     public void CLNCMP(int* id, int* num)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
         const int var = -1;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        int* nactiv = (int*)(_state + 156808);
-        int* active = (int*)(_state + 163212);
-        int* avail = (int*)(_state + 164812);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* amount = (int*)(_state + 229248);
-        int* aquery = (int*)(_state + 230848);
-        int* currnt = (int*)(_state + 233172);
-        int* nqids = (int*)(_state + 430220);
-        int* qcids = (int*)(_state + 430224);
-        int* first = (int*)(_state + 433428);
-        int* i = (int*)(_state + 433528);
-        int* myid = (int*)(_state + 433540);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        int* nactiv = (int*)(__state + 156808);
+        int* active = (int*)(__state + 163212);
+        int* avail = (int*)(__state + 164812);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* amount = (int*)(__state + 229248);
+        int* aquery = (int*)(__state + 230848);
+        int* currnt = (int*)(__state + 233172);
+        int* nqids = (int*)(__state + 430220);
+        int* qcids = (int*)(__state + 430224);
+        int* first = (int*)(__state + 433428);
+        int* i = (int*)(__state + 433528);
+        int* myid = (int*)(__state + 433540);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         int i_value = *i;
@@ -2681,7 +2681,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2848 /* "CLNCMP" */, 6);
+        Assign(rname, 6, __text + 2848 /* "CLNCMP" */, 6);
 
         _SpiceLib.CHKIN(rname, 6);
 
@@ -2689,9 +2689,9 @@ public unsafe partial class InspektMain
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -2710,10 +2710,10 @@ public unsafe partial class InspektMain
 
         if ((*id < 1) || (*id > *nqids))
         {
-            _SpiceLib.SETMSG(_text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, maxnam));
-            _SpiceLib.SIGERR(_text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
+            _SpiceLib.SETMSG(__text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, maxnam));
+            _SpiceLib.SIGERR(__text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -2725,9 +2725,9 @@ public unsafe partial class InspektMain
 
         if (!(active[myid_value - 1] != 0))
         {
-            _SpiceLib.SETMSG(_text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
-            _SpiceLib.SIGERR(_text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
+            _SpiceLib.SETMSG(__text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
+            _SpiceLib.SIGERR(__text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
             _SpiceLib.CHKOUT(rname, 6);
             *first = first_value;
             *i = i_value;
@@ -2772,42 +2772,42 @@ public unsafe partial class InspektMain
     // entry CLPVAL  get the print value for a column
     public void CLPVAL(int* id, int* num, byte* cattr, int cattr_len, int* wdth)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
         const int maxhdl = 8000;
         const int time = 4;
         const int ch = 1;
         const int dp = 2;
         const int @int = 3;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        byte* fmts = _state + 8;
-        int* nactiv = (int*)(_state + 156808);
-        int* types = (int*)(_state + 160012);
-        int* widths = (int*)(_state + 161612);
-        int* active = (int*)(_state + 163212);
-        int* avail = (int*)(_state + 164812);
-        byte* nams = _state + 169616;
-        int* ptrs = (int*)(_state + 195600);
-        int* hndls = (int*)(_state + 197224);
-        int* amount = (int*)(_state + 229248);
-        byte* mystr = _state + 230856;
-        int* currnt = (int*)(_state + 233172);
-        byte* tfmt = _state + 233176;
-        int* nqids = (int*)(_state + 430220);
-        int* qcids = (int*)(_state + 430224);
-        int* first = (int*)(_state + 433428);
-        double* x = (double*)(_state + 433504);
-        int* i = (int*)(_state + 433528);
-        int* myid = (int*)(_state + 433540);
-        int* n = (int*)(_state + 433544);
-        int* gotone = (int*)(_state + 433572);
-        int* nulval = (int*)(_state + 433580);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* fmts = __state + 8;
+        int* nactiv = (int*)(__state + 156808);
+        int* types = (int*)(__state + 160012);
+        int* widths = (int*)(__state + 161612);
+        int* active = (int*)(__state + 163212);
+        int* avail = (int*)(__state + 164812);
+        byte* nams = __state + 169616;
+        int* ptrs = (int*)(__state + 195600);
+        int* hndls = (int*)(__state + 197224);
+        int* amount = (int*)(__state + 229248);
+        byte* mystr = __state + 230856;
+        int* currnt = (int*)(__state + 233172);
+        byte* tfmt = __state + 233176;
+        int* nqids = (int*)(__state + 430220);
+        int* qcids = (int*)(__state + 430224);
+        int* first = (int*)(__state + 433428);
+        double* x = (double*)(__state + 433504);
+        int* i = (int*)(__state + 433528);
+        int* myid = (int*)(__state + 433540);
+        int* n = (int*)(__state + 433544);
+        int* gotone = (int*)(__state + 433572);
+        int* nulval = (int*)(__state + 433580);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int wdth_value = *wdth;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2829,23 +2829,23 @@ public unsafe partial class InspektMain
             return;
         }
 
-        Assign(rname, 6, _text + 2856 /* "CLPVAL" */, 6);
+        Assign(rname, 6, __text + 2856 /* "CLPVAL" */, 6);
 
         _SpiceLib.CHKIN(rname, 6);
 
         // Just in case we bail out early, set the values associated
         // with CATTR and WDTH.
 
-        Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+        Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
         wdth_value = 0;
 
         if (first_value != 0)
         {
             first_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, maxnam), nams, 64);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxnam), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhdl), hndls);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxnam), nams, 64);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxnam), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhdl), hndls);
 
             *nactiv = 0;
 
@@ -2857,10 +2857,10 @@ public unsafe partial class InspektMain
 
         if ((*id < 1) || (*id > *nqids))
         {
-            _SpiceLib.SETMSG(_text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, maxnam));
-            _SpiceLib.SIGERR(_text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
+            _SpiceLib.SETMSG(__text + 568 /* "The ID, #, used to specified a column is out of bounds. To be considered as an active column, ID must be between 1 and # inclusive." */, 131);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, maxnam));
+            _SpiceLib.SIGERR(__text + 712 /* "INSPEKT(BADCOLUMNID)" */, 20);
             _SpiceLib.CHKOUT(rname, 6);
             *wdth = wdth_value;
             *first = first_value;
@@ -2877,9 +2877,9 @@ public unsafe partial class InspektMain
 
         if (!(active[myid_value - 1] != 0))
         {
-            _SpiceLib.SETMSG(_text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, id);
-            _SpiceLib.SIGERR(_text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
+            _SpiceLib.SETMSG(__text + 736 /* "The column specified by the ID, #, is not active now." */, 53);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, id);
+            _SpiceLib.SIGERR(__text + 792 /* "INSPEKT(INACTIVEID)" */, 19);
             _SpiceLib.CHKOUT(rname, 6);
             *wdth = wdth_value;
             *first = first_value;
@@ -2894,7 +2894,7 @@ public unsafe partial class InspektMain
 
         if (wdth_value < 0 && types[myid_value - 1] == time)
         {
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 832 /* "TIMEFMT" */, 7, n, tfmt, 128);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 832 /* "TIMEFMT" */, 7, n, tfmt, 128);
             *wdth = wdth_value;
             NSPCHT(tfmt, 128, wdth);
             wdth_value = *wdth;
@@ -2906,11 +2906,11 @@ public unsafe partial class InspektMain
         {
             if (*num <= 1)
             {
-                Assign(cattr, cattr_len, _text + 2864 /* NOCOLM = "<absent>" */, 8);
+                Assign(cattr, cattr_len, __text + 2864 /* NOCOLM = "<absent>" */, 8);
             }
             else
             {
-                Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+                Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
             }
 
             _SpiceLib.CHKOUT(rname, 6);
@@ -2926,7 +2926,7 @@ public unsafe partial class InspektMain
 
         if (*num > amount[myid_value - 1])
         {
-            Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+            Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
             _SpiceLib.CHKOUT(rname, 6);
             *wdth = wdth_value;
             *first = first_value;
@@ -2940,7 +2940,7 @@ public unsafe partial class InspektMain
 
         if (types[myid_value - 1] == ch)
         {
-            Assign(mystr, 1024, _text + 16 /* " " */, 1);
+            Assign(mystr, 1024, __text + 16 /* " " */, 1);
             _SpiceLib.EKGC(id, currnt, num, mystr, 1024, nulval, gotone);
         }
         else if (types[myid_value - 1] == dp)
@@ -2964,11 +2964,11 @@ public unsafe partial class InspektMain
 
             if (*num <= 1)
             {
-                Assign(cattr, cattr_len, _text + 2864 /* NOCOLM = "<absent>" */, 8);
+                Assign(cattr, cattr_len, __text + 2864 /* NOCOLM = "<absent>" */, 8);
             }
             else
             {
-                Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+                Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
             }
 
             _SpiceLib.CHKOUT(rname, 6);
@@ -2985,11 +2985,11 @@ public unsafe partial class InspektMain
         {
             if (*num == 1)
             {
-                Assign(cattr, cattr_len, _text + 2880 /* NULCOL = "<null>" */, 6);
+                Assign(cattr, cattr_len, __text + 2880 /* NULCOL = "<null>" */, 6);
             }
             else
             {
-                Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+                Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
             }
 
             _SpiceLib.CHKOUT(rname, 6);
@@ -3009,9 +3009,9 @@ public unsafe partial class InspektMain
         }
         else if (types[myid_value - 1] == @int)
         {
-            if (IsEqual(fmts + (myid_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7))
+            if (IsEqual(fmts + (myid_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7))
             {
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 840 /* "INTFMT" */, 6, n, tfmt, 128);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 840 /* "INTFMT" */, 6, n, tfmt, 128);
             }
             else
             {
@@ -3024,9 +3024,9 @@ public unsafe partial class InspektMain
         }
         else if (types[myid_value - 1] == dp)
         {
-            if (IsEqual(fmts + (myid_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7))
+            if (IsEqual(fmts + (myid_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7))
             {
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 848 /* "DPFMT" */, 5, n, tfmt, 128);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 848 /* "DPFMT" */, 5, n, tfmt, 128);
             }
             else
             {
@@ -3037,9 +3037,9 @@ public unsafe partial class InspektMain
         }
         else if (types[myid_value - 1] == time)
         {
-            if (IsEqual(fmts + (myid_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7))
+            if (IsEqual(fmts + (myid_value - 1) * 128, 128, __text + 824 /* "DEFAULT" */, 7))
             {
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 832 /* "TIMEFMT" */, 7, n, tfmt, 128);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 832 /* "TIMEFMT" */, 7, n, tfmt, 128);
             }
             else
             {
@@ -3061,30 +3061,30 @@ public unsafe partial class InspektMain
     // closely spells the input name.
     public void CLSPEL(byte* name, int name_len, int* found, byte* corctn, int corctn_len, byte* error, int error_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 400;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* names = _state + 80008;
-        int* active = (int*)(_state + 163212);
-        byte* known = _state + 233304;
-        int* cutoff = (int*)(_state + 259288);
-        int* best = (int*)(_state + 259292);
-        int* scores = (int*)(_state + 259356);
-        int* high = (int*)(_state + 259420);
-        int* highst = (int*)(_state + 259424);
-        int* i = (int*)(_state + 433528);
-        int _i1 = 0;
+        byte* names = __state + 80008;
+        int* active = (int*)(__state + 163212);
+        byte* known = __state + 233304;
+        int* cutoff = (int*)(__state + 259288);
+        int* best = (int*)(__state + 259292);
+        int* scores = (int*)(__state + 259356);
+        int* high = (int*)(__state + 259420);
+        int* highst = (int*)(__state + 259424);
+        int* i = (int*)(__state + 433528);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int high_value = *high;
         int highst_value = *highst;
         int i_value = *i;
-        _SpiceLib.SSIZEC(Arg(&_i1, maxnam), known, 64);
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), best);
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), scores);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxnam), known, 64);
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), best);
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), scores);
 
         for (i_value = 1; i_value <= maxnam; i_value += 1)
         {
@@ -3100,8 +3100,8 @@ public unsafe partial class InspektMain
 
         high_value = -1;
 
-        int _last2 = _SpiceLib.CARDI(best);
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = _SpiceLib.CARDI(best);
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             if (best[i_value + 5] > high_value)
             {
@@ -3118,7 +3118,7 @@ public unsafe partial class InspektMain
         else
         {
             *found = 0;
-            Assign(corctn, corctn_len, _text + 16 /* " " */, 1);
+            Assign(corctn, corctn_len, __text + 16 /* " " */, 1);
         }
 
         *high = high_value;
@@ -3130,16 +3130,16 @@ public unsafe partial class InspektMain
     // $Procedure CLGQAL ( Column --- get query relative alias )
     public void CLGQAL(int* id, byte* cattr, int cattr_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        byte* rname = _state + 0;
-        int* aquery = (int*)(_state + 230848);
-        byte* qalias = _state + 378888;
-        int* nqids = (int*)(_state + 430220);
+        byte* rname = __state + 0;
+        int* aquery = (int*)(__state + 230848);
+        byte* qalias = __state + 378888;
+        int* nqids = (int*)(__state + 430220);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int id_value = *id;
 
@@ -3174,7 +3174,7 @@ public unsafe partial class InspektMain
         //
         // -&
 
-        Assign(rname, 6, _text + 2888 /* "CLGQAL" */, 6);
+        Assign(rname, 6, __text + 2888 /* "CLGQAL" */, 6);
 
         // Standard SPICE error handling.
         //
@@ -3191,7 +3191,7 @@ public unsafe partial class InspektMain
         //
         if (!(*aquery != 0))
         {
-            Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+            Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
             _SpiceLib.CHKOUT(rname, 6);
             return;
         }
@@ -3201,7 +3201,7 @@ public unsafe partial class InspektMain
         //
         if (id_value < 0 || id_value > *nqids)
         {
-            Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
+            Assign(cattr, cattr_len, __text + 16 /* " " */, 1);
             _SpiceLib.CHKOUT(rname, 6);
             return;
         }
@@ -3214,14 +3214,14 @@ public unsafe partial class InspektMain
     // $Procedure CLQ2ID (Column, query id to global column id.)
     public void CLQ2ID(int* csize, int* id)
     {
-        byte* _state = _state_CLMGR;
-        if (_state == null)
+        byte* __state = _state_CLMGR;
+        if (__state == null)
         {
-            _state = _load_CLMGR();
+            __state = _load_CLMGR();
         }
-        int* aquery = (int*)(_state + 230848);
-        int* nqids = (int*)(_state + 430220);
-        int* qcids = (int*)(_state + 430224);
+        int* aquery = (int*)(__state + 230848);
+        int* nqids = (int*)(__state + 430220);
+        int* qcids = (int*)(__state + 430224);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int csize_value = *csize;
 

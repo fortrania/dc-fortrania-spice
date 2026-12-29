@@ -218,15 +218,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 150984;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 150984;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* error = _locals;
-        int _i1 = 0;
+        byte* error = __locals;
+        int __i1 = 0;
 
         //
         // Set up the error processing.
@@ -235,7 +235,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        _CHKIN_core(_text + 56608 /* "EXCESS" */, 6);
+        _CHKIN_core(__text + 56608 /* "EXCESS" */, 6);
 
         //
         // If there is no excess, don't report one.
@@ -251,34 +251,34 @@ public unsafe partial class SpiceLib
             //
             // A short blurb goes in front of the number.
             //
-            PREFIX(_text + 56616 /* "An excess of" */, 12, Arg(&_i1, 1), error, 320);
+            PREFIX(__text + 56616 /* "An excess of" */, 12, Arg(&__i1, 1), error, 320);
 
             //
             // Singular or plural?
             //
             if (*number == 1)
             {
-                SUFFIX(_text + 56632 /* "element" */, 7, Arg(&_i1, 1), error, 320);
+                SUFFIX(__text + 56632 /* "element" */, 7, Arg(&__i1, 1), error, 320);
             }
             else
             {
-                SUFFIX(_text + 56640 /* "elements" */, 8, Arg(&_i1, 1), error, 320);
+                SUFFIX(__text + 56640 /* "elements" */, 8, Arg(&__i1, 1), error, 320);
             }
 
             //
             // Another short blurb.
             //
-            SUFFIX(_text + 56656 /* "could not be accommodated in the output" */, 39, Arg(&_i1, 1), error, 320);
+            SUFFIX(__text + 56656 /* "could not be accommodated in the output" */, 39, Arg(&__i1, 1), error, 320);
 
             //
             // And the name of the structure.
             //
-            SUFFIX(@struct, struct_len, Arg(&_i1, 1), error, 320);
+            SUFFIX(@struct, struct_len, Arg(&__i1, 1), error, 320);
 
             //
             // And a period at the end, to complete the sentence.
             //
-            SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 320);
+            SUFFIX(__text + 2680 /* "." */, 1, Arg(&__i1, 0), error, 320);
 
             //
             // Set the long error message:
@@ -287,10 +287,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            Assign(error, 320, _text + 488 /* " " */, 1);
+            Assign(error, 320, __text + 488 /* " " */, 1);
         }
 
-        _CHKOUT_core(_text + 56608 /* "EXCESS" */, 6);
+        _CHKOUT_core(__text + 56608 /* "EXCESS" */, 6);
 
         return;
     }
@@ -299,14 +299,14 @@ public unsafe partial class SpiceLib
     private void _EXCESS_scoped(int* number, byte* @struct, int struct_len)
     {
         // EXCESS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EXCESS_core(number, @struct, struct_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

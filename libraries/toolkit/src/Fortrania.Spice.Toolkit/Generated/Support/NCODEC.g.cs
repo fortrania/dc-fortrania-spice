@@ -157,7 +157,7 @@ public unsafe partial class Support
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -168,7 +168,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 50568 /* "NCODEC" */, 6);
+            _SpiceLib.CHKIN(__text + 50568 /* "NCODEC" */, 6);
         }
 
         if (*value >= 0)
@@ -177,19 +177,19 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 50576 /* "Cannot encode #; must be non-negative." */, 38);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, value);
-            _SpiceLib.SIGERR(_text + 50616 /* "SPICE(OUTOFRANGE)" */, 17);
+            _SpiceLib.SETMSG(__text + 50576 /* "Cannot encode #; must be non-negative." */, 38);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, value);
+            _SpiceLib.SIGERR(__text + 50616 /* "SPICE(OUTOFRANGE)" */, 17);
         }
 
-        _SpiceLib.CHKOUT(_text + 50568 /* "NCODEC" */, 6);
+        _SpiceLib.CHKOUT(__text + 50568 /* "NCODEC" */, 6);
         return;
     }
 
     // $Procedure DCODEC ( Decode integer value from character item )
     public void DCODEC(byte* item, int item_len, int* value)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         // $ Abstract
         //
@@ -299,12 +299,12 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 50640 /* "DCODEC" */, 6);
+            _SpiceLib.CHKIN(__text + 50640 /* "DCODEC" */, 6);
         }
 
         _SpiceLib.DECHAR(item, item_len, value);
 
-        _SpiceLib.CHKOUT(_text + 50640 /* "DCODEC" */, 6);
+        _SpiceLib.CHKOUT(__text + 50640 /* "DCODEC" */, 6);
         return;
     }
 }

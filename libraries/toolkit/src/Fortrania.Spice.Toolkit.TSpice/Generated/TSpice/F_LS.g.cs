@@ -33,14 +33,14 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_LS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(48);
-        byte* abcorr = _state + 0;
-        Assign(abcorr, 15, _text + 5248 /* "NONE" */, 4);
-        Assign(abcorr + 15, 15, _text + 141624 /* "LT" */, 2);
-        Assign(abcorr + 30, 15, _text + 141632 /* "LT+S" */, 4);
-        _state_F_LS = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(48);
+        byte* abcorr = __state + 0;
+        Assign(abcorr, 15, __text + 5248 /* "NONE" */, 4);
+        Assign(abcorr + 15, 15, __text + 141624 /* "LT" */, 2);
+        Assign(abcorr + 30, 15, __text + 141632 /* "LT+S" */, 4);
+        _state_F_LS = __state;
+        return __state;
     }
 
     // $Procedure      F_LS ( Test solar longitude routines )
@@ -115,59 +115,59 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncorr = 3;
         const int ncase = 100;
         const double loose = 0.005;
-        byte* _state = _state_F_LS;
-        if (_state == null)
+        byte* __state = _state_F_LS;
+        if (__state == null)
         {
-            _state = _load_F_LS();
+            __state = _load_F_LS();
         }
-        byte* abcorr = _state + 0;
-        byte* _locals = _region.Start + 1024;
+        byte* abcorr = __state + 0;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[168];
+            __locals = __onStack;
         }
-        byte* timstr = _locals + 48;
-        byte* title = _locals + 88;
+        byte* timstr = __locals + 48;
+        byte* title = __locals + 88;
         double dec = 0;
         double et = 0;
         double ls = 0;
         double lt = 0;
         double ra = 0;
         double range = 0;
-        double* sstate = (double*)_locals;
+        double* sstate = (double*)__locals;
         int handle = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 255632 /* "F_LS" */, 4);
+        _TestUtil.TOPEN(__text + 255632 /* "F_LS" */, 4);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 255640 /* "Setup:  create and load kernels." */, 32);
+        _TestUtil.TCASE(__text + 255640 /* "Setup:  create and load kernels." */, 32);
 
         //
         // Create, load, and delete a PCK, an SPK and an LSK.
         //
-        _TestUtil.TSTPCK(_text + 255680 /* PCK = "f_ls.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 255680 /* PCK = "f_ls.tpc" */, 8, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 255696 /* SPK = "f_ls.bsp" */, 8, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 255696 /* SPK = "f_ls.bsp" */, 8, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test for all aberration corrections.
@@ -185,42 +185,42 @@ public unsafe partial class TSpiceMain
                 //
                 et = (j - 1) * _SpiceLib.JYEAR() / ncase;
 
-                Assign(title, 80, _text + 255712 /* "ET = #; ABCORR = #" */, 18);
+                Assign(title, 80, __text + 255712 /* "ET = #; ABCORR = #" */, 18);
 
                 _SpiceLib.ETCAL(&et, timstr, 40);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr + (i - 1) * 15, 15, title, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr + (i - 1) * 15, 15, title, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 _TestUtil.TCASE(title, 80);
 
-                _SpiceLib.SPKEZR(_text + 138264 /* "SUN" */, 3, &et, _text + 456 /* "ECLIPJ2000" */, 10, abcorr + (i - 1) * 15, 15, _text + 5064 /* "EARTH" */, 5, sstate, &lt);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.SPKEZR(__text + 138264 /* "SUN" */, 3, &et, __text + 456 /* "ECLIPJ2000" */, 10, abcorr + (i - 1) * 15, 15, __text + 5064 /* "EARTH" */, 5, sstate, &lt);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.RECRAD(sstate, &range, &ra, &dec);
 
                 //
                 // Find Ls.
                 //
-                ls = _SpiceLib.LSPCN(_text + 5064 /* "EARTH" */, 5, &et, abcorr + (i - 1) * 15, 15);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                ls = _SpiceLib.LSPCN(__text + 5064 /* "EARTH" */, 5, &et, abcorr + (i - 1) * 15, 15);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(_text + 255736 /* "LS" */, 2, &ls, _text + 3432 /* "~" */, 1, &ra, Arg(&_d1, loose), ok);
+                _TestUtil._CHCKSD_core(__text + 255736 /* "LS" */, 2, &ls, __text + 3432 /* "~" */, 1, &ra, Arg(&__d1, loose), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 255744 /* "Clean up: delete SPK file." */, 26);
+        _TestUtil.TCASE(__text + 255744 /* "Clean up: delete SPK file." */, 26);
 
         //
         // Get rid of the SPK file.  First unload using the routine
         // corresponding to the loader called by TSTSPK.
         //
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 255696 /* SPK = "f_ls.bsp" */, 8);
+        _SpiceLib.DELFIL(__text + 255696 /* SPK = "f_ls.bsp" */, 8);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -230,14 +230,14 @@ public unsafe partial class TSpiceMain
     private void _F_LS_scoped(int* ok)
     {
         // F_LS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_LS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

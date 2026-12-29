@@ -1189,7 +1189,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -1199,11 +1199,11 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 73496 /* "ILUMIN" */, 6);
+        CHKIN(__text + 73496 /* "ILUMIN" */, 6);
 
-        ILLUMG(method, method_len, target, target_len, _text + 39176 /* "10" */, 2, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
+        ILLUMG(method, method_len, target, target_len, __text + 39176 /* "10" */, 2, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
 
-        CHKOUT(_text + 73496 /* "ILUMIN" */, 6);
+        CHKOUT(__text + 73496 /* "ILUMIN" */, 6);
         return;
     }
 }

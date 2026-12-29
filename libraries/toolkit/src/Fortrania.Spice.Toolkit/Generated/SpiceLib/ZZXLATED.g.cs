@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZXLATED()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        int* first = (int*)(_state + 44);
+        byte* __state = _stateMemory.Allocate(48);
+        int* first = (int*)(__state + 44);
         first[0] = 1;
-        _state_ZZXLATED = _state;
-        return _state;
+        _state_ZZXLATED = __state;
+        return __state;
     }
 
     // $Procedure ZZXLATED ( Private --- Translate Double Precision Numbers )
@@ -363,7 +363,7 @@ public unsafe partial class SpiceLib
         // on any version of g77 for x86 Linux.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numbff = 4;
         const int bigi3e = 1;
         const int ltli3e = 2;
@@ -372,26 +372,26 @@ public unsafe partial class SpiceLib
         const int shft24 = 16777216;
         const int inblen = 256;
         const int dpblen = 128;
-        byte* _state = _state_ZZXLATED;
-        if (_state == null)
+        byte* __state = _state_ZZXLATED;
+        if (__state == null)
         {
-            _state = _load_ZZXLATED();
+            __state = _load_ZZXLATED();
         }
-        byte* strbff = _state + 0;
-        int* bigint = (int*)(_state + 32);
-        int* natbff = (int*)(_state + 36);
-        int* smlint = (int*)(_state + 40);
-        int* first = (int*)(_state + 44);
-        byte* _locals = _region.Start + 156616;
+        byte* strbff = __state + 0;
+        int* bigint = (int*)(__state + 32);
+        int* natbff = (int*)(__state + 36);
+        int* smlint = (int*)(__state + 40);
+        int* first = (int*)(__state + 44);
+        byte* __locals = _region.Start + 156616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1032];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1032];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        double* dpbufr = (double*)(_e1 + 0);
-        int* inbufr = (int*)(_e1 + 0);
-        byte* tmpstr = _locals + 1024;
+        byte* __e1 = __locals;
+        double* dpbufr = (double*)(__e1 + 0);
+        int* inbufr = (int*)(__e1 + 0);
+        byte* tmpstr = __locals + 1024;
         int i = 0;
         int j = 0;
         int k = 0;
@@ -400,7 +400,7 @@ public unsafe partial class SpiceLib
         int osign = 0;
         int outpos = 0;
         int value = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         static int zzichr(byte* carg) => (int)carg[0] - Math.Max(-1, Math.Min(0, (int)carg[0])) * 256;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int inbff_value = *inbff;
@@ -423,7 +423,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 258424 /* "ZZXLATED" */, 8);
+            _CHKIN_core(__text + 258424 /* "ZZXLATED" */, 8);
         }
 
         //
@@ -436,23 +436,23 @@ public unsafe partial class SpiceLib
             //
             for (i = 1; i <= numbff; i += 1)
             {
-                _ZZDDHGSD_core(_text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
+                _ZZDDHGSD_core(__text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
             }
 
             //
             // Fetch the native binary file format.
             //
-            ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
+            ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
             UCASE(tmpstr, 8, tmpstr, 8);
 
-            natbff_value = ISRCHC(tmpstr, 8, Arg(&_i1, numbff), strbff, 8);
+            natbff_value = ISRCHC(tmpstr, 8, Arg(&__i1, numbff), strbff, 8);
 
             if (natbff_value == 0)
             {
-                SETMSG(_text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tmpstr, 8);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+                SETMSG(__text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tmpstr, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
                 *bigint = bigint_value;
                 *natbff = natbff_value;
                 *smlint = smlint_value;
@@ -491,11 +491,11 @@ public unsafe partial class SpiceLib
         //
         if ((inbff_value < 1) || (inbff_value > numbff))
         {
-            SETMSG(_text + 258440 /* "The integer code used to indicate the binary file format of the input integers, #, is out of range.  This error should never occur." */, 131);
-            _ERRINT_core(_text + 992 /* "#" */, 1, inbff);
+            SETMSG(__text + 258440 /* "The integer code used to indicate the binary file format of the input integers, #, is out of range.  This error should never occur." */, 131);
+            _ERRINT_core(__text + 992 /* "#" */, 1, inbff);
             inbff_value = *inbff;
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
             *bigint = bigint_value;
             *natbff = natbff_value;
             *smlint = smlint_value;
@@ -528,11 +528,11 @@ public unsafe partial class SpiceLib
 
                 if (lenipt - (numdp * 8) != 0)
                 {
-                    SETMSG(_text + 258576 /* "The input string that is to be translated from the binary format # to format # has a length that is not a multiple of 4 bytes.  This error should never occur." */, 158);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+                    SETMSG(__text + 258576 /* "The input string that is to be translated from the binary format # to format # has a length that is not a multiple of 4 bytes.  This error should never occur." */, 158);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
                     *bigint = bigint_value;
                     *natbff = natbff_value;
                     *smlint = smlint_value;
@@ -546,13 +546,13 @@ public unsafe partial class SpiceLib
                 //
                 if (numdp > *space)
                 {
-                    SETMSG(_text + 258736 /* "The caller specified that # double precision numbers are to be translated from binary format # to #.  However there is only room to hold # integers in the output array.  This error should never occur." */, 200);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &numdp);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, space);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+                    SETMSG(__text + 258736 /* "The caller specified that # double precision numbers are to be translated from binary format # to #.  However there is only room to hold # integers in the output array.  This error should never occur." */, 200);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &numdp);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, space);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
                     *bigint = bigint_value;
                     *natbff = natbff_value;
                     *smlint = smlint_value;
@@ -572,8 +572,8 @@ public unsafe partial class SpiceLib
                 // Start looping over each 8 character package in INPUT and
                 // converting it to double precision numbers.
                 //
-                int _last2 = numdp;
-                for (i = 1; i <= _last2; i += 1)
+                int __last2 = numdp;
+                for (i = 1; i <= __last2; i += 1)
                 {
                     //
                     // Compute the substring index of the first character
@@ -773,7 +773,7 @@ public unsafe partial class SpiceLib
                     //
                     if (k == inblen - 1)
                     {
-                        MOVED(dpbufr, Arg(&_i1, dpblen), &output[outpos - 1]);
+                        MOVED(dpbufr, Arg(&__i1, dpblen), &output[outpos - 1]);
                         outpos = outpos + dpblen;
                         k = 1;
                     }
@@ -792,16 +792,16 @@ public unsafe partial class SpiceLib
                 //
                 if (k != 1)
                 {
-                    MOVED(dpbufr, Arg(&_i1, k / 2), &output[outpos - 1]);
+                    MOVED(dpbufr, Arg(&__i1, k / 2), &output[outpos - 1]);
                 }
             }
             else
             {
-                SETMSG(_text + 258944 /* "Unable to translate double precision values from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 148);
-                _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
-                _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+                SETMSG(__text + 258944 /* "Unable to translate double precision values from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 148);
+                _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
+                _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
                 *bigint = bigint_value;
                 *natbff = natbff_value;
                 *smlint = smlint_value;
@@ -824,11 +824,11 @@ public unsafe partial class SpiceLib
 
                 if (lenipt - (numdp * 8) != 0)
                 {
-                    SETMSG(_text + 258576 /* "The input string that is to be translated from the binary format # to format # has a length that is not a multiple of 4 bytes.  This error should never occur." */, 158);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+                    SETMSG(__text + 258576 /* "The input string that is to be translated from the binary format # to format # has a length that is not a multiple of 4 bytes.  This error should never occur." */, 158);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
                     *bigint = bigint_value;
                     *natbff = natbff_value;
                     *smlint = smlint_value;
@@ -842,13 +842,13 @@ public unsafe partial class SpiceLib
                 //
                 if (numdp > *space)
                 {
-                    SETMSG(_text + 258736 /* "The caller specified that # double precision numbers are to be translated from binary format # to #.  However there is only room to hold # integers in the output array.  This error should never occur." */, 200);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &numdp);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, space);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+                    SETMSG(__text + 258736 /* "The caller specified that # double precision numbers are to be translated from binary format # to #.  However there is only room to hold # integers in the output array.  This error should never occur." */, 200);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &numdp);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, space);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
                     *bigint = bigint_value;
                     *natbff = natbff_value;
                     *smlint = smlint_value;
@@ -868,8 +868,8 @@ public unsafe partial class SpiceLib
                 // Start looping over each 8 character package in INPUT and
                 // converting them to double precision numbers.
                 //
-                int _last3 = numdp;
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = numdp;
+                for (i = 1; i <= __last3; i += 1)
                 {
                     //
                     // Compute the substring index of the first character
@@ -1069,7 +1069,7 @@ public unsafe partial class SpiceLib
                     //
                     if (k == inblen - 1)
                     {
-                        MOVED(dpbufr, Arg(&_i1, dpblen), &output[outpos - 1]);
+                        MOVED(dpbufr, Arg(&__i1, dpblen), &output[outpos - 1]);
                         outpos = outpos + dpblen;
                         k = 1;
                     }
@@ -1088,16 +1088,16 @@ public unsafe partial class SpiceLib
                 //
                 if (k != 1)
                 {
-                    MOVED(dpbufr, Arg(&_i1, k / 2), &output[outpos - 1]);
+                    MOVED(dpbufr, Arg(&__i1, k / 2), &output[outpos - 1]);
                 }
             }
             else
             {
-                SETMSG(_text + 258944 /* "Unable to translate double precision values from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 148);
-                _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
-                _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+                SETMSG(__text + 258944 /* "Unable to translate double precision values from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 148);
+                _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (inbff_value - 1) * 8, 8);
+                _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
                 *bigint = bigint_value;
                 *natbff = natbff_value;
                 *smlint = smlint_value;
@@ -1113,10 +1113,10 @@ public unsafe partial class SpiceLib
             // of code should never be reached in normal operation.
             //
 
-            SETMSG(_text + 259096 /* "The native binary file format of this toolkit build, #, is not currently supported for translation of double precision numbers from non-native formats." */, 151);
-            _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+            SETMSG(__text + 259096 /* "The native binary file format of this toolkit build, #, is not currently supported for translation of double precision numbers from non-native formats." */, 151);
+            _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
             *bigint = bigint_value;
             *natbff = natbff_value;
             *smlint = smlint_value;
@@ -1124,7 +1124,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKOUT_core(_text + 258424 /* "ZZXLATED" */, 8);
+        _CHKOUT_core(__text + 258424 /* "ZZXLATED" */, 8);
         *bigint = bigint_value;
         *natbff = natbff_value;
         *smlint = smlint_value;
@@ -1136,14 +1136,14 @@ public unsafe partial class SpiceLib
     private void _ZZXLATED_scoped(int* inbff, byte* input, int input_len, int* space, double* output)
     {
         // ZZXLATED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZXLATED_core(inbff, input, input_len, space, output);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

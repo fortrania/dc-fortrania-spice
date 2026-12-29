@@ -403,18 +403,18 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 224;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 224;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* rectan = (double*)_locals;
+        double* rectan = (double*)__locals;
         double r = 0;
         double colat = 0;
         double @long = 0;
-        double* injacb = (double*)(_locals + 24);
+        double* injacb = (double*)(__locals + 24);
 
         //
         // Standard SPICE error handling.
@@ -425,7 +425,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 46720 /* "DSPHDR" */, 6);
+            _CHKIN_core(__text + 46720 /* "DSPHDR" */, 6);
         }
 
         //
@@ -433,9 +433,9 @@ public unsafe partial class SpiceLib
         //
         if ((*x == 0) && (*y == 0))
         {
-            SETMSG(_text + 46728 /* "The Jacobian of the transformation from rectangular to spherical coordinates is not defined for points on the z-axis." */, 117);
-            SIGERR(_text + 36208 /* "SPICE(POINTONZAXIS)" */, 19);
-            _CHKOUT_core(_text + 46720 /* "DSPHDR" */, 6);
+            SETMSG(__text + 46728 /* "The Jacobian of the transformation from rectangular to spherical coordinates is not defined for points on the z-axis." */, 117);
+            SIGERR(__text + 36208 /* "SPICE(POINTONZAXIS)" */, 19);
+            _CHKOUT_core(__text + 46720 /* "DSPHDR" */, 6);
             return;
         }
 
@@ -464,7 +464,7 @@ public unsafe partial class SpiceLib
         //
         _INVORT_core(injacb, jacobi);
 
-        _CHKOUT_core(_text + 46720 /* "DSPHDR" */, 6);
+        _CHKOUT_core(__text + 46720 /* "DSPHDR" */, 6);
         return;
     }
 
@@ -472,14 +472,14 @@ public unsafe partial class SpiceLib
     private void _DSPHDR_scoped(double* x, double* y, double* z, double* jacobi)
     {
         // DSPHDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSPHDR_core(x, y, z, jacobi);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPEAKR()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_SPEAKR = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_SPEAKR = __state;
+        return __state;
     }
 
     // $Procedure      SPEAKR ( Displays CHRONOS trace information )
@@ -135,12 +135,12 @@ public unsafe partial class ChronosMain
     // $Procedure      SPEKON (Turn the speaker ON)
     public void SPEKON()
     {
-        byte* _state = _state_SPEAKR;
-        if (_state == null)
+        byte* __state = _state_SPEAKR;
+        if (__state == null)
         {
-            _state = _load_SPEAKR();
+            __state = _load_SPEAKR();
         }
-        int* enabld = (int*)(_state + 0);
+        int* enabld = (int*)(__state + 0);
 
         // $ Abstract
         //
@@ -189,13 +189,13 @@ public unsafe partial class ChronosMain
     // $Procedure      SPEKST ( Return speaker state )
     public void SPEKST(byte* line, int line_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SPEAKR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SPEAKR;
+        if (__state == null)
         {
-            _state = _load_SPEAKR();
+            __state = _load_SPEAKR();
         }
-        int* enabld = (int*)(_state + 0);
+        int* enabld = (int*)(__state + 0);
 
         // $ Abstract
         //
@@ -238,11 +238,11 @@ public unsafe partial class ChronosMain
 
         if (*enabld != 0)
         {
-            Assign(line, line_len, _text + 3176 /* "ON" */, 2);
+            Assign(line, line_len, __text + 3176 /* "ON" */, 2);
         }
         else
         {
-            Assign(line, line_len, _text + 12744 /* "OFF" */, 3);
+            Assign(line, line_len, __text + 12744 /* "OFF" */, 3);
         }
 
         return;
@@ -251,13 +251,13 @@ public unsafe partial class ChronosMain
     // $Procedure      SPEAK (Speaks :)
     public void SPEAK(byte* line, int line_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SPEAKR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SPEAKR;
+        if (__state == null)
         {
-            _state = _load_SPEAKR();
+            __state = _load_SPEAKR();
         }
-        int* enabld = (int*)(_state + 0);
+        int* enabld = (int*)(__state + 0);
 
         // $ Abstract
         //
@@ -307,7 +307,7 @@ public unsafe partial class ChronosMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 12752 /* "SPEAK" */, 5);
+            _SpiceLib.CHKIN(__text + 12752 /* "SPEAK" */, 5);
         }
 
         //
@@ -318,7 +318,7 @@ public unsafe partial class ChronosMain
             _SpiceLib.TOSTDO(line, line_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 12752 /* "SPEAK" */, 5);
+        _SpiceLib.CHKOUT(__text + 12752 /* "SPEAK" */, 5);
 
         return;
     }

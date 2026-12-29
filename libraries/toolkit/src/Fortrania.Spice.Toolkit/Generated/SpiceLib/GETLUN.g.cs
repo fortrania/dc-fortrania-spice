@@ -225,8 +225,8 @@ public unsafe partial class SpiceLib
         // Spicelib functions
         //
 
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
 
@@ -240,7 +240,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 68296 /* "GETLUN" */, 6);
+            CHKIN(__text + 68296 /* "GETLUN" */, 6);
         }
 
         //
@@ -256,9 +256,9 @@ public unsafe partial class SpiceLib
             // There are no free units to be had.  C'est la vie.  Signal an
             // error.
             //
-            SETMSG(_text + 68304 /* "No free logical units are available." */, 36);
-            SIGERR(_text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24);
-            CHKOUT(_text + 68296 /* "GETLUN" */, 6);
+            SETMSG(__text + 68304 /* "No free logical units are available." */, 36);
+            SIGERR(__text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24);
+            CHKOUT(__text + 68296 /* "GETLUN" */, 6);
             *unit = unit_value;
             return;
         }
@@ -270,18 +270,18 @@ public unsafe partial class SpiceLib
             // number, and signal an error.
             //
 
-            SETMSG(_text + 68344 /* "INQUIRE iostat was #." */, 21);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, -unit_value));
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            SETMSG(__text + 68344 /* "INQUIRE iostat was #." */, 21);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, -unit_value));
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
 
             unit_value = 0;
 
-            CHKOUT(_text + 68296 /* "GETLUN" */, 6);
+            CHKOUT(__text + 68296 /* "GETLUN" */, 6);
             *unit = unit_value;
             return;
         }
 
-        CHKOUT(_text + 68296 /* "GETLUN" */, 6);
+        CHKOUT(__text + 68296 /* "GETLUN" */, 6);
         *unit = unit_value;
         return;
     }

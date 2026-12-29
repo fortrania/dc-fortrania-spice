@@ -371,24 +371,24 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kwnv = 1;
         const int kwnp = 2;
         int n = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 46712 /* "DSKZ02" */, 6);
+        CHKIN(__text + 46712 /* "DSKZ02" */, 6);
 
-        DSKI02(handle, dladsc, Arg(&_i1, kwnv), Arg(&_i2, 1), Arg(&_i3, 1), &n, nv);
-        DSKI02(handle, dladsc, Arg(&_i1, kwnp), Arg(&_i2, 1), Arg(&_i3, 1), &n, np);
+        DSKI02(handle, dladsc, Arg(&__i1, kwnv), Arg(&__i2, 1), Arg(&__i3, 1), &n, nv);
+        DSKI02(handle, dladsc, Arg(&__i1, kwnp), Arg(&__i2, 1), Arg(&__i3, 1), &n, np);
 
-        CHKOUT(_text + 46712 /* "DSKZ02" */, 6);
+        CHKOUT(__text + 46712 /* "DSKZ02" */, 6);
         return;
     }
 }

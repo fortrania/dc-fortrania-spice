@@ -361,7 +361,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -371,7 +371,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 100704 /* "SCPART" */, 6);
+        CHKIN(__text + 100704 /* "SCPART" */, 6);
 
         //
         // Get the partition values from the type 1 subsystem. If the
@@ -379,7 +379,7 @@ public unsafe partial class SpiceLib
         //
         SCPR01(sc, nparts, pstart, pstop);
 
-        CHKOUT(_text + 100704 /* "SCPART" */, 6);
+        CHKOUT(__text + 100704 /* "SCPART" */, 6);
         return;
     }
 }

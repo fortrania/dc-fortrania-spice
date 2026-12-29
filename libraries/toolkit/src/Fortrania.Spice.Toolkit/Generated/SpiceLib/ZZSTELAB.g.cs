@@ -256,45 +256,45 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double seplim = 1E-06;
         const double tdelta = 1.0;
         double c = 0;
         double dphi = 0;
         double dptmag = 0;
-        byte* _locals = _region.Start + 139856;
+        byte* __locals = _region.Start + 139856;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[552];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[552];
+            __locals = __onStack;
         }
-        double* drhat = (double*)_locals;
-        double* dvp = (double*)(_locals + 24);
-        double* dvphat = (double*)(_locals + 48);
-        double* eptarg = (double*)(_locals + 72);
-        double* evobs = (double*)(_locals + 96);
-        double* lcacc = (double*)(_locals + 120);
-        double* lcvobs = (double*)(_locals + 144);
-        double* ptarg = (double*)(_locals + 168);
+        double* drhat = (double*)__locals;
+        double* dvp = (double*)(__locals + 24);
+        double* dvphat = (double*)(__locals + 48);
+        double* eptarg = (double*)(__locals + 72);
+        double* evobs = (double*)(__locals + 96);
+        double* lcacc = (double*)(__locals + 120);
+        double* lcvobs = (double*)(__locals + 144);
+        double* ptarg = (double*)(__locals + 168);
         double ptgmag = 0;
-        double* rhat = (double*)(_locals + 192);
+        double* rhat = (double*)(__locals + 192);
         double s = 0;
-        double* saoff = (double*)(_locals + 216);
+        double* saoff = (double*)(__locals + 216);
         double sgn = 0;
-        double* srhat = (double*)(_locals + 264);
-        double* svp = (double*)(_locals + 312);
-        double* svphat = (double*)(_locals + 360);
-        double* term1 = (double*)(_locals + 408);
-        double* term2 = (double*)(_locals + 432);
-        double* term3 = (double*)(_locals + 456);
-        double* vp = (double*)(_locals + 480);
-        double* vphat = (double*)(_locals + 504);
-        double* vtarg = (double*)(_locals + 528);
+        double* srhat = (double*)(__locals + 264);
+        double* svp = (double*)(__locals + 312);
+        double* svphat = (double*)(__locals + 360);
+        double* term1 = (double*)(__locals + 408);
+        double* term2 = (double*)(__locals + 432);
+        double* term3 = (double*)(__locals + 456);
+        double* vp = (double*)(__locals + 480);
+        double* vphat = (double*)(__locals + 504);
+        double* vtarg = (double*)(__locals + 528);
         int i = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Use discovery check-in.
@@ -460,10 +460,10 @@ public unsafe partial class SpiceLib
             // C will be used as a divisor later (in the computation
             // of DPHI), so we'll put a stop to the problem here.
             //
-            _CHKIN_core(_text + 245944 /* "ZZSTELAB" */, 8);
-            SETMSG(_text + 245960 /* "Cosine of the aberration angle is 0; this cannot occur for realistic observer velocities. This case can arise due to uninitialized inputs. This cosine value is used as a divisor in a later computation, so it must not be equal to zero." */, 234);
-            SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-            _CHKOUT_core(_text + 245944 /* "ZZSTELAB" */, 8);
+            _CHKIN_core(__text + 245944 /* "ZZSTELAB" */, 8);
+            SETMSG(__text + 245960 /* "Cosine of the aberration angle is 0; this cannot occur for realistic observer velocities. This case can arise due to uninitialized inputs. This cosine value is used as a divisor in a later computation, so it must not be equal to zero." */, 234);
+            SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+            _CHKOUT_core(__text + 245944 /* "ZZSTELAB" */, 8);
             return;
         }
 
@@ -474,7 +474,7 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(vp))
         {
-            CLEARD(Arg(&_i1, 3), vphat);
+            CLEARD(Arg(&__i1, 3), vphat);
         }
         else
         {
@@ -492,7 +492,7 @@ public unsafe partial class SpiceLib
         //
         ptgmag = VNORM(ptarg);
 
-        VLCOM(Arg(&_d1, ptgmag * s), vphat, Arg(&_d2, ptgmag * (c - 1.0)), rhat, scorr);
+        VLCOM(Arg(&__d1, ptgmag * s), vphat, Arg(&__d2, ptgmag * (c - 1.0)), rhat, scorr);
 
         //
         // Now we use S as an estimate of PHI to decide if we're
@@ -515,7 +515,7 @@ public unsafe partial class SpiceLib
             //     = ACCOBS - (  ( <VOBS,DRHAT> + <ACCOBS, RHAT> )*RHAT
             //                 +   <VOBS,RHAT>  * DRHAT                 )
             //
-            VLCOM3(Arg(&_d1, 1.0), lcacc, Arg(&_d2, -VDOT(lcvobs, drhat) - VDOT(lcacc, rhat)), rhat, Arg(&_d3, -VDOT(lcvobs, rhat)), drhat, dvp);
+            VLCOM3(Arg(&__d1, 1.0), lcacc, Arg(&__d2, -VDOT(lcvobs, drhat) - VDOT(lcacc, rhat)), rhat, Arg(&__d3, -VDOT(lcvobs, rhat)), drhat, dvp);
 
             VHAT(vp, vphat);
 
@@ -553,13 +553,13 @@ public unsafe partial class SpiceLib
             //         +  ( sin(phi)*VPHAT + (cos(phi)-1)*RHAT ) * DPTMAG
             //
             //
-            VLCOM(&s, dvphat, Arg(&_d1, c * dphi), vphat, term1);
+            VLCOM(&s, dvphat, Arg(&__d1, c * dphi), vphat, term1);
 
-            VLCOM(Arg(&_d1, c - 1.0), drhat, Arg(&_d2, (-s) * dphi), rhat, term2);
+            VLCOM(Arg(&__d1, c - 1.0), drhat, Arg(&__d2, (-s) * dphi), rhat, term2);
 
             VADD(term1, term2, term3);
 
-            VLCOM3(&ptgmag, term3, Arg(&_d1, dptmag * s), vphat, Arg(&_d2, dptmag * (c - 1.0)), rhat, dscorr);
+            VLCOM3(&ptgmag, term3, Arg(&__d1, dptmag * s), vphat, Arg(&__d2, dptmag * (c - 1.0)), rhat, dscorr);
         }
         else
         {
@@ -588,13 +588,13 @@ public unsafe partial class SpiceLib
                 // the local copies of the input velocity and acceleration
                 // to make a linear estimate.
                 //
-                VLCOM(Arg(&_d1, 1.0), lcvobs, Arg(&_d2, sgn * tdelta), lcacc, evobs);
+                VLCOM(Arg(&__d1, 1.0), lcvobs, Arg(&__d2, sgn * tdelta), lcacc, evobs);
 
                 //
                 // Estimate the observer-target vector. We use the
                 // observer-target state velocity to make a linear estimate.
                 //
-                VLCOM(Arg(&_d1, 1.0), starg, Arg(&_d2, sgn * tdelta), &starg[3], eptarg);
+                VLCOM(Arg(&__d1, 1.0), starg, Arg(&__d2, sgn * tdelta), &starg[3], eptarg);
 
                 //
                 // Let RHAT be the unit observer-target position.
@@ -608,7 +608,7 @@ public unsafe partial class SpiceLib
 
                 if (VZERO(vp))
                 {
-                    CLEARD(Arg(&_i1, 3), vphat);
+                    CLEARD(Arg(&__i1, 3), vphat);
                 }
                 else
                 {
@@ -628,13 +628,13 @@ public unsafe partial class SpiceLib
                 //
                 ptgmag = VNORM(eptarg);
 
-                VLCOM(Arg(&_d1, ptgmag * s), vphat, Arg(&_d2, ptgmag * (c - 1.0)), rhat, &saoff[i * 3 - 3]);
+                VLCOM(Arg(&__d1, ptgmag * s), vphat, Arg(&__d2, ptgmag * (c - 1.0)), rhat, &saoff[i * 3 - 3]);
             }
 
             //
             // Now compute the derivative.
             //
-            QDERIV(Arg(&_i1, 3), &saoff[0], &saoff[3], Arg(&_d1, tdelta), dscorr);
+            QDERIV(Arg(&__i1, 3), &saoff[0], &saoff[3], Arg(&__d1, tdelta), dscorr);
         }
 
         //
@@ -647,14 +647,14 @@ public unsafe partial class SpiceLib
     private void _ZZSTELAB_scoped(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
         // ZZSTELAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSTELAB_core(xmit, accobs, vobs, starg, scorr, dscorr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

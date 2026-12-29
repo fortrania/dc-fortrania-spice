@@ -243,7 +243,7 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double a = 0;
         double rapole = 0;
         double decpol = 0;
@@ -260,7 +260,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 113056 /* "SPKE17" */, 6);
+        CHKIN(__text + 113056 /* "SPKE17" */, 6);
 
         //
         // Fetch the various entities from the input record, first the epoch.
@@ -282,18 +282,18 @@ public unsafe partial class SpiceLib
         //
         if (a <= 0)
         {
-            SETMSG(_text + 113064 /* "The semi-major axis supplied to the SPK type 17 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 131);
-            ERRDP(_text + 992 /* "#" */, 1, &a);
-            SIGERR(_text + 53816 /* "SPICE(BADSEMIAXIS)" */, 18);
-            CHKOUT(_text + 113056 /* "SPKE17" */, 6);
+            SETMSG(__text + 113064 /* "The semi-major axis supplied to the SPK type 17 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 131);
+            ERRDP(__text + 992 /* "#" */, 1, &a);
+            SIGERR(__text + 53816 /* "SPICE(BADSEMIAXIS)" */, 18);
+            CHKOUT(__text + 113056 /* "SPKE17" */, 6);
             return;
         }
         else if (ecc > 0.9)
         {
-            SETMSG(_text + 113200 /* "The eccentricity supplied for a type 17 segment is greater than 0.9.  It must be less than 0.9.The value supplied to the type 17 evaluator was #. " */, 146);
-            ERRDP(_text + 992 /* "#" */, 1, &ecc);
-            SIGERR(_text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
-            CHKOUT(_text + 113056 /* "SPKE17" */, 6);
+            SETMSG(__text + 113200 /* "The eccentricity supplied for a type 17 segment is greater than 0.9.  It must be less than 0.9.The value supplied to the type 17 evaluator was #. " */, 146);
+            ERRDP(__text + 992 /* "#" */, 1, &ecc);
+            SIGERR(__text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
+            CHKOUT(__text + 113056 /* "SPKE17" */, 6);
             return;
         }
 
@@ -306,7 +306,7 @@ public unsafe partial class SpiceLib
         //
         // That's all folks.  Check out and return.
         //
-        CHKOUT(_text + 113056 /* "SPKE17" */, 6);
+        CHKOUT(__text + 113056 /* "SPKE17" */, 6);
         return;
     }
 }

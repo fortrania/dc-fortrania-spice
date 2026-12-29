@@ -33,27 +33,27 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CHANGU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2512);
-        byte* tclass = _state + 16;
-        int* first = (int*)(_state + 2500);
-        int* nop = (int*)(_state + 2372);
-        byte* op = _state + 0;
-        Assign(tclass, 8, _text + 1688 /* "ANGLE" */, 5);
-        Assign(tclass + 8, 8, _text + 1696 /* "LENGTH" */, 6);
-        Assign(tclass + 16, 8, _text + 1704 /* "TIME" */, 4);
-        Assign(tclass + 24, 8, _text + 1712 /* "MASS" */, 4);
-        Assign(tclass + 32, 8, _text + 1720 /* "CHARGE" */, 6);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2512);
+        byte* tclass = __state + 16;
+        int* first = (int*)(__state + 2500);
+        int* nop = (int*)(__state + 2372);
+        byte* op = __state + 0;
+        Assign(tclass, 8, __text + 1688 /* "ANGLE" */, 5);
+        Assign(tclass + 8, 8, __text + 1696 /* "LENGTH" */, 6);
+        Assign(tclass + 16, 8, __text + 1704 /* "TIME" */, 4);
+        Assign(tclass + 24, 8, __text + 1712 /* "MASS" */, 4);
+        Assign(tclass + 32, 8, __text + 1720 /* "CHARGE" */, 6);
         first[0] = 1;
         nop[0] = 6;
-        Assign(op, 2, _text + 48 /* " " */, 1);
-        Assign(op + 2, 2, _text + 1728 /* "(" */, 1);
-        Assign(op + 4, 2, _text + 1736 /* ")" */, 1);
-        Assign(op + 6, 2, _text + 1744 /* "*" */, 1);
-        Assign(op + 8, 2, _text + 1752 /* "**" */, 2);
-        Assign(op + 10, 2, _text + 1760 /* "/" */, 1);
-        _state_CHANGU = _state;
-        return _state;
+        Assign(op, 2, __text + 48 /* " " */, 1);
+        Assign(op + 2, 2, __text + 1728 /* "(" */, 1);
+        Assign(op + 4, 2, __text + 1736 /* ")" */, 1);
+        Assign(op + 6, 2, __text + 1744 /* "*" */, 1);
+        Assign(op + 8, 2, __text + 1752 /* "**" */, 2);
+        Assign(op + 10, 2, __text + 1760 /* "/" */, 1);
+        _state_CHANGU = __state;
+        return __state;
     }
 
     // $Procedure      CHANGU ( Change units )
@@ -349,31 +349,31 @@ public unsafe partial class Support
 
     public void OUNITS(byte* angle, int angle_len, byte* length, int length_len, byte* time, int time_len, byte* mass, int mass_len, byte* charge, int charge_len, byte* error, int error_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_CHANGU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_CHANGU;
+        if (__state == null)
         {
-            _state = _load_CHANGU();
+            __state = _load_CHANGU();
         }
-        byte* op = _state + 0;
-        byte* tclass = _state + 16;
-        byte* type = _state + 56;
-        double* value = (double*)(_state + 760);
-        int* blank = (int*)(_state + 1284);
-        int* @class = (int*)(_state + 1288);
-        int* div = (int*)(_state + 1292);
-        int* exp = (int*)(_state + 1812);
-        int* i = (int*)(_state + 1820);
-        int* size = (int*)(_state + 2336);
-        int* lparen = (int*)(_state + 2360);
-        int* mult = (int*)(_state + 2364);
-        int* nop = (int*)(_state + 2372);
-        int* oplen = (int*)(_state + 2380);
-        int* opptr = (int*)(_state + 2404);
-        int* rparen = (int*)(_state + 2488);
-        int* first = (int*)(_state + 2500);
-        int* found = (int*)(_state + 2504);
-        int _i1 = 0;
+        byte* op = __state + 0;
+        byte* tclass = __state + 16;
+        byte* type = __state + 56;
+        double* value = (double*)(__state + 760);
+        int* blank = (int*)(__state + 1284);
+        int* @class = (int*)(__state + 1288);
+        int* div = (int*)(__state + 1292);
+        int* exp = (int*)(__state + 1812);
+        int* i = (int*)(__state + 1820);
+        int* size = (int*)(__state + 2336);
+        int* lparen = (int*)(__state + 2360);
+        int* mult = (int*)(__state + 2364);
+        int* nop = (int*)(__state + 2372);
+        int* oplen = (int*)(__state + 2380);
+        int* opptr = (int*)(__state + 2404);
+        int* rparen = (int*)(__state + 2488);
+        int* first = (int*)(__state + 2500);
+        int* found = (int*)(__state + 2504);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int @class_value = *@class;
         int i_value = *i;
@@ -390,15 +390,15 @@ public unsafe partial class Support
 
             _SpiceLib.SCANPR(nop, op, 2, oplen, opptr);
 
-            *blank = _SpiceLib.BSRCHC(_text + 48 /* " " */, 1, nop, op, 2);
-            *lparen = _SpiceLib.BSRCHC(_text + 1728 /* "(" */, 1, nop, op, 2);
-            *rparen = _SpiceLib.BSRCHC(_text + 1736 /* ")" */, 1, nop, op, 2);
-            *mult = _SpiceLib.BSRCHC(_text + 1744 /* "*" */, 1, nop, op, 2);
-            *exp = _SpiceLib.BSRCHC(_text + 1752 /* "**" */, 2, nop, op, 2);
-            *div = _SpiceLib.BSRCHC(_text + 1760 /* "/" */, 1, nop, op, 2);
+            *blank = _SpiceLib.BSRCHC(__text + 48 /* " " */, 1, nop, op, 2);
+            *lparen = _SpiceLib.BSRCHC(__text + 1728 /* "(" */, 1, nop, op, 2);
+            *rparen = _SpiceLib.BSRCHC(__text + 1736 /* ")" */, 1, nop, op, 2);
+            *mult = _SpiceLib.BSRCHC(__text + 1744 /* "*" */, 1, nop, op, 2);
+            *exp = _SpiceLib.BSRCHC(__text + 1752 /* "**" */, 2, nop, op, 2);
+            *div = _SpiceLib.BSRCHC(__text + 1760 /* "/" */, 1, nop, op, 2);
         }
 
-        Assign(type, 32, _text + 1768 /* "1" */, 1);
+        Assign(type, 32, __text + 1768 /* "1" */, 1);
         Assign(type + 1 * 32, 32, angle, angle_len);
         Assign(type + 2 * 32, 32, length, length_len);
         Assign(type + 3 * 32, 32, time, time_len);
@@ -406,7 +406,7 @@ public unsafe partial class Support
         Assign(type + 5 * 32, 32, charge, charge_len);
 
         i_value = 1;
-        Assign(error, error_len, _text + 48 /* " " */, 1);
+        Assign(error, error_len, __text + 48 /* " " */, 1);
 
         while (i_value <= 5)
         {
@@ -416,18 +416,18 @@ public unsafe partial class Support
 
             if (!(found_value != 0))
             {
-                Concat(error, error_len).Add(_text + 1776 /* "Unrecognized unit: " */, 19).Add(type + (i_value) * 32, 32).Pad();
+                Concat(error, error_len).Add(__text + 1776 /* "Unrecognized unit: " */, 19).Add(type + (i_value) * 32, 32).Pad();
             }
             else if (@class_value != i_value)
             {
-                _SpiceLib.SUFFIX(_text + 1800 /* "The" */, 3, Arg(&_i1, 1), error, error_len);
-                _SpiceLib.SUFFIX(tclass + (i_value - 1) * 8, 8, Arg(&_i1, 1), error, error_len);
-                _SpiceLib.SUFFIX(_text + 1808 /* "argument is '" */, 13, Arg(&_i1, 1), error, error_len);
-                _SpiceLib.SUFFIX(type + (i_value) * 32, 32, Arg(&_i1, 1), error, error_len);
-                _SpiceLib.SUFFIX(_text + 1824 /* "'. This is not a unit " */, 22, Arg(&_i1, 0), error, error_len);
-                _SpiceLib.SUFFIX(_text + 1848 /* "of type" */, 7, Arg(&_i1, 1), error, error_len);
-                _SpiceLib.SUFFIX(tclass + (i_value - 1) * 8, 8, Arg(&_i1, 1), error, error_len);
-                _SpiceLib.SUFFIX(_text + 888 /* "." */, 1, Arg(&_i1, 0), error, error_len);
+                _SpiceLib.SUFFIX(__text + 1800 /* "The" */, 3, Arg(&__i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(tclass + (i_value - 1) * 8, 8, Arg(&__i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(__text + 1808 /* "argument is '" */, 13, Arg(&__i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(type + (i_value) * 32, 32, Arg(&__i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(__text + 1824 /* "'. This is not a unit " */, 22, Arg(&__i1, 0), error, error_len);
+                _SpiceLib.SUFFIX(__text + 1848 /* "of type" */, 7, Arg(&__i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(tclass + (i_value - 1) * 8, 8, Arg(&__i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(__text + 888 /* "." */, 1, Arg(&__i1, 0), error, error_len);
             }
 
             i_value = i_value + 1;
@@ -450,40 +450,40 @@ public unsafe partial class Support
     //
     public void TRANSU(byte* @in, int in_len, byte* @out, int out_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int room = 128;
-        byte* _state = _state_CHANGU;
-        if (_state == null)
+        byte* __state = _state_CHANGU;
+        if (__state == null)
         {
-            _state = _load_CHANGU();
+            __state = _load_CHANGU();
         }
-        byte* op = _state + 0;
-        byte* type = _state + 56;
-        byte* o = _state + 248;
-        byte* @string = _state + 504;
-        double* value = (double*)(_state + 760);
-        int* b = (int*)(_state + 768);
-        int* beg = (int*)(_state + 772);
-        int* blank = (int*)(_state + 1284);
-        int* @class = (int*)(_state + 1288);
-        int* e = (int*)(_state + 1296);
-        int* end = (int*)(_state + 1300);
-        int* exp = (int*)(_state + 1812);
-        int* f = (int*)(_state + 1816);
-        int* i = (int*)(_state + 1820);
-        int* ident = (int*)(_state + 1824);
-        int* size = (int*)(_state + 2336);
-        int* lparen = (int*)(_state + 2360);
-        int* nest = (int*)(_state + 2368);
-        int* ntokns = (int*)(_state + 2376);
-        int* oplen = (int*)(_state + 2380);
-        int* opptr = (int*)(_state + 2404);
-        int* pass = (int*)(_state + 2484);
-        int* rparen = (int*)(_state + 2488);
-        int* s = (int*)(_state + 2492);
-        int* start = (int*)(_state + 2496);
-        int* found = (int*)(_state + 2504);
-        int _i1 = 0;
+        byte* op = __state + 0;
+        byte* type = __state + 56;
+        byte* o = __state + 248;
+        byte* @string = __state + 504;
+        double* value = (double*)(__state + 760);
+        int* b = (int*)(__state + 768);
+        int* beg = (int*)(__state + 772);
+        int* blank = (int*)(__state + 1284);
+        int* @class = (int*)(__state + 1288);
+        int* e = (int*)(__state + 1296);
+        int* end = (int*)(__state + 1300);
+        int* exp = (int*)(__state + 1812);
+        int* f = (int*)(__state + 1816);
+        int* i = (int*)(__state + 1820);
+        int* ident = (int*)(__state + 1824);
+        int* size = (int*)(__state + 2336);
+        int* lparen = (int*)(__state + 2360);
+        int* nest = (int*)(__state + 2368);
+        int* ntokns = (int*)(__state + 2376);
+        int* oplen = (int*)(__state + 2380);
+        int* opptr = (int*)(__state + 2404);
+        int* pass = (int*)(__state + 2484);
+        int* rparen = (int*)(__state + 2488);
+        int* s = (int*)(__state + 2492);
+        int* start = (int*)(__state + 2496);
+        int* found = (int*)(__state + 2504);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int blank_value = *blank;
@@ -499,12 +499,12 @@ public unsafe partial class Support
         int rparen_value = *rparen;
         int s_value = *s;
         Assign(@string, 256, @in, in_len);
-        Assign(o, 256, _text + 48 /* " " */, 1);
+        Assign(o, 256, __text + 48 /* " " */, 1);
         nest_value = 0;
         *start = 1;
         f_value = 0;
 
-        _SpiceLib.SCAN(@string, 256, op, 2, oplen, opptr, Arg(&_i1, room), start, ntokns, ident, beg, end);
+        _SpiceLib.SCAN(@string, 256, op, 2, oplen, opptr, Arg(&__i1, room), start, ntokns, ident, beg, end);
         ntokns_value = *ntokns;
 
         i_value = 1;

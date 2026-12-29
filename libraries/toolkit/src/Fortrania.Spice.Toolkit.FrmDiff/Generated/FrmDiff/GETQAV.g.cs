@@ -33,9 +33,9 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETQAV()
     {
-        byte* _state = _stateMemory.Allocate(2448);
-        _state_GETQAV = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2448);
+        _state_GETQAV = __state;
+        return __state;
     }
 
     // $Procedure      GETQAV ( Compute/not-compute Q and AV )
@@ -213,20 +213,20 @@ public unsafe partial class FrmDiffMain
         // SPICELIB functions.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_GETQAV;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GETQAV;
+        if (__state == null)
         {
-            _state = _load_GETQAV();
+            __state = _load_GETQAV();
         }
-        byte* savact = _state + 0;
-        byte* savrpt = _state + 80;
-        byte* tmpstr = _state + 160;
-        byte* longms = _state + 240;
-        double* pm = (double*)(_state + 2080);
-        double* xm = (double*)(_state + 2152);
-        int* i = (int*)(_state + 2440);
-        int _i1 = 0;
+        byte* savact = __state + 0;
+        byte* savrpt = __state + 80;
+        byte* tmpstr = __state + 160;
+        byte* longms = __state + 240;
+        double* pm = (double*)(__state + 2080);
+        double* xm = (double*)(__state + 2152);
+        int* i = (int*)(__state + 2440);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int check_value = *check;
         int n_value = *n;
@@ -246,24 +246,24 @@ public unsafe partial class FrmDiffMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 18552 /* "GETQAV" */, 6);
+            _SpiceLib.CHKIN(__text + 18552 /* "GETQAV" */, 6);
         }
 
         //
         // Save previous error and report modes and reset them to RETURN and
         // NONE.
         //
-        _SpiceLib.ERRACT(_text + 18560 /* "GET" */, 3, savact, 80);
-        _SpiceLib.ERRACT(_text + 15072 /* "SET" */, 3, _text + 18568 /* "RETURN" */, 6);
+        _SpiceLib.ERRACT(__text + 18560 /* "GET" */, 3, savact, 80);
+        _SpiceLib.ERRACT(__text + 15072 /* "SET" */, 3, __text + 18568 /* "RETURN" */, 6);
 
-        _SpiceLib.ERRPRT(_text + 18560 /* "GET" */, 3, savrpt, 80);
-        _SpiceLib.ERRPRT(_text + 15072 /* "SET" */, 3, _text + 18576 /* "NONE" */, 4);
+        _SpiceLib.ERRPRT(__text + 18560 /* "GET" */, 3, savrpt, 80);
+        _SpiceLib.ERRPRT(__text + 15072 /* "SET" */, 3, __text + 18576 /* "NONE" */, 4);
 
         //
         // Loop over epochs and compute rotation for each of them.
         //
         ok_value = 1;
-        Assign(error, error_len, _text + 216 /* " " */, 1);
+        Assign(error, error_len, __text + 216 /* " " */, 1);
         i_value = 1;
 
         while (i_value <= n_value && ok_value != 0)
@@ -292,18 +292,18 @@ public unsafe partial class FrmDiffMain
                 //
                 ok_value = 0;
 
-                Assign(error, error_len, _text + 18584 /* "# transformation from '#' frame to '#' frame could be computed at ET #" */, 70);
+                Assign(error, error_len, __text + 18584 /* "# transformation from '#' frame to '#' frame could be computed at ET #" */, 70);
                 if (avflg_value != 0)
                 {
-                    _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, _text + 18656 /* "State (6x6)" */, 11, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, __text + 18656 /* "State (6x6)" */, 11, error, error_len);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, _text + 18672 /* "Position (3x3)" */, 14, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, __text + 18672 /* "Position (3x3)" */, 14, error, error_len);
                 }
-                _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, fframe, fframe_len, error, error_len);
-                _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, tframe, tframe_len, error, error_len);
-                _SpiceLib.REPMF(error, error_len, _text + 2040 /* "#" */, 1, &epoch[i_value - 1], Arg(&_i1, 14), _text + 18688 /* "E" */, 1, error, error_len);
+                _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, fframe, fframe_len, error, error_len);
+                _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, tframe, tframe_len, error, error_len);
+                _SpiceLib.REPMF(error, error_len, __text + 2040 /* "#" */, 1, &epoch[i_value - 1], Arg(&__i1, 14), __text + 18688 /* "E" */, 1, error, error_len);
             }
             else if (!(check_value != 0) && _SpiceLib.FAILED())
             {
@@ -313,28 +313,28 @@ public unsafe partial class FrmDiffMain
                 //
                 ok_value = 0;
 
-                Assign(error, error_len, _text + 18696 /* "# transformation from '#' frame to '#' frame could not be computed at ET #. # error was: #" */, 90);
+                Assign(error, error_len, __text + 18696 /* "# transformation from '#' frame to '#' frame could not be computed at ET #. # error was: #" */, 90);
                 if (avflg_value != 0)
                 {
-                    _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, _text + 18656 /* "State (6x6)" */, 11, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, __text + 18656 /* "State (6x6)" */, 11, error, error_len);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, _text + 18672 /* "Position (3x3)" */, 14, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, __text + 18672 /* "Position (3x3)" */, 14, error, error_len);
                 }
-                _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, fframe, fframe_len, error, error_len);
-                _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, tframe, tframe_len, error, error_len);
-                _SpiceLib.REPMF(error, error_len, _text + 2040 /* "#" */, 1, &epoch[i_value - 1], Arg(&_i1, 14), _text + 18688 /* "E" */, 1, error, error_len);
+                _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, fframe, fframe_len, error, error_len);
+                _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, tframe, tframe_len, error, error_len);
+                _SpiceLib.REPMF(error, error_len, __text + 2040 /* "#" */, 1, &epoch[i_value - 1], Arg(&__i1, 14), __text + 18688 /* "E" */, 1, error, error_len);
                 if (avflg_value != 0)
                 {
-                    _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, _text + 18792 /* "SXFORM" */, 6, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, __text + 18792 /* "SXFORM" */, 6, error, error_len);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, _text + 18800 /* "PXFORM" */, 6, error, error_len);
+                    _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, __text + 18800 /* "PXFORM" */, 6, error, error_len);
                 }
-                _SpiceLib.GETMSG(_text + 18808 /* "LONG" */, 4, longms, 1840);
-                _SpiceLib.REPMC(error, error_len, _text + 2040 /* "#" */, 1, longms, 1840, error, error_len);
+                _SpiceLib.GETMSG(__text + 18808 /* "LONG" */, 4, longms, 1840);
+                _SpiceLib.REPMC(error, error_len, __text + 2040 /* "#" */, 1, longms, 1840, error, error_len);
 
                 _SpiceLib.RESET();
             }
@@ -377,15 +377,15 @@ public unsafe partial class FrmDiffMain
                     // error handling and signal an error.
                     //
                     _SpiceLib.RESET();
-                    _SpiceLib.ERRACT(_text + 15072 /* "SET" */, 3, savact, 80);
-                    _SpiceLib.ERRPRT(_text + 15072 /* "SET" */, 3, savrpt, 80);
+                    _SpiceLib.ERRACT(__text + 15072 /* "SET" */, 3, savact, 80);
+                    _SpiceLib.ERRPRT(__text + 15072 /* "SET" */, 3, savrpt, 80);
 
-                    _SpiceLib.SETMSG(_text + 18816 /* "3x3 transformation from '#' frame to '#' frame at ET # is not a rotation. SPICE may compute a non-rotation transformation, for example, when one of the frames in the chain is a left-handed frame or when the orientation of one of the frames in the chain is computed using bad kernel data. FRMDIFF cannot handle such non-rotation transformations." */, 344);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, fframe, fframe_len);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, tframe, tframe_len);
+                    _SpiceLib.SETMSG(__text + 18816 /* "3x3 transformation from '#' frame to '#' frame at ET # is not a rotation. SPICE may compute a non-rotation transformation, for example, when one of the frames in the chain is a left-handed frame or when the orientation of one of the frames in the chain is computed using bad kernel data. FRMDIFF cannot handle such non-rotation transformations." */, 344);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, fframe, fframe_len);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, tframe, tframe_len);
                     _SpiceLib.ETCAL(&epoch[i_value - 1], tmpstr, 80);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, tmpstr, 80);
-                    _SpiceLib.SIGERR(_text + 19168 /* "SPICE(NOTAROTATION)" */, 19);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, tmpstr, 80);
+                    _SpiceLib.SIGERR(__text + 19168 /* "SPICE(NOTAROTATION)" */, 19);
                 }
             }
 
@@ -398,13 +398,13 @@ public unsafe partial class FrmDiffMain
         //
         // Restore original error and report modes.
         //
-        _SpiceLib.ERRACT(_text + 15072 /* "SET" */, 3, savact, 80);
-        _SpiceLib.ERRPRT(_text + 15072 /* "SET" */, 3, savrpt, 80);
+        _SpiceLib.ERRACT(__text + 15072 /* "SET" */, 3, savact, 80);
+        _SpiceLib.ERRPRT(__text + 15072 /* "SET" */, 3, savrpt, 80);
 
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 18552 /* "GETQAV" */, 6);
+        _SpiceLib.CHKOUT(__text + 18552 /* "GETQAV" */, 6);
         *ok = ok_value;
         *i = i_value;
         return;

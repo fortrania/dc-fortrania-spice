@@ -33,30 +33,30 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TPARTV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(7424);
-        int* first = (int*)(_state + 7416);
-        byte* zones = _state + 7278;
-        byte* offset = _state + 7302;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(7424);
+        int* first = (int*)(__state + 7416);
+        byte* zones = __state + 7278;
+        byte* offset = __state + 7302;
         first[0] = 1;
-        Assign(zones, 3, _text + 139616 /* "EST" */, 3);
-        Assign(zones + 3, 3, _text + 139624 /* "EDT" */, 3);
-        Assign(zones + 6, 3, _text + 139632 /* "CST" */, 3);
-        Assign(zones + 9, 3, _text + 139640 /* "CDT" */, 3);
-        Assign(zones + 12, 3, _text + 139648 /* "MST" */, 3);
-        Assign(zones + 15, 3, _text + 139656 /* "MDT" */, 3);
-        Assign(zones + 18, 3, _text + 139664 /* "PST" */, 3);
-        Assign(zones + 21, 3, _text + 139672 /* "PDT" */, 3);
-        Assign(offset, 6, _text + 139680 /* "UTC-5" */, 5);
-        Assign(offset + 6, 6, _text + 139688 /* "UTC-4" */, 5);
-        Assign(offset + 12, 6, _text + 139696 /* "UTC-6" */, 5);
-        Assign(offset + 18, 6, _text + 139680 /* "UTC-5" */, 5);
-        Assign(offset + 24, 6, _text + 139704 /* "UTC-7" */, 5);
-        Assign(offset + 30, 6, _text + 139696 /* "UTC-6" */, 5);
-        Assign(offset + 36, 6, _text + 139712 /* "UTC-8" */, 5);
-        Assign(offset + 42, 6, _text + 139704 /* "UTC-7" */, 5);
-        _state_TPARTV = _state;
-        return _state;
+        Assign(zones, 3, __text + 139616 /* "EST" */, 3);
+        Assign(zones + 3, 3, __text + 139624 /* "EDT" */, 3);
+        Assign(zones + 6, 3, __text + 139632 /* "CST" */, 3);
+        Assign(zones + 9, 3, __text + 139640 /* "CDT" */, 3);
+        Assign(zones + 12, 3, __text + 139648 /* "MST" */, 3);
+        Assign(zones + 15, 3, __text + 139656 /* "MDT" */, 3);
+        Assign(zones + 18, 3, __text + 139664 /* "PST" */, 3);
+        Assign(zones + 21, 3, __text + 139672 /* "PDT" */, 3);
+        Assign(offset, 6, __text + 139680 /* "UTC-5" */, 5);
+        Assign(offset + 6, 6, __text + 139688 /* "UTC-4" */, 5);
+        Assign(offset + 12, 6, __text + 139696 /* "UTC-6" */, 5);
+        Assign(offset + 18, 6, __text + 139680 /* "UTC-5" */, 5);
+        Assign(offset + 24, 6, __text + 139704 /* "UTC-7" */, 5);
+        Assign(offset + 30, 6, __text + 139696 /* "UTC-6" */, 5);
+        Assign(offset + 36, 6, __text + 139712 /* "UTC-8" */, 5);
+        Assign(offset + 42, 6, __text + 139704 /* "UTC-7" */, 5);
+        _state_TPARTV = __state;
+        return __state;
     }
 
     // $Procedure TPARTV ( Time string ---parse to a time vector)
@@ -658,46 +658,46 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nmods = 5;
         const int room = 300;
         const int nzones = 8;
-        byte* _state = _state_TPARTV;
-        if (_state == null)
+        byte* __state = _state_TPARTV;
+        if (__state == null)
         {
-            _state = _load_TPARTV();
+            __state = _load_TPARTV();
         }
-        int* begs = (int*)(_state + 0);
-        int* ends = (int*)(_state + 20);
-        int* havera = (int*)(_state + 40);
-        int* havwdy = (int*)(_state + 44);
-        int* havzon = (int*)(_state + 48);
-        int* havapm = (int*)(_state + 52);
-        int* havsys = (int*)(_state + 56);
-        int* nknown = (int*)(_state + 60);
-        byte* known = _state + 64;
-        byte* meanng = _state + 3664;
-        byte* rep = _state + 7264;
-        byte* zones = _state + 7278;
-        byte* offset = _state + 7302;
-        byte* delim = _state + 7350;
-        int* b = (int*)(_state + 7356);
-        int* b1 = (int*)(_state + 7360);
-        int* b2 = (int*)(_state + 7364);
-        int* e = (int*)(_state + 7368);
-        int* e1 = (int*)(_state + 7372);
-        int* e2 = (int*)(_state + 7376);
-        int* from = (int*)(_state + 7380);
-        int* i = (int*)(_state + 7384);
-        int* mapto = (int*)(_state + 7388);
-        int* to = (int*)(_state + 7392);
-        int* use = (int*)(_state + 7396);
-        int* r = (int*)(_state + 7400);
-        int* resolv = (int*)(_state + 7404);
-        int* l2r = (int*)(_state + 7408);
-        int* r2l = (int*)(_state + 7412);
-        int* first = (int*)(_state + 7416);
-        int _i1 = 0;
+        int* begs = (int*)(__state + 0);
+        int* ends = (int*)(__state + 20);
+        int* havera = (int*)(__state + 40);
+        int* havwdy = (int*)(__state + 44);
+        int* havzon = (int*)(__state + 48);
+        int* havapm = (int*)(__state + 52);
+        int* havsys = (int*)(__state + 56);
+        int* nknown = (int*)(__state + 60);
+        byte* known = __state + 64;
+        byte* meanng = __state + 3664;
+        byte* rep = __state + 7264;
+        byte* zones = __state + 7278;
+        byte* offset = __state + 7302;
+        byte* delim = __state + 7350;
+        int* b = (int*)(__state + 7356);
+        int* b1 = (int*)(__state + 7360);
+        int* b2 = (int*)(__state + 7364);
+        int* e = (int*)(__state + 7368);
+        int* e1 = (int*)(__state + 7372);
+        int* e2 = (int*)(__state + 7376);
+        int* from = (int*)(__state + 7380);
+        int* i = (int*)(__state + 7384);
+        int* mapto = (int*)(__state + 7388);
+        int* to = (int*)(__state + 7392);
+        int* use = (int*)(__state + 7396);
+        int* r = (int*)(__state + 7400);
+        int* resolv = (int*)(__state + 7404);
+        int* l2r = (int*)(__state + 7408);
+        int* r2l = (int*)(__state + 7412);
+        int* first = (int*)(__state + 7416);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int mods_value = *mods;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -728,7 +728,7 @@ public unsafe partial class SpiceLib
 
         for (i_value = 1; i_value <= nmods; i_value += 1)
         {
-            Assign(modify + (i_value - 1) * modify_len, modify_len, _text + 488 /* " " */, 1);
+            Assign(modify + (i_value - 1) * modify_len, modify_len, __text + 488 /* " " */, 1);
         }
 
         //
@@ -737,15 +737,15 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            if (ZZTPATS(Arg(&_i1, room), nknown, known, 12, meanng, 12))
+            if (ZZTPATS(Arg(&__i1, room), nknown, known, 12, meanng, 12))
             {
                 first_value = 0;
             }
             else
             {
-                Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+                Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
                 *succes = 0;
-                Assign(error, error_len, _text + 143664 /* "There is an incompatibility between ZZTPATS and the room allocated for KNOWN in TPARTV." */, 87);
+                Assign(error, error_len, __text + 143664 /* "There is an incompatibility between ZZTPATS and the room allocated for KNOWN in TPARTV." */, 87);
                 *mods = mods_value;
                 *havera = havera_value;
                 *havwdy = havwdy_value;
@@ -772,8 +772,8 @@ public unsafe partial class SpiceLib
         {
             *succes = 0;
             *ntvec = 0;
-            Assign(type, type_len, _text + 488 /* " " */, 1);
-            Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+            Assign(type, type_len, __text + 488 /* " " */, 1);
+            Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
             *mods = mods_value;
             *havera = havera_value;
             *havwdy = havwdy_value;
@@ -916,34 +916,34 @@ public unsafe partial class SpiceLib
         *l2r = 1;
         *r2l = !(*l2r != 0) ? 1 : 0;
 
-        if (ZZCMBT(_text + 143752 /* "Oi" */, 2, _text + 53648 /* "z" */, 1, l2r))
+        if (ZZCMBT(__text + 143752 /* "Oi" */, 2, __text + 53648 /* "z" */, 1, l2r))
         {
-            resolv_value = ZZCMBT(_text + 143760 /* "z:i" */, 3, _text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
-            resolv_value = ZZSUBT(_text + 53648 /* "z" */, 1, _text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZCMBT(__text + 143760 /* "z:i" */, 3, __text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZSUBT(__text + 53648 /* "z" */, 1, __text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
         }
 
-        if (ZZCMBT(_text + 143768 /* "oi" */, 2, _text + 53648 /* "z" */, 1, l2r))
+        if (ZZCMBT(__text + 143768 /* "oi" */, 2, __text + 53648 /* "z" */, 1, l2r))
         {
-            resolv_value = ZZCMBT(_text + 143760 /* "z:i" */, 3, _text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
-            resolv_value = ZZSUBT(_text + 53648 /* "z" */, 1, _text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZCMBT(__text + 143760 /* "z:i" */, 3, __text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZSUBT(__text + 53648 /* "z" */, 1, __text + 53656 /* "Z" */, 1, l2r) ? 1 : 0;
         }
 
         //
         // Next we resolve any months, or weekdays that are followed
         // by periods.
         //
-        resolv_value = ZZREPT(_text + 143776 /* "m." */, 2, _text + 143784 /* "m*" */, 2, l2r) ? 1 : 0;
-        resolv_value = ZZREPT(_text + 143792 /* "w." */, 2, _text + 143800 /* "w*" */, 2, l2r) ? 1 : 0;
-        resolv_value = ZZREPT(_text + 143808 /* "w," */, 2, _text + 143800 /* "w*" */, 2, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 143776 /* "m." */, 2, __text + 143784 /* "m*" */, 2, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 143792 /* "w." */, 2, __text + 143800 /* "w*" */, 2, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 143808 /* "w," */, 2, __text + 143800 /* "w*" */, 2, l2r) ? 1 : 0;
 
         //
         // Now convert the right most integer-decimal-point pair to the
         // number representation.
         //
-        if (ZZCMBT(_text + 143816 /* "i.i" */, 3, _text + 53496 /* "n" */, 1, r2l))
+        if (ZZCMBT(__text + 143816 /* "i.i" */, 3, __text + 53496 /* "n" */, 1, r2l))
         {
         }
-        else if (ZZCMBT(_text + 143824 /* "i." */, 2, _text + 53496 /* "n" */, 1, r2l))
+        else if (ZZCMBT(__text + 143824 /* "i." */, 2, __text + 53496 /* "n" */, 1, r2l))
         {
             //
             // We aren't going to do anything here.  We are simply
@@ -958,7 +958,7 @@ public unsafe partial class SpiceLib
         //
         // Remove any white space from the tokenization.
         //
-        resolv_value = ZZREMT(_text + 53344 /* "b" */, 1) ? 1 : 0;
+        resolv_value = ZZREMT(__text + 53344 /* "b" */, 1) ? 1 : 0;
 
         //
         // User Custom Formats (this still needs a modicum of work).
@@ -991,45 +991,45 @@ public unsafe partial class SpiceLib
         // ----------------------------------------------------------------
         // ================================================================
         //
-        if (ZZIST(_text + 53448 /* "j" */, 1))
+        if (ZZIST(__text + 53448 /* "j" */, 1))
         {
             //
             // This is some form of Julian Date. Handle this case
             // right here and return.
             //
-            resolv_value = ZZREPT(_text + 143832 /* "[s]" */, 3, _text + 143840 /* "*s*" */, 3, l2r) ? 1 : 0;
-            mods_value = mods_value != 0 || ZZNOTE(_text + 53560 /* "s" */, 1, b, e) ? 1 : 0;
+            resolv_value = ZZREPT(__text + 143832 /* "[s]" */, 3, __text + 143840 /* "*s*" */, 3, l2r) ? 1 : 0;
+            mods_value = mods_value != 0 || ZZNOTE(__text + 53560 /* "s" */, 1, b, e) ? 1 : 0;
 
             if (mods_value != 0)
             {
                 UCASE(@string + *b - 1, *e - *b + 1, modify + 4 * modify_len, modify_len);
             }
 
-            resolv_value = ZZREPT(_text + 143848 /* "[j]" */, 3, _text + 143856 /* "*j*" */, 3, l2r) ? 1 : 0;
-            resolv_value = ZZREMT(_text + 53448 /* "j" */, 1) ? 1 : 0;
+            resolv_value = ZZREPT(__text + 143848 /* "[j]" */, 3, __text + 143856 /* "*j*" */, 3, l2r) ? 1 : 0;
+            resolv_value = ZZREMT(__text + 53448 /* "j" */, 1) ? 1 : 0;
 
-            if (!ZZIST(_text + 53496 /* "n" */, 1))
+            if (!ZZIST(__text + 53496 /* "n" */, 1))
             {
-                resolv_value = ZZSUBT(_text + 53432 /* "i" */, 1, _text + 53496 /* "n" */, 1, l2r) ? 1 : 0;
+                resolv_value = ZZSUBT(__text + 53432 /* "i" */, 1, __text + 53496 /* "n" */, 1, l2r) ? 1 : 0;
             }
 
-            resolv_value = ZZCMBT(_text + 143864 /* "-n" */, 2, _text + 53496 /* "n" */, 1, l2r) ? 1 : 0;
-            resolv_value = ZZSUBT(_text + 53496 /* "n" */, 1, _text + 53456 /* "J" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZCMBT(__text + 143864 /* "-n" */, 2, __text + 53496 /* "n" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZSUBT(__text + 53496 /* "n" */, 1, __text + 53456 /* "J" */, 1, l2r) ? 1 : 0;
 
             //
             // We let ZZUNPK handle the parsing or diagnosis of any problems.
             //
             *succes = ZZUNPCK(@string, string_len, yabbrv, tvec, ntvec, type, type_len, pictur, pictur_len, error, error_len) ? 1 : 0;
 
-            if (Index(pictur, pictur_len, _text + 143872 /* "JULIAND." */, 8) > 0)
+            if (Index(pictur, pictur_len, __text + 143872 /* "JULIAND." */, 8) > 0)
             {
-                SUFFIX(_text + 140856 /* "::RND" */, 5, Arg(&_i1, 1), pictur, pictur_len);
+                SUFFIX(__text + 140856 /* "::RND" */, 5, Arg(&__i1, 1), pictur, pictur_len);
             }
 
-            if (!IsEqual(modify + 4 * modify_len, modify_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(modify + 4 * modify_len, modify_len, __text + 488 /* " " */, 1))
             {
-                SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                SUFFIX(modify + 4 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                SUFFIX(modify + 4 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
             }
 
             *mods = mods_value;
@@ -1056,13 +1056,13 @@ public unsafe partial class SpiceLib
         //
         *b = 1000;
         *e = INTMAX();
-        resolv_value = ZZVALT(@string, string_len, b, e, _text + 53640 /* "Y" */, 1) ? 1 : 0;
+        resolv_value = ZZVALT(@string, string_len, b, e, __text + 53640 /* "Y" */, 1) ? 1 : 0;
 
         //
         // If the ISO time delimiter 't' is present we don't perform
         // any further simplifications.
         //
-        if (ZZIST(_text + 53568 /* "t" */, 1))
+        if (ZZIST(__text + 53568 /* "t" */, 1))
         {
             resolv_value = ZZGREP(rep, 12) ? 1 : 0;
             use_value = BSRCHC(rep, 12, nknown, known, 12);
@@ -1081,21 +1081,21 @@ public unsafe partial class SpiceLib
                 //  MODIFY(ERA) = 'A.D.'
                 //
 
-                if (Index(pictur, pictur_len, _text + 140792 /* ".#" */, 2) != 0)
+                if (Index(pictur, pictur_len, __text + 140792 /* ".#" */, 2) != 0)
                 {
-                    SUFFIX(_text + 140856 /* "::RND" */, 5, Arg(&_i1, 1), pictur, pictur_len);
+                    SUFFIX(__text + 140856 /* "::RND" */, 5, Arg(&__i1, 1), pictur, pictur_len);
                 }
 
-                if (!IsEqual(modify + 2 * modify_len, modify_len, _text + 488 /* " " */, 1))
+                if (!IsEqual(modify + 2 * modify_len, modify_len, __text + 488 /* " " */, 1))
                 {
-                    SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                    SUFFIX(modify + 2 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                    SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                    SUFFIX(modify + 2 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
                 }
 
-                if (!IsEqual(modify + 4 * modify_len, modify_len, _text + 488 /* " " */, 1))
+                if (!IsEqual(modify + 4 * modify_len, modify_len, __text + 488 /* " " */, 1))
                 {
-                    SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                    SUFFIX(modify + 4 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                    SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                    SUFFIX(modify + 4 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
                 }
             }
             else
@@ -1103,10 +1103,10 @@ public unsafe partial class SpiceLib
                 *succes = 0;
                 *ntvec = 0;
                 mods_value = 0;
-                Assign(type, type_len, _text + 488 /* " " */, 1);
-                Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+                Assign(type, type_len, __text + 488 /* " " */, 1);
+                Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
 
-                Assign(error, error_len, _text + 143888 /* "The input string uses the ISO  \"T\" date/time delimiter but does not match any of the accepted ISO formats. " */, 107);
+                Assign(error, error_len, __text + 143888 /* "The input string uses the ISO  \"T\" date/time delimiter but does not match any of the accepted ISO formats. " */, 107);
             }
 
             *mods = mods_value;
@@ -1136,10 +1136,10 @@ public unsafe partial class SpiceLib
         //
         *b = 100;
         *e = 1000;
-        resolv_value = ZZVALT(@string, string_len, b, e, _text + 53440 /* "I" */, 1) ? 1 : 0;
-        *yabbrv = ZZREPT(_text + 144000 /* "'i" */, 2, _text + 144008 /* "*Y" */, 2, l2r) ? 1 : 0;
+        resolv_value = ZZVALT(@string, string_len, b, e, __text + 53440 /* "I" */, 1) ? 1 : 0;
+        *yabbrv = ZZREPT(__text + 144000 /* "'i" */, 2, __text + 144008 /* "*Y" */, 2, l2r) ? 1 : 0;
 
-        while (ZZSUBT(_text + 53440 /* "I" */, 1, _text + 53432 /* "i" */, 1, l2r))
+        while (ZZSUBT(__text + 53440 /* "I" */, 1, __text + 53432 /* "i" */, 1, l2r))
         {
             *b = *b + 1;
         }
@@ -1147,23 +1147,23 @@ public unsafe partial class SpiceLib
         //
         // Resolve the system, and other text components.
         //
-        resolv_value = ZZREPT(_text + 144016 /* "[e]" */, 3, _text + 144024 /* "*e*" */, 3, l2r) ? 1 : 0;
-        resolv_value = ZZREPT(_text + 144032 /* "[w]" */, 3, _text + 144040 /* "*w*" */, 3, l2r) ? 1 : 0;
-        resolv_value = ZZREPT(_text + 144048 /* "[N]" */, 3, _text + 144056 /* "*N*" */, 3, l2r) ? 1 : 0;
-        resolv_value = ZZREPT(_text + 144064 /* "[Z]" */, 3, _text + 144072 /* "*Z*" */, 3, l2r) ? 1 : 0;
-        resolv_value = ZZREPT(_text + 143832 /* "[s]" */, 3, _text + 143840 /* "*s*" */, 3, l2r) ? 1 : 0;
-        resolv_value = ZZSUBT(_text + 144080 /* "ie" */, 2, _text + 144088 /* "Ye" */, 2, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 144016 /* "[e]" */, 3, __text + 144024 /* "*e*" */, 3, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 144032 /* "[w]" */, 3, __text + 144040 /* "*w*" */, 3, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 144048 /* "[N]" */, 3, __text + 144056 /* "*N*" */, 3, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 144064 /* "[Z]" */, 3, __text + 144072 /* "*Z*" */, 3, l2r) ? 1 : 0;
+        resolv_value = ZZREPT(__text + 143832 /* "[s]" */, 3, __text + 143840 /* "*s*" */, 3, l2r) ? 1 : 0;
+        resolv_value = ZZSUBT(__text + 144080 /* "ie" */, 2, __text + 144088 /* "Ye" */, 2, l2r) ? 1 : 0;
 
         //
         // Note the positions of ERA, WEEKDAY, TIME-ZONE, AMPM marker
         // and time SYSTEM.
         //
 
-        havera_value = ZZNOTE(_text + 53384 /* "e" */, 1, &begs[0], &ends[0]) ? 1 : 0;
-        havwdy_value = ZZNOTE(_text + 53608 /* "w" */, 1, &begs[1], &ends[1]) ? 1 : 0;
-        havzon_value = ZZNOTE(_text + 53656 /* "Z" */, 1, &begs[2], &ends[2]) ? 1 : 0;
-        havapm_value = ZZNOTE(_text + 120 /* "N" */, 1, &begs[3], &ends[3]) ? 1 : 0;
-        havsys_value = ZZNOTE(_text + 53560 /* "s" */, 1, &begs[4], &ends[4]) ? 1 : 0;
+        havera_value = ZZNOTE(__text + 53384 /* "e" */, 1, &begs[0], &ends[0]) ? 1 : 0;
+        havwdy_value = ZZNOTE(__text + 53608 /* "w" */, 1, &begs[1], &ends[1]) ? 1 : 0;
+        havzon_value = ZZNOTE(__text + 53656 /* "Z" */, 1, &begs[2], &ends[2]) ? 1 : 0;
+        havapm_value = ZZNOTE(__text + 120 /* "N" */, 1, &begs[3], &ends[3]) ? 1 : 0;
+        havsys_value = ZZNOTE(__text + 53560 /* "s" */, 1, &begs[4], &ends[4]) ? 1 : 0;
 
         mods_value = havera_value != 0 || havwdy_value != 0 || havzon_value != 0 || havapm_value != 0 || havsys_value != 0 ? 1 : 0;
 
@@ -1181,11 +1181,11 @@ public unsafe partial class SpiceLib
             {
                 if (*modify == 'A')
                 {
-                    Assign(modify, modify_len, _text + 56208 /* "A.D." */, 4);
+                    Assign(modify, modify_len, __text + 56208 /* "A.D." */, 4);
                 }
                 else
                 {
-                    Assign(modify, modify_len, _text + 56216 /* "B.C." */, 4);
+                    Assign(modify, modify_len, __text + 56216 /* "B.C." */, 4);
                 }
             }
 
@@ -1193,19 +1193,19 @@ public unsafe partial class SpiceLib
             {
                 if (*(modify + 3 * modify_len) == 'A')
                 {
-                    Assign(modify + 3 * modify_len, modify_len, _text + 55736 /* "A.M." */, 4);
+                    Assign(modify + 3 * modify_len, modify_len, __text + 55736 /* "A.M." */, 4);
                 }
                 else
                 {
-                    Assign(modify + 3 * modify_len, modify_len, _text + 55744 /* "P.M." */, 4);
+                    Assign(modify + 3 * modify_len, modify_len, __text + 55744 /* "P.M." */, 4);
                 }
             }
 
-            Assign(modify + 1 * modify_len + 3, modify_len - 3, _text + 488 /* " " */, 1);
+            Assign(modify + 1 * modify_len + 3, modify_len - 3, __text + 488 /* " " */, 1);
 
             if (havzon_value != 0)
             {
-                mapto_value = ISRCHC(modify + 2 * modify_len, modify_len, Arg(&_i1, nzones), zones, 3);
+                mapto_value = ISRCHC(modify + 2 * modify_len, modify_len, Arg(&__i1, nzones), zones, 3);
 
                 if (mapto_value != 0)
                 {
@@ -1225,21 +1225,21 @@ public unsafe partial class SpiceLib
             resolv_value = ZZREPT(known + (use_value - 1) * 12, 12, meanng + (use_value - 1) * 12, 12, l2r) ? 1 : 0;
             *succes = ZZUNPCK(@string, string_len, yabbrv, tvec, ntvec, type, type_len, pictur, pictur_len, error, error_len) ? 1 : 0;
 
-            if (Index(pictur, pictur_len, _text + 140792 /* ".#" */, 2) != 0)
+            if (Index(pictur, pictur_len, __text + 140792 /* ".#" */, 2) != 0)
             {
-                SUFFIX(_text + 140856 /* "::RND" */, 5, Arg(&_i1, 1), pictur, pictur_len);
+                SUFFIX(__text + 140856 /* "::RND" */, 5, Arg(&__i1, 1), pictur, pictur_len);
             }
 
-            if (!IsEqual(modify + 2 * modify_len, modify_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(modify + 2 * modify_len, modify_len, __text + 488 /* " " */, 1))
             {
-                SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                SUFFIX(modify + 2 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                SUFFIX(modify + 2 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
             }
 
-            if (!IsEqual(modify + 4 * modify_len, modify_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(modify + 4 * modify_len, modify_len, __text + 488 /* " " */, 1))
             {
-                SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                SUFFIX(modify + 4 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                SUFFIX(modify + 4 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
             }
 
             *mods = mods_value;
@@ -1261,19 +1261,19 @@ public unsafe partial class SpiceLib
         // Make sure we don't have a pair of successive delimiters
         // or a delimiter at either end of the input string.
         //
-        if (ZZISPT(_text + 144096 /* ",/-:d." */, 6, from, to))
+        if (ZZISPT(__text + 144096 /* ",/-:d." */, 6, from, to))
         {
             *succes = 0;
             *ntvec = 0;
-            Assign(type, type_len, _text + 488 /* " " */, 1);
+            Assign(type, type_len, __text + 488 /* " " */, 1);
 
             Assign(error, error_len, @string, string_len);
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, *to + 1), error, error_len);
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, from, error, error_len);
-            PREFIX(_text + 144104 /* "There are two successive delimiters <#> in the input string.  This is an ambiguous input. ' " */, 92, Arg(&_i1, 0), error, error_len);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + *from - 1, *to - *from + 1, error, error_len);
-            SUFFIX(_text + 480 /* "'" */, 1, Arg(&_i1, 0), error, error_len);
-            Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, *to + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, from, error, error_len);
+            PREFIX(__text + 144104 /* "There are two successive delimiters <#> in the input string.  This is an ambiguous input. ' " */, 92, Arg(&__i1, 0), error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + *from - 1, *to - *from + 1, error, error_len);
+            SUFFIX(__text + 480 /* "'" */, 1, Arg(&__i1, 0), error, error_len);
+            Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
             *mods = mods_value;
             *havera = havera_value;
             *havwdy = havwdy_value;
@@ -1296,27 +1296,27 @@ public unsafe partial class SpiceLib
         resolv_value = ZZGREP(rep, 12) ? 1 : 0;
         r_value = RTRIM(rep, 12);
 
-        if (Index(_text + 144200 /* ",/-:." */, 5, rep, 1) > 0)
+        if (Index(__text + 144200 /* ",/-:." */, 5, rep, 1) > 0)
         {
-            resolv_value = ZZSUBT(rep, 1, _text + 53544 /* "Q" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZSUBT(rep, 1, __text + 53544 /* "Q" */, 1, l2r) ? 1 : 0;
             resolv_value = 0;
         }
-        else if (Index(_text + 144200 /* ",/-:." */, 5, rep + r_value - 1, 1) > 0)
+        else if (Index(__text + 144200 /* ",/-:." */, 5, rep + r_value - 1, 1) > 0)
         {
-            resolv_value = ZZSUBT(rep + r_value - 1, 1, _text + 53544 /* "Q" */, 1, l2r) ? 1 : 0;
+            resolv_value = ZZSUBT(rep + r_value - 1, 1, __text + 53544 /* "Q" */, 1, l2r) ? 1 : 0;
             resolv_value = 0;
         }
 
         if (!(resolv_value != 0))
         {
-            resolv_value = ZZNOTE(_text + 53544 /* "Q" */, 1, from, to) ? 1 : 0;
+            resolv_value = ZZNOTE(__text + 53544 /* "Q" */, 1, from, to) ? 1 : 0;
             Assign(error, error_len, @string, string_len);
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, *to + 1), error, error_len);
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, from, error, error_len);
-            PREFIX(_text + 144208 /* "An unexpected delimiter ('#') was encountered in the input string. ' " */, 69, Arg(&_i1, 0), error, error_len);
-            SUFFIX(_text + 480 /* "'" */, 1, Arg(&_i1, 0), error, error_len);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + *from - 1, *to - *from + 1, error, error_len);
-            Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, *to + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, from, error, error_len);
+            PREFIX(__text + 144208 /* "An unexpected delimiter ('#') was encountered in the input string. ' " */, 69, Arg(&__i1, 0), error, error_len);
+            SUFFIX(__text + 480 /* "'" */, 1, Arg(&__i1, 0), error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + *from - 1, *to - *from + 1, error, error_len);
+            Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
             *succes = 0;
             *mods = mods_value;
             *havera = havera_value;
@@ -1354,21 +1354,21 @@ public unsafe partial class SpiceLib
                 resolv_value = ZZREPT(known + (use_value - 1) * 12, 12, meanng + (use_value - 1) * 12, 12, l2r) ? 1 : 0;
                 *succes = ZZUNPCK(@string, string_len, yabbrv, tvec, ntvec, type, type_len, pictur, pictur_len, error, error_len) ? 1 : 0;
 
-                if (Index(pictur, pictur_len, _text + 140792 /* ".#" */, 2) != 0)
+                if (Index(pictur, pictur_len, __text + 140792 /* ".#" */, 2) != 0)
                 {
-                    SUFFIX(_text + 140856 /* "::RND" */, 5, Arg(&_i1, 1), pictur, pictur_len);
+                    SUFFIX(__text + 140856 /* "::RND" */, 5, Arg(&__i1, 1), pictur, pictur_len);
                 }
 
-                if (!IsEqual(modify + 2 * modify_len, modify_len, _text + 488 /* " " */, 1))
+                if (!IsEqual(modify + 2 * modify_len, modify_len, __text + 488 /* " " */, 1))
                 {
-                    SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                    SUFFIX(modify + 2 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                    SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                    SUFFIX(modify + 2 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
                 }
 
-                if (!IsEqual(modify + 4 * modify_len, modify_len, _text + 488 /* " " */, 1))
+                if (!IsEqual(modify + 4 * modify_len, modify_len, __text + 488 /* " " */, 1))
                 {
-                    SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                    SUFFIX(modify + 4 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                    SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                    SUFFIX(modify + 4 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
                 }
 
                 *mods = mods_value;
@@ -1393,19 +1393,19 @@ public unsafe partial class SpiceLib
         // check them now
         //
 
-        if (ZZNOTE(_text + 53384 /* "e" */, 1, b, e))
+        if (ZZNOTE(__text + 53384 /* "e" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 53560 /* "s" */, 1, b, e))
+        else if (ZZNOTE(__text + 53560 /* "s" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 53656 /* "Z" */, 1, b, e))
+        else if (ZZNOTE(__text + 53656 /* "Z" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 53608 /* "w" */, 1, b, e))
+        else if (ZZNOTE(__text + 53608 /* "w" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 120 /* "N" */, 1, b, e))
+        else if (ZZNOTE(__text + 120 /* "N" */, 1, b, e))
         {
         }
 
@@ -1417,15 +1417,15 @@ public unsafe partial class SpiceLib
         {
             *succes = 0;
             *ntvec = 0;
-            Assign(type, type_len, _text + 488 /* " " */, 1);
+            Assign(type, type_len, __text + 488 /* " " */, 1);
             Assign(error, error_len, @string, string_len);
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, *e + 1), error, error_len);
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, b, error, error_len);
-            PREFIX(_text + 144280 /* "The substring \"#\" is a duplicate modifier of the input string: ' " */, 65, Arg(&_i1, 0), error, error_len);
-            SUFFIX(_text + 480 /* "'" */, 1, Arg(&_i1, 0), error, error_len);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + *b - 1, *e - *b + 1, error, error_len);
-            Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, *e + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, b, error, error_len);
+            PREFIX(__text + 144280 /* "The substring \"#\" is a duplicate modifier of the input string: ' " */, 65, Arg(&__i1, 0), error, error_len);
+            SUFFIX(__text + 480 /* "'" */, 1, Arg(&__i1, 0), error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + *b - 1, *e - *b + 1, error, error_len);
+            Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
             *mods = mods_value;
             *havera = havera_value;
             *havwdy = havwdy_value;
@@ -1444,19 +1444,19 @@ public unsafe partial class SpiceLib
         //
         // Look for unresolved markers
         //
-        if (ZZNOTE(_text + 86000 /* "[" */, 1, b, e))
+        if (ZZNOTE(__text + 86000 /* "[" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 85992 /* "]" */, 1, b, e))
+        else if (ZZNOTE(__text + 85992 /* "]" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 53512 /* "O" */, 1, b, e))
+        else if (ZZNOTE(__text + 53512 /* "O" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 53504 /* "o" */, 1, b, e))
+        else if (ZZNOTE(__text + 53504 /* "o" */, 1, b, e))
         {
         }
-        else if (ZZNOTE(_text + 53648 /* "z" */, 1, b, e))
+        else if (ZZNOTE(__text + 53648 /* "z" */, 1, b, e))
         {
         }
 
@@ -1464,15 +1464,15 @@ public unsafe partial class SpiceLib
         {
             *succes = 0;
             *ntvec = 0;
-            Assign(type, type_len, _text + 488 /* " " */, 1);
+            Assign(type, type_len, __text + 488 /* " " */, 1);
             Assign(error, error_len, @string, string_len);
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, *e + 1), error, error_len);
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, b, error, error_len);
-            PREFIX(_text + 144352 /* "The substring \"#\" could not be resolved in the input string: ' " */, 63, Arg(&_i1, 0), error, error_len);
-            SUFFIX(_text + 480 /* "'" */, 1, Arg(&_i1, 0), error, error_len);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + *b - 1, *e - *b + 1, error, error_len);
-            Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, *e + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, b, error, error_len);
+            PREFIX(__text + 144352 /* "The substring \"#\" could not be resolved in the input string: ' " */, 63, Arg(&__i1, 0), error, error_len);
+            SUFFIX(__text + 480 /* "'" */, 1, Arg(&__i1, 0), error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + *b - 1, *e - *b + 1, error, error_len);
+            Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
             *mods = mods_value;
             *havera = havera_value;
             *havwdy = havwdy_value;
@@ -1488,36 +1488,36 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        if (ZZIST(_text + 53488 /* "m" */, 1) && ZZIST(_text + 53368 /* "d" */, 1))
+        if (ZZIST(__text + 53488 /* "m" */, 1) && ZZIST(__text + 53368 /* "d" */, 1))
         {
             *succes = 0;
             *ntvec = 0;
-            Assign(type, type_len, _text + 488 /* " " */, 1);
+            Assign(type, type_len, __text + 488 /* " " */, 1);
             Assign(error, error_len, @string, string_len);
-            resolv_value = ZZNOTE(_text + 53488 /* "m" */, 1, b1, e1) ? 1 : 0;
+            resolv_value = ZZNOTE(__text + 53488 /* "m" */, 1, b1, e1) ? 1 : 0;
             b1_value = *b1;
             e1_value = *e1;
-            resolv_value = ZZNOTE(_text + 53368 /* "d" */, 1, b2, e2) ? 1 : 0;
+            resolv_value = ZZNOTE(__text + 53368 /* "d" */, 1, b2, e2) ? 1 : 0;
             b2_value = *b2;
             e2_value = *e2;
 
             *b = Math.Max(b1_value, b2_value);
             *e = Math.Max(e1_value, e2_value);
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, *e + 1), error, error_len);
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, b, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, *e + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, b, error, error_len);
 
             *b = Math.Min(b1_value, b2_value);
             *e = Math.Min(e1_value, e2_value);
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, *e + 1), error, error_len);
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, b, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, *e + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, b, error, error_len);
 
-            PREFIX(_text + 144416 /* "Both a month \"#\" and day of year delimiter \"#\" appear in the input string: ' " */, 77, Arg(&_i1, 0), error, error_len);
-            SUFFIX(_text + 480 /* "'" */, 1, Arg(&_i1, 0), error, error_len);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + b1_value - 1, e1_value - b1_value + 1, error, error_len);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + b2_value - 1, e2_value - b2_value + 1, error, error_len);
-            Assign(pictur, pictur_len, _text + 488 /* " " */, 1);
+            PREFIX(__text + 144416 /* "Both a month \"#\" and day of year delimiter \"#\" appear in the input string: ' " */, 77, Arg(&__i1, 0), error, error_len);
+            SUFFIX(__text + 480 /* "'" */, 1, Arg(&__i1, 0), error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + b1_value - 1, e1_value - b1_value + 1, error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + b2_value - 1, e2_value - b2_value + 1, error, error_len);
+            Assign(pictur, pictur_len, __text + 488 /* " " */, 1);
             *mods = mods_value;
             *havera = havera_value;
             *havwdy = havwdy_value;
@@ -1537,68 +1537,68 @@ public unsafe partial class SpiceLib
         // Make the remaining obvious substitutions for hours,
         // minutes, and seconds
         //
-        if (ZZREPT(_text + 144496 /* "i:i:i:n" */, 7, _text + 144504 /* "D*H*M*S" */, 7, r2l))
+        if (ZZREPT(__text + 144496 /* "i:i:i:n" */, 7, __text + 144504 /* "D*H*M*S" */, 7, r2l))
         {
         }
-        else if (ZZREPT(_text + 144512 /* "i:i:i:i" */, 7, _text + 144504 /* "D*H*M*S" */, 7, r2l))
+        else if (ZZREPT(__text + 144512 /* "i:i:i:i" */, 7, __text + 144504 /* "D*H*M*S" */, 7, r2l))
         {
         }
-        else if (ZZREPT(_text + 144520 /* "i:i:n" */, 5, _text + 144528 /* "H*M*S" */, 5, r2l))
+        else if (ZZREPT(__text + 144520 /* "i:i:n" */, 5, __text + 144528 /* "H*M*S" */, 5, r2l))
         {
         }
-        else if (ZZREPT(_text + 144536 /* "i:i:i" */, 5, _text + 144528 /* "H*M*S" */, 5, r2l))
+        else if (ZZREPT(__text + 144536 /* "i:i:i" */, 5, __text + 144528 /* "H*M*S" */, 5, r2l))
         {
         }
-        else if (ZZREPT(_text + 144544 /* "i:n" */, 3, _text + 144552 /* "H*M" */, 3, r2l))
+        else if (ZZREPT(__text + 144544 /* "i:n" */, 3, __text + 144552 /* "H*M" */, 3, r2l))
         {
         }
-        else if (ZZREPT(_text + 144560 /* "i:i" */, 3, _text + 144552 /* "H*M" */, 3, r2l))
+        else if (ZZREPT(__text + 144560 /* "i:i" */, 3, __text + 144552 /* "H*M" */, 3, r2l))
         {
         }
 
-        resolv_value = ZZREMT(_text + 55760 /* ":" */, 1) ? 1 : 0;
+        resolv_value = ZZREMT(__text + 55760 /* ":" */, 1) ? 1 : 0;
 
         //
         // Handle the obvious substitutions of an integer next to
         // a Month.
         //
-        if (ZZSUBT(_text + 144568 /* "<miiH" */, 5, _text + 144576 /* "mDY" */, 3, l2r))
+        if (ZZSUBT(__text + 144568 /* "<miiH" */, 5, __text + 144576 /* "mDY" */, 3, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144584 /* "<mi" */, 3, _text + 144592 /* "mD" */, 2, l2r))
+        else if (ZZSUBT(__text + 144584 /* "<mi" */, 3, __text + 144592 /* "mD" */, 2, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144600 /* "Siim>" */, 5, _text + 144608 /* "SYDm" */, 4, l2r))
+        else if (ZZSUBT(__text + 144600 /* "Siim>" */, 5, __text + 144608 /* "SYDm" */, 4, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144616 /* "im>" */, 3, _text + 144624 /* "Dm" */, 2, l2r))
+        else if (ZZSUBT(__text + 144616 /* "im>" */, 3, __text + 144624 /* "Dm" */, 2, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144632 /* "miY>" */, 4, _text + 144576 /* "mDY" */, 3, l2r))
+        else if (ZZSUBT(__text + 144632 /* "miY>" */, 4, __text + 144576 /* "mDY" */, 3, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144640 /* "Ymi" */, 3, _text + 144648 /* "YmD" */, 3, l2r))
+        else if (ZZSUBT(__text + 144640 /* "Ymi" */, 3, __text + 144648 /* "YmD" */, 3, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144656 /* "Smi" */, 3, _text + 144664 /* "SmD" */, 3, l2r))
+        else if (ZZSUBT(__text + 144656 /* "Smi" */, 3, __text + 144664 /* "SmD" */, 3, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144672 /* "Mmi" */, 3, _text + 144680 /* "MmD" */, 3, l2r))
+        else if (ZZSUBT(__text + 144672 /* "Mmi" */, 3, __text + 144680 /* "MmD" */, 3, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144688 /* "imY" */, 3, _text + 144696 /* "DmY" */, 3, l2r))
+        else if (ZZSUBT(__text + 144688 /* "imY" */, 3, __text + 144696 /* "DmY" */, 3, l2r))
         {
         }
-        else if (ZZSUBT(_text + 144704 /* "imH" */, 3, _text + 144712 /* "DmH" */, 3, l2r))
+        else if (ZZSUBT(__text + 144704 /* "imH" */, 3, __text + 144712 /* "DmH" */, 3, l2r))
         {
         }
-        else if (ZZREPT(_text + 144720 /* "Yid" */, 3, _text + 144728 /* "Yy*" */, 3, l2r))
+        else if (ZZREPT(__text + 144720 /* "Yid" */, 3, __text + 144728 /* "Yy*" */, 3, l2r))
         {
         }
-        else if (ZZREPT(_text + 144736 /* "iYd" */, 3, _text + 144744 /* "yY*" */, 3, l2r))
+        else if (ZZREPT(__text + 144736 /* "iYd" */, 3, __text + 144744 /* "yY*" */, 3, l2r))
         {
         }
-        else if (ZZREPT(_text + 144752 /* "Ydi" */, 3, _text + 144760 /* "Y*y" */, 3, l2r))
+        else if (ZZREPT(__text + 144752 /* "Ydi" */, 3, __text + 144760 /* "Y*y" */, 3, l2r))
         {
         }
 
@@ -1609,23 +1609,23 @@ public unsafe partial class SpiceLib
 
         *succes = ZZUNPCK(@string, string_len, yabbrv, tvec, ntvec, type, type_len, pictur, pictur_len, error, error_len) ? 1 : 0;
 
-        if (!IsEqual(pictur, pictur_len, _text + 488 /* " " */, 1))
+        if (!IsEqual(pictur, pictur_len, __text + 488 /* " " */, 1))
         {
-            if (Index(pictur, pictur_len, _text + 140792 /* ".#" */, 2) != 0)
+            if (Index(pictur, pictur_len, __text + 140792 /* ".#" */, 2) != 0)
             {
-                SUFFIX(_text + 140856 /* "::RND" */, 5, Arg(&_i1, 1), pictur, pictur_len);
+                SUFFIX(__text + 140856 /* "::RND" */, 5, Arg(&__i1, 1), pictur, pictur_len);
             }
 
-            if (!IsEqual(modify + 2 * modify_len, modify_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(modify + 2 * modify_len, modify_len, __text + 488 /* " " */, 1))
             {
-                SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                SUFFIX(modify + 2 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                SUFFIX(modify + 2 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
             }
 
-            if (!IsEqual(modify + 4 * modify_len, modify_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(modify + 4 * modify_len, modify_len, __text + 488 /* " " */, 1))
             {
-                SUFFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 1), pictur, pictur_len);
-                SUFFIX(modify + 4 * modify_len, modify_len, Arg(&_i1, 0), pictur, pictur_len);
+                SUFFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 1), pictur, pictur_len);
+                SUFFIX(modify + 4 * modify_len, modify_len, Arg(&__i1, 0), pictur, pictur_len);
             }
         }
 

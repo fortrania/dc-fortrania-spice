@@ -432,7 +432,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sidlen = 40;
         const int fprint = 32;
         const int lprint = 126;
@@ -440,22 +440,22 @@ public unsafe partial class SpiceLib
         const double tolscl = 1E-13;
         const int dtype = 12;
         const int statsz = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* etstr = _locals + 40;
-        double* descr = (double*)_locals;
+        byte* etstr = __locals + 40;
+        double* descr = (double*)__locals;
         double ltime = 0;
         double tol = 0;
         int chrcod = 0;
         int i = 0;
         int refcod = 0;
         int winsiz = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -468,7 +468,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 122304 /* "SPKW12" */, 6);
+            _CHKIN_core(__text + 122304 /* "SPKW12" */, 6);
         }
 
         //
@@ -484,10 +484,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -496,9 +496,9 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -506,16 +506,16 @@ public unsafe partial class SpiceLib
         // Now check that all the characters in the segment identifier
         // can be printed.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             chrcod = (int)(segid + i - 1)[0];
 
             if ((chrcod < fprint) || (chrcod > lprint))
             {
-                SETMSG(_text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+                SETMSG(__text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
                 return;
             }
         }
@@ -526,11 +526,11 @@ public unsafe partial class SpiceLib
         //
         if ((*degree < 1) || (*degree > maxdeg))
         {
-            SETMSG(_text + 15128 /* "The interpolating polynomials have degree #; the valid degree range is [1, #]" */, 77);
-            _ERRINT_core(_text + 992 /* "#" */, 1, degree);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxdeg));
-            SIGERR(_text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            SETMSG(__text + 15128 /* "The interpolating polynomials have degree #; the valid degree range is [1, #]" */, 77);
+            _ERRINT_core(__text + 992 /* "#" */, 1, degree);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxdeg));
+            SIGERR(__text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -539,10 +539,10 @@ public unsafe partial class SpiceLib
         //
         if (EVEN(degree))
         {
-            SETMSG(_text + 122312 /* "The interpolating polynomials have degree #; for SPK type 12, the degree must be odd." */, 85);
-            _ERRINT_core(_text + 992 /* "#" */, 1, degree);
-            SIGERR(_text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            SETMSG(__text + 122312 /* "The interpolating polynomials have degree #; for SPK type 12, the degree must be odd." */, 85);
+            _ERRINT_core(__text + 992 /* "#" */, 1, degree);
+            SIGERR(__text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -552,13 +552,13 @@ public unsafe partial class SpiceLib
         //
         if (n_value < winsiz)
         {
-            SETMSG(_text + 122400 /* "At least # states are required to define a Hermite polynomial of degree #.  Number of states supplied:  #" */, 105);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &winsiz);
-            _ERRINT_core(_text + 992 /* "#" */, 1, degree);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 122400 /* "At least # states are required to define a Hermite polynomial of degree #.  Number of states supplied:  #" */, 105);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &winsiz);
+            _ERRINT_core(__text + 992 /* "#" */, 1, degree);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 118424 /* "SPICE(TOOFEWSTATES)" */, 19);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            SIGERR(__text + 118424 /* "SPICE(TOOFEWSTATES)" */, 19);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -567,11 +567,11 @@ public unsafe partial class SpiceLib
         //
         if (*first >= *last)
         {
-            SETMSG(_text + 120912 /* "The segment start time: # is greater then the segment end time: #" */, 65);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            SETMSG(__text + 120912 /* "The segment start time: # is greater then the segment end time: #" */, 65);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -580,10 +580,10 @@ public unsafe partial class SpiceLib
         //
         if (*step <= 0.0)
         {
-            SETMSG(_text + 122096 /* "The step size must be > 0 but was #. " */, 37);
-            _ERRDP_core(_text + 992 /* "#" */, 1, step);
-            SIGERR(_text + 71608 /* "SPICE(INVALIDSTEPSIZE)" */, 22);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            SETMSG(__text + 122096 /* "The step size must be > 0 but was #. " */, 37);
+            _ERRDP_core(__text + 992 /* "#" */, 1, step);
+            SIGERR(__text + 71608 /* "SPICE(INVALIDSTEPSIZE)" */, 22);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -594,16 +594,16 @@ public unsafe partial class SpiceLib
 
         if (*first < *begtim - tol)
         {
-            SETMSG(_text + 121176 /* "The segment descriptor start time # is too much less than the beginning time of the  segment data # (in seconds past J2000: #). The difference is # seconds; the  tolerance is # seconds." */, 185);
+            SETMSG(__text + 121176 /* "The segment descriptor start time # is too much less than the beginning time of the  segment data # (in seconds past J2000: #). The difference is # seconds; the  tolerance is # seconds." */, 185);
             ETCAL(first, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
             ETCAL(begtim, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, *begtim - *first));
-            _ERRDP_core(_text + 992 /* "#" */, 1, &tol);
-            SIGERR(_text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, *begtim - *first));
+            _ERRDP_core(__text + 992 /* "#" */, 1, &tol);
+            SIGERR(__text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -615,16 +615,16 @@ public unsafe partial class SpiceLib
 
         if (*last > ltime + tol)
         {
-            SETMSG(_text + 90992 /* "The segment descriptor end time # is too much greater than the end time of the segment data # (in seconds past J2000: #). The difference is # seconds; the tolerance is # seconds." */, 178);
+            SETMSG(__text + 90992 /* "The segment descriptor end time # is too much greater than the end time of the segment data # (in seconds past J2000: #). The difference is # seconds; the tolerance is # seconds." */, 178);
             ETCAL(last, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
             ETCAL(&ltime, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, *last - ltime));
-            _ERRDP_core(_text + 992 /* "#" */, 1, &tol);
-            SIGERR(_text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, *last - ltime));
+            _ERRDP_core(__text + 992 /* "#" */, 1, &tol);
+            SIGERR(__text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -634,7 +634,7 @@ public unsafe partial class SpiceLib
         //
         // Create the segment descriptor.
         //
-        _SPKPDS_core(body, center, frame, frame_len, Arg(&_i1, dtype), first, last, descr);
+        _SPKPDS_core(body, center, frame, frame_len, Arg(&__i1, dtype), first, last, descr);
 
         //
         // Begin a new segment.
@@ -643,7 +643,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+            _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
             return;
         }
 
@@ -672,11 +672,11 @@ public unsafe partial class SpiceLib
         //    +-----------------------+
         //
         //
-        DAFADA(states, Arg(&_i1, n_value * statsz));
-        DAFADA(begtim, Arg(&_i1, 1));
-        DAFADA(step, Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)(winsiz - 1)), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)n_value), Arg(&_i1, 1));
+        DAFADA(states, Arg(&__i1, n_value * statsz));
+        DAFADA(begtim, Arg(&__i1, 1));
+        DAFADA(step, Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)(winsiz - 1)), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)n_value), Arg(&__i1, 1));
 
         //
         // As long as nothing went wrong, end the segment.
@@ -686,7 +686,7 @@ public unsafe partial class SpiceLib
             DAFENA();
         }
 
-        _CHKOUT_core(_text + 122304 /* "SPKW12" */, 6);
+        _CHKOUT_core(__text + 122304 /* "SPKW12" */, 6);
         return;
     }
 
@@ -694,14 +694,14 @@ public unsafe partial class SpiceLib
     private void _SPKW12_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* degree, int* n, double* states, double* begtim, double* step)
     {
         // SPKW12 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW12_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, begtim, step);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -182,14 +182,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int zzget = -1;
         const int gf_ref = 2;
         double udval = 0;
         double refval = 0;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -199,7 +199,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 214568 /* "ZZGFUDLT" */, 8);
+        CHKIN(__text + 214568 /* "ZZGFUDLT" */, 8);
 
         //
         // Default value of false for ISLESS.
@@ -217,7 +217,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            CHKOUT(_text + 214568 /* "ZZGFUDLT" */, 8);
+            CHKOUT(__text + 214568 /* "ZZGFUDLT" */, 8);
             return;
         }
 
@@ -225,19 +225,19 @@ public unsafe partial class SpiceLib
         // Retrieve the stored reference value. Signal an error if a
         // get call fails.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_ref), &ok, &refval);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_ref), &ok, &refval);
 
         if (!(ok != 0))
         {
-            SETMSG(_text + 214584 /* "ZZHOLDD GET failed. This indicates a logic error in the GF code due either to a failure to store the GF reference value or a post store reset of ZZHOLDD." */, 153);
-            SIGERR(_text + 214744 /* "SPICE(ZZHOLDDGETFAILED)" */, 23);
-            CHKOUT(_text + 214568 /* "ZZGFUDLT" */, 8);
+            SETMSG(__text + 214584 /* "ZZHOLDD GET failed. This indicates a logic error in the GF code due either to a failure to store the GF reference value or a post store reset of ZZHOLDD." */, 153);
+            SIGERR(__text + 214744 /* "SPICE(ZZHOLDDGETFAILED)" */, 23);
+            CHKOUT(__text + 214568 /* "ZZGFUDLT" */, 8);
             return;
         }
 
         *isless = udval < refval ? 1 : 0;
 
-        CHKOUT(_text + 214568 /* "ZZGFUDLT" */, 8);
+        CHKOUT(__text + 214568 /* "ZZGFUDLT" */, 8);
         return;
     }
 }

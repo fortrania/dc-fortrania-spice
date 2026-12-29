@@ -271,14 +271,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 150984;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 150984;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* idword = _locals;
+        byte* idword = __locals;
         int found = 0;
 
         //
@@ -290,23 +290,23 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 24064 /* "DAFRFR" */, 6);
+            _CHKIN_core(__text + 24064 /* "DAFRFR" */, 6);
         }
 
         //
         // Do some initializations
         //
-        Assign(idword, 8, _text + 488 /* " " */, 1);
+        Assign(idword, 8, __text + 488 /* " " */, 1);
 
         //
         // Check to be sure that HANDLE is attached to a file that is open
         // with read access. If the call fails, check out and return.
         //
-        DAFSIH(handle, _text + 6952 /* "READ" */, 4);
+        DAFSIH(handle, __text + 6952 /* "READ" */, 4);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 24064 /* "DAFRFR" */, 6);
+            _CHKOUT_core(__text + 24064 /* "DAFRFR" */, 6);
             return;
         }
 
@@ -319,15 +319,15 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 24072 /* "File record not found for file handle #1. Check if program code uses handle #2 for a read or write operation." */, 109);
-            _ERRINT_core(_text + 24184 /* "#1" */, 2, handle);
-            _ERRINT_core(_text + 24192 /* "#2" */, 2, handle);
-            SIGERR(_text + 24200 /* "SPICE(DAFFRNOTFOUND)" */, 20);
-            _CHKOUT_core(_text + 24064 /* "DAFRFR" */, 6);
+            SETMSG(__text + 24072 /* "File record not found for file handle #1. Check if program code uses handle #2 for a read or write operation." */, 109);
+            _ERRINT_core(__text + 24184 /* "#1" */, 2, handle);
+            _ERRINT_core(__text + 24192 /* "#2" */, 2, handle);
+            SIGERR(__text + 24200 /* "SPICE(DAFFRNOTFOUND)" */, 20);
+            _CHKOUT_core(__text + 24064 /* "DAFRFR" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 24064 /* "DAFRFR" */, 6);
+        _CHKOUT_core(__text + 24064 /* "DAFRFR" */, 6);
         return;
     }
 
@@ -335,14 +335,14 @@ public unsafe partial class SpiceLib
     private void _DAFRFR_scoped(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
     {
         // DAFRFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFRFR_core(handle, nd, ni, ifname, ifname_len, fward, bward, free);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

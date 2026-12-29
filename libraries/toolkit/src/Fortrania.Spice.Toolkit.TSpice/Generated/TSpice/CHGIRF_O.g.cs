@@ -33,76 +33,76 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CHGIRF_O()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(4048);
-        byte* frames = _state + 2048;
-        byte* bases = _state + 0;
-        byte* defs = _state + 336;
-        Assign(frames, 16, _text /* "J2000" */, 5);
-        Assign(bases, 16, _text /* "J2000" */, 5);
-        Assign(defs, 80, _text + 8 /* "0.0  1" */, 6);
-        Assign(frames + 16, 16, _text + 16 /* "B1950" */, 5);
-        Assign(bases + 16, 16, _text /* "J2000" */, 5);
-        Assign(defs + 80, 80, _text + 24 /* "1152.84248596724 3  -1002.26108439117  2  1153.04066200330  3" */, 61);
-        Assign(frames + 32, 16, _text + 88 /* "FK4" */, 3);
-        Assign(bases + 32, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 160, 80, _text + 96 /* "0.525  3" */, 8);
-        Assign(frames + 48, 16, _text + 112 /* "DE-118" */, 6);
-        Assign(bases + 48, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 240, 80, _text + 120 /* "0.53155  3" */, 10);
-        Assign(frames + 64, 16, _text + 136 /* "DE-96" */, 5);
-        Assign(bases + 64, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 320, 80, _text + 144 /* "0.4107  3" */, 9);
-        Assign(frames + 80, 16, _text + 160 /* "DE-102" */, 6);
-        Assign(bases + 80, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 400, 80, _text + 168 /* "0.1359  3" */, 9);
-        Assign(frames + 96, 16, _text + 184 /* "DE-108" */, 6);
-        Assign(bases + 96, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 480, 80, _text + 192 /* "0.4775  3" */, 9);
-        Assign(frames + 112, 16, _text + 208 /* "DE-111" */, 6);
-        Assign(bases + 112, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 560, 80, _text + 216 /* "0.5880  3" */, 9);
-        Assign(frames + 128, 16, _text + 232 /* "DE-114" */, 6);
-        Assign(bases + 128, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 640, 80, _text + 240 /* "0.5529  3" */, 9);
-        Assign(frames + 144, 16, _text + 256 /* "DE-122" */, 6);
-        Assign(bases + 144, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 720, 80, _text + 264 /* "0.5316  3" */, 9);
-        Assign(frames + 160, 16, _text + 280 /* "DE-125" */, 6);
-        Assign(bases + 160, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 800, 80, _text + 288 /* "0.5754  3" */, 9);
-        Assign(frames + 176, 16, _text + 304 /* "DE-130" */, 6);
-        Assign(bases + 176, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 880, 80, _text + 312 /* "0.5247  3" */, 9);
-        Assign(frames + 192, 16, _text + 328 /* "GALACTIC" */, 8);
-        Assign(bases + 192, 16, _text + 88 /* "FK4" */, 3);
-        Assign(defs + 960, 80, _text + 344 /* "1177200.0  3  225360.0  1  1016100.0  3" */, 39);
-        Assign(frames + 208, 16, _text + 384 /* "DE-200" */, 6);
-        Assign(bases + 208, 16, _text /* "J2000" */, 5);
-        Assign(defs + 1040, 80, _text + 392 /* "0.0  3" */, 6);
-        Assign(frames + 224, 16, _text + 400 /* "DE-202" */, 6);
-        Assign(bases + 224, 16, _text /* "J2000" */, 5);
-        Assign(defs + 1120, 80, _text + 392 /* "0.0  3" */, 6);
-        Assign(frames + 240, 16, _text + 408 /* "MARSIAU" */, 7);
-        Assign(bases + 240, 16, _text /* "J2000" */, 5);
-        Assign(defs + 1200, 80, _text + 416 /* "324000.0D0 3 133610.4D0 2 -152348.4D0 3" */, 39);
-        Assign(frames + 256, 16, _text + 456 /* "ECLIPJ2000" */, 10);
-        Assign(bases + 256, 16, _text /* "J2000" */, 5);
-        Assign(defs + 1280, 80, _text + 472 /* "84381.448 1" */, 11);
-        Assign(frames + 272, 16, _text + 488 /* "ECLIPB1950" */, 10);
-        Assign(bases + 272, 16, _text + 16 /* "B1950" */, 5);
-        Assign(defs + 1360, 80, _text + 504 /* "84404.836 1" */, 11);
-        Assign(frames + 288, 16, _text + 520 /* "DE-140" */, 6);
-        Assign(bases + 288, 16, _text /* "J2000" */, 5);
-        Assign(defs + 1440, 80, _text + 528 /* "1152.71013777252 3  -1002.25042010533  2  1153.75719544491  3" */, 61);
-        Assign(frames + 304, 16, _text + 592 /* "DE-142" */, 6);
-        Assign(bases + 304, 16, _text /* "J2000" */, 5);
-        Assign(defs + 1520, 80, _text + 600 /* "1152.72061453864 3  -1002.25052830351  2  1153.74663857521  3" */, 61);
-        Assign(frames + 320, 16, _text + 664 /* "DE-143" */, 6);
-        Assign(bases + 320, 16, _text /* "J2000" */, 5);
-        Assign(defs + 1600, 80, _text + 672 /* "1153.03919093833, 3, -1002.24822382286, 2, 1153.42900222357, 3" */, 62);
-        _state_CHGIRF_O = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(4048);
+        byte* frames = __state + 2048;
+        byte* bases = __state + 0;
+        byte* defs = __state + 336;
+        Assign(frames, 16, __text /* "J2000" */, 5);
+        Assign(bases, 16, __text /* "J2000" */, 5);
+        Assign(defs, 80, __text + 8 /* "0.0  1" */, 6);
+        Assign(frames + 16, 16, __text + 16 /* "B1950" */, 5);
+        Assign(bases + 16, 16, __text /* "J2000" */, 5);
+        Assign(defs + 80, 80, __text + 24 /* "1152.84248596724 3  -1002.26108439117  2  1153.04066200330  3" */, 61);
+        Assign(frames + 32, 16, __text + 88 /* "FK4" */, 3);
+        Assign(bases + 32, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 160, 80, __text + 96 /* "0.525  3" */, 8);
+        Assign(frames + 48, 16, __text + 112 /* "DE-118" */, 6);
+        Assign(bases + 48, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 240, 80, __text + 120 /* "0.53155  3" */, 10);
+        Assign(frames + 64, 16, __text + 136 /* "DE-96" */, 5);
+        Assign(bases + 64, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 320, 80, __text + 144 /* "0.4107  3" */, 9);
+        Assign(frames + 80, 16, __text + 160 /* "DE-102" */, 6);
+        Assign(bases + 80, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 400, 80, __text + 168 /* "0.1359  3" */, 9);
+        Assign(frames + 96, 16, __text + 184 /* "DE-108" */, 6);
+        Assign(bases + 96, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 480, 80, __text + 192 /* "0.4775  3" */, 9);
+        Assign(frames + 112, 16, __text + 208 /* "DE-111" */, 6);
+        Assign(bases + 112, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 560, 80, __text + 216 /* "0.5880  3" */, 9);
+        Assign(frames + 128, 16, __text + 232 /* "DE-114" */, 6);
+        Assign(bases + 128, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 640, 80, __text + 240 /* "0.5529  3" */, 9);
+        Assign(frames + 144, 16, __text + 256 /* "DE-122" */, 6);
+        Assign(bases + 144, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 720, 80, __text + 264 /* "0.5316  3" */, 9);
+        Assign(frames + 160, 16, __text + 280 /* "DE-125" */, 6);
+        Assign(bases + 160, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 800, 80, __text + 288 /* "0.5754  3" */, 9);
+        Assign(frames + 176, 16, __text + 304 /* "DE-130" */, 6);
+        Assign(bases + 176, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 880, 80, __text + 312 /* "0.5247  3" */, 9);
+        Assign(frames + 192, 16, __text + 328 /* "GALACTIC" */, 8);
+        Assign(bases + 192, 16, __text + 88 /* "FK4" */, 3);
+        Assign(defs + 960, 80, __text + 344 /* "1177200.0  3  225360.0  1  1016100.0  3" */, 39);
+        Assign(frames + 208, 16, __text + 384 /* "DE-200" */, 6);
+        Assign(bases + 208, 16, __text /* "J2000" */, 5);
+        Assign(defs + 1040, 80, __text + 392 /* "0.0  3" */, 6);
+        Assign(frames + 224, 16, __text + 400 /* "DE-202" */, 6);
+        Assign(bases + 224, 16, __text /* "J2000" */, 5);
+        Assign(defs + 1120, 80, __text + 392 /* "0.0  3" */, 6);
+        Assign(frames + 240, 16, __text + 408 /* "MARSIAU" */, 7);
+        Assign(bases + 240, 16, __text /* "J2000" */, 5);
+        Assign(defs + 1200, 80, __text + 416 /* "324000.0D0 3 133610.4D0 2 -152348.4D0 3" */, 39);
+        Assign(frames + 256, 16, __text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(bases + 256, 16, __text /* "J2000" */, 5);
+        Assign(defs + 1280, 80, __text + 472 /* "84381.448 1" */, 11);
+        Assign(frames + 272, 16, __text + 488 /* "ECLIPB1950" */, 10);
+        Assign(bases + 272, 16, __text + 16 /* "B1950" */, 5);
+        Assign(defs + 1360, 80, __text + 504 /* "84404.836 1" */, 11);
+        Assign(frames + 288, 16, __text + 520 /* "DE-140" */, 6);
+        Assign(bases + 288, 16, __text /* "J2000" */, 5);
+        Assign(defs + 1440, 80, __text + 528 /* "1152.71013777252 3  -1002.25042010533  2  1153.75719544491  3" */, 61);
+        Assign(frames + 304, 16, __text + 592 /* "DE-142" */, 6);
+        Assign(bases + 304, 16, __text /* "J2000" */, 5);
+        Assign(defs + 1520, 80, __text + 600 /* "1152.72061453864 3  -1002.25052830351  2  1153.74663857521  3" */, 61);
+        Assign(frames + 320, 16, __text + 664 /* "DE-143" */, 6);
+        Assign(bases + 320, 16, __text /* "J2000" */, 5);
+        Assign(defs + 1600, 80, __text + 672 /* "1153.03919093833, 3, -1002.24822382286, 2, 1153.42900222357, 3" */, 62);
+        _state_CHGIRF_O = __state;
+        return __state;
     }
 
     // $Procedure CHGIRF_O ( Change inertial reference frames )
@@ -579,7 +579,7 @@ public unsafe partial class TSpiceMain
         // undefined.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -590,43 +590,43 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 736 /* "CHGIRF_O" */, 8);
+            _SpiceLib.CHKIN(__text + 736 /* "CHGIRF_O" */, 8);
         }
 
-        _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.SIGERR(__text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        _SpiceLib.CHKOUT(_text + 736 /* "CHGIRF_O" */, 8);
+        _SpiceLib.CHKOUT(__text + 736 /* "CHGIRF_O" */, 8);
         return;
     }
 
     // $Procedure IRFROT_O ( Inertial reference frame rotation )
     public void IRFROT_O(int* refa, int* refb, double* rotab)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF_O;
-        if (_state == null)
+        byte* __state = _state_CHGIRF_O;
+        if (__state == null)
         {
-            _state = _load_CHGIRF_O();
+            __state = _load_CHGIRF_O();
         }
-        byte* bases = _state + 0;
-        byte* defs = _state + 336;
-        byte* error = _state + 2016;
-        byte* frames = _state + 2048;
-        byte* word = _state + 2384;
-        double* angle = (double*)(_state + 2416);
-        double* radang = (double*)(_state + 2424);
-        double* tmpmat = (double*)(_state + 2432);
-        double* trans = (double*)(_state + 2504);
-        int* axis = (int*)(_state + 4016);
-        int* b = (int*)(_state + 4020);
-        int* i = (int*)(_state + 4028);
-        int* j = (int*)(_state + 4032);
-        int* loc = (int*)(_state + 4036);
-        int* p = (int*)(_state + 4040);
-        int* ready = (int*)(_state + 4044);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* bases = __state + 0;
+        byte* defs = __state + 336;
+        byte* error = __state + 2016;
+        byte* frames = __state + 2048;
+        byte* word = __state + 2384;
+        double* angle = (double*)(__state + 2416);
+        double* radang = (double*)(__state + 2424);
+        double* tmpmat = (double*)(__state + 2432);
+        double* trans = (double*)(__state + 2504);
+        int* axis = (int*)(__state + 4016);
+        int* b = (int*)(__state + 4020);
+        int* i = (int*)(__state + 4028);
+        int* j = (int*)(__state + 4032);
+        int* loc = (int*)(__state + 4036);
+        int* p = (int*)(__state + 4040);
+        int* ready = (int*)(__state + 4044);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int j_value = *j;
@@ -877,7 +877,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 776 /* "IRFROT_O" */, 8);
+            _SpiceLib.CHKIN(__text + 776 /* "IRFROT_O" */, 8);
         }
 
         //
@@ -896,7 +896,7 @@ public unsafe partial class TSpiceMain
         {
             for (*i = 1; *i <= maxf; *i += 1)
             {
-                _SpiceLib.ROTATE(Arg(&_d1, 0.0), Arg(&_i1, 1), &trans[*i * 9 - 9]);
+                _SpiceLib.ROTATE(Arg(&__d1, 0.0), Arg(&__i1, 1), &trans[*i * 9 - 9]);
 
                 for (j_value = _SpiceLib.WDCNT(defs + (*i - 1) * 80, 80); j_value >= 2; j_value -= 2)
                 {
@@ -905,19 +905,19 @@ public unsafe partial class TSpiceMain
                     j_value = *j;
                     _SpiceLib.NPARSI(word, 25, axis, error, 25, p);
 
-                    _SpiceLib.NTHWD(defs + (*i - 1) * 80, 80, Arg(&_i1, j_value - 1), word, 25, loc);
+                    _SpiceLib.NTHWD(defs + (*i - 1) * 80, 80, Arg(&__i1, j_value - 1), word, 25, loc);
                     _SpiceLib.NPARSD(word, 25, angle, error, 25, p);
 
-                    _SpiceLib.CONVRT(angle, _text + 792 /* "ARCSECONDS" */, 10, _text + 808 /* "RADIANS" */, 7, radang);
+                    _SpiceLib.CONVRT(angle, __text + 792 /* "ARCSECONDS" */, 10, __text + 808 /* "RADIANS" */, 7, radang);
 
                     _SpiceLib.ROTMAT(&trans[*i * 9 - 9], radang, axis, tmpmat);
-                    _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), &trans[*i * 9 - 9]);
+                    _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), &trans[*i * 9 - 9]);
                 }
 
                 b_value = _SpiceLib.ISRCHC(bases + (*i - 1) * 16, 16, i, frames, 16);
 
                 _SpiceLib.MXM(&trans[*i * 9 - 9], &trans[b_value * 9 - 9], tmpmat);
-                _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), &trans[*i * 9 - 9]);
+                _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), &trans[*i * 9 - 9]);
             }
 
             ready_value = 1;
@@ -943,30 +943,30 @@ public unsafe partial class TSpiceMain
         //
         if (*refa < 1 || *refa > maxf)
         {
-            _SpiceLib.SETMSG(_text + 816 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, refa);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, refb);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, refa);
-            _SpiceLib.SIGERR(_text + 1008 /* "SPICE(IRFNOTREC)" */, 16);
+            _SpiceLib.SETMSG(__text + 816 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, refa);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, refb);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, refa);
+            _SpiceLib.SIGERR(__text + 1008 /* "SPICE(IRFNOTREC)" */, 16);
         }
         else if (*refb < 1 || *refb > maxf)
         {
-            _SpiceLib.SETMSG(_text + 816 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, refa);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, refb);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, refb);
-            _SpiceLib.SIGERR(_text + 1008 /* "SPICE(IRFNOTREC)" */, 16);
+            _SpiceLib.SETMSG(__text + 816 /* "A request has been made to obtain the transformation from inertial reference frame # to inertial reference frame #. Unfortunately # is not the id-code of a known inertial frame. " */, 178);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, refa);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, refb);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, refb);
+            _SpiceLib.SIGERR(__text + 1008 /* "SPICE(IRFNOTREC)" */, 16);
         }
         else if (*refa == *refb)
         {
-            _SpiceLib.ROTATE(Arg(&_d1, 0.0), Arg(&_i1, 1), rotab);
+            _SpiceLib.ROTATE(Arg(&__d1, 0.0), Arg(&__i1, 1), rotab);
         }
         else
         {
             _SpiceLib.MXMT(&trans[*refb * 9 - 9], &trans[*refa * 9 - 9], rotab);
         }
 
-        _SpiceLib.CHKOUT(_text + 776 /* "IRFROT_O" */, 8);
+        _SpiceLib.CHKOUT(__text + 776 /* "IRFROT_O" */, 8);
         *b = b_value;
         *j = j_value;
         *ready = ready_value;
@@ -976,16 +976,16 @@ public unsafe partial class TSpiceMain
     // $Procedure IRFNUM_O ( Inertial reference frame number )
     public void IRFNUM_O(byte* name, int name_len, int* index)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF_O;
-        if (_state == null)
+        byte* __state = _state_CHGIRF_O;
+        if (__state == null)
         {
-            _state = _load_CHGIRF_O();
+            __state = _load_CHGIRF_O();
         }
-        byte* frames = _state + 2048;
-        int* dframe = (int*)(_state + 4024);
-        int _i1 = 0;
+        byte* frames = __state + 2048;
+        int* dframe = (int*)(__state + 4024);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -1173,33 +1173,33 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1032 /* "IRFNUM_O" */, 8);
+            _SpiceLib.CHKIN(__text + 1032 /* "IRFNUM_O" */, 8);
         }
 
-        if (_SpiceLib.EQSTR(name, name_len, _text + 1048 /* "DEFAULT" */, 7))
+        if (_SpiceLib.EQSTR(name, name_len, __text + 1048 /* "DEFAULT" */, 7))
         {
             *index = *dframe;
         }
         else
         {
-            *index = _SpiceLib.ESRCHC(name, name_len, Arg(&_i1, maxf), frames, 16);
+            *index = _SpiceLib.ESRCHC(name, name_len, Arg(&__i1, maxf), frames, 16);
         }
 
-        _SpiceLib.CHKOUT(_text + 1032 /* "IRFNUM_O" */, 8);
+        _SpiceLib.CHKOUT(__text + 1032 /* "IRFNUM_O" */, 8);
         return;
     }
 
     // $Procedure IRFNAM_O ( Inertial reference frame name )
     public void IRFNAM_O(int* index, byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF_O;
-        if (_state == null)
+        byte* __state = _state_CHGIRF_O;
+        if (__state == null)
         {
-            _state = _load_CHGIRF_O();
+            __state = _load_CHGIRF_O();
         }
-        byte* frames = _state + 2048;
+        byte* frames = __state + 2048;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int index_value = *index;
 
@@ -1386,33 +1386,33 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1056 /* "IRFNAM_O" */, 8);
+            _SpiceLib.CHKIN(__text + 1056 /* "IRFNAM_O" */, 8);
         }
 
         if (index_value < 1 || index_value > maxf)
         {
-            Assign(name, name_len, _text + 1072 /* " " */, 1);
+            Assign(name, name_len, __text + 1072 /* " " */, 1);
         }
         else
         {
             Assign(name, name_len, frames + (index_value - 1) * 16, 16);
         }
 
-        _SpiceLib.CHKOUT(_text + 1056 /* "IRFNAM_O" */, 8);
+        _SpiceLib.CHKOUT(__text + 1056 /* "IRFNAM_O" */, 8);
         return;
     }
 
     // $Procedure IRFDEF_O ( Inertial reference frame, default )
     public void IRFDEF_O(int* index)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxf = 21;
-        byte* _state = _state_CHGIRF_O;
-        if (_state == null)
+        byte* __state = _state_CHGIRF_O;
+        if (__state == null)
         {
-            _state = _load_CHGIRF_O();
+            __state = _load_CHGIRF_O();
         }
-        int* dframe = (int*)(_state + 4024);
+        int* dframe = (int*)(__state + 4024);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int index_value = *index;
 
@@ -1608,7 +1608,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1080 /* "IRFDEF_O" */, 8);
+            _SpiceLib.CHKIN(__text + 1080 /* "IRFDEF_O" */, 8);
         }
 
         //
@@ -1616,18 +1616,18 @@ public unsafe partial class TSpiceMain
         //
         if (index_value < 1 || index_value > maxf)
         {
-            _SpiceLib.SETMSG(_text + 1096 /* "The reference frame with id-code # is not a recognized inertial reference frame. " */, 81);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, index);
+            _SpiceLib.SETMSG(__text + 1096 /* "The reference frame with id-code # is not a recognized inertial reference frame. " */, 81);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, index);
             index_value = *index;
 
-            _SpiceLib.SIGERR(_text + 1008 /* "SPICE(IRFNOTREC)" */, 16);
+            _SpiceLib.SIGERR(__text + 1008 /* "SPICE(IRFNOTREC)" */, 16);
         }
         else
         {
             *dframe = index_value;
         }
 
-        _SpiceLib.CHKOUT(_text + 1080 /* "IRFDEF_O" */, 8);
+        _SpiceLib.CHKOUT(__text + 1080 /* "IRFDEF_O" */, 8);
         return;
     }
 }

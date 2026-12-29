@@ -33,22 +33,22 @@ public unsafe partial class CommntMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CLCOMM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2992);
-        byte* optflg = _state + 2224;
-        byte* optnam = _state + 2240;
-        Assign(optflg, 2, _text /* "-A" */, 2);
-        Assign(optflg + 2, 2, _text + 8 /* "-D" */, 2);
-        Assign(optflg + 4, 2, _text + 16 /* "-E" */, 2);
-        Assign(optflg + 6, 2, _text + 24 /* "-H" */, 2);
-        Assign(optflg + 8, 2, _text + 32 /* "-R" */, 2);
-        Assign(optnam, 16, _text + 40 /* "ADD_COMMENTS    " */, 16);
-        Assign(optnam + 16, 16, _text + 64 /* "DELETE_COMMENTS " */, 16);
-        Assign(optnam + 32, 16, _text + 88 /* "EXTRACT_COMMENTS" */, 16);
-        Assign(optnam + 48, 16, _text + 112 /* "HELP            " */, 16);
-        Assign(optnam + 64, 16, _text + 136 /* "READ_COMMENTS   " */, 16);
-        _state_CLCOMM = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2992);
+        byte* optflg = __state + 2224;
+        byte* optnam = __state + 2240;
+        Assign(optflg, 2, __text /* "-A" */, 2);
+        Assign(optflg + 2, 2, __text + 8 /* "-D" */, 2);
+        Assign(optflg + 4, 2, __text + 16 /* "-E" */, 2);
+        Assign(optflg + 6, 2, __text + 24 /* "-H" */, 2);
+        Assign(optflg + 8, 2, __text + 32 /* "-R" */, 2);
+        Assign(optnam, 16, __text + 40 /* "ADD_COMMENTS    " */, 16);
+        Assign(optnam + 16, 16, __text + 64 /* "DELETE_COMMENTS " */, 16);
+        Assign(optnam + 32, 16, __text + 88 /* "EXTRACT_COMMENTS" */, 16);
+        Assign(optnam + 48, 16, __text + 112 /* "HELP            " */, 16);
+        Assign(optnam + 64, 16, __text + 136 /* "READ_COMMENTS   " */, 16);
+        _state_CLCOMM = __state;
+        return __state;
     }
 
     // $Procedure CLCOMM ( Command line COMMNT subroutine )
@@ -259,39 +259,39 @@ public unsafe partial class CommntMain
         // The options to perform.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int flgmch = 2;
         const int numopt = 5;
         const int hlpsiz = 18;
         const int stdout = 6;
         const int maxopn = 1;
-        byte* _state = _state_CLCOMM;
-        if (_state == null)
+        byte* __state = _state_CLCOMM;
+        if (__state == null)
         {
-            _state = _load_CLCOMM();
+            __state = _load_CLCOMM();
         }
-        byte* arch = _state + 0;
-        byte* cmdflg = _state + 7;
-        byte* comfnm = _state + 16;
-        byte* hlpmsg = _state + 144;
-        byte* inplin = _state + 1584;
-        byte* kerfnm = _state + 2096;
-        byte* optflg = _state + 2224;
-        byte* optnam = _state + 2240;
-        byte* option = _state + 2320;
-        byte* tmplin = _state + 2336;
-        byte* type = _state + 2848;
-        byte* usage = _state + 2856;
-        int* comlun = (int*)(_state + 2936);
-        int* i = (int*)(_state + 2940);
-        int* idxopt = (int*)(_state + 2944);
-        int* kerhan = (int*)(_state + 2948);
-        int* numopn = (int*)(_state + 2952);
-        int* nwords = (int*)(_state + 2956);
-        int* opnset = (int*)(_state + 2960);
-        int* gotsom = (int*)(_state + 2988);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* arch = __state + 0;
+        byte* cmdflg = __state + 7;
+        byte* comfnm = __state + 16;
+        byte* hlpmsg = __state + 144;
+        byte* inplin = __state + 1584;
+        byte* kerfnm = __state + 2096;
+        byte* optflg = __state + 2224;
+        byte* optnam = __state + 2240;
+        byte* option = __state + 2320;
+        byte* tmplin = __state + 2336;
+        byte* type = __state + 2848;
+        byte* usage = __state + 2856;
+        int* comlun = (int*)(__state + 2936);
+        int* i = (int*)(__state + 2940);
+        int* idxopt = (int*)(__state + 2944);
+        int* kerhan = (int*)(__state + 2948);
+        int* numopn = (int*)(__state + 2952);
+        int* nwords = (int*)(__state + 2956);
+        int* opnset = (int*)(__state + 2960);
+        int* gotsom = (int*)(__state + 2988);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int idxopt_value = *idxopt;
@@ -301,46 +301,46 @@ public unsafe partial class CommntMain
         //
         // Set up the help message.
         //
-        Assign(hlpmsg, 80, _text + 160 /* "Usage:" */, 6);
-        Assign(hlpmsg + 1 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 2 * 80, 80, _text + 176 /* "   commnt [<-option> [<kernel file>]] [<comment file>]" */, 54);
-        Assign(hlpmsg + 3 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 4 * 80, 80, _text + 232 /* "If no arguments are specified commnt runs in a menu driven," */, 59);
-        Assign(hlpmsg + 5 * 80, 80, _text + 296 /* "interactive mode." */, 17);
-        Assign(hlpmsg + 6 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 7 * 80, 80, _text + 320 /* "Options:" */, 8);
-        Assign(hlpmsg + 8 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 9 * 80, 80, _text + 336 /* "   -a   is used to add comments to a binary kernel." */, 51);
-        Assign(hlpmsg + 10 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 11 * 80, 80, _text + 392 /* "   -e   is used to extract comments from a binary kernel." */, 57);
-        Assign(hlpmsg + 12 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 13 * 80, 80, _text + 456 /* "   -r   is used to read the comments in a binary kernel." */, 56);
-        Assign(hlpmsg + 14 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 15 * 80, 80, _text + 520 /* "   -d   is used to delete the comments from a binary kernel." */, 60);
-        Assign(hlpmsg + 16 * 80, 80, _text + 168 /* " " */, 1);
-        Assign(hlpmsg + 17 * 80, 80, _text + 584 /* "   -h   is used to display this message." */, 40);
+        Assign(hlpmsg, 80, __text + 160 /* "Usage:" */, 6);
+        Assign(hlpmsg + 1 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 2 * 80, 80, __text + 176 /* "   commnt [<-option> [<kernel file>]] [<comment file>]" */, 54);
+        Assign(hlpmsg + 3 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 4 * 80, 80, __text + 232 /* "If no arguments are specified commnt runs in a menu driven," */, 59);
+        Assign(hlpmsg + 5 * 80, 80, __text + 296 /* "interactive mode." */, 17);
+        Assign(hlpmsg + 6 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 7 * 80, 80, __text + 320 /* "Options:" */, 8);
+        Assign(hlpmsg + 8 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 9 * 80, 80, __text + 336 /* "   -a   is used to add comments to a binary kernel." */, 51);
+        Assign(hlpmsg + 10 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 11 * 80, 80, __text + 392 /* "   -e   is used to extract comments from a binary kernel." */, 57);
+        Assign(hlpmsg + 12 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 13 * 80, 80, __text + 456 /* "   -r   is used to read the comments in a binary kernel." */, 56);
+        Assign(hlpmsg + 14 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 15 * 80, 80, __text + 520 /* "   -d   is used to delete the comments from a binary kernel." */, 60);
+        Assign(hlpmsg + 16 * 80, 80, __text + 168 /* " " */, 1);
+        Assign(hlpmsg + 17 * 80, 80, __text + 584 /* "   -h   is used to display this message." */, 40);
 
         Assign(usage, 80, hlpmsg + 2 * 80, 80);
 
         //
         // Check into the error handling.
         //
-        _SpiceLib.CHKIN(_text + 632 /* "CLCOMM" */, 6);
+        _SpiceLib.CHKIN(__text + 632 /* "CLCOMM" */, 6);
 
         //
         // Set the error action to ABORT mode.
         //
-        _SpiceLib.ERRACT(_text + 640 /* "SET" */, 3, _text + 648 /* "ABORT" */, 5);
+        _SpiceLib.ERRACT(__text + 640 /* "SET" */, 3, __text + 648 /* "ABORT" */, 5);
 
         //
         // Set the error messages that are printed.
         //
-        _SpiceLib.ERRPRT(_text + 640 /* "SET" */, 3, _text + 656 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
+        _SpiceLib.ERRPRT(__text + 640 /* "SET" */, 3, __text + 656 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
 
         //
         // Get the command line arguments.
         //
-        Assign(inplin, 512, _text + 168 /* " " */, 1);
+        Assign(inplin, 512, __text + 168 /* " " */, 1);
 
         _Support.GETCML(inplin, 512);
 
@@ -353,9 +353,9 @@ public unsafe partial class CommntMain
         //
         // If the input line is blank return.
         //
-        if (IsEqual(tmplin, 512, _text + 168 /* " " */, 1))
+        if (IsEqual(tmplin, 512, __text + 168 /* " " */, 1))
         {
-            _SpiceLib.CHKOUT(_text + 632 /* "CLCOMM" */, 6);
+            _SpiceLib.CHKOUT(__text + 632 /* "CLCOMM" */, 6);
             *i = i_value;
             *idxopt = idxopt_value;
             *numopn = numopn_value;
@@ -373,7 +373,7 @@ public unsafe partial class CommntMain
         // Check to see if the option is one that we recognize. We only want
         // to match FLGMCH characters, including the dash, '-'.
         //
-        idxopt_value = _SpiceLib.ISRCHC(cmdflg, 2, Arg(&_i1, numopt), optflg, 2);
+        idxopt_value = _SpiceLib.ISRCHC(cmdflg, 2, Arg(&__i1, numopt), optflg, 2);
 
         //
         // If we didn't find the option, then signal an error.
@@ -384,7 +384,7 @@ public unsafe partial class CommntMain
             {
                 _SpiceLib.TOSTDO(hlpmsg + (i_value - 1) * 80, 80);
             }
-            _SpiceLib.BYEBYE(_text + 688 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 688 /* "FAILURE" */, 7);
         }
 
         //
@@ -400,7 +400,7 @@ public unsafe partial class CommntMain
             {
                 _SpiceLib.TOSTDO(hlpmsg + (i_value - 1) * 80, 80);
             }
-            _SpiceLib.BYEBYE(_text + 688 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 688 /* "FAILURE" */, 7);
         }
 
         //
@@ -419,9 +419,9 @@ public unsafe partial class CommntMain
             //
             if (!_SpiceLib.EXISTS(kerfnm, 128))
             {
-                _SpiceLib.SETMSG(_text + 696 /* "The SPICE kernel file '#' does not exist." */, 41);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, kerfnm, 128);
-                _SpiceLib.SIGERR(_text + 752 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
+                _SpiceLib.SETMSG(__text + 696 /* "The SPICE kernel file '#' does not exist." */, 41);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, kerfnm, 128);
+                _SpiceLib.SIGERR(__text + 752 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
             }
 
             //
@@ -430,17 +430,17 @@ public unsafe partial class CommntMain
             //
             _SpiceLib.GETFAT(kerfnm, 128, arch, 3, type, 4);
 
-            if (IsEqual(arch, 3, _text + 776 /* "?" */, 1))
+            if (IsEqual(arch, 3, __text + 776 /* "?" */, 1))
             {
-                _SpiceLib.SETMSG(_text + 784 /* "The architecture of the file '#' could not be determined." */, 57);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, kerfnm, 128);
-                _SpiceLib.SIGERR(_text + 848 /* "SPICE(BADFILEFORMAT)" */, 20);
+                _SpiceLib.SETMSG(__text + 784 /* "The architecture of the file '#' could not be determined." */, 57);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, kerfnm, 128);
+                _SpiceLib.SIGERR(__text + 848 /* "SPICE(BADFILEFORMAT)" */, 20);
             }
-            else if ((!IsEqual(arch, 3, _text + 872 /* "DAF" */, 3)) && (!IsEqual(arch, 3, _text + 880 /* "DAS" */, 3)))
+            else if ((!IsEqual(arch, 3, __text + 872 /* "DAF" */, 3)) && (!IsEqual(arch, 3, __text + 880 /* "DAS" */, 3)))
             {
-                _SpiceLib.SETMSG(_text + 888 /* "The file '#' was not a SPICE kernel file. " */, 42);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, kerfnm, 128);
-                _SpiceLib.SIGERR(_text + 936 /* "SPICE(IMPROPERFILE)" */, 19);
+                _SpiceLib.SETMSG(__text + 888 /* "The file '#' was not a SPICE kernel file. " */, 42);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, kerfnm, 128);
+                _SpiceLib.SIGERR(__text + 936 /* "SPICE(IMPROPERFILE)" */, 19);
             }
         }
 
@@ -452,7 +452,7 @@ public unsafe partial class CommntMain
         //
         // Perform the action based on the option selected.
         //
-        if (IsEqual(option, 16, _text + 960 /* "ADD_COMMENTS" */, 12))
+        if (IsEqual(option, 16, __text + 960 /* "ADD_COMMENTS" */, 12))
         {
             //
             // The number of words should be 2; the first is the name of the
@@ -462,9 +462,9 @@ public unsafe partial class CommntMain
             //
             if (nwords_value != 2)
             {
-                _SpiceLib.SETMSG(_text + 976 /* "Usage is: commnt -a <kernel file> <comment file>" */, 48);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, usage, 80);
-                _SpiceLib.SIGERR(_text + 1032 /* "SPICE(USAGEERROR)" */, 17);
+                _SpiceLib.SETMSG(__text + 976 /* "Usage is: commnt -a <kernel file> <comment file>" */, 48);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, usage, 80);
+                _SpiceLib.SIGERR(__text + 1032 /* "SPICE(USAGEERROR)" */, 17);
             }
 
             //
@@ -478,10 +478,10 @@ public unsafe partial class CommntMain
             //
             if (!_SpiceLib.EXISTS(comfnm, 128))
             {
-                _SpiceLib.SETMSG(_text + 1056 /* "The file of comments '#' to be added to the SPICE kernel file '#' does not exist." */, 81);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, comfnm, 128);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, kerfnm, 128);
-                _SpiceLib.SIGERR(_text + 752 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
+                _SpiceLib.SETMSG(__text + 1056 /* "The file of comments '#' to be added to the SPICE kernel file '#' does not exist." */, 81);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, comfnm, 128);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, kerfnm, 128);
+                _SpiceLib.SIGERR(__text + 752 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
             }
 
             //
@@ -495,16 +495,16 @@ public unsafe partial class CommntMain
             // Based on the architecture, we open the kernel file, add the
             // comments, and close the kernel file.
             //
-            if (IsEqual(arch, 3, _text + 872 /* "DAF" */, 3))
+            if (IsEqual(arch, 3, __text + 872 /* "DAF" */, 3))
             {
                 _SpiceLib.DAFOPW(kerfnm, 128, kerhan);
-                _SpiceLib.SPCAC(kerhan, comlun, _text + 168 /* " " */, 1, _text + 168 /* " " */, 1);
+                _SpiceLib.SPCAC(kerhan, comlun, __text + 168 /* " " */, 1, __text + 168 /* " " */, 1);
                 _SpiceLib.DAFCLS(kerhan);
             }
-            else if (IsEqual(arch, 3, _text + 880 /* "DAS" */, 3))
+            else if (IsEqual(arch, 3, __text + 880 /* "DAS" */, 3))
             {
                 _SpiceLib.DASOPW(kerfnm, 128, kerhan);
-                _SpiceLib.DASACU(comlun, _text + 168 /* " " */, 1, _text + 168 /* " " */, 1, Arg(&_i1, 1), kerhan);
+                _SpiceLib.DASACU(comlun, __text + 168 /* " " */, 1, __text + 168 /* " " */, 1, Arg(&__i1, 1), kerhan);
                 _SpiceLib.DASLLC(kerhan);
 
                 // CALL DASCLS ( KERHAN )
@@ -515,7 +515,7 @@ public unsafe partial class CommntMain
             //
             _io.Require(_io.Close(ProgramUnits.CLCOMM.Value, *comlun));
         }
-        else if (IsEqual(option, 16, _text + 64 /* "DELETE_COMMENTS " */, 16))
+        else if (IsEqual(option, 16, __text + 64 /* "DELETE_COMMENTS " */, 16))
         {
             //
             // The number of words should be 1. It is the name of the SPICE
@@ -523,9 +523,9 @@ public unsafe partial class CommntMain
             //
             if (nwords_value != 1)
             {
-                _SpiceLib.SETMSG(_text + 1144 /* "Usage is: commnt -d <kernel file>" */, 33);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, usage, 80);
-                _SpiceLib.SIGERR(_text + 1032 /* "SPICE(USAGEERROR)" */, 17);
+                _SpiceLib.SETMSG(__text + 1144 /* "Usage is: commnt -d <kernel file>" */, 33);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, usage, 80);
+                _SpiceLib.SIGERR(__text + 1032 /* "SPICE(USAGEERROR)" */, 17);
             }
 
             //
@@ -534,13 +534,13 @@ public unsafe partial class CommntMain
             // Based on the architecture, we open the kernel file, delete
             // all of the comments, and close the kernel file.
             //
-            if (IsEqual(arch, 3, _text + 872 /* "DAF" */, 3))
+            if (IsEqual(arch, 3, __text + 872 /* "DAF" */, 3))
             {
                 _SpiceLib.DAFOPW(kerfnm, 128, kerhan);
                 _SpiceLib.DAFDC(kerhan);
                 _SpiceLib.DAFCLS(kerhan);
             }
-            else if (IsEqual(arch, 3, _text + 880 /* "DAS" */, 3))
+            else if (IsEqual(arch, 3, __text + 880 /* "DAS" */, 3))
             {
                 _SpiceLib.DASOPW(kerfnm, 128, kerhan);
                 _SpiceLib.DASDC(kerhan);
@@ -549,7 +549,7 @@ public unsafe partial class CommntMain
                 // CALL DASCLS ( KERHAN )
             }
         }
-        else if (IsEqual(option, 16, _text + 88 /* "EXTRACT_COMMENTS" */, 16))
+        else if (IsEqual(option, 16, __text + 88 /* "EXTRACT_COMMENTS" */, 16))
         {
             //
             // The number of words should be 2; the first is the name of the
@@ -559,9 +559,9 @@ public unsafe partial class CommntMain
             //
             if (nwords_value != 2)
             {
-                _SpiceLib.SETMSG(_text + 1184 /* "Usage is: commnt -e <kernel file> <comment file>" */, 48);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, usage, 80);
-                _SpiceLib.SIGERR(_text + 1032 /* "SPICE(USAGEERROR)" */, 17);
+                _SpiceLib.SETMSG(__text + 1184 /* "Usage is: commnt -e <kernel file> <comment file>" */, 48);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, usage, 80);
+                _SpiceLib.SIGERR(__text + 1032 /* "SPICE(USAGEERROR)" */, 17);
             }
 
             //
@@ -575,10 +575,10 @@ public unsafe partial class CommntMain
             //
             if (_SpiceLib.EXISTS(comfnm, 128))
             {
-                _SpiceLib.SETMSG(_text + 1240 /* "The file '#' already exists. Please use a new filename for the file which will contain the comments extracted from the '#'." */, 123);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, comfnm, 128);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, kerfnm, 128);
-                _SpiceLib.SIGERR(_text + 1368 /* "SPICE(FILEALREADYEXISTS)" */, 24);
+                _SpiceLib.SETMSG(__text + 1240 /* "The file '#' already exists. Please use a new filename for the file which will contain the comments extracted from the '#'." */, 123);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, comfnm, 128);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, kerfnm, 128);
+                _SpiceLib.SIGERR(__text + 1368 /* "SPICE(FILEALREADYEXISTS)" */, 24);
             }
 
             //
@@ -593,13 +593,13 @@ public unsafe partial class CommntMain
             // comments, and close the kernel file.
             //
             *gotsom = 0;
-            if (IsEqual(arch, 3, _text + 872 /* "DAF" */, 3))
+            if (IsEqual(arch, 3, __text + 872 /* "DAF" */, 3))
             {
                 _SpiceLib.DAFOPR(kerfnm, 128, kerhan);
                 _Support.DAFECU(kerhan, comlun, gotsom);
                 _SpiceLib.DAFCLS(kerhan);
             }
-            else if (IsEqual(arch, 3, _text + 880 /* "DAS" */, 3))
+            else if (IsEqual(arch, 3, __text + 880 /* "DAS" */, 3))
             {
                 _SpiceLib.DASOPR(kerfnm, 128, kerhan);
                 _SpiceLib.DASECU(kerhan, comlun, gotsom);
@@ -612,17 +612,17 @@ public unsafe partial class CommntMain
             //
             if (!(*gotsom != 0))
             {
-                Assign(tmplin, 512, _text + 1400 /* "There were no comments in the file '#'." */, 39);
+                Assign(tmplin, 512, __text + 1400 /* "There were no comments in the file '#'." */, 39);
 
-                _SpiceLib.REPMC(tmplin, 512, _text + 744 /* "#" */, 1, kerfnm, 128, tmplin, 512);
+                _SpiceLib.REPMC(tmplin, 512, __text + 744 /* "#" */, 1, kerfnm, 128, tmplin, 512);
 
-                _SpiceLib.WRITLN(_text + 168 /* " " */, 1, Arg(&_i1, stdout));
-                _SpiceLib.WRITLN(tmplin, 512, Arg(&_i1, stdout));
-                _SpiceLib.WRITLN(_text + 168 /* " " */, 1, Arg(&_i1, stdout));
+                _SpiceLib.WRITLN(__text + 168 /* " " */, 1, Arg(&__i1, stdout));
+                _SpiceLib.WRITLN(tmplin, 512, Arg(&__i1, stdout));
+                _SpiceLib.WRITLN(__text + 168 /* " " */, 1, Arg(&__i1, stdout));
 
-                _SpiceLib.WRITLN(_text + 168 /* " " */, 1, comlun);
+                _SpiceLib.WRITLN(__text + 168 /* " " */, 1, comlun);
                 _SpiceLib.WRITLN(tmplin, 512, comlun);
-                _SpiceLib.WRITLN(_text + 168 /* " " */, 1, comlun);
+                _SpiceLib.WRITLN(__text + 168 /* " " */, 1, comlun);
             }
 
             //
@@ -630,13 +630,13 @@ public unsafe partial class CommntMain
             //
             _io.Require(_io.Close(ProgramUnits.CLCOMM.Value, *comlun));
         }
-        else if (IsEqual(option, 16, _text + 1440 /* "HELP " */, 5))
+        else if (IsEqual(option, 16, __text + 1440 /* "HELP " */, 5))
         {
-            _SpiceLib.WRITLN(_text + 168 /* " " */, 1, Arg(&_i1, stdout));
-            _SpiceLib.WRITLA(Arg(&_i1, hlpsiz), hlpmsg, 80, Arg(&_i2, stdout));
-            _SpiceLib.WRITLN(_text + 168 /* " " */, 1, Arg(&_i1, stdout));
+            _SpiceLib.WRITLN(__text + 168 /* " " */, 1, Arg(&__i1, stdout));
+            _SpiceLib.WRITLA(Arg(&__i1, hlpsiz), hlpmsg, 80, Arg(&__i2, stdout));
+            _SpiceLib.WRITLN(__text + 168 /* " " */, 1, Arg(&__i1, stdout));
         }
-        else if (IsEqual(option, 16, _text + 1448 /* "READ_COMMENTS " */, 14))
+        else if (IsEqual(option, 16, __text + 1448 /* "READ_COMMENTS " */, 14))
         {
             //
             // The number of words should be 1. It is the name of the SPICE
@@ -644,9 +644,9 @@ public unsafe partial class CommntMain
             //
             if (nwords_value != 1)
             {
-                _SpiceLib.SETMSG(_text + 1464 /* "Usage is: commnt -r <kernel file>" */, 33);
-                _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, usage, 80);
-                _SpiceLib.SIGERR(_text + 1032 /* "SPICE(USAGEERROR)" */, 17);
+                _SpiceLib.SETMSG(__text + 1464 /* "Usage is: commnt -r <kernel file>" */, 33);
+                _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, usage, 80);
+                _SpiceLib.SIGERR(__text + 1032 /* "SPICE(USAGEERROR)" */, 17);
             }
 
             //
@@ -657,17 +657,17 @@ public unsafe partial class CommntMain
             // kernel file.
             //
             *gotsom = 0;
-            _SpiceLib.WRITLN(_text + 168 /* " " */, 1, Arg(&_i1, stdout));
-            if (IsEqual(arch, 3, _text + 872 /* "DAF" */, 3))
+            _SpiceLib.WRITLN(__text + 168 /* " " */, 1, Arg(&__i1, stdout));
+            if (IsEqual(arch, 3, __text + 872 /* "DAF" */, 3))
             {
                 _SpiceLib.DAFOPR(kerfnm, 128, kerhan);
-                _Support.DAFECU(kerhan, Arg(&_i1, stdout), gotsom);
+                _Support.DAFECU(kerhan, Arg(&__i1, stdout), gotsom);
                 _SpiceLib.DAFCLS(kerhan);
             }
-            else if (IsEqual(arch, 3, _text + 880 /* "DAS" */, 3))
+            else if (IsEqual(arch, 3, __text + 880 /* "DAS" */, 3))
             {
                 _SpiceLib.DASOPR(kerfnm, 128, kerhan);
-                _SpiceLib.DASECU(kerhan, Arg(&_i1, stdout), gotsom);
+                _SpiceLib.DASECU(kerhan, Arg(&__i1, stdout), gotsom);
                 _SpiceLib.DASCLS(kerhan);
             }
 
@@ -677,13 +677,13 @@ public unsafe partial class CommntMain
             //
             if (!(*gotsom != 0))
             {
-                Assign(tmplin, 512, _text + 1400 /* "There were no comments in the file '#'." */, 39);
+                Assign(tmplin, 512, __text + 1400 /* "There were no comments in the file '#'." */, 39);
 
-                _SpiceLib.REPMC(tmplin, 512, _text + 744 /* "#" */, 1, kerfnm, 128, tmplin, 512);
+                _SpiceLib.REPMC(tmplin, 512, __text + 744 /* "#" */, 1, kerfnm, 128, tmplin, 512);
 
-                _SpiceLib.WRITLN(tmplin, 512, Arg(&_i1, stdout));
+                _SpiceLib.WRITLN(tmplin, 512, Arg(&__i1, stdout));
             }
-            _SpiceLib.WRITLN(_text + 168 /* " " */, 1, Arg(&_i1, stdout));
+            _SpiceLib.WRITLN(__text + 168 /* " " */, 1, Arg(&__i1, stdout));
         }
 
         if (_SpiceLib.FAILED())
@@ -693,8 +693,8 @@ public unsafe partial class CommntMain
             // that we were creating if it exists.
             //
             _SpiceLib.RESET();
-            _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-            _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+            _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
             //
             // Get the handles for any DAF files which may still be
@@ -705,8 +705,8 @@ public unsafe partial class CommntMain
 
             if (numopn_value > 0)
             {
-                int _last3 = numopn_value;
-                for (i_value = 1; i_value <= _last3; i_value += 1)
+                int __last3 = numopn_value;
+                for (i_value = 1; i_value <= __last3; i_value += 1)
                 {
                     _SpiceLib.DAFCLS(&opnset[i_value + 5]);
                 }
@@ -716,8 +716,8 @@ public unsafe partial class CommntMain
             // Clear out any binary file handles in the open set,
             // OPNSET.
             //
-            _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-            _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+            _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
             //
             // Get the handles for any DAS files which may still be
@@ -728,8 +728,8 @@ public unsafe partial class CommntMain
 
             if (numopn_value > 0)
             {
-                int _last4 = numopn_value;
-                for (i_value = 1; i_value <= _last4; i_value += 1)
+                int __last4 = numopn_value;
+                for (i_value = 1; i_value <= __last4; i_value += 1)
                 {
                     _SpiceLib.DASCLS(&opnset[i_value + 5]);
                 }
@@ -745,8 +745,8 @@ public unsafe partial class CommntMain
         //
         // If we make it this far we are done....
         //
-        _SpiceLib.CHKOUT(_text + 632 /* "CLCOMM" */, 6);
-        _SpiceLib.BYEBYE(_text + 1504 /* "SUCCESS" */, 7);
+        _SpiceLib.CHKOUT(__text + 632 /* "CLCOMM" */, 6);
+        _SpiceLib.BYEBYE(__text + 1504 /* "SUCCESS" */, 7);
         *i = i_value;
         *idxopt = idxopt_value;
         *numopn = numopn_value;

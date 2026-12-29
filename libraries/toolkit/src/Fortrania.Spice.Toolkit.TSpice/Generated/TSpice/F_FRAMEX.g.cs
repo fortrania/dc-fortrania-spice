@@ -163,21 +163,21 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int wdsize = 32;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3392];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3392];
+            __locals = __onStack;
         }
-        byte* frname = _locals + 160;
-        byte* name = _locals + 192;
-        byte* ename = _locals + 224;
-        byte* names = _locals + 256;
-        byte* text = _locals + 1536;
+        byte* frname = __locals + 160;
+        byte* name = __locals + 192;
+        byte* ename = __locals + 224;
+        byte* names = __locals + 256;
+        byte* text = __locals + 1536;
         int code = 0;
-        int* codes = (int*)_locals;
+        int* codes = (int*)__locals;
         int ecode = 0;
         int frcode = 0;
         int cent = 0;
@@ -191,26 +191,26 @@ public unsafe partial class TSpiceMain
         int idcode = 0;
         int sunit = 0;
         int istrue = 0;
-        byte* messge = _locals + 3136;
-        byte* _s1 = _locals + 3376;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* messge = __locals + 3136;
+        byte* __s1 = __locals + 3376;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 180224 /* "F_FRAMEX" */, 8);
+        _TestUtil.TOPEN(__text + 180224 /* "F_FRAMEX" */, 8);
 
         istrue = 1;
 
-        _TestUtil.TCASE(_text + 180240 /* "Test the exception that should be signalled if FRAMEX is called directly. " */, 74);
+        _TestUtil.TCASE(__text + 180240 /* "Test the exception that should be signalled if FRAMEX is called directly. " */, 74);
 
         _SpiceLib.FRAMEX(ename, 32, frname, 32, &frcode, &cent, &@class, &clssid, &found);
 
-        _TestUtil._CHCKXC_core(&istrue, _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
+        _TestUtil._CHCKXC_core(&istrue, __text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 180320 /* "Perform check to make sure that every inertial frame is recognized. " */, 68);
+        _TestUtil.TCASE(__text + 180320 /* "Perform check to make sure that every inertial frame is recognized. " */, 68);
 
         //
         // Note that the upper bound of the loop should be increased
@@ -222,239 +222,239 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.FRINFO(&frcode, &cent, &@class, &clssid, &found);
 
-            Assign(messge, 240, _text + 180392 /* "The case failed when the inertial frame code supplied to FRINFO was #. " */, 71);
+            Assign(messge, 240, __text + 180392 /* "The case failed when the inertial frame code supplied to FRINFO was #. " */, 71);
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, messge, 240);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, messge, 240);
             _TestUtil.TSTMSI(&frcode);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, &istrue, ok);
-            _TestUtil._CHCKSI_core(_text + 180464 /* "CENTER" */, 6, &cent, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 155552 /* "CLASS" */, 5, &@class, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 180472 /* "CLSSID" */, 6, &clssid, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, &istrue, ok);
+            _TestUtil._CHCKSI_core(__text + 180464 /* "CENTER" */, 6, &cent, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 155552 /* "CLASS" */, 5, &@class, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 180472 /* "CLSSID" */, 6, &clssid, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 180480 /* "Check to make sure that the recognized non-inertial frames are all type PCK. " */, 77);
+        _TestUtil.TCASE(__text + 180480 /* "Check to make sure that the recognized non-inertial frames are all type PCK. " */, 77);
 
         for (i = 1; i <= 79; i += 1)
         {
             frcode = 10000 + i;
             _SpiceLib.FRINFO(&frcode, &cent, &@class, &clssid, &found);
 
-            Assign(messge, 240, _text + 180560 /* "The case failed when the non-inertial frame code supplied to FRINFO was #. " */, 75);
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, messge, 240);
+            Assign(messge, 240, __text + 180560 /* "The case failed when the non-inertial frame code supplied to FRINFO was #. " */, 75);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, messge, 240);
             _TestUtil.TSTMSI(&frcode);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, &istrue, ok);
-            _TestUtil._CHCKSI_core(_text + 155552 /* "CLASS" */, 5, &@class, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, &istrue, ok);
+            _TestUtil._CHCKSI_core(__text + 155552 /* "CLASS" */, 5, &@class, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 180640 /* "Make sure that the id-code to name to id-code path works." */, 57);
+        _TestUtil.TCASE(__text + 180640 /* "Make sure that the id-code to name to id-code path works." */, 57);
 
         for (i = 1; i <= 18; i += 1)
         {
             frcode = i;
 
-            Assign(name, 32, _text + 1072 /* " " */, 1);
+            Assign(name, 32, __text + 1072 /* " " */, 1);
             _SpiceLib.FRMNAM(&frcode, name, 32);
             _SpiceLib.NAMFRM(name, 32, &code);
 
-            Assign(messge, 240, _text + 180704 /* "The case failed when the frame code was #. " */, 43);
+            Assign(messge, 240, __text + 180704 /* "The case failed when the frame code was #. " */, 43);
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, messge, 240);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, messge, 240);
             _TestUtil.TSTMSI(&frcode);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, &code, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, &code, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         }
 
         for (i = 1; i <= 79; i += 1)
         {
             frcode = 10000 + i;
 
-            Assign(name, 32, _text + 1072 /* " " */, 1);
+            Assign(name, 32, __text + 1072 /* " " */, 1);
             _SpiceLib.FRMNAM(&frcode, name, 32);
             _SpiceLib.NAMFRM(name, 32, &code);
 
-            Assign(messge, 240, _text + 180704 /* "The case failed when the frame code was #. " */, 43);
+            Assign(messge, 240, __text + 180704 /* "The case failed when the frame code was #. " */, 43);
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, messge, 240);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, messge, 240);
             _TestUtil.TSTMSI(&frcode);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, &code, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, &code, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.TCASE(_text + 180752 /* "Check to make sure we can get data from the kernel pool." */, 56);
+        _TestUtil.TCASE(__text + 180752 /* "Check to make sure we can get data from the kernel pool." */, 56);
 
-        _TestUtil.KILFIL(_text + 180816 /* "framedat.cnk" */, 12);
-        _SpiceLib.TXTOPN(_text + 180816 /* "framedat.cnk" */, 12, &sunit);
+        _TestUtil.KILFIL(__text + 180816 /* "framedat.cnk" */, 12);
+        _SpiceLib.TXTOPN(__text + 180816 /* "framedat.cnk" */, 12, &sunit);
 
-        var _writer1 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
-        _writer1.Write(_TestUtil.BEGDAT(_s1, 16), 16);
-        _io.Require(_writer1.End());
-        var _writer2 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
-        _writer2.Write(_text + 180832 /* "FRAME_20000_CLASS    = 2 " */, 25);
-        _io.Require(_writer2.End());
-        var _writer3 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
-        _writer3.Write(_text + 180864 /* "FRAME_20000_CENTER   = -399 " */, 28);
-        _io.Require(_writer3.End());
-        var _writer4 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
-        _writer4.Write(_text + 180896 /* "FRAME_20000_CLASS_ID = -499 " */, 28);
-        _io.Require(_writer4.End());
-        var _writer5 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
-        _writer5.Write(_text + 180928 /* "FRAME_20000_NAME     = 'TESTFRAME' " */, 35);
-        _io.Require(_writer5.End());
-        var _writer6 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
-        _writer6.Write(_text + 180968 /* "FRAME_TESTFRAME      = 20000 " */, 29);
-        _io.Require(_writer6.End());
-        var _writer7 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
-        _writer7.Write(_text + 1072 /* " " */, 1);
-        _io.Require(_writer7.End());
+        var __writer1 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        __writer1.Write(_TestUtil.BEGDAT(__s1, 16), 16);
+        _io.Require(__writer1.End());
+        var __writer2 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        __writer2.Write(__text + 180832 /* "FRAME_20000_CLASS    = 2 " */, 25);
+        _io.Require(__writer2.End());
+        var __writer3 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        __writer3.Write(__text + 180864 /* "FRAME_20000_CENTER   = -399 " */, 28);
+        _io.Require(__writer3.End());
+        var __writer4 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        __writer4.Write(__text + 180896 /* "FRAME_20000_CLASS_ID = -499 " */, 28);
+        _io.Require(__writer4.End());
+        var __writer5 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        __writer5.Write(__text + 180928 /* "FRAME_20000_NAME     = 'TESTFRAME' " */, 35);
+        _io.Require(__writer5.End());
+        var __writer6 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        __writer6.Write(__text + 180968 /* "FRAME_TESTFRAME      = 20000 " */, 29);
+        _io.Require(__writer6.End());
+        var __writer7 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        __writer7.Write(__text + 1072 /* " " */, 1);
+        _io.Require(__writer7.End());
 
         _io.Require(_io.Close(ProgramUnits.F_FRAMEX.Value, sunit));
 
-        Assign(messge, 240, _text + 181000 /* "This is before loading the kernel pool." */, 39);
+        Assign(messge, 240, __text + 181000 /* "This is before loading the kernel pool." */, 39);
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, messge, 240);
-        _SpiceLib.FRINFO(Arg(&_i1, 20000), &cent, &@class, &clssid, &found1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, messge, 240);
+        _SpiceLib.FRINFO(Arg(&__i1, 20000), &cent, &@class, &clssid, &found1);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 181040 /* "FOUND1" */, 6, &found1, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 181040 /* "FOUND1" */, 6, &found1, Arg(&__i1, 0), ok);
 
-        _SpiceLib.LDPOOL(_text + 180816 /* "framedat.cnk" */, 12);
+        _SpiceLib.LDPOOL(__text + 180816 /* "framedat.cnk" */, 12);
 
-        Assign(messge, 240, _text + 181048 /* "This is after loading the kernel pool." */, 38);
+        Assign(messge, 240, __text + 181048 /* "This is after loading the kernel pool." */, 38);
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, messge, 240);
-        _SpiceLib.FRMNAM(Arg(&_i1, 20000), name, 32);
-        _SpiceLib.NAMFRM(_text + 181088 /* "TESTFRAME" */, 9, &idcode);
-        _SpiceLib.FRINFO(Arg(&_i1, 20000), &cent, &@class, &clssid, &found2);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, messge, 240);
+        _SpiceLib.FRMNAM(Arg(&__i1, 20000), name, 32);
+        _SpiceLib.NAMFRM(__text + 181088 /* "TESTFRAME" */, 9, &idcode);
+        _SpiceLib.FRINFO(Arg(&__i1, 20000), &cent, &@class, &clssid, &found2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 181104 /* "FOUND2" */, 6, &found2, &istrue, ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 181088 /* "TESTFRAME" */, 9, ok);
-        _TestUtil._CHCKSI_core(_text + 98968 /* "IDCODE" */, 6, &idcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 20000), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &cent, _text + 1192 /* "=" */, 1, Arg(&_i1, -399), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 155552 /* "CLASS" */, 5, &@class, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 180472 /* "CLSSID" */, 6, &clssid, _text + 1192 /* "=" */, 1, Arg(&_i1, -499), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 181104 /* "FOUND2" */, 6, &found2, &istrue, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 181088 /* "TESTFRAME" */, 9, ok);
+        _TestUtil._CHCKSI_core(__text + 98968 /* "IDCODE" */, 6, &idcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 20000), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &cent, __text + 1192 /* "=" */, 1, Arg(&__i1, -399), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 155552 /* "CLASS" */, 5, &@class, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 180472 /* "CLSSID" */, 6, &clssid, __text + 1192 /* "=" */, 1, Arg(&__i1, -499), Arg(&__i2, 0), ok);
 
-        _TestUtil.KILFIL(_text + 180816 /* "framedat.cnk" */, 12);
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.KILFIL(__text + 180816 /* "framedat.cnk" */, 12);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 181112 /* "Make sure that unrecognized names don't produce a non-zero frame code. " */, 71);
+        _TestUtil.TCASE(__text + 181112 /* "Make sure that unrecognized names don't produce a non-zero frame code. " */, 71);
 
-        _SpiceLib.NAMFRM(_text + 82304 /* "SPUD" */, 4, &idcode);
+        _SpiceLib.NAMFRM(__text + 82304 /* "SPUD" */, 4, &idcode);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 98968 /* "IDCODE" */, 6, &idcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 98968 /* "IDCODE" */, 6, &idcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 181184 /* "Make sure that unknown idcodes produce blank names and that they are not found by FRINFO " */, 89);
+        _TestUtil.TCASE(__text + 181184 /* "Make sure that unknown idcodes produce blank names and that they are not found by FRINFO " */, 89);
 
-        _SpiceLib.FRMNAM(Arg(&_i1, 1000000), name, 32);
-        _SpiceLib.FRINFO(Arg(&_i1, 1000000), &cent, &@class, &clssid, &found);
+        _SpiceLib.FRMNAM(Arg(&__i1, 1000000), name, 32);
+        _SpiceLib.FRINFO(Arg(&__i1, 1000000), &cent, &@class, &clssid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 181104 /* "FOUND2" */, 6, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 181104 /* "FOUND2" */, 6, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 181280 /* "Make sure that frames with id-codes in the range from 13001 to 13999 produce correct CENT, CLASS, and CLSSID values. " */, 117);
+        _TestUtil.TCASE(__text + 181280 /* "Make sure that frames with id-codes in the range from 13001 to 13999 produce correct CENT, CLASS, and CLSSID values. " */, 117);
 
         for (i = 13001; i <= 13999; i += 37)
         {
             frame = i;
             _SpiceLib.FRINFO(&frame, &cent, &@class, &clssid, &found);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &cent, _text + 1192 /* "=" */, 1, Arg(&_i1, 399), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &@class, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &clssid, _text + 1192 /* "=" */, 1, Arg(&_i1, frame - 10000), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &cent, __text + 1192 /* "=" */, 1, Arg(&__i1, 399), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &@class, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &clssid, __text + 1192 /* "=" */, 1, Arg(&__i1, frame - 10000), Arg(&__i2, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 181400 /* "Make sure the frame 'ITRF93' is a recognized frame and the frame information associated with it is correct. " */, 108);
+        _TestUtil.TCASE(__text + 181400 /* "Make sure the frame 'ITRF93' is a recognized frame and the frame information associated with it is correct. " */, 108);
 
-        _SpiceLib.NAMFRM(_text + 179304 /* "ITRF93" */, 6, &frame);
+        _SpiceLib.NAMFRM(__text + 179304 /* "ITRF93" */, 6, &frame);
         _SpiceLib.FRMNAM(&frame, name, 32);
         _SpiceLib.FRINFO(&frame, &cent, &@class, &clssid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &cent, _text + 1192 /* "=" */, 1, Arg(&_i1, 399), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &@class, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &clssid, _text + 1192 /* "=" */, 1, Arg(&_i1, 3000), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 179304 /* "ITRF93" */, 6, ok);
-        _TestUtil._CHCKSI_core(_text + 98024 /* "FRAME" */, 5, &frame, _text + 1192 /* "=" */, 1, Arg(&_i1, 13000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &cent, __text + 1192 /* "=" */, 1, Arg(&__i1, 399), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &@class, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &clssid, __text + 1192 /* "=" */, 1, Arg(&__i1, 3000), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 179304 /* "ITRF93" */, 6, ok);
+        _TestUtil._CHCKSI_core(__text + 98024 /* "FRAME" */, 5, &frame, __text + 1192 /* "=" */, 1, Arg(&__i1, 13000), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 181512 /* "Make sure the frame 'EARTH_FIXED' is a recognized frame and the frame information associated with it is correct. " */, 113);
+        _TestUtil.TCASE(__text + 181512 /* "Make sure the frame 'EARTH_FIXED' is a recognized frame and the frame information associated with it is correct. " */, 113);
 
-        _SpiceLib.NAMFRM(_text + 181632 /* "EARTH_FIXED" */, 11, &frame);
+        _SpiceLib.NAMFRM(__text + 181632 /* "EARTH_FIXED" */, 11, &frame);
         _SpiceLib.FRMNAM(&frame, name, 32);
         _SpiceLib.FRINFO(&frame, &cent, &@class, &clssid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &cent, _text + 1192 /* "=" */, 1, Arg(&_i1, 399), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &@class, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 75120 /* "CENT" */, 4, &clssid, _text + 1192 /* "=" */, 1, Arg(&_i1, 10081), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 181632 /* "EARTH_FIXED" */, 11, ok);
-        _TestUtil._CHCKSI_core(_text + 98024 /* "FRAME" */, 5, &frame, _text + 1192 /* "=" */, 1, Arg(&_i1, 10081), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &cent, __text + 1192 /* "=" */, 1, Arg(&__i1, 399), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &@class, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 75120 /* "CENT" */, 4, &clssid, __text + 1192 /* "=" */, 1, Arg(&__i1, 10081), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 181632 /* "EARTH_FIXED" */, 11, ok);
+        _TestUtil._CHCKSI_core(__text + 98024 /* "FRAME" */, 5, &frame, __text + 1192 /* "=" */, 1, Arg(&__i1, 10081), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 181648 /* "Make sure that the frame to associate with the planets and satellites are known from the built-in list. " */, 104);
+        _TestUtil.TCASE(__text + 181648 /* "Make sure that the frame to associate with the planets and satellites are known from the built-in list. " */, 104);
 
-        Assign(names, 32, _text + 181760 /* "MERCURY" */, 7);
-        Assign(names + 1 * 32, 32, _text + 181768 /* "VENUS" */, 5);
-        Assign(names + 2 * 32, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(names + 3 * 32, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(names + 4 * 32, 32, _text + 11184 /* "JUPITER" */, 7);
-        Assign(names + 5 * 32, 32, _text + 181776 /* "SATURN" */, 6);
-        Assign(names + 6 * 32, 32, _text + 181784 /* "URANUS" */, 6);
-        Assign(names + 7 * 32, 32, _text + 181792 /* "NEPTUNE" */, 7);
-        Assign(names + 8 * 32, 32, _text + 181800 /* "PLUTO" */, 5);
-        Assign(names + 9 * 32, 32, _text + 138264 /* "SUN" */, 3);
-        Assign(names + 10 * 32, 32, _text + 5056 /* "MOON" */, 4);
-        Assign(names + 11 * 32, 32, _text + 136864 /* "PHOBOS" */, 6);
-        Assign(names + 12 * 32, 32, _text + 181808 /* "DEIMOS" */, 6);
-        Assign(names + 13 * 32, 32, _text + 181816 /* "IO" */, 2);
-        Assign(names + 14 * 32, 32, _text + 181824 /* "EUROPA" */, 6);
-        Assign(names + 15 * 32, 32, _text + 181832 /* "GANYMEDE" */, 8);
-        Assign(names + 16 * 32, 32, _text + 181848 /* "CALLISTO" */, 8);
-        Assign(names + 17 * 32, 32, _text + 181864 /* "AMALTHEA" */, 8);
-        Assign(names + 18 * 32, 32, _text + 181880 /* "ADRASTEA" */, 8);
-        Assign(names + 19 * 32, 32, _text + 181896 /* "METIS" */, 5);
-        Assign(names + 20 * 32, 32, _text + 181904 /* "TITAN" */, 5);
-        Assign(names + 21 * 32, 32, _text + 181912 /* "OBERON" */, 6);
-        Assign(names + 22 * 32, 32, _text + 181920 /* "TITANIA" */, 7);
-        Assign(names + 23 * 32, 32, _text + 181928 /* "UMBRIEL" */, 7);
-        Assign(names + 24 * 32, 32, _text + 181936 /* "PUCK" */, 4);
-        Assign(names + 25 * 32, 32, _text + 181944 /* "MIRANDA" */, 7);
-        Assign(names + 26 * 32, 32, _text + 181952 /* "HIMALIA" */, 7);
-        Assign(names + 27 * 32, 32, _text + 181960 /* "ARIEL" */, 5);
-        Assign(names + 28 * 32, 32, _text + 181968 /* "ELARA" */, 5);
-        Assign(names + 29 * 32, 32, _text + 181976 /* "TRITON" */, 6);
-        Assign(names + 30 * 32, 32, _text + 181984 /* "NEREID" */, 6);
-        Assign(names + 31 * 32, 32, _text + 181992 /* "CHARON" */, 6);
+        Assign(names, 32, __text + 181760 /* "MERCURY" */, 7);
+        Assign(names + 1 * 32, 32, __text + 181768 /* "VENUS" */, 5);
+        Assign(names + 2 * 32, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(names + 3 * 32, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(names + 4 * 32, 32, __text + 11184 /* "JUPITER" */, 7);
+        Assign(names + 5 * 32, 32, __text + 181776 /* "SATURN" */, 6);
+        Assign(names + 6 * 32, 32, __text + 181784 /* "URANUS" */, 6);
+        Assign(names + 7 * 32, 32, __text + 181792 /* "NEPTUNE" */, 7);
+        Assign(names + 8 * 32, 32, __text + 181800 /* "PLUTO" */, 5);
+        Assign(names + 9 * 32, 32, __text + 138264 /* "SUN" */, 3);
+        Assign(names + 10 * 32, 32, __text + 5056 /* "MOON" */, 4);
+        Assign(names + 11 * 32, 32, __text + 136864 /* "PHOBOS" */, 6);
+        Assign(names + 12 * 32, 32, __text + 181808 /* "DEIMOS" */, 6);
+        Assign(names + 13 * 32, 32, __text + 181816 /* "IO" */, 2);
+        Assign(names + 14 * 32, 32, __text + 181824 /* "EUROPA" */, 6);
+        Assign(names + 15 * 32, 32, __text + 181832 /* "GANYMEDE" */, 8);
+        Assign(names + 16 * 32, 32, __text + 181848 /* "CALLISTO" */, 8);
+        Assign(names + 17 * 32, 32, __text + 181864 /* "AMALTHEA" */, 8);
+        Assign(names + 18 * 32, 32, __text + 181880 /* "ADRASTEA" */, 8);
+        Assign(names + 19 * 32, 32, __text + 181896 /* "METIS" */, 5);
+        Assign(names + 20 * 32, 32, __text + 181904 /* "TITAN" */, 5);
+        Assign(names + 21 * 32, 32, __text + 181912 /* "OBERON" */, 6);
+        Assign(names + 22 * 32, 32, __text + 181920 /* "TITANIA" */, 7);
+        Assign(names + 23 * 32, 32, __text + 181928 /* "UMBRIEL" */, 7);
+        Assign(names + 24 * 32, 32, __text + 181936 /* "PUCK" */, 4);
+        Assign(names + 25 * 32, 32, __text + 181944 /* "MIRANDA" */, 7);
+        Assign(names + 26 * 32, 32, __text + 181952 /* "HIMALIA" */, 7);
+        Assign(names + 27 * 32, 32, __text + 181960 /* "ARIEL" */, 5);
+        Assign(names + 28 * 32, 32, __text + 181968 /* "ELARA" */, 5);
+        Assign(names + 29 * 32, 32, __text + 181976 /* "TRITON" */, 6);
+        Assign(names + 30 * 32, 32, __text + 181984 /* "NEREID" */, 6);
+        Assign(names + 31 * 32, 32, __text + 181992 /* "CHARON" */, 6);
 
         for (i = 1; i <= 32; i += 1)
         {
             _SpiceLib.CNMFRM(names + (i - 1) * 32, 32, &frcode, frname, 32, &found);
 
-            Concat(ename, 32).Add(_text + 182000 /* "IAU_" */, 4).Add(names + (i - 1) * 32, 28).Pad();
+            Concat(ename, 32).Add(__text + 182000 /* "IAU_" */, 4).Add(names + (i - 1) * 32, 28).Pad();
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, ename, 32, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, ename, 32, ok);
 
             _SpiceLib.NAMFRM(frname, 32, &ecode);
-            _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, &ecode, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, &ecode, Arg(&__i1, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 182008 /* "Verify that the mapping between centers input as id-codes and associated frames is correctly maintained for the default set of bodyfixed frames. " */, 145);
+        _TestUtil.TCASE(__text + 182008 /* "Verify that the mapping between centers input as id-codes and associated frames is correctly maintained for the default set of bodyfixed frames. " */, 145);
 
         codes[0] = 199;
         codes[1] = 299;
@@ -500,172 +500,172 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.BODC2N(&codes[i - 1], name, 32, &found);
 
-            Concat(ename, 32).Add(_text + 182000 /* "IAU_" */, 4).Add(name, 28).Pad();
+            Concat(ename, 32).Add(__text + 182000 /* "IAU_" */, 4).Add(name, 28).Pad();
 
             _SpiceLib.CIDFRM(&codes[i - 1], &frcode, frname, 32, &found);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, ename, 32, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, ename, 32, ok);
 
             _SpiceLib.NAMFRM(frname, 32, &ecode);
-            _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, &ecode, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, &ecode, Arg(&__i1, 0), ok);
 
             _SpiceLib.FRINFO(&frcode, &code, &@class, &clssid, &found);
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, &codes[i - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, &codes[i - 1], Arg(&__i1, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 182160 /* "Load a preferred frame into the kernel pool and make sure that the frame subsystem can locate the preferred frame. " */, 115);
+        _TestUtil.TCASE(__text + 182160 /* "Load a preferred frame into the kernel pool and make sure that the frame subsystem can locate the preferred frame. " */, 115);
 
-        Assign(text, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(text + 1 * 80, 80, _text + 182280 /* "OBJECT_EARTH_FRAME = 'ITRF93'" */, 29);
-        Assign(text + 2 * 80, 80, _text + 182312 /* "OBJECT_199_FRAME   = 'J2000'" */, 28);
-        Assign(text + 3 * 80, 80, _text + 182344 /* "FRAME_EROSFIXED        = 1000001" */, 32);
-        Assign(text + 4 * 80, 80, _text + 182384 /* "FRAME_1000001_NAME     = 'EROSFIXED'" */, 36);
-        Assign(text + 5 * 80, 80, _text + 182424 /* "FRAME_1000001_CLASS    = 2" */, 26);
-        Assign(text + 6 * 80, 80, _text + 182456 /* "FRAME_1000001_CLASS_ID = 2000433" */, 32);
-        Assign(text + 7 * 80, 80, _text + 182496 /* "FRAME_1000001_CENTER   = 2000433" */, 32);
-        Assign(text + 8 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(text + 9 * 80, 80, _text + 182536 /* "OBJECT_2000433_FRAME   = 'EROSFIXED'" */, 36);
+        Assign(text, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(text + 1 * 80, 80, __text + 182280 /* "OBJECT_EARTH_FRAME = 'ITRF93'" */, 29);
+        Assign(text + 2 * 80, 80, __text + 182312 /* "OBJECT_199_FRAME   = 'J2000'" */, 28);
+        Assign(text + 3 * 80, 80, __text + 182344 /* "FRAME_EROSFIXED        = 1000001" */, 32);
+        Assign(text + 4 * 80, 80, __text + 182384 /* "FRAME_1000001_NAME     = 'EROSFIXED'" */, 36);
+        Assign(text + 5 * 80, 80, __text + 182424 /* "FRAME_1000001_CLASS    = 2" */, 26);
+        Assign(text + 6 * 80, 80, __text + 182456 /* "FRAME_1000001_CLASS_ID = 2000433" */, 32);
+        Assign(text + 7 * 80, 80, __text + 182496 /* "FRAME_1000001_CENTER   = 2000433" */, 32);
+        Assign(text + 8 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(text + 9 * 80, 80, __text + 182536 /* "OBJECT_2000433_FRAME   = 'EROSFIXED'" */, 36);
 
-        _TestUtil.KILFIL(_text + 180816 /* "framedat.cnk" */, 12);
-        _TestUtil.TSTTXT(_text + 180816 /* "framedat.cnk" */, 12, text, 80, Arg(&_i1, 10), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.KILFIL(__text + 180816 /* "framedat.cnk" */, 12);
+        _TestUtil.TSTTXT(__text + 180816 /* "framedat.cnk" */, 12, text, 80, Arg(&__i1, 10), Arg(&__i2, 1), Arg(&__i3, 0));
 
         //
         // Check CIDFRM and CNMFRM to make sure they can find
         // a built-in frame associated with the Earth via a
         // kernel pool assignment.
         //
-        _SpiceLib.CIDFRM(Arg(&_i1, 399), &frcode, frname, 32, &found);
+        _SpiceLib.CIDFRM(Arg(&__i1, 399), &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 179304 /* "ITRF93" */, 6, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 13000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 179304 /* "ITRF93" */, 6, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 13000), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 5064 /* "EARTH" */, 5, &frcode, frname, 32, &found);
+        _SpiceLib.CNMFRM(__text + 5064 /* "EARTH" */, 5, &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 179304 /* "ITRF93" */, 6, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 13000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 179304 /* "ITRF93" */, 6, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 13000), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CIDFRM(Arg(&_i1, 199), &frcode, frname, 32, &found);
+        _SpiceLib.CIDFRM(Arg(&__i1, 199), &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text /* "J2000" */, 5, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 181760 /* "MERCURY" */, 7, &frcode, frname, 32, &found);
+        _SpiceLib.CNMFRM(__text + 181760 /* "MERCURY" */, 7, &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text /* "J2000" */, 5, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 182576 /* "MATHILDE" */, 8, &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _SpiceLib.CNMFRM(__text + 182576 /* "MATHILDE" */, 8, &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _SpiceLib.CIDFRM(Arg(&_i1, 1000131), &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _SpiceLib.CIDFRM(Arg(&__i1, 1000131), &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // Check CIDFRM and CNMFRM to make sure they can find
         // a TK frame associated with Eros via a
         // kernel pool assignment.
         //
-        _SpiceLib.CIDFRM(Arg(&_i1, 2000433), &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 182592 /* "EROSFIXED" */, 9, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000001), Arg(&_i2, 0), ok);
+        _SpiceLib.CIDFRM(Arg(&__i1, 2000433), &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 182592 /* "EROSFIXED" */, 9, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000001), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 182608 /* "EROS" */, 4, &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 182592 /* "EROSFIXED" */, 9, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000001), Arg(&_i2, 0), ok);
+        _SpiceLib.CNMFRM(__text + 182608 /* "EROS" */, 4, &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 182592 /* "EROSFIXED" */, 9, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000001), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 182616 /* "Repeat previous test; identify RHS frames in object-frame assignment via frame ID code." */, 87);
+        _TestUtil.TCASE(__text + 182616 /* "Repeat previous test; identify RHS frames in object-frame assignment via frame ID code." */, 87);
 
         _SpiceLib.CLPOOL();
 
-        Assign(text, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(text + 1 * 80, 80, _text + 182704 /* "OBJECT_EARTH_FRAME =  13000" */, 27);
-        Assign(text + 2 * 80, 80, _text + 182736 /* "OBJECT_199_FRAME   =  1" */, 23);
-        Assign(text + 3 * 80, 80, _text + 182344 /* "FRAME_EROSFIXED        = 1000001" */, 32);
-        Assign(text + 4 * 80, 80, _text + 182384 /* "FRAME_1000001_NAME     = 'EROSFIXED'" */, 36);
-        Assign(text + 5 * 80, 80, _text + 182424 /* "FRAME_1000001_CLASS    = 2" */, 26);
-        Assign(text + 6 * 80, 80, _text + 182456 /* "FRAME_1000001_CLASS_ID = 2000433" */, 32);
-        Assign(text + 7 * 80, 80, _text + 182496 /* "FRAME_1000001_CENTER   = 2000433" */, 32);
-        Assign(text + 8 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(text + 9 * 80, 80, _text + 182536 /* "OBJECT_2000433_FRAME   = 'EROSFIXED'" */, 36);
+        Assign(text, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(text + 1 * 80, 80, __text + 182704 /* "OBJECT_EARTH_FRAME =  13000" */, 27);
+        Assign(text + 2 * 80, 80, __text + 182736 /* "OBJECT_199_FRAME   =  1" */, 23);
+        Assign(text + 3 * 80, 80, __text + 182344 /* "FRAME_EROSFIXED        = 1000001" */, 32);
+        Assign(text + 4 * 80, 80, __text + 182384 /* "FRAME_1000001_NAME     = 'EROSFIXED'" */, 36);
+        Assign(text + 5 * 80, 80, __text + 182424 /* "FRAME_1000001_CLASS    = 2" */, 26);
+        Assign(text + 6 * 80, 80, __text + 182456 /* "FRAME_1000001_CLASS_ID = 2000433" */, 32);
+        Assign(text + 7 * 80, 80, __text + 182496 /* "FRAME_1000001_CENTER   = 2000433" */, 32);
+        Assign(text + 8 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(text + 9 * 80, 80, __text + 182536 /* "OBJECT_2000433_FRAME   = 'EROSFIXED'" */, 36);
 
-        _TestUtil.KILFIL(_text + 180816 /* "framedat.cnk" */, 12);
-        _TestUtil.TSTTXT(_text + 180816 /* "framedat.cnk" */, 12, text, 80, Arg(&_i1, 10), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.KILFIL(__text + 180816 /* "framedat.cnk" */, 12);
+        _TestUtil.TSTTXT(__text + 180816 /* "framedat.cnk" */, 12, text, 80, Arg(&__i1, 10), Arg(&__i2, 1), Arg(&__i3, 0));
 
         //
         // Check CIDFRM and CNMFRM to make sure they can find
         // a built-in frame associated with the Earth via a
         // kernel pool assignment.
         //
-        _SpiceLib.CIDFRM(Arg(&_i1, 399), &frcode, frname, 32, &found);
+        _SpiceLib.CIDFRM(Arg(&__i1, 399), &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 179304 /* "ITRF93" */, 6, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 13000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 179304 /* "ITRF93" */, 6, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 13000), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 5064 /* "EARTH" */, 5, &frcode, frname, 32, &found);
+        _SpiceLib.CNMFRM(__text + 5064 /* "EARTH" */, 5, &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 179304 /* "ITRF93" */, 6, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 13000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 179304 /* "ITRF93" */, 6, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 13000), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CIDFRM(Arg(&_i1, 199), &frcode, frname, 32, &found);
+        _SpiceLib.CIDFRM(Arg(&__i1, 199), &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text /* "J2000" */, 5, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 181760 /* "MERCURY" */, 7, &frcode, frname, 32, &found);
+        _SpiceLib.CNMFRM(__text + 181760 /* "MERCURY" */, 7, &frcode, frname, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text /* "J2000" */, 5, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 182576 /* "MATHILDE" */, 8, &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _SpiceLib.CNMFRM(__text + 182576 /* "MATHILDE" */, 8, &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _SpiceLib.CIDFRM(Arg(&_i1, 1000131), &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _SpiceLib.CIDFRM(Arg(&__i1, 1000131), &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // Check CIDFRM and CNMFRM to make sure they can find
         // a TK frame associated with Eros via a
         // kernel pool assignment.
         //
-        _SpiceLib.CIDFRM(Arg(&_i1, 2000433), &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 182592 /* "EROSFIXED" */, 9, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000001), Arg(&_i2, 0), ok);
+        _SpiceLib.CIDFRM(Arg(&__i1, 2000433), &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 182592 /* "EROSFIXED" */, 9, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000001), Arg(&__i2, 0), ok);
 
-        _SpiceLib.CNMFRM(_text + 182608 /* "EROS" */, 4, &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 182592 /* "EROSFIXED" */, 9, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000001), Arg(&_i2, 0), ok);
+        _SpiceLib.CNMFRM(__text + 182608 /* "EROS" */, 4, &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 182592 /* "EROSFIXED" */, 9, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000001), Arg(&__i2, 0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -675,14 +675,14 @@ public unsafe partial class TSpiceMain
     private void _F_FRAMEX_scoped(int* ok)
     {
         // F_FRAMEX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _F_FRAMEX_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

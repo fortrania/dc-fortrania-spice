@@ -33,12 +33,12 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZEDTMPT()
     {
-        byte* _state = _stateMemory.Allocate(752);
-        byte* lchar = _state + 255;
+        byte* __state = _stateMemory.Allocate(752);
+        byte* lchar = __state + 255;
         *lchar = (byte)'T';
         *(lchar + 1) = (byte)'F';
-        _state_F_ZZEDTMPT = _state;
-        return _state;
+        _state_F_ZZEDTMPT = __state;
+        return __state;
     }
 
     // $Procedure F_ZZEDTMPT ( ZZEDTMPT tests )
@@ -167,57 +167,57 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-11;
         const double vtight = 1E-13;
-        byte* _state = _state_F_ZZEDTMPT;
-        if (_state == null)
+        byte* __state = _state_F_ZZEDTMPT;
+        if (__state == null)
         {
-            _state = _load_F_ZZEDTMPT();
+            __state = _load_F_ZZEDTMPT();
         }
-        byte* title = _state + 0;
-        byte* lchar = _state + 255;
-        double* a = (double*)(_state + 264);
-        double* alpha = (double*)(_state + 272);
-        double* axioff = (double*)(_state + 280);
-        double* axis = (double*)(_state + 304);
-        double* b = (double*)(_state + 328);
-        double* beta = (double*)(_state + 336);
-        double* c = (double*)(_state + 344);
-        double* dist = (double*)(_state + 352);
-        double* dlat = (double*)(_state + 360);
-        double* dlon = (double*)(_state + 368);
-        double* dot = (double*)(_state + 376);
-        double* lat = (double*)(_state + 384);
-        double* lon = (double*)(_state + 392);
-        double* origin = (double*)(_state + 400);
-        double* normal = (double*)(_state + 424);
-        double* plnvec = (double*)(_state + 448);
-        double* point = (double*)(_state + 472);
-        double* proj = (double*)(_state + 496);
-        double* refpln = (double*)(_state + 520);
-        double* scale = (double*)(_state + 552);
-        double* srcrad = (double*)(_state + 560);
-        double* tanpln = (double*)(_state + 568);
-        double* theta = (double*)(_state + 600);
-        double* tol = (double*)(_state + 608);
-        double* x = (double*)(_state + 616);
-        double* xpoint = (double*)(_state + 640);
-        double* y = (double*)(_state + 664);
-        double* z = (double*)(_state + 688);
-        int* i = (int*)(_state + 712);
-        int* j = (int*)(_state + 716);
-        int* k = (int*)(_state + 720);
-        int* nlat = (int*)(_state + 724);
-        int* nlon = (int*)(_state + 728);
-        int* nshape = (int*)(_state + 732);
-        int* seed = (int*)(_state + 736);
-        int* shadix = (int*)(_state + 740);
-        int* umbral = (int*)(_state + 744);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        byte* lchar = __state + 255;
+        double* a = (double*)(__state + 264);
+        double* alpha = (double*)(__state + 272);
+        double* axioff = (double*)(__state + 280);
+        double* axis = (double*)(__state + 304);
+        double* b = (double*)(__state + 328);
+        double* beta = (double*)(__state + 336);
+        double* c = (double*)(__state + 344);
+        double* dist = (double*)(__state + 352);
+        double* dlat = (double*)(__state + 360);
+        double* dlon = (double*)(__state + 368);
+        double* dot = (double*)(__state + 376);
+        double* lat = (double*)(__state + 384);
+        double* lon = (double*)(__state + 392);
+        double* origin = (double*)(__state + 400);
+        double* normal = (double*)(__state + 424);
+        double* plnvec = (double*)(__state + 448);
+        double* point = (double*)(__state + 472);
+        double* proj = (double*)(__state + 496);
+        double* refpln = (double*)(__state + 520);
+        double* scale = (double*)(__state + 552);
+        double* srcrad = (double*)(__state + 560);
+        double* tanpln = (double*)(__state + 568);
+        double* theta = (double*)(__state + 600);
+        double* tol = (double*)(__state + 608);
+        double* x = (double*)(__state + 616);
+        double* xpoint = (double*)(__state + 640);
+        double* y = (double*)(__state + 664);
+        double* z = (double*)(__state + 688);
+        int* i = (int*)(__state + 712);
+        int* j = (int*)(__state + 716);
+        int* k = (int*)(__state + 720);
+        int* nlat = (int*)(__state + 724);
+        int* nlon = (int*)(__state + 728);
+        int* nshape = (int*)(__state + 732);
+        int* seed = (int*)(__state + 736);
+        int* shadix = (int*)(__state + 740);
+        int* umbral = (int*)(__state + 744);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double dlat_value = *dlat;
         double dlon_value = *dlon;
@@ -247,7 +247,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TOPEN(_text + 506040 /* "F_ZZEDTMPT" */, 10);
+        _TestUtil.TOPEN(__text + 506040 /* "F_ZZEDTMPT" */, 10);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -286,7 +286,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506056 /* "Light source and target are spheres of the same size: A. Distance between centers is 3*A. Umbral case." */, 102);
+        _TestUtil.TCASE(__text + 506056 /* "Light source and target are spheres of the same size: A. Distance between centers is 3*A. Umbral case." */, 102);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -307,9 +307,9 @@ public unsafe partial class TSpiceMain
 
         umbral_value = 1;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 3 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -326,7 +326,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -340,7 +340,7 @@ public unsafe partial class TSpiceMain
         shadix_value = *shadix;
         umbral_value = *umbral;
 
-        _SpiceLib.VSCL(Arg(&_d1, 0.5 * Math.Sqrt(2.0) * *a), plnvec, xpoint);
+        _SpiceLib.VSCL(Arg(&__d1, 0.5 * Math.Sqrt(2.0) * *a), plnvec, xpoint);
 
         *tol = tight;
 
@@ -356,7 +356,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -385,7 +385,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506160 /* "Light source and target are spheres of the same size: A. Distance between centers is 3*A. Penumbral case." */, 105);
+        _TestUtil.TCASE(__text + 506160 /* "Light source and target are spheres of the same size: A. Distance between centers is 3*A. Penumbral case." */, 105);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -406,9 +406,9 @@ public unsafe partial class TSpiceMain
 
         umbral_value = 0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 3 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -425,7 +425,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -452,7 +452,7 @@ public unsafe partial class TSpiceMain
 
         *beta = _SpiceLib.HALFPI() - *alpha;
 
-        _SpiceLib.VSCL(Arg(&_d1, Math.Sin(*beta) * *a * Math.Sqrt(2.0) / 2), plnvec, xpoint);
+        _SpiceLib.VSCL(Arg(&__d1, Math.Sin(*beta) * *a * Math.Sqrt(2.0) / 2), plnvec, xpoint);
 
         xpoint[0] = *a * Math.Cos(*beta);
 
@@ -470,7 +470,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -499,7 +499,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506272 /* "Triaxial target. Source is larger than longest target axis. Umbral case." */, 72);
+        _TestUtil.TCASE(__text + 506272 /* "Triaxial target. Source is larger than longest target axis. Umbral case." */, 72);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -520,9 +520,9 @@ public unsafe partial class TSpiceMain
 
         umbral_value = 1;
 
-        _SpiceLib.VPACK(Arg(&_d1, 20 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 20 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -539,7 +539,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -570,7 +570,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -598,7 +598,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -629,7 +629,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -659,7 +659,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -691,7 +691,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506352 /* "point DOT" */, 9, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506352 /* "point DOT" */, 9, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -723,7 +723,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -750,7 +750,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -777,7 +777,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -807,7 +807,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, srcrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, srcrad, tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -841,7 +841,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506368 /* "axis DOT" */, 8, dot, _text + 7688 /* "<" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506368 /* "axis DOT" */, 8, dot, __text + 7688 /* "<" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -870,7 +870,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506384 /* "Triaxial target. Source is smaller than shortest target axis. Umbral case." */, 74);
+        _TestUtil.TCASE(__text + 506384 /* "Triaxial target. Source is smaller than shortest target axis. Umbral case." */, 74);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -891,9 +891,9 @@ public unsafe partial class TSpiceMain
 
         umbral_value = 1;
 
-        _SpiceLib.VPACK(Arg(&_d1, 40 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 40 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -910,7 +910,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -941,7 +941,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -969,7 +969,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1000,7 +1000,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1030,7 +1030,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1062,7 +1062,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506464 /* "DOT" */, 3, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506464 /* "DOT" */, 3, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1094,7 +1094,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1121,7 +1121,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1148,7 +1148,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1178,7 +1178,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, srcrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, srcrad, tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1212,7 +1212,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506368 /* "axis DOT" */, 8, dot, _text + 7688 /* "<" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506368 /* "axis DOT" */, 8, dot, __text + 7688 /* "<" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1241,7 +1241,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506472 /* "Triaxial target. Source is larger than longest target axis. Penumbral case." */, 75);
+        _TestUtil.TCASE(__text + 506472 /* "Triaxial target. Source is larger than longest target axis. Penumbral case." */, 75);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1262,9 +1262,9 @@ public unsafe partial class TSpiceMain
 
         umbral_value = 0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 30 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 30 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -1281,7 +1281,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1312,7 +1312,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1340,7 +1340,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1371,7 +1371,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1401,7 +1401,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1433,7 +1433,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506464 /* "DOT" */, 3, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506464 /* "DOT" */, 3, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1465,7 +1465,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1492,7 +1492,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1519,7 +1519,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1549,7 +1549,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, srcrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, srcrad, tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1583,7 +1583,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506368 /* "axis DOT" */, 8, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506368 /* "axis DOT" */, 8, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1612,7 +1612,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506552 /* "Triaxial target. Source is smaller than shortest target axis. Penumbral case." */, 77);
+        _TestUtil.TCASE(__text + 506552 /* "Triaxial target. Source is smaller than shortest target axis. Penumbral case." */, 77);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1633,9 +1633,9 @@ public unsafe partial class TSpiceMain
 
         umbral_value = 0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 30 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 30 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -1652,7 +1652,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1683,7 +1683,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1711,7 +1711,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1742,7 +1742,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1772,7 +1772,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1804,7 +1804,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506464 /* "DOT" */, 3, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506464 /* "DOT" */, 3, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1836,7 +1836,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1863,7 +1863,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1890,7 +1890,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1920,7 +1920,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, srcrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, srcrad, tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1954,7 +1954,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKSD(_text + 506368 /* "axis DOT" */, 8, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 506368 /* "axis DOT" */, 8, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -1991,28 +1991,28 @@ public unsafe partial class TSpiceMain
             //
             umbral_value = (shadix_value == 1) ? 1 : 0;
 
-            int _last2 = nlon_value;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = nlon_value;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 *lon = (i_value - 1) * dlon_value;
 
-                int _last3 = nlat_value;
-                for (j_value = 1; j_value <= _last3; j_value += 1)
+                int __last3 = nlat_value;
+                for (j_value = 1; j_value <= __last3; j_value += 1)
                 {
                     *lat = _SpiceLib.HALFPI() - (j_value - 1) * dlat_value;
 
-                    int _last4 = nshape_value;
-                    for (k_value = 1; k_value <= _last4; k_value += 1)
+                    int __last4 = nshape_value;
+                    for (k_value = 1; k_value <= __last4; k_value += 1)
                     {
                         //
                         // Pick scale factor.
                         //
-                        scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -100.0), Arg(&_d2, 100.0), seed));
+                        scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -100.0), Arg(&__d2, 100.0), seed));
 
-                        *a = scale_value * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 10.0), seed);
-                        *b = scale_value * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 10.0), seed);
-                        *c = scale_value * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 10.0), seed);
-                        *srcrad = scale_value * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 10.0), seed);
+                        *a = scale_value * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 10.0), seed);
+                        *b = scale_value * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 10.0), seed);
+                        *c = scale_value * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 10.0), seed);
+                        *srcrad = scale_value * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 10.0), seed);
                         *dlat = dlat_value;
                         *dlon = dlon_value;
                         *scale = scale_value;
@@ -2025,7 +2025,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2042,7 +2042,7 @@ public unsafe partial class TSpiceMain
                         //
                         // Pick a rotation angle for the cutting half plane.
                         //
-                        theta_value = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, 2 * _SpiceLib.PI()), seed);
+                        theta_value = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, 2 * _SpiceLib.PI()), seed);
 
                         *dlat = dlat_value;
                         *dlon = dlon_value;
@@ -2056,7 +2056,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2073,17 +2073,17 @@ public unsafe partial class TSpiceMain
                         //
                         // --- Case: ------------------------------------------------------
                         //
-                        Assign(title, 255, _text + 506632 /* "Random case. SCALE = #; A = #; B = #; C = #; SRCRAD = #, THETA (deg) = #; UMBRAL = #." */, 85);
+                        Assign(title, 255, __text + 506632 /* "Random case. SCALE = #; A = #; B = #; C = #; SRCRAD = #, THETA (deg) = #; UMBRAL = #." */, 85);
 
                         *scale = scale_value;
-                        _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, scale, Arg(&_i1, 14), title, 255);
+                        _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, scale, Arg(&__i1, 14), title, 255);
                         scale_value = *scale;
-                        _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, a, Arg(&_i1, 14), title, 255);
-                        _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, b, Arg(&_i1, 14), title, 255);
-                        _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, c, Arg(&_i1, 14), title, 255);
-                        _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, srcrad, Arg(&_i1, 14), title, 255);
-                        _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, Arg(&_d1, theta_value * _SpiceLib.DPR()), Arg(&_i1, 14), title, 255);
-                        _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, lchar + (shadix_value - 1), 1, title, 255);
+                        _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, a, Arg(&__i1, 14), title, 255);
+                        _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, b, Arg(&__i1, 14), title, 255);
+                        _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, c, Arg(&__i1, 14), title, 255);
+                        _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, srcrad, Arg(&__i1, 14), title, 255);
+                        _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, Arg(&__d1, theta_value * _SpiceLib.DPR()), Arg(&__i1, 14), title, 255);
+                        _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, lchar + (shadix_value - 1), 1, title, 255);
                         *dlat = dlat_value;
                         *dlon = dlon_value;
                         *scale = scale_value;
@@ -2096,7 +2096,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2136,7 +2136,7 @@ public unsafe partial class TSpiceMain
                         shadix_value = *shadix;
                         umbral_value = *umbral;
 
-                        _SpiceLib.LATREC(Arg(&_d1, 1000.0 * scale_value), lon, lat, axis);
+                        _SpiceLib.LATREC(Arg(&__d1, 1000.0 * scale_value), lon, lat, axis);
 
                         _SpiceLib.VEQU(axis, x);
                         _SpiceLib.FRAME(x, y, z);
@@ -2160,7 +2160,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2191,7 +2191,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2219,7 +2219,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2250,7 +2250,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2280,7 +2280,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKAD(_text + 179872 /* "POINT" */, 5, point, _text + 3584 /* "~~/" */, 3, xpoint, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 179872 /* "POINT" */, 5, point, __text + 3584 /* "~~/" */, 3, xpoint, Arg(&__i1, 3), tol, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2312,7 +2312,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKSD(_text + 506464 /* "DOT" */, 3, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+                        _TestUtil.CHCKSD(__text + 506464 /* "DOT" */, 3, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2344,7 +2344,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2371,7 +2371,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2398,7 +2398,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2428,7 +2428,7 @@ public unsafe partial class TSpiceMain
                         *nshape = nshape_value;
                         *shadix = shadix_value;
                         *umbral = umbral_value;
-                        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, srcrad, tol, ok);
+                        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, srcrad, tol, ok);
                         dlat_value = *dlat;
                         dlon_value = *dlon;
                         scale_value = *scale;
@@ -2464,7 +2464,7 @@ public unsafe partial class TSpiceMain
                             *nshape = nshape_value;
                             *shadix = shadix_value;
                             *umbral = umbral_value;
-                            _TestUtil.CHCKSD(_text + 506368 /* "axis DOT" */, 8, dot, _text + 7688 /* "<" */, 1, Arg(&_d1, 0.0), tol, ok);
+                            _TestUtil.CHCKSD(__text + 506368 /* "axis DOT" */, 8, dot, __text + 7688 /* "<" */, 1, Arg(&__d1, 0.0), tol, ok);
                             dlat_value = *dlat;
                             dlon_value = *dlon;
                             scale_value = *scale;
@@ -2492,7 +2492,7 @@ public unsafe partial class TSpiceMain
                             *nshape = nshape_value;
                             *shadix = shadix_value;
                             *umbral = umbral_value;
-                            _TestUtil.CHCKSD(_text + 506368 /* "axis DOT" */, 8, dot, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+                            _TestUtil.CHCKSD(__text + 506368 /* "axis DOT" */, 8, dot, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), tol, ok);
                             dlat_value = *dlat;
                             dlon_value = *dlon;
                             scale_value = *scale;
@@ -2532,7 +2532,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506720 /* "Bad target radii." */, 17);
+        _TestUtil.TCASE(__text + 506720 /* "Bad target radii." */, 17);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2553,12 +2553,12 @@ public unsafe partial class TSpiceMain
 
         umbral_value = 0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 3 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, Arg(&_d1, 0.0), b, c, srcrad, axis, plnvec, point);
+        _SpiceLib.ZZEDTMPT(umbral, Arg(&__d1, 0.0), b, c, srcrad, axis, plnvec, point);
         umbral_value = *umbral;
         *dlat = dlat_value;
         *dlon = dlon_value;
@@ -2572,7 +2572,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2587,7 +2587,7 @@ public unsafe partial class TSpiceMain
         umbral_value = *umbral;
 
         *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, Arg(&_d1, -1.0), b, c, srcrad, axis, plnvec, point);
+        _SpiceLib.ZZEDTMPT(umbral, Arg(&__d1, -1.0), b, c, srcrad, axis, plnvec, point);
         umbral_value = *umbral;
         *dlat = dlat_value;
         *dlon = dlon_value;
@@ -2601,7 +2601,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2616,7 +2616,7 @@ public unsafe partial class TSpiceMain
         umbral_value = *umbral;
 
         *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, a, Arg(&_d1, 0.0), c, srcrad, axis, plnvec, point);
+        _SpiceLib.ZZEDTMPT(umbral, a, Arg(&__d1, 0.0), c, srcrad, axis, plnvec, point);
         umbral_value = *umbral;
         *dlat = dlat_value;
         *dlon = dlon_value;
@@ -2630,7 +2630,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2645,7 +2645,7 @@ public unsafe partial class TSpiceMain
         umbral_value = *umbral;
 
         *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, a, Arg(&_d1, -1.0), c, srcrad, axis, plnvec, point);
+        _SpiceLib.ZZEDTMPT(umbral, a, Arg(&__d1, -1.0), c, srcrad, axis, plnvec, point);
         umbral_value = *umbral;
         *dlat = dlat_value;
         *dlon = dlon_value;
@@ -2659,7 +2659,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2674,7 +2674,7 @@ public unsafe partial class TSpiceMain
         umbral_value = *umbral;
 
         *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, a, b, Arg(&_d1, 0.0), srcrad, axis, plnvec, point);
+        _SpiceLib.ZZEDTMPT(umbral, a, b, Arg(&__d1, 0.0), srcrad, axis, plnvec, point);
         umbral_value = *umbral;
         *dlat = dlat_value;
         *dlon = dlon_value;
@@ -2688,7 +2688,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2703,7 +2703,7 @@ public unsafe partial class TSpiceMain
         umbral_value = *umbral;
 
         *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, a, b, Arg(&_d1, -1.0), srcrad, axis, plnvec, point);
+        _SpiceLib.ZZEDTMPT(umbral, a, b, Arg(&__d1, -1.0), srcrad, axis, plnvec, point);
         umbral_value = *umbral;
         *dlat = dlat_value;
         *dlon = dlon_value;
@@ -2717,94 +2717,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        scale_value = *scale;
-        theta_value = *theta;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        nlat_value = *nlat;
-        nlon_value = *nlon;
-        nshape_value = *nshape;
-        shadix_value = *shadix;
-        umbral_value = *umbral;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *scale = scale_value;
-        *theta = theta_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *nlat = nlat_value;
-        *nlon = nlon_value;
-        *nshape = nshape_value;
-        *shadix = shadix_value;
-        *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506744 /* "Bad source radius" */, 17);
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        scale_value = *scale;
-        theta_value = *theta;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        nlat_value = *nlat;
-        nlon_value = *nlon;
-        nshape_value = *nshape;
-        shadix_value = *shadix;
-        umbral_value = *umbral;
-
-        *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, a, b, c, Arg(&_d1, 0.0), axis, plnvec, point);
-        umbral_value = *umbral;
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *scale = scale_value;
-        *theta = theta_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *nlat = nlat_value;
-        *nlon = nlon_value;
-        *nshape = nshape_value;
-        *shadix = shadix_value;
-        *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        scale_value = *scale;
-        theta_value = *theta;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        nlat_value = *nlat;
-        nlon_value = *nlon;
-        nshape_value = *nshape;
-        shadix_value = *shadix;
-        umbral_value = *umbral;
-
-        *umbral = umbral_value;
-        _SpiceLib.ZZEDTMPT(umbral, a, b, c, Arg(&_d1, -1.0), axis, plnvec, point);
-        umbral_value = *umbral;
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *scale = scale_value;
-        *theta = theta_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *nlat = nlat_value;
-        *nlon = nlon_value;
-        *nshape = nshape_value;
-        *shadix = shadix_value;
-        *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2833,7 +2746,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506768 /* "Bad axis vector" */, 15);
+        _TestUtil.TCASE(__text + 506744 /* "Bad source radius" */, 17);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2847,7 +2760,94 @@ public unsafe partial class TSpiceMain
         shadix_value = *shadix;
         umbral_value = *umbral;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), axis);
+        *umbral = umbral_value;
+        _SpiceLib.ZZEDTMPT(umbral, a, b, c, Arg(&__d1, 0.0), axis, plnvec, point);
+        umbral_value = *umbral;
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *scale = scale_value;
+        *theta = theta_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *nlat = nlat_value;
+        *nlon = nlon_value;
+        *nshape = nshape_value;
+        *shadix = shadix_value;
+        *umbral = umbral_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        scale_value = *scale;
+        theta_value = *theta;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        nlat_value = *nlat;
+        nlon_value = *nlon;
+        nshape_value = *nshape;
+        shadix_value = *shadix;
+        umbral_value = *umbral;
+
+        *umbral = umbral_value;
+        _SpiceLib.ZZEDTMPT(umbral, a, b, c, Arg(&__d1, -1.0), axis, plnvec, point);
+        umbral_value = *umbral;
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *scale = scale_value;
+        *theta = theta_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *nlat = nlat_value;
+        *nlon = nlon_value;
+        *nshape = nshape_value;
+        *shadix = shadix_value;
+        *umbral = umbral_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        scale_value = *scale;
+        theta_value = *theta;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        nlat_value = *nlat;
+        nlon_value = *nlon;
+        nshape_value = *nshape;
+        shadix_value = *shadix;
+        umbral_value = *umbral;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *scale = scale_value;
+        *theta = theta_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *nlat = nlat_value;
+        *nlon = nlon_value;
+        *nshape = nshape_value;
+        *shadix = shadix_value;
+        *umbral = umbral_value;
+        _TestUtil.TCASE(__text + 506768 /* "Bad axis vector" */, 15);
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        scale_value = *scale;
+        theta_value = *theta;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        nlat_value = *nlat;
+        nlon_value = *nlon;
+        nshape_value = *nshape;
+        shadix_value = *shadix;
+        umbral_value = *umbral;
+
+        _SpiceLib.CLEARD(Arg(&__i1, 3), axis);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -2864,7 +2864,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2878,7 +2878,7 @@ public unsafe partial class TSpiceMain
         shadix_value = *shadix;
         umbral_value = *umbral;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 3 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
         //
         // --- Case: ------------------------------------------------------
@@ -2895,7 +2895,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506784 /* "Source and target are too close." */, 32);
+        _TestUtil.TCASE(__text + 506784 /* "Source and target are too close." */, 32);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2909,7 +2909,7 @@ public unsafe partial class TSpiceMain
         shadix_value = *shadix;
         umbral_value = *umbral;
 
-        _SpiceLib.VPACK(a, Arg(&_d1, 0.0), Arg(&_d2, 0.0), axis);
+        _SpiceLib.VPACK(a, Arg(&__d1, 0.0), Arg(&__d2, 0.0), axis);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -2926,7 +2926,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 402664 /* "SPICE(OBJECTSTOOCLOSE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 402664 /* "SPICE(OBJECTSTOOCLOSE)" */, 22, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2940,7 +2940,7 @@ public unsafe partial class TSpiceMain
         shadix_value = *shadix;
         umbral_value = *umbral;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3 * *a), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 3 * *a), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
         //
         // --- Case: ------------------------------------------------------
@@ -2957,7 +2957,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506824 /* "Bad plane reference vector" */, 26);
+        _TestUtil.TCASE(__text + 506824 /* "Bad plane reference vector" */, 26);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -2971,7 +2971,7 @@ public unsafe partial class TSpiceMain
         shadix_value = *shadix;
         umbral_value = *umbral;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), plnvec);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), plnvec);
 
         *umbral = umbral_value;
         _SpiceLib.ZZEDTMPT(umbral, a, b, c, srcrad, axis, plnvec, point);
@@ -2988,7 +2988,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -3002,7 +3002,7 @@ public unsafe partial class TSpiceMain
         shadix_value = *shadix;
         umbral_value = *umbral;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plnvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plnvec);
 
         //
         // --- Case: ------------------------------------------------------
@@ -3019,7 +3019,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.TCASE(_text + 506856 /* "Axis and plane reference vector are linearly dependent." */, 55);
+        _TestUtil.TCASE(__text + 506856 /* "Axis and plane reference vector are linearly dependent." */, 55);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;
@@ -3050,7 +3050,7 @@ public unsafe partial class TSpiceMain
         *nshape = nshape_value;
         *shadix = shadix_value;
         *umbral = umbral_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         scale_value = *scale;

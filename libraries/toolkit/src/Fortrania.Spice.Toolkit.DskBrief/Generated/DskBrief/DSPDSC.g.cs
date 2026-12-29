@@ -33,15 +33,15 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSPDSC()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(320);
-        byte* typlst = _state + 0;
-        Assign(typlst, 80, _text + 2088 /* "<Not implemented>" */, 17);
-        Assign(typlst + 80, 80, _text + 2112 /* "Shape model using triangular plates" */, 35);
-        Assign(typlst + 160, 80, _text + 2088 /* "<Not implemented>" */, 17);
-        Assign(typlst + 240, 80, _text + 2152 /* "Packed integer DEM" */, 18);
-        _state_DSPDSC = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(320);
+        byte* typlst = __state + 0;
+        Assign(typlst, 80, __text + 2088 /* "<Not implemented>" */, 17);
+        Assign(typlst + 80, 80, __text + 2112 /* "Shape model using triangular plates" */, 35);
+        Assign(typlst + 160, 80, __text + 2088 /* "<Not implemented>" */, 17);
+        Assign(typlst + 240, 80, __text + 2152 /* "Packed integer DEM" */, 18);
+        _state_DSPDSC = __state;
+        return __state;
     }
 
     // $Procedure DSPDSC ( Display DSK segment descriptor )
@@ -216,7 +216,7 @@ public unsafe partial class DskBriefMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ctridx = 2;
         const int srfidx = 1;
         const int frmidx = 5;
@@ -234,27 +234,27 @@ public unsafe partial class DskBriefMain
         const int mn2idx = 19;
         const int mn3idx = 21;
         const int btmidx = 23;
-        byte* _state = _state_DSPDSC;
-        if (_state == null)
+        byte* __state = _state_DSPDSC;
+        if (__state == null)
         {
-            _state = _load_DSPDSC();
+            __state = _load_DSPDSC();
         }
-        byte* typlst = _state + 0;
-        byte* _locals = _region.Start + 272;
+        byte* typlst = __state + 0;
+        byte* __locals = _region.Start + 272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1264];
+            __locals = __onStack;
         }
-        byte* begtim = _locals + 84;
-        byte* body = _locals + 119;
-        byte* endtim = _locals + 155;
-        byte* frame = _locals + 190;
-        byte* labels = _locals + 222;
-        byte* outlin = _locals + 618;
-        byte* srfnam = _locals + 750;
-        byte* table = _locals + 786;
-        byte* typnam = _locals + 1182;
+        byte* begtim = __locals + 84;
+        byte* body = __locals + 119;
+        byte* endtim = __locals + 155;
+        byte* frame = __locals + 190;
+        byte* labels = __locals + 222;
+        byte* outlin = __locals + 618;
+        byte* srfnam = __locals + 750;
+        byte* table = __locals + 786;
+        byte* typnam = __locals + 1182;
         double f = 0;
         double maxalt = 0;
         double maxlat = 0;
@@ -270,8 +270,8 @@ public unsafe partial class DskBriefMain
         double minx = 0;
         double miny = 0;
         double minz = 0;
-        double* valcol = (double*)_locals;
-        double* values = (double*)(_locals + 24);
+        double* valcol = (double*)__locals;
+        double* values = (double*)(__locals + 24);
         int bodyid = 0;
         int corsys = 0;
         int dclass = 0;
@@ -279,25 +279,25 @@ public unsafe partial class DskBriefMain
         int i = 0;
         int j = 0;
         int srface = 0;
-        int* starts = (int*)(_locals + 72);
+        int* starts = (int*)(__locals + 72);
         int typcde = 0;
         int fnd = 0;
         int isname = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 2176 /* "DSPDSC" */, 6);
+        _SpiceLib.CHKIN(__text + 2176 /* "DSPDSC" */, 6);
 
         //
         // Display items in the order they're listed.
         //
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (items[i - 1] == ctridx)
             {
@@ -314,19 +314,19 @@ public unsafe partial class DskBriefMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 2176 /* "DSPDSC" */, 6);
+                    _SpiceLib.CHKOUT(__text + 2176 /* "DSPDSC" */, 6);
                     return;
                 }
 
                 if (!(fnd != 0))
                 {
-                    Assign(body, 36, _text + 2184 /* "Name not available" */, 18);
+                    Assign(body, 36, __text + 2184 /* "Name not available" */, 18);
                 }
 
-                Assign(outlin, 132, _text + 2208 /* "Body:                               # (#)" */, 41);
+                Assign(outlin, 132, __text + 2208 /* "Body:                               # (#)" */, 41);
 
-                _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &bodyid, outlin, 132);
-                _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, body, 36, outlin, 132);
+                _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &bodyid, outlin, 132);
+                _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, body, 36, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
             }
 
@@ -342,13 +342,13 @@ public unsafe partial class DskBriefMain
 
                 if (!(isname != 0))
                 {
-                    Assign(srfnam, 36, _text + 2256 /* "  Name not available" */, 20);
+                    Assign(srfnam, 36, __text + 2256 /* "  Name not available" */, 20);
                 }
 
-                Assign(outlin, 132, _text + 2280 /* "  Surface:                          # (#)" */, 41);
+                Assign(outlin, 132, __text + 2280 /* "  Surface:                          # (#)" */, 41);
 
-                _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &srface, outlin, 132);
-                _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, srfnam, 36, outlin, 132);
+                _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &srface, outlin, 132);
+                _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, srfnam, 36, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
             }
 
@@ -361,15 +361,15 @@ public unsafe partial class DskBriefMain
 
                 _SpiceLib.FRMNAM(&frmcde, frame, 32);
 
-                if (!IsEqual(frame, 32, _text + 80 /* " " */, 1))
+                if (!IsEqual(frame, 32, __text + 80 /* " " */, 1))
                 {
-                    Assign(outlin, 132, _text + 2328 /* "  Reference frame:                  #" */, 37);
-                    _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, frame, 32, outlin, 132);
+                    Assign(outlin, 132, __text + 2328 /* "  Reference frame:                  #" */, 37);
+                    _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, frame, 32, outlin, 132);
                 }
                 else
                 {
-                    Assign(outlin, 132, _text + 2368 /* "  Reference frame name N/A; ID code: #" */, 38);
-                    _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &frmcde, outlin, 132);
+                    Assign(outlin, 132, __text + 2368 /* "  Reference frame name N/A; ID code: #" */, 38);
+                    _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &frmcde, outlin, 132);
                 }
 
                 _SpiceLib.TOSTDO(outlin, 132);
@@ -388,12 +388,12 @@ public unsafe partial class DskBriefMain
                 }
                 else
                 {
-                    Assign(typnam, 80, _text + 2408 /* "  Data type description not available" */, 37);
+                    Assign(typnam, 80, __text + 2408 /* "  Data type description not available" */, 37);
                 }
 
-                Assign(outlin, 132, _text + 2448 /* "  Data type:                        # (#)" */, 41);
-                _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &typcde, outlin, 132);
-                _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, typnam, 80, outlin, 132);
+                Assign(outlin, 132, __text + 2448 /* "  Data type:                        # (#)" */, 41);
+                _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &typcde, outlin, 132);
+                _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, typnam, 80, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
             }
 
@@ -406,15 +406,15 @@ public unsafe partial class DskBriefMain
                 //
                 if (dclass == svfcls)
                 {
-                    Assign(outlin, 132, _text + 2496 /* "  Data class:                       1 (Single-valued surface)" */, 61);
+                    Assign(outlin, 132, __text + 2496 /* "  Data class:                       1 (Single-valued surface)" */, 61);
                 }
                 else if (dclass == gencls)
                 {
-                    Assign(outlin, 132, _text + 2560 /* "  Data class:                       2 (General surface)" */, 55);
+                    Assign(outlin, 132, __text + 2560 /* "  Data class:                       2 (General surface)" */, 55);
                 }
                 else
                 {
-                    Assign(outlin, 132, _text + 2616 /* "  Data class:                       unknown" */, 43);
+                    Assign(outlin, 132, __text + 2616 /* "  Data class:                       unknown" */, 43);
                 }
 
                 _SpiceLib.TOSTDO(outlin, 132);
@@ -430,14 +430,14 @@ public unsafe partial class DskBriefMain
                 //
                 // Display the coordinate bounds as well.
                 //
-                Assign(outlin, 132, _text + 2664 /* "  Coordinate system:                #" */, 37);
+                Assign(outlin, 132, __text + 2664 /* "  Coordinate system:                #" */, 37);
 
                 if (corsys == latsys)
                 {
                     //
                     // The system is LATITUDINAL.
                     //
-                    _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 2704 /* "Planetocentric Latitudinal" */, 26, outlin, 132);
+                    _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 2704 /* "Planetocentric Latitudinal" */, 26, outlin, 132);
                     _SpiceLib.TOSTDO(outlin, 132);
                 }
                 else if (corsys == pdtsys)
@@ -445,19 +445,19 @@ public unsafe partial class DskBriefMain
                     //
                     // The system is PLANETODETIC.
                     //
-                    _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 2736 /* "Planetodetic" */, 12, outlin, 132);
+                    _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 2736 /* "Planetodetic" */, 12, outlin, 132);
                     _SpiceLib.TOSTDO(outlin, 132);
 
-                    Assign(labels, 132, _text + 2752 /* "   Equatorial radius (km):" */, 26);
-                    Assign(labels + 1 * 132, 132, _text + 2784 /* "   Polar radius      (km):" */, 26);
-                    Assign(labels + 2 * 132, 132, _text + 2816 /* "   Flattening coefficient:" */, 26);
+                    Assign(labels, 132, __text + 2752 /* "   Equatorial radius (km):" */, 26);
+                    Assign(labels + 1 * 132, 132, __text + 2784 /* "   Polar radius      (km):" */, 26);
+                    Assign(labels + 2 * 132, 132, __text + 2816 /* "   Flattening coefficient:" */, 26);
 
                     valcol[0] = dskdsc[6];
                     f = dskdsc[7];
                     valcol[1] = (1.0 - f) * valcol[0];
                     valcol[2] = f;
 
-                    _CORTAB_core(Arg(&_i1, 3), labels, 132, Arg(&_i2, vc1ix - 1), nsig, Arg(&_i3, 1), valcol, starts, table, 132);
+                    _CORTAB_core(Arg(&__i1, 3), labels, 132, Arg(&__i2, vc1ix - 1), nsig, Arg(&__i3, 1), valcol, starts, table, 132);
 
                     for (j = 1; j <= 3; j += 1)
                     {
@@ -469,15 +469,15 @@ public unsafe partial class DskBriefMain
                     //
                     // The system is RECTANGULAR.
                     //
-                    _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 2848 /* "Rectangular" */, 11, outlin, 132);
+                    _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 2848 /* "Rectangular" */, 11, outlin, 132);
                     _SpiceLib.TOSTDO(outlin, 132);
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 2864 /* "The coordinate system code # is not recognized." */, 47);
-                    _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &corsys);
-                    _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-                    _SpiceLib.CHKOUT(_text + 2176 /* "DSPDSC" */, 6);
+                    _SpiceLib.SETMSG(__text + 2864 /* "The coordinate system code # is not recognized." */, 47);
+                    _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &corsys);
+                    _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+                    _SpiceLib.CHKOUT(__text + 2176 /* "DSPDSC" */, 6);
                     return;
                 }
             }
@@ -491,9 +491,9 @@ public unsafe partial class DskBriefMain
                 minrad = dskdsc[20];
                 maxrad = dskdsc[21];
 
-                Assign(labels, 132, _text + 2912 /* "    Min, max longitude  (deg):" */, 30);
-                Assign(labels + 1 * 132, 132, _text + 2944 /* "    Min, max latitude   (deg):" */, 30);
-                Assign(labels + 2 * 132, 132, _text + 2976 /* "    Min, max radius      (km):" */, 30);
+                Assign(labels, 132, __text + 2912 /* "    Min, max longitude  (deg):" */, 30);
+                Assign(labels + 1 * 132, 132, __text + 2944 /* "    Min, max latitude   (deg):" */, 30);
+                Assign(labels + 2 * 132, 132, __text + 2976 /* "    Min, max radius      (km):" */, 30);
 
                 values[0] = minlon * _SpiceLib.DPR();
                 values[2] = minlat * _SpiceLib.DPR();
@@ -502,7 +502,7 @@ public unsafe partial class DskBriefMain
                 values[3] = maxlat * _SpiceLib.DPR();
                 values[5] = maxrad;
 
-                _CORTAB_core(Arg(&_i1, 3), labels, 132, Arg(&_i2, vc1ix), nsig, Arg(&_i3, 2), values, starts, table, 132);
+                _CORTAB_core(Arg(&__i1, 3), labels, 132, Arg(&__i2, vc1ix), nsig, Arg(&__i3, 2), values, starts, table, 132);
 
                 if (items[i - 1] == mn1idx)
                 {
@@ -540,9 +540,9 @@ public unsafe partial class DskBriefMain
                 minalt = dskdsc[20];
                 maxalt = dskdsc[21];
 
-                Assign(labels, 132, _text + 2912 /* "    Min, max longitude  (deg):" */, 30);
-                Assign(labels + 1 * 132, 132, _text + 2944 /* "    Min, max latitude   (deg):" */, 30);
-                Assign(labels + 2 * 132, 132, _text + 3008 /* "    Min, max altitude    (km):" */, 30);
+                Assign(labels, 132, __text + 2912 /* "    Min, max longitude  (deg):" */, 30);
+                Assign(labels + 1 * 132, 132, __text + 2944 /* "    Min, max latitude   (deg):" */, 30);
+                Assign(labels + 2 * 132, 132, __text + 3008 /* "    Min, max altitude    (km):" */, 30);
 
                 values[0] = minlon * _SpiceLib.DPR();
                 values[2] = minlat * _SpiceLib.DPR();
@@ -551,7 +551,7 @@ public unsafe partial class DskBriefMain
                 values[3] = maxlat * _SpiceLib.DPR();
                 values[5] = maxalt;
 
-                _CORTAB_core(Arg(&_i1, 3), labels, 132, Arg(&_i2, vc1ix), nsig, Arg(&_i3, 2), values, starts, table, 132);
+                _CORTAB_core(Arg(&__i1, 3), labels, 132, Arg(&__i2, vc1ix), nsig, Arg(&__i3, 2), values, starts, table, 132);
 
                 if (items[i - 1] == mn1idx)
                 {
@@ -589,9 +589,9 @@ public unsafe partial class DskBriefMain
                 minz = dskdsc[20];
                 maxz = dskdsc[21];
 
-                Assign(labels, 132, _text + 3040 /* "   Min, max X coordinate (km):" */, 30);
-                Assign(labels + 1 * 132, 132, _text + 3072 /* "   Min, max Y coordinate (km):" */, 30);
-                Assign(labels + 2 * 132, 132, _text + 3104 /* "   Min, max Z coordinate (km):" */, 30);
+                Assign(labels, 132, __text + 3040 /* "   Min, max X coordinate (km):" */, 30);
+                Assign(labels + 1 * 132, 132, __text + 3072 /* "   Min, max Y coordinate (km):" */, 30);
+                Assign(labels + 2 * 132, 132, __text + 3104 /* "   Min, max Z coordinate (km):" */, 30);
 
                 values[0] = minx;
                 values[2] = miny;
@@ -600,7 +600,7 @@ public unsafe partial class DskBriefMain
                 values[3] = maxy;
                 values[5] = maxz;
 
-                _CORTAB_core(Arg(&_i1, 3), labels, 132, Arg(&_i2, vc1ix), nsig, Arg(&_i3, 2), values, starts, table, 132);
+                _CORTAB_core(Arg(&__i1, 3), labels, 132, Arg(&__i2, vc1ix), nsig, Arg(&__i3, 2), values, starts, table, 132);
                 if (items[i - 1] == mn1idx)
                 {
                     //
@@ -621,10 +621,10 @@ public unsafe partial class DskBriefMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 2864 /* "The coordinate system code # is not recognized." */, 47);
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &corsys);
-                _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 2176 /* "DSPDSC" */, 6);
+                _SpiceLib.SETMSG(__text + 2864 /* "The coordinate system code # is not recognized." */, 47);
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &corsys);
+                _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.CHKOUT(__text + 2176 /* "DSPDSC" */, 6);
                 return;
             }
 
@@ -635,30 +635,30 @@ public unsafe partial class DskBriefMain
                 //
                 _SpiceLib.ETCAL(&dskdsc[22], begtim, 35);
                 _SpiceLib.ETCAL(&dskdsc[23], endtim, 35);
-                _SpiceLib.SUFFIX(_text + 3136 /* "TDB" */, 3, Arg(&_i1, 1), begtim, 35);
-                _SpiceLib.SUFFIX(_text + 3136 /* "TDB" */, 3, Arg(&_i1, 1), endtim, 35);
+                _SpiceLib.SUFFIX(__text + 3136 /* "TDB" */, 3, Arg(&__i1, 1), begtim, 35);
+                _SpiceLib.SUFFIX(__text + 3136 /* "TDB" */, 3, Arg(&__i1, 1), endtim, 35);
 
-                Concat(outlin, 132).Add(_text + 3144 /* "  Start time:                       " */, 36).Add(begtim, 35).Pad();
+                Concat(outlin, 132).Add(__text + 3144 /* "  Start time:                       " */, 36).Add(begtim, 35).Pad();
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                var _writer1 = _io.BeginFormattedWrite(outlin, 132, 1, "(A,(1PE24.16))"u8);
-                _writer1.Write(_text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
-                _writer1.Write(dskdsc[22]);
-                _io.Require(_writer1.End());
+                var __writer1 = _io.BeginFormattedWrite(outlin, 132, 1, "(A,(1PE24.16))"u8);
+                __writer1.Write(__text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
+                __writer1.Write(dskdsc[22]);
+                _io.Require(__writer1.End());
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                Concat(outlin, 132).Add(_text + 3232 /* "  Stop time:                        " */, 36).Add(endtim, 35).Pad();
+                Concat(outlin, 132).Add(__text + 3232 /* "  Stop time:                        " */, 36).Add(endtim, 35).Pad();
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                var _writer2 = _io.BeginFormattedWrite(outlin, 132, 1, "(A,(1PE24.16))"u8);
-                _writer2.Write(_text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
-                _writer2.Write(dskdsc[23]);
-                _io.Require(_writer2.End());
+                var __writer2 = _io.BeginFormattedWrite(outlin, 132, 1, "(A,(1PE24.16))"u8);
+                __writer2.Write(__text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
+                __writer2.Write(dskdsc[23]);
+                _io.Require(__writer2.End());
                 _SpiceLib.TOSTDO(outlin, 132);
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 2176 /* "DSPDSC" */, 6);
+        _SpiceLib.CHKOUT(__text + 2176 /* "DSPDSC" */, 6);
         return;
     }
 
@@ -666,14 +666,14 @@ public unsafe partial class DskBriefMain
     private void _DSPDSC_scoped(double* dskdsc, int* n, int* items, int* nsig)
     {
         // DSPDSC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSPDSC_core(dskdsc, n, items, nsig);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

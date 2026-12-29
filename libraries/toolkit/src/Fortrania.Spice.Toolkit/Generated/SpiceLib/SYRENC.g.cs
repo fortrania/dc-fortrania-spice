@@ -238,15 +238,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int oldloc = 0;
         int oldval = 0;
         int olddim = 0;
         int newloc = 0;
         int newval = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -257,7 +257,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 134872 /* "SYRENC" */, 6);
+            CHKIN(__text + 134872 /* "SYRENC" */, 6);
         }
 
         //
@@ -272,9 +272,9 @@ public unsafe partial class SpiceLib
         //
         if (oldloc == 0)
         {
-            SETMSG(_text + 134880 /* "SYRENC: The symbol # is not in the symbol table." */, 48);
-            ERRCH(_text + 992 /* "#" */, 1, old, old_len);
-            SIGERR(_text + 58720 /* "SPICE(NOSUCHSYMBOL)" */, 19);
+            SETMSG(__text + 134880 /* "SYRENC: The symbol # is not in the symbol table." */, 48);
+            ERRCH(__text + 992 /* "#" */, 1, old, old_len);
+            SIGERR(__text + 58720 /* "SPICE(NOSUCHSYMBOL)" */, 19);
         }
         else if (!IsEqual(@new, new_len, old, old_len))
         {
@@ -296,18 +296,18 @@ public unsafe partial class SpiceLib
             //
             newloc = LSTLEC(@new, new_len, &nsym, tabsym + 6 * tabsym_len, tabsym_len) + 1;
 
-            oldval = SUMAI(&tabptr[6], Arg(&_i1, oldloc - 1)) + 1;
-            newval = SUMAI(&tabptr[6], Arg(&_i1, newloc - 1)) + 1;
+            oldval = SUMAI(&tabptr[6], Arg(&__i1, oldloc - 1)) + 1;
+            newval = SUMAI(&tabptr[6], Arg(&__i1, newloc - 1)) + 1;
 
             olddim = tabptr[oldloc + 5];
 
-            SWAPAC(&olddim, &oldval, Arg(&_i1, 0), &newval, tabval + 6 * tabval_len, tabval_len);
+            SWAPAC(&olddim, &oldval, Arg(&__i1, 0), &newval, tabval + 6 * tabval_len, tabval_len);
 
             //
             // Move the name and dimension the same way.
             //
-            SWAPAC(Arg(&_i1, 1), &oldloc, Arg(&_i2, 0), &newloc, tabsym + 6 * tabsym_len, tabsym_len);
-            SWAPAI(Arg(&_i1, 1), &oldloc, Arg(&_i2, 0), &newloc, &tabptr[6]);
+            SWAPAC(Arg(&__i1, 1), &oldloc, Arg(&__i2, 0), &newloc, tabsym + 6 * tabsym_len, tabsym_len);
+            SWAPAI(Arg(&__i1, 1), &oldloc, Arg(&__i2, 0), &newloc, &tabptr[6]);
 
             if (oldloc < newloc)
             {
@@ -317,7 +317,7 @@ public unsafe partial class SpiceLib
             Assign(tabsym + (newloc + 5) * tabsym_len, tabsym_len, @new, new_len);
         }
 
-        CHKOUT(_text + 134872 /* "SYRENC" */, 6);
+        CHKOUT(__text + 134872 /* "SYRENC" */, 6);
         return;
     }
 }

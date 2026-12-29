@@ -205,20 +205,20 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int benum = 0;
         int d = 0;
         int e = 0;
         int f = 0;
         int l = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Determine whether or not there is an exponent character in the
         // string.
         //
         l = string_len;
-        e = CPOS(@string, string_len, _text + 2688 /* "EeDd" */, 4, Arg(&_i1, 1));
+        e = CPOS(@string, string_len, __text + 2688 /* "EeDd" */, 4, Arg(&__i1, 1));
         d = e - 1;
         f = e + 1;
 

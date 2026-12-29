@@ -282,17 +282,17 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* mtemp = (double*)_locals;
+        double* mtemp = (double*)__locals;
         double mdet = 0;
         double invdet = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Find the determinant of M and check for singularity
@@ -300,7 +300,7 @@ public unsafe partial class SpiceLib
         mdet = DET(m);
         if (Math.Abs(mdet) < 1E-16)
         {
-            FILLD(Arg(&_d1, 0.0), Arg(&_i1, 9), mout);
+            FILLD(Arg(&__d1, 0.0), Arg(&__i1, 9), mout);
             return;
         }
 
@@ -321,7 +321,7 @@ public unsafe partial class SpiceLib
         // Multiply the cofactor matrix by 1/MDET to obtain the inverse
         //
         invdet = 1.0 / mdet;
-        VSCLG(&invdet, mtemp, Arg(&_i1, 9), mout);
+        VSCLG(&invdet, mtemp, Arg(&__i1, 9), mout);
 
         //
         return;
@@ -331,14 +331,14 @@ public unsafe partial class SpiceLib
     private void _INVERT_scoped(double* m, double* mout)
     {
         // INVERT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INVERT_core(m, mout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

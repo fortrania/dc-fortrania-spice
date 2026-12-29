@@ -295,7 +295,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int myeof = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -312,7 +312,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 96824 /* "READLA" */, 6);
+            CHKIN(__text + 96824 /* "READLA" */, 6);
         }
 
         //
@@ -320,11 +320,11 @@ public unsafe partial class SpiceLib
         //
         if (maxlin_value <= 0)
         {
-            SETMSG(_text + 96832 /* "The maximum number of lines for the output line array was not positive. It was: #." */, 82);
-            ERRINT(_text + 992 /* "#" */, 1, maxlin);
+            SETMSG(__text + 96832 /* "The maximum number of lines for the output line array was not positive. It was: #." */, 82);
+            ERRINT(__text + 992 /* "#" */, 1, maxlin);
             maxlin_value = *maxlin;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            CHKOUT(_text + 96824 /* "READLA" */, 6);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            CHKOUT(__text + 96824 /* "READLA" */, 6);
             *numlin = numlin_value;
             return;
         }
@@ -349,7 +349,7 @@ public unsafe partial class SpiceLib
                 // been set, so we need to set the number of lines that have
                 // been correctly read from the file and return.
                 //
-                CHKOUT(_text + 96824 /* "READLA" */, 6);
+                CHKOUT(__text + 96824 /* "READLA" */, 6);
                 *numlin = numlin_value;
                 return;
             }
@@ -371,7 +371,7 @@ public unsafe partial class SpiceLib
 
         *eof = myeof != 0 ? 1 : 0;
 
-        CHKOUT(_text + 96824 /* "READLA" */, 6);
+        CHKOUT(__text + 96824 /* "READLA" */, 6);
         *numlin = numlin_value;
         return;
     }

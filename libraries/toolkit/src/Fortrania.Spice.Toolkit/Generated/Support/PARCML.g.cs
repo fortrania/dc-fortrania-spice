@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PARCML()
     {
-        byte* _state = _stateMemory.Allocate(10264);
-        _state_PARCML = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(10264);
+        _state_PARCML = __state;
+        return __state;
     }
 
     // $Procedure      PARCML ( Parse command line )
@@ -284,31 +284,31 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_PARCML;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PARCML;
+        if (__state == null)
         {
-            _state = _load_PARCML();
+            __state = _load_PARCML();
         }
-        byte* hkey = _state + 0;
-        byte* hline = _state + 2048;
-        byte* hlngwd = _state + 4096;
-        byte* lngwd = _state + 6144;
-        byte* uline = _state + 8192;
-        int* begpos = (int*)(_state + 10240);
-        int* clidx = (int*)(_state + 10244);
-        int* endpos = (int*)(_state + 10248);
-        int* i = (int*)(_state + 10252);
-        int* pclidx = (int*)(_state + 10256);
-        byte* _locals = _region.Start;
+        byte* hkey = __state + 0;
+        byte* hline = __state + 2048;
+        byte* hlngwd = __state + 4096;
+        byte* lngwd = __state + 6144;
+        byte* uline = __state + 8192;
+        int* begpos = (int*)(__state + 10240);
+        int* clidx = (int*)(__state + 10244);
+        int* endpos = (int*)(__state + 10248);
+        int* i = (int*)(__state + 10252);
+        int* pclidx = (int*)(__state + 10256);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2056];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2056];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int begpos_value = *begpos;
         int clidx_value = *clidx;
@@ -330,17 +330,17 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 52888 /* "PARCML" */, 6);
+            _SpiceLib._CHKIN_core(__text + 52888 /* "PARCML" */, 6);
         }
 
         //
         // Set initial values of keys to blanks and flags to .FALSE.
         //
-        int _last1 = *nkeys;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nkeys;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             clflag[i_value - 1] = 0;
-            Assign(clvals + (i_value - 1) * clvals_len, clvals_len, _text + 48 /* " " */, 1);
+            Assign(clvals + (i_value - 1) * clvals_len, clvals_len, __text + 48 /* " " */, 1);
         }
 
         *found = 0;
@@ -363,7 +363,7 @@ public unsafe partial class Support
 
         Assign(unprsd, unprsd_len, line, line_len);
 
-        while (!IsEqual(hline, 2048, _text + 48 /* " " */, 1))
+        while (!IsEqual(hline, 2048, __text + 48 /* " " */, 1))
         {
             //
             // Get next word; uppercase it; look for it in the input keys
@@ -397,11 +397,11 @@ public unsafe partial class Support
                     // front-n-back blank-padded current key.
                     //
                     _SpiceLib.UCASE(line, line_len, uline, 2048);
-                    begpos_value = _SpiceLib.POS(uline, 2048, clkeys + (pclidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len), Arg(&_i1, 1)) + _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len);
+                    begpos_value = _SpiceLib.POS(uline, 2048, clkeys + (pclidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len), Arg(&__i1, 1)) + _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len);
 
-                    Concat(hkey, 2048).Add(_text + 48 /* " " */, 1).Add(clkeys + (clidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (clidx_value - 1) * clkeys_len, clkeys_len)).Pad();
+                    Concat(hkey, 2048).Add(__text + 48 /* " " */, 1).Add(clkeys + (clidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (clidx_value - 1) * clkeys_len, clkeys_len)).Pad();
                     *begpos = begpos_value;
-                    endpos_value = _SpiceLib.POS(Concat(_s1, 2049).Add(uline, 2048).Add(_text + 48 /* " " */, 1).End(&_i1), _i1, hkey, _SpiceLib.RTRIM(hkey, 2048) + 1, begpos);
+                    endpos_value = _SpiceLib.POS(Concat(__s1, 2049).Add(uline, 2048).Add(__text + 48 /* " " */, 1).End(&__i1), __i1, hkey, _SpiceLib.RTRIM(hkey, 2048) + 1, begpos);
                     begpos_value = *begpos;
 
                     //
@@ -420,7 +420,7 @@ public unsafe partial class Support
                     // sub-string that we examine word-by-word is a blank
                     // string.
                     //
-                    if (!IsEqual(hline, 2048, _text + 48 /* " " */, 1))
+                    if (!IsEqual(hline, 2048, __text + 48 /* " " */, 1))
                     {
                         //
                         // No, we did not parse the whole line yet. There is
@@ -448,11 +448,11 @@ public unsafe partial class Support
                     //
                     _SpiceLib.UCASE(line, line_len, uline, 2048);
 
-                    Concat(hkey, 2048).Add(_text + 48 /* " " */, 1).Add(clkeys + (clidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (clidx_value - 1) * clkeys_len, clkeys_len)).Pad();
-                    begpos_value = _SpiceLib.POS(Concat(_s1, 2049).Add(_text + 48 /* " " */, 1).Add(uline, 2048).End(&_i1), _i1, hkey, _SpiceLib.RTRIM(hkey, 2048) + 1, Arg(&_i2, 1));
+                    Concat(hkey, 2048).Add(__text + 48 /* " " */, 1).Add(clkeys + (clidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (clidx_value - 1) * clkeys_len, clkeys_len)).Pad();
+                    begpos_value = _SpiceLib.POS(Concat(__s1, 2049).Add(__text + 48 /* " " */, 1).Add(uline, 2048).End(&__i1), __i1, hkey, _SpiceLib.RTRIM(hkey, 2048) + 1, Arg(&__i2, 1));
                     if (begpos_value <= 1)
                     {
-                        Assign(unprsd, unprsd_len, _text + 48 /* " " */, 1);
+                        Assign(unprsd, unprsd_len, __text + 48 /* " " */, 1);
                     }
                     else
                     {
@@ -493,7 +493,7 @@ public unsafe partial class Support
                 // RTRIM the last value.
                 //
                 _SpiceLib.UCASE(line, line_len, uline, 2048);
-                begpos_value = _SpiceLib.POS(uline, 2048, clkeys + (pclidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len), Arg(&_i1, 1)) + _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len);
+                begpos_value = _SpiceLib.POS(uline, 2048, clkeys + (pclidx_value - 1) * clkeys_len, _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len), Arg(&__i1, 1)) + _SpiceLib.RTRIM(clkeys + (pclidx_value - 1) * clkeys_len, clkeys_len);
 
                 Assign(clvals + (pclidx_value - 1) * clvals_len, clvals_len, line + begpos_value - 1, line_len - begpos_value + 1);
                 _SpiceLib.LJUST(clvals + (pclidx_value - 1) * clvals_len, clvals_len, clvals + (pclidx_value - 1) * clvals_len, clvals_len);
@@ -505,11 +505,11 @@ public unsafe partial class Support
                 // The key was the last thing on the line. So, it's value is
                 // blank.
                 //
-                Assign(clvals + (pclidx_value - 1) * clvals_len, clvals_len, _text + 48 /* " " */, 1);
+                Assign(clvals + (pclidx_value - 1) * clvals_len, clvals_len, __text + 48 /* " " */, 1);
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 52888 /* "PARCML" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 52888 /* "PARCML" */, 6);
         *begpos = begpos_value;
         *clidx = clidx_value;
         *endpos = endpos_value;
@@ -522,14 +522,14 @@ public unsafe partial class Support
     private void _PARCML_scoped(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
     {
         // PARCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARCML_core(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

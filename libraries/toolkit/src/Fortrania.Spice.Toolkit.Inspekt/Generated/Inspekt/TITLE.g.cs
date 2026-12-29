@@ -145,23 +145,23 @@ public unsafe partial class InspektMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int width = 0;
-        byte* _locals = _region.Start + 40;
+        byte* __locals = _region.Start + 40;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[280];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[280];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* token = _locals + 132;
-        byte* cseq = _locals + 264;
+        byte* line = __locals;
+        byte* token = __locals + 132;
+        byte* cseq = __locals + 264;
         int l = 0;
         int pgwid = 0;
         int begin = 0;
         int remain = 0;
         int under = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling
@@ -172,34 +172,34 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 3976 /* "TITLE" */, 5);
+            _SpiceLib.CHKIN(__text + 3976 /* "TITLE" */, 5);
         }
 
         //
         // Retrieve the required parameters.
         //
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3752 /* "PAGEWIDTH" */, 9, &width);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3752 /* "PAGEWIDTH" */, 9, &width);
 
         //
         // The first token should be @chapter, @section, or @subsection.
         //
-        _TOKENS_core(_text + 6072 /* "NEW" */, 3, source, source_len, n, cseq, 12, &l);
+        _TOKENS_core(__text + 6072 /* "NEW" */, 3, source, source_len, n, cseq, 12, &l);
 
         //
         // One difference between the various titles is the number
         // of blank lines preceding them.
         //
-        if (IsEqual(cseq, 12, _text + 15064 /* "@chapter" */, 8))
+        if (IsEqual(cseq, 12, __text + 15064 /* "@chapter" */, 8))
         {
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
         }
-        else if (IsEqual(cseq, 12, _text + 15080 /* "@section" */, 8))
+        else if (IsEqual(cseq, 12, __text + 15080 /* "@section" */, 8))
         {
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
         }
-        else if (IsEqual(cseq, 12, _text + 15096 /* "@subsection" */, 11))
+        else if (IsEqual(cseq, 12, __text + 15096 /* "@subsection" */, 11))
         {
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
         }
 
         //
@@ -214,82 +214,82 @@ public unsafe partial class InspektMain
         pgwid = width;
         begin = 1;
 
-        Assign(line, 132, _text + 16 /* " " */, 1);
+        Assign(line, 132, __text + 16 /* " " */, 1);
         remain = pgwid;
 
-        Assign(token, 132, _text + 16 /* " " */, 1);
-        _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
+        Assign(token, 132, __text + 16 /* " " */, 1);
+        _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
 
-        while (!IsEqual(token, 132, _text + 16 /* " " */, 1))
+        while (!IsEqual(token, 132, __text + 16 /* " " */, 1))
         {
-            if (IsEqual(token, 132, _text + 6176 /* "@newline" */, 8))
+            if (IsEqual(token, 132, __text + 6176 /* "@newline" */, 8))
             {
-                _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
-                Assign(line, 132, _text + 16 /* " " */, 1);
+                _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
+                Assign(line, 132, __text + 16 /* " " */, 1);
                 remain = pgwid;
             }
             else if (l > remain)
             {
-                _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
-                Assign(line, 132, _text + 16 /* " " */, 1);
+                _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
+                Assign(line, 132, __text + 16 /* " " */, 1);
                 remain = pgwid;
 
                 Assign(line + begin - 1, 132 - begin + 1, token, 132);
                 remain = remain - l - 1;
             }
-            else if (IsEqual(line, 132, _text + 16 /* " " */, 1))
+            else if (IsEqual(line, 132, __text + 16 /* " " */, 1))
             {
                 Assign(line, 132, token, 132);
                 remain = remain - l - 1;
             }
             else
             {
-                _SpiceLib.SUFFIX(token, 132, Arg(&_i1, 1), line, 132);
+                _SpiceLib.SUFFIX(token, 132, Arg(&__i1, 1), line, 132);
                 remain = remain - l - 1;
             }
 
-            _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
+            _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
         }
 
-        if (!IsEqual(line, 132, _text + 16 /* " " */, 1))
+        if (!IsEqual(line, 132, __text + 16 /* " " */, 1))
         {
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
         }
 
         //
         // Other differences are the way they are (or are not) underlined,
         // and the number of blank lines following them.
         //
-        if (IsEqual(cseq, 12, _text + 15064 /* "@chapter" */, 8))
+        if (IsEqual(cseq, 12, __text + 15064 /* "@chapter" */, 8))
         {
             under = width;
 
-            Assign(line, 132, _text + 16 /* " " */, 1);
-            _SpiceLib.SHIFTC(line, 132, _text + 15392 /* "R" */, 1, &under, _text + 15400 /* "=" */, 1, line, 132);
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
+            Assign(line, 132, __text + 16 /* " " */, 1);
+            _SpiceLib.SHIFTC(line, 132, __text + 15392 /* "R" */, 1, &under, __text + 15400 /* "=" */, 1, line, 132);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
 
             // LINE  = ' '
             // CALL SHIFTC ( LINE, 'R', UNDER, '-', LINE )
             // CALL TEMPB ( 'ADD', LINE )
 
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
         }
-        else if (IsEqual(cseq, 12, _text + 15080 /* "@section" */, 8))
+        else if (IsEqual(cseq, 12, __text + 15080 /* "@section" */, 8))
         {
             under = (int)(0.75F * (float)width);
 
-            Assign(line, 132, _text + 16 /* " " */, 1);
-            _SpiceLib.SHIFTC(line, 132, _text + 15392 /* "R" */, 1, &under, _text + 15408 /* "-" */, 1, line, 132);
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
+            Assign(line, 132, __text + 16 /* " " */, 1);
+            _SpiceLib.SHIFTC(line, 132, __text + 15392 /* "R" */, 1, &under, __text + 15408 /* "-" */, 1, line, 132);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
 
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
         }
-        else if (IsEqual(cseq, 12, _text + 15096 /* "@subsection" */, 11))
+        else if (IsEqual(cseq, 12, __text + 15096 /* "@subsection" */, 11))
         {
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
         }
 
-        _SpiceLib.CHKOUT(_text + 3976 /* "TITLE" */, 5);
+        _SpiceLib.CHKOUT(__text + 3976 /* "TITLE" */, 5);
         return;
     }
 
@@ -297,14 +297,14 @@ public unsafe partial class InspektMain
     private void _TITLE_scoped(byte* source, int source_len, int* n)
     {
         // TITLE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TITLE_core(source, source_len, n);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

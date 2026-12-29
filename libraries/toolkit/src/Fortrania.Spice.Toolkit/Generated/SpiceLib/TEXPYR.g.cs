@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TEXPYR()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* centry = (int*)(_state + 0);
-        int* lbound = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(8);
+        int* centry = (int*)(__state + 0);
+        int* lbound = (int*)(__state + 4);
         centry[0] = 1900;
         lbound[0] = 1969;
-        _state_TEXPYR = _state;
-        return _state;
+        _state_TEXPYR = __state;
+        return __state;
     }
 
     // $Procedure TEXPYR ( Time --- Expand year )
@@ -302,13 +302,13 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _state = _state_TEXPYR;
-        if (_state == null)
+        byte* __state = _state_TEXPYR;
+        if (__state == null)
         {
-            _state = _load_TEXPYR();
+            __state = _load_TEXPYR();
         }
-        int* centry = (int*)(_state + 0);
-        int* lbound = (int*)(_state + 4);
+        int* centry = (int*)(__state + 0);
+        int* lbound = (int*)(__state + 4);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int year_value = *year;
         if (year_value >= 100 || year_value < 0)
@@ -331,13 +331,13 @@ public unsafe partial class SpiceLib
     // $Procedure TSETYR ( Time --- set year expansion boundaries )
     public void TSETYR(int* year)
     {
-        byte* _state = _state_TEXPYR;
-        if (_state == null)
+        byte* __state = _state_TEXPYR;
+        if (__state == null)
         {
-            _state = _load_TEXPYR();
+            __state = _load_TEXPYR();
         }
-        int* centry = (int*)(_state + 0);
-        int* lbound = (int*)(_state + 4);
+        int* centry = (int*)(__state + 0);
+        int* lbound = (int*)(__state + 4);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int year_value = *year;
 

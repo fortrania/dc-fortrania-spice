@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZINLAT()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* first = (int*)(_state + 16);
-        double* pi2 = (double*)(_state + 8);
-        double* hpi = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* first = (int*)(__state + 16);
+        double* pi2 = (double*)(__state + 8);
+        double* hpi = (double*)(__state + 0);
         first[0] = 1;
         pi2[0] = -1.0;
         hpi[0] = -1.0;
-        _state_ZZINLAT = _state;
-        return _state;
+        _state_ZZINLAT = __state;
+        return __state;
     }
 
     // $Procedure ZZINLAT ( DSK, in latitudinal element? )
@@ -319,21 +319,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int radidx = 3;
         const int latidx = 2;
         const int lonidx = 1;
         const double angmrg = 1E-12;
         const double latmrg = 1E-08;
         const double lonali = 1E-12;
-        byte* _state = _state_ZZINLAT;
-        if (_state == null)
+        byte* __state = _state_ZZINLAT;
+        if (__state == null)
         {
-            _state = _load_ZZINLAT();
+            __state = _load_ZZINLAT();
         }
-        double* hpi = (double*)(_state + 0);
-        double* pi2 = (double*)(_state + 8);
-        int* first = (int*)(_state + 16);
+        double* hpi = (double*)(__state + 0);
+        double* pi2 = (double*)(__state + 8);
+        int* first = (int*)(__state + 16);
         double amaxr = 0;
         double aminr = 0;
         double amaxlt = 0;
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
         double r = 0;
         double smax = 0;
         double smin = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double margin_value = *margin;
         int exclud_value = *exclud;
@@ -401,12 +401,12 @@ public unsafe partial class SpiceLib
         }
         else if (margin_value < 0.0)
         {
-            CHKIN(_text + 226552 /* "ZZINLAT" */, 7);
-            SETMSG(_text + 226560 /* "Margin must be non-negative but was #." */, 38);
-            ERRDP(_text + 992 /* "#" */, 1, margin);
+            CHKIN(__text + 226552 /* "ZZINLAT" */, 7);
+            SETMSG(__text + 226560 /* "Margin must be non-negative but was #." */, 38);
+            ERRDP(__text + 992 /* "#" */, 1, margin);
             margin_value = *margin;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 226552 /* "ZZINLAT" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 226552 /* "ZZINLAT" */, 7);
             *hpi = hpi_value;
             *pi2 = pi2_value;
             *first = first_value;
@@ -415,12 +415,12 @@ public unsafe partial class SpiceLib
 
         if ((exclud_value < 0) || (exclud_value > 3))
         {
-            CHKIN(_text + 226552 /* "ZZINLAT" */, 7);
-            SETMSG(_text + 226600 /* "EXCLUD must be in the range 0:3 but was #." */, 42);
-            ERRINT(_text + 992 /* "#" */, 1, exclud);
+            CHKIN(__text + 226552 /* "ZZINLAT" */, 7);
+            SETMSG(__text + 226600 /* "EXCLUD must be in the range 0:3 but was #." */, 42);
+            ERRINT(__text + 992 /* "#" */, 1, exclud);
             exclud_value = *exclud;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 226552 /* "ZZINLAT" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 226552 /* "ZZINLAT" */, 7);
             *hpi = hpi_value;
             *pi2 = pi2_value;
             *first = first_value;
@@ -513,7 +513,7 @@ public unsafe partial class SpiceLib
         //
         if (exclud_value != lonidx)
         {
-            ZZNRMLON(&bounds[0], &bounds[1], Arg(&_d1, angmrg), &minlon, &maxlon);
+            ZZNRMLON(&bounds[0], &bounds[1], Arg(&__d1, angmrg), &minlon, &maxlon);
 
             //
             // Set the margin to be used for longitude interval

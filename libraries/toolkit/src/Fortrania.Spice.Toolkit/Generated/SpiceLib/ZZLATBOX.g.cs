@@ -200,15 +200,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 1E-12;
-        byte* _locals = _region.Start + 80888;
+        byte* __locals = _region.Start + 80888;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* diag = (double*)_locals;
+        double* diag = (double*)__locals;
         double hdlon = 0;
         double inrad = 0;
         double maxlat = 0;
@@ -222,9 +222,9 @@ public unsafe partial class SpiceLib
         double minr = 0;
         double minz = 0;
         double outrad = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lr_value = *lr;
         double lt_value = *lt;
@@ -255,12 +255,12 @@ public unsafe partial class SpiceLib
 
         if (maxlon <= minlon)
         {
-            _CHKIN_core(_text + 226840 /* "ZZLATBOX" */, 8);
-            SETMSG(_text + 226856 /* "Longitude bounds are #:#. Minimum longitude exceeds maximum by more than 2 pi." */, 78);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &minlon);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &bounds[1]);
-            SIGERR(_text + 226936 /* "SPICE(BADLONGITUDERANGE)" */, 24);
-            _CHKOUT_core(_text + 226840 /* "ZZLATBOX" */, 8);
+            _CHKIN_core(__text + 226840 /* "ZZLATBOX" */, 8);
+            SETMSG(__text + 226856 /* "Longitude bounds are #:#. Minimum longitude exceeds maximum by more than 2 pi." */, 78);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &minlon);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &bounds[1]);
+            SIGERR(__text + 226936 /* "SPICE(BADLONGITUDERANGE)" */, 24);
+            _CHKOUT_core(__text + 226840 /* "ZZLATBOX" */, 8);
             *lr = lr_value;
             *lt = lt_value;
             *lz = lz_value;
@@ -275,12 +275,12 @@ public unsafe partial class SpiceLib
 
         if (minlat > maxlat)
         {
-            _CHKIN_core(_text + 226840 /* "ZZLATBOX" */, 8);
-            SETMSG(_text + 226968 /* "Latitude bounds #:# are out of order." */, 37);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &minlat);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &maxlat);
-            SIGERR(_text + 227008 /* "SPICE(BADLATITUDEBOUNDS)" */, 24);
-            _CHKOUT_core(_text + 226840 /* "ZZLATBOX" */, 8);
+            _CHKIN_core(__text + 226840 /* "ZZLATBOX" */, 8);
+            SETMSG(__text + 226968 /* "Latitude bounds #:# are out of order." */, 37);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &minlat);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &maxlat);
+            SIGERR(__text + 227008 /* "SPICE(BADLATITUDEBOUNDS)" */, 24);
+            _CHKOUT_core(__text + 226840 /* "ZZLATBOX" */, 8);
             *lr = lr_value;
             *lt = lt_value;
             *lz = lz_value;
@@ -289,11 +289,11 @@ public unsafe partial class SpiceLib
 
         if (minlat < (-HALFPI() - margin))
         {
-            _CHKIN_core(_text + 226840 /* "ZZLATBOX" */, 8);
-            SETMSG(_text + 227040 /* "Minimum latitude # is less than -pi/2." */, 38);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &minlat);
-            SIGERR(_text + 227080 /* "SPICE(BADLATITUDERANGE)" */, 23);
-            _CHKOUT_core(_text + 226840 /* "ZZLATBOX" */, 8);
+            _CHKIN_core(__text + 226840 /* "ZZLATBOX" */, 8);
+            SETMSG(__text + 227040 /* "Minimum latitude # is less than -pi/2." */, 38);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &minlat);
+            SIGERR(__text + 227080 /* "SPICE(BADLATITUDERANGE)" */, 23);
+            _CHKOUT_core(__text + 226840 /* "ZZLATBOX" */, 8);
             *lr = lr_value;
             *lt = lt_value;
             *lz = lz_value;
@@ -302,11 +302,11 @@ public unsafe partial class SpiceLib
 
         if (maxlat > (HALFPI() + margin))
         {
-            _CHKIN_core(_text + 226840 /* "ZZLATBOX" */, 8);
-            SETMSG(_text + 227104 /* "Maximum latitude # is more than -pi/2." */, 38);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &maxlat);
-            SIGERR(_text + 227080 /* "SPICE(BADLATITUDERANGE)" */, 23);
-            _CHKOUT_core(_text + 226840 /* "ZZLATBOX" */, 8);
+            _CHKIN_core(__text + 226840 /* "ZZLATBOX" */, 8);
+            SETMSG(__text + 227104 /* "Maximum latitude # is more than -pi/2." */, 38);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &maxlat);
+            SIGERR(__text + 227080 /* "SPICE(BADLATITUDERANGE)" */, 23);
+            _CHKOUT_core(__text + 226840 /* "ZZLATBOX" */, 8);
             *lr = lr_value;
             *lt = lt_value;
             *lz = lz_value;
@@ -423,13 +423,13 @@ public unsafe partial class SpiceLib
         //
         midr = outrad - (lr_value / 2);
 
-        CYLREC(&midr, &midlon, Arg(&_d1, minz + (lz_value / 2)), center);
+        CYLREC(&midr, &midlon, Arg(&__d1, minz + (lz_value / 2)), center);
 
         //
         // The radius is the distance from the center of the box
         // to any corner.
         //
-        VPACK(Arg(&_d1, lr_value / 2), Arg(&_d2, lt_value / 2), Arg(&_d3, lz_value / 2), diag);
+        VPACK(Arg(&__d1, lr_value / 2), Arg(&__d2, lt_value / 2), Arg(&__d3, lz_value / 2), diag);
 
         *radius = VNORM(diag);
 
@@ -443,14 +443,14 @@ public unsafe partial class SpiceLib
     private void _ZZLATBOX_scoped(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
     {
         // ZZLATBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZLATBOX_core(bounds, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

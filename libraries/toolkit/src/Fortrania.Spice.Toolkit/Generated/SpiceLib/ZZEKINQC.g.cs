@@ -180,7 +180,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int itrue = 1;
         const int eqvdsz = 6;
         const int chr = 1;
@@ -189,21 +189,21 @@ public unsafe partial class SpiceLib
         int l = 0;
         int room = 0;
         int size = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int length_value = *length;
 
         //
         // Use discovery check-in.
         //
-        ZZEKREQI(eqryi, _text + 181936 /* "INITIALIZED" */, 11, &init);
+        ZZEKREQI(eqryi, __text + 181936 /* "INITIALIZED" */, 11, &init);
 
         if (init != itrue)
         {
-            CHKIN(_text + 181952 /* "ZZEKINQC" */, 8);
-            SETMSG(_text + 181968 /* "Encoded query must be initialized before it may be written." */, 59);
-            SIGERR(_text + 71232 /* "SPICE(NOTINITIALIZED)" */, 21);
-            CHKOUT(_text + 181952 /* "ZZEKINQC" */, 8);
+            CHKIN(__text + 181952 /* "ZZEKINQC" */, 8);
+            SETMSG(__text + 181968 /* "Encoded query must be initialized before it may be written." */, 59);
+            SIGERR(__text + 71232 /* "SPICE(NOTINITIALIZED)" */, 21);
+            CHKOUT(__text + 181952 /* "ZZEKINQC" */, 8);
             return;
         }
 
@@ -212,32 +212,32 @@ public unsafe partial class SpiceLib
         //
         if (length_value < 1)
         {
-            CHKIN(_text + 181952 /* "ZZEKINQC" */, 8);
-            SETMSG(_text + 182032 /* "Length of string value was #; must be > 0." */, 42);
-            ERRINT(_text + 992 /* "#" */, 1, length);
+            CHKIN(__text + 181952 /* "ZZEKINQC" */, 8);
+            SETMSG(__text + 182032 /* "Length of string value was #; must be > 0." */, 42);
+            ERRINT(__text + 992 /* "#" */, 1, length);
             length_value = *length;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 181952 /* "ZZEKINQC" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 181952 /* "ZZEKINQC" */, 8);
             return;
         }
 
         //
         // Get the character free pointer; make sure there's enough room.
         //
-        ZZEKREQI(eqryi, _text + 182080 /* "FREE_CHR" */, 8, &free);
-        ZZEKREQI(eqryi, _text + 182096 /* "CHR_BUF_SIZE" */, 12, &size);
+        ZZEKREQI(eqryi, __text + 182080 /* "FREE_CHR" */, 8, &free);
+        ZZEKREQI(eqryi, __text + 182096 /* "CHR_BUF_SIZE" */, 12, &size);
 
         room = size - free + 1;
 
         if (length_value > room)
         {
-            CHKIN(_text + 181952 /* "ZZEKINQC" */, 8);
-            SETMSG(_text + 182112 /* "Out of room in character portion of encoded query; only # elements were available; # are needed." */, 96);
-            ERRINT(_text + 992 /* "#" */, 1, &room);
-            ERRINT(_text + 992 /* "#" */, 1, length);
+            CHKIN(__text + 181952 /* "ZZEKINQC" */, 8);
+            SETMSG(__text + 182112 /* "Out of room in character portion of encoded query; only # elements were available; # are needed." */, 96);
+            ERRINT(__text + 992 /* "#" */, 1, &room);
+            ERRINT(__text + 992 /* "#" */, 1, length);
             length_value = *length;
-            SIGERR(_text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-            CHKOUT(_text + 181952 /* "ZZEKINQC" */, 8);
+            SIGERR(__text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+            CHKOUT(__text + 181952 /* "ZZEKINQC" */, 8);
             return;
         }
 
@@ -250,7 +250,7 @@ public unsafe partial class SpiceLib
         //
         // Fill in the descriptor.
         //
-        CLEARI(Arg(&_i1, eqvdsz), descr);
+        CLEARI(Arg(&__i1, eqvdsz), descr);
 
         descr[0] = chr;
         descr[1] = *lexbeg;
@@ -261,7 +261,7 @@ public unsafe partial class SpiceLib
         //
         // Update the character free pointer.
         //
-        ZZEKWEQI(_text + 182080 /* "FREE_CHR" */, 8, Arg(&_i1, free + length_value), eqryi);
+        ZZEKWEQI(__text + 182080 /* "FREE_CHR" */, 8, Arg(&__i1, free + length_value), eqryi);
 
         return;
     }

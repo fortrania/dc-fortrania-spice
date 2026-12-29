@@ -234,12 +234,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int locsym = 0;
         int locval = 0;
         int n = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int idx1_value = *idx1;
         int idx2_value = *idx2;
@@ -251,7 +251,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 135896 /* "SYTRNI" */, 6);
+        CHKIN(__text + 135896 /* "SYTRNI" */, 6);
 
         //
         // How many symbols?
@@ -280,23 +280,23 @@ public unsafe partial class SpiceLib
                 //
                 if (idx1_value != idx2_value)
                 {
-                    locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+                    locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
 
                     SWAPI(&tabval[locval + idx1_value - 1 + 5], &tabval[locval + idx2_value - 1 + 5]);
                 }
             }
             else
             {
-                SETMSG(_text + 135840 /* "The first index was *. The second index was *." */, 46);
-                ERRINT(_text + 600 /* "*" */, 1, idx1);
+                SETMSG(__text + 135840 /* "The first index was *. The second index was *." */, 46);
+                ERRINT(__text + 600 /* "*" */, 1, idx1);
                 idx1_value = *idx1;
-                ERRINT(_text + 600 /* "*" */, 1, idx2);
+                ERRINT(__text + 600 /* "*" */, 1, idx2);
                 idx2_value = *idx2;
-                SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
             }
         }
 
-        CHKOUT(_text + 135896 /* "SYTRNI" */, 6);
+        CHKOUT(__text + 135896 /* "SYTRNI" */, 6);
         return;
     }
 }

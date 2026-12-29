@@ -323,38 +323,38 @@ public unsafe partial class InspektMain
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[208];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[208];
+            __locals = __onStack;
         }
-        byte* logfil = _locals;
-        byte* versn = _locals + 127;
-        Assign(logfil, 127, _text + 4064 /* "nsp{0-9}{0-9}{0-9}{0-9}{0-9}.log" */, 32);
-        Assign(versn, 80, _text + 4104 /* "                  Inspekt --- Version 7.23" */, 42);
-        _Support.SETLAN(_text + 4152 /* "ENGLISH" */, 7);
+        byte* logfil = __locals;
+        byte* versn = __locals + 127;
+        Assign(logfil, 127, __text + 4064 /* "nsp{0-9}{0-9}{0-9}{0-9}{0-9}.log" */, 32);
+        Assign(versn, 80, __text + 4104 /* "                  Inspekt --- Version 7.23" */, 42);
+        _Support.SETLAN(__text + 4152 /* "ENGLISH" */, 7);
 
-        _Support.SETEDT(_text + 4160 /* "emacs" */, 5);
+        _Support.SETEDT(__text + 4160 /* "emacs" */, 5);
 
-        _Support.CMLOOP(_text + 4168 /* ";" */, 1, _text + 4176 /* "Inspekt>" */, 8, logfil, 127, versn, 80, &_INSPEKT_base_passes_NSPINT, this, &_INSPEKT_base_passes_PREPRC, this, &_INSPEKT_base_passes_INSPKN, this);
+        _Support.CMLOOP(__text + 4168 /* ";" */, 1, __text + 4176 /* "Inspekt>" */, 8, logfil, 127, versn, 80, &_INSPEKT_base_passes_NSPINT, this, &_INSPEKT_base_passes_PREPRC, this, &_INSPEKT_base_passes_INSPKN, this);
 
-        _SpiceLib.BYEBYE(_text + 4192 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 4192 /* "SUCCESS" */, 7);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _INSPEKT_base_scoped()
     {
         // _INSPEKT_base called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INSPEKT_base_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ACCEPT()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* savok = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(8);
+        int* savok = (int*)(__state + 0);
         savok[0] = 1;
-        _state_ACCEPT = _state;
-        return _state;
+        _state_ACCEPT = __state;
+        return __state;
     }
 
     // $Procedure ACCEPT ( Accept New Long Error Message )
@@ -202,12 +202,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _state = _state_ACCEPT;
-        if (_state == null)
+        byte* __state = _state_ACCEPT;
+        if (__state == null)
         {
-            _state = _load_ACCEPT();
+            __state = _load_ACCEPT();
         }
-        int* savok = (int*)(_state + 0);
+        int* savok = (int*)(__state + 0);
         int accept = 0;
 
         //
@@ -224,12 +224,12 @@ public unsafe partial class SpiceLib
     // $Procedure ALLOWD    (Are Changes of Long Error Message Allowed?)
     public bool ALLOWD()
     {
-        byte* _state = _state_ACCEPT;
-        if (_state == null)
+        byte* __state = _state_ACCEPT;
+        if (__state == null)
         {
-            _state = _load_ACCEPT();
+            __state = _load_ACCEPT();
         }
-        int* savok = (int*)(_state + 0);
+        int* savok = (int*)(__state + 0);
         int allowd = 0;
 
         // $ Abstract

@@ -33,43 +33,43 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CONVRT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1000);
-        int* first = (int*)(_state + 992);
-        byte* units = _state + 0;
-        double* cnvrtn = (double*)(_state + 496);
-        byte* type = _state + 744;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1000);
+        int* first = (int*)(__state + 992);
+        byte* units = __state + 0;
+        double* cnvrtn = (double*)(__state + 496);
+        byte* type = __state + 744;
         first[0] = 1;
-        Assign(units, 16, _text + 5896 /* "RADIANS" */, 7);
-        Assign(units + 16, 16, _text + 18000 /* "DEGREES" */, 7);
-        Assign(units + 32, 16, _text + 18008 /* "ARCMINUTES" */, 10);
-        Assign(units + 48, 16, _text + 5880 /* "ARCSECONDS" */, 10);
-        Assign(units + 64, 16, _text + 18024 /* "HOURANGLE" */, 9);
-        Assign(units + 80, 16, _text + 18040 /* "MINUTEANGLE" */, 11);
-        Assign(units + 96, 16, _text + 18056 /* "SECONDANGLE" */, 11);
+        Assign(units, 16, __text + 5896 /* "RADIANS" */, 7);
+        Assign(units + 16, 16, __text + 18000 /* "DEGREES" */, 7);
+        Assign(units + 32, 16, __text + 18008 /* "ARCMINUTES" */, 10);
+        Assign(units + 48, 16, __text + 5880 /* "ARCSECONDS" */, 10);
+        Assign(units + 64, 16, __text + 18024 /* "HOURANGLE" */, 9);
+        Assign(units + 80, 16, __text + 18040 /* "MINUTEANGLE" */, 11);
+        Assign(units + 96, 16, __text + 18056 /* "SECONDANGLE" */, 11);
         cnvrtn[1] = 1.0;
         cnvrtn[2] = 0.016666666666666666;
         cnvrtn[3] = 0.0002777777777777778;
         cnvrtn[4] = 15.0;
         cnvrtn[5] = 0.25;
         cnvrtn[6] = 0.004166666666666667;
-        Assign(type, 8, _text + 18072 /* "ANGLE" */, 5);
-        Assign(type + 8, 8, _text + 18072 /* "ANGLE" */, 5);
-        Assign(type + 16, 8, _text + 18072 /* "ANGLE" */, 5);
-        Assign(type + 24, 8, _text + 18072 /* "ANGLE" */, 5);
-        Assign(type + 32, 8, _text + 18072 /* "ANGLE" */, 5);
-        Assign(type + 40, 8, _text + 18072 /* "ANGLE" */, 5);
-        Assign(type + 48, 8, _text + 18072 /* "ANGLE" */, 5);
-        Assign(units + 112, 16, _text + 18080 /* "METERS" */, 6);
-        Assign(units + 128, 16, _text + 18088 /* "KM" */, 2);
-        Assign(units + 144, 16, _text + 18096 /* "CM" */, 2);
-        Assign(units + 160, 16, _text + 18104 /* "MM" */, 2);
-        Assign(units + 176, 16, _text + 18112 /* "LIGHTSECS" */, 9);
-        Assign(units + 192, 16, _text + 18128 /* "AU" */, 2);
-        Assign(units + 208, 16, _text + 112 /* "M" */, 1);
-        Assign(units + 224, 16, _text + 18136 /* "KILOMETERS" */, 10);
-        Assign(units + 240, 16, _text + 18152 /* "CENTIMETERS" */, 11);
-        Assign(units + 256, 16, _text + 18168 /* "MILLIMETERS" */, 11);
+        Assign(type, 8, __text + 18072 /* "ANGLE" */, 5);
+        Assign(type + 8, 8, __text + 18072 /* "ANGLE" */, 5);
+        Assign(type + 16, 8, __text + 18072 /* "ANGLE" */, 5);
+        Assign(type + 24, 8, __text + 18072 /* "ANGLE" */, 5);
+        Assign(type + 32, 8, __text + 18072 /* "ANGLE" */, 5);
+        Assign(type + 40, 8, __text + 18072 /* "ANGLE" */, 5);
+        Assign(type + 48, 8, __text + 18072 /* "ANGLE" */, 5);
+        Assign(units + 112, 16, __text + 18080 /* "METERS" */, 6);
+        Assign(units + 128, 16, __text + 18088 /* "KM" */, 2);
+        Assign(units + 144, 16, __text + 18096 /* "CM" */, 2);
+        Assign(units + 160, 16, __text + 18104 /* "MM" */, 2);
+        Assign(units + 176, 16, __text + 18112 /* "LIGHTSECS" */, 9);
+        Assign(units + 192, 16, __text + 18128 /* "AU" */, 2);
+        Assign(units + 208, 16, __text + 112 /* "M" */, 1);
+        Assign(units + 224, 16, __text + 18136 /* "KILOMETERS" */, 10);
+        Assign(units + 240, 16, __text + 18152 /* "CENTIMETERS" */, 11);
+        Assign(units + 256, 16, __text + 18168 /* "MILLIMETERS" */, 11);
         cnvrtn[7] = 1.0;
         cnvrtn[8] = 1000.0;
         cnvrtn[9] = 0.01;
@@ -80,44 +80,44 @@ public unsafe partial class SpiceLib
         cnvrtn[14] = 1000.0;
         cnvrtn[15] = 0.01;
         cnvrtn[16] = 0.001;
-        Assign(type + 56, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 64, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 72, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 80, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 88, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 96, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 104, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 112, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 120, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 128, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(units + 272, 16, _text + 18200 /* "FEET" */, 4);
-        Assign(units + 288, 16, _text + 18208 /* "INCHES" */, 6);
-        Assign(units + 304, 16, _text + 18216 /* "STATUTE_MILES" */, 13);
-        Assign(units + 320, 16, _text + 18232 /* "NAUTICAL_MILES" */, 14);
-        Assign(units + 336, 16, _text + 18248 /* "YARDS" */, 5);
+        Assign(type + 56, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 64, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 72, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 80, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 88, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 96, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 104, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 112, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 120, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 128, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(units + 272, 16, __text + 18200 /* "FEET" */, 4);
+        Assign(units + 288, 16, __text + 18208 /* "INCHES" */, 6);
+        Assign(units + 304, 16, __text + 18216 /* "STATUTE_MILES" */, 13);
+        Assign(units + 320, 16, __text + 18232 /* "NAUTICAL_MILES" */, 14);
+        Assign(units + 336, 16, __text + 18248 /* "YARDS" */, 5);
         cnvrtn[17] = 0.3048;
         cnvrtn[18] = 0.0254;
         cnvrtn[19] = 1609.344;
         cnvrtn[20] = 1852.0;
         cnvrtn[21] = 0.9144;
-        Assign(type + 136, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 144, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 152, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 160, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 168, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(units + 352, 16, _text + 18256 /* "LIGHTYEARS" */, 10);
-        Assign(units + 368, 16, _text + 18272 /* "PARSECS" */, 7);
+        Assign(type + 136, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 144, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 152, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 160, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 168, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(units + 352, 16, __text + 18256 /* "LIGHTYEARS" */, 10);
+        Assign(units + 368, 16, __text + 18272 /* "PARSECS" */, 7);
         cnvrtn[22] = 9460730472580800.0;
         cnvrtn[23] = 30856775797231604.0;
-        Assign(type + 176, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(type + 184, 8, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(units + 384, 16, _text + 18280 /* "SECONDS" */, 7);
-        Assign(units + 400, 16, _text + 18288 /* "MINUTES" */, 7);
-        Assign(units + 416, 16, _text + 18296 /* "HOURS" */, 5);
-        Assign(units + 432, 16, _text + 18304 /* "DAYS" */, 4);
-        Assign(units + 448, 16, _text + 18312 /* "JULIAN_YEARS" */, 12);
-        Assign(units + 464, 16, _text + 18328 /* "TROPICAL_YEARS" */, 14);
-        Assign(units + 480, 16, _text + 18344 /* "YEARS" */, 5);
+        Assign(type + 176, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(type + 184, 8, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(units + 384, 16, __text + 18280 /* "SECONDS" */, 7);
+        Assign(units + 400, 16, __text + 18288 /* "MINUTES" */, 7);
+        Assign(units + 416, 16, __text + 18296 /* "HOURS" */, 5);
+        Assign(units + 432, 16, __text + 18304 /* "DAYS" */, 4);
+        Assign(units + 448, 16, __text + 18312 /* "JULIAN_YEARS" */, 12);
+        Assign(units + 464, 16, __text + 18328 /* "TROPICAL_YEARS" */, 14);
+        Assign(units + 480, 16, __text + 18344 /* "YEARS" */, 5);
         cnvrtn[24] = 1.0;
         cnvrtn[25] = 60.0;
         cnvrtn[26] = 3600.0;
@@ -125,15 +125,15 @@ public unsafe partial class SpiceLib
         cnvrtn[28] = 31557600.0;
         cnvrtn[29] = 31556925.97632;
         cnvrtn[30] = 31557600.0;
-        Assign(type + 192, 8, _text + 18352 /* "TIME" */, 4);
-        Assign(type + 200, 8, _text + 18352 /* "TIME" */, 4);
-        Assign(type + 208, 8, _text + 18352 /* "TIME" */, 4);
-        Assign(type + 216, 8, _text + 18352 /* "TIME" */, 4);
-        Assign(type + 224, 8, _text + 18352 /* "TIME" */, 4);
-        Assign(type + 232, 8, _text + 18352 /* "TIME" */, 4);
-        Assign(type + 240, 8, _text + 18352 /* "TIME" */, 4);
-        _state_CONVRT = _state;
-        return _state;
+        Assign(type + 192, 8, __text + 18352 /* "TIME" */, 4);
+        Assign(type + 200, 8, __text + 18352 /* "TIME" */, 4);
+        Assign(type + 208, 8, __text + 18352 /* "TIME" */, 4);
+        Assign(type + 216, 8, __text + 18352 /* "TIME" */, 4);
+        Assign(type + 224, 8, __text + 18352 /* "TIME" */, 4);
+        Assign(type + 232, 8, __text + 18352 /* "TIME" */, 4);
+        Assign(type + 240, 8, __text + 18352 /* "TIME" */, 4);
+        _state_CONVRT = __state;
+        return __state;
     }
 
     // $Procedure CONVRT ( Convert Units )
@@ -448,30 +448,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int total = 31;
-        byte* _state = _state_CONVRT;
-        if (_state == null)
+        byte* __state = _state_CONVRT;
+        if (__state == null)
         {
-            _state = _load_CONVRT();
+            __state = _load_CONVRT();
         }
-        byte* units = _state + 0;
-        double* cnvrtn = (double*)(_state + 496);
-        byte* type = _state + 744;
-        int* first = (int*)(_state + 992);
-        byte* _locals = _region.Start + 149616;
+        byte* units = __state + 0;
+        double* cnvrtn = (double*)(__state + 496);
+        byte* type = __state + 744;
+        int* first = (int*)(__state + 992);
+        byte* __locals = _region.Start + 149616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* inu = _locals;
-        byte* outu = _locals + 16;
+        byte* inu = __locals;
+        byte* outu = __locals + 16;
         int i = 0;
         int j = 0;
         double temp = 0;
-        byte* _s1 = _locals + 32;
-        int _i1 = 0;
+        byte* __s1 = __locals + 32;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -483,7 +483,7 @@ public unsafe partial class SpiceLib
             *first = first_value;
             return;
         }
-        _CHKIN_core(_text + 18360 /* "CONVRT" */, 6);
+        _CHKIN_core(__text + 18360 /* "CONVRT" */, 6);
 
         if (first_value != 0)
         {
@@ -494,38 +494,38 @@ public unsafe partial class SpiceLib
         UCASE(@in, in_len, inu, 16);
         UCASE(@out, out_len, outu, 16);
 
-        i = ISRCHC(inu, 16, Arg(&_i1, total), units, 16);
-        j = ISRCHC(outu, 16, Arg(&_i1, total), units, 16);
+        i = ISRCHC(inu, 16, Arg(&__i1, total), units, 16);
+        j = ISRCHC(outu, 16, Arg(&__i1, total), units, 16);
 
         if ((i == 0) || (j == 0))
         {
             if ((i == 0) && (j == 0))
             {
-                SETMSG(Concat(_s1, 101).Add(_text + 18368 /* "CONVRT: Neither the input units " */, 32).Add(inu, 16).Add(_text + 18408 /* "nor the output units " */, 21).Add(outu, 16).Add(_text + 18432 /* "were recognized." */, 16).End(&_i1), _i1);
+                SETMSG(Concat(__s1, 101).Add(__text + 18368 /* "CONVRT: Neither the input units " */, 32).Add(inu, 16).Add(__text + 18408 /* "nor the output units " */, 21).Add(outu, 16).Add(__text + 18432 /* "were recognized." */, 16).End(&__i1), __i1);
 
-                SIGERR(_text + 18456 /* "SPICE(UNITSNOTREC)" */, 18);
+                SIGERR(__text + 18456 /* "SPICE(UNITSNOTREC)" */, 18);
 
-                _CHKOUT_core(_text + 18360 /* "CONVRT" */, 6);
+                _CHKOUT_core(__text + 18360 /* "CONVRT" */, 6);
                 *first = first_value;
                 return;
             }
             else if (i == 0)
             {
-                SETMSG(Concat(_s1, 56).Add(_text + 18480 /* "CONVRT: Input units " */, 20).Add(inu, 16).Add(_text + 18504 /* " were not recognized" */, 20).End(&_i1), _i1);
+                SETMSG(Concat(__s1, 56).Add(__text + 18480 /* "CONVRT: Input units " */, 20).Add(inu, 16).Add(__text + 18504 /* " were not recognized" */, 20).End(&__i1), __i1);
 
-                SIGERR(_text + 18456 /* "SPICE(UNITSNOTREC)" */, 18);
+                SIGERR(__text + 18456 /* "SPICE(UNITSNOTREC)" */, 18);
 
-                _CHKOUT_core(_text + 18360 /* "CONVRT" */, 6);
+                _CHKOUT_core(__text + 18360 /* "CONVRT" */, 6);
                 *first = first_value;
                 return;
             }
             else if (j == 0)
             {
-                SETMSG(Concat(_s1, 57).Add(_text + 18528 /* "CONVRT: Output units " */, 21).Add(outu, 16).Add(_text + 18504 /* " were not recognized" */, 20).End(&_i1), _i1);
+                SETMSG(Concat(__s1, 57).Add(__text + 18528 /* "CONVRT: Output units " */, 21).Add(outu, 16).Add(__text + 18504 /* " were not recognized" */, 20).End(&__i1), __i1);
 
-                SIGERR(_text + 18456 /* "SPICE(UNITSNOTREC)" */, 18);
+                SIGERR(__text + 18456 /* "SPICE(UNITSNOTREC)" */, 18);
 
-                _CHKOUT_core(_text + 18360 /* "CONVRT" */, 6);
+                _CHKOUT_core(__text + 18360 /* "CONVRT" */, 6);
                 *first = first_value;
                 return;
             }
@@ -533,11 +533,11 @@ public unsafe partial class SpiceLib
 
         if (!IsEqual(type + (i - 1) * 8, 8, type + (j - 1) * 8, 8))
         {
-            SETMSG(Concat(_s1, 123).Add(_text + 18552 /* "CONVRT: Incompatible units. You are attempting to convert " */, 58).Add(inu, 16).Add(_text + 18616 /* "type: " */, 6).Add(type + (i - 1) * 8, 8).Add(_text + 18624 /* " to " */, 4).Add(outu, 16).Add(_text + 18616 /* "type: " */, 6).Add(type + (j - 1) * 8, 8).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
+            SETMSG(Concat(__s1, 123).Add(__text + 18552 /* "CONVRT: Incompatible units. You are attempting to convert " */, 58).Add(inu, 16).Add(__text + 18616 /* "type: " */, 6).Add(type + (i - 1) * 8, 8).Add(__text + 18624 /* " to " */, 4).Add(outu, 16).Add(__text + 18616 /* "type: " */, 6).Add(type + (j - 1) * 8, 8).Add(__text + 2680 /* "." */, 1).End(&__i1), __i1);
 
-            SIGERR(_text + 18632 /* "SPICE(INCOMPATIBLEUNITS)" */, 24);
+            SIGERR(__text + 18632 /* "SPICE(INCOMPATIBLEUNITS)" */, 24);
 
-            _CHKOUT_core(_text + 18360 /* "CONVRT" */, 6);
+            _CHKOUT_core(__text + 18360 /* "CONVRT" */, 6);
             *first = first_value;
             return;
         }
@@ -545,7 +545,7 @@ public unsafe partial class SpiceLib
         temp = *x * cnvrtn[i - 1];
         *y = temp / cnvrtn[j - 1];
 
-        _CHKOUT_core(_text + 18360 /* "CONVRT" */, 6);
+        _CHKOUT_core(__text + 18360 /* "CONVRT" */, 6);
         *first = first_value;
         return;
     }
@@ -554,14 +554,14 @@ public unsafe partial class SpiceLib
     private void _CONVRT_scoped(double* x, byte* @in, int in_len, byte* @out, int out_len, double* y)
     {
         // CONVRT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CONVRT_core(x, @in, in_len, @out, out_len, y);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

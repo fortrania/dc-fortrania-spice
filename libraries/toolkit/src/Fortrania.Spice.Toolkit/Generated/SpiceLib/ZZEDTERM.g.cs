@@ -279,49 +279,49 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxitr = 10;
-        byte* _locals = _region.Start + 96;
+        byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[400];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[400];
+            __locals = __onStack;
         }
-        byte* loctyp = _locals + 344;
+        byte* loctyp = __locals + 344;
         double angerr = 0;
         double angle = 0;
         double d = 0;
         double delta = 0;
-        double* dir = (double*)_locals;
-        double* e = (double*)(_locals + 24);
+        double* dir = (double*)__locals;
+        double* e = (double*)(__locals + 24);
         double inang = 0;
         double lambda = 0;
         double maxrad = 0;
         double minrad = 0;
-        double* offset = (double*)(_locals + 48);
+        double* offset = (double*)(__locals + 48);
         double outang = 0;
-        double* plane = (double*)(_locals + 72);
+        double* plane = (double*)(__locals + 72);
         double plcons = 0;
         double prvang = 0;
         double prvdif = 0;
         double rmax = 0;
         double rmin = 0;
         double s = 0;
-        double* srcpt = (double*)(_locals + 104);
+        double* srcpt = (double*)(__locals + 104);
         double theta = 0;
-        double* trans = (double*)(_locals + 128);
-        double* v = (double*)(_locals + 200);
-        double* vtemp = (double*)(_locals + 224);
-        double* vtx = (double*)(_locals + 248);
-        double* x = (double*)(_locals + 272);
-        double* y = (double*)(_locals + 296);
-        double* z = (double*)(_locals + 320);
+        double* trans = (double*)(__locals + 128);
+        double* v = (double*)(__locals + 200);
+        double* vtemp = (double*)(__locals + 224);
+        double* vtx = (double*)(__locals + 248);
+        double* x = (double*)(__locals + 272);
+        double* y = (double*)(__locals + 296);
+        double* z = (double*)(__locals + 320);
         int i = 0;
         int nitr = 0;
         int umbral = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -337,7 +337,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 177104 /* "ZZEDTERM" */, 8);
+        _CHKIN_core(__text + 177104 /* "ZZEDTERM" */, 8);
 
         //
         // Check the terminator type.
@@ -345,20 +345,20 @@ public unsafe partial class SpiceLib
         LJUST(type, type_len, loctyp, 50);
         UCASE(loctyp, 50, loctyp, 50);
 
-        if (IsEqual(loctyp, 50, _text + 138520 /* "UMBRAL" */, 6))
+        if (IsEqual(loctyp, 50, __text + 138520 /* "UMBRAL" */, 6))
         {
             umbral = 1;
         }
-        else if (IsEqual(loctyp, 50, _text + 138528 /* "PENUMBRAL" */, 9))
+        else if (IsEqual(loctyp, 50, __text + 138528 /* "PENUMBRAL" */, 9))
         {
             umbral = 0;
         }
         else
         {
-            SETMSG(_text + 177120 /* "Terminator type must be UMBRAL or PENUMBRAL but was actually #." */, 63);
-            _ERRCH_core(_text + 992 /* "#" */, 1, type, type_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 177104 /* "ZZEDTERM" */, 8);
+            SETMSG(__text + 177120 /* "Terminator type must be UMBRAL or PENUMBRAL but was actually #." */, 63);
+            _ERRCH_core(__text + 992 /* "#" */, 1, type, type_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 177104 /* "ZZEDTERM" */, 8);
             return;
         }
 
@@ -367,11 +367,11 @@ public unsafe partial class SpiceLib
         //
         if (npts_value < 1)
         {
-            SETMSG(_text + 177184 /* "Set must contain at least one point; NPTS  = #." */, 47);
-            _ERRINT_core(_text + 992 /* "#" */, 1, npts);
+            SETMSG(__text + 177184 /* "Set must contain at least one point; NPTS  = #." */, 47);
+            _ERRINT_core(__text + 992 /* "#" */, 1, npts);
             npts_value = *npts;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            _CHKOUT_core(_text + 177104 /* "ZZEDTERM" */, 8);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            _CHKOUT_core(__text + 177104 /* "ZZEDTERM" */, 8);
             return;
         }
 
@@ -380,15 +380,15 @@ public unsafe partial class SpiceLib
         //
         if ((a_value <= 0.0) || (b_value <= 0.0) || (c_value <= 0.0))
         {
-            SETMSG(_text + 46864 /* "Semi-axis lengths:  A = #, B = #, C = #. " */, 41);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
+            SETMSG(__text + 46864 /* "Semi-axis lengths:  A = #, B = #, C = #. " */, 41);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
             c_value = *c;
-            SIGERR(_text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
-            _CHKOUT_core(_text + 177104 /* "ZZEDTERM" */, 8);
+            SIGERR(__text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
+            _CHKOUT_core(__text + 177104 /* "ZZEDTERM" */, 8);
             return;
         }
 
@@ -397,11 +397,11 @@ public unsafe partial class SpiceLib
         //
         if (srcrad_value <= 0.0)
         {
-            SETMSG(_text + 177232 /* "Light source must have positive radius; actual radius was #." */, 60);
-            _ERRDP_core(_text + 992 /* "#" */, 1, srcrad);
+            SETMSG(__text + 177232 /* "Light source must have positive radius; actual radius was #." */, 60);
+            _ERRDP_core(__text + 992 /* "#" */, 1, srcrad);
             srcrad_value = *srcrad;
-            SIGERR(_text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
-            _CHKOUT_core(_text + 177104 /* "ZZEDTERM" */, 8);
+            SIGERR(__text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
+            _CHKOUT_core(__text + 177104 /* "ZZEDTERM" */, 8);
             return;
         }
 
@@ -419,14 +419,14 @@ public unsafe partial class SpiceLib
             //
             // The light source is too close.
             //
-            SETMSG(_text + 177296 /* "Light source intersects outer bounding sphere of the ellipsoid.  Light source radius = #; ellipsoid's longest axis = #; sum = #; distance between centers = #." */, 158);
-            _ERRDP_core(_text + 992 /* "#" */, 1, srcrad);
+            SETMSG(__text + 177296 /* "Light source intersects outer bounding sphere of the ellipsoid.  Light source radius = #; ellipsoid's longest axis = #; sum = #; distance between centers = #." */, 158);
+            _ERRDP_core(__text + 992 /* "#" */, 1, srcrad);
             srcrad_value = *srcrad;
-            _ERRDP_core(_text + 992 /* "#" */, 1, &rmax);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, srcrad_value + rmax));
-            _ERRDP_core(_text + 992 /* "#" */, 1, &d);
-            SIGERR(_text + 177456 /* "SPICE(OBJECTSTOOCLOSE)" */, 22);
-            _CHKOUT_core(_text + 177104 /* "ZZEDTERM" */, 8);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &rmax);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, srcrad_value + rmax));
+            _ERRDP_core(__text + 992 /* "#" */, 1, &d);
+            SIGERR(__text + 177456 /* "SPICE(OBJECTSTOOCLOSE)" */, 22);
+            _CHKOUT_core(__text + 177104 /* "ZZEDTERM" */, 8);
             return;
         }
 
@@ -492,8 +492,8 @@ public unsafe partial class SpiceLib
         //
         // Generate the terminator points.
         //
-        int _last1 = npts_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = npts_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             theta = (i - 1) * delta;
 
@@ -502,7 +502,7 @@ public unsafe partial class SpiceLib
             // the X-Y plane of the frame produced by FRAME
             // and corresponding to the angle THETA.
             //
-            LATREC(srcrad, &theta, Arg(&_d1, 0.0), srcpt);
+            LATREC(srcrad, &theta, Arg(&__d1, 0.0), srcpt);
             srcrad_value = *srcrad;
 
             //
@@ -526,10 +526,10 @@ public unsafe partial class SpiceLib
             prvang = angle + HALFPI();
             nitr = 0;
 
-            while ((nitr <= maxitr) && (TOUCHD(Arg(&_d1, Math.Abs(angle - prvang))) < prvdif))
+            while ((nitr <= maxitr) && (TOUCHD(Arg(&__d1, Math.Abs(angle - prvang))) < prvdif))
             {
                 nitr = nitr + 1;
-                prvdif = TOUCHD(Arg(&_d1, Math.Abs(angle - prvang)));
+                prvdif = TOUCHD(Arg(&__d1, Math.Abs(angle - prvang)));
                 prvang = angle;
 
                 //
@@ -604,11 +604,11 @@ public unsafe partial class SpiceLib
                 // Having lambda we can compute E.
                 //
 
-                VPACK(Arg(&_d1, a_value * dir[0]), Arg(&_d2, b_value * dir[1]), Arg(&_d3, c_value * dir[2]), v);
+                VPACK(Arg(&__d1, a_value * dir[0]), Arg(&__d2, b_value * dir[1]), Arg(&__d3, c_value * dir[2]), v);
 
                 lambda = 1.0 / VNORM(v);
 
-                VPACK(Arg(&_d1, a_value * v[0]), Arg(&_d2, b_value * v[1]), Arg(&_d3, c_value * v[2]), e);
+                VPACK(Arg(&__d1, a_value * v[0]), Arg(&__d2, b_value * v[1]), Arg(&__d3, c_value * v[2]), e);
 
                 VSCL(&lambda, e, &trmpts[i * 3 - 3]);
 
@@ -649,7 +649,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 177104 /* "ZZEDTERM" */, 8);
+        _CHKOUT_core(__text + 177104 /* "ZZEDTERM" */, 8);
         return;
     }
 
@@ -657,14 +657,14 @@ public unsafe partial class SpiceLib
     private void _ZZEDTERM_scoped(byte* type, int type_len, double* a, double* b, double* c, double* srcrad, double* srcpos, int* npts, double* trmpts)
     {
         // ZZEDTERM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEDTERM_core(type, type_len, a, b, c, srcrad, srcpos, npts, trmpts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

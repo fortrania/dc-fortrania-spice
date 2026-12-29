@@ -284,34 +284,34 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int crlen = 1024;
         const int cbflen = 4;
         const int bufsiz = 1024;
         const int bcbpos = 1;
         const int ecbpos = 4;
-        byte* _locals = _region.Start + 8;
+        byte* __locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1240];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1248;
+        byte* __large = _region.Start + 1248;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[16384];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[16384];
+            __large = __largeOnStack;
         }
-        byte* cbuffr = _large + 12288;
-        byte* crecrd = _locals;
-        byte* idword = _locals + 1024;
-        byte* ifname = _locals + 1032;
-        byte* line = _locals + 1092;
-        double* dbuffr = (double*)_large;
+        byte* cbuffr = __large + 12288;
+        byte* crecrd = __locals;
+        byte* idword = __locals + 1024;
+        byte* ifname = __locals + 1032;
+        byte* line = __locals + 1092;
+        double* dbuffr = (double*)__large;
         int daslun = 0;
         int dtabeg = 0;
         int handle = 0;
-        int* ibuffr = (int*)(_large + 8192);
+        int* ibuffr = (int*)(__large + 8192);
         int iostat = 0;
         int ncdata = 0;
         int nddata = 0;
@@ -324,10 +324,10 @@ public unsafe partial class SpiceLib
         int numdta = 0;
         int numlft = 0;
         int recno = 0;
-        byte* _s1 = _locals + 1172;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* __s1 = __locals + 1172;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int xfrlun_value = *xfrlun;
 
@@ -340,7 +340,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 27568 /* "DASBT" */, 5);
+            _CHKIN_core(__text + 27568 /* "DASBT" */, 5);
         }
 
         //
@@ -491,7 +491,7 @@ public unsafe partial class SpiceLib
             // If an error occurred while opening the file check out and
             // return to the caller.
             //
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -505,7 +505,7 @@ public unsafe partial class SpiceLib
         // unit. We need the logical unit so that we can read the reserved
         // records and the comment records.
         //
-        _ZZDDHHLU_core(&handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &daslun);
+        _ZZDDHHLU_core(&handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &daslun);
 
         if (FAILED())
         {
@@ -515,7 +515,7 @@ public unsafe partial class SpiceLib
             // out and return.
             //
             _DASCLS_core(&handle);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -531,12 +531,12 @@ public unsafe partial class SpiceLib
             // Set the error message, close the file, signal the error, and
             // exit.
             //
-            SETMSG(_text + 27576 /* "The number of reserved characters was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 124);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nresvc);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &daslun);
+            SETMSG(__text + 27576 /* "The number of reserved characters was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 124);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nresvc);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &daslun);
             _DASCLS_core(&handle);
-            SIGERR(_text + 27704 /* "SPICE(BADDASFILE)" */, 17);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            SIGERR(__text + 27704 /* "SPICE(BADDASFILE)" */, 17);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -546,12 +546,12 @@ public unsafe partial class SpiceLib
             // Set the error message, close the file, signal the error, and
             // exit.
             //
-            SETMSG(_text + 27728 /* "The number of reserved records was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 121);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nresvr);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &daslun);
+            SETMSG(__text + 27728 /* "The number of reserved records was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 121);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nresvr);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &daslun);
             _DASCLS_core(&handle);
-            SIGERR(_text + 27704 /* "SPICE(BADDASFILE)" */, 17);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            SIGERR(__text + 27704 /* "SPICE(BADDASFILE)" */, 17);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -563,9 +563,9 @@ public unsafe partial class SpiceLib
         // for other purposes. Right now, it simply contains an expanded
         // description of the file format version information ``word.''
         //
-        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-        _writer1.Write(_text + 27856 /* "DASETF NAIF DAS ENCODED TRANSFER FILE" */, 37);
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        __writer1.Write(__text + 27856 /* "DASETF NAIF DAS ENCODED TRANSFER FILE" */, 37);
+        iostat = __writer1.End();
 
         if (iostat != 0)
         {
@@ -574,21 +574,21 @@ public unsafe partial class SpiceLib
             // appropriate error message, and return to the caller.
             //
             _DASCLS_core(&handle);
-            SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
         //
         // Write the DAS ID word to the DAS transfer file.
         //
-        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-        _writer2.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        __writer2.Write(Concat(__s1, 10).Add(__text + 480 /* "'" */, 1).Add(idword, 8).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+        iostat = __writer2.End();
 
         if (iostat != 0)
         {
@@ -597,12 +597,12 @@ public unsafe partial class SpiceLib
             // appropriate error message, and return to the caller.
             //
             _DASCLS_core(&handle);
-            SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -610,9 +610,9 @@ public unsafe partial class SpiceLib
         // Write the internal file name of the DAS file to the DAS transfer
         // file.
         //
-        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-        _writer3.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _writer3.End();
+        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        __writer3.Write(Concat(__s1, 62).Add(__text + 480 /* "'" */, 1).Add(ifname, 60).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+        iostat = __writer3.End();
 
         if (iostat != 0)
         {
@@ -621,12 +621,12 @@ public unsafe partial class SpiceLib
             // appropriate error message, and return to the caller.
             //
             _DASCLS_core(&handle);
-            SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -634,9 +634,9 @@ public unsafe partial class SpiceLib
         // Write the number of reserved records and reserved characters to
         // the DAS transfer file.
         //
-        WRENCI(xfrlun, Arg(&_i1, 1), &nresvr);
+        WRENCI(xfrlun, Arg(&__i1, 1), &nresvr);
         xfrlun_value = *xfrlun;
-        WRENCI(xfrlun, Arg(&_i1, 1), &nresvc);
+        WRENCI(xfrlun, Arg(&__i1, 1), &nresvc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -647,7 +647,7 @@ public unsafe partial class SpiceLib
             // the binary file, then check out and return.
             //
             _DASCLS_core(&handle);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -655,9 +655,9 @@ public unsafe partial class SpiceLib
         // Write the number of comment records and comment characters to
         // the DAS transfer file.
         //
-        WRENCI(xfrlun, Arg(&_i1, 1), &ncomr);
+        WRENCI(xfrlun, Arg(&__i1, 1), &ncomr);
         xfrlun_value = *xfrlun;
-        WRENCI(xfrlun, Arg(&_i1, 1), &ncomc);
+        WRENCI(xfrlun, Arg(&__i1, 1), &ncomc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -668,7 +668,7 @@ public unsafe partial class SpiceLib
             // the binary file, then check out and return.
             //
             _DASCLS_core(&handle);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -690,7 +690,7 @@ public unsafe partial class SpiceLib
             //
             // Write out the comment records, one at a time.
             //
-            Assign(crecrd, 1024, _text + 488 /* " " */, 1);
+            Assign(crecrd, 1024, __text + 488 /* " " */, 1);
             numlft = ncomc;
             numblk = 0;
             recno = 1 + nresvr;
@@ -713,12 +713,12 @@ public unsafe partial class SpiceLib
                 // Write out the begin comment block marker and the number of
                 // comment characters.
                 //
-                Assign(line, 80, _text + 27952 /* "BEGIN_COMMENT_BLOCK # #" */, 23);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer4 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer4.Write(line, RTRIM(line, 80));
-                iostat = _writer4.End();
+                Assign(line, 80, __text + 27952 /* "BEGIN_COMMENT_BLOCK # #" */, 23);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer4.Write(line, RTRIM(line, 80));
+                iostat = __writer4.End();
 
                 if (iostat != 0)
                 {
@@ -727,19 +727,19 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
                 //
                 // Read a comment record and then encode and write it.
                 //
-                DASIOC(_text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
+                DASIOC(__text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
                 WRENCC(xfrlun, &numdta, crecrd, 1024);
                 xfrlun_value = *xfrlun;
 
@@ -753,7 +753,7 @@ public unsafe partial class SpiceLib
                     // that we opened and then return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -761,12 +761,12 @@ public unsafe partial class SpiceLib
                 // Write out the end comment block marker and the number of
                 // comment characters.
                 //
-                Assign(line, 80, _text + 27976 /* "END_COMMENT_BLOCK # #" */, 21);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer5 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer5.Write(line, RTRIM(line, 80));
-                iostat = _writer5.End();
+                Assign(line, 80, __text + 27976 /* "END_COMMENT_BLOCK # #" */, 21);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer5.Write(line, RTRIM(line, 80));
+                iostat = __writer5.End();
 
                 if (iostat != 0)
                 {
@@ -775,12 +775,12 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -795,12 +795,12 @@ public unsafe partial class SpiceLib
             // Write out the number of comment blocks processed, and the
             // count of comment characters
             //
-            Assign(line, 80, _text + 28000 /* "TOTAL_COMMENT_BLOCKS # #" */, 24);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &ncomc, line, 80);
-            var _writer6 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _writer6.Write(line, RTRIM(line, 80));
-            iostat = _writer6.End();
+            Assign(line, 80, __text + 28000 /* "TOTAL_COMMENT_BLOCKS # #" */, 24);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &ncomc, line, 80);
+            var __writer6 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            __writer6.Write(line, RTRIM(line, 80));
+            iostat = __writer6.End();
 
             if (iostat != 0)
             {
@@ -809,12 +809,12 @@ public unsafe partial class SpiceLib
                 // appropriate error message, and return to the caller.
                 //
                 _DASCLS_core(&handle);
-                SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                 xfrlun_value = *xfrlun;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                 return;
             }
         }
@@ -830,11 +830,11 @@ public unsafe partial class SpiceLib
         // useful in determining which data types to expect in the DAS
         // transfer file when converting it back to binary.
         //
-        WRENCI(xfrlun, Arg(&_i1, 1), &ncdata);
+        WRENCI(xfrlun, Arg(&__i1, 1), &ncdata);
         xfrlun_value = *xfrlun;
-        WRENCI(xfrlun, Arg(&_i1, 1), &nddata);
+        WRENCI(xfrlun, Arg(&__i1, 1), &nddata);
         xfrlun_value = *xfrlun;
-        WRENCI(xfrlun, Arg(&_i1, 1), &nidata);
+        WRENCI(xfrlun, Arg(&__i1, 1), &nidata);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -845,7 +845,7 @@ public unsafe partial class SpiceLib
             // check out and return.
             //
             _DASCLS_core(&handle);
-            _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+            _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
             return;
         }
 
@@ -876,12 +876,12 @@ public unsafe partial class SpiceLib
                 // Write out the begin data block identifier, the block
                 // number, and the data count for the block.
                 //
-                Assign(line, 80, _text + 28032 /* "BEGIN_CHARACTER_BLOCK # #" */, 25);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer7 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer7.Write(line, RTRIM(line, 80));
-                iostat = _writer7.End();
+                Assign(line, 80, __text + 28032 /* "BEGIN_CHARACTER_BLOCK # #" */, 25);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer7.Write(line, RTRIM(line, 80));
+                iostat = __writer7.End();
 
                 if (iostat != 0)
                 {
@@ -890,12 +890,12 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -904,7 +904,7 @@ public unsafe partial class SpiceLib
                 // beginning and ending indices into the array, inclusive: thus
                 // the subtraction of 1 in the call.
                 //
-                DASRDC(&handle, &dtabeg, Arg(&_i1, dtabeg + numdta - 1), Arg(&_i2, bcbpos), Arg(&_i3, ecbpos), cbuffr, 4);
+                DASRDC(&handle, &dtabeg, Arg(&__i1, dtabeg + numdta - 1), Arg(&__i2, bcbpos), Arg(&__i3, ecbpos), cbuffr, 4);
 
                 //
                 // Encode and write out a buffer of characters.
@@ -922,7 +922,7 @@ public unsafe partial class SpiceLib
                     // that we opened and then return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -930,12 +930,12 @@ public unsafe partial class SpiceLib
                 // Write out the end data block identifier, the block number,
                 // and the data count for the block.
                 //
-                Assign(line, 80, _text + 28064 /* "END_CHARACTER_BLOCK # #" */, 23);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer8 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer8.Write(line, RTRIM(line, 80));
-                iostat = _writer8.End();
+                Assign(line, 80, __text + 28064 /* "END_CHARACTER_BLOCK # #" */, 23);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer8.Write(line, RTRIM(line, 80));
+                iostat = __writer8.End();
 
                 if (iostat != 0)
                 {
@@ -944,12 +944,12 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -965,12 +965,12 @@ public unsafe partial class SpiceLib
             // Write out the number of character data blocks processed
             // processed, and the count of double precision data items.
             //
-            Assign(line, 80, _text + 28088 /* "TOTAL_CHARACTER_BLOCKS # #" */, 26);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &ncdata, line, 80);
-            var _writer9 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _writer9.Write(line, RTRIM(line, 80));
-            iostat = _writer9.End();
+            Assign(line, 80, __text + 28088 /* "TOTAL_CHARACTER_BLOCKS # #" */, 26);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &ncdata, line, 80);
+            var __writer9 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            __writer9.Write(line, RTRIM(line, 80));
+            iostat = __writer9.End();
 
             if (iostat != 0)
             {
@@ -979,12 +979,12 @@ public unsafe partial class SpiceLib
                 // appropriate error message, and return to the caller.
                 //
                 _DASCLS_core(&handle);
-                SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                 xfrlun_value = *xfrlun;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                 return;
             }
         }
@@ -1016,12 +1016,12 @@ public unsafe partial class SpiceLib
                 // Write out the begin data block identifier, the block
                 // number, and the data count for the block.
                 //
-                Assign(line, 80, _text + 28120 /* "BEGIN_DP_BLOCK # #" */, 18);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer10 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer10.Write(line, RTRIM(line, 80));
-                iostat = _writer10.End();
+                Assign(line, 80, __text + 28120 /* "BEGIN_DP_BLOCK # #" */, 18);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer10 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer10.Write(line, RTRIM(line, 80));
+                iostat = __writer10.End();
 
                 if (iostat != 0)
                 {
@@ -1030,12 +1030,12 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -1044,7 +1044,7 @@ public unsafe partial class SpiceLib
                 // specified by beginning and ending indices into the array,
                 // inclusive: thus the subtraction of 1 in the call.
                 //
-                DASRDD(&handle, &dtabeg, Arg(&_i1, dtabeg + numdta - 1), dbuffr);
+                DASRDD(&handle, &dtabeg, Arg(&__i1, dtabeg + numdta - 1), dbuffr);
 
                 //
                 // Encode and write out a buffer of double precision numbers.
@@ -1062,7 +1062,7 @@ public unsafe partial class SpiceLib
                     // that we opened and then return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -1070,12 +1070,12 @@ public unsafe partial class SpiceLib
                 // Write out the end data block identifier, the block number,
                 // and the data count for the block.
                 //
-                Assign(line, 80, _text + 28144 /* "END_DP_BLOCK # #" */, 16);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer11 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer11.Write(line, RTRIM(line, 80));
-                iostat = _writer11.End();
+                Assign(line, 80, __text + 28144 /* "END_DP_BLOCK # #" */, 16);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer11 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer11.Write(line, RTRIM(line, 80));
+                iostat = __writer11.End();
 
                 if (iostat != 0)
                 {
@@ -1084,12 +1084,12 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -1105,12 +1105,12 @@ public unsafe partial class SpiceLib
             // Write out the number of double precision processed data blocks
             // processed, and the count of double precision data items.
             //
-            Assign(line, 80, _text + 28168 /* "TOTAL_DP_BLOCKS # #" */, 19);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &nddata, line, 80);
-            var _writer12 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _writer12.Write(line, RTRIM(line, 80));
-            iostat = _writer12.End();
+            Assign(line, 80, __text + 28168 /* "TOTAL_DP_BLOCKS # #" */, 19);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &nddata, line, 80);
+            var __writer12 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            __writer12.Write(line, RTRIM(line, 80));
+            iostat = __writer12.End();
 
             if (iostat != 0)
             {
@@ -1119,12 +1119,12 @@ public unsafe partial class SpiceLib
                 // appropriate error message, and return to the caller.
                 //
                 _DASCLS_core(&handle);
-                SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                 xfrlun_value = *xfrlun;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                 return;
             }
         }
@@ -1156,12 +1156,12 @@ public unsafe partial class SpiceLib
                 // Write out the begin data block identifier, the block number,
                 // and the data count for the block.
                 //
-                Assign(line, 80, _text + 28192 /* "BEGIN_INTEGER_BLOCK # #" */, 23);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer13 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer13.Write(line, RTRIM(line, 80));
-                iostat = _writer13.End();
+                Assign(line, 80, __text + 28192 /* "BEGIN_INTEGER_BLOCK # #" */, 23);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer13 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer13.Write(line, RTRIM(line, 80));
+                iostat = __writer13.End();
 
                 if (iostat != 0)
                 {
@@ -1170,12 +1170,12 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -1184,7 +1184,7 @@ public unsafe partial class SpiceLib
                 // beginning and ending indices into the array,inclusive: thus
                 // the subtraction of 1 in the call.
                 //
-                DASRDI(&handle, &dtabeg, Arg(&_i1, dtabeg + numdta - 1), ibuffr);
+                DASRDI(&handle, &dtabeg, Arg(&__i1, dtabeg + numdta - 1), ibuffr);
 
                 //
                 // Encode and write out a buffer of integers.
@@ -1202,7 +1202,7 @@ public unsafe partial class SpiceLib
                     // that we opened and then return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -1210,12 +1210,12 @@ public unsafe partial class SpiceLib
                 // Write out the end data block identifier, the block number,
                 // and the data count for the block.
                 //
-                Assign(line, 80, _text + 28216 /* "END_INTEGER_BLOCK # #" */, 21);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                var _writer14 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _writer14.Write(line, RTRIM(line, 80));
-                iostat = _writer14.End();
+                Assign(line, 80, __text + 28216 /* "END_INTEGER_BLOCK # #" */, 21);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                var __writer14 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                __writer14.Write(line, RTRIM(line, 80));
+                iostat = __writer14.End();
 
                 if (iostat != 0)
                 {
@@ -1224,12 +1224,12 @@ public unsafe partial class SpiceLib
                     // appropriate error message, and return to the caller.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                     return;
                 }
 
@@ -1245,12 +1245,12 @@ public unsafe partial class SpiceLib
             // Write out the number of processed integer data blocks
             // processed, and the count of double precision data items.
             //
-            Assign(line, 80, _text + 28240 /* "TOTAL_INTEGER_BLOCKS # #" */, 24);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
-            _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &nidata, line, 80);
-            var _writer15 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _writer15.Write(line, RTRIM(line, 80));
-            iostat = _writer15.End();
+            Assign(line, 80, __text + 28240 /* "TOTAL_INTEGER_BLOCKS # #" */, 24);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
+            _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &nidata, line, 80);
+            var __writer15 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            __writer15.Write(line, RTRIM(line, 80));
+            iostat = __writer15.End();
 
             if (iostat != 0)
             {
@@ -1259,12 +1259,12 @@ public unsafe partial class SpiceLib
                 // appropriate error message, and return to the caller.
                 //
                 _DASCLS_core(&handle);
-                SETMSG(_text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                SETMSG(__text + 27896 /* "Error writing to the DAS transfer file: #. IOSTAT = #." */, 54);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                 xfrlun_value = *xfrlun;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
                 return;
             }
         }
@@ -1274,7 +1274,7 @@ public unsafe partial class SpiceLib
         //
         _DASCLS_core(&handle);
 
-        _CHKOUT_core(_text + 27568 /* "DASBT" */, 5);
+        _CHKOUT_core(__text + 27568 /* "DASBT" */, 5);
         return;
     }
 
@@ -1282,14 +1282,14 @@ public unsafe partial class SpiceLib
     private void _DASBT_scoped(byte* binfil, int binfil_len, int* xfrlun)
     {
         // DASBT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASBT_core(binfil, binfil_len, xfrlun);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

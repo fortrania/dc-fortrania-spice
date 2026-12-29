@@ -315,35 +315,35 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int crlen = 1024;
         const int bufsiz = 1024;
         const int cbflen = 4;
         const int bcbpos = 1;
         const int ecbpos = 4;
-        byte* _locals = _region.Start + 264;
+        byte* __locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2200];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2200];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2464;
+        byte* __large = _region.Start + 2464;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[16384];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[16384];
+            __large = __largeOnStack;
         }
-        byte* cbuffr = _large + 12288;
-        byte* crecrd = _locals;
-        byte* errmsg = _locals + 1024;
-        byte* idword = _locals + 1344;
-        byte* ifname = _locals + 1352;
-        byte* line = _locals + 1412;
-        byte* rest = _locals + 1667;
-        byte* tarch = _locals + 1922;
-        byte* ttype = _locals + 1930;
-        byte* word = _locals + 1938;
-        double* dbuffr = (double*)_large;
+        byte* cbuffr = __large + 12288;
+        byte* crecrd = __locals;
+        byte* errmsg = __locals + 1024;
+        byte* idword = __locals + 1344;
+        byte* ifname = __locals + 1352;
+        byte* line = __locals + 1412;
+        byte* rest = __locals + 1667;
+        byte* tarch = __locals + 1922;
+        byte* ttype = __locals + 1930;
+        byte* word = __locals + 1938;
+        double* dbuffr = (double*)__large;
         int bcount = 0;
         int bindex = 0;
         int blkcnt = 0;
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
         int eindex = 0;
         int errptr = 0;
         int handle = 0;
-        int* ibuffr = (int*)(_large + 8192);
+        int* ibuffr = (int*)(__large + 8192);
         int iostat = 0;
         int ncdata = 0;
         int ncomc = 0;
@@ -369,8 +369,8 @@ public unsafe partial class SpiceLib
         int tcount = 0;
         int inblk = 0;
         int more = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int xfrlun_value = *xfrlun;
 
@@ -383,7 +383,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 31232 /* "DASTB" */, 5);
+            _CHKIN_core(__text + 31232 /* "DASTB" */, 5);
         }
 
         //
@@ -527,19 +527,19 @@ public unsafe partial class SpiceLib
         // error occurs, set an appropriate error message and signal the
         // error.
         //
-        Assign(idword, 8, _text + 488 /* " " */, 1);
-        var _reader1 = _io.BeginListRead(ProgramUnits.DASTB.Value, xfrlun_value);
-        _reader1.Read(idword, 8);
-        iostat = _reader1.End();
+        Assign(idword, 8, __text + 488 /* " " */, 1);
+        var __reader1 = _io.BeginListRead(ProgramUnits.DASTB.Value, xfrlun_value);
+        __reader1.Read(idword, 8);
+        iostat = __reader1.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 31240 /* "Error reading the file ID word from the DAS transfer file: #. IOSTAT = #." */, 73);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 31240 /* "Error reading the file ID word from the DAS transfer file: #. IOSTAT = #." */, 73);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
@@ -550,39 +550,39 @@ public unsafe partial class SpiceLib
         //
         _IDW2AT_core(idword, 8, tarch, 8, ttype, 8);
 
-        if (!IsEqual(tarch, 8, _text + 26792 /* "DAS" */, 3))
+        if (!IsEqual(tarch, 8, __text + 26792 /* "DAS" */, 3))
         {
-            SETMSG(_text + 31320 /* "File architecture was not 'DAS' for file #." */, 43);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 31320 /* "File architecture was not 'DAS' for file #." */, 43);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            SIGERR(_text + 31368 /* "SPICE(NOTADASFILE)" */, 18);
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            SIGERR(__text + 31368 /* "SPICE(NOTADASFILE)" */, 18);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
         //
         // Read the internal filename for the DAS file.
         //
-        Assign(ifname, 60, _text + 488 /* " " */, 1);
-        var _reader2 = _io.BeginListRead(ProgramUnits.DASTB.Value, xfrlun_value);
-        _reader2.Read(ifname, 60);
-        iostat = _reader2.End();
+        Assign(ifname, 60, __text + 488 /* " " */, 1);
+        var __reader2 = _io.BeginListRead(ProgramUnits.DASTB.Value, xfrlun_value);
+        __reader2.Read(ifname, 60);
+        iostat = __reader2.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 31392 /* "Error reading the internal filename from the DAS transfer file: #. IOSTAT = #." */, 78);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 31392 /* "Error reading the internal filename from the DAS transfer file: #. IOSTAT = #." */, 78);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
         //
         // Open a new binary DAS file and write its file record.
         //
-        DASONW(binfil, binfil_len, ttype, 8, ifname, 60, Arg(&_i1, 0), &handle);
+        DASONW(binfil, binfil_len, ttype, 8, ifname, 60, Arg(&__i1, 0), &handle);
 
         if (FAILED())
         {
@@ -590,7 +590,7 @@ public unsafe partial class SpiceLib
             // If an error occurred while opening the new DAS file,
             // then check out and return.
             //
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
@@ -613,7 +613,7 @@ public unsafe partial class SpiceLib
             // attempt to close the binary file, then check out and return.
             //
             _DASCLS_core(&handle);
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
@@ -621,14 +621,14 @@ public unsafe partial class SpiceLib
         // Read and decode the number of reserved records and reserved
         // characters.
         //
-        RDENCI(xfrlun, Arg(&_i1, 1), &nresvr);
+        RDENCI(xfrlun, Arg(&__i1, 1), &nresvr);
         xfrlun_value = *xfrlun;
-        RDENCI(xfrlun, Arg(&_i1, 1), &nresvc);
+        RDENCI(xfrlun, Arg(&__i1, 1), &nresvc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
@@ -644,12 +644,12 @@ public unsafe partial class SpiceLib
             // Close the file, signal the error, and exit.
             //
             _DASCLS_core(&handle);
-            SETMSG(_text + 27576 /* "The number of reserved characters was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 124);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nresvc);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 27576 /* "The number of reserved characters was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 124);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nresvc);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            SIGERR(_text + 27704 /* "SPICE(BADDASFILE)" */, 17);
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            SIGERR(__text + 27704 /* "SPICE(BADDASFILE)" */, 17);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
@@ -659,12 +659,12 @@ public unsafe partial class SpiceLib
             // Close the file, signal the error, and exit.
             //
             _DASCLS_core(&handle);
-            SETMSG(_text + 27728 /* "The number of reserved records was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 121);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nresvr);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 27728 /* "The number of reserved records was nonzero (#) in file: #, but the DAS reserved record area has NOT been implemented yet!" */, 121);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nresvr);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            SIGERR(_text + 27704 /* "SPICE(BADDASFILE)" */, 17);
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            SIGERR(__text + 27704 /* "SPICE(BADDASFILE)" */, 17);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
@@ -672,14 +672,14 @@ public unsafe partial class SpiceLib
         // Read and decode the number of comment records and comment
         // characters.
         //
-        RDENCI(xfrlun, Arg(&_i1, 1), &ncomr);
+        RDENCI(xfrlun, Arg(&__i1, 1), &ncomr);
         xfrlun_value = *xfrlun;
-        RDENCI(xfrlun, Arg(&_i1, 1), &ncomc);
+        RDENCI(xfrlun, Arg(&__i1, 1), &ncomc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
             return;
         }
 
@@ -712,7 +712,7 @@ public unsafe partial class SpiceLib
             // so just add the comments. But first, convert the DAS file
             // handle into its equivalent logical unit.
             //
-            _ZZDDHHLU_core(&handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &daslun);
+            _ZZDDHHLU_core(&handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &daslun);
 
             if (FAILED())
             {
@@ -721,7 +721,7 @@ public unsafe partial class SpiceLib
                 // then check out and return.
                 //
                 _DASCLS_core(&handle);
-                _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                 return;
             }
 
@@ -737,7 +737,7 @@ public unsafe partial class SpiceLib
                 // then checkout and return.
                 //
                 _DASCLS_core(&handle);
-                _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                 return;
             }
 
@@ -764,11 +764,11 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                Assign(crecrd, 1024, _text + 488 /* " " */, 1);
+                Assign(crecrd, 1024, __text + 488 /* " " */, 1);
 
-                var _reader3 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _reader3.Read(line, 255);
-                iostat = _reader3.End();
+                var __reader3 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                __reader3.Read(line, 255);
+                iostat = __reader3.End();
 
                 if (iostat != 0)
                 {
@@ -778,12 +778,12 @@ public unsafe partial class SpiceLib
                     // message, then check out and return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -794,7 +794,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 31528 /* BEGCOM = "BEGIN_COMMENT_BLOCK" */, 19))
+                if (IsEqual(word, 255, __text + 31528 /* BEGCOM = "BEGIN_COMMENT_BLOCK" */, 19))
                 {
                     //
                     // Get the comment block index.
@@ -802,7 +802,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the begin block
@@ -810,12 +810,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 31552 /* "Begin comment block error, could not parse block number. Error: # File: #" */, 73);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 31552 /* "Begin comment block error, could not parse block number. Error: # File: #" */, 73);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -825,7 +825,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the beginning
@@ -833,13 +833,13 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 31664 /* "Begin comment block error, could not parse the data count for block: #. Error: # File: #" */, 88);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 31664 /* "Begin comment block error, could not parse the data count for block: #. Error: # File: #" */, 88);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -851,7 +851,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 31760 /* ENDCOM = "END_COMMENT_BLOCK" */, 17))
+                else if (IsEqual(word, 255, __text + 31760 /* ENDCOM = "END_COMMENT_BLOCK" */, 17))
                 {
                     //
                     // Get the data block index.
@@ -859,7 +859,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &eindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the end comment
@@ -867,12 +867,12 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 31784 /* "End comment block error, could not parse block number. Error: # File: #" */, 71);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 31784 /* "End comment block error, could not parse block number. Error: # File: #" */, 71);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -882,7 +882,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &ecount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the ending data
@@ -890,13 +890,13 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 31856 /* "End comment block error, could not parse the data count for  block: #. Error: # File: #" */, 87);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 31856 /* "End comment block error, could not parse the data count for  block: #. Error: # File: #" */, 87);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -912,13 +912,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 31944 /* "Comment block index mismatch: Beginning index: #; Ending index: #. File: #" */, 74);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 31944 /* "Comment block index mismatch: Beginning index: #; Ending index: #. File: #" */, 74);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -934,13 +934,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32024 /* "Comment block count mismatch: Beginning count: #; Ending count: #. File: #" */, 74);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bcount);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &ecount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32024 /* "Comment block count mismatch: Beginning count: #; Ending count: #. File: #" */, 74);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bcount);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &ecount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -951,7 +951,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 32104 /* TCMBLK = "TOTAL_COMMENT_BLOCKS" */, 20))
+                else if (IsEqual(word, 255, __text + 32104 /* TCMBLK = "TOTAL_COMMENT_BLOCKS" */, 20))
                 {
                     //
                     // We have the total comment blocks keyword to parse, so
@@ -960,7 +960,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &numblk, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the total number of
@@ -968,12 +968,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32128 /* "Comment block count error, could not parse the total number of character blocks: #. File: #" */, 91);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32128 /* "Comment block count error, could not parse the total number of character blocks: #. File: #" */, 91);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -983,7 +983,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &tcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the comment
@@ -991,12 +991,12 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32224 /* "Comment count error, could not parse the total count. Error: # File: #" */, 70);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32224 /* "Comment count error, could not parse the total count. Error: # File: #" */, 70);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1013,13 +1013,13 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32296 /* "The number of comment data blocks processed (#) was not equal to the number of comment data blocks placed in the DAS text file (#). File: #" */, 139);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &blkcnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &numblk);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32296 /* "The number of comment data blocks processed (#) was not equal to the number of comment data blocks placed in the DAS text file (#). File: #" */, 139);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &blkcnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &numblk);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1035,13 +1035,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32440 /* "Comment count mismatch: computed count: #; expected count: #. File: #" */, 69);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtacnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &tcount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32440 /* "Comment count mismatch: computed count: #; expected count: #. File: #" */, 69);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtacnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &tcount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1060,12 +1060,12 @@ public unsafe partial class SpiceLib
                     // return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 32512 /* "Unknown keyword '#' encountered while processing the DAS transfer file #." */, 73);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, word, 255);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 32512 /* "Unknown keyword '#' encountered while processing the DAS transfer file #." */, 73);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, word, 255);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -1115,7 +1115,7 @@ public unsafe partial class SpiceLib
                         // Write the comment data to the comment area in the
                         // binary DAS file.
                         //
-                        DASIOC(_text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
+                        DASIOC(__text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
 
                         if (FAILED())
                         {
@@ -1124,7 +1124,7 @@ public unsafe partial class SpiceLib
                             // binary file, then checkout and return.
                             //
                             _DASCLS_core(&handle);
-                            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                             return;
                         }
 
@@ -1171,11 +1171,11 @@ public unsafe partial class SpiceLib
         // useful in determining which data types to expect in the text file
         // when converting back to binary.
         //
-        RDENCI(xfrlun, Arg(&_i1, 1), &ncdata);
+        RDENCI(xfrlun, Arg(&__i1, 1), &ncdata);
         xfrlun_value = *xfrlun;
-        RDENCI(xfrlun, Arg(&_i1, 1), &nddata);
+        RDENCI(xfrlun, Arg(&__i1, 1), &nddata);
         xfrlun_value = *xfrlun;
-        RDENCI(xfrlun, Arg(&_i1, 1), &nidata);
+        RDENCI(xfrlun, Arg(&__i1, 1), &nidata);
         xfrlun_value = *xfrlun;
 
         //
@@ -1202,9 +1202,9 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                var _reader4 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _reader4.Read(line, 255);
-                iostat = _reader4.End();
+                var __reader4 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                __reader4.Read(line, 255);
+                iostat = __reader4.End();
 
                 if (iostat != 0)
                 {
@@ -1214,12 +1214,12 @@ public unsafe partial class SpiceLib
                     // message, then check out and return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -1230,7 +1230,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 32592 /* BCBLK = "BEGIN_CHARACTER_BLOCK" */, 21))
+                if (IsEqual(word, 255, __text + 32592 /* BCBLK = "BEGIN_CHARACTER_BLOCK" */, 21))
                 {
                     //
                     // Get the block number.
@@ -1238,7 +1238,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the begin block
@@ -1246,12 +1246,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32616 /* "Begin character block error, could not parse block number. Error: # File: #" */, 75);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32616 /* "Begin character block error, could not parse block number. Error: # File: #" */, 75);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1261,7 +1261,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the beginning
@@ -1269,13 +1269,13 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32696 /* "Begin character block error, could not parse the data count for block: #. Error: # File: #" */, 90);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32696 /* "Begin character block error, could not parse the data count for block: #. Error: # File: #" */, 90);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1287,7 +1287,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 32792 /* ECBLK = "END_CHARACTER_BLOCK" */, 19))
+                else if (IsEqual(word, 255, __text + 32792 /* ECBLK = "END_CHARACTER_BLOCK" */, 19))
                 {
                     //
                     // Get the data block index.
@@ -1295,7 +1295,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &eindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the end block
@@ -1303,12 +1303,12 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32816 /* "End character block error, could not parse block number. Error: # File: #" */, 73);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32816 /* "End character block error, could not parse block number. Error: # File: #" */, 73);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1318,7 +1318,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &ecount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the ending data
@@ -1326,13 +1326,13 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32896 /* "End character block error, could not parse the data count for block: #. Error: # File: #" */, 88);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32896 /* "End character block error, could not parse the data count for block: #. Error: # File: #" */, 88);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1348,13 +1348,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 32992 /* "Character block index mismatch: Beginning index: #; Ending index: #. File: #" */, 76);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 32992 /* "Character block index mismatch: Beginning index: #; Ending index: #. File: #" */, 76);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1370,13 +1370,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33072 /* "Character block count mismatch: Beginning count: #; Ending count: #. File: #" */, 76);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bcount);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &ecount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33072 /* "Character block count mismatch: Beginning count: #; Ending count: #. File: #" */, 76);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bcount);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &ecount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1387,7 +1387,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 33152 /* TCBLKS = "TOTAL_CHARACTER_BLOCKS" */, 22))
+                else if (IsEqual(word, 255, __text + 33152 /* TCBLKS = "TOTAL_CHARACTER_BLOCKS" */, 22))
                 {
                     //
                     // We have the total data blocks keyword to parse, so get
@@ -1396,7 +1396,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &numblk, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the total number of
@@ -1404,12 +1404,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33176 /* "Block count error, could not parse the total number of character blocks: #. File: #" */, 83);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33176 /* "Block count error, could not parse the total number of character blocks: #. File: #" */, 83);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1419,7 +1419,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &tcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the character
@@ -1427,12 +1427,12 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33264 /* "Character count error, could not parse the total count. Error: # File: #" */, 72);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33264 /* "Character count error, could not parse the total count. Error: # File: #" */, 72);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1449,13 +1449,13 @@ public unsafe partial class SpiceLib
                         // then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33344 /* "The number of character data blocks processed (#) was not equal to the number of character data blocks placed in the DAS transfer file (#). File: #" */, 147);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &blkcnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &numblk);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33344 /* "The number of character data blocks processed (#) was not equal to the number of character data blocks placed in the DAS transfer file (#). File: #" */, 147);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &blkcnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &numblk);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1471,13 +1471,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33496 /* "Character count mismatch: computed count: #; expected count: #. File: #" */, 71);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtacnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &tcount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33496 /* "Character count mismatch: computed count: #; expected count: #. File: #" */, 71);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtacnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &tcount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1496,12 +1496,12 @@ public unsafe partial class SpiceLib
                     // return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 32512 /* "Unknown keyword '#' encountered while processing the DAS transfer file #." */, 73);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, word, 255);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 32512 /* "Unknown keyword '#' encountered while processing the DAS transfer file #." */, 73);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, word, 255);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -1547,7 +1547,7 @@ public unsafe partial class SpiceLib
                         // Write the character data to the DAS character
                         // array in the binary DAS file.
                         //
-                        _DASADC_core(&handle, &numdta, Arg(&_i1, bcbpos), Arg(&_i2, ecbpos), cbuffr, 4);
+                        _DASADC_core(&handle, &numdta, Arg(&__i1, bcbpos), Arg(&__i2, ecbpos), cbuffr, 4);
 
                         if (FAILED())
                         {
@@ -1556,7 +1556,7 @@ public unsafe partial class SpiceLib
                             // binary file, then checkout and return.
                             //
                             _DASCLS_core(&handle);
-                            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                             return;
                         }
 
@@ -1619,9 +1619,9 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                var _reader5 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _reader5.Read(line, 255);
-                iostat = _reader5.End();
+                var __reader5 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                __reader5.Read(line, 255);
+                iostat = __reader5.End();
 
                 if (iostat != 0)
                 {
@@ -1631,12 +1631,12 @@ public unsafe partial class SpiceLib
                     // message, then check out and return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -1647,7 +1647,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 33568 /* BDBLK = "BEGIN_DP_BLOCK" */, 14))
+                if (IsEqual(word, 255, __text + 33568 /* BDBLK = "BEGIN_DP_BLOCK" */, 14))
                 {
                     //
                     // Get the block number.
@@ -1655,7 +1655,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the begin block
@@ -1663,12 +1663,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33584 /* "Begin double precision block error, could not parse block number. Error: # File: #" */, 82);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33584 /* "Begin double precision block error, could not parse block number. Error: # File: #" */, 82);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1678,7 +1678,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the beginning
@@ -1686,13 +1686,13 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33672 /* "Begin double precision block error, could not parse the data count for block: #. Error: # File: #" */, 97);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33672 /* "Begin double precision block error, could not parse the data count for block: #. Error: # File: #" */, 97);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1704,7 +1704,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 33776 /* EDBLK = "END_DP_BLOCK" */, 12))
+                else if (IsEqual(word, 255, __text + 33776 /* EDBLK = "END_DP_BLOCK" */, 12))
                 {
                     //
                     // Get the data block index.
@@ -1712,7 +1712,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &eindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the end block
@@ -1720,12 +1720,12 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33792 /* "End double precision block error, could not parse block number. Error: # File: #" */, 80);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33792 /* "End double precision block error, could not parse block number. Error: # File: #" */, 80);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1735,7 +1735,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &ecount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the ending data
@@ -1743,13 +1743,13 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33880 /* "End double precision block error, could not parse the data count for block: #. Error: # File: #" */, 95);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33880 /* "End double precision block error, could not parse the data count for block: #. Error: # File: #" */, 95);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1765,13 +1765,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 33976 /* "Double precision block index mismatch: Beginning index: #; Ending index: #. File: #" */, 83);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 33976 /* "Double precision block index mismatch: Beginning index: #; Ending index: #. File: #" */, 83);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1787,13 +1787,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34064 /* "Double precision block count mismatch: Beginning count: #; Ending count: #. File: #" */, 83);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bcount);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &ecount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34064 /* "Double precision block count mismatch: Beginning count: #; Ending count: #. File: #" */, 83);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bcount);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &ecount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1804,7 +1804,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 34152 /* TDBLKS = "TOTAL_DP_BLOCKS" */, 15))
+                else if (IsEqual(word, 255, __text + 34152 /* TDBLKS = "TOTAL_DP_BLOCKS" */, 15))
                 {
                     //
                     // We have the total data blocks keyword to parse, so get
@@ -1813,7 +1813,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &numblk, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the total number of
@@ -1821,12 +1821,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34168 /* "Block count error, could not parse the total number of double precision data blocks: #. File: #" */, 95);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34168 /* "Block count error, could not parse the total number of double precision data blocks: #. File: #" */, 95);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1836,7 +1836,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &tcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the double
@@ -1844,12 +1844,12 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34264 /* "Double precision count error, could not parse the total count. Error: # File: #" */, 79);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34264 /* "Double precision count error, could not parse the total count. Error: # File: #" */, 79);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1866,13 +1866,13 @@ public unsafe partial class SpiceLib
                         // then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34344 /* "The number of double precision data blocks processed (#) was not equal to the number of double precision data blocks placed in the DAS transfer file (#). File: #" */, 161);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &blkcnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &numblk);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34344 /* "The number of double precision data blocks processed (#) was not equal to the number of double precision data blocks placed in the DAS transfer file (#). File: #" */, 161);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &blkcnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &numblk);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1888,13 +1888,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34512 /* "Double precision count mismatch: computed count: #; expected count: #. File: #" */, 78);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtacnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &tcount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34512 /* "Double precision count mismatch: computed count: #; expected count: #. File: #" */, 78);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtacnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &tcount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -1913,12 +1913,12 @@ public unsafe partial class SpiceLib
                     // return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 34592 /* "Unknown keyword '#' encountered while processing the DAS transfer  file #." */, 74);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, word, 255);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 34592 /* "Unknown keyword '#' encountered while processing the DAS transfer  file #." */, 74);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, word, 255);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -1973,7 +1973,7 @@ public unsafe partial class SpiceLib
                             // binary file, then checkout and return.
                             //
                             _DASCLS_core(&handle);
-                            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                             return;
                         }
 
@@ -2035,9 +2035,9 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                var _reader6 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _reader6.Read(line, 255);
-                iostat = _reader6.End();
+                var __reader6 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                __reader6.Read(line, 255);
+                iostat = __reader6.End();
 
                 if (iostat != 0)
                 {
@@ -2047,12 +2047,12 @@ public unsafe partial class SpiceLib
                     // message, then check out and return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 31472 /* "Error reading from the DAS transfer file #. IOSTAT = #." */, 55);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -2063,7 +2063,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 34672 /* BIBLK = "BEGIN_INTEGER_BLOCK" */, 19))
+                if (IsEqual(word, 255, __text + 34672 /* BIBLK = "BEGIN_INTEGER_BLOCK" */, 19))
                 {
                     //
                     // Get the block number.
@@ -2071,7 +2071,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the begin block
@@ -2079,12 +2079,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34696 /* "Begin integer block error, could not parse block number. Error: # File: #" */, 73);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34696 /* "Begin integer block error, could not parse block number. Error: # File: #" */, 73);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2094,7 +2094,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &bcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the beginning
@@ -2102,13 +2102,13 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34776 /* "Begin integer block error, could not parse the data count for  block: #. Error: # File: #" */, 89);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34776 /* "Begin integer block error, could not parse the data count for  block: #. Error: # File: #" */, 89);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2120,7 +2120,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 34872 /* EIBLK = "END_INTEGER_BLOCK" */, 17))
+                else if (IsEqual(word, 255, __text + 34872 /* EIBLK = "END_INTEGER_BLOCK" */, 17))
                 {
                     //
                     // Get the data block index.
@@ -2128,7 +2128,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &eindex, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the end block
@@ -2136,12 +2136,12 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34896 /* "End integer block error, could not parse block number. Error: # File: #" */, 71);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34896 /* "End integer block error, could not parse block number. Error: # File: #" */, 71);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2151,7 +2151,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &ecount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the ending data
@@ -2159,13 +2159,13 @@ public unsafe partial class SpiceLib
                         // error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 34968 /* "End integer block error, could not parse the data count for block: #.Error: # File: #" */, 85);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 34968 /* "End integer block error, could not parse the data count for block: #.Error: # File: #" */, 85);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2181,13 +2181,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 35056 /* "Integer block index mismatch: Beginning index: #; Ending index: #. File: #" */, 74);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bindex);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eindex);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 35056 /* "Integer block index mismatch: Beginning index: #; Ending index: #. File: #" */, 74);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bindex);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eindex);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2203,13 +2203,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 35136 /* "Integer block count mismatch: Beginning count: #; Ending count: #. File: #" */, 74);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bcount);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &ecount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 35136 /* "Integer block count mismatch: Beginning count: #; Ending count: #. File: #" */, 74);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bcount);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &ecount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2220,7 +2220,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 35216 /* TIBLKS = "TOTAL_INTEGER_BLOCKS" */, 20))
+                else if (IsEqual(word, 255, __text + 35216 /* TIBLKS = "TOTAL_INTEGER_BLOCKS" */, 20))
                 {
                     //
                     // We have the total data blocks keyword to parse, so get
@@ -2229,7 +2229,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &numblk, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the total number of
@@ -2237,12 +2237,12 @@ public unsafe partial class SpiceLib
                         // error  message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 35240 /* "Block count error, could not parse the total number of integer data blocks: #. File: #" */, 86);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 35240 /* "Block count error, could not parse the total number of integer data blocks: #. File: #" */, 86);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2252,7 +2252,7 @@ public unsafe partial class SpiceLib
                     NEXTWD(rest, 255, word, 255, rest, 255);
                     NPARSI(word, 255, &tcount, errmsg, 320, &errptr);
 
-                    if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                     {
                         //
                         // If an error occurred while parsing the integer
@@ -2260,12 +2260,12 @@ public unsafe partial class SpiceLib
                         // appropriate error message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 35328 /* "Integer count error, could not parse the total count. Error: # File: #" */, 70);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 35328 /* "Integer count error, could not parse the total count. Error: # File: #" */, 70);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2282,13 +2282,13 @@ public unsafe partial class SpiceLib
                         // then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 35400 /* "The number of integer data blocks processed (#) was not equal to the number of integer data blocks placed in the DAS transfer file (#). File: #" */, 143);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &blkcnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &numblk);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 35400 /* "The number of integer data blocks processed (#) was not equal to the number of integer data blocks placed in the DAS transfer file (#). File: #" */, 143);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &blkcnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &numblk);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2304,13 +2304,13 @@ public unsafe partial class SpiceLib
                         // message, then check out and return.
                         //
                         _DASCLS_core(&handle);
-                        SETMSG(_text + 35544 /* "Integer count mismatch: computed count: #; expected count: #. File: #" */, 69);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtacnt);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &tcount);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 35544 /* "Integer count mismatch: computed count: #; expected count: #. File: #" */, 69);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtacnt);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &tcount);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                        SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                         return;
                     }
 
@@ -2329,12 +2329,12 @@ public unsafe partial class SpiceLib
                     // return.
                     //
                     _DASCLS_core(&handle);
-                    SETMSG(_text + 34592 /* "Unknown keyword '#' encountered while processing the DAS transfer  file #." */, 74);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, word, 255);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 34592 /* "Unknown keyword '#' encountered while processing the DAS transfer  file #." */, 74);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, word, 255);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                    SIGERR(__text + 31632 /* "SPICE(BADDASTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                     return;
                 }
 
@@ -2389,7 +2389,7 @@ public unsafe partial class SpiceLib
                             // binary file, then checkout and return.
                             //
                             _DASCLS_core(&handle);
-                            _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+                            _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
                             return;
                         }
 
@@ -2432,7 +2432,7 @@ public unsafe partial class SpiceLib
         //
         _DASCLS_core(&handle);
 
-        _CHKOUT_core(_text + 31232 /* "DASTB" */, 5);
+        _CHKOUT_core(__text + 31232 /* "DASTB" */, 5);
         return;
     }
 
@@ -2440,14 +2440,14 @@ public unsafe partial class SpiceLib
     private void _DASTB_scoped(int* xfrlun, byte* binfil, int binfil_len)
     {
         // DASTB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASTB_core(xfrlun, binfil, binfil_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

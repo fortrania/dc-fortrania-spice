@@ -33,16 +33,16 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NXTCOM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(21736);
-        int* first = (int*)(_state + 21724);
-        byte* savdlm = _state + 0;
-        byte* savpmt = _state + 8;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(21736);
+        int* first = (int*)(__state + 21724);
+        byte* savdlm = __state + 0;
+        byte* savpmt = __state + 8;
         first[0] = 1;
         *savdlm = (byte)';';
-        Assign(savpmt, 80, _text + 48 /* " " */, 1);
-        _state_NXTCOM = _state;
-        return _state;
+        Assign(savpmt, 80, __text + 48 /* " " */, 1);
+        _state_NXTCOM = __state;
+        return __state;
     }
 
     // $Procedure      NXTCOM ( Next command )
@@ -180,7 +180,7 @@ public unsafe partial class Support
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -191,51 +191,51 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52344 /* "NXTCOM" */, 6);
+            _SpiceLib.CHKIN(__text + 52344 /* "NXTCOM" */, 6);
         }
 
         //
         // This routine should never be called. If this routine is called,
         // an error is signalled.
         //
-        _SpiceLib.SETMSG(_text + 52352 /* "NXTCOM: You have called an entry which performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine NXTCOM." */, 152);
+        _SpiceLib.SETMSG(__text + 52352 /* "NXTCOM: You have called an entry which performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine NXTCOM." */, 152);
 
-        _SpiceLib.SIGERR(_text + 8 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.SIGERR(__text + 8 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        _SpiceLib.CHKOUT(_text + 52344 /* "NXTCOM" */, 6);
+        _SpiceLib.CHKOUT(__text + 52344 /* "NXTCOM" */, 6);
         return;
     }
 
     // $Procedure GETCOM ( Get a command )
     public void GETCOM(byte* commnd, int commnd_len, int* source)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inpfil = 3;
         const int keybrd = 2;
         const int none = 0;
-        byte* _state = _state_NXTCOM;
-        if (_state == null)
+        byte* __state = _state_NXTCOM;
+        if (__state == null)
         {
-            _state = _load_NXTCOM();
+            __state = _load_NXTCOM();
         }
-        byte* savdlm = _state + 0;
-        byte* savpmt = _state + 8;
-        byte* word = _state + 88;
-        byte* error = _state + 168;
-        byte* lngmsg = _state + 472;
-        byte* buffer = _state + 776;
-        byte* file = _state + 21256;
-        byte* rest = _state + 21384;
-        byte* exit = _state + 21512;
-        byte* shtmsg = _state + 21544;
-        byte* start = _state + 21576;
-        byte* stop = _state + 21608;
-        int* buffed = (int*)(_state + 21640);
-        int* bufsrc = (int*)(_state + 21644);
-        int* first = (int*)(_state + 21724);
-        int* nocom = (int*)(_state + 21728);
-        int* readng = (int*)(_state + 21732);
-        int _i1 = 0;
+        byte* savdlm = __state + 0;
+        byte* savpmt = __state + 8;
+        byte* word = __state + 88;
+        byte* error = __state + 168;
+        byte* lngmsg = __state + 472;
+        byte* buffer = __state + 776;
+        byte* file = __state + 21256;
+        byte* rest = __state + 21384;
+        byte* exit = __state + 21512;
+        byte* shtmsg = __state + 21544;
+        byte* start = __state + 21576;
+        byte* stop = __state + 21608;
+        int* buffed = (int*)(__state + 21640);
+        int* bufsrc = (int*)(__state + 21644);
+        int* first = (int*)(__state + 21724);
+        int* nocom = (int*)(__state + 21728);
+        int* readng = (int*)(__state + 21732);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int buffed_value = *buffed;
         int nocom_value = *nocom;
@@ -362,15 +362,15 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52512 /* "GETCOM" */, 6);
+            _SpiceLib.CHKIN(__text + 52512 /* "GETCOM" */, 6);
         }
 
         if (*first != 0)
         {
-            TRNLAT(_text + 2992 /* "STOP" */, 4, stop, 32);
-            TRNLAT(_text + 2984 /* "EXIT" */, 4, exit, 32);
-            TRNLAT(_text + 3000 /* "START" */, 5, start, 32);
-            TRNLAT(_text + 52520 /* "DEFPROMPT" */, 9, savpmt, 80);
+            TRNLAT(__text + 2992 /* "STOP" */, 4, stop, 32);
+            TRNLAT(__text + 2984 /* "EXIT" */, 4, exit, 32);
+            TRNLAT(__text + 3000 /* "START" */, 5, start, 32);
+            TRNLAT(__text + 52520 /* "DEFPROMPT" */, 9, savpmt, 80);
 
             *first = 0;
         }
@@ -466,23 +466,23 @@ public unsafe partial class Support
                 *buffed = buffed_value;
                 *nocom = nocom_value;
                 *readng = readng_value;
-                NSPLOG(commnd, commnd_len, Arg(&_i1, 1));
+                NSPLOG(commnd, commnd_len, Arg(&__i1, 1));
                 buffed_value = *buffed;
                 nocom_value = *nocom;
                 readng_value = *readng;
 
-                Assign(file, 128, _text + 48 /* " " */, 1);
+                Assign(file, 128, __text + 48 /* " " */, 1);
                 _SpiceLib.NEXTWD(rest, 128, file, 128, rest, 128);
 
-                if (IsEqual(file, 128, _text + 48 /* " " */, 1))
+                if (IsEqual(file, 128, __text + 48 /* " " */, 1))
                 {
                     *source = none;
 
-                    TRNLAT(_text + 52536 /* "MISSINGFILELONG" */, 15, lngmsg, 300);
-                    TRNLAT(_text + 52552 /* "MISSINGFILESHORT" */, 16, shtmsg, 32);
+                    TRNLAT(__text + 52536 /* "MISSINGFILELONG" */, 15, lngmsg, 300);
+                    TRNLAT(__text + 52552 /* "MISSINGFILESHORT" */, 16, shtmsg, 32);
                     _SpiceLib.SETMSG(lngmsg, 300);
                     _SpiceLib.SIGERR(shtmsg, 32);
-                    _SpiceLib.CHKOUT(_text + 52512 /* "GETCOM" */, 6);
+                    _SpiceLib.CHKOUT(__text + 52512 /* "GETCOM" */, 6);
                     *buffed = buffed_value;
                     *nocom = nocom_value;
                     *readng = readng_value;
@@ -496,14 +496,14 @@ public unsafe partial class Support
                 // error and bail. If there's no problem, we're now reading
                 // from a file.
                 //
-                if (!IsEqual(error, 300, _text + 48 /* " " */, 1))
+                if (!IsEqual(error, 300, __text + 48 /* " " */, 1))
                 {
                     *source = none;
 
-                    TRNLAT(_text + 52552 /* "MISSINGFILESHORT" */, 16, shtmsg, 32);
+                    TRNLAT(__text + 52552 /* "MISSINGFILESHORT" */, 16, shtmsg, 32);
                     _SpiceLib.SETMSG(error, 300);
                     _SpiceLib.SIGERR(shtmsg, 32);
-                    _SpiceLib.CHKOUT(_text + 52512 /* "GETCOM" */, 6);
+                    _SpiceLib.CHKOUT(__text + 52512 /* "GETCOM" */, 6);
                     *buffed = buffed_value;
                     *nocom = nocom_value;
                     *readng = readng_value;
@@ -530,7 +530,7 @@ public unsafe partial class Support
                     *buffed = buffed_value;
                     *nocom = nocom_value;
                     *readng = readng_value;
-                    NSPLOG(commnd, commnd_len, Arg(&_i1, 1));
+                    NSPLOG(commnd, commnd_len, Arg(&__i1, 1));
                     buffed_value = *buffed;
                     nocom_value = *nocom;
                     readng_value = *readng;
@@ -556,7 +556,7 @@ public unsafe partial class Support
                     *buffed = buffed_value;
                     *nocom = nocom_value;
                     *readng = readng_value;
-                    NSPLOG(commnd, commnd_len, Arg(&_i1, 1));
+                    NSPLOG(commnd, commnd_len, Arg(&__i1, 1));
                     buffed_value = *buffed;
                     nocom_value = *nocom;
                     readng_value = *readng;
@@ -569,7 +569,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 52512 /* "GETCOM" */, 6);
+        _SpiceLib.CHKOUT(__text + 52512 /* "GETCOM" */, 6);
         *buffed = buffed_value;
         *nocom = nocom_value;
         *readng = readng_value;
@@ -579,18 +579,18 @@ public unsafe partial class Support
     // $Procedure SETDAP ( Set the delimeter and prompt values )
     public void SETDAP(byte* delim, int delim_len, byte* prompt, int prompt_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_NXTCOM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_NXTCOM;
+        if (__state == null)
         {
-            _state = _load_NXTCOM();
+            __state = _load_NXTCOM();
         }
-        byte* savdlm = _state + 0;
-        byte* savpmt = _state + 8;
-        byte* exit = _state + 21512;
-        byte* start = _state + 21576;
-        byte* stop = _state + 21608;
-        int* first = (int*)(_state + 21724);
+        byte* savdlm = __state + 0;
+        byte* savpmt = __state + 8;
+        byte* exit = __state + 21512;
+        byte* start = __state + 21576;
+        byte* stop = __state + 21608;
+        int* first = (int*)(__state + 21724);
 
         // $ Abstract
         //
@@ -712,7 +712,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52576 /* "SETDAP" */, 6);
+            _SpiceLib.CHKIN(__text + 52576 /* "SETDAP" */, 6);
         }
 
         //
@@ -721,18 +721,18 @@ public unsafe partial class Support
         Assign(savdlm, 1, delim, delim_len);
         Assign(savpmt, 80, prompt, prompt_len);
 
-        TRNLAT(_text + 2992 /* "STOP" */, 4, stop, 32);
-        TRNLAT(_text + 2984 /* "EXIT" */, 4, exit, 32);
-        TRNLAT(_text + 3000 /* "START" */, 5, start, 32);
+        TRNLAT(__text + 2992 /* "STOP" */, 4, stop, 32);
+        TRNLAT(__text + 2984 /* "EXIT" */, 4, exit, 32);
+        TRNLAT(__text + 3000 /* "START" */, 5, start, 32);
 
-        if (IsEqual(savpmt, 80, _text + 48 /* " " */, 1))
+        if (IsEqual(savpmt, 80, __text + 48 /* " " */, 1))
         {
-            TRNLAT(_text + 52520 /* "DEFPROMPT" */, 9, savpmt, 80);
+            TRNLAT(__text + 52520 /* "DEFPROMPT" */, 9, savpmt, 80);
         }
 
         *first = 0;
 
-        _SpiceLib.CHKOUT(_text + 52576 /* "SETDAP" */, 6);
+        _SpiceLib.CHKOUT(__text + 52576 /* "SETDAP" */, 6);
         return;
     }
 
@@ -741,22 +741,22 @@ public unsafe partial class Support
     //
     public void PUTCOM(byte* commnd, int commnd_len, int* source)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcom = 20;
         const int none = 0;
         const int inpfil = 3;
-        byte* _state = _state_NXTCOM;
-        if (_state == null)
+        byte* __state = _state_NXTCOM;
+        if (__state == null)
         {
-            _state = _load_NXTCOM();
+            __state = _load_NXTCOM();
         }
-        byte* lngmsg = _state + 472;
-        byte* buffer = _state + 776;
-        byte* shtmsg = _state + 21544;
-        int* buffed = (int*)(_state + 21640);
-        int* bufsrc = (int*)(_state + 21644);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* lngmsg = __state + 472;
+        byte* buffer = __state + 776;
+        byte* shtmsg = __state + 21544;
+        int* buffed = (int*)(__state + 21640);
+        int* bufsrc = (int*)(__state + 21644);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int buffed_value = *buffed;
 
@@ -773,7 +773,7 @@ public unsafe partial class Support
         {
             buffed_value = buffed_value + 1;
             Assign(buffer + (buffed_value - 1) * 1024, 1024, commnd, commnd_len);
-            bufsrc[buffed_value - 1] = _SpiceLib.BRCKTI(source, Arg(&_i1, none), Arg(&_i2, inpfil));
+            bufsrc[buffed_value - 1] = _SpiceLib.BRCKTI(source, Arg(&__i1, none), Arg(&__i2, inpfil));
             *buffed = buffed_value;
             return;
         }
@@ -782,12 +782,12 @@ public unsafe partial class Support
         // If you get to this point there's a problem.  No room
         // is left in the command buffer.
         //
-        _SpiceLib.CHKIN(_text + 52584 /* "PUTCOM" */, 6);
-        TRNLAT(_text + 52592 /* "COMBUFFULLLNG" */, 13, lngmsg, 300);
-        TRNLAT(_text + 52608 /* "COMBUFFULLSHT" */, 13, shtmsg, 32);
+        _SpiceLib.CHKIN(__text + 52584 /* "PUTCOM" */, 6);
+        TRNLAT(__text + 52592 /* "COMBUFFULLLNG" */, 13, lngmsg, 300);
+        TRNLAT(__text + 52608 /* "COMBUFFULLSHT" */, 13, shtmsg, 32);
         _SpiceLib.SETMSG(lngmsg, 300);
         _SpiceLib.SIGERR(shtmsg, 32);
-        _SpiceLib.CHKOUT(_text + 52584 /* "PUTCOM" */, 6);
+        _SpiceLib.CHKOUT(__text + 52584 /* "PUTCOM" */, 6);
         *buffed = buffed_value;
         return;
     }

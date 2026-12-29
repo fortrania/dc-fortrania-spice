@@ -211,7 +211,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eq = 1;
         const int @int = 3;
         const int lt = 5;
@@ -221,22 +221,22 @@ public unsafe partial class SpiceLib
         const int chr = 1;
         const int maxstr = 1024;
         int zzekecmp = 0;
-        byte* _locals = _region.Start + 133616;
+        byte* __locals = _region.Start + 133616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2096];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2096];
+            __locals = __onStack;
         }
-        byte* cval = _locals + 48;
-        double* dval = (double*)_locals;
-        int* cmplen = (int*)(_locals + 16);
-        int* cvlen = (int*)(_locals + 24);
+        byte* cval = __locals + 48;
+        double* dval = (double*)__locals;
+        int* cmplen = (int*)(__locals + 16);
+        int* cvlen = (int*)(__locals + 24);
         int i = 0;
-        int* ival = (int*)(_locals + 32);
+        int* ival = (int*)(__locals + 32);
         int lhstyp = 0;
         int rhstyp = 0;
         int found = 0;
-        int* @null = (int*)(_locals + 40);
+        int* @null = (int*)(__locals + 40);
 
         //
         // Use discovery check-in for speed.
@@ -262,14 +262,14 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                SETMSG(_text + 180384 /* "EK = #; COLIDX = #; ROW = #; ELTIDX = #. Column entry element was not found." */, 76);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[8]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rows[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &elts[0]);
-                SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                SETMSG(__text + 180384 /* "EK = #; COLIDX = #; ROW = #; ELTIDX = #. Column entry element was not found." */, 76);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[8]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rows[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &elts[0]);
+                SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                 return zzekecmp;
             }
 
@@ -279,14 +279,14 @@ public unsafe partial class SpiceLib
 
                 if (!(found != 0))
                 {
-                    _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                    SETMSG(_text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
-                    _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[19]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &rows[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &elts[1]);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                    _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                    SETMSG(__text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
+                    _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[19]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &rows[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &elts[1]);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                     return zzekecmp;
                 }
 
@@ -322,14 +322,14 @@ public unsafe partial class SpiceLib
 
                 if (!(found != 0))
                 {
-                    _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                    SETMSG(_text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
-                    _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[19]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &rows[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &elts[1]);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                    _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                    SETMSG(__text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
+                    _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[19]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &rows[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &elts[1]);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                     return zzekecmp;
                 }
 
@@ -362,12 +362,12 @@ public unsafe partial class SpiceLib
                 // This is a big-time semantic error.  We should
                 // never arrive here.
                 //
-                _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                SETMSG(_text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &lhstyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rhstyp);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                SETMSG(__text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &lhstyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rhstyp);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                 return zzekecmp;
             }
         }
@@ -380,14 +380,14 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                SETMSG(_text + 180384 /* "EK = #; COLIDX = #; ROW = #; ELTIDX = #. Column entry element was not found." */, 76);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[8]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rows[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &elts[0]);
-                SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                SETMSG(__text + 180384 /* "EK = #; COLIDX = #; ROW = #; ELTIDX = #. Column entry element was not found." */, 76);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[8]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rows[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &elts[0]);
+                SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                 return zzekecmp;
             }
 
@@ -397,14 +397,14 @@ public unsafe partial class SpiceLib
 
                 if (!(found != 0))
                 {
-                    _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                    SETMSG(_text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
-                    _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[19]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &rows[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &elts[1]);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                    _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                    SETMSG(__text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
+                    _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[19]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &rows[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &elts[1]);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                     return zzekecmp;
                 }
 
@@ -440,14 +440,14 @@ public unsafe partial class SpiceLib
 
                 if (!(found != 0))
                 {
-                    _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                    SETMSG(_text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
-                    _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[19]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &rows[1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &elts[1]);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                    _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                    SETMSG(__text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
+                    _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[19]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &rows[1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &elts[1]);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                     return zzekecmp;
                 }
 
@@ -480,12 +480,12 @@ public unsafe partial class SpiceLib
                 // This is a big-time semantic error.  We should
                 // never arrive here.
                 //
-                _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                SETMSG(_text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &lhstyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rhstyp);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                SETMSG(__text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &lhstyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rhstyp);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                 return zzekecmp;
             }
         }
@@ -500,12 +500,12 @@ public unsafe partial class SpiceLib
                 // This is a big-time semantic error.  We should
                 // never arrive here.
                 //
-                _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                SETMSG(_text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &lhstyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rhstyp);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                SETMSG(__text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &lhstyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rhstyp);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                 return zzekecmp;
             }
 
@@ -515,14 +515,14 @@ public unsafe partial class SpiceLib
 
                 if (!(found != 0))
                 {
-                    _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                    SETMSG(_text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
-                    _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[i - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &rows[i - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &elts[i - 1]);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                    _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                    SETMSG(__text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
+                    _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[i - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &rows[i - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &elts[i - 1]);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                     return zzekecmp;
                 }
             }
@@ -560,12 +560,12 @@ public unsafe partial class SpiceLib
                 //
                 // You know what kind of semantic error this is.
                 //
-                _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                SETMSG(_text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &lhstyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rhstyp);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                SETMSG(__text + 180544 /* "LHS data type is #; RHSTYP is #." */, 32);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &lhstyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rhstyp);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                 return zzekecmp;
             }
 
@@ -575,14 +575,14 @@ public unsafe partial class SpiceLib
 
                 if (!(found != 0))
                 {
-                    _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-                    SETMSG(_text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
-                    _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[i - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &rows[i - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &elts[i - 1]);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+                    _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+                    SETMSG(__text + 180464 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.Column entry element was not found." */, 76);
+                    _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[i - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &rows[i - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &elts[i - 1]);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
                     return zzekecmp;
                 }
 
@@ -624,11 +624,11 @@ public unsafe partial class SpiceLib
             //
             // Something untoward has happened in our descriptor.
             //
-            _CHKIN_core(_text + 180368 /* "ZZEKECMP" */, 8);
-            SETMSG(_text + 180584 /* "The data type code # was not recognized." */, 40);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &lhstyp);
-            SIGERR(_text + 180632 /* "SPICE(INVALIDDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 180368 /* "ZZEKECMP" */, 8);
+            _CHKIN_core(__text + 180368 /* "ZZEKECMP" */, 8);
+            SETMSG(__text + 180584 /* "The data type code # was not recognized." */, 40);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &lhstyp);
+            SIGERR(__text + 180632 /* "SPICE(INVALIDDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 180368 /* "ZZEKECMP" */, 8);
             return zzekecmp;
         }
 
@@ -639,14 +639,14 @@ public unsafe partial class SpiceLib
     private int _ZZEKECMP_scoped(int* hans, int* sgdscs, int* cldscs, int* rows, int* elts)
     {
         // ZZEKECMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKECMP_core(hans, sgdscs, cldscs, rows, elts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

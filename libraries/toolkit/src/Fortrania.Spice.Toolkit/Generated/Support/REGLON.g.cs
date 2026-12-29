@@ -225,7 +225,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double angmrg = 1E-12;
         double a = 0;
         double b = 0;
@@ -235,8 +235,8 @@ public unsafe partial class Support
         double ub = 0;
         int i = 0;
         int nreq = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nivals_value = *nivals;
         int maxn_value = *maxn;
@@ -251,7 +251,7 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 54176 /* "REGLON" */, 6);
+        _SpiceLib.CHKIN(__text + 54176 /* "REGLON" */, 6);
 
         //
         // No output intervals have been found yet.
@@ -260,7 +260,7 @@ public unsafe partial class Support
 
         if (nivals_value == 0)
         {
-            _SpiceLib.CHKOUT(_text + 54176 /* "REGLON" */, 6);
+            _SpiceLib.CHKOUT(__text + 54176 /* "REGLON" */, 6);
             *nout = nout_value;
             *minlon = minlon_value;
             *maxlon = maxlon_value;
@@ -273,8 +273,8 @@ public unsafe partial class Support
         minlon_value = _SpiceLib.DPMAX();
         maxlon_value = _SpiceLib.DPMIN();
 
-        int _last1 = nivals_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nivals_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             lb = bounds[i * 2 - 2];
             ub = bounds[i * 2 - 1];
@@ -284,11 +284,11 @@ public unsafe partial class Support
             //
             if (lb == ub)
             {
-                _SpiceLib.SETMSG(_text + 54184 /* "Longitude lower bound # (# degrees) equals upper bound." */, 55);
-                _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, &lb);
-                _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, Arg(&_d1, lb * _SpiceLib.DPR()));
-                _SpiceLib.SIGERR(_text + 54240 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
-                _SpiceLib.CHKOUT(_text + 54176 /* "REGLON" */, 6);
+                _SpiceLib.SETMSG(__text + 54184 /* "Longitude lower bound # (# degrees) equals upper bound." */, 55);
+                _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, &lb);
+                _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, Arg(&__d1, lb * _SpiceLib.DPR()));
+                _SpiceLib.SIGERR(__text + 54240 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
+                _SpiceLib.CHKOUT(__text + 54176 /* "REGLON" */, 6);
                 *nout = nout_value;
                 *minlon = minlon_value;
                 *maxlon = maxlon_value;
@@ -356,8 +356,8 @@ public unsafe partial class Support
         //
         // Process each input interval.
         //
-        int _last2 = nivals_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nivals_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             lb = bounds[i * 2 - 2];
             ub = bounds[i * 2 - 1];
@@ -368,11 +368,11 @@ public unsafe partial class Support
             // First, make sure we're starting with values in
             // the range [-2*pi, 2*pi].
             //
-            _SpiceLib.ZZNRMLON(&lb, &ub, Arg(&_d1, angmrg), &loclb, &locub);
+            _SpiceLib.ZZNRMLON(&lb, &ub, Arg(&__d1, angmrg), &loclb, &locub);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 54176 /* "REGLON" */, 6);
+                _SpiceLib.CHKOUT(__text + 54176 /* "REGLON" */, 6);
                 *nout = nout_value;
                 *minlon = minlon_value;
                 *maxlon = maxlon_value;
@@ -417,14 +417,14 @@ public unsafe partial class Support
                     //
                     // We're out of room.
                     //
-                    _SpiceLib.SETMSG(_text + 54264 /* "Output arrays have room for # intervals we have found # output intervals so far." */, 80);
-                    _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, maxn);
+                    _SpiceLib.SETMSG(__text + 54264 /* "Output arrays have room for # intervals we have found # output intervals so far." */, 80);
+                    _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, maxn);
                     maxn_value = *maxn;
                     *nout = nout_value;
-                    _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, nout);
+                    _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, nout);
                     nout_value = *nout;
-                    _SpiceLib.SIGERR(_text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-                    _SpiceLib.CHKOUT(_text + 54176 /* "REGLON" */, 6);
+                    _SpiceLib.SIGERR(__text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                    _SpiceLib.CHKOUT(__text + 54176 /* "REGLON" */, 6);
                     *nout = nout_value;
                     *minlon = minlon_value;
                     *maxlon = maxlon_value;
@@ -459,12 +459,12 @@ public unsafe partial class Support
                     //
                     // We're out of room.
                     //
-                    _SpiceLib.SETMSG(_text + 54264 /* "Output arrays have room for # intervals we have found # output intervals so far." */, 80);
-                    _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, maxn);
+                    _SpiceLib.SETMSG(__text + 54264 /* "Output arrays have room for # intervals we have found # output intervals so far." */, 80);
+                    _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, maxn);
                     maxn_value = *maxn;
-                    _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, Arg(&_i1, nout_value + nreq));
-                    _SpiceLib.SIGERR(_text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-                    _SpiceLib.CHKOUT(_text + 54176 /* "REGLON" */, 6);
+                    _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, Arg(&__i1, nout_value + nreq));
+                    _SpiceLib.SIGERR(__text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                    _SpiceLib.CHKOUT(__text + 54176 /* "REGLON" */, 6);
                     *nout = nout_value;
                     *minlon = minlon_value;
                     *maxlon = maxlon_value;
@@ -497,7 +497,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 54176 /* "REGLON" */, 6);
+        _SpiceLib.CHKOUT(__text + 54176 /* "REGLON" */, 6);
         *nout = nout_value;
         *minlon = minlon_value;
         *maxlon = maxlon_value;

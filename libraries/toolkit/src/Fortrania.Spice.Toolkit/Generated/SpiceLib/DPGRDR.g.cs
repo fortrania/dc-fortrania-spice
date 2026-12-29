@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DPGRDR()
     {
-        byte* _state = _stateMemory.Allocate(56);
-        int* first = (int*)(_state + 52);
+        byte* __state = _stateMemory.Allocate(56);
+        int* first = (int*)(__state + 52);
         first[0] = 1;
-        _state_DPGRDR = _state;
-        return _state;
+        _state_DPGRDR = __state;
+        return __state;
     }
 
     // $Procedure DPGRDR ( Derivative of planetographic w.r.t. rectangular )
@@ -598,36 +598,36 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int earth = 399;
         const int moon = 301;
         const int sun = 10;
-        byte* _state = _state_DPGRDR;
-        if (_state == null)
+        byte* __state = _state_DPGRDR;
+        if (__state == null)
         {
-            _state = _load_DPGRDR();
+            __state = _load_DPGRDR();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svbody = _state + 8;
-        int* svbdid = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* first = (int*)(_state + 52);
-        byte* _locals = _region.Start + 224;
+        int* svctr1 = (int*)(__state + 0);
+        byte* svbody = __state + 8;
+        int* svbdid = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* first = (int*)(__state + 52);
+        byte* __locals = _region.Start + 224;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        byte* kvalue = _locals;
-        byte* pmkvar = _locals + 80;
-        byte* pgrlon = _locals + 112;
+        byte* kvalue = __locals;
+        byte* pmkvar = __locals + 80;
+        byte* pgrlon = __locals + 112;
         int bodyid = 0;
         int i = 0;
         int n = 0;
         int sense = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -641,7 +641,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 38560 /* "DPGRDR" */, 6);
+            _CHKIN_core(__text + 38560 /* "DPGRDR" */, 6);
         }
 
         //
@@ -664,10 +664,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 38568 /* "The value of the input argument BODY is #, this is not a recognized name of an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 185);
-            _ERRCH_core(_text + 992 /* "#" */, 1, body, body_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 38560 /* "DPGRDR" */, 6);
+            SETMSG(__text + 38568 /* "The value of the input argument BODY is #, this is not a recognized name of an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 185);
+            _ERRCH_core(__text + 992 /* "#" */, 1, body, body_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 38560 /* "DPGRDR" */, 6);
             *first = first_value;
             return;
         }
@@ -678,10 +678,10 @@ public unsafe partial class SpiceLib
         //
         if (*re <= 0.0)
         {
-            SETMSG(_text + 38760 /* "Equatorial radius was #." */, 24);
-            _ERRDP_core(_text + 992 /* "#" */, 1, re);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 38560 /* "DPGRDR" */, 6);
+            SETMSG(__text + 38760 /* "Equatorial radius was #." */, 24);
+            _ERRDP_core(__text + 992 /* "#" */, 1, re);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 38560 /* "DPGRDR" */, 6);
             *first = first_value;
             return;
         }
@@ -693,10 +693,10 @@ public unsafe partial class SpiceLib
         //
         if (*f >= 1.0)
         {
-            SETMSG(_text + 38792 /* "Flattening coefficient was #." */, 29);
-            _ERRDP_core(_text + 992 /* "#" */, 1, f);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 38560 /* "DPGRDR" */, 6);
+            SETMSG(__text + 38792 /* "Flattening coefficient was #." */, 29);
+            _ERRDP_core(__text + 992 /* "#" */, 1, f);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 38560 /* "DPGRDR" */, 6);
             *first = first_value;
             return;
         }
@@ -705,31 +705,31 @@ public unsafe partial class SpiceLib
         // Look up the longitude sense override variable from the
         // kernel pool.
         //
-        _REPMI_core(_text + 38824 /* OVRTMP = "BODY#_PGR_POSITIVE_LON" */, 22, _text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
-        GCPOOL(pmkvar, 32, Arg(&_i1, 1), Arg(&_i2, 1), &n, kvalue, 80, &found);
+        _REPMI_core(__text + 38824 /* OVRTMP = "BODY#_PGR_POSITIVE_LON" */, 22, __text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
+        GCPOOL(pmkvar, 32, Arg(&__i1, 1), Arg(&__i2, 1), &n, kvalue, 80, &found);
 
         if (found != 0)
         {
             //
             // Make sure we recognize the value of PGRLON.
             //
-            LJUCRS(Arg(&_i1, 0), kvalue, 80, pgrlon, 4);
+            LJUCRS(Arg(&__i1, 0), kvalue, 80, pgrlon, 4);
 
-            if (IsEqual(pgrlon, 4, _text + 38848 /* "EAST" */, 4))
+            if (IsEqual(pgrlon, 4, __text + 38848 /* "EAST" */, 4))
             {
                 sense = 1;
             }
-            else if (IsEqual(pgrlon, 4, _text + 38856 /* "WEST" */, 4))
+            else if (IsEqual(pgrlon, 4, __text + 38856 /* "WEST" */, 4))
             {
                 sense = -1;
             }
             else
             {
-                SETMSG(_text + 38864 /* "Kernel variable # may have the values EAST or WEST.  Actual value was #." */, 72);
-                _ERRCH_core(_text + 992 /* "#" */, 1, pmkvar, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvalue, 80);
-                SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-                _CHKOUT_core(_text + 38560 /* "DPGRDR" */, 6);
+                SETMSG(__text + 38864 /* "Kernel variable # may have the values EAST or WEST.  Actual value was #." */, 72);
+                _ERRCH_core(__text + 992 /* "#" */, 1, pmkvar, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvalue, 80);
+                SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+                _CHKOUT_core(__text + 38560 /* "DPGRDR" */, 6);
                 *first = first_value;
                 return;
             }
@@ -748,13 +748,13 @@ public unsafe partial class SpiceLib
             //
             if (sense == 0)
             {
-                _REPMI_core(_text + 38944 /* PMTMP = "BODY#_PM" */, 8, _text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
+                _REPMI_core(__text + 38944 /* PMTMP = "BODY#_PM" */, 8, __text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
 
-                SETMSG(_text + 38960 /* "Prime meridian rate coefficient defined by kernel variable # is required but not available for body #. " */, 103);
-                _ERRCH_core(_text + 992 /* "#" */, 1, pmkvar, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, body, body_len);
-                SIGERR(_text + 39064 /* "SPICE(MISSINGDATA)" */, 18);
-                _CHKOUT_core(_text + 38560 /* "DPGRDR" */, 6);
+                SETMSG(__text + 38960 /* "Prime meridian rate coefficient defined by kernel variable # is required but not available for body #. " */, 103);
+                _ERRCH_core(__text + 992 /* "#" */, 1, pmkvar, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, body, body_len);
+                SIGERR(__text + 39064 /* "SPICE(MISSINGDATA)" */, 18);
+                _CHKOUT_core(__text + 38560 /* "DPGRDR" */, 6);
                 *first = first_value;
                 return;
             }
@@ -810,7 +810,7 @@ public unsafe partial class SpiceLib
             jacobi[i * 3 - 3] = sense * jacobi[i * 3 - 3];
         }
 
-        _CHKOUT_core(_text + 38560 /* "DPGRDR" */, 6);
+        _CHKOUT_core(__text + 38560 /* "DPGRDR" */, 6);
         *first = first_value;
         return;
     }
@@ -819,14 +819,14 @@ public unsafe partial class SpiceLib
     private void _DPGRDR_scoped(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
         // DPGRDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DPGRDR_core(body, body_len, x, y, z, re, f, jacobi);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

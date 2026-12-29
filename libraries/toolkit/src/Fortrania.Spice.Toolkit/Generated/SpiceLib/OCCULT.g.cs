@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_OCCULT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(32);
-        byte* occtyp = _state + 0;
-        Assign(occtyp, 9, _text + 86360 /* "PARTIAL" */, 7);
-        Assign(occtyp + 9, 9, _text + 86368 /* "ANNULAR" */, 7);
-        Assign(occtyp + 18, 9, _text + 86376 /* "FULL" */, 4);
-        _state_OCCULT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(32);
+        byte* occtyp = __state + 0;
+        Assign(occtyp, 9, __text + 86360 /* "PARTIAL" */, 7);
+        Assign(occtyp + 9, 9, __text + 86368 /* "ANNULAR" */, 7);
+        Assign(occtyp + 18, 9, __text + 86376 /* "FULL" */, 4);
+        _state_OCCULT = __state;
+        return __state;
     }
 
     // $Procedure OCCULT ( find occultation type at time )
@@ -899,54 +899,54 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int shplen = 9;
         const int maxsrf = 100;
         const int noocc = 0;
         const int partl2 = 1;
         const int total2 = 3;
         const int annlr2 = 2;
-        byte* _state = _state_OCCULT;
-        if (_state == null)
+        byte* __state = _state_OCCULT;
+        if (__state == null)
         {
-            _state = _load_OCCULT();
+            __state = _load_OCCULT();
         }
-        byte* occtyp = _state + 0;
-        byte* _locals = _region.Start;
+        byte* occtyp = __state + 0;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3688];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3688];
+            __locals = __onStack;
         }
-        byte* back = _locals + 400;
-        byte* bname = _locals + 436;
-        byte* bframe = _locals + 472;
-        byte* bmethd = _locals + 504;
-        byte* bshape = _locals + 1004;
-        byte* fmethd = _locals + 1504;
-        byte* fname = _locals + 2004;
-        byte* front = _locals + 2040;
-        byte* fframe = _locals + 2076;
-        byte* fshape = _locals + 2108;
-        byte* pntdef = _locals + 2608;
-        byte* prshp1 = _locals + 2628;
-        byte* prshp2 = _locals + 2637;
-        byte* shap1 = _locals + 2646;
-        byte* shap2 = _locals + 3146;
-        byte* subtyp = _locals + 3646;
-        byte* trmtyp = _locals + 3666;
+        byte* back = __locals + 400;
+        byte* bname = __locals + 436;
+        byte* bframe = __locals + 472;
+        byte* bmethd = __locals + 504;
+        byte* bshape = __locals + 1004;
+        byte* fmethd = __locals + 1504;
+        byte* fname = __locals + 2004;
+        byte* front = __locals + 2040;
+        byte* fframe = __locals + 2076;
+        byte* fshape = __locals + 2108;
+        byte* pntdef = __locals + 2608;
+        byte* prshp1 = __locals + 2628;
+        byte* prshp2 = __locals + 2637;
+        byte* shap1 = __locals + 2646;
+        byte* shap2 = __locals + 3146;
+        byte* subtyp = __locals + 3646;
+        byte* trmtyp = __locals + 3666;
         int i = 0;
         int id1 = 0;
         int id2 = 0;
         int index = 0;
         int mltfac = 0;
         int nsurf = 0;
-        int* srflst = (int*)_locals;
+        int* srflst = (int*)__locals;
         int ellps2 = 0;
         int found = 0;
         int ocstat = 0;
         int pri = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ocltid_value = *ocltid;
 
@@ -959,7 +959,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 86384 /* "OCCULT" */, 6);
+        _CHKIN_core(__text + 86384 /* "OCCULT" */, 6);
 
         //
         // Left justify the shapes and target names and make them upper case.
@@ -980,13 +980,13 @@ public unsafe partial class SpiceLib
         // The variable ELLPS2 is a flag that indicates whether both targets
         // are represented as ellipsoids.
         //
-        ellps2 = (IsEqual(shap1, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(shap2, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) ? 1 : 0;
+        ellps2 = (IsEqual(shap1, 500, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(shap2, 500, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) ? 1 : 0;
 
         //
         // Parse the input shapes. We need the target ID codes
         // for this.
         //
-        if (IsEqual(shap1, 500, _text + 70240 /* "POINT" */, 5))
+        if (IsEqual(shap1, 500, __text + 70240 /* "POINT" */, 5))
         {
             Assign(prshp1, 9, shap1, 9);
         }
@@ -996,25 +996,25 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                SETMSG(_text + 86392 /* "First target name # could not be mapped to an ID code." */, 54);
-                _ERRCH_core(_text + 992 /* "#" */, 1, fname, 36);
-                SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-                _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                SETMSG(__text + 86392 /* "First target name # could not be mapped to an ID code." */, 54);
+                _ERRCH_core(__text + 992 /* "#" */, 1, fname, 36);
+                SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+                _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                 *ocltid = ocltid_value;
                 return;
             }
 
-            _ZZPRSMET_core(&id1, shap1, 500, Arg(&_i1, maxsrf), prshp1, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
+            _ZZPRSMET_core(&id1, shap1, 500, Arg(&__i1, maxsrf), prshp1, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                 *ocltid = ocltid_value;
                 return;
             }
         }
 
-        if (IsEqual(shap2, 500, _text + 70240 /* "POINT" */, 5))
+        if (IsEqual(shap2, 500, __text + 70240 /* "POINT" */, 5))
         {
             Assign(prshp2, 9, shap2, 9);
         }
@@ -1024,19 +1024,19 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                SETMSG(_text + 86448 /* "Second target name # could not be mapped to an ID code." */, 55);
-                _ERRCH_core(_text + 992 /* "#" */, 1, bname, 36);
-                SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-                _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                SETMSG(__text + 86448 /* "Second target name # could not be mapped to an ID code." */, 55);
+                _ERRCH_core(__text + 992 /* "#" */, 1, bname, 36);
+                SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+                _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                 *ocltid = ocltid_value;
                 return;
             }
 
-            _ZZPRSMET_core(&id2, shap2, 500, Arg(&_i1, maxsrf), prshp2, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
+            _ZZPRSMET_core(&id2, shap2, 500, Arg(&__i1, maxsrf), prshp2, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                 *ocltid = ocltid_value;
                 return;
             }
@@ -1091,13 +1091,13 @@ public unsafe partial class SpiceLib
             // returns a true/false logical indicating if there is an
             // occultation.
             //
-            _ZZGFOCIN_core(_text + 86504 /* ANY = "ANY" */, 3, front, 36, fmethd, 500, fframe, 32, back, 36, bmethd, 500, bframe, 32, obsrvr, obsrvr_len, abcorr, abcorr_len);
+            _ZZGFOCIN_core(__text + 86504 /* ANY = "ANY" */, 3, front, 36, fmethd, 500, fframe, 32, back, 36, bmethd, 500, bframe, 32, obsrvr, obsrvr_len, abcorr, abcorr_len);
 
             _ZZGFOCST_core(et, &ocstat);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                 *ocltid = ocltid_value;
                 return;
             }
@@ -1127,7 +1127,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                            _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                             *ocltid = ocltid_value;
                             return;
                         }
@@ -1140,7 +1140,7 @@ public unsafe partial class SpiceLib
                         {
                             ocltid_value = mltfac * index;
 
-                            _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                            _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                             *ocltid = ocltid_value;
                             return;
                         }
@@ -1150,7 +1150,7 @@ public unsafe partial class SpiceLib
                         //
                     }
                 }
-                else if ((IsEqual(fshape, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(fshape, 500, _text + 41848 /* DSSHAP = "DSK" */, 3)))
+                else if ((IsEqual(fshape, 500, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(fshape, 500, __text + 41848 /* DSSHAP = "DSK" */, 3)))
                 {
                     //
                     // The front target is an ellipsoid or DSK shape: this
@@ -1158,11 +1158,11 @@ public unsafe partial class SpiceLib
                     //
                     ocltid_value = mltfac * total2;
 
-                    _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                    _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                     *ocltid = ocltid_value;
                     return;
                 }
-                else if ((IsEqual(bshape, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(bshape, 500, _text + 41848 /* DSSHAP = "DSK" */, 3)))
+                else if ((IsEqual(bshape, 500, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(bshape, 500, __text + 41848 /* DSSHAP = "DSK" */, 3)))
                 {
                     //
                     // The back target is an ellipsoid or DSK shape: this is an
@@ -1170,7 +1170,7 @@ public unsafe partial class SpiceLib
                     //
                     ocltid_value = mltfac * annlr2;
 
-                    _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+                    _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
                     *ocltid = ocltid_value;
                     return;
                 }
@@ -1191,17 +1191,17 @@ public unsafe partial class SpiceLib
         //
         if (ocltid_value != noocc)
         {
-            SETMSG(_text + 86512 /* "This error should never be reached; the occultation code result # is invalid." */, 77);
+            SETMSG(__text + 86512 /* "This error should never be reached; the occultation code result # is invalid." */, 77);
             *ocltid = ocltid_value;
-            _ERRINT_core(_text + 992 /* "#" */, 1, ocltid);
+            _ERRINT_core(__text + 992 /* "#" */, 1, ocltid);
             ocltid_value = *ocltid;
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
             *ocltid = ocltid_value;
             return;
         }
 
-        _CHKOUT_core(_text + 86384 /* "OCCULT" */, 6);
+        _CHKOUT_core(__text + 86384 /* "OCCULT" */, 6);
         *ocltid = ocltid_value;
         return;
     }
@@ -1210,14 +1210,14 @@ public unsafe partial class SpiceLib
     private void _OCCULT_scoped(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* et, int* ocltid)
     {
         // OCCULT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _OCCULT_core(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, abcorr, abcorr_len, obsrvr, obsrvr_len, et, ocltid);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

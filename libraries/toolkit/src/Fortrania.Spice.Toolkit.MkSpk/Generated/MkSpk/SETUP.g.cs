@@ -33,16 +33,16 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SETUP()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(24);
-        byte* alldlm = _state + 0;
-        Assign(alldlm, 3, _text + 14464 /* "TAB" */, 3);
-        Assign(alldlm + 3, 3, _text + 14472 /* "EOL" */, 3);
-        Assign(alldlm + 6, 3, _text + 6808 /* "," */, 1);
-        Assign(alldlm + 9, 3, _text + 784 /* " " */, 1);
-        Assign(alldlm + 12, 3, _text + 14480 /* ";" */, 1);
-        _state_SETUP = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(24);
+        byte* alldlm = __state + 0;
+        Assign(alldlm, 3, __text + 14464 /* "TAB" */, 3);
+        Assign(alldlm + 3, 3, __text + 14472 /* "EOL" */, 3);
+        Assign(alldlm + 6, 3, __text + 6808 /* "," */, 1);
+        Assign(alldlm + 9, 3, __text + 784 /* " " */, 1);
+        Assign(alldlm + 12, 3, __text + 14480 /* ";" */, 1);
+        _state_SETUP = __state;
+        return __state;
     }
 
     // $Procedure      SETUP ( Get setup file keyword values )
@@ -402,7 +402,7 @@ public unsafe partial class MkSpkMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -413,17 +413,17 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 14488 /* "SETUP" */, 5);
+            _SpiceLib.CHKIN(__text + 14488 /* "SETUP" */, 5);
         }
 
         //
         // This routine should never be called. If this routine is called,
         // an error is signaled.
         //
-        _SpiceLib.SETMSG(_text + 14496 /* "SETUP: You have called an entry which performs performs no run-time function. This may indicate a bug" */, 101);
-        _SpiceLib.SIGERR(_text + 14600 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.SETMSG(__text + 14496 /* "SETUP: You have called an entry which performs performs no run-time function. This may indicate a bug" */, 101);
+        _SpiceLib.SIGERR(__text + 14600 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        _SpiceLib.CHKOUT(_text + 14488 /* "SETUP" */, 5);
+        _SpiceLib.CHKOUT(__text + 14488 /* "SETUP" */, 5);
         return;
     }
 
@@ -442,27 +442,27 @@ public unsafe partial class MkSpkMain
     // What SETUPC does, reached from its entry and from the cores of the project that call it.
     internal void _SETUPC_core(byte* flag, int flag_len, byte* chval, int chval_len, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SETUP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SETUP;
+        if (__state == null)
         {
-            _state = _load_SETUP();
+            __state = _load_SETUP();
         }
-        byte* alldlm = _state + 0;
-        int* floadd = (int*)(_state + 16);
+        byte* alldlm = __state + 0;
+        int* floadd = (int*)(__state + 16);
         int fnmlen = 0;
-        byte* _locals = _region.Start + 696;
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[272];
+            __locals = __onStack;
         }
-        byte* frkfn = _locals;
-        byte* value = _locals + 255;
+        byte* frkfn = __locals;
+        byte* value = __locals + 255;
         int refcod = 0;
         int n = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int floadd_value = *floadd;
 
@@ -613,25 +613,25 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 14624 /* "SETUPC" */, 6);
+            _SpiceLib.CHKIN(__text + 14624 /* "SETUPC" */, 6);
         }
 
-        if (IsEqual(flag, flag_len, _text + 7336 /* "INPUT FILE NAME" */, 15))
+        if (IsEqual(flag, flag_len, __text + 7336 /* "INPUT FILE NAME" */, 15))
         {
             //
             // Retrieve INPUT_DATA_FILE value (if it wasn't provided
             // on command line and therefore wasn't assigned to CHVAL).
             // Parameter KINDFN declared in include file.
             //
-            if (IsEqual(chval, chval_len, _text + 784 /* " " */, 1))
+            if (IsEqual(chval, chval_len, __text + 784 /* " " */, 1))
             {
-                _SpiceLib.GCPOOL(_text + 14632 /* KINDFN = "INPUT_DATA_FILE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+                _SpiceLib.GCPOOL(__text + 14632 /* KINDFN = "INPUT_DATA_FILE" */, 15, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
                 if (!(*found != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 14648 /* "Input file name was not provided neither on the command line nor as a value of the setup file keyword '#'." */, 106);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 14632 /* KINDFN = "INPUT_DATA_FILE" */, 15);
-                    _SpiceLib.SIGERR(_text + 14760 /* "SPICE(NOINPUTFILENAME)" */, 22);
+                    _SpiceLib.SETMSG(__text + 14648 /* "Input file name was not provided neither on the command line nor as a value of the setup file keyword '#'." */, 106);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 14632 /* KINDFN = "INPUT_DATA_FILE" */, 15);
+                    _SpiceLib.SIGERR(__text + 14760 /* "SPICE(NOINPUTFILENAME)" */, 22);
                 }
             }
 
@@ -640,33 +640,33 @@ public unsafe partial class MkSpkMain
 
             if (fnmlen == 0)
             {
-                _SpiceLib.SETMSG(_text + 14784 /* "Input file name is blank." */, 25);
-                _SpiceLib.SIGERR(_text + 14816 /* "SPICE(BLANKINPUTFILENAME)" */, 25);
+                _SpiceLib.SETMSG(__text + 14784 /* "Input file name is blank." */, 25);
+                _SpiceLib.SIGERR(__text + 14816 /* "SPICE(BLANKINPUTFILENAME)" */, 25);
             }
 
             if (!_SpiceLib.EXISTS(chval, fnmlen))
             {
-                _SpiceLib.SETMSG(_text + 14848 /* "Input file '#' does not exist. " */, 31);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chval, chval_len);
-                _SpiceLib.SIGERR(_text + 14880 /* "SPICE(INPUTFILENOTEXIST)" */, 24);
+                _SpiceLib.SETMSG(__text + 14848 /* "Input file '#' does not exist. " */, 31);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chval, chval_len);
+                _SpiceLib.SIGERR(__text + 14880 /* "SPICE(INPUTFILENOTEXIST)" */, 24);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7352 /* "OUTPUT FILE NAME" */, 16))
+        else if (IsEqual(flag, flag_len, __text + 7352 /* "OUTPUT FILE NAME" */, 16))
         {
             //
             // Retrieve OUTPUT_SPK_FILE value (if it wasn't provided on
             // the command line and therefore wasn't assigned to CHVAL)
             // Parameter KOSPFN declared in include file.
             //
-            if (IsEqual(chval, chval_len, _text + 784 /* " " */, 1))
+            if (IsEqual(chval, chval_len, __text + 784 /* " " */, 1))
             {
-                _SpiceLib.GCPOOL(_text + 14912 /* KOSPFN = "OUTPUT_SPK_FILE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+                _SpiceLib.GCPOOL(__text + 14912 /* KOSPFN = "OUTPUT_SPK_FILE" */, 15, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
                 if (!(*found != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 14928 /* "Output SPK file name was not provided neither on the command line nor as a value of the setup file keyword '#'." */, 111);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 14912 /* KOSPFN = "OUTPUT_SPK_FILE" */, 15);
-                    _SpiceLib.SIGERR(_text + 15040 /* "SPICE(NOOUTPUTFILENAME)" */, 23);
+                    _SpiceLib.SETMSG(__text + 14928 /* "Output SPK file name was not provided neither on the command line nor as a value of the setup file keyword '#'." */, 111);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 14912 /* KOSPFN = "OUTPUT_SPK_FILE" */, 15);
+                    _SpiceLib.SIGERR(__text + 15040 /* "SPICE(NOOUTPUTFILENAME)" */, 23);
                 }
             }
 
@@ -675,48 +675,48 @@ public unsafe partial class MkSpkMain
 
             if (fnmlen == 0)
             {
-                _SpiceLib.SETMSG(_text + 15064 /* "Output file name is blank." */, 26);
-                _SpiceLib.SIGERR(_text + 15096 /* "SPICE(BLANKOUTPTFILENAME)" */, 25);
+                _SpiceLib.SETMSG(__text + 15064 /* "Output file name is blank." */, 26);
+                _SpiceLib.SIGERR(__text + 15096 /* "SPICE(BLANKOUTPTFILENAME)" */, 25);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7448 /* "INPUT DATA TYPE" */, 15))
+        else if (IsEqual(flag, flag_len, __text + 7448 /* "INPUT DATA TYPE" */, 15))
         {
             //
             // Retrieve INPUT_DATA_TYPE value and check it.
             // Parameter KINDTP declared in include file.
             //
-            _SpiceLib.GCPOOL(_text + 15128 /* KINDTP = "INPUT_DATA_TYPE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 15128 /* KINDTP = "INPUT_DATA_TYPE" */, 15, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15144 /* "Type of the input data was not specified in the setup file keyword '#'." */, 71);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15128 /* KINDTP = "INPUT_DATA_TYPE" */, 15);
-                _SpiceLib.SIGERR(_text + 15216 /* "SPICE(NOINPUTDATATYPE)" */, 22);
+                _SpiceLib.SETMSG(__text + 15144 /* "Type of the input data was not specified in the setup file keyword '#'." */, 71);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 15128 /* KINDTP = "INPUT_DATA_TYPE" */, 15);
+                _SpiceLib.SIGERR(__text + 15216 /* "SPICE(NOINPUTDATATYPE)" */, 22);
             }
 
             _SpiceLib.UCASE(chval, chval_len, chval, chval_len);
             _SpiceLib.LJUST(chval, chval_len, chval, chval_len);
 
-            if (!IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), _text + 392 /* INSTTP = "STATES" */, 6) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), _text + 368 /* INELTP = "ELEMENTS" */, 8) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11))
+            if (!IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), __text + 392 /* INSTTP = "STATES" */, 6) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), __text + 368 /* INELTP = "ELEMENTS" */, 8) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), __text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), __text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11))
             {
-                _SpiceLib.SETMSG(_text + 15240 /* "Input data type '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported input data types." */, 164);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chval, chval_len);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15128 /* KINDTP = "INPUT_DATA_TYPE" */, 15);
-                _SpiceLib.SIGERR(_text + 5608 /* "SPICE(UNRECOGNDATATYPE)" */, 23);
+                _SpiceLib.SETMSG(__text + 15240 /* "Input data type '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported input data types." */, 164);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chval, chval_len);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 15128 /* KINDTP = "INPUT_DATA_TYPE" */, 15);
+                _SpiceLib.SIGERR(__text + 5608 /* "SPICE(UNRECOGNDATATYPE)" */, 23);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7424 /* "REFERENCE FRAME NAME" */, 20))
+        else if (IsEqual(flag, flag_len, __text + 7424 /* "REFERENCE FRAME NAME" */, 20))
         {
             //
             // Retrieve REF_FRAME_NAME value.
             // Parameter KRFRNM declared in include file.
             //
-            _SpiceLib.GCPOOL(_text + 15408 /* KRFRNM = "REF_FRAME_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 15408 /* KRFRNM = "REF_FRAME_NAME" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15424 /* "The name of the reference frame with respect to which the input trajectory data are provided was not specified in the setup file keyword '#'." */, 141);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15408 /* KRFRNM = "REF_FRAME_NAME" */, 14);
-                _SpiceLib.SIGERR(_text + 15568 /* "SPICE(NOFRAMENAME)" */, 18);
+                _SpiceLib.SETMSG(__text + 15424 /* "The name of the reference frame with respect to which the input trajectory data are provided was not specified in the setup file keyword '#'." */, 141);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 15408 /* KRFRNM = "REF_FRAME_NAME" */, 14);
+                _SpiceLib.SIGERR(__text + 15568 /* "SPICE(NOFRAMENAME)" */, 18);
             }
 
             _SpiceLib.LJUST(chval, chval_len, chval, chval_len);
@@ -738,14 +738,14 @@ public unsafe partial class MkSpkMain
                     // It hasn't. Retrieve FRAME_DEFINITION file name and
                     // load it. Keyword FRKFIL declared in include file.
                     //
-                    _SpiceLib.GCPOOL(_text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, frkfn, 255, found);
+                    _SpiceLib.GCPOOL(__text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, frkfn, 255, found);
 
                     if (!(*found != 0))
                     {
-                        _SpiceLib.SETMSG(_text + 15608 /* "The reference frame '#' is not recognized and the name of a frames definition kernel file which could contain a definition for this frame was not provided via the setup file keyword '#'." */, 186);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chval, chval_len);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14);
-                        _SpiceLib.SIGERR(_text + 15800 /* "SPICE(NOFRAMESKERNELNAME)" */, 25);
+                        _SpiceLib.SETMSG(__text + 15608 /* "The reference frame '#' is not recognized and the name of a frames definition kernel file which could contain a definition for this frame was not provided via the setup file keyword '#'." */, 186);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chval, chval_len);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14);
+                        _SpiceLib.SIGERR(__text + 15800 /* "SPICE(NOFRAMESKERNELNAME)" */, 25);
                     }
 
                     _SpiceLib.LJUST(frkfn, 255, frkfn, 255);
@@ -763,75 +763,75 @@ public unsafe partial class MkSpkMain
                 //
                 if (refcod == 0)
                 {
-                    _SpiceLib.SETMSG(_text + 15832 /* "The reference frame '#' is not recognized. Check whether the frames definition kernel file '#' specified in the setup file keyword '#' contains definition for this frame." */, 170);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chval, chval_len);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, frkfn, 255);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14);
-                    _SpiceLib.SIGERR(_text + 16008 /* "SPICE(FRAMENOTRECOGNIZED)" */, 25);
+                    _SpiceLib.SETMSG(__text + 15832 /* "The reference frame '#' is not recognized. Check whether the frames definition kernel file '#' specified in the setup file keyword '#' contains definition for this frame." */, 170);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chval, chval_len);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, frkfn, 255);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14);
+                    _SpiceLib.SIGERR(__text + 16008 /* "SPICE(FRAMENOTRECOGNIZED)" */, 25);
                 }
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7480 /* "PRODUCER ID" */, 11))
+        else if (IsEqual(flag, flag_len, __text + 7480 /* "PRODUCER ID" */, 11))
         {
             //
             // Retrieve PRODUCER_ID value. Parameter KPROID declared in
             // include file.
             //
-            _SpiceLib.GCPOOL(_text + 16040 /* KPROID = "PRODUCER_ID" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 16040 /* KPROID = "PRODUCER_ID" */, 11, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 16056 /* "String containing producer name was not specified in the setup file keyword '#'." */, 80);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 16040 /* KPROID = "PRODUCER_ID" */, 11);
-                _SpiceLib.SIGERR(_text + 16144 /* "SPICE(NOPRODUCERID)" */, 19);
+                _SpiceLib.SETMSG(__text + 16056 /* "String containing producer name was not specified in the setup file keyword '#'." */, 80);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 16040 /* KPROID = "PRODUCER_ID" */, 11);
+                _SpiceLib.SIGERR(__text + 16144 /* "SPICE(NOPRODUCERID)" */, 19);
             }
 
             _SpiceLib.LJUST(chval, chval_len, chval, chval_len);
         }
-        else if (IsEqual(flag, flag_len, _text + 9064 /* "TIME WRAPPER" */, 12))
+        else if (IsEqual(flag, flag_len, __text + 9064 /* "TIME WRAPPER" */, 12))
         {
             //
             // Retrieve TIME_WRAPPER value. Parameter KTIMWR declared in
             // include file.
             //
-            _SpiceLib.GCPOOL(_text + 16168 /* KTIMWR = "TIME_WRAPPER" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 16168 /* KTIMWR = "TIME_WRAPPER" */, 12, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
             if (*found != 0)
             {
-                if (_SpiceLib.POS(chval, chval_len, _text + 160 /* "#" */, 1, Arg(&_i1, 1)) == 0)
+                if (_SpiceLib.POS(chval, chval_len, __text + 160 /* "#" */, 1, Arg(&__i1, 1)) == 0)
                 {
-                    _SpiceLib.SETMSG(_text + 16184 /* "Time wrapper string specified in the setup file keyword '#' didn't contain special character '#' indicating location at which time string from the input records should be inserted." */, 180);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 16168 /* KTIMWR = "TIME_WRAPPER" */, 12);
-                    _SpiceLib.SIGERR(_text + 16368 /* "SPICE(NO#INTIMEWRAPPER)" */, 23);
+                    _SpiceLib.SETMSG(__text + 16184 /* "Time wrapper string specified in the setup file keyword '#' didn't contain special character '#' indicating location at which time string from the input records should be inserted." */, 180);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 16168 /* KTIMWR = "TIME_WRAPPER" */, 12);
+                    _SpiceLib.SIGERR(__text + 16368 /* "SPICE(NO#INTIMEWRAPPER)" */, 23);
                 }
             }
             else
             {
-                Assign(chval, chval_len, _text + 160 /* "#" */, 1);
+                Assign(chval, chval_len, __text + 160 /* "#" */, 1);
             }
 
             _SpiceLib.LJUST(chval, chval_len, chval, chval_len);
         }
-        else if (IsEqual(flag, flag_len, _text + 7520 /* "SEGMENT ID" */, 10))
+        else if (IsEqual(flag, flag_len, __text + 7520 /* "SEGMENT ID" */, 10))
         {
             //
             // Retrieve SEGMENT_ID value. Parameter KSEGID declared in
             // include file.
             //
-            _SpiceLib.GCPOOL(_text + 7624 /* KSEGID = "SEGMENT_ID" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 7624 /* KSEGID = "SEGMENT_ID" */, 10, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
             if (*found != 0)
             {
                 _SpiceLib.LJUST(chval, chval_len, chval, chval_len);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7496 /* "COMMENT FILE NAME" */, 17))
+        else if (IsEqual(flag, flag_len, __text + 7496 /* "COMMENT FILE NAME" */, 17))
         {
             //
             // Retrieve COMMENT_FILE name value. Parameter CMTFIL declared
             // in include file.
             //
-            _SpiceLib.GCPOOL(_text + 16392 /* CMTFIL = "COMMENT_FILE" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 16392 /* CMTFIL = "COMMENT_FILE" */, 12, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
             if (*found != 0)
             {
@@ -843,58 +843,58 @@ public unsafe partial class MkSpkMain
                 //
                 if (!_SpiceLib.EXISTS(chval, fnmlen))
                 {
-                    _SpiceLib.SETMSG(_text + 16408 /* "The file '#' containing comments to be inserted into the comment of the output SPK file, specified in the setup file keyword '#' doesn't exist." */, 143);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chval, chval_len);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 16392 /* CMTFIL = "COMMENT_FILE" */, 12);
-                    _SpiceLib.SIGERR(_text + 16552 /* "SPICE(COMMFILENOTEXIST)" */, 23);
+                    _SpiceLib.SETMSG(__text + 16408 /* "The file '#' containing comments to be inserted into the comment of the output SPK file, specified in the setup file keyword '#' doesn't exist." */, 143);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chval, chval_len);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 16392 /* CMTFIL = "COMMENT_FILE" */, 12);
+                    _SpiceLib.SIGERR(__text + 16552 /* "SPICE(COMMFILENOTEXIST)" */, 23);
                 }
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 9032 /* "DATA ORDER" */, 10))
+        else if (IsEqual(flag, flag_len, __text + 9032 /* "DATA ORDER" */, 10))
         {
             //
             // Retrieve DATA_ORDER value. Parameter KDATOR declared
             // in include file.
             //
-            _SpiceLib.GCPOOL(_text + 168 /* KDATOR = "DATA_ORDER" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 168 /* KDATOR = "DATA_ORDER" */, 10, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 16576 /* "The order of parameters in input data file records was not specified in the setup file keyword '#'." */, 99);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10);
-                _SpiceLib.SIGERR(_text + 16680 /* "SPICE(NODATAORDER)" */, 18);
+                _SpiceLib.SETMSG(__text + 16576 /* "The order of parameters in input data file records was not specified in the setup file keyword '#'." */, 99);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 168 /* KDATOR = "DATA_ORDER" */, 10);
+                _SpiceLib.SIGERR(__text + 16680 /* "SPICE(NODATAORDER)" */, 18);
             }
 
             _SpiceLib.LJUST(chval, chval_len, chval, chval_len);
             _SpiceLib.UCASE(chval, chval_len, chval, chval_len);
         }
-        else if (IsEqual(flag, flag_len, _text + 9048 /* "DATA DELIMITER" */, 14))
+        else if (IsEqual(flag, flag_len, __text + 9048 /* "DATA DELIMITER" */, 14))
         {
             //
             // Retrieve DATA_DELIMITER value and check it. Parameter KDATDL
             // declared in include file.
             //
-            _SpiceLib.GCPOOL(_text + 9456 /* KDATDL = "DATA_DELIMITER" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, value, 12, found);
+            _SpiceLib.GCPOOL(__text + 9456 /* KDATDL = "DATA_DELIMITER" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, value, 12, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 16704 /* "Character separating parameters in the input data records was not specified in the setup file keyword '#'." */, 106);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9456 /* KDATDL = "DATA_DELIMITER" */, 14);
-                _SpiceLib.SIGERR(_text + 16816 /* "SPICE(NODELIMCHARACTER)" */, 23);
+                _SpiceLib.SETMSG(__text + 16704 /* "Character separating parameters in the input data records was not specified in the setup file keyword '#'." */, 106);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 9456 /* KDATDL = "DATA_DELIMITER" */, 14);
+                _SpiceLib.SIGERR(__text + 16816 /* "SPICE(NODELIMCHARACTER)" */, 23);
             }
 
             _SpiceLib.LJUST(value, 12, value, 12);
             _SpiceLib.UCASE(value, 12, value, 12);
 
-            if (_SpiceLib.ISRCHC(value, 12, Arg(&_i1, 5), alldlm, 3) == 0)
+            if (_SpiceLib.ISRCHC(value, 12, Arg(&__i1, 5), alldlm, 3) == 0)
             {
                 //
                 // Delimiter is not allowed. Error will be signaled.
                 //
-                _SpiceLib.SETMSG(_text + 16840 /* "Delimiter '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported input data delimiters." */, 163);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, value, 12);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9456 /* KDATDL = "DATA_DELIMITER" */, 14);
-                _SpiceLib.SIGERR(_text + 17008 /* "SPICE(UNRECOGNDELIMITER)" */, 24);
+                _SpiceLib.SETMSG(__text + 16840 /* "Delimiter '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported input data delimiters." */, 163);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, value, 12);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 9456 /* KDATDL = "DATA_DELIMITER" */, 14);
+                _SpiceLib.SIGERR(__text + 17008 /* "SPICE(UNRECOGNDELIMITER)" */, 24);
             }
 
             Assign(chval, chval_len, value, 12);
@@ -905,7 +905,7 @@ public unsafe partial class MkSpkMain
             //
             if (IsEqual(value, 12, alldlm + 1 * 3, 3))
             {
-                Assign(chval, chval_len, _text + 160 /* EOLMRK = "#" */, 1);
+                Assign(chval, chval_len, __text + 160 /* EOLMRK = "#" */, 1);
             }
 
             //
@@ -917,25 +917,25 @@ public unsafe partial class MkSpkMain
                 Assign(chval, chval_len, ToCharacter(9), 1);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 10592 /* "APPEND FLAG" */, 11))
+        else if (IsEqual(flag, flag_len, __text + 10592 /* "APPEND FLAG" */, 11))
         {
             //
             // Retrieve APPEND_TO_OUTPUT value and check it.
             // Parameter KAPPND declared in the include file.
             //
-            _SpiceLib.GCPOOL(_text + 17040 /* KAPPND = "APPEND_TO_OUTPUT" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, chval, chval_len, found);
+            _SpiceLib.GCPOOL(__text + 17040 /* KAPPND = "APPEND_TO_OUTPUT" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, chval, chval_len, found);
 
             if (*found != 0)
             {
                 _SpiceLib.UCASE(chval, chval_len, chval, chval_len);
                 _SpiceLib.LJUST(chval, chval_len, chval, chval_len);
 
-                if (!IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), _text + 10608 /* YESVAL = "YES" */, 3) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), _text + 17064 /* NOVAL = "NO" */, 2))
+                if (!IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), __text + 10608 /* YESVAL = "YES" */, 3) && !IsEqual(chval, _SpiceLib.RTRIM(chval, chval_len), __text + 17064 /* NOVAL = "NO" */, 2))
                 {
-                    _SpiceLib.SETMSG(_text + 17072 /* "Append flag '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported values." */, 150);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chval, chval_len);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17040 /* KAPPND = "APPEND_TO_OUTPUT" */, 16);
-                    _SpiceLib.SIGERR(_text + 17224 /* "SPICE(UNRECOGNAPPFLAG)" */, 22);
+                    _SpiceLib.SETMSG(__text + 17072 /* "Append flag '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported values." */, 150);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chval, chval_len);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 17040 /* KAPPND = "APPEND_TO_OUTPUT" */, 16);
+                    _SpiceLib.SIGERR(__text + 17224 /* "SPICE(UNRECOGNAPPFLAG)" */, 22);
                 }
             }
             else
@@ -943,16 +943,16 @@ public unsafe partial class MkSpkMain
                 //
                 // Well, if it wasn't provided, then it's 'NO' :-)
                 //
-                Assign(chval, chval_len, _text + 17064 /* NOVAL = "NO" */, 2);
+                Assign(chval, chval_len, __text + 17064 /* NOVAL = "NO" */, 2);
                 *found = 1;
             }
         }
         else
         {
-            _SpiceLib.SIGERR(_text + 17248 /* "SPICE(MKSPKBUGSETUP1)" */, 21);
+            _SpiceLib.SIGERR(__text + 17248 /* "SPICE(MKSPKBUGSETUP1)" */, 21);
         }
 
-        _SpiceLib.CHKOUT(_text + 14624 /* "SETUPC" */, 6);
+        _SpiceLib.CHKOUT(__text + 14624 /* "SETUPC" */, 6);
 
         *floadd = floadd_value;
         return;
@@ -962,14 +962,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPC_scoped(byte* flag, int flag_len, byte* chval, int chval_len, int* found)
     {
         // SETUPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPC_core(flag, flag_len, chval, chval_len, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -988,25 +988,25 @@ public unsafe partial class MkSpkMain
     // What SETUPI does, reached from its entry and from the cores of the project that call it.
     internal void _SETUPI_core(byte* flag, int flag_len, int* intval, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SETUP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SETUP;
+        if (__state == null)
         {
-            _state = _load_SETUP();
+            __state = _load_SETUP();
         }
-        int* floadd = (int*)(_state + 16);
-        byte* _locals = _region.Start + 696;
+        int* floadd = (int*)(__state + 16);
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[416];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[416];
+            __locals = __onStack;
         }
-        byte* frkfn = _locals;
-        byte* objnvl = _locals + 255;
-        byte* cennvl = _locals + 335;
+        byte* frkfn = __locals;
+        byte* objnvl = __locals + 255;
+        byte* cennvl = __locals + 335;
         int n = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int floadd_value = *floadd;
 
@@ -1172,22 +1172,22 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 17272 /* "SETUPI" */, 6);
+            _SpiceLib.CHKIN(__text + 17272 /* "SETUPI" */, 6);
         }
 
-        if (IsEqual(flag, flag_len, _text + 8168 /* "OBJECT ID CHECK" */, 15))
+        if (IsEqual(flag, flag_len, __text + 8168 /* "OBJECT ID CHECK" */, 15))
         {
             //
             // Check if object ID is provided.
             //
-            _SpiceLib.GIPOOL(_text + 8288 /* KOBJID = "OBJECT_ID" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 8288 /* KOBJID = "OBJECT_ID" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 8184 /* "OBJECT NAME CHECK" */, 17))
+        else if (IsEqual(flag, flag_len, __text + 8184 /* "OBJECT NAME CHECK" */, 17))
         {
             //
             // Check if object name is provided and can be resolved to ID.
             //
-            _SpiceLib.GCPOOL(_text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), &n, objnvl, 80, found);
+            _SpiceLib.GCPOOL(__text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11, Arg(&__i1, 1), Arg(&__i2, 1), &n, objnvl, 80, found);
 
             if (*found != 0)
             {
@@ -1201,7 +1201,7 @@ public unsafe partial class MkSpkMain
                     //
                     if (!(floadd_value != 0))
                     {
-                        _SpiceLib.GCPOOL(_text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, frkfn, 255, found);
+                        _SpiceLib.GCPOOL(__text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, frkfn, 255, found);
 
                         if (*found != 0)
                         {
@@ -1215,25 +1215,25 @@ public unsafe partial class MkSpkMain
                 }
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7880 /* "OBJECT ID" */, 9))
+        else if (IsEqual(flag, flag_len, __text + 7880 /* "OBJECT ID" */, 9))
         {
             //
             // Retrieve OBJECT_ID value or retrieve OBJECT_NAME value and
             // convert them to object ID code. Parameters KOBJID and KOBJNM
             // declared in include file.
             //
-            _SpiceLib.GIPOOL(_text + 8288 /* KOBJID = "OBJECT_ID" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 8288 /* KOBJID = "OBJECT_ID" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.GCPOOL(_text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), &n, objnvl, 80, found);
+                _SpiceLib.GCPOOL(__text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11, Arg(&__i1, 1), Arg(&__i2, 1), &n, objnvl, 80, found);
 
                 if (!(*found != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 17280 /* "Neither object ID nor object name was specified in the setup file using '#' or '#' keyword." */, 91);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8288 /* KOBJID = "OBJECT_ID" */, 9);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11);
-                    _SpiceLib.SIGERR(_text + 17376 /* "SPICE(NOOBJECTIDORNAME)" */, 23);
+                    _SpiceLib.SETMSG(__text + 17280 /* "Neither object ID nor object name was specified in the setup file using '#' or '#' keyword." */, 91);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 8288 /* KOBJID = "OBJECT_ID" */, 9);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11);
+                    _SpiceLib.SIGERR(__text + 17376 /* "SPICE(NOOBJECTIDORNAME)" */, 23);
                 }
 
                 _SpiceLib.LJUST(objnvl, 80, objnvl, 80);
@@ -1248,7 +1248,7 @@ public unsafe partial class MkSpkMain
                     //
                     if (!(floadd_value != 0))
                     {
-                        _SpiceLib.GCPOOL(_text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, frkfn, 255, found);
+                        _SpiceLib.GCPOOL(__text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, frkfn, 255, found);
 
                         if (*found != 0)
                         {
@@ -1269,33 +1269,33 @@ public unsafe partial class MkSpkMain
                     //
                     if (!(*found != 0))
                     {
-                        _SpiceLib.SETMSG(_text + 17400 /* "Object name '#' specified in the setup file keyword '#' cannot be translated to NAIF ID." */, 88);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, objnvl, 80);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11);
-                        _SpiceLib.SIGERR(_text + 17496 /* "SPICE(BADOBJECTNAME)" */, 20);
+                        _SpiceLib.SETMSG(__text + 17400 /* "Object name '#' specified in the setup file keyword '#' cannot be translated to NAIF ID." */, 88);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, objnvl, 80);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11);
+                        _SpiceLib.SIGERR(__text + 17496 /* "SPICE(BADOBJECTNAME)" */, 20);
                     }
                 }
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7408 /* "CENTER ID" */, 9))
+        else if (IsEqual(flag, flag_len, __text + 7408 /* "CENTER ID" */, 9))
         {
             //
             // Retrieve CENTER_ID value or retrieve CENTER_NAME value and
             // convert them to center ID code. Parameters KCENID and KCENNM
             // declared in include file.
             //
-            _SpiceLib.GIPOOL(_text + 17520 /* KCENID = "CENTER_ID" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 17520 /* KCENID = "CENTER_ID" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.GCPOOL(_text + 17536 /* KCENNM = "CENTER_NAME" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), &n, cennvl, 80, found);
+                _SpiceLib.GCPOOL(__text + 17536 /* KCENNM = "CENTER_NAME" */, 11, Arg(&__i1, 1), Arg(&__i2, 1), &n, cennvl, 80, found);
 
                 if (!(*found != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 17552 /* "Neither center ID nor center name was specified in the setup file using '#' or '#' keyword." */, 91);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17520 /* KCENID = "CENTER_ID" */, 9);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17536 /* KCENNM = "CENTER_NAME" */, 11);
-                    _SpiceLib.SIGERR(_text + 17648 /* "SPICE(NOCENTERIDORNAME)" */, 23);
+                    _SpiceLib.SETMSG(__text + 17552 /* "Neither center ID nor center name was specified in the setup file using '#' or '#' keyword." */, 91);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 17520 /* KCENID = "CENTER_ID" */, 9);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 17536 /* KCENNM = "CENTER_NAME" */, 11);
+                    _SpiceLib.SIGERR(__text + 17648 /* "SPICE(NOCENTERIDORNAME)" */, 23);
                 }
 
                 _SpiceLib.LJUST(cennvl, 80, cennvl, 80);
@@ -1310,7 +1310,7 @@ public unsafe partial class MkSpkMain
                     //
                     if (!(floadd_value != 0))
                     {
-                        _SpiceLib.GCPOOL(_text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, frkfn, 255, found);
+                        _SpiceLib.GCPOOL(__text + 15592 /* FRKFIL = "FRAME_DEF_FILE" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, frkfn, 255, found);
 
                         if (*found != 0)
                         {
@@ -1331,58 +1331,58 @@ public unsafe partial class MkSpkMain
                     //
                     if (!(*found != 0))
                     {
-                        _SpiceLib.SETMSG(_text + 17672 /* "Center name '#' specified in the setup file keyword '#' cannot be translated to NAIF ID." */, 88);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, cennvl, 80);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17536 /* KCENNM = "CENTER_NAME" */, 11);
-                        _SpiceLib.SIGERR(_text + 17768 /* "SPICE(BADCENTERNAME)" */, 20);
+                        _SpiceLib.SETMSG(__text + 17672 /* "Center name '#' specified in the setup file keyword '#' cannot be translated to NAIF ID." */, 88);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, cennvl, 80);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 17536 /* KCENNM = "CENTER_NAME" */, 11);
+                        _SpiceLib.SIGERR(__text + 17768 /* "SPICE(BADCENTERNAME)" */, 20);
                     }
                 }
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7464 /* "OUTPUT SPK TYPE" */, 15))
+        else if (IsEqual(flag, flag_len, __text + 7464 /* "OUTPUT SPK TYPE" */, 15))
         {
             //
             // Retrieve OUTPUT_SPK_TYPE  value and check it. Parameter KOSPTP
             // declared in include file.
             //
-            _SpiceLib.GIPOOL(_text + 17792 /* KOSPTP = "OUTPUT_SPK_TYPE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 17792 /* KOSPTP = "OUTPUT_SPK_TYPE" */, 15, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 17808 /* "Output SPK file type was not specified in the setup file keyword '#'." */, 69);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17792 /* KOSPTP = "OUTPUT_SPK_TYPE" */, 15);
-                _SpiceLib.SIGERR(_text + 17880 /* "SPICE(NOOUTPUTSPKTYPE)" */, 22);
+                _SpiceLib.SETMSG(__text + 17808 /* "Output SPK file type was not specified in the setup file keyword '#'." */, 69);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 17792 /* KOSPTP = "OUTPUT_SPK_TYPE" */, 15);
+                _SpiceLib.SIGERR(__text + 17880 /* "SPICE(NOOUTPUTSPKTYPE)" */, 22);
             }
 
             if (*intval != 5 && *intval != 8 && *intval != 9 && *intval != 10 && *intval != 12 && *intval != 13 && *intval != 15 && *intval != 17)
             {
-                _SpiceLib.SETMSG(_text + 17904 /* "Output SPK type '#' specified in the setup file keyword '#' is not supported in this version of the program. " */, 109);
-                _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, intval);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17792 /* KOSPTP = "OUTPUT_SPK_TYPE" */, 15);
-                _SpiceLib.SIGERR(_text + 18016 /* "SPICE(SPKTYPENOTSUPPORTD)" */, 25);
+                _SpiceLib.SETMSG(__text + 17904 /* "Output SPK type '#' specified in the setup file keyword '#' is not supported in this version of the program. " */, 109);
+                _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, intval);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 17792 /* KOSPTP = "OUTPUT_SPK_TYPE" */, 15);
+                _SpiceLib.SIGERR(__text + 18016 /* "SPICE(SPKTYPENOTSUPPORTD)" */, 25);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 8800 /* "IGNORE FIRST LINES" */, 18))
+        else if (IsEqual(flag, flag_len, __text + 8800 /* "IGNORE FIRST LINES" */, 18))
         {
             //
             // Retrieve IGNORE_FIRST_LINES value.Parameter KIGNFL declared
             // in include file.
             //
-            _SpiceLib.GIPOOL(_text + 11488 /* KIGNFL = "IGNORE_FIRST_LINE" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 11488 /* KIGNFL = "IGNORE_FIRST_LINE" */, 17, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 9504 /* "LINES PER RECORD" */, 16))
+        else if (IsEqual(flag, flag_len, __text + 9504 /* "LINES PER RECORD" */, 16))
         {
             //
             // Retrieve LINES_PER_RECORD value. Parameter KLNPRC declared
             // in include file.
             //
-            _SpiceLib.GIPOOL(_text + 18048 /* KLNPRC = "LINES_PER_RECORD" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 18048 /* KLNPRC = "LINES_PER_RECORD" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 18072 /* "Number of lines which a single input data file record occupies was not specified in the setup file keyword '#' as an integer value." */, 131);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 18048 /* KLNPRC = "LINES_PER_RECORD" */, 16);
-                _SpiceLib.SIGERR(_text + 18208 /* "SPICE(NOLINESPERRECCOUNT)" */, 25);
+                _SpiceLib.SETMSG(__text + 18072 /* "Number of lines which a single input data file record occupies was not specified in the setup file keyword '#' as an integer value." */, 131);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 18048 /* KLNPRC = "LINES_PER_RECORD" */, 16);
+                _SpiceLib.SIGERR(__text + 18208 /* "SPICE(NOLINESPERRECCOUNT)" */, 25);
             }
             else
             {
@@ -1393,58 +1393,58 @@ public unsafe partial class MkSpkMain
                     // or equal to zero: how are we supposed to deal with
                     // this???
                     //
-                    _SpiceLib.SETMSG(_text + 18240 /* "Number of lines, which a single input file record occupies '#', specified in the setup file keyword '#' is not a positive integer number . " */, 139);
-                    _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, intval);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 18048 /* KLNPRC = "LINES_PER_RECORD" */, 16);
-                    _SpiceLib.SIGERR(_text + 18384 /* "SPICE(BADLINEPERRECCOUNT)" */, 25);
+                    _SpiceLib.SETMSG(__text + 18240 /* "Number of lines, which a single input file record occupies '#', specified in the setup file keyword '#' is not a positive integer number . " */, 139);
+                    _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, intval);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 18048 /* KLNPRC = "LINES_PER_RECORD" */, 16);
+                    _SpiceLib.SIGERR(__text + 18384 /* "SPICE(BADLINEPERRECCOUNT)" */, 25);
                 }
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 9112 /* "TIME STRING LENGTH" */, 18))
+        else if (IsEqual(flag, flag_len, __text + 9112 /* "TIME STRING LENGTH" */, 18))
         {
             //
             // Retrieve EPOCH_STR_LENGTH value. Parameter KELENG declared
             // in include file.
             //
-            _SpiceLib.GIPOOL(_text + 18416 /* KELENG = "EPOCH_STR_LENGTH" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 18416 /* KELENG = "EPOCH_STR_LENGTH" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 9552 /* "POLYNOMIAL DEGREE" */, 17))
+        else if (IsEqual(flag, flag_len, __text + 9552 /* "POLYNOMIAL DEGREE" */, 17))
         {
             //
             // Retrieve POLYNOM_DEGREE value. Parameter KPLDEG declared
             // in include file.
             //
-            _SpiceLib.GIPOOL(_text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 18440 /* "Polynomial degree was not specified in the setup file keyword '#'." */, 66);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
-                _SpiceLib.SIGERR(_text + 18512 /* "SPICE(NOPOLYNOMIALDEGREE)" */, 25);
+                _SpiceLib.SETMSG(__text + 18440 /* "Polynomial degree was not specified in the setup file keyword '#'." */, 66);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
+                _SpiceLib.SIGERR(__text + 18512 /* "SPICE(NOPOLYNOMIALDEGREE)" */, 25);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 7832 /* "TLE INPUT OBJECT ID" */, 19))
+        else if (IsEqual(flag, flag_len, __text + 7832 /* "TLE INPUT OBJECT ID" */, 19))
         {
             //
             // Retrieve TLE_INPUT_OBJECT_ID value. Parameter KTLTID declared
             // in the include file.
             //
-            _SpiceLib.GIPOOL(_text + 8096 /* KTLTID = "TLE_INPUT_OBJ_ID" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 8096 /* KTLTID = "TLE_INPUT_OBJ_ID" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 7856 /* "TLE SPK OBJECT ID" */, 17))
+        else if (IsEqual(flag, flag_len, __text + 7856 /* "TLE SPK OBJECT ID" */, 17))
         {
             //
             // Retrieve TLE_SPK_OBJECT_ID value. Parameter KTLSID declared
             // in the include file.
             //
-            _SpiceLib.GIPOOL(_text + 8120 /* KTLSID = "TLE_SPK_OBJ_ID" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, intval, found);
+            _SpiceLib.GIPOOL(__text + 8120 /* KTLSID = "TLE_SPK_OBJ_ID" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, intval, found);
         }
         else
         {
-            _SpiceLib.SIGERR(_text + 18544 /* "SPICE(MKSPKBUGSETUP2)" */, 21);
+            _SpiceLib.SIGERR(__text + 18544 /* "SPICE(MKSPKBUGSETUP2)" */, 21);
         }
 
-        _SpiceLib.CHKOUT(_text + 17272 /* "SETUPI" */, 6);
+        _SpiceLib.CHKOUT(__text + 17272 /* "SETUPI" */, 6);
 
         *floadd = floadd_value;
         return;
@@ -1454,14 +1454,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPI_scoped(byte* flag, int flag_len, int* intval, int* found)
     {
         // SETUPI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPI_core(flag, flag_len, intval, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1480,30 +1480,30 @@ public unsafe partial class MkSpkMain
     // What SETUPD does, reached from its entry and from the cores of the project that call it.
     internal void _SETUPD_core(byte* flag, int flag_len, double* dpval, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 696;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1232];
+            __locals = __onStack;
         }
-        byte* wrkchr = _locals;
-        byte* angunt = _locals + 512;
-        byte* dstunt = _locals + 592;
-        byte* sttmvl = _locals + 672;
-        byte* sptmvl = _locals + 752;
-        byte* prctvl = _locals + 832;
-        byte* padvl = _locals + 912;
-        byte* chrdp = _locals + 992;
-        byte* keywrd = _locals + 1072;
-        byte* units = _locals + 1152;
+        byte* wrkchr = __locals;
+        byte* angunt = __locals + 512;
+        byte* dstunt = __locals + 592;
+        byte* sttmvl = __locals + 672;
+        byte* sptmvl = __locals + 752;
+        byte* prctvl = __locals + 832;
+        byte* padvl = __locals + 912;
+        byte* chrdp = __locals + 992;
+        byte* keywrd = __locals + 1072;
+        byte* units = __locals + 1152;
         double wrkdp = 0;
         int exist = 0;
         int n = 0;
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         // $ Abstract
         //
@@ -1644,10 +1644,10 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 18568 /* "SETUPD" */, 6);
+            _SpiceLib.CHKIN(__text + 18568 /* "SETUPD" */, 6);
         }
 
-        if (IsEqual(flag, flag_len, _text + 8824 /* "DISTANCE COEFFICIENT" */, 20))
+        if (IsEqual(flag, flag_len, __text + 8824 /* "DISTANCE COEFFICIENT" */, 20))
         {
             //
             // Retrieve DISTANCE unit value. If this exists we put
@@ -1656,26 +1656,26 @@ public unsafe partial class MkSpkMain
             //
             exist = 0;
             i = 1;
-            _SpiceLib.GCPOOL(_text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&_i1, 1), &n, wrkchr, 512, found);
+            _SpiceLib.GCPOOL(__text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&__i1, 1), &n, wrkchr, 512, found);
 
             if (*found != 0)
             {
                 while (n != 0)
                 {
                     _SpiceLib.UCASE(wrkchr, 512, wrkchr, 512);
-                    _SpiceLib.ASTRIP(wrkchr, 512, _text + 784 /* " " */, 1, _text + 784 /* " " */, 1, wrkchr, 512);
+                    _SpiceLib.ASTRIP(wrkchr, 512, __text + 784 /* " " */, 1, __text + 784 /* " " */, 1, wrkchr, 512);
 
-                    if (_SpiceLib.POS(wrkchr, 512, _text + 18600 /* "DISTANCES=" */, 10, Arg(&_i1, 1)) != 0)
+                    if (_SpiceLib.POS(wrkchr, 512, __text + 18600 /* "DISTANCES=" */, 10, Arg(&__i1, 1)) != 0)
                     {
                         //
                         // Return distance units
                         //
-                        Assign(dstunt, 80, wrkchr + _SpiceLib.POS(wrkchr, 512, _text + 18616 /* "=" */, 1, Arg(&_i1, 1)) + 1 - 1, _SpiceLib.LASTNB(wrkchr, 512) - (_SpiceLib.POS(wrkchr, 512, _text + 18616 /* "=" */, 1, Arg(&_i1, 1)) + 1) + 1);
+                        Assign(dstunt, 80, wrkchr + _SpiceLib.POS(wrkchr, 512, __text + 18616 /* "=" */, 1, Arg(&__i1, 1)) + 1 - 1, _SpiceLib.LASTNB(wrkchr, 512) - (_SpiceLib.POS(wrkchr, 512, __text + 18616 /* "=" */, 1, Arg(&__i1, 1)) + 1) + 1);
                         exist = 1;
                     }
 
                     i = i + 1;
-                    _SpiceLib.GCPOOL(_text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&_i1, 1), &n, wrkchr, 512, found);
+                    _SpiceLib.GCPOOL(__text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&__i1, 1), &n, wrkchr, 512, found);
                 }
             }
 
@@ -1684,14 +1684,14 @@ public unsafe partial class MkSpkMain
                 //
                 // Coefficient that converts distance unit to KM.
                 //
-                _SpiceLib.CONVRT(Arg(&_d1, 1.0), dstunt, 80, _text + 18624 /* "KM" */, 2, dpval);
+                _SpiceLib.CONVRT(Arg(&__d1, 1.0), dstunt, 80, __text + 18624 /* "KM" */, 2, dpval);
             }
             else
             {
                 *found = 0;
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 8848 /* "ANGLE COEFFICIENT" */, 17))
+        else if (IsEqual(flag, flag_len, __text + 8848 /* "ANGLE COEFFICIENT" */, 17))
         {
             //
             // Retrieve ANGLE unit value. If this exists we put
@@ -1700,26 +1700,26 @@ public unsafe partial class MkSpkMain
             //
             exist = 0;
             i = 1;
-            _SpiceLib.GCPOOL(_text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&_i1, 1), &n, wrkchr, 512, found);
+            _SpiceLib.GCPOOL(__text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&__i1, 1), &n, wrkchr, 512, found);
 
             if (*found != 0)
             {
                 while (n != 0)
                 {
                     _SpiceLib.UCASE(wrkchr, 512, wrkchr, 512);
-                    _SpiceLib.ASTRIP(wrkchr, 512, _text + 784 /* " " */, 1, _text + 784 /* " " */, 1, wrkchr, 512);
+                    _SpiceLib.ASTRIP(wrkchr, 512, __text + 784 /* " " */, 1, __text + 784 /* " " */, 1, wrkchr, 512);
 
-                    if (_SpiceLib.POS(wrkchr, 512, _text + 18632 /* "ANGLES=" */, 7, Arg(&_i1, 1)) != 0)
+                    if (_SpiceLib.POS(wrkchr, 512, __text + 18632 /* "ANGLES=" */, 7, Arg(&__i1, 1)) != 0)
                     {
                         //
                         // Return angle units
                         //
-                        Assign(angunt, 80, wrkchr + _SpiceLib.POS(wrkchr, 512, _text + 18616 /* "=" */, 1, Arg(&_i1, 1)) + 1 - 1, _SpiceLib.LASTNB(wrkchr, 512) - (_SpiceLib.POS(wrkchr, 512, _text + 18616 /* "=" */, 1, Arg(&_i1, 1)) + 1) + 1);
+                        Assign(angunt, 80, wrkchr + _SpiceLib.POS(wrkchr, 512, __text + 18616 /* "=" */, 1, Arg(&__i1, 1)) + 1 - 1, _SpiceLib.LASTNB(wrkchr, 512) - (_SpiceLib.POS(wrkchr, 512, __text + 18616 /* "=" */, 1, Arg(&__i1, 1)) + 1) + 1);
                         exist = 1;
                     }
 
                     i = i + 1;
-                    _SpiceLib.GCPOOL(_text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&_i1, 1), &n, wrkchr, 512, found);
+                    _SpiceLib.GCPOOL(__text + 18576 /* KINUNI = "INPUT_DATA_UNITS" */, 16, &i, Arg(&__i1, 1), &n, wrkchr, 512, found);
                 }
             }
 
@@ -1728,141 +1728,141 @@ public unsafe partial class MkSpkMain
                 //
                 // Coefficient that converts angle unit to radian.
                 //
-                _SpiceLib.CONVRT(Arg(&_d1, 1.0), angunt, 80, _text + 18640 /* "RADIANS" */, 7, dpval);
+                _SpiceLib.CONVRT(Arg(&__d1, 1.0), angunt, 80, __text + 18640 /* "RADIANS" */, 7, dpval);
             }
             else
             {
                 *found = 0;
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 8352 /* "START TIME" */, 10))
+        else if (IsEqual(flag, flag_len, __text + 8352 /* "START TIME" */, 10))
         {
             //
             // Retrieve START_TIME value. Parameter KSTATM declared
             // in include file.
             //
-            _SpiceLib.GCPOOL(_text + 8496 /* KSTATM = "START_TIME" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, sttmvl, 80, found);
+            _SpiceLib.GCPOOL(__text + 8496 /* KSTATM = "START_TIME" */, 10, Arg(&__i1, 1), Arg(&__i2, 1), &n, sttmvl, 80, found);
 
             if (*found != 0)
             {
                 _SpiceLib.STR2ET(sttmvl, 80, dpval);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 8368 /* "STOP TIME" */, 9))
+        else if (IsEqual(flag, flag_len, __text + 8368 /* "STOP TIME" */, 9))
         {
             //
             // Retrieve STOP_TIME value. Parameter KSTOTM declared
             // in include file.
             //
-            _SpiceLib.GCPOOL(_text + 8576 /* KSTOTM = "STOP_TIME" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, sptmvl, 80, found);
+            _SpiceLib.GCPOOL(__text + 8576 /* KSTOTM = "STOP_TIME" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, sptmvl, 80, found);
 
             if (*found != 0)
             {
                 _SpiceLib.STR2ET(sptmvl, 80, dpval);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 9528 /* "CENTER BODY GM" */, 14))
+        else if (IsEqual(flag, flag_len, __text + 9528 /* "CENTER BODY GM" */, 14))
         {
             //
             // Retrieve CENTER_GM value. Parameter KCENGM declared
             // in include file.
             //
-            _SpiceLib.GDPOOL(_text + 18648 /* KCENGM = "CENTER_GM" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dpval, found);
+            _SpiceLib.GDPOOL(__text + 18648 /* KCENGM = "CENTER_GM" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, dpval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 10264 /* "J2" */, 2))
+        else if (IsEqual(flag, flag_len, __text + 10264 /* "J2" */, 2))
         {
             //
             // Retrieve CENTER_J2 value. Parameter KCENJ2 declared
             // in include file.
             //
-            _SpiceLib.GDPOOL(_text + 18664 /* KCENJ2 = "CENTER_J2" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dpval, found);
+            _SpiceLib.GDPOOL(__text + 18664 /* KCENJ2 = "CENTER_J2" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, dpval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 10272 /* "EQUATORIAL RADIUS" */, 17))
+        else if (IsEqual(flag, flag_len, __text + 10272 /* "EQUATORIAL RADIUS" */, 17))
         {
             //
             // Retrieve CENTER_EQ_RADIUS value. Parameter KCNEQR declared
             // in include file.
             //
-            _SpiceLib.GDPOOL(_text + 18680 /* KCNEQR = "CENTER_EQ_RADIUS" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, dpval, found);
+            _SpiceLib.GDPOOL(__text + 18680 /* KCNEQR = "CENTER_EQ_RADIUS" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, dpval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 10304 /* "PRECESSION TYPE" */, 15))
+        else if (IsEqual(flag, flag_len, __text + 10304 /* "PRECESSION TYPE" */, 15))
         {
             //
             // Retrieve PRECESSION_TYPE value and set J2 flags
             // according to it. Parameter KPRTYP declared in include file.
             //
-            _SpiceLib.GCPOOL(_text + 18704 /* KPRTYP = "PRECESSION_TYPE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, prctvl, 80, found);
+            _SpiceLib.GCPOOL(__text + 18704 /* KPRTYP = "PRECESSION_TYPE" */, 15, Arg(&__i1, 1), Arg(&__i2, 1), &n, prctvl, 80, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 18720 /* "Orbit precession type was not specified in the setup file keyword '#'." */, 70);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 18704 /* KPRTYP = "PRECESSION_TYPE" */, 15);
-                _SpiceLib.SIGERR(_text + 18792 /* "SPICE(NOPRECESSIONTYPE)" */, 23);
+                _SpiceLib.SETMSG(__text + 18720 /* "Orbit precession type was not specified in the setup file keyword '#'." */, 70);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 18704 /* KPRTYP = "PRECESSION_TYPE" */, 15);
+                _SpiceLib.SIGERR(__text + 18792 /* "SPICE(NOPRECESSIONTYPE)" */, 23);
             }
 
             _SpiceLib.LJUST(prctvl, 80, prctvl, 80);
             _SpiceLib.UCASE(prctvl, 80, prctvl, 80);
 
-            if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), _text + 18816 /* NOPREC = "NO PRECESSION" */, 13))
+            if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), __text + 18816 /* NOPREC = "NO PRECESSION" */, 13))
             {
                 *dpval = 3.0;
             }
-            else if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), _text + 18832 /* APSPRC = "APSIDE PRECESSION ONLY" */, 22))
+            else if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), __text + 18832 /* APSPRC = "APSIDE PRECESSION ONLY" */, 22))
             {
                 *dpval = 2.0;
             }
-            else if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), _text + 18856 /* NODPRC = "NODE PRECESSION ONLY" */, 20))
+            else if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), __text + 18856 /* NODPRC = "NODE PRECESSION ONLY" */, 20))
             {
                 *dpval = 1.0;
             }
-            else if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), _text + 18880 /* APNOPR = "APSIDE AND NODE PRECESSION" */, 26))
+            else if (IsEqual(prctvl, _SpiceLib.RTRIM(prctvl, 80), __text + 18880 /* APNOPR = "APSIDE AND NODE PRECESSION" */, 26))
             {
                 *dpval = 0.0;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 18912 /* "Precession type '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported precession types." */, 164);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, prctvl, 80);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 18704 /* KPRTYP = "PRECESSION_TYPE" */, 15);
-                _SpiceLib.SIGERR(_text + 19080 /* "SPICE(UNRECOGNPRECTYPE)" */, 23);
+                _SpiceLib.SETMSG(__text + 18912 /* "Precession type '#' specified in the setup file keyword '#' is not recognized. Refer to the User's Guide for the program for the list of supported precession types." */, 164);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, prctvl, 80);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 18704 /* KPRTYP = "PRECESSION_TYPE" */, 15);
+                _SpiceLib.SIGERR(__text + 19080 /* "SPICE(UNRECOGNPRECTYPE)" */, 23);
             }
         }
-        else if (IsEqual(flag, flag_len, _text + 10320 /* "POLE RA" */, 7))
+        else if (IsEqual(flag, flag_len, __text + 10320 /* "POLE RA" */, 7))
         {
             //
             // Retrieve CENTER_POLE_RA value. Parameter KCEPRA declared
             // in include file.
             //
-            _SpiceLib.GDPOOL(_text + 19104 /* KCEPRA = "CENTER_POLE_RA" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, dpval, found);
+            _SpiceLib.GDPOOL(__text + 19104 /* KCEPRA = "CENTER_POLE_RA" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, dpval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 10328 /* "POLE DEC" */, 8))
+        else if (IsEqual(flag, flag_len, __text + 10328 /* "POLE DEC" */, 8))
         {
             //
             // Retrieve CENTER_POLE_DEC value. Parameter KCPDEC declared
             // in include file.
             //
-            _SpiceLib.GDPOOL(_text + 19120 /* KCPDEC = "CENTER_POLE_DEC" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, dpval, found);
+            _SpiceLib.GDPOOL(__text + 19120 /* KCPDEC = "CENTER_POLE_DEC" */, 15, Arg(&__i1, 1), Arg(&__i2, 1), &n, dpval, found);
         }
-        else if (IsEqual(flag, flag_len, _text + 8384 /* "TLE COVERAGE START PAD" */, 22) || IsEqual(flag, flag_len, _text + 8408 /* "TLE COVERAGE STOP PAD" */, 21))
+        else if (IsEqual(flag, flag_len, __text + 8384 /* "TLE COVERAGE START PAD" */, 22) || IsEqual(flag, flag_len, __text + 8408 /* "TLE COVERAGE STOP PAD" */, 21))
         {
             //
             // Retrieve TLE coverage value. Set keyword name based on whether
             // the start pad or the stop pad is requested.
             //
-            if (IsEqual(flag, flag_len, _text + 8384 /* "TLE COVERAGE START PAD" */, 22))
+            if (IsEqual(flag, flag_len, __text + 8384 /* "TLE COVERAGE START PAD" */, 22))
             {
-                Assign(keywrd, 80, _text + 8512 /* KTLBPD = "TLE_START_PAD" */, 13);
+                Assign(keywrd, 80, __text + 8512 /* KTLBPD = "TLE_START_PAD" */, 13);
             }
-            else if (IsEqual(flag, flag_len, _text + 8408 /* "TLE COVERAGE STOP PAD" */, 21))
+            else if (IsEqual(flag, flag_len, __text + 8408 /* "TLE COVERAGE STOP PAD" */, 21))
             {
-                Assign(keywrd, 80, _text + 8592 /* KTLEPD = "TLE_STOP_PAD" */, 12);
+                Assign(keywrd, 80, __text + 8592 /* KTLEPD = "TLE_STOP_PAD" */, 12);
             }
             else
             {
-                _SpiceLib.SIGERR(_text + 19136 /* "SPICE(MKSPKBUGSETUP5)" */, 21);
+                _SpiceLib.SIGERR(__text + 19136 /* "SPICE(MKSPKBUGSETUP5)" */, 21);
             }
 
-            _SpiceLib.GCPOOL(keywrd, 80, Arg(&_i1, 1), Arg(&_i2, 1), &n, padvl, 80, found);
+            _SpiceLib.GCPOOL(keywrd, 80, Arg(&__i1, 1), Arg(&__i2, 1), &n, padvl, 80, found);
 
             if (*found != 0)
             {
@@ -1887,40 +1887,40 @@ public unsafe partial class MkSpkMain
                         //
                         if (wrkdp < 0.0)
                         {
-                            _SpiceLib.SETMSG(_text + 19160 /* "The value '#' specified as the first item in the value of the setup file keyword '#' is negative. Negative pads are not allowed." */, 128);
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chrdp, 80);
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, keywrd, 80);
-                            _SpiceLib.SIGERR(_text + 19296 /* "SPICE(BADTLECOVERAGEPAD3)" */, 25);
+                            _SpiceLib.SETMSG(__text + 19160 /* "The value '#' specified as the first item in the value of the setup file keyword '#' is negative. Negative pads are not allowed." */, 128);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chrdp, 80);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, keywrd, 80);
+                            _SpiceLib.SIGERR(__text + 19296 /* "SPICE(BADTLECOVERAGEPAD3)" */, 25);
                         }
 
                         //
                         // Convert pad to seconds.
                         //
-                        _SpiceLib.CONVRT(&wrkdp, units, 80, _text + 19328 /* "SECONDS" */, 7, dpval);
+                        _SpiceLib.CONVRT(&wrkdp, units, 80, __text + 19328 /* "SECONDS" */, 7, dpval);
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 19336 /* "The value '#' specified as the first item in the value of the setup file keyword '#' is not a number." */, 101);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, chrdp, 80);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, keywrd, 80);
-                        _SpiceLib.SIGERR(_text + 19440 /* "SPICE(BADTLECOVERAGEPAD2)" */, 25);
+                        _SpiceLib.SETMSG(__text + 19336 /* "The value '#' specified as the first item in the value of the setup file keyword '#' is not a number." */, 101);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, chrdp, 80);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, keywrd, 80);
+                        _SpiceLib.SIGERR(__text + 19440 /* "SPICE(BADTLECOVERAGEPAD2)" */, 25);
                     }
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 19472 /* "The TLE coverage pad '#' specified in the setup file keyword '#' does not consists of exactly two items, a number and a word representing time units." */, 149);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, padvl, 80);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, keywrd, 80);
-                    _SpiceLib.SIGERR(_text + 19624 /* "SPICE(BADTLECOVERAGEPAD)" */, 24);
+                    _SpiceLib.SETMSG(__text + 19472 /* "The TLE coverage pad '#' specified in the setup file keyword '#' does not consists of exactly two items, a number and a word representing time units." */, 149);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, padvl, 80);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, keywrd, 80);
+                    _SpiceLib.SIGERR(__text + 19624 /* "SPICE(BADTLECOVERAGEPAD)" */, 24);
                 }
             }
         }
         else
         {
-            _SpiceLib.SIGERR(_text + 19656 /* "SPICE(MKSPKBUGSETUP3)" */, 21);
+            _SpiceLib.SIGERR(__text + 19656 /* "SPICE(MKSPKBUGSETUP3)" */, 21);
         }
 
-        _SpiceLib.CHKOUT(_text + 18568 /* "SETUPD" */, 6);
+        _SpiceLib.CHKOUT(__text + 18568 /* "SETUPD" */, 6);
 
         return;
     }
@@ -1929,14 +1929,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPD_scoped(byte* flag, int flag_len, double* dpval, int* found)
     {
         // SETUPD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPD_core(flag, flag_len, dpval, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1955,22 +1955,22 @@ public unsafe partial class MkSpkMain
     // What SETUPA does, reached from its entry and from the cores of the project that call it.
     internal void _SETUPA_core(byte* flag, int flag_len, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 696;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[928];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[928];
+            __locals = __onStack;
         }
-        byte* wrkchr = _locals;
-        byte* lskfn = _locals + 512;
-        byte* arch = _locals + 767;
-        byte* type = _locals + 847;
+        byte* wrkchr = __locals;
+        byte* lskfn = __locals + 512;
+        byte* arch = __locals + 767;
+        byte* type = __locals + 847;
         int handle = 0;
         int n = 0;
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -2106,28 +2106,28 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 19680 /* "SETUPA" */, 6);
+            _SpiceLib.CHKIN(__text + 19680 /* "SETUPA" */, 6);
         }
 
-        if (IsEqual(flag, flag_len, _text + 7376 /* "LOAD LSK FILE" */, 13))
+        if (IsEqual(flag, flag_len, __text + 7376 /* "LOAD LSK FILE" */, 13))
         {
             //
             // Retrieve LEAPSECONDS file name and load it. Parameter LSKFIL
             // declared in include file.
             //
-            _SpiceLib.GCPOOL(_text + 19688 /* LSKFIL = "LEAPSECONDS_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, lskfn, 255, found);
+            _SpiceLib.GCPOOL(__text + 19688 /* LSKFIL = "LEAPSECONDS_FILE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, lskfn, 255, found);
 
             if (!(*found != 0))
             {
-                _SpiceLib.SETMSG(_text + 19712 /* "Leapsecond file name was not specified in the setup file keyword '#'." */, 69);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 19688 /* LSKFIL = "LEAPSECONDS_FILE" */, 16);
-                _SpiceLib.SIGERR(_text + 19784 /* "SPICE(NOLSKFILENAME)" */, 20);
+                _SpiceLib.SETMSG(__text + 19712 /* "Leapsecond file name was not specified in the setup file keyword '#'." */, 69);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 19688 /* LSKFIL = "LEAPSECONDS_FILE" */, 16);
+                _SpiceLib.SIGERR(__text + 19784 /* "SPICE(NOLSKFILENAME)" */, 20);
             }
 
             _SpiceLib.LJUST(lskfn, 255, lskfn, 255);
             _SpiceLib.FURNSH(lskfn, 255);
         }
-        else if (IsEqual(flag, flag_len, _text + 7392 /* "LOAD PCK FILE" */, 13))
+        else if (IsEqual(flag, flag_len, __text + 7392 /* "LOAD PCK FILE" */, 13))
         {
             //
             // Retrieve PCK_FILE names value. Parameter PCKFIL declared in
@@ -2135,29 +2135,29 @@ public unsafe partial class MkSpkMain
             //
             // Check if keyword exists and get number of its values.
             //
-            _SpiceLib.DTPOOL(_text + 19808 /* PCKFIL = "PCK_FILE" */, 8, found, &n, type, 80);
+            _SpiceLib.DTPOOL(__text + 19808 /* PCKFIL = "PCK_FILE" */, 8, found, &n, type, 80);
 
-            if (*found != 0 && IsEqual(type, 80, _text + 19824 /* "C" */, 1))
+            if (*found != 0 && IsEqual(type, 80, __text + 19824 /* "C" */, 1))
             {
-                int _last1 = n;
-                for (i = 1; i <= _last1; i += 1)
+                int __last1 = n;
+                for (i = 1; i <= __last1; i += 1)
                 {
                     //
                     // Get next file name, left-justify it and get file's
                     // type and architecture
                     //
-                    _SpiceLib.GCPOOL(_text + 19808 /* PCKFIL = "PCK_FILE" */, 8, &i, Arg(&_i1, 1), &n, wrkchr, 512, found);
+                    _SpiceLib.GCPOOL(__text + 19808 /* PCKFIL = "PCK_FILE" */, 8, &i, Arg(&__i1, 1), &n, wrkchr, 512, found);
                     _SpiceLib.LJUST(wrkchr, 512, wrkchr, 512);
                     _SpiceLib.GETFAT(wrkchr, 512, arch, 80, type, 80);
 
-                    if (IsEqual(type, 80, _text + 19832 /* "PCK" */, 3) && IsEqual(arch, 80, _text + 10616 /* "DAF" */, 3))
+                    if (IsEqual(type, 80, __text + 19832 /* "PCK" */, 3) && IsEqual(arch, 80, __text + 10616 /* "DAF" */, 3))
                     {
                         //
                         // It's a binary PCK file. Use binary loader PCKLOF.
                         //
                         _SpiceLib.PCKLOF(wrkchr, 512, &handle);
                     }
-                    else if (IsEqual(type, 80, _text + 19832 /* "PCK" */, 3) && IsEqual(arch, 80, _text + 19840 /* "KPL" */, 3))
+                    else if (IsEqual(type, 80, __text + 19832 /* "PCK" */, 3) && IsEqual(arch, 80, __text + 19840 /* "KPL" */, 3))
                     {
                         //
                         // Text PCK. Call FURNSH.
@@ -2169,20 +2169,20 @@ public unsafe partial class MkSpkMain
                         //
                         // Unknown combination of TYPE/ARCHITECTURE. Complain.
                         //
-                        _SpiceLib.SETMSG(_text + 19848 /* "The file '#' specified in the setup file keyword '#' is not a text or binary PCK file." */, 86);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, wrkchr, 512);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 19808 /* PCKFIL = "PCK_FILE" */, 8);
-                        _SpiceLib.SIGERR(_text + 19936 /* "SPICE(NOTAPCKFILE)" */, 18);
+                        _SpiceLib.SETMSG(__text + 19848 /* "The file '#' specified in the setup file keyword '#' is not a text or binary PCK file." */, 86);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, wrkchr, 512);
+                        _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 19808 /* PCKFIL = "PCK_FILE" */, 8);
+                        _SpiceLib.SIGERR(__text + 19936 /* "SPICE(NOTAPCKFILE)" */, 18);
                     }
                 }
             }
         }
         else
         {
-            _SpiceLib.SIGERR(_text + 19960 /* "SPICE(MKSPKBUGSETUP4)" */, 21);
+            _SpiceLib.SIGERR(__text + 19960 /* "SPICE(MKSPKBUGSETUP4)" */, 21);
         }
 
-        _SpiceLib.CHKOUT(_text + 19680 /* "SETUPA" */, 6);
+        _SpiceLib.CHKOUT(__text + 19680 /* "SETUPA" */, 6);
 
         return;
     }
@@ -2191,14 +2191,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPA_scoped(byte* flag, int flag_len, int* found)
     {
         // SETUPA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPA_core(flag, flag_len, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

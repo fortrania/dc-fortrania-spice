@@ -158,14 +158,14 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[904];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[904];
+            __locals = __onStack;
         }
-        byte* line = _locals;
+        byte* line = __locals;
         int b = 0;
         int e = 0;
         int start = 0;
@@ -185,13 +185,13 @@ public unsafe partial class Support
         {
             start = e + 1;
 
-            if (_SpiceLib.EQSTR(line + b - 1, e - b + 1, _text + 38120 /* "-nolog" */, 6))
+            if (_SpiceLib.EQSTR(line + b - 1, e - b + 1, __text + 38120 /* "-nolog" */, 6))
             {
-                Assign(usenam, usenam_len, _text + 48 /* " " */, 1);
+                Assign(usenam, usenam_len, __text + 48 /* " " */, 1);
                 *dolog = 0;
                 return;
             }
-            else if (_SpiceLib.EQSTR(line + b - 1, e - b + 1, _text + 38128 /* "-log" */, 4))
+            else if (_SpiceLib.EQSTR(line + b - 1, e - b + 1, __text + 38128 /* "-log" */, 4))
             {
                 _SpiceLib.FNDNWD(line, 900, &start, &b, &e);
 
@@ -212,14 +212,14 @@ public unsafe partial class Support
     private void _LOGCHK_scoped(byte* defalt, int defalt_len, byte* usenam, int usenam_len, int* dolog)
     {
         // LOGCHK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LOGCHK_core(defalt, defalt_len, usenam, usenam_len, dolog);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

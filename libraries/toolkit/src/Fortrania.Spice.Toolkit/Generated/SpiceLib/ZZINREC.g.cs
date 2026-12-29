@@ -236,20 +236,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int none = 0;
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* amncor = (double*)_locals;
-        double* amxcor = (double*)(_locals + 24);
-        double* delta = (double*)(_locals + 48);
-        double* maxcor = (double*)(_locals + 72);
-        double* mincor = (double*)(_locals + 96);
-        double* l = (double*)(_locals + 120);
+        double* amncor = (double*)__locals;
+        double* amxcor = (double*)(__locals + 24);
+        double* delta = (double*)(__locals + 48);
+        double* maxcor = (double*)(__locals + 72);
+        double* mincor = (double*)(__locals + 96);
+        double* l = (double*)(__locals + 120);
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double margin_value = *margin;
@@ -275,12 +275,12 @@ public unsafe partial class SpiceLib
         //
         if (margin_value < 0.0)
         {
-            _CHKIN_core(_text + 226672 /* "ZZINREC" */, 7);
-            SETMSG(_text + 226560 /* "Margin must be non-negative but was #." */, 38);
-            _ERRDP_core(_text + 992 /* "#" */, 1, margin);
+            _CHKIN_core(__text + 226672 /* "ZZINREC" */, 7);
+            SETMSG(__text + 226560 /* "Margin must be non-negative but was #." */, 38);
+            _ERRDP_core(__text + 992 /* "#" */, 1, margin);
             margin_value = *margin;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 226672 /* "ZZINREC" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 226672 /* "ZZINREC" */, 7);
             return;
         }
 
@@ -289,12 +289,12 @@ public unsafe partial class SpiceLib
         //
         if ((exclud_value < none) || (exclud_value > 3))
         {
-            _CHKIN_core(_text + 226672 /* "ZZINREC" */, 7);
-            SETMSG(_text + 226680 /* "EXCLUD was #; allowed range is 0:3." */, 35);
-            _ERRINT_core(_text + 992 /* "#" */, 1, exclud);
+            _CHKIN_core(__text + 226672 /* "ZZINREC" */, 7);
+            SETMSG(__text + 226680 /* "EXCLUD was #; allowed range is 0:3." */, 35);
+            _ERRINT_core(__text + 992 /* "#" */, 1, exclud);
             exclud_value = *exclud;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 226672 /* "ZZINREC" */, 7);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 226672 /* "ZZINREC" */, 7);
             return;
         }
 
@@ -309,12 +309,12 @@ public unsafe partial class SpiceLib
 
             if (l[i - 1] < 0.0)
             {
-                _CHKIN_core(_text + 226672 /* "ZZINREC" */, 7);
-                SETMSG(_text + 226720 /* "Bounds are out of order for index #; bounds are #:#." */, 52);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &bounds[i * 2 - 2]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &bounds[i * 2 - 1]);
-                SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 226672 /* "ZZINREC" */, 7);
+                _CHKIN_core(__text + 226672 /* "ZZINREC" */, 7);
+                SETMSG(__text + 226720 /* "Bounds are out of order for index #; bounds are #:#." */, 52);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &bounds[i * 2 - 2]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &bounds[i * 2 - 1]);
+                SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 226672 /* "ZZINREC" */, 7);
                 return;
             }
         }
@@ -356,14 +356,14 @@ public unsafe partial class SpiceLib
     private void _ZZINREC_scoped(double* p, double* bounds, double* margin, int* exclud, int* inside)
     {
         // ZZINREC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZINREC_core(p, bounds, margin, exclud, inside);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

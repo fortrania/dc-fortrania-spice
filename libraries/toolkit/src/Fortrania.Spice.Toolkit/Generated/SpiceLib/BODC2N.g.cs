@@ -286,7 +286,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICELIB error handling.
@@ -297,7 +297,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 2912 /* "BODC2N" */, 6);
+            CHKIN(__text + 2912 /* "BODC2N" */, 6);
         }
 
         ZZBODC2N(code, name, name_len, found);
@@ -306,7 +306,7 @@ public unsafe partial class SpiceLib
         // No need for any error checking, since all we do is check out
         // and return anyway. We leave the error checking to the caller.
         //
-        CHKOUT(_text + 2912 /* "BODC2N" */, 6);
+        CHKOUT(__text + 2912 /* "BODC2N" */, 6);
         return;
     }
 }

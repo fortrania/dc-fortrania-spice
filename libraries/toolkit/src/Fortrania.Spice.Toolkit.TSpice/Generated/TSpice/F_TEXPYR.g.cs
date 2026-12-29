@@ -152,17 +152,17 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int year = 0;
         int expyr = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 405912 /* "F_TEXPYR" */, 8);
+        _TestUtil.TOPEN(__text + 405912 /* "F_TEXPYR" */, 8);
 
         //
         // *****************************************************************
@@ -173,14 +173,14 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 405928 /* "Make sure that in the default case two digit years range are mapped to the interval from 1969 to 2068." */, 102);
+        _TestUtil.TCASE(__text + 405928 /* "Make sure that in the default case two digit years range are mapped to the interval from 1969 to 2068." */, 102);
 
         for (i = 0; i <= 99; i += 1)
         {
             year = i;
 
             _SpiceLib.TEXPYR(&year);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (i <= 68)
             {
@@ -191,22 +191,22 @@ public unsafe partial class TSpiceMain
                 expyr = 1900 + i;
             }
 
-            _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &expyr, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &expyr, Arg(&__i1, 0), ok);
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 406032 /* "Make sure that when we set the lower bound for the century that all two digit years are expanded appropriately. " */, 112);
+        _TestUtil.TCASE(__text + 406032 /* "Make sure that when we set the lower bound for the century that all two digit years are expanded appropriately. " */, 112);
 
-        _SpiceLib.TSETYR(Arg(&_i1, 2025));
+        _SpiceLib.TSETYR(Arg(&__i1, 2025));
 
         for (i = 0; i <= 99; i += 1)
         {
             year = i;
 
             _SpiceLib.TEXPYR(&year);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (i <= 24)
             {
@@ -217,21 +217,21 @@ public unsafe partial class TSpiceMain
                 expyr = 2000 + i;
             }
 
-            _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &expyr, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &expyr, Arg(&__i1, 0), ok);
         }
 
         //
         // Reset the lower bound and re-do the first set of tests.
         //
-        _SpiceLib.TSETYR(Arg(&_i1, 1969));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TSETYR(Arg(&__i1, 1969));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (i = 0; i <= 99; i += 1)
         {
             year = i;
 
             _SpiceLib.TEXPYR(&year);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (i <= 68)
             {
@@ -242,25 +242,25 @@ public unsafe partial class TSpiceMain
                 expyr = 1900 + i;
             }
 
-            _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &expyr, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &expyr, Arg(&__i1, 0), ok);
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 406152 /* "Make sure that non-positive years provided to TSETYR do not change the lower bound for the year expansion." */, 106);
+        _TestUtil.TCASE(__text + 406152 /* "Make sure that non-positive years provided to TSETYR do not change the lower bound for the year expansion." */, 106);
 
         for (j = -1; j <= 0; j += 1)
         {
             _SpiceLib.TSETYR(&j);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (i = 0; i <= 99; i += 1)
             {
                 year = i;
 
                 _SpiceLib.TEXPYR(&year);
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Lower bound should still be 1969.
@@ -274,38 +274,38 @@ public unsafe partial class TSpiceMain
                     expyr = 1900 + i;
                 }
 
-                _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &expyr, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &expyr, Arg(&__i1, 0), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 406264 /* "Make sure that years outside the inclusive range from 0 to 99 are not altered by TEXPYR. " */, 89);
+        _TestUtil.TCASE(__text + 406264 /* "Make sure that years outside the inclusive range from 0 to 99 are not altered by TEXPYR. " */, 89);
 
         year = 1928;
         expyr = 1928;
 
         _SpiceLib.TEXPYR(&year);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &expyr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &expyr, Arg(&__i1, 0), ok);
 
         year = 100;
         expyr = 100;
 
         _SpiceLib.TEXPYR(&year);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &expyr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &expyr, Arg(&__i1, 0), ok);
 
         year = -1;
         expyr = -1;
 
         _SpiceLib.TEXPYR(&year);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &expyr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &expyr, Arg(&__i1, 0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

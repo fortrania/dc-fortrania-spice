@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZDDHNFC()
     {
-        byte* _state = _stateMemory.Allocate(168);
-        _state_F_ZZDDHNFC = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(168);
+        _state_F_ZZDDHNFC = __state;
+        return __state;
     }
 
     // $Procedure F_ZZDDHNFC ( ZZDDHNFC tests )
@@ -152,16 +152,16 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_ZZDDHNFC;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_ZZDDHNFC;
+        if (__state == null)
         {
-            _state = _load_F_ZZDDHNFC();
+            __state = _load_F_ZZDDHNFC();
         }
-        byte* fmtstr = _state + 0;
-        byte* bffstr = _state + 80;
-        int* natbff = (int*)(_state + 160);
-        int _i1 = 0;
+        byte* fmtstr = __state + 0;
+        byte* bffstr = __state + 80;
+        int* natbff = (int*)(__state + 160);
+        int __i1 = 0;
 
         //
         // Initial values
@@ -170,7 +170,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 493504 /* "F_ZZDDHNFC" */, 10);
+        _TestUtil.TOPEN(__text + 493504 /* "F_ZZDDHNFC" */, 10);
 
         // ***********************************************************************
         //
@@ -181,24 +181,24 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493520 /* "Fetch the integer BFF code for the host system." */, 47);
+        _TestUtil.TCASE(__text + 493520 /* "Fetch the integer BFF code for the host system." */, 47);
 
         //
         // Look up the BFF integer code.
         //
         _SpiceLib.ZZDDHNFC(natbff);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the equivalent string.
         //
-        _SpiceLib.ZZDDHGSD(_text + 117384 /* "BFF" */, 3, natbff, bffstr, 80);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZDDHGSD(__text + 117384 /* "BFF" */, 3, natbff, bffstr, 80);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, fmtstr, 80);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZPLATFM(__text + 114776 /* "FILE_FORMAT" */, 11, fmtstr, 80);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 493568 /* "BFFSTR" */, 6, bffstr, 80, _text + 1192 /* "=" */, 1, fmtstr, 80, ok);
+        _TestUtil.CHCKSC(__text + 493568 /* "BFFSTR" */, 6, bffstr, 80, __text + 1192 /* "=" */, 1, fmtstr, 80, ok);
 
         // *********************************************************************
         // *

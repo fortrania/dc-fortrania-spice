@@ -33,21 +33,21 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKR19()
     {
-        byte* _state = _stateMemory.Allocate(96);
-        int* mxwnsz = (int*)(_state + 16);
-        int* pass1 = (int*)(_state + 84);
-        int* pktszs = (int*)(_state + 28);
-        int* svbeg = (int*)(_state + 40);
-        double* svetim = (double*)(_state + 8);
-        int* svmiix = (int*)(_state + 48);
-        int* svminb = (int*)(_state + 52);
-        int* svn = (int*)(_state + 56);
-        int* svnpkt = (int*)(_state + 60);
-        int* svpkdb = (int*)(_state + 64);
-        int* svpknd = (int*)(_state + 68);
-        int* svpksz = (int*)(_state + 72);
-        int* svstyp = (int*)(_state + 76);
-        int* svwnsz = (int*)(_state + 80);
+        byte* __state = _stateMemory.Allocate(96);
+        int* mxwnsz = (int*)(__state + 16);
+        int* pass1 = (int*)(__state + 84);
+        int* pktszs = (int*)(__state + 28);
+        int* svbeg = (int*)(__state + 40);
+        double* svetim = (double*)(__state + 8);
+        int* svmiix = (int*)(__state + 48);
+        int* svminb = (int*)(__state + 52);
+        int* svn = (int*)(__state + 56);
+        int* svnpkt = (int*)(__state + 60);
+        int* svpkdb = (int*)(__state + 64);
+        int* svpknd = (int*)(__state + 68);
+        int* svpksz = (int*)(__state + 72);
+        int* svstyp = (int*)(__state + 76);
+        int* svwnsz = (int*)(__state + 80);
         mxwnsz[0] = 14;
         mxwnsz[1] = 28;
         mxwnsz[2] = 28;
@@ -66,8 +66,8 @@ public unsafe partial class SpiceLib
         svpksz[0] = -1;
         svstyp[0] = -1;
         svwnsz[0] = -1;
-        _state_SPKR19 = _state;
-        return _state;
+        _state_SPKR19 = __state;
+        return __state;
     }
 
     // $Procedure SPKR19 ( SPK, read record from segment, type 19 )
@@ -312,7 +312,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxrec = 198;
         const int maxrsz = 198;
         const int itrue = 1;
@@ -320,39 +320,39 @@ public unsafe partial class SpiceLib
         const int bufsiz = 101;
         const int ctrlsz = 3;
         const int s19nst = 3;
-        byte* _state = _state_SPKR19;
-        if (_state == null)
+        byte* __state = _state_SPKR19;
+        if (__state == null)
         {
-            _state = _load_SPKR19();
+            __state = _load_SPKR19();
         }
-        double* svbtim = (double*)(_state + 0);
-        double* svetim = (double*)(_state + 8);
-        int* mxwnsz = (int*)(_state + 16);
-        int* pktszs = (int*)(_state + 28);
-        int* svbeg = (int*)(_state + 40);
-        int* svhan = (int*)(_state + 44);
-        int* svmiix = (int*)(_state + 48);
-        int* svminb = (int*)(_state + 52);
-        int* svn = (int*)(_state + 56);
-        int* svnpkt = (int*)(_state + 60);
-        int* svpkdb = (int*)(_state + 64);
-        int* svpknd = (int*)(_state + 68);
-        int* svpksz = (int*)(_state + 72);
-        int* svstyp = (int*)(_state + 76);
-        int* svwnsz = (int*)(_state + 80);
-        int* pass1 = (int*)(_state + 84);
-        int* svlast = (int*)(_state + 88);
-        int* svok = (int*)(_state + 92);
-        byte* _locals = _region.Start + 143456;
+        double* svbtim = (double*)(__state + 0);
+        double* svetim = (double*)(__state + 8);
+        int* mxwnsz = (int*)(__state + 16);
+        int* pktszs = (int*)(__state + 28);
+        int* svbeg = (int*)(__state + 40);
+        int* svhan = (int*)(__state + 44);
+        int* svmiix = (int*)(__state + 48);
+        int* svminb = (int*)(__state + 52);
+        int* svn = (int*)(__state + 56);
+        int* svnpkt = (int*)(__state + 60);
+        int* svpkdb = (int*)(__state + 64);
+        int* svpknd = (int*)(__state + 68);
+        int* svpksz = (int*)(__state + 72);
+        int* svstyp = (int*)(__state + 76);
+        int* svwnsz = (int*)(__state + 80);
+        int* pass1 = (int*)(__state + 84);
+        int* svlast = (int*)(__state + 88);
+        int* svok = (int*)(__state + 92);
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[888];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[888];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
-        double* contrl = (double*)(_locals + 808);
-        double* dc = (double*)(_locals + 832);
-        double* mintim = (double*)(_locals + 848);
+        double* buffer = (double*)__locals;
+        double* contrl = (double*)(__locals + 808);
+        double* dc = (double*)(__locals + 832);
+        double* mintim = (double*)(__locals + 848);
         int baddr = 0;
         int begidx = 0;
         int bufbas = 0;
@@ -363,7 +363,7 @@ public unsafe partial class SpiceLib
         int group = 0;
         int high = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 864);
+        int* ic = (int*)(__locals + 864);
         int isel = 0;
         int ivbas = 0;
         int ivbix = 0;
@@ -393,8 +393,8 @@ public unsafe partial class SpiceLib
         int prvok = 0;
         int samivl = 0;
         int samseg = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -435,7 +435,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 119104 /* "SPKR19" */, 6);
+        _CHKIN_core(__text + 119104 /* "SPKR19" */, 6);
 
         //
         // Before any error checks are done, copy the status from
@@ -536,10 +536,10 @@ public unsafe partial class SpiceLib
         {
             if (maxrec < maxrsz)
             {
-                SETMSG(_text + 119112 /* "SPK type 19 record size may be as large as #, but SPKPVN record size (defined in spkrec.inc) is #." */, 98);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrsz));
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrec));
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
+                SETMSG(__text + 119112 /* "SPK type 19 record size may be as large as #, but SPKPVN record size (defined in spkrec.inc) is #." */, 98);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrsz));
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrec));
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
             }
 
             //
@@ -552,7 +552,7 @@ public unsafe partial class SpiceLib
         // Unpack the segment descriptor, and get the start and end
         // addresses of the segment.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         type = ic[3];
         baddr = ic[4];
@@ -564,13 +564,13 @@ public unsafe partial class SpiceLib
         //
         if ((et_value < dc[0]) || (et_value > dc[1]))
         {
-            SETMSG(_text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
-            _ERRDP_core(_text + 992 /* "#" */, 1, et);
+            SETMSG(__text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
+            _ERRDP_core(__text + 992 /* "#" */, 1, et);
             et_value = *et;
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[1]);
-            SIGERR(_text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
-            _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[1]);
+            SIGERR(__text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
+            _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
             *svbtim = svbtim_value;
             *svetim = svetim_value;
             *svbeg = svbeg_value;
@@ -703,10 +703,10 @@ public unsafe partial class SpiceLib
             //
             if (type != 19)
             {
-                SETMSG(_text + 119216 /* "You are attempting to locate type * data in a type 19 data segment." */, 67);
-                _ERRINT_core(_text + 600 /* "*" */, 1, &type);
-                SIGERR(_text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                SETMSG(__text + 119216 /* "You are attempting to locate type * data in a type 19 data segment." */, 67);
+                _ERRINT_core(__text + 600 /* "*" */, 1, &type);
+                SIGERR(__text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -735,11 +735,11 @@ public unsafe partial class SpiceLib
             // intervals. The segment's interval selection flag tells us how
             // to resolve this.
             //
-            DAFGDA(handle, Arg(&_i1, eaddr - 1), &eaddr, contrl);
+            DAFGDA(handle, Arg(&__i1, eaddr - 1), &eaddr, contrl);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -826,11 +826,11 @@ public unsafe partial class SpiceLib
                     //
                     // Fetch the current batch of directory entries.
                     //
-                    DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                    DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                        _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                         *svbtim = svbtim_value;
                         *svetim = svetim_value;
                         *svbeg = svbeg_value;
@@ -864,11 +864,11 @@ public unsafe partial class SpiceLib
                         //
                         // Fetch the current batch of directory entries.
                         //
-                        DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                        DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                            _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                             *svbtim = svbtim_value;
                             *svetim = svetim_value;
                             *svbeg = svbeg_value;
@@ -936,11 +936,11 @@ public unsafe partial class SpiceLib
                 //
                 nread = Math.Min(dirsiz, remain);
 
-                DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                    _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                     *svbtim = svbtim_value;
                     *svetim = svetim_value;
                     *svbeg = svbeg_value;
@@ -975,10 +975,10 @@ public unsafe partial class SpiceLib
                 //
                 if (iveix < 2)
                 {
-                    SETMSG(_text + 11808 /* "IVEIX = #." */, 10);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iveix);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                    SETMSG(__text + 11808 /* "IVEIX = #." */, 10);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iveix);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                     *svbtim = svbtim_value;
                     *svetim = svetim_value;
                     *svbeg = svbeg_value;
@@ -1028,11 +1028,11 @@ public unsafe partial class SpiceLib
                     //
                     // Fetch the current batch of directory entries.
                     //
-                    DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                    DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                        _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                         *svbtim = svbtim_value;
                         *svetim = svetim_value;
                         *svbeg = svbeg_value;
@@ -1064,11 +1064,11 @@ public unsafe partial class SpiceLib
                         //
                         // Fetch the current batch of directory entries.
                         //
-                        DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                        DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                            _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                             *svbtim = svbtim_value;
                             *svetim = svetim_value;
                             *svbeg = svbeg_value;
@@ -1135,11 +1135,11 @@ public unsafe partial class SpiceLib
                 //
                 nread = Math.Min(dirsiz, remain);
 
-                DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                    _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                     *svbtim = svbtim_value;
                     *svetim = svetim_value;
                     *svbeg = svbeg_value;
@@ -1174,10 +1174,10 @@ public unsafe partial class SpiceLib
                 //
                 if (ivbix > n)
                 {
-                    SETMSG(_text + 11824 /* "IVBIX = #." */, 10);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &ivbix);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                    SETMSG(__text + 11824 /* "IVBIX = #." */, 10);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &ivbix);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                     *svbtim = svbtim_value;
                     *svetim = svetim_value;
                     *svbeg = svbeg_value;
@@ -1215,11 +1215,11 @@ public unsafe partial class SpiceLib
             //
             bufbas = eaddr - 2 - (n + 1) + (miniix - 1);
 
-            DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + 2), buffer);
+            DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + 2), buffer);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1253,11 +1253,11 @@ public unsafe partial class SpiceLib
             // These bounds are used quite a bit farther on, when we save
             // them for future use.
             //
-            DAFGDA(handle, Arg(&_i1, ivbas + miniix), Arg(&_i2, ivbas + miniix + 1), mintim);
+            DAFGDA(handle, Arg(&__i1, ivbas + miniix), Arg(&__i2, ivbas + miniix + 1), mintim);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1283,11 +1283,11 @@ public unsafe partial class SpiceLib
             //
             // Look up the control area of the mini-segment.
             //
-            DAFGDA(handle, Arg(&_i1, minie - ctrlsz + 1), &minie, contrl);
+            DAFGDA(handle, Arg(&__i1, minie - ctrlsz + 1), &minie, contrl);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1316,11 +1316,11 @@ public unsafe partial class SpiceLib
 
             if ((subtyp < 0) || (subtyp >= s19nst))
             {
-                SETMSG(_text + 119288 /* "Unexpected SPK type 19 subtype # found in type 19 segment within mini-segment #." */, 80);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &miniix);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                SETMSG(__text + 119288 /* "Unexpected SPK type 19 subtype # found in type 19 segment within mini-segment #." */, 80);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &miniix);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1348,13 +1348,13 @@ public unsafe partial class SpiceLib
             //
             if ((wndsiz < 2) || (wndsiz > maxwnd))
             {
-                SETMSG(_text + 119376 /* "Window size in type 19 segment was #; must be in the range 2:# for subtype #. Mini-segment index is #." */, 102);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &wndsiz);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &maxwnd);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &miniix);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                SETMSG(__text + 119376 /* "Window size in type 19 segment was #; must be in the range 2:# for subtype #. Mini-segment index is #." */, 102);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &wndsiz);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &maxwnd);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &miniix);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1376,12 +1376,12 @@ public unsafe partial class SpiceLib
 
             if (ODD(&wndsiz))
             {
-                SETMSG(_text + 119480 /* "Window size in type 19 segment was #; must be even for subtype #. Mini-segment index is #." */, 90);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &wndsiz);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &miniix);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                SETMSG(__text + 119480 /* "Window size in type 19 segment was #; must be even for subtype #. Mini-segment index is #." */, 90);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &wndsiz);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &miniix);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1419,7 +1419,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1526,11 +1526,11 @@ public unsafe partial class SpiceLib
             nread = Math.Min(npkdir, dirsiz);
             remain = npkdir - nread;
 
-            DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+            DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                 *svbtim = svbtim_value;
                 *svetim = svetim_value;
                 *svbeg = svbeg_value;
@@ -1559,11 +1559,11 @@ public unsafe partial class SpiceLib
                 //
                 // Note:  NREAD is always > 0 here.
                 //
-                DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+                    _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
                     *svbtim = svbtim_value;
                     *svetim = svetim_value;
                     *svbeg = svbeg_value;
@@ -1623,11 +1623,11 @@ public unsafe partial class SpiceLib
 
         timbas = pkdbas - npkt;
 
-        DAFGDA(handle, Arg(&_i1, timbas + begidx), Arg(&_i2, timbas + endidx), buffer);
+        DAFGDA(handle, Arg(&__i1, timbas + begidx), Arg(&__i2, timbas + endidx), buffer);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+            _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
             *svbtim = svbtim_value;
             *svetim = svetim_value;
             *svbeg = svbeg_value;
@@ -1652,7 +1652,7 @@ public unsafe partial class SpiceLib
         // time cannot be greater than all of epochs in the group, and it
         // cannot precede the first element of the group.
         //
-        i = LSTLTD(et, Arg(&_i1, endidx - begidx + 1), buffer);
+        i = LSTLTD(et, Arg(&__i1, endidx - begidx + 1), buffer);
         et_value = *et;
 
         //
@@ -1722,7 +1722,7 @@ public unsafe partial class SpiceLib
         //
         // Read the packets.
         //
-        DAFGDA(handle, Arg(&_i1, minib + (first - 1) * pktsiz), Arg(&_i2, minib + last * pktsiz - 1), &record[2]);
+        DAFGDA(handle, Arg(&__i1, minib + (first - 1) * pktsiz), Arg(&__i2, minib + last * pktsiz - 1), &record[2]);
 
         //
         // Finally, add the epochs to the output record.
@@ -1730,11 +1730,11 @@ public unsafe partial class SpiceLib
         //
         bufbas = (minib - 1) + (npkt * pktsiz) + (first - 1);
 
-        DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nrcpkt), &record[3 + nrcpkt * pktsiz - 1]);
+        DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nrcpkt), &record[3 + nrcpkt * pktsiz - 1]);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+            _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
             *svbtim = svbtim_value;
             *svetim = svetim_value;
             *svbeg = svbeg_value;
@@ -1760,7 +1760,7 @@ public unsafe partial class SpiceLib
         //
         svok_value = 1;
 
-        _CHKOUT_core(_text + 119104 /* "SPKR19" */, 6);
+        _CHKOUT_core(__text + 119104 /* "SPKR19" */, 6);
         *svbtim = svbtim_value;
         *svetim = svetim_value;
         *svbeg = svbeg_value;
@@ -1784,14 +1784,14 @@ public unsafe partial class SpiceLib
     private void _SPKR19_scoped(int* handle, double* descr, double* et, double* record)
     {
         // SPKR19 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKR19_core(handle, descr, et, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

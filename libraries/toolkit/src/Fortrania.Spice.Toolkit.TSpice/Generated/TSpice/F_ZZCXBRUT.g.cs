@@ -162,175 +162,175 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
         double angle = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* apex = (double*)_locals;
-        double* axis = (double*)(_locals + 24);
-        double* endpt1 = (double*)(_locals + 48);
-        double* endpt2 = (double*)(_locals + 72);
+        double* apex = (double*)__locals;
+        double* axis = (double*)(__locals + 24);
+        double* endpt1 = (double*)(__locals + 48);
+        double* endpt2 = (double*)(__locals + 72);
         double tol = 0;
-        double* xpt = (double*)(_locals + 96);
-        double* xxpt = (double*)(_locals + 120);
+        double* xpt = (double*)(__locals + 96);
+        double* xxpt = (double*)(__locals + 120);
         int isbrck = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 491456 /* "F_ZZCXBRUT" */, 10);
+        _TestUtil.TOPEN(__text + 491456 /* "F_ZZCXBRUT" */, 10);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491472 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone." */, 82);
+        _TestUtil.TCASE(__text + 491472 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone." */, 82);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xxpt);
 
         tol = vtight;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491568 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is inside cone." */, 81);
+        _TestUtil.TCASE(__text + 491568 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is inside cone." */, 81);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt1);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xxpt);
 
         tol = vtight;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491656 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is outside cone." */, 79);
+        _TestUtil.TCASE(__text + 491656 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is outside cone." */, 79);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0), xxpt);
 
         tol = vtight;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491736 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is inside cone." */, 78);
+        _TestUtil.TCASE(__text + 491736 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is inside cone." */, 78);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), endpt2);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), endpt1);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0), xxpt);
 
         tol = vtight;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491816 /* "AXIS is +Z; line segment is parallel to Z axis; first endpoint is far below X-Y plane." */, 86);
+        _TestUtil.TCASE(__text + 491816 /* "AXIS is +Z; line segment is parallel to Z axis; first endpoint is far below X-Y plane." */, 86);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, -10000000000.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, -10000000000.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0), xxpt);
 
         tol = 1E-05;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491904 /* "AXIS is +Z; line segment is on the Z axis;first endpoint is below X-Y plane." */, 76);
+        _TestUtil.TCASE(__text + 491904 /* "AXIS is +Z; line segment is on the Z axis;first endpoint is below X-Y plane." */, 76);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), xxpt);
 
         tol = vtight;
 
@@ -338,115 +338,115 @@ public unsafe partial class TSpiceMain
         // Use absolute test since the expected result is the
         // zero vector.
         //
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 252000 /* "~~" */, 2, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 252000 /* "~~" */, 2, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491984 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2." */, 96);
+        _TestUtil.TCASE(__text + 491984 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2." */, 96);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = 3 * _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), xxpt);
 
         tol = vtight;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492088 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
+        _TestUtil.TCASE(__text + 492088 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), apex);
 
         angle = 3 * _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 5.0), Arg(&_d2, 4.0), Arg(&_d3, 4.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 4.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 5.0), Arg(&__d2, 4.0), Arg(&__d3, 4.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 4.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 4.0), Arg(&_d3, 4.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 4.0), Arg(&__d3, 4.0), xxpt);
 
         tol = vtight;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492208 /* "AXIS is -Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
+        _TestUtil.TCASE(__text + 492208 /* "AXIS is -Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), apex);
 
         angle = 3 * _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 5.0), Arg(&_d2, 4.0), Arg(&_d3, 6.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 6.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 5.0), Arg(&__d2, 4.0), Arg(&__d3, 6.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 6.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 4.0), Arg(&_d3, 6.0), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 4.0), Arg(&__d3, 6.0), xxpt);
 
         tol = vtight;
 
-        _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
+        _TestUtil._CHCKAD_core(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492328 /* "Root is not bracketed." */, 22);
+        _TestUtil.TCASE(__text + 492328 /* "Root is not bracketed." */, 22);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&__i1, 0), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492352 /* "Error: axis is zero vector." */, 27);
+        _TestUtil.TCASE(__text + 492352 /* "Error: axis is zero vector." */, 27);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), apex);
 
         angle = _SpiceLib.PI() / 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), endpt2);
 
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -456,14 +456,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZCXBRUT_scoped(int* ok)
     {
         // F_ZZCXBRUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZCXBRUT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

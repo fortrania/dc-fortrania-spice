@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GFSTEP()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        double* svstep = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        double* svstep = (double*)(__state + 0);
         svstep[0] = -1.0;
-        _state_GFSTEP = _state;
-        return _state;
+        _state_GFSTEP = __state;
+        return __state;
     }
 
     // $Procedure GFSTEP ( GF, step size )
@@ -220,24 +220,24 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_GFSTEP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GFSTEP;
+        if (__state == null)
         {
-            _state = _load_GFSTEP();
+            __state = _load_GFSTEP();
         }
-        double* svstep = (double*)(_state + 0);
-        int* svinit = (int*)(_state + 8);
+        double* svstep = (double*)(__state + 0);
+        int* svinit = (int*)(__state + 8);
 
         //
         // Discovery check-in.
         //
         if (!(*svinit != 0))
         {
-            CHKIN(_text + 71184 /* "GFSTEP" */, 6);
-            SETMSG(_text + 71192 /* "Step size was never initialized." */, 32);
-            SIGERR(_text + 71232 /* "SPICE(NOTINITIALIZED)" */, 21);
-            CHKOUT(_text + 71184 /* "GFSTEP" */, 6);
+            CHKIN(__text + 71184 /* "GFSTEP" */, 6);
+            SETMSG(__text + 71192 /* "Step size was never initialized." */, 32);
+            SIGERR(__text + 71232 /* "SPICE(NOTINITIALIZED)" */, 21);
+            CHKOUT(__text + 71184 /* "GFSTEP" */, 6);
             return;
         }
 
@@ -253,14 +253,14 @@ public unsafe partial class SpiceLib
     // $Procedure GFSSTP ( Geometry finder set step size )
     public void GFSSTP(double* step)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_GFSTEP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GFSTEP;
+        if (__state == null)
         {
-            _state = _load_GFSTEP();
+            __state = _load_GFSTEP();
         }
-        double* svstep = (double*)(_state + 0);
-        int* svinit = (int*)(_state + 8);
+        double* svstep = (double*)(__state + 0);
+        int* svinit = (int*)(__state + 8);
 
         // $ Abstract
         //
@@ -389,11 +389,11 @@ public unsafe partial class SpiceLib
         //
         if (*step <= 0.0)
         {
-            CHKIN(_text + 71256 /* "GFSSTP" */, 6);
-            SETMSG(_text + 71264 /* "Step has value #; step size must be positive." */, 45);
-            ERRDP(_text + 992 /* "#" */, 1, step);
-            SIGERR(_text + 70208 /* "SPICE(INVALIDSTEP)" */, 18);
-            CHKOUT(_text + 71256 /* "GFSSTP" */, 6);
+            CHKIN(__text + 71256 /* "GFSSTP" */, 6);
+            SETMSG(__text + 71264 /* "Step has value #; step size must be positive." */, 45);
+            ERRDP(__text + 992 /* "#" */, 1, step);
+            SIGERR(__text + 70208 /* "SPICE(INVALIDSTEP)" */, 18);
+            CHKOUT(__text + 71256 /* "GFSSTP" */, 6);
             return;
         }
 

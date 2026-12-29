@@ -72,7 +72,7 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Brief_I/O
         //
@@ -287,7 +287,7 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        MOVEI((int*)arrfrm, Arg(&_i1, 2 * *ndim), (int*)arrto);
+        MOVEI((int*)arrfrm, Arg(&__i1, 2 * *ndim), (int*)arrto);
 
         return;
     }

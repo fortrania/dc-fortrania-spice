@@ -593,27 +593,27 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 3.0;
         double @const = 0;
         double prjdif = 0;
         double prjdir = 0;
         double prjvn = 0;
         double mscale = 0;
-        byte* _locals = _region.Start + 106064;
+        byte* __locals = _region.Start + 106064;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* normal = (double*)_locals;
+        double* normal = (double*)__locals;
         double scale = 0;
         double sclcon = 0;
-        double* sclvtx = (double*)(_locals + 24);
+        double* sclvtx = (double*)(__locals + 24);
         double toobig = 0;
-        double* udir = (double*)(_locals + 48);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* udir = (double*)(__locals + 48);
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -637,10 +637,10 @@ public unsafe partial class SpiceLib
 
         if (VNORM(vertex) >= toobig)
         {
-            _CHKIN_core(_text + 74320 /* "INRYPL" */, 6);
-            SETMSG(_text + 74328 /* "Ray's vertex is too far from the origin." */, 40);
-            SIGERR(_text + 74376 /* "SPICE(VECTORTOOBIG)" */, 19);
-            _CHKOUT_core(_text + 74320 /* "INRYPL" */, 6);
+            _CHKIN_core(__text + 74320 /* "INRYPL" */, 6);
+            SETMSG(__text + 74328 /* "Ray's vertex is too far from the origin." */, 40);
+            SIGERR(__text + 74376 /* "SPICE(VECTORTOOBIG)" */, 19);
+            _CHKOUT_core(__text + 74320 /* "INRYPL" */, 6);
             return;
         }
 
@@ -652,10 +652,10 @@ public unsafe partial class SpiceLib
 
         if (@const >= toobig)
         {
-            _CHKIN_core(_text + 74320 /* "INRYPL" */, 6);
-            SETMSG(_text + 74400 /* "Plane is too far from the origin." */, 33);
-            SIGERR(_text + 74376 /* "SPICE(VECTORTOOBIG)" */, 19);
-            _CHKOUT_core(_text + 74320 /* "INRYPL" */, 6);
+            _CHKIN_core(__text + 74320 /* "INRYPL" */, 6);
+            SETMSG(__text + 74400 /* "Plane is too far from the origin." */, 33);
+            SIGERR(__text + 74376 /* "SPICE(VECTORTOOBIG)" */, 19);
+            _CHKOUT_core(__text + 74320 /* "INRYPL" */, 6);
             return;
         }
 
@@ -666,10 +666,10 @@ public unsafe partial class SpiceLib
 
         if (VZERO(udir))
         {
-            _CHKIN_core(_text + 74320 /* "INRYPL" */, 6);
-            SETMSG(_text + 74440 /* "Ray's direction vector is the zero vector." */, 42);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 74320 /* "INRYPL" */, 6);
+            _CHKIN_core(__text + 74320 /* "INRYPL" */, 6);
+            SETMSG(__text + 74440 /* "Ray's direction vector is the zero vector." */, 42);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 74320 /* "INRYPL" */, 6);
             return;
         }
 
@@ -681,7 +681,7 @@ public unsafe partial class SpiceLib
 
         if (mscale != 0.0)
         {
-            VSCL(Arg(&_d1, 1.0 / mscale), vertex, sclvtx);
+            VSCL(Arg(&__d1, 1.0 / mscale), vertex, sclvtx);
             sclcon = @const / mscale;
         }
         else
@@ -795,7 +795,7 @@ public unsafe partial class SpiceLib
             // The ray is parallel to or points away from the plane.
             //
             *nxpts = 0;
-            CLEARD(Arg(&_i1, 3), xpt);
+            CLEARD(Arg(&__i1, 3), xpt);
 
             return;
         }
@@ -826,7 +826,7 @@ public unsafe partial class SpiceLib
             // exists.
             //
             *nxpts = 0;
-            CLEARD(Arg(&_i1, 3), xpt);
+            CLEARD(Arg(&__i1, 3), xpt);
 
             return;
         }
@@ -840,7 +840,7 @@ public unsafe partial class SpiceLib
         *nxpts = 1;
         scale = Math.Abs(prjdif) / Math.Abs(prjdir);
 
-        VLCOM(Arg(&_d1, 1.0), sclvtx, &scale, udir, xpt);
+        VLCOM(Arg(&__d1, 1.0), sclvtx, &scale, udir, xpt);
 
         //
         // Re-scale XPT.  This is safe, since TOOBIG has already been
@@ -855,14 +855,14 @@ public unsafe partial class SpiceLib
     private void _INRYPL_scoped(double* vertex, double* dir, double* plane, int* nxpts, double* xpt)
     {
         // INRYPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INRYPL_core(vertex, dir, plane, nxpts, xpt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

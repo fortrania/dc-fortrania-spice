@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TRNLAT()
     {
-        byte* _state = _stateMemory.Allocate(45848);
-        int* first = (int*)(_state + 45844);
+        byte* __state = _stateMemory.Allocate(45848);
+        int* first = (int*)(__state + 45844);
         first[0] = 1;
-        _state_TRNLAT = _state;
-        return _state;
+        _state_TRNLAT = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -89,23 +89,23 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ntitle = 28;
-        byte* _state = _state_TRNLAT;
-        if (_state == null)
+        byte* __state = _state_TRNLAT;
+        if (__state == null)
         {
-            _state = _load_TRNLAT();
+            __state = _load_TRNLAT();
         }
-        byte* englsh = _state + 0;
-        byte* french = _state + 11200;
-        byte* german = _state + 22400;
-        byte* russan = _state + 33600;
-        byte* lang = _state + 44800;
-        byte* title = _state + 44832;
-        int* iorder = (int*)(_state + 45728);
-        int* item = (int*)(_state + 45840);
-        int* first = (int*)(_state + 45844);
-        int _i1 = 0;
+        byte* englsh = __state + 0;
+        byte* french = __state + 11200;
+        byte* german = __state + 22400;
+        byte* russan = __state + 33600;
+        byte* lang = __state + 44800;
+        byte* title = __state + 44832;
+        int* iorder = (int*)(__state + 45728);
+        int* item = (int*)(__state + 45840);
+        int* first = (int*)(__state + 45844);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int item_value = *item;
         int first_value = *first;
@@ -113,212 +113,212 @@ public unsafe partial class Support
         {
             first_value = 0;
 
-            Assign(title, 32, _text + 2840 /* "ERRFLAG" */, 7);
+            Assign(title, 32, __text + 2840 /* "ERRFLAG" */, 7);
 
-            Assign(englsh, 400, _text + 56240 /* "-Oops!-" */, 7);
-            Assign(french, 400, _text + 56248 /* "--%-Sacre^Bleu!!-%^^:" */, 21);
-            Assign(german, 400, _text + 56272 /* "--%-Achtung!!-%^^:" */, 18);
-            Assign(russan, 400, _text + 56296 /* "--%-ERROR-%^^:" */, 14);
+            Assign(englsh, 400, __text + 56240 /* "-Oops!-" */, 7);
+            Assign(french, 400, __text + 56248 /* "--%-Sacre^Bleu!!-%^^:" */, 21);
+            Assign(german, 400, __text + 56272 /* "--%-Achtung!!-%^^:" */, 18);
+            Assign(russan, 400, __text + 56296 /* "--%-ERROR-%^^:" */, 14);
 
-            Assign(title + 1 * 32, 32, _text + 2984 /* "EXIT" */, 4);
+            Assign(title + 1 * 32, 32, __text + 2984 /* "EXIT" */, 4);
 
-            Assign(englsh + 1 * 400, 400, _text + 2984 /* "EXIT" */, 4);
-            Assign(french + 1 * 400, 400, _text + 56312 /* "SORTIE" */, 6);
-            Assign(german + 1 * 400, 400, _text + 2984 /* "EXIT" */, 4);
-            Assign(russan + 1 * 400, 400, _text + 2984 /* "EXIT" */, 4);
+            Assign(englsh + 1 * 400, 400, __text + 2984 /* "EXIT" */, 4);
+            Assign(french + 1 * 400, 400, __text + 56312 /* "SORTIE" */, 6);
+            Assign(german + 1 * 400, 400, __text + 2984 /* "EXIT" */, 4);
+            Assign(russan + 1 * 400, 400, __text + 2984 /* "EXIT" */, 4);
 
-            Assign(title + 2 * 32, 32, _text + 3000 /* "START" */, 5);
+            Assign(title + 2 * 32, 32, __text + 3000 /* "START" */, 5);
 
-            Assign(englsh + 2 * 400, 400, _text + 3000 /* "START" */, 5);
-            Assign(french + 2 * 400, 400, _text + 56320 /* "COMMENCER" */, 9);
-            Assign(german + 2 * 400, 400, _text + 3000 /* "START" */, 5);
-            Assign(russan + 2 * 400, 400, _text + 3000 /* "START" */, 5);
+            Assign(englsh + 2 * 400, 400, __text + 3000 /* "START" */, 5);
+            Assign(french + 2 * 400, 400, __text + 56320 /* "COMMENCER" */, 9);
+            Assign(german + 2 * 400, 400, __text + 3000 /* "START" */, 5);
+            Assign(russan + 2 * 400, 400, __text + 3000 /* "START" */, 5);
 
-            Assign(title + 3 * 32, 32, _text + 2992 /* "STOP" */, 4);
+            Assign(title + 3 * 32, 32, __text + 2992 /* "STOP" */, 4);
 
-            Assign(englsh + 3 * 400, 400, _text + 2992 /* "STOP" */, 4);
-            Assign(french + 3 * 400, 400, _text + 56336 /* "ARETE" */, 5);
-            Assign(german + 3 * 400, 400, _text + 2992 /* "STOP" */, 4);
-            Assign(russan + 3 * 400, 400, _text + 2992 /* "STOP" */, 4);
+            Assign(englsh + 3 * 400, 400, __text + 2992 /* "STOP" */, 4);
+            Assign(french + 3 * 400, 400, __text + 56336 /* "ARETE" */, 5);
+            Assign(german + 3 * 400, 400, __text + 2992 /* "STOP" */, 4);
+            Assign(russan + 3 * 400, 400, __text + 2992 /* "STOP" */, 4);
 
-            Assign(title + 4 * 32, 32, _text + 56344 /* "DEMO" */, 4);
+            Assign(title + 4 * 32, 32, __text + 56344 /* "DEMO" */, 4);
 
-            Assign(englsh + 4 * 400, 400, _text + 56344 /* "DEMO" */, 4);
-            Assign(french + 4 * 400, 400, _text + 56352 /* "MONTRER" */, 7);
-            Assign(german + 4 * 400, 400, _text + 56344 /* "DEMO" */, 4);
-            Assign(russan + 4 * 400, 400, _text + 56344 /* "DEMO" */, 4);
+            Assign(englsh + 4 * 400, 400, __text + 56344 /* "DEMO" */, 4);
+            Assign(french + 4 * 400, 400, __text + 56352 /* "MONTRER" */, 7);
+            Assign(german + 4 * 400, 400, __text + 56344 /* "DEMO" */, 4);
+            Assign(russan + 4 * 400, 400, __text + 56344 /* "DEMO" */, 4);
 
-            Assign(title + 5 * 32, 32, _text + 56360 /* "PAUSE" */, 5);
+            Assign(title + 5 * 32, 32, __text + 56360 /* "PAUSE" */, 5);
 
-            Assign(englsh + 5 * 400, 400, _text + 56360 /* "PAUSE" */, 5);
-            Assign(french + 5 * 400, 400, _text + 56360 /* "PAUSE" */, 5);
-            Assign(german + 5 * 400, 400, _text + 56360 /* "PAUSE" */, 5);
-            Assign(russan + 5 * 400, 400, _text + 56360 /* "PAUSE" */, 5);
+            Assign(englsh + 5 * 400, 400, __text + 56360 /* "PAUSE" */, 5);
+            Assign(french + 5 * 400, 400, __text + 56360 /* "PAUSE" */, 5);
+            Assign(german + 5 * 400, 400, __text + 56360 /* "PAUSE" */, 5);
+            Assign(russan + 5 * 400, 400, __text + 56360 /* "PAUSE" */, 5);
 
-            Assign(title + 6 * 32, 32, _text + 56368 /* "WAIT" */, 4);
+            Assign(title + 6 * 32, 32, __text + 56368 /* "WAIT" */, 4);
 
-            Assign(englsh + 6 * 400, 400, _text + 56368 /* "WAIT" */, 4);
-            Assign(french + 6 * 400, 400, _text + 56376 /* "ATTENDRE" */, 8);
-            Assign(german + 6 * 400, 400, _text + 56368 /* "WAIT" */, 4);
-            Assign(russan + 6 * 400, 400, _text + 56368 /* "WAIT" */, 4);
+            Assign(englsh + 6 * 400, 400, __text + 56368 /* "WAIT" */, 4);
+            Assign(french + 6 * 400, 400, __text + 56376 /* "ATTENDRE" */, 8);
+            Assign(german + 6 * 400, 400, __text + 56368 /* "WAIT" */, 4);
+            Assign(russan + 6 * 400, 400, __text + 56368 /* "WAIT" */, 4);
 
-            Assign(title + 7 * 32, 32, _text + 56392 /* "QUIT" */, 4);
+            Assign(title + 7 * 32, 32, __text + 56392 /* "QUIT" */, 4);
 
-            Assign(englsh + 7 * 400, 400, _text + 56392 /* "QUIT" */, 4);
-            Assign(french + 7 * 400, 400, _text + 56336 /* "ARETE" */, 5);
-            Assign(german + 7 * 400, 400, _text + 56392 /* "QUIT" */, 4);
-            Assign(russan + 7 * 400, 400, _text + 56392 /* "QUIT" */, 4);
+            Assign(englsh + 7 * 400, 400, __text + 56392 /* "QUIT" */, 4);
+            Assign(french + 7 * 400, 400, __text + 56336 /* "ARETE" */, 5);
+            Assign(german + 7 * 400, 400, __text + 56392 /* "QUIT" */, 4);
+            Assign(russan + 7 * 400, 400, __text + 56392 /* "QUIT" */, 4);
 
-            Assign(title + 8 * 32, 32, _text + 52520 /* "DEFPROMPT" */, 9);
+            Assign(title + 8 * 32, 32, __text + 52520 /* "DEFPROMPT" */, 9);
 
-            Assign(englsh + 8 * 400, 400, _text + 56400 /* "Yes? >" */, 6);
-            Assign(french + 8 * 400, 400, _text + 56408 /* "Oui? >" */, 6);
-            Assign(german + 8 * 400, 400, _text + 56416 /* "Ja? >" */, 5);
-            Assign(russan + 8 * 400, 400, _text + 56424 /* "Dah? >" */, 6);
+            Assign(englsh + 8 * 400, 400, __text + 56400 /* "Yes? >" */, 6);
+            Assign(french + 8 * 400, 400, __text + 56408 /* "Oui? >" */, 6);
+            Assign(german + 8 * 400, 400, __text + 56416 /* "Ja? >" */, 5);
+            Assign(russan + 8 * 400, 400, __text + 56424 /* "Dah? >" */, 6);
 
-            Assign(title + 9 * 32, 32, _text + 52536 /* "MISSINGFILELONG" */, 15);
+            Assign(title + 9 * 32, 32, __text + 52536 /* "MISSINGFILELONG" */, 15);
 
-            Assign(englsh + 9 * 400, 400, _text + 56432 /* "No command sequence file was specified in the START command. " */, 61);
-            Assign(french + 9 * 400, 400, _text + 56496 /* "Le fichier command sequence n'est pas present dans le command \"COMMENCER\". " */, 75);
+            Assign(englsh + 9 * 400, 400, __text + 56432 /* "No command sequence file was specified in the START command. " */, 61);
+            Assign(french + 9 * 400, 400, __text + 56496 /* "Le fichier command sequence n'est pas present dans le command \"COMMENCER\". " */, 75);
 
-            Assign(german + 9 * 400, 400, _text + 56432 /* "No command sequence file was specified in the START command. " */, 61);
-            Assign(russan + 9 * 400, 400, _text + 56432 /* "No command sequence file was specified in the START command. " */, 61);
+            Assign(german + 9 * 400, 400, __text + 56432 /* "No command sequence file was specified in the START command. " */, 61);
+            Assign(russan + 9 * 400, 400, __text + 56432 /* "No command sequence file was specified in the START command. " */, 61);
 
-            Assign(title + 10 * 32, 32, _text + 52552 /* "MISSINGFILESHORT" */, 16);
+            Assign(title + 10 * 32, 32, __text + 52552 /* "MISSINGFILESHORT" */, 16);
 
-            Assign(englsh + 10 * 400, 400, _text + 56576 /* "Missing_File_Name" */, 17);
-            Assign(french + 10 * 400, 400, _text + 56600 /* "Nom_de_fichier_abscent" */, 22);
-            Assign(german + 10 * 400, 400, _text + 56576 /* "Missing_File_Name" */, 17);
-            Assign(russan + 10 * 400, 400, _text + 56576 /* "Missing_File_Name" */, 17);
+            Assign(englsh + 10 * 400, 400, __text + 56576 /* "Missing_File_Name" */, 17);
+            Assign(french + 10 * 400, 400, __text + 56600 /* "Nom_de_fichier_abscent" */, 22);
+            Assign(german + 10 * 400, 400, __text + 56576 /* "Missing_File_Name" */, 17);
+            Assign(russan + 10 * 400, 400, __text + 56576 /* "Missing_File_Name" */, 17);
 
-            Assign(title + 11 * 32, 32, _text + 56624 /* "UNABLETOSTART" */, 13);
+            Assign(title + 11 * 32, 32, __text + 56624 /* "UNABLETOSTART" */, 13);
 
-            Assign(englsh + 11 * 400, 400, _text + 56640 /* "Unable_To_Start_File" */, 20);
-            Assign(french + 11 * 400, 400, _text + 56640 /* "Unable_To_Start_File" */, 20);
-            Assign(german + 11 * 400, 400, _text + 56640 /* "Unable_To_Start_File" */, 20);
-            Assign(russan + 11 * 400, 400, _text + 56640 /* "Unable_To_Start_File" */, 20);
+            Assign(englsh + 11 * 400, 400, __text + 56640 /* "Unable_To_Start_File" */, 20);
+            Assign(french + 11 * 400, 400, __text + 56640 /* "Unable_To_Start_File" */, 20);
+            Assign(german + 11 * 400, 400, __text + 56640 /* "Unable_To_Start_File" */, 20);
+            Assign(russan + 11 * 400, 400, __text + 56640 /* "Unable_To_Start_File" */, 20);
 
-            Assign(title + 12 * 32, 32, _text + 52592 /* "COMBUFFULLLNG" */, 13);
+            Assign(title + 12 * 32, 32, __text + 52592 /* "COMBUFFULLLNG" */, 13);
 
-            Assign(englsh + 12 * 400, 400, _text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
-            Assign(french + 12 * 400, 400, _text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
-            Assign(german + 12 * 400, 400, _text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
-            Assign(russan + 12 * 400, 400, _text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
+            Assign(englsh + 12 * 400, 400, __text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
+            Assign(french + 12 * 400, 400, __text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
+            Assign(german + 12 * 400, 400, __text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
+            Assign(russan + 12 * 400, 400, __text + 56664 /* "The designer of the program has inadvertantly exceeded the internal command buffer.  Please keep your session log and report this problem to NAIF. " */, 147);
 
-            Assign(title + 13 * 32, 32, _text + 52608 /* "COMBUFFULLSHT" */, 13);
+            Assign(title + 13 * 32, 32, __text + 52608 /* "COMBUFFULLSHT" */, 13);
 
-            Assign(englsh + 13 * 400, 400, _text + 56816 /* "Command_Buffer_Full" */, 19);
-            Assign(french + 13 * 400, 400, _text + 56816 /* "Command_Buffer_Full" */, 19);
-            Assign(german + 13 * 400, 400, _text + 56816 /* "Command_Buffer_Full" */, 19);
-            Assign(russan + 13 * 400, 400, _text + 56816 /* "Command_Buffer_Full" */, 19);
+            Assign(englsh + 13 * 400, 400, __text + 56816 /* "Command_Buffer_Full" */, 19);
+            Assign(french + 13 * 400, 400, __text + 56816 /* "Command_Buffer_Full" */, 19);
+            Assign(german + 13 * 400, 400, __text + 56816 /* "Command_Buffer_Full" */, 19);
+            Assign(russan + 13 * 400, 400, __text + 56816 /* "Command_Buffer_Full" */, 19);
 
-            Assign(title + 14 * 32, 32, _text + 56840 /* "NESTINGTOODEEP" */, 14);
+            Assign(title + 14 * 32, 32, __text + 56840 /* "NESTINGTOODEEP" */, 14);
 
-            Assign(englsh + 14 * 400, 400, _text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
-            Assign(french + 14 * 400, 400, _text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
-            Assign(german + 14 * 400, 400, _text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
-            Assign(russan + 14 * 400, 400, _text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
+            Assign(englsh + 14 * 400, 400, __text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
+            Assign(french + 14 * 400, 400, __text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
+            Assign(german + 14 * 400, 400, __text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
+            Assign(russan + 14 * 400, 400, __text + 56856 /* "The command sequence contained in # could not be started. There are already # command sequences files that have been started without resolution. This is the limit on the number of active command sequence files that can be active at any time. " */, 242);
 
-            Assign(title + 15 * 32, 32, _text + 57104 /* "NOLOGUNITSFREE" */, 14);
+            Assign(title + 15 * 32, 32, __text + 57104 /* "NOLOGUNITSFREE" */, 14);
 
-            Assign(englsh + 15 * 400, 400, _text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
-            Assign(french + 15 * 400, 400, _text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
-            Assign(german + 15 * 400, 400, _text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
-            Assign(russan + 15 * 400, 400, _text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
+            Assign(englsh + 15 * 400, 400, __text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
+            Assign(french + 15 * 400, 400, __text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
+            Assign(german + 15 * 400, 400, __text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
+            Assign(russan + 15 * 400, 400, __text + 57120 /* "The command sequence contained in # could not be started. There are no FORTRAN logical units available that can be attached to the file. A possible cause for this problem is that there are too many files already in use by the program. " */, 235);
 
-            Assign(title + 16 * 32, 32, _text + 57360 /* "FILENOTEXIST" */, 12);
+            Assign(title + 16 * 32, 32, __text + 57360 /* "FILENOTEXIST" */, 12);
 
-            Assign(englsh + 16 * 400, 400, _text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
-            Assign(french + 16 * 400, 400, _text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
-            Assign(german + 16 * 400, 400, _text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
-            Assign(russan + 16 * 400, 400, _text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
+            Assign(englsh + 16 * 400, 400, __text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
+            Assign(french + 16 * 400, 400, __text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
+            Assign(german + 16 * 400, 400, __text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
+            Assign(russan + 16 * 400, 400, __text + 57376 /* "The file \"#\" could not be started. It doesn't exist. " */, 53);
 
-            Assign(title + 17 * 32, 32, _text + 57432 /* "COMFILEOPENERROR" */, 16);
+            Assign(title + 17 * 32, 32, __text + 57432 /* "COMFILEOPENERROR" */, 16);
 
-            Assign(englsh + 17 * 400, 400, _text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
-            Assign(french + 17 * 400, 400, _text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
-            Assign(german + 17 * 400, 400, _text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
-            Assign(russan + 17 * 400, 400, _text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
+            Assign(englsh + 17 * 400, 400, __text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
+            Assign(french + 17 * 400, 400, __text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
+            Assign(german + 17 * 400, 400, __text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
+            Assign(russan + 17 * 400, 400, __text + 57456 /* "The command sequence contained in # could not be started. An error occurred while attempting to open the file. " */, 111);
 
-            Assign(title + 18 * 32, 32, _text + 52056 /* "LOGFILWRITTENTO" */, 15);
+            Assign(title + 18 * 32, 32, __text + 52056 /* "LOGFILWRITTENTO" */, 15);
 
-            Assign(englsh + 18 * 400, 400, _text + 57568 /* "The log file has been written to: " */, 34);
-            Assign(french + 18 * 400, 400, _text + 57608 /* "Le fichier de log s'est ecrivee : " */, 34);
-            Assign(german + 18 * 400, 400, _text + 57648 /* "Das logenfile hass bin written to: " */, 35);
-            Assign(russan + 18 * 400, 400, _text + 57568 /* "The log file has been written to: " */, 34);
+            Assign(englsh + 18 * 400, 400, __text + 57568 /* "The log file has been written to: " */, 34);
+            Assign(french + 18 * 400, 400, __text + 57608 /* "Le fichier de log s'est ecrivee : " */, 34);
+            Assign(german + 18 * 400, 400, __text + 57648 /* "Das logenfile hass bin written to: " */, 35);
+            Assign(russan + 18 * 400, 400, __text + 57568 /* "The log file has been written to: " */, 34);
 
-            Assign(title + 19 * 32, 32, _text + 52072 /* "SAVFILWRITTENTO" */, 15);
+            Assign(title + 19 * 32, 32, __text + 52072 /* "SAVFILWRITTENTO" */, 15);
 
-            Assign(englsh + 19 * 400, 400, _text + 57688 /* "The save file has been written to: " */, 35);
-            Assign(french + 19 * 400, 400, _text + 57728 /* "Le fichier de garde s'est ecrivee : " */, 36);
-            Assign(german + 19 * 400, 400, _text + 57768 /* "Das savenfile hass bin written to: " */, 35);
-            Assign(russan + 19 * 400, 400, _text + 57688 /* "The save file has been written to: " */, 35);
+            Assign(englsh + 19 * 400, 400, __text + 57688 /* "The save file has been written to: " */, 35);
+            Assign(french + 19 * 400, 400, __text + 57728 /* "Le fichier de garde s'est ecrivee : " */, 36);
+            Assign(german + 19 * 400, 400, __text + 57768 /* "Das savenfile hass bin written to: " */, 35);
+            Assign(russan + 19 * 400, 400, __text + 57688 /* "The save file has been written to: " */, 35);
 
-            Assign(title + 20 * 32, 32, _text + 57808 /* "UNABLETOWRITETOFILE" */, 19);
+            Assign(title + 20 * 32, 32, __text + 57808 /* "UNABLETOWRITETOFILE" */, 19);
 
-            Assign(englsh + 20 * 400, 400, _text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
-            Assign(french + 20 * 400, 400, _text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
-            Assign(german + 20 * 400, 400, _text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
-            Assign(russan + 20 * 400, 400, _text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
+            Assign(englsh + 20 * 400, 400, __text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
+            Assign(french + 20 * 400, 400, __text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
+            Assign(german + 20 * 400, 400, __text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
+            Assign(russan + 20 * 400, 400, __text + 57832 /* "I was unable to write to the file: /cr/cr(3:3) # /cr/cr(-3;-3) The value of IOSTAT that was returned as a diagnosis of the problem was: /cr/cr(3:3) # /cr/cr(-3;-3) This file is now closed. No further attempts will be made to write to it. " */, 238);
 
-            Assign(title + 21 * 32, 32, _text + 52200 /* "WARNING" */, 7);
+            Assign(title + 21 * 32, 32, __text + 52200 /* "WARNING" */, 7);
 
-            Assign(englsh + 21 * 400, 400, _text + 58072 /* "Warning:" */, 8);
-            Assign(french + 21 * 400, 400, _text + 58088 /* "Attention: " */, 11);
-            Assign(german + 21 * 400, 400, _text + 58104 /* "Achtung: " */, 9);
-            Assign(russan + 21 * 400, 400, _text + 58120 /* "Hey!! " */, 6);
+            Assign(englsh + 21 * 400, 400, __text + 58072 /* "Warning:" */, 8);
+            Assign(french + 21 * 400, 400, __text + 58088 /* "Attention: " */, 11);
+            Assign(german + 21 * 400, 400, __text + 58104 /* "Achtung: " */, 9);
+            Assign(russan + 21 * 400, 400, __text + 58120 /* "Hey!! " */, 6);
 
-            Assign(title + 22 * 32, 32, _text + 52208 /* "CANNOTOPENLOG" */, 13);
+            Assign(title + 22 * 32, 32, __text + 52208 /* "CANNOTOPENLOG" */, 13);
 
-            Assign(englsh + 22 * 400, 400, _text + 58128 /* "An error occurred while attempting to open the log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr The cause of the failure to open the log file was diagnosed to be: /cr/cr(3:3) " */, 253);
-            Assign(french + 22 * 400, 400, _text + 58384 /* "An error occurred while attempting to open zee log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr Zee cause of zee failure to open zee log file was diagnosed to be: /cr/cr(3:3) " */, 253);
-            Assign(german + 22 * 400, 400, _text + 58128 /* "An error occurred while attempting to open the log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr The cause of the failure to open the log file was diagnosed to be: /cr/cr(3:3) " */, 253);
-            Assign(german + 22 * 400, 400, _text + 58128 /* "An error occurred while attempting to open the log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr The cause of the failure to open the log file was diagnosed to be: /cr/cr(3:3) " */, 253);
+            Assign(englsh + 22 * 400, 400, __text + 58128 /* "An error occurred while attempting to open the log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr The cause of the failure to open the log file was diagnosed to be: /cr/cr(3:3) " */, 253);
+            Assign(french + 22 * 400, 400, __text + 58384 /* "An error occurred while attempting to open zee log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr Zee cause of zee failure to open zee log file was diagnosed to be: /cr/cr(3:3) " */, 253);
+            Assign(german + 22 * 400, 400, __text + 58128 /* "An error occurred while attempting to open the log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr The cause of the failure to open the log file was diagnosed to be: /cr/cr(3:3) " */, 253);
+            Assign(german + 22 * 400, 400, __text + 58128 /* "An error occurred while attempting to open the log file. It will not be possible to keep a log of this session. No further attempts to log commands will be attempted. /cr/cr The cause of the failure to open the log file was diagnosed to be: /cr/cr(3:3) " */, 253);
 
-            Assign(title + 23 * 32, 32, _text + 52312 /* "NOMOREDIAGNOSTICS" */, 17);
+            Assign(title + 23 * 32, 32, __text + 52312 /* "NOMOREDIAGNOSTICS" */, 17);
 
-            Assign(englsh + 23 * 400, 400, _text + 58640 /* "Sorry, no further diagnostics are available." */, 44);
-            Assign(french + 23 * 400, 400, _text + 58688 /* "Mon ami, I am so sorry. I can say no more about zee error I reported earlier." */, 77);
-            Assign(german + 23 * 400, 400, _text + 58768 /* "No further diagnostics are available." */, 37);
-            Assign(russan + 23 * 400, 400, _text + 58640 /* "Sorry, no further diagnostics are available." */, 44);
+            Assign(englsh + 23 * 400, 400, __text + 58640 /* "Sorry, no further diagnostics are available." */, 44);
+            Assign(french + 23 * 400, 400, __text + 58688 /* "Mon ami, I am so sorry. I can say no more about zee error I reported earlier." */, 77);
+            Assign(german + 23 * 400, 400, __text + 58768 /* "No further diagnostics are available." */, 37);
+            Assign(russan + 23 * 400, 400, __text + 58640 /* "Sorry, no further diagnostics are available." */, 44);
 
-            Assign(title + 24 * 32, 32, _text + 33936 /* "DONT" */, 4);
+            Assign(title + 24 * 32, 32, __text + 33936 /* "DONT" */, 4);
 
-            Assign(englsh + 24 * 400, 400, _text + 3096 /* "NO" */, 2);
-            Assign(french + 24 * 400, 400, _text + 3096 /* "NO" */, 2);
-            Assign(german + 24 * 400, 400, _text + 58808 /* "NEIN" */, 4);
-            Assign(russan + 24 * 400, 400, _text + 58816 /* "NYET" */, 4);
+            Assign(englsh + 24 * 400, 400, __text + 3096 /* "NO" */, 2);
+            Assign(french + 24 * 400, 400, __text + 3096 /* "NO" */, 2);
+            Assign(german + 24 * 400, 400, __text + 58808 /* "NEIN" */, 4);
+            Assign(russan + 24 * 400, 400, __text + 58816 /* "NYET" */, 4);
 
-            Assign(title + 25 * 32, 32, _text + 33944 /* "ECHO" */, 4);
+            Assign(title + 25 * 32, 32, __text + 33944 /* "ECHO" */, 4);
 
-            Assign(englsh + 25 * 400, 400, _text + 33944 /* "ECHO" */, 4);
-            Assign(french + 25 * 400, 400, _text + 33944 /* "ECHO" */, 4);
-            Assign(german + 25 * 400, 400, _text + 33944 /* "ECHO" */, 4);
-            Assign(russan + 25 * 400, 400, _text + 33944 /* "ECHO" */, 4);
+            Assign(englsh + 25 * 400, 400, __text + 33944 /* "ECHO" */, 4);
+            Assign(french + 25 * 400, 400, __text + 33944 /* "ECHO" */, 4);
+            Assign(german + 25 * 400, 400, __text + 33944 /* "ECHO" */, 4);
+            Assign(russan + 25 * 400, 400, __text + 33944 /* "ECHO" */, 4);
 
-            Assign(title + 26 * 32, 32, _text + 52088 /* "ERRFILWRITTENTO" */, 15);
+            Assign(title + 26 * 32, 32, __text + 52088 /* "ERRFILWRITTENTO" */, 15);
 
-            Assign(englsh + 26 * 400, 400, _text + 58824 /* "The error file has been written to: " */, 36);
-            Assign(french + 26 * 400, 400, _text + 58824 /* "The error file has been written to: " */, 36);
-            Assign(german + 26 * 400, 400, _text + 58824 /* "The error file has been written to: " */, 36);
-            Assign(russan + 26 * 400, 400, _text + 58824 /* "The error file has been written to: " */, 36);
+            Assign(englsh + 26 * 400, 400, __text + 58824 /* "The error file has been written to: " */, 36);
+            Assign(french + 26 * 400, 400, __text + 58824 /* "The error file has been written to: " */, 36);
+            Assign(german + 26 * 400, 400, __text + 58824 /* "The error file has been written to: " */, 36);
+            Assign(russan + 26 * 400, 400, __text + 58824 /* "The error file has been written to: " */, 36);
 
-            Assign(title + 27 * 32, 32, _text + 52104 /* "ERRFILWRITEFAIL" */, 15);
+            Assign(title + 27 * 32, 32, __text + 52104 /* "ERRFILWRITEFAIL" */, 15);
 
-            Assign(englsh + 27 * 400, 400, _text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
-            Assign(french + 27 * 400, 400, _text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
-            Assign(german + 27 * 400, 400, _text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
-            Assign(russan + 27 * 400, 400, _text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
+            Assign(englsh + 27 * 400, 400, __text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
+            Assign(french + 27 * 400, 400, __text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
+            Assign(german + 27 * 400, 400, __text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
+            Assign(russan + 27 * 400, 400, __text + 58864 /* "WARNING--Unable to create the errorfile: " */, 41);
 
-            _SpiceLib.ORDERC(title, 32, Arg(&_i1, ntitle), iorder);
-            _SpiceLib.REORDC(iorder, Arg(&_i1, ntitle), title, 32);
-            _SpiceLib.REORDC(iorder, Arg(&_i1, ntitle), englsh, 400);
-            _SpiceLib.REORDC(iorder, Arg(&_i1, ntitle), french, 400);
-            _SpiceLib.REORDC(iorder, Arg(&_i1, ntitle), german, 400);
-            _SpiceLib.REORDC(iorder, Arg(&_i1, ntitle), russan, 400);
+            _SpiceLib.ORDERC(title, 32, Arg(&__i1, ntitle), iorder);
+            _SpiceLib.REORDC(iorder, Arg(&__i1, ntitle), title, 32);
+            _SpiceLib.REORDC(iorder, Arg(&__i1, ntitle), englsh, 400);
+            _SpiceLib.REORDC(iorder, Arg(&__i1, ntitle), french, 400);
+            _SpiceLib.REORDC(iorder, Arg(&__i1, ntitle), german, 400);
+            _SpiceLib.REORDC(iorder, Arg(&__i1, ntitle), russan, 400);
         }
 
-        item_value = _SpiceLib.BSRCHC(phrase, phrase_len, Arg(&_i1, ntitle), title, 32);
+        item_value = _SpiceLib.BSRCHC(phrase, phrase_len, Arg(&__i1, ntitle), title, 32);
 
         //
         // Look up the current language to be used.
@@ -329,15 +329,15 @@ public unsafe partial class Support
         {
             Assign(messge, messge_len, phrase, phrase_len);
         }
-        else if (IsEqual(lang, 32, _text + 58912 /* "FRENCH" */, 6))
+        else if (IsEqual(lang, 32, __text + 58912 /* "FRENCH" */, 6))
         {
             Assign(messge, messge_len, french + (item_value - 1) * 400, 400);
         }
-        else if (IsEqual(lang, 32, _text + 58920 /* "GERMAN" */, 6))
+        else if (IsEqual(lang, 32, __text + 58920 /* "GERMAN" */, 6))
         {
             Assign(messge, messge_len, german + (item_value - 1) * 400, 400);
         }
-        else if (IsEqual(lang, 32, _text + 58928 /* "RUSSIAN" */, 7))
+        else if (IsEqual(lang, 32, __text + 58928 /* "RUSSIAN" */, 7))
         {
             Assign(messge, messge_len, russan + (item_value - 1) * 400, 400);
         }

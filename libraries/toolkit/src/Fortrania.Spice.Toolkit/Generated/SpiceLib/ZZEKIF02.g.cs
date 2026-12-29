@@ -165,7 +165,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int @int = 3;
         const int cdoff = 24;
@@ -184,16 +184,16 @@ public unsafe partial class SpiceLib
         int nrows = 0;
         int offset = 0;
         int p = 0;
-        byte* _locals = _region.Start + 96;
+        byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1120];
+            __locals = __onStack;
         }
-        int* page = (int*)_locals;
-        int* segdsc = (int*)(_locals + 1024);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* page = (int*)__locals;
+        int* segdsc = (int*)(__locals + 1024);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -204,14 +204,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 181512 /* "ZZEKIF02" */, 8);
+            _CHKIN_core(__text + 181512 /* "ZZEKIF02" */, 8);
         }
 
         //
         // Read in the segment descriptor.
         //
         ZZEKMLOC(handle, segno, page, &mbase);
-        DASRDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASRDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
         ncols = segdsc[4];
         nrows = segdsc[5];
@@ -220,12 +220,12 @@ public unsafe partial class SpiceLib
         // Allocate space for column metadata.  We assume that one page
         // of IPSIZE integers is enough room.
         //
-        ZZEKAPS(handle, segdsc, Arg(&_i1, @int), Arg(&_i2, 0), &p, &@base);
+        ZZEKAPS(handle, segdsc, Arg(&__i1, @int), Arg(&__i2, 0), &p, &@base);
 
         offset = @base;
 
-        int _last1 = ncols;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncols;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Read the class from the descriptor of the Ith column directly
@@ -234,13 +234,13 @@ public unsafe partial class SpiceLib
             //
             dscbas = mbase + cdoff + (i - 1) * cdscsz;
 
-            DASRDI(handle, Arg(&_i1, dscbas + clsidx), Arg(&_i2, dscbas + clsidx), &@class);
+            DASRDI(handle, Arg(&__i1, dscbas + clsidx), Arg(&__i2, dscbas + clsidx), &@class);
 
             //
             // Update the file.  Set the column descriptor's metadata pointer
             // to the base address of the metadata area.
             //
-            DASUDI(handle, Arg(&_i1, dscbas + metidx), Arg(&_i2, dscbas + metidx), &offset);
+            DASUDI(handle, Arg(&__i1, dscbas + metidx), Arg(&__i2, dscbas + metidx), &offset);
 
             //
             // Increment the metadata offset by the size of the metadata
@@ -261,15 +261,15 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 181528 /* "Class # is not supported." */, 25);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-                SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-                _CHKOUT_core(_text + 181512 /* "ZZEKIF02" */, 8);
+                SETMSG(__text + 181528 /* "Class # is not supported." */, 25);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+                SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+                _CHKOUT_core(__text + 181512 /* "ZZEKIF02" */, 8);
                 return;
             }
         }
 
-        _CHKOUT_core(_text + 181512 /* "ZZEKIF02" */, 8);
+        _CHKOUT_core(__text + 181512 /* "ZZEKIF02" */, 8);
         return;
     }
 
@@ -277,14 +277,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKIF02_scoped(int* handle, int* segno)
     {
         // ZZEKIF02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKIF02_core(handle, segno);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

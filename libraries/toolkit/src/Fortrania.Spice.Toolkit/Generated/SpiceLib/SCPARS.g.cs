@@ -487,25 +487,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxpart = 9999;
-        byte* _locals = _region.Start + 133304;
+        byte* __locals = _region.Start + 133304;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 133816;
+        byte* __large = _region.Start + 133816;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[239976];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[239976];
+            __large = __largeOnStack;
         }
-        byte* psmsg = _locals;
-        byte* strerr = _locals + 255;
-        double* pstart = (double*)_large;
-        double* pstop = (double*)(_large + 79992);
-        double* ptotls = (double*)(_large + 159984);
+        byte* psmsg = __locals;
+        byte* strerr = __locals + 255;
+        double* pstart = (double*)__large;
+        double* pstop = (double*)(__large + 79992);
+        double* ptotls = (double*)(__large + 159984);
         double ticks = 0;
         int dtype = 0;
         int i = 0;
@@ -514,7 +514,7 @@ public unsafe partial class SpiceLib
         int pos = 0;
         int pnter = 0;
         int pserr = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -524,7 +524,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 100512 /* "SCPARS" */, 6);
+        _CHKIN_core(__text + 100512 /* "SCPARS" */, 6);
 
         //
         // This routine handles errors in two different ways.
@@ -543,22 +543,22 @@ public unsafe partial class SpiceLib
         //
         *error = 1;
 
-        Assign(msg, msg_len, _text + 100520 /* "SPICELIB error detected." */, 24);
+        Assign(msg, msg_len, __text + 100520 /* "SPICELIB error detected." */, 24);
 
         dtype = SCTYPE(sc);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
         if (dtype != 1)
         {
-            SETMSG(_text + 99176 /* "Clock type # is not supported." */, 30);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            SETMSG(__text + 99176 /* "Clock type # is not supported." */, 30);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
@@ -575,7 +575,7 @@ public unsafe partial class SpiceLib
             // Missing partition data should be caught by the earlier SCTYPE
             // call, which accesses the type 1 SCLK database.
             //
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
@@ -584,25 +584,25 @@ public unsafe partial class SpiceLib
             //
             // This code should be unreachable but is provided for safety.
             //
-            SETMSG(_text + 98848 /* "The number of partitions, #, for spacecraft # exceeds the value for parameter MXPART, #." */, 88);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nparts);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxpart));
-            SIGERR(_text + 98944 /* "SPICE(TOOMANYPARTS)" */, 19);
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            SETMSG(__text + 98848 /* "The number of partitions, #, for spacecraft # exceeds the value for parameter MXPART, #." */, 88);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nparts);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxpart));
+            SIGERR(__text + 98944 /* "SPICE(TOOMANYPARTS)" */, 19);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
         //
         // First check if the string is blank.
         //
-        if (IsEqual(sclkch, sclkch_len, _text + 488 /* " " */, 1))
+        if (IsEqual(sclkch, sclkch_len, __text + 488 /* " " */, 1))
         {
             *error = 1;
 
-            Assign(msg, msg_len, _text + 100552 /* "Input spacecraft clock string is blank." */, 39);
+            Assign(msg, msg_len, __text + 100552 /* "Input spacecraft clock string is blank." */, 39);
 
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
@@ -610,7 +610,7 @@ public unsafe partial class SpiceLib
         // Convert the non-partition clock string to a tick value.
         // This conversion depends on the data type of the clock.
         //
-        pos = CPOS(sclkch, sclkch_len, _text + 72056 /* "/" */, 1, Arg(&_i1, 1));
+        pos = CPOS(sclkch, sclkch_len, __text + 72056 /* "/" */, 1, Arg(&__i1, 1));
 
         if (pos == 1)
         {
@@ -618,19 +618,19 @@ public unsafe partial class SpiceLib
             // The slash character is first character in the string which
             // means that the partition number is not there.
             //
-            Assign(msg, msg_len, _text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
+            Assign(msg, msg_len, __text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
 
-            REPMC(msg, msg_len, _text + 992 /* "#" */, 1, sclkch, sclkch_len, msg, msg_len);
+            REPMC(msg, msg_len, __text + 992 /* "#" */, 1, sclkch, sclkch_len, msg, msg_len);
 
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
         if (pos == sclkch_len)
         {
-            Assign(msg, msg_len, _text + 100592 /* "SCLK string ends with slash." */, 28);
+            Assign(msg, msg_len, __text + 100592 /* "SCLK string ends with slash." */, 28);
 
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
@@ -647,7 +647,7 @@ public unsafe partial class SpiceLib
             // Missing SCLK data should be caught by the earlier SCTYPE call,
             // which accesses the type 1 SCLK database.
             //
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
@@ -658,7 +658,7 @@ public unsafe partial class SpiceLib
         {
             *error = 1;
             Assign(msg, msg_len, psmsg, 255);
-            _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+            _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
             return;
         }
 
@@ -670,8 +670,8 @@ public unsafe partial class SpiceLib
         //
         ptotls[0] = Math.Round(pstop[0] - pstart[0], MidpointRounding.AwayFromZero);
 
-        int _last1 = nparts;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = nparts;
+        for (i = 2; i <= __last1; i += 1)
         {
             ptotls[i - 1] = Math.Round(ptotls[i - 1 - 1] + pstop[i - 1] - pstart[i - 1], MidpointRounding.AwayFromZero);
         }
@@ -713,17 +713,17 @@ public unsafe partial class SpiceLib
             //
             // Make sure that the number parsed is correct.
             //
-            if (!IsEqual(strerr, 255, _text + 488 /* " " */, 1))
+            if (!IsEqual(strerr, 255, __text + 488 /* " " */, 1))
             {
                 //
                 // Was not able to parse a number.
                 //
 
-                Assign(msg, msg_len, _text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
+                Assign(msg, msg_len, __text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
 
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, sclkch, sclkch_len, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, sclkch, sclkch_len, msg, msg_len);
 
-                _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+                _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
                 return;
             }
             else if (part <= 0 || part > nparts)
@@ -732,15 +732,15 @@ public unsafe partial class SpiceLib
                 // The parsed number does not fall in the range of valid
                 // numbers.
                 //
-                Assign(msg, msg_len, _text + 99376 /* "Partition number # taken from SCLK string # is not in acceptable range 1 to #." */, 78);
+                Assign(msg, msg_len, __text + 99376 /* "Partition number # taken from SCLK string # is not in acceptable range 1 to #." */, 78);
 
-                _REPMI_core(msg, msg_len, _text + 992 /* "#" */, 1, &part, msg, msg_len);
+                _REPMI_core(msg, msg_len, __text + 992 /* "#" */, 1, &part, msg, msg_len);
 
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, sclkch, sclkch_len, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, sclkch, sclkch_len, msg, msg_len);
 
-                _REPMI_core(msg, msg_len, _text + 992 /* "#" */, 1, &nparts, msg, msg_len);
+                _REPMI_core(msg, msg_len, __text + 992 /* "#" */, 1, &nparts, msg, msg_len);
 
-                _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+                _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
                 return;
             }
             else if (ticks < pstart[part - 1] || ticks > pstop[part - 1])
@@ -750,13 +750,13 @@ public unsafe partial class SpiceLib
                 // values for the partition number parsed from the input
                 // clock string.
                 //
-                Assign(msg, msg_len, _text + 100624 /* "SCLK count from # does not fall in the boundaries of partition number #." */, 72);
+                Assign(msg, msg_len, __text + 100624 /* "SCLK count from # does not fall in the boundaries of partition number #." */, 72);
 
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, sclkch + pos + 1 - 1, sclkch_len - (pos + 1) + 1, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, sclkch + pos + 1 - 1, sclkch_len - (pos + 1) + 1, msg, msg_len);
 
-                _REPMI_core(msg, msg_len, _text + 992 /* "#" */, 1, &part, msg, msg_len);
+                _REPMI_core(msg, msg_len, __text + 992 /* "#" */, 1, &part, msg, msg_len);
 
-                _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+                _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
                 return;
             }
         }
@@ -776,13 +776,13 @@ public unsafe partial class SpiceLib
 
             if (part > nparts)
             {
-                Assign(msg, msg_len, _text + 99552 /* "SCLK count # does not fall in the boundaries of any of the partitions for spacecraft #." */, 87);
+                Assign(msg, msg_len, __text + 99552 /* "SCLK count # does not fall in the boundaries of any of the partitions for spacecraft #." */, 87);
 
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, sclkch + pos + 1 - 1, sclkch_len - (pos + 1) + 1, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, sclkch + pos + 1 - 1, sclkch_len - (pos + 1) + 1, msg, msg_len);
 
-                _REPMI_core(msg, msg_len, _text + 992 /* "#" */, 1, sc, msg, msg_len);
+                _REPMI_core(msg, msg_len, __text + 992 /* "#" */, 1, sc, msg, msg_len);
 
-                _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+                _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
                 return;
             }
         }
@@ -804,9 +804,9 @@ public unsafe partial class SpiceLib
 
         *error = 0;
 
-        Assign(msg, msg_len, _text + 488 /* " " */, 1);
+        Assign(msg, msg_len, __text + 488 /* " " */, 1);
 
-        _CHKOUT_core(_text + 100512 /* "SCPARS" */, 6);
+        _CHKOUT_core(__text + 100512 /* "SCPARS" */, 6);
         return;
     }
 
@@ -814,14 +814,14 @@ public unsafe partial class SpiceLib
     private void _SCPARS_scoped(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
     {
         // SCPARS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCPARS_core(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

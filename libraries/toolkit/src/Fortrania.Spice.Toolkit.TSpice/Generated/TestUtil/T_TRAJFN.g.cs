@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_TRAJFN()
     {
-        byte* _state = _stateMemory.Allocate(208);
-        _state_T_TRAJFN = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(208);
+        _state_T_TRAJFN = __state;
+        return __state;
     }
 
     // $Procedure T_TRAJFN ( Test utility, evaluate trajectory functions )
@@ -221,26 +221,26 @@ public unsafe partial class TestUtil
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double t_trajfn = 0;
         t_trajfn = 0.0;
 
-        _SpiceLib.SIGERR(_text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.SIGERR(__text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
         return t_trajfn;
     }
 
     // $Procedure T_STCINI ( Test utility, state computation initialization )
     public double T_STCINI(int* targ, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obs)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_stcini = 0;
 
         // $ Abstract
@@ -379,17 +379,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETX ( Test utility, get position X component )
     public double T_GETX(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getx = 0;
 
         // $ Abstract
@@ -504,17 +504,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETY ( Test utility, get position Y component )
     public double T_GETY(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_gety = 0;
 
         // $ Abstract
@@ -629,17 +629,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETZ ( Test utility, get position Z component )
     public double T_GETZ(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getz = 0;
 
         // $ Abstract
@@ -754,17 +754,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETDX ( Test utility, get velocity X component )
     public double T_GETDX(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getdx = 0;
 
         // $ Abstract
@@ -879,17 +879,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETDY ( Test utility, get velocity Y component )
     public double T_GETDY(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getdy = 0;
 
         // $ Abstract
@@ -1004,17 +1004,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETDZ ( Test utility, get velocity Z component )
     public double T_GETDZ(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getdz = 0;
 
         // $ Abstract
@@ -1129,17 +1129,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETSX ( Test utility, get S.A. position X component )
     public double T_GETSX(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dpcorr = (double*)(_state + 48);
-        double* pcorr = (double*)(_state + 80);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dpcorr = (double*)(__state + 48);
+        double* pcorr = (double*)(__state + 80);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getsx = 0;
 
         // $ Abstract
@@ -1268,17 +1268,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETSY ( Test utility, get S.A. position Y component )
     public double T_GETSY(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dpcorr = (double*)(_state + 48);
-        double* pcorr = (double*)(_state + 80);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dpcorr = (double*)(__state + 48);
+        double* pcorr = (double*)(__state + 80);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getsy = 0;
 
         // $ Abstract
@@ -1406,17 +1406,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETSZ ( Test utility, get S.A. position Z component )
     public double T_GETSZ(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dpcorr = (double*)(_state + 48);
-        double* pcorr = (double*)(_state + 80);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dpcorr = (double*)(__state + 48);
+        double* pcorr = (double*)(__state + 80);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getsz = 0;
 
         // $ Abstract
@@ -1545,17 +1545,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETDSX ( Test utility, get S.A. velocity X component )
     public double T_GETDSX(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dpcorr = (double*)(_state + 48);
-        double* pcorr = (double*)(_state + 80);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dpcorr = (double*)(__state + 48);
+        double* pcorr = (double*)(__state + 80);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getdsx = 0;
 
         // $ Abstract
@@ -1686,17 +1686,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETDSY ( Test utility, get S.A. velocity Y component )
     public double T_GETDSY(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dpcorr = (double*)(_state + 48);
-        double* pcorr = (double*)(_state + 80);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dpcorr = (double*)(__state + 48);
+        double* pcorr = (double*)(__state + 80);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getdsy = 0;
 
         // $ Abstract
@@ -1827,17 +1827,17 @@ public unsafe partial class TestUtil
     // $Procedure T_GETDSZ ( Test utility, get S.A. velocity Z component )
     public double T_GETDSZ(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dpcorr = (double*)(_state + 48);
-        double* pcorr = (double*)(_state + 80);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dpcorr = (double*)(__state + 48);
+        double* pcorr = (double*)(__state + 80);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getdsz = 0;
 
         // $ Abstract
@@ -1968,19 +1968,19 @@ public unsafe partial class TestUtil
     // $Procedure T_GETLT ( Test utility, get light time )
     public double T_GETLT(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dlt = (double*)(_state + 40);
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        double* stobs = (double*)(_state + 152);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dlt = (double*)(__state + 40);
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        double* stobs = (double*)(__state + 152);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getlt = 0;
 
         // $ Abstract
@@ -2098,19 +2098,19 @@ public unsafe partial class TestUtil
     // $Procedure T_GETDLT ( Test utility, get light time rate )
     public double T_GETDLT(double* et)
     {
-        byte* _state = _state_T_TRAJFN;
-        if (_state == null)
+        byte* __state = _state_T_TRAJFN;
+        if (__state == null)
         {
-            _state = _load_T_TRAJFN();
+            __state = _load_T_TRAJFN();
         }
-        byte* svcorr = _state + 0;
-        byte* svref = _state + 8;
-        double* dlt = (double*)(_state + 40);
-        double* lt = (double*)(_state + 72);
-        double* state = (double*)(_state + 104);
-        double* stobs = (double*)(_state + 152);
-        int* svobs = (int*)(_state + 200);
-        int* svtarg = (int*)(_state + 204);
+        byte* svcorr = __state + 0;
+        byte* svref = __state + 8;
+        double* dlt = (double*)(__state + 40);
+        double* lt = (double*)(__state + 72);
+        double* state = (double*)(__state + 104);
+        double* stobs = (double*)(__state + 152);
+        int* svobs = (int*)(__state + 200);
+        int* svtarg = (int*)(__state + 204);
         double t_getdlt = 0;
 
         // $ Abstract

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKE10()
     {
-        byte* _state = _stateMemory.Allocate(824);
-        int* first = (int*)(_state + 816);
+        byte* __state = _stateMemory.Allocate(824);
+        int* first = (int*)(__state + 816);
         first[0] = 1;
-        _state_SPKE10 = _state;
-        return _state;
+        _state_SPKE10 = __state;
+        return __state;
     }
 
     // $Procedure SPKE10 ( Evaluate SPK record, type 10 )
@@ -298,32 +298,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int afspc = 1;
-        byte* _state = _state_SPKE10;
-        if (_state == null)
+        byte* __state = _state_SPKE10;
+        if (__state == null)
         {
-            _state = _load_SPKE10();
+            __state = _load_SPKE10();
         }
-        double* j2tm = (double*)(_state + 0);
-        double* tm2j = (double*)(_state + 288);
-        double* s1 = (double*)(_state + 576);
-        double* s2 = (double*)(_state + 624);
-        double* tmpsta = (double*)(_state + 672);
-        double* vcomp = (double*)(_state + 720);
-        double* arg = (double*)(_state + 744);
-        double* dargdt = (double*)(_state + 752);
-        double* denom = (double*)(_state + 760);
-        double* dwdt = (double*)(_state + 768);
-        double* mypi = (double*)(_state + 776);
-        double* numer = (double*)(_state + 784);
-        double* t1 = (double*)(_state + 792);
-        double* t2 = (double*)(_state + 800);
-        double* w = (double*)(_state + 808);
-        int* first = (int*)(_state + 816);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        double* j2tm = (double*)(__state + 0);
+        double* tm2j = (double*)(__state + 288);
+        double* s1 = (double*)(__state + 576);
+        double* s2 = (double*)(__state + 624);
+        double* tmpsta = (double*)(__state + 672);
+        double* vcomp = (double*)(__state + 720);
+        double* arg = (double*)(__state + 744);
+        double* dargdt = (double*)(__state + 752);
+        double* denom = (double*)(__state + 760);
+        double* dwdt = (double*)(__state + 768);
+        double* mypi = (double*)(__state + 776);
+        double* numer = (double*)(__state + 784);
+        double* t1 = (double*)(__state + 792);
+        double* t2 = (double*)(__state + 800);
+        double* w = (double*)(__state + 808);
+        int* first = (int*)(__state + 816);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 111912 /* "SPKE10" */, 6);
+            CHKIN(__text + 111912 /* "SPKE10" */, 6);
         }
 
         if (first_value != 0)
@@ -407,11 +407,11 @@ public unsafe partial class SpiceLib
             //
             // Evaluate first TLE.
             //
-            XXSGP4I(&record[0], &record[8], Arg(&_i1, afspc));
+            XXSGP4I(&record[0], &record[8], Arg(&__i1, afspc));
 
             if (FAILED())
             {
-                CHKOUT(_text + 111912 /* "SPKE10" */, 6);
+                CHKOUT(__text + 111912 /* "SPKE10" */, 6);
                 *arg = arg_value;
                 *dargdt = dargdt_value;
                 *denom = denom_value;
@@ -426,11 +426,11 @@ public unsafe partial class SpiceLib
             //
             // Time from epoch of set 1 in minutes.
             //
-            XXSGP4E(Arg(&_d1, (et_value - t1_value) / 60.0), s1);
+            XXSGP4E(Arg(&__d1, (et_value - t1_value) / 60.0), s1);
 
             if (FAILED())
             {
-                CHKOUT(_text + 111912 /* "SPKE10" */, 6);
+                CHKOUT(__text + 111912 /* "SPKE10" */, 6);
                 *arg = arg_value;
                 *dargdt = dargdt_value;
                 *denom = denom_value;
@@ -445,11 +445,11 @@ public unsafe partial class SpiceLib
             //
             // Evaluate second TLE.
             //
-            XXSGP4I(&record[0], &record[22], Arg(&_i1, afspc));
+            XXSGP4I(&record[0], &record[22], Arg(&__i1, afspc));
 
             if (FAILED())
             {
-                CHKOUT(_text + 111912 /* "SPKE10" */, 6);
+                CHKOUT(__text + 111912 /* "SPKE10" */, 6);
                 *arg = arg_value;
                 *dargdt = dargdt_value;
                 *denom = denom_value;
@@ -464,11 +464,11 @@ public unsafe partial class SpiceLib
             //
             // Time from epoch of set 2 in minutes.
             //
-            XXSGP4E(Arg(&_d1, (et_value - t2_value) / 60.0), s2);
+            XXSGP4E(Arg(&__d1, (et_value - t2_value) / 60.0), s2);
 
             if (FAILED())
             {
-                CHKOUT(_text + 111912 /* "SPKE10" */, 6);
+                CHKOUT(__text + 111912 /* "SPKE10" */, 6);
                 *arg = arg_value;
                 *dargdt = dargdt_value;
                 *denom = denom_value;
@@ -495,8 +495,8 @@ public unsafe partial class SpiceLib
             //
             // Now compute the weighted average of the two states.
             //
-            VLCOMG(Arg(&_i1, 6), w, s1, Arg(&_d1, 1.0 - *w), s2, state);
-            VLCOM(dwdt, s1, Arg(&_d1, -*dwdt), s2, vcomp);
+            VLCOMG(Arg(&__i1, 6), w, s1, Arg(&__d1, 1.0 - *w), s2, state);
+            VLCOM(dwdt, s1, Arg(&__d1, -*dwdt), s2, vcomp);
             VADD(&state[3], vcomp, &tmpsta[3]);
             VEQU(&tmpsta[3], &state[3]);
         }
@@ -505,11 +505,11 @@ public unsafe partial class SpiceLib
             //
             // Evaluate the TLE.
             //
-            XXSGP4I(&record[0], &record[8], Arg(&_i1, afspc));
+            XXSGP4I(&record[0], &record[8], Arg(&__i1, afspc));
 
             if (FAILED())
             {
-                CHKOUT(_text + 111912 /* "SPKE10" */, 6);
+                CHKOUT(__text + 111912 /* "SPKE10" */, 6);
                 *arg = arg_value;
                 *dargdt = dargdt_value;
                 *denom = denom_value;
@@ -524,11 +524,11 @@ public unsafe partial class SpiceLib
             //
             // Time from epoch of set 1 in minutes.
             //
-            XXSGP4E(Arg(&_d1, (et_value - t1_value) / 60.0), state);
+            XXSGP4E(Arg(&__d1, (et_value - t1_value) / 60.0), state);
 
             if (FAILED())
             {
-                CHKOUT(_text + 111912 /* "SPKE10" */, 6);
+                CHKOUT(__text + 111912 /* "SPKE10" */, 6);
                 *arg = arg_value;
                 *dargdt = dargdt_value;
                 *denom = denom_value;
@@ -555,10 +555,10 @@ public unsafe partial class SpiceLib
         //
         // ...now convert the TEME state to a J2000 state.
         //
-        MXVG(tm2j, state, Arg(&_i1, 6), Arg(&_i2, 6), tmpsta);
-        MOVED(tmpsta, Arg(&_i1, 6), state);
+        MXVG(tm2j, state, Arg(&__i1, 6), Arg(&__i2, 6), tmpsta);
+        MOVED(tmpsta, Arg(&__i1, 6), state);
 
-        CHKOUT(_text + 111912 /* "SPKE10" */, 6);
+        CHKOUT(__text + 111912 /* "SPKE10" */, 6);
         *arg = arg_value;
         *dargdt = dargdt_value;
         *denom = denom_value;

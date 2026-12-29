@@ -191,15 +191,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dirsiz = 100;
-        byte* _locals = _region.Start + 80;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[888];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[888];
+            __locals = __onStack;
         }
-        double* data = (double*)_locals;
+        double* data = (double*)__locals;
         int dlsize = 0;
         int maxdim = 0;
         int nrec = 0;
@@ -209,9 +209,9 @@ public unsafe partial class SpiceLib
         int last = 0;
         int offset = 0;
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double begin_value = *begin;
         double end_value = *end;
@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 120664 /* "SPKS21" */, 6);
+        _CHKIN_core(__text + 120664 /* "SPKS21" */, 6);
 
         //
         // Get the number of records in the segment. From that, we can
@@ -237,7 +237,7 @@ public unsafe partial class SpiceLib
         //
         // the number of directory epochs.
         //
-        DAFGDA(handle, Arg(&_i1, *eaddr - 1), eaddr, data);
+        DAFGDA(handle, Arg(&__i1, *eaddr - 1), eaddr, data);
 
         maxdim = Nint(data[0]);
         nrec = Nint(data[1]);
@@ -268,10 +268,10 @@ public unsafe partial class SpiceLib
         first = 0;
         last = 0;
 
-        int _last1 = nrec;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nrec;
+        for (i = 1; i <= __last1; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
 
             if ((first == 0) && (data[0] >= begin_value))
             {
@@ -291,10 +291,10 @@ public unsafe partial class SpiceLib
 
         offset = (*baddr - 1) + (first - 1) * dlsize;
 
-        int _last2 = last;
-        for (i = first; i <= _last2; i += 1)
+        int __last2 = last;
+        for (i = first; i <= __last2; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offset + 1), Arg(&_i2, offset + dlsize), data);
+            DAFGDA(handle, Arg(&__i1, offset + 1), Arg(&__i2, offset + dlsize), data);
             DAFADA(data, &dlsize);
 
             offset = offset + dlsize;
@@ -303,34 +303,34 @@ public unsafe partial class SpiceLib
         //
         // Third pass. Move the epochs.
         //
-        int _last3 = last;
-        for (i = first; i <= _last3; i += 1)
+        int __last3 = last;
+        for (i = first; i <= __last3; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
-            DAFADA(data, Arg(&_i1, 1));
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
+            DAFADA(data, Arg(&__i1, 1));
         }
 
         //
         // Get every DIRSIZ'th epoch for the directory.
         //
-        int _last4 = last;
-        for (i = (first + dirsiz - 1); i <= _last4; i += 100)
+        int __last4 = last;
+        for (i = (first + dirsiz - 1); i <= __last4; i += 100)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
-            DAFADA(data, Arg(&_i1, 1));
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
+            DAFADA(data, Arg(&__i1, 1));
         }
 
         //
         // Add the maximum difference line dimension and the
         // number of records, and we're done.
         //
-        DAFADA(Arg(&_d1, (double)maxdim), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)maxdim), Arg(&__i1, 1));
 
         data[0] = (double)(last - first + 1);
 
-        DAFADA(data, Arg(&_i1, 1));
+        DAFADA(data, Arg(&__i1, 1));
 
-        _CHKOUT_core(_text + 120664 /* "SPKS21" */, 6);
+        _CHKOUT_core(__text + 120664 /* "SPKS21" */, 6);
         return;
     }
 
@@ -338,14 +338,14 @@ public unsafe partial class SpiceLib
     private void _SPKS21_scoped(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS21 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS21_core(handle, baddr, eaddr, begin, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

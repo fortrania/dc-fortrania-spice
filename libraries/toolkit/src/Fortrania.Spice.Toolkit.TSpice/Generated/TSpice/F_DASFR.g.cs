@@ -159,20 +159,20 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recl = 1024;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1272];
+            __locals = __onStack;
         }
-        byte* format = _locals;
-        byte* sysfmt = _locals + 8;
-        byte* fname = _locals + 16;
-        byte* idword = _locals + 271;
-        byte* ifname = _locals + 279;
-        byte* tail = _locals + 339;
+        byte* format = __locals;
+        byte* sysfmt = __locals + 8;
+        byte* fname = __locals + 16;
+        byte* idword = __locals + 271;
+        byte* ifname = __locals + 279;
+        byte* tail = __locals + 339;
         int handle = 0;
         int iostat = 0;
         int lun = 0;
@@ -181,73 +181,73 @@ public unsafe partial class TSpiceMain
         int ncomr = 0;
         int ncomc = 0;
         int ftperr = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 114512 /* "F_DASFR" */, 7);
+        _TestUtil.TOPEN(__text + 114512 /* "F_DASFR" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 114520 /* "ZZDASNFR Test" */, 13);
+        _TestUtil.TCASE(__text + 114520 /* "ZZDASNFR Test" */, 13);
 
         //
         // Setup the file.
         //
-        Assign(fname, 255, _text + 103552 /* "test.das" */, 8);
+        Assign(fname, 255, __text + 103552 /* "test.das" */, 8);
         _TestUtil.KILFIL(fname, 255);
 
         _SpiceLib.GETLUN(&lun);
 
         iostat = _io.Open(ProgramUnits.F_DASFR.Value, lun, file: new(fname, _SpiceLib.RTRIM(fname, 255)), status: "NEW"u8, access: "DIRECT"u8, recl: recl);
 
-        _SpiceLib.ZZDASNFR(&lun, _text + 114536 /* "DAS/TEST" */, 8, _text + 114552 /* "TEST DAS" */, 8, Arg(&_i1, -1), Arg(&_i2, 1), Arg(&_i3, -2), Arg(&_i4, 2), _text + 114568 /* "BFFIDWRD" */, 8);
+        _SpiceLib.ZZDASNFR(&lun, __text + 114536 /* "DAS/TEST" */, 8, __text + 114552 /* "TEST DAS" */, 8, Arg(&__i1, -1), Arg(&__i2, 1), Arg(&__i3, -2), Arg(&__i4, 2), __text + 114568 /* "BFFIDWRD" */, 8);
 
         //
         // Initialize the values we are about to read.
         //
-        Assign(idword, 8, _text + 1072 /* " " */, 1);
-        Assign(ifname, 60, _text + 1072 /* " " */, 1);
+        Assign(idword, 8, __text + 1072 /* " " */, 1);
+        Assign(ifname, 60, __text + 1072 /* " " */, 1);
         nresvr = 0;
         nresvc = 0;
         ncomr = 0;
         ncomc = 0;
-        Assign(format, 8, _text + 1072 /* " " */, 1);
-        Assign(tail, 932, _text + 1072 /* " " */, 1);
+        Assign(format, 8, __text + 1072 /* " " */, 1);
+        Assign(tail, 932, __text + 1072 /* " " */, 1);
 
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.F_DASFR.Value, lun, record: 1);
-        _reader1.Read(idword, 8, 1);
-        _reader1.Read(ifname, 60, 1);
-        _reader1.Read(&nresvr, 4, 4);
-        _reader1.Read(&nresvc, 4, 4);
-        _reader1.Read(&ncomr, 4, 4);
-        _reader1.Read(&ncomc, 4, 4);
-        _reader1.Read(format, 8, 1);
-        _reader1.Read(tail, 932, 1);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.F_DASFR.Value, lun, record: 1);
+        __reader1.Read(idword, 8, 1);
+        __reader1.Read(ifname, 60, 1);
+        __reader1.Read(&nresvr, 4, 4);
+        __reader1.Read(&nresvc, 4, 4);
+        __reader1.Read(&ncomr, 4, 4);
+        __reader1.Read(&ncomc, 4, 4);
+        __reader1.Read(format, 8, 1);
+        __reader1.Read(tail, 932, 1);
+        iostat = __reader1.End();
 
         //
         // Check the results.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 114592 /* "IDWORD" */, 6, idword, 8, _text + 1192 /* "=" */, 1, _text + 114536 /* "DAS/TEST" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 114600 /* "IFNAME" */, 6, ifname, 60, _text + 1192 /* "=" */, 1, _text + 114552 /* "TEST DAS" */, 8, ok);
-        _TestUtil._CHCKSI_core(_text + 1368 /* "NRESVR" */, 6, &nresvr, _text + 1192 /* "=" */, 1, Arg(&_i1, -1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1376 /* "NRESVC" */, 6, &nresvc, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1384 /* "NCOMR" */, 5, &ncomr, _text + 1192 /* "=" */, 1, Arg(&_i1, -2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1392 /* "NCOMC" */, 5, &ncomc, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 114608 /* "FORMAT" */, 6, format, 8, _text + 1192 /* "=" */, 1, _text + 114568 /* "BFFIDWRD" */, 8, ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 114592 /* "IDWORD" */, 6, idword, 8, __text + 1192 /* "=" */, 1, __text + 114536 /* "DAS/TEST" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 114600 /* "IFNAME" */, 6, ifname, 60, __text + 1192 /* "=" */, 1, __text + 114552 /* "TEST DAS" */, 8, ok);
+        _TestUtil._CHCKSI_core(__text + 1368 /* "NRESVR" */, 6, &nresvr, __text + 1192 /* "=" */, 1, Arg(&__i1, -1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1376 /* "NRESVC" */, 6, &nresvc, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1384 /* "NCOMR" */, 5, &ncomr, __text + 1192 /* "=" */, 1, Arg(&__i1, -2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1392 /* "NCOMC" */, 5, &ncomc, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 114608 /* "FORMAT" */, 6, format, 8, __text + 1192 /* "=" */, 1, __text + 114568 /* "BFFIDWRD" */, 8, ok);
 
         _SpiceLib.ZZFTPCHK(tail, 932, &ftperr);
 
-        _TestUtil._CHCKSL_core(_text + 114616 /* "FTPERR" */, 6, &ftperr, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 114616 /* "FTPERR" */, 6, &ftperr, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSC_core(_text + 114624 /* "FTPSTR" */, 6, tail + 607, 6, _text + 1192 /* "=" */, 1, _text + 114624 /* "FTPSTR" */, 6, ok);
+        _TestUtil._CHCKSC_core(__text + 114624 /* "FTPSTR" */, 6, tail + 607, 6, __text + 1192 /* "=" */, 1, __text + 114624 /* "FTPSTR" */, 6, ok);
 
         _io.Require(_io.Close(ProgramUnits.F_DASFR.Value, lun));
 
@@ -256,13 +256,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 114632 /* "DASOPN Test" */, 11);
+        _TestUtil.TCASE(__text + 114632 /* "DASOPN Test" */, 11);
 
-        Assign(fname, 255, _text + 103552 /* "test.das" */, 8);
+        Assign(fname, 255, __text + 103552 /* "test.das" */, 8);
 
         _TestUtil.KILFIL(fname, 255);
 
-        _SpiceLib.DASOPN(fname, 255, _text + 114648 /* "TEST DASOPN" */, 11, &handle);
+        _SpiceLib.DASOPN(fname, 255, __text + 114648 /* "TEST DASOPN" */, 11, &handle);
 
         _SpiceLib.DASRFR(&handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
 
@@ -271,14 +271,14 @@ public unsafe partial class TSpiceMain
         // the FTP string since DASOPN invokes ZZDASNFR which we just
         // checked.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSC_core(_text + 114592 /* "IDWORD" */, 6, idword, 8, _text + 1192 /* "=" */, 1, _text + 114664 /* "NAIF/DAS" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 114600 /* "IFNAME" */, 6, ifname, 60, _text + 1192 /* "=" */, 1, _text + 114648 /* "TEST DASOPN" */, 11, ok);
-        _TestUtil._CHCKSI_core(_text + 1368 /* "NRESVR" */, 6, &nresvr, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1376 /* "NRESVC" */, 6, &nresvc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1384 /* "NCOMR" */, 5, &ncomr, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1392 /* "NCOMC" */, 5, &ncomc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 114592 /* "IDWORD" */, 6, idword, 8, __text + 1192 /* "=" */, 1, __text + 114664 /* "NAIF/DAS" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 114600 /* "IFNAME" */, 6, ifname, 60, __text + 1192 /* "=" */, 1, __text + 114648 /* "TEST DASOPN" */, 11, ok);
+        _TestUtil._CHCKSI_core(__text + 1368 /* "NRESVR" */, 6, &nresvr, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1376 /* "NRESVC" */, 6, &nresvc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1384 /* "NCOMR" */, 5, &ncomr, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1392 /* "NCOMC" */, 5, &ncomc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         _SpiceLib.DASCLS(&handle);
 
@@ -287,13 +287,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 114680 /* "DASONW Test" */, 11);
+        _TestUtil.TCASE(__text + 114680 /* "DASONW Test" */, 11);
 
-        Assign(fname, 255, _text + 103552 /* "test.das" */, 8);
+        Assign(fname, 255, __text + 103552 /* "test.das" */, 8);
 
         _TestUtil.KILFIL(fname, 255);
 
-        _SpiceLib.DASONW(fname, 255, _text + 6952 /* "TEST" */, 4, _text + 114696 /* "TEST DASONW" */, 11, Arg(&_i1, 5), &handle);
+        _SpiceLib.DASONW(fname, 255, __text + 6952 /* "TEST" */, 4, __text + 114696 /* "TEST DASONW" */, 11, Arg(&__i1, 5), &handle);
 
         _SpiceLib.DASRFR(&handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
 
@@ -302,14 +302,14 @@ public unsafe partial class TSpiceMain
         // the FTP string since DASONW invokes ZZDASNFR which we just
         // checked.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSC_core(_text + 114592 /* "IDWORD" */, 6, idword, 8, _text + 1192 /* "=" */, 1, _text + 114536 /* "DAS/TEST" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 114600 /* "IFNAME" */, 6, ifname, 60, _text + 1192 /* "=" */, 1, _text + 114696 /* "TEST DASONW" */, 11, ok);
-        _TestUtil._CHCKSI_core(_text + 1368 /* "NRESVR" */, 6, &nresvr, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1376 /* "NRESVC" */, 6, &nresvc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1384 /* "NCOMR" */, 5, &ncomr, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1392 /* "NCOMC" */, 5, &ncomc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 114592 /* "IDWORD" */, 6, idword, 8, __text + 1192 /* "=" */, 1, __text + 114536 /* "DAS/TEST" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 114600 /* "IFNAME" */, 6, ifname, 60, __text + 1192 /* "=" */, 1, __text + 114696 /* "TEST DASONW" */, 11, ok);
+        _TestUtil._CHCKSI_core(__text + 1368 /* "NRESVR" */, 6, &nresvr, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1376 /* "NRESVC" */, 6, &nresvc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1384 /* "NCOMR" */, 5, &ncomr, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1392 /* "NCOMC" */, 5, &ncomc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         _SpiceLib.DASCLS(&handle);
 
@@ -318,29 +318,29 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 114712 /* "DASWFR Test" */, 11);
+        _TestUtil.TCASE(__text + 114712 /* "DASWFR Test" */, 11);
 
-        Assign(fname, 255, _text + 103552 /* "test.das" */, 8);
+        Assign(fname, 255, __text + 103552 /* "test.das" */, 8);
 
         _TestUtil.KILFIL(fname, 255);
 
-        _SpiceLib.DASONW(fname, 255, _text + 6952 /* "TEST" */, 4, _text + 114728 /* "TEST DASWFR" */, 11, Arg(&_i1, 5), &handle);
+        _SpiceLib.DASONW(fname, 255, __text + 6952 /* "TEST" */, 4, __text + 114728 /* "TEST DASWFR" */, 11, Arg(&__i1, 5), &handle);
 
-        _SpiceLib.DASWFR(&handle, _text + 114744 /* "DAS/WORD" */, 8, _text + 114760 /* "DASWFR UPDATE" */, 13, Arg(&_i1, 2), Arg(&_i2, 4), Arg(&_i3, 6), Arg(&_i4, 8));
+        _SpiceLib.DASWFR(&handle, __text + 114744 /* "DAS/WORD" */, 8, __text + 114760 /* "DASWFR UPDATE" */, 13, Arg(&__i1, 2), Arg(&__i2, 4), Arg(&__i3, 6), Arg(&__i4, 8));
 
         //
         // Check the results.
         //
         _SpiceLib.DASRFR(&handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSC_core(_text + 114592 /* "IDWORD" */, 6, idword, 8, _text + 1192 /* "=" */, 1, _text + 114744 /* "DAS/WORD" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 114600 /* "IFNAME" */, 6, ifname, 60, _text + 1192 /* "=" */, 1, _text + 114760 /* "DASWFR UPDATE" */, 13, ok);
-        _TestUtil._CHCKSI_core(_text + 1368 /* "NRESVR" */, 6, &nresvr, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1376 /* "NRESVC" */, 6, &nresvc, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1384 /* "NCOMR" */, 5, &ncomr, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1392 /* "NCOMC" */, 5, &ncomc, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 114592 /* "IDWORD" */, 6, idword, 8, __text + 1192 /* "=" */, 1, __text + 114744 /* "DAS/WORD" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 114600 /* "IFNAME" */, 6, ifname, 60, __text + 1192 /* "=" */, 1, __text + 114760 /* "DASWFR UPDATE" */, 13, ok);
+        _TestUtil._CHCKSI_core(__text + 1368 /* "NRESVR" */, 6, &nresvr, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1376 /* "NRESVC" */, 6, &nresvc, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1384 /* "NCOMR" */, 5, &ncomr, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1392 /* "NCOMC" */, 5, &ncomc, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
 
         //
         // Check that DASWFR perserved the binary file format and FTP
@@ -348,28 +348,28 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHLU(&handle, &lun);
 
-        var _reader2 = _io.BeginUnformattedRead(ProgramUnits.F_DASFR.Value, lun, record: 1);
-        _reader2.Read(idword, 8, 1);
-        _reader2.Read(ifname, 60, 1);
-        _reader2.Read(&nresvr, 4, 4);
-        _reader2.Read(&nresvc, 4, 4);
-        _reader2.Read(&ncomr, 4, 4);
-        _reader2.Read(&ncomc, 4, 4);
-        _reader2.Read(format, 8, 1);
-        _reader2.Read(tail, 932, 1);
-        iostat = _reader2.End();
+        var __reader2 = _io.BeginUnformattedRead(ProgramUnits.F_DASFR.Value, lun, record: 1);
+        __reader2.Read(idword, 8, 1);
+        __reader2.Read(ifname, 60, 1);
+        __reader2.Read(&nresvr, 4, 4);
+        __reader2.Read(&nresvc, 4, 4);
+        __reader2.Read(&ncomr, 4, 4);
+        __reader2.Read(&ncomc, 4, 4);
+        __reader2.Read(format, 8, 1);
+        __reader2.Read(tail, 932, 1);
+        iostat = __reader2.End();
 
         //
         // Check the results.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, sysfmt, 8);
-        _TestUtil._CHCKSC_core(_text + 114608 /* "FORMAT" */, 6, format, 8, _text + 1192 /* "=" */, 1, sysfmt, 8, ok);
+        _SpiceLib.ZZPLATFM(__text + 114776 /* "FILE_FORMAT" */, 11, sysfmt, 8);
+        _TestUtil._CHCKSC_core(__text + 114608 /* "FORMAT" */, 6, format, 8, __text + 1192 /* "=" */, 1, sysfmt, 8, ok);
 
         _SpiceLib.ZZFTPCHK(tail, 932, &ftperr);
-        _TestUtil._CHCKSL_core(_text + 114616 /* "FTPERR" */, 6, &ftperr, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 114624 /* "FTPSTR" */, 6, tail + 607, 6, _text + 1192 /* "=" */, 1, _text + 114624 /* "FTPSTR" */, 6, ok);
+        _TestUtil._CHCKSL_core(__text + 114616 /* "FTPERR" */, 6, &ftperr, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 114624 /* "FTPSTR" */, 6, tail + 607, 6, __text + 1192 /* "=" */, 1, __text + 114624 /* "FTPSTR" */, 6, ok);
 
         _SpiceLib.DASCLS(&handle);
 
@@ -386,14 +386,14 @@ public unsafe partial class TSpiceMain
     private void _F_DASFR_scoped(int* ok)
     {
         // F_DASFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _F_DASFR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

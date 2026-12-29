@@ -33,16 +33,16 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKMETA()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(3656);
-        byte* @base = _state + 0;
-        int* first = (int*)(_state + 3632);
-        int* nodata = (int*)(_state + 3644);
-        Assign(@base, 7, _text + 9912 /* "CKMETA." */, 7);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(3656);
+        byte* @base = __state + 0;
+        int* first = (int*)(__state + 3632);
+        int* nodata = (int*)(__state + 3644);
+        Assign(@base, 7, __text + 9912 /* "CKMETA." */, 7);
         first[0] = 1;
         nodata[0] = 1;
-        _state_CKMETA = _state;
-        return _state;
+        _state_CKMETA = __state;
+        return __state;
     }
 
     // $Procedure CKMETA ( CK ID to associated SCLK )
@@ -387,32 +387,32 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nck = 30;
-        byte* _state = _state_CKMETA;
-        if (_state == null)
+        byte* __state = _state_CKMETA;
+        if (__state == null)
         {
-            _state = _load_CKMETA();
+            __state = _load_CKMETA();
         }
-        byte* @base = _state + 0;
-        byte* mymeta = _state + 7;
-        byte* lookup = _state + 16;
-        byte* agent = _state + 1936;
-        int* cks = (int*)(_state + 2896);
-        int* cksord = (int*)(_state + 3016);
-        int* currnt = (int*)(_state + 3136);
-        int* last = (int*)(_state + 3140);
-        int* n = (int*)(_state + 3144);
-        int* sclks = (int*)(_state + 3148);
-        int* spks = (int*)(_state + 3268);
-        int* @this = (int*)(_state + 3388);
-        int* usrctr = (int*)(_state + 3392);
-        int* first = (int*)(_state + 3632);
-        int* found = (int*)(_state + 3636);
-        int* nodata = (int*)(_state + 3644);
-        int* update = (int*)(_state + 3648);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* @base = __state + 0;
+        byte* mymeta = __state + 7;
+        byte* lookup = __state + 16;
+        byte* agent = __state + 1936;
+        int* cks = (int*)(__state + 2896);
+        int* cksord = (int*)(__state + 3016);
+        int* currnt = (int*)(__state + 3136);
+        int* last = (int*)(__state + 3140);
+        int* n = (int*)(__state + 3144);
+        int* sclks = (int*)(__state + 3148);
+        int* spks = (int*)(__state + 3268);
+        int* @this = (int*)(__state + 3388);
+        int* usrctr = (int*)(__state + 3392);
+        int* first = (int*)(__state + 3632);
+        int* found = (int*)(__state + 3636);
+        int* nodata = (int*)(__state + 3644);
+        int* update = (int*)(__state + 3648);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int currnt_value = *currnt;
         int last_value = *last;
@@ -435,7 +435,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 9920 /* "CKMETA" */, 6);
+        CHKIN(__text + 9920 /* "CKMETA" */, 6);
 
         if (first_value != 0)
         {
@@ -451,7 +451,7 @@ public unsafe partial class SpiceLib
             // Clear AGENTS array. We will use a non-blank AGENT value as the
             // flag to delete previously set watchers.
             //
-            CLEARC(Arg(&_i1, nck), agent, 32);
+            CLEARC(Arg(&__i1, nck), agent, 32);
 
             first_value = 0;
         }
@@ -460,7 +460,7 @@ public unsafe partial class SpiceLib
         // Get an upper-case, left-justified copy of the metadata
         // type ('SCLK' or 'SPK').
         //
-        LJUCRS(Arg(&_i1, 1), meta, meta_len, mymeta, 7);
+        LJUCRS(Arg(&__i1, 1), meta, meta_len, mymeta, 7);
 
         //
         // See if we already have this CK ID in hand.
@@ -481,18 +481,18 @@ public unsafe partial class SpiceLib
             if (*update != 0 || nodata_value != 0)
             {
                 *n = n_value;
-                GIPOOL(lookup + (@this_value * 2 - 2) * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, &sclks[@this_value - 1], &found[0]);
+                GIPOOL(lookup + (@this_value * 2 - 2) * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, &sclks[@this_value - 1], &found[0]);
                 n_value = *n;
 
                 *n = n_value;
-                GIPOOL(lookup + (@this_value * 2 - 1) * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, &spks[@this_value - 1], &found[1]);
+                GIPOOL(lookup + (@this_value * 2 - 1) * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, &spks[@this_value - 1], &found[1]);
                 n_value = *n;
 
                 if (FAILED())
                 {
                     nodata_value = 1;
 
-                    CHKOUT(_text + 9920 /* "CKMETA" */, 6);
+                    CHKOUT(__text + 9920 /* "CKMETA" */, 6);
                     *currnt = currnt_value;
                     *last = last_value;
                     *n = n_value;
@@ -546,7 +546,7 @@ public unsafe partial class SpiceLib
             // we may have an update pending for this watcher, so we will
             // check it first to clear it.
             //
-            if (!IsEqual(agent + (@this_value - 1) * 32, 32, _text + 488 /* " " */, 1))
+            if (!IsEqual(agent + (@this_value - 1) * 32, 32, __text + 488 /* " " */, 1))
             {
                 CVPOOL(agent + (@this_value - 1) * 32, 32, update);
                 DWPOOL(agent + (@this_value - 1) * 32, 32);
@@ -563,35 +563,35 @@ public unsafe partial class SpiceLib
             currnt_value = *currnt;
 
             INTSTR(ckid, lookup + (@this_value * 2 - 2) * 32, 32);
-            PREFIX(_text + 9928 /* "CK_" */, 3, Arg(&_i1, 0), lookup + (@this_value * 2 - 2) * 32, 32);
+            PREFIX(__text + 9928 /* "CK_" */, 3, Arg(&__i1, 0), lookup + (@this_value * 2 - 2) * 32, 32);
 
             Concat(agent + (@this_value - 1) * 32, 32).Add(@base, 7).Add(lookup + (@this_value * 2 - 2) * 32, 32).Pad();
             Assign(lookup + (@this_value * 2 - 1) * 32, 32, lookup + (@this_value * 2 - 2) * 32, 32);
 
-            SUFFIX(_text + 9936 /* "_SCLK" */, 5, Arg(&_i1, 0), lookup + (@this_value * 2 - 2) * 32, 32);
-            SUFFIX(_text + 9944 /* "_SPK" */, 4, Arg(&_i1, 0), lookup + (@this_value * 2 - 1) * 32, 32);
+            SUFFIX(__text + 9936 /* "_SCLK" */, 5, Arg(&__i1, 0), lookup + (@this_value * 2 - 2) * 32, 32);
+            SUFFIX(__text + 9944 /* "_SPK" */, 4, Arg(&__i1, 0), lookup + (@this_value * 2 - 1) * 32, 32);
 
             //
             // Set a watch for this item and fetch the current value
             // from the kernel pool (if there is a value there).
             //
-            SWPOOL(agent + (@this_value - 1) * 32, 32, Arg(&_i1, 2), lookup + (@this_value * 2 - 2) * 32, 32);
+            SWPOOL(agent + (@this_value - 1) * 32, 32, Arg(&__i1, 2), lookup + (@this_value * 2 - 2) * 32, 32);
 
             CVPOOL(agent + (@this_value - 1) * 32, 32, update);
 
             *n = n_value;
-            GIPOOL(lookup + (@this_value * 2 - 2) * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, &sclks[@this_value - 1], &found[0]);
+            GIPOOL(lookup + (@this_value * 2 - 2) * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, &sclks[@this_value - 1], &found[0]);
             n_value = *n;
 
             *n = n_value;
-            GIPOOL(lookup + (@this_value * 2 - 1) * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, &spks[@this_value - 1], &found[1]);
+            GIPOOL(lookup + (@this_value * 2 - 1) * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, &spks[@this_value - 1], &found[1]);
             n_value = *n;
 
             if (FAILED())
             {
                 nodata_value = 1;
 
-                CHKOUT(_text + 9920 /* "CKMETA" */, 6);
+                CHKOUT(__text + 9920 /* "CKMETA" */, 6);
                 *currnt = currnt_value;
                 *last = last_value;
                 *n = n_value;
@@ -644,11 +644,11 @@ public unsafe partial class SpiceLib
         //
         // Set output ID.
         //
-        if (IsEqual(mymeta, 7, _text + 184 /* "SPK" */, 3))
+        if (IsEqual(mymeta, 7, __text + 184 /* "SPK" */, 3))
         {
             *idcode = spks[@this_value - 1];
         }
-        else if (IsEqual(mymeta, 7, _text + 208 /* "SCLK" */, 4))
+        else if (IsEqual(mymeta, 7, __text + 208 /* "SCLK" */, 4))
         {
             *idcode = sclks[@this_value - 1];
         }
@@ -656,11 +656,11 @@ public unsafe partial class SpiceLib
         {
             *idcode = 0;
 
-            SETMSG(_text + 9952 /* "The CK meta data item \"#\" is not a recognized meta data item for the routine CKMETA. The recognized value are \"SPK\" and \"SCLK\". " */, 128);
+            SETMSG(__text + 9952 /* "The CK meta data item \"#\" is not a recognized meta data item for the routine CKMETA. The recognized value are \"SPK\" and \"SCLK\". " */, 128);
 
-            ERRCH(_text + 992 /* "#" */, 1, meta, meta_len);
-            SIGERR(_text + 10088 /* "SPICE(UNKNOWNCKMETA)" */, 20);
-            CHKOUT(_text + 9920 /* "CKMETA" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, meta, meta_len);
+            SIGERR(__text + 10088 /* "SPICE(UNKNOWNCKMETA)" */, 20);
+            CHKOUT(__text + 9920 /* "CKMETA" */, 6);
             *currnt = currnt_value;
             *last = last_value;
             *n = n_value;
@@ -670,7 +670,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKOUT(_text + 9920 /* "CKMETA" */, 6);
+        CHKOUT(__text + 9920 /* "CKMETA" */, 6);
 
         *currnt = currnt_value;
         *last = last_value;

@@ -33,19 +33,19 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETFOV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(224);
-        byte* shapid = _state + 96;
-        byte* angshp = _state + 0;
-        Assign(shapid, 32, _text + 62440 /* "CIRCLE" */, 6);
-        Assign(shapid + 32, 32, _text + 62448 /* "ELLIPSE" */, 7);
-        Assign(shapid + 64, 32, _text + 62456 /* "POLYGON" */, 7);
-        Assign(shapid + 96, 32, _text + 62464 /* "RECTANGLE" */, 9);
-        Assign(angshp, 32, _text + 62440 /* "CIRCLE" */, 6);
-        Assign(angshp + 32, 32, _text + 62448 /* "ELLIPSE" */, 7);
-        Assign(angshp + 64, 32, _text + 62464 /* "RECTANGLE" */, 9);
-        _state_GETFOV = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(224);
+        byte* shapid = __state + 96;
+        byte* angshp = __state + 0;
+        Assign(shapid, 32, __text + 62440 /* "CIRCLE" */, 6);
+        Assign(shapid + 32, 32, __text + 62448 /* "ELLIPSE" */, 7);
+        Assign(shapid + 64, 32, __text + 62456 /* "POLYGON" */, 7);
+        Assign(shapid + 96, 32, __text + 62464 /* "RECTANGLE" */, 9);
+        Assign(angshp, 32, __text + 62440 /* "CIRCLE" */, 6);
+        Assign(angshp + 32, 32, __text + 62448 /* "ELLIPSE" */, 7);
+        Assign(angshp + 64, 32, __text + 62464 /* "RECTANGLE" */, 9);
+        _state_GETFOV = __state;
+        return __state;
     }
 
     // $Procedure GETFOV ( Get instrument FOV parameters )
@@ -778,57 +778,57 @@ public unsafe partial class SpiceLib
         // order.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nshaps = 4;
         const int numasp = 3;
         const double mincos = 1E-15;
-        byte* _state = _state_GETFOV;
-        if (_state == null)
+        byte* __state = _state_GETFOV;
+        if (__state == null)
         {
-            _state = _load_GETFOV();
+            __state = _load_GETFOV();
         }
-        byte* angshp = _state + 0;
-        byte* shapid = _state + 96;
-        byte* _locals = _region.Start + 304;
+        byte* angshp = __state + 0;
+        byte* shapid = __state + 96;
+        byte* __locals = _region.Start + 304;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[704];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[704];
+            __locals = __onStack;
         }
-        byte* angunt = _locals + 216;
-        byte* kwaunt = _locals + 296;
-        byte* kwbore = _locals + 328;
-        byte* kwboun = _locals + 360;
-        byte* kwcang = _locals + 392;
-        byte* kwfram = _locals + 424;
-        byte* kword = _locals + 456;
-        byte* kwrang = _locals + 488;
-        byte* kwrvec = _locals + 520;
-        byte* kwshap = _locals + 552;
-        byte* kwspec = _locals + 584;
-        byte* spec = _locals + 616;
-        byte* type = _locals + 696;
-        double* b = (double*)_locals;
-        double* b1 = (double*)(_locals + 24);
-        double* b2 = (double*)(_locals + 48);
+        byte* angunt = __locals + 216;
+        byte* kwaunt = __locals + 296;
+        byte* kwbore = __locals + 328;
+        byte* kwboun = __locals + 360;
+        byte* kwcang = __locals + 392;
+        byte* kwfram = __locals + 424;
+        byte* kword = __locals + 456;
+        byte* kwrang = __locals + 488;
+        byte* kwrvec = __locals + 520;
+        byte* kwshap = __locals + 552;
+        byte* kwspec = __locals + 584;
+        byte* spec = __locals + 616;
+        byte* type = __locals + 696;
+        double* b = (double*)__locals;
+        double* b1 = (double*)(__locals + 24);
+        double* b2 = (double*)(__locals + 48);
         double bmag = 0;
         double coscan = 0;
         double cosran = 0;
         double crsang = 0;
-        double* normal = (double*)(_locals + 72);
+        double* normal = (double*)(__locals + 72);
         double refang = 0;
-        double* refvec = (double*)(_locals + 168);
+        double* refvec = (double*)(__locals + 168);
         double sincan = 0;
         double sinran = 0;
         double tmpang = 0;
-        double* tmpvec = (double*)(_locals + 192);
+        double* tmpvec = (double*)(__locals + 192);
         double vmag = 0;
         int i = 0;
         int mxcmp = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -841,17 +841,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 62480 /* "GETFOV" */, 6);
+        _CHKIN_core(__text + 62480 /* "GETFOV" */, 6);
 
-        Assign(kwboun, 32, _text + 62488 /* "INS#_FOV_BOUNDARY" */, 17);
-        Assign(kwbore, 32, _text + 62512 /* "INS#_BORESIGHT" */, 14);
-        Assign(kwshap, 32, _text + 62528 /* "INS#_FOV_SHAPE" */, 14);
-        Assign(kwfram, 32, _text + 62544 /* "INS#_FOV_FRAME" */, 14);
-        Assign(kwspec, 32, _text + 62560 /* "INS#_FOV_CLASS_SPEC" */, 19);
-        Assign(kwrvec, 32, _text + 62584 /* "INS#_FOV_REF_VECTOR" */, 19);
-        Assign(kwrang, 32, _text + 62608 /* "INS#_FOV_REF_ANGLE" */, 18);
-        Assign(kwcang, 32, _text + 62632 /* "INS#_FOV_CROSS_ANGLE" */, 20);
-        Assign(kwaunt, 32, _text + 62656 /* "INS#_FOV_ANGLE_UNITS" */, 20);
+        Assign(kwboun, 32, __text + 62488 /* "INS#_FOV_BOUNDARY" */, 17);
+        Assign(kwbore, 32, __text + 62512 /* "INS#_BORESIGHT" */, 14);
+        Assign(kwshap, 32, __text + 62528 /* "INS#_FOV_SHAPE" */, 14);
+        Assign(kwfram, 32, __text + 62544 /* "INS#_FOV_FRAME" */, 14);
+        Assign(kwspec, 32, __text + 62560 /* "INS#_FOV_CLASS_SPEC" */, 19);
+        Assign(kwrvec, 32, __text + 62584 /* "INS#_FOV_REF_VECTOR" */, 19);
+        Assign(kwrang, 32, __text + 62608 /* "INS#_FOV_REF_ANGLE" */, 18);
+        Assign(kwcang, 32, __text + 62632 /* "INS#_FOV_CROSS_ANGLE" */, 20);
+        Assign(kwaunt, 32, __text + 62656 /* "INS#_FOV_ANGLE_UNITS" */, 20);
 
         mxcmp = 3 * *room;
 
@@ -859,16 +859,16 @@ public unsafe partial class SpiceLib
         // Look for the frame keyword and get frame name if found,
         // complain if not.
         //
-        _REPMI_core(kwfram, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-        GCPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 1), &i, frame, frame_len, &found);
+        _REPMI_core(kwfram, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+        GCPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 1), &i, frame, frame_len, &found);
 
         if (!(found != 0))
         {
-            SETMSG(_text + 62680 /* "The variable, '#', specifying the frame which instrument # FOV components are defined relative to was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 253);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-            _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-            SIGERR(_text + 62936 /* "SPICE(FRAMEMISSING)" */, 19);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 62680 /* "The variable, '#', specifying the frame which instrument # FOV components are defined relative to was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 253);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+            _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+            SIGERR(__text + 62936 /* "SPICE(FRAMEMISSING)" */, 19);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
@@ -877,16 +877,16 @@ public unsafe partial class SpiceLib
         // Look for the shape keyword and get shape identifier if found,
         // complain if not.
         //
-        _REPMI_core(kwshap, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-        GCPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 1), &i, shape, shape_len, &found);
+        _REPMI_core(kwshap, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+        GCPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 1), &i, shape, shape_len, &found);
 
         if (!(found != 0))
         {
-            SETMSG(_text + 62960 /* "The variable, '#', specifying the shape of the instrument # FOV was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 219);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-            _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-            SIGERR(_text + 63184 /* "SPICE(SHAPEMISSING)" */, 19);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 62960 /* "The variable, '#', specifying the shape of the instrument # FOV was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 219);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+            _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+            SIGERR(__text + 63184 /* "SPICE(SHAPEMISSING)" */, 19);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
@@ -902,14 +902,14 @@ public unsafe partial class SpiceLib
         // Check whether shape identified that we got is one from the list
         // of supported, complain if not.
         //
-        if (BSRCHC(shape, RTRIM(shape, shape_len), Arg(&_i1, nshaps), shapid, 32) == 0)
+        if (BSRCHC(shape, RTRIM(shape, shape_len), Arg(&__i1, nshaps), shapid, 32) == 0)
         {
-            SETMSG(_text + 63208 /* "The FOV shape, '#', specified in the keyword, '#', for the instrument # is not supported. See GETFOV subroutine header for the list of supported instrument FOV shapes." */, 167);
-            _ERRCH_core(_text + 992 /* "#" */, 1, shape, RTRIM(shape, shape_len));
-            _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-            _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-            SIGERR(_text + 63376 /* "SPICE(SHAPENOTSUPPORTED)" */, 24);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 63208 /* "The FOV shape, '#', specified in the keyword, '#', for the instrument # is not supported. See GETFOV subroutine header for the list of supported instrument FOV shapes." */, 167);
+            _ERRCH_core(__text + 992 /* "#" */, 1, shape, RTRIM(shape, shape_len));
+            _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+            _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+            SIGERR(__text + 63376 /* "SPICE(SHAPENOTSUPPORTED)" */, 24);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
@@ -918,16 +918,16 @@ public unsafe partial class SpiceLib
         // Look for the boresight keyword and get boresight vector if found,
         // complain if not.
         //
-        _REPMI_core(kwbore, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
+        _REPMI_core(kwbore, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
         DTPOOL(kword, 32, &found, &i, type, 1);
 
         if (!(found != 0))
         {
-            SETMSG(_text + 63408 /* "The variable, '#', specifying the boresight of the instrument # was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 219);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-            _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-            SIGERR(_text + 63632 /* "SPICE(BORESIGHTMISSING)" */, 23);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 63408 /* "The variable, '#', specifying the boresight of the instrument # was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 219);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+            _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+            SIGERR(__text + 63632 /* "SPICE(BORESIGHTMISSING)" */, 23);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
@@ -938,35 +938,35 @@ public unsafe partial class SpiceLib
         //
         if (i != 3)
         {
-            SETMSG(_text + 63656 /* "The number of the boresight vector components specified in the '#' variable is not 3, it is #. Correct it in the corresponding IK file to be a 3-dimensional vector. " */, 165);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-            _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-            SIGERR(_text + 63824 /* "SPICE(BADBORESIGHTSPEC)" */, 23);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 63656 /* "The number of the boresight vector components specified in the '#' variable is not 3, it is #. Correct it in the corresponding IK file to be a 3-dimensional vector. " */, 165);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+            _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+            SIGERR(__text + 63824 /* "SPICE(BADBORESIGHTSPEC)" */, 23);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
         else if (*type != 'N')
         {
-            SETMSG(_text + 63848 /* "The boresight vector, stored in the '#' variable, has not been stored as a vector of three numbers.  It has been stored as a vector of three strings. " */, 150);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-            SIGERR(_text + 63824 /* "SPICE(BADBORESIGHTSPEC)" */, 23);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 63848 /* "The boresight vector, stored in the '#' variable, has not been stored as a vector of three numbers.  It has been stored as a vector of three strings. " */, 150);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+            SIGERR(__text + 63824 /* "SPICE(BADBORESIGHTSPEC)" */, 23);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
 
-        GDPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 3), &i, bsight, &found);
+        GDPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 3), &i, bsight, &found);
 
         //
         // Check whether boresight is a zero vector; complain if it is.
         //
         if (VZERO(bsight))
         {
-            SETMSG(_text + 64000 /* "The boresight vector, stored in the '#' variable, is the zero vector." */, 69);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-            SIGERR(_text + 64072 /* "SPICE(ZEROBORESIGHT)" */, 20);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 64000 /* "The boresight vector, stored in the '#' variable, is the zero vector." */, 69);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+            SIGERR(__text + 64072 /* "SPICE(ZEROBORESIGHT)" */, 20);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
@@ -976,25 +976,25 @@ public unsafe partial class SpiceLib
         // information.  Now check for the presence of the FOV class
         // specification keyword.  If it's absent, we default to CORNERS.
         //
-        Assign(spec, 80, _text + 64096 /* "CORNERS" */, 7);
+        Assign(spec, 80, __text + 64096 /* "CORNERS" */, 7);
 
-        _REPMI_core(kwspec, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-        GCPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 1), &i, spec, 80, &found);
+        _REPMI_core(kwspec, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+        GCPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 1), &i, spec, 80, &found);
 
-        if (EQSTR(_text + 64096 /* "CORNERS" */, 7, spec, 80))
+        if (EQSTR(__text + 64096 /* "CORNERS" */, 7, spec, 80))
         {
             //
             // Look for the FOV boundary vectors, check whether output array
             // is big enough to hold them; complain if not.
             //
-            _REPMI_core(kwboun, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
+            _REPMI_core(kwboun, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
             *n = n_value;
             DTPOOL(kword, 32, &found, n, type, 1);
             n_value = *n;
 
             if (!(found != 0))
             {
-                SUFFIX(_text + 64104 /* "_CORNERS" */, 8, Arg(&_i1, 0), kword, 32);
+                SUFFIX(__text + 64104 /* "_CORNERS" */, 8, Arg(&__i1, 0), kword, 32);
                 *n = n_value;
                 DTPOOL(kword, 32, &found, n, type, 1);
                 n_value = *n;
@@ -1002,12 +1002,12 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                _REPMI_core(kwboun, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-                SETMSG(_text + 64120 /* "The variable, '#', specifying the boundary vectors of the instrument # FOV was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 230);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                SIGERR(_text + 64352 /* "SPICE(BOUNDARYMISSING)" */, 22);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                _REPMI_core(kwboun, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+                SETMSG(__text + 64120 /* "The variable, '#', specifying the boundary vectors of the instrument # FOV was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 230);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                SIGERR(__text + 64352 /* "SPICE(BOUNDARYMISSING)" */, 22);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1018,10 +1018,10 @@ public unsafe partial class SpiceLib
             //
             if (n_value > mxcmp)
             {
-                SETMSG(_text + 64376 /* "The number of boundary vector components specified in the '#' pool variable is bigger than room to hold them in output array specified by the ROOM input variable of the GETFOV subroutine." */, 187);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                SIGERR(_text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 64376 /* "The number of boundary vector components specified in the '#' pool variable is bigger than room to hold them in output array specified by the ROOM input variable of the GETFOV subroutine." */, 187);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SIGERR(__text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1032,10 +1032,10 @@ public unsafe partial class SpiceLib
             //
             if (n_value % 3 != 0)
             {
-                SETMSG(_text + 64592 /* "The boundary vector components specified in the '#' pool variable do  not represent a set of 3-dimensional vectors. Number of components assigned to the variable cannot be divided by 3 without reminder. " */, 203);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                SIGERR(_text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 64592 /* "The boundary vector components specified in the '#' pool variable do  not represent a set of 3-dimensional vectors. Number of components assigned to the variable cannot be divided by 3 without reminder. " */, 203);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SIGERR(__text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1044,61 +1044,61 @@ public unsafe partial class SpiceLib
             // Boundaries are OK. Get them.
             //
             *n = n_value;
-            GDPOOL(kword, 32, Arg(&_i1, 1), &mxcmp, n, bounds, &found);
+            GDPOOL(kword, 32, Arg(&__i1, 1), &mxcmp, n, bounds, &found);
             n_value = *n;
 
             n_value = n_value / 3;
 
-            if (IsEqual(shape, shape_len, _text + 62440 /* "CIRCLE" */, 6) && n_value != 1)
+            if (IsEqual(shape, shape_len, __text + 62440 /* "CIRCLE" */, 6) && n_value != 1)
             {
-                SETMSG(_text + 64824 /* "The boundary is specified to be circular, and as such, the values associated with keyword, '#', should contain one vector.  There are #." */, 136);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SETMSG(__text + 64824 /* "The boundary is specified to be circular, and as such, the values associated with keyword, '#', should contain one vector.  There are #." */, 136);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
                 *n = n_value;
-                _ERRINT_core(_text + 992 /* "#" */, 1, n);
+                _ERRINT_core(__text + 992 /* "#" */, 1, n);
                 n_value = *n;
-                SIGERR(_text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SIGERR(__text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
-            else if (IsEqual(shape, shape_len, _text + 62448 /* "ELLIPSE" */, 7) && n_value != 2)
+            else if (IsEqual(shape, shape_len, __text + 62448 /* "ELLIPSE" */, 7) && n_value != 2)
             {
-                SETMSG(_text + 64968 /* "The boundary is specified to be elliptical, and as such, the values associated with keyword, '#', should contain two vectors.  There are #." */, 139);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SETMSG(__text + 64968 /* "The boundary is specified to be elliptical, and as such, the values associated with keyword, '#', should contain two vectors.  There are #." */, 139);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
                 *n = n_value;
-                _ERRINT_core(_text + 992 /* "#" */, 1, n);
+                _ERRINT_core(__text + 992 /* "#" */, 1, n);
                 n_value = *n;
-                SIGERR(_text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SIGERR(__text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
-            else if (IsEqual(shape, shape_len, _text + 62464 /* "RECTANGLE" */, 9) && n_value != 4)
+            else if (IsEqual(shape, shape_len, __text + 62464 /* "RECTANGLE" */, 9) && n_value != 4)
             {
-                SETMSG(_text + 65112 /* "The boundary is specified to be rectangular, and as such, the values associated with keyword, '#', should contain four vectors.  There are #." */, 141);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SETMSG(__text + 65112 /* "The boundary is specified to be rectangular, and as such, the values associated with keyword, '#', should contain four vectors.  There are #." */, 141);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
                 *n = n_value;
-                _ERRINT_core(_text + 992 /* "#" */, 1, n);
+                _ERRINT_core(__text + 992 /* "#" */, 1, n);
                 n_value = *n;
-                SIGERR(_text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SIGERR(__text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
-            else if (IsEqual(shape, shape_len, _text + 62456 /* "POLYGON" */, 7) && n_value < 3)
+            else if (IsEqual(shape, shape_len, __text + 62456 /* "POLYGON" */, 7) && n_value < 3)
             {
-                SETMSG(_text + 65256 /* "The boundary is specified to be polygonal, and as such, the values associated with keyword, '#', should contain at least three vectors.  There are #." */, 149);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SETMSG(__text + 65256 /* "The boundary is specified to be polygonal, and as such, the values associated with keyword, '#', should contain at least three vectors.  There are #." */, 149);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
                 *n = n_value;
-                _ERRINT_core(_text + 992 /* "#" */, 1, n);
+                _ERRINT_core(__text + 992 /* "#" */, 1, n);
                 n_value = *n;
-                SIGERR(_text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SIGERR(__text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
         }
-        else if (EQSTR(_text + 65408 /* "ANGLES" */, 6, spec, 80))
+        else if (EQSTR(__text + 65408 /* "ANGLES" */, 6, spec, 80))
         {
             //
             // Now check to see if the FOV specification is ANGLES and
@@ -1110,14 +1110,14 @@ public unsafe partial class SpiceLib
             // of supported shapes for the ANGLE specification; complain
             // if not.
             //
-            if (BSRCHC(shape, RTRIM(shape, shape_len), Arg(&_i1, numasp), angshp, 32) == 0)
+            if (BSRCHC(shape, RTRIM(shape, shape_len), Arg(&__i1, numasp), angshp, 32) == 0)
             {
-                SETMSG(_text + 65416 /* "The FOV shape, '#', specified in the keyword, '#', for the instrument # is not supported for the ANGLES specification." */, 118);
-                _ERRCH_core(_text + 992 /* "#" */, 1, shape, RTRIM(shape, shape_len));
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                SIGERR(_text + 63376 /* "SPICE(SHAPENOTSUPPORTED)" */, 24);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 65416 /* "The FOV shape, '#', specified in the keyword, '#', for the instrument # is not supported for the ANGLES specification." */, 118);
+                _ERRCH_core(__text + 992 /* "#" */, 1, shape, RTRIM(shape, shape_len));
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                SIGERR(__text + 63376 /* "SPICE(SHAPENOTSUPPORTED)" */, 24);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1127,16 +1127,16 @@ public unsafe partial class SpiceLib
             // ANGLES specification.  Start by looking for the reference
             // vector keyword.  If found, fetch it otherwise complain.
             //
-            _REPMI_core(kwrvec, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
+            _REPMI_core(kwrvec, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
             DTPOOL(kword, 32, &found, &i, type, 1);
 
             if (!(found != 0))
             {
-                SETMSG(_text + 65536 /* "The variable, '#', specifying the FOV reference vector of the instrument # was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 230);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                SIGERR(_text + 65768 /* "SPICE(REFVECTORMISSING)" */, 23);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 65536 /* "The variable, '#', specifying the FOV reference vector of the instrument # was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 230);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                SIGERR(__text + 65768 /* "SPICE(REFVECTORMISSING)" */, 23);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1147,25 +1147,25 @@ public unsafe partial class SpiceLib
             //
             if (i != 3)
             {
-                SETMSG(_text + 65792 /* "The number of the reference vector components specified in the '#' keyword is not 3, it is #. Check the corresponding IK FOV definition for errors." */, 147);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 65944 /* "SPICE(BADREFVECTORSPEC)" */, 23);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 65792 /* "The number of the reference vector components specified in the '#' keyword is not 3, it is #. Check the corresponding IK FOV definition for errors." */, 147);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 65944 /* "SPICE(BADREFVECTORSPEC)" */, 23);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
             else if (*type != 'N')
             {
-                SETMSG(_text + 65968 /* "The reference vector, stored in '#', has not been stored as a vector of three numbers.  It has been stored as a vector of three strings. " */, 137);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                SIGERR(_text + 65944 /* "SPICE(BADREFVECTORSPEC)" */, 23);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 65968 /* "The reference vector, stored in '#', has not been stored as a vector of three numbers.  It has been stored as a vector of three strings. " */, 137);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SIGERR(__text + 65944 /* "SPICE(BADREFVECTORSPEC)" */, 23);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
 
-            GDPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 3), &i, refvec, &found);
+            GDPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 3), &i, refvec, &found);
 
             //
             // We require that the reference vector is not parallel
@@ -1176,10 +1176,10 @@ public unsafe partial class SpiceLib
 
             if (VNORM(&normal[0]) == 0.0)
             {
-                SETMSG(_text + 66112 /* "The reference vector, stored in '#', is parallel to the instrument boresight vector.  This is not allowed by the ANGLES FOV specification." */, 138);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                SIGERR(_text + 65944 /* "SPICE(BADREFVECTORSPEC)" */, 23);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 66112 /* "The reference vector, stored in '#', is parallel to the instrument boresight vector.  This is not allowed by the ANGLES FOV specification." */, 138);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                SIGERR(__text + 65944 /* "SPICE(BADREFVECTORSPEC)" */, 23);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1187,16 +1187,16 @@ public unsafe partial class SpiceLib
             //
             // Retrieve the reference angle from the kernel pool.
             //
-            _REPMI_core(kwrang, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-            GDPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 1), &i, &refang, &found);
+            _REPMI_core(kwrang, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+            GDPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 1), &i, &refang, &found);
 
             if (!(found != 0))
             {
-                SETMSG(_text + 66256 /* "The variable, '#', specifying the reference angle which describes instrument # FOV angular extent was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 253);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                SIGERR(_text + 66512 /* "SPICE(REFANGLEMISSING)" */, 22);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 66256 /* "The variable, '#', specifying the reference angle which describes instrument # FOV angular extent was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 253);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                SIGERR(__text + 66512 /* "SPICE(REFANGLEMISSING)" */, 22);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1204,16 +1204,16 @@ public unsafe partial class SpiceLib
             //
             // Retrieve the angle units from the kernel pool.
             //
-            _REPMI_core(kwaunt, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-            GCPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 1), &i, angunt, 80, &found);
+            _REPMI_core(kwaunt, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+            GCPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 1), &i, angunt, 80, &found);
 
             if (!(found != 0))
             {
-                SETMSG(_text + 66536 /* "The variable, '#', specifying the angular units in which instrument # FOV extent is defined was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 247);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                SIGERR(_text + 66784 /* "SPICE(UNITSMISSING)" */, 19);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 66536 /* "The variable, '#', specifying the angular units in which instrument # FOV extent is defined was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 247);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                SIGERR(__text + 66784 /* "SPICE(UNITSMISSING)" */, 19);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1221,11 +1221,11 @@ public unsafe partial class SpiceLib
             //
             // Convert the reference angle to radians.
             //
-            _CONVRT_core(&refang, angunt, 80, _text + 5896 /* "RADIANS" */, 7, &tmpang);
+            _CONVRT_core(&refang, angunt, 80, __text + 5896 /* "RADIANS" */, 7, &tmpang);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1235,7 +1235,7 @@ public unsafe partial class SpiceLib
             //
             // Branch to shape specific code.
             //
-            if (IsEqual(shape, shape_len, _text + 62440 /* "CIRCLE" */, 6))
+            if (IsEqual(shape, shape_len, __text + 62440 /* "CIRCLE" */, 6))
             {
                 //
                 // First check to see that the caller left enough room
@@ -1244,11 +1244,11 @@ public unsafe partial class SpiceLib
                 //
                 if (*room < 1)
                 {
-                    SETMSG(_text + 66808 /* "The FOV shape for instrument # is specified to be circular.  There should be room for at least one boundary vector.  There is room for #. " */, 138);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, room);
-                    SIGERR(_text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    SETMSG(__text + 66808 /* "The FOV shape for instrument # is specified to be circular.  There should be room for at least one boundary vector.  There is room for #. " */, 138);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, room);
+                    SIGERR(__text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1272,23 +1272,23 @@ public unsafe partial class SpiceLib
                 //
                 n_value = 1;
             }
-            else if (IsEqual(shape, shape_len, _text + 62448 /* "ELLIPSE" */, 7))
+            else if (IsEqual(shape, shape_len, __text + 62448 /* "ELLIPSE" */, 7))
             {
                 //
                 // The elliptical case requires the additional cross angle
                 // keyword's presence in the kernel pool. Attempt to
                 // retrieve it.
                 //
-                _REPMI_core(kwcang, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-                GDPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 1), &i, &crsang, &found);
+                _REPMI_core(kwcang, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+                GDPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 1), &i, &crsang, &found);
 
                 if (!(found != 0))
                 {
-                    SETMSG(_text + 66952 /* "The variable, '#', specifying the cross angle which describes instrument # FOV angular extent was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 249);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                    _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                    SIGERR(_text + 67208 /* "SPICE(CROSSANGLEMISSING)" */, 24);
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    SETMSG(__text + 66952 /* "The variable, '#', specifying the cross angle which describes instrument # FOV angular extent was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 249);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                    _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                    SIGERR(__text + 67208 /* "SPICE(CROSSANGLEMISSING)" */, 24);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1296,11 +1296,11 @@ public unsafe partial class SpiceLib
                 //
                 // Convert the cross angle to radians.
                 //
-                _CONVRT_core(&crsang, angunt, 80, _text + 5896 /* "RADIANS" */, 7, &tmpang);
+                _CONVRT_core(&crsang, angunt, 80, __text + 5896 /* "RADIANS" */, 7, &tmpang);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1314,11 +1314,11 @@ public unsafe partial class SpiceLib
                 //
                 if (*room < 2)
                 {
-                    SETMSG(_text + 67240 /* "The FOV shape for instrument # is specified to be elliptical.  There should be room for at least two boundary vectors.  There is room for #. " */, 141);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, room);
-                    SIGERR(_text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    SETMSG(__text + 67240 /* "The FOV shape for instrument # is specified to be elliptical.  There should be room for at least two boundary vectors.  There is room for #. " */, 141);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, room);
+                    SIGERR(__text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1358,23 +1358,23 @@ public unsafe partial class SpiceLib
                 //
                 n_value = 2;
             }
-            else if (IsEqual(shape, shape_len, _text + 62464 /* "RECTANGLE" */, 9))
+            else if (IsEqual(shape, shape_len, __text + 62464 /* "RECTANGLE" */, 9))
             {
                 //
                 // The rectangular case requires the additional cross angle
                 // keyword's presence in the kernel pool. Attempt to
                 // retrieve it.
                 //
-                _REPMI_core(kwcang, 32, _text + 992 /* "#" */, 1, instid, kword, 32);
-                GDPOOL(kword, 32, Arg(&_i1, 1), Arg(&_i2, 1), &i, &crsang, &found);
+                _REPMI_core(kwcang, 32, __text + 992 /* "#" */, 1, instid, kword, 32);
+                GDPOOL(kword, 32, Arg(&__i1, 1), Arg(&__i2, 1), &i, &crsang, &found);
 
                 if (!(found != 0))
                 {
-                    SETMSG(_text + 66952 /* "The variable, '#', specifying the cross angle which describes instrument # FOV angular extent was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 249);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
-                    _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                    SIGERR(_text + 67208 /* "SPICE(CROSSANGLEMISSING)" */, 24);
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    SETMSG(__text + 66952 /* "The variable, '#', specifying the cross angle which describes instrument # FOV angular extent was not found in the kernel pool. Check whether IK file for the instrument was loaded into the program and whether this variable is specified in that file." */, 249);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, kword, RTRIM(kword, 32));
+                    _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                    SIGERR(__text + 67208 /* "SPICE(CROSSANGLEMISSING)" */, 24);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1382,11 +1382,11 @@ public unsafe partial class SpiceLib
                 //
                 // Convert the cross angle to radians.
                 //
-                _CONVRT_core(&crsang, angunt, 80, _text + 5896 /* "RADIANS" */, 7, &tmpang);
+                _CONVRT_core(&crsang, angunt, 80, __text + 5896 /* "RADIANS" */, 7, &tmpang);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1400,11 +1400,11 @@ public unsafe partial class SpiceLib
                 //
                 if (*room < 4)
                 {
-                    SETMSG(_text + 67384 /* "The FOV shape for instrument # is specified to be rectangular.  There should be room for at least four boundary vectors.  There is room for #. " */, 143);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, room);
-                    SIGERR(_text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    SETMSG(__text + 67384 /* "The FOV shape for instrument # is specified to be rectangular.  There should be room for at least four boundary vectors.  There is room for #. " */, 143);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, room);
+                    SIGERR(__text + 64568 /* "SPICE(BOUNDARYTOOBIG)" */, 21);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1475,10 +1475,10 @@ public unsafe partial class SpiceLib
 
                 if ((cosran < mincos) || (coscan < mincos))
                 {
-                    SETMSG(_text + 67528 /* "The angular extents specified in the FOV definition for instrument # result in degenerate or improper boundary corner vectors. This usually happens when one (or both) of the angles results in the angular separation between the boresight and the FOV side plane that it defines being equal to or greater than 90 degrees." */, 318);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, instid);
-                    SIGERR(_text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
-                    _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                    SETMSG(__text + 67528 /* "The angular extents specified in the FOV definition for instrument # result in degenerate or improper boundary corner vectors. This usually happens when one (or both) of the angles results in the angular separation between the boresight and the FOV side plane that it defines being equal to or greater than 90 degrees." */, 318);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, instid);
+                    SIGERR(__text + 64800 /* "SPICE(BADBOUNDARY)" */, 18);
+                    _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1489,8 +1489,8 @@ public unsafe partial class SpiceLib
                 sinran = Math.Sin(refang);
                 sincan = Math.Sin(crsang);
 
-                VLCOM(Arg(&_d1, -cosran), b1, &sinran, b, &normal[0]);
-                VLCOM(Arg(&_d1, -coscan), b2, &sincan, b, &normal[3]);
+                VLCOM(Arg(&__d1, -cosran), b1, &sinran, b, &normal[0]);
+                VLCOM(Arg(&__d1, -coscan), b2, &sincan, b, &normal[3]);
                 VLCOM(&cosran, b1, &sinran, b, &normal[6]);
                 VLCOM(&coscan, b2, &sincan, b, &normal[9]);
 
@@ -1525,19 +1525,19 @@ public unsafe partial class SpiceLib
                 // If we end up here something is terribly wrong with
                 // this module or SPICE in general.
                 //
-                SETMSG(_text + 67848 /* "This error is never supposed to occur. We have an undefined shape for the ANGLES specification that passed the shape check." */, 123);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+                SETMSG(__text + 67848 /* "This error is never supposed to occur. We have an undefined shape for the ANGLES specification that passed the shape check." */, 123);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
                 *n = n_value;
                 return;
             }
         }
         else
         {
-            SETMSG(_text + 67976 /* "The FOV class specification is set to '#' which is currently unsupported. See the GETFOV subroutine header for more information." */, 128);
-            _ERRCH_core(_text + 992 /* "#" */, 1, spec, 80);
-            SIGERR(_text + 68112 /* "SPICE(UNSUPPORTEDSPEC)" */, 22);
-            _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+            SETMSG(__text + 67976 /* "The FOV class specification is set to '#' which is currently unsupported. See the GETFOV subroutine header for more information." */, 128);
+            _ERRCH_core(__text + 992 /* "#" */, 1, spec, 80);
+            SIGERR(__text + 68112 /* "SPICE(UNSUPPORTEDSPEC)" */, 22);
+            _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
             *n = n_value;
             return;
         }
@@ -1545,7 +1545,7 @@ public unsafe partial class SpiceLib
         //
         // Standard SPICE error handling.
         //
-        _CHKOUT_core(_text + 62480 /* "GETFOV" */, 6);
+        _CHKOUT_core(__text + 62480 /* "GETFOV" */, 6);
         *n = n_value;
         return;
     }
@@ -1554,14 +1554,14 @@ public unsafe partial class SpiceLib
     private void _GETFOV_scoped(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
     {
         // GETFOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETFOV_core(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

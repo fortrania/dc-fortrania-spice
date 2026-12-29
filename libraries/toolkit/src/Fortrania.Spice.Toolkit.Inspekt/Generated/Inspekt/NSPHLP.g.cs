@@ -67,20 +67,20 @@ public unsafe partial class InspektMain
     // What NSPHLP does, reached from its entry and from the cores of the project that call it.
     internal void _NSPHLP_core(byte* commnd, int commnd_len, byte* error, int error_len)
     {
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
+        byte* __s1 = __locals;
 
         //
         // Currently, COMMND and ERROR are not used but they are here
         // so that we might eventually make use of them in a smarter
         // help system.
         //
-        *error = *_SpiceLib.TOUCHC(_s1, 1, error, error_len);
+        *error = *_SpiceLib.TOUCHC(__s1, 1, error, error_len);
 
         DOHELP(commnd, commnd_len);
 
@@ -91,14 +91,14 @@ public unsafe partial class InspektMain
     private void _NSPHLP_scoped(byte* commnd, int commnd_len, byte* error, int error_len)
     {
         // NSPHLP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPHLP_core(commnd, commnd_len, error, error_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

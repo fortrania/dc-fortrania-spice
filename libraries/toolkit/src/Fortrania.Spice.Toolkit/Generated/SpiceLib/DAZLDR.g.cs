@@ -472,7 +472,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
 
         //
@@ -483,7 +483,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 36064 /* "DAZLDR" */, 6);
+        CHKIN(__text + 36064 /* "DAZLDR" */, 6);
 
         //
         // There is a singularity of the Jacobian matrix for points on
@@ -491,9 +491,9 @@ public unsafe partial class SpiceLib
         //
         if ((*x == 0) && (*y == 0))
         {
-            SETMSG(_text + 36072 /* "The Jacobian matrix of the transformation from rectangular to azimuth/elevation coordinates is not defined for points on the z-axis." */, 132);
-            SIGERR(_text + 36208 /* "SPICE(POINTONZAXIS)" */, 19);
-            CHKOUT(_text + 36064 /* "DAZLDR" */, 6);
+            SETMSG(__text + 36072 /* "The Jacobian matrix of the transformation from rectangular to azimuth/elevation coordinates is not defined for points on the z-axis." */, 132);
+            SIGERR(__text + 36208 /* "SPICE(POINTONZAXIS)" */, 19);
+            CHKOUT(__text + 36064 /* "DAZLDR" */, 6);
             return;
         }
 
@@ -538,7 +538,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 36064 /* "DAZLDR" */, 6);
+        CHKOUT(__text + 36064 /* "DAZLDR" */, 6);
         return;
     }
 }

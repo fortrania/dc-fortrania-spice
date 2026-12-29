@@ -298,22 +298,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzwind = 0;
         double atotal = 0;
         double cons = 0;
-        byte* _locals = _region.Start + 3176;
+        byte* __locals = _region.Start + 3176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        double* normal = (double*)_locals;
-        double* rnext = (double*)(_locals + 24);
-        double* rperp = (double*)(_locals + 48);
-        double* rvec = (double*)(_locals + 72);
+        double* normal = (double*)__locals;
+        double* rnext = (double*)(__locals + 24);
+        double* rperp = (double*)(__locals + 48);
+        double* rvec = (double*)(__locals + 72);
         double sep = 0;
-        double* vtemp = (double*)(_locals + 96);
+        double* vtemp = (double*)(__locals + 96);
         int i = 0;
         int j = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -329,18 +329,18 @@ public unsafe partial class SpiceLib
             return zzwind;
         }
 
-        _CHKIN_core(_text + 257960 /* "ZZWIND" */, 6);
+        _CHKIN_core(__text + 257960 /* "ZZWIND" */, 6);
 
         //
         // Check the number of sides of the polygon.
         //
         if (n_value < 3)
         {
-            SETMSG(_text + 257968 /* "Polygon must have at least 3 sides; N = #." */, 42);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 257968 /* "Polygon must have at least 3 sides; N = #." */, 42);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 257960 /* "ZZWIND" */, 6);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 257960 /* "ZZWIND" */, 6);
             return zzwind;
         }
 
@@ -354,9 +354,9 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(normal))
         {
-            SETMSG(_text + 258016 /* "Plane's normal vector is zero." */, 30);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 257960 /* "ZZWIND" */, 6);
+            SETMSG(__text + 258016 /* "Plane's normal vector is zero." */, 30);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 257960 /* "ZZWIND" */, 6);
             return zzwind;
         }
 
@@ -390,8 +390,8 @@ public unsafe partial class SpiceLib
         //
         atotal = 0.0;
 
-        int _last1 = n_value + 1;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = n_value + 1;
+        for (i = 2; i <= __last1; i += 1)
         {
             if (i <= n_value)
             {
@@ -445,7 +445,7 @@ public unsafe partial class SpiceLib
         //
         zzwind = Nint(atotal / TWOPI());
 
-        _CHKOUT_core(_text + 257960 /* "ZZWIND" */, 6);
+        _CHKOUT_core(__text + 257960 /* "ZZWIND" */, 6);
         return zzwind;
     }
 
@@ -453,14 +453,14 @@ public unsafe partial class SpiceLib
     private int _ZZWIND_scoped(double* plane, int* n, double* vertcs, double* point)
     {
         // ZZWIND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZWIND_core(plane, n, vertcs, point);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

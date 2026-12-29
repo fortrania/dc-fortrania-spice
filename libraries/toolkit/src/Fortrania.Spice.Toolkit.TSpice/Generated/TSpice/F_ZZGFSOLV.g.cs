@@ -211,7 +211,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 100;
         double step = 0;
         double start = 0;
@@ -220,27 +220,27 @@ public unsafe partial class TSpiceMain
         double tend = 0;
         double tolrnc = 0;
         double crit = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[848];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[848];
+            __locals = __onStack;
         }
-        double* result = (double*)_locals;
+        double* result = (double*)__locals;
         int bail = 0;
         int cstep = 0;
         int rpt = 0;
         int n = 0;
         int nrpt = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 527616 /* "F_ZZGFSOLV" */, 10);
+        _TestUtil.TOPEN(__text + 527616 /* "F_ZZGFSOLV" */, 10);
 
         //
         // Set the progress report test hit counter to zero.
@@ -250,7 +250,7 @@ public unsafe partial class TSpiceMain
         //
         // Case 1
         //
-        _TestUtil.TCASE(_text + 527632 /* "TOLRNC = 0" */, 10);
+        _TestUtil.TCASE(__text + 527632 /* "TOLRNC = 0" */, 10);
 
         bail = 0;
         cstep = 1;
@@ -261,12 +261,12 @@ public unsafe partial class TSpiceMain
         tolrnc = 0.0;
 
         _SpiceLib.ZZGFSOLV(&_F_ZZGFSOLV_passes_T_UDQLT, this, &_F_ZZGFSOLV_passes_GFSTEP, _SpiceLib, &_F_ZZGFSOLV_passes_GFREFN, _SpiceLib, &bail, &_F_ZZGFSOLV_passes_GFBAIL, _SpiceLib, &cstep, &step, &start, &finish, &tolrnc, &rpt, &_F_ZZGFSOLV_passes_GFREPU, _SpiceLib, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
 
         //
         // Case 2
         //
-        _TestUtil.TCASE(_text + 527648 /* "START > FINISH" */, 14);
+        _TestUtil.TCASE(__text + 527648 /* "START > FINISH" */, 14);
 
         bail = 0;
         cstep = 1;
@@ -277,12 +277,12 @@ public unsafe partial class TSpiceMain
         tolrnc = 1.0;
 
         _SpiceLib.ZZGFSOLV(&_F_ZZGFSOLV_passes_T_UDQLT, this, &_F_ZZGFSOLV_passes_GFSTEP, _SpiceLib, &_F_ZZGFSOLV_passes_GFREFN, _SpiceLib, &bail, &_F_ZZGFSOLV_passes_GFBAIL, _SpiceLib, &cstep, &step, &start, &finish, &tolrnc, &rpt, &_F_ZZGFSOLV_passes_GFREPU, _SpiceLib, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 527664 /* "SPICE(BADTIMECASE)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 527664 /* "SPICE(BADTIMECASE)" */, 18, ok);
 
         //
         // Case 3
         //
-        _TestUtil.TCASE(_text + 527688 /* "Step function, one interval, one critical value." */, 48);
+        _TestUtil.TCASE(__text + 527688 /* "Step function, one interval, one critical value." */, 48);
 
         //
         // Set a search to key on the critical value defined in
@@ -295,9 +295,9 @@ public unsafe partial class TSpiceMain
         //       -----------------|
         //
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         bail = 0;
         cstep = 1;
@@ -309,7 +309,7 @@ public unsafe partial class TSpiceMain
         //
         // Set a value strictly between START and FINISH.
         //
-        ZZCRITS(Arg(&_d1, 93.0));
+        ZZCRITS(Arg(&__d1, 93.0));
 
         //
         // Using bisection for refinement; set TOLRNC as a power of 2.
@@ -319,38 +319,38 @@ public unsafe partial class TSpiceMain
         tolrnc = 0.125;
 
         _SpiceLib.ZZGFSOLV(&_F_ZZGFSOLV_passes_T_UDQLT, this, &_F_ZZGFSOLV_passes_GFSTEP, _SpiceLib, &_F_ZZGFSOLV_passes_GFREFN, _SpiceLib, &bail, &_F_ZZGFSOLV_passes_GFBAIL, _SpiceLib, &cstep, &step, &start, &finish, &tolrnc, &rpt, &_F_ZZGFSOLV_passes_T_REPU, this, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect one root.
         //
         n = _SpiceLib.WNCARD(result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         _SpiceLib.WNFETD(result, &n, &tbeg, &tend);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We know the exact values for the expected interval endpoints.
         //
         ZZCRITG(&crit);
 
-        _TestUtil._CHCKSD_core(_text + 527744 /* "TBEG" */, 4, &tbeg, _text + 1192 /* "=" */, 1, Arg(&_d1, crit + tolrnc / 2.0), Arg(&_d2, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 527744 /* "TBEG" */, 4, &tend, _text + 1192 /* "=" */, 1, &finish, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 527744 /* "TBEG" */, 4, &tbeg, __text + 1192 /* "=" */, 1, Arg(&__d1, crit + tolrnc / 2.0), Arg(&__d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 527744 /* "TBEG" */, 4, &tend, __text + 1192 /* "=" */, 1, &finish, Arg(&__d1, 0.0), ok);
 
         //
         // We know the exact value for the number of report hits.
         //
         ZZNRPTG(&nrpt);
 
-        _TestUtil._CHCKSI_core(_text + 527752 /* "NRPT" */, 4, &nrpt, _text + 1192 /* "=" */, 1, Arg(&_i1, 101), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 527752 /* "NRPT" */, 4, &nrpt, __text + 1192 /* "=" */, 1, Arg(&__i1, 101), Arg(&__i2, 0), ok);
 
         //
         // Case 4
         //
-        _TestUtil.TCASE(_text + 527760 /* "Step function, one interval, two critical values." */, 49);
+        _TestUtil.TCASE(__text + 527760 /* "Step function, one interval, two critical values." */, 49);
 
         //
         //                  -----------------
@@ -358,8 +358,8 @@ public unsafe partial class TSpiceMain
         // -----------------|               |--
         //                 CRIT           2*CRIT
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         bail = 0;
         cstep = 1;
@@ -372,7 +372,7 @@ public unsafe partial class TSpiceMain
         // Set a value strictly between START and FINISH with
         // 2*CRIT + TOLRNC/2.D0 < FINISH.
         //
-        ZZCRITS(Arg(&_d1, 93.0));
+        ZZCRITS(Arg(&__d1, 93.0));
 
         //
         // Using bisection for refinement; set TOLRNC as a power of 2.
@@ -382,41 +382,41 @@ public unsafe partial class TSpiceMain
         tolrnc = 0.125;
 
         _SpiceLib.ZZGFSOLV(&_F_ZZGFSOLV_passes_T_UDQLT, this, &_F_ZZGFSOLV_passes_GFSTEP, _SpiceLib, &_F_ZZGFSOLV_passes_GFREFN, _SpiceLib, &bail, &_F_ZZGFSOLV_passes_GFBAIL, _SpiceLib, &cstep, &step, &start, &finish, &tolrnc, &rpt, &_F_ZZGFSOLV_passes_T_REPU, this, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect one root.
         //
         n = _SpiceLib.WNCARD(result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         _SpiceLib.WNFETD(result, &n, &tbeg, &tend);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We know the exact values for the expected interval endpoints.
         //
         ZZCRITG(&crit);
 
-        _TestUtil._CHCKSD_core(_text + 527744 /* "TBEG" */, 4, &tbeg, _text + 1192 /* "=" */, 1, Arg(&_d1, crit + tolrnc / 2.0), Arg(&_d2, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 527744 /* "TBEG" */, 4, &tend, _text + 1192 /* "=" */, 1, Arg(&_d1, 2.0 * crit + tolrnc / 2.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 527744 /* "TBEG" */, 4, &tbeg, __text + 1192 /* "=" */, 1, Arg(&__d1, crit + tolrnc / 2.0), Arg(&__d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 527744 /* "TBEG" */, 4, &tend, __text + 1192 /* "=" */, 1, Arg(&__d1, 2.0 * crit + tolrnc / 2.0), Arg(&__d2, 0.0), ok);
 
         //
         // We know the exact value for the number of report hits.
         //
         ZZNRPTG(&nrpt);
-        _TestUtil._CHCKSI_core(_text + 527752 /* "NRPT" */, 4, &nrpt, _text + 1192 /* "=" */, 1, Arg(&_i1, 200), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 527752 /* "NRPT" */, 4, &nrpt, __text + 1192 /* "=" */, 1, Arg(&__i1, 200), Arg(&__i2, 0), ok);
 
         //
         // Case 5
         //
-        _TestUtil.TCASE(_text + 527816 /* "Check for loop convergence error signal." */, 40);
+        _TestUtil.TCASE(__text + 527816 /* "Check for loop convergence error signal." */, 40);
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         bail = 0;
         cstep = 1;
@@ -428,7 +428,7 @@ public unsafe partial class TSpiceMain
         //
         // Set a value strictly between START and FINISH.
         //
-        ZZCRITS(Arg(&_d1, 93.0));
+        ZZCRITS(Arg(&__d1, 93.0));
 
         //
         // Set TOLRNC to something we know will work for bisection.
@@ -440,7 +440,7 @@ public unsafe partial class TSpiceMain
         // bisection convergence rate.
         //
         _SpiceLib.ZZGFSOLV(&_F_ZZGFSOLV_passes_T_UDQLT, this, &_F_ZZGFSOLV_passes_GFSTEP, _SpiceLib, &_F_ZZGFSOLV_passes_T_REFN, this, &bail, &_F_ZZGFSOLV_passes_GFBAIL, _SpiceLib, &cstep, &step, &start, &finish, &tolrnc, &rpt, &_F_ZZGFSOLV_passes_T_REPU, this, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 527864 /* "SPICE(NOCONVERG)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 527864 /* "SPICE(NOCONVERG)" */, 16, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -451,14 +451,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFSOLV_scoped(int* ok)
     {
         // F_ZZGFSOLV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZGFSOLV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -169,38 +169,38 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2416];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2416];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3440;
+        byte* __large = _region.Start + 3440;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[28000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[28000];
+            __large = __largeOnStack;
         }
-        byte* deftx2 = _large;
-        byte* errmsg = _locals + 360;
-        byte* gsetxt = _large + 4000;
-        byte* gsmtxt = _large + 8000;
-        byte* keywrd = _locals + 2200;
-        byte* martxt = _large + 12000;
-        byte* mcqtxt = _large + 16000;
-        byte* mqqtxt = _large + 20000;
-        byte* tqqtxt = _large + 24000;
-        double* r = (double*)_locals;
-        double* xform = (double*)(_locals + 72);
+        byte* deftx2 = __large;
+        byte* errmsg = __locals + 360;
+        byte* gsetxt = __large + 4000;
+        byte* gsmtxt = __large + 8000;
+        byte* keywrd = __locals + 2200;
+        byte* martxt = __large + 12000;
+        byte* mcqtxt = __large + 16000;
+        byte* mqqtxt = __large + 20000;
+        byte* tqqtxt = __large + 24000;
+        double* r = (double*)__locals;
+        double* xform = (double*)(__locals + 72);
         int dx = 0;
         int handle = 0;
         int i = 0;
         int j = 0;
-        byte* _s1 = _locals + 2280;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals + 2280;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Saved variables
@@ -213,7 +213,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 158064 /* "F_DYN07" */, 7);
+        _TestUtil.TOPEN(__text + 158064 /* "F_DYN07" */, 7);
 
         // **************************************************************
         // **************************************************************
@@ -226,51 +226,51 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 158072 /* "Create and load kernels." */, 24);
+        _TestUtil.TCASE(__text + 158072 /* "Create and load kernels." */, 24);
 
         //
         // Create and load kernels.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._T_PCK08_core(_text + 142176 /* PCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._T_PCK08_core(__text + 142176 /* PCK = "test_dyn.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the GSE frame.
         //
-        Assign(gsetxt, 80, _text + 146048 /* "FRAME_GSE                        =  2399001" */, 43);
-        Assign(gsetxt + 1 * 80, 80, _text + 146096 /* "FRAME_2399001_NAME               = 'GSE'" */, 40);
-        Assign(gsetxt + 2 * 80, 80, _text + 146144 /* "FRAME_2399001_CLASS              =  5" */, 37);
-        Assign(gsetxt + 3 * 80, 80, _text + 146184 /* "FRAME_2399001_CLASS_ID           =  2399001" */, 43);
-        Assign(gsetxt + 4 * 80, 80, _text + 146232 /* "FRAME_2399001_CENTER             =  399" */, 39);
-        Assign(gsetxt + 5 * 80, 80, _text + 146272 /* "FRAME_2399001_RELATIVE           = 'J2000'" */, 42);
-        Assign(gsetxt + 6 * 80, 80, _text + 146320 /* "FRAME_2399001_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(gsetxt + 7 * 80, 80, _text + 146368 /* "FRAME_2399001_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(gsetxt + 8 * 80, 80, _text + 146416 /* "FRAME_2399001_PRI_AXIS       = 'X'" */, 34);
-        Assign(gsetxt + 9 * 80, 80, _text + 146456 /* "FRAME_2399001_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
-        Assign(gsetxt + 10 * 80, 80, _text + 146520 /* "FRAME_2399001_PRI_OBSERVER       = 'EARTH'" */, 42);
-        Assign(gsetxt + 11 * 80, 80, _text + 146568 /* "FRAME_2399001_PRI_TARGET         = 'SUN'" */, 40);
-        Assign(gsetxt + 12 * 80, 80, _text + 146616 /* "FRAME_2399001_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(gsetxt + 13 * 80, 80, _text + 146664 /* "FRAME_2399001_SEC_AXIS       = '-Y'" */, 35);
-        Assign(gsetxt + 14 * 80, 80, _text + 146704 /* "FRAME_2399001_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(gsetxt + 15 * 80, 80, _text + 146776 /* "FRAME_2399001_SEC_OBSERVER       = 'SUN'" */, 40);
-        Assign(gsetxt + 16 * 80, 80, _text + 146824 /* "FRAME_2399001_SEC_TARGET       = 'EARTH'" */, 40);
-        Assign(gsetxt + 17 * 80, 80, _text + 146872 /* "FRAME_2399001_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(gsetxt + 18 * 80, 80, _text + 146920 /* "FRAME_2399001_SEC_FRAME          = 'J2000'" */, 42);
-        Assign(gsetxt + 19 * 80, 80, _text + 158104 /* "FRAME_2399001_ANGLE_SEP_TOL       =  1.E-04" */, 43);
-        Assign(gsetxt + 20 * 80, 80, _text + 146968 /* "FRAME_2399001_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(gsetxt, 80, __text + 146048 /* "FRAME_GSE                        =  2399001" */, 43);
+        Assign(gsetxt + 1 * 80, 80, __text + 146096 /* "FRAME_2399001_NAME               = 'GSE'" */, 40);
+        Assign(gsetxt + 2 * 80, 80, __text + 146144 /* "FRAME_2399001_CLASS              =  5" */, 37);
+        Assign(gsetxt + 3 * 80, 80, __text + 146184 /* "FRAME_2399001_CLASS_ID           =  2399001" */, 43);
+        Assign(gsetxt + 4 * 80, 80, __text + 146232 /* "FRAME_2399001_CENTER             =  399" */, 39);
+        Assign(gsetxt + 5 * 80, 80, __text + 146272 /* "FRAME_2399001_RELATIVE           = 'J2000'" */, 42);
+        Assign(gsetxt + 6 * 80, 80, __text + 146320 /* "FRAME_2399001_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(gsetxt + 7 * 80, 80, __text + 146368 /* "FRAME_2399001_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(gsetxt + 8 * 80, 80, __text + 146416 /* "FRAME_2399001_PRI_AXIS       = 'X'" */, 34);
+        Assign(gsetxt + 9 * 80, 80, __text + 146456 /* "FRAME_2399001_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
+        Assign(gsetxt + 10 * 80, 80, __text + 146520 /* "FRAME_2399001_PRI_OBSERVER       = 'EARTH'" */, 42);
+        Assign(gsetxt + 11 * 80, 80, __text + 146568 /* "FRAME_2399001_PRI_TARGET         = 'SUN'" */, 40);
+        Assign(gsetxt + 12 * 80, 80, __text + 146616 /* "FRAME_2399001_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(gsetxt + 13 * 80, 80, __text + 146664 /* "FRAME_2399001_SEC_AXIS       = '-Y'" */, 35);
+        Assign(gsetxt + 14 * 80, 80, __text + 146704 /* "FRAME_2399001_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(gsetxt + 15 * 80, 80, __text + 146776 /* "FRAME_2399001_SEC_OBSERVER       = 'SUN'" */, 40);
+        Assign(gsetxt + 16 * 80, 80, __text + 146824 /* "FRAME_2399001_SEC_TARGET       = 'EARTH'" */, 40);
+        Assign(gsetxt + 17 * 80, 80, __text + 146872 /* "FRAME_2399001_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(gsetxt + 18 * 80, 80, __text + 146920 /* "FRAME_2399001_SEC_FRAME          = 'J2000'" */, 42);
+        Assign(gsetxt + 19 * 80, 80, __text + 158104 /* "FRAME_2399001_ANGLE_SEP_TOL       =  1.E-04" */, 43);
+        Assign(gsetxt + 20 * 80, 80, __text + 146968 /* "FRAME_2399001_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         dx = 21;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 158152 /* "Check handling of missing keywords in GSE (two-vector) frame definition." */, 72);
+        _TestUtil.TCASE(__text + 158152 /* "Check handling of missing keywords in GSE (two-vector) frame definition." */, 72);
 
         //
         // First set of tests:  delete required variables from the GSE
@@ -279,8 +279,8 @@ public unsafe partial class TSpiceMain
         // We currently restrict the testing to the keywords applicable
         // to dynamic frames.  These are keywords 7 through DX.
         //
-        int _last1 = dx;
-        for (i = 7; i <= _last1; i += 1)
+        int __last1 = dx;
+        for (i = 7; i <= __last1; i += 1)
         {
             //
             // Make a copy of the GSE definition.
@@ -290,7 +290,7 @@ public unsafe partial class TSpiceMain
             //
             // Lose the Ith element of the definition.
             //
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
@@ -298,63 +298,63 @@ public unsafe partial class TSpiceMain
             // Load the modified GSE frame definition.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Delete the Ith element of the frame definition from
             // the kernel pool.
             //
             _SpiceLib.DVPOOL(keywrd, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 158232 /* "GSE SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 158232 /* "GSE SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 141776 /* "GSE" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
+            _SpiceLib.SXFORM(__text + 141776 /* "GSE" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
 
             if ((i < dx) && (i != 20))
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
                 //
                 // The ROTATION STATE keyword is optional.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 158272 /* "GSE PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 158272 /* "GSE PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 141776 /* "GSE" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
+            _SpiceLib.PXFORM(__text + 141776 /* "GSE" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
 
             if ((i < dx) && (i != 20))
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
                 //
                 // The ROTATION STATE keyword is optional.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
@@ -365,30 +365,30 @@ public unsafe partial class TSpiceMain
         // currently restrict the testing to the keywords applicable to
         // dynamic frames. These are keywords 7 through DX.
         //
-        int _last2 = dx;
-        for (i = 7; i <= _last2; i += 1)
+        int __last2 = dx;
+        for (i = 7; i <= __last2; i += 1)
         {
             //
             // Make a copy of the GSE definition.
             //
             _SpiceLib.MOVEC(gsetxt, 80, &dx, deftx2, 80);
 
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
 
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 128).Add(_text + 158312 /* "GSE SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 128).Add(__text + 158312 /* "GSE SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&__i1), __i1);
 
-            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 158368 /* "'ABC'" */, 5);
+            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 158368 /* "'ABC'" */, 5);
 
             //
             // Load the modified GSE frame definition.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set the expected error message resulting from an SXFORM
@@ -396,59 +396,59 @@ public unsafe partial class TSpiceMain
             //
             // Start with the most common error message.
             //
-            Assign(errmsg, 1840, _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+            Assign(errmsg, 1840, __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
 
             //
             // Handle body name errors.
             //
-            if ((Index(keywrd, 80, _text + 158376 /* KWVTRG = "TARGET" */, 6) > 0) || (Index(keywrd, 80, _text + 158384 /* KWVOBS = "OBSERVER" */, 8) > 0))
+            if ((Index(keywrd, 80, __text + 158376 /* KWVTRG = "TARGET" */, 6) > 0) || (Index(keywrd, 80, __text + 158384 /* KWVOBS = "OBSERVER" */, 8) > 0))
             {
-                Assign(errmsg, 1840, _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
+                Assign(errmsg, 1840, __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
             }
 
             //
             // Handle aberration correction errors.
             //
-            if (Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
+            if (Index(keywrd, 80, __text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
             {
-                Assign(errmsg, 1840, _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
+                Assign(errmsg, 1840, __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
             }
 
             //
             // Handle axis name errors.
             //
-            if (Index(keywrd, 80, _text + 158408 /* KWVAXI = "AXIS" */, 4) > 0)
+            if (Index(keywrd, 80, __text + 158408 /* KWVAXI = "AXIS" */, 4) > 0)
             {
-                Assign(errmsg, 1840, _text + 158416 /* "SPICE(INVALIDAXIS)" */, 18);
+                Assign(errmsg, 1840, __text + 158416 /* "SPICE(INVALIDAXIS)" */, 18);
             }
 
             //
             // Handle velocity frame name errors.  (Careful, the
             // substring 'FRAME' is at the start of each keyword.)
             //
-            if (Index(keywrd, 80, _text + 158440 /* "_FRAME" */, 6) > 0)
+            if (Index(keywrd, 80, __text + 158440 /* "_FRAME" */, 6) > 0)
             {
-                Assign(errmsg, 1840, _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
+                Assign(errmsg, 1840, __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
             }
 
             //
             // Handle minimum anglular separation errors.
             //
-            if (Index(keywrd, 80, _text + 158448 /* KWATOL = "ANGLE_SEP_TOL" */, 13) > 0)
+            if (Index(keywrd, 80, __text + 158448 /* KWATOL = "ANGLE_SEP_TOL" */, 13) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 141776 /* "GSE" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.SXFORM(__text + 141776 /* "GSE" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 124).Add(_text + 158464 /* "GSE PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 124).Add(__text + 158464 /* "GSE PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
@@ -456,17 +456,17 @@ public unsafe partial class TSpiceMain
             //
             // Handle aberration correction errors.
             //
-            if ((Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0) && (Index(keywrd, 80, _text + 158512 /* "PRI" */, 3) > 0))
+            if ((Index(keywrd, 80, __text + 158400 /* KWVABC = "ABCORR" */, 6) > 0) && (Index(keywrd, 80, __text + 158512 /* "PRI" */, 3) > 0))
             {
                 //
                 // For this PXFORM case, the error is caught in ZZSPKPA0,
                 // which uses the following short error message:
                 //
-                Assign(errmsg, 1840, _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23);
+                Assign(errmsg, 1840, __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23);
             }
 
-            _SpiceLib.PXFORM(_text + 141776 /* "GSE" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.PXFORM(__text + 141776 /* "GSE" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
         }
 
         // **************************************************************
@@ -480,34 +480,34 @@ public unsafe partial class TSpiceMain
         //
         // Define the GSM frame.
         //
-        Assign(gsmtxt, 80, _text + 158544 /* "FRAME_GSM                        =  2399002" */, 43);
-        Assign(gsmtxt + 1 * 80, 80, _text + 158592 /* "FRAME_2399002_NAME               = 'GSM'" */, 40);
-        Assign(gsmtxt + 2 * 80, 80, _text + 149408 /* "FRAME_2399002_CLASS              =  5" */, 37);
-        Assign(gsmtxt + 3 * 80, 80, _text + 149448 /* "FRAME_2399002_CLASS_ID           =  2399002" */, 43);
-        Assign(gsmtxt + 4 * 80, 80, _text + 149496 /* "FRAME_2399002_CENTER             =  399" */, 39);
-        Assign(gsmtxt + 5 * 80, 80, _text + 149536 /* "FRAME_2399002_RELATIVE           = 'J2000'" */, 42);
-        Assign(gsmtxt + 6 * 80, 80, _text + 149584 /* "FRAME_2399002_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(gsmtxt + 7 * 80, 80, _text + 149632 /* "FRAME_2399002_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(gsmtxt + 8 * 80, 80, _text + 149680 /* "FRAME_2399002_PRI_AXIS       = 'X'" */, 34);
-        Assign(gsmtxt + 9 * 80, 80, _text + 158640 /* "FRAME_2399002_PRI_VECTOR_DEF       =  'OBSERVER_TARGET_POSITION'" */, 64);
-        Assign(gsmtxt + 10 * 80, 80, _text + 149816 /* "FRAME_2399002_PRI_OBSERVER       = 'EARTH'" */, 42);
-        Assign(gsmtxt + 11 * 80, 80, _text + 158712 /* "FRAME_2399002_PRI_TARGET       = 'SUN'" */, 38);
-        Assign(gsmtxt + 12 * 80, 80, _text + 158752 /* "FRAME_2399002_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(gsmtxt + 13 * 80, 80, _text + 158800 /* "FRAME_2399002_SEC_AXIS       = 'Z'" */, 34);
-        Assign(gsmtxt + 14 * 80, 80, _text + 158840 /* "FRAME_2399002_SEC_VECTOR_DEF       = 'CONSTANT'" */, 47);
-        Assign(gsmtxt + 15 * 80, 80, _text + 158888 /* "FRAME_2399002_SEC_SPEC         = 'LATITUDINAL'" */, 46);
-        Assign(gsmtxt + 16 * 80, 80, _text + 158936 /* "FRAME_2399002_SEC_UNITS         = 'DEGREES'" */, 43);
-        Assign(gsmtxt + 17 * 80, 80, _text + 158984 /* "FRAME_2399002_SEC_LONGITUDE          =   288.43" */, 47);
-        Assign(gsmtxt + 18 * 80, 80, _text + 159032 /* "FRAME_2399002_SEC_LATITUDE          =    79.54" */, 46);
-        Assign(gsmtxt + 19 * 80, 80, _text + 150352 /* "FRAME_2399002_SEC_FRAME          = 'J2000'" */, 42);
-        Assign(gsmtxt + 20 * 80, 80, _text + 159080 /* "FRAME_2399002_ANGLE_SEP_TOL       =  1.E-4" */, 42);
+        Assign(gsmtxt, 80, __text + 158544 /* "FRAME_GSM                        =  2399002" */, 43);
+        Assign(gsmtxt + 1 * 80, 80, __text + 158592 /* "FRAME_2399002_NAME               = 'GSM'" */, 40);
+        Assign(gsmtxt + 2 * 80, 80, __text + 149408 /* "FRAME_2399002_CLASS              =  5" */, 37);
+        Assign(gsmtxt + 3 * 80, 80, __text + 149448 /* "FRAME_2399002_CLASS_ID           =  2399002" */, 43);
+        Assign(gsmtxt + 4 * 80, 80, __text + 149496 /* "FRAME_2399002_CENTER             =  399" */, 39);
+        Assign(gsmtxt + 5 * 80, 80, __text + 149536 /* "FRAME_2399002_RELATIVE           = 'J2000'" */, 42);
+        Assign(gsmtxt + 6 * 80, 80, __text + 149584 /* "FRAME_2399002_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(gsmtxt + 7 * 80, 80, __text + 149632 /* "FRAME_2399002_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(gsmtxt + 8 * 80, 80, __text + 149680 /* "FRAME_2399002_PRI_AXIS       = 'X'" */, 34);
+        Assign(gsmtxt + 9 * 80, 80, __text + 158640 /* "FRAME_2399002_PRI_VECTOR_DEF       =  'OBSERVER_TARGET_POSITION'" */, 64);
+        Assign(gsmtxt + 10 * 80, 80, __text + 149816 /* "FRAME_2399002_PRI_OBSERVER       = 'EARTH'" */, 42);
+        Assign(gsmtxt + 11 * 80, 80, __text + 158712 /* "FRAME_2399002_PRI_TARGET       = 'SUN'" */, 38);
+        Assign(gsmtxt + 12 * 80, 80, __text + 158752 /* "FRAME_2399002_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(gsmtxt + 13 * 80, 80, __text + 158800 /* "FRAME_2399002_SEC_AXIS       = 'Z'" */, 34);
+        Assign(gsmtxt + 14 * 80, 80, __text + 158840 /* "FRAME_2399002_SEC_VECTOR_DEF       = 'CONSTANT'" */, 47);
+        Assign(gsmtxt + 15 * 80, 80, __text + 158888 /* "FRAME_2399002_SEC_SPEC         = 'LATITUDINAL'" */, 46);
+        Assign(gsmtxt + 16 * 80, 80, __text + 158936 /* "FRAME_2399002_SEC_UNITS         = 'DEGREES'" */, 43);
+        Assign(gsmtxt + 17 * 80, 80, __text + 158984 /* "FRAME_2399002_SEC_LONGITUDE          =   288.43" */, 47);
+        Assign(gsmtxt + 18 * 80, 80, __text + 159032 /* "FRAME_2399002_SEC_LATITUDE          =    79.54" */, 46);
+        Assign(gsmtxt + 19 * 80, 80, __text + 150352 /* "FRAME_2399002_SEC_FRAME          = 'J2000'" */, 42);
+        Assign(gsmtxt + 20 * 80, 80, __text + 159080 /* "FRAME_2399002_ANGLE_SEP_TOL       =  1.E-4" */, 42);
 
         dx = 21;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 159128 /* "Check handling of missing keywords in GSM (two-vector) frame definition." */, 72);
+        _TestUtil.TCASE(__text + 159128 /* "Check handling of missing keywords in GSM (two-vector) frame definition." */, 72);
 
         //
         // First set of tests:  delete required variables from the GSM
@@ -516,8 +516,8 @@ public unsafe partial class TSpiceMain
         // We currently restrict the testing to the keywords applicable
         // to dynamic frames.  These are keywords 7 through DX.
         //
-        int _last3 = dx;
-        for (i = 7; i <= _last3; i += 1)
+        int __last3 = dx;
+        for (i = 7; i <= __last3; i += 1)
         {
             //
             // Make a copy of the GSM definition.
@@ -527,7 +527,7 @@ public unsafe partial class TSpiceMain
             //
             // Lose the Ith element of the definition.
             //
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
@@ -537,63 +537,63 @@ public unsafe partial class TSpiceMain
             // to keep re-loading the PCK.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Delete the Ith element of the frame definition from
             // the kernel pool.
             //
             _SpiceLib.DVPOOL(keywrd, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 159208 /* "GSM SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 159208 /* "GSM SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 159248 /* "GSM" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
+            _SpiceLib.SXFORM(__text + 159248 /* "GSM" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
 
             if ((i < dx) && (i != 21))
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
                 //
                 // The MIN_ANG_SEP keyword is optional.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 159256 /* "GSM PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 159256 /* "GSM PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 159248 /* "GSM" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
+            _SpiceLib.PXFORM(__text + 159248 /* "GSM" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
 
             if ((i < dx) && (i != 21))
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
                 //
                 // The MIN_ANG_SEP keyword is optional.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
@@ -604,30 +604,30 @@ public unsafe partial class TSpiceMain
         // currently restrict the testing to the keywords applicable to
         // dynamic frames. These are keywords 7 through DX.
         //
-        int _last4 = dx;
-        for (i = 7; i <= _last4; i += 1)
+        int __last4 = dx;
+        for (i = 7; i <= __last4; i += 1)
         {
             //
             // Make a copy of the GSM definition.
             //
             _SpiceLib.MOVEC(gsmtxt, 80, &dx, deftx2, 80);
 
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
 
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 128).Add(_text + 159296 /* "GSM SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 128).Add(__text + 159296 /* "GSM SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&__i1), __i1);
 
-            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 158368 /* "'ABC'" */, 5);
+            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 158368 /* "'ABC'" */, 5);
 
             //
             // Load the modified GSM frame definition.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set the expected error message resulting from an SXFORM
@@ -635,79 +635,79 @@ public unsafe partial class TSpiceMain
             //
             // Start with the most common error message.
             //
-            Assign(errmsg, 1840, _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+            Assign(errmsg, 1840, __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
 
             //
             // Handle body name errors.
             //
-            if ((Index(keywrd, 80, _text + 158376 /* KWVTRG = "TARGET" */, 6) > 0) || (Index(keywrd, 80, _text + 158384 /* KWVOBS = "OBSERVER" */, 8) > 0))
+            if ((Index(keywrd, 80, __text + 158376 /* KWVTRG = "TARGET" */, 6) > 0) || (Index(keywrd, 80, __text + 158384 /* KWVOBS = "OBSERVER" */, 8) > 0))
             {
-                Assign(errmsg, 1840, _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
+                Assign(errmsg, 1840, __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
             }
 
             //
             // Handle aberration correction errors.
             //
-            if (Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
+            if (Index(keywrd, 80, __text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
             {
-                Assign(errmsg, 1840, _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
+                Assign(errmsg, 1840, __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
             }
 
             //
             // Handle axis name errors.
             //
-            if (Index(keywrd, 80, _text + 158408 /* KWVAXI = "AXIS" */, 4) > 0)
+            if (Index(keywrd, 80, __text + 158408 /* KWVAXI = "AXIS" */, 4) > 0)
             {
-                Assign(errmsg, 1840, _text + 158416 /* "SPICE(INVALIDAXIS)" */, 18);
+                Assign(errmsg, 1840, __text + 158416 /* "SPICE(INVALIDAXIS)" */, 18);
             }
 
             //
             // Handle constant frame name errors.
             //
-            if (Index(keywrd, 80, _text + 158440 /* "_FRAME" */, 6) > 0)
+            if (Index(keywrd, 80, __text + 158440 /* "_FRAME" */, 6) > 0)
             {
-                Assign(errmsg, 1840, _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
+                Assign(errmsg, 1840, __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
             }
 
             //
             // Handle minimum anglular separation errors.
             //
-            if (Index(keywrd, 80, _text + 158448 /* KWATOL = "ANGLE_SEP_TOL" */, 13) > 0)
+            if (Index(keywrd, 80, __text + 158448 /* KWATOL = "ANGLE_SEP_TOL" */, 13) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Handle latitude and longitude errors.
             //
-            if (Index(keywrd, 80, _text + 159352 /* "LATITUDE" */, 8) > 0)
+            if (Index(keywrd, 80, __text + 159352 /* "LATITUDE" */, 8) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
-            if (Index(keywrd, 80, _text + 159368 /* "LONGITUDE" */, 9) > 0)
+            if (Index(keywrd, 80, __text + 159368 /* "LONGITUDE" */, 9) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Handle unit errors.
             //
-            if (Index(keywrd, 80, _text + 159384 /* KWUNIT = "UNITS" */, 5) > 0)
+            if (Index(keywrd, 80, __text + 159384 /* KWUNIT = "UNITS" */, 5) > 0)
             {
-                Assign(errmsg, 1840, _text + 102160 /* "SPICE(UNITSNOTREC)" */, 18);
+                Assign(errmsg, 1840, __text + 102160 /* "SPICE(UNITSNOTREC)" */, 18);
             }
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 159248 /* "GSM" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.SXFORM(__text + 159248 /* "GSM" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 124).Add(_text + 159392 /* "GSM PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 124).Add(__text + 159392 /* "GSM PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
@@ -715,17 +715,17 @@ public unsafe partial class TSpiceMain
             //
             // Handle aberration correction errors.
             //
-            if (Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
+            if (Index(keywrd, 80, __text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
             {
                 //
                 // For PXFORM, the error is caught in ZZSPKPA0,
                 // which uses the following short error message:
                 //
-                Assign(errmsg, 1840, _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23);
+                Assign(errmsg, 1840, __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23);
             }
 
-            _SpiceLib.PXFORM(_text + 159248 /* "GSM" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.PXFORM(__text + 159248 /* "GSM" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
         }
 
         // **************************************************************
@@ -743,21 +743,21 @@ public unsafe partial class TSpiceMain
         // We currently restrict the testing to the keywords applicable
         // to dynamic frames.  These are keywords 7 through DX.
         //
-        Assign(mqqtxt, 80, _text + 159440 /* "FRAME_MQQ                        =  2399003" */, 43);
-        Assign(mqqtxt + 1 * 80, 80, _text + 159488 /* "FRAME_2399003_NAME               = 'MQQ'" */, 40);
-        Assign(mqqtxt + 2 * 80, 80, _text + 150696 /* "FRAME_2399003_CLASS              =  5" */, 37);
-        Assign(mqqtxt + 3 * 80, 80, _text + 150736 /* "FRAME_2399003_CLASS_ID           =  2399003" */, 43);
-        Assign(mqqtxt + 4 * 80, 80, _text + 150784 /* "FRAME_2399003_CENTER             =  399" */, 39);
-        Assign(mqqtxt + 5 * 80, 80, _text + 150824 /* "FRAME_2399003_RELATIVE           = 'J2000'" */, 42);
-        Assign(mqqtxt + 6 * 80, 80, _text + 159536 /* "FRAME_2399003_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
-        Assign(mqqtxt + 7 * 80, 80, _text + 159584 /* "FRAME_2399003_FAMILY             = 'MEAN_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
-        Assign(mqqtxt + 8 * 80, 80, _text + 159656 /* "FRAME_2399003_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
-        Assign(mqqtxt + 9 * 80, 80, _text + 159704 /* "FRAME_2399003_ROTATION_STATE    = 'ROTATING'" */, 44);
+        Assign(mqqtxt, 80, __text + 159440 /* "FRAME_MQQ                        =  2399003" */, 43);
+        Assign(mqqtxt + 1 * 80, 80, __text + 159488 /* "FRAME_2399003_NAME               = 'MQQ'" */, 40);
+        Assign(mqqtxt + 2 * 80, 80, __text + 150696 /* "FRAME_2399003_CLASS              =  5" */, 37);
+        Assign(mqqtxt + 3 * 80, 80, __text + 150736 /* "FRAME_2399003_CLASS_ID           =  2399003" */, 43);
+        Assign(mqqtxt + 4 * 80, 80, __text + 150784 /* "FRAME_2399003_CENTER             =  399" */, 39);
+        Assign(mqqtxt + 5 * 80, 80, __text + 150824 /* "FRAME_2399003_RELATIVE           = 'J2000'" */, 42);
+        Assign(mqqtxt + 6 * 80, 80, __text + 159536 /* "FRAME_2399003_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
+        Assign(mqqtxt + 7 * 80, 80, __text + 159584 /* "FRAME_2399003_FAMILY             = 'MEAN_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
+        Assign(mqqtxt + 8 * 80, 80, __text + 159656 /* "FRAME_2399003_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
+        Assign(mqqtxt + 9 * 80, 80, __text + 159704 /* "FRAME_2399003_ROTATION_STATE    = 'ROTATING'" */, 44);
 
         dx = 10;
 
-        int _last5 = dx;
-        for (i = 7; i <= _last5; i += 1)
+        int __last5 = dx;
+        for (i = 7; i <= __last5; i += 1)
         {
             //
             // Make a copy of the MQQ definition.
@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
             //
             // Lose the Ith element of the definition.
             //
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
@@ -777,31 +777,31 @@ public unsafe partial class TSpiceMain
             // to keep re-loading the PCK.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Delete the Ith element of the frame definition from
             // the kernel pool.
             //
             _SpiceLib.DVPOOL(keywrd, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 159752 /* "MQQ SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 159752 /* "MQQ SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 159792 /* "MQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
+            _SpiceLib.SXFORM(__text + 159792 /* "MQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
@@ -809,25 +809,25 @@ public unsafe partial class TSpiceMain
                 // The ROTATION_STATE keyword or the FREEZE_EPOCH keyword
                 // must be present.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
             }
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 159824 /* "MQQ PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 159824 /* "MQQ PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 159792 /* "MQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
+            _SpiceLib.PXFORM(__text + 159792 /* "MQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
@@ -835,7 +835,7 @@ public unsafe partial class TSpiceMain
                 // The ROTATION_STATE keyword or the FREEZE_EPOCH keyword
                 // must be present.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
             }
         }
 
@@ -846,30 +846,30 @@ public unsafe partial class TSpiceMain
         // currently restrict the testing to the keywords applicable to
         // dynamic frames. These are keywords 7 through DX.
         //
-        int _last6 = dx;
-        for (i = 7; i <= _last6; i += 1)
+        int __last6 = dx;
+        for (i = 7; i <= __last6; i += 1)
         {
             //
             // Make a copy of the MQQ definition.
             //
             _SpiceLib.MOVEC(mqqtxt, 80, &dx, deftx2, 80);
 
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
 
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 128).Add(_text + 159864 /* "MQQ SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 128).Add(__text + 159864 /* "MQQ SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&__i1), __i1);
 
-            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 158368 /* "'ABC'" */, 5);
+            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 158368 /* "'ABC'" */, 5);
 
             //
             // Load the modified MQQ frame definition.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set the expected error message resulting from an SXFORM
@@ -877,24 +877,24 @@ public unsafe partial class TSpiceMain
             //
             // Start with the most common error message.
             //
-            Assign(errmsg, 1840, _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+            Assign(errmsg, 1840, __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 159792 /* "MQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.SXFORM(__text + 159792 /* "MQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 124).Add(_text + 159920 /* "MQQ PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 124).Add(__text + 159920 /* "MQQ PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 159792 /* "MQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.PXFORM(__text + 159792 /* "MQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
         }
 
         // **************************************************************
@@ -912,22 +912,22 @@ public unsafe partial class TSpiceMain
         //     to dynamic frames.  These are keywords 7 through DX.
         //
 
-        Assign(tqqtxt, 80, _text + 159968 /* "FRAME_TQQ                        =  2399004" */, 43);
-        Assign(tqqtxt + 1 * 80, 80, _text + 160016 /* "FRAME_2399004_NAME               = 'TQQ'" */, 40);
-        Assign(tqqtxt + 2 * 80, 80, _text + 153784 /* "FRAME_2399004_CLASS              =  5" */, 37);
-        Assign(tqqtxt + 3 * 80, 80, _text + 153824 /* "FRAME_2399004_CLASS_ID           =  2399004" */, 43);
-        Assign(tqqtxt + 4 * 80, 80, _text + 153872 /* "FRAME_2399004_CENTER             =  399" */, 39);
-        Assign(tqqtxt + 5 * 80, 80, _text + 153912 /* "FRAME_2399004_RELATIVE           = 'J2000'" */, 42);
-        Assign(tqqtxt + 6 * 80, 80, _text + 153960 /* "FRAME_2399004_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
-        Assign(tqqtxt + 7 * 80, 80, _text + 160064 /* "FRAME_2399004_FAMILY             = 'TRUE_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
-        Assign(tqqtxt + 8 * 80, 80, _text + 154080 /* "FRAME_2399004_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
-        Assign(tqqtxt + 9 * 80, 80, _text + 160136 /* "FRAME_2399004_NUT_MODEL   = 'EARTH_IAU_1980'" */, 44);
-        Assign(tqqtxt + 10 * 80, 80, _text + 160184 /* "FRAME_2399004_ROTATION_STATE    = 'INERTIAL'" */, 44);
+        Assign(tqqtxt, 80, __text + 159968 /* "FRAME_TQQ                        =  2399004" */, 43);
+        Assign(tqqtxt + 1 * 80, 80, __text + 160016 /* "FRAME_2399004_NAME               = 'TQQ'" */, 40);
+        Assign(tqqtxt + 2 * 80, 80, __text + 153784 /* "FRAME_2399004_CLASS              =  5" */, 37);
+        Assign(tqqtxt + 3 * 80, 80, __text + 153824 /* "FRAME_2399004_CLASS_ID           =  2399004" */, 43);
+        Assign(tqqtxt + 4 * 80, 80, __text + 153872 /* "FRAME_2399004_CENTER             =  399" */, 39);
+        Assign(tqqtxt + 5 * 80, 80, __text + 153912 /* "FRAME_2399004_RELATIVE           = 'J2000'" */, 42);
+        Assign(tqqtxt + 6 * 80, 80, __text + 153960 /* "FRAME_2399004_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
+        Assign(tqqtxt + 7 * 80, 80, __text + 160064 /* "FRAME_2399004_FAMILY             = 'TRUE_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
+        Assign(tqqtxt + 8 * 80, 80, __text + 154080 /* "FRAME_2399004_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
+        Assign(tqqtxt + 9 * 80, 80, __text + 160136 /* "FRAME_2399004_NUT_MODEL   = 'EARTH_IAU_1980'" */, 44);
+        Assign(tqqtxt + 10 * 80, 80, __text + 160184 /* "FRAME_2399004_ROTATION_STATE    = 'INERTIAL'" */, 44);
 
         dx = 11;
 
-        int _last7 = dx;
-        for (i = 7; i <= _last7; i += 1)
+        int __last7 = dx;
+        for (i = 7; i <= __last7; i += 1)
         {
             //
             // Make a copy of the TQQ definition.
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
             //
             // Lose the Ith element of the definition.
             //
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
@@ -947,31 +947,31 @@ public unsafe partial class TSpiceMain
             // to keep re-loading the PCK.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Delete the Ith element of the frame definition from
             // the kernel pool.
             //
             _SpiceLib.DVPOOL(keywrd, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 160232 /* "TQQ SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 160232 /* "TQQ SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 160272 /* "TQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
+            _SpiceLib.SXFORM(__text + 160272 /* "TQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
@@ -979,25 +979,25 @@ public unsafe partial class TSpiceMain
                 // The ROTATION STATE keyword or the FREEZE EPOCH keyword
                 // must be present.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
             }
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 160280 /* "TQQ PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 160280 /* "TQQ PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 160272 /* "TQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
+            _SpiceLib.PXFORM(__text + 160272 /* "TQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
@@ -1005,7 +1005,7 @@ public unsafe partial class TSpiceMain
                 // The ROTATION_STATE keyword or the FREEZE_EPOCH keyword
                 // must be present.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
             }
         }
 
@@ -1016,30 +1016,30 @@ public unsafe partial class TSpiceMain
         // currently restrict the testing to the keywords applicable to
         // dynamic frames. These are keywords 7 through DX.
         //
-        int _last8 = dx;
-        for (i = 7; i <= _last8; i += 1)
+        int __last8 = dx;
+        for (i = 7; i <= __last8; i += 1)
         {
             //
             // Make a copy of the TQQ definition.
             //
             _SpiceLib.MOVEC(tqqtxt, 80, &dx, deftx2, 80);
 
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
 
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 128).Add(_text + 160320 /* "TQQ SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 128).Add(__text + 160320 /* "TQQ SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&__i1), __i1);
 
-            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 158368 /* "'ABC'" */, 5);
+            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 158368 /* "'ABC'" */, 5);
 
             //
             // Load the modified TQQ frame definition.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set the expected error message resulting from an SXFORM
@@ -1047,24 +1047,24 @@ public unsafe partial class TSpiceMain
             //
             // Start with the most common error message.
             //
-            Assign(errmsg, 1840, _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+            Assign(errmsg, 1840, __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 160272 /* "TQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.SXFORM(__text + 160272 /* "TQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 124).Add(_text + 160376 /* "TQQ PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 124).Add(__text + 160376 /* "TQQ PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 160272 /* "TQQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.PXFORM(__text + 160272 /* "TQQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
         }
 
         // **************************************************************
@@ -1082,22 +1082,22 @@ public unsafe partial class TSpiceMain
         //     to dynamic frames.  These are keywords 7 through DX.
         //
 
-        Assign(mcqtxt, 80, _text + 160424 /* "FRAME_MCQ                        =  2399005" */, 43);
-        Assign(mcqtxt + 1 * 80, 80, _text + 160472 /* "FRAME_2399005_NAME               = 'MCQ'" */, 40);
-        Assign(mcqtxt + 2 * 80, 80, _text + 154280 /* "FRAME_2399005_CLASS              =  5" */, 37);
-        Assign(mcqtxt + 3 * 80, 80, _text + 154320 /* "FRAME_2399005_CLASS_ID           =  2399005" */, 43);
-        Assign(mcqtxt + 4 * 80, 80, _text + 154368 /* "FRAME_2399005_CENTER             =  399" */, 39);
-        Assign(mcqtxt + 5 * 80, 80, _text + 154408 /* "FRAME_2399005_RELATIVE           = 'J2000'" */, 42);
-        Assign(mcqtxt + 6 * 80, 80, _text + 154456 /* "FRAME_2399005_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
-        Assign(mcqtxt + 7 * 80, 80, _text + 160520 /* "FRAME_2399005_FAMILY             = 'MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE'" */, 70);
-        Assign(mcqtxt + 8 * 80, 80, _text + 160592 /* "FRAME_2399005_PREC_MODEL  = 'EARTH_IAU_1976'" */, 44);
-        Assign(mcqtxt + 9 * 80, 80, _text + 160640 /* "FRAME_2399005_OBLIQ_MODEL    = 'EARTH_IAU_1980'" */, 47);
-        Assign(mcqtxt + 10 * 80, 80, _text + 160688 /* "FRAME_2399005_FREEZE_EPOCH       = @2005-JAN-1/00:00:00" */, 55);
+        Assign(mcqtxt, 80, __text + 160424 /* "FRAME_MCQ                        =  2399005" */, 43);
+        Assign(mcqtxt + 1 * 80, 80, __text + 160472 /* "FRAME_2399005_NAME               = 'MCQ'" */, 40);
+        Assign(mcqtxt + 2 * 80, 80, __text + 154280 /* "FRAME_2399005_CLASS              =  5" */, 37);
+        Assign(mcqtxt + 3 * 80, 80, __text + 154320 /* "FRAME_2399005_CLASS_ID           =  2399005" */, 43);
+        Assign(mcqtxt + 4 * 80, 80, __text + 154368 /* "FRAME_2399005_CENTER             =  399" */, 39);
+        Assign(mcqtxt + 5 * 80, 80, __text + 154408 /* "FRAME_2399005_RELATIVE           = 'J2000'" */, 42);
+        Assign(mcqtxt + 6 * 80, 80, __text + 154456 /* "FRAME_2399005_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
+        Assign(mcqtxt + 7 * 80, 80, __text + 160520 /* "FRAME_2399005_FAMILY             = 'MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE'" */, 70);
+        Assign(mcqtxt + 8 * 80, 80, __text + 160592 /* "FRAME_2399005_PREC_MODEL  = 'EARTH_IAU_1976'" */, 44);
+        Assign(mcqtxt + 9 * 80, 80, __text + 160640 /* "FRAME_2399005_OBLIQ_MODEL    = 'EARTH_IAU_1980'" */, 47);
+        Assign(mcqtxt + 10 * 80, 80, __text + 160688 /* "FRAME_2399005_FREEZE_EPOCH       = @2005-JAN-1/00:00:00" */, 55);
 
         dx = 11;
 
-        int _last9 = dx;
-        for (i = 7; i <= _last9; i += 1)
+        int __last9 = dx;
+        for (i = 7; i <= __last9; i += 1)
         {
             //
             // Make a copy of the MCQ definition.
@@ -1107,7 +1107,7 @@ public unsafe partial class TSpiceMain
             //
             // Lose the Ith element of the definition.
             //
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
@@ -1117,31 +1117,31 @@ public unsafe partial class TSpiceMain
             // to keep re-loading the PCK.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Delete the Ith element of the frame definition from
             // the kernel pool.
             //
             _SpiceLib.DVPOOL(keywrd, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 160744 /* "MCQ SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 160744 /* "MCQ SXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 160784 /* "MCQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
+            _SpiceLib.SXFORM(__text + 160784 /* "MCQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
@@ -1149,25 +1149,25 @@ public unsafe partial class TSpiceMain
                 // The ROTATION_STATE keyword or the FREEZE_EPOCH keyword
                 // must be present.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
             }
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 114).Add(_text + 160792 /* "MCQ PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 114).Add(__text + 160792 /* "MCQ PXFORM case: deleting keyword " */, 34).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 160784 /* "MCQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
+            _SpiceLib.PXFORM(__text + 160784 /* "MCQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
@@ -1175,7 +1175,7 @@ public unsafe partial class TSpiceMain
                 // The ROTATION STATE keyword or the FREEZE EPOCH keyword
                 // must be present.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 159800 /* "SPICE(FRAMEDEFERROR)" */, 20, ok);
             }
         }
 
@@ -1186,30 +1186,30 @@ public unsafe partial class TSpiceMain
         // currently restrict the testing to the keywords applicable to
         // dynamic frames. These are keywords 7 through DX.
         //
-        int _last10 = dx;
-        for (i = 7; i <= _last10; i += 1)
+        int __last10 = dx;
+        for (i = 7; i <= __last10; i += 1)
         {
             //
             // Make a copy of the MCQ definition.
             //
             _SpiceLib.MOVEC(mcqtxt, 80, &dx, deftx2, 80);
 
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
 
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 128).Add(_text + 160832 /* "MCQ SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 128).Add(__text + 160832 /* "MCQ SXFORM case: Changing RHS value for keyword " */, 48).Add(keywrd, 80).End(&__i1), __i1);
 
-            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 158368 /* "'ABC'" */, 5);
+            Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 158368 /* "'ABC'" */, 5);
 
             //
             // Load the modified MCQ frame definition.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set the expected error message resulting from an SXFORM
@@ -1217,32 +1217,32 @@ public unsafe partial class TSpiceMain
             //
             // Start with the most common error message.
             //
-            Assign(errmsg, 1840, _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+            Assign(errmsg, 1840, __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
 
             //
             // Handle freeze epoch errors.
             //
-            if (Index(keywrd, 80, _text + 147464 /* KWFREZ = "FREEZE_EPOCH" */, 12) > 0)
+            if (Index(keywrd, 80, __text + 147464 /* KWFREZ = "FREEZE_EPOCH" */, 12) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 160784 /* "MCQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.SXFORM(__text + 160784 /* "MCQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 124).Add(_text + 160888 /* "MCQ PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 124).Add(__text + 160888 /* "MCQ PXFORM case: changing value for keyword " */, 44).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 160784 /* "MCQ" */, 3, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.PXFORM(__text + 160784 /* "MCQ" */, 3, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
         }
 
         // **************************************************************
@@ -1255,29 +1255,29 @@ public unsafe partial class TSpiceMain
         //
         //     Define the pseudo IAU_MARS frame.
         //
-        Assign(martxt, 80, _text + 160936 /* "FRAME_IAU_MARS2                  =  2499000" */, 43);
-        Assign(martxt + 1 * 80, 80, _text + 160984 /* "FRAME_2499000_NAME               = 'IAU_MARS2'" */, 46);
-        Assign(martxt + 2 * 80, 80, _text + 151840 /* "FRAME_2499000_CLASS              =  5" */, 37);
-        Assign(martxt + 3 * 80, 80, _text + 151880 /* "FRAME_2499000_CLASS_ID           =  2499000" */, 43);
-        Assign(martxt + 4 * 80, 80, _text + 161032 /* "FRAME_2499000_CENTER             =  499" */, 39);
-        Assign(martxt + 5 * 80, 80, _text + 161072 /* "FRAME_2499000_RELATIVE           = 'J2000'" */, 42);
-        Assign(martxt + 6 * 80, 80, _text + 161120 /* "FRAME_2499000_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
-        Assign(martxt + 7 * 80, 80, _text + 161168 /* "FRAME_2499000_FAMILY             = 'EULER'" */, 42);
-        Assign(martxt + 8 * 80, 80, _text + 161216 /* "FRAME_2499000_EPOCH              =  @2000-JAN-1/12:00" */, 53);
-        Assign(martxt + 9 * 80, 80, _text + 161272 /* "FRAME_2499000_AXES               = ( 3  1  3 )" */, 46);
-        Assign(martxt + 10 * 80, 80, _text + 161320 /* "FRAME_2499000_ANGLE_1_COEFFS     = ( -47.68143 0.33621061170684714E-10 )" */, 72);
-        Assign(martxt + 11 * 80, 80, _text + 161400 /* "FRAME_2499000_ANGLE_2_COEFFS     = ( -37.1135 -0.19298045478743630E-10 )" */, 72);
-        Assign(martxt + 12 * 80, 80, _text + 161480 /* "FRAME_2499000_ANGLE_3_COEFFS     = (-176.630  -0.40612497946759260E-02 )" */, 72);
-        Assign(martxt + 13 * 80, 80, _text + 161560 /* "FRAME_2499000_UNITS              =  'DEGREES'" */, 45);
+        Assign(martxt, 80, __text + 160936 /* "FRAME_IAU_MARS2                  =  2499000" */, 43);
+        Assign(martxt + 1 * 80, 80, __text + 160984 /* "FRAME_2499000_NAME               = 'IAU_MARS2'" */, 46);
+        Assign(martxt + 2 * 80, 80, __text + 151840 /* "FRAME_2499000_CLASS              =  5" */, 37);
+        Assign(martxt + 3 * 80, 80, __text + 151880 /* "FRAME_2499000_CLASS_ID           =  2499000" */, 43);
+        Assign(martxt + 4 * 80, 80, __text + 161032 /* "FRAME_2499000_CENTER             =  499" */, 39);
+        Assign(martxt + 5 * 80, 80, __text + 161072 /* "FRAME_2499000_RELATIVE           = 'J2000'" */, 42);
+        Assign(martxt + 6 * 80, 80, __text + 161120 /* "FRAME_2499000_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
+        Assign(martxt + 7 * 80, 80, __text + 161168 /* "FRAME_2499000_FAMILY             = 'EULER'" */, 42);
+        Assign(martxt + 8 * 80, 80, __text + 161216 /* "FRAME_2499000_EPOCH              =  @2000-JAN-1/12:00" */, 53);
+        Assign(martxt + 9 * 80, 80, __text + 161272 /* "FRAME_2499000_AXES               = ( 3  1  3 )" */, 46);
+        Assign(martxt + 10 * 80, 80, __text + 161320 /* "FRAME_2499000_ANGLE_1_COEFFS     = ( -47.68143 0.33621061170684714E-10 )" */, 72);
+        Assign(martxt + 11 * 80, 80, __text + 161400 /* "FRAME_2499000_ANGLE_2_COEFFS     = ( -37.1135 -0.19298045478743630E-10 )" */, 72);
+        Assign(martxt + 12 * 80, 80, __text + 161480 /* "FRAME_2499000_ANGLE_3_COEFFS     = (-176.630  -0.40612497946759260E-02 )" */, 72);
+        Assign(martxt + 13 * 80, 80, __text + 161560 /* "FRAME_2499000_UNITS              =  'DEGREES'" */, 45);
 
-        Assign(martxt + 14 * 80, 80, _text + 161608 /* "FRAME_2499000_ROTATION_STATE    = 'ROTATING'" */, 44);
+        Assign(martxt + 14 * 80, 80, __text + 161608 /* "FRAME_2499000_ROTATION_STATE    = 'ROTATING'" */, 44);
 
         dx = 15;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 161656 /* "Check handling of missing keywords in IAU_MARS2 (Euler) frame definition." */, 73);
+        _TestUtil.TCASE(__text + 161656 /* "Check handling of missing keywords in IAU_MARS2 (Euler) frame definition." */, 73);
 
         //
         // First set of tests:  delete required variables from the GSE
@@ -1286,8 +1286,8 @@ public unsafe partial class TSpiceMain
         // We currently restrict the testing to the keywords applicable
         // to dynamic frames.  These are keywords 7 through DX.
         //
-        int _last11 = dx;
-        for (i = 7; i <= _last11; i += 1)
+        int __last11 = dx;
+        for (i = 7; i <= __last11; i += 1)
         {
             //
             // Make a copy of the IAU_MARS2 definition.
@@ -1297,7 +1297,7 @@ public unsafe partial class TSpiceMain
             //
             // Lose the Ith element of the definition.
             //
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
             //
@@ -1305,63 +1305,63 @@ public unsafe partial class TSpiceMain
             // Load the modified IAU_MARS2 frame definition.
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Delete the Ith element of the frame definition from
             // the kernel pool.
             //
             _SpiceLib.DVPOOL(keywrd, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 120).Add(_text + 161736 /* "IAU_MARS2 SXFORM case: deleting keyword " */, 40).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 120).Add(__text + 161736 /* "IAU_MARS2 SXFORM case: deleting keyword " */, 40).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 161784 /* "IAU_MARS2" */, 9, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
+            _SpiceLib.SXFORM(__text + 161784 /* "IAU_MARS2" */, 9, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
                 //
                 // The ROTATION_STATE keyword is optional.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 120).Add(_text + 161800 /* "IAU_MARS2 PXFORM case: deleting keyword " */, 40).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 120).Add(__text + 161800 /* "IAU_MARS2 PXFORM case: deleting keyword " */, 40).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 161784 /* "IAU_MARS2" */, 9, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
+            _SpiceLib.PXFORM(__text + 161784 /* "IAU_MARS2" */, 9, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
 
             if (i < dx)
             {
                 //
                 // We've deleted a required keyword.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
             }
             else
             {
                 //
                 // The ROTATION_STATE keyword is optional.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
@@ -1372,34 +1372,34 @@ public unsafe partial class TSpiceMain
         // PXFORM call. We currently restrict the testing to the keywords
         // applicable to dynamic frames. These are keywords 7 through DX.
         //
-        int _last12 = dx;
-        for (i = 7; i <= _last12; i += 1)
+        int __last12 = dx;
+        for (i = 7; i <= __last12; i += 1)
         {
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 134).Add(_text + 161848 /* "IAU_MARS2 SXFORM case: Changing RHS value for keyword " */, 54).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 134).Add(__text + 161848 /* "IAU_MARS2 SXFORM case: Changing RHS value for keyword " */, 54).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Make a copy of the IAU_MARS2 definition.
             //
             _SpiceLib.MOVEC(martxt, 80, &dx, deftx2, 80);
 
-            j = Index(deftx2 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1);
+            j = Index(deftx2 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1);
 
             Assign(keywrd, 80, deftx2 + (i - 1) * 80, j - 1);
 
-            if (_SpiceLib.EQSTR(keywrd, 80, _text + 161904 /* "FRAME_2499000_AXES" */, 18))
+            if (_SpiceLib.EQSTR(keywrd, 80, __text + 161904 /* "FRAME_2499000_AXES" */, 18))
             {
-                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 161928 /* "( 1, 0, 1 )" */, 11);
+                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 161928 /* "( 1, 0, 1 )" */, 11);
             }
-            else if (_SpiceLib.EQSTR(keywrd, 80, _text + 161944 /* "FRAME_2499000_EPOCH" */, 19))
+            else if (_SpiceLib.EQSTR(keywrd, 80, __text + 161944 /* "FRAME_2499000_EPOCH" */, 19))
             {
-                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 161968 /* "@2004-ABC/12:00:00" */, 18);
+                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 161968 /* "@2004-ABC/12:00:00" */, 18);
             }
             else
             {
-                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 158368 /* "'ABC'" */, 5);
+                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 158368 /* "'ABC'" */, 5);
             }
 
             //
@@ -1407,27 +1407,27 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.LMPOOL(deftx2, 80, &dx);
 
-            if (_SpiceLib.EQSTR(keywrd, 80, _text + 161944 /* "FRAME_2499000_EPOCH" */, 19))
+            if (_SpiceLib.EQSTR(keywrd, 80, __text + 161944 /* "FRAME_2499000_EPOCH" */, 19))
             {
                 //
                 // LMPOOL catches malformed time tokens of the form @*.
                 //
-                Assign(errmsg, 1840, _text + 161992 /* "SPICE(BADTIMESPEC)" */, 18);
+                Assign(errmsg, 1840, __text + 161992 /* "SPICE(BADTIMESPEC)" */, 18);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
 
                 //
                 // Re-set the time token to a string not recognized
                 // as a time token.
                 //
-                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, _text + 158368 /* "'ABC'" */, 5);
+                Assign(deftx2 + (i - 1) * 80 + j + 1 - 1, 80 - (j + 1) + 1, __text + 158368 /* "'ABC'" */, 5);
 
                 _SpiceLib.LMPOOL(deftx2, 80, &dx);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
             else
             {
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             //
@@ -1436,83 +1436,83 @@ public unsafe partial class TSpiceMain
             //
             // Start with the most common error message.
             //
-            Assign(errmsg, 1840, _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+            Assign(errmsg, 1840, __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
 
             //
             // Handle epoch errors.
             //
-            if (Index(keywrd, 80, _text + 162016 /* KWEPOC = "EPOCH" */, 5) > 0)
+            if (Index(keywrd, 80, __text + 162016 /* KWEPOC = "EPOCH" */, 5) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Handle units errors.
             //
-            if (Index(keywrd, 80, _text + 159384 /* KWUNIT = "UNITS" */, 5) > 0)
+            if (Index(keywrd, 80, __text + 159384 /* KWUNIT = "UNITS" */, 5) > 0)
             {
-                Assign(errmsg, 1840, _text + 102160 /* "SPICE(UNITSNOTREC)" */, 18);
+                Assign(errmsg, 1840, __text + 102160 /* "SPICE(UNITSNOTREC)" */, 18);
             }
 
             //
             // Handle axis sequence errors.
             //
-            if (Index(keywrd, 80, _text + 162024 /* KWEUAX = "AXES" */, 4) > 0)
+            if (Index(keywrd, 80, __text + 162024 /* KWEUAX = "AXES" */, 4) > 0)
             {
-                Assign(errmsg, 1840, _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21);
+                Assign(errmsg, 1840, __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21);
             }
 
             //
             // Handle angle 1 coefficient errors.
             //
-            if (Index(keywrd, 80, _text + 162056 /* KWEAC1 = "ANGLE_1_COEFFS" */, 14) > 0)
+            if (Index(keywrd, 80, __text + 162056 /* KWEAC1 = "ANGLE_1_COEFFS" */, 14) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Handle angle 2 coefficient errors.
             //
-            if (Index(keywrd, 80, _text + 162072 /* KWEAC2 = "ANGLE_2_COEFFS" */, 14) > 0)
+            if (Index(keywrd, 80, __text + 162072 /* KWEAC2 = "ANGLE_2_COEFFS" */, 14) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Handle angle 3 coefficient errors.
             //
-            if (Index(keywrd, 80, _text + 162088 /* KWEAC3 = "ANGLE_3_COEFFS" */, 14) > 0)
+            if (Index(keywrd, 80, __text + 162088 /* KWEAC3 = "ANGLE_3_COEFFS" */, 14) > 0)
             {
-                Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                Assign(errmsg, 1840, __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
 
             //
             // Try an SXFORM call.
             //
-            _SpiceLib.SXFORM(_text + 161784 /* "IAU_MARS2" */, 9, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), xform);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.SXFORM(__text + 161784 /* "IAU_MARS2" */, 9, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), xform);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
 
             //
             // --- Case: ------------------------------------------------------
             //
-            _TestUtil.TCASE(Concat(_s1, 130).Add(_text + 162104 /* "IAU_MARS2 PXFORM case: changing value for keyword " */, 50).Add(keywrd, 80).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(__s1, 130).Add(__text + 162104 /* "IAU_MARS2 PXFORM case: changing value for keyword " */, 50).Add(keywrd, 80).End(&__i1), __i1);
 
             //
             // Try a PXFORM call.
             //
-            _SpiceLib.PXFORM(_text + 161784 /* "IAU_MARS2" */, 9, _text /* "J2000" */, 5, Arg(&_d1, 1000000.0), r);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), errmsg, 1840, ok);
+            _SpiceLib.PXFORM(__text + 161784 /* "IAU_MARS2" */, 9, __text /* "J2000" */, 5, Arg(&__d1, 1000000.0), r);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), errmsg, 1840, ok);
         }
 
         //
         // Clean up the SPK file.
         //
-        _TestUtil.TCASE(_text + 162160 /* "File clean-up." */, 14);
+        _TestUtil.TCASE(__text + 162160 /* "File clean-up." */, 14);
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 142160 /* SPK = "test_dyn.bsp" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 142160 /* SPK = "test_dyn.bsp" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.
@@ -1525,14 +1525,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN07_scoped(int* ok)
     {
         // F_DYN07 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DYN07_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

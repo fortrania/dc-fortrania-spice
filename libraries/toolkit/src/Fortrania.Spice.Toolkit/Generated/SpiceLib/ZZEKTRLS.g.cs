@@ -166,8 +166,8 @@ public unsafe partial class SpiceLib
         zzektrls = 0;
         n = ZZEKTRSZ(handle, tree);
 
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             ZZEKTRDP(handle, tree, &i, &value);
 

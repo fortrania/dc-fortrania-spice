@@ -177,7 +177,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int cgrscl_value = *cgrscl;
@@ -190,15 +190,15 @@ public unsafe partial class SpiceLib
         {
             if (nvox[i - 1] < 1)
             {
-                CHKIN(_text + 257392 /* "ZZVOXCVO" */, 8);
+                CHKIN(__text + 257392 /* "ZZVOXCVO" */, 8);
 
-                SETMSG(_text + 257408 /* "Voxel grid dimensions must be positive but were # # #." */, 54);
-                ERRINT(_text + 992 /* "#" */, 1, &nvox[0]);
-                ERRINT(_text + 992 /* "#" */, 1, &nvox[1]);
-                ERRINT(_text + 992 /* "#" */, 1, &nvox[2]);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                SETMSG(__text + 257408 /* "Voxel grid dimensions must be positive but were # # #." */, 54);
+                ERRINT(__text + 992 /* "#" */, 1, &nvox[0]);
+                ERRINT(__text + 992 /* "#" */, 1, &nvox[1]);
+                ERRINT(__text + 992 /* "#" */, 1, &nvox[2]);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
 
-                CHKOUT(_text + 257392 /* "ZZVOXCVO" */, 8);
+                CHKOUT(__text + 257392 /* "ZZVOXCVO" */, 8);
                 return;
             }
         }
@@ -207,31 +207,31 @@ public unsafe partial class SpiceLib
         {
             if ((vixyz[i - 1] < 1) || (vixyz[i - 1] > nvox[i - 1]))
             {
-                CHKIN(_text + 257392 /* "ZZVOXCVO" */, 8);
+                CHKIN(__text + 257392 /* "ZZVOXCVO" */, 8);
 
-                SETMSG(_text + 257464 /* "Voxel grid coordinates must be inside grid having dimensions # x # x # but were # # #." */, 86);
-                ERRINT(_text + 992 /* "#" */, 1, &nvox[0]);
-                ERRINT(_text + 992 /* "#" */, 1, &nvox[1]);
-                ERRINT(_text + 992 /* "#" */, 1, &nvox[2]);
-                ERRINT(_text + 992 /* "#" */, 1, &vixyz[0]);
-                ERRINT(_text + 992 /* "#" */, 1, &vixyz[1]);
-                ERRINT(_text + 992 /* "#" */, 1, &vixyz[2]);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                SETMSG(__text + 257464 /* "Voxel grid coordinates must be inside grid having dimensions # x # x # but were # # #." */, 86);
+                ERRINT(__text + 992 /* "#" */, 1, &nvox[0]);
+                ERRINT(__text + 992 /* "#" */, 1, &nvox[1]);
+                ERRINT(__text + 992 /* "#" */, 1, &nvox[2]);
+                ERRINT(__text + 992 /* "#" */, 1, &vixyz[0]);
+                ERRINT(__text + 992 /* "#" */, 1, &vixyz[1]);
+                ERRINT(__text + 992 /* "#" */, 1, &vixyz[2]);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
 
-                CHKOUT(_text + 257392 /* "ZZVOXCVO" */, 8);
+                CHKOUT(__text + 257392 /* "ZZVOXCVO" */, 8);
                 return;
             }
         }
 
         if (cgrscl_value < 1)
         {
-            CHKIN(_text + 257392 /* "ZZVOXCVO" */, 8);
+            CHKIN(__text + 257392 /* "ZZVOXCVO" */, 8);
 
-            SETMSG(_text + 257552 /* "Coarse voxel grid scale must be positive but was #." */, 51);
-            ERRINT(_text + 992 /* "#" */, 1, &nvox[0]);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            SETMSG(__text + 257552 /* "Coarse voxel grid scale must be positive but was #." */, 51);
+            ERRINT(__text + 992 /* "#" */, 1, &nvox[0]);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
 
-            CHKOUT(_text + 257392 /* "ZZVOXCVO" */, 8);
+            CHKOUT(__text + 257392 /* "ZZVOXCVO" */, 8);
             return;
         }
 

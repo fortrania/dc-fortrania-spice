@@ -302,26 +302,26 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double magtol = 1E-14;
         const double bound = 10.0;
         double denom = 0;
         double invc = 0;
-        byte* _locals = _region.Start + 1160;
+        byte* __locals = _region.Start + 1160;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* invn = (double*)_locals;
+        double* invn = (double*)__locals;
         double limit = 0;
         double mult = 0;
         double numer = 0;
         double projc = 0;
-        double* projn = (double*)(_locals + 24);
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* projn = (double*)(__locals + 24);
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -342,23 +342,23 @@ public unsafe partial class SpiceLib
         //
         // Each normal vector returned by PL2NVC should be a unit vector.
         //
-        if (!APPROX(Arg(&_d1, VNORM(projn)), Arg(&_d2, 1.0), Arg(&_d3, magtol)))
+        if (!APPROX(Arg(&__d1, VNORM(projn)), Arg(&__d2, 1.0), Arg(&__d3, magtol)))
         {
-            _CHKIN_core(_text + 147896 /* "VPRJPI" */, 6);
-            SETMSG(_text + 147904 /* "Normal vector of plane containing input point does not have unit length; the difference of the length from 1 is #. The input plane is invalid. " */, 143);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, VNORM(projn) - 1.0));
-            SIGERR(_text + 147872 /* "SPICE(NONUNITNORMAL)" */, 20);
-            _CHKOUT_core(_text + 147896 /* "VPRJPI" */, 6);
+            _CHKIN_core(__text + 147896 /* "VPRJPI" */, 6);
+            SETMSG(__text + 147904 /* "Normal vector of plane containing input point does not have unit length; the difference of the length from 1 is #. The input plane is invalid. " */, 143);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, VNORM(projn) - 1.0));
+            SIGERR(__text + 147872 /* "SPICE(NONUNITNORMAL)" */, 20);
+            _CHKOUT_core(__text + 147896 /* "VPRJPI" */, 6);
             return;
         }
 
-        if (!APPROX(Arg(&_d1, VNORM(invn)), Arg(&_d2, 1.0), Arg(&_d3, magtol)))
+        if (!APPROX(Arg(&__d1, VNORM(invn)), Arg(&__d2, 1.0), Arg(&__d3, magtol)))
         {
-            _CHKIN_core(_text + 147896 /* "VPRJPI" */, 6);
-            SETMSG(_text + 148048 /* "Normal vector of plane containing output point does not have unit length; the difference of the length from 1 is #. The output plane is invalid. " */, 145);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, VNORM(invn) - 1.0));
-            SIGERR(_text + 147872 /* "SPICE(NONUNITNORMAL)" */, 20);
-            _CHKOUT_core(_text + 147896 /* "VPRJPI" */, 6);
+            _CHKIN_core(__text + 147896 /* "VPRJPI" */, 6);
+            SETMSG(__text + 148048 /* "Normal vector of plane containing output point does not have unit length; the difference of the length from 1 is #. The output plane is invalid. " */, 145);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, VNORM(invn) - 1.0));
+            SIGERR(__text + 147872 /* "SPICE(NONUNITNORMAL)" */, 20);
+            _CHKOUT_core(__text + 147896 /* "VPRJPI" */, 6);
             return;
         }
 
@@ -444,7 +444,7 @@ public unsafe partial class SpiceLib
             //
             mult = numer / denom;
 
-            VLCOM(Arg(&_d1, 1.0), vin, &mult, projn, vout);
+            VLCOM(Arg(&__d1, 1.0), vin, &mult, projn, vout);
 
             *found = 1;
         }
@@ -463,14 +463,14 @@ public unsafe partial class SpiceLib
     private void _VPRJPI_scoped(double* vin, double* projpl, double* invpl, double* vout, int* found)
     {
         // VPRJPI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VPRJPI_core(vin, projpl, invpl, vout, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

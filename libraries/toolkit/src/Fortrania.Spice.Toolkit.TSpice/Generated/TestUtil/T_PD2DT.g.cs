@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_PD2DT()
     {
-        byte* _state = _stateMemory.Allocate(9808);
-        int* prvdeg = (int*)(_state + 9800);
+        byte* __state = _stateMemory.Allocate(9808);
+        int* prvdeg = (int*)(__state + 9800);
         prvdeg[0] = -1;
-        _state_T_PD2DT = _state;
-        return _state;
+        _state_T_PD2DT = __state;
+        return __state;
     }
 
     // $Procedure  T_PD2DT ( Polynomial derivatives to difference table )
@@ -235,13 +235,13 @@ public unsafe partial class TestUtil
         //
 
         const int maxdeg = 35;
-        byte* _state = _state_T_PD2DT;
-        if (_state == null)
+        byte* __state = _state_T_PD2DT;
+        if (__state == null)
         {
-            _state = _load_T_PD2DT();
+            __state = _load_T_PD2DT();
         }
-        double* minv = (double*)(_state + 0);
-        int* prvdeg = (int*)(_state + 9800);
+        double* minv = (double*)(__state + 0);
+        int* prvdeg = (int*)(__state + 9800);
         double fact = 0;
         int degpsq = 0;
         int j = 0;
@@ -289,13 +289,13 @@ public unsafe partial class TestUtil
 
             _SpiceLib.CLEARD(&degpsq, work);
 
-            int _last1 = degp_value - 1;
-            for (j = 0; j <= _last1; j += 1)
+            int __last1 = degp_value - 1;
+            for (j = 0; j <= __last1; j += 1)
             {
                 sign = 1;
 
-                int _last2 = degp_value - 1;
-                for (k = j; k <= _last2; k += 1)
+                int __last2 = degp_value - 1;
+                for (k = j; k <= __last2; k += 1)
                 {
                     work[j + k * (degp_value - 1 - 0 + 1)] = sign * T_CHOOSE(&k, &j);
 
@@ -316,8 +316,8 @@ public unsafe partial class TestUtil
         //
         fact = 1;
 
-        int _last3 = degp_value;
-        for (j = 1; j <= _last3; j += 1)
+        int __last3 = degp_value;
+        for (j = 1; j <= __last3; j += 1)
         {
             fact = j * fact;
 

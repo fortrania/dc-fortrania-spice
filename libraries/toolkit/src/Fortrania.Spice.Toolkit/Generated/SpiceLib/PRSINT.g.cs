@@ -269,14 +269,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 139568;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 139568;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
+        byte* errmsg = __locals;
         int ptr = 0;
 
         //
@@ -284,12 +284,12 @@ public unsafe partial class SpiceLib
         //
         NPARSI(@string, string_len, intval, errmsg, 320, &ptr);
 
-        if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+        if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
         {
-            _CHKIN_core(_text + 95376 /* "PRSINT" */, 6);
+            _CHKIN_core(__text + 95376 /* "PRSINT" */, 6);
             SETMSG(errmsg, 320);
-            SIGERR(_text + 95384 /* "SPICE(NOTANINTEGER)" */, 19);
-            _CHKOUT_core(_text + 95376 /* "PRSINT" */, 6);
+            SIGERR(__text + 95384 /* "SPICE(NOTANINTEGER)" */, 19);
+            _CHKOUT_core(__text + 95376 /* "PRSINT" */, 6);
             return;
         }
 
@@ -300,14 +300,14 @@ public unsafe partial class SpiceLib
     private void _PRSINT_scoped(byte* @string, int string_len, int* intval)
     {
         // PRSINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRSINT_core(@string, string_len, intval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

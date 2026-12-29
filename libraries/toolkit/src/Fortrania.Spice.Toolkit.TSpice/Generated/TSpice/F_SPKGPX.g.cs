@@ -80,44 +80,44 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* @ref = _locals + 48;
+        byte* @ref = __locals + 48;
         double et = 0;
         double lt = 0;
-        double* state = (double*)_locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        double* state = (double*)__locals;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 362520 /* "F_SPKGPX" */, 8);
+        _TestUtil.TOPEN(__text + 362520 /* "F_SPKGPX" */, 8);
 
         et = 0.0;
 
-        _TestUtil.TCASE(_text + 362536 /* "Check that we get reasonable unrecognized frame diagnostics subcase 1." */, 70);
+        _TestUtil.TCASE(__text + 362536 /* "Check that we get reasonable unrecognized frame diagnostics subcase 1." */, 70);
 
-        Assign(@ref, 32, _text + 362608 /* "TRANSGALCTIC" */, 12);
-        _SpiceLib.SPKGPS(Arg(&_i1, -10), &et, @ref, 32, Arg(&_i2, 399), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
+        Assign(@ref, 32, __text + 362608 /* "TRANSGALCTIC" */, 12);
+        _SpiceLib.SPKGPS(Arg(&__i1, -10), &et, @ref, 32, Arg(&__i2, 399), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 362624 /* "Check that we get reasonable unrecognized frame diagnostics subcase 2." */, 70);
+        _TestUtil.TCASE(__text + 362624 /* "Check that we get reasonable unrecognized frame diagnostics subcase 2." */, 70);
 
-        Assign(@ref, 32, _text + 1072 /* " " */, 1);
-        _SpiceLib.SPKGPS(Arg(&_i1, -10), &et, @ref, 32, Arg(&_i2, 399), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
+        Assign(@ref, 32, __text + 1072 /* " " */, 1);
+        _SpiceLib.SPKGPS(Arg(&__i1, -10), &et, @ref, 32, Arg(&__i2, 399), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 362696 /* "Check that we get reasonable unrecognized frame diagnostics subcase 3." */, 70);
+        _TestUtil.TCASE(__text + 362696 /* "Check that we get reasonable unrecognized frame diagnostics subcase 3." */, 70);
 
-        Assign(@ref, 32, _text + 362768 /* "MY\u0009FRAME" */, 8);
-        _SpiceLib.SPKGPS(Arg(&_i1, -10), &et, @ref, 32, Arg(&_i2, 399), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
+        Assign(@ref, 32, __text + 362768 /* "MY\u0009FRAME" */, 8);
+        _SpiceLib.SPKGPS(Arg(&__i1, -10), &et, @ref, 32, Arg(&__i2, 399), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -127,14 +127,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKGPX_scoped(int* ok)
     {
         // F_SPKGPX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKGPX_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

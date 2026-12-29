@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZRYTLAT()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        double* z = (double*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(48);
+        double* z = (double*)(__state + 24);
         z[2] = 1.0;
-        _state_ZZRYTLAT = _state;
-        return _state;
+        _state_ZZRYTLAT = __state;
+        return __state;
     }
 
     // $Procedure ZZRYTLAT ( DSK, ray touches latitudinal element )
@@ -276,24 +276,24 @@ public unsafe partial class SpiceLib
         const double radfac = 1.1;
         const int latidx = 2;
         const int lonidx = 1;
-        byte* _state = _state_ZZRYTLAT;
-        if (_state == null)
+        byte* __state = _state_ZZRYTLAT;
+        if (__state == null)
         {
-            _state = _load_ZZRYTLAT();
+            __state = _load_ZZRYTLAT();
         }
-        double* origin = (double*)(_state + 0);
-        double* z = (double*)(_state + 24);
+        double* origin = (double*)(__state + 0);
+        double* z = (double*)(__state + 24);
         double angle = 0;
         double dist = 0;
-        byte* _locals = _region.Start + 105112;
+        byte* __locals = _region.Start + 105112;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[216];
+            __locals = __onStack;
         }
-        double* eastb = (double*)_locals;
-        double* eback = (double*)(_locals + 24);
-        double* endpt2 = (double*)(_locals + 48);
+        double* eastb = (double*)__locals;
+        double* eback = (double*)(__locals + 24);
+        double* endpt2 = (double*)(__locals + 48);
         double loncov = 0;
         double maxlat = 0;
         double maxlon = 0;
@@ -302,24 +302,24 @@ public unsafe partial class SpiceLib
         double minlon = 0;
         double minr = 0;
         double mndist = 0;
-        double* negdir = (double*)(_locals + 72);
+        double* negdir = (double*)(__locals + 72);
         double s = 0;
-        double* srfx = (double*)(_locals + 96);
-        double* udir = (double*)(_locals + 120);
+        double* srfx = (double*)(__locals + 96);
+        double* udir = (double*)(__locals + 120);
         double vlat = 0;
         double vlon = 0;
         double vr = 0;
-        double* wback = (double*)(_locals + 144);
-        double* westb = (double*)(_locals + 168);
-        double* xpt2 = (double*)(_locals + 192);
+        double* wback = (double*)(__locals + 144);
+        double* westb = (double*)(__locals + 168);
+        double* xpt2 = (double*)(__locals + 192);
         int nx = 0;
         int found = 0;
         int inside = 0;
         int xin = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // CAUTION: this routine doesn't check in, so it won't
@@ -333,7 +333,7 @@ public unsafe partial class SpiceLib
         // want to have false negative tests for rays having
         // vertices lying on the expanded element boundary.
         //
-        ZZINLAT(vertex, bounds, Arg(&_d1, 2 * *margin), Arg(&_i1, 0), &inside);
+        ZZINLAT(vertex, bounds, Arg(&__d1, 2 * *margin), Arg(&__i1, 0), &inside);
 
         if (FAILED())
         {
@@ -363,7 +363,7 @@ public unsafe partial class SpiceLib
         // Normalize the longitude bounds. After this step, the bounds will
         // be in order and differ by no more than 2*pi.
         //
-        ZZNRMLON(&bounds[0], &bounds[1], Arg(&_d1, angmrg), &minlon, &maxlon);
+        ZZNRMLON(&bounds[0], &bounds[1], Arg(&__d1, angmrg), &minlon, &maxlon);
 
         if (FAILED())
         {
@@ -419,7 +419,7 @@ public unsafe partial class SpiceLib
         // the margin into account. Exclude the radius coordinate
         // from testing.
         //
-        ZZINLAT(srfx, bounds, margin, Arg(&_i1, radidx), &xin);
+        ZZINLAT(srfx, bounds, margin, Arg(&__i1, radidx), &xin);
 
         if (FAILED())
         {
@@ -464,7 +464,7 @@ public unsafe partial class SpiceLib
         //
         s = VNORM(vertex) + radfac * maxr;
 
-        VLCOM(Arg(&_d1, 1.0), vertex, &s, udir, endpt2);
+        VLCOM(Arg(&__d1, 1.0), vertex, &s, udir, endpt2);
 
         //
         // Now try the upper latitude bound. We can skip this test
@@ -491,7 +491,7 @@ public unsafe partial class SpiceLib
                 //
                 // See whether SRFX is in the element.
                 //
-                ZZINLAT(srfx, bounds, margin, Arg(&_i1, latidx), &xin);
+                ZZINLAT(srfx, bounds, margin, Arg(&__i1, latidx), &xin);
 
                 if (FAILED())
                 {
@@ -534,7 +534,7 @@ public unsafe partial class SpiceLib
                     //
                     // Check the second solution as well.
                     //
-                    ZZINLAT(xpt2, bounds, margin, Arg(&_i1, latidx), &xin);
+                    ZZINLAT(xpt2, bounds, margin, Arg(&__i1, latidx), &xin);
 
                     if (FAILED())
                     {
@@ -599,7 +599,7 @@ public unsafe partial class SpiceLib
                 //
                 // See whether SRFX is in the element.
                 //
-                ZZINLAT(srfx, bounds, margin, Arg(&_i1, latidx), &xin);
+                ZZINLAT(srfx, bounds, margin, Arg(&__i1, latidx), &xin);
 
                 if (FAILED())
                 {
@@ -642,7 +642,7 @@ public unsafe partial class SpiceLib
                     //
                     // Check the second solution as well.
                     //
-                    ZZINLAT(xpt2, bounds, margin, Arg(&_i1, latidx), &xin);
+                    ZZINLAT(xpt2, bounds, margin, Arg(&__i1, latidx), &xin);
 
                     if (FAILED())
                     {
@@ -697,11 +697,11 @@ public unsafe partial class SpiceLib
             // The vector WESTB is an outward-facing vector normal to
             // the west boundary.
             //
-            VPACK(Arg(&_d1, Math.Sin(minlon)), Arg(&_d2, -Math.Cos(minlon)), Arg(&_d3, 0.0), westb);
+            VPACK(Arg(&__d1, Math.Sin(minlon)), Arg(&__d2, -Math.Cos(minlon)), Arg(&__d3, 0.0), westb);
 
             s = radfac * (VNORM(vertex) + maxr);
 
-            ZZINRYPL(vertex, udir, westb, Arg(&_d1, 0.0), &s, &nx, srfx);
+            ZZINRYPL(vertex, udir, westb, Arg(&__d1, 0.0), &s, &nx, srfx);
 
             if (nx == 1)
             {
@@ -711,7 +711,7 @@ public unsafe partial class SpiceLib
                 // inclusion test. Note that we'll perform a separate check
                 // later in place of the longitude check.
                 //
-                ZZINLAT(srfx, bounds, margin, Arg(&_i1, lonidx), &xin);
+                ZZINLAT(srfx, bounds, margin, Arg(&__i1, lonidx), &xin);
 
                 if (FAILED())
                 {
@@ -758,9 +758,9 @@ public unsafe partial class SpiceLib
             // The vector EASTB is an outward-facing vector normal to
             // the east boundary.
 
-            VPACK(Arg(&_d1, -Math.Sin(maxlon)), Arg(&_d2, Math.Cos(maxlon)), Arg(&_d3, 0.0), eastb);
+            VPACK(Arg(&__d1, -Math.Sin(maxlon)), Arg(&__d2, Math.Cos(maxlon)), Arg(&__d3, 0.0), eastb);
 
-            ZZINRYPL(vertex, udir, eastb, Arg(&_d1, 0.0), &s, &nx, srfx);
+            ZZINRYPL(vertex, udir, eastb, Arg(&__d1, 0.0), &s, &nx, srfx);
 
             if (nx == 1)
             {
@@ -768,7 +768,7 @@ public unsafe partial class SpiceLib
                 // We have one point of intersection. Determine whether it's a
                 // candidate solution.
                 //
-                ZZINLAT(srfx, bounds, margin, Arg(&_i1, lonidx), &xin);
+                ZZINLAT(srfx, bounds, margin, Arg(&__i1, lonidx), &xin);
 
                 if (FAILED())
                 {
@@ -824,7 +824,7 @@ public unsafe partial class SpiceLib
                 //
                 // See whether this solution is in the element.
                 //
-                ZZINLAT(srfx, bounds, margin, Arg(&_i1, radidx), &xin);
+                ZZINLAT(srfx, bounds, margin, Arg(&__i1, radidx), &xin);
 
                 if (FAILED())
                 {
@@ -860,7 +860,7 @@ public unsafe partial class SpiceLib
 
             if (found != 0)
             {
-                ZZINLAT(srfx, bounds, margin, Arg(&_i1, radidx), &xin);
+                ZZINLAT(srfx, bounds, margin, Arg(&__i1, radidx), &xin);
 
                 if (FAILED())
                 {
@@ -894,14 +894,14 @@ public unsafe partial class SpiceLib
     private void _ZZRYTLAT_scoped(double* vertex, double* raydir, double* bounds, double* margin, int* nxpts, double* xpt)
     {
         // ZZRYTLAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRYTLAT_core(vertex, raydir, bounds, margin, nxpts, xpt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

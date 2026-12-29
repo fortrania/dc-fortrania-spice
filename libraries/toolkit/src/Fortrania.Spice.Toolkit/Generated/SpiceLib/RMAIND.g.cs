@@ -165,7 +165,7 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double mynum = 0;
         double mydnom = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -178,10 +178,10 @@ public unsafe partial class SpiceLib
         //
         if (denom_value == 0.0)
         {
-            CHKIN(_text + 97544 /* "RMAIND" */, 6);
-            SETMSG(_text + 97552 /* "Attempting to compute a quotient with a divide by zero." */, 55);
-            SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-            CHKOUT(_text + 97544 /* "RMAIND" */, 6);
+            CHKIN(__text + 97544 /* "RMAIND" */, 6);
+            SETMSG(__text + 97552 /* "Attempting to compute a quotient with a divide by zero." */, 55);
+            SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+            CHKOUT(__text + 97544 /* "RMAIND" */, 6);
             *q = q_value;
             *rem = rem_value;
             return;

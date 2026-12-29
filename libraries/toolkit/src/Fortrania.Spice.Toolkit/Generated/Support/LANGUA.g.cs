@@ -33,12 +33,12 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LANGUA()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(32);
-        byte* lang = _state + 0;
-        Assign(lang, 32, _text + 37816 /* "ENGLISH" */, 7);
-        _state_LANGUA = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(32);
+        byte* lang = __state + 0;
+        Assign(lang, 32, __text + 37816 /* "ENGLISH" */, 7);
+        _state_LANGUA = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -85,8 +85,8 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        Assign(@string, string_len, _text + 48 /* " " */, 1);
+        byte* __text = _textBlock;
+        Assign(@string, string_len, __text + 48 /* " " */, 1);
         return;
     }
 
@@ -95,12 +95,12 @@ public unsafe partial class Support
     //
     public void SETLAN(byte* @string, int string_len)
     {
-        byte* _state = _state_LANGUA;
-        if (_state == null)
+        byte* __state = _state_LANGUA;
+        if (__state == null)
         {
-            _state = _load_LANGUA();
+            __state = _load_LANGUA();
         }
-        byte* lang = _state + 0;
+        byte* lang = __state + 0;
         _SpiceLib.LJUST(@string, string_len, lang, 32);
         _SpiceLib.UCASE(lang, 32, lang, 32);
         return;
@@ -111,12 +111,12 @@ public unsafe partial class Support
     //
     public void GETLAN(byte* @string, int string_len)
     {
-        byte* _state = _state_LANGUA;
-        if (_state == null)
+        byte* __state = _state_LANGUA;
+        if (__state == null)
         {
-            _state = _load_LANGUA();
+            __state = _load_LANGUA();
         }
-        byte* lang = _state + 0;
+        byte* lang = __state + 0;
         Assign(@string, string_len, lang, 32);
 
         return;

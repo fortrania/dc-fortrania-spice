@@ -159,7 +159,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int dptbas = 2;
         int zzeksz06 = 0;
@@ -186,12 +186,12 @@ public unsafe partial class SpiceLib
 
         if ((colidx < 1) || (colidx > ncols))
         {
-            CHKIN(_text + 193872 /* "ZZEKSZ06" */, 8);
-            SETMSG(_text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &nrec);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 193872 /* "ZZEKSZ06" */, 8);
+            CHKIN(__text + 193872 /* "ZZEKSZ06" */, 8);
+            SETMSG(__text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &nrec);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 193872 /* "ZZEKSZ06" */, 8);
             return zzeksz06;
         }
 

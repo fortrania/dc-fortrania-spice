@@ -199,15 +199,15 @@ public unsafe partial class SpiceLib
 
         double biga = 0;
         double bigb = 0;
-        byte* _locals = _region.Start + 144944;
+        byte* __locals = _region.Start + 144944;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* r = (double*)_locals;
-        double* t = (double*)(_locals + 24);
-        double* v = (double*)(_locals + 48);
+        double* r = (double*)__locals;
+        double* t = (double*)(__locals + 24);
+        double* v = (double*)(__locals + 48);
 
         //
         // Error free routine:  no check-in.
@@ -256,14 +256,14 @@ public unsafe partial class SpiceLib
     private void _VPERP_scoped(double* a, double* b, double* p)
     {
         // VPERP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VPERP_core(a, b, p);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

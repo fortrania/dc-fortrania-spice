@@ -199,22 +199,22 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1040];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1040];
+            __locals = __onStack;
         }
-        byte* messge = _locals;
+        byte* messge = __locals;
         int i = 0;
         int j = 0;
         int r1 = 0;
         int r2 = 0;
         int fail = 0;
-        byte* good = _locals + 800;
-        byte* bad = _locals + 920;
-        int _i1 = 0;
+        byte* good = __locals + 800;
+        byte* bad = __locals + 920;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int size_value = *size;
 
@@ -224,10 +224,10 @@ public unsafe partial class TestUtil
         fail = 0;
         j = size_value + 1;
 
-        if (IsEqual(order, order_len, _text + 112 /* "=" */, 1))
+        if (IsEqual(order, order_len, __text + 112 /* "=" */, 1))
         {
-            int _last1 = size_value - 1;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = size_value - 1;
+            for (i = 1; i <= __last1; i += 1)
             {
                 fail = fail != 0 || !(IsEqual(array + (i - 1) * array_len, array_len, array + (i + 1 - 1) * array_len, array_len)) ? 1 : 0;
 
@@ -237,10 +237,10 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(order, order_len, _text + 392 /* "<" */, 1))
+        else if (IsEqual(order, order_len, __text + 392 /* "<" */, 1))
         {
-            int _last2 = size_value - 1;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = size_value - 1;
+            for (i = 1; i <= __last2; i += 1)
             {
                 fail = fail != 0 || !(Compare(array + (i - 1) * array_len, array_len, array + (i + 1 - 1) * array_len, array_len) < 0) ? 1 : 0;
             }
@@ -250,10 +250,10 @@ public unsafe partial class TestUtil
                 j = Math.Min(j, i);
             }
         }
-        else if (IsEqual(order, order_len, _text + 680 /* "<=" */, 2))
+        else if (IsEqual(order, order_len, __text + 680 /* "<=" */, 2))
         {
-            int _last3 = size_value - 1;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = size_value - 1;
+            for (i = 1; i <= __last3; i += 1)
             {
                 fail = fail != 0 || !(Compare(array + (i - 1) * array_len, array_len, array + (i + 1 - 1) * array_len, array_len) <= 0) ? 1 : 0;
             }
@@ -263,10 +263,10 @@ public unsafe partial class TestUtil
                 j = Math.Min(j, i);
             }
         }
-        else if (IsEqual(order, order_len, _text + 256 /* ">" */, 1))
+        else if (IsEqual(order, order_len, __text + 256 /* ">" */, 1))
         {
-            int _last4 = size_value - 1;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = size_value - 1;
+            for (i = 1; i <= __last4; i += 1)
             {
                 fail = fail != 0 || !(Compare(array + (i - 1) * array_len, array_len, array + (i + 1 - 1) * array_len, array_len) > 0) ? 1 : 0;
             }
@@ -276,10 +276,10 @@ public unsafe partial class TestUtil
                 j = Math.Min(j, i);
             }
         }
-        else if (IsEqual(order, order_len, _text + 2760 /* "=>" */, 2))
+        else if (IsEqual(order, order_len, __text + 2760 /* "=>" */, 2))
         {
-            int _last5 = size_value - 1;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = size_value - 1;
+            for (i = 1; i <= __last5; i += 1)
             {
                 fail = fail != 0 || !(Compare(array + (i - 1) * array_len, array_len, array + (i + 1 - 1) * array_len, array_len) >= 0) ? 1 : 0;
             }
@@ -294,34 +294,34 @@ public unsafe partial class TestUtil
         r2 = _SpiceLib.RTRIM(order, order_len);
 
         TSTSTY(good, 120, bad, 120);
-        TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
+        TSTLGS(__text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, __text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
         if (fail != 0)
         {
-            Assign(messge, 800, _text + 2768 /* "The input array # is does not satisfy the condition \"#(@) ? #($)\".  The two offending values are:/cr/cr(3:) #(@) = \"%\" /cr #($) = \"&\". " */, 135);
+            Assign(messge, 800, __text + 2768 /* "The input array # is does not satisfy the condition \"#(@) ? #($)\".  The two offending values are:/cr/cr(3:) #(@) = \"%\" /cr #($) = \"&\". " */, 135);
 
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 2904 /* "?" */, 1, order, r2, messge, 800);
-            _SpiceLib.REPMI(messge, 800, _text + 2912 /* "@" */, 1, &j, messge, 800);
-            _SpiceLib.REPMI(messge, 800, _text + 2912 /* "@" */, 1, &j, messge, 800);
-            _SpiceLib.REPMI(messge, 800, _text + 2920 /* "$" */, 1, Arg(&_i1, j + 1), messge, 800);
-            _SpiceLib.REPMI(messge, 800, _text + 2920 /* "$" */, 1, Arg(&_i1, j + 1), messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 2928 /* "%" */, 1, array + (j - 1) * array_len, array_len, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 2936 /* "&" */, 1, array + (j + 1 - 1) * array_len, array_len, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 2904 /* "?" */, 1, order, r2, messge, 800);
+            _SpiceLib.REPMI(messge, 800, __text + 2912 /* "@" */, 1, &j, messge, 800);
+            _SpiceLib.REPMI(messge, 800, __text + 2912 /* "@" */, 1, &j, messge, 800);
+            _SpiceLib.REPMI(messge, 800, __text + 2920 /* "$" */, 1, Arg(&__i1, j + 1), messge, 800);
+            _SpiceLib.REPMI(messge, 800, __text + 2920 /* "$" */, 1, Arg(&__i1, j + 1), messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 2928 /* "%" */, 1, array + (j - 1) * array_len, array_len, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 2936 /* "&" */, 1, array + (j + 1 - 1) * array_len, array_len, messge, 800);
             _TSTLOG_core(messge, 800, &fail);
         }
         else if (VERBOS())
         {
-            Assign(messge, 800, _text + 2944 /* "The relationship #(I) ? #(I+1) is true for all elements of the input array # " */, 77);
+            Assign(messge, 800, __text + 2944 /* "The relationship #(I) ? #(I+1) is true for all elements of the input array # " */, 77);
 
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, r1, messge, 800);
-            _SpiceLib.REPMC(messge, 800, _text + 2904 /* "?" */, 1, order, r2, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, r1, messge, 800);
+            _SpiceLib.REPMC(messge, 800, __text + 2904 /* "?" */, 1, order, r2, messge, 800);
             _TSTLOG_core(messge, 800, &fail);
         }
 
@@ -335,14 +335,14 @@ public unsafe partial class TestUtil
     private void _CHCKOC_scoped(byte* name, int name_len, byte* array, int array_len, byte* order, int order_len, int* size, int* ok)
     {
         // CHCKOC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKOC_core(name, name_len, array, array_len, order, order_len, size, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

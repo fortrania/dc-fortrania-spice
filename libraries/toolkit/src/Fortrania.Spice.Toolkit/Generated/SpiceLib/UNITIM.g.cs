@@ -33,24 +33,24 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_UNITIM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(512);
-        int* first = (int*)(_state + 504);
-        byte* missed = _state + 72;
-        int* nodata = (int*)(_state + 508);
-        byte* vars = _state + 8;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(512);
+        int* first = (int*)(__state + 504);
+        byte* missed = __state + 72;
+        int* nodata = (int*)(__state + 508);
+        byte* vars = __state + 8;
         first[0] = 1;
-        Assign(missed, 20, _text + 36696 /* "DELTET/DELTA_T_A, #" */, 19);
-        Assign(missed + 20, 20, _text + 36720 /* "DELTET/K, #" */, 11);
-        Assign(missed + 40, 20, _text + 36736 /* "DELTET/EB, #" */, 12);
-        Assign(missed + 60, 20, _text + 36752 /* "DELTET/M, #" */, 11);
+        Assign(missed, 20, __text + 36696 /* "DELTET/DELTA_T_A, #" */, 19);
+        Assign(missed + 20, 20, __text + 36720 /* "DELTET/K, #" */, 11);
+        Assign(missed + 40, 20, __text + 36736 /* "DELTET/EB, #" */, 12);
+        Assign(missed + 60, 20, __text + 36752 /* "DELTET/M, #" */, 11);
         nodata[0] = 1;
-        Assign(vars, 16, _text + 36800 /* "DELTET/DELTA_T_A" */, 16);
-        Assign(vars + 16, 16, _text + 36824 /* "DELTET/K" */, 8);
-        Assign(vars + 32, 16, _text + 36840 /* "DELTET/EB" */, 9);
-        Assign(vars + 48, 16, _text + 36856 /* "DELTET/M" */, 8);
-        _state_UNITIM = _state;
-        return _state;
+        Assign(vars, 16, __text + 36800 /* "DELTET/DELTA_T_A" */, 16);
+        Assign(vars + 16, 16, __text + 36824 /* "DELTET/K" */, 8);
+        Assign(vars + 32, 16, __text + 36840 /* "DELTET/EB" */, 9);
+        Assign(vars + 48, 16, __text + 36856 /* "DELTET/M" */, 8);
+        _state_UNITIM = __state;
+        return __state;
     }
 
     // $Procedure UNITIM ( Uniform time scale transformation )
@@ -336,55 +336,55 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ntdt = 5;
         const int ntdb = 4;
         const int needed = 4;
         const double gpstai = 19.0;
-        byte* _state = _state_UNITIM;
-        if (_state == null)
+        byte* __state = _state_UNITIM;
+        if (__state == null)
         {
-            _state = _load_UNITIM();
+            __state = _load_UNITIM();
         }
-        byte* bslash = _state + 0;
-        byte* vars = _state + 8;
-        byte* missed = _state + 72;
-        byte* recog = _state + 152;
-        byte* typtdb = _state + 272;
-        byte* typtdt = _state + 352;
-        double* dta = (double*)(_state + 440);
-        double* eb = (double*)(_state + 448);
-        double* jd2000 = (double*)(_state + 456);
-        double* k = (double*)(_state + 464);
-        double* m = (double*)(_state + 472);
-        double* secspd = (double*)(_state + 488);
-        int* usrctr = (int*)(_state + 496);
-        int* first = (int*)(_state + 504);
-        int* nodata = (int*)(_state + 508);
+        byte* bslash = __state + 0;
+        byte* vars = __state + 8;
+        byte* missed = __state + 72;
+        byte* recog = __state + 152;
+        byte* typtdb = __state + 272;
+        byte* typtdt = __state + 352;
+        double* dta = (double*)(__state + 440);
+        double* eb = (double*)(__state + 448);
+        double* jd2000 = (double*)(__state + 456);
+        double* k = (double*)(__state + 464);
+        double* m = (double*)(__state + 472);
+        double* secspd = (double*)(__state + 488);
+        int* usrctr = (int*)(__state + 496);
+        int* first = (int*)(__state + 504);
+        int* nodata = (int*)(__state + 508);
         double unitim = 0;
-        byte* _locals = _region.Start + 150024;
+        byte* __locals = _region.Start + 150024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[568];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[568];
+            __locals = __onStack;
         }
-        byte* myin = _locals + 16;
-        byte* myout = _locals + 24;
-        byte* types = _locals + 32;
+        byte* myin = __locals + 16;
+        byte* myout = __locals + 24;
+        byte* types = __locals + 32;
         double mytime = 0;
         double tdb = 0;
         double tdt = 0;
         int i = 0;
         int n = 0;
-        int* found = (int*)_locals;
+        int* found = (int*)__locals;
         int intdb = 0;
         int intdt = 0;
         int outtdb = 0;
         int outtdt = 0;
         int update = 0;
-        byte* _s1 = _locals + 96;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals + 96;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double epoch_value = *epoch;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -409,7 +409,7 @@ public unsafe partial class SpiceLib
             return unitim;
         }
 
-        _CHKIN_core(_text + 146512 /* "UNITIM" */, 6);
+        _CHKIN_core(__text + 146512 /* "UNITIM" */, 6);
 
         if (first_value != 0)
         {
@@ -430,21 +430,21 @@ public unsafe partial class SpiceLib
             //
             // Initialize the sets that we will use.
             //
-            Assign(typtdt + 6 * 8, 8, _text + 128344 /* "JDTDT" */, 5);
-            Assign(typtdt + 7 * 8, 8, _text + 56104 /* "TAI" */, 3);
-            Assign(typtdt + 8 * 8, 8, _text + 98432 /* "TDT" */, 3);
-            Assign(typtdt + 9 * 8, 8, _text + 146520 /* "GPS" */, 3);
-            Assign(typtdt + 10 * 8, 8, _text + 139728 /* "TT" */, 2);
+            Assign(typtdt + 6 * 8, 8, __text + 128344 /* "JDTDT" */, 5);
+            Assign(typtdt + 7 * 8, 8, __text + 56104 /* "TAI" */, 3);
+            Assign(typtdt + 8 * 8, 8, __text + 98432 /* "TDT" */, 3);
+            Assign(typtdt + 9 * 8, 8, __text + 146520 /* "GPS" */, 3);
+            Assign(typtdt + 10 * 8, 8, __text + 139728 /* "TT" */, 2);
 
-            Assign(typtdb + 6 * 8, 8, _text + 37104 /* "ET" */, 2);
-            Assign(typtdb + 7 * 8, 8, _text + 128336 /* "JDTDB" */, 5);
-            Assign(typtdb + 8 * 8, 8, _text + 145400 /* "JED" */, 3);
-            Assign(typtdb + 9 * 8, 8, _text + 8264 /* "TDB" */, 3);
+            Assign(typtdb + 6 * 8, 8, __text + 37104 /* "ET" */, 2);
+            Assign(typtdb + 7 * 8, 8, __text + 128336 /* "JDTDB" */, 5);
+            Assign(typtdb + 8 * 8, 8, __text + 145400 /* "JED" */, 3);
+            Assign(typtdb + 9 * 8, 8, __text + 8264 /* "TDB" */, 3);
 
-            VALIDC(Arg(&_i1, ntdt), Arg(&_i2, ntdt), typtdt, 8);
-            VALIDC(Arg(&_i1, ntdb), Arg(&_i2, ntdb), typtdb, 8);
+            VALIDC(Arg(&__i1, ntdt), Arg(&__i2, ntdt), typtdt, 8);
+            VALIDC(Arg(&__i1, ntdb), Arg(&__i2, ntdb), typtdb, 8);
 
-            SSIZEC(Arg(&_i1, ntdt + ntdb), recog, 8);
+            SSIZEC(Arg(&__i1, ntdt + ntdb), recog, 8);
             UNIONC(typtdt, 8, typtdb, 8, recog, 8);
 
             //
@@ -455,7 +455,7 @@ public unsafe partial class SpiceLib
             //
             // Set up the kernel pool watchers
             //
-            SWPOOL(_text + 146512 /* "UNITIM" */, 6, Arg(&_i1, needed), vars, 16);
+            SWPOOL(__text + 146512 /* "UNITIM" */, 6, Arg(&__i1, needed), vars, 16);
         }
 
         //
@@ -463,27 +463,27 @@ public unsafe partial class SpiceLib
         // routine have been updated since the last call to this
         // entry point.
         //
-        ZZCVPOOL(_text + 146512 /* "UNITIM" */, 6, usrctr, &update);
+        ZZCVPOOL(__text + 146512 /* "UNITIM" */, 6, usrctr, &update);
 
         if (update != 0 || nodata_value != 0)
         {
             //
             // Fetch all of the time parameters from the kernel pool.
             //
-            GDPOOL(_text + 36800 /* "DELTET/DELTA_T_A" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, dta, &found[0]);
+            GDPOOL(__text + 36800 /* "DELTET/DELTA_T_A" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, dta, &found[0]);
             dta_value = *dta;
-            GDPOOL(_text + 36824 /* "DELTET/K" */, 8, Arg(&_i1, 1), Arg(&_i2, 1), &n, k, &found[1]);
+            GDPOOL(__text + 36824 /* "DELTET/K" */, 8, Arg(&__i1, 1), Arg(&__i2, 1), &n, k, &found[1]);
             k_value = *k;
-            GDPOOL(_text + 36840 /* "DELTET/EB" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, eb, &found[2]);
+            GDPOOL(__text + 36840 /* "DELTET/EB" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, eb, &found[2]);
             eb_value = *eb;
-            GDPOOL(_text + 36856 /* "DELTET/M" */, 8, Arg(&_i1, 1), Arg(&_i2, 2), &n, m, &found[3]);
+            GDPOOL(__text + 36856 /* "DELTET/M" */, 8, Arg(&__i1, 1), Arg(&__i2, 2), &n, m, &found[3]);
 
             if (FAILED())
             {
                 nodata_value = 1;
                 unitim = 0.0;
 
-                _CHKOUT_core(_text + 146512 /* "UNITIM" */, 6);
+                _CHKOUT_core(__text + 146512 /* "UNITIM" */, 6);
                 *jd2000 = jd2000_value;
                 *secspd = secspd_value;
                 *first = first_value;
@@ -494,7 +494,7 @@ public unsafe partial class SpiceLib
             //
             // If anything wasn't found, it's an error dude.
             //
-            if (SOMFLS(found, Arg(&_i1, needed)))
+            if (SOMFLS(found, Arg(&__i1, needed)))
             {
                 nodata_value = 1;
 
@@ -504,22 +504,22 @@ public unsafe partial class SpiceLib
                 // subsequent calls to this routine will never have the
                 // needed data.
                 //
-                SWPOOL(_text + 146512 /* "UNITIM" */, 6, Arg(&_i1, needed), vars, 16);
+                SWPOOL(__text + 146512 /* "UNITIM" */, 6, Arg(&__i1, needed), vars, 16);
 
-                SETMSG(Concat(_s1, 466).Add(_text + 146528 /* "The following variables, needed to convert between the input uniform time scales, were not found in the kernel pool: # Your program may have failed to load a leapseconds kernel. Other possible causes of this problem include loading an invalid leapseconds kernel---one that lacks an initial " */, 290).Add(bslash, 1).Add(_text + 146824 /* "begindata marker or final newline character, or is otherwise corrupted---or deleting previously loaded kernel pool variables via calls to routines that clear the kernel pool. " */, 175).End(&_i1), _i1);
+                SETMSG(Concat(__s1, 466).Add(__text + 146528 /* "The following variables, needed to convert between the input uniform time scales, were not found in the kernel pool: # Your program may have failed to load a leapseconds kernel. Other possible causes of this problem include loading an invalid leapseconds kernel---one that lacks an initial " */, 290).Add(bslash, 1).Add(__text + 146824 /* "begindata marker or final newline character, or is otherwise corrupted---or deleting previously loaded kernel pool variables via calls to routines that clear the kernel pool. " */, 175).End(&__i1), __i1);
 
                 for (i = 1; i <= needed; i += 1)
                 {
                     if (!(found[i - 1] != 0))
                     {
-                        _ERRCH_core(_text + 992 /* "#" */, 1, missed + (i - 1) * 20, 20);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, missed + (i - 1) * 20, 20);
                     }
                 }
 
-                _ERRCH_core(_text + 37088 /* ", #" */, 3, _text + 2680 /* "." */, 1);
-                SIGERR(_text + 147000 /* "SPICE(MISSINGTIMEINFO)" */, 22);
+                _ERRCH_core(__text + 37088 /* ", #" */, 3, __text + 2680 /* "." */, 1);
+                SIGERR(__text + 147000 /* "SPICE(MISSINGTIMEINFO)" */, 22);
 
-                _CHKOUT_core(_text + 146512 /* "UNITIM" */, 6);
+                _CHKOUT_core(__text + 146512 /* "UNITIM" */, 6);
                 unitim = epoch_value;
 
                 *jd2000 = jd2000_value;
@@ -541,7 +541,7 @@ public unsafe partial class SpiceLib
         UCASE(insys, insys_len, myin, 8);
         UCASE(outsys, outsys_len, myout, 8);
 
-        SSIZEC(Arg(&_i1, 2), types, 8);
+        SSIZEC(Arg(&__i1, 2), types, 8);
         INSRTC(myin, 8, types, 8);
         INSRTC(myout, 8, types, 8);
 
@@ -553,14 +553,14 @@ public unsafe partial class SpiceLib
         //
         // First make sure both types are recognized.
         //
-        if (!SETC(types, 8, _text + 1712 /* "<" */, 1, recog, 8))
+        if (!SETC(types, 8, __text + 1712 /* "<" */, 1, recog, 8))
         {
-            SETMSG(_text + 147024 /* "The time types recognized by UNITIM are: TAI, GPS, TT, TDT, JDTDT, TDB, ET, JED, JDTDB. At least one of the inputs (#, #) was not in the list of recognized types. " */, 163);
+            SETMSG(__text + 147024 /* "The time types recognized by UNITIM are: TAI, GPS, TT, TDT, JDTDT, TDB, ET, JED, JDTDB. At least one of the inputs (#, #) was not in the list of recognized types. " */, 163);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, myin, 8);
-            _ERRCH_core(_text + 992 /* "#" */, 1, myout, 8);
-            SIGERR(_text + 147192 /* "SPICE(BADTIMETYPE)" */, 18);
-            _CHKOUT_core(_text + 146512 /* "UNITIM" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, myin, 8);
+            _ERRCH_core(__text + 992 /* "#" */, 1, myout, 8);
+            SIGERR(__text + 147192 /* "SPICE(BADTIMETYPE)" */, 18);
+            _CHKOUT_core(__text + 146512 /* "UNITIM" */, 6);
 
             unitim = epoch_value;
             *jd2000 = jd2000_value;
@@ -578,7 +578,7 @@ public unsafe partial class SpiceLib
         {
             unitim = mytime;
 
-            _CHKOUT_core(_text + 146512 /* "UNITIM" */, 6);
+            _CHKOUT_core(__text + 146512 /* "UNITIM" */, 6);
             *jd2000 = jd2000_value;
             *secspd = secspd_value;
             *first = first_value;
@@ -603,23 +603,23 @@ public unsafe partial class SpiceLib
         //    ET means TDB; TT means TDT.
         //
         //
-        if (IsEqual(myin, 8, _text + 56104 /* "TAI" */, 3))
+        if (IsEqual(myin, 8, __text + 56104 /* "TAI" */, 3))
         {
             mytime = mytime + dta_value;
         }
-        else if (IsEqual(myin, 8, _text + 146520 /* "GPS" */, 3))
+        else if (IsEqual(myin, 8, __text + 146520 /* "GPS" */, 3))
         {
             mytime = mytime + (dta_value + gpstai);
         }
-        else if (IsEqual(myin, 8, _text + 128344 /* "JDTDT" */, 5))
+        else if (IsEqual(myin, 8, __text + 128344 /* "JDTDT" */, 5))
         {
             mytime = (mytime - jd2000_value) * secspd_value;
         }
-        else if (IsEqual(myin, 8, _text + 145400 /* "JED" */, 3))
+        else if (IsEqual(myin, 8, __text + 145400 /* "JED" */, 3))
         {
             mytime = (mytime - jd2000_value) * secspd_value;
         }
-        else if (IsEqual(myin, 8, _text + 128336 /* "JDTDB" */, 5))
+        else if (IsEqual(myin, 8, __text + 128336 /* "JDTDB" */, 5))
         {
             mytime = (mytime - jd2000_value) * secspd_value;
         }
@@ -777,30 +777,30 @@ public unsafe partial class SpiceLib
         // Now MYTIME is in the base type of the requested output.
         // If further conversion is required, we do it here.
         //
-        if (IsEqual(myout, 8, _text + 56104 /* "TAI" */, 3))
+        if (IsEqual(myout, 8, __text + 56104 /* "TAI" */, 3))
         {
             mytime = mytime - dta_value;
         }
-        else if (IsEqual(myout, 8, _text + 146520 /* "GPS" */, 3))
+        else if (IsEqual(myout, 8, __text + 146520 /* "GPS" */, 3))
         {
             mytime = mytime - (dta_value + gpstai);
         }
-        else if (IsEqual(myout, 8, _text + 128344 /* "JDTDT" */, 5))
+        else if (IsEqual(myout, 8, __text + 128344 /* "JDTDT" */, 5))
         {
             mytime = mytime / secspd_value + jd2000_value;
         }
-        else if (IsEqual(myout, 8, _text + 145400 /* "JED" */, 3))
+        else if (IsEqual(myout, 8, __text + 145400 /* "JED" */, 3))
         {
             mytime = mytime / secspd_value + jd2000_value;
         }
-        else if (IsEqual(myout, 8, _text + 128336 /* "JDTDB" */, 5))
+        else if (IsEqual(myout, 8, __text + 128336 /* "JDTDB" */, 5))
         {
             mytime = mytime / secspd_value + jd2000_value;
         }
 
         unitim = mytime;
 
-        _CHKOUT_core(_text + 146512 /* "UNITIM" */, 6);
+        _CHKOUT_core(__text + 146512 /* "UNITIM" */, 6);
         *jd2000 = jd2000_value;
         *secspd = secspd_value;
         *first = first_value;
@@ -812,14 +812,14 @@ public unsafe partial class SpiceLib
     private double _UNITIM_scoped(double* epoch, byte* insys, int insys_len, byte* outsys, int outsys_len)
     {
         // UNITIM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _UNITIM_core(epoch, insys, insys_len, outsys, outsys_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -233,8 +233,8 @@ public unsafe partial class SpiceLib
         // Make an initial pass through the array to be sure we
         // have legitimate values.
         //
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if ((array[i - 1] < 1) || (array[i - 1] > n_value))
             {
@@ -317,8 +317,8 @@ public unsafe partial class SpiceLib
         //
         // Then check to make sure that all of the sign bits are '-'.
         //
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             j = Math.Abs(array[i - 1]);
             array[j - 1] = -array[j - 1];
@@ -329,8 +329,8 @@ public unsafe partial class SpiceLib
         //
         isordv = 1;
 
-        int _last3 = n_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             isordv = isordv != 0 && (array[i - 1] < 0) ? 1 : 0;
             array[i - 1] = Math.Abs(array[i - 1]);

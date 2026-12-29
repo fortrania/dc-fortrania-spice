@@ -353,26 +353,26 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int qavsiz = 7;
         const int qsiz = 4;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 16);
+        int* icd = (int*)(__locals + 16);
         int nrec = 0;
         int beg = 0;
         int addr = 0;
         int psiz = 0;
-        double* dcd = (double*)_locals;
+        double* dcd = (double*)__locals;
         double n = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int recno_value = *recno;
 
@@ -385,7 +385,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 9112 /* "CKGR01" */, 6);
+            _CHKIN_core(__text + 9112 /* "CKGR01" */, 6);
         }
 
         //
@@ -410,14 +410,14 @@ public unsafe partial class SpiceLib
         //   4 - The existence of angular velocity data, which determines how
         //       big the pointing portion of the returned record will be.
         //
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         if (icd[2] != 1)
         {
-            SETMSG(_text + 9120 /* "Data type of the segment should be 1: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 9112 /* "CKGR01" */, 6);
+            SETMSG(__text + 9120 /* "Data type of the segment should be 1: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 9112 /* "CKGR01" */, 6);
             return;
         }
 
@@ -441,12 +441,12 @@ public unsafe partial class SpiceLib
         //
         if (recno_value < 1 || recno_value > nrec)
         {
-            SETMSG(_text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
+            SETMSG(__text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrec);
-            SIGERR(_text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
-            _CHKOUT_core(_text + 9112 /* "CKGR01" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrec);
+            SIGERR(__text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
+            _CHKOUT_core(__text + 9112 /* "CKGR01" */, 6);
             return;
         }
 
@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
         // Get the pointing record indexed by RECNO.
         //
         addr = beg + psiz * (recno_value - 1);
-        DAFGDA(handle, &addr, Arg(&_i1, addr + (psiz - 1)), &record[1]);
+        DAFGDA(handle, &addr, Arg(&__i1, addr + (psiz - 1)), &record[1]);
 
         //
         // Next get the SCLK time.  Need to go past all of the NREC pointing
@@ -464,7 +464,7 @@ public unsafe partial class SpiceLib
         addr = beg + psiz * nrec + recno_value - 1;
         DAFGDA(handle, &addr, &addr, &record[0]);
 
-        _CHKOUT_core(_text + 9112 /* "CKGR01" */, 6);
+        _CHKOUT_core(__text + 9112 /* "CKGR01" */, 6);
         return;
     }
 
@@ -472,14 +472,14 @@ public unsafe partial class SpiceLib
     private void _CKGR01_scoped(int* handle, double* descr, int* recno, double* record)
     {
         // CKGR01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGR01_core(handle, descr, recno, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

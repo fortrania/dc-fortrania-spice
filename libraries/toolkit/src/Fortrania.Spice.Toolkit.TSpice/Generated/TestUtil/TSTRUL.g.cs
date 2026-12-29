@@ -158,20 +158,20 @@ public unsafe partial class TestUtil
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1538296;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1538296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* messge = _locals;
-        int _i1 = 0;
+        byte* messge = __locals;
+        int __i1 = 0;
         if (VERBOS())
         {
-            Assign(messge, 80, _text + 53216 /* "----------------------------------------------------------------------- " */, 72);
+            Assign(messge, 80, __text + 53216 /* "----------------------------------------------------------------------- " */, 72);
 
-            _TSTLOG_core(messge, 80, Arg(&_i1, 0));
+            _TSTLOG_core(messge, 80, Arg(&__i1, 0));
         }
 
         return;
@@ -181,14 +181,14 @@ public unsafe partial class TestUtil
     private void _TSTRUL_scoped()
     {
         // TSTRUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TSTRUL_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

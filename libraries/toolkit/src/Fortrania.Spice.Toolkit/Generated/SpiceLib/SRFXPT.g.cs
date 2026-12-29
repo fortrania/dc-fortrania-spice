@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SRFXPT()
     {
-        byte* _state = _stateMemory.Allocate(160);
-        int* first = (int*)(_state + 108);
+        byte* __state = _stateMemory.Allocate(160);
+        int* first = (int*)(__state + 108);
         first[0] = 1;
-        _state_SRFXPT = _state;
-        return _state;
+        _state_SRFXPT = __state;
+        return __state;
     }
 
     // $Procedure SRFXPT ( Surface intercept point )
@@ -1109,66 +1109,66 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
         const double margin = 1.001;
         const double rndtol = 1E-14;
         const int maxitr = 10;
         const double cnvlim = 1E-17;
-        byte* _state = _state_SRFXPT;
-        if (_state == null)
+        byte* __state = _state_SRFXPT;
+        if (__state == null)
         {
-            _state = _load_SRFXPT();
+            __state = _load_SRFXPT();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svtarg = _state + 8;
-        int* svtcde = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* svctr2 = (int*)(_state + 52);
-        byte* svobsr = _state + 64;
-        int* svobsc = (int*)(_state + 100);
-        int* svfnd2 = (int*)(_state + 104);
-        int* first = (int*)(_state + 108);
-        int* svctr3 = (int*)(_state + 112);
-        byte* svdref = _state + 120;
-        int* svrefc = (int*)(_state + 152);
-        byte* _locals = _region.Start;
+        int* svctr1 = (int*)(__state + 0);
+        byte* svtarg = __state + 8;
+        int* svtcde = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* svctr2 = (int*)(__state + 52);
+        byte* svobsr = __state + 64;
+        int* svobsc = (int*)(__state + 100);
+        int* svfnd2 = (int*)(__state + 104);
+        int* first = (int*)(__state + 108);
+        int* svctr3 = (int*)(__state + 112);
+        byte* svdref = __state + 120;
+        int* svrefc = (int*)(__state + 152);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[648];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[648];
+            __locals = __onStack;
         }
-        byte* frname = _locals + 600;
-        byte* loccor = _locals + 632;
+        byte* frname = __locals + 600;
+        byte* loccor = __locals + 632;
         double etdiff = 0;
-        double* j2dir = (double*)_locals;
-        double* j2est = (double*)(_locals + 24);
-        double* j2pos = (double*)(_locals + 48);
-        double* j2tmat = (double*)(_locals + 72);
+        double* j2dir = (double*)__locals;
+        double* j2est = (double*)(__locals + 24);
+        double* j2pos = (double*)(__locals + 48);
+        double* j2tmat = (double*)(__locals + 72);
         double lt = 0;
         double ltcent = 0;
         double ltdiff = 0;
         double maxrad = 0;
-        double* negpos = (double*)(_locals + 144);
-        double* pnear = (double*)(_locals + 168);
+        double* negpos = (double*)(__locals + 144);
+        double* pnear = (double*)(__locals + 168);
         double prevet = 0;
         double prevlt = 0;
-        double* r2jmat = (double*)(_locals + 192);
-        double* radii = (double*)(_locals + 264);
+        double* r2jmat = (double*)(__locals + 192);
+        double* radii = (double*)(__locals + 264);
         double range = 0;
         double rayalt = 0;
         double refepc = 0;
         double reject = 0;
-        double* rpos = (double*)(_locals + 288);
+        double* rpos = (double*)(__locals + 288);
         double s = 0;
-        double* ssbost = (double*)(_locals + 312);
-        double* ssbtst = (double*)(_locals + 360);
-        double* stldir = (double*)(_locals + 408);
-        double* stlerr = (double*)(_locals + 432);
-        double* stltmp = (double*)(_locals + 456);
-        double* tpos = (double*)(_locals + 480);
-        double* trgdir = (double*)(_locals + 504);
-        double* xform = (double*)(_locals + 528);
+        double* ssbost = (double*)(__locals + 312);
+        double* ssbtst = (double*)(__locals + 360);
+        double* stldir = (double*)(__locals + 408);
+        double* stlerr = (double*)(__locals + 432);
+        double* stltmp = (double*)(__locals + 456);
+        double* tpos = (double*)(__locals + 480);
+        double* trgdir = (double*)(__locals + 504);
+        double* xform = (double*)(__locals + 528);
         int center = 0;
         int frcode = 0;
         int i = 0;
@@ -1183,8 +1183,8 @@ public unsafe partial class SpiceLib
         int uselt = 0;
         int usestl = 0;
         int xmit = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double dist_value = *dist;
@@ -1205,7 +1205,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 126160 /* "SRFXPT" */, 6);
+        _CHKIN_core(__text + 126160 /* "SRFXPT" */, 6);
 
         //
         // Nothing has been found yet.
@@ -1234,10 +1234,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            SETMSG(__text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1249,10 +1249,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            SETMSG(__text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1266,10 +1266,10 @@ public unsafe partial class SpiceLib
         //
         if (obscde == trgcde)
         {
-            SETMSG(_text + 79616 /* "In computing the surface intercept point, the observing body and target body are the same. Both are #." */, 102);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            SETMSG(__text + 79616 /* "In computing the surface intercept point, the observing body and target body are the same. Both are #." */, 102);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1287,27 +1287,27 @@ public unsafe partial class SpiceLib
         //
         // Check for stellar aberration in the aberration correction flag.
         //
-        usestl = Index(loccor, 15, _text + 126168 /* "+S" */, 2) > 0 ? 1 : 0;
+        usestl = Index(loccor, 15, __text + 126168 /* "+S" */, 2) > 0 ? 1 : 0;
 
         //
         // Now remove the stellar aberration component from the aberration
         // correction flag; we'll do our state lookups without stellar
         // aberration correction.
         //
-        REPMC(loccor, 15, _text + 126168 /* "+S" */, 2, _text + 488 /* " " */, 1, loccor, 15);
+        REPMC(loccor, 15, __text + 126168 /* "+S" */, 2, __text + 488 /* " " */, 1, loccor, 15);
 
         //
         // Decide whether the aberration correction is for received or
         // transmitted radiation.
         //
-        xmit = EQCHR(loccor, 1, _text + 144 /* "X" */, 1) ? 1 : 0;
+        xmit = EQCHR(loccor, 1, __text + 144 /* "X" */, 1) ? 1 : 0;
 
         //
         // Decide what sort of light time correction has been requested.
         //
-        usecn = (IsEqual(loccor, 2, _text + 110080 /* "CN" */, 2)) || (IsEqual(loccor, 3, _text + 110112 /* "XCN" */, 3)) ? 1 : 0;
+        usecn = (IsEqual(loccor, 2, __text + 110080 /* "CN" */, 2)) || (IsEqual(loccor, 3, __text + 110112 /* "XCN" */, 3)) ? 1 : 0;
 
-        uselt = usecn != 0 || (IsEqual(loccor, 2, _text + 110072 /* "LT" */, 2)) || (IsEqual(loccor, 3, _text + 110096 /* "XLT" */, 3)) ? 1 : 0;
+        uselt = usecn != 0 || (IsEqual(loccor, 2, __text + 110072 /* "LT" */, 2)) || (IsEqual(loccor, 3, __text + 110096 /* "XLT" */, 3)) ? 1 : 0;
 
         //
         // Get the sign S prefixing LT in the expression for TRGEPC.
@@ -1339,10 +1339,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72488 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            SETMSG(__text + 72488 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1399,7 +1399,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1411,10 +1411,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 126176 /* "Reference frame # is not recognized by the SPICE frame subsystem.  Possibly a required frame definition kernel has not been loaded." */, 131);
-            _ERRCH_core(_text + 992 /* "#" */, 1, dref, dref_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            SETMSG(__text + 126176 /* "Reference frame # is not recognized by the SPICE frame subsystem.  Possibly a required frame definition kernel has not been loaded." */, 131);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dref, dref_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1464,12 +1464,12 @@ public unsafe partial class SpiceLib
             // Find the light time from the observer to the center of
             // frame DREF.
             //
-            SPKEZP(&center, et, _text + 2944 /* "J2000" */, 5, loccor, 15, &obscde, rpos, &ltcent);
+            SPKEZP(&center, et, __text + 2944 /* "J2000" */, 5, loccor, 15, &obscde, rpos, &ltcent);
             et_value = *et;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                 *dist = dist_value;
                 *trgepc = trgepc_value;
                 *found = found_value;
@@ -1498,11 +1498,11 @@ public unsafe partial class SpiceLib
         // other hand, so we don't have to recompute J2DIR.  We need TRGDIR
         // in all cases.
         //
-        PXFORM(dref, dref_len, _text + 2944 /* "J2000" */, 5, &refepc, r2jmat);
+        PXFORM(dref, dref_len, __text + 2944 /* "J2000" */, 5, &refepc, r2jmat);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1517,12 +1517,12 @@ public unsafe partial class SpiceLib
         // frame.
         //
         *trgepc = trgepc_value;
-        PXFORM(_text + 2944 /* "J2000" */, 5, frname, 32, trgepc, j2tmat);
+        PXFORM(__text + 2944 /* "J2000" */, 5, frname, 32, trgepc, j2tmat);
         trgepc_value = *trgepc;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -1544,7 +1544,7 @@ public unsafe partial class SpiceLib
         // the solar system barycenter at ET.  We'll use this in
         // several places later.
         //
-        SPKSSB(&obscde, et, _text + 2944 /* "J2000" */, 5, ssbost);
+        SPKSSB(&obscde, et, __text + 2944 /* "J2000" */, 5, ssbost);
         et_value = *et;
 
         //
@@ -1639,7 +1639,7 @@ public unsafe partial class SpiceLib
         // Find the surface intercept point and distance from observer to
         // intercept point using the specified geometric definition.
         //
-        if (EQSTR(method, method_len, _text + 126312 /* "Ellipsoid" */, 9))
+        if (EQSTR(method, method_len, __text + 126312 /* "Ellipsoid" */, 9))
         {
             //
             // Find the surface intercept given the target epoch,
@@ -1657,7 +1657,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                 *dist = dist_value;
                 *trgepc = trgepc_value;
                 *found = found_value;
@@ -1682,9 +1682,9 @@ public unsafe partial class SpiceLib
                 // We've already ensured that observer and target are
                 // distinct, so this should be a very unusual occurrence.
                 //
-                SETMSG(_text + 126328 /* "Observer-target distance is zero." */, 33);
-                SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-                _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                SETMSG(__text + 126328 /* "Observer-target distance is zero." */, 33);
+                SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+                _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                 *dist = dist_value;
                 *trgepc = trgepc_value;
                 *found = found_value;
@@ -1697,7 +1697,7 @@ public unsafe partial class SpiceLib
                 //
                 // Compute the arc sine with SPICE error checking.
                 //
-                reject = DASINE(Arg(&_d1, margin * maxrad / range), Arg(&_d2, rndtol));
+                reject = DASINE(Arg(&__d1, margin * maxrad / range), Arg(&__d2, rndtol));
 
                 VMINUS(obspos, negpos);
 
@@ -1708,7 +1708,7 @@ public unsafe partial class SpiceLib
                     // for a solution to exist, even with a better light time
                     // estimate.
                     //
-                    _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                    _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                     *dist = dist_value;
                     *trgepc = trgepc_value;
                     *found = found_value;
@@ -1726,7 +1726,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                 *dist = dist_value;
                 *trgepc = trgepc_value;
                 *found = found_value;
@@ -1747,7 +1747,7 @@ public unsafe partial class SpiceLib
                     dist_value = _VDIST_core(obspos, spoint);
                 }
 
-                _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                 *dist = dist_value;
                 *trgepc = trgepc_value;
                 *found = found_value;
@@ -1798,12 +1798,12 @@ public unsafe partial class SpiceLib
                     // the solar system barycenter at the target epoch.
                     //
                     *trgepc = trgepc_value;
-                    SPKSSB(&trgcde, trgepc, _text + 2944 /* "J2000" */, 5, ssbtst);
+                    SPKSSB(&trgcde, trgepc, __text + 2944 /* "J2000" */, 5, ssbtst);
                     trgepc_value = *trgepc;
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                        _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                         *dist = dist_value;
                         *trgepc = trgepc_value;
                         *found = found_value;
@@ -1818,12 +1818,12 @@ public unsafe partial class SpiceLib
                     //
                     VSUB(ssbost, ssbtst, j2pos);
                     *trgepc = trgepc_value;
-                    PXFORM(_text + 2944 /* "J2000" */, 5, frname, 32, trgepc, xform);
+                    PXFORM(__text + 2944 /* "J2000" */, 5, frname, 32, trgepc, xform);
                     trgepc_value = *trgepc;
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                        _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                         *dist = dist_value;
                         *trgepc = trgepc_value;
                         *found = found_value;
@@ -1859,7 +1859,7 @@ public unsafe partial class SpiceLib
                 //
                 if (!(found_value != 0))
                 {
-                    _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                    _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                     *dist = dist_value;
                     *trgepc = trgepc_value;
                     *found = found_value;
@@ -1893,7 +1893,7 @@ public unsafe partial class SpiceLib
             // Get the J2000-relative state of the observer relative to
             // the solar system barycenter at ET.
             //
-            SPKSSB(&obscde, et, _text + 2944 /* "J2000" */, 5, ssbost);
+            SPKSSB(&obscde, et, __text + 2944 /* "J2000" */, 5, ssbost);
             et_value = *et;
 
             //
@@ -1916,12 +1916,12 @@ public unsafe partial class SpiceLib
                 // the solar system barycenter at the target epoch.
                 //
                 *trgepc = trgepc_value;
-                SPKSSB(&trgcde, trgepc, _text + 2944 /* "J2000" */, 5, ssbtst);
+                SPKSSB(&trgcde, trgepc, __text + 2944 /* "J2000" */, 5, ssbtst);
                 trgepc_value = *trgepc;
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                    _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                     *dist = dist_value;
                     *trgepc = trgepc_value;
                     *found = found_value;
@@ -1936,12 +1936,12 @@ public unsafe partial class SpiceLib
                 //
                 VSUB(ssbost, ssbtst, j2pos);
                 *trgepc = trgepc_value;
-                PXFORM(_text + 2944 /* "J2000" */, 5, frname, 32, trgepc, xform);
+                PXFORM(__text + 2944 /* "J2000" */, 5, frname, 32, trgepc, xform);
                 trgepc_value = *trgepc;
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                    _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                     *dist = dist_value;
                     *trgepc = trgepc_value;
                     *found = found_value;
@@ -1974,7 +1974,7 @@ public unsafe partial class SpiceLib
                 //
                 if (!(found_value != 0))
                 {
-                    _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+                    _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
                     *dist = dist_value;
                     *trgepc = trgepc_value;
                     *found = found_value;
@@ -2004,8 +2004,8 @@ public unsafe partial class SpiceLib
                 // variable doesn't solve the problem, because that variable
                 // can be optimized out of existence.
                 //
-                ltdiff = Math.Abs(TOUCHD(Arg(&_d1, lt - prevlt)));
-                etdiff = Math.Abs(TOUCHD(Arg(&_d1, trgepc_value - prevet)));
+                ltdiff = Math.Abs(TOUCHD(Arg(&__d1, lt - prevlt)));
+                etdiff = Math.Abs(TOUCHD(Arg(&__d1, trgepc_value - prevet)));
                 prevlt = lt;
                 prevet = trgepc_value;
                 i = i + 1;
@@ -2013,10 +2013,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 1336 /* "The computation method # was not recognized. " */, 45);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+            SETMSG(__text + 1336 /* "The computation method # was not recognized. " */, 45);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
             *dist = dist_value;
             *trgepc = trgepc_value;
             *found = found_value;
@@ -2027,7 +2027,7 @@ public unsafe partial class SpiceLib
         //
         // FOUND, SPOINT, TRGEPC, and DIST have been set at this point.
         //
-        _CHKOUT_core(_text + 126160 /* "SRFXPT" */, 6);
+        _CHKOUT_core(__text + 126160 /* "SRFXPT" */, 6);
         *dist = dist_value;
         *trgepc = trgepc_value;
         *found = found_value;
@@ -2039,14 +2039,14 @@ public unsafe partial class SpiceLib
     private void _SRFXPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
     {
         // SRFXPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFXPT_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

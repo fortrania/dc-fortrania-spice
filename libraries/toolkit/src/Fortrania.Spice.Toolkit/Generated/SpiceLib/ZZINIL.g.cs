@@ -212,7 +212,7 @@ public unsafe partial class SpiceLib
         // SPICELIB routines.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int imprvd = 2;
         const int afspc = 1;
         double adel = 0;
@@ -264,7 +264,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 226296 /* "ZZINIL" */, 6);
+        CHKIN(__text + 226296 /* "ZZINIL" */, 6);
 
         //
         // This code block replaces the call:
@@ -347,10 +347,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 226304 /* "Unknown value for OPMODE. Value # not coded in zzsgp4.inc." */, 58);
-            ERRINT(_text + 992 /* "#" */, 1, opmode);
-            SIGERR(_text + 226368 /* "SPICE(UNKNOWNMODE)" */, 18);
-            CHKOUT(_text + 226296 /* "ZZINIL" */, 6);
+            SETMSG(__text + 226304 /* "Unknown value for OPMODE. Value # not coded in zzsgp4.inc." */, 58);
+            ERRINT(__text + 992 /* "#" */, 1, opmode);
+            SIGERR(__text + 226368 /* "SPICE(UNKNOWNMODE)" */, 18);
+            CHKOUT(__text + 226296 /* "ZZINIL" */, 6);
             *no = no_value;
             *ao = ao_value;
             *con42 = con42_value;
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
             gsto_value = gsto_value + TWOPI();
         }
 
-        CHKOUT(_text + 226296 /* "ZZINIL" */, 6);
+        CHKOUT(__text + 226296 /* "ZZINIL" */, 6);
 
         *no = no_value;
         *ao = ao_value;

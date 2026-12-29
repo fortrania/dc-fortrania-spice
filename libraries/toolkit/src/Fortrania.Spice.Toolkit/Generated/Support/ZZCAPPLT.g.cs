@@ -189,7 +189,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int bl = 0;
         int br = 0;
         int i = 0;
@@ -209,18 +209,18 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 58984 /* "ZZCAPPLT" */, 8);
+        _SpiceLib.CHKIN(__text + 58984 /* "ZZCAPPLT" */, 8);
 
         //
         // Check column dimensions.
         //
         if (ncols_value < 2)
         {
-            _SpiceLib.SETMSG(_text + 59000 /* "Grid must have at least two columns but NCOLSS is #." */, 52);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, ncols);
+            _SpiceLib.SETMSG(__text + 59000 /* "Grid must have at least two columns but NCOLSS is #." */, 52);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, ncols);
             ncols_value = *ncols;
-            _SpiceLib.SIGERR(_text + 59056 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _SpiceLib.CHKOUT(_text + 58984 /* "ZZCAPPLT" */, 8);
+            _SpiceLib.SIGERR(__text + 59056 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _SpiceLib.CHKOUT(__text + 58984 /* "ZZCAPPLT" */, 8);
             *np = np_value;
             return;
         }
@@ -244,8 +244,8 @@ public unsafe partial class Support
         //
         np_value = 0;
 
-        int _last1 = ub;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ub;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (north_value != 0)
             {
@@ -325,7 +325,7 @@ public unsafe partial class Support
         // The plate and vertex counts and arrays have been
         // assigned.
         //
-        _SpiceLib.CHKOUT(_text + 58984 /* "ZZCAPPLT" */, 8);
+        _SpiceLib.CHKOUT(__text + 58984 /* "ZZCAPPLT" */, 8);
         *np = np_value;
         return;
     }

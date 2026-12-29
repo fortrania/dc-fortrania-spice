@@ -157,41 +157,41 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-12;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[360];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[360];
+            __locals = __onStack;
         }
-        byte* title = _locals + 120;
+        byte* title = __locals + 120;
         double alt = 0;
         double emissn = 0;
         double et = 0;
-        double* exppnt = (double*)_locals;
+        double* exppnt = (double*)__locals;
         double f = 0;
         double lat = 0;
         double lon = 0;
         double lt = 0;
         double phase = 0;
         double rad = 0;
-        double* radii = (double*)(_locals + 24);
+        double* radii = (double*)(__locals + 24);
         double re = 0;
         double rp = 0;
         double solar = 0;
-        double* spoint = (double*)(_locals + 48);
+        double* spoint = (double*)(__locals + 48);
         double sunalt = 0;
         double sunlat = 0;
         double sunlon = 0;
         double sunrad = 0;
-        double* sunsta = (double*)(_locals + 72);
+        double* sunsta = (double*)(__locals + 72);
         int dim = 0;
         int handle = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Initial values
@@ -200,82 +200,82 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 189712 /* "F_GE01" */, 6);
+        _TestUtil.TOPEN(__text + 189712 /* "F_GE01" */, 6);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 189720 /* "Setup:  load kernels." */, 21);
+        _TestUtil.TCASE(__text + 189720 /* "Setup:  load kernels." */, 21);
 
         //
         // Leapseconds:  Note that the LSK is deleted after loading, so we
         // don't have to clean it up later.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create and load a PCK file. Delete the file afterwards.
         //
-        _TestUtil.TSTPCK(_text + 4328 /* PCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 4328 /* PCK = "test.tpc" */, 8, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil._TSTSPK_core(_text + 4312 /* SPK = "test.bsp" */, 8, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 4312 /* SPK = "test.bsp" */, 8, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 189744 /* "Test SUBPT.  Find the sub-solar point of the sun on the Earth using the INTERCEPT definition." */, 93);
+        Assign(title, 240, __text + 189744 /* "Test SUBPT.  Find the sub-solar point of the sun on the Earth using the INTERCEPT definition." */, 93);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SUBPT(_text + 174584 /* "INTERCEPT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 174584 /* "INTERCEPT" */, 9, __text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECLAT(spoint, &rad, &lon, &lat);
 
         //
         // Get the state of the sun in Earth bodyfixed coordinates at ET.
         //
-        _SpiceLib.SPKGEO(Arg(&_i1, 10), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 399), sunsta, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKGEO(Arg(&__i1, 10), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 399), sunsta, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECLAT(sunsta, &sunrad, &sunlon, &sunlat);
 
         //
         // Make sure the directional coordinates match up.
         //
-        _TestUtil._CHCKSD_core(_text + 189856 /* "Sub point lon" */, 13, &lon, _text + 3432 /* "~" */, 1, &sunlon, Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 189872 /* "Sub point lat" */, 13, &lat, _text + 3432 /* "~" */, 1, &sunlat, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 189856 /* "Sub point lon" */, 13, &lon, __text + 3432 /* "~" */, 1, &sunlon, Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 189872 /* "Sub point lat" */, 13, &lat, __text + 3432 /* "~" */, 1, &sunlat, Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 189888 /* "Test SUBPT.  Find the sub-solar point of the sun on the Earth using the NEAR POINT definition." */, 94);
+        Assign(title, 240, __text + 189888 /* "Test SUBPT.  Find the sub-solar point of the sun on the Earth using the NEAR POINT definition." */, 94);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure that strings representing integers are parsed correctly.
         //
-        _SpiceLib.SUBPT(_text + 145680 /* "NEAR POINT" */, 10, _text + 5728 /* "399" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 189984 /* "10" */, 2, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 145680 /* "NEAR POINT" */, 10, __text + 5728 /* "399" */, 3, &et, __text + 5248 /* "NONE" */, 4, __text + 189984 /* "10" */, 2, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We'll need the radii of the earth.
         //
-        _SpiceLib.BODVRD(_text + 5064 /* "EARTH" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &dim, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 5064 /* "EARTH" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &dim, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         re = radii[0];
         rp = radii[2];
@@ -283,22 +283,22 @@ public unsafe partial class TSpiceMain
         f = (re - rp) / re;
 
         _SpiceLib.RECGEO(spoint, &re, &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the state of the sun in Earth bodyfixed coordinates at ET.
         //
-        _SpiceLib.SPKGEO(Arg(&_i1, 10), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 399), sunsta, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKGEO(Arg(&__i1, 10), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 399), sunsta, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECGEO(sunsta, &re, &f, &sunlon, &sunlat, &sunalt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure the directional coordinates match up.
         //
-        _TestUtil._CHCKSD_core(_text + 189856 /* "Sub point lon" */, 13, &lon, _text + 3432 /* "~" */, 1, &sunlon, Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 189872 /* "Sub point lat" */, 13, &lat, _text + 3432 /* "~" */, 1, &sunlat, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 189856 /* "Sub point lon" */, 13, &lon, __text + 3432 /* "~" */, 1, &sunlon, Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 189872 /* "Sub point lat" */, 13, &lat, __text + 3432 /* "~" */, 1, &sunlat, Arg(&__d1, tight), ok);
 
         //
         // SUBPT error cases:
@@ -307,34 +307,34 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 189992 /* "Invalid method." */, 15);
+        _TestUtil.TCASE(__text + 189992 /* "Invalid method." */, 15);
 
-        _SpiceLib.SUBPT(_text + 190008 /* "NARPOINT" */, 8, _text + 5728 /* "399" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 189984 /* "10" */, 2, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 190024 /* "SPICE(DUBIOUSMETHOD)" */, 20, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 190048 /* "Invalid observer name." */, 22);
-
-        _SpiceLib.SUBPT(_text + 190072 /* "Nearpoint" */, 9, _text + 5848 /* "earth" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 190088 /* "sn" */, 2, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.SUBPT(__text + 190008 /* "NARPOINT" */, 8, __text + 5728 /* "399" */, 3, &et, __text + 5248 /* "NONE" */, 4, __text + 189984 /* "10" */, 2, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 190024 /* "SPICE(DUBIOUSMETHOD)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 138504 /* "Invalid target name." */, 20);
+        _TestUtil.TCASE(__text + 190048 /* "Invalid observer name." */, 22);
 
-        _SpiceLib.SUBPT(_text + 190072 /* "Nearpoint" */, 9, _text + 190096 /* "erth" */, 4, &et, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.SUBPT(__text + 190072 /* "Nearpoint" */, 9, __text + 5848 /* "earth" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 190088 /* "sn" */, 2, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 190112 /* "Observer is target." */, 19);
+        _TestUtil.TCASE(__text + 138504 /* "Invalid target name." */, 20);
 
-        _SpiceLib.SUBPT(_text + 190072 /* "Nearpoint" */, 9, _text + 5848 /* "earth" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 5848 /* "earth" */, 5, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.SUBPT(__text + 190072 /* "Nearpoint" */, 9, __text + 190096 /* "erth" */, 4, &et, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 190112 /* "Observer is target." */, 19);
+
+        _SpiceLib.SUBPT(__text + 190072 /* "Nearpoint" */, 9, __text + 5848 /* "earth" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 5848 /* "earth" */, 5, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         //     ILLUM tests follow.
@@ -342,46 +342,46 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 190136 /* "Test ILLUM.  Find the illumination angles on the earth as seen from the moon, evaluated at the sub-moon point (NEARPOINT method)." */, 129);
+        Assign(title, 240, __text + 190136 /* "Test ILLUM.  Find the illumination angles on the earth as seen from the moon, evaluated at the sub-moon point (NEARPOINT method)." */, 129);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SUBPT(_text + 190072 /* "Nearpoint" */, 9, _text + 5848 /* "earth" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 190272 /* "moon" */, 4, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 190072 /* "Nearpoint" */, 9, __text + 5848 /* "earth" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 190272 /* "moon" */, 4, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ILLUM(_text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 5056 /* "MOON" */, 4, spoint, &phase, &solar, &emissn);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ILLUM(__text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 5056 /* "MOON" */, 4, spoint, &phase, &solar, &emissn);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We should have an emission angle of zero.
         //
-        _TestUtil._CHCKSD_core(_text + 190280 /* "Emission angle" */, 14, &emissn, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 190280 /* "Emission angle" */, 14, &emissn, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // The phase angle should match the solar incidence angle.
         //
-        _TestUtil._CHCKSD_core(_text + 190296 /* "Phase angle" */, 11, &phase, _text + 3432 /* "~" */, 1, &solar, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 190296 /* "Phase angle" */, 11, &phase, __text + 3432 /* "~" */, 1, &solar, Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 190312 /* "Repeat tests with integer codes." */, 32);
+        _TestUtil.TCASE(__text + 190312 /* "Repeat tests with integer codes." */, 32);
 
-        _SpiceLib.SUBPT(_text + 190072 /* "Nearpoint" */, 9, _text + 5728 /* "399" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 190352 /* "301" */, 3, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 190072 /* "Nearpoint" */, 9, __text + 5728 /* "399" */, 3, &et, __text + 5248 /* "NONE" */, 4, __text + 190352 /* "301" */, 3, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ILLUM(_text + 5728 /* "399" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 190352 /* "301" */, 3, spoint, &phase, &solar, &emissn);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ILLUM(__text + 5728 /* "399" */, 3, &et, __text + 5248 /* "NONE" */, 4, __text + 190352 /* "301" */, 3, spoint, &phase, &solar, &emissn);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We should have an emission angle of zero.
         //
-        _TestUtil._CHCKSD_core(_text + 190280 /* "Emission angle" */, 14, &emissn, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 190280 /* "Emission angle" */, 14, &emissn, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // The phase angle should match the solar incidence angle.
         //
-        _TestUtil._CHCKSD_core(_text + 190296 /* "Phase angle" */, 11, &phase, _text + 3432 /* "~" */, 1, &solar, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 190296 /* "Phase angle" */, 11, &phase, __text + 3432 /* "~" */, 1, &solar, Arg(&__d1, tight), ok);
 
         //
         //     Now make the sun the observer:  test the solar incidence
@@ -390,25 +390,25 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 190360 /* "Test ILLUM.  Find the illumination angles on the earth as seen from the sun, evaluated at the sub-sun point (NEARPOINT method)." */, 127);
+        Assign(title, 240, __text + 190360 /* "Test ILLUM.  Find the illumination angles on the earth as seen from the sun, evaluated at the sub-sun point (NEARPOINT method)." */, 127);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SUBPT(_text + 190072 /* "Nearpoint" */, 9, _text + 5848 /* "earth" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, spoint, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 190072 /* "Nearpoint" */, 9, __text + 5848 /* "earth" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, spoint, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ILLUM(_text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ILLUM(__text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We should have an solar incidence angle of zero.
         //
-        _TestUtil._CHCKSD_core(_text + 190488 /* "Solar inc. angle" */, 16, &solar, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 190488 /* "Solar inc. angle" */, 16, &solar, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // The phase angle should match the solar incidence angle.
         //
-        _TestUtil._CHCKSD_core(_text + 190296 /* "Phase angle" */, 11, &phase, _text + 3432 /* "~" */, 1, &solar, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 190296 /* "Phase angle" */, 11, &phase, __text + 3432 /* "~" */, 1, &solar, Arg(&__d1, tight), ok);
 
         //
         //     ILLUM error cases:
@@ -416,34 +416,34 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 190048 /* "Invalid observer name." */, 22);
+        _TestUtil.TCASE(__text + 190048 /* "Invalid observer name." */, 22);
 
-        _SpiceLib.ILLUM(_text + 5848 /* "earth" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 190512 /* "son" */, 3, spoint, &phase, &solar, &emissn);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 138504 /* "Invalid target name." */, 20);
-
-        _SpiceLib.ILLUM(_text + 190096 /* "erth" */, 4, &et, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.ILLUM(__text + 5848 /* "earth" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 190512 /* "son" */, 3, spoint, &phase, &solar, &emissn);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 190112 /* "Observer is target." */, 19);
+        _TestUtil.TCASE(__text + 138504 /* "Invalid target name." */, 20);
 
-        _SpiceLib.ILLUM(_text + 138264 /* "SUN" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ILLUM(__text + 190096 /* "erth" */, 4, &et, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 190520 /* "No body-fixed frame associated with target." */, 43);
+        _TestUtil.TCASE(__text + 190112 /* "Observer is target." */, 19);
 
-        _SpiceLib.ILLUM(_text + 190568 /* "mars express" */, 12, &et, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        _SpiceLib.ILLUM(__text + 138264 /* "SUN" */, 3, &et, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 190520 /* "No body-fixed frame associated with target." */, 43);
+
+        _SpiceLib.ILLUM(__text + 190568 /* "mars express" */, 12, &et, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, spoint, &phase, &solar, &emissn);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
 
         //
         //     SUBSOL tests follow.
@@ -451,117 +451,117 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 190600 /* "Test SUBSOL.  Find the sub-solar point of the sun on the Earth using the NEARPOINT definition." */, 94);
+        Assign(title, 240, __text + 190600 /* "Test SUBSOL.  Find the sub-solar point of the sun on the Earth using the NEARPOINT definition." */, 94);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SUBSOL(_text + 190696 /* "NEARPOINT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBSOL(__text + 190696 /* "NEARPOINT" */, 9, __text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SUBPT(_text + 190696 /* "NEARPOINT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, exppnt, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 190696 /* "NEARPOINT" */, 9, __text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, exppnt, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECLAT(spoint, &rad, &lon, &lat);
 
         //
         // Make sure the surface points match up.
         //
-        _TestUtil._CHCKAD_core(_text + 190712 /* "Geometric sub solar point" */, 25, spoint, _text + 3584 /* "~~/" */, 3, exppnt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 190712 /* "Geometric sub solar point" */, 25, spoint, __text + 3584 /* "~~/" */, 3, exppnt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 190744 /* "Test SUBSOL.  Repeat test using integer codes." */, 46);
+        Assign(title, 240, __text + 190744 /* "Test SUBSOL.  Repeat test using integer codes." */, 46);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SUBSOL(_text + 190696 /* "NEARPOINT" */, 9, _text + 5728 /* "399" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 189984 /* "10" */, 2, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBSOL(__text + 190696 /* "NEARPOINT" */, 9, __text + 5728 /* "399" */, 3, &et, __text + 5248 /* "NONE" */, 4, __text + 189984 /* "10" */, 2, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SUBPT(_text + 190696 /* "NEARPOINT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, exppnt, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 190696 /* "NEARPOINT" */, 9, __text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, exppnt, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECLAT(spoint, &rad, &lon, &lat);
 
         //
         // Make sure the surface points match up.
         //
-        _TestUtil._CHCKAD_core(_text + 190712 /* "Geometric sub solar point" */, 25, spoint, _text + 3584 /* "~~/" */, 3, exppnt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 190712 /* "Geometric sub solar point" */, 25, spoint, __text + 3584 /* "~~/" */, 3, exppnt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 190792 /* "Test SUBSOL.  Find the sub-solar point of the sun on the Earth using the INTERCEPT definition." */, 94);
+        Assign(title, 240, __text + 190792 /* "Test SUBSOL.  Find the sub-solar point of the sun on the Earth using the INTERCEPT definition." */, 94);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SUBSOL(_text + 174584 /* "INTERCEPT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBSOL(__text + 174584 /* "INTERCEPT" */, 9, __text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SUBPT(_text + 174584 /* "INTERCEPT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, exppnt, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SUBPT(__text + 174584 /* "INTERCEPT" */, 9, __text + 5064 /* "EARTH" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, exppnt, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECLAT(spoint, &rad, &lon, &lat);
 
         //
         // Make sure the surface points match up.
         //
-        _TestUtil._CHCKAD_core(_text + 190712 /* "Geometric sub solar point" */, 25, spoint, _text + 3584 /* "~~/" */, 3, exppnt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 190712 /* "Geometric sub solar point" */, 25, spoint, __text + 3584 /* "~~/" */, 3, exppnt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 189992 /* "Invalid method." */, 15);
+        _TestUtil.TCASE(__text + 189992 /* "Invalid method." */, 15);
 
-        _SpiceLib.SUBSOL(_text + 190008 /* "NARPOINT" */, 8, _text + 5728 /* "399" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 189984 /* "10" */, 2, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 190024 /* "SPICE(DUBIOUSMETHOD)" */, 20, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 190048 /* "Invalid observer name." */, 22);
-
-        _SpiceLib.SUBSOL(_text + 190072 /* "Nearpoint" */, 9, _text + 5848 /* "earth" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 190088 /* "sn" */, 2, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.SUBSOL(__text + 190008 /* "NARPOINT" */, 8, __text + 5728 /* "399" */, 3, &et, __text + 5248 /* "NONE" */, 4, __text + 189984 /* "10" */, 2, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 190024 /* "SPICE(DUBIOUSMETHOD)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 138504 /* "Invalid target name." */, 20);
+        _TestUtil.TCASE(__text + 190048 /* "Invalid observer name." */, 22);
 
-        _SpiceLib.SUBSOL(_text + 190072 /* "Nearpoint" */, 9, _text + 190096 /* "erth" */, 4, &et, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 190112 /* "Observer is target." */, 19);
-
-        _SpiceLib.SUBSOL(_text + 190072 /* "Nearpoint" */, 9, _text + 5848 /* "earth" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 5848 /* "earth" */, 5, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
-
-        //
-        //
+        _SpiceLib.SUBSOL(__text + 190072 /* "Nearpoint" */, 9, __text + 5848 /* "earth" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 190088 /* "sn" */, 2, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 138504 /* "Invalid target name." */, 20);
+
+        _SpiceLib.SUBSOL(__text + 190072 /* "Nearpoint" */, 9, __text + 190096 /* "erth" */, 4, &et, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 190112 /* "Observer is target." */, 19);
+
+        _SpiceLib.SUBSOL(__text + 190072 /* "Nearpoint" */, 9, __text + 5848 /* "earth" */, 5, &et, __text + 5248 /* "NONE" */, 4, __text + 5848 /* "earth" */, 5, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+
+        //
+        //
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 4312 /* SPK = "test.bsp" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 4312 /* SPK = "test.bsp" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // Close out the test family.
         //
@@ -573,14 +573,14 @@ public unsafe partial class TSpiceMain
     private void _F_GE01_scoped(int* ok)
     {
         // F_GE01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_GE01_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

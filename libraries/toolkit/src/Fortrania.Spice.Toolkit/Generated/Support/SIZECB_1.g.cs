@@ -152,7 +152,7 @@ public unsafe partial class Support
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int sizecb_1 = 0;
 
         //
@@ -170,7 +170,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 54808 /* "SIZECB_1" */, 8);
+            _SpiceLib.CHKIN(__text + 54808 /* "SIZECB_1" */, 8);
         }
 
         //
@@ -178,7 +178,7 @@ public unsafe partial class Support
         //
         sizecb_1 = DIMCB_1(buffer, buffer_len) * buffer_len;
 
-        _SpiceLib.CHKOUT(_text + 54808 /* "SIZECB_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 54808 /* "SIZECB_1" */, 8);
         return sizecb_1;
     }
 }

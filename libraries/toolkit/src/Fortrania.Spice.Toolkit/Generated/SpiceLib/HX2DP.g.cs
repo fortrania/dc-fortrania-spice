@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HX2DP()
     {
-        byte* _state = _stateMemory.Allocate(440);
-        double* dpval = (double*)(_state + 0);
-        int* first = (int*)(_state + 432);
+        byte* __state = _stateMemory.Allocate(440);
+        double* dpval = (double*)(__state + 0);
+        int* first = (int*)(__state + 432);
         dpval[1] = 1.0;
         dpval[2] = 2.0;
         dpval[3] = 3.0;
@@ -52,8 +52,8 @@ public unsafe partial class SpiceLib
         dpval[14] = 14.0;
         dpval[15] = 15.0;
         first[0] = 1;
-        _state_HX2DP = _state;
-        return _state;
+        _state_HX2DP = __state;
+        return __state;
     }
 
     // $Procedure HX2DP ( Hexadecimal string to d.p. number )
@@ -496,40 +496,40 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double invbas = 0.0625;
         const int maxman = 31;
         const double @base = 16.0;
-        byte* _state = _state_HX2DP;
-        if (_state == null)
+        byte* __state = _state_HX2DP;
+        if (__state == null)
         {
-            _state = _load_HX2DP();
+            __state = _load_HX2DP();
         }
-        double* dpval = (double*)(_state + 0);
-        double* maxdp = (double*)(_state + 128);
-        double* mindp = (double*)(_state + 136);
-        double* scales = (double*)(_state + 144);
-        int* digbeg = (int*)(_state + 392);
-        int* digend = (int*)(_state + 396);
-        int* iexpch = (int*)(_state + 400);
-        int* iminus = (int*)(_state + 404);
-        int* iplus = (int*)(_state + 408);
-        int* ispace = (int*)(_state + 412);
-        int* lccbeg = (int*)(_state + 416);
-        int* lccend = (int*)(_state + 420);
-        int* uccbeg = (int*)(_state + 424);
-        int* uccend = (int*)(_state + 428);
-        int* first = (int*)(_state + 432);
+        double* dpval = (double*)(__state + 0);
+        double* maxdp = (double*)(__state + 128);
+        double* mindp = (double*)(__state + 136);
+        double* scales = (double*)(__state + 144);
+        int* digbeg = (int*)(__state + 392);
+        int* digend = (int*)(__state + 396);
+        int* iexpch = (int*)(__state + 400);
+        int* iminus = (int*)(__state + 404);
+        int* iplus = (int*)(__state + 408);
+        int* ispace = (int*)(__state + 412);
+        int* lccbeg = (int*)(__state + 416);
+        int* lccend = (int*)(__state + 420);
+        int* uccbeg = (int*)(__state + 424);
+        int* uccend = (int*)(__state + 428);
+        int* first = (int*)(__state + 432);
         double tmpnum = 0;
         int i = 0;
         int iexpon = 0;
-        byte* _locals = _region.Start + 23024;
+        byte* __locals = _region.Start + 23024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        int* ival = (int*)_locals;
+        int* ival = (int*)__locals;
         int letter = 0;
         int ndigit = 0;
         int positn = 0;
@@ -538,7 +538,7 @@ public unsafe partial class SpiceLib
         int more = 0;
         int negtiv = 0;
         int fndexp = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int error_value = *error;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -612,20 +612,20 @@ public unsafe partial class SpiceLib
             // hexadecimal digits, the space, the plus sign, and the minus
             // sign in the character sequence.
             //
-            digbeg_value = (int)(_text + 22080 /* "0" */)[0];
-            digend_value = (int)(_text + 71664 /* "9" */)[0];
-            uccbeg_value = (int)_text /* "A" */[0];
-            uccend_value = (int)(_text + 96 /* "F" */)[0];
-            lccbeg_value = (int)(_text + 8 /* "a" */)[0];
-            lccend_value = (int)(_text + 53400 /* "f" */)[0];
-            iminus_value = (int)(_text + 38184 /* "-" */)[0];
-            iplus_value = (int)(_text + 38176 /* "+" */)[0];
-            ispace_value = (int)(_text + 488 /* " " */)[0];
+            digbeg_value = (int)(__text + 22080 /* "0" */)[0];
+            digend_value = (int)(__text + 71664 /* "9" */)[0];
+            uccbeg_value = (int)__text /* "A" */[0];
+            uccend_value = (int)(__text + 96 /* "F" */)[0];
+            lccbeg_value = (int)(__text + 8 /* "a" */)[0];
+            lccend_value = (int)(__text + 53400 /* "f" */)[0];
+            iminus_value = (int)(__text + 38184 /* "-" */)[0];
+            iplus_value = (int)(__text + 38176 /* "+" */)[0];
+            ispace_value = (int)(__text + 488 /* " " */)[0];
 
             //
             // Also get the integer value for the exponent character.
             //
-            iexpch_value = (int)(_text + 38024 /* EXPCHR = "^" */)[0];
+            iexpch_value = (int)(__text + 38024 /* EXPCHR = "^" */)[0];
 
             //
             // Initialize some boundary values for error checking while
@@ -647,10 +647,10 @@ public unsafe partial class SpiceLib
         //
         // If the string is blank, set the error flag and return immediately.
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
         {
             error_value = 1;
-            Assign(errmsg, errmsg_len, _text + 71672 /* "ERROR: A blank input string is not allowed." */, 43);
+            Assign(errmsg, errmsg_len, __text + 71672 /* "ERROR: A blank input string is not allowed." */, 43);
             *error = error_value;
             *maxdp = maxdp_value;
             *mindp = mindp_value;
@@ -671,7 +671,7 @@ public unsafe partial class SpiceLib
         //
         // Initialize a few other things.
         //
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         tmpnum = 0.0;
 
         //
@@ -702,7 +702,7 @@ public unsafe partial class SpiceLib
         {
             if (strend <= string_len)
             {
-                if (!IsEqual(@string + strend - 1, string_len - strend + 1, _text + 488 /* " " */, 1))
+                if (!IsEqual(@string + strend - 1, string_len - strend + 1, __text + 488 /* " " */, 1))
                 {
                     strend = strend + 1;
                 }
@@ -804,8 +804,8 @@ public unsafe partial class SpiceLib
             else
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
                 *error = error_value;
                 *maxdp = maxdp_value;
                 *mindp = mindp_value;
@@ -831,8 +831,8 @@ public unsafe partial class SpiceLib
             if (ndigit > maxman)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 71768 /* "ERROR: Too many digits in the mantissa (> #)." */, 45);
-                _REPMI_core(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_i1, maxman), errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 71768 /* "ERROR: Too many digits in the mantissa (> #)." */, 45);
+                _REPMI_core(errmsg, errmsg_len, __text + 992 /* "#" */, 1, Arg(&__i1, maxman), errmsg, errmsg_len);
                 *error = error_value;
                 *maxdp = maxdp_value;
                 *mindp = mindp_value;
@@ -897,7 +897,7 @@ public unsafe partial class SpiceLib
         else
         {
             error_value = 1;
-            Assign(errmsg, errmsg_len, _text + 71816 /* "ERROR: Missing exponent." */, 24);
+            Assign(errmsg, errmsg_len, __text + 71816 /* "ERROR: Missing exponent." */, 24);
             *error = error_value;
             *maxdp = maxdp_value;
             *mindp = mindp_value;
@@ -960,8 +960,8 @@ public unsafe partial class SpiceLib
             //
             // We do not check for any sort of underflow conditions.
             //
-            int _last2 = -iexpon;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = -iexpon;
+            for (i = 1; i <= __last2; i += 1)
             {
                 tmpnum = tmpnum * invbas;
             }
@@ -970,8 +970,8 @@ public unsafe partial class SpiceLib
         {
             if (negtiv != 0)
             {
-                int _last3 = iexpon;
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = iexpon;
+                for (i = 1; i <= __last3; i += 1)
                 {
                     if (tmpnum >= mindp_value)
                     {
@@ -980,7 +980,7 @@ public unsafe partial class SpiceLib
                     else
                     {
                         error_value = 1;
-                        Assign(errmsg, errmsg_len, _text + 71848 /* "ERROR: Number is too small to be represented." */, 45);
+                        Assign(errmsg, errmsg_len, __text + 71848 /* "ERROR: Number is too small to be represented." */, 45);
                         *error = error_value;
                         *maxdp = maxdp_value;
                         *mindp = mindp_value;
@@ -1001,8 +1001,8 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                int _last4 = iexpon;
-                for (i = 1; i <= _last4; i += 1)
+                int __last4 = iexpon;
+                for (i = 1; i <= __last4; i += 1)
                 {
                     if (tmpnum <= maxdp_value)
                     {
@@ -1011,7 +1011,7 @@ public unsafe partial class SpiceLib
                     else
                     {
                         error_value = 1;
-                        Assign(errmsg, errmsg_len, _text + 71896 /* "ERROR: Number is too large to be represented." */, 45);
+                        Assign(errmsg, errmsg_len, __text + 71896 /* "ERROR: Number is too large to be represented." */, 45);
                         *error = error_value;
                         *maxdp = maxdp_value;
                         *mindp = mindp_value;
@@ -1060,14 +1060,14 @@ public unsafe partial class SpiceLib
     private void _HX2DP_scoped(byte* @string, int string_len, double* number, int* error, byte* errmsg, int errmsg_len)
     {
         // HX2DP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _HX2DP_core(@string, string_len, number, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -249,14 +249,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double con = 0;
         double discrm = 0;
         double lin = 0;
         double scale = 0;
         double sqr = 0;
         int zeroed = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -271,7 +271,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 97832 /* "RQUAD" */, 5);
+            CHKIN(__text + 97832 /* "RQUAD" */, 5);
         }
 
         //
@@ -280,9 +280,9 @@ public unsafe partial class SpiceLib
         //
         if ((a_value == 0.0) && (b_value == 0.0))
         {
-            SETMSG(_text + 97840 /* "Both 1st and 2nd degree coefficients are zero." */, 46);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            CHKOUT(_text + 97832 /* "RQUAD" */, 5);
+            SETMSG(__text + 97840 /* "Both 1st and 2nd degree coefficients are zero." */, 46);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            CHKOUT(__text + 97832 /* "RQUAD" */, 5);
             return;
         }
 
@@ -395,10 +395,10 @@ public unsafe partial class SpiceLib
             // We set the second root equal to the first, rather than
             // leaving it undefined.
             //
-            MOVED(root1, Arg(&_i1, 2), root2);
+            MOVED(root1, Arg(&__i1, 2), root2);
         }
 
-        CHKOUT(_text + 97832 /* "RQUAD" */, 5);
+        CHKOUT(__text + 97832 /* "RQUAD" */, 5);
         return;
     }
 }

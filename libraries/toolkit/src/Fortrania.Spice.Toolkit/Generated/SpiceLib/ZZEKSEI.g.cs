@@ -176,16 +176,16 @@ public unsafe partial class SpiceLib
         //
 
         const int encsiz = 5;
-        byte* _locals = _region.Start + 5256;
+        byte* __locals = _region.Start + 5256;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* cval = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* cval = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Discovery error handling should be used in this utility.
@@ -198,7 +198,7 @@ public unsafe partial class SpiceLib
         //
         // Write the encoded value.
         //
-        DASUDC(handle, addrss, Arg(&_i1, *addrss + encsiz - 1), Arg(&_i2, 1), Arg(&_i3, encsiz), cval, 5);
+        DASUDC(handle, addrss, Arg(&__i1, *addrss + encsiz - 1), Arg(&__i2, 1), Arg(&__i3, encsiz), cval, 5);
 
         return;
     }
@@ -207,14 +207,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKSEI_scoped(int* handle, int* addrss, int* ival)
     {
         // ZZEKSEI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKSEI_core(handle, addrss, ival);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

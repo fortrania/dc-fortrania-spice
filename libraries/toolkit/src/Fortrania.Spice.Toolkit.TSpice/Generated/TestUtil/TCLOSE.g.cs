@@ -179,41 +179,41 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1360];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1360];
+            __locals = __onStack;
         }
-        byte* env = _locals;
-        byte* versn = _locals + 80;
-        byte* time = _locals + 160;
-        byte* time2 = _locals + 240;
-        byte* name = _locals + 320;
-        byte* messge = _locals + 352;
-        byte* file = _locals + 608;
-        byte* logfil = _locals + 863;
+        byte* env = __locals;
+        byte* versn = __locals + 80;
+        byte* time = __locals + 160;
+        byte* time2 = __locals + 240;
+        byte* name = __locals + 320;
+        byte* messge = __locals + 352;
+        byte* file = __locals + 608;
+        byte* logfil = __locals + 863;
         int nfail = 0;
         int ncase = 0;
         int failur = 0;
         int dummy = 0;
         int ok = 0;
-        byte* good = _locals + 1118;
-        byte* bad = _locals + 1238;
-        int _i1 = 0;
+        byte* good = __locals + 1118;
+        byte* bad = __locals + 1238;
+        int __i1 = 0;
 
         //
         // See if exceptions were examined in the last test case.
         //
-        if (ISOFF(_text + 5992 /* "CHCKXC" */, 6))
+        if (ISOFF(__text + 5992 /* "CHCKXC" */, 6))
         {
-            _CHCKXC_core(Arg(&_i1, 0), _text + 248 /* " " */, 1, &ok);
-            dummy = SETOFF(_text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
+            _CHCKXC_core(Arg(&__i1, 0), __text + 248 /* " " */, 1, &ok);
+            dummy = SETOFF(__text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
         }
 
         _SpiceLib.RESET();
-        _SpiceLib.ERRDEV(_text + 22552 /* "SET" */, 3, _text + 22648 /* "NULL" */, 4);
+        _SpiceLib.ERRDEV(__text + 22552 /* "SET" */, 3, __text + 22648 /* "NULL" */, 4);
 
         TSTSTY(good, 120, bad, 120);
 
@@ -244,30 +244,30 @@ public unsafe partial class TestUtil
 
         if (ok != 0)
         {
-            Assign(messge, 256, _text + 22656 /* "Passed  --- Test Family: " */, 25);
-            _SpiceLib.SUFFIX(name, 32, Arg(&_i1, 1), messge, 256);
+            Assign(messge, 256, __text + 22656 /* "Passed  --- Test Family: " */, 25);
+            _SpiceLib.SUFFIX(name, 32, Arg(&__i1, 1), messge, 256);
 
-            _TSTLOG_core(messge, 256, Arg(&_i1, 0));
+            _TSTLOG_core(messge, 256, Arg(&__i1, 0));
 
-            TSTLGS(_text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36, _text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36);
+            TSTLGS(__text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36, __text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36);
 
-            Assign(messge, 256, _text + 22728 /* "Successful tests for # of # test cases. " */, 40);
-            _SpiceLib.REPMCT(messge, 256, _text + 240 /* "#" */, 1, &ncase, _text + 22776 /* "L" */, 1, messge, 256);
-            _SpiceLib.REPMCT(messge, 256, _text + 240 /* "#" */, 1, &ncase, _text + 22776 /* "L" */, 1, messge, 256);
-            _TSTLOG_core(messge, 256, Arg(&_i1, 0));
+            Assign(messge, 256, __text + 22728 /* "Successful tests for # of # test cases. " */, 40);
+            _SpiceLib.REPMCT(messge, 256, __text + 240 /* "#" */, 1, &ncase, __text + 22776 /* "L" */, 1, messge, 256);
+            _SpiceLib.REPMCT(messge, 256, __text + 240 /* "#" */, 1, &ncase, __text + 22776 /* "L" */, 1, messge, 256);
+            _TSTLOG_core(messge, 256, Arg(&__i1, 0));
         }
         else
         {
-            Assign(messge, 256, _text + 22784 /* "FAILURE for Test Family: " */, 25);
-            _SpiceLib.SUFFIX(name, 32, Arg(&_i1, 1), messge, 256);
+            Assign(messge, 256, __text + 22784 /* "FAILURE for Test Family: " */, 25);
+            _SpiceLib.SUFFIX(name, 32, Arg(&__i1, 1), messge, 256);
 
-            _TSTLOG_core(messge, 256, Arg(&_i1, 0));
+            _TSTLOG_core(messge, 256, Arg(&__i1, 0));
 
-            TSTLGS(_text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35, _text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35);
-            Assign(messge, 256, _text + 22856 /* "# of # test cases failed. " */, 26);
-            _SpiceLib.REPMCT(messge, 256, _text + 240 /* "#" */, 1, &nfail, _text + 22888 /* "C" */, 1, messge, 256);
-            _SpiceLib.REPMCT(messge, 256, _text + 240 /* "#" */, 1, &ncase, _text + 22776 /* "L" */, 1, messge, 256);
-            _TSTLOG_core(messge, 256, Arg(&_i1, 0));
+            TSTLGS(__text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35, __text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35);
+            Assign(messge, 256, __text + 22856 /* "# of # test cases failed. " */, 26);
+            _SpiceLib.REPMCT(messge, 256, __text + 240 /* "#" */, 1, &nfail, __text + 22888 /* "C" */, 1, messge, 256);
+            _SpiceLib.REPMCT(messge, 256, __text + 240 /* "#" */, 1, &ncase, __text + 22776 /* "L" */, 1, messge, 256);
+            _TSTLOG_core(messge, 256, Arg(&__i1, 0));
         }
 
         //
@@ -285,7 +285,7 @@ public unsafe partial class TestUtil
         if (!(failur != 0))
         {
             TSTGLF(logfil, 255);
-            _TSTFIL_core(_text + 22896 /* "pass{0-9}{0-9}{0-9}{0-9}.log" */, 28, _text + 22928 /* "SAVE" */, 4, file, 255);
+            _TSTFIL_core(__text + 22896 /* "pass{0-9}{0-9}{0-9}{0-9}.log" */, 28, __text + 22928 /* "SAVE" */, 4, file, 255);
             TSTSLF(logfil, 255);
 
             TSTGET(env, 80, versn, 80, time, 80);
@@ -294,9 +294,9 @@ public unsafe partial class TestUtil
             // We temporarily turn off writing to the log file and screen
             // so that we can put the test stamp in the pass file.
             //
-            TSTIOA(_text + 22928 /* "SAVE" */, 4);
-            TSTIOH(_text + 22936 /* "LOG" */, 3);
-            TSTIOH(_text + 22560 /* "SCREEN" */, 6);
+            TSTIOA(__text + 22928 /* "SAVE" */, 4);
+            TSTIOH(__text + 22936 /* "LOG" */, 3);
+            TSTIOH(__text + 22560 /* "SCREEN" */, 6);
 
             TSTWLN(env, 80);
             TSTWLN(versn, 80);
@@ -305,23 +305,23 @@ public unsafe partial class TestUtil
             //
             // Now reactivate the screen and log file.
             //
-            TSTIOA(_text + 22936 /* "LOG" */, 3);
-            TSTIOA(_text + 22560 /* "SCREEN" */, 6);
+            TSTIOA(__text + 22936 /* "LOG" */, 3);
+            TSTIOA(__text + 22560 /* "SCREEN" */, 6);
 
             //
             // Write out the testing summary.
             //
-            TSTWLN(_text + 248 /* " " */, 1);
-            TSTWLN(_text + 22944 /* "All tests passed.  " */, 19);
+            TSTWLN(__text + 248 /* " " */, 1);
+            TSTWLN(__text + 22944 /* "All tests passed.  " */, 19);
 
-            TSTIOH(_text + 22560 /* "SCREEN" */, 6);
-            TSTWLN(_text + 22968 /* "Tests performed were:" */, 21);
-            TSTWLN(_text + 248 /* " " */, 1);
+            TSTIOH(__text + 22560 /* "SCREEN" */, 6);
+            TSTWLN(__text + 22968 /* "Tests performed were:" */, 21);
+            TSTWLN(__text + 248 /* " " */, 1);
 
             TBEGF();
             TFNAME(name, 32);
 
-            while (!IsEqual(name, 32, _text + 248 /* " " */, 1))
+            while (!IsEqual(name, 32, __text + 248 /* " " */, 1))
             {
                 TSTWLN(name, 32);
                 TFNAME(name, 32);
@@ -332,26 +332,26 @@ public unsafe partial class TestUtil
             // belong in it.
             //
             TSTGLF(messge, 256);
-            _SpiceLib.PREFIX(_text + 22992 /* "For details, see the test log:" */, 30, Arg(&_i1, 1), messge, 256);
+            _SpiceLib.PREFIX(__text + 22992 /* "For details, see the test log:" */, 30, Arg(&__i1, 1), messge, 256);
 
-            TSTIOH(_text + 22936 /* "LOG" */, 3);
-            TSTWLN(_text + 248 /* " " */, 1);
-            _TSTLOG_core(messge, 256, Arg(&_i1, 0));
-            TSTWLN(_text + 248 /* " " */, 1);
+            TSTIOH(__text + 22936 /* "LOG" */, 3);
+            TSTWLN(__text + 248 /* " " */, 1);
+            _TSTLOG_core(messge, 256, Arg(&__i1, 0));
+            TSTWLN(__text + 248 /* " " */, 1);
 
-            _TSTLOG_core(time2, 80, Arg(&_i1, 0));
-            TSTWLN(_text + 248 /* " " */, 1);
+            _TSTLOG_core(time2, 80, Arg(&__i1, 0));
+            TSTWLN(__text + 248 /* " " */, 1);
 
             //
             // Close the pass file.
             //
-            TSTIOC(_text + 22928 /* "SAVE" */, 4);
+            TSTIOC(__text + 22928 /* "SAVE" */, 4);
 
             //
             // Reactivate writing to the log file.
             //
-            TSTIOA(_text + 22936 /* "LOG" */, 3);
-            TSTIOA(_text + 22560 /* "SCREEN" */, 6);
+            TSTIOA(__text + 22936 /* "LOG" */, 3);
+            TSTIOA(__text + 22560 /* "SCREEN" */, 6);
         }
 
         //
@@ -362,9 +362,9 @@ public unsafe partial class TestUtil
 
         //
         // Finish up everything now.
-        _TSTLOG_core(_text + 248 /* " " */, 1, Arg(&_i1, 0));
-        _TSTLOG_core(time2, 80, Arg(&_i1, 0));
-        _TSTLOG_core(_text + 248 /* " " */, 1, Arg(&_i1, 0));
+        _TSTLOG_core(__text + 248 /* " " */, 1, Arg(&__i1, 0));
+        _TSTLOG_core(time2, 80, Arg(&__i1, 0));
+        _TSTLOG_core(__text + 248 /* " " */, 1, Arg(&__i1, 0));
 
         FINISH();
 
@@ -375,14 +375,14 @@ public unsafe partial class TestUtil
     private void _TCLOSE_scoped()
     {
         // TCLOSE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TCLOSE_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

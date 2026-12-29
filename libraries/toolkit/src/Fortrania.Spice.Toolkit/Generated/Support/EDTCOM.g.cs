@@ -33,14 +33,14 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EDTCOM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(14240);
-        byte* editor = _state + 13128;
-        int* first = (int*)(_state + 14180);
-        Assign(editor, 132, _text + 34016 /* "emacs" */, 5);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(14240);
+        byte* editor = __state + 13128;
+        int* first = (int*)(__state + 14180);
+        Assign(editor, 132, __text + 34016 /* "emacs" */, 5);
         first[0] = 1;
-        _state_EDTCOM = _state;
-        return _state;
+        _state_EDTCOM = __state;
+        return __state;
     }
 
     // $Procedure      EDTCOM (Edit a command)
@@ -405,47 +405,47 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int keybrd = 2;
         const int bsize = 80;
         const int none = 0;
         const int combuf = 1;
-        byte* _state = _state_EDTCOM;
-        if (_state == null)
+        byte* __state = _state_EDTCOM;
+        if (__state == null)
         {
-            _state = _load_EDTCOM();
+            __state = _load_EDTCOM();
         }
-        byte* space = _state + 0;
-        byte* tab = _state + 1;
-        byte* rest = _state + 8;
-        byte* dstrng = _state + 1770;
-        byte* buffer = _state + 1776;
-        byte* editor = _state + 13128;
-        byte* error = _state + 13264;
-        byte* errstr = _state + 13528;
-        byte* name = _state + 13664;
-        byte* line = _state + 13800;
-        byte* pattrn = _state + 13936;
-        byte* frstwd = _state + 14072;
-        byte* scndwd = _state + 14104;
-        int* b1 = (int*)(_state + 14136);
-        int* b2 = (int*)(_state + 14140);
-        int* comnum = (int*)(_state + 14144);
-        int* depth = (int*)(_state + 14148);
-        int* e1 = (int*)(_state + 14152);
-        int* e2 = (int*)(_state + 14156);
-        int* i = (int*)(_state + 14160);
-        int* iostat = (int*)(_state + 14164);
-        int* ptr = (int*)(_state + 14168);
-        int* r = (int*)(_state + 14172);
-        int* unit = (int*)(_state + 14176);
-        int* first = (int*)(_state + 14180);
-        int* lstat = (int*)(_state + 14184);
-        int* sstat = (int*)(_state + 14196);
-        int* status = (int*)(_state + 14208);
-        int* svstat = (int*)(_state + 14220);
-        int* gotone = (int*)(_state + 14232);
-        int _i1 = 0;
+        byte* space = __state + 0;
+        byte* tab = __state + 1;
+        byte* rest = __state + 8;
+        byte* dstrng = __state + 1770;
+        byte* buffer = __state + 1776;
+        byte* editor = __state + 13128;
+        byte* error = __state + 13264;
+        byte* errstr = __state + 13528;
+        byte* name = __state + 13664;
+        byte* line = __state + 13800;
+        byte* pattrn = __state + 13936;
+        byte* frstwd = __state + 14072;
+        byte* scndwd = __state + 14104;
+        int* b1 = (int*)(__state + 14136);
+        int* b2 = (int*)(__state + 14140);
+        int* comnum = (int*)(__state + 14144);
+        int* depth = (int*)(__state + 14148);
+        int* e1 = (int*)(__state + 14152);
+        int* e2 = (int*)(__state + 14156);
+        int* i = (int*)(__state + 14160);
+        int* iostat = (int*)(__state + 14164);
+        int* ptr = (int*)(__state + 14168);
+        int* r = (int*)(__state + 14172);
+        int* unit = (int*)(__state + 14176);
+        int* first = (int*)(__state + 14180);
+        int* lstat = (int*)(__state + 14184);
+        int* sstat = (int*)(__state + 14196);
+        int* status = (int*)(__state + 14208);
+        int* svstat = (int*)(__state + 14220);
+        int* gotone = (int*)(__state + 14232);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int source_value = *source;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -495,7 +495,7 @@ public unsafe partial class Support
         // We probably don't have any of the pathologies below, but they
         // are easy to check so we handle them here.
         //
-        if (!IsEqual(rest, 1760, _text + 48 /* " " */, 1))
+        if (!IsEqual(rest, 1760, __text + 48 /* " " */, 1))
         {
             *source = source_value;
             *comnum = comnum_value;
@@ -507,7 +507,7 @@ public unsafe partial class Support
             return;
         }
 
-        if (IsEqual(frstwd, 32, _text + 48 /* " " */, 1))
+        if (IsEqual(frstwd, 32, __text + 48 /* " " */, 1))
         {
             *source = source_value;
             *comnum = comnum_value;
@@ -524,7 +524,7 @@ public unsafe partial class Support
         *e1 = _SpiceLib.RTRIM(frstwd, 32);
         *e2 = _SpiceLib.RTRIM(scndwd, 32);
 
-        if (IsEqual(scndwd, 32, _text + 48 /* " " */, 1) && !M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6))
+        if (IsEqual(scndwd, 32, __text + 48 /* " " */, 1) && !M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6))
         {
             *source = source_value;
             *comnum = comnum_value;
@@ -544,7 +544,7 @@ public unsafe partial class Support
         *e1 = _SpiceLib.RTRIM(frstwd, 32);
         *e2 = _SpiceLib.RTRIM(scndwd, 32);
 
-        if (M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6) && (IsEqual(scndwd, 32, _text + 48 /* " " */, 1)))
+        if (M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6) && (IsEqual(scndwd, 32, __text + 48 /* " " */, 1)))
         {
             //
             // We don't want the RECALL command to show up in the
@@ -556,8 +556,8 @@ public unsafe partial class Support
             // We don't write the output of a RECALL command to the
             // log file.
             //
-            NSPGST(_text + 33976 /* "LOG" */, 3, status);
-            NSPIOH(_text + 33976 /* "LOG" */, 3);
+            NSPGST(__text + 33976 /* "LOG" */, 3, status);
+            NSPIOH(__text + 33976 /* "LOG" */, 3);
 
             //
             // Determine the depth of the command line buffer.
@@ -571,7 +571,7 @@ public unsafe partial class Support
             //
             while (depth_value > 0)
             {
-                _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+                _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
                 *depth = depth_value;
                 _SpiceLib.INTSTR(depth, dstrng, 3);
                 depth_value = *depth;
@@ -584,10 +584,10 @@ public unsafe partial class Support
 
                 NSPWLN(line, 132);
 
-                int _last1 = _SpiceLib.CARDC(buffer, 132);
-                for (i_value = 2; i_value <= _last1; i_value += 1)
+                int __last1 = _SpiceLib.CARDC(buffer, 132);
+                for (i_value = 2; i_value <= __last1; i_value += 1)
                 {
-                    Concat(line, 132).Add(_text + 34024 /* "   " */, 3).Add(buffer + (i_value + 5) * 132, 132).Pad();
+                    Concat(line, 132).Add(__text + 34024 /* "   " */, 3).Add(buffer + (i_value + 5) * 132, 132).Pad();
                     NSPWLN(line, 132);
                 }
 
@@ -599,8 +599,8 @@ public unsafe partial class Support
             // was before we started dumping old commands.  Finally
             // set the command to a blank.
             //
-            NSPPST(_text + 33976 /* "LOG" */, 3, status);
-            Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+            NSPPST(__text + 33976 /* "LOG" */, 3, status);
+            Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
             source_value = none;
 
             *source = source_value;
@@ -612,14 +612,14 @@ public unsafe partial class Support
             *gotone = gotone_value;
             return;
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6) && M2WMCH(scndwd, 32, b2, e2, _text + 3016 /* "@int(1:20)" */, 10))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6) && M2WMCH(scndwd, 32, b2, e2, __text + 3016 /* "@int(1:20)" */, 10))
         {
             //
             // We don't write the output of a RECALL command to the
             // log file.
             //
-            NSPGST(_text + 33976 /* "LOG" */, 3, status);
-            NSPIOH(_text + 33976 /* "LOG" */, 3);
+            NSPGST(__text + 33976 /* "LOG" */, 3, status);
+            NSPIOH(__text + 33976 /* "LOG" */, 3);
 
             //
             // Find out the depth of the command to fetch.
@@ -632,15 +632,15 @@ public unsafe partial class Support
             // Get rid of the top command (it's the RECALL command).
             //
             DMPBUF();
-            _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+            _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
             *depth = depth_value;
             GETBUF(depth, buffer, 132);
             depth_value = *depth;
 
-            int _last2 = _SpiceLib.CARDC(buffer, 132);
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = _SpiceLib.CARDC(buffer, 132);
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
-                Concat(line, 132).Add(_text + 34024 /* "   " */, 3).Add(buffer + (i_value + 5) * 132, 132).Pad();
+                Concat(line, 132).Add(__text + 34024 /* "   " */, 3).Add(buffer + (i_value + 5) * 132, 132).Pad();
                 NSPWLN(line, 132);
             }
 
@@ -649,8 +649,8 @@ public unsafe partial class Support
             // was before we started dumping old commands.  Finally
             // set the command to a blank.
             //
-            NSPPST(_text + 33976 /* "LOG" */, 3, status);
-            Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+            NSPPST(__text + 33976 /* "LOG" */, 3, status);
+            Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
             source_value = none;
             *source = source_value;
             *comnum = comnum_value;
@@ -661,7 +661,7 @@ public unsafe partial class Support
             *gotone = gotone_value;
             return;
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6))
         {
             //
             // Find out the depth of the command to fetch.
@@ -669,14 +669,14 @@ public unsafe partial class Support
             *depth = depth_value;
             GETBSZ(depth);
             depth_value = *depth;
-            _SpiceLib.SUFFIX(_text + 1744 /* "*" */, 1, Arg(&_i1, 0), scndwd, 32);
+            _SpiceLib.SUFFIX(__text + 1744 /* "*" */, 1, Arg(&__i1, 0), scndwd, 32);
 
             comnum_value = 2;
             gotone_value = 0;
 
             while (comnum_value <= depth_value)
             {
-                _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+                _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
                 *comnum = comnum_value;
                 GETBUF(comnum, buffer, 132);
                 comnum_value = *comnum;
@@ -687,26 +687,26 @@ public unsafe partial class Support
                     // We don't write the output of a RECALL command to the
                     // log file.
                     //
-                    NSPGST(_text + 33976 /* "LOG" */, 3, status);
-                    NSPIOH(_text + 33976 /* "LOG" */, 3);
+                    NSPGST(__text + 33976 /* "LOG" */, 3, status);
+                    NSPIOH(__text + 33976 /* "LOG" */, 3);
 
                     //
                     // Dump the top command as it is just the recall command.
                     //
                     DMPBUF();
-                    int _last3 = _SpiceLib.CARDC(buffer, 132);
-                    for (i_value = 1; i_value <= _last3; i_value += 1)
+                    int __last3 = _SpiceLib.CARDC(buffer, 132);
+                    for (i_value = 1; i_value <= __last3; i_value += 1)
                     {
-                        Concat(line, 132).Add(_text + 34024 /* "   " */, 3).Add(buffer + (i_value + 5) * 132, 132).Pad();
+                        Concat(line, 132).Add(__text + 34024 /* "   " */, 3).Add(buffer + (i_value + 5) * 132, 132).Pad();
                         NSPWLN(line, 132);
                     }
 
                     comnum_value = depth_value;
                     gotone_value = 1;
-                    Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                    Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                     source_value = none;
 
-                    NSPPST(_text + 33976 /* "LOG" */, 3, status);
+                    NSPPST(__text + 33976 /* "LOG" */, 3, status);
                 }
 
                 comnum_value = comnum_value + 1;
@@ -718,13 +718,13 @@ public unsafe partial class Support
             //
             if (!(gotone_value != 0))
             {
-                Assign(error, 132, _text + 34032 /* "There is no command in the command history list that matches '#'. " */, 66);
+                Assign(error, 132, __text + 34032 /* "There is no command in the command history list that matches '#'. " */, 66);
 
-                _SpiceLib.REPMC(error, 132, _text + 112 /* "#" */, 1, scndwd, 32, error, 132);
-                Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                _SpiceLib.REPMC(error, 132, __text + 112 /* "#" */, 1, scndwd, 32, error, 132);
+                Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                 source_value = none;
                 _SpiceLib.SETMSG(error, 132);
-                _SpiceLib.SIGERR(_text + 34104 /* "EDTCOM(NOMATCH)" */, 15);
+                _SpiceLib.SIGERR(__text + 34104 /* "EDTCOM(NOMATCH)" */, 15);
                 *source = source_value;
                 *comnum = comnum_value;
                 *depth = depth_value;
@@ -744,13 +744,13 @@ public unsafe partial class Support
             *gotone = gotone_value;
             return;
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3040 /* "EDIT" */, 4) && M2WMCH(scndwd, 32, b2, e2, _text + 3016 /* "@int(1:20)" */, 10))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3040 /* "EDIT" */, 4) && M2WMCH(scndwd, 32, b2, e2, __text + 3016 /* "@int(1:20)" */, 10))
         {
             *depth = depth_value;
             _SpiceLib.NPARSI(scndwd, 32, depth, errstr, 132, ptr);
             depth_value = *depth;
             DMPBUF();
-            _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+            _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
             *depth = depth_value;
             GETBUF(depth, buffer, 132);
             depth_value = *depth;
@@ -758,17 +758,17 @@ public unsafe partial class Support
             //
             // Open the utility port to receive the contents of BUFFER.
             //
-            Assign(pattrn, 132, _text + 34120 /* "edt{0-z}{0-z}{0-z}{0-z}{0-z}.tmp" */, 32);
+            Assign(pattrn, 132, __text + 34120 /* "edt{0-z}{0-z}{0-z}{0-z}{0-z}.tmp" */, 32);
 
-            NEWFIL(pattrn, 132, _text + 34160 /* "UTILITY" */, 7, name, 132);
+            NEWFIL(pattrn, 132, __text + 34160 /* "UTILITY" */, 7, name, 132);
 
             if (_SpiceLib.FAILED())
             {
                 _SpiceLib.RESET();
-                _SpiceLib.CHKIN(_text + 34168 /* "EDTCOM" */, 6);
-                _SpiceLib.SETMSG(_text + 34176 /* "The program was unable to open a file that could be used with the editor. Command editing cannot be performed at this time. " */, 124);
-                _SpiceLib.SIGERR(_text + 34304 /* "CMLOOP(COMMANDEDITFAILED)" */, 25);
-                _SpiceLib.CHKOUT(_text + 34168 /* "EDTCOM" */, 6);
+                _SpiceLib.CHKIN(__text + 34168 /* "EDTCOM" */, 6);
+                _SpiceLib.SETMSG(__text + 34176 /* "The program was unable to open a file that could be used with the editor. Command editing cannot be performed at this time. " */, 124);
+                _SpiceLib.SIGERR(__text + 34304 /* "CMLOOP(COMMANDEDITFAILED)" */, 25);
+                _SpiceLib.CHKOUT(__text + 34168 /* "EDTCOM" */, 6);
                 *source = source_value;
                 *comnum = comnum_value;
                 *depth = depth_value;
@@ -786,39 +786,39 @@ public unsafe partial class Support
             // file if there is one. Inhibit writing to any port
             // but the utility port.
             //
-            NSPGST(_text + 33976 /* "LOG" */, 3, lstat);
-            NSPGST(_text + 34336 /* "SCREEN" */, 6, sstat);
-            NSPGST(_text + 1416 /* "SAVE" */, 4, svstat);
+            NSPGST(__text + 33976 /* "LOG" */, 3, lstat);
+            NSPGST(__text + 34336 /* "SCREEN" */, 6, sstat);
+            NSPGST(__text + 1416 /* "SAVE" */, 4, svstat);
 
-            NSPIOH(_text + 33976 /* "LOG" */, 3);
-            NSPIOH(_text + 34336 /* "SCREEN" */, 6);
-            NSPIOH(_text + 1416 /* "SAVE" */, 4);
+            NSPIOH(__text + 33976 /* "LOG" */, 3);
+            NSPIOH(__text + 34336 /* "SCREEN" */, 6);
+            NSPIOH(__text + 1416 /* "SAVE" */, 4);
 
-            int _last4 = _SpiceLib.CARDC(buffer, 132);
-            for (i_value = 1; i_value <= _last4; i_value += 1)
+            int __last4 = _SpiceLib.CARDC(buffer, 132);
+            for (i_value = 1; i_value <= __last4; i_value += 1)
             {
                 NSPWLN(buffer + (i_value + 5) * 132, 132);
             }
 
-            NSPIOC(_text + 34160 /* "UTILITY" */, 7);
+            NSPIOC(__text + 34160 /* "UTILITY" */, 7);
 
             //
             // Activate the editor
             //
             EDTCMD(editor, _SpiceLib.RTRIM(editor, 132), name, _SpiceLib.RTRIM(name, 132));
 
-            Assign(error, 132, _text + 48 /* " " */, 1);
-            Assign(error + 1 * 132, 132, _text + 48 /* " " */, 1);
+            Assign(error, 132, __text + 48 /* " " */, 1);
+            Assign(error + 1 * 132, 132, __text + 48 /* " " */, 1);
 
             if (HAVE(error, 132))
             {
-                NSPPST(_text + 33976 /* "LOG" */, 3, lstat);
-                NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
-                NSPPST(_text + 1416 /* "SAVE" */, 4, svstat);
-                Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                NSPPST(__text + 33976 /* "LOG" */, 3, lstat);
+                NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
+                NSPPST(__text + 1416 /* "SAVE" */, 4, svstat);
+                Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                 source_value = none;
                 _SpiceLib.SETMSG(error, 132);
-                _SpiceLib.SIGERR(_text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
+                _SpiceLib.SIGERR(__text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
                 *source = source_value;
                 *comnum = comnum_value;
                 *depth = depth_value;
@@ -837,14 +837,14 @@ public unsafe partial class Support
 
             if (HAVE(error, 132))
             {
-                NSPPST(_text + 33976 /* "LOG" */, 3, lstat);
-                NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
-                NSPPST(_text + 1416 /* "SAVE" */, 4, svstat);
-                Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                NSPPST(__text + 33976 /* "LOG" */, 3, lstat);
+                NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
+                NSPPST(__text + 1416 /* "SAVE" */, 4, svstat);
+                Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                 source_value = none;
                 PREXIT();
                 _SpiceLib.SETMSG(error, 132);
-                _SpiceLib.SIGERR(_text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
+                _SpiceLib.SIGERR(__text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
                 *source = source_value;
                 *comnum = comnum_value;
                 *depth = depth_value;
@@ -856,7 +856,7 @@ public unsafe partial class Support
             }
 
             PRREAD(delim, 1, commnd, commnd_len);
-            PUTCOM(commnd, commnd_len, Arg(&_i1, keybrd));
+            PUTCOM(commnd, commnd_len, Arg(&__i1, keybrd));
             PREXIT();
 
             //
@@ -866,24 +866,24 @@ public unsafe partial class Support
             unit_value = *unit;
             *iostat = _io.Close(ProgramUnits.EDTCOM.Value, unit_value, status: "DELETE"u8);
 
-            _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
-            GETBUF(Arg(&_i1, 1), buffer, 132);
+            _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
+            GETBUF(Arg(&__i1, 1), buffer, 132);
 
-            NSPIOA(_text + 34336 /* "SCREEN" */, 6);
+            NSPIOA(__text + 34336 /* "SCREEN" */, 6);
 
             r_value = _SpiceLib.RTRIM(prompt, prompt_len) + 2;
 
-            int _last5 = _SpiceLib.CARDC(buffer, 132);
-            for (i_value = 1; i_value <= _last5; i_value += 1)
+            int __last5 = _SpiceLib.CARDC(buffer, 132);
+            for (i_value = 1; i_value <= __last5; i_value += 1)
             {
                 if (i_value == 1)
                 {
                     Assign(line, 132, prompt, prompt_len);
-                    _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&_i1, 1), line, 132);
+                    _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&__i1, 1), line, 132);
                 }
                 else
                 {
-                    Assign(line, 132, _text + 48 /* " " */, 1);
+                    Assign(line, 132, __text + 48 /* " " */, 1);
                     Assign(line + r_value - 1, 132 - r_value + 1, buffer + (i_value + 5) * 132, 132);
                 }
 
@@ -893,25 +893,25 @@ public unsafe partial class Support
             //
             // Reset the writing to all other ports.
             //
-            NSPPST(_text + 33976 /* "LOG" */, 3, lstat);
-            NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
-            NSPPST(_text + 1416 /* "SAVE" */, 4, svstat);
+            NSPPST(__text + 33976 /* "LOG" */, 3, lstat);
+            NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
+            NSPPST(__text + 1416 /* "SAVE" */, 4, svstat);
 
-            Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+            Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
             source_value = none;
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3040 /* "EDIT" */, 4) && !IsEqual(scndwd, 32, _text + 48 /* " " */, 1))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3040 /* "EDIT" */, 4) && !IsEqual(scndwd, 32, __text + 48 /* " " */, 1))
         {
             gotone_value = 0;
             comnum_value = 2;
             *depth = depth_value;
             GETBSZ(depth);
             depth_value = *depth;
-            _SpiceLib.SUFFIX(_text + 1744 /* "*" */, 1, Arg(&_i1, 0), scndwd, 32);
+            _SpiceLib.SUFFIX(__text + 1744 /* "*" */, 1, Arg(&__i1, 0), scndwd, 32);
 
             while (comnum_value <= depth_value)
             {
-                _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+                _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
                 *comnum = comnum_value;
                 GETBUF(comnum, buffer, 132);
                 comnum_value = *comnum;
@@ -924,18 +924,18 @@ public unsafe partial class Support
                     //
                     // Open the utility port to receive the contents of BUFFER.
                     //
-                    Assign(pattrn, 132, _text + 34120 /* "edt{0-z}{0-z}{0-z}{0-z}{0-z}.tmp" */, 32);
+                    Assign(pattrn, 132, __text + 34120 /* "edt{0-z}{0-z}{0-z}{0-z}{0-z}.tmp" */, 32);
 
-                    NEWFIL(pattrn, 132, _text + 34160 /* "UTILITY" */, 7, name, 132);
+                    NEWFIL(pattrn, 132, __text + 34160 /* "UTILITY" */, 7, name, 132);
 
                     if (_SpiceLib.FAILED())
                     {
                         _SpiceLib.RESET();
-                        _SpiceLib.CHKIN(_text + 34168 /* "EDTCOM" */, 6);
-                        _SpiceLib.SETMSG(_text + 34176 /* "The program was unable to open a file that could be used with the editor. Command editing cannot be performed at this time. " */, 124);
+                        _SpiceLib.CHKIN(__text + 34168 /* "EDTCOM" */, 6);
+                        _SpiceLib.SETMSG(__text + 34176 /* "The program was unable to open a file that could be used with the editor. Command editing cannot be performed at this time. " */, 124);
 
-                        _SpiceLib.SIGERR(_text + 34304 /* "CMLOOP(COMMANDEDITFAILED)" */, 25);
-                        _SpiceLib.CHKOUT(_text + 34168 /* "EDTCOM" */, 6);
+                        _SpiceLib.SIGERR(__text + 34304 /* "CMLOOP(COMMANDEDITFAILED)" */, 25);
+                        _SpiceLib.CHKOUT(__text + 34168 /* "EDTCOM" */, 6);
                         *source = source_value;
                         *comnum = comnum_value;
                         *depth = depth_value;
@@ -953,39 +953,39 @@ public unsafe partial class Support
                     // file if there is one. Inhibit writing to any port
                     // but the utility port.
                     //
-                    NSPGST(_text + 33976 /* "LOG" */, 3, lstat);
-                    NSPGST(_text + 34336 /* "SCREEN" */, 6, sstat);
-                    NSPGST(_text + 1416 /* "SAVE" */, 4, svstat);
+                    NSPGST(__text + 33976 /* "LOG" */, 3, lstat);
+                    NSPGST(__text + 34336 /* "SCREEN" */, 6, sstat);
+                    NSPGST(__text + 1416 /* "SAVE" */, 4, svstat);
 
-                    NSPIOH(_text + 33976 /* "LOG" */, 3);
-                    NSPIOH(_text + 34336 /* "SCREEN" */, 6);
-                    NSPIOH(_text + 1416 /* "SAVE" */, 4);
+                    NSPIOH(__text + 33976 /* "LOG" */, 3);
+                    NSPIOH(__text + 34336 /* "SCREEN" */, 6);
+                    NSPIOH(__text + 1416 /* "SAVE" */, 4);
 
-                    int _last6 = _SpiceLib.CARDC(buffer, 132);
-                    for (i_value = 1; i_value <= _last6; i_value += 1)
+                    int __last6 = _SpiceLib.CARDC(buffer, 132);
+                    for (i_value = 1; i_value <= __last6; i_value += 1)
                     {
                         NSPWLN(buffer + (i_value + 5) * 132, 132);
                     }
 
-                    NSPIOC(_text + 34160 /* "UTILITY" */, 7);
+                    NSPIOC(__text + 34160 /* "UTILITY" */, 7);
 
                     //
                     // Activate the editor
                     //
                     EDTCMD(editor, _SpiceLib.RTRIM(editor, 132), name, _SpiceLib.RTRIM(name, 132));
 
-                    Assign(error, 132, _text + 48 /* " " */, 1);
-                    Assign(error + 1 * 132, 132, _text + 48 /* " " */, 1);
+                    Assign(error, 132, __text + 48 /* " " */, 1);
+                    Assign(error + 1 * 132, 132, __text + 48 /* " " */, 1);
 
                     if (HAVE(error, 132))
                     {
-                        NSPPST(_text + 33976 /* "LOG" */, 3, lstat);
-                        NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
-                        NSPPST(_text + 1416 /* "SAVE" */, 4, svstat);
-                        Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                        NSPPST(__text + 33976 /* "LOG" */, 3, lstat);
+                        NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
+                        NSPPST(__text + 1416 /* "SAVE" */, 4, svstat);
+                        Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                         source_value = none;
                         _SpiceLib.SETMSG(error, 132);
-                        _SpiceLib.SIGERR(_text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
+                        _SpiceLib.SIGERR(__text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
                         *source = source_value;
                         *comnum = comnum_value;
                         *depth = depth_value;
@@ -1004,14 +1004,14 @@ public unsafe partial class Support
 
                     if (HAVE(error, 132))
                     {
-                        NSPPST(_text + 33976 /* "LOG" */, 3, lstat);
-                        NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
-                        NSPPST(_text + 1416 /* "SAVE" */, 4, svstat);
-                        Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                        NSPPST(__text + 33976 /* "LOG" */, 3, lstat);
+                        NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
+                        NSPPST(__text + 1416 /* "SAVE" */, 4, svstat);
+                        Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                         source_value = none;
                         PREXIT();
                         _SpiceLib.SETMSG(error, 132);
-                        _SpiceLib.SIGERR(_text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
+                        _SpiceLib.SIGERR(__text + 34344 /* "SPICE(FILEREADERROR)" */, 20);
                         *source = source_value;
                         *comnum = comnum_value;
                         *depth = depth_value;
@@ -1023,7 +1023,7 @@ public unsafe partial class Support
                     }
 
                     PRREAD(delim, 1, commnd, commnd_len);
-                    PUTCOM(commnd, commnd_len, Arg(&_i1, keybrd));
+                    PUTCOM(commnd, commnd_len, Arg(&__i1, keybrd));
                     PREXIT();
 
                     //
@@ -1033,24 +1033,24 @@ public unsafe partial class Support
                     unit_value = *unit;
                     *iostat = _io.Close(ProgramUnits.EDTCOM.Value, unit_value, status: "DELETE"u8);
 
-                    _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
-                    GETBUF(Arg(&_i1, 1), buffer, 132);
+                    _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
+                    GETBUF(Arg(&__i1, 1), buffer, 132);
 
-                    NSPIOA(_text + 34336 /* "SCREEN" */, 6);
+                    NSPIOA(__text + 34336 /* "SCREEN" */, 6);
 
                     r_value = _SpiceLib.RTRIM(prompt, prompt_len) + 2;
 
-                    int _last7 = _SpiceLib.CARDC(buffer, 132);
-                    for (i_value = 1; i_value <= _last7; i_value += 1)
+                    int __last7 = _SpiceLib.CARDC(buffer, 132);
+                    for (i_value = 1; i_value <= __last7; i_value += 1)
                     {
                         if (i_value == 1)
                         {
                             Assign(line, 132, prompt, prompt_len);
-                            _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&_i1, 1), line, 132);
+                            _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&__i1, 1), line, 132);
                         }
                         else
                         {
-                            Assign(line, 132, _text + 48 /* " " */, 1);
+                            Assign(line, 132, __text + 48 /* " " */, 1);
                             Assign(line + r_value - 1, 132 - r_value + 1, buffer + (i_value + 5) * 132, 132);
                         }
 
@@ -1060,11 +1060,11 @@ public unsafe partial class Support
                     //
                     // Reset the writing to all other ports.
                     //
-                    NSPPST(_text + 33976 /* "LOG" */, 3, lstat);
-                    NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
-                    NSPPST(_text + 1416 /* "SAVE" */, 4, svstat);
+                    NSPPST(__text + 33976 /* "LOG" */, 3, lstat);
+                    NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
+                    NSPPST(__text + 1416 /* "SAVE" */, 4, svstat);
 
-                    Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                    Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                     source_value = none;
 
                     comnum_value = depth_value;
@@ -1075,13 +1075,13 @@ public unsafe partial class Support
 
             if (!(gotone_value != 0))
             {
-                Assign(error, 132, _text + 34032 /* "There is no command in the command history list that matches '#'. " */, 66);
+                Assign(error, 132, __text + 34032 /* "There is no command in the command history list that matches '#'. " */, 66);
 
-                _SpiceLib.REPMC(error, 132, _text + 112 /* "#" */, 1, scndwd, 32, error, 132);
-                Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                _SpiceLib.REPMC(error, 132, __text + 112 /* "#" */, 1, scndwd, 32, error, 132);
+                Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                 source_value = none;
                 _SpiceLib.SETMSG(error, 132);
-                _SpiceLib.SIGERR(_text + 34104 /* "EDTCOM(NOMATCH)" */, 15);
+                _SpiceLib.SIGERR(__text + 34104 /* "EDTCOM(NOMATCH)" */, 15);
                 *source = source_value;
                 *comnum = comnum_value;
                 *depth = depth_value;
@@ -1092,19 +1092,19 @@ public unsafe partial class Support
                 return;
             }
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3048 /* "DO" */, 2) && M2WMCH(scndwd, 32, b2, e2, _text + 3016 /* "@int(1:20)" */, 10))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3048 /* "DO" */, 2) && M2WMCH(scndwd, 32, b2, e2, __text + 3016 /* "@int(1:20)" */, 10))
         {
             *depth = depth_value;
             _SpiceLib.NPARSI(scndwd, 32, depth, errstr, 132, ptr);
             depth_value = *depth;
             DMPBUF();
-            _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+            _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
             *depth = depth_value;
             GETBUF(depth, buffer, 132);
             depth_value = *depth;
 
-            NSPGST(_text + 34336 /* "SCREEN" */, 6, sstat);
-            NSPIOA(_text + 34336 /* "SCREEN" */, 6);
+            NSPGST(__text + 34336 /* "SCREEN" */, 6, sstat);
+            NSPIOA(__text + 34336 /* "SCREEN" */, 6);
 
             r_value = _SpiceLib.RTRIM(prompt, prompt_len) + 2;
 
@@ -1115,52 +1115,52 @@ public unsafe partial class Support
             //
             RSTBUF();
 
-            int _last8 = _SpiceLib.CARDC(buffer, 132);
-            for (i_value = 1; i_value <= _last8; i_value += 1)
+            int __last8 = _SpiceLib.CARDC(buffer, 132);
+            for (i_value = 1; i_value <= __last8; i_value += 1)
             {
                 PUTBUF(buffer + (i_value + 5) * 132, 132);
 
                 if (i_value == 1)
                 {
                     Assign(line, 132, prompt, prompt_len);
-                    _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&_i1, 1), line, 132);
+                    _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&__i1, 1), line, 132);
                 }
                 else
                 {
-                    Assign(line, 132, _text + 48 /* " " */, 1);
+                    Assign(line, 132, __text + 48 /* " " */, 1);
                     Assign(line + r_value - 1, 132 - r_value + 1, buffer + (i_value + 5) * 132, 132);
                 }
 
                 NSPWLN(line, _SpiceLib.RTRIM(line, 132));
             }
 
-            NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
+            NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
 
-            Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+            Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
 
             Assign(commnd, commnd_len, buffer + 6 * 132, 132);
 
-            int _last9 = _SpiceLib.CARDC(buffer, 132);
-            for (i_value = 2; i_value <= _last9; i_value += 1)
+            int __last9 = _SpiceLib.CARDC(buffer, 132);
+            for (i_value = 2; i_value <= __last9; i_value += 1)
             {
-                _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&_i1, 1), commnd, commnd_len);
+                _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&__i1, 1), commnd, commnd_len);
             }
 
             i_value = Index(commnd, commnd_len, delim, 1);
 
             if (i_value > 0)
             {
-                PUTCOM(commnd, i_value - 1, Arg(&_i1, keybrd));
+                PUTCOM(commnd, i_value - 1, Arg(&__i1, keybrd));
             }
             else
             {
-                PUTCOM(commnd, commnd_len, Arg(&_i1, combuf));
+                PUTCOM(commnd, commnd_len, Arg(&__i1, combuf));
             }
 
-            Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+            Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
             source_value = none;
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3048 /* "DO" */, 2) && !IsEqual(scndwd, 32, _text + 48 /* " " */, 1))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3048 /* "DO" */, 2) && !IsEqual(scndwd, 32, __text + 48 /* " " */, 1))
         {
             //
             // This is basically the same as the last case, but
@@ -1170,12 +1170,12 @@ public unsafe partial class Support
             *depth = depth_value;
             GETBSZ(depth);
             depth_value = *depth;
-            _SpiceLib.SUFFIX(_text + 1744 /* "*" */, 1, Arg(&_i1, 0), scndwd, 32);
+            _SpiceLib.SUFFIX(__text + 1744 /* "*" */, 1, Arg(&__i1, 0), scndwd, 32);
             comnum_value = 2;
 
             while (comnum_value <= depth_value)
             {
-                _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+                _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
                 *comnum = comnum_value;
                 GETBUF(comnum, buffer, 132);
                 comnum_value = *comnum;
@@ -1185,8 +1185,8 @@ public unsafe partial class Support
                     gotone_value = 1;
                     DMPBUF();
 
-                    NSPGST(_text + 34336 /* "SCREEN" */, 6, sstat);
-                    NSPIOA(_text + 34336 /* "SCREEN" */, 6);
+                    NSPGST(__text + 34336 /* "SCREEN" */, 6, sstat);
+                    NSPIOA(__text + 34336 /* "SCREEN" */, 6);
 
                     r_value = _SpiceLib.RTRIM(prompt, prompt_len) + 2;
 
@@ -1197,48 +1197,48 @@ public unsafe partial class Support
                     //
                     RSTBUF();
 
-                    int _last10 = _SpiceLib.CARDC(buffer, 132);
-                    for (i_value = 1; i_value <= _last10; i_value += 1)
+                    int __last10 = _SpiceLib.CARDC(buffer, 132);
+                    for (i_value = 1; i_value <= __last10; i_value += 1)
                     {
                         PUTBUF(buffer + (i_value + 5) * 132, 132);
                         if (i_value == 1)
                         {
                             Assign(line, 132, prompt, prompt_len);
-                            _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&_i1, 1), line, 132);
+                            _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&__i1, 1), line, 132);
                         }
                         else
                         {
-                            Assign(line, 132, _text + 48 /* " " */, 1);
+                            Assign(line, 132, __text + 48 /* " " */, 1);
                             Assign(line + r_value - 1, 132 - r_value + 1, buffer + (i_value + 5) * 132, 132);
                         }
 
                         NSPWLN(line, _SpiceLib.RTRIM(line, 132));
                     }
 
-                    NSPPST(_text + 34336 /* "SCREEN" */, 6, sstat);
+                    NSPPST(__text + 34336 /* "SCREEN" */, 6, sstat);
 
-                    Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                    Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
 
                     Assign(commnd, commnd_len, buffer + 6 * 132, 132);
 
-                    int _last11 = _SpiceLib.CARDC(buffer, 132);
-                    for (i_value = 2; i_value <= _last11; i_value += 1)
+                    int __last11 = _SpiceLib.CARDC(buffer, 132);
+                    for (i_value = 2; i_value <= __last11; i_value += 1)
                     {
-                        _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&_i1, 1), commnd, commnd_len);
+                        _SpiceLib.SUFFIX(buffer + (i_value + 5) * 132, 132, Arg(&__i1, 1), commnd, commnd_len);
                     }
 
                     i_value = Index(commnd, commnd_len, delim, 1);
 
                     if (i_value > 0)
                     {
-                        PUTCOM(commnd, i_value - 1, Arg(&_i1, keybrd));
+                        PUTCOM(commnd, i_value - 1, Arg(&__i1, keybrd));
                     }
                     else
                     {
-                        PUTCOM(commnd, commnd_len, Arg(&_i1, combuf));
+                        PUTCOM(commnd, commnd_len, Arg(&__i1, combuf));
                     }
 
-                    Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                    Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                     source_value = none;
 
                     comnum_value = depth_value;
@@ -1249,13 +1249,13 @@ public unsafe partial class Support
 
             if (!(gotone_value != 0))
             {
-                Assign(error, 132, _text + 34032 /* "There is no command in the command history list that matches '#'. " */, 66);
+                Assign(error, 132, __text + 34032 /* "There is no command in the command history list that matches '#'. " */, 66);
 
-                _SpiceLib.REPMC(error, 132, _text + 112 /* "#" */, 1, scndwd, 32, error, 132);
-                Assign(commnd, commnd_len, _text + 48 /* " " */, 1);
+                _SpiceLib.REPMC(error, 132, __text + 112 /* "#" */, 1, scndwd, 32, error, 132);
+                Assign(commnd, commnd_len, __text + 48 /* " " */, 1);
                 source_value = none;
                 _SpiceLib.SETMSG(error, 132);
-                _SpiceLib.SIGERR(_text + 34104 /* "EDTCOM(NOMATCH)" */, 15);
+                _SpiceLib.SIGERR(__text + 34104 /* "EDTCOM(NOMATCH)" */, 15);
                 *source = source_value;
                 *comnum = comnum_value;
                 *depth = depth_value;
@@ -1279,24 +1279,24 @@ public unsafe partial class Support
 
     public void SETEDT(byte* commnd, int commnd_len)
     {
-        byte* _state = _state_EDTCOM;
-        if (_state == null)
+        byte* __state = _state_EDTCOM;
+        if (__state == null)
         {
-            _state = _load_EDTCOM();
+            __state = _load_EDTCOM();
         }
-        byte* editor = _state + 13128;
+        byte* editor = __state + 13128;
         Assign(editor, 132, commnd, commnd_len);
         return;
     }
 
     public void GETEDT(byte* commnd, int commnd_len)
     {
-        byte* _state = _state_EDTCOM;
-        if (_state == null)
+        byte* __state = _state_EDTCOM;
+        if (__state == null)
         {
-            _state = _load_EDTCOM();
+            __state = _load_EDTCOM();
         }
-        byte* editor = _state + 13128;
+        byte* editor = __state + 13128;
         Assign(commnd, commnd_len, editor, 132);
         return;
     }

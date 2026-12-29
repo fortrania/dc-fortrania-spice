@@ -242,8 +242,8 @@ public unsafe partial class SpiceLib
         //
         // Begin with the initial ordering.
         //
-        int _last1 = nvals_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nvals_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             iorder[i - 1] = i;
         }
@@ -257,8 +257,8 @@ public unsafe partial class SpiceLib
 
         while (gap > 0)
         {
-            int _last2 = nvals_value;
-            for (i = gap + 1; i <= _last2; i += 1)
+            int __last2 = nvals_value;
+            for (i = gap + 1; i <= __last2; i += 1)
             {
                 j = i - gap;
 

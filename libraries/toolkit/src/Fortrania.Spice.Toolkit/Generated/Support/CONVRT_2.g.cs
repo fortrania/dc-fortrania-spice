@@ -33,29 +33,29 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CONVRT_2()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(4752);
-        double* dim = (double*)(_state + 64);
-        int* first = (int*)(_state + 4736);
-        byte* name = _state + 16;
-        int* nop = (int*)(_state + 4604);
-        byte* op = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(4752);
+        double* dim = (double*)(__state + 64);
+        int* first = (int*)(__state + 4736);
+        byte* name = __state + 16;
+        int* nop = (int*)(__state + 4604);
+        byte* op = __state + 0;
         new Span<double>(dim + 1, 5).Fill(1.0);
         first[0] = 1;
-        Assign(name, 8, _text + 3680 /* "angle" */, 5);
-        Assign(name + 8, 8, _text + 3688 /* "length" */, 6);
-        Assign(name + 16, 8, _text + 3696 /* "time" */, 4);
-        Assign(name + 24, 8, _text + 3704 /* "mass" */, 4);
-        Assign(name + 32, 8, _text + 3712 /* "charge" */, 6);
+        Assign(name, 8, __text + 3680 /* "angle" */, 5);
+        Assign(name + 8, 8, __text + 3688 /* "length" */, 6);
+        Assign(name + 16, 8, __text + 3696 /* "time" */, 4);
+        Assign(name + 24, 8, __text + 3704 /* "mass" */, 4);
+        Assign(name + 32, 8, __text + 3712 /* "charge" */, 6);
         nop[0] = 6;
-        Assign(op, 2, _text + 48 /* " " */, 1);
-        Assign(op + 2, 2, _text + 1728 /* "(" */, 1);
-        Assign(op + 4, 2, _text + 1736 /* ")" */, 1);
-        Assign(op + 6, 2, _text + 1744 /* "*" */, 1);
-        Assign(op + 8, 2, _text + 1752 /* "**" */, 2);
-        Assign(op + 10, 2, _text + 1760 /* "/" */, 1);
-        _state_CONVRT_2 = _state;
-        return _state;
+        Assign(op, 2, __text + 48 /* " " */, 1);
+        Assign(op + 2, 2, __text + 1728 /* "(" */, 1);
+        Assign(op + 4, 2, __text + 1736 /* ")" */, 1);
+        Assign(op + 6, 2, __text + 1744 /* "*" */, 1);
+        Assign(op + 8, 2, __text + 1752 /* "**" */, 2);
+        Assign(op + 10, 2, __text + 1760 /* "/" */, 1);
+        _state_CONVRT_2 = __state;
+        return __state;
     }
 
     // $Procedure CONVRT_2  ( Convert Units )
@@ -251,7 +251,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double mulply = 1.0;
         const double expiat = 3.0;
         const double divide = 2.0;
@@ -260,56 +260,56 @@ public unsafe partial class Support
         const int maxpar = 128;
         const int room = 128;
         const int ndim = 5;
-        byte* _state = _state_CONVRT_2;
-        if (_state == null)
+        byte* __state = _state_CONVRT_2;
+        if (__state == null)
         {
-            _state = _load_CONVRT_2();
+            __state = _load_CONVRT_2();
         }
-        byte* op = _state + 0;
-        byte* name = _state + 16;
-        double* diff = (double*)(_state + 56);
-        double* dim = (double*)(_state + 64);
-        double* dimen = (double*)(_state + 112);
-        double* dimeni = (double*)(_state + 160);
-        double* dimeno = (double*)(_state + 208);
-        double* expont = (double*)(_state + 256);
-        double* inval = (double*)(_state + 1328);
-        double* keep = (double*)(_state + 1336);
-        double* opval = (double*)(_state + 1344);
-        double* outval = (double*)(_state + 1392);
-        double* parsed = (double*)(_state + 1400);
-        double* value = (double*)(_state + 2472);
-        int* active = (int*)(_state + 2480);
-        int* b = (int*)(_state + 2484);
-        int* beg = (int*)(_state + 2488);
-        int* blank = (int*)(_state + 3000);
-        int* @class = (int*)(_state + 3004);
-        int* clas_s = (int*)(_state + 3008);
-        int* div = (int*)(_state + 3544);
-        int* e = (int*)(_state + 3548);
-        int* end = (int*)(_state + 3552);
-        int* exp = (int*)(_state + 4064);
-        int* i = (int*)(_state + 4068);
-        int* ident = (int*)(_state + 4072);
-        int* inout = (int*)(_state + 4584);
-        int* j = (int*)(_state + 4588);
-        int* l = (int*)(_state + 4592);
-        int* lparen = (int*)(_state + 4596);
-        int* mult = (int*)(_state + 4600);
-        int* nop = (int*)(_state + 4604);
-        int* ntokns = (int*)(_state + 4608);
-        int* o = (int*)(_state + 4612);
-        int* oplen = (int*)(_state + 4616);
-        int* opptr = (int*)(_state + 4640);
-        int* r = (int*)(_state + 4720);
-        int* rparen = (int*)(_state + 4724);
-        int* start = (int*)(_state + 4728);
-        int* done = (int*)(_state + 4732);
-        int* first = (int*)(_state + 4736);
-        int* known = (int*)(_state + 4740);
-        int* move = (int*)(_state + 4744);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* op = __state + 0;
+        byte* name = __state + 16;
+        double* diff = (double*)(__state + 56);
+        double* dim = (double*)(__state + 64);
+        double* dimen = (double*)(__state + 112);
+        double* dimeni = (double*)(__state + 160);
+        double* dimeno = (double*)(__state + 208);
+        double* expont = (double*)(__state + 256);
+        double* inval = (double*)(__state + 1328);
+        double* keep = (double*)(__state + 1336);
+        double* opval = (double*)(__state + 1344);
+        double* outval = (double*)(__state + 1392);
+        double* parsed = (double*)(__state + 1400);
+        double* value = (double*)(__state + 2472);
+        int* active = (int*)(__state + 2480);
+        int* b = (int*)(__state + 2484);
+        int* beg = (int*)(__state + 2488);
+        int* blank = (int*)(__state + 3000);
+        int* @class = (int*)(__state + 3004);
+        int* clas_s = (int*)(__state + 3008);
+        int* div = (int*)(__state + 3544);
+        int* e = (int*)(__state + 3548);
+        int* end = (int*)(__state + 3552);
+        int* exp = (int*)(__state + 4064);
+        int* i = (int*)(__state + 4068);
+        int* ident = (int*)(__state + 4072);
+        int* inout = (int*)(__state + 4584);
+        int* j = (int*)(__state + 4588);
+        int* l = (int*)(__state + 4592);
+        int* lparen = (int*)(__state + 4596);
+        int* mult = (int*)(__state + 4600);
+        int* nop = (int*)(__state + 4604);
+        int* ntokns = (int*)(__state + 4608);
+        int* o = (int*)(__state + 4612);
+        int* oplen = (int*)(__state + 4616);
+        int* opptr = (int*)(__state + 4640);
+        int* r = (int*)(__state + 4720);
+        int* rparen = (int*)(__state + 4724);
+        int* start = (int*)(__state + 4728);
+        int* done = (int*)(__state + 4732);
+        int* first = (int*)(__state + 4736);
+        int* known = (int*)(__state + 4740);
+        int* move = (int*)(__state + 4744);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double inval_value = *inval;
         double outval_value = *outval;
@@ -365,7 +365,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 3720 /* "CONVRT_2" */, 8);
+            _SpiceLib.CHKIN(__text + 3720 /* "CONVRT_2" */, 8);
         }
 
         if (first_value != 0)
@@ -374,12 +374,12 @@ public unsafe partial class Support
 
             _SpiceLib.SCANPR(nop, op, 2, oplen, opptr);
 
-            blank_value = _SpiceLib.BSRCHC(_text + 48 /* " " */, 1, nop, op, 2);
-            lparen_value = _SpiceLib.BSRCHC(_text + 1728 /* "(" */, 1, nop, op, 2);
-            rparen_value = _SpiceLib.BSRCHC(_text + 1736 /* ")" */, 1, nop, op, 2);
-            mult_value = _SpiceLib.BSRCHC(_text + 1744 /* "*" */, 1, nop, op, 2);
-            exp_value = _SpiceLib.BSRCHC(_text + 1752 /* "**" */, 2, nop, op, 2);
-            div_value = _SpiceLib.BSRCHC(_text + 1760 /* "/" */, 1, nop, op, 2);
+            blank_value = _SpiceLib.BSRCHC(__text + 48 /* " " */, 1, nop, op, 2);
+            lparen_value = _SpiceLib.BSRCHC(__text + 1728 /* "(" */, 1, nop, op, 2);
+            rparen_value = _SpiceLib.BSRCHC(__text + 1736 /* ")" */, 1, nop, op, 2);
+            mult_value = _SpiceLib.BSRCHC(__text + 1744 /* "*" */, 1, nop, op, 2);
+            exp_value = _SpiceLib.BSRCHC(__text + 1752 /* "**" */, 2, nop, op, 2);
+            div_value = _SpiceLib.BSRCHC(__text + 1760 /* "/" */, 1, nop, op, 2);
 
             opval[blank_value - 1] = 0.0;
             opval[lparen_value - 1] = 0.0;
@@ -395,10 +395,10 @@ public unsafe partial class Support
         //
         if (!UNITP(unin, unin_len))
         {
-            _SpiceLib.SETMSG(_text + 3736 /* "The input unit, #, was not recognized as a valid unit specification." */, 68);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, unin, unin_len);
-            _SpiceLib.SIGERR(_text + 3808 /* "SPICE(UNKNOWNUNITS)" */, 19);
-            _SpiceLib.CHKOUT(_text + 3720 /* "CONVRT_2" */, 8);
+            _SpiceLib.SETMSG(__text + 3736 /* "The input unit, #, was not recognized as a valid unit specification." */, 68);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, unin, unin_len);
+            _SpiceLib.SIGERR(__text + 3808 /* "SPICE(UNKNOWNUNITS)" */, 19);
+            _SpiceLib.CHKOUT(__text + 3720 /* "CONVRT_2" */, 8);
             *inval = inval_value;
             *outval = outval_value;
             *active = active_value;
@@ -426,10 +426,10 @@ public unsafe partial class Support
 
         if (!UNITP(unout, unout_len))
         {
-            _SpiceLib.SETMSG(_text + 3832 /* "The output unit, #, was not recognized as a valid unit specification." */, 69);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, unin, unin_len);
-            _SpiceLib.SIGERR(_text + 3808 /* "SPICE(UNKNOWNUNITS)" */, 19);
-            _SpiceLib.CHKOUT(_text + 3720 /* "CONVRT_2" */, 8);
+            _SpiceLib.SETMSG(__text + 3832 /* "The output unit, #, was not recognized as a valid unit specification." */, 69);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, unin, unin_len);
+            _SpiceLib.SIGERR(__text + 3808 /* "SPICE(UNKNOWNUNITS)" */, 19);
+            _SpiceLib.CHKOUT(__text + 3720 /* "CONVRT_2" */, 8);
             *inval = inval_value;
             *outval = outval_value;
             *active = active_value;
@@ -481,9 +481,9 @@ public unsafe partial class Support
             // Initialize the various pods we will need to use to
             // parse this set of units.
             //
-            _SpiceLib.SSIZED(Arg(&_i1, maxpar), parsed);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxpar), clas_s);
-            _SpiceLib.SSIZED(Arg(&_i1, maxpar), expont);
+            _SpiceLib.SSIZED(Arg(&__i1, maxpar), parsed);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxpar), clas_s);
+            _SpiceLib.SSIZED(Arg(&__i1, maxpar), expont);
 
             //
             // Zero out the dimension vector.
@@ -505,13 +505,13 @@ public unsafe partial class Support
             // EXPONT pod.  Why ask why?  Well in this case we do it because
             // it makes the processing MUCH simpler (you'll see).
             //
-            _SpiceLib.APPNDD(Arg(&_d1, 1.0), parsed);
-            _SpiceLib.APPNDI(Arg(&_i1, 0), clas_s);
-            _SpiceLib.APPNDD(Arg(&_d1, 0.0), expont);
+            _SpiceLib.APPNDD(Arg(&__d1, 1.0), parsed);
+            _SpiceLib.APPNDI(Arg(&__i1, 0), clas_s);
+            _SpiceLib.APPNDD(Arg(&__d1, 0.0), expont);
 
-            _SpiceLib.APPNDD(Arg(&_d1, mulply), parsed);
-            _SpiceLib.APPNDI(Arg(&_i1, -1), clas_s);
-            _SpiceLib.APPNDD(Arg(&_d1, 0.0), expont);
+            _SpiceLib.APPNDD(Arg(&__d1, mulply), parsed);
+            _SpiceLib.APPNDI(Arg(&__i1, -1), clas_s);
+            _SpiceLib.APPNDD(Arg(&__d1, 0.0), expont);
 
             //
             // We'll start scanning this string from the first character.
@@ -521,13 +521,13 @@ public unsafe partial class Support
             if (inout_value == input)
             {
                 *ntokns = ntokns_value;
-                _SpiceLib.SCAN(unin, unin_len, op, 2, oplen, opptr, Arg(&_i1, room), start, ntokns, ident, beg, end);
+                _SpiceLib.SCAN(unin, unin_len, op, 2, oplen, opptr, Arg(&__i1, room), start, ntokns, ident, beg, end);
                 ntokns_value = *ntokns;
             }
             else if (inout_value == output)
             {
                 *ntokns = ntokns_value;
-                _SpiceLib.SCAN(unout, unout_len, op, 2, oplen, opptr, Arg(&_i1, room), start, ntokns, ident, beg, end);
+                _SpiceLib.SCAN(unout, unout_len, op, 2, oplen, opptr, Arg(&__i1, room), start, ntokns, ident, beg, end);
                 ntokns_value = *ntokns;
             }
 
@@ -540,8 +540,8 @@ public unsafe partial class Support
                 // ... examine each in turn, classify it and take
                 // an appropriate action.
                 //
-                int _last2 = ntokns_value;
-                for (i_value = 1; i_value <= _last2; i_value += 1)
+                int __last2 = ntokns_value;
+                for (i_value = 1; i_value <= __last2; i_value += 1)
                 {
                     //
                     // If we have a left parenthesis ...
@@ -557,13 +557,13 @@ public unsafe partial class Support
                         PODBGI(clas_s);
                         PODBGD(expont);
 
-                        _SpiceLib.APPNDD(Arg(&_d1, 1.0), parsed);
-                        _SpiceLib.APPNDI(Arg(&_i1, 0), clas_s);
-                        _SpiceLib.APPNDD(Arg(&_d1, 0.0), expont);
+                        _SpiceLib.APPNDD(Arg(&__d1, 1.0), parsed);
+                        _SpiceLib.APPNDI(Arg(&__i1, 0), clas_s);
+                        _SpiceLib.APPNDD(Arg(&__d1, 0.0), expont);
 
-                        _SpiceLib.APPNDD(Arg(&_d1, mulply), parsed);
-                        _SpiceLib.APPNDI(Arg(&_i1, -1), clas_s);
-                        _SpiceLib.APPNDD(Arg(&_d1, 0.0), expont);
+                        _SpiceLib.APPNDD(Arg(&__d1, mulply), parsed);
+                        _SpiceLib.APPNDI(Arg(&__i1, -1), clas_s);
+                        _SpiceLib.APPNDD(Arg(&__d1, 0.0), expont);
                     }
                     else if ((ident[i_value - 1] == mult_value) || (ident[i_value - 1] == div_value) || (ident[i_value - 1] == exp_value))
                     {
@@ -575,8 +575,8 @@ public unsafe partial class Support
                         // Append the operation to the current group.
                         //
                         _SpiceLib.APPNDD(&opval[ident[i_value - 1] - 1], parsed);
-                        _SpiceLib.APPNDI(Arg(&_i1, -1), clas_s);
-                        _SpiceLib.APPNDD(Arg(&_d1, 0.0), expont);
+                        _SpiceLib.APPNDI(Arg(&__i1, -1), clas_s);
+                        _SpiceLib.APPNDD(Arg(&__d1, 0.0), expont);
                     }
                     else if (ident[i_value - 1] == 0)
                     {
@@ -757,8 +757,8 @@ public unsafe partial class Support
                         PODEGD(expont);
 
                         _SpiceLib.APPNDD(keep, parsed);
-                        _SpiceLib.APPNDI(Arg(&_i1, 0), clas_s);
-                        _SpiceLib.APPNDD(Arg(&_d1, 0.0), expont);
+                        _SpiceLib.APPNDI(Arg(&__i1, 0), clas_s);
+                        _SpiceLib.APPNDD(Arg(&__d1, 0.0), expont);
                     }
                 }
 
@@ -769,13 +769,13 @@ public unsafe partial class Support
                 if (inout_value == input)
                 {
                     *ntokns = ntokns_value;
-                    _SpiceLib.SCAN(unin, unin_len, op, 2, oplen, opptr, Arg(&_i1, room), start, ntokns, ident, beg, end);
+                    _SpiceLib.SCAN(unin, unin_len, op, 2, oplen, opptr, Arg(&__i1, room), start, ntokns, ident, beg, end);
                     ntokns_value = *ntokns;
                 }
                 else if (inout_value == output)
                 {
                     *ntokns = ntokns_value;
-                    _SpiceLib.SCAN(unout, unout_len, op, 2, oplen, opptr, Arg(&_i1, room), start, ntokns, ident, beg, end);
+                    _SpiceLib.SCAN(unout, unout_len, op, 2, oplen, opptr, Arg(&__i1, room), start, ntokns, ident, beg, end);
                     ntokns_value = *ntokns;
                 }
 
@@ -832,12 +832,12 @@ public unsafe partial class Support
             {
                 *diff = dimeni[i_value] - dimeno[i_value];
 
-                _SpiceLib.SETMSG(_text + 3904 /* "The input and output units are not dimensionally equivalent.  The difference between the input and output dimension for # is #." */, 127);
+                _SpiceLib.SETMSG(__text + 3904 /* "The input and output units are not dimensionally equivalent.  The difference between the input and output dimension for # is #." */, 127);
 
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, name + (i_value - 1) * 8, 8);
-                _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, diff);
-                _SpiceLib.SIGERR(_text + 4032 /* "SPICE(NOTDIMENSIONALLYEQUIV)" */, 28);
-                _SpiceLib.CHKOUT(_text + 3720 /* "CONVRT_2" */, 8);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, name + (i_value - 1) * 8, 8);
+                _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, diff);
+                _SpiceLib.SIGERR(__text + 4032 /* "SPICE(NOTDIMENSIONALLYEQUIV)" */, 28);
+                _SpiceLib.CHKOUT(__text + 3720 /* "CONVRT_2" */, 8);
                 *inval = inval_value;
                 *outval = outval_value;
                 *active = active_value;
@@ -869,7 +869,7 @@ public unsafe partial class Support
         //
         *xout = (inval_value / outval_value) * *xin;
 
-        _SpiceLib.CHKOUT(_text + 3720 /* "CONVRT_2" */, 8);
+        _SpiceLib.CHKOUT(__text + 3720 /* "CONVRT_2" */, 8);
 
         *inval = inval_value;
         *outval = outval_value;

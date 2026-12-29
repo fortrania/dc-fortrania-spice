@@ -35,22 +35,22 @@ public unsafe partial class TSpiceMain
     //
     public void CHKFS(int* fsum, int* xfsum, int* ok)
     {
-        byte* _text = _textBlock;
-        int _i1 = 0;
-        _TestUtil.CHCKSI(_text + 1368 /* "NRESVR" */, 6, &fsum[0], _text + 1192 /* "=" */, 1, &xfsum[0], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1376 /* "NRESVC" */, 6, &fsum[1], _text + 1192 /* "=" */, 1, &xfsum[1], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1384 /* "NCOMR" */, 5, &fsum[2], _text + 1192 /* "=" */, 1, &xfsum[2], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1392 /* "NCOMC" */, 5, &fsum[3], _text + 1192 /* "=" */, 1, &xfsum[3], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1400 /* "FREE" */, 4, &fsum[4], _text + 1192 /* "=" */, 1, &xfsum[4], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1408 /* "LASTLA(1) (CHAR)" */, 16, &fsum[5], _text + 1192 /* "=" */, 1, &xfsum[5], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1432 /* "LASTLA(2) (DP)" */, 14, &fsum[6], _text + 1192 /* "=" */, 1, &xfsum[6], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1448 /* "LASTLA(3) (INT)" */, 15, &fsum[7], _text + 1192 /* "=" */, 1, &xfsum[7], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1464 /* "LASTRC(1) (CHAR)" */, 16, &fsum[8], _text + 1192 /* "=" */, 1, &xfsum[8], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1488 /* "LASTRC(2) (DP)" */, 14, &fsum[9], _text + 1192 /* "=" */, 1, &xfsum[9], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1504 /* "LASTRC(3) (INT)" */, 15, &fsum[10], _text + 1192 /* "=" */, 1, &xfsum[10], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1520 /* "LASTWD(1) (CHAR)" */, 16, &fsum[11], _text + 1192 /* "=" */, 1, &xfsum[11], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1544 /* "LASTWD(2) (DP)" */, 14, &fsum[12], _text + 1192 /* "=" */, 1, &xfsum[12], Arg(&_i1, 0), ok);
-        _TestUtil.CHCKSI(_text + 1560 /* "LASTWD(3) (INT)" */, 15, &fsum[13], _text + 1192 /* "=" */, 1, &xfsum[13], Arg(&_i1, 0), ok);
+        byte* __text = _textBlock;
+        int __i1 = 0;
+        _TestUtil.CHCKSI(__text + 1368 /* "NRESVR" */, 6, &fsum[0], __text + 1192 /* "=" */, 1, &xfsum[0], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1376 /* "NRESVC" */, 6, &fsum[1], __text + 1192 /* "=" */, 1, &xfsum[1], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1384 /* "NCOMR" */, 5, &fsum[2], __text + 1192 /* "=" */, 1, &xfsum[2], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1392 /* "NCOMC" */, 5, &fsum[3], __text + 1192 /* "=" */, 1, &xfsum[3], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1400 /* "FREE" */, 4, &fsum[4], __text + 1192 /* "=" */, 1, &xfsum[4], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1408 /* "LASTLA(1) (CHAR)" */, 16, &fsum[5], __text + 1192 /* "=" */, 1, &xfsum[5], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1432 /* "LASTLA(2) (DP)" */, 14, &fsum[6], __text + 1192 /* "=" */, 1, &xfsum[6], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1448 /* "LASTLA(3) (INT)" */, 15, &fsum[7], __text + 1192 /* "=" */, 1, &xfsum[7], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1464 /* "LASTRC(1) (CHAR)" */, 16, &fsum[8], __text + 1192 /* "=" */, 1, &xfsum[8], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1488 /* "LASTRC(2) (DP)" */, 14, &fsum[9], __text + 1192 /* "=" */, 1, &xfsum[9], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1504 /* "LASTRC(3) (INT)" */, 15, &fsum[10], __text + 1192 /* "=" */, 1, &xfsum[10], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1520 /* "LASTWD(1) (CHAR)" */, 16, &fsum[11], __text + 1192 /* "=" */, 1, &xfsum[11], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1544 /* "LASTWD(2) (DP)" */, 14, &fsum[12], __text + 1192 /* "=" */, 1, &xfsum[12], Arg(&__i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1560 /* "LASTWD(3) (INT)" */, 15, &fsum[13], __text + 1192 /* "=" */, 1, &xfsum[13], Arg(&__i1, 0), ok);
 
         return;
     }

@@ -33,17 +33,17 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_XFMSTA()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(184);
-        byte* cosys = _state + 0;
-        Assign(cosys, 30, _text + 217800 /* "RECTANGULAR" */, 11);
-        Assign(cosys + 30, 30, _text + 466592 /* "CYLINDRICAL" */, 11);
-        Assign(cosys + 60, 30, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(cosys + 90, 30, _text + 221232 /* "SPHERICAL" */, 9);
-        Assign(cosys + 120, 30, _text + 226920 /* "GEODETIC" */, 8);
-        Assign(cosys + 150, 30, _text + 174600 /* "PLANETOGRAPHIC" */, 14);
-        _state_F_XFMSTA = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(184);
+        byte* cosys = __state + 0;
+        Assign(cosys, 30, __text + 217800 /* "RECTANGULAR" */, 11);
+        Assign(cosys + 30, 30, __text + 466592 /* "CYLINDRICAL" */, 11);
+        Assign(cosys + 60, 30, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(cosys + 90, 30, __text + 221232 /* "SPHERICAL" */, 9);
+        Assign(cosys + 120, 30, __text + 226920 /* "GEODETIC" */, 8);
+        Assign(cosys + 150, 30, __text + 174600 /* "PLANETOGRAPHIC" */, 14);
+        _state_F_XFMSTA = __state;
+        return __state;
     }
 
     // $Procedure      F_XFMSTA ( Family of tests for XFMSTA )
@@ -195,33 +195,33 @@ public unsafe partial class TSpiceMain
         // Coordinate Systems:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int rands = 1000;
-        byte* _state = _state_F_XFMSTA;
-        if (_state == null)
+        byte* __state = _state_F_XFMSTA;
+        if (__state == null)
         {
-            _state = _load_F_XFMSTA();
+            __state = _load_F_XFMSTA();
         }
-        byte* cosys = _state + 0;
+        byte* cosys = __state + 0;
         double dim = 0;
         double lowerp = 0;
         double lowerv = 0;
         double tol = 0;
         double upperp = 0;
         double upperv = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[288];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[288];
+            __locals = __onStack;
         }
-        double* badsta = (double*)_locals;
-        double* istate = (double*)(_locals + 48);
-        double* ostate = (double*)(_locals + 96);
-        double* r = (double*)(_locals + 144);
-        double* savrad = (double*)(_locals + 168);
-        double* temp = (double*)(_locals + 192);
-        double* temp2 = (double*)(_locals + 240);
+        double* badsta = (double*)__locals;
+        double* istate = (double*)(__locals + 48);
+        double* ostate = (double*)(__locals + 96);
+        double* r = (double*)(__locals + 144);
+        double* savrad = (double*)(__locals + 168);
+        double* temp = (double*)(__locals + 192);
+        double* temp2 = (double*)(__locals + 240);
         int i = 0;
         int j = 0;
         int k = 0;
@@ -229,65 +229,65 @@ public unsafe partial class TSpiceMain
         int sdsign = 0;
         int sedpos = 0;
         int sedvel = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 466608 /* "F_XFMSTA" */, 8);
+        _TestUtil.TOPEN(__text + 466608 /* "F_XFMSTA" */, 8);
 
-        _TestUtil.TCASE(_text + 466624 /* "Setup: create and load the PCK." */, 31);
+        _TestUtil.TCASE(__text + 466624 /* "Setup: create and load the PCK." */, 31);
 
         //
         // Create a PCK, load using FURNSH.
         //
-        _TestUtil._T_PCK08_core(_text + 466656 /* PCK = "xfmsta.pck" */, 10, Arg(&_i1, 0), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._T_PCK08_core(__text + 466656 /* PCK = "xfmsta.pck" */, 10, Arg(&__i1, 0), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 466656 /* PCK = "xfmsta.pck" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 466656 /* PCK = "xfmsta.pck" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Save the true radii value to a variable.
         //
-        _SpiceLib.BODVRD(_text + 5064 /* "EARTH" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), (int*)&dim, savrad);
+        _SpiceLib.BODVRD(__text + 5064 /* "EARTH" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), (int*)&dim, savrad);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         //      Make sure incorrect coordinate frames are not accepted.
         //
-        _TestUtil.TCASE(_text + 466672 /* "Make sure an incorrect coordinate frame input is not accepted. " */, 63);
+        _TestUtil.TCASE(__text + 466672 /* "Make sure an incorrect coordinate frame input is not accepted. " */, 63);
         istate[0] = 1.0;
         istate[1] = 1.0;
         istate[2] = 1.0;
         istate[3] = 1.0;
         istate[4] = 1.0;
         istate[5] = 1.0;
-        _SpiceLib.XFMSTA(istate, _text + 466736 /* "LATITUD" */, 7, _text + 217800 /* "RECTANGULAR" */, 11, _text + 1072 /* " " */, 1, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 466744 /* "SPICE(COORDSYSNOTREC)" */, 21, ok);
+        _SpiceLib.XFMSTA(istate, __text + 466736 /* "LATITUD" */, 7, __text + 217800 /* "RECTANGULAR" */, 11, __text + 1072 /* " " */, 1, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 466744 /* "SPICE(COORDSYSNOTREC)" */, 21, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         //      Make sure incorrect coordinate frames are not accepted.
         //
-        _TestUtil.TCASE(_text + 466768 /* "Make sure an incorrect coordinate frame output is not accepted. " */, 64);
+        _TestUtil.TCASE(__text + 466768 /* "Make sure an incorrect coordinate frame output is not accepted. " */, 64);
 
-        _SpiceLib.XFMSTA(istate, _text + 466592 /* "CYLINDRICAL" */, 11, _text + 466840 /* "RECTANLAR" */, 9, _text + 1072 /* " " */, 1, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 466744 /* "SPICE(COORDSYSNOTREC)" */, 21, ok);
+        _SpiceLib.XFMSTA(istate, __text + 466592 /* "CYLINDRICAL" */, 11, __text + 466840 /* "RECTANLAR" */, 9, __text + 1072 /* " " */, 1, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 466744 /* "SPICE(COORDSYSNOTREC)" */, 21, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         //      Make sure incorrect coordinate frames are not accepted.
         //
-        _TestUtil.TCASE(_text + 466856 /* "Make sure an incorrect coordinate frame input and output are not accepted. " */, 75);
+        _TestUtil.TCASE(__text + 466856 /* "Make sure an incorrect coordinate frame input and output are not accepted. " */, 75);
 
-        _SpiceLib.XFMSTA(istate, _text + 466936 /* "CYLINDRCL" */, 9, _text + 466952 /* "PLANETOGRPHIC" */, 13, _text + 1072 /* " " */, 1, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 466744 /* "SPICE(COORDSYSNOTREC)" */, 21, ok);
+        _SpiceLib.XFMSTA(istate, __text + 466936 /* "CYLINDRCL" */, 9, __text + 466952 /* "PLANETOGRPHIC" */, 13, __text + 1072 /* " " */, 1, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 466744 /* "SPICE(COORDSYSNOTREC)" */, 21, ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -295,10 +295,10 @@ public unsafe partial class TSpiceMain
         //      Make sure identical input/output coordinate systems return the
         //      input.
         //
-        _TestUtil.TCASE(_text + 466968 /* "Make sure identical input and output coordinate systems return the input. " */, 74);
+        _TestUtil.TCASE(__text + 466968 /* "Make sure identical input and output coordinate systems return the input. " */, 74);
 
-        _SpiceLib.XFMSTA(istate, _text + 466592 /* "CYLINDRICAL" */, 11, _text + 466592 /* "CYLINDRICAL" */, 11, _text + 1072 /* " " */, 1, ostate);
-        _TestUtil._CHCKAD_core(_text + 467048 /* "OSTATE" */, 6, ostate, _text + 1192 /* "=" */, 1, istate, Arg(&_i1, 6), Arg(&_d1, 1E-13), ok);
+        _SpiceLib.XFMSTA(istate, __text + 466592 /* "CYLINDRICAL" */, 11, __text + 466592 /* "CYLINDRICAL" */, 11, __text + 1072 /* " " */, 1, ostate);
+        _TestUtil._CHCKAD_core(__text + 467048 /* "OSTATE" */, 6, ostate, __text + 1192 /* "=" */, 1, istate, Arg(&__i1, 6), Arg(&__d1, 1E-13), ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -306,42 +306,42 @@ public unsafe partial class TSpiceMain
         //      For planetographic or geodetic, verify an equatorial radius of
         //      zero is not accepted.
         //
-        _TestUtil.TCASE(_text + 467056 /* "Verify an equatorial radius of zero is not accepted for geodetic/planetographic." */, 80);
+        _TestUtil.TCASE(__text + 467056 /* "Verify an equatorial radius of zero is not accepted for geodetic/planetographic." */, 80);
 
         r[0] = 0.0;
         r[1] = 6378.14;
         r[2] = 6356.75;
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), r);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), r);
 
-        _SpiceLib.XFMSTA(istate, _text + 226920 /* "GEODETIC" */, 8, _text + 217800 /* "RECTANGULAR" */, 11, _text + 5064 /* "EARTH" */, 5, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.XFMSTA(istate, __text + 226920 /* "GEODETIC" */, 8, __text + 217800 /* "RECTANGULAR" */, 11, __text + 5064 /* "EARTH" */, 5, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // Every time the kernel pool is altered, reset the value
         // after the test.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), savrad);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), savrad);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         //      For planetographic or geodetic, verify (a-b)/a overflow case.
         //
-        _TestUtil.TCASE(_text + 467144 /* "Verify numeric overflow case for flattening coeff for the geodetic case. " */, 73);
+        _TestUtil.TCASE(__text + 467144 /* "Verify numeric overflow case for flattening coeff for the geodetic case. " */, 73);
 
         r[0] = 1E-307;
         r[1] = 6378.14;
         r[2] = 1E+307;
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), r);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), r);
 
-        _SpiceLib.XFMSTA(istate, _text + 226920 /* "GEODETIC" */, 8, _text + 217800 /* "RECTANGULAR" */, 11, _text + 5064 /* "EARTH" */, 5, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
+        _SpiceLib.XFMSTA(istate, __text + 226920 /* "GEODETIC" */, 8, __text + 217800 /* "RECTANGULAR" */, 11, __text + 5064 /* "EARTH" */, 5, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
 
         //
         // Every time the kernel pool is altered, reset the value
         // after the test.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), savrad);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), savrad);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -349,21 +349,21 @@ public unsafe partial class TSpiceMain
         //      For planetographic or geodetic, verify the radii cannot be less
         //      than zero.
         //
-        _TestUtil.TCASE(_text + 467224 /* "Verify error signal on negative radii." */, 38);
+        _TestUtil.TCASE(__text + 467224 /* "Verify error signal on negative radii." */, 38);
 
         r[0] = -1.0;
         r[1] = 6378.14;
         r[2] = -1.0;
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), r);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), r);
 
-        _SpiceLib.XFMSTA(istate, _text + 226920 /* "GEODETIC" */, 8, _text + 217800 /* "RECTANGULAR" */, 11, _text + 5064 /* "EARTH" */, 5, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.XFMSTA(istate, __text + 226920 /* "GEODETIC" */, 8, __text + 217800 /* "RECTANGULAR" */, 11, __text + 5064 /* "EARTH" */, 5, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // Every time the kernel pool is altered, reset the value
         // after the test.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), savrad);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), savrad);
 
         //
         // ---- Case -----------------------------------------------------------
@@ -371,48 +371,48 @@ public unsafe partial class TSpiceMain
         //      For planetographic or geodetic, verify the exception for bodies
         //      with unequal equatorial radii.
         //
-        _TestUtil.TCASE(_text + 467264 /* "Verify the exception for geodetic and planetographic conversions for bodies with unequal equatorial radii." */, 106);
+        _TestUtil.TCASE(__text + 467264 /* "Verify the exception for geodetic and planetographic conversions for bodies with unequal equatorial radii." */, 106);
 
-        _SpiceLib.XFMSTA(istate, _text + 217800 /* "RECTANGULAR" */, 11, _text + 226920 /* "GEODETIC" */, 8, _text + 136864 /* "PHOBOS" */, 6, temp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _SpiceLib.XFMSTA(istate, __text + 217800 /* "RECTANGULAR" */, 11, __text + 226920 /* "GEODETIC" */, 8, __text + 136864 /* "PHOBOS" */, 6, temp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
-        _SpiceLib.XFMSTA(istate, _text + 217800 /* "RECTANGULAR" */, 11, _text + 174600 /* "PLANETOGRAPHIC" */, 14, _text + 136864 /* "PHOBOS" */, 6, temp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _SpiceLib.XFMSTA(istate, __text + 217800 /* "RECTANGULAR" */, 11, __text + 174600 /* "PLANETOGRAPHIC" */, 14, __text + 136864 /* "PHOBOS" */, 6, temp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
-        _SpiceLib.XFMSTA(istate, _text + 226920 /* "GEODETIC" */, 8, _text + 217800 /* "RECTANGULAR" */, 11, _text + 136864 /* "PHOBOS" */, 6, temp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _SpiceLib.XFMSTA(istate, __text + 226920 /* "GEODETIC" */, 8, __text + 217800 /* "RECTANGULAR" */, 11, __text + 136864 /* "PHOBOS" */, 6, temp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
-        _SpiceLib.XFMSTA(istate, _text + 174600 /* "PLANETOGRAPHIC" */, 14, _text + 217800 /* "RECTANGULAR" */, 11, _text + 136864 /* "PHOBOS" */, 6, temp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _SpiceLib.XFMSTA(istate, __text + 174600 /* "PLANETOGRAPHIC" */, 14, __text + 217800 /* "RECTANGULAR" */, 11, __text + 136864 /* "PHOBOS" */, 6, temp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         //      Make sure incorrect body names are not accepted (for geodetic)
-        _TestUtil.TCASE(_text + 467376 /* "Make sure incorrect body names are not accepted for the geodetic case. " */, 71);
+        _TestUtil.TCASE(__text + 467376 /* "Make sure incorrect body names are not accepted for the geodetic case. " */, 71);
 
-        _SpiceLib.XFMSTA(istate, _text + 226920 /* "GEODETIC" */, 8, _text + 217800 /* "RECTANGULAR" */, 11, _text + 215840 /* "ERTH" */, 4, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.XFMSTA(istate, __text + 226920 /* "GEODETIC" */, 8, __text + 217800 /* "RECTANGULAR" */, 11, __text + 215840 /* "ERTH" */, 4, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         //      Make sure incorrect body names are not accepted (planetographic)
         //
-        _TestUtil.TCASE(_text + 467448 /* "Make sure incorrect body names are not accepted for the planetographic case. " */, 77);
+        _TestUtil.TCASE(__text + 467448 /* "Make sure incorrect body names are not accepted for the planetographic case. " */, 77);
 
-        _SpiceLib.XFMSTA(istate, _text + 174600 /* "PLANETOGRAPHIC" */, 14, _text + 217800 /* "RECTANGULAR" */, 11, _text + 467528 /* "MRS" */, 3, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.XFMSTA(istate, __text + 174600 /* "PLANETOGRAPHIC" */, 14, __text + 217800 /* "RECTANGULAR" */, 11, __text + 467528 /* "MRS" */, 3, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         //      Make sure NAIF ID strings are accepted
         //
-        _TestUtil.TCASE(_text + 467536 /* "Make sure NAIF ID strings are accepted. " */, 40);
+        _TestUtil.TCASE(__text + 467536 /* "Make sure NAIF ID strings are accepted. " */, 40);
 
-        _SpiceLib.XFMSTA(istate, _text + 467584 /* "geodetic" */, 8, _text + 467600 /* "rectangular" */, 11, _text + 5728 /* "399" */, 3, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.XFMSTA(istate, __text + 467584 /* "geodetic" */, 8, __text + 467600 /* "rectangular" */, 11, __text + 5728 /* "399" */, 3, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -420,7 +420,7 @@ public unsafe partial class TSpiceMain
         //      Verify the conversion to non-rectangular does not work for
         //      (X=0, Y=0, Z, Vx, Vy, Vz)
         //
-        _TestUtil.TCASE(_text + 467616 /* "Verify the z-axis when converting to anything except rectangular is not allowed if only the position is on the z-axis." */, 118);
+        _TestUtil.TCASE(__text + 467616 /* "Verify the z-axis when converting to anything except rectangular is not allowed if only the position is on the z-axis." */, 118);
 
         istate[0] = 0.0;
         istate[1] = 0.0;
@@ -431,8 +431,8 @@ public unsafe partial class TSpiceMain
 
         for (i = 2; i <= 6; i += 1)
         {
-            _SpiceLib.XFMSTA(istate, cosys, 30, cosys + (i - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, ostate);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 467736 /* "SPICE(INVALIDSTATE)" */, 19, ok);
+            _SpiceLib.XFMSTA(istate, cosys, 30, cosys + (i - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, ostate);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 467736 /* "SPICE(INVALIDSTATE)" */, 19, ok);
         }
 
         //
@@ -442,7 +442,7 @@ public unsafe partial class TSpiceMain
         //      the Jacobian is not defined if both the position and velocity
         //      are along the z-axis.
         //
-        _TestUtil.TCASE(_text + 467760 /* "Verify the z-axis when converting to anything except rectangular " */, 65);
+        _TestUtil.TCASE(__text + 467760 /* "Verify the z-axis when converting to anything except rectangular " */, 65);
         istate[0] = 0.0;
         istate[1] = 0.0;
         istate[2] = 0.5;
@@ -455,8 +455,8 @@ public unsafe partial class TSpiceMain
 
         for (i = 2; i <= 6; i += 1)
         {
-            _SpiceLib.XFMSTA(istate, cosys, 30, cosys + (i - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, ostate);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.XFMSTA(istate, cosys, 30, cosys + (i - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, ostate);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if ((i == 2) || (i == 5) || (i == 6))
             {
@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
                 // geodetic, or planetographic, make sure the velocity
                 // output is (0, 0, dz_dt).
                 //
-                _TestUtil._CHCKAD_core(_text + 467048 /* "OSTATE" */, 6, &ostate[3], _text + 3432 /* "~" */, 1, &istate[3], Arg(&_i1, 3), Arg(&_d1, 1E-13), ok);
+                _TestUtil._CHCKAD_core(__text + 467048 /* "OSTATE" */, 6, &ostate[3], __text + 3432 /* "~" */, 1, &istate[3], Arg(&__i1, 3), Arg(&__d1, 1E-13), ok);
             }
             else
             {
@@ -474,7 +474,7 @@ public unsafe partial class TSpiceMain
                 // latitudinal, make sure the velocity output is
                 // (dz_dt, 0, 0).
                 //
-                _TestUtil._CHCKAD_core(_text + 467048 /* "OSTATE" */, 6, &ostate[3], _text + 3432 /* "~" */, 1, &temp[3], Arg(&_i1, 3), Arg(&_d1, 1E-13), ok);
+                _TestUtil._CHCKAD_core(__text + 467048 /* "OSTATE" */, 6, &ostate[3], __text + 3432 /* "~" */, 1, &temp[3], Arg(&__i1, 3), Arg(&__d1, 1E-13), ok);
             }
         }
 
@@ -483,7 +483,7 @@ public unsafe partial class TSpiceMain
         //
         //      Verify a zero vector case.
         //
-        _TestUtil.TCASE(_text + 467832 /* "Verify all combinations of coordinate systems " */, 46);
+        _TestUtil.TCASE(__text + 467832 /* "Verify all combinations of coordinate systems " */, 46);
 
         istate[0] = 0.0;
         istate[1] = 0.0;
@@ -492,10 +492,10 @@ public unsafe partial class TSpiceMain
         istate[4] = 0.0;
         istate[5] = 0.0;
 
-        _SpiceLib.XFMSTA(istate, _text + 466592 /* "CYLINDRICAL" */, 11, _text + 217800 /* "RECTANGULAR" */, 11, _text + 1072 /* " " */, 1, ostate);
+        _SpiceLib.XFMSTA(istate, __text + 466592 /* "CYLINDRICAL" */, 11, __text + 217800 /* "RECTANGULAR" */, 11, __text + 1072 /* " " */, 1, ostate);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 467048 /* "OSTATE" */, 6, ostate, _text + 3432 /* "~" */, 1, istate, Arg(&_i1, 6), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 467048 /* "OSTATE" */, 6, ostate, __text + 3432 /* "~" */, 1, istate, Arg(&__i1, 6), Arg(&__d1, 1E-14), ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -503,7 +503,7 @@ public unsafe partial class TSpiceMain
         //      Verify all possible combinations of TO and FROM
         //
 
-        _TestUtil.TCASE(_text + 467832 /* "Verify all combinations of coordinate systems " */, 46);
+        _TestUtil.TCASE(__text + 467832 /* "Verify all combinations of coordinate systems " */, 46);
         istate[0] = 1.0;
         istate[1] = 0.5;
         istate[2] = 0.5;
@@ -517,10 +517,10 @@ public unsafe partial class TSpiceMain
             {
                 if (i != j)
                 {
-                    _SpiceLib.XFMSTA(istate, cosys + (i - 1) * 30, 30, cosys + (j - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, temp);
-                    _SpiceLib.XFMSTA(temp, cosys + (j - 1) * 30, 30, cosys + (i - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, ostate);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKAD_core(_text + 467048 /* "OSTATE" */, 6, ostate, _text + 3432 /* "~" */, 1, istate, Arg(&_i1, 6), Arg(&_d1, 1E-11), ok);
+                    _SpiceLib.XFMSTA(istate, cosys + (i - 1) * 30, 30, cosys + (j - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, temp);
+                    _SpiceLib.XFMSTA(temp, cosys + (j - 1) * 30, 30, cosys + (i - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, ostate);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKAD_core(__text + 467048 /* "OSTATE" */, 6, ostate, __text + 3432 /* "~" */, 1, istate, Arg(&__i1, 6), Arg(&__d1, 1E-11), ok);
                 }
             }
         }
@@ -532,7 +532,7 @@ public unsafe partial class TSpiceMain
         //      any coordinate system (it will be translated to rectangular
         //      within the code). (Test 1)
         //
-        _TestUtil.TCASE(_text + 467880 /* "Bad velocity input -> rec " */, 26);
+        _TestUtil.TCASE(__text + 467880 /* "Bad velocity input -> rec " */, 26);
 
         badsta[0] = 300.0;
         badsta[1] = 0.5;
@@ -541,8 +541,8 @@ public unsafe partial class TSpiceMain
         badsta[4] = 1E+307;
         badsta[5] = 1E+307;
 
-        _SpiceLib.XFMSTA(badsta, _text + 221776 /* "LATITUDINAL" */, 11, _text + 217800 /* "RECTANGULAR" */, 11, _text + 1072 /* " " */, 1, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
+        _SpiceLib.XFMSTA(badsta, __text + 221776 /* "LATITUDINAL" */, 11, __text + 217800 /* "RECTANGULAR" */, 11, __text + 1072 /* " " */, 1, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -552,7 +552,7 @@ public unsafe partial class TSpiceMain
         //      the near-singular error, which is why two test cases with
         //      different inputs must be run.  (Test 2)
         //
-        _TestUtil.TCASE(_text + 467912 /* "Bad velocity rec -> output " */, 27);
+        _TestUtil.TCASE(__text + 467912 /* "Bad velocity rec -> output " */, 27);
 
         badsta[0] = 300.0;
         badsta[1] = 0.5;
@@ -561,8 +561,8 @@ public unsafe partial class TSpiceMain
         badsta[4] = 1E+307;
         badsta[5] = 1E+307;
 
-        _SpiceLib.XFMSTA(badsta, _text + 217800 /* "RECTANGULAR" */, 11, _text + 221776 /* "LATITUDINAL" */, 11, _text + 1072 /* " " */, 1, ostate);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
+        _SpiceLib.XFMSTA(badsta, __text + 217800 /* "RECTANGULAR" */, 11, __text + 221776 /* "LATITUDINAL" */, 11, __text + 1072 /* " " */, 1, ostate);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -580,7 +580,7 @@ public unsafe partial class TSpiceMain
         //      Rectangular is used as the 'to' and 'from' states since there
         //      are no angle limits for the input state.
         //
-        _TestUtil.TCASE(_text + 467944 /* "Verify a series of random input states from rectangular to every other coordinate system and back to rectangular." */, 113);
+        _TestUtil.TCASE(__text + 467944 /* "Verify a series of random input states from rectangular to every other coordinate system and back to rectangular." */, 113);
 
         sedpos = -1;
         sedvel = -1;
@@ -609,10 +609,10 @@ public unsafe partial class TSpiceMain
 
             for (j = 2; j <= 6; j += 1)
             {
-                _SpiceLib.XFMSTA(istate, _text + 217800 /* "RECTANGULAR" */, 11, cosys + (j - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, temp);
-                _SpiceLib.XFMSTA(temp, cosys + (j - 1) * 30, 30, _text + 217800 /* "RECTANGULAR" */, 11, _text + 5064 /* "EARTH" */, 5, ostate);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKAD_core(_text + 467048 /* "OSTATE" */, 6, ostate, _text + 3432 /* "~" */, 1, istate, Arg(&_i1, 6), &tol, ok);
+                _SpiceLib.XFMSTA(istate, __text + 217800 /* "RECTANGULAR" */, 11, cosys + (j - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, temp);
+                _SpiceLib.XFMSTA(temp, cosys + (j - 1) * 30, 30, __text + 217800 /* "RECTANGULAR" */, 11, __text + 5064 /* "EARTH" */, 5, ostate);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKAD_core(__text + 467048 /* "OSTATE" */, 6, ostate, __text + 3432 /* "~" */, 1, istate, Arg(&__i1, 6), &tol, ok);
             }
         }
 
@@ -626,7 +626,7 @@ public unsafe partial class TSpiceMain
         //      coordinate system (J), then converted from that coordinate system
         //      to another coordinate system (K) and back to (J).
         //
-        _TestUtil.TCASE(_text + 468064 /* "Verify a series of random input states from non-rectangular coordinate systems to every other non-rectangular coordinate system." */, 128);
+        _TestUtil.TCASE(__text + 468064 /* "Verify a series of random input states from non-rectangular coordinate systems to every other non-rectangular coordinate system." */, 128);
 
         sedpos = -1;
         sedvel = -1;
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Convert to a non-rectangular coordinate system.
                 //
-                _SpiceLib.XFMSTA(istate, _text + 217800 /* "RECTANGULAR" */, 11, cosys + (j - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, temp);
+                _SpiceLib.XFMSTA(istate, __text + 217800 /* "RECTANGULAR" */, 11, cosys + (j - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, temp);
 
                 for (l = 2; l <= 6; l += 1)
                 {
@@ -669,10 +669,10 @@ public unsafe partial class TSpiceMain
                         // state is within the tolerance of the initial
                         // state.
                         //
-                        _SpiceLib.XFMSTA(temp, cosys + (j - 1) * 30, 30, cosys + (l - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, temp2);
-                        _SpiceLib.XFMSTA(temp2, cosys + (l - 1) * 30, 30, cosys + (j - 1) * 30, 30, _text + 5064 /* "EARTH" */, 5, ostate);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                        _TestUtil._CHCKAD_core(_text + 467048 /* "OSTATE" */, 6, ostate, _text + 3432 /* "~" */, 1, temp, Arg(&_i1, 6), &tol, ok);
+                        _SpiceLib.XFMSTA(temp, cosys + (j - 1) * 30, 30, cosys + (l - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, temp2);
+                        _SpiceLib.XFMSTA(temp2, cosys + (l - 1) * 30, 30, cosys + (j - 1) * 30, 30, __text + 5064 /* "EARTH" */, 5, ostate);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKAD_core(__text + 467048 /* "OSTATE" */, 6, ostate, __text + 3432 /* "~" */, 1, temp, Arg(&__i1, 6), &tol, ok);
                     }
                 }
             }
@@ -682,12 +682,12 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case n -----------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 466656 /* PCK = "xfmsta.pck" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 466656 /* PCK = "xfmsta.pck" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -697,14 +697,14 @@ public unsafe partial class TSpiceMain
     private void _F_XFMSTA_scoped(int* ok)
     {
         // F_XFMSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_XFMSTA_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

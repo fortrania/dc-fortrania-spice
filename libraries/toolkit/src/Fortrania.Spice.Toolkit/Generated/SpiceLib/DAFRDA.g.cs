@@ -251,7 +251,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bsize = 128;
         int begr = 0;
         int begw = 0;
@@ -263,7 +263,7 @@ public unsafe partial class SpiceLib
         int next = 0;
         int found = 0;
         int native = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -286,11 +286,11 @@ public unsafe partial class SpiceLib
         //
         if ((found != 0) && (!(native != 0)))
         {
-            CHKIN(_text + 23880 /* "DAFRDA" */, 6);
-            SETMSG(_text + 23888 /* "The binary file format for file '#' is not native. This routine operates only on files of the native format." */, 108);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
-            CHKOUT(_text + 23880 /* "DAFRDA" */, 6);
+            CHKIN(__text + 23880 /* "DAFRDA" */, 6);
+            SETMSG(__text + 23888 /* "The binary file format for file '#' is not native. This routine operates only on files of the native format." */, 108);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
+            CHKOUT(__text + 23880 /* "DAFRDA" */, 6);
             return;
         }
 
@@ -299,21 +299,21 @@ public unsafe partial class SpiceLib
         //
         if (*begin <= 0)
         {
-            CHKIN(_text + 23880 /* "DAFRDA" */, 6);
-            SETMSG(_text + 24024 /* "Negative value for BEGIN address: #" */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, begin);
-            SIGERR(_text + 23488 /* "SPICE(DAFNEGADDR)" */, 17);
-            CHKOUT(_text + 23880 /* "DAFRDA" */, 6);
+            CHKIN(__text + 23880 /* "DAFRDA" */, 6);
+            SETMSG(__text + 24024 /* "Negative value for BEGIN address: #" */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, begin);
+            SIGERR(__text + 23488 /* "SPICE(DAFNEGADDR)" */, 17);
+            CHKOUT(__text + 23880 /* "DAFRDA" */, 6);
             return;
         }
         else if (*begin > *end)
         {
-            CHKIN(_text + 23880 /* "DAFRDA" */, 6);
-            SETMSG(_text + 23512 /* "Beginning address (#) greater than ending address (#)." */, 54);
-            ERRINT(_text + 992 /* "#" */, 1, begin);
-            ERRINT(_text + 992 /* "#" */, 1, end);
-            SIGERR(_text + 23568 /* "SPICE(DAFBEGGTEND)" */, 18);
-            CHKOUT(_text + 23880 /* "DAFRDA" */, 6);
+            CHKIN(__text + 23880 /* "DAFRDA" */, 6);
+            SETMSG(__text + 23512 /* "Beginning address (#) greater than ending address (#)." */, 54);
+            ERRINT(__text + 992 /* "#" */, 1, begin);
+            ERRINT(__text + 992 /* "#" */, 1, end);
+            SIGERR(__text + 23568 /* "SPICE(DAFBEGGTEND)" */, 18);
+            CHKOUT(__text + 23880 /* "DAFRDA" */, 6);
             return;
         }
 
@@ -332,8 +332,8 @@ public unsafe partial class SpiceLib
 
         next = 1;
 
-        int _last1 = endr;
-        for (recno = begr; recno <= _last1; recno += 1)
+        int __last1 = endr;
+        for (recno = begr; recno <= __last1; recno += 1)
         {
             if (begr == endr)
             {
@@ -360,7 +360,7 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                CLEARD(Arg(&_i1, last - first + 1), &data[next - 1]);
+                CLEARD(Arg(&__i1, last - first + 1), &data[next - 1]);
             }
 
             next = next + (last - first + 1);

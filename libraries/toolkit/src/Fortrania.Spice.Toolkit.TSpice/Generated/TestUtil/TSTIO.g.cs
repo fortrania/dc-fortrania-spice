@@ -33,26 +33,26 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTIO()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1136);
-        byte* ports = _state + 416;
-        byte* files = _state + 544;
-        int* units = (int*)(_state + 1052);
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        Assign(ports, 32, _text + 22936 /* "LOG" */, 3);
-        Assign(ports + 32, 32, _text + 22560 /* "SCREEN" */, 6);
-        Assign(ports + 64, 32, _text + 22928 /* "SAVE" */, 4);
-        Assign(ports + 96, 32, _text + 28584 /* "UTILITY" */, 7);
-        for (var _k = 0; _k < 4; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1136);
+        byte* ports = __state + 416;
+        byte* files = __state + 544;
+        int* units = (int*)(__state + 1052);
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        Assign(ports, 32, __text + 22936 /* "LOG" */, 3);
+        Assign(ports + 32, 32, __text + 22560 /* "SCREEN" */, 6);
+        Assign(ports + 64, 32, __text + 22928 /* "SAVE" */, 4);
+        Assign(ports + 96, 32, __text + 28584 /* "UTILITY" */, 7);
+        for (var __k = 0; __k < 4; __k++)
         {
-            Assign(files + _k * 127, 127, _text + 248 /* " " */, 1);
+            Assign(files + __k * 127, 127, __text + 248 /* " " */, 1);
         }
         units[1] = 6;
         active[1] = 1;
         open[1] = 1;
-        _state_TSTIO = _state;
-        return _state;
+        _state_TSTIO = __state;
+        return __state;
     }
 
     // $Procedure TSTIO ( Test utilities IO Manager )
@@ -212,23 +212,23 @@ public unsafe partial class TestUtil
     // $Procedure TSTOPN ( Open a new port )
     public void TSTOPN(byte* port, int port_len, byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        int* r = (int*)(_state + 8);
-        byte* ports = _state + 416;
-        byte* files = _state + 544;
-        int* units = (int*)(_state + 1052);
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
-        int* lkport = (int*)(_state + 1116);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        int* r = (int*)(__state + 8);
+        byte* ports = __state + 416;
+        byte* files = __state + 544;
+        int* units = (int*)(__state + 1052);
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
+        int* lkport = (int*)(__state + 1116);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
         int r_value = *r;
@@ -345,15 +345,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28592 /* "TSTOPN" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28592 /* "TSTOPN" */, 6);
+            _SpiceLib.CHKIN(__text + 28592 /* "TSTOPN" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28592 /* "TSTOPN" */, 6);
             *id = id_value;
             *r = r_value;
             return;
@@ -378,7 +378,7 @@ public unsafe partial class TestUtil
             open[id_value - 1] = 0;
             active[id_value - 1] = 0;
             suspnd[id_value - 1] = 0;
-            Assign(files + (id_value - 1) * 127, 127, _text + 248 /* " " */, 1);
+            Assign(files + (id_value - 1) * 127, 127, __text + 248 /* " " */, 1);
             *id = id_value;
             *r = r_value;
             return;
@@ -397,17 +397,17 @@ public unsafe partial class TestUtil
     // $Procedure TSTIOH ( Inhibit output to a port )
     public void TSTIOH(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        int* active = (int*)(_state + 1068);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        int* active = (int*)(__state + 1068);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -521,15 +521,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28640 /* "TSTIOH" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28640 /* "TSTIOH" */, 6);
+            _SpiceLib.CHKIN(__text + 28640 /* "TSTIOH" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28640 /* "TSTIOH" */, 6);
             *id = id_value;
             return;
         }
@@ -542,18 +542,18 @@ public unsafe partial class TestUtil
     // $Procedure TSTIOA ( Activate a port )
     public void TSTIOA(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        int* active = (int*)(_state + 1068);
-        int* lkport = (int*)(_state + 1116);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        int* active = (int*)(__state + 1068);
+        int* lkport = (int*)(__state + 1116);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -667,15 +667,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28648 /* "TSTIOA" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28648 /* "TSTIOA" */, 6);
+            _SpiceLib.CHKIN(__text + 28648 /* "TSTIOA" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28648 /* "TSTIOA" */, 6);
             *id = id_value;
             return;
         }
@@ -698,19 +698,19 @@ public unsafe partial class TestUtil
     // $Procedure TSTGST ( Get the current status of a port )
     public void TSTGST(byte* port, int port_len, int* status)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -826,15 +826,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28656 /* "TSTGST" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28656 /* "TSTGST" */, 6);
+            _SpiceLib.CHKIN(__text + 28656 /* "TSTGST" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28656 /* "TSTGST" */, 6);
             *id = id_value;
             return;
         }
@@ -850,20 +850,20 @@ public unsafe partial class TestUtil
     // $Procedure TSTPST ( Put the status of a port )
     public void TSTPST(byte* port, int port_len, int* status)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
-        int* lkport = (int*)(_state + 1116);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
+        int* lkport = (int*)(__state + 1116);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -979,15 +979,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28664 /* "TSTPST" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28664 /* "TSTPST" */, 6);
+            _SpiceLib.CHKIN(__text + 28664 /* "TSTPST" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28664 /* "TSTPST" */, 6);
             *id = id_value;
             return;
         }
@@ -1012,22 +1012,22 @@ public unsafe partial class TestUtil
     // $Procedure TSTIOC ( Close a port )
     public void TSTIOC(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        byte* files = _state + 544;
-        int* units = (int*)(_state + 1052);
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
-        int* lkport = (int*)(_state + 1116);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        byte* files = __state + 544;
+        int* units = (int*)(__state + 1052);
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
+        int* lkport = (int*)(__state + 1116);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1141,15 +1141,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28672 /* "TSTIOC" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28672 /* "TSTIOC" */, 6);
+            _SpiceLib.CHKIN(__text + 28672 /* "TSTIOC" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28672 /* "TSTIOC" */, 6);
             *id = id_value;
             return;
         }
@@ -1167,7 +1167,7 @@ public unsafe partial class TestUtil
 
         active[id_value - 1] = 0;
         open[id_value - 1] = 0;
-        Assign(files + (id_value - 1) * 127, 127, _text + 248 /* " " */, 1);
+        Assign(files + (id_value - 1) * 127, 127, __text + 248 /* " " */, 1);
         suspnd[id_value - 1] = 0;
         *id = id_value;
         return;
@@ -1176,19 +1176,19 @@ public unsafe partial class TestUtil
     // $Procedure TSTIOS ( Suspend a port )
     public void TSTIOS(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
-        int* lkport = (int*)(_state + 1116);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
+        int* lkport = (int*)(__state + 1116);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1302,15 +1302,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28680 /* "TSTIOS" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28680 /* "TSTIOS" */, 6);
+            _SpiceLib.CHKIN(__text + 28680 /* "TSTIOS" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28680 /* "TSTIOS" */, 6);
             *id = id_value;
             return;
         }
@@ -1337,19 +1337,19 @@ public unsafe partial class TestUtil
     // $Procedure TSTIOR ( Reopen a suspended port )
     public void TSTIOR(byte* port, int port_len, int* ok)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
-        int* lkport = (int*)(_state + 1116);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
+        int* lkport = (int*)(__state + 1116);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1463,15 +1463,15 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28688 /* "TSTIOR" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28688 /* "TSTIOR" */, 6);
+            _SpiceLib.CHKIN(__text + 28688 /* "TSTIOR" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28688 /* "TSTIOR" */, 6);
             *id = id_value;
             return;
         }
@@ -1503,24 +1503,24 @@ public unsafe partial class TestUtil
     // $Procedure TSTWLN ( Write a line to all open and active ports )
     public void TSTWLN(byte* line, int line_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
         const int stdout = 2;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        int* iostat = (int*)(_state + 4);
-        int* r = (int*)(_state + 8);
-        int* to = (int*)(_state + 12);
-        byte* messge = _state + 16;
-        byte* files = _state + 544;
-        int* units = (int*)(_state + 1052);
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
+        int* id = (int*)(__state + 0);
+        int* iostat = (int*)(__state + 4);
+        int* r = (int*)(__state + 8);
+        int* to = (int*)(__state + 12);
+        byte* messge = __state + 16;
+        byte* files = __state + 544;
+        int* units = (int*)(__state + 1052);
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
         int r_value = *r;
@@ -1645,10 +1645,10 @@ public unsafe partial class TestUtil
                 {
                     r_value = _SpiceLib.RTRIM(files + (id_value - 1) * 127, 127);
 
-                    Assign(messge, 400, _text + 28696 /* "I was unable to write to the file #.  The value of IOSTAT returned was #. " */, 74);
+                    Assign(messge, 400, __text + 28696 /* "I was unable to write to the file #.  The value of IOSTAT returned was #. " */, 74);
 
-                    _SpiceLib.REPMC(messge, 400, _text + 240 /* "#" */, 1, files + (id_value - 1) * 127, r_value, messge, 400);
-                    _SpiceLib.REPMI(messge, 400, _text + 240 /* "#" */, 1, iostat, messge, 400);
+                    _SpiceLib.REPMC(messge, 400, __text + 240 /* "#" */, 1, files + (id_value - 1) * 127, r_value, messge, 400);
+                    _SpiceLib.REPMI(messge, 400, __text + 240 /* "#" */, 1, iostat, messge, 400);
 
                     _SpiceLib.TOSTDO(messge, 400);
 
@@ -1657,7 +1657,7 @@ public unsafe partial class TestUtil
                     active[id_value - 1] = 0;
                     open[id_value - 1] = 0;
                     suspnd[id_value - 1] = 0;
-                    Assign(files + (id_value - 1) * 127, 127, _text + 248 /* " " */, 1);
+                    Assign(files + (id_value - 1) * 127, 127, __text + 248 /* " " */, 1);
                 }
             }
         }
@@ -1670,21 +1670,21 @@ public unsafe partial class TestUtil
     // $Procedure FINISH ( Close files and inform user of their location )
     public void FINISH()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* messge = _state + 16;
-        byte* ports = _state + 416;
-        byte* files = _state + 544;
-        int* units = (int*)(_state + 1052);
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* messge = __state + 16;
+        byte* ports = __state + 416;
+        byte* files = __state + 544;
+        int* units = (int*)(__state + 1052);
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1802,7 +1802,7 @@ public unsafe partial class TestUtil
         //
         // Obtain the port ID for the SCREEN.
         //
-        id_value = _SpiceLib.ISRCHC(_text + 22560 /* "SCREEN" */, 6, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(__text + 22560 /* "SCREEN" */, 6, Arg(&__i1, nports), ports, 32);
 
         if (open[0] != 0)
         {
@@ -1812,10 +1812,10 @@ public unsafe partial class TestUtil
             //
             if (active[id_value - 1] != 0 && open[id_value - 1] != 0)
             {
-                Assign(messge, 400, _text + 28776 /* "The log file was written to: " */, 29);
+                Assign(messge, 400, __text + 28776 /* "The log file was written to: " */, 29);
                 _SpiceLib.TOSTDO(messge, _SpiceLib.RTRIM(messge, 400));
                 _SpiceLib.TOSTDO(files, _SpiceLib.RTRIM(files, 127));
-                _SpiceLib.TOSTDO(_text + 248 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 248 /* " " */, 1);
             }
 
             _io.Require(_io.Close(ProgramUnits.TSTIO.Value, units[0]));
@@ -1833,10 +1833,10 @@ public unsafe partial class TestUtil
             //
             if (active[id_value - 1] != 0 && open[id_value - 1] != 0)
             {
-                Assign(messge, 400, _text + 28808 /* "The list of test failures was written to: " */, 42);
+                Assign(messge, 400, __text + 28808 /* "The list of test failures was written to: " */, 42);
                 _SpiceLib.TOSTDO(messge, _SpiceLib.RTRIM(messge, 400));
                 _SpiceLib.TOSTDO(files + 2 * 127, _SpiceLib.RTRIM(files + 2 * 127, 127));
-                _SpiceLib.TOSTDO(_text + 248 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 248 /* " " */, 1);
             }
 
             _io.Require(_io.Close(ProgramUnits.TSTIO.Value, units[2]));
@@ -1856,20 +1856,20 @@ public unsafe partial class TestUtil
     // $Procedure LCKOUT ( Lock out a port from use )
     public void LCKOUT(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 4;
-        byte* _state = _state_TSTIO;
-        if (_state == null)
+        byte* __state = _state_TSTIO;
+        if (__state == null)
         {
-            _state = _load_TSTIO();
+            __state = _load_TSTIO();
         }
-        int* id = (int*)(_state + 0);
-        byte* ports = _state + 416;
-        int* active = (int*)(_state + 1068);
-        int* open = (int*)(_state + 1084);
-        int* suspnd = (int*)(_state + 1100);
-        int* lkport = (int*)(_state + 1116);
-        int _i1 = 0;
+        int* id = (int*)(__state + 0);
+        byte* ports = __state + 416;
+        int* active = (int*)(__state + 1068);
+        int* open = (int*)(__state + 1084);
+        int* suspnd = (int*)(__state + 1100);
+        int* lkport = (int*)(__state + 1116);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1987,15 +1987,15 @@ public unsafe partial class TestUtil
         //
         // Get the port ID.
         //
-        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = _SpiceLib.ISRCHC(port, port_len, Arg(&__i1, nports), ports, 32);
 
         if (id_value == 0)
         {
-            _SpiceLib.CHKIN(_text + 28856 /* "LCKOUT" */, 6);
-            _SpiceLib.SETMSG(_text + 28600 /* "Unrecognized port: #" */, 20);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 28624 /* "TESTUTIL(BUG)" */, 13);
-            _SpiceLib.CHKOUT(_text + 28856 /* "LCKOUT" */, 6);
+            _SpiceLib.CHKIN(__text + 28856 /* "LCKOUT" */, 6);
+            _SpiceLib.SETMSG(__text + 28600 /* "Unrecognized port: #" */, 20);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 28624 /* "TESTUTIL(BUG)" */, 13);
+            _SpiceLib.CHKOUT(__text + 28856 /* "LCKOUT" */, 6);
             *id = id_value;
             return;
         }

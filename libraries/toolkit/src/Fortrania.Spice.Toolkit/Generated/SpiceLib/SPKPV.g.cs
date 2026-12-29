@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKPV()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        int* first = (int*)(_state + 44);
+        byte* __state = _stateMemory.Allocate(48);
+        int* first = (int*)(__state + 44);
         first[0] = 1;
-        _state_SPKPV = _state;
-        return _state;
+        _state_SPKPV = __state;
+        return __state;
     }
 
     // $Procedure SPKPV ( S/P Kernel, position and velocity )
@@ -293,30 +293,30 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_SPKPV;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SPKPV;
+        if (__state == null)
         {
-            _state = _load_SPKPV();
+            __state = _load_SPKPV();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svref = _state + 8;
-        int* svirfr = (int*)(_state + 40);
-        int* first = (int*)(_state + 44);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svref = __state + 8;
+        int* svirfr = (int*)(__state + 40);
+        int* first = (int*)(__state + 44);
         int irf = 0;
         int irfreq = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[376];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[376];
+            __locals = __onStack;
         }
-        int* ic = (int*)(_locals + 352);
-        double* dc = (double*)_locals;
-        double* xform = (double*)(_locals + 16);
-        double* tstate = (double*)(_locals + 304);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* ic = (int*)(__locals + 352);
+        double* dc = (double*)__locals;
+        double* xform = (double*)(__locals + 16);
+        double* tstate = (double*)(__locals + 304);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -330,7 +330,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 116984 /* "SPKPV" */, 5);
+            _CHKIN_core(__text + 116984 /* "SPKPV" */, 5);
         }
 
         //
@@ -346,7 +346,7 @@ public unsafe partial class SpiceLib
             first_value = 0;
         }
 
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         *center = ic[1];
         irf = ic[2];
@@ -359,22 +359,22 @@ public unsafe partial class SpiceLib
 
         if (irfreq == 0)
         {
-            SETMSG(_text + 116992 /* "No support for frame #." */, 23);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 117016 /* "SPICE(SPKREFNOTSUPP)" */, 20);
+            SETMSG(__text + 116992 /* "No support for frame #." */, 23);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 117016 /* "SPICE(SPKREFNOTSUPP)" */, 20);
         }
         else if (irfreq != irf)
         {
             _SPKPVN_core(handle, descr, et, &irf, tstate, center);
             _FRMCHG_core(&irf, &irfreq, et, xform);
-            MXVG(xform, tstate, Arg(&_i1, 6), Arg(&_i2, 6), state);
+            MXVG(xform, tstate, Arg(&__i1, 6), Arg(&__i2, 6), state);
         }
         else
         {
             _SPKPVN_core(handle, descr, et, &irf, state, center);
         }
 
-        _CHKOUT_core(_text + 116984 /* "SPKPV" */, 5);
+        _CHKOUT_core(__text + 116984 /* "SPKPV" */, 5);
         *first = first_value;
         return;
     }
@@ -383,14 +383,14 @@ public unsafe partial class SpiceLib
     private void _SPKPV_scoped(int* handle, double* descr, double* et, byte* @ref, int ref_len, double* state, int* center)
     {
         // SPKPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKPV_core(handle, descr, et, @ref, ref_len, state, center);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

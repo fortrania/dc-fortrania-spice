@@ -33,24 +33,24 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSPKAP1()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(72);
-        int* first = (int*)(_state + 52);
-        byte* flags = _state + 0;
-        byte* prvcor = _state + 45;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(72);
+        int* first = (int*)(__state + 52);
+        byte* flags = __state + 0;
+        byte* prvcor = __state + 45;
         first[0] = 1;
-        Assign(flags, 5, _text + 54808 /* "NONE" */, 4);
-        Assign(flags + 5, 5, _text + 110072 /* "LT" */, 2);
-        Assign(flags + 10, 5, _text + 55424 /* "LT+S" */, 4);
-        Assign(flags + 15, 5, _text + 110080 /* "CN" */, 2);
-        Assign(flags + 20, 5, _text + 110088 /* "CN+S" */, 4);
-        Assign(flags + 25, 5, _text + 110096 /* "XLT" */, 3);
-        Assign(flags + 30, 5, _text + 110104 /* "XLT+S" */, 5);
-        Assign(flags + 35, 5, _text + 110112 /* "XCN" */, 3);
-        Assign(flags + 40, 5, _text + 110120 /* "XCN+S" */, 5);
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        _state_ZZSPKAP1 = _state;
-        return _state;
+        Assign(flags, 5, __text + 54808 /* "NONE" */, 4);
+        Assign(flags + 5, 5, __text + 110072 /* "LT" */, 2);
+        Assign(flags + 10, 5, __text + 55424 /* "LT+S" */, 4);
+        Assign(flags + 15, 5, __text + 110080 /* "CN" */, 2);
+        Assign(flags + 20, 5, __text + 110088 /* "CN+S" */, 4);
+        Assign(flags + 25, 5, __text + 110096 /* "XLT" */, 3);
+        Assign(flags + 30, 5, __text + 110104 /* "XLT+S" */, 5);
+        Assign(flags + 35, 5, __text + 110112 /* "XCN" */, 3);
+        Assign(flags + 40, 5, __text + 110120 /* "XCN+S" */, 5);
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        _state_ZZSPKAP1 = __state;
+        return __state;
     }
 
     // $Procedure ZZSPKAP1 ( S/P Kernel, apparent state )
@@ -813,7 +813,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nflags = 9;
         const int ixcns = 5;
         const int ixlt = 2;
@@ -823,33 +823,33 @@ public unsafe partial class SpiceLib
         const int ixcn = 4;
         const int ixxcn = 8;
         const int ixxcns = 9;
-        byte* _state = _state_ZZSPKAP1;
-        if (_state == null)
+        byte* __state = _state_ZZSPKAP1;
+        if (__state == null)
         {
-            _state = _load_ZZSPKAP1();
+            __state = _load_ZZSPKAP1();
         }
-        byte* flags = _state + 0;
-        byte* prvcor = _state + 45;
-        int* first = (int*)(_state + 52);
-        int* usecn = (int*)(_state + 56);
-        int* usestl = (int*)(_state + 60);
-        int* uselt = (int*)(_state + 64);
-        int* xmit = (int*)(_state + 68);
-        byte* _locals = _region.Start;
+        byte* flags = __state + 0;
+        byte* prvcor = __state + 45;
+        int* first = (int*)(__state + 52);
+        int* usecn = (int*)(__state + 56);
+        int* usestl = (int*)(__state + 60);
+        int* uselt = (int*)(__state + 64);
+        int* xmit = (int*)(__state + 68);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* corr = _locals + 72;
-        double* sapos = (double*)_locals;
-        double* tstate = (double*)(_locals + 24);
+        byte* corr = __locals + 72;
+        double* sapos = (double*)__locals;
+        double* tstate = (double*)(__locals + 24);
         int i = 0;
         int ltsign = 0;
         int maxitr = 0;
         int refid = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double lt_value = *lt;
@@ -875,7 +875,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 243536 /* "ZZSPKAP1" */, 8);
+            _CHKIN_core(__text + 243536 /* "ZZSPKAP1" */, 8);
         }
 
         if (first_value != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
@@ -887,19 +887,19 @@ public unsafe partial class SpiceLib
             // Remove leading and embedded white space from the aberration
             // correction flag and convert to upper case.
             //
-            LJUCRS(Arg(&_i1, 0), abcorr, abcorr_len, corr, 5);
+            LJUCRS(Arg(&__i1, 0), abcorr, abcorr_len, corr, 5);
 
             //
             // Locate the flag in our list of flags.
             //
-            i = ISRCHC(corr, 5, Arg(&_i1, nflags), flags, 5);
+            i = ISRCHC(corr, 5, Arg(&__i1, nflags), flags, 5);
 
             if (i == 0)
             {
-                SETMSG(_text + 110208 /* "Requested aberration correction # is not supported." */, 51);
-                _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-                SIGERR(_text + 110176 /* "SPICE(SPKINVALIDOPTION)" */, 23);
-                _CHKOUT_core(_text + 243536 /* "ZZSPKAP1" */, 8);
+                SETMSG(__text + 110208 /* "Requested aberration correction # is not supported." */, 51);
+                _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+                SIGERR(__text + 110176 /* "SPICE(SPKINVALIDOPTION)" */, 23);
+                _CHKOUT_core(__text + 243536 /* "ZZSPKAP1" */, 8);
                 *lt = lt_value;
                 *first = first_value;
                 *usecn = usecn_value;
@@ -936,10 +936,10 @@ public unsafe partial class SpiceLib
 
         if (refid == 0)
         {
-            SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-            _CHKOUT_core(_text + 243536 /* "ZZSPKAP1" */, 8);
+            SETMSG(__text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 110056 /* "SPICE(BADFRAME)" */, 15);
+            _CHKOUT_core(__text + 243536 /* "ZZSPKAP1" */, 8);
             *lt = lt_value;
             *first = first_value;
             *usecn = usecn_value;
@@ -969,8 +969,8 @@ public unsafe partial class SpiceLib
         //
         ZZSPKSB1(targ, et, @ref, ref_len, starg);
         et_value = *et;
-        VSUBG(starg, sobs, Arg(&_i1, 6), tstate);
-        MOVED(tstate, Arg(&_i1, 6), starg);
+        VSUBG(starg, sobs, Arg(&__i1, 6), tstate);
+        MOVED(tstate, Arg(&__i1, 6), starg);
 
         lt_value = VNORM(starg) / CLIGHT();
 
@@ -992,12 +992,12 @@ public unsafe partial class SpiceLib
             maxitr = 0;
         }
 
-        int _last1 = maxitr;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = maxitr;
+        for (i = 1; i <= __last1; i += 1)
         {
-            ZZSPKSB1(targ, Arg(&_d1, et_value + ltsign * lt_value), @ref, ref_len, starg);
-            VSUBG(starg, sobs, Arg(&_i1, 6), tstate);
-            MOVED(tstate, Arg(&_i1, 6), starg);
+            ZZSPKSB1(targ, Arg(&__d1, et_value + ltsign * lt_value), @ref, ref_len, starg);
+            VSUBG(starg, sobs, Arg(&__i1, 6), tstate);
+            MOVED(tstate, Arg(&__i1, 6), starg);
             lt_value = VNORM(starg) / CLIGHT();
         }
 
@@ -1036,7 +1036,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 243536 /* "ZZSPKAP1" */, 8);
+        _CHKOUT_core(__text + 243536 /* "ZZSPKAP1" */, 8);
         *lt = lt_value;
         *first = first_value;
         *usecn = usecn_value;
@@ -1050,14 +1050,14 @@ public unsafe partial class SpiceLib
     private void _ZZSPKAP1_scoped(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
         // ZZSPKAP1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKAP1_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

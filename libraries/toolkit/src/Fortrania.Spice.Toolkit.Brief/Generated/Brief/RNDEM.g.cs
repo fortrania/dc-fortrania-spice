@@ -79,27 +79,27 @@ public unsafe partial class BriefMain
 
         int i = 0;
         int n = 0;
-        byte* _locals = _region.Start + 25024;
+        byte* __locals = _region.Start + 25024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        int* obj = (int*)_locals;
-        int* objn = (int*)(_locals + 8);
-        int* @object = (int*)(_locals + 16);
+        int* obj = (int*)__locals;
+        int* objn = (int*)(__locals + 8);
+        int* @object = (int*)(__locals + 16);
         int found = 0;
         int fnd = 0;
         int keep = 0;
-        byte* objnam = _locals + 28;
+        byte* objnam = __locals + 28;
         double q = 0;
         double r = 0;
         double offset = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double intval_value = *intval;
-        OBJNTH(objlis, Arg(&_i1, 1), obj, &found);
+        OBJNTH(objlis, Arg(&__i1, 1), obj, &found);
 
         while (found != 0)
         {
@@ -126,8 +126,8 @@ public unsafe partial class BriefMain
                 offset = 0.0;
             }
 
-            int _last1 = n;
-            for (i = 1; i <= _last1; i += 2)
+            int __last1 = n;
+            for (i = 1; i <= __last1; i += 2)
             {
                 filwin[i + 5] = filwin[i + 5] + offset;
                 filwin[i + 1 + 5] = filwin[i + 1 + 5] + offset;
@@ -152,7 +152,7 @@ public unsafe partial class BriefMain
             // Filter out any inteval that is less than the
             // specified rounding level.
             //
-            _SpiceLib.WNFILD(Arg(&_d1, intval_value - 0.5), filwin);
+            _SpiceLib.WNFILD(Arg(&__d1, intval_value - 0.5), filwin);
 
             //
             // Put the window back into the table.
@@ -202,14 +202,14 @@ public unsafe partial class BriefMain
     private void _RNDEM_scoped(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
         // RNDEM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RNDEM_core(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

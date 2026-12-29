@@ -33,9 +33,9 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FRMDIFF()
     {
-        byte* _state = _stateMemory.Allocate(128052568);
-        _state_FRMDIFF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(128052568);
+        _state_FRMDIFF = __state;
+        return __state;
     }
 
     // $Procedure   FRMDIFF ( Compare two rotations. )
@@ -191,63 +191,63 @@ public unsafe partial class FrmDiffMain
         // In-line function definitions.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int winsiz = 1000000;
         const int maxitr = 1000000;
         const double stppad = 0.5;
         const int ninert = 21;
-        byte* _state = _state_FRMDIFF;
-        if (_state == null)
+        byte* __state = _state_FRMDIFF;
+        if (__state == null)
         {
-            _state = _load_FRMDIFF();
+            __state = _load_FRMDIFF();
         }
-        byte* hlline = _state + 0;
-        byte* infmsg = _state + 5120;
-        byte* kernls = _state + 37888;
-        byte* line = _state + 40960;
-        byte* stpstr = _state + 41984;
-        byte* gapstr = _state + 43008;
-        byte* avstr = _state + 44032;
-        byte* kernam = _state + 45056;
-        byte* time = _state + 47104;
-        byte* timfmt = _state + 49152;
-        byte* error = _state + 50176;
-        byte* ffrnam = _state + 52016;
-        byte* tfrnam = _state + 52080;
-        byte* diftyp = _state + 52144;
-        byte* hword = _state + 52176;
-        byte* aunits = _state + 52208;
-        double* cmpwin = (double*)(_state + 52240);
-        double* epoch = (double*)(_state + 8052288);
-        double* et = (double*)(_state + 16052288);
-        double* q1 = (double*)(_state + 16052304);
-        double* q2 = (double*)(_state + 48052304);
-        double* av1 = (double*)(_state + 80052304);
-        double* av2 = (double*)(_state + 104052304);
-        double* step = (double*)(_state + 128052304);
-        double* hdp1 = (double*)(_state + 128052312);
-        double* hdp2 = (double*)(_state + 128052320);
-        double* winmes = (double*)(_state + 128052328);
-        int* ffrid = (int*)(_state + 128052336);
-        int* tfrid = (int*)(_state + 128052344);
-        int* i = (int*)(_state + 128052352);
-        int* nitr = (int*)(_state + 128052356);
-        int* sclkid = (int*)(_state + 128052360);
-        int* axes = (int*)(_state + 128052368);
-        int* infcnt = (int*)(_state + 128052388);
-        int* myscid = (int*)(_state + 128052392);
-        int* count = (int*)(_state + 128052396);
-        int* tlidx = (int*)(_state + 128052400);
-        int* sgtcnt = (int*)(_state + 128052404);
-        int* nsgcnt = (int*)(_state + 128052408);
-        int* sigdig = (int*)(_state + 128052412);
-        int* infprt = (int*)(_state + 128052416);
-        int* avflg = (int*)(_state + 128052544);
-        int* avfflg = (int*)(_state + 128052548);
-        int* ok = (int*)(_state + 128052552);
-        int* sample = (int*)(_state + 128052556);
-        int* eponly = (int*)(_state + 128052560);
-        int _i1 = 0;
+        byte* hlline = __state + 0;
+        byte* infmsg = __state + 5120;
+        byte* kernls = __state + 37888;
+        byte* line = __state + 40960;
+        byte* stpstr = __state + 41984;
+        byte* gapstr = __state + 43008;
+        byte* avstr = __state + 44032;
+        byte* kernam = __state + 45056;
+        byte* time = __state + 47104;
+        byte* timfmt = __state + 49152;
+        byte* error = __state + 50176;
+        byte* ffrnam = __state + 52016;
+        byte* tfrnam = __state + 52080;
+        byte* diftyp = __state + 52144;
+        byte* hword = __state + 52176;
+        byte* aunits = __state + 52208;
+        double* cmpwin = (double*)(__state + 52240);
+        double* epoch = (double*)(__state + 8052288);
+        double* et = (double*)(__state + 16052288);
+        double* q1 = (double*)(__state + 16052304);
+        double* q2 = (double*)(__state + 48052304);
+        double* av1 = (double*)(__state + 80052304);
+        double* av2 = (double*)(__state + 104052304);
+        double* step = (double*)(__state + 128052304);
+        double* hdp1 = (double*)(__state + 128052312);
+        double* hdp2 = (double*)(__state + 128052320);
+        double* winmes = (double*)(__state + 128052328);
+        int* ffrid = (int*)(__state + 128052336);
+        int* tfrid = (int*)(__state + 128052344);
+        int* i = (int*)(__state + 128052352);
+        int* nitr = (int*)(__state + 128052356);
+        int* sclkid = (int*)(__state + 128052360);
+        int* axes = (int*)(__state + 128052368);
+        int* infcnt = (int*)(__state + 128052388);
+        int* myscid = (int*)(__state + 128052392);
+        int* count = (int*)(__state + 128052396);
+        int* tlidx = (int*)(__state + 128052400);
+        int* sgtcnt = (int*)(__state + 128052404);
+        int* nsgcnt = (int*)(__state + 128052408);
+        int* sigdig = (int*)(__state + 128052412);
+        int* infprt = (int*)(__state + 128052416);
+        int* avflg = (int*)(__state + 128052544);
+        int* avfflg = (int*)(__state + 128052548);
+        int* ok = (int*)(__state + 128052552);
+        int* sample = (int*)(__state + 128052556);
+        int* eponly = (int*)(__state + 128052560);
+        int __i1 = 0;
         static bool isinrt(int frmid2, int frmid1) => frmid1 > 0 && frmid1 <= ninert && frmid2 > 0 && frmid2 <= ninert;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double step_value = *step;
@@ -267,17 +267,17 @@ public unsafe partial class FrmDiffMain
         //
         // Check in.
         //
-        _SpiceLib.CHKIN(_text + 2048 /* PGMNAM = "frmdiff" */, 7);
+        _SpiceLib.CHKIN(__text + 2048 /* PGMNAM = "frmdiff" */, 7);
 
         //
         // Reset default error messages.
         //
-        _SpiceLib.ERRPRT(_text + 15072 /* "SET" */, 3, _text + 15080 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
+        _SpiceLib.ERRPRT(__text + 15072 /* "SET" */, 3, __text + 15080 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
 
         //
         // Initialize comparison window.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), cmpwin);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), cmpwin);
 
         //
         // Get command line and call the "big kahuna" deal-with-command-line
@@ -299,7 +299,7 @@ public unsafe partial class FrmDiffMain
         // ``from'' frames are the same, ``to'' frames are the same, and
         // file-specific kernels are the same.
         //
-        if (!IsEqual(kernam, 1024, _text + 216 /* " " */, 1) && !IsEqual(kernam + 1 * 1024, 1024, _text + 216 /* " " */, 1))
+        if (!IsEqual(kernam, 1024, __text + 216 /* " " */, 1) && !IsEqual(kernam + 1 * 1024, 1024, __text + 216 /* " " */, 1))
         {
             sample_value = _SpiceLib.EQSTR(ffrnam, 32, ffrnam + 1 * 32, 32) && _SpiceLib.EQSTR(tfrnam, 32, tfrnam + 1 * 32, 32) && IsEqual(kernls, 1024, kernls + 1 * 1024, 1024) && IsEqual(kernam, 1024, kernam + 1 * 1024, 1024) ? 1 : 0;
         }
@@ -316,8 +316,8 @@ public unsafe partial class FrmDiffMain
         sgtcnt_value = 0;
         nsgcnt_value = 0;
 
-        int _last1 = _SpiceLib.CARDD(cmpwin);
-        for (i_value = 1; i_value <= _last1; i_value += 2)
+        int __last1 = _SpiceLib.CARDD(cmpwin);
+        for (i_value = 1; i_value <= __last1; i_value += 2)
         {
             winmes_value = winmes_value + (cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]);
 
@@ -387,8 +387,8 @@ public unsafe partial class FrmDiffMain
         // generate bug-type errors if we see it.
         //
         nitr_value = 0;
-        int _last2 = _SpiceLib.WNCARD(cmpwin);
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = _SpiceLib.WNCARD(cmpwin);
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             //
             // Fetch endpoints of the next interval.
@@ -407,8 +407,8 @@ public unsafe partial class FrmDiffMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
-                _SpiceLib.SIGERR(_text + 8896 /* "SPICE(FRMDIFFBUG3)" */, 18);
+                _SpiceLib.SETMSG(__text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
+                _SpiceLib.SIGERR(__text + 8896 /* "SPICE(FRMDIFFBUG3)" */, 18);
             }
 
             //
@@ -442,8 +442,8 @@ public unsafe partial class FrmDiffMain
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
-                    _SpiceLib.SIGERR(_text + 9360 /* "SPICE(FRMDIFFBUG4)" */, 18);
+                    _SpiceLib.SETMSG(__text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
+                    _SpiceLib.SIGERR(__text + 9360 /* "SPICE(FRMDIFFBUG4)" */, 18);
                 }
             }
         }
@@ -459,7 +459,7 @@ public unsafe partial class FrmDiffMain
         // in hand we can now compute the attitude. How we do this
         // depends on how many files were provided on the command line.
         //
-        if (!IsEqual(kernam, 1024, _text + 216 /* " " */, 1) && !IsEqual(kernam + 1 * 1024, 1024, _text + 216 /* " " */, 1))
+        if (!IsEqual(kernam, 1024, __text + 216 /* " " */, 1) && !IsEqual(kernam + 1 * 1024, 1024, __text + 216 /* " " */, 1))
         {
             //
             // Compute one or two attitude sets depending on sampling
@@ -478,46 +478,46 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0) && !isinrt(ffrid[0], tfrid[0]))
                 {
-                    _SpiceLib.SETMSG(_text + 15112 /* "The attitude must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the first kernel '#'. #." */, 146);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 15264 /* "SPICE(JEOPARDIZEDRUN0)" */, 22);
+                    _SpiceLib.SETMSG(__text + 15112 /* "The attitude must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the first kernel '#'. #." */, 146);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 15264 /* "SPICE(JEOPARDIZEDRUN0)" */, 22);
                 }
 
                 LDKLST(kernam, 1024);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 15288 /* "The attitude must be computable using the first kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 124);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 15416 /* "SPICE(NOTENOUGHDATA0)" */, 21);
+                    _SpiceLib.SETMSG(__text + 15288 /* "The attitude must be computable using the first kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 124);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 15416 /* "SPICE(NOTENOUGHDATA0)" */, 21);
                 }
 
                 //
                 // Set second attitude to identity and AV to zero.
                 //
-                int _last3 = nitr_value;
-                for (i_value = 1; i_value <= _last3; i_value += 1)
+                int __last3 = nitr_value;
+                for (i_value = 1; i_value <= __last3; i_value += 1)
                 {
                     q2[i_value * 4 - 4] = 1.0;
                     q2[i_value * 4 - 3] = 0.0;
@@ -541,39 +541,39 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0) && !isinrt(ffrid[0], tfrid[0]))
                 {
-                    _SpiceLib.SETMSG(_text + 15440 /* "The first attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the first kernel '#'. #." */, 167);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 15608 /* "SPICE(JEOPARDIZEDRUN1)" */, 22);
+                    _SpiceLib.SETMSG(__text + 15440 /* "The first attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the first kernel '#'. #." */, 167);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 15608 /* "SPICE(JEOPARDIZEDRUN1)" */, 22);
                 }
 
                 LDKLST(kernam, 1024);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 15632 /* "The first attitude to be compared must be computable using the first kernel '#' and supporting  kernels '#' provided after the keys '#' and '#'. #" */, 146);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 15784 /* "SPICE(NOTENOUGHDATA1)" */, 21);
+                    _SpiceLib.SETMSG(__text + 15632 /* "The first attitude to be compared must be computable using the first kernel '#' and supporting  kernels '#' provided after the keys '#' and '#'. #" */, 146);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 15784 /* "SPICE(NOTENOUGHDATA1)" */, 21);
                 }
 
                 //
@@ -585,43 +585,43 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 1), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
+                GETQAV(Arg(&__i1, 1), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0) && !isinrt(ffrid[1], tfrid[1]))
                 {
-                    _SpiceLib.SETMSG(_text + 15808 /* "The second attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the second kernel '#'. #." */, 169);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 15984 /* "SPICE(JEOPARDIZEDRUN2)" */, 22);
+                    _SpiceLib.SETMSG(__text + 15808 /* "The second attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the second kernel '#'. #." */, 169);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 64 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 15984 /* "SPICE(JEOPARDIZEDRUN2)" */, 22);
                 }
 
                 LDKLST(kernam + 1 * 1024, 1024);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 16008 /* "The second attitude to be compared must be computable using the second kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 147);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 16160 /* "SPICE(NOTENOUGHDATA2)" */, 21);
+                    _SpiceLib.SETMSG(__text + 16008 /* "The second attitude to be compared must be computable using the second kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 147);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 64 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 16160 /* "SPICE(NOTENOUGHDATA2)" */, 21);
                 }
             }
         }
-        else if (!IsEqual(kernam + 1 * 1024, 1024, _text + 216 /* " " */, 1))
+        else if (!IsEqual(kernam + 1 * 1024, 1024, __text + 216 /* " " */, 1))
         {
             //
             // Only one kernel was provided on the command line. Compute
@@ -640,46 +640,46 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0) && !isinrt(ffrid[0], tfrid[0]))
                 {
-                    _SpiceLib.SETMSG(_text + 16184 /* "The attitude must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 140);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 16328 /* "SPICE(JEOPARDIZEDRUN3)" */, 22);
+                    _SpiceLib.SETMSG(__text + 16184 /* "The attitude must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 140);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 16328 /* "SPICE(JEOPARDIZEDRUN3)" */, 22);
                 }
 
                 LDKLST(kernam + 1 * 1024, 1024);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 16352 /* "The attitude must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 118);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 16472 /* "SPICE(NOTENOUGHDATA3)" */, 21);
+                    _SpiceLib.SETMSG(__text + 16352 /* "The attitude must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 118);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 16472 /* "SPICE(NOTENOUGHDATA3)" */, 21);
                 }
 
                 //
                 // Set second attitude to identity and AV to zero.
                 //
-                int _last4 = nitr_value;
-                for (i_value = 1; i_value <= _last4; i_value += 1)
+                int __last4 = nitr_value;
+                for (i_value = 1; i_value <= __last4; i_value += 1)
                 {
                     q2[i_value * 4 - 4] = 1.0;
                     q2[i_value * 4 - 3] = 0.0;
@@ -703,39 +703,39 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 1), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0) && !isinrt(ffrid[0], tfrid[0]))
                 {
-                    _SpiceLib.SETMSG(_text + 16496 /* "The first attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 161);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 16664 /* "SPICE(JEOPARDIZEDRUN4)" */, 22);
+                    _SpiceLib.SETMSG(__text + 16496 /* "The first attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 161);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 16664 /* "SPICE(JEOPARDIZEDRUN4)" */, 22);
                 }
 
                 LDKLST(kernam + 1 * 1024, 1024);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 16688 /* "The first attitude to be compared must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 16832 /* "SPICE(NOTENOUGHDATA4)" */, 21);
+                    _SpiceLib.SETMSG(__text + 16688 /* "The first attitude to be compared must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 16832 /* "SPICE(NOTENOUGHDATA4)" */, 21);
                 }
 
                 //
@@ -747,39 +747,39 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 1), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
+                GETQAV(Arg(&__i1, 1), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0) && !isinrt(ffrid[1], tfrid[1]))
                 {
-                    _SpiceLib.SETMSG(_text + 16856 /* "The second attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 162);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 17024 /* "SPICE(JEOPARDIZEDRUN5)" */, 22);
+                    _SpiceLib.SETMSG(__text + 16856 /* "The second attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 162);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 64 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 17024 /* "SPICE(JEOPARDIZEDRUN5)" */, 22);
                 }
 
                 LDKLST(kernam + 1 * 1024, 1024);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 17048 /* "The second attitude to be compared must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 140);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 17192 /* "SPICE(NOTENOUGHDATA5)" */, 21);
+                    _SpiceLib.SETMSG(__text + 17048 /* "The second attitude to be compared must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 140);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 64 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 17192 /* "SPICE(NOTENOUGHDATA5)" */, 21);
                 }
             }
         }
@@ -800,28 +800,28 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 17216 /* "The attitude must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 103);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 17320 /* "SPICE(NOTENOUGHDATA6)" */, 21);
+                    _SpiceLib.SETMSG(__text + 17216 /* "The attitude must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 103);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 17320 /* "SPICE(NOTENOUGHDATA6)" */, 21);
                 }
 
                 //
                 // Set second attitude to identity.
                 //
-                int _last5 = nitr_value;
-                for (i_value = 1; i_value <= _last5; i_value += 1)
+                int __last5 = nitr_value;
+                for (i_value = 1; i_value <= __last5; i_value += 1)
                 {
                     q2[i_value * 4 - 4] = 1.0;
                     q2[i_value * 4 - 3] = 0.0;
@@ -843,21 +843,21 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam, 32, tfrnam, 32, epoch, nitr, avflg, q1, av1, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 17344 /* "The first attitude to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 124);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 17472 /* "SPICE(NOTENOUGHDATA7)" */, 21);
+                    _SpiceLib.SETMSG(__text + 17344 /* "The first attitude to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 124);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 32 /* KE1KEY = "-k1" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 17472 /* "SPICE(NOTENOUGHDATA7)" */, 21);
                 }
 
                 //
@@ -867,21 +867,21 @@ public unsafe partial class FrmDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETQAV(Arg(&_i1, 0), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
+                GETQAV(Arg(&__i1, 0), ffrnam + 1 * 32, 32, tfrnam + 1 * 32, 32, epoch, nitr, avflg, q2, av2, ok, error, 1840);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 17496 /* "The second attitude to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 125);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 17624 /* "SPICE(NOTENOUGHDATA8)" */, 21);
+                    _SpiceLib.SETMSG(__text + 17496 /* "The second attitude to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 125);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, __text + 64 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 17624 /* "SPICE(NOTENOUGHDATA8)" */, 21);
                 }
             }
         }
@@ -897,34 +897,34 @@ public unsafe partial class FrmDiffMain
         // applicable to first attitude set, just like we did in CHWCML
         // before processing begin and end time command line arguments.
         //
-        if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3640 /* SCSVAL = "sclk" */, 4) || _SpiceLib.EQSTR(timfmt, 1024, _text + 3648 /* SCDVAL = "sclkd" */, 5) || _SpiceLib.EQSTR(timfmt, 1024, _text + 3656 /* SCTVAL = "ticks" */, 5))
+        if (_SpiceLib.EQSTR(timfmt, 1024, __text + 3640 /* SCSVAL = "sclk" */, 4) || _SpiceLib.EQSTR(timfmt, 1024, __text + 3648 /* SCDVAL = "sclkd" */, 5) || _SpiceLib.EQSTR(timfmt, 1024, __text + 3656 /* SCTVAL = "ticks" */, 5))
         {
             if (sclkid[0] != 0)
             {
-                if (!IsEqual(kernam, 1024, _text + 216 /* " " */, 1))
+                if (!IsEqual(kernam, 1024, __text + 216 /* " " */, 1))
                 {
-                    Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, _SpiceLib.RTRIM(kernls, 1024)).Add(_text + 216 /* " " */, 1).Add(kernam, 1024).Pad();
+                    Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, _SpiceLib.RTRIM(kernls, 1024)).Add(__text + 216 /* " " */, 1).Add(kernam, 1024).Pad();
                 }
                 else
                 {
-                    Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, _SpiceLib.RTRIM(kernls, 1024)).Add(_text + 216 /* " " */, 1).Add(kernam + 1 * 1024, 1024).Pad();
+                    Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, _SpiceLib.RTRIM(kernls, 1024)).Add(__text + 216 /* " " */, 1).Add(kernam + 1 * 1024, 1024).Pad();
                 }
                 *myscid = sclkid[0];
             }
             else if (sclkid[1] != 0)
             {
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls + 1 * 1024, _SpiceLib.RTRIM(kernls + 1 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernam + 1 * 1024, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls + 1 * 1024, _SpiceLib.RTRIM(kernls + 1 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernam + 1 * 1024, 1024).Pad();
                 *myscid = sclkid[1];
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 17648 /* "There is a bug in the program. Please contact NAIF." */, 51);
-                _SpiceLib.SIGERR(_text + 10288 /* "SPICE(FRMDIFFBUG5)" */, 18);
+                _SpiceLib.SETMSG(__text + 17648 /* "There is a bug in the program. Please contact NAIF." */, 51);
+                _SpiceLib.SIGERR(__text + 10288 /* "SPICE(FRMDIFFBUG5)" */, 18);
             }
         }
         else
         {
-            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls + 1 * 1024, _SpiceLib.RTRIM(kernls + 1 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernam + 1 * 1024, _SpiceLib.RTRIM(kernam + 1 * 1024, 1024)).Add(_text + 216 /* " " */, 1).Add(kernls, _SpiceLib.RTRIM(kernls, 1024)).Add(_text + 216 /* " " */, 1).Add(kernam, 1024).Pad();
+            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls + 1 * 1024, _SpiceLib.RTRIM(kernls + 1 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernam + 1 * 1024, _SpiceLib.RTRIM(kernam + 1 * 1024, 1024)).Add(__text + 216 /* " " */, 1).Add(kernls, _SpiceLib.RTRIM(kernls, 1024)).Add(__text + 216 /* " " */, 1).Add(kernam, 1024).Pad();
 
             *myscid = 0;
         }
@@ -940,14 +940,14 @@ public unsafe partial class FrmDiffMain
         // Make string representing step. Step is included in the report as
         // the number of seconds and as DDDAYS:HR:MN:SC.MSECND.
         //
-        Assign(stpstr, 1024, _text + 17704 /* "# second (#)" */, 12);
+        Assign(stpstr, 1024, __text + 17704 /* "# second (#)" */, 12);
         *step = step_value;
-        _SpiceLib.REPMF(stpstr, 1024, _text + 2040 /* "#" */, 1, step, Arg(&_i1, 15), _text + 17720 /* "F" */, 1, stpstr, 1024);
+        _SpiceLib.REPMF(stpstr, 1024, __text + 2040 /* "#" */, 1, step, Arg(&__i1, 15), __text + 17720 /* "F" */, 1, stpstr, 1024);
         step_value = *step;
         *step = step_value;
         DR2STR(step, hword, 32);
         step_value = *step;
-        _SpiceLib.REPMC(stpstr, 1024, _text + 2040 /* "#" */, 1, hword, 32, stpstr, 1024);
+        _SpiceLib.REPMC(stpstr, 1024, __text + 2040 /* "#" */, 1, hword, 32, stpstr, 1024);
 
         //
         // Make strings representing start and stop times.
@@ -955,26 +955,26 @@ public unsafe partial class FrmDiffMain
         _SpiceLib.ETCAL(&cmpwin[6], time, 1024);
         _SpiceLib.ETCAL(&cmpwin[_SpiceLib.CARDD(cmpwin) + 5], time + 1 * 1024, 1024);
 
-        _SpiceLib.PREFIX(_text + 17728 /* "'" */, 1, Arg(&_i1, 0), time, 1024);
-        _SpiceLib.PREFIX(_text + 17728 /* "'" */, 1, Arg(&_i1, 0), time + 1 * 1024, 1024);
+        _SpiceLib.PREFIX(__text + 17728 /* "'" */, 1, Arg(&__i1, 0), time, 1024);
+        _SpiceLib.PREFIX(__text + 17728 /* "'" */, 1, Arg(&__i1, 0), time + 1 * 1024, 1024);
 
-        _SpiceLib.SUFFIX(_text + 17736 /* "' TDB (# TDB seconds)" */, 21, Arg(&_i1, 0), time, 1024);
-        _SpiceLib.SUFFIX(_text + 17736 /* "' TDB (# TDB seconds)" */, 21, Arg(&_i1, 0), time + 1 * 1024, 1024);
+        _SpiceLib.SUFFIX(__text + 17736 /* "' TDB (# TDB seconds)" */, 21, Arg(&__i1, 0), time, 1024);
+        _SpiceLib.SUFFIX(__text + 17736 /* "' TDB (# TDB seconds)" */, 21, Arg(&__i1, 0), time + 1 * 1024, 1024);
 
-        _SpiceLib.REPMF(time, 1024, _text + 2040 /* "#" */, 1, &cmpwin[6], Arg(&_i1, 15), _text + 17720 /* "F" */, 1, time, 1024);
-        _SpiceLib.REPMF(time + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, &cmpwin[_SpiceLib.CARDD(cmpwin) + 5], Arg(&_i1, 15), _text + 17720 /* "F" */, 1, time + 1 * 1024, 1024);
+        _SpiceLib.REPMF(time, 1024, __text + 2040 /* "#" */, 1, &cmpwin[6], Arg(&__i1, 15), __text + 17720 /* "F" */, 1, time, 1024);
+        _SpiceLib.REPMF(time + 1 * 1024, 1024, __text + 2040 /* "#" */, 1, &cmpwin[_SpiceLib.CARDD(cmpwin) + 5], Arg(&__i1, 15), __text + 17720 /* "F" */, 1, time + 1 * 1024, 1024);
 
         //
         // Make string indicating whether comparison window has gaps.
         //
         if (_SpiceLib.WNCARD(cmpwin) == 1)
         {
-            Assign(gapstr, 1024, _text + 17760 /* "continuous" */, 10);
+            Assign(gapstr, 1024, __text + 17760 /* "continuous" */, 10);
         }
         else
         {
-            Assign(gapstr, 1024, _text + 17776 /* "non-continuous (with # gaps)" */, 28);
-            _SpiceLib.REPMI(gapstr, 1024, _text + 2040 /* "#" */, 1, Arg(&_i1, _SpiceLib.WNCARD(cmpwin) - 1), gapstr, 1024);
+            Assign(gapstr, 1024, __text + 17776 /* "non-continuous (with # gaps)" */, 28);
+            _SpiceLib.REPMI(gapstr, 1024, __text + 2040 /* "#" */, 1, Arg(&__i1, _SpiceLib.WNCARD(cmpwin) - 1), gapstr, 1024);
         }
 
         //
@@ -985,16 +985,16 @@ public unsafe partial class FrmDiffMain
         {
             if (*avfflg != 0)
             {
-                Assign(avstr, 1024, _text + 17808 /* "'to'" */, 4);
+                Assign(avstr, 1024, __text + 17808 /* "'to'" */, 4);
             }
             else
             {
-                Assign(avstr, 1024, _text + 17816 /* "'from'" */, 6);
+                Assign(avstr, 1024, __text + 17816 /* "'from'" */, 6);
             }
         }
         else
         {
-            Assign(avstr, 1024, _text + 216 /* " " */, 1);
+            Assign(avstr, 1024, __text + 216 /* " " */, 1);
         }
 
         //
@@ -1005,34 +1005,34 @@ public unsafe partial class FrmDiffMain
             //
             // Set header template for sampling case.
             //
-            Assign(infmsg, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 1 * 1024, 1024, _text + 17824 /* "# Sampling of $ rotations" */, 25);
-            Assign(infmsg + 2 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 3 * 1024, 1024, _text + 17856 /* "#    from '$' ($) to '$' ($)" */, 28);
-            Assign(infmsg + 4 * 1024, 1024, _text + 17888 /* "#    computed using" */, 19);
-            Assign(infmsg + 5 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 6 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 7 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 8 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 9 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 10 * 1024, 1024, _text + 17928 /* "# with a $ step size" */, 20);
-            Assign(infmsg + 11 * 1024, 1024, _text + 17952 /* "# within the $ time period" */, 26);
-            Assign(infmsg + 12 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 13 * 1024, 1024, _text + 17984 /* "#    from $" */, 11);
-            Assign(infmsg + 14 * 1024, 1024, _text + 18000 /* "#    to   $" */, 11);
-            Assign(infmsg + 15 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 16 * 1024, 1024, _text + 18016 /* "# including angular velocities relative to $ frame." */, 51);
-            Assign(infmsg + 17 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 18 * 1024, 1024, _text + 18072 /* "# Times $." */, 10);
-            Assign(infmsg + 19 * 1024, 1024, _text + 2040 /* "#" */, 1);
+            Assign(infmsg, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 1 * 1024, 1024, __text + 17824 /* "# Sampling of $ rotations" */, 25);
+            Assign(infmsg + 2 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 3 * 1024, 1024, __text + 17856 /* "#    from '$' ($) to '$' ($)" */, 28);
+            Assign(infmsg + 4 * 1024, 1024, __text + 17888 /* "#    computed using" */, 19);
+            Assign(infmsg + 5 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 6 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 7 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 8 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 9 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 10 * 1024, 1024, __text + 17928 /* "# with a $ step size" */, 20);
+            Assign(infmsg + 11 * 1024, 1024, __text + 17952 /* "# within the $ time period" */, 26);
+            Assign(infmsg + 12 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 13 * 1024, 1024, __text + 17984 /* "#    from $" */, 11);
+            Assign(infmsg + 14 * 1024, 1024, __text + 18000 /* "#    to   $" */, 11);
+            Assign(infmsg + 15 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 16 * 1024, 1024, __text + 18016 /* "# including angular velocities relative to $ frame." */, 51);
+            Assign(infmsg + 17 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 18 * 1024, 1024, __text + 18072 /* "# Times $." */, 10);
+            Assign(infmsg + 19 * 1024, 1024, __text + 2040 /* "#" */, 1);
 
             infcnt_value = 20;
 
             //
             // Tag all lines as printable.
             //
-            int _last6 = infcnt_value;
-            for (i_value = 1; i_value <= _last6; i_value += 1)
+            int __last6 = infcnt_value;
+            for (i_value = 1; i_value <= __last6; i_value += 1)
             {
                 infprt[i_value - 1] = 1;
             }
@@ -1041,39 +1041,39 @@ public unsafe partial class FrmDiffMain
             // Substitute values.
             //
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, _text + 18088 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, __text + 18088 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
             nitr_value = *nitr;
 
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, ffrnam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, &ffrid[0], infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, tfrnam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, &tfrid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, ffrnam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, &ffrid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, tfrnam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, &tfrid[0], infmsg + 3 * 1024, 1024);
 
-            if (!IsEqual(kernls + 2 * 1024, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernls + 2 * 1024, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, _text + 18088 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, __text + 18088 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
             }
             else
             {
                 infprt[6] = 0;
             }
 
-            if (!IsEqual(kernls, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernls, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, _text + 18088 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, __text + 18088 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
             }
             else
             {
                 infprt[7] = 0;
             }
 
-            if (!IsEqual(kernam, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernam, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 18088 /* "$" */, 1, kernam, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 18088 /* "$" */, 1, kernam, 1024, infmsg + 8 * 1024, 1024);
             }
-            else if (!IsEqual(kernam + 1 * 1024, 1024, _text + 216 /* " " */, 1))
+            else if (!IsEqual(kernam + 1 * 1024, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 18088 /* "$" */, 1, kernam + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 18088 /* "$" */, 1, kernam + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
             }
             else
             {
@@ -1086,17 +1086,17 @@ public unsafe partial class FrmDiffMain
                 infprt[5] = 0;
             }
 
-            _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, _text + 18088 /* "$" */, 1, stpstr, 1024, infmsg + 10 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, __text + 18088 /* "$" */, 1, stpstr, 1024, infmsg + 10 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, _text + 18088 /* "$" */, 1, gapstr, 1024, infmsg + 11 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, __text + 18088 /* "$" */, 1, gapstr, 1024, infmsg + 11 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 13 * 1024, 1024, _text + 18088 /* "$" */, 1, time, 1024, infmsg + 13 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 13 * 1024, 1024, __text + 18088 /* "$" */, 1, time, 1024, infmsg + 13 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 14 * 1024, 1024, _text + 18088 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 14 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 14 * 1024, 1024, __text + 18088 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 14 * 1024, 1024);
 
             if (*avflg != 0)
             {
-                _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, _text + 18088 /* "$" */, 1, avstr, 1024, infmsg + 16 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, __text + 18088 /* "$" */, 1, avstr, 1024, infmsg + 16 * 1024, 1024);
             }
             else
             {
@@ -1113,9 +1113,9 @@ public unsafe partial class FrmDiffMain
             // For coverage reports we need to change some wording and drop
             // some lines.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3728 /* DGVAL = "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, __text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, __text + 3728 /* DGVAL = "dumpg" */, 5))
             {
-                Assign(infmsg + 1 * 1024, 1024, _text + 18096 /* "# Coverage for rotation" */, 23);
+                Assign(infmsg + 1 * 1024, 1024, __text + 18096 /* "# Coverage for rotation" */, 23);
             }
 
             //
@@ -1123,7 +1123,7 @@ public unsafe partial class FrmDiffMain
             //
             if (eponly_value != 0)
             {
-                Assign(infmsg + 10 * 1024, 1024, _text + 18120 /* "# at continuous coverage intervals' endpoints" */, 45);
+                Assign(infmsg + 10 * 1024, 1024, __text + 18120 /* "# at continuous coverage intervals' endpoints" */, 45);
             }
         }
         else
@@ -1131,43 +1131,43 @@ public unsafe partial class FrmDiffMain
             //
             // Set header template for comparison case.
             //
-            Assign(infmsg, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 1 * 1024, 1024, _text + 18168 /* "# Comparison of $ rotations" */, 27);
-            Assign(infmsg + 2 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 3 * 1024, 1024, _text + 17856 /* "#    from '$' ($) to '$' ($)" */, 28);
-            Assign(infmsg + 4 * 1024, 1024, _text + 17888 /* "#    computed using" */, 19);
-            Assign(infmsg + 5 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 6 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 7 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 8 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 9 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 10 * 1024, 1024, _text + 18200 /* "# with $ rotations" */, 18);
-            Assign(infmsg + 11 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 12 * 1024, 1024, _text + 17856 /* "#    from '$' ($) to '$' ($)" */, 28);
-            Assign(infmsg + 13 * 1024, 1024, _text + 17888 /* "#    computed using" */, 19);
-            Assign(infmsg + 14 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 15 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 16 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 17 * 1024, 1024, _text + 17912 /* "#       $" */, 9);
-            Assign(infmsg + 18 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 19 * 1024, 1024, _text + 17928 /* "# with a $ step size" */, 20);
-            Assign(infmsg + 20 * 1024, 1024, _text + 17952 /* "# within the $ time period" */, 26);
-            Assign(infmsg + 21 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 22 * 1024, 1024, _text + 17984 /* "#    from $" */, 11);
-            Assign(infmsg + 23 * 1024, 1024, _text + 18000 /* "#    to   $" */, 11);
-            Assign(infmsg + 24 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 25 * 1024, 1024, _text + 18224 /* "# including differences in angular velocities relative to $ frames." */, 67);
-            Assign(infmsg + 26 * 1024, 1024, _text + 2040 /* "#" */, 1);
-            Assign(infmsg + 27 * 1024, 1024, _text + 18072 /* "# Times $." */, 10);
-            Assign(infmsg + 28 * 1024, 1024, _text + 2040 /* "#" */, 1);
+            Assign(infmsg, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 1 * 1024, 1024, __text + 18168 /* "# Comparison of $ rotations" */, 27);
+            Assign(infmsg + 2 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 3 * 1024, 1024, __text + 17856 /* "#    from '$' ($) to '$' ($)" */, 28);
+            Assign(infmsg + 4 * 1024, 1024, __text + 17888 /* "#    computed using" */, 19);
+            Assign(infmsg + 5 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 6 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 7 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 8 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 9 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 10 * 1024, 1024, __text + 18200 /* "# with $ rotations" */, 18);
+            Assign(infmsg + 11 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 12 * 1024, 1024, __text + 17856 /* "#    from '$' ($) to '$' ($)" */, 28);
+            Assign(infmsg + 13 * 1024, 1024, __text + 17888 /* "#    computed using" */, 19);
+            Assign(infmsg + 14 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 15 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 16 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 17 * 1024, 1024, __text + 17912 /* "#       $" */, 9);
+            Assign(infmsg + 18 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 19 * 1024, 1024, __text + 17928 /* "# with a $ step size" */, 20);
+            Assign(infmsg + 20 * 1024, 1024, __text + 17952 /* "# within the $ time period" */, 26);
+            Assign(infmsg + 21 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 22 * 1024, 1024, __text + 17984 /* "#    from $" */, 11);
+            Assign(infmsg + 23 * 1024, 1024, __text + 18000 /* "#    to   $" */, 11);
+            Assign(infmsg + 24 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 25 * 1024, 1024, __text + 18224 /* "# including differences in angular velocities relative to $ frames." */, 67);
+            Assign(infmsg + 26 * 1024, 1024, __text + 2040 /* "#" */, 1);
+            Assign(infmsg + 27 * 1024, 1024, __text + 18072 /* "# Times $." */, 10);
+            Assign(infmsg + 28 * 1024, 1024, __text + 2040 /* "#" */, 1);
 
             infcnt_value = 29;
 
             //
             // Tag all lines as printable.
             //
-            int _last7 = infcnt_value;
-            for (i_value = 1; i_value <= _last7; i_value += 1)
+            int __last7 = infcnt_value;
+            for (i_value = 1; i_value <= __last7; i_value += 1)
             {
                 infprt[i_value - 1] = 1;
             }
@@ -1176,39 +1176,39 @@ public unsafe partial class FrmDiffMain
             // Substitute values.
             //
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, _text + 18088 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, __text + 18088 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
             nitr_value = *nitr;
 
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, ffrnam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, &ffrid[0], infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, tfrnam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 18088 /* "$" */, 1, &tfrid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, ffrnam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, &ffrid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, tfrnam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 18088 /* "$" */, 1, &tfrid[0], infmsg + 3 * 1024, 1024);
 
-            if (!IsEqual(kernls + 2 * 1024, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernls + 2 * 1024, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, _text + 18088 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, __text + 18088 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
             }
             else
             {
                 infprt[6] = 0;
             }
 
-            if (!IsEqual(kernls, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernls, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, _text + 18088 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, __text + 18088 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
             }
             else
             {
                 infprt[7] = 0;
             }
 
-            if (!IsEqual(kernam, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernam, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 18088 /* "$" */, 1, kernam, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 18088 /* "$" */, 1, kernam, 1024, infmsg + 8 * 1024, 1024);
             }
-            else if (!IsEqual(kernam + 1 * 1024, 1024, _text + 216 /* " " */, 1))
+            else if (!IsEqual(kernam + 1 * 1024, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 18088 /* "$" */, 1, kernam + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 18088 /* "$" */, 1, kernam + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
             }
             else
             {
@@ -1222,35 +1222,35 @@ public unsafe partial class FrmDiffMain
             }
 
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 10 * 1024, 1024, _text + 18088 /* "$" */, 1, nitr, infmsg + 10 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 10 * 1024, 1024, __text + 18088 /* "$" */, 1, nitr, infmsg + 10 * 1024, 1024);
             nitr_value = *nitr;
 
-            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, _text + 18088 /* "$" */, 1, ffrnam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, _text + 18088 /* "$" */, 1, &ffrid[1], infmsg + 12 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, _text + 18088 /* "$" */, 1, tfrnam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, _text + 18088 /* "$" */, 1, &tfrid[1], infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, __text + 18088 /* "$" */, 1, ffrnam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, __text + 18088 /* "$" */, 1, &ffrid[1], infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, __text + 18088 /* "$" */, 1, tfrnam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, __text + 18088 /* "$" */, 1, &tfrid[1], infmsg + 12 * 1024, 1024);
 
-            if (!IsEqual(kernls + 2 * 1024, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernls + 2 * 1024, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 15 * 1024, 1024, _text + 18088 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 15 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 15 * 1024, 1024, __text + 18088 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 15 * 1024, 1024);
             }
             else
             {
                 infprt[15] = 0;
             }
 
-            if (!IsEqual(kernls + 1 * 1024, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernls + 1 * 1024, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, _text + 18088 /* "$" */, 1, kernls + 1 * 1024, 1024, infmsg + 16 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, __text + 18088 /* "$" */, 1, kernls + 1 * 1024, 1024, infmsg + 16 * 1024, 1024);
             }
             else
             {
                 infprt[16] = 0;
             }
 
-            if (!IsEqual(kernam + 1 * 1024, 1024, _text + 216 /* " " */, 1))
+            if (!IsEqual(kernam + 1 * 1024, 1024, __text + 216 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 17 * 1024, 1024, _text + 18088 /* "$" */, 1, kernam + 1 * 1024, 1024, infmsg + 17 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 17 * 1024, 1024, __text + 18088 /* "$" */, 1, kernam + 1 * 1024, 1024, infmsg + 17 * 1024, 1024);
             }
             else
             {
@@ -1263,17 +1263,17 @@ public unsafe partial class FrmDiffMain
                 infprt[14] = 0;
             }
 
-            _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, _text + 18088 /* "$" */, 1, stpstr, 1024, infmsg + 19 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, __text + 18088 /* "$" */, 1, stpstr, 1024, infmsg + 19 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 20 * 1024, 1024, _text + 18088 /* "$" */, 1, gapstr, 1024, infmsg + 20 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 20 * 1024, 1024, __text + 18088 /* "$" */, 1, gapstr, 1024, infmsg + 20 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 22 * 1024, 1024, _text + 18088 /* "$" */, 1, time, 1024, infmsg + 22 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 22 * 1024, 1024, __text + 18088 /* "$" */, 1, time, 1024, infmsg + 22 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 23 * 1024, 1024, _text + 18088 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 23 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 23 * 1024, 1024, __text + 18088 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 23 * 1024, 1024);
 
             if (*avflg != 0)
             {
-                _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, _text + 18088 /* "$" */, 1, avstr, 1024, infmsg + 25 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, __text + 18088 /* "$" */, 1, avstr, 1024, infmsg + 25 * 1024, 1024);
             }
             else
             {
@@ -1290,10 +1290,10 @@ public unsafe partial class FrmDiffMain
             // For coverage reports we need to change some wording and drop
             // some lines.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3728 /* DGVAL = "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, __text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, __text + 3728 /* DGVAL = "dumpg" */, 5))
             {
-                Assign(infmsg + 1 * 1024, 1024, _text + 18296 /* "# Coverage overlap for rotation" */, 31);
-                Assign(infmsg + 10 * 1024, 1024, _text + 18328 /* "# and rotation" */, 14);
+                Assign(infmsg + 1 * 1024, 1024, __text + 18296 /* "# Coverage overlap for rotation" */, 31);
+                Assign(infmsg + 10 * 1024, 1024, __text + 18328 /* "# and rotation" */, 14);
             }
 
             //
@@ -1301,51 +1301,51 @@ public unsafe partial class FrmDiffMain
             //
             if (eponly_value != 0)
             {
-                Assign(infmsg + 19 * 1024, 1024, _text + 18120 /* "# at continuous coverage intervals' endpoints" */, 45);
+                Assign(infmsg + 19 * 1024, 1024, __text + 18120 /* "# at continuous coverage intervals' endpoints" */, 45);
             }
         }
 
         //
         // Fill in time type.
         //
-        if (_SpiceLib.EQSTR(diftyp, 32, _text + 3664 /* BASVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3672 /* STSVAL = "stats" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, 32, __text + 3664 /* BASVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, __text + 3672 /* STSVAL = "stats" */, 5))
         {
             infprt[tlidx_value - 1] = 0;
             infprt[tlidx_value + 1 - 1] = 0;
         }
         else
         {
-            if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3632 /* ETVAL = "et" */, 2))
+            if (_SpiceLib.EQSTR(timfmt, 1024, __text + 3632 /* ETVAL = "et" */, 2))
             {
-                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18344 /* "are TDB seconds past J2000" */, 26, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, __text + 18344 /* "are TDB seconds past J2000" */, 26, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
-            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3656 /* SCTVAL = "ticks" */, 5))
+            else if (_SpiceLib.EQSTR(timfmt, 1024, __text + 3656 /* SCTVAL = "ticks" */, 5))
             {
-                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18376 /* "are SCLK ticks computed using SCLK ID $" */, 39, infmsg + (tlidx_value - 1) * 1024, 1024);
-                _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, __text + 18376 /* "are SCLK ticks computed using SCLK ID $" */, 39, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
-            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3640 /* SCSVAL = "sclk" */, 4))
+            else if (_SpiceLib.EQSTR(timfmt, 1024, __text + 3640 /* SCSVAL = "sclk" */, 4))
             {
-                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18416 /* "are SCLKs computed using SCLK ID $" */, 34, infmsg + (tlidx_value - 1) * 1024, 1024);
-                _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, __text + 18416 /* "are SCLKs computed using SCLK ID $" */, 34, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
-            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3648 /* SCDVAL = "sclkd" */, 5))
+            else if (_SpiceLib.EQSTR(timfmt, 1024, __text + 3648 /* SCDVAL = "sclkd" */, 5))
             {
-                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18456 /* "are decimal SCLKs computed using SCLK ID $" */, 42, infmsg + (tlidx_value - 1) * 1024, 1024);
-                _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, __text + 18456 /* "are decimal SCLKs computed using SCLK ID $" */, 42, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
             else
             {
-                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18504 /* "were generated by TIMOUT using '$' format" */, 41, infmsg + (tlidx_value - 1) * 1024, 1024);
-                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, timfmt, 1024, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, __text + 18504 /* "were generated by TIMOUT using '$' format" */, 41, infmsg + (tlidx_value - 1) * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, __text + 18088 /* "$" */, 1, timfmt, 1024, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
         }
 
         //
         // Display report header.
         //
-        int _last8 = infcnt_value;
-        for (i_value = 1; i_value <= _last8; i_value += 1)
+        int __last8 = infcnt_value;
+        for (i_value = 1; i_value <= __last8; i_value += 1)
         {
             if (infprt[i_value - 1] != 0)
             {
@@ -1367,7 +1367,7 @@ public unsafe partial class FrmDiffMain
         //
         // Check out.
         //
-        _SpiceLib.CHKOUT(_text + 2048 /* PGMNAM = "frmdiff" */, 7);
+        _SpiceLib.CHKOUT(__text + 2048 /* PGMNAM = "frmdiff" */, 7);
 
         //
         // We are done. :-)

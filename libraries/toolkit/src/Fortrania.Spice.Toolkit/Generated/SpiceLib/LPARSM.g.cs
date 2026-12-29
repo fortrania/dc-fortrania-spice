@@ -367,16 +367,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ispace = 32;
-        byte* _locals = _region.Start + 373792;
+        byte* __locals = _region.Start + 373792;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* bchr = _locals;
-        byte* echr = _locals + 1;
+        byte* bchr = __locals;
+        byte* echr = __locals + 1;
         int b = 0;
         int e = 0;
         int eol = 0;
@@ -400,10 +400,10 @@ public unsafe partial class SpiceLib
         //
         // Blank list contains a blank item.
         //
-        if (IsEqual(list, list_len, _text + 488 /* BLANK = " " */, 1))
+        if (IsEqual(list, list_len, __text + 488 /* BLANK = " " */, 1))
         {
             n_value = 1;
-            Assign(items, items_len, _text + 488 /* BLANK = " " */, 1);
+            Assign(items, items_len, __text + 488 /* BLANK = " " */, 1);
         }
         else
         {
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    Assign(items + (n_value - 1) * items_len, items_len, _text + 488 /* BLANK = " " */, 1);
+                    Assign(items + (n_value - 1) * items_len, items_len, __text + 488 /* BLANK = " " */, 1);
                 }
 
                 //
@@ -557,7 +557,7 @@ public unsafe partial class SpiceLib
             if ((Index(delims, delims_len, list + eol - 1, 1) != 0) && (n_value < nmax_value))
             {
                 n_value = n_value + 1;
-                Assign(items + (n_value - 1) * items_len, items_len, _text + 488 /* BLANK = " " */, 1);
+                Assign(items + (n_value - 1) * items_len, items_len, __text + 488 /* BLANK = " " */, 1);
             }
         }
 
@@ -569,14 +569,14 @@ public unsafe partial class SpiceLib
     private void _LPARSM_scoped(byte* list, int list_len, byte* delims, int delims_len, int* nmax, int* n, byte* items, int items_len)
     {
         // LPARSM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LPARSM_core(list, list_len, delims, delims_len, nmax, n, items, items_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -78,7 +78,7 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         // $ Brief_I/O
         //
@@ -168,8 +168,8 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        REPMC(templt, templt_len, _text + 992 /* "#" */, 1, @string, string_len, error, error_len);
-        REPMC(error, error_len, _text + 992 /* "#" */, 1, token, token_len, error, error_len);
+        REPMC(templt, templt_len, __text + 992 /* "#" */, 1, @string, string_len, error, error_len);
+        REPMC(error, error_len, __text + 992 /* "#" */, 1, token, token_len, error, error_len);
         *status = 0;
 
         return;

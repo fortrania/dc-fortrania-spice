@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2EPOC()
     {
-        byte* _state = _stateMemory.Allocate(88);
-        _state_M2EPOC = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(88);
+        _state_M2EPOC = __state;
+        return __state;
     }
 
     // $Procedure      M2EPOC ( Determine whether or not a word is an epoch )
@@ -174,14 +174,14 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2EPOC;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2EPOC;
+        if (__state == null)
         {
-            _state = _load_M2EPOC();
+            __state = _load_M2EPOC();
         }
-        int* tcode = (int*)(_state + 0);
-        byte* error = _state + 8;
+        int* tcode = (int*)(__state + 0);
+        byte* error = __state + 8;
         int m2epoc = 0;
         if (M2TIME(word, word_len))
         {
@@ -198,7 +198,7 @@ public unsafe partial class Support
         else
         {
             M2CAL(word, word_len, error, 80, tcode);
-            m2epoc = (IsEqual(error, 80, _text + 48 /* " " */, 1)) ? 1 : 0;
+            m2epoc = (IsEqual(error, 80, __text + 48 /* " " */, 1)) ? 1 : 0;
         }
 
         return m2epoc != 0;

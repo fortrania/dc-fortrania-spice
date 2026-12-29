@@ -407,10 +407,10 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int afspc = 1;
         double t1 = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -420,7 +420,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 56600 /* "EVSGP4" */, 6);
+        CHKIN(__text + 56600 /* "EVSGP4" */, 6);
 
         //
         // Evaluate TLE.
@@ -429,11 +429,11 @@ public unsafe partial class SpiceLib
         //
         // Initialize.
         //
-        XXSGP4I(geophs, elems, Arg(&_i1, afspc));
+        XXSGP4I(geophs, elems, Arg(&__i1, afspc));
 
         if (FAILED())
         {
-            CHKOUT(_text + 56600 /* "EVSGP4" */, 6);
+            CHKOUT(__text + 56600 /* "EVSGP4" */, 6);
             return;
         }
 
@@ -450,14 +450,14 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 56600 /* "EVSGP4" */, 6);
+            CHKOUT(__text + 56600 /* "EVSGP4" */, 6);
             return;
         }
 
         //
         // Checkout, then return.
         //
-        CHKOUT(_text + 56600 /* "EVSGP4" */, 6);
+        CHKOUT(__text + 56600 /* "EVSGP4" */, 6);
         return;
     }
 }

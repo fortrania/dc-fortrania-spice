@@ -389,31 +389,31 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ibfsiz = 10;
         const int ixvtbd = 25;
         const int dbfsiz = 10;
         const int vtbsiz = 6;
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        double* dbuff = (double*)_locals;
+        double* dbuff = (double*)__locals;
         int b = 0;
         int e = 0;
         int dpbase = 0;
         int ibase = 0;
-        int* ibuff = (int*)(_locals + 80);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* ibuff = (int*)(__locals + 80);
+        int __i1 = 0;
+        int __i2 = 0;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 39640 /* "DSKB02" */, 6);
+        _CHKIN_core(__text + 39640 /* "DSKB02" */, 6);
 
         dpbase = dladsc[4];
         ibase = dladsc[2];
@@ -422,7 +422,7 @@ public unsafe partial class SpiceLib
         // Read the integer parameters first.  These are located at the
         // beginning of the integer component of the segment.
         //
-        DASRDI(handle, Arg(&_i1, ibase + 1), Arg(&_i2, ibase + ibfsiz), ibuff);
+        DASRDI(handle, Arg(&__i1, ibase + 1), Arg(&__i2, ibase + ibfsiz), ibuff);
 
         *nv = ibuff[0];
         *np = ibuff[1];
@@ -432,7 +432,7 @@ public unsafe partial class SpiceLib
         *voxnpl = ibuff[8];
         *vtxnpl = ibuff[9];
 
-        MOVEI(&ibuff[3], Arg(&_i1, 3), vgrext);
+        MOVEI(&ibuff[3], Arg(&__i1, 3), vgrext);
 
         //
         // Read the d.p. parameters.
@@ -442,12 +442,12 @@ public unsafe partial class SpiceLib
 
         DASRDD(handle, &b, &e, dbuff);
 
-        MOVED(dbuff, Arg(&_i1, vtbsiz), vtxbds);
+        MOVED(dbuff, Arg(&__i1, vtbsiz), vtxbds);
         VEQU(&dbuff[6], voxori);
 
         *voxsiz = dbuff[9];
 
-        _CHKOUT_core(_text + 39640 /* "DSKB02" */, 6);
+        _CHKOUT_core(__text + 39640 /* "DSKB02" */, 6);
         return;
     }
 
@@ -455,14 +455,14 @@ public unsafe partial class SpiceLib
     private void _DSKB02_scoped(int* handle, int* dladsc, int* nv, int* np, int* nvxtot, double* vtxbds, double* voxsiz, double* voxori, int* vgrext, int* cgscal, int* vtxnpl, int* voxnpt, int* voxnpl)
     {
         // DSKB02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKB02_core(handle, dladsc, nv, np, nvxtot, vtxbds, voxsiz, voxori, vgrext, cgscal, vtxnpl, voxnpt, voxnpl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

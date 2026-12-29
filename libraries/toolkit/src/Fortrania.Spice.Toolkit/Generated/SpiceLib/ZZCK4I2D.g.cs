@@ -180,8 +180,8 @@ public unsafe partial class SpiceLib
 
         x = 1;
 
-        int _last1 = *nsets;
-        for (k = 1; k <= _last1; k += 1)
+        int __last1 = *nsets;
+        for (k = 1; k <= __last1; k += 1)
         {
             dpcoef_value = dpcoef_value + i[k - 1] * x;
             x = x * parcod_value;

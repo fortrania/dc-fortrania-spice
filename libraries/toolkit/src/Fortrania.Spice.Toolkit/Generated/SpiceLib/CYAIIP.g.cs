@@ -196,7 +196,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int last = 0;
         int temp = 0;
         int g = 0;
@@ -218,7 +218,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 19296 /* "CYAIIP" */, 6);
+            CHKIN(__text + 19296 /* "CYAIIP" */, 6);
         }
 
         //
@@ -226,7 +226,7 @@ public unsafe partial class SpiceLib
         //
         if (nelt_value < 1)
         {
-            CHKOUT(_text + 19296 /* "CYAIIP" */, 6);
+            CHKOUT(__text + 19296 /* "CYAIIP" */, 6);
             return;
         }
 
@@ -246,10 +246,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 19232 /* "Cycling direction was *." */, 24);
-            ERRCH(_text + 600 /* "*" */, 1, dir, 1);
-            SIGERR(_text + 19264 /* "SPICE(INVALIDDIRECTION)" */, 23);
-            CHKOUT(_text + 19296 /* "CYAIIP" */, 6);
+            SETMSG(__text + 19232 /* "Cycling direction was *." */, 24);
+            ERRCH(__text + 600 /* "*" */, 1, dir, 1);
+            SIGERR(__text + 19264 /* "SPICE(INVALIDDIRECTION)" */, 23);
+            CHKOUT(__text + 19296 /* "CYAIIP" */, 6);
             return;
         }
 
@@ -259,7 +259,7 @@ public unsafe partial class SpiceLib
         }
         else if (k == 0)
         {
-            CHKOUT(_text + 19296 /* "CYAIIP" */, 6);
+            CHKOUT(__text + 19296 /* "CYAIIP" */, 6);
             return;
         }
 
@@ -272,14 +272,14 @@ public unsafe partial class SpiceLib
         nelt_value = *nelt;
         m = nelt_value / g;
 
-        int _last1 = g;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = g;
+        for (i = 1; i <= __last1; i += 1)
         {
             l = i;
             last = array[l - 1];
 
-            int _last2 = m;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = m;
+            for (j = 1; j <= __last2; j += 1)
             {
                 l = l + k;
 
@@ -294,7 +294,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 19296 /* "CYAIIP" */, 6);
+        CHKOUT(__text + 19296 /* "CYAIIP" */, 6);
         return;
     }
 }

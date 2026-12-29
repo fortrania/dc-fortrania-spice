@@ -82,29 +82,29 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[448];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[448];
+            __locals = __onStack;
         }
-        double* q1 = (double*)_locals;
-        double* q2 = (double*)(_locals + 32);
-        double* q3 = (double*)(_locals + 64);
-        double* q4 = (double*)(_locals + 96);
-        double* q = (double*)(_locals + 128);
-        double* r1 = (double*)(_locals + 160);
-        double* r2 = (double*)(_locals + 232);
-        double* r3 = (double*)(_locals + 304);
-        double* r4 = (double*)(_locals + 376);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* q1 = (double*)__locals;
+        double* q2 = (double*)(__locals + 32);
+        double* q3 = (double*)(__locals + 64);
+        double* q4 = (double*)(__locals + 96);
+        double* q = (double*)(__locals + 128);
+        double* r1 = (double*)(__locals + 160);
+        double* r2 = (double*)(__locals + 232);
+        double* r3 = (double*)(__locals + 304);
+        double* r4 = (double*)(__locals + 376);
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 256080 /* "F_M2Q" */, 5);
+        _TestUtil.TOPEN(__text + 256080 /* "F_M2Q" */, 5);
 
         q1[0] = 0.9;
         q1[1] = 0.3;
@@ -131,29 +131,29 @@ public unsafe partial class TSpiceMain
         _SpiceLib.Q2M(q3, r3);
         _SpiceLib.Q2M(q4, r4);
 
-        _TestUtil.TCASE(_text + 256088 /* "Expecting real component to be .9" */, 33);
+        _TestUtil.TCASE(__text + 256088 /* "Expecting real component to be .9" */, 33);
 
         _SpiceLib.M2Q(r1, q);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 256128 /* "Q1" */, 2, q, _text + 3432 /* "~" */, 1, q1, Arg(&_i1, 4), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 256128 /* "Q1" */, 2, q, __text + 3432 /* "~" */, 1, q1, Arg(&__i1, 4), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 256136 /* "Expecting I component to be 0.9" */, 31);
+        _TestUtil.TCASE(__text + 256136 /* "Expecting I component to be 0.9" */, 31);
 
         _SpiceLib.M2Q(r2, q);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 256168 /* "Q2" */, 2, q, _text + 3432 /* "~" */, 1, q2, Arg(&_i1, 4), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 256168 /* "Q2" */, 2, q, __text + 3432 /* "~" */, 1, q2, Arg(&__i1, 4), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 256176 /* "Expecting J component to be 0.9" */, 31);
+        _TestUtil.TCASE(__text + 256176 /* "Expecting J component to be 0.9" */, 31);
 
         _SpiceLib.M2Q(r3, q);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 256208 /* "Q3" */, 2, q, _text + 3432 /* "~" */, 1, q3, Arg(&_i1, 4), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 256208 /* "Q3" */, 2, q, __text + 3432 /* "~" */, 1, q3, Arg(&__i1, 4), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 256216 /* "Expecting K component to be 0.9" */, 31);
+        _TestUtil.TCASE(__text + 256216 /* "Expecting K component to be 0.9" */, 31);
 
         _SpiceLib.M2Q(r4, q);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 256248 /* "Q4" */, 2, q, _text + 3432 /* "~" */, 1, q4, Arg(&_i1, 4), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 256248 /* "Q4" */, 2, q, __text + 3432 /* "~" */, 1, q4, Arg(&__i1, 4), Arg(&__d1, 1E-14), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -163,14 +163,14 @@ public unsafe partial class TSpiceMain
     private void _F_M2Q_scoped(int* ok)
     {
         // F_M2Q called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_M2Q_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

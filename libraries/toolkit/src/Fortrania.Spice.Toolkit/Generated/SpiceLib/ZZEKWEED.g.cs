@@ -208,7 +208,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxjrs = 200;
         const int jtcidx = 3;
         const int jscidx = 4;
@@ -217,16 +217,16 @@ public unsafe partial class SpiceLib
         int i = 0;
         int @base = 0;
         int cand = 0;
-        byte* _locals = _region.Start + 131152;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[168];
+            __locals = __onStack;
         }
-        int* candsv = (int*)_locals;
+        int* candsv = (int*)__locals;
         int crv = 0;
         int crwbas = 0;
-        int* crwvec = (int*)(_locals + 40);
+        int* crwvec = (int*)(__locals + 40);
         int csgbas = 0;
         int csv = 0;
         int j = 0;
@@ -241,18 +241,18 @@ public unsafe partial class SpiceLib
         int nsvloc = 0;
         int ntab = 0;
         int pred = 0;
-        int* predsv = (int*)(_locals + 84);
+        int* predsv = (int*)(__locals + 84);
         int prv = 0;
         int prwbas = 0;
-        int* prwvec = (int*)(_locals + 124);
+        int* prwvec = (int*)(__locals + 124);
         int psgbas = 0;
         int psv = 0;
         int rvsize = 0;
         int svsize = 0;
         int hit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int njrs_value = *njrs;
         int nrows_value = *nrows;
@@ -262,13 +262,13 @@ public unsafe partial class SpiceLib
         //
         if ((njrs_value < 1) || (njrs_value > mxjrs))
         {
-            _CHKIN_core(_text + 197200 /* "ZZEKWEED" */, 8);
-            SETMSG(_text + 197216 /* "The number of join row sets in the union is #" */, 45);
+            _CHKIN_core(__text + 197200 /* "ZZEKWEED" */, 8);
+            SETMSG(__text + 197216 /* "The number of join row sets in the union is #" */, 45);
             *njrs = njrs_value;
-            _ERRINT_core(_text + 992 /* "#" */, 1, njrs);
+            _ERRINT_core(__text + 992 /* "#" */, 1, njrs);
             njrs_value = *njrs;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 197200 /* "ZZEKWEED" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 197200 /* "ZZEKWEED" */, 8);
             *njrs = njrs_value;
             *nrows = nrows_value;
             return;
@@ -298,8 +298,8 @@ public unsafe partial class SpiceLib
         // long as that join row set represents a set of rows satisfying
         // a conjunction of constraints.
         //
-        int _last1 = njrs_value;
-        for (cand = 2; cand <= _last1; cand += 1)
+        int __last1 = njrs_value;
+        for (cand = 2; cand <= __last1; cand += 1)
         {
             //
             // We'll compare row vectors in the CAND join row set to row
@@ -318,15 +318,15 @@ public unsafe partial class SpiceLib
 
             ZZEKSRD(&nsvloc, &nsvloc, &ncndsv);
 
-            int _last2 = ncndsv;
-            for (csv = 1; csv <= _last2; csv += 1)
+            int __last2 = ncndsv;
+            for (csv = 1; csv <= __last2; csv += 1)
             {
                 //
                 // Look up the candidate segment vector.
                 //
                 csgbas = bases[cand - 1] + jsvbas + (csv - 1) * svsize;
 
-                ZZEKSRD(Arg(&_i1, csgbas + 1), Arg(&_i2, csgbas + svsize), candsv);
+                ZZEKSRD(Arg(&__i1, csgbas + 1), Arg(&__i2, csgbas + svsize), candsv);
 
                 //
                 // Get the row vector count and base address of the set of
@@ -337,18 +337,18 @@ public unsafe partial class SpiceLib
                 //
                 @base = bases[cand - 1] + jsvbas + ncndsv * svsize + (csv - 1) * 2;
 
-                ZZEKSRD(Arg(&_i1, @base + 1), Arg(&_i2, @base + 1), &crwbas);
+                ZZEKSRD(Arg(&__i1, @base + 1), Arg(&__i2, @base + 1), &crwbas);
                 crwbas = crwbas + bases[cand - 1];
 
-                ZZEKSRD(Arg(&_i1, @base + 2), Arg(&_i2, @base + 2), &ncndrv);
+                ZZEKSRD(Arg(&__i1, @base + 2), Arg(&__i2, @base + 2), &ncndrv);
 
                 //
                 // For the current predecessor join row set, look up the
                 // segment vectors in that join row set and compare them to the
                 // candidate.
                 //
-                int _last3 = cand - 1;
-                for (pred = 1; pred <= _last3; pred += 1)
+                int __last3 = cand - 1;
+                for (pred = 1; pred <= __last3; pred += 1)
                 {
                     //
                     // Get the count of segment vectors in the current
@@ -358,15 +358,15 @@ public unsafe partial class SpiceLib
 
                     ZZEKSRD(&nsvloc, &nsvloc, &nprdsv);
 
-                    int _last4 = nprdsv;
-                    for (psv = 1; psv <= _last4; psv += 1)
+                    int __last4 = nprdsv;
+                    for (psv = 1; psv <= __last4; psv += 1)
                     {
                         //
                         // Look up the predecessor segment vector.
                         //
                         psgbas = bases[pred - 1] + jsvbas + (psv - 1) * svsize;
 
-                        ZZEKSRD(Arg(&_i1, csgbas + 1), Arg(&_i2, csgbas + svsize), predsv);
+                        ZZEKSRD(Arg(&__i1, csgbas + 1), Arg(&__i2, csgbas + svsize), predsv);
 
                         //
                         // Compare the segment vectors and hope for the best.
@@ -389,19 +389,19 @@ public unsafe partial class SpiceLib
 
                             @base = bases[pred - 1] + jsvbas + nprdsv * svsize + (psv - 1) * 2;
 
-                            ZZEKSRD(Arg(&_i1, @base + 1), Arg(&_i2, @base + 1), &prwbas);
+                            ZZEKSRD(Arg(&__i1, @base + 1), Arg(&__i2, @base + 1), &prwbas);
                             prwbas = prwbas + bases[pred - 1];
 
-                            ZZEKSRD(Arg(&_i1, @base + 2), Arg(&_i2, @base + 2), &nprdrv);
+                            ZZEKSRD(Arg(&__i1, @base + 2), Arg(&__i2, @base + 2), &nprdrv);
 
                             //
                             // Compare all row vectors.
                             //
-                            int _last5 = ncndrv;
-                            for (crv = 1; crv <= _last5; crv += 1)
+                            int __last5 = ncndrv;
+                            for (crv = 1; crv <= __last5; crv += 1)
                             {
                                 @base = crwbas + (crv - 1) * rvsize;
-                                ZZEKSRD(Arg(&_i1, @base + 1), Arg(&_i2, @base + rvsize), crwvec);
+                                ZZEKSRD(Arg(&__i1, @base + 1), Arg(&__i2, @base + rvsize), crwvec);
 
                                 prv = 1;
                                 hit = 0;
@@ -409,7 +409,7 @@ public unsafe partial class SpiceLib
                                 while ((prv <= nprdrv) && (!(hit != 0)))
                                 {
                                     @base = prwbas + (prv - 1) * rvsize;
-                                    ZZEKSRD(Arg(&_i1, @base + 1), Arg(&_i2, @base + rvsize), prwvec);
+                                    ZZEKSRD(Arg(&__i1, @base + 1), Arg(&__i2, @base + rvsize), prwvec);
 
                                     if (SAMEAI(crwvec, prwvec, &rvsize))
                                     {
@@ -424,7 +424,7 @@ public unsafe partial class SpiceLib
                                         // any valid row vector we see later.
                                         //
                                         @base = crwbas + (crv - 1) * rvsize;
-                                        ZZEKSUPD(Arg(&_i1, @base + 1), Arg(&_i2, @base + 1), Arg(&_i3, 0));
+                                        ZZEKSUPD(Arg(&__i1, @base + 1), Arg(&__i2, @base + 1), Arg(&__i3, 0));
                                         hit = 1;
                                     }
                                     else
@@ -469,8 +469,8 @@ public unsafe partial class SpiceLib
         j = 1;
         ndel = 0;
 
-        int _last6 = njrs_value;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = njrs_value;
+        for (i = 1; i <= __last6; i += 1)
         {
             //
             // Compress the current join row set.  If it ends up empty,
@@ -503,8 +503,8 @@ public unsafe partial class SpiceLib
         //
         nrows_value = 0;
 
-        int _last7 = njrs_value;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = njrs_value;
+        for (i = 1; i <= __last7; i += 1)
         {
             nrloc = bases[i - 1] + jrcidx;
 
@@ -522,14 +522,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKWEED_scoped(int* njrs, int* bases, int* nrows)
     {
         // ZZEKWEED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKWEED_core(njrs, bases, nrows);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

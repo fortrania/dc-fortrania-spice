@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZPTPL02()
     {
-        byte* _state = _stateMemory.Allocate(824);
-        _state_F_ZZPTPL02 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(824);
+        _state_F_ZZPTPL02 = __state;
+        return __state;
     }
 
     // $Procedure F_ZZPTPL02 ( ZZPTPL02 tests )
@@ -154,56 +154,56 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int keyptm = 4;
         const int keyxfr = 1;
         const double xfract = 1E-10;
         const int dladsz = 8;
         const int latsys = 1;
-        byte* _state = _state_F_ZZPTPL02;
-        if (_state == null)
+        byte* __state = _state_F_ZZPTPL02;
+        if (__state == null)
         {
-            _state = _load_F_ZZPTPL02();
+            __state = _load_F_ZZPTPL02();
         }
-        byte* frname = _state + 0;
-        byte* label = _state + 32;
-        double* boxctr = (double*)(_state + 112);
-        double* c = (double*)(_state + 136);
-        double* defmrg = (double*)(_state + 144);
-        double* delta = (double*)(_state + 152);
-        double* dskdsc = (double*)(_state + 160);
-        double* lr = (double*)(_state + 352);
-        double* lt = (double*)(_state + 360);
-        double* lz = (double*)(_state + 368);
-        double* margin = (double*)(_state + 376);
-        double* maxr = (double*)(_state + 384);
-        double* p = (double*)(_state + 392);
-        double* p2 = (double*)(_state + 416);
-        double* normal = (double*)(_state + 440);
-        double* scale = (double*)(_state + 464);
-        double* verts = (double*)(_state + 472);
-        double* xv2 = (double*)(_state + 544);
-        double* xverts = (double*)(_state + 616);
-        int* bodyid = (int*)(_state + 688);
-        int* dladsc = (int*)(_state + 692);
-        int* handle = (int*)(_state + 724);
-        int* i = (int*)(_state + 728);
-        int* j = (int*)(_state + 732);
-        int* n = (int*)(_state + 736);
-        int* nxtdsc = (int*)(_state + 740);
-        int* nlat = (int*)(_state + 772);
-        int* nlon = (int*)(_state + 776);
-        int* np = (int*)(_state + 780);
-        int* nv = (int*)(_state + 784);
-        int* plate = (int*)(_state + 788);
-        int* plid = (int*)(_state + 800);
-        int* surfid = (int*)(_state + 804);
-        int* xplate = (int*)(_state + 808);
-        int* found = (int*)(_state + 820);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* frname = __state + 0;
+        byte* label = __state + 32;
+        double* boxctr = (double*)(__state + 112);
+        double* c = (double*)(__state + 136);
+        double* defmrg = (double*)(__state + 144);
+        double* delta = (double*)(__state + 152);
+        double* dskdsc = (double*)(__state + 160);
+        double* lr = (double*)(__state + 352);
+        double* lt = (double*)(__state + 360);
+        double* lz = (double*)(__state + 368);
+        double* margin = (double*)(__state + 376);
+        double* maxr = (double*)(__state + 384);
+        double* p = (double*)(__state + 392);
+        double* p2 = (double*)(__state + 416);
+        double* normal = (double*)(__state + 440);
+        double* scale = (double*)(__state + 464);
+        double* verts = (double*)(__state + 472);
+        double* xv2 = (double*)(__state + 544);
+        double* xverts = (double*)(__state + 616);
+        int* bodyid = (int*)(__state + 688);
+        int* dladsc = (int*)(__state + 692);
+        int* handle = (int*)(__state + 724);
+        int* i = (int*)(__state + 728);
+        int* j = (int*)(__state + 732);
+        int* n = (int*)(__state + 736);
+        int* nxtdsc = (int*)(__state + 740);
+        int* nlat = (int*)(__state + 772);
+        int* nlon = (int*)(__state + 776);
+        int* np = (int*)(__state + 780);
+        int* nv = (int*)(__state + 784);
+        int* plate = (int*)(__state + 788);
+        int* plid = (int*)(__state + 800);
+        int* surfid = (int*)(__state + 804);
+        int* xplate = (int*)(__state + 808);
+        int* found = (int*)(__state + 820);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double margin_value = *margin;
         double scale_value = *scale;
@@ -221,7 +221,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 560416 /* "F_ZZPTPL02" */, 10);
+        _TestUtil.TOPEN(__text + 560416 /* "F_ZZPTPL02" */, 10);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 503512 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
+        _TestUtil.TCASE(__text + 503512 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -258,12 +258,12 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and discard generic test PCK.
         //
-        _TestUtil.TSTPCK(_text + 560432 /* PCK0 = "zzptpl02.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 560432 /* PCK0 = "zzptpl02.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -273,33 +273,33 @@ public unsafe partial class TSpiceMain
         // Create DSK.
         //
         // TARGET = 'MARS'
-        Assign(frname, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frname, 32, __text + 126888 /* "IAU_MARS" */, 8);
         *bodyid = 499;
         *surfid = 1;
 
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(__text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
+            _SpiceLib.DELFIL(__text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
             j_value = *j;
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, __text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -311,19 +311,19 @@ public unsafe partial class TSpiceMain
         // exercised.
         //
         // TARGET = 'Phobos'
-        Assign(frname, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(frname, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
         *bodyid = 401;
         *surfid = 1;
 
         *nlon = 200;
         *nlat = 100;
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, __text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560464 /* "Mars segment: map plate centroids to plates." */, 44);
+        _TestUtil.TCASE(__text + 560464 /* "Mars segment: map plate centroids to plates." */, 44);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -347,12 +347,12 @@ public unsafe partial class TSpiceMain
         //
         // Get DLA descriptor.
         //
-        _SpiceLib.DASOPR(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14, handle);
+        _SpiceLib.DASOPR(__text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14, handle);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -387,7 +387,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -401,26 +401,26 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
         j_value = *j;
 
-        int _last1 = *np;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *np;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             //
             // Get Ith plate and its vertices.
             //
             *i = i_value;
-            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&_i1, 1), n, xplate);
+            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&__i1, 1), n, xplate);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -428,12 +428,12 @@ public unsafe partial class TSpiceMain
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&_i1, 1), n, &xverts[j_value * 3 - 3]);
+                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&__i1, 1), n, &xverts[j_value * 3 - 3]);
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -455,7 +455,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -474,15 +474,15 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560512 /* "centroid PLID #." */, 16);
+            Assign(label, 80, __text + 560512 /* "centroid PLID #." */, 16);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -492,7 +492,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSI(label, 80, plid, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, plid, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -501,15 +501,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560536 /* "plate PLID #." */, 13);
+            Assign(label, 80, __text + 560536 /* "plate PLID #." */, 13);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -519,7 +519,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAI(label, 80, plate, _text + 1192 /* "=" */, 1, xplate, Arg(&_i1, 3), ok);
+            _TestUtil.CHCKAI(label, 80, plate, __text + 1192 /* "=" */, 1, xplate, Arg(&__i1, 3), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -528,15 +528,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560552 /* "vertices PLID #." */, 16);
+            Assign(label, 80, __text + 560552 /* "vertices PLID #." */, 16);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -546,7 +546,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAD(label, 80, verts, _text + 1192 /* "=" */, 1, xverts, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 80, verts, __text + 1192 /* "=" */, 1, xverts, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -560,26 +560,26 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560576 /* "Mars segment: map off-plate points near plate centroids to plates." */, 66);
+        _TestUtil.TCASE(__text + 560576 /* "Mars segment: map off-plate points near plate centroids to plates." */, 66);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
         j_value = *j;
 
-        int _last3 = *np;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = *np;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             //
             // Get Ith plate and its vertices.
             //
             *i = i_value;
-            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&_i1, 1), n, xplate);
+            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&__i1, 1), n, xplate);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -587,12 +587,12 @@ public unsafe partial class TSpiceMain
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&_i1, 1), n, &xverts[j_value * 3 - 3]);
+                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&__i1, 1), n, &xverts[j_value * 3 - 3]);
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -618,7 +618,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -627,7 +627,7 @@ public unsafe partial class TSpiceMain
             scale_value = 1E-10;
 
             *scale = scale_value;
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), p, scale, normal, p2);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), p, scale, normal, p2);
             scale_value = *scale;
 
             //
@@ -638,7 +638,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -657,15 +657,15 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the offst centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560648 /* "(up) offset centroid PLID #." */, 28);
+            Assign(label, 80, __text + 560648 /* "(up) offset centroid PLID #." */, 28);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -675,7 +675,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSI(label, 80, plid, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, plid, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -684,15 +684,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560680 /* "(up) plate PLID #." */, 18);
+            Assign(label, 80, __text + 560680 /* "(up) plate PLID #." */, 18);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -702,7 +702,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAI(label, 80, plate, _text + 1192 /* "=" */, 1, xplate, Arg(&_i1, 3), ok);
+            _TestUtil.CHCKAI(label, 80, plate, __text + 1192 /* "=" */, 1, xplate, Arg(&__i1, 3), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -711,15 +711,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560704 /* "(up) vertices PLID #." */, 21);
+            Assign(label, 80, __text + 560704 /* "(up) vertices PLID #." */, 21);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -729,7 +729,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAD(label, 80, verts, _text + 1192 /* "=" */, 1, xverts, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 80, verts, __text + 1192 /* "=" */, 1, xverts, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -745,13 +745,13 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
             j_value = *j;
 
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), p, Arg(&_d2, -scale_value), normal, p2);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), p, Arg(&__d2, -scale_value), normal, p2);
 
             //
             // Find the plate associated with P2. We're expecting plate I.
@@ -761,7 +761,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -771,7 +771,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -780,15 +780,15 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the offset centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560728 /* "(down) offset centroid PLID #." */, 30);
+            Assign(label, 80, __text + 560728 /* "(down) offset centroid PLID #." */, 30);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -798,7 +798,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSI(label, 80, plid, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, plid, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -807,15 +807,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560760 /* "(down) plate PLID #." */, 20);
+            Assign(label, 80, __text + 560760 /* "(down) plate PLID #." */, 20);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -825,7 +825,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAI(label, 80, plate, _text + 1192 /* "=" */, 1, xplate, Arg(&_i1, 3), ok);
+            _TestUtil.CHCKAI(label, 80, plate, __text + 1192 /* "=" */, 1, xplate, Arg(&__i1, 3), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -834,15 +834,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560784 /* "(down) vertices PLID #." */, 23);
+            Assign(label, 80, __text + 560784 /* "(down) vertices PLID #." */, 23);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -852,7 +852,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAD(label, 80, verts, _text + 1192 /* "=" */, 1, xverts, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 80, verts, __text + 1192 /* "=" */, 1, xverts, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -866,7 +866,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560808 /* "Mars segment: attempt to map off-plate points near centroids to plates, using offsets that are too large. No matches should be found." */, 133);
+        _TestUtil.TCASE(__text + 560808 /* "Mars segment: attempt to map off-plate points near centroids to plates, using offsets that are too large. No matches should be found." */, 133);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -875,7 +875,7 @@ public unsafe partial class TSpiceMain
         //
         // Get default membership margin.
         //
-        _SpiceLib.DSKGTL(Arg(&_i1, keyptm), defmrg);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyptm), defmrg);
 
         //
         // Get the segment's bounding radius.
@@ -887,20 +887,20 @@ public unsafe partial class TSpiceMain
         //
         margin_value = *defmrg * *maxr;
 
-        int _last5 = *np;
-        for (i_value = 1; i_value <= _last5; i_value += 1)
+        int __last5 = *np;
+        for (i_value = 1; i_value <= __last5; i_value += 1)
         {
             //
             // Get Ith plate and its vertices.
             //
             *i = i_value;
-            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&_i1, 1), n, xplate);
+            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&__i1, 1), n, xplate);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -908,12 +908,12 @@ public unsafe partial class TSpiceMain
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&_i1, 1), n, &xverts[j_value * 3 - 3]);
+                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&__i1, 1), n, &xverts[j_value * 3 - 3]);
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -939,7 +939,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -948,7 +948,7 @@ public unsafe partial class TSpiceMain
             scale_value = 2 * margin_value;
 
             *scale = scale_value;
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), p, scale, normal, p2);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), p, scale, normal, p2);
             scale_value = *scale;
 
             //
@@ -959,7 +959,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -969,7 +969,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -985,13 +985,13 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
             j_value = *j;
 
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), p, Arg(&_d2, -scale_value), normal, p2);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), p, Arg(&__d2, -scale_value), normal, p2);
 
             //
             // Try to find the plate associated with P2. We expect no match.
@@ -1001,7 +1001,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1011,7 +1011,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1025,7 +1025,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560944 /* "Mars: map plate interior points near vertices to plates." */, 56);
+        _TestUtil.TCASE(__text + 560944 /* "Mars: map plate interior points near vertices to plates." */, 56);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1034,20 +1034,20 @@ public unsafe partial class TSpiceMain
         //
         // We're still working with the same segment as last time.
         //
-        int _last7 = *np;
-        for (i_value = 1; i_value <= _last7; i_value += 1)
+        int __last7 = *np;
+        for (i_value = 1; i_value <= __last7; i_value += 1)
         {
             //
             // Get Ith plate and its vertices.
             //
             *i = i_value;
-            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&_i1, 1), n, xplate);
+            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&__i1, 1), n, xplate);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1055,12 +1055,12 @@ public unsafe partial class TSpiceMain
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&_i1, 1), n, &xverts[j_value * 3 - 3]);
+                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&__i1, 1), n, &xverts[j_value * 3 - 3]);
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1084,7 +1084,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1106,7 +1106,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1116,7 +1116,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1125,18 +1125,18 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure the vertex was found on the correct plate.
                 //
-                Assign(label, 80, _text + 561008 /* "vertex # PLID #." */, 16);
+                Assign(label, 80, __text + 561008 /* "vertex # PLID #." */, 16);
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1146,7 +1146,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKSI(label, 80, plid, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, plid, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1155,18 +1155,18 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned plate.
                 //
-                Assign(label, 80, _text + 561032 /* "vertex # plate PLID #." */, 22);
+                Assign(label, 80, __text + 561032 /* "vertex # plate PLID #." */, 22);
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1176,7 +1176,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKAI(label, 80, plate, _text + 1192 /* "=" */, 1, xplate, Arg(&_i1, 3), ok);
+                _TestUtil.CHCKAI(label, 80, plate, __text + 1192 /* "=" */, 1, xplate, Arg(&__i1, 3), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1185,18 +1185,18 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned vertices. We expect an exact match.
                 //
-                Assign(label, 80, _text + 561056 /* "vertex # vertices PLID #." */, 25);
+                Assign(label, 80, __text + 561056 /* "vertex # vertices PLID #." */, 25);
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1206,7 +1206,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKAD(label, 80, verts, _text + 1192 /* "=" */, 1, xverts, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(label, 80, verts, __text + 1192 /* "=" */, 1, xverts, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1221,7 +1221,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 561088 /* "Mars: map plate interior points near vertices to plates. Turn off default plate expansion and use a very small shrinkage factor." */, 128);
+        _TestUtil.TCASE(__text + 561088 /* "Mars: map plate interior points near vertices to plates. Turn off default plate expansion and use a very small shrinkage factor." */, 128);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1230,12 +1230,12 @@ public unsafe partial class TSpiceMain
         //
         // Shut down plate expansion.
         //
-        _SpiceLib.DSKSTL(Arg(&_i1, keyxfr), Arg(&_d1, 0.0));
+        _SpiceLib.DSKSTL(Arg(&__i1, keyxfr), Arg(&__d1, 0.0));
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1244,20 +1244,20 @@ public unsafe partial class TSpiceMain
         //
         // We're still working with the same segment as last time.
         //
-        int _last10 = *np;
-        for (i_value = 1; i_value <= _last10; i_value += 1)
+        int __last10 = *np;
+        for (i_value = 1; i_value <= __last10; i_value += 1)
         {
             //
             // Get Ith plate and its vertices.
             //
             *i = i_value;
-            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&_i1, 1), n, xplate);
+            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&__i1, 1), n, xplate);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1265,12 +1265,12 @@ public unsafe partial class TSpiceMain
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&_i1, 1), n, &xverts[j_value * 3 - 3]);
+                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&__i1, 1), n, &xverts[j_value * 3 - 3]);
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1293,7 +1293,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1315,7 +1315,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1325,7 +1325,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1334,18 +1334,18 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure the vertex was found on the correct plate.
                 //
-                Assign(label, 80, _text + 561008 /* "vertex # PLID #." */, 16);
+                Assign(label, 80, __text + 561008 /* "vertex # PLID #." */, 16);
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1355,7 +1355,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKSI(label, 80, plid, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, plid, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1364,18 +1364,18 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned plate.
                 //
-                Assign(label, 80, _text + 561032 /* "vertex # plate PLID #." */, 22);
+                Assign(label, 80, __text + 561032 /* "vertex # plate PLID #." */, 22);
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1385,7 +1385,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKAI(label, 80, plate, _text + 1192 /* "=" */, 1, xplate, Arg(&_i1, 3), ok);
+                _TestUtil.CHCKAI(label, 80, plate, __text + 1192 /* "=" */, 1, xplate, Arg(&__i1, 3), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1394,18 +1394,18 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned vertices. We expect an exact match.
                 //
-                Assign(label, 80, _text + 561056 /* "vertex # vertices PLID #." */, 25);
+                Assign(label, 80, __text + 561056 /* "vertex # vertices PLID #." */, 25);
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1415,7 +1415,7 @@ public unsafe partial class TSpiceMain
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKAD(label, 80, verts, _text + 1192 /* "=" */, 1, xverts, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(label, 80, verts, __text + 1192 /* "=" */, 1, xverts, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1426,12 +1426,12 @@ public unsafe partial class TSpiceMain
         //
         // Restore default plate expansion.
         //
-        _SpiceLib.DSKSTL(Arg(&_i1, keyxfr), Arg(&_d1, xfract));
+        _SpiceLib.DSKSTL(Arg(&__i1, keyxfr), Arg(&__d1, xfract));
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1444,7 +1444,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 561224 /* "Phobos segment: map plate centroids to plates." */, 46);
+        _TestUtil.TCASE(__text + 561224 /* "Phobos segment: map plate centroids to plates." */, 46);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1460,7 +1460,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1470,13 +1470,13 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.MOVEI(nxtdsc, Arg(&_i1, dladsz), dladsc);
+        _SpiceLib.MOVEI(nxtdsc, Arg(&__i1, dladsz), dladsc);
 
         //
         // Get the DSK descriptor, which will be needed a bit later.
@@ -1486,7 +1486,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1500,26 +1500,26 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
         j_value = *j;
 
-        int _last13 = *np;
-        for (i_value = 1; i_value <= _last13; i_value += 1)
+        int __last13 = *np;
+        for (i_value = 1; i_value <= __last13; i_value += 1)
         {
             //
             // Get Ith plate and its vertices.
             //
             *i = i_value;
-            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&_i1, 1), n, xplate);
+            _SpiceLib.DSKP02(handle, dladsc, i, Arg(&__i1, 1), n, xplate);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1527,12 +1527,12 @@ public unsafe partial class TSpiceMain
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&_i1, 1), n, &xverts[j_value * 3 - 3]);
+                _SpiceLib.DSKV02(handle, dladsc, &xplate[j_value - 1], Arg(&__i1, 1), n, &xverts[j_value * 3 - 3]);
                 *margin = margin_value;
                 *scale = scale_value;
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 margin_value = *margin;
                 scale_value = *scale;
                 i_value = *i;
@@ -1554,7 +1554,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1564,7 +1564,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1573,15 +1573,15 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560512 /* "centroid PLID #." */, 16);
+            Assign(label, 80, __text + 560512 /* "centroid PLID #." */, 16);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1591,7 +1591,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSI(label, 80, plid, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, plid, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1600,15 +1600,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560536 /* "plate PLID #." */, 13);
+            Assign(label, 80, __text + 560536 /* "plate PLID #." */, 13);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1618,7 +1618,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAI(label, 80, plate, _text + 1192 /* "=" */, 1, xplate, Arg(&_i1, 3), ok);
+            _TestUtil.CHCKAI(label, 80, plate, __text + 1192 /* "=" */, 1, xplate, Arg(&__i1, 3), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1627,15 +1627,15 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560552 /* "vertices PLID #." */, 16);
+            Assign(label, 80, __text + 560552 /* "vertices PLID #." */, 16);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1645,7 +1645,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKAD(label, 80, verts, _text + 1192 /* "=" */, 1, xverts, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 80, verts, __text + 1192 /* "=" */, 1, xverts, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             margin_value = *margin;
             scale_value = *scale;
             i_value = *i;
@@ -1665,7 +1665,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 561272 /* "Error case setup: get valid descriptors." */, 40);
+        _TestUtil.TCASE(__text + 561272 /* "Error case setup: get valid descriptors." */, 40);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1679,7 +1679,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1689,7 +1689,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1703,7 +1703,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1721,18 +1721,18 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 503712 /* "Invalid file handle" */, 19);
+        _TestUtil.TCASE(__text + 503712 /* "Invalid file handle" */, 19);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.ZZPTPL02(Arg(&_i1, *handle + 1), dladsc, dskdsc, p, plid, plate, verts, found);
+        _SpiceLib.ZZPTPL02(Arg(&__i1, *handle + 1), dladsc, dskdsc, p, plid, plate, verts, found);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1745,7 +1745,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 132640 /* "Bad coordinate system." */, 22);
+        _TestUtil.TCASE(__text + 132640 /* "Bad coordinate system." */, 22);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1758,7 +1758,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1776,7 +1776,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1790,18 +1790,18 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
+        _SpiceLib.DELFIL(__text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;

@@ -215,7 +215,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double cnvlim = 1E-15;
         const int maxitr = 1000;
         int state1 = 0;
@@ -227,26 +227,26 @@ public unsafe partial class SpiceLib
         double dp2 = 0;
         double high = 0;
         double locang = 0;
-        byte* _locals = _region.Start + 105936;
+        byte* __locals = _region.Start + 105936;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* locaxi = (double*)_locals;
+        double* locaxi = (double*)__locals;
         double low = 0;
         double midpt = 0;
-        double* off1 = (double*)(_locals + 24);
-        double* off2 = (double*)(_locals + 48);
+        double* off1 = (double*)(__locals + 24);
+        double* off2 = (double*)(__locals + 48);
         double prvdlt = 0;
-        double* seg = (double*)(_locals + 72);
-        double* uoff1 = (double*)(_locals + 96);
-        double* uoff2 = (double*)(_locals + 120);
-        double* ux = (double*)(_locals + 144);
-        double* x = (double*)(_locals + 168);
+        double* seg = (double*)(__locals + 72);
+        double* uoff1 = (double*)(__locals + 96);
+        double* uoff2 = (double*)(__locals + 120);
+        double* ux = (double*)(__locals + 144);
+        double* x = (double*)(__locals + 168);
         int nitr = 0;
         int state = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double angle_value = *angle;
         int isbrck_value = *isbrck;
@@ -265,10 +265,10 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(axis))
         {
-            _CHKIN_core(_text + 156952 /* "ZZCXBRUT" */, 8);
-            SETMSG(_text + 156968 /* "Cone axis is the zero vector" */, 28);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 156952 /* "ZZCXBRUT" */, 8);
+            _CHKIN_core(__text + 156952 /* "ZZCXBRUT" */, 8);
+            SETMSG(__text + 156968 /* "Cone axis is the zero vector" */, 28);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 156952 /* "ZZCXBRUT" */, 8);
             *isbrck = isbrck_value;
             return;
         }
@@ -343,7 +343,7 @@ public unsafe partial class SpiceLib
         {
             midpt = (low + high) / 2;
 
-            VLCOM(Arg(&_d1, 1.0), off1, &midpt, seg, x);
+            VLCOM(Arg(&__d1, 1.0), off1, &midpt, seg, x);
 
             VHAT(x, ux);
 
@@ -384,14 +384,14 @@ public unsafe partial class SpiceLib
     private void _ZZCXBRUT_scoped(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
     {
         // ZZCXBRUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCXBRUT_core(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

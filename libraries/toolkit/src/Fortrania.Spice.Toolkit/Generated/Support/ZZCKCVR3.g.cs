@@ -177,15 +177,15 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double begin = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
+        double* buffer = (double*)__locals;
         double finish = 0;
         double start = 0;
         double tick = 0;
@@ -201,7 +201,7 @@ public unsafe partial class Support
         int navsln = 0;
         int avsln = 0;
         int seglen = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int arrbeg_value = *arrbeg;
 
@@ -214,7 +214,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 59096 /* "ZZCKCVR3" */, 8);
+            _SpiceLib._CHKIN_core(__text + 59096 /* "ZZCKCVR3" */, 8);
         }
 
         //
@@ -222,7 +222,7 @@ public unsafe partial class Support
         // in this segment, and from that determine the number of respective
         // directory epochs.
         //
-        _SpiceLib.DAFGDA(handle, Arg(&_i1, *arrend - 1), arrend, buffer);
+        _SpiceLib.DAFGDA(handle, Arg(&__i1, *arrend - 1), arrend, buffer);
 
         invls = Nint(buffer[0]);
         nrec = Nint(buffer[1]);
@@ -257,13 +257,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 59112 /* "The requested segment in file # reports a length of # d.p. numbers, but the metadata in the segment indicates the length must either be # (no angular rate data) or # (angular rate data). Perhaps the segment is not type 3?" */, 221);
-            _SpiceLib._ERRHAN_core(_text + 112 /* "#" */, 1, handle);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &seglen);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &navsln);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &avsln);
-            _SpiceLib.SIGERR(_text + 59336 /* "SPICE(BADCK3SEGMENT)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 59096 /* "ZZCKCVR3" */, 8);
+            _SpiceLib.SETMSG(__text + 59112 /* "The requested segment in file # reports a length of # d.p. numbers, but the metadata in the segment indicates the length must either be # (no angular rate data) or # (angular rate data). Perhaps the segment is not type 3?" */, 221);
+            _SpiceLib._ERRHAN_core(__text + 112 /* "#" */, 1, handle);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &seglen);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &navsln);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &avsln);
+            _SpiceLib.SIGERR(__text + 59336 /* "SPICE(BADCK3SEGMENT)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 59096 /* "ZZCKCVR3" */, 8);
             return;
         }
 
@@ -323,7 +323,7 @@ public unsafe partial class Support
         //
         if (tick < start)
         {
-            _SpiceLib._CHKOUT_core(_text + 59096 /* "ZZCKCVR3" */, 8);
+            _SpiceLib._CHKOUT_core(__text + 59096 /* "ZZCKCVR3" */, 8);
             return;
         }
 
@@ -345,7 +345,7 @@ public unsafe partial class Support
             {
                 _SpiceLib.DAFGDA(handle, &lsttik, &lsttik, &finish);
                 _SpiceLib.WNINSD(&start, &finish, schedl);
-                _SpiceLib._CHKOUT_core(_text + 59096 /* "ZZCKCVR3" */, 8);
+                _SpiceLib._CHKOUT_core(__text + 59096 /* "ZZCKCVR3" */, 8);
                 return;
             }
 
@@ -385,7 +385,7 @@ public unsafe partial class Support
             _SpiceLib.WNINSD(&begin, &finish, schedl);
         }
 
-        _SpiceLib._CHKOUT_core(_text + 59096 /* "ZZCKCVR3" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 59096 /* "ZZCKCVR3" */, 8);
         return;
     }
 
@@ -393,14 +393,14 @@ public unsafe partial class Support
     private void _ZZCKCVR3_scoped(int* handle, int* arrbeg, int* arrend, double* schedl)
     {
         // ZZCKCVR3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKCVR3_core(handle, arrbeg, arrend, schedl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

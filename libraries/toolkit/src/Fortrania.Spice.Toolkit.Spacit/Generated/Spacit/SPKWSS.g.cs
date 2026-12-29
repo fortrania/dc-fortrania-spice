@@ -33,32 +33,32 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKWSS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1680);
-        byte* spktyp = _state + 0;
-        Assign(spktyp, 80, _text + 4160 /* "Modified Difference Array" */, 25);
-        Assign(spktyp + 80, 80, _text + 4192 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Pos" */, 51);
-        Assign(spktyp + 160, 80, _text + 4248 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Pos, Vel" */, 56);
-        Assign(spktyp + 240, 80, _text + 4312 /* "TRW Elements (Space Telescope, TDRS)" */, 36);
-        Assign(spktyp + 320, 80, _text + 4352 /* "Two Body Propagation Using Discrete States" */, 42);
-        Assign(spktyp + 400, 80, _text + 4400 /* "Type 6" */, 6);
-        Assign(spktyp + 480, 80, _text + 4408 /* "Precession Conic Elements" */, 25);
-        Assign(spktyp + 560, 80, _text + 4440 /* "Discrete States, Evenly Spaced, Lagrange Interpolation" */, 54);
-        Assign(spktyp + 640, 80, _text + 4496 /* "Discrete States, Unevenly Spaced, Lagrange Interpolation" */, 56);
-        Assign(spktyp + 720, 80, _text + 4560 /* "Two-Line Elements" */, 17);
-        Assign(spktyp + 800, 80, _text + 4584 /* "Type 11" */, 7);
-        Assign(spktyp + 880, 80, _text + 4592 /* "Discrete States, Evenly Spaced, Hermite Interpolation" */, 53);
-        Assign(spktyp + 960, 80, _text + 4648 /* "Discrete States, Unevenly Spaced, Hermite Interpolation" */, 55);
-        Assign(spktyp + 1040, 80, _text + 4704 /* "Variable Width, Fixed order Chebyshev Polynomials: Pos, Vel" */, 59);
-        Assign(spktyp + 1120, 80, _text + 4768 /* "Two-Body with J2 precession" */, 27);
-        Assign(spktyp + 1200, 80, _text + 4800 /* "ISO elements" */, 12);
-        Assign(spktyp + 1280, 80, _text + 4816 /* "Precessing Equinoctial Elements" */, 31);
-        Assign(spktyp + 1360, 80, _text + 4848 /* "Mex/Rosetta Hermite/Lagrange Interpolation" */, 42);
-        Assign(spktyp + 1440, 80, _text + 4896 /* "ESOC/DDID Piecewise Interpolation" */, 33);
-        Assign(spktyp + 1520, 80, _text + 4936 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Vel" */, 51);
-        Assign(spktyp + 1600, 80, _text + 4992 /* "Extended Modified Difference Array" */, 34);
-        _state_SPKWSS = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1680);
+        byte* spktyp = __state + 0;
+        Assign(spktyp, 80, __text + 4160 /* "Modified Difference Array" */, 25);
+        Assign(spktyp + 80, 80, __text + 4192 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Pos" */, 51);
+        Assign(spktyp + 160, 80, __text + 4248 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Pos, Vel" */, 56);
+        Assign(spktyp + 240, 80, __text + 4312 /* "TRW Elements (Space Telescope, TDRS)" */, 36);
+        Assign(spktyp + 320, 80, __text + 4352 /* "Two Body Propagation Using Discrete States" */, 42);
+        Assign(spktyp + 400, 80, __text + 4400 /* "Type 6" */, 6);
+        Assign(spktyp + 480, 80, __text + 4408 /* "Precession Conic Elements" */, 25);
+        Assign(spktyp + 560, 80, __text + 4440 /* "Discrete States, Evenly Spaced, Lagrange Interpolation" */, 54);
+        Assign(spktyp + 640, 80, __text + 4496 /* "Discrete States, Unevenly Spaced, Lagrange Interpolation" */, 56);
+        Assign(spktyp + 720, 80, __text + 4560 /* "Two-Line Elements" */, 17);
+        Assign(spktyp + 800, 80, __text + 4584 /* "Type 11" */, 7);
+        Assign(spktyp + 880, 80, __text + 4592 /* "Discrete States, Evenly Spaced, Hermite Interpolation" */, 53);
+        Assign(spktyp + 960, 80, __text + 4648 /* "Discrete States, Unevenly Spaced, Hermite Interpolation" */, 55);
+        Assign(spktyp + 1040, 80, __text + 4704 /* "Variable Width, Fixed order Chebyshev Polynomials: Pos, Vel" */, 59);
+        Assign(spktyp + 1120, 80, __text + 4768 /* "Two-Body with J2 precession" */, 27);
+        Assign(spktyp + 1200, 80, __text + 4800 /* "ISO elements" */, 12);
+        Assign(spktyp + 1280, 80, __text + 4816 /* "Precessing Equinoctial Elements" */, 31);
+        Assign(spktyp + 1360, 80, __text + 4848 /* "Mex/Rosetta Hermite/Lagrange Interpolation" */, 42);
+        Assign(spktyp + 1440, 80, __text + 4896 /* "ESOC/DDID Piecewise Interpolation" */, 33);
+        Assign(spktyp + 1520, 80, __text + 4936 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Vel" */, 51);
+        Assign(spktyp + 1600, 80, __text + 4992 /* "Extended Modified Difference Array" */, 34);
+        _state_SPKWSS = __state;
+        return __state;
     }
 
     // $Procedure      SPKWSS ( SPK write segment summary )
@@ -287,30 +287,30 @@ public unsafe partial class SpacitMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int utprec = 3;
         const int maxtyp = 21;
         const int numlin = 10;
-        byte* _state = _state_SPKWSS;
-        if (_state == null)
+        byte* __state = _state_SPKWSS;
+        if (__state == null)
         {
-            _state = _load_SPKWSS();
+            __state = _load_SPKWSS();
         }
-        byte* spktyp = _state + 0;
-        byte* _locals = _region.Start + 480;
+        byte* spktyp = __state + 0;
+        byte* __locals = _region.Start + 480;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1008];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1008];
+            __locals = __onStack;
         }
-        byte* body = _locals;
-        byte* frame = _locals + 32;
-        byte* lines = _locals + 64;
-        byte* begtim = _locals + 864;
-        byte* endtim = _locals + 896;
-        byte* typdsc = _locals + 928;
+        byte* body = __locals;
+        byte* frame = __locals + 32;
+        byte* lines = __locals + 64;
+        byte* begtim = __locals + 864;
+        byte* endtim = __locals + 896;
+        byte* typdsc = __locals + 928;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int segtyp_value = *segtyp;
 
@@ -323,46 +323,46 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 5032 /* "SPKWSS" */, 6);
+            _SpiceLib.CHKIN(__text + 5032 /* "SPKWSS" */, 6);
         }
 
         //
         // Set up the line labels.
         //
-        Assign(lines, 80, _text + 368 /* "   Segment ID     : #" */, 21);
-        Assign(lines + 6 * 80, 80, _text + 448 /* "   UTC Start Time : #" */, 21);
-        Assign(lines + 7 * 80, 80, _text + 472 /* "   UTC Stop Time  : #" */, 21);
-        Assign(lines + 8 * 80, 80, _text + 5040 /* "   ET Start Time  : #" */, 21);
-        Assign(lines + 9 * 80, 80, _text + 1120 /* "   ET Stop time   : #" */, 21);
-        Assign(lines + 1 * 80, 80, _text + 5064 /* "   Target Body    : Body #" */, 26);
-        Assign(lines + 2 * 80, 80, _text + 5096 /* "   Center Body    : Body #" */, 26);
-        Assign(lines + 3 * 80, 80, _text + 1176 /* "   Reference frame: Frame #" */, 27);
-        Assign(lines + 4 * 80, 80, _text + 5128 /* "   SPK Data Type  : Type #" */, 26);
-        Assign(lines + 5 * 80, 80, _text + 608 /* "      Description : #" */, 21);
+        Assign(lines, 80, __text + 368 /* "   Segment ID     : #" */, 21);
+        Assign(lines + 6 * 80, 80, __text + 448 /* "   UTC Start Time : #" */, 21);
+        Assign(lines + 7 * 80, 80, __text + 472 /* "   UTC Stop Time  : #" */, 21);
+        Assign(lines + 8 * 80, 80, __text + 5040 /* "   ET Start Time  : #" */, 21);
+        Assign(lines + 9 * 80, 80, __text + 1120 /* "   ET Stop time   : #" */, 21);
+        Assign(lines + 1 * 80, 80, __text + 5064 /* "   Target Body    : Body #" */, 26);
+        Assign(lines + 2 * 80, 80, __text + 5096 /* "   Center Body    : Body #" */, 26);
+        Assign(lines + 3 * 80, 80, __text + 1176 /* "   Reference frame: Frame #" */, 27);
+        Assign(lines + 4 * 80, 80, __text + 5128 /* "   SPK Data Type  : Type #" */, 26);
+        Assign(lines + 5 * 80, 80, __text + 608 /* "      Description : #" */, 21);
 
         //
         // Format segment ID.
         //
-        _SpiceLib.REPMC(lines, 80, _text + 656 /* "#" */, 1, segid, segid_len, lines, 80);
+        _SpiceLib.REPMC(lines, 80, __text + 656 /* "#" */, 1, segid, segid_len, lines, 80);
 
         //
         // Convert the segment start and stop times from ET to UTC for
         // human readability.
         //
-        _SpiceLib.ET2UTC(segbtm, _text + 688 /* "C" */, 1, Arg(&_i1, utprec), begtim, 32);
-        _SpiceLib.ET2UTC(segetm, _text + 688 /* "C" */, 1, Arg(&_i1, utprec), endtim, 32);
+        _SpiceLib.ET2UTC(segbtm, __text + 688 /* "C" */, 1, Arg(&__i1, utprec), begtim, 32);
+        _SpiceLib.ET2UTC(segetm, __text + 688 /* "C" */, 1, Arg(&__i1, utprec), endtim, 32);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 5032 /* "SPKWSS" */, 6);
+            _SpiceLib.CHKOUT(__text + 5032 /* "SPKWSS" */, 6);
             return;
         }
 
         //
         // Format the UTC times.
         //
-        _SpiceLib.REPMC(lines + 6 * 80, 80, _text + 656 /* "#" */, 1, begtim, 32, lines + 6 * 80, 80);
-        _SpiceLib.REPMC(lines + 7 * 80, 80, _text + 656 /* "#" */, 1, endtim, 32, lines + 7 * 80, 80);
+        _SpiceLib.REPMC(lines + 6 * 80, 80, __text + 656 /* "#" */, 1, begtim, 32, lines + 6 * 80, 80);
+        _SpiceLib.REPMC(lines + 7 * 80, 80, __text + 656 /* "#" */, 1, endtim, 32, lines + 7 * 80, 80);
 
         //
         // Convert the ET times into Calendar format.
@@ -372,15 +372,15 @@ public unsafe partial class SpacitMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 5032 /* "SPKWSS" */, 6);
+            _SpiceLib.CHKOUT(__text + 5032 /* "SPKWSS" */, 6);
             return;
         }
 
         //
         // Format the ET times.
         //
-        _SpiceLib.REPMC(lines + 8 * 80, 80, _text + 656 /* "#" */, 1, begtim, 32, lines + 8 * 80, 80);
-        _SpiceLib.REPMC(lines + 9 * 80, 80, _text + 656 /* "#" */, 1, endtim, 32, lines + 9 * 80, 80);
+        _SpiceLib.REPMC(lines + 8 * 80, 80, __text + 656 /* "#" */, 1, begtim, 32, lines + 8 * 80, 80);
+        _SpiceLib.REPMC(lines + 9 * 80, 80, __text + 656 /* "#" */, 1, endtim, 32, lines + 9 * 80, 80);
 
         //
         // Format the target body and its name if we found it.
@@ -389,13 +389,13 @@ public unsafe partial class SpacitMain
 
         if (found != 0)
         {
-            _SpiceLib.REPMC(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, _text + 680 /* "#, #" */, 4, lines + 1 * 80, 80);
-            _SpiceLib.REPMI(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, segtgt, lines + 1 * 80, 80);
-            _SpiceLib.REPMC(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, body, 32, lines + 1 * 80, 80);
+            _SpiceLib.REPMC(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, __text + 680 /* "#, #" */, 4, lines + 1 * 80, 80);
+            _SpiceLib.REPMI(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, segtgt, lines + 1 * 80, 80);
+            _SpiceLib.REPMC(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, body, 32, lines + 1 * 80, 80);
         }
         else
         {
-            _SpiceLib.REPMI(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, segtgt, lines + 1 * 80, 80);
+            _SpiceLib.REPMI(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, segtgt, lines + 1 * 80, 80);
         }
 
         //
@@ -405,13 +405,13 @@ public unsafe partial class SpacitMain
 
         if (found != 0)
         {
-            _SpiceLib.REPMC(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, _text + 680 /* "#, #" */, 4, lines + 2 * 80, 80);
-            _SpiceLib.REPMI(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, segcen, lines + 2 * 80, 80);
-            _SpiceLib.REPMC(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, body, 32, lines + 2 * 80, 80);
+            _SpiceLib.REPMC(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, __text + 680 /* "#, #" */, 4, lines + 2 * 80, 80);
+            _SpiceLib.REPMI(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, segcen, lines + 2 * 80, 80);
+            _SpiceLib.REPMC(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, body, 32, lines + 2 * 80, 80);
         }
         else
         {
-            _SpiceLib.REPMI(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, segcen, lines + 2 * 80, 80);
+            _SpiceLib.REPMI(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, segcen, lines + 2 * 80, 80);
         }
 
         //
@@ -419,15 +419,15 @@ public unsafe partial class SpacitMain
         //
         _SpiceLib.FRMNAM(segfrm, frame, 32);
 
-        if (!IsEqual(frame, 32, _text + 696 /* " " */, 1))
+        if (!IsEqual(frame, 32, __text + 696 /* " " */, 1))
         {
-            _SpiceLib.REPMC(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, _text + 680 /* "#, #" */, 4, lines + 3 * 80, 80);
-            _SpiceLib.REPMI(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
-            _SpiceLib.REPMC(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, frame, 32, lines + 3 * 80, 80);
+            _SpiceLib.REPMC(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, __text + 680 /* "#, #" */, 4, lines + 3 * 80, 80);
+            _SpiceLib.REPMI(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
+            _SpiceLib.REPMC(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, frame, 32, lines + 3 * 80, 80);
         }
         else
         {
-            _SpiceLib.REPMI(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
+            _SpiceLib.REPMI(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
         }
 
         //
@@ -435,28 +435,28 @@ public unsafe partial class SpacitMain
         //
         if ((segtyp_value > maxtyp) || (segtyp_value < 1))
         {
-            Assign(typdsc, 80, _text + 704 /* "No description for this type. Do you need a new toolkit?" */, 56);
+            Assign(typdsc, 80, __text + 704 /* "No description for this type. Do you need a new toolkit?" */, 56);
         }
         else
         {
             Assign(typdsc, 80, spktyp + (segtyp_value - 1) * 80, 80);
         }
 
-        _SpiceLib.REPMI(lines + 4 * 80, 80, _text + 656 /* "#" */, 1, segtyp, lines + 4 * 80, 80);
+        _SpiceLib.REPMI(lines + 4 * 80, 80, __text + 656 /* "#" */, 1, segtyp, lines + 4 * 80, 80);
         segtyp_value = *segtyp;
-        _SpiceLib.REPMC(lines + 5 * 80, 80, _text + 656 /* "#" */, 1, typdsc, 80, lines + 5 * 80, 80);
+        _SpiceLib.REPMC(lines + 5 * 80, 80, __text + 656 /* "#" */, 1, typdsc, 80, lines + 5 * 80, 80);
 
         //
         // Display the summary.
         //
-        _SpiceLib.WRITLA(Arg(&_i1, numlin), lines, 80, unit);
+        _SpiceLib.WRITLA(Arg(&__i1, numlin), lines, 80, unit);
 
         //
         // We were either successful or not on the previous write. In either
         // event, we want to check out and return to the caller, so there is
         // no need to check FAILED() here.
         //
-        _SpiceLib.CHKOUT(_text + 5032 /* "SPKWSS" */, 6);
+        _SpiceLib.CHKOUT(__text + 5032 /* "SPKWSS" */, 6);
         return;
     }
 
@@ -464,14 +464,14 @@ public unsafe partial class SpacitMain
     private void _SPKWSS_scoped(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
     {
         // SPKWSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKWSS_core(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

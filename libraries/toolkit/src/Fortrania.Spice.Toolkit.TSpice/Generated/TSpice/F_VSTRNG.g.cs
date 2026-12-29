@@ -256,263 +256,263 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double x = 0;
         int exp = 0;
         int i = 0;
         int expect = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* letter = _locals;
-        byte* eword = _locals + 1;
-        byte* word = _locals + 33;
+        byte* letter = __locals;
+        byte* eword = __locals + 1;
+        byte* word = __locals + 33;
         int rnd = 0;
         int did = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 464816 /* "F_VSTRNG" */, 8);
+        _TestUtil.TOPEN(__text + 464816 /* "F_VSTRNG" */, 8);
 
         rnd = 0;
 
-        _TestUtil.TCASE(_text + 464832 /* "Make sure that exponents are returned with the correct value. " */, 62);
+        _TestUtil.TCASE(__text + 464832 /* "Make sure that exponents are returned with the correct value. " */, 62);
 
         x = 128.2792;
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         x = 0.01282792;
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, -2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, -2), Arg(&__i2, 0), ok);
 
         x = 1.282792E+27;
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 27), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 27), Arg(&__i2, 0), ok);
 
         x = 1.282792E-34;
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, -34), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, -34), Arg(&__i2, 0), ok);
 
         x = 1.282792E+257;
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 257), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 257), Arg(&__i2, 0), ok);
 
         x = 1.282792E-103;
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, -103), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, -103), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 464904 /* "Perform an exhaustive check on the exponent properties of ZZVSTSTR. " */, 68);
+        _TestUtil.TCASE(__text + 464904 /* "Perform an exhaustive check on the exponent properties of ZZVSTSTR. " */, 68);
 
         x = 1.2E-257;
         expect = -257;
 
         for (i = 1; i <= 500; i += 1)
         {
-            _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
-            _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, &expect, Arg(&_i1, 0), ok);
+            _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
+            _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, &expect, Arg(&__i1, 0), ok);
 
             x = x * 10.0;
             expect = expect + 1;
         }
 
-        _TestUtil.TCASE(_text + 464976 /* "Make sure we get the correct virtual characters over a wide range of characters. " */, 81);
+        _TestUtil.TCASE(__text + 464976 /* "Make sure we get the correct virtual characters over a wide range of characters. " */, 81);
 
         x = 123.281928291;
 
-        _SpiceLib.ZZVSTSTR(&x, _text + 84000 /* "*" */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 84000 /* "*" */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         for (i = -10; i <= -4; i += 1)
         {
             _SpiceLib.ZZVSBSTR(&i, &i, &rnd, letter, 1, &did);
-            _TestUtil._CHCKSC_core(_text + 465064 /* "LETTER" */, 6, letter, 1, _text + 1192 /* "=" */, 1, _text + 84000 /* "*" */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 465064 /* "LETTER" */, 6, letter, 1, __text + 1192 /* "=" */, 1, __text + 84000 /* "*" */, 1, ok);
         }
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -3), Arg(&_i2, -3), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465072 /* "LETTER_-3" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 277664 /* "1" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -3), Arg(&__i2, -3), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465072 /* "LETTER_-3" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 277664 /* "1" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -2), Arg(&_i2, -2), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465088 /* "LETTER_-2" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 277704 /* "2" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -2), Arg(&__i2, -2), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465088 /* "LETTER_-2" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 277704 /* "2" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -1), Arg(&_i2, -1), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465104 /* "LETTER_-1" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 277784 /* "3" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -1), Arg(&__i2, -1), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465104 /* "LETTER_-1" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 277784 /* "3" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 0), Arg(&_i2, 0), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465120 /* "LETTER_0" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 116680 /* "." */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 0), Arg(&__i2, 0), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465120 /* "LETTER_0" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 116680 /* "." */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 1), Arg(&_i2, 1), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465136 /* "LETTER_1" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277704 /* "2" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 1), Arg(&__i2, 1), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465136 /* "LETTER_1" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277704 /* "2" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 2), Arg(&_i2, 2), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465152 /* "LETTER_2" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 465168 /* "8" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 2), Arg(&__i2, 2), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465152 /* "LETTER_2" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 465168 /* "8" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 3), Arg(&_i2, 3), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465176 /* "LETTER_3" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277664 /* "1" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 3), Arg(&__i2, 3), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465176 /* "LETTER_3" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277664 /* "1" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 4), Arg(&_i2, 4), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465192 /* "LETTER_4" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 105696 /* "9" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 4), Arg(&__i2, 4), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465192 /* "LETTER_4" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 105696 /* "9" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 5), Arg(&_i2, 5), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465208 /* "LETTER_5" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277704 /* "2" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 5), Arg(&__i2, 5), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465208 /* "LETTER_5" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277704 /* "2" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 6), Arg(&_i2, 6), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465224 /* "LETTER_6" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 465168 /* "8" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 6), Arg(&__i2, 6), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465224 /* "LETTER_6" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 465168 /* "8" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 7), Arg(&_i2, 7), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465240 /* "LETTER_7" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277704 /* "2" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 7), Arg(&__i2, 7), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465240 /* "LETTER_7" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277704 /* "2" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 8), Arg(&_i2, 8), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465256 /* "LETTER_8" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 105696 /* "9" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 8), Arg(&__i2, 8), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465256 /* "LETTER_8" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 105696 /* "9" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 9), Arg(&_i2, 9), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465272 /* "LETTER_9" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277664 /* "1" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 9), Arg(&__i2, 9), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465272 /* "LETTER_9" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277664 /* "1" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 10), Arg(&_i2, 10), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465288 /* "LETTER_10" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 313840 /* "0" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 10), Arg(&__i2, 10), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465288 /* "LETTER_10" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 313840 /* "0" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 15), Arg(&_i2, 15), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465304 /* "LETTER_15" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 313840 /* "0" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 15), Arg(&__i2, 15), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465304 /* "LETTER_15" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 313840 /* "0" */, 1, ok);
 
-        _TestUtil.TCASE(_text + 464976 /* "Make sure we get the correct virtual characters over a wide range of characters. " */, 81);
+        _TestUtil.TCASE(__text + 464976 /* "Make sure we get the correct virtual characters over a wide range of characters. " */, 81);
 
         x = 0.000123281928291;
 
-        _SpiceLib.ZZVSTSTR(&x, _text + 465320 /* "&" */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 465320 /* "&" */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, -4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, -4), Arg(&__i2, 0), ok);
 
         for (i = -10; i <= -2; i += 1)
         {
             _SpiceLib.ZZVSBSTR(&i, &i, &rnd, letter, 1, &did);
-            _TestUtil._CHCKSC_core(_text + 465064 /* "LETTER" */, 6, letter, 1, _text + 1192 /* "=" */, 1, _text + 465320 /* "&" */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 465064 /* "LETTER" */, 6, letter, 1, __text + 1192 /* "=" */, 1, __text + 465320 /* "&" */, 1, ok);
         }
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -1), Arg(&_i2, -1), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465104 /* "LETTER_-1" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 313840 /* "0" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -1), Arg(&__i2, -1), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465104 /* "LETTER_-1" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 313840 /* "0" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 0), Arg(&_i2, 0), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465120 /* "LETTER_0" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 116680 /* "." */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 0), Arg(&__i2, 0), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465120 /* "LETTER_0" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 116680 /* "." */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 1), Arg(&_i2, 1), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465136 /* "LETTER_1" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 313840 /* "0" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 1), Arg(&__i2, 1), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465136 /* "LETTER_1" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 313840 /* "0" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 2), Arg(&_i2, 2), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465152 /* "LETTER_2" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 313840 /* "0" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 2), Arg(&__i2, 2), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465152 /* "LETTER_2" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 313840 /* "0" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 3), Arg(&_i2, 3), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465176 /* "LETTER_3" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 313840 /* "0" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 3), Arg(&__i2, 3), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465176 /* "LETTER_3" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 313840 /* "0" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 4), Arg(&_i2, 4), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465192 /* "LETTER_4" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277664 /* "1" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 4), Arg(&__i2, 4), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465192 /* "LETTER_4" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277664 /* "1" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 5), Arg(&_i2, 5), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465208 /* "LETTER_5" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277704 /* "2" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 5), Arg(&__i2, 5), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465208 /* "LETTER_5" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277704 /* "2" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 6), Arg(&_i2, 6), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465224 /* "LETTER_6" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277784 /* "3" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 6), Arg(&__i2, 6), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465224 /* "LETTER_6" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277784 /* "3" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 7), Arg(&_i2, 7), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465240 /* "LETTER_7" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277704 /* "2" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 7), Arg(&__i2, 7), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465240 /* "LETTER_7" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277704 /* "2" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 8), Arg(&_i2, 8), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465256 /* "LETTER_8" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 465168 /* "8" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 8), Arg(&__i2, 8), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465256 /* "LETTER_8" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 465168 /* "8" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 9), Arg(&_i2, 9), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465272 /* "LETTER_9" */, 8, letter, 1, _text + 1192 /* "=" */, 1, _text + 277664 /* "1" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 9), Arg(&__i2, 9), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465272 /* "LETTER_9" */, 8, letter, 1, __text + 1192 /* "=" */, 1, __text + 277664 /* "1" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 10), Arg(&_i2, 10), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465288 /* "LETTER_10" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 105696 /* "9" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 10), Arg(&__i2, 10), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465288 /* "LETTER_10" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 105696 /* "9" */, 1, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, 25), Arg(&_i2, 25), &rnd, letter, 1, &did);
-        _TestUtil._CHCKSC_core(_text + 465328 /* "LETTER_25" */, 9, letter, 1, _text + 1192 /* "=" */, 1, _text + 313840 /* "0" */, 1, ok);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, 25), Arg(&__i2, 25), &rnd, letter, 1, &did);
+        _TestUtil._CHCKSC_core(__text + 465328 /* "LETTER_25" */, 9, letter, 1, __text + 1192 /* "=" */, 1, __text + 313840 /* "0" */, 1, ok);
 
-        _TestUtil.TCASE(_text + 465344 /* "Retrieve a substring of the virtual string " */, 43);
+        _TestUtil.TCASE(__text + 465344 /* "Retrieve a substring of the virtual string " */, 43);
 
         x = _SpiceLib.PI() * 100.0;
 
-        _SpiceLib.ZZVSTSTR(&x, _text + 465320 /* "&" */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 465320 /* "&" */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -8), Arg(&_i2, 3), &rnd, word, 32, &did);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -8), Arg(&__i2, 3), &rnd, word, 32, &did);
 
-        Assign(eword, 32, _text + 465392 /* "&&&&&314.159" */, 12);
+        Assign(eword, 32, __text + 465392 /* "&&&&&314.159" */, 12);
 
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, eword, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, eword, 32, ok);
 
-        _TestUtil.TCASE(_text + 465344 /* "Retrieve a substring of the virtual string " */, 43);
+        _TestUtil.TCASE(__text + 465344 /* "Retrieve a substring of the virtual string " */, 43);
 
         x = _SpiceLib.PI() * 0.01;
 
-        _SpiceLib.ZZVSTSTR(&x, _text + 465320 /* "&" */, 1, &exp);
+        _SpiceLib.ZZVSTSTR(&x, __text + 465320 /* "&" */, 1, &exp);
 
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, -2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, -2), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -8), Arg(&_i2, 12), &rnd, word, 32, &did);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -8), Arg(&__i2, 12), &rnd, word, 32, &did);
 
-        Assign(eword, 32, _text + 465408 /* "&&&&&&&0.031415926535" */, 21);
+        Assign(eword, 32, __text + 465408 /* "&&&&&&&0.031415926535" */, 21);
 
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, eword, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, eword, 32, ok);
 
-        _TestUtil.TCASE(_text + 465432 /* "Check to see if virtual string round works." */, 43);
+        _TestUtil.TCASE(__text + 465432 /* "Check to see if virtual string round works." */, 43);
 
         x = 4.999995;
 
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -1), Arg(&_i2, 5), Arg(&_i3, 1), word, 32, &did);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -1), Arg(&__i2, 5), Arg(&__i3, 1), word, 32, &did);
 
-        Assign(eword, 32, _text + 465480 /* "5.00000" */, 7);
+        Assign(eword, 32, __text + 465480 /* "5.00000" */, 7);
 
-        _TestUtil._CHCKSL_core(_text + 465488 /* "DID" */, 3, &did, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, eword, 32, ok);
+        _TestUtil._CHCKSL_core(__text + 465488 /* "DID" */, 3, &did, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, eword, 32, ok);
 
         x = 9.999995;
 
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -1), Arg(&_i2, 5), Arg(&_i3, 1), word, 32, &did);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -1), Arg(&__i2, 5), Arg(&__i3, 1), word, 32, &did);
 
-        Assign(eword, 32, _text + 465496 /* "0.00000" */, 7);
+        Assign(eword, 32, __text + 465496 /* "0.00000" */, 7);
 
-        _TestUtil._CHCKSL_core(_text + 465488 /* "DID" */, 3, &did, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, eword, 32, ok);
+        _TestUtil._CHCKSL_core(__text + 465488 /* "DID" */, 3, &did, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, eword, 32, ok);
 
         x = 9.5;
 
-        _SpiceLib.ZZVSTSTR(&x, _text + 1072 /* " " */, 1, &exp);
-        _TestUtil._CHCKSI_core(_text + 464896 /* "EXP" */, 3, &exp, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZVSTSTR(&x, __text + 1072 /* " " */, 1, &exp);
+        _TestUtil._CHCKSI_core(__text + 464896 /* "EXP" */, 3, &exp, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -1), Arg(&_i2, 0), Arg(&_i3, 1), word, 32, &did);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -1), Arg(&__i2, 0), Arg(&__i3, 1), word, 32, &did);
 
-        Assign(eword, 32, _text + 465504 /* "0." */, 2);
+        Assign(eword, 32, __text + 465504 /* "0." */, 2);
 
-        _TestUtil._CHCKSL_core(_text + 465488 /* "DID" */, 3, &did, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, eword, 32, ok);
+        _TestUtil._CHCKSL_core(__text + 465488 /* "DID" */, 3, &did, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, eword, 32, ok);
 
-        _SpiceLib.ZZVSBSTR(Arg(&_i1, -3), Arg(&_i2, 0), Arg(&_i3, 1), word, 32, &did);
+        _SpiceLib.ZZVSBSTR(Arg(&__i1, -3), Arg(&__i2, 0), Arg(&__i3, 1), word, 32, &did);
 
-        Assign(eword, 32, _text + 465512 /* " 10." */, 4);
+        Assign(eword, 32, __text + 465512 /* " 10." */, 4);
 
-        _TestUtil._CHCKSL_core(_text + 465488 /* "DID" */, 3, &did, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 306496 /* "WORD" */, 4, word, 32, _text + 1192 /* "=" */, 1, eword, 32, ok);
+        _TestUtil._CHCKSL_core(__text + 465488 /* "DID" */, 3, &did, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 306496 /* "WORD" */, 4, word, 32, __text + 1192 /* "=" */, 1, eword, 32, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -522,14 +522,14 @@ public unsafe partial class TSpiceMain
     private void _F_VSTRNG_scoped(int* ok)
     {
         // F_VSTRNG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_VSTRNG_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

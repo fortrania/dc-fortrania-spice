@@ -203,9 +203,9 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int cardd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (RETURN())
         {
             cardd = 0;
@@ -213,7 +213,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 4448 /* "CARDD" */, 5);
+            CHKIN(__text + 4448 /* "CARDD" */, 5);
         }
 
         //
@@ -227,31 +227,31 @@ public unsafe partial class SpiceLib
 
         if ((int)cell[4] < 0)
         {
-            SETMSG(_text + 4192 /* "Invalid cell size.  The size was #." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, (int)cell[4]));
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 4448 /* "CARDD" */, 5);
+            SETMSG(__text + 4192 /* "Invalid cell size.  The size was #." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, (int)cell[4]));
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 4448 /* "CARDD" */, 5);
             return cardd;
         }
         else if ((int)cell[5] < 0)
         {
-            SETMSG(_text + 4256 /* "Invalid cell cardinality.  The cardinality was #." */, 49);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, (int)cell[5]));
-            SIGERR(_text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
-            CHKOUT(_text + 4448 /* "CARDD" */, 5);
+            SETMSG(__text + 4256 /* "Invalid cell cardinality.  The cardinality was #." */, 49);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, (int)cell[5]));
+            SIGERR(__text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
+            CHKOUT(__text + 4448 /* "CARDD" */, 5);
             return cardd;
         }
         else if ((int)cell[5] > (int)cell[4])
         {
-            SETMSG(_text + 4344 /* "Invalid cell cardinality; cardinality exceeds cell size.  The cardinality was #.  The size was #." */, 97);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, (int)cell[5]));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, (int)cell[4]));
-            SIGERR(_text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
-            CHKOUT(_text + 4448 /* "CARDD" */, 5);
+            SETMSG(__text + 4344 /* "Invalid cell cardinality; cardinality exceeds cell size.  The cardinality was #.  The size was #." */, 97);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, (int)cell[5]));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, (int)cell[4]));
+            SIGERR(__text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
+            CHKOUT(__text + 4448 /* "CARDD" */, 5);
             return cardd;
         }
 
-        CHKOUT(_text + 4448 /* "CARDD" */, 5);
+        CHKOUT(__text + 4448 /* "CARDD" */, 5);
         return cardd;
     }
 }

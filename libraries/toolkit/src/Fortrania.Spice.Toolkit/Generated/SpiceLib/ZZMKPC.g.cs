@@ -163,22 +163,22 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxplc = 14;
-        byte* _locals = _region.Start + 150024;
+        byte* __locals = _region.Start + 150024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* places = _locals;
-        byte* mymark = _locals + 14;
+        byte* places = __locals;
+        byte* mymark = __locals + 14;
         int lpat = 0;
         int lmrk = 0;
         int point = 0;
         int use = 0;
         int last = 0;
-        Assign(places, 14, _text + 227952 /* "##############" */, 14);
+        Assign(places, 14, __text + 227952 /* "##############" */, 14);
 
         //
         // Construct the replacement marker.  First the unmodified
@@ -193,7 +193,7 @@ public unsafe partial class SpiceLib
         //
         // Is there a decimal point in the pattern?
         //
-        point = Index(pattrn, pattrn_len, _text + 2680 /* "." */, 1);
+        point = Index(pattrn, pattrn_len, __text + 2680 /* "." */, 1);
 
         if (point > 0)
         {
@@ -230,14 +230,14 @@ public unsafe partial class SpiceLib
     private void _ZZMKPC_scoped(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
     {
         // ZZMKPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZMKPC_core(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

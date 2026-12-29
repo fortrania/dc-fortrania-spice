@@ -33,19 +33,19 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_XFMSTA()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(296);
-        byte* cosys = _state + 0;
-        int* first = (int*)(_state + 292);
-        Assign(cosys, 40, _text + 149944 /* "RECTANGULAR" */, 11);
-        Assign(cosys + 40, 40, _text + 149960 /* "CYLINDRICAL" */, 11);
-        Assign(cosys + 80, 40, _text + 149976 /* "LATITUDINAL" */, 11);
-        Assign(cosys + 120, 40, _text + 149992 /* "SPHERICAL" */, 9);
-        Assign(cosys + 160, 40, _text + 150008 /* "GEODETIC" */, 8);
-        Assign(cosys + 200, 40, _text + 55000 /* "PLANETOGRAPHIC" */, 14);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(296);
+        byte* cosys = __state + 0;
+        int* first = (int*)(__state + 292);
+        Assign(cosys, 40, __text + 149944 /* "RECTANGULAR" */, 11);
+        Assign(cosys + 40, 40, __text + 149960 /* "CYLINDRICAL" */, 11);
+        Assign(cosys + 80, 40, __text + 149976 /* "LATITUDINAL" */, 11);
+        Assign(cosys + 120, 40, __text + 149992 /* "SPHERICAL" */, 9);
+        Assign(cosys + 160, 40, __text + 150008 /* "GEODETIC" */, 8);
+        Assign(cosys + 200, 40, __text + 55000 /* "PLANETOGRAPHIC" */, 14);
         first[0] = 1;
-        _state_XFMSTA = _state;
-        return _state;
+        _state_XFMSTA = __state;
+        return __state;
     }
 
     // $Procedure XFMSTA ( Transform state between coordinate systems )
@@ -740,7 +740,7 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncosys = 6;
         const int geodet = 5;
         const int plntgr = 6;
@@ -749,29 +749,29 @@ public unsafe partial class SpiceLib
         const int cyl = 2;
         const int latnl = 3;
         const int sphcl = 4;
-        byte* _state = _state_XFMSTA;
-        if (_state == null)
+        byte* __state = _state_XFMSTA;
+        if (__state == null)
         {
-            _state = _load_XFMSTA();
+            __state = _load_XFMSTA();
         }
-        byte* cosys = _state + 0;
-        int* svctr1 = (int*)(_state + 240);
-        byte* svbody = _state + 248;
-        int* svbdid = (int*)(_state + 284);
-        int* svfnd1 = (int*)(_state + 288);
-        int* first = (int*)(_state + 292);
-        byte* _locals = _region.Start;
+        byte* cosys = __state + 0;
+        int* svctr1 = (int*)(__state + 240);
+        byte* svbody = __state + 248;
+        int* svbdid = (int*)(__state + 284);
+        int* svfnd1 = (int*)(__state + 288);
+        int* first = (int*)(__state + 292);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[224];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[224];
+            __locals = __onStack;
         }
-        byte* isysu = _locals + 144;
-        byte* osysu = _locals + 184;
-        double* ipos = (double*)_locals;
-        double* ivel = (double*)(_locals + 24);
-        double* radii = (double*)(_locals + 48);
-        double* jacobi = (double*)(_locals + 72);
+        byte* isysu = __locals + 144;
+        byte* osysu = __locals + 184;
+        double* ipos = (double*)__locals;
+        double* ivel = (double*)(__locals + 24);
+        double* radii = (double*)(__locals + 48);
+        double* jacobi = (double*)(__locals + 72);
         double f = 0;
         double sqtmp = 0;
         double toobig = 0;
@@ -781,9 +781,9 @@ public unsafe partial class SpiceLib
         int j = 0;
         int osys = 0;
         int found = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -805,7 +805,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 150024 /* "XFMSTA" */, 6);
+        _CHKIN_core(__text + 150024 /* "XFMSTA" */, 6);
 
         //
         // Initialization.
@@ -824,8 +824,8 @@ public unsafe partial class SpiceLib
         // Remove initial and trailing spaces.
         // Convert the input coordinate systems to upper case.
         //
-        LJUCRS(Arg(&_i1, 0), icosys, icosys_len, isysu, 40);
-        LJUCRS(Arg(&_i1, 0), ocosys, ocosys_len, osysu, 40);
+        LJUCRS(Arg(&__i1, 0), icosys, icosys_len, isysu, 40);
+        LJUCRS(Arg(&__i1, 0), ocosys, ocosys_len, osysu, 40);
 
         //
         // Check to see if the input and output coordinate systems
@@ -833,8 +833,8 @@ public unsafe partial class SpiceLib
         // code of the input and output coordinate systems into
         // ISYS and OSYS.
         //
-        isys = ISRCHC(isysu, 40, Arg(&_i1, ncosys), cosys, 40);
-        osys = ISRCHC(osysu, 40, Arg(&_i1, ncosys), cosys, 40);
+        isys = ISRCHC(isysu, 40, Arg(&__i1, ncosys), cosys, 40);
+        osys = ISRCHC(osysu, 40, Arg(&__i1, ncosys), cosys, 40);
 
         //
         // If the coordinate systems are not acceptable, an error is
@@ -848,11 +848,11 @@ public unsafe partial class SpiceLib
                 // Both the input and the output coordinate systems were not
                 // recognized.
                 //
-                SETMSG(_text + 150032 /* "Input coordinate system # and output coordinate system # are not recognized." */, 76);
-                _ERRCH_core(_text + 992 /* "#" */, 1, icosys, icosys_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, ocosys, ocosys_len);
-                SIGERR(_text + 150112 /* "SPICE(COORDSYSNOTREC)" */, 21);
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                SETMSG(__text + 150032 /* "Input coordinate system # and output coordinate system # are not recognized." */, 76);
+                _ERRCH_core(__text + 992 /* "#" */, 1, icosys, icosys_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, ocosys, ocosys_len);
+                SIGERR(__text + 150112 /* "SPICE(COORDSYSNOTREC)" */, 21);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -861,10 +861,10 @@ public unsafe partial class SpiceLib
                 //
                 // The input coordinate system was not recognized.
                 //
-                SETMSG(_text + 150136 /* "Input coordinate system # was not recognized" */, 44);
-                _ERRCH_core(_text + 992 /* "#" */, 1, icosys, icosys_len);
-                SIGERR(_text + 150112 /* "SPICE(COORDSYSNOTREC)" */, 21);
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                SETMSG(__text + 150136 /* "Input coordinate system # was not recognized" */, 44);
+                _ERRCH_core(__text + 992 /* "#" */, 1, icosys, icosys_len);
+                SIGERR(__text + 150112 /* "SPICE(COORDSYSNOTREC)" */, 21);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -873,10 +873,10 @@ public unsafe partial class SpiceLib
                 //
                 // The output coordinate system was not recognized.
                 //
-                SETMSG(_text + 150184 /* "Output coordinate system # was not recognized" */, 45);
-                _ERRCH_core(_text + 992 /* "#" */, 1, ocosys, ocosys_len);
-                SIGERR(_text + 150112 /* "SPICE(COORDSYSNOTREC)" */, 21);
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                SETMSG(__text + 150184 /* "Output coordinate system # was not recognized" */, 45);
+                _ERRCH_core(__text + 992 /* "#" */, 1, ocosys, ocosys_len);
+                SIGERR(__text + 150112 /* "SPICE(COORDSYSNOTREC)" */, 21);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -889,8 +889,8 @@ public unsafe partial class SpiceLib
         //
         if (isys == osys)
         {
-            VEQUG(istate, Arg(&_i1, 6), ostate);
-            _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+            VEQUG(istate, Arg(&__i1, 6), ostate);
+            _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
             *first = first_value;
             return;
         }
@@ -919,7 +919,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                    _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -931,12 +931,12 @@ public unsafe partial class SpiceLib
                 //
                 if (Math.Sqrt(Math.Abs(radii[0] - radii[2])) / Math.Sqrt(Math.Abs(radii[0])) >= Math.Sqrt(DPMAX()))
                 {
-                    SETMSG(_text + 150232 /* "The equatorial radius for # has a value of # and a polar radius of #. The flattening coefficient cannot be calculated due to numeric overflow." */, 142);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, body, body_len);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &radii[0]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &radii[2]);
-                    SIGERR(_text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
-                    _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                    SETMSG(__text + 150232 /* "The equatorial radius for # has a value of # and a polar radius of #. The flattening coefficient cannot be calculated due to numeric overflow." */, 142);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, body, body_len);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &radii[0]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &radii[2]);
+                    SIGERR(__text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
+                    _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -948,15 +948,15 @@ public unsafe partial class SpiceLib
                 //
                 if (radii[0] != radii[1])
                 {
-                    SETMSG(_text + 150376 /* "The body # has radii (#, #, #). Unequal equatorial ellipsoid radii are not supported for # and # coordinates." */, 109);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, body, body_len);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &radii[0]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &radii[1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &radii[2]);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, cosys + 4 * 40, 40);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, cosys + 5 * 40, 40);
-                    SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                    _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                    SETMSG(__text + 150376 /* "The body # has radii (#, #, #). Unequal equatorial ellipsoid radii are not supported for # and # coordinates." */, 109);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, body, body_len);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &radii[0]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &radii[1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &radii[2]);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, cosys + 4 * 40, 40);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, cosys + 5 * 40, 40);
+                    SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                    _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -968,10 +968,10 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 150488 /* "The input body name # does not have a valid NAIF ID code." */, 57);
-                _ERRCH_core(_text + 992 /* "#" */, 1, body, body_len);
-                SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                SETMSG(__text + 150488 /* "The input body name # does not have a valid NAIF ID code." */, 57);
+                _ERRCH_core(__text + 992 /* "#" */, 1, body, body_len);
+                SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1034,7 +1034,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                    _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -1050,7 +1050,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                    _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -1059,9 +1059,9 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 150552 /* "This error should never occur. This is an intermediate step in which a non-rectangular input state should be transferred to rectangular.  The input coordinate system is not recognized, yet was not caught by an earlier check." */, 224);
-                SIGERR(_text + 124424 /* "SPICE(BUG1)" */, 11);
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                SETMSG(__text + 150552 /* "This error should never occur. This is an intermediate step in which a non-rectangular input state should be transferred to rectangular.  The input coordinate system is not recognized, yet was not caught by an earlier check." */, 224);
+                SIGERR(__text + 124424 /* "SPICE(BUG1)" */, 11);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1072,7 +1072,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1089,9 +1089,9 @@ public unsafe partial class SpiceLib
 
                     if (sqtmp > toobig)
                     {
-                        SETMSG(_text + 150784 /* "The product of the Jacobian and velocity may cause numeric overflow." */, 68);
-                        SIGERR(_text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
-                        _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                        SETMSG(__text + 150784 /* "The product of the Jacobian and velocity may cause numeric overflow." */, 68);
+                        SIGERR(__text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
+                        _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -1114,9 +1114,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 150880 /* "This error should never occur. This is an ELSE statement. If the input coordinate system is not rectangular, the IF should be executed. If the input coordinate system is rectangular, the ELSE IF should be executed." */, 214);
-            SIGERR(_text + 125000 /* "SPICE(BUG2)" */, 11);
-            _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+            SETMSG(__text + 150880 /* "This error should never occur. This is an ELSE statement. If the input coordinate system is not rectangular, the IF should be executed. If the input coordinate system is rectangular, the ELSE IF should be executed." */, 214);
+            SIGERR(__text + 125000 /* "SPICE(BUG2)" */, 11);
+            _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
             *first = first_value;
             return;
         }
@@ -1165,7 +1165,7 @@ public unsafe partial class SpiceLib
                         //
                         // ... to cylindrical
                         //
-                        VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &ivel[2], &ostate[3]);
+                        VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &ivel[2], &ostate[3]);
 
                         RECCYL(&ipos[0], &ostate[0], &ostate[1], &ostate[2]);
                     }
@@ -1174,7 +1174,7 @@ public unsafe partial class SpiceLib
                         //
                         // ... to latitudinal
                         //
-                        VPACK(&ivel[2], Arg(&_d1, 0.0), Arg(&_d2, 0.0), &ostate[3]);
+                        VPACK(&ivel[2], Arg(&__d1, 0.0), Arg(&__d2, 0.0), &ostate[3]);
 
                         RECLAT(&ipos[0], &ostate[0], &ostate[1], &ostate[2]);
                     }
@@ -1183,7 +1183,7 @@ public unsafe partial class SpiceLib
                         //
                         // ... to spherical
                         //
-                        VPACK(&ivel[2], Arg(&_d1, 0.0), Arg(&_d2, 0.0), &ostate[3]);
+                        VPACK(&ivel[2], Arg(&__d1, 0.0), Arg(&__d2, 0.0), &ostate[3]);
 
                         RECSPH(&ipos[0], &ostate[0], &ostate[1], &ostate[2]);
                     }
@@ -1192,7 +1192,7 @@ public unsafe partial class SpiceLib
                         //
                         // ... to geodetic
                         //
-                        VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &ivel[2], &ostate[3]);
+                        VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &ivel[2], &ostate[3]);
 
                         _RECGEO_core(&ipos[0], &radii[0], &f, &ostate[0], &ostate[1], &ostate[2]);
                     }
@@ -1201,15 +1201,15 @@ public unsafe partial class SpiceLib
                         //
                         // ... to planetographic
                         //
-                        VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &ivel[2], &ostate[3]);
+                        VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &ivel[2], &ostate[3]);
 
                         _RECPGR_core(body, body_len, &ipos[0], &radii[0], &f, &ostate[0], &ostate[1], &ostate[2]);
                     }
                     else
                     {
-                        SETMSG(_text + 151096 /* "This error should never occur. This is an intermediate step in which a position and velocity along the z-axis are converted to a non-rectangular coordinate system from rectangular. The output coordinate system is not recognized, yet was not caught by an earlier check." */, 268);
-                        SIGERR(_text + 151368 /* "SPICE(BUG3)" */, 11);
-                        _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                        SETMSG(__text + 151096 /* "This error should never occur. This is an intermediate step in which a position and velocity along the z-axis are converted to a non-rectangular coordinate system from rectangular. The output coordinate system is not recognized, yet was not caught by an earlier check." */, 268);
+                        SIGERR(__text + 151368 /* "SPICE(BUG3)" */, 11);
+                        _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -1219,7 +1219,7 @@ public unsafe partial class SpiceLib
                     // case of the position and velocity existing along the
                     // z-axis.
                     //
-                    _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                    _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -1230,9 +1230,9 @@ public unsafe partial class SpiceLib
                     // converted since it is not along the z-axis.
                     // Signal an error.
                     //
-                    SETMSG(_text + 151384 /* "Invalid input state: z axis." */, 28);
-                    SIGERR(_text + 151416 /* "SPICE(INVALIDSTATE)" */, 19);
-                    _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                    SETMSG(__text + 151384 /* "Invalid input state: z axis." */, 28);
+                    SIGERR(__text + 151416 /* "SPICE(INVALIDSTATE)" */, 19);
+                    _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -1289,9 +1289,9 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 151440 /* "This error should never occur. This is an intermediate step in which a state is converted to a non-rectangular coordinate system from rectangular. The output coordinate system is not recognized, yet was not caught by an earlier check." */, 234);
-                SIGERR(_text + 151680 /* "SPICE(BUG4)" */, 11);
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                SETMSG(__text + 151440 /* "This error should never occur. This is an intermediate step in which a state is converted to a non-rectangular coordinate system from rectangular. The output coordinate system is not recognized, yet was not caught by an earlier check." */, 234);
+                SIGERR(__text + 151680 /* "SPICE(BUG4)" */, 11);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1302,7 +1302,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1319,9 +1319,9 @@ public unsafe partial class SpiceLib
 
                     if (sqtmp > toobig)
                     {
-                        SETMSG(_text + 150784 /* "The product of the Jacobian and velocity may cause numeric overflow." */, 68);
-                        SIGERR(_text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
-                        _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+                        SETMSG(__text + 150784 /* "The product of the Jacobian and velocity may cause numeric overflow." */, 68);
+                        SIGERR(__text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
+                        _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -1346,14 +1346,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 151696 /* "This error should never occur. This is an ELSE statement. If the output coordinate system is not rectangular, the IF should be executed. If the output coordinate system is rectangular, the ELSE IF should be executed." */, 216);
-            SIGERR(_text + 151920 /* "SPICE(BUG5)" */, 11);
-            _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+            SETMSG(__text + 151696 /* "This error should never occur. This is an ELSE statement. If the output coordinate system is not rectangular, the IF should be executed. If the output coordinate system is rectangular, the ELSE IF should be executed." */, 216);
+            SIGERR(__text + 151920 /* "SPICE(BUG5)" */, 11);
+            _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
             *first = first_value;
             return;
         }
 
-        _CHKOUT_core(_text + 150024 /* "XFMSTA" */, 6);
+        _CHKOUT_core(__text + 150024 /* "XFMSTA" */, 6);
         *first = first_value;
         return;
     }
@@ -1362,14 +1362,14 @@ public unsafe partial class SpiceLib
     private void _XFMSTA_scoped(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
     {
         // XFMSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XFMSTA_core(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

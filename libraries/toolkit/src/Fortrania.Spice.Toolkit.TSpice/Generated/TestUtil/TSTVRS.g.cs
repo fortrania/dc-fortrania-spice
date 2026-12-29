@@ -71,7 +71,7 @@ public unsafe partial class TestUtil
         // $ Declarations
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         // $ Brief_I/O
         //
@@ -140,7 +140,7 @@ public unsafe partial class TestUtil
         //
         // At the current time only the TOOLKIT version number is specified.
         //
-        Assign(verstr, verstr_len, _text + 54192 /* "TST001" */, 6);
+        Assign(verstr, verstr_len, __text + 54192 /* "TST001" */, 6);
 
         return;
     }

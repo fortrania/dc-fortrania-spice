@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZRVBF()
     {
-        byte* _state = _stateMemory.Allocate(2288);
-        int* first = (int*)(_state + 2284);
+        byte* __state = _stateMemory.Allocate(2288);
+        int* first = (int*)(__state + 2284);
         first[0] = 1;
-        _state_ZZRVBF = _state;
-        return _state;
+        _state_ZZRVBF = __state;
+        return __state;
     }
 
     // $Procedure ZZRVBF ( Private --- Pool, read the next buffer variable )
@@ -303,7 +303,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int begin = 1;
         const int done = 2;
         const int eq = 5;
@@ -318,60 +318,60 @@ public unsafe partial class SpiceLib
         const int numtyp = 2;
         const int strtyp = 1;
         const int invar = 3;
-        byte* _state = _state_ZZRVBF;
-        if (_state == null)
+        byte* __state = _state_ZZRVBF;
+        if (__state == null)
         {
-            _state = _load_ZZRVBF();
+            __state = _load_ZZRVBF();
         }
-        int* iblank = (int*)(_state + 0);
-        int* icomma = (int*)(_state + 4);
-        int* iequal = (int*)(_state + 8);
-        int* ilparn = (int*)(_state + 12);
-        int* iplus = (int*)(_state + 16);
-        int* iquote = (int*)(_state + 20);
-        int* irparn = (int*)(_state + 24);
-        int* itab = (int*)(_state + 28);
-        int* itmark = (int*)(_state + 32);
-        byte* line = _state + 40;
-        byte* name = _state + 176;
-        byte* error = _state + 312;
-        double* dvalue = (double*)(_state + 568);
-        int* at = (int*)(_state + 576);
-        int* b = (int*)(_state + 580);
-        int* badat = (int*)(_state + 584);
-        int* begs = (int*)(_state + 588);
-        int* chnode = (int*)(_state + 1116);
-        int* code = (int*)(_state + 1120);
-        int* count = (int*)(_state + 1124);
-        int* datahd = (int*)(_state + 1128);
-        int* dirctv = (int*)(_state + 1132);
-        int* dpnode = (int*)(_state + 1136);
-        int* e = (int*)(_state + 1140);
-        int* ends = (int*)(_state + 1144);
-        int* free = (int*)(_state + 1672);
-        int* head = (int*)(_state + 1676);
-        int* i = (int*)(_state + 1680);
-        int* j = (int*)(_state + 1684);
-        int* lookat = (int*)(_state + 1688);
-        int* nameat = (int*)(_state + 1692);
-        int* ncomp = (int*)(_state + 1696);
-        int* node = (int*)(_state + 1700);
-        int* nxttok = (int*)(_state + 1704);
-        int* r1 = (int*)(_state + 1708);
-        int* r2 = (int*)(_state + 1712);
-        int* status = (int*)(_state + 1716);
-        int* tail = (int*)(_state + 1720);
-        int* type = (int*)(_state + 1724);
-        int* varlen = (int*)(_state + 2252);
-        int* vartyp = (int*)(_state + 2256);
-        int* even = (int*)(_state + 2260);
-        int* intokn = (int*)(_state + 2264);
-        int* inquot = (int*)(_state + 2268);
-        int* insepf = (int*)(_state + 2272);
-        int* full = (int*)(_state + 2276);
-        int* found = (int*)(_state + 2280);
-        int* first = (int*)(_state + 2284);
-        int _i1 = 0;
+        int* iblank = (int*)(__state + 0);
+        int* icomma = (int*)(__state + 4);
+        int* iequal = (int*)(__state + 8);
+        int* ilparn = (int*)(__state + 12);
+        int* iplus = (int*)(__state + 16);
+        int* iquote = (int*)(__state + 20);
+        int* irparn = (int*)(__state + 24);
+        int* itab = (int*)(__state + 28);
+        int* itmark = (int*)(__state + 32);
+        byte* line = __state + 40;
+        byte* name = __state + 176;
+        byte* error = __state + 312;
+        double* dvalue = (double*)(__state + 568);
+        int* at = (int*)(__state + 576);
+        int* b = (int*)(__state + 580);
+        int* badat = (int*)(__state + 584);
+        int* begs = (int*)(__state + 588);
+        int* chnode = (int*)(__state + 1116);
+        int* code = (int*)(__state + 1120);
+        int* count = (int*)(__state + 1124);
+        int* datahd = (int*)(__state + 1128);
+        int* dirctv = (int*)(__state + 1132);
+        int* dpnode = (int*)(__state + 1136);
+        int* e = (int*)(__state + 1140);
+        int* ends = (int*)(__state + 1144);
+        int* free = (int*)(__state + 1672);
+        int* head = (int*)(__state + 1676);
+        int* i = (int*)(__state + 1680);
+        int* j = (int*)(__state + 1684);
+        int* lookat = (int*)(__state + 1688);
+        int* nameat = (int*)(__state + 1692);
+        int* ncomp = (int*)(__state + 1696);
+        int* node = (int*)(__state + 1700);
+        int* nxttok = (int*)(__state + 1704);
+        int* r1 = (int*)(__state + 1708);
+        int* r2 = (int*)(__state + 1712);
+        int* status = (int*)(__state + 1716);
+        int* tail = (int*)(__state + 1720);
+        int* type = (int*)(__state + 1724);
+        int* varlen = (int*)(__state + 2252);
+        int* vartyp = (int*)(__state + 2256);
+        int* even = (int*)(__state + 2260);
+        int* intokn = (int*)(__state + 2264);
+        int* inquot = (int*)(__state + 2268);
+        int* insepf = (int*)(__state + 2272);
+        int* full = (int*)(__state + 2276);
+        int* found = (int*)(__state + 2280);
+        int* first = (int*)(__state + 2284);
+        int __i1 = 0;
         static bool issep(int code, int* iblank, int* icomma, int* ilparn, int* irparn, int* iequal, int* itab) => code == *iblank || code == *icomma || code == *ilparn || code == *irparn || code == *iequal || code == *itab;
         static bool isequ(int code, int* iequal) => code == *iequal;
         static bool isplus(int code, int* iplus) => code == *iplus;
@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 238432 /* "ZZRVBF" */, 6);
+            CHKIN(__text + 238432 /* "ZZRVBF" */, 6);
         }
 
         //
@@ -463,22 +463,22 @@ public unsafe partial class SpiceLib
         if (first_value != 0)
         {
             first_value = 0;
-            *icomma = (int)(_text + 54792 /* "," */)[0];
-            *iblank = (int)(_text + 488 /* " " */)[0];
-            *iquote = (int)(_text + 480 /* "'" */)[0];
-            *ilparn = (int)(_text + 96640 /* "(" */)[0];
-            *irparn = (int)(_text + 96648 /* ")" */)[0];
-            *iequal = (int)(_text + 1704 /* "=" */)[0];
-            *iplus = (int)(_text + 38176 /* "+" */)[0];
-            *itmark = (int)(_text + 76384 /* "@" */)[0];
+            *icomma = (int)(__text + 54792 /* "," */)[0];
+            *iblank = (int)(__text + 488 /* " " */)[0];
+            *iquote = (int)(__text + 480 /* "'" */)[0];
+            *ilparn = (int)(__text + 96640 /* "(" */)[0];
+            *irparn = (int)(__text + 96648 /* ")" */)[0];
+            *iequal = (int)(__text + 1704 /* "=" */)[0];
+            *iplus = (int)(__text + 38176 /* "+" */)[0];
+            *itmark = (int)(__text + 76384 /* "@" */)[0];
             *itab = 9;
         }
 
         //
         // No variable yet and no parsing errors so far.
         //
-        Assign(name, 132, _text + 488 /* " " */, 1);
-        Assign(error, 256, _text + 488 /* " " */, 1);
+        Assign(name, 132, __text + 488 /* " " */, 1);
+        Assign(error, 256, __text + 488 /* " " */, 1);
         ncomp_value = 0;
 
         //
@@ -491,18 +491,18 @@ public unsafe partial class SpiceLib
 
         while ((status_value != done) && (!FAILED()))
         {
-            Assign(line, 132, _text + 488 /* " " */, 1);
+            Assign(line, 132, __text + 488 /* " " */, 1);
 
             //
             // We need to skip blank lines...
             //
-            while (IsEqual(line, 132, _text + 488 /* " " */, 1))
+            while (IsEqual(line, 132, __text + 488 /* " " */, 1))
             {
                 eof_value = linnum_value > bsize_value ? 1 : 0;
 
                 if (eof_value != 0)
                 {
-                    CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                    CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                     *linnum = linnum_value;
                     *eof = eof_value;
                     *at = at_value;
@@ -724,16 +724,16 @@ public unsafe partial class SpiceLib
                 //
                 if (count_value < 3)
                 {
-                    SETMSG(_text + 238440 /* "A kernel variable was not properly formed on line # text buffer.Such an assignment should have the form: '<variable name> [+]= <values>'. This line was '#'. " */, 157);
+                    SETMSG(__text + 238440 /* "A kernel variable was not properly formed on line # text buffer.Such an assignment should have the form: '<variable name> [+]= <values>'. This line was '#'. " */, 157);
 
                     r2_value = RTRIM(line, 132);
 
                     *linnum = linnum_value;
-                    ERRINT(_text + 992 /* "#" */, 1, linnum);
+                    ERRINT(__text + 992 /* "#" */, 1, linnum);
                     linnum_value = *linnum;
-                    ERRCH(_text + 992 /* "#" */, 1, line, r2_value);
-                    SIGERR(_text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
-                    CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                    ERRCH(__text + 992 /* "#" */, 1, line, r2_value);
+                    SIGERR(__text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
+                    CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                     *linnum = linnum_value;
                     *eof = eof_value;
                     *at = at_value;
@@ -779,14 +779,14 @@ public unsafe partial class SpiceLib
                     //
                     at_value = begs[0] + badat_value;
 
-                    SETMSG(_text + 238600 /* "There is a non-printing character embedded in line # of the text buffer.  Non-printing characters are not allowed in kernel variable assignments.  The non-printing character has ASCII code #. " */, 192);
+                    SETMSG(__text + 238600 /* "There is a non-printing character embedded in line # of the text buffer.  Non-printing characters are not allowed in kernel variable assignments.  The non-printing character has ASCII code #. " */, 192);
 
                     *linnum = linnum_value;
-                    ERRINT(_text + 992 /* "#" */, 1, linnum);
+                    ERRINT(__text + 992 /* "#" */, 1, linnum);
                     linnum_value = *linnum;
-                    ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, (int)(line + at_value - 1)[0]));
-                    SIGERR(_text + 236312 /* "SPICE(NONPRINTINGCHAR)" */, 22);
-                    CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                    ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, (int)(line + at_value - 1)[0]));
+                    SIGERR(__text + 236312 /* "SPICE(NONPRINTINGCHAR)" */, 22);
+                    CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                     *linnum = linnum_value;
                     *eof = eof_value;
                     *at = at_value;
@@ -827,15 +827,15 @@ public unsafe partial class SpiceLib
 
                 if (varlen_value > maxlen)
                 {
-                    SETMSG(_text + 238800 /* "A kernel pool variable name in the input buffer exceeds the maximum allowed length #1. The actual length of the variable name is #2, the offending variable name to #3 characters: '#4'." */, 184);
+                    SETMSG(__text + 238800 /* "A kernel pool variable name in the input buffer exceeds the maximum allowed length #1. The actual length of the variable name is #2, the offending variable name to #3 characters: '#4'." */, 184);
 
-                    ERRINT(_text + 24184 /* "#1" */, 2, Arg(&_i1, maxlen));
+                    ERRINT(__text + 24184 /* "#1" */, 2, Arg(&__i1, maxlen));
                     *varlen = varlen_value;
-                    ERRINT(_text + 24192 /* "#2" */, 2, varlen);
+                    ERRINT(__text + 24192 /* "#2" */, 2, varlen);
                     varlen_value = *varlen;
-                    ERRINT(_text + 93712 /* "#3" */, 2, Arg(&_i1, linlen));
-                    ERRCH(_text + 236528 /* "#4" */, 2, line + begs[0] - 1, ends[0] - begs[0] + 1);
-                    SIGERR(_text + 93720 /* "SPICE(BADVARNAME)" */, 17);
+                    ERRINT(__text + 93712 /* "#3" */, 2, Arg(&__i1, linlen));
+                    ERRCH(__text + 236528 /* "#4" */, 2, line + begs[0] - 1, ends[0] - begs[0] + 1);
+                    SIGERR(__text + 93720 /* "SPICE(BADVARNAME)" */, 17);
                 }
 
                 //
@@ -851,16 +851,16 @@ public unsafe partial class SpiceLib
                 //
                 if (isbad(*dirctv))
                 {
-                    SETMSG(_text + 238992 /* "A kernel variable was not properly formed on line # of the text buffer. Such an assignment should have the form: '<variable name> [+]= <values>'.  More specifically, the assignment operator did not have one of the expected forms: '=' or '+='. The line was '#'. " */, 261);
+                    SETMSG(__text + 238992 /* "A kernel variable was not properly formed on line # of the text buffer. Such an assignment should have the form: '<variable name> [+]= <values>'.  More specifically, the assignment operator did not have one of the expected forms: '=' or '+='. The line was '#'. " */, 261);
 
                     r2_value = RTRIM(line, 132);
 
                     *linnum = linnum_value;
-                    ERRINT(_text + 992 /* "#" */, 1, linnum);
+                    ERRINT(__text + 992 /* "#" */, 1, linnum);
                     linnum_value = *linnum;
-                    ERRCH(_text + 992 /* "#" */, 1, line, r2_value);
-                    SIGERR(_text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
-                    CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                    ERRCH(__text + 992 /* "#" */, 1, line, r2_value);
+                    SIGERR(__text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
+                    CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                     *linnum = linnum_value;
                     *eof = eof_value;
                     *at = at_value;
@@ -959,13 +959,13 @@ public unsafe partial class SpiceLib
                 //
                 if (full_value != 0 && !(found_value != 0))
                 {
-                    SETMSG(_text + 239256 /* "The kernel pool does not have room for any more variables.  It filled up at line # of the text buffer. " */, 103);
+                    SETMSG(__text + 239256 /* "The kernel pool does not have room for any more variables.  It filled up at line # of the text buffer. " */, 103);
 
                     *linnum = linnum_value;
-                    ERRINT(_text + 992 /* "#" */, 1, linnum);
+                    ERRINT(__text + 992 /* "#" */, 1, linnum);
                     linnum_value = *linnum;
-                    SIGERR(_text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
-                    CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                    SIGERR(__text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
+                    CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                     *linnum = linnum_value;
                     *eof = eof_value;
                     *at = at_value;
@@ -1149,13 +1149,13 @@ public unsafe partial class SpiceLib
                         lookat_value = *lookat;
                         nameat_value = *nameat;
 
-                        SETMSG(_text + 239360 /* "The first item following the assignment operator should be the value of a variable or a left parenthesis '(' followed by a value for a variable. This is not true on line # of the text buffer. " */, 192);
+                        SETMSG(__text + 239360 /* "The first item following the assignment operator should be the value of a variable or a left parenthesis '(' followed by a value for a variable. This is not true on line # of the text buffer. " */, 192);
 
                         *linnum = linnum_value;
-                        ERRINT(_text + 992 /* "#" */, 1, linnum);
+                        ERRINT(__text + 992 /* "#" */, 1, linnum);
                         linnum_value = *linnum;
-                        SIGERR(_text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
-                        CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                        SIGERR(__text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
+                        CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                         *linnum = linnum_value;
                         *eof = eof_value;
                         *at = at_value;
@@ -1207,14 +1207,14 @@ public unsafe partial class SpiceLib
 
                         r1_value = RTRIM(varnam, varnam_len);
 
-                        SETMSG(_text + 239560 /* "The kernel variable # has been set up as a string variable.  However, the value that you are attempting to assign to this variable on line # of the text buffer is not a string value. " */, 183);
+                        SETMSG(__text + 239560 /* "The kernel variable # has been set up as a string variable.  However, the value that you are attempting to assign to this variable on line # of the text buffer is not a string value. " */, 183);
 
-                        ERRCH(_text + 992 /* "#" */, 1, varnam, r1_value);
+                        ERRCH(__text + 992 /* "#" */, 1, varnam, r1_value);
                         *linnum = linnum_value;
-                        ERRINT(_text + 992 /* "#" */, 1, linnum);
+                        ERRINT(__text + 992 /* "#" */, 1, linnum);
                         linnum_value = *linnum;
-                        SIGERR(_text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
-                        CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                        SIGERR(__text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
+                        CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                         *linnum = linnum_value;
                         *eof = eof_value;
                         *at = at_value;
@@ -1262,13 +1262,13 @@ public unsafe partial class SpiceLib
                         lookat_value = *lookat;
                         nameat_value = *nameat;
 
-                        SETMSG(_text + 239744 /* "There is a quoted string with no characters on line # of the text buffer. " */, 74);
+                        SETMSG(__text + 239744 /* "There is a quoted string with no characters on line # of the text buffer. " */, 74);
 
                         *linnum = linnum_value;
-                        ERRINT(_text + 992 /* "#" */, 1, linnum);
+                        ERRINT(__text + 992 /* "#" */, 1, linnum);
                         linnum_value = *linnum;
-                        SIGERR(_text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
-                        CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                        SIGERR(__text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
+                        CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                         *linnum = linnum_value;
                         *eof = eof_value;
                         *at = at_value;
@@ -1309,13 +1309,13 @@ public unsafe partial class SpiceLib
 
                     if (free_value <= 0)
                     {
-                        SETMSG(_text + 239824 /* "There is no room available for adding another character value to the kernel pool.  The character values buffer became full at line # of the text buffer. " */, 153);
+                        SETMSG(__text + 239824 /* "There is no room available for adding another character value to the kernel pool.  The character values buffer became full at line # of the text buffer. " */, 153);
 
                         *linnum = linnum_value;
-                        ERRINT(_text + 992 /* "#" */, 1, linnum);
+                        ERRINT(__text + 992 /* "#" */, 1, linnum);
                         linnum_value = *linnum;
-                        SIGERR(_text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
-                        CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                        SIGERR(__text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
+                        CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                         *linnum = linnum_value;
                         *eof = eof_value;
                         *at = at_value;
@@ -1379,7 +1379,7 @@ public unsafe partial class SpiceLib
                     // at CHNODE.  Note any quotes will be doubled so we
                     // have to undo this affect when we store the data.
                     //
-                    Assign(chvals + (chnode_value - 1) * chvals_len, chvals_len, _text + 488 /* " " */, 1);
+                    Assign(chvals + (chnode_value - 1) * chvals_len, chvals_len, __text + 488 /* " " */, 1);
                     ncomp_value = ncomp_value + 1;
 
                     i_value = 1;
@@ -1419,14 +1419,14 @@ public unsafe partial class SpiceLib
 
                         r1_value = RTRIM(varnam, varnam_len);
 
-                        SETMSG(_text + 239984 /* "The kernel variable # has been set up as a numeric or time variable.  However, the value that you are attempting to assign to this variable on line # of the kernel buffer is not a numeric or time value. " */, 203);
+                        SETMSG(__text + 239984 /* "The kernel variable # has been set up as a numeric or time variable.  However, the value that you are attempting to assign to this variable on line # of the kernel buffer is not a numeric or time value. " */, 203);
 
-                        ERRCH(_text + 992 /* "#" */, 1, varnam, r1_value);
+                        ERRCH(__text + 992 /* "#" */, 1, varnam, r1_value);
                         *linnum = linnum_value;
-                        ERRINT(_text + 992 /* "#" */, 1, linnum);
+                        ERRINT(__text + 992 /* "#" */, 1, linnum);
                         linnum_value = *linnum;
-                        SIGERR(_text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
-                        CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                        SIGERR(__text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
+                        CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                         *linnum = linnum_value;
                         *eof = eof_value;
                         *at = at_value;
@@ -1482,17 +1482,17 @@ public unsafe partial class SpiceLib
                             nameat_value = *nameat;
                             r1_value = RTRIM(varnam, varnam_len);
 
-                            SETMSG(_text + 240192 /* "At character # of  line # in the text buffer the character '@' appears.  This character is reserved for identifying time values in assignments to kernel pool variables.  However it is not being used in this fashion for the variable '#'. " */, 237);
+                            SETMSG(__text + 240192 /* "At character # of  line # in the text buffer the character '@' appears.  This character is reserved for identifying time values in assignments to kernel pool variables.  However it is not being used in this fashion for the variable '#'. " */, 237);
 
                             *b = b_value;
-                            ERRINT(_text + 992 /* "#" */, 1, b);
+                            ERRINT(__text + 992 /* "#" */, 1, b);
                             b_value = *b;
                             *linnum = linnum_value;
-                            ERRINT(_text + 992 /* "#" */, 1, linnum);
+                            ERRINT(__text + 992 /* "#" */, 1, linnum);
                             linnum_value = *linnum;
-                            ERRCH(_text + 992 /* "#" */, 1, varnam, r1_value);
-                            SIGERR(_text + 238024 /* "SPICE(BADTIMESPEC)" */, 18);
-                            CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                            ERRCH(__text + 992 /* "#" */, 1, varnam, r1_value);
+                            SIGERR(__text + 238024 /* "SPICE(BADTIMESPEC)" */, 18);
+                            CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                             *linnum = linnum_value;
                             *eof = eof_value;
                             *at = at_value;
@@ -1528,7 +1528,7 @@ public unsafe partial class SpiceLib
                         TPARSE(line + b_value + 1 - 1, e_value - (b_value + 1) + 1, dvalue, error, 256);
                         dvalue_value = *dvalue;
 
-                        if (!IsEqual(error, 256, _text + 488 /* " " */, 1))
+                        if (!IsEqual(error, 256, __text + 488 /* " " */, 1))
                         {
                             //
                             // First perform the clean up function.
@@ -1539,14 +1539,14 @@ public unsafe partial class SpiceLib
                             lookat_value = *lookat;
                             nameat_value = *nameat;
 
-                            SETMSG(_text + 240432 /* "Encountered '#' while attempting to parse a time on line # of the text buffer. " */, 79);
+                            SETMSG(__text + 240432 /* "Encountered '#' while attempting to parse a time on line # of the text buffer. " */, 79);
 
-                            ERRCH(_text + 992 /* "#" */, 1, line + b_value + 1 - 1, e_value - (b_value + 1) + 1);
+                            ERRCH(__text + 992 /* "#" */, 1, line + b_value + 1 - 1, e_value - (b_value + 1) + 1);
                             *linnum = linnum_value;
-                            ERRINT(_text + 992 /* "#" */, 1, linnum);
+                            ERRINT(__text + 992 /* "#" */, 1, linnum);
                             linnum_value = *linnum;
-                            SIGERR(_text + 238024 /* "SPICE(BADTIMESPEC)" */, 18);
-                            CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                            SIGERR(__text + 238024 /* "SPICE(BADTIMESPEC)" */, 18);
+                            CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                             *linnum = linnum_value;
                             *eof = eof_value;
                             *at = at_value;
@@ -1586,7 +1586,7 @@ public unsafe partial class SpiceLib
                         dvalue_value = *dvalue;
                         i_value = *i;
 
-                        if (!IsEqual(error, 256, _text + 488 /* " " */, 1))
+                        if (!IsEqual(error, 256, __text + 488 /* " " */, 1))
                         {
                             *lookat = lookat_value;
                             *nameat = nameat_value;
@@ -1594,13 +1594,13 @@ public unsafe partial class SpiceLib
                             lookat_value = *lookat;
                             nameat_value = *nameat;
 
-                            SETMSG(_text + 240512 /* "Encountered '#' while attempting to parse a number on line # of the text buffer" */, 79);
-                            ERRCH(_text + 992 /* "#" */, 1, line + b_value - 1, e_value - b_value + 1);
+                            SETMSG(__text + 240512 /* "Encountered '#' while attempting to parse a number on line # of the text buffer" */, 79);
+                            ERRCH(__text + 992 /* "#" */, 1, line + b_value - 1, e_value - b_value + 1);
                             *linnum = linnum_value;
-                            ERRINT(_text + 992 /* "#" */, 1, linnum);
+                            ERRINT(__text + 992 /* "#" */, 1, linnum);
                             linnum_value = *linnum;
-                            SIGERR(_text + 58848 /* "SPICE(NUMBEREXPECTED)" */, 21);
-                            CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                            SIGERR(__text + 58848 /* "SPICE(NUMBEREXPECTED)" */, 21);
+                            CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                             *linnum = linnum_value;
                             *eof = eof_value;
                             *at = at_value;
@@ -1642,13 +1642,13 @@ public unsafe partial class SpiceLib
 
                     if (free_value <= 0)
                     {
-                        SETMSG(_text + 240592 /* "There is no room available for adding another numeric value to the kernel pool.  The numeric values buffer became full at line # of the text buffer." */, 148);
+                        SETMSG(__text + 240592 /* "There is no room available for adding another numeric value to the kernel pool.  The numeric values buffer became full at line # of the text buffer." */, 148);
 
                         *linnum = linnum_value;
-                        ERRINT(_text + 992 /* "#" */, 1, linnum);
+                        ERRINT(__text + 992 /* "#" */, 1, linnum);
                         linnum_value = *linnum;
-                        SIGERR(_text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
-                        CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+                        SIGERR(__text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
+                        CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
                         *linnum = linnum_value;
                         *eof = eof_value;
                         *at = at_value;
@@ -1750,11 +1750,11 @@ public unsafe partial class SpiceLib
             lookat_value = *lookat;
             nameat_value = *nameat;
 
-            SETMSG(_text + 239360 /* "The first item following the assignment operator should be the value of a variable or a left parenthesis '(' followed by a value for a variable. This is not true on line # of the text buffer. " */, 192);
+            SETMSG(__text + 239360 /* "The first item following the assignment operator should be the value of a variable or a left parenthesis '(' followed by a value for a variable. This is not true on line # of the text buffer. " */, 192);
 
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, linnum_value - 1));
-            SIGERR(_text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
-            CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, linnum_value - 1));
+            SIGERR(__text + 236088 /* "SPICE(BADVARASSIGN)" */, 19);
+            CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
             *linnum = linnum_value;
             *eof = eof_value;
             *at = at_value;
@@ -1792,7 +1792,7 @@ public unsafe partial class SpiceLib
         //
         Assign(name, 132, varnam, varnam_len);
 
-        CHKOUT(_text + 238432 /* "ZZRVBF" */, 6);
+        CHKOUT(__text + 238432 /* "ZZRVBF" */, 6);
         *linnum = linnum_value;
         *eof = eof_value;
         *at = at_value;

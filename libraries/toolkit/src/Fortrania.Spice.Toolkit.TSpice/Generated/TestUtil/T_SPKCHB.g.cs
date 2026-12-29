@@ -244,28 +244,28 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsiz = 25;
         double retval = 0;
         int centid = 0;
         int targid = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 195960 /* "T_SPKCHB" */, 8);
+        _SpiceLib.CHKIN(__text + 195960 /* "T_SPKCHB" */, 8);
 
         _SpiceLib.BODS2C(target, target_len, &targid, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 195976 /* "Target name # could not be translated to an ID code." */, 52);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, target, target_len);
-            _SpiceLib.SIGERR(_text + 196032 /* "SPICE(NOTRANSLATION)" */, 20);
-            _SpiceLib.CHKOUT(_text + 195960 /* "T_SPKCHB" */, 8);
+            _SpiceLib.SETMSG(__text + 195976 /* "Target name # could not be translated to an ID code." */, 52);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, target, target_len);
+            _SpiceLib.SIGERR(__text + 196032 /* "SPICE(NOTRANSLATION)" */, 20);
+            _SpiceLib.CHKOUT(__text + 195960 /* "T_SPKCHB" */, 8);
             return;
         }
 
@@ -273,30 +273,30 @@ public unsafe partial class TestUtil
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 196056 /* "Center name # could not be translated to an ID code." */, 52);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, center, center_len);
-            _SpiceLib.SIGERR(_text + 196032 /* "SPICE(NOTRANSLATION)" */, 20);
-            _SpiceLib.CHKOUT(_text + 195960 /* "T_SPKCHB" */, 8);
+            _SpiceLib.SETMSG(__text + 196056 /* "Center name # could not be translated to an ID code." */, 52);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, center, center_len);
+            _SpiceLib.SIGERR(__text + 196032 /* "SPICE(NOTRANSLATION)" */, 20);
+            _SpiceLib.CHKOUT(__text + 195960 /* "T_SPKCHB" */, 8);
             return;
         }
 
         if ((*npos < 1) || (*npos > maxsiz))
         {
-            _SpiceLib.SETMSG(_text + 196112 /* "Position coefficient count # must be in the range 1:# but was #." */, 64);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxsiz));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, npos);
-            _SpiceLib.SIGERR(_text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib.CHKOUT(_text + 195960 /* "T_SPKCHB" */, 8);
+            _SpiceLib.SETMSG(__text + 196112 /* "Position coefficient count # must be in the range 1:# but was #." */, 64);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxsiz));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, npos);
+            _SpiceLib.SIGERR(__text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib.CHKOUT(__text + 195960 /* "T_SPKCHB" */, 8);
             return;
         }
 
         if ((*nvel < 1) || (*nvel > maxsiz))
         {
-            _SpiceLib.SETMSG(_text + 196184 /* "Velocity coefficient count # must be in the range 1:# but was #." */, 64);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxsiz));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nvel);
-            _SpiceLib.SIGERR(_text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib.CHKOUT(_text + 195960 /* "T_SPKCHB" */, 8);
+            _SpiceLib.SETMSG(__text + 196184 /* "Velocity coefficient count # must be in the range 1:# but was #." */, 64);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxsiz));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nvel);
+            _SpiceLib.SIGERR(__text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib.CHKOUT(__text + 195960 /* "T_SPKCHB" */, 8);
             return;
         }
 
@@ -305,7 +305,7 @@ public unsafe partial class TestUtil
         // value is not used; the called function operates by
         // side effects.
         //
-        retval = T_STCINI(&targid, frame, frame_len, _text + 6960 /* "NONE" */, 4, &centid);
+        retval = T_STCINI(&targid, frame, frame_len, __text + 6960 /* "NONE" */, 4, &centid);
 
         //
         // Fit the state vector components.
@@ -317,7 +317,7 @@ public unsafe partial class TestUtil
         _Support.CHBFIT(&_T_SPKCHB_passes_T_GETDY, this, first, last, nvel, work, &velcof[(2 - 1) * (*nvel)]);
         _Support.CHBFIT(&_T_SPKCHB_passes_T_GETDZ, this, first, last, nvel, work, &velcof[(3 - 1) * (*nvel)]);
 
-        _SpiceLib.CHKOUT(_text + 195960 /* "T_SPKCHB" */, 8);
+        _SpiceLib.CHKOUT(__text + 195960 /* "T_SPKCHB" */, 8);
         return;
     }
 }

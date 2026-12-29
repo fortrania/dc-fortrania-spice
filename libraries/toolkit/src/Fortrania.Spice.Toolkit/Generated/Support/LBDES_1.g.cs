@@ -157,7 +157,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int psize = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nline_value = *nline;
@@ -174,7 +174,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 37824 /* "LBDES_1" */, 7);
+            _SpiceLib.CHKIN(__text + 37824 /* "LBDES_1" */, 7);
         }
 
         //
@@ -190,7 +190,7 @@ public unsafe partial class Support
         *maxln = (psize / 4) - 1;
         *ncom = (pcard_value / 2) - nline_value;
 
-        _SpiceLib.CHKOUT(_text + 37824 /* "LBDES_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 37824 /* "LBDES_1" */, 7);
         *nline = nline_value;
         *pcard = pcard_value;
         return;

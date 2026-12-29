@@ -158,23 +158,23 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 264;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[224];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[224];
+            __locals = __onStack;
         }
-        byte* equote = _locals;
-        byte* delim = _locals + 1;
-        byte* query = _locals + 2;
+        byte* equote = __locals;
+        byte* delim = __locals + 1;
+        byte* query = __locals + 2;
         int loc = 0;
         int qlen = 0;
-        byte* reply = _locals + 35;
+        byte* reply = __locals + 35;
         int rlen = 0;
-        byte* prompt = _locals + 163;
+        byte* prompt = __locals + 163;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int tran_value = *tran;
 
@@ -195,14 +195,14 @@ public unsafe partial class Support
 
         NTHUQW(input, input_len, &i, equote, 1, query, 33, &loc);
 
-        while ((!(tran_value != 0)) && !IsEqual(query, 33, _text + 48 /* " " */, 1))
+        while ((!(tran_value != 0)) && !IsEqual(query, 33, __text + 48 /* " " */, 1))
         {
             //
             // First we have to look for the translation supression
             // character.
             //
 
-            tran_value = ((Index(query, 33, _text + 53704 /* "? " */, 2) > 0) && (!IsEqual(query, 33, _text + 1304 /* "?" */, 1))) ? 1 : 0;
+            tran_value = ((Index(query, 33, __text + 53704 /* "? " */, 2) > 0) && (!IsEqual(query, 33, __text + 1304 /* "?" */, 1))) ? 1 : 0;
 
             if (!(tran_value != 0))
             {
@@ -220,12 +220,12 @@ public unsafe partial class Support
         if (tran_value != 0)
         {
             qlen = _SpiceLib.LASTNB(query, 33);
-            Concat(prompt, 55).Add(_text + 53712 /* "Enter value for " */, 16).Add(query, qlen - 1).Add(_text + 53736 /* " > " */, 3).Pad();
+            Concat(prompt, 55).Add(__text + 53712 /* "Enter value for " */, 16).Add(query, qlen - 1).Add(__text + 53736 /* " > " */, 3).Pad();
 
             _RDSTMN_core(prompt, 55, delim, 1, reply, 128);
             rlen = Math.Max(1, _SpiceLib.LASTNB(reply, 128));
 
-            _SpiceLib._REPSUB_core(output, output_len, &loc, Arg(&_i1, loc + qlen - 1), reply, rlen, output, output_len);
+            _SpiceLib._REPSUB_core(output, output_len, &loc, Arg(&__i1, loc + qlen - 1), reply, rlen, output, output_len);
         }
 
         *tran = tran_value;
@@ -236,14 +236,14 @@ public unsafe partial class Support
     private void _QTRAN_scoped(byte* input, int input_len, byte* output, int output_len, int* tran)
     {
         // QTRAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QTRAN_core(input, input_len, output, output_len, tran);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

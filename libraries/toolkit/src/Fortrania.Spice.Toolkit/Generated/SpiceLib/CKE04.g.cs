@@ -389,18 +389,18 @@ public unsafe partial class SpiceLib
         const int qavsiz = 7;
         const int ck4sft = 10;
         const int qsiz = 4;
-        byte* _locals = _region.Start + 152592;
+        byte* __locals = _region.Start + 152592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* q = (double*)_locals;
-        double* qout = (double*)(_locals + 32);
+        double* q = (double*)__locals;
+        double* qout = (double*)(__locals + 32);
         int basadd = 0;
         int i = 0;
-        int* ideg = (int*)(_locals + 64);
-        int _i1 = 0;
+        int* ideg = (int*)(__locals + 64);
+        int __i1 = 0;
 
         //
         // Initial values.
@@ -426,14 +426,14 @@ public unsafe partial class SpiceLib
 
         for (i = 1; i <= qsiz; i += 1)
         {
-            _CHBVAL_core(&record[basadd - 1], Arg(&_i1, ideg[i - 1] - 1), &record[1], &record[0], &q[i - 1]);
+            _CHBVAL_core(&record[basadd - 1], Arg(&__i1, ideg[i - 1] - 1), &record[1], &record[0], &q[i - 1]);
             basadd = basadd + ideg[i - 1];
         }
 
         //
         // Normalize quaternion.
         //
-        VHATG(q, Arg(&_i1, qsiz), qout);
+        VHATG(q, Arg(&__i1, qsiz), qout);
 
         //
         // Convert the quaternion to a C-matrix.
@@ -450,7 +450,7 @@ public unsafe partial class SpiceLib
         {
             for (i = qsiz + 1; i <= qavsiz; i += 1)
             {
-                _CHBVAL_core(&record[basadd - 1], Arg(&_i1, ideg[i - 1] - 1), &record[1], &record[0], &av[i - qsiz - 1]);
+                _CHBVAL_core(&record[basadd - 1], Arg(&__i1, ideg[i - 1] - 1), &record[1], &record[0], &av[i - qsiz - 1]);
                 basadd = basadd + ideg[i - 1];
             }
         }
@@ -465,14 +465,14 @@ public unsafe partial class SpiceLib
     private void _CKE04_scoped(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
         // CKE04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKE04_core(needav, record, cmat, av, clkout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

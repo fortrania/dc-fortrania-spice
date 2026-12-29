@@ -278,17 +278,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 133040;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 133040;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* part1 = _locals;
-        byte* part2 = _locals + 8;
+        byte* part1 = __locals;
+        byte* part2 = __locals + 8;
         int slash = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard obligatory error handling stuff.
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 72048 /* "IDW2AT" */, 6);
+            _CHKIN_core(__text + 72048 /* "IDW2AT" */, 6);
         }
 
         //
@@ -307,20 +307,20 @@ public unsafe partial class SpiceLib
         // set the architecture and type to unknown.
         //
 
-        if (IsEqual(idword, idword_len, _text + 488 /* " " */, 1))
+        if (IsEqual(idword, idword_len, __text + 488 /* " " */, 1))
         {
-            Assign(arch, arch_len, _text + 6624 /* "?" */, 1);
-            Assign(type, type_len, _text + 6624 /* "?" */, 1);
+            Assign(arch, arch_len, __text + 6624 /* "?" */, 1);
+            Assign(type, type_len, __text + 6624 /* "?" */, 1);
 
-            _CHKOUT_core(_text + 72048 /* "IDW2AT" */, 6);
+            _CHKOUT_core(__text + 72048 /* "IDW2AT" */, 6);
             return;
         }
 
         //
         // Initialize the temporary storage variables that we use.
         //
-        Assign(part1, 8, _text + 488 /* " " */, 1);
-        Assign(part2, 8, _text + 488 /* " " */, 1);
+        Assign(part1, 8, __text + 488 /* " " */, 1);
+        Assign(part2, 8, __text + 488 /* " " */, 1);
 
         //
         // See if we can get the architecture and type from the ID word.
@@ -329,14 +329,14 @@ public unsafe partial class SpiceLib
         // recognize the architecture or the type, so set the architecture
         // and type to unknown.
         //
-        slash = POS(idword, idword_len, _text + 72056 /* "/" */, 1, Arg(&_i1, 1));
+        slash = POS(idword, idword_len, __text + 72056 /* "/" */, 1, Arg(&__i1, 1));
 
         if (slash == 0)
         {
-            Assign(arch, arch_len, _text + 6624 /* "?" */, 1);
-            Assign(type, type_len, _text + 6624 /* "?" */, 1);
+            Assign(arch, arch_len, __text + 6624 /* "?" */, 1);
+            Assign(type, type_len, __text + 6624 /* "?" */, 1);
 
-            _CHKOUT_core(_text + 72048 /* "IDW2AT" */, 6);
+            _CHKOUT_core(__text + 72048 /* "IDW2AT" */, 6);
             return;
         }
 
@@ -357,87 +357,87 @@ public unsafe partial class SpiceLib
         //
         // then we look for the things that begin with the word 'NAIF'
         //
-        if (IsEqual(part1, 8, _text + 7552 /* "DAF" */, 3))
+        if (IsEqual(part1, 8, __text + 7552 /* "DAF" */, 3))
         {
             //
             // We have a DAF file, so set the architecture and type.
             //
-            Assign(arch, arch_len, _text + 7552 /* "DAF" */, 3);
+            Assign(arch, arch_len, __text + 7552 /* "DAF" */, 3);
 
-            if (!IsEqual(part2, 8, _text + 488 /* " " */, 1))
+            if (!IsEqual(part2, 8, __text + 488 /* " " */, 1))
             {
                 Assign(type, type_len, part2, 8);
             }
             else
             {
-                Assign(type, type_len, _text + 6624 /* "?" */, 1);
+                Assign(type, type_len, __text + 6624 /* "?" */, 1);
             }
         }
-        else if (IsEqual(part1, 8, _text + 26792 /* "DAS" */, 3))
+        else if (IsEqual(part1, 8, __text + 26792 /* "DAS" */, 3))
         {
             //
             // We have a DAS file, so set the architecture and type.
             //
-            Assign(arch, arch_len, _text + 26792 /* "DAS" */, 3);
+            Assign(arch, arch_len, __text + 26792 /* "DAS" */, 3);
 
-            if (!IsEqual(part2, 8, _text + 488 /* " " */, 1))
+            if (!IsEqual(part2, 8, __text + 488 /* " " */, 1))
             {
                 Assign(type, type_len, part2, 8);
             }
             else
             {
-                Assign(type, type_len, _text + 6624 /* "?" */, 1);
+                Assign(type, type_len, __text + 6624 /* "?" */, 1);
             }
         }
-        else if (IsEqual(part1, 8, _text + 72064 /* "TXT" */, 3))
+        else if (IsEqual(part1, 8, __text + 72064 /* "TXT" */, 3))
         {
             //
             // We have an ASCII text file, so set the architecture and type.
             //
-            Assign(arch, arch_len, _text + 72064 /* "TXT" */, 3);
+            Assign(arch, arch_len, __text + 72064 /* "TXT" */, 3);
 
-            if (!IsEqual(part2, 8, _text + 488 /* " " */, 1))
+            if (!IsEqual(part2, 8, __text + 488 /* " " */, 1))
             {
                 Assign(type, type_len, part2, 8);
             }
             else
             {
-                Assign(type, type_len, _text + 6624 /* "?" */, 1);
+                Assign(type, type_len, __text + 6624 /* "?" */, 1);
             }
         }
-        else if (IsEqual(part1, 8, _text + 72072 /* "ASC" */, 3))
+        else if (IsEqual(part1, 8, __text + 72072 /* "ASC" */, 3))
         {
             //
             // We have an ASCII text file, so set the architecture and type.
             //
-            Assign(arch, arch_len, _text + 72064 /* "TXT" */, 3);
+            Assign(arch, arch_len, __text + 72064 /* "TXT" */, 3);
 
-            if (!IsEqual(part2, 8, _text + 488 /* " " */, 1))
+            if (!IsEqual(part2, 8, __text + 488 /* " " */, 1))
             {
                 Assign(type, type_len, part2, 8);
             }
             else
             {
-                Assign(type, type_len, _text + 6624 /* "?" */, 1);
+                Assign(type, type_len, __text + 6624 /* "?" */, 1);
             }
         }
-        else if (IsEqual(part1, 8, _text + 72080 /* "KPL" */, 3))
+        else if (IsEqual(part1, 8, __text + 72080 /* "KPL" */, 3))
         {
             //
             // We have a kernel pool file, so set the architecture and type.
             //
-            Assign(arch, arch_len, _text + 72080 /* "KPL" */, 3);
+            Assign(arch, arch_len, __text + 72080 /* "KPL" */, 3);
 
-            if (!IsEqual(part2, 8, _text + 488 /* " " */, 1))
+            if (!IsEqual(part2, 8, __text + 488 /* " " */, 1))
             {
                 Assign(type, type_len, part2, 8);
             }
             else
             {
-                Assign(type, type_len, _text + 6624 /* "?" */, 1);
+                Assign(type, type_len, __text + 6624 /* "?" */, 1);
             }
         }
-        else if (IsEqual(part1, 8, _text + 72088 /* "NAIF" */, 4))
+        else if (IsEqual(part1, 8, __text + 72088 /* "NAIF" */, 4))
         {
             //
             // We have a DAF (or NIP, these are equivalent) or DAS file,
@@ -450,29 +450,29 @@ public unsafe partial class SpiceLib
             // DAF or NIP, we give up on the type. As mentioned above, if
             // PART2 contains DAS, we know a priori the type of the file.
             //
-            if ((IsEqual(part2, 8, _text + 7552 /* "DAF" */, 3)) || (IsEqual(part2, 8, _text + 72096 /* "NIP" */, 3)))
+            if ((IsEqual(part2, 8, __text + 7552 /* "DAF" */, 3)) || (IsEqual(part2, 8, __text + 72096 /* "NIP" */, 3)))
             {
-                Assign(arch, arch_len, _text + 7552 /* "DAF" */, 3);
-                Assign(type, type_len, _text + 6624 /* "?" */, 1);
+                Assign(arch, arch_len, __text + 7552 /* "DAF" */, 3);
+                Assign(type, type_len, __text + 6624 /* "?" */, 1);
             }
-            else if (IsEqual(part2, 8, _text + 26792 /* "DAS" */, 3))
+            else if (IsEqual(part2, 8, __text + 26792 /* "DAS" */, 3))
             {
-                Assign(arch, arch_len, _text + 26792 /* "DAS" */, 3);
-                Assign(type, type_len, _text + 62432 /* "PRE" */, 3);
+                Assign(arch, arch_len, __text + 26792 /* "DAS" */, 3);
+                Assign(type, type_len, __text + 62432 /* "PRE" */, 3);
             }
             else
             {
-                Assign(arch, arch_len, _text + 6624 /* "?" */, 1);
-                Assign(type, type_len, _text + 6624 /* "?" */, 1);
+                Assign(arch, arch_len, __text + 6624 /* "?" */, 1);
+                Assign(type, type_len, __text + 6624 /* "?" */, 1);
             }
         }
         else
         {
-            Assign(arch, arch_len, _text + 6624 /* "?" */, 1);
-            Assign(type, type_len, _text + 6624 /* "?" */, 1);
+            Assign(arch, arch_len, __text + 6624 /* "?" */, 1);
+            Assign(type, type_len, __text + 6624 /* "?" */, 1);
         }
 
-        _CHKOUT_core(_text + 72048 /* "IDW2AT" */, 6);
+        _CHKOUT_core(__text + 72048 /* "IDW2AT" */, 6);
         return;
     }
 
@@ -480,14 +480,14 @@ public unsafe partial class SpiceLib
     private void _IDW2AT_scoped(byte* idword, int idword_len, byte* arch, int arch_len, byte* type, int type_len)
     {
         // IDW2AT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _IDW2AT_core(idword, idword_len, arch, arch_len, type, type_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

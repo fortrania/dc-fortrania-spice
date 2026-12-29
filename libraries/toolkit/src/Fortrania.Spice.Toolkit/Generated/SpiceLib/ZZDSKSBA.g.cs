@@ -384,21 +384,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dladsz = 8;
         const int dskdsz = 24;
-        byte* _locals = _region.Start + 16896;
+        byte* __locals = _region.Start + 16896;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* frname = _locals + 224;
-        double* dskdsc = (double*)_locals;
+        byte* frname = __locals + 224;
+        double* dskdsc = (double*)__locals;
         double et = 0;
         double lt = 0;
         int avail = 0;
-        int* dladsc = (int*)(_locals + 192);
+        int* dladsc = (int*)(__locals + 192);
         int frmctr = 0;
         int handle = 0;
         int i = 0;
@@ -411,7 +411,7 @@ public unsafe partial class SpiceLib
         int frmfnd = 0;
         int segfnd = 0;
         int status = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int btnbod_value = *btnbod;
         int stfree_value = *stfree;
@@ -422,7 +422,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+        _CHKIN_core(__text + 164712 /* "ZZDSKSBA" */, 8);
 
         //
         // Check the body table for presence of the new body. It's
@@ -436,10 +436,10 @@ public unsafe partial class SpiceLib
 
         if (i > 0)
         {
-            SETMSG(_text + 164728 /* "Body # is already present in the DSK segment buffer body table. The table must be re-initialized before this body can be added." */, 127);
-            _ERRINT_core(_text + 992 /* "#" */, 1, bodyid);
-            SIGERR(_text + 164856 /* "SPICE(INVALIDADD)" */, 17);
-            _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+            SETMSG(__text + 164728 /* "Body # is already present in the DSK segment buffer body table. The table must be re-initialized before this body can be added." */, 127);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bodyid);
+            SIGERR(__text + 164856 /* "SPICE(INVALIDADD)" */, 17);
+            _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
             *btnbod = btnbod_value;
             *stfree = stfree_value;
             return;
@@ -453,7 +453,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+            _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
             *btnbod = btnbod_value;
             *stfree = stfree_value;
             return;
@@ -470,7 +470,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+            _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
             *btnbod = btnbod_value;
             *stfree = stfree_value;
             return;
@@ -484,7 +484,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+                _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
                 *btnbod = btnbod_value;
                 *stfree = stfree_value;
                 return;
@@ -500,12 +500,12 @@ public unsafe partial class SpiceLib
         //
         if (nseg > *stsize)
         {
-            SETMSG(_text + 164880 /* "The number of segments for body # is #; the size STSIZE of the input segment table is #." */, 88);
-            _ERRINT_core(_text + 992 /* "#" */, 1, bodyid);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nseg);
-            _ERRINT_core(_text + 992 /* "#" */, 1, stsize);
-            SIGERR(_text + 164976 /* "SPICE(SEGMENTTABLEFULL)" */, 23);
-            _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+            SETMSG(__text + 164880 /* "The number of segments for body # is #; the size STSIZE of the input segment table is #." */, 88);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bodyid);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nseg);
+            _ERRINT_core(__text + 992 /* "#" */, 1, stsize);
+            SIGERR(__text + 164976 /* "SPICE(SEGMENTTABLEFULL)" */, 23);
+            _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
             *btnbod = btnbod_value;
             *stfree = stfree_value;
             return;
@@ -527,7 +527,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+                _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
                 *btnbod = btnbod_value;
                 *stfree = stfree_value;
                 return;
@@ -554,7 +554,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+            _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
             *btnbod = btnbod_value;
             *stfree = stfree_value;
             return;
@@ -568,8 +568,8 @@ public unsafe partial class SpiceLib
             //
             sthan[stfree_value - 1] = handle;
 
-            MOVEI(dladsc, Arg(&_i1, dladsz), &stdlad[stfree_value * 8 - 8]);
-            MOVED(dskdsc, Arg(&_i1, dskdsz), &stdscr[stfree_value * 24 - 24]);
+            MOVEI(dladsc, Arg(&__i1, dladsz), &stdlad[stfree_value * 8 - 8]);
+            MOVED(dskdsc, Arg(&__i1, dskdsz), &stdscr[stfree_value * 24 - 24]);
 
             stfree_value = stfree_value + 1;
 
@@ -577,7 +577,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+                _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
                 *btnbod = btnbod_value;
                 *stfree = stfree_value;
                 return;
@@ -588,8 +588,8 @@ public unsafe partial class SpiceLib
         // Compute bounding spheres and frame center offsets for each
         // segment.
         //
-        int _last1 = nseg;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nseg;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // J is the index in the segment table of the Ith segment
@@ -601,7 +601,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+                _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
                 *btnbod = btnbod_value;
                 *stfree = stfree_value;
                 return;
@@ -616,10 +616,10 @@ public unsafe partial class SpiceLib
 
             if (!(frmfnd != 0))
             {
-                SETMSG(_text + 165000 /* "Could not look up frame info for segment frame having ID #." */, 59);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &segfid);
-                SIGERR(_text + 46528 /* "SPICE(NOFRAMEINFO)" */, 18);
-                _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+                SETMSG(__text + 165000 /* "Could not look up frame info for segment frame having ID #." */, 59);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &segfid);
+                SIGERR(__text + 46528 /* "SPICE(NOFRAMEINFO)" */, 18);
+                _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
                 *btnbod = btnbod_value;
                 *stfree = stfree_value;
                 return;
@@ -634,18 +634,18 @@ public unsafe partial class SpiceLib
 
             if (segctr == frmctr)
             {
-                CLEARD(Arg(&_i1, 3), &stoff[j * 3 - 3]);
+                CLEARD(Arg(&__i1, 3), &stoff[j * 3 - 3]);
             }
             else
             {
                 FRMNAM(&segfid, frname, 32);
 
-                if (IsEqual(frname, 32, _text + 488 /* " " */, 1))
+                if (IsEqual(frname, 32, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 165000 /* "Could not look up frame info for segment frame having ID #." */, 59);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &segfid);
-                    SIGERR(_text + 165064 /* "SPICE(NOFRAMENAME)" */, 18);
-                    _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+                    SETMSG(__text + 165000 /* "Could not look up frame info for segment frame having ID #." */, 59);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &segfid);
+                    SIGERR(__text + 165064 /* "SPICE(NOFRAMENAME)" */, 18);
+                    _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
                     *btnbod = btnbod_value;
                     *stfree = stfree_value;
                     return;
@@ -661,7 +661,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+                    _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
                     *btnbod = btnbod_value;
                     *stfree = stfree_value;
                     return;
@@ -669,7 +669,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 164712 /* "ZZDSKSBA" */, 8);
+        _CHKOUT_core(__text + 164712 /* "ZZDSKSBA" */, 8);
         *btnbod = btnbod_value;
         *stfree = stfree_value;
         return;
@@ -679,14 +679,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKSBA_scoped(int* bodyid, int* maxbod, int* stsize, int* btbody, int* btnbod, int* btsegp, int* btstsz, int* sthan, double* stdscr, int* stdlad, int* stfree, double* stoff, double* stctr, double* strad)
     {
         // ZZDSKSBA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKSBA_core(bodyid, maxbod, stsize, btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

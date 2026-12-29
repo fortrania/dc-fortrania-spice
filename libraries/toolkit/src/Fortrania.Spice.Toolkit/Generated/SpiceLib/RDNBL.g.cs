@@ -205,7 +205,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int eof_value = *eof;
 
@@ -218,7 +218,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 96680 /* "RDNBL" */, 5);
+            CHKIN(__text + 96680 /* "RDNBL" */, 5);
         }
 
         //
@@ -231,9 +231,9 @@ public unsafe partial class SpiceLib
 
         while ((!(eof_value != 0)) && (!FAILED()))
         {
-            if (!IsEqual(line, line_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(line, line_len, __text + 488 /* " " */, 1))
             {
-                CHKOUT(_text + 96680 /* "RDNBL" */, 5);
+                CHKOUT(__text + 96680 /* "RDNBL" */, 5);
                 return;
             }
             else
@@ -246,9 +246,9 @@ public unsafe partial class SpiceLib
         //
         // Didn't find anything?
         //
-        Assign(line, line_len, _text + 488 /* " " */, 1);
+        Assign(line, line_len, __text + 488 /* " " */, 1);
 
-        CHKOUT(_text + 96680 /* "RDNBL" */, 5);
+        CHKOUT(__text + 96680 /* "RDNBL" */, 5);
         return;
     }
 }

@@ -462,7 +462,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double clat = 0;
         double clon = 0;
         double dgdlat = 0;
@@ -487,7 +487,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 39544 /* "DRDGEO" */, 6);
+            CHKIN(__text + 39544 /* "DRDGEO" */, 6);
         }
 
         //
@@ -498,20 +498,20 @@ public unsafe partial class SpiceLib
         //
         if (*f >= 1.0)
         {
-            SETMSG(_text + 37168 /* "Flattening coefficient was *." */, 29);
-            ERRDP(_text + 600 /* "*" */, 1, f);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 39544 /* "DRDGEO" */, 6);
+            SETMSG(__text + 37168 /* "Flattening coefficient was *." */, 29);
+            ERRDP(__text + 600 /* "*" */, 1, f);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 39544 /* "DRDGEO" */, 6);
             return;
         }
 
         if (re_value <= 0.0)
         {
-            SETMSG(_text + 37200 /* "Equatorial Radius <= 0.0D0. RE = *" */, 34);
-            ERRDP(_text + 600 /* "*" */, 1, re);
+            SETMSG(__text + 37200 /* "Equatorial Radius <= 0.0D0. RE = *" */, 34);
+            ERRDP(__text + 600 /* "*" */, 1, re);
             re_value = *re;
-            SIGERR(_text + 37240 /* "SPICE(BADRADIUS)" */, 16);
-            CHKOUT(_text + 39544 /* "DRDGEO" */, 6);
+            SIGERR(__text + 37240 /* "SPICE(BADRADIUS)" */, 16);
+            CHKOUT(__text + 39544 /* "DRDGEO" */, 6);
             return;
         }
 
@@ -699,7 +699,7 @@ public unsafe partial class SpiceLib
         jacobi[7] = slon * clat;
         jacobi[8] = slat;
 
-        CHKOUT(_text + 39544 /* "DRDGEO" */, 6);
+        CHKOUT(__text + 39544 /* "DRDGEO" */, 6);
         return;
     }
 }

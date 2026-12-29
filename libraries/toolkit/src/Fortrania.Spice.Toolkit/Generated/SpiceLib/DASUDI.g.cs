@@ -363,7 +363,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
         const int nwi = 256;
         int clbase = 0;
@@ -376,8 +376,8 @@ public unsafe partial class SpiceLib
         int nwritn = 0;
         int recno = 0;
         int wordno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         int last_value = *last;
@@ -391,7 +391,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 35944 /* "DASUDI" */, 6);
+            CHKIN(__text + 35944 /* "DASUDI" */, 6);
         }
 
         //
@@ -404,14 +404,14 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > lasti) || (last_value < 1) || (last_value > lasti))
         {
-            SETMSG(_text + 35624 /* "FIRST was #. LAST was #. Valid range is [1,#]." */, 46);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            SETMSG(__text + 35624 /* "FIRST was #. LAST was #. Valid range is [1,#]." */, 46);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, &lasti);
-            SIGERR(_text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
-            CHKOUT(_text + 35944 /* "DASUDI" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, &lasti);
+            SIGERR(__text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
+            CHKOUT(__text + 35944 /* "DASUDI" */, 6);
             return;
         }
 
@@ -430,7 +430,7 @@ public unsafe partial class SpiceLib
         // base record number and size of the cluster of integer records that
         // the address FIRST lies within.
         //
-        DASA2L(handle, Arg(&_i1, @int), first, &clbase, &clsize, &recno, &wordno);
+        DASA2L(handle, Arg(&__i1, @int), first, &clbase, &clsize, &recno, &wordno);
         first_value = *first;
 
         //
@@ -460,7 +460,7 @@ public unsafe partial class SpiceLib
                 //
                 // Write NUMINT words into the current record.
                 //
-                DASURI(handle, &recno, &wordno, Arg(&_i1, wordno + numint - 1), &data[nwritn + 1 - 1]);
+                DASURI(handle, &recno, &wordno, Arg(&__i1, wordno + numint - 1), &data[nwritn + 1 - 1]);
 
                 nwritn = nwritn + numint;
                 wordno = wordno + numint;
@@ -482,12 +482,12 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    DASA2L(handle, Arg(&_i1, @int), Arg(&_i2, first_value + nwritn), &clbase, &clsize, &recno, &wordno);
+                    DASA2L(handle, Arg(&__i1, @int), Arg(&__i2, first_value + nwritn), &clbase, &clsize, &recno, &wordno);
                 }
             }
         }
 
-        CHKOUT(_text + 35944 /* "DASUDI" */, 6);
+        CHKOUT(__text + 35944 /* "DASUDI" */, 6);
         return;
     }
 }

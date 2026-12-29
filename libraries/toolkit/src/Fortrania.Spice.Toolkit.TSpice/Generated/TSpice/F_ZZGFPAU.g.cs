@@ -33,47 +33,47 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFPAU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(696);
-        byte* rcorr = _state + 0;
-        byte* xcorr = _state + 25;
-        byte* target = _state + 48;
-        byte* illumn = _state + 264;
-        byte* obsrvr = _state + 480;
-        Assign(rcorr, 5, _text + 523896 /* "nOne" */, 4);
-        Assign(rcorr + 5, 5, _text + 251392 /* "lT" */, 2);
-        Assign(rcorr + 10, 5, _text + 236128 /* "Cn" */, 2);
-        Assign(rcorr + 15, 5, _text + 235792 /* "Lt+s" */, 4);
-        Assign(rcorr + 20, 5, _text + 523904 /* "cN+S" */, 4);
-        Assign(xcorr, 5, _text + 523912 /* "xlT" */, 3);
-        Assign(xcorr + 5, 5, _text + 521480 /* "xCn" */, 3);
-        Assign(xcorr + 10, 5, _text + 523920 /* "XLt+s" */, 5);
-        Assign(xcorr + 15, 5, _text + 523928 /* "XcN+S" */, 5);
-        for (var _k = 0; _k < 2; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(696);
+        byte* rcorr = __state + 0;
+        byte* xcorr = __state + 25;
+        byte* target = __state + 48;
+        byte* illumn = __state + 264;
+        byte* obsrvr = __state + 480;
+        Assign(rcorr, 5, __text + 523896 /* "nOne" */, 4);
+        Assign(rcorr + 5, 5, __text + 251392 /* "lT" */, 2);
+        Assign(rcorr + 10, 5, __text + 236128 /* "Cn" */, 2);
+        Assign(rcorr + 15, 5, __text + 235792 /* "Lt+s" */, 4);
+        Assign(rcorr + 20, 5, __text + 523904 /* "cN+S" */, 4);
+        Assign(xcorr, 5, __text + 523912 /* "xlT" */, 3);
+        Assign(xcorr + 5, 5, __text + 521480 /* "xCn" */, 3);
+        Assign(xcorr + 10, 5, __text + 523920 /* "XLt+s" */, 5);
+        Assign(xcorr + 15, 5, __text + 523928 /* "XcN+S" */, 5);
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(target + _k * 36, 36, _text + 219176 /* "ALPHA" */, 5);
+            Assign(target + __k * 36, 36, __text + 219176 /* "ALPHA" */, 5);
         }
-        Assign(target + 72, 36, _text + 102184 /* "X" */, 1);
-        Assign(target + 108, 36, _text + 219176 /* "ALPHA" */, 5);
-        Assign(target + 144, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(target + 180, 36, _text + 219176 /* "ALPHA" */, 5);
-        Assign(illumn, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(illumn + 36, 36, _text + 102184 /* "X" */, 1);
-        Assign(illumn + 72, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(illumn + 108, 36, _text + 219176 /* "ALPHA" */, 5);
-        for (var _k = 4; _k < 6; _k++)
+        Assign(target + 72, 36, __text + 102184 /* "X" */, 1);
+        Assign(target + 108, 36, __text + 219176 /* "ALPHA" */, 5);
+        Assign(target + 144, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(target + 180, 36, __text + 219176 /* "ALPHA" */, 5);
+        Assign(illumn, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(illumn + 36, 36, __text + 102184 /* "X" */, 1);
+        Assign(illumn + 72, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(illumn + 108, 36, __text + 219176 /* "ALPHA" */, 5);
+        for (var __k = 4; __k < 6; __k++)
         {
-            Assign(illumn + _k * 36, 36, _text + 138264 /* "SUN" */, 3);
+            Assign(illumn + __k * 36, 36, __text + 138264 /* "SUN" */, 3);
         }
-        Assign(obsrvr, 36, _text + 102184 /* "X" */, 1);
-        for (var _k = 1; _k < 4; _k++)
+        Assign(obsrvr, 36, __text + 102184 /* "X" */, 1);
+        for (var __k = 1; __k < 4; __k++)
         {
-            Assign(obsrvr + _k * 36, 36, _text + 179448 /* "BETA" */, 4);
+            Assign(obsrvr + __k * 36, 36, __text + 179448 /* "BETA" */, 4);
         }
-        Assign(obsrvr + 144, 36, _text + 219176 /* "ALPHA" */, 5);
-        Assign(obsrvr + 180, 36, _text + 138264 /* "SUN" */, 3);
-        _state_F_ZZGFPAU = _state;
-        return _state;
+        Assign(obsrvr + 144, 36, __text + 219176 /* "ALPHA" */, 5);
+        Assign(obsrvr + 180, 36, __text + 138264 /* "SUN" */, 3);
+        _state_F_ZZGFPAU = __state;
+        return __state;
     }
 
     private static void _F_ZZGFPAU_passes_UDF(object target, double* a1, double* a2)
@@ -212,32 +212,32 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nxcorr = 4;
         const int abatsz = 6;
         const int nrcorr = 5;
-        byte* _state = _state_F_ZZGFPAU;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFPAU;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFPAU();
+            __state = _load_F_ZZGFPAU();
         }
-        byte* rcorr = _state + 0;
-        byte* xcorr = _state + 25;
-        byte* target = _state + 48;
-        byte* illumn = _state + 264;
-        byte* obsrvr = _state + 480;
-        byte* _locals = _region.Start + 1024;
+        byte* rcorr = __state + 0;
+        byte* xcorr = __state + 25;
+        byte* target = __state + 48;
+        byte* illumn = __state + 264;
+        byte* obsrvr = __state + 480;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[400];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[400];
+            __locals = __onStack;
         }
-        byte* abcorr = _locals + 120;
-        byte* xabcor = _locals + 125;
-        byte* targ = _locals + 130;
-        byte* illum = _locals + 166;
-        byte* obs = _locals + 202;
-        byte* txt = _locals + 238;
+        byte* abcorr = __locals + 120;
+        byte* xabcor = __locals + 125;
+        byte* targ = __locals + 130;
+        byte* illum = __locals + 166;
+        byte* obs = __locals + 202;
+        byte* txt = __locals + 238;
         double et = 0;
         double rvl = 0;
         int handle = 0;
@@ -249,37 +249,37 @@ public unsafe partial class TSpiceMain
         int ytarg = 0;
         int yillum = 0;
         int yobs = 0;
-        int* xablk = (int*)_locals;
-        int* ablk = (int*)(_locals + 60);
+        int* xablk = (int*)__locals;
+        int* ablk = (int*)(__locals + 60);
         int decres = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 523936 /* "F_ZZGFPAU" */, 9);
+        _TestUtil.TOPEN(__text + 523936 /* "F_ZZGFPAU" */, 9);
 
         //
         // Case 1: Create test kernels.
         //
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil._NATPCK_core(_text + 225912 /* PCK = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATPCK_core(__text + 225912 /* PCK = "nat.pck" */, 7, Arg(&__i1, 0), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 225912 /* PCK = "nat.pck" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 225912 /* PCK = "nat.pck" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._NATSPK_core(_text + 271160 /* SPK = "nat.spk" */, 7, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATSPK_core(__text + 271160 /* SPK = "nat.spk" */, 7, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 271160 /* SPK = "nat.spk" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 271160 /* SPK = "nat.spk" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Case 2: Invalid body names.
@@ -292,15 +292,15 @@ public unsafe partial class TSpiceMain
             Assign(illum, 36, illumn + (i - 1) * 36, 36);
             Assign(obs, 36, obsrvr + (i - 1) * 36, 36);
 
-            Assign(txt, 160, _text + 271184 /* "Invalid body name test. TARG = #, ILLUM = #, OBS = #" */, 52);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, illum, 36, txt, 160);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
+            Assign(txt, 160, __text + 271184 /* "Invalid body name test. TARG = #, ILLUM = #, OBS = #" */, 52);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, targ, 36, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, illum, 36, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, obs, 36, txt, 160);
 
             _TestUtil.TCASE(txt, 160);
 
             _SpiceLib.ZZGFPAIN(targ, 36, illum, 36, abcorr, 5, obs, 36);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         }
 
         //
@@ -318,13 +318,13 @@ public unsafe partial class TSpiceMain
         {
             Assign(abcorr, 5, xcorr + (i - 1) * 5, 5);
 
-            Assign(txt, 160, _text + 271240 /* "Invalid aberration correction. ABCOR = #" */, 40);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
+            Assign(txt, 160, __text + 271240 /* "Invalid aberration correction. ABCOR = #" */, 40);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
 
             _TestUtil.TCASE(txt, 160);
 
             _SpiceLib.ZZGFPAIN(targ, 36, illum, 36, abcorr, 5, obs, 36);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         }
 
         //
@@ -342,15 +342,15 @@ public unsafe partial class TSpiceMain
             Assign(illum, 36, illumn + (i - 1) * 36, 36);
             Assign(obs, 36, obsrvr + (i - 1) * 36, 36);
 
-            Assign(txt, 160, _text + 271288 /* "Not distinct body name test. TARG = #, ILLUM = #, OBS = #" */, 57);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, illum, 36, txt, 160);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
+            Assign(txt, 160, __text + 271288 /* "Not distinct body name test. TARG = #, ILLUM = #, OBS = #" */, 57);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, targ, 36, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, illum, 36, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, obs, 36, txt, 160);
 
             _TestUtil.TCASE(txt, 160);
 
             _SpiceLib.ZZGFPAIN(targ, 36, illum, 36, abcorr, 5, obs, 36);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         }
 
         //
@@ -363,13 +363,13 @@ public unsafe partial class TSpiceMain
         Assign(abcorr, 5, rcorr, 5);
 
         _SpiceLib.BODS2C(targ, 36, &ytarg, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.BODS2C(illum, 36, &yillum, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.BODS2C(obs, 36, &yobs, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Aberration correction NONE.
@@ -381,11 +381,11 @@ public unsafe partial class TSpiceMain
             xablk[j - 1] = 0;
         }
 
-        Assign(txt, 160, _text + 523952 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, illum, 36, txt, 160);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
+        Assign(txt, 160, __text + 523952 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, targ, 36, txt, 160);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, illum, 36, txt, 160);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, obs, 36, txt, 160);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
 
         _TestUtil.TCASE(txt, 160);
 
@@ -393,18 +393,18 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZGFPAX(&xtarg, &xillum, xabcor, 5, &xobs, xablk);
 
-        _TestUtil._CHCKSI_core(_text + 524048 /* "TARG X vs Y" */, 11, &xtarg, _text + 1192 /* "=" */, 1, &ytarg, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 524064 /* "ILLUM X vs Y" */, 12, &xillum, _text + 1192 /* "=" */, 1, &yillum, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 524080 /* "OBS X vs Y" */, 10, &xobs, _text + 1192 /* "=" */, 1, &yobs, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 524048 /* "TARG X vs Y" */, 11, &xtarg, __text + 1192 /* "=" */, 1, &ytarg, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 524064 /* "ILLUM X vs Y" */, 12, &xillum, __text + 1192 /* "=" */, 1, &yillum, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 524080 /* "OBS X vs Y" */, 10, &xobs, __text + 1192 /* "=" */, 1, &yobs, Arg(&__i1, 0), ok);
 
         _SpiceLib.UCASE(abcorr, 5, abcorr, 5);
-        _TestUtil._CHCKSC_core(_text + 524096 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
+        _TestUtil._CHCKSC_core(__text + 524096 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, __text + 1192 /* "=" */, 1, abcorr, 5, ok);
 
         _SpiceLib.ZZVALCOR(abcorr, 5, ablk);
 
         for (j = 1; j <= abatsz; j += 1)
         {
-            _TestUtil._CHCKSL_core(_text + 524120 /* "ABLK" */, 4, &xablk[j - 1], &ablk[j - 1], ok);
+            _TestUtil._CHCKSL_core(__text + 524120 /* "ABLK" */, 4, &xablk[j - 1], &ablk[j - 1], ok);
         }
 
         //
@@ -419,26 +419,26 @@ public unsafe partial class TSpiceMain
                 xablk[j - 1] = 0;
             }
 
-            Assign(txt, 160, _text + 523952 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, illum, 36, txt, 160);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
+            Assign(txt, 160, __text + 523952 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, targ, 36, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, illum, 36, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, obs, 36, txt, 160);
 
             Assign(abcorr, 5, rcorr + (i - 1) * 5, 5);
 
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
 
             _SpiceLib.ZZVALCOR(abcorr, 5, ablk);
 
             _TestUtil.TCASE(txt, 160);
 
             _SpiceLib.ZZGFPAIN(targ, 36, illum, 36, abcorr, 5, obs, 36);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.ZZGFPAX(&xtarg, &xillum, xabcor, 5, &xobs, xablk);
 
             _SpiceLib.UCASE(abcorr, 5, abcorr, 5);
-            _TestUtil._CHCKSC_core(_text + 524128 /* "ABCORR vs Y" */, 11, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
+            _TestUtil._CHCKSC_core(__text + 524128 /* "ABCORR vs Y" */, 11, xabcor, 5, __text + 1192 /* "=" */, 1, abcorr, 5, ok);
 
             for (j = 1; j <= abatsz; j += 1)
             {
@@ -458,9 +458,9 @@ public unsafe partial class TSpiceMain
         // Confirm the phase angle decreases prior to occultation
         // and increases post occultation.
         //
-        Assign(targ, 36, _text + 219176 /* "ALPHA" */, 5);
-        Assign(illum, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(obs, 36, _text + 179448 /* "BETA" */, 4);
+        Assign(targ, 36, __text + 219176 /* "ALPHA" */, 5);
+        Assign(illum, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(obs, 36, __text + 179448 /* "BETA" */, 4);
 
         //
         // Loop over all aberration corrections.
@@ -469,8 +469,8 @@ public unsafe partial class TSpiceMain
         {
             Assign(abcorr, 5, rcorr + (i - 1) * 5, 5);
 
-            Assign(txt, 160, _text + 524144 /* "Phase angle decreasing prior and increasing post occultaion. ABCORR = #." */, 72);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
+            Assign(txt, 160, __text + 524144 /* "Phase angle decreasing prior and increasing post occultaion. ABCORR = #." */, 72);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
 
             _TestUtil.TCASE(txt, 160);
 
@@ -485,7 +485,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ZZGFPAGQ(&et, &rvl);
             _SpiceLib.ZZGFPADC((void*)(delegate*<object, double*, double*, void>)&_F_ZZGFPAU_passes_UDF, _SpiceLib, &et, &decres);
 
-            _TestUtil._CHCKSL_core(txt, 160, &decres, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(txt, 160, &decres, Arg(&__i1, 1), ok);
 
             //
             // Ten minutes post to start of occultation.
@@ -494,21 +494,21 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ZZGFPAGQ(&et, &rvl);
             _SpiceLib.ZZGFPADC((void*)(delegate*<object, double*, double*, void>)&_F_ZZGFPAU_passes_UDF, _SpiceLib, &et, &decres);
 
-            _TestUtil._CHCKSL_core(txt, 160, &decres, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSL_core(txt, 160, &decres, Arg(&__i1, 0), ok);
         }
 
         //
         // Case N:
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 225912 /* PCK = "nat.pck" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 225912 /* PCK = "nat.pck" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 271160 /* SPK = "nat.spk" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 271160 /* SPK = "nat.spk" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -519,14 +519,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFPAU_scoped(int* ok)
     {
         // F_ZZGFPAU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZGFPAU_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

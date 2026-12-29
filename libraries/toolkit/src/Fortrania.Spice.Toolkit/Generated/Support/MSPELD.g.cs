@@ -205,102 +205,102 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int loc = 0;
-        byte* _locals = _region.Start + 1880;
+        byte* __locals = _region.Start + 1880;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        byte* diagns = _locals;
-        byte* first = _locals + 12;
-        byte* last = _locals + 28;
-        int _i1 = 0;
+        byte* diagns = __locals;
+        byte* first = __locals + 12;
+        byte* last = __locals + 28;
+        int __i1 = 0;
         _MATCHE_core(word, word_len, guess, guess_len, diagns, 12, &loc);
 
-        if (IsEqual(diagns, 12, _text + 49632 /* "IDENTITY" */, 8))
+        if (IsEqual(diagns, 12, __text + 49632 /* "IDENTITY" */, 8))
         {
-            Assign(cause, cause_len, _text + 48 /* " " */, 1);
+            Assign(cause, cause_len, __text + 48 /* " " */, 1);
         }
-        else if (IsEqual(diagns, 12, _text + 49656 /* "TRANSPOSE" */, 9))
+        else if (IsEqual(diagns, 12, __text + 49656 /* "TRANSPOSE" */, 9))
         {
             _SpiceLib._INTORD_core(&loc, first, 16);
-            _SpiceLib._INTORD_core(Arg(&_i1, loc + 1), last, 16);
+            _SpiceLib._INTORD_core(Arg(&__i1, loc + 1), last, 16);
 
             _SpiceLib.LCASE(first, 16, first, 16);
             _SpiceLib.LCASE(last, 16, last, 16);
 
-            Assign(cause, cause_len, _text + 50112 /* "It appears that you have transposed the " */, 40);
+            Assign(cause, cause_len, __text + 50112 /* "It appears that you have transposed the " */, 40);
 
-            _SpiceLib.SUFFIX(first, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50160 /* "and" */, 3, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(last, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50168 /* "letters of" */, 10, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(guess, guess_len, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50184 /* "(the letters" */, 12, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(guess + loc - 1, 1, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50160 /* "and" */, 3, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(guess + loc + 1 - 1, 1, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50200 /* ")." */, 2, Arg(&_i1, 0), cause, cause_len);
+            _SpiceLib.SUFFIX(first, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50160 /* "and" */, 3, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(last, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50168 /* "letters of" */, 10, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess, guess_len, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50184 /* "(the letters" */, 12, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess + loc - 1, 1, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50160 /* "and" */, 3, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess + loc + 1 - 1, 1, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50200 /* ")." */, 2, Arg(&__i1, 0), cause, cause_len);
         }
-        else if (IsEqual(diagns, 12, _text + 49680 /* "INSERT" */, 6))
+        else if (IsEqual(diagns, 12, __text + 49680 /* "INSERT" */, 6))
         {
             _SpiceLib._INTORD_core(&loc, first, 16);
             _SpiceLib.LCASE(first, 16, first, 16);
 
-            Assign(cause, cause_len, _text + 50208 /* "It appears that you have left out the " */, 38);
+            Assign(cause, cause_len, __text + 50208 /* "It appears that you have left out the " */, 38);
 
-            _SpiceLib.SUFFIX(first, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50248 /* "letter of " */, 10, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(guess, guess_len, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50264 /* ". (The " */, 7, Arg(&_i1, 0), cause, cause_len);
-            _SpiceLib.SUFFIX(first, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50272 /* "letter should be " */, 17, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(guess + loc - 1, 1, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50296 /* ".)" */, 2, Arg(&_i1, 0), cause, cause_len);
+            _SpiceLib.SUFFIX(first, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50248 /* "letter of " */, 10, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess, guess_len, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50264 /* ". (The " */, 7, Arg(&__i1, 0), cause, cause_len);
+            _SpiceLib.SUFFIX(first, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50272 /* "letter should be " */, 17, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess + loc - 1, 1, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50296 /* ".)" */, 2, Arg(&__i1, 0), cause, cause_len);
         }
-        else if (IsEqual(diagns, 12, _text + 49672 /* "REPLACE" */, 7))
+        else if (IsEqual(diagns, 12, __text + 49672 /* "REPLACE" */, 7))
         {
             _SpiceLib._INTORD_core(&loc, first, 16);
             _SpiceLib.LCASE(first, 16, first, 16);
 
-            Assign(cause, cause_len, _text + 50304 /* "It appears that you have mistyped the " */, 38);
+            Assign(cause, cause_len, __text + 50304 /* "It appears that you have mistyped the " */, 38);
 
-            _SpiceLib.SUFFIX(first, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50248 /* "letter of " */, 10, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(guess, guess_len, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50264 /* ". (The " */, 7, Arg(&_i1, 0), cause, cause_len);
-            _SpiceLib.SUFFIX(first, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50272 /* "letter should be " */, 17, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(guess + loc - 1, 1, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50344 /* ". You have " */, 11, Arg(&_i1, 0), cause, cause_len);
-            _SpiceLib.SUFFIX(word + loc - 1, 1, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50360 /* "instead.)" */, 9, Arg(&_i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(first, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50248 /* "letter of " */, 10, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess, guess_len, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50264 /* ". (The " */, 7, Arg(&__i1, 0), cause, cause_len);
+            _SpiceLib.SUFFIX(first, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50272 /* "letter should be " */, 17, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess + loc - 1, 1, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50344 /* ". You have " */, 11, Arg(&__i1, 0), cause, cause_len);
+            _SpiceLib.SUFFIX(word + loc - 1, 1, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50360 /* "instead.)" */, 9, Arg(&__i1, 1), cause, cause_len);
         }
-        else if (IsEqual(diagns, 12, _text + 49648 /* "REMOVE" */, 6))
+        else if (IsEqual(diagns, 12, __text + 49648 /* "REMOVE" */, 6))
         {
             _SpiceLib._INTORD_core(&loc, first, 16);
             _SpiceLib.LCASE(first, 16, first, 16);
 
-            Assign(cause, cause_len, _text + 50376 /* "It appears that you have an extra letter at the " */, 48);
+            Assign(cause, cause_len, __text + 50376 /* "It appears that you have an extra letter at the " */, 48);
 
-            _SpiceLib.SUFFIX(first, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50248 /* "letter of " */, 10, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(word, word_len, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50264 /* ". (The " */, 7, Arg(&_i1, 0), cause, cause_len);
-            _SpiceLib.SUFFIX(first, 16, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50432 /* "letter " */, 7, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(word + loc - 1, 1, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50440 /* "should be removed.)" */, 19, Arg(&_i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(first, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50248 /* "letter of " */, 10, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(word, word_len, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50264 /* ". (The " */, 7, Arg(&__i1, 0), cause, cause_len);
+            _SpiceLib.SUFFIX(first, 16, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50432 /* "letter " */, 7, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(word + loc - 1, 1, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50440 /* "should be removed.)" */, 19, Arg(&__i1, 1), cause, cause_len);
         }
         else
         {
-            Assign(cause, cause_len, _text + 50464 /* "I believe you meant " */, 20);
+            Assign(cause, cause_len, __text + 50464 /* "I believe you meant " */, 20);
 
-            _SpiceLib.SUFFIX(guess, guess_len, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50488 /* ".  However, the actual spelling " */, 32, Arg(&_i1, 1), cause, cause_len);
-            _SpiceLib.SUFFIX(_text + 50528 /* "error is not a simple one.      " */, 32, Arg(&_i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(guess, guess_len, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50488 /* ".  However, the actual spelling " */, 32, Arg(&__i1, 1), cause, cause_len);
+            _SpiceLib.SUFFIX(__text + 50528 /* "error is not a simple one.      " */, 32, Arg(&__i1, 1), cause, cause_len);
         }
 
         return;
@@ -310,14 +310,14 @@ public unsafe partial class Support
     private void _MSPELD_scoped(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
     {
         // MSPELD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MSPELD_core(word, word_len, guess, guess_len, cause, cause_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DIAGS2()
     {
-        byte* _state = _stateMemory.Allocate(32);
-        double* ident = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(32);
+        double* ident = (double*)(__state + 0);
         ident[0] = 1.0;
         ident[3] = 1.0;
-        _state_DIAGS2 = _state;
-        return _state;
+        _state_DIAGS2 = __state;
+        return __state;
     }
 
     // $Procedure DIAGS2   ( Diagonalize symmetric 2x2 matrix )
@@ -397,32 +397,32 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_DIAGS2;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_DIAGS2;
+        if (__state == null)
         {
-            _state = _load_DIAGS2();
+            __state = _load_DIAGS2();
         }
-        double* ident = (double*)(_state + 0);
+        double* ident = (double*)(__state + 0);
         double a = 0;
         double b = 0;
         double c = 0;
-        byte* _locals = _region.Start + 17424;
+        byte* __locals = _region.Start + 17424;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        double* eigvec = (double*)_locals;
-        double* root1 = (double*)(_locals + 16);
-        double* root2 = (double*)(_locals + 32);
+        double* eigvec = (double*)__locals;
+        double* root1 = (double*)(__locals + 16);
+        double* root2 = (double*)(__locals + 32);
         double scale = 0;
         double tmpd = 0;
-        double* tmpv = (double*)(_locals + 48);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* tmpv = (double*)(__locals + 48);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -433,7 +433,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 37672 /* "DIAGS2" */, 6);
+            _CHKIN_core(__text + 37672 /* "DIAGS2" */, 6);
         }
 
         //
@@ -443,8 +443,8 @@ public unsafe partial class SpiceLib
 
         if (symmat[2] == 0.0)
         {
-            MOVED(ident, Arg(&_i1, 4), rotate);
-            MOVED(symmat, Arg(&_i1, 4), diag);
+            MOVED(ident, Arg(&__i1, 4), rotate);
+            MOVED(symmat, Arg(&__i1, 4), diag);
 
             //
             // Explicitly zero out the (2,1) entry of DIAG, since DIAG is
@@ -452,7 +452,7 @@ public unsafe partial class SpiceLib
             //
             diag[1] = 0.0;
 
-            _CHKOUT_core(_text + 37672 /* "DIAGS2" */, 6);
+            _CHKOUT_core(__text + 37672 /* "DIAGS2" */, 6);
             return;
         }
 
@@ -481,7 +481,7 @@ public unsafe partial class SpiceLib
         //      x   -  ( A + C ) x  +  ( AC - B )  =   0.
         //
         //
-        RQUAD(Arg(&_d1, 1.0), Arg(&_d2, -(a + c)), Arg(&_d3, a * c - b * b), root1, root2);
+        RQUAD(Arg(&__d1, 1.0), Arg(&__d2, -(a + c)), Arg(&__d3, a * c - b * b), root1, root2);
 
         //
         // ROOT1 is the root corresponding to the positive discriminant term;
@@ -599,8 +599,8 @@ public unsafe partial class SpiceLib
             //
             // Unitize the eigenvector.
             //
-            VHATG(eigvec, Arg(&_i1, 2), tmpv);
-            MOVED(tmpv, Arg(&_i1, 2), eigvec);
+            VHATG(eigvec, Arg(&__i1, 2), tmpv);
+            MOVED(tmpv, Arg(&__i1, 2), eigvec);
 
             rotate[0] = eigvec[1];
             rotate[1] = -eigvec[0];
@@ -629,8 +629,8 @@ public unsafe partial class SpiceLib
             //
             // Unitize the eigenvector.
             //
-            VHATG(eigvec, Arg(&_i1, 2), tmpv);
-            MOVED(tmpv, Arg(&_i1, 2), eigvec);
+            VHATG(eigvec, Arg(&__i1, 2), tmpv);
+            MOVED(tmpv, Arg(&__i1, 2), eigvec);
 
             rotate[0] = eigvec[0];
             rotate[1] = eigvec[1];
@@ -644,7 +644,7 @@ public unsafe partial class SpiceLib
         diag[0] = diag[0] * scale;
         diag[3] = diag[3] * scale;
 
-        _CHKOUT_core(_text + 37672 /* "DIAGS2" */, 6);
+        _CHKOUT_core(__text + 37672 /* "DIAGS2" */, 6);
         return;
     }
 
@@ -652,14 +652,14 @@ public unsafe partial class SpiceLib
     private void _DIAGS2_scoped(double* symmat, double* diag, double* rotate)
     {
         // DIAGS2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DIAGS2_core(symmat, diag, rotate);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

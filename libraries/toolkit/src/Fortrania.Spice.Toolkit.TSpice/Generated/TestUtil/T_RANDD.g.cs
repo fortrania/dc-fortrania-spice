@@ -194,7 +194,7 @@ public unsafe partial class TestUtil
         // Other functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double t_randd = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lower_value = *lower;
@@ -213,7 +213,7 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 195888 /* "T_RANDD" */, 7);
+            _SpiceLib.CHKIN(__text + 195888 /* "T_RANDD" */, 7);
         }
 
         //
@@ -221,12 +221,12 @@ public unsafe partial class TestUtil
         //
         if (lower_value > *upper)
         {
-            _SpiceLib.SETMSG(_text + 195896 /* "Lower, upper bounds are:  #  #. " */, 32);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, lower);
+            _SpiceLib.SETMSG(__text + 195896 /* "Lower, upper bounds are:  #  #. " */, 32);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, lower);
             lower_value = *lower;
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, upper);
-            _SpiceLib.SIGERR(_text + 195936 /* "SPICE(INVALIDBOUNDS)" */, 20);
-            _SpiceLib.CHKOUT(_text + 195888 /* "T_RANDD" */, 7);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, upper);
+            _SpiceLib.SIGERR(__text + 195936 /* "SPICE(INVALIDBOUNDS)" */, 20);
+            _SpiceLib.CHKOUT(__text + 195888 /* "T_RANDD" */, 7);
             return t_randd;
         }
 
@@ -236,7 +236,7 @@ public unsafe partial class TestUtil
         //
         t_randd = lower_value + (*upper - lower_value) * T_URAND(seed);
 
-        _SpiceLib.CHKOUT(_text + 195888 /* "T_RANDD" */, 7);
+        _SpiceLib.CHKOUT(__text + 195888 /* "T_RANDD" */, 7);
         return t_randd;
     }
 }

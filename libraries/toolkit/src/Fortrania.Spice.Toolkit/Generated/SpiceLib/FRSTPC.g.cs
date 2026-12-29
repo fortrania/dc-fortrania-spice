@@ -194,8 +194,8 @@ public unsafe partial class SpiceLib
         // Look for the first character in the range [33,126], and return
         // its index.
         //
-        int _last1 = string_len;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = string_len;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (((int)(@string + i - 1)[0] >= 33) && ((int)(@string + i - 1)[0] <= 126))
             {

@@ -213,11 +213,11 @@ public unsafe partial class SpiceLib
         double zeta = 0;
         double z = 0;
         double theta = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // No check-in required; this routine does not participate in
@@ -239,6 +239,6 @@ public unsafe partial class SpiceLib
         //
         // Now compute the precession matrix.
         //
-        EUL2M(Arg(&_d1, -z), &theta, Arg(&_d2, -zeta), Arg(&_i1, 3), Arg(&_i2, 2), Arg(&_i3, 3), precm);
+        EUL2M(Arg(&__d1, -z), &theta, Arg(&__d2, -zeta), Arg(&__i1, 3), Arg(&__i2, 2), Arg(&__i3, 3), precm);
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SUBPT()
     {
-        byte* _state = _stateMemory.Allocate(136);
-        int* first = (int*)(_state + 132);
+        byte* __state = _stateMemory.Allocate(136);
+        int* first = (int*)(__state + 132);
         first[0] = 1;
-        _state_SUBPT = _state;
-        return _state;
+        _state_SUBPT = __state;
+        return __state;
     }
 
     // $Procedure SUBPT ( Sub-observer point )
@@ -570,33 +570,33 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_SUBPT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SUBPT;
+        if (__state == null)
         {
-            _state = _load_SUBPT();
+            __state = _load_SUBPT();
         }
-        double* origin = (double*)(_state + 0);
-        int* svctr1 = (int*)(_state + 24);
-        byte* svtarg = _state + 32;
-        int* svtcde = (int*)(_state + 68);
-        int* svfnd1 = (int*)(_state + 72);
-        int* svctr2 = (int*)(_state + 76);
-        byte* svobsr = _state + 88;
-        int* svobsc = (int*)(_state + 124);
-        int* svfnd2 = (int*)(_state + 128);
-        int* first = (int*)(_state + 132);
-        byte* _locals = _region.Start;
+        double* origin = (double*)(__state + 0);
+        int* svctr1 = (int*)(__state + 24);
+        byte* svtarg = __state + 32;
+        int* svtcde = (int*)(__state + 68);
+        int* svfnd1 = (int*)(__state + 72);
+        int* svctr2 = (int*)(__state + 76);
+        byte* svobsr = __state + 88;
+        int* svobsc = (int*)(__state + 124);
+        int* svfnd2 = (int*)(__state + 128);
+        int* first = (int*)(__state + 132);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[176];
+            __locals = __onStack;
         }
-        byte* frname = _locals + 96;
+        byte* frname = __locals + 96;
         double lt = 0;
-        double* pos = (double*)_locals;
-        double* radii = (double*)(_locals + 24);
-        double* tstate = (double*)(_locals + 48);
+        double* pos = (double*)__locals;
+        double* radii = (double*)(__locals + 24);
+        double* tstate = (double*)(__locals + 48);
         int frcode = 0;
         int obscde = 0;
         int trgcde = 0;
@@ -614,7 +614,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 130264 /* "SUBPT" */, 5);
+            _CHKIN_core(__text + 130264 /* "SUBPT" */, 5);
         }
 
         //
@@ -640,10 +640,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+            SETMSG(__text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
             *first = first_value;
             return;
         }
@@ -655,10 +655,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+            SETMSG(__text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
             *first = first_value;
             return;
         }
@@ -669,10 +669,10 @@ public unsafe partial class SpiceLib
         //
         if (obscde == trgcde)
         {
-            SETMSG(_text + 129216 /* "In computing the sub-observer point, the observing body and target body are the same. Both are #." */, 97);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+            SETMSG(__text + 129216 /* "In computing the sub-observer point, the observing body and target body are the same. Both are #." */, 97);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
             *first = first_value;
             return;
         }
@@ -684,7 +684,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+            _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
             *first = first_value;
             return;
         }
@@ -698,10 +698,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 72488 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+            SETMSG(__text + 72488 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
             *first = first_value;
             return;
         }
@@ -743,14 +743,14 @@ public unsafe partial class SpiceLib
         // Find the sub-point and "altitude" (distance from observer to
         // sub-point) using the specified geometric definition.
         //
-        if (EQSTR(method, method_len, _text + 130272 /* "Near point" */, 10))
+        if (EQSTR(method, method_len, __text + 130272 /* "Near point" */, 10))
         {
             //
             // Locate the nearest point to the observer on the target.
             //
             _NEARPT_core(pos, &radii[0], &radii[1], &radii[2], spoint, alt);
         }
-        else if (EQSTR(method, method_len, _text + 130288 /* "Intercept" */, 9))
+        else if (EQSTR(method, method_len, __text + 130288 /* "Intercept" */, 9))
         {
             _SURFPT_core(origin, pos, &radii[0], &radii[1], &radii[2], spoint, &found);
 
@@ -761,9 +761,9 @@ public unsafe partial class SpiceLib
             //
             if (!(found != 0))
             {
-                SETMSG(_text + 130304 /* "Call to SURFPT returned FOUND=FALSE even though vertex of ray is at target center. This indicates a bug. Please contact NAIF." */, 125);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+                SETMSG(__text + 130304 /* "Call to SURFPT returned FOUND=FALSE even though vertex of ray is at target center. This indicates a bug. Please contact NAIF." */, 125);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
                 *first = first_value;
                 return;
             }
@@ -775,15 +775,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 130432 /* "The computation method # was not recognized. Allowed values are \"Near point\" and \"Intercept.\"" */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 130528 /* "SPICE(DUBIOUSMETHOD)" */, 20);
-            _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+            SETMSG(__text + 130432 /* "The computation method # was not recognized. Allowed values are \"Near point\" and \"Intercept.\"" */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 130528 /* "SPICE(DUBIOUSMETHOD)" */, 20);
+            _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
             *first = first_value;
             return;
         }
 
-        _CHKOUT_core(_text + 130264 /* "SUBPT" */, 5);
+        _CHKOUT_core(__text + 130264 /* "SUBPT" */, 5);
         *first = first_value;
         return;
     }
@@ -792,14 +792,14 @@ public unsafe partial class SpiceLib
     private void _SUBPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* alt)
     {
         // SUBPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SUBPT_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, alt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

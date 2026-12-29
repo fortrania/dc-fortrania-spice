@@ -237,7 +237,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int @int = 3;
         const int pgsizi = 256;
@@ -247,14 +247,14 @@ public unsafe partial class SpiceLib
         const int sdscsz = 24;
         const int cdscsz = 11;
         const int ixpidx = 7;
-        byte* _locals = _region.Start + 144;
+        byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2072];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2072];
+            __locals = __onStack;
         }
-        byte* column = _locals + 2040;
-        int* adrbuf = (int*)_locals;
+        byte* column = __locals + 2040;
+        int* adrbuf = (int*)__locals;
         int bufptr = 0;
         int @class = 0;
         int colidx = 0;
@@ -263,7 +263,7 @@ public unsafe partial class SpiceLib
         int i = 0;
         int idxtyp = 0;
         int p = 0;
-        int* page = (int*)(_locals + 1016);
+        int* page = (int*)(__locals + 1016);
         int pbase = 0;
         int mbase = 0;
         int n = 0;
@@ -277,8 +277,8 @@ public unsafe partial class SpiceLib
         int tree = 0;
         int indexd = 0;
         int nullok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 178000 /* "ZZEKAC01" */, 8);
+            _CHKIN_core(__text + 178000 /* "ZZEKAC01" */, 8);
         }
 
         //
@@ -310,11 +310,11 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            SETMSG(_text + 178016 /* "Column class code # found in descriptor for column #.  Class should be 1." */, 73);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-            _CHKOUT_core(_text + 178000 /* "ZZEKAC01" */, 8);
+            SETMSG(__text + 178016 /* "Column class code # found in descriptor for column #.  Class should be 1." */, 73);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+            _CHKOUT_core(__text + 178000 /* "ZZEKAC01" */, 8);
             return;
         }
 
@@ -326,11 +326,11 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            SETMSG(_text + 178096 /* "Index type code # found in descriptor for column #.  Code should be 1." */, 70);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &idxtyp);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            SIGERR(_text + 178168 /* "SPICE(UNRECOGNIZEDTYPE)" */, 23);
-            _CHKOUT_core(_text + 178000 /* "ZZEKAC01" */, 8);
+            SETMSG(__text + 178096 /* "Index type code # found in descriptor for column #.  Code should be 1." */, 70);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &idxtyp);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            SIGERR(__text + 178168 /* "SPICE(UNRECOGNIZEDTYPE)" */, 23);
+            _CHKOUT_core(__text + 178000 /* "ZZEKAC01" */, 8);
             return;
         }
 
@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         // Push the column's ordinal index on the stack.  This allows us
         // to identify the column the addresses belong to.
         //
-        ZZEKSPSH(Arg(&_i1, 1), &colidx);
+        ZZEKSPSH(Arg(&__i1, 1), &colidx);
 
         //
         // Find the number of rows in the segment.
@@ -357,8 +357,8 @@ public unsafe partial class SpiceLib
             //
             nnull = 0;
 
-            int _last1 = nrows;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = nrows;
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (nlflgs[i - 1] != 0)
                 {
@@ -379,8 +379,8 @@ public unsafe partial class SpiceLib
             // There's some data to write, so allocate a page.  Also
             // prepare a data buffer to be written out as a page.
             //
-            ZZEKAPS(handle, segdsc, Arg(&_i1, @int), Arg(&_i2, 0), &p, &pbase);
-            CLEARI(Arg(&_i1, pgsizi), page);
+            ZZEKAPS(handle, segdsc, Arg(&__i1, @int), Arg(&__i2, 0), &p, &pbase);
+            CLEARI(Arg(&__i1, pgsizi), page);
         }
 
         //
@@ -456,8 +456,8 @@ public unsafe partial class SpiceLib
                 //
                 if (nwrite < ndata)
                 {
-                    ZZEKAPS(handle, segdsc, Arg(&_i1, @int), Arg(&_i2, 0), &p, &pbase);
-                    CLEARI(Arg(&_i1, pgsizi), page);
+                    ZZEKAPS(handle, segdsc, Arg(&__i1, @int), Arg(&__i2, 0), &p, &pbase);
+                    CLEARI(Arg(&__i1, pgsizi), page);
 
                     n = 0;
                     to = 1;
@@ -477,8 +477,8 @@ public unsafe partial class SpiceLib
         {
             ZZEKORDI(ivals, &nullok, nlflgs, &nrows, wkindx);
 
-            int _last2 = nrows;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nrows;
+            for (i = 1; i <= __last2; i += 1)
             {
                 wkindx[i - 1] = rcptrs[wkindx[i - 1] - 1];
             }
@@ -493,10 +493,10 @@ public unsafe partial class SpiceLib
             mbase = segdsc[2];
             dscbas = mbase + sdscsz + (colidx - 1) * cdscsz;
 
-            DASUDI(handle, Arg(&_i1, dscbas + ixpidx), Arg(&_i2, dscbas + ixpidx), &tree);
+            DASUDI(handle, Arg(&__i1, dscbas + ixpidx), Arg(&__i2, dscbas + ixpidx), &tree);
         }
 
-        _CHKOUT_core(_text + 178000 /* "ZZEKAC01" */, 8);
+        _CHKOUT_core(__text + 178000 /* "ZZEKAC01" */, 8);
         return;
     }
 
@@ -504,14 +504,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKAC01_scoped(int* handle, int* segdsc, int* coldsc, int* ivals, int* nlflgs, int* rcptrs, int* wkindx)
     {
         // ZZEKAC01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKAC01_core(handle, segdsc, coldsc, ivals, nlflgs, rcptrs, wkindx);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -151,37 +151,37 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const double tight = 1E-14;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[680];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[680];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1704;
+        byte* __large = _region.Start + 1704;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[323232];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[323232];
+            __large = __largeOnStack;
         }
-        byte* tcname = _locals + 504;
-        byte* mktxt = _large;
-        byte* fnmpat = _locals + 584;
-        byte* fname = _large + 163200;
-        byte* mknam = _locals + 616;
+        byte* tcname = __locals + 504;
+        byte* mktxt = __large;
+        byte* fnmpat = __locals + 584;
+        byte* fname = __large + 163200;
+        byte* mknam = __locals + 616;
         int i = 0;
-        double* epochs = (double*)_locals;
-        double* states = (double*)(_locals + 16);
-        double* state1 = (double*)(_locals + 112);
-        double* state2 = (double*)(_locals + 160);
-        double* quats = (double*)(_locals + 208);
-        double* avs = (double*)(_locals + 272);
+        double* epochs = (double*)__locals;
+        double* states = (double*)(__locals + 16);
+        double* state1 = (double*)(__locals + 112);
+        double* state2 = (double*)(__locals + 160);
+        double* quats = (double*)(__locals + 208);
+        double* avs = (double*)(__locals + 272);
         double lt = 0;
-        double* mat = (double*)(_locals + 320);
-        double* quat1 = (double*)(_locals + 392);
-        double* quat2 = (double*)(_locals + 424);
+        double* mat = (double*)(__locals + 320);
+        double* quat1 = (double*)(__locals + 392);
+        double* quat2 = (double*)(__locals + 424);
         int handle = 0;
         double clkout = 0;
         int found = 0;
@@ -191,16 +191,16 @@ public unsafe partial class TSpiceMain
         int delker = 0;
         int nmktxt = 0;
         int unit = 0;
-        double* coeffs = (double*)(_locals + 456);
+        double* coeffs = (double*)(__locals + 456);
         int report = 0;
-        byte* _s1 = _locals + 648;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* __s1 = __locals + 648;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Saved values
@@ -213,7 +213,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 116216 /* "F_DDHFTSIZE" */, 11);
+        _TestUtil.TOPEN(__text + 116216 /* "F_DDHFTSIZE" */, 11);
 
         //
         // Set the number of files we will test.
@@ -238,7 +238,7 @@ public unsafe partial class TSpiceMain
         //  REPORT = .TRUE.
         report = 0;
 
-        _T_ELAPSD_core(Arg(&_i1, 0), _text + 116232 /* "no report on first call" */, 23, _text + 116256 /* "total" */, 5);
+        _T_ELAPSD_core(Arg(&__i1, 0), __text + 116232 /* "no report on first call" */, 23, __text + 116256 /* "total" */, 5);
 
         //
         // --- Case: ------------------------------------------------------
@@ -247,18 +247,18 @@ public unsafe partial class TSpiceMain
         //
         //     Make and load CKs.
         //
-        Assign(tcname, 80, _text + 116264 /* "Handle Manager: # CKs" */, 21);
-        _SpiceLib.REPMI(tcname, 80, _text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
+        Assign(tcname, 80, __text + 116264 /* "Handle Manager: # CKs" */, 21);
+        _SpiceLib.REPMI(tcname, 80, __text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
         _TestUtil.TCASE(tcname, 80);
 
         //
         // Make CK names.
         //
-        Assign(fnmpat, 32, _text + 116288 /* "file_ck#.bc" */, 11);
-        int _last1 = maxcnt + 1;
-        for (i = 1; i <= _last1; i += 1)
+        Assign(fnmpat, 32, __text + 116288 /* "file_ck#.bc" */, 11);
+        int __last1 = maxcnt + 1;
+        for (i = 1; i <= __last1; i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 32, _text + 1000 /* "#" */, 1, &i, fname + (i - 1) * 32, 32);
+            _SpiceLib.REPMI(fnmpat, 32, __text + 1000 /* "#" */, 1, &i, fname + (i - 1) * 32, 32);
         }
 
         //
@@ -266,81 +266,81 @@ public unsafe partial class TSpiceMain
         //
         if (makker != 0)
         {
-            _SpiceLib.CLEARD(Arg(&_i1, 8), quats);
-            _SpiceLib.CLEARD(Arg(&_i1, 6), avs);
+            _SpiceLib.CLEARD(Arg(&__i1, 8), quats);
+            _SpiceLib.CLEARD(Arg(&__i1, 6), avs);
 
-            int _last2 = maxcnt;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = maxcnt;
+            for (i = 1; i <= __last2; i += 1)
             {
                 if (_SpiceLib.EXISTS(fname + (i - 1) * 32, 32))
                 {
                     _SpiceLib.DELFIL(fname + (i - 1) * 32, 32);
                 }
 
-                _SpiceLib.CKOPN(fname + (i - 1) * 32, 32, _text + 1072 /* " " */, 1, Arg(&_i1, 0), &handle);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.CKOPN(fname + (i - 1) * 32, 32, __text + 1072 /* " " */, 1, Arg(&__i1, 0), &handle);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 epochs[0] = (double)i - 0.5;
                 epochs[1] = (double)i + 0.5;
 
-                _SpiceLib.ROTATE(Arg(&_d1, i * 0.001 - 0.0005), Arg(&_i1, 1), mat);
+                _SpiceLib.ROTATE(Arg(&__d1, i * 0.001 - 0.0005), Arg(&__i1, 1), mat);
                 _SpiceLib.M2Q(mat, &quats[0]);
 
-                _SpiceLib.ROTATE(Arg(&_d1, i * 0.001 + 0.0005), Arg(&_i1, 1), mat);
+                _SpiceLib.ROTATE(Arg(&__d1, i * 0.001 + 0.0005), Arg(&__i1, 1), mat);
                 _SpiceLib.M2Q(mat, &quats[4]);
 
-                _SpiceLib.CKW03(&handle, &epochs[0], &epochs[1], Arg(&_i1, -999), _text /* "J2000" */, 5, Arg(&_i2, 0), fname + (i - 1) * 32, 32, Arg(&_i3, 2), epochs, quats, avs, Arg(&_i4, 1), &epochs[0]);
+                _SpiceLib.CKW03(&handle, &epochs[0], &epochs[1], Arg(&__i1, -999), __text /* "J2000" */, 5, Arg(&__i2, 0), fname + (i - 1) * 32, 32, Arg(&__i3, 2), epochs, quats, avs, Arg(&__i4, 1), &epochs[0]);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.CKCLS(&handle);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
-        _T_ELAPSD_core(&report, _text + 116304 /* "Making CKs" */, 10, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116304 /* "Making CKs" */, 10, __text + 116320 /* "running" */, 7);
 
         //
         // Load all CKs. Then load the first MAXRLD CKs again to check that
         // they are recongized as known and don't overflow the file table.
         //
-        int _last3 = maxcnt;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = maxcnt;
+        for (i = 1; i <= __last3; i += 1)
         {
             _SpiceLib.FURNSH(fname + (i - 1) * 32, 32);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        int _last4 = maxrld;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = maxrld;
+        for (i = 1; i <= __last4; i += 1)
         {
             _SpiceLib.FURNSH(fname + (i - 1) * 32, 32);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _T_ELAPSD_core(&report, _text + 116328 /* "Loading CKs" */, 11, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116328 /* "Loading CKs" */, 11, __text + 116320 /* "running" */, 7);
 
         //
         // Read CKs. Check rotations.
         //
-        int _last5 = maxcnt;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = maxcnt;
+        for (i = 1; i <= __last5; i += 1)
         {
-            _SpiceLib.CKGP(Arg(&_i1, -999), Arg(&_d1, (double)i), Arg(&_d2, 0.0), _text /* "J2000" */, 5, mat, &clkout, &found);
+            _SpiceLib.CKGP(Arg(&__i1, -999), Arg(&__d1, (double)i), Arg(&__d2, 0.0), __text /* "J2000" */, 5, mat, &clkout, &found);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 116344 /* "CKGP FOUND" */, 10, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 116344 /* "CKGP FOUND" */, 10, &found, Arg(&__i1, 1), ok);
 
             _SpiceLib.M2Q(mat, quat1);
 
-            _SpiceLib.ROTATE(Arg(&_d1, i * 0.001), Arg(&_i1, 1), mat);
+            _SpiceLib.ROTATE(Arg(&__d1, i * 0.001), Arg(&__i1, 1), mat);
             _SpiceLib.M2Q(mat, quat2);
 
-            _TestUtil._CHCKAD_core(_text + 116360 /* "CKGP quaternion" */, 15, quat1, _text + 3432 /* "~" */, 1, quat2, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 116360 /* "CKGP quaternion" */, 15, quat1, __text + 3432 /* "~" */, 1, quat2, Arg(&__i1, 4), Arg(&__d1, tight), ok);
         }
 
-        _T_ELAPSD_core(&report, _text + 116376 /* "Reading CKs" */, 11, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116376 /* "Reading CKs" */, 11, __text + 116320 /* "running" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
@@ -349,14 +349,14 @@ public unsafe partial class TSpiceMain
         //
         if (maxcnt == ftsize)
         {
-            Assign(tcname, 80, _text + 116392 /* "Handle Manager: #+1 CKs" */, 23);
-            _SpiceLib.REPMI(tcname, 80, _text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
+            Assign(tcname, 80, __text + 116392 /* "Handle Manager: #+1 CKs" */, 23);
+            _SpiceLib.REPMI(tcname, 80, __text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
             _TestUtil.TCASE(tcname, 80);
 
             i = maxcnt + 1;
 
-            _SpiceLib.CKOPN(fname + (i - 1) * 32, 32, fname + (i - 1) * 32, 32, Arg(&_i1, 0), &handle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 116416 /* "SPICE(DAFFTFULL)" */, 16, ok);
+            _SpiceLib.CKOPN(fname + (i - 1) * 32, 32, fname + (i - 1) * 32, 32, Arg(&__i1, 0), &handle);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 116416 /* "SPICE(DAFFTFULL)" */, 16, ok);
         }
 
         //
@@ -375,15 +375,15 @@ public unsafe partial class TSpiceMain
 
         if (delker != 0)
         {
-            int _last6 = maxcnt;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = maxcnt;
+            for (i = 1; i <= __last6; i += 1)
             {
                 _SpiceLib.DELFIL(fname + (i - 1) * 32, 32);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
-        _T_ELAPSD_core(&report, _text + 116440 /* "Deleting CKs" */, 12, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116440 /* "Deleting CKs" */, 12, __text + 116320 /* "running" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
@@ -392,22 +392,22 @@ public unsafe partial class TSpiceMain
         //
         //     Make and load SPKs.
         //
-        Assign(tcname, 80, _text + 116456 /* "Handle Manager: # SPKs" */, 22);
-        _SpiceLib.REPMI(tcname, 80, _text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
+        Assign(tcname, 80, __text + 116456 /* "Handle Manager: # SPKs" */, 22);
+        _SpiceLib.REPMI(tcname, 80, __text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
         _TestUtil.TCASE(tcname, 80);
 
         //
         // Make SPK names. Set MK name.
         //
-        Assign(fnmpat, 32, _text + 116480 /* "file_spk#.bsp" */, 13);
+        Assign(fnmpat, 32, __text + 116480 /* "file_spk#.bsp" */, 13);
 
-        int _last7 = maxcnt + 1;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = maxcnt + 1;
+        for (i = 1; i <= __last7; i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 32, _text + 1000 /* "#" */, 1, &i, fname + (i - 1) * 32, 32);
+            _SpiceLib.REPMI(fnmpat, 32, __text + 1000 /* "#" */, 1, &i, fname + (i - 1) * 32, 32);
         }
 
-        Assign(mknam, 32, _text + 116496 /* "file_spks.tm" */, 12);
+        Assign(mknam, 32, __text + 116496 /* "file_spks.tm" */, 12);
 
         //
         // Make SPK files.
@@ -417,25 +417,25 @@ public unsafe partial class TSpiceMain
             //
             // Set initial MK lines.
             //
-            Assign(mktxt, 32, _text + 116512 /* "KPL/MK" */, 6);
-            Assign(mktxt + 1 * 32, 32, _TestUtil.BEGDAT(_s1, 32), 32);
-            Assign(mktxt + 2 * 32, 32, _text + 116520 /* "PATH_SYMBOLS    = (" */, 19);
-            Assign(mktxt + 3 * 32, 32, _text + 116544 /* "'FILE'" */, 6);
-            Assign(mktxt + 4 * 32, 32, _text + 116552 /* "'SPK'" */, 5);
-            Assign(mktxt + 5 * 32, 32, _text + 116560 /* "'BSP'" */, 5);
-            Assign(mktxt + 6 * 32, 32, _text + 116568 /* ")" */, 1);
-            Assign(mktxt + 7 * 32, 32, _text + 116576 /* "PATH_VALUES    = (" */, 18);
-            Assign(mktxt + 8 * 32, 32, _text + 116600 /* "'file'" */, 6);
-            Assign(mktxt + 9 * 32, 32, _text + 116608 /* "'spk'" */, 5);
-            Assign(mktxt + 10 * 32, 32, _text + 116616 /* "'bsp'" */, 5);
-            Assign(mktxt + 11 * 32, 32, _text + 116568 /* ")" */, 1);
-            Assign(mktxt + 12 * 32, 32, _text + 116624 /* "KERNELS_TO_LOAD = (" */, 19);
+            Assign(mktxt, 32, __text + 116512 /* "KPL/MK" */, 6);
+            Assign(mktxt + 1 * 32, 32, _TestUtil.BEGDAT(__s1, 32), 32);
+            Assign(mktxt + 2 * 32, 32, __text + 116520 /* "PATH_SYMBOLS    = (" */, 19);
+            Assign(mktxt + 3 * 32, 32, __text + 116544 /* "'FILE'" */, 6);
+            Assign(mktxt + 4 * 32, 32, __text + 116552 /* "'SPK'" */, 5);
+            Assign(mktxt + 5 * 32, 32, __text + 116560 /* "'BSP'" */, 5);
+            Assign(mktxt + 6 * 32, 32, __text + 116568 /* ")" */, 1);
+            Assign(mktxt + 7 * 32, 32, __text + 116576 /* "PATH_VALUES    = (" */, 18);
+            Assign(mktxt + 8 * 32, 32, __text + 116600 /* "'file'" */, 6);
+            Assign(mktxt + 9 * 32, 32, __text + 116608 /* "'spk'" */, 5);
+            Assign(mktxt + 10 * 32, 32, __text + 116616 /* "'bsp'" */, 5);
+            Assign(mktxt + 11 * 32, 32, __text + 116568 /* ")" */, 1);
+            Assign(mktxt + 12 * 32, 32, __text + 116624 /* "KERNELS_TO_LOAD = (" */, 19);
             nmktxt = 13;
 
-            _SpiceLib.CLEARD(Arg(&_i1, 12), states);
+            _SpiceLib.CLEARD(Arg(&__i1, 12), states);
 
-            int _last8 = maxcnt;
-            for (i = 1; i <= _last8; i += 1)
+            int __last8 = maxcnt;
+            for (i = 1; i <= __last8; i += 1)
             {
                 //
                 // Make next SPK.
@@ -443,11 +443,11 @@ public unsafe partial class TSpiceMain
                 if (_SpiceLib.EXISTS(fname + (i - 1) * 32, 32))
                 {
                     _SpiceLib.DELFIL(fname + (i - 1) * 32, 32);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
-                _SpiceLib.SPKOPN(fname + (i - 1) * 32, 32, _text + 1072 /* " " */, 1, Arg(&_i1, 0), &handle);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.SPKOPN(fname + (i - 1) * 32, 32, __text + 1072 /* " " */, 1, Arg(&__i1, 0), &handle);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 epochs[0] = (double)i - 0.5;
                 epochs[1] = (double)i + 0.5;
@@ -455,30 +455,30 @@ public unsafe partial class TSpiceMain
                 states[0] = epochs[0];
                 states[6] = epochs[1];
 
-                _SpiceLib.SPKW09(&handle, Arg(&_i1, -999), Arg(&_i2, 3), _text /* "J2000" */, 5, &epochs[0], &epochs[1], fname + (i - 1) * 32, 32, Arg(&_i3, 1), Arg(&_i4, 2), states, epochs);
+                _SpiceLib.SPKW09(&handle, Arg(&__i1, -999), Arg(&__i2, 3), __text /* "J2000" */, 5, &epochs[0], &epochs[1], fname + (i - 1) * 32, 32, Arg(&__i3, 1), Arg(&__i4, 2), states, epochs);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.SPKCLS(&handle);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Make MK lines for this SPK.
                 //
                 nmktxt = nmktxt + 1;
-                Concat(mktxt + (nmktxt - 1) * 32, 32).Add(_text + 116648 /* "'" */, 1).Add(fname + (i - 1) * 32, _SpiceLib.RTRIM(fname + (i - 1) * 32, 32)).Add(_text + 116648 /* "'" */, 1).Pad();
+                Concat(mktxt + (nmktxt - 1) * 32, 32).Add(__text + 116648 /* "'" */, 1).Add(fname + (i - 1) * 32, _SpiceLib.RTRIM(fname + (i - 1) * 32, 32)).Add(__text + 116648 /* "'" */, 1).Pad();
                 _SpiceLib.UCASE(mktxt + (nmktxt - 1) * 32, 32, mktxt + (nmktxt - 1) * 32, 32);
-                _SpiceLib.REPMC(mktxt + (nmktxt - 1) * 32, 32, _text + 103200 /* "F" */, 1, _text + 116656 /* "$F" */, 2, mktxt + (nmktxt - 1) * 32, 32);
-                _SpiceLib.REPMC(mktxt + (nmktxt - 1) * 32, 32, _text + 116664 /* "_" */, 1, _text + 116672 /* "_$" */, 2, mktxt + (nmktxt - 1) * 32, 32);
-                _SpiceLib.REPMC(mktxt + (nmktxt - 1) * 32, 32, _text + 116680 /* "." */, 1, _text + 116688 /* ".$" */, 2, mktxt + (nmktxt - 1) * 32, 32);
+                _SpiceLib.REPMC(mktxt + (nmktxt - 1) * 32, 32, __text + 103200 /* "F" */, 1, __text + 116656 /* "$F" */, 2, mktxt + (nmktxt - 1) * 32, 32);
+                _SpiceLib.REPMC(mktxt + (nmktxt - 1) * 32, 32, __text + 116664 /* "_" */, 1, __text + 116672 /* "_$" */, 2, mktxt + (nmktxt - 1) * 32, 32);
+                _SpiceLib.REPMC(mktxt + (nmktxt - 1) * 32, 32, __text + 116680 /* "." */, 1, __text + 116688 /* ".$" */, 2, mktxt + (nmktxt - 1) * 32, 32);
             }
 
             //
             // Make finishing MK lines and write MK.
             //
-            Assign(mktxt + (nmktxt + 1 - 1) * 32, 32, _text + 116568 /* ")" */, 1);
-            Assign(mktxt + (nmktxt + 2 - 1) * 32, 32, _TestUtil.BEGTXT(_s1, 32), 32);
-            Assign(mktxt + (nmktxt + 3 - 1) * 32, 32, _text + 116696 /* "End of MK file." */, 15);
+            Assign(mktxt + (nmktxt + 1 - 1) * 32, 32, __text + 116568 /* ")" */, 1);
+            Assign(mktxt + (nmktxt + 2 - 1) * 32, 32, _TestUtil.BEGTXT(__s1, 32), 32);
+            Assign(mktxt + (nmktxt + 3 - 1) * 32, 32, __text + 116696 /* "End of MK file." */, 15);
             nmktxt = nmktxt + 3;
 
             if (_SpiceLib.EXISTS(mknam, 32))
@@ -487,15 +487,15 @@ public unsafe partial class TSpiceMain
             }
 
             _SpiceLib.TXTOPN(mknam, 32, &unit);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.WRITLA(&nmktxt, mktxt, 32, &unit);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _io.Require(_io.Close(ProgramUnits.F_DDHFTSIZE.Value, unit));
         }
 
-        _T_ELAPSD_core(&report, _text + 116712 /* "Making SPKs" */, 11, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116712 /* "Making SPKs" */, 11, __text + 116320 /* "running" */, 7);
 
         //
         // Load all SPKs. Then load the first MAXRLD SPKs again to check that
@@ -510,32 +510,32 @@ public unsafe partial class TSpiceMain
         //
         // END DO
 
-        int _last9 = maxrld;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = maxrld;
+        for (i = 1; i <= __last9; i += 1)
         {
             _SpiceLib.FURNSH(fname + (i - 1) * 32, 32);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _T_ELAPSD_core(&report, _text + 116728 /* "Loading SPKs" */, 12, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116728 /* "Loading SPKs" */, 12, __text + 116320 /* "running" */, 7);
 
         //
         // Read SPKs. Check states.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 6), state2);
+        _SpiceLib.CLEARD(Arg(&__i1, 6), state2);
 
-        int _last10 = maxcnt;
-        for (i = 1; i <= _last10; i += 1)
+        int __last10 = maxcnt;
+        for (i = 1; i <= __last10; i += 1)
         {
-            _SpiceLib.SPKGEO(Arg(&_i1, -999), Arg(&_d1, (double)i), _text /* "J2000" */, 5, Arg(&_i2, 3), state1, &lt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SPKGEO(Arg(&__i1, -999), Arg(&__d1, (double)i), __text /* "J2000" */, 5, Arg(&__i2, 3), state1, &lt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             state2[0] = (double)i;
 
-            _TestUtil._CHCKAD_core(_text + 116744 /* "SPKGEO state" */, 12, state1, _text + 3432 /* "~" */, 1, state2, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 116744 /* "SPKGEO state" */, 12, state1, __text + 3432 /* "~" */, 1, state2, Arg(&__i1, 6), Arg(&__d1, tight), ok);
         }
 
-        _T_ELAPSD_core(&report, _text + 116760 /* "Reading SPKs" */, 12, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116760 /* "Reading SPKs" */, 12, __text + 116320 /* "running" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
@@ -544,14 +544,14 @@ public unsafe partial class TSpiceMain
         //
         if (maxcnt == ftsize)
         {
-            Assign(tcname, 80, _text + 116776 /* "Handle Manager: #+1 SPKs" */, 24);
-            _SpiceLib.REPMI(tcname, 80, _text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
+            Assign(tcname, 80, __text + 116776 /* "Handle Manager: #+1 SPKs" */, 24);
+            _SpiceLib.REPMI(tcname, 80, __text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
             _TestUtil.TCASE(tcname, 80);
 
             i = maxcnt + 1;
 
-            _SpiceLib.SPKOPN(fname + (i - 1) * 32, 32, fname + (i - 1) * 32, 32, Arg(&_i1, 0), &handle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 116416 /* "SPICE(DAFFTFULL)" */, 16, ok);
+            _SpiceLib.SPKOPN(fname + (i - 1) * 32, 32, fname + (i - 1) * 32, 32, Arg(&__i1, 0), &handle);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 116416 /* "SPICE(DAFFTFULL)" */, 16, ok);
         }
 
         //
@@ -570,18 +570,18 @@ public unsafe partial class TSpiceMain
 
         if (delker != 0)
         {
-            int _last11 = maxcnt;
-            for (i = 1; i <= _last11; i += 1)
+            int __last11 = maxcnt;
+            for (i = 1; i <= __last11; i += 1)
             {
                 _SpiceLib.DELFIL(fname + (i - 1) * 32, 32);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             _SpiceLib.DELFIL(mknam, 32);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _T_ELAPSD_core(&report, _text + 116808 /* "Deleting SPKs" */, 13, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116808 /* "Deleting SPKs" */, 13, __text + 116320 /* "running" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
@@ -590,18 +590,18 @@ public unsafe partial class TSpiceMain
         //
         //     Make and load PCKs.
         //
-        Assign(tcname, 80, _text + 116824 /* "Handle Manager: # PCKs" */, 22);
-        _SpiceLib.REPMI(tcname, 80, _text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
+        Assign(tcname, 80, __text + 116824 /* "Handle Manager: # PCKs" */, 22);
+        _SpiceLib.REPMI(tcname, 80, __text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
         _TestUtil.TCASE(tcname, 80);
 
         //
         // Make PCK names.
         //
-        Assign(fnmpat, 32, _text + 116848 /* "file_pck#.bpc" */, 13);
-        int _last12 = maxcnt + 1;
-        for (i = 1; i <= _last12; i += 1)
+        Assign(fnmpat, 32, __text + 116848 /* "file_pck#.bpc" */, 13);
+        int __last12 = maxcnt + 1;
+        for (i = 1; i <= __last12; i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 32, _text + 1000 /* "#" */, 1, &i, fname + (i - 1) * 32, 32);
+            _SpiceLib.REPMI(fnmpat, 32, __text + 1000 /* "#" */, 1, &i, fname + (i - 1) * 32, 32);
         }
 
         //
@@ -609,19 +609,19 @@ public unsafe partial class TSpiceMain
         //
         if (makker != 0)
         {
-            _SpiceLib.CLEARD(Arg(&_i1, 8), quats);
-            _SpiceLib.CLEARD(Arg(&_i1, 6), avs);
+            _SpiceLib.CLEARD(Arg(&__i1, 8), quats);
+            _SpiceLib.CLEARD(Arg(&__i1, 6), avs);
 
-            int _last13 = maxcnt;
-            for (i = 1; i <= _last13; i += 1)
+            int __last13 = maxcnt;
+            for (i = 1; i <= __last13; i += 1)
             {
                 if (_SpiceLib.EXISTS(fname + (i - 1) * 32, 32))
                 {
                     _SpiceLib.DELFIL(fname + (i - 1) * 32, 32);
                 }
 
-                _SpiceLib.PCKOPN(fname + (i - 1) * 32, 32, _text + 1072 /* " " */, 1, Arg(&_i1, 0), &handle);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.PCKOPN(fname + (i - 1) * 32, 32, __text + 1072 /* " " */, 1, Arg(&__i1, 0), &handle);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 epochs[0] = (double)i - 0.5;
                 epochs[1] = (double)i + 0.5;
@@ -635,58 +635,58 @@ public unsafe partial class TSpiceMain
                 coeffs[4] = (double)i * 0.003;
                 coeffs[5] = 0.0;
 
-                _SpiceLib.PCKW02(&handle, Arg(&_i1, 13000), _text /* "J2000" */, 5, &epochs[0], &epochs[1], fname + (i - 1) * 32, 32, Arg(&_d1, epochs[1] - epochs[0]), Arg(&_i2, 1), Arg(&_i3, 1), coeffs, &epochs[0]);
+                _SpiceLib.PCKW02(&handle, Arg(&__i1, 13000), __text /* "J2000" */, 5, &epochs[0], &epochs[1], fname + (i - 1) * 32, 32, Arg(&__d1, epochs[1] - epochs[0]), Arg(&__i2, 1), Arg(&__i3, 1), coeffs, &epochs[0]);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.PCKCLS(&handle);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
-        _T_ELAPSD_core(&report, _text + 116864 /* "Making PCKs" */, 11, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116864 /* "Making PCKs" */, 11, __text + 116320 /* "running" */, 7);
 
         //
         // Load all PCKs. Then load the first MAXRLD PCKs again to check that
         // they are recongized as known and don't overflow the file table.
         //
-        int _last14 = maxcnt;
-        for (i = 1; i <= _last14; i += 1)
+        int __last14 = maxcnt;
+        for (i = 1; i <= __last14; i += 1)
         {
             _SpiceLib.FURNSH(fname + (i - 1) * 32, 32);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        int _last15 = maxrld;
-        for (i = 1; i <= _last15; i += 1)
+        int __last15 = maxrld;
+        for (i = 1; i <= __last15; i += 1)
         {
             _SpiceLib.FURNSH(fname + (i - 1) * 32, 32);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _T_ELAPSD_core(&report, _text + 116880 /* "Loading PCKs" */, 12, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116880 /* "Loading PCKs" */, 12, __text + 116320 /* "running" */, 7);
 
         //
         // Read PCKs. Check rotations.
         //
-        int _last16 = maxcnt;
-        for (i = 1; i <= _last16; i += 1)
+        int __last16 = maxcnt;
+        for (i = 1; i <= __last16; i += 1)
         {
-            _SpiceLib.BODMAT(Arg(&_i1, 13000), Arg(&_d1, (double)i), mat);
+            _SpiceLib.BODMAT(Arg(&__i1, 13000), Arg(&__d1, (double)i), mat);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 116896 /* "BODMAT FOUND" */, 12, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 116896 /* "BODMAT FOUND" */, 12, &found, Arg(&__i1, 1), ok);
 
             _SpiceLib.M2Q(mat, quat1);
 
-            _SpiceLib.EUL2M(Arg(&_d1, (double)i * 0.003), Arg(&_d2, (double)i * 0.002), Arg(&_d3, (double)i * 0.001), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), mat);
+            _SpiceLib.EUL2M(Arg(&__d1, (double)i * 0.003), Arg(&__d2, (double)i * 0.002), Arg(&__d3, (double)i * 0.001), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), mat);
             _SpiceLib.M2Q(mat, quat2);
 
-            _TestUtil._CHCKAD_core(_text + 116912 /* "BODMAT quaternion" */, 17, quat1, _text + 3432 /* "~" */, 1, quat2, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 116912 /* "BODMAT quaternion" */, 17, quat1, __text + 3432 /* "~" */, 1, quat2, Arg(&__i1, 4), Arg(&__d1, tight), ok);
         }
 
-        _T_ELAPSD_core(&report, _text + 116936 /* "Reading PCKs" */, 12, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116936 /* "Reading PCKs" */, 12, __text + 116320 /* "running" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
@@ -695,14 +695,14 @@ public unsafe partial class TSpiceMain
         //
         if (maxcnt == ftsize)
         {
-            Assign(tcname, 80, _text + 116952 /* "Handle Manager: #+1 PCKs" */, 24);
-            _SpiceLib.REPMI(tcname, 80, _text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
+            Assign(tcname, 80, __text + 116952 /* "Handle Manager: #+1 PCKs" */, 24);
+            _SpiceLib.REPMI(tcname, 80, __text + 1000 /* "#" */, 1, &maxcnt, tcname, 80);
             _TestUtil.TCASE(tcname, 80);
 
             i = maxcnt + 1;
 
-            _SpiceLib.PCKOPN(fname + (i - 1) * 32, 32, fname + (i - 1) * 32, 32, Arg(&_i1, 0), &handle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 116416 /* "SPICE(DAFFTFULL)" */, 16, ok);
+            _SpiceLib.PCKOPN(fname + (i - 1) * 32, 32, fname + (i - 1) * 32, 32, Arg(&__i1, 0), &handle);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 116416 /* "SPICE(DAFFTFULL)" */, 16, ok);
         }
 
         //
@@ -721,21 +721,21 @@ public unsafe partial class TSpiceMain
 
         if (delker != 0)
         {
-            int _last17 = maxcnt;
-            for (i = 1; i <= _last17; i += 1)
+            int __last17 = maxcnt;
+            for (i = 1; i <= __last17; i += 1)
             {
                 _SpiceLib.DELFIL(fname + (i - 1) * 32, 32);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
-        _T_ELAPSD_core(&report, _text + 116984 /* "Deleting PCKs" */, 13, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 116984 /* "Deleting PCKs" */, 13, __text + 116320 /* "running" */, 7);
 
         //
         // Close out the test family.
         //
-        _T_ELAPSD_core(&report, _text + 117000 /* "Total" */, 5, _text + 117008 /* "TOTAL" */, 5);
-        _SpiceLib.TOSTDO(_text + 1072 /* " " */, 1);
+        _T_ELAPSD_core(&report, __text + 117000 /* "Total" */, 5, __text + 117008 /* "TOTAL" */, 5);
+        _SpiceLib.TOSTDO(__text + 1072 /* " " */, 1);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -746,14 +746,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHFTSIZE_scoped(int* ok)
     {
         // F_DDHFTSIZE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHFTSIZE_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

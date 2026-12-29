@@ -189,17 +189,17 @@ public unsafe partial class Support
         // Equivalences
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 4704;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 4704;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        int* begin = (int*)(_e1 + 0);
-        int* end = (int*)(_e1 + 4);
-        int* ptr = (int*)(_e1 + 0);
+        byte* __e1 = __locals;
+        int* begin = (int*)(__e1 + 0);
+        int* end = (int*)(__e1 + 4);
+        int* ptr = (int*)(__e1 + 0);
         int maxln = 0;
         int nline = 0;
         int ncom = 0;
@@ -208,8 +208,8 @@ public unsafe partial class Support
         int poscom = 0;
         int offset = 0;
         int i = 0;
-        byte* _s1 = _locals + 8;
-        int _i1 = 0;
+        byte* __s1 = __locals + 8;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int pos_value = *pos;
 
@@ -222,7 +222,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 38040 /* "LBREM_1" */, 7);
+            _SpiceLib._CHKIN_core(__text + 38040 /* "LBREM_1" */, 7);
         }
 
         //
@@ -231,7 +231,7 @@ public unsafe partial class Support
         // it's in the calling sequence for the sake of uniformity of
         // the calling sequences for the line buffer routines.
         //
-        *buffer = *_SpiceLib.TOUCHC(_s1, 1, buffer, buffer_len);
+        *buffer = *_SpiceLib.TOUCHC(__s1, 1, buffer, buffer_len);
 
         //
         // Recover the essential control information.
@@ -243,12 +243,12 @@ public unsafe partial class Support
         //
         if (pos_value < 1 || pos_value > nline)
         {
-            _SpiceLib.SETMSG(_text + 37944 /* "Tried to access line # of #." */, 28);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, pos);
+            _SpiceLib.SETMSG(__text + 37944 /* "Tried to access line # of #." */, 28);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, pos);
             pos_value = *pos;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &nline);
-            _SpiceLib.SIGERR(_text + 37976 /* "SPICE(LBNOSUCHLINE)" */, 19);
-            _SpiceLib._CHKOUT_core(_text + 38040 /* "LBREM_1" */, 7);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &nline);
+            _SpiceLib.SIGERR(__text + 37976 /* "SPICE(LBNOSUCHLINE)" */, 19);
+            _SpiceLib._CHKOUT_core(__text + 38040 /* "LBREM_1" */, 7);
             return;
         }
 
@@ -261,7 +261,7 @@ public unsafe partial class Support
         *end = ptrs[posptr + 1 + 5];
         nline = nline - 1;
 
-        _SpiceLib.REMLAI(Arg(&_i1, 2), &posptr, &ptrs[6], &pcard);
+        _SpiceLib.REMLAI(Arg(&__i1, 2), &posptr, &ptrs[6], &pcard);
 
         //
         // Add the interval to the complement. Insert it directly, then
@@ -270,8 +270,8 @@ public unsafe partial class Support
         offset = nline * 2;
         poscom = offset + 1;
 
-        int _last1 = pcard;
-        for (i = offset + 2; i <= _last1; i += 2)
+        int __last1 = pcard;
+        for (i = offset + 2; i <= __last1; i += 2)
         {
             if (*begin > ptrs[i + 5])
             {
@@ -279,14 +279,14 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib.INSLAI(ptr, Arg(&_i1, 2), &poscom, &ptrs[6], &pcard);
+        _SpiceLib.INSLAI(ptr, Arg(&__i1, 2), &poscom, &ptrs[6], &pcard);
 
-        int _last2 = offset + 2;
-        for (i = pcard - 2; i >= _last2; i -= 2)
+        int __last2 = offset + 2;
+        for (i = pcard - 2; i >= __last2; i -= 2)
         {
             if (ptrs[i + 1 + 5] == ptrs[i + 5] + 1)
             {
-                _SpiceLib.REMLAI(Arg(&_i1, 2), &i, &ptrs[6], &pcard);
+                _SpiceLib.REMLAI(Arg(&__i1, 2), &i, &ptrs[6], &pcard);
             }
         }
 
@@ -294,7 +294,7 @@ public unsafe partial class Support
 
         LBUPD_1(&nline, &ncom, ptrs);
 
-        _SpiceLib._CHKOUT_core(_text + 38040 /* "LBREM_1" */, 7);
+        _SpiceLib._CHKOUT_core(__text + 38040 /* "LBREM_1" */, 7);
         return;
     }
 
@@ -302,14 +302,14 @@ public unsafe partial class Support
     private void _LBREM_1_scoped(int* pos, int* ptrs, byte* buffer, int buffer_len)
     {
         // LBREM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LBREM_1_core(pos, ptrs, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

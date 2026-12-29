@@ -237,22 +237,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 100;
         const int maxtrm = 25;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[840];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[840];
+            __locals = __onStack;
         }
-        double* data = (double*)_locals;
-        double* dc = (double*)(_locals + 800);
+        double* data = (double*)__locals;
+        double* dc = (double*)(__locals + 800);
         int begin = 0;
         int dflsiz = 0;
         int end = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 816);
+        int* ic = (int*)(__locals + 816);
         int maxdim = 0;
         int ndir = 0;
         int nrec = 0;
@@ -261,8 +261,8 @@ public unsafe partial class SpiceLib
         int offe = 0;
         int offr = 0;
         int recno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
 
@@ -274,12 +274,12 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 119584 /* "SPKR21" */, 6);
+        _CHKIN_core(__text + 119584 /* "SPKR21" */, 6);
 
         //
         // Unpack the segment descriptor.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         begin = ic[4];
         end = ic[5];
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
         //
         // We'll fetch the difference table dimension as well.
         //
-        DAFGDA(handle, Arg(&_i1, end - 1), &end, data);
+        DAFGDA(handle, Arg(&__i1, end - 1), &end, data);
 
         nrec = Nint(data[1]);
         ndir = nrec / bufsiz;
@@ -310,11 +310,11 @@ public unsafe partial class SpiceLib
 
         if (maxdim > maxtrm)
         {
-            SETMSG(_text + 113496 /* "The input record has a maximum table dimension of #, while the maximum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 183);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &maxdim);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxtrm));
-            SIGERR(_text + 113680 /* "SPICE(DIFFLINETOOLARGE)" */, 23);
-            _CHKOUT_core(_text + 119584 /* "SPKR21" */, 6);
+            SETMSG(__text + 113496 /* "The input record has a maximum table dimension of #, while the maximum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 183);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &maxdim);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxtrm));
+            SIGERR(__text + 113680 /* "SPICE(DIFFLINETOOLARGE)" */, 23);
+            _CHKOUT_core(__text + 119584 /* "SPKR21" */, 6);
             return;
         }
 
@@ -340,14 +340,14 @@ public unsafe partial class SpiceLib
         //
         if (nrec <= bufsiz)
         {
-            DAFGDA(handle, Arg(&_i1, offe + 1), Arg(&_i2, offe + nrec), data);
+            DAFGDA(handle, Arg(&__i1, offe + 1), Arg(&__i2, offe + nrec), data);
             recno = LSTLTD(et, &nrec, data) + 1;
             et_value = *et;
 
             offr = (begin - 1) + (recno - 1) * dflsiz;
-            DAFGDA(handle, Arg(&_i1, offr + 1), Arg(&_i2, offr + dflsiz), &record[1]);
+            DAFGDA(handle, Arg(&__i1, offr + 1), Arg(&__i2, offr + dflsiz), &record[1]);
 
-            _CHKOUT_core(_text + 119584 /* "SPKR21" */, 6);
+            _CHKOUT_core(__text + 119584 /* "SPKR21" */, 6);
             return;
         }
 
@@ -359,23 +359,23 @@ public unsafe partial class SpiceLib
         // can grab the corresponding set of BUFSIZ record epochs, and
         // search them.
         //
-        int _last1 = ndir;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ndir;
+        for (i = 1; i <= __last1; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offd + i), Arg(&_i2, offd + i), data);
+            DAFGDA(handle, Arg(&__i1, offd + i), Arg(&__i2, offd + i), data);
 
             if (data[0] >= et_value)
             {
                 off = offe + (i - 1) * bufsiz;
-                DAFGDA(handle, Arg(&_i1, off + 1), Arg(&_i2, off + bufsiz), data);
+                DAFGDA(handle, Arg(&__i1, off + 1), Arg(&__i2, off + bufsiz), data);
 
-                recno = ((i - 1) * bufsiz) + LSTLTD(et, Arg(&_i1, bufsiz), data) + 1;
+                recno = ((i - 1) * bufsiz) + LSTLTD(et, Arg(&__i1, bufsiz), data) + 1;
                 et_value = *et;
 
                 offr = (begin - 1) + (recno - 1) * dflsiz;
-                DAFGDA(handle, Arg(&_i1, offr + 1), Arg(&_i2, offr + dflsiz), &record[1]);
+                DAFGDA(handle, Arg(&__i1, offr + 1), Arg(&__i2, offr + dflsiz), &record[1]);
 
-                _CHKOUT_core(_text + 119584 /* "SPKR21" */, 6);
+                _CHKOUT_core(__text + 119584 /* "SPKR21" */, 6);
                 return;
             }
         }
@@ -386,16 +386,16 @@ public unsafe partial class SpiceLib
         //
         i = nrec % bufsiz;
 
-        DAFGDA(handle, Arg(&_i1, end - ndir - i - 1), Arg(&_i2, end - ndir - 2), data);
+        DAFGDA(handle, Arg(&__i1, end - ndir - i - 1), Arg(&__i2, end - ndir - 2), data);
 
         recno = (ndir * bufsiz) + LSTLTD(et, &i, data) + 1;
         et_value = *et;
 
         offr = (begin - 1) + (recno - 1) * dflsiz;
 
-        DAFGDA(handle, Arg(&_i1, offr + 1), Arg(&_i2, offr + dflsiz), &record[1]);
+        DAFGDA(handle, Arg(&__i1, offr + 1), Arg(&__i2, offr + dflsiz), &record[1]);
 
-        _CHKOUT_core(_text + 119584 /* "SPKR21" */, 6);
+        _CHKOUT_core(__text + 119584 /* "SPKR21" */, 6);
         return;
     }
 
@@ -403,14 +403,14 @@ public unsafe partial class SpiceLib
     private void _SPKR21_scoped(int* handle, double* descr, double* et, double* record)
     {
         // SPKR21 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKR21_core(handle, descr, et, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

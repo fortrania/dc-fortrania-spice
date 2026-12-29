@@ -147,11 +147,11 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzrept = 0;
         int ok = 0;
         zzrept = ZZSUBT(sub, sub_len, replac, replac_len, l2r) ? 1 : 0;
-        ok = ZZREMT(_text + 600 /* "*" */, 1) ? 1 : 0;
+        ok = ZZREMT(__text + 600 /* "*" */, 1) ? 1 : 0;
 
         return zzrept != 0;
     }

@@ -167,35 +167,35 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* lines = _locals;
+        byte* lines = __locals;
         int lnum = 0;
         int lstr = 0;
-        byte* _s1 = _locals + 480;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* __s1 = __locals + 480;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 6680 /* "F_BADKPV" */, 8);
+        _TestUtil.TOPEN(__text + 6680 /* "F_BADKPV" */, 8);
 
-        Assign(lines, 80, _TestUtil.BEGTXT(_s1, 32), 32);
-        Assign(lines + 1 * 80, 80, _text + 6696 /* "This text kernel is for test purposes only.  It serves no" */, 57);
-        Assign(lines + 2 * 80, 80, _text + 6760 /* "other purpose" */, 13);
-        Assign(lines + 3 * 80, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(lines + 4 * 80, 80, _text + 6776 /* "NUM = ( 1, 2, 3, 4, 5 )" */, 23);
-        Assign(lines + 5 * 80, 80, _text + 6800 /* "STR = ( 'This', 'is', 'a', 'string', 'of', 'words.' )" */, 53);
+        Assign(lines, 80, _TestUtil.BEGTXT(__s1, 32), 32);
+        Assign(lines + 1 * 80, 80, __text + 6696 /* "This text kernel is for test purposes only.  It serves no" */, 57);
+        Assign(lines + 2 * 80, 80, __text + 6760 /* "other purpose" */, 13);
+        Assign(lines + 3 * 80, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(lines + 4 * 80, 80, __text + 6776 /* "NUM = ( 1, 2, 3, 4, 5 )" */, 23);
+        Assign(lines + 5 * 80, 80, __text + 6800 /* "STR = ( 'This', 'is', 'a', 'string', 'of', 'words.' )" */, 53);
 
-        _TestUtil.KILFIL(_text + 6856 /* "sample.txt" */, 10);
-        _TestUtil.TSTTXT(_text + 6856 /* "sample.txt" */, 10, lines, 80, Arg(&_i1, 6), Arg(&_i2, 1), Arg(&_i3, 1));
+        _TestUtil.KILFIL(__text + 6856 /* "sample.txt" */, 10);
+        _TestUtil.TSTTXT(__text + 6856 /* "sample.txt" */, 10, lines, 80, Arg(&__i1, 6), Arg(&__i2, 1), Arg(&__i3, 1));
 
         lnum = 0;
         lstr = 0;
@@ -209,108 +209,108 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 6872 /* "Make sure an error is signaled when a character variable has integer values. " */, 77);
+        _TestUtil.TCASE(__text + 6872 /* "Make sure an error is signaled when a character variable has integer values. " */, 77);
 
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 1), _text + 3416 /* "C" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 1), __text + 3416 /* "C" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7000 /* "Make sure an error is signaled when an numeric variable has character values " */, 77);
+        _TestUtil.TCASE(__text + 7000 /* "Make sure an error is signaled when an numeric variable has character values " */, 77);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 1), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 1), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7104 /* "Make sure an error is signaled when a variable has a dimension that is not the exact expected value " */, 100);
+        _TestUtil.TCASE(__text + 7104 /* "Make sure an error is signaled when a variable has a dimension that is not the exact expected value " */, 100);
 
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 1), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 1), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7232 /* "Make sure an error is signaled when a variable has a dimension that is not more than an expected value. " */, 104);
+        _TestUtil.TCASE(__text + 7232 /* "Make sure an error is signaled when a variable has a dimension that is not more than an expected value. " */, 104);
 
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 7344 /* ">" */, 1, Arg(&_i1, 5), Arg(&_i2, 1), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 7344 /* ">" */, 1, Arg(&__i1, 5), Arg(&__i2, 1), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7352 /* "Make sure an error is signaled when a variable has a dimension that is not at least an expected value. " */, 103);
+        _TestUtil.TCASE(__text + 7352 /* "Make sure an error is signaled when a variable has a dimension that is not at least an expected value. " */, 103);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 7456 /* "=>" */, 2, Arg(&_i1, 7), Arg(&_i2, 1), _text + 3416 /* "C" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 7456 /* "=>" */, 2, Arg(&__i1, 7), Arg(&__i2, 1), __text + 3416 /* "C" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7464 /* "Make sure an error is signaled when a variable has a dimension that is not at most an expected value. " */, 102);
+        _TestUtil.TCASE(__text + 7464 /* "Make sure an error is signaled when a variable has a dimension that is not at most an expected value. " */, 102);
 
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 7568 /* "<=" */, 2, Arg(&_i1, 4), Arg(&_i2, 1), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 7568 /* "<=" */, 2, Arg(&__i1, 4), Arg(&__i2, 1), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7576 /* "Make sure an error is signaled when a variable has a dimension that is not less than some expected value. " */, 106);
+        _TestUtil.TCASE(__text + 7576 /* "Make sure an error is signaled when a variable has a dimension that is not less than some expected value. " */, 106);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 7688 /* "<" */, 1, Arg(&_i1, 6), Arg(&_i2, 1), _text + 3416 /* "C" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 7688 /* "<" */, 1, Arg(&__i1, 6), Arg(&__i2, 1), __text + 3416 /* "C" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7696 /* "Make sure an error is signaled when the dimension of a variable is not divisible by the prescribed value. " */, 106);
+        _TestUtil.TCASE(__text + 7696 /* "Make sure an error is signaled when the dimension of a variable is not divisible by the prescribed value. " */, 106);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 4), _text + 3416 /* "C" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 4), __text + 3416 /* "C" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7808 /* "Make sure an error is signaled when a variable is not found in the kernel pool. " */, 80);
+        _TestUtil.TCASE(__text + 7808 /* "Make sure an error is signaled when a variable is not found in the kernel pool. " */, 80);
 
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7896 /* "SPK" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 1), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7896 /* "SPK" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 1), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7904 /* "SPICE(VARIABLENOTFOUND)" */, 23, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7904 /* "SPICE(VARIABLENOTFOUND)" */, 23, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 1), ok);
 
         lnum = 0;
         lstr = 0;
@@ -318,24 +318,24 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 7928 /* "Make sure an error is signaled when the comparison operator is not recognized. " */, 79);
+        _TestUtil.TCASE(__text + 7928 /* "Make sure an error is signaled when the comparison operator is not recognized. " */, 79);
 
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 8008 /* "?" */, 1, Arg(&_i1, 5), Arg(&_i2, 1), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 8008 /* "?" */, 1, Arg(&__i1, 5), Arg(&__i2, 1), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 8016 /* "SPICE(UNKNOWNCOMPARE)" */, 21, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 8016 /* "SPICE(UNKNOWNCOMPARE)" */, 21, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 8040 /* "Make sure an error is signaled when the expected kernel variable type is not recognized. " */, 89);
+        _TestUtil.TCASE(__text + 8040 /* "Make sure an error is signaled when the expected kernel variable type is not recognized. " */, 89);
 
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 1), _text + 8008 /* "?" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 1), __text + 8008 /* "?" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 8136 /* "SPICE(INVALIDTYPE)" */, 18, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 8136 /* "SPICE(INVALIDTYPE)" */, 18, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 1), ok);
         lnum = 0;
         lstr = 0;
 
@@ -348,74 +348,74 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 8160 /* "Make sure the '=' operator behaves as expected " */, 47);
+        _TestUtil.TCASE(__text + 8160 /* "Make sure the '=' operator behaves as expected " */, 47);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 2), _text + 3416 /* "C" */, 1) ? 1 : 0;
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 5), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 2), __text + 3416 /* "C" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 5), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 0), ok);
         lnum = 1;
         lstr = 1;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 8208 /* "Make sure the '>' operator behaves as expected " */, 47);
+        _TestUtil.TCASE(__text + 8208 /* "Make sure the '>' operator behaves as expected " */, 47);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 7344 /* ">" */, 1, Arg(&_i1, 4), Arg(&_i2, 2), _text + 3416 /* "C" */, 1) ? 1 : 0;
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 7344 /* ">" */, 1, Arg(&_i1, 4), Arg(&_i2, 5), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 7344 /* ">" */, 1, Arg(&__i1, 4), Arg(&__i2, 2), __text + 3416 /* "C" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 7344 /* ">" */, 1, Arg(&__i1, 4), Arg(&__i2, 5), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 0), ok);
         lnum = 1;
         lstr = 1;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 8256 /* "Make sure the '=>' operator behaves as expected " */, 48);
+        _TestUtil.TCASE(__text + 8256 /* "Make sure the '=>' operator behaves as expected " */, 48);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 7456 /* "=>" */, 2, Arg(&_i1, 6), Arg(&_i2, 2), _text + 3416 /* "C" */, 1) ? 1 : 0;
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 7456 /* "=>" */, 2, Arg(&_i1, 5), Arg(&_i2, 5), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 7456 /* "=>" */, 2, Arg(&__i1, 6), Arg(&__i2, 2), __text + 3416 /* "C" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 7456 /* "=>" */, 2, Arg(&__i1, 5), Arg(&__i2, 5), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 0), ok);
         lnum = 1;
         lstr = 1;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 8312 /* "Make sure the '<' operator behaves as expected " */, 47);
+        _TestUtil.TCASE(__text + 8312 /* "Make sure the '<' operator behaves as expected " */, 47);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 7688 /* "<" */, 1, Arg(&_i1, 7), Arg(&_i2, 2), _text + 3416 /* "C" */, 1) ? 1 : 0;
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 7688 /* "<" */, 1, Arg(&_i1, 6), Arg(&_i2, 5), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 7688 /* "<" */, 1, Arg(&__i1, 7), Arg(&__i2, 2), __text + 3416 /* "C" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 7688 /* "<" */, 1, Arg(&__i1, 6), Arg(&__i2, 5), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 0), ok);
         lnum = 1;
         lstr = 1;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 8360 /* "Make sure the '<=' operator behaves as expected " */, 48);
+        _TestUtil.TCASE(__text + 8360 /* "Make sure the '<=' operator behaves as expected " */, 48);
 
-        lstr = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 7080 /* "STR" */, 3, _text + 7568 /* "<=" */, 2, Arg(&_i1, 6), Arg(&_i2, 2), _text + 3416 /* "C" */, 1) ? 1 : 0;
-        lnum = _SpiceLib.BADKPV(_text + 6952 /* "TEST" */, 4, _text + 6960 /* "NUM" */, 3, _text + 7568 /* "<=" */, 2, Arg(&_i1, 5), Arg(&_i2, 5), _text + 7088 /* "N" */, 1) ? 1 : 0;
+        lstr = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 7080 /* "STR" */, 3, __text + 7568 /* "<=" */, 2, Arg(&__i1, 6), Arg(&__i2, 2), __text + 3416 /* "C" */, 1) ? 1 : 0;
+        lnum = _SpiceLib.BADKPV(__text + 6952 /* "TEST" */, 4, __text + 6960 /* "NUM" */, 3, __text + 7568 /* "<=" */, 2, Arg(&__i1, 5), Arg(&__i2, 5), __text + 7088 /* "N" */, 1) ? 1 : 0;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 6992 /* "LNUM" */, 4, &lnum, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 7096 /* "LSTR" */, 4, &lstr, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 6992 /* "LNUM" */, 4, &lnum, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 7096 /* "LSTR" */, 4, &lstr, Arg(&__i1, 0), ok);
         lnum = 1;
         lstr = 1;
 
-        _TestUtil.KILFIL(_text + 6856 /* "sample.txt" */, 10);
+        _TestUtil.KILFIL(__text + 6856 /* "sample.txt" */, 10);
         _TestUtil.T_SUCCESS(ok);
         return;
     }
@@ -424,14 +424,14 @@ public unsafe partial class TSpiceMain
     private void _F_BADKPV_scoped(int* ok)
     {
         // F_BADKPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_BADKPV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

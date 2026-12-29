@@ -211,7 +211,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int refbas = 6;
         const int rdrtyp = 5;
         const int nref = 7;
@@ -220,20 +220,20 @@ public unsafe partial class SpiceLib
         const int exple = 3;
         const int explt = 2;
         const int expcls = 4;
-        byte* _locals = _region.Start + 1160;
+        byte* __locals = _region.Start + 1160;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
+        double* buffer = (double*)__locals;
         int b = 0;
         int @base = 0;
         int e = 0;
         int i = 0;
         int mynref = 0;
         int myreft = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         int last_value = *last;
@@ -242,18 +242,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 101656 /* "SGFREF" */, 6);
+        _CHKIN_core(__text + 101656 /* "SGFREF" */, 6);
 
         //
         // Perform the needed initialization
         //
-        _SGMETA_core(handle, descr, Arg(&_i1, refbas), &@base);
-        _SGMETA_core(handle, descr, Arg(&_i1, rdrtyp), &myreft);
-        _SGMETA_core(handle, descr, Arg(&_i1, nref), &mynref);
+        _SGMETA_core(handle, descr, Arg(&__i1, refbas), &@base);
+        _SGMETA_core(handle, descr, Arg(&__i1, rdrtyp), &myreft);
+        _SGMETA_core(handle, descr, Arg(&__i1, nref), &mynref);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 101656 /* "SGFREF" */, 6);
+            _CHKOUT_core(__text + 101656 /* "SGFREF" */, 6);
             return;
         }
 
@@ -262,26 +262,26 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (last_value > mynref))
         {
-            SETMSG(_text + 101664 /* "The range of reference items requested extends beyond the available range of reference items.  The reference data is available for indexes 1 to #.  You've requested data from # to #." */, 182);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &mynref);
-            _ERRINT_core(_text + 992 /* "#" */, 1, first);
+            SETMSG(__text + 101664 /* "The range of reference items requested extends beyond the available range of reference items.  The reference data is available for indexes 1 to #.  You've requested data from # to #." */, 182);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &mynref);
+            _ERRINT_core(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            _ERRINT_core(_text + 992 /* "#" */, 1, last);
+            _ERRINT_core(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            SIGERR(_text + 101264 /* "SPICE(REQUESTOUTOFBOUNDS)" */, 25);
-            _CHKOUT_core(_text + 101656 /* "SGFREF" */, 6);
+            SIGERR(__text + 101264 /* "SPICE(REQUESTOUTOFBOUNDS)" */, 25);
+            _CHKOUT_core(__text + 101656 /* "SGFREF" */, 6);
             return;
         }
 
         if (last_value < first_value)
         {
-            SETMSG(_text + 101848 /* "The last reference item requested, #, is before the first reference item requested, #." */, 86);
-            _ERRINT_core(_text + 992 /* "#" */, 1, last);
+            SETMSG(__text + 101848 /* "The last reference item requested, #, is before the first reference item requested, #." */, 86);
+            _ERRINT_core(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            _ERRINT_core(_text + 992 /* "#" */, 1, first);
+            _ERRINT_core(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            SIGERR(_text + 101384 /* "SPICE(REQUESTOUTOFORDER)" */, 24);
-            _CHKOUT_core(_text + 101656 /* "SGFREF" */, 6);
+            SIGERR(__text + 101384 /* "SPICE(REQUESTOUTOFORDER)" */, 24);
+            _CHKOUT_core(__text + 101656 /* "SGFREF" */, 6);
             return;
         }
 
@@ -304,7 +304,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 101656 /* "SGFREF" */, 6);
+                _CHKOUT_core(__text + 101656 /* "SGFREF" */, 6);
                 return;
             }
 
@@ -312,8 +312,8 @@ public unsafe partial class SpiceLib
             // Now simply compute the reference values using the implicit
             // model for them.
             //
-            int _last1 = last_value;
-            for (i = first_value; i <= _last1; i += 1)
+            int __last1 = last_value;
+            for (i = first_value; i <= __last1; i += 1)
             {
                 values[i - 1] = buffer[0] + Math.Truncate((double)(i - 1) * buffer[1]);
             }
@@ -333,7 +333,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 101656 /* "SGFREF" */, 6);
+                _CHKOUT_core(__text + 101656 /* "SGFREF" */, 6);
                 return;
             }
 
@@ -341,8 +341,8 @@ public unsafe partial class SpiceLib
             // Now simply compute the reference values using the implicit
             // model for them.
             //
-            int _last2 = last_value;
-            for (i = first_value; i <= _last2; i += 1)
+            int __last2 = last_value;
+            for (i = first_value; i <= __last2; i += 1)
             {
                 values[i - 1] = buffer[0] + Math.Truncate((double)(i - 1) * buffer[1]);
             }
@@ -363,14 +363,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 101936 /* "The generic DAF segment you attempted to read has an unsupported reference directory structure. The integer code given for this structure is #. The likely cause of this anomaly is that your version of SPICELIB needs to be updated. Contact your system administrator or NAIF for a toolkit update. " */, 295);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &myreft);
-            SIGERR(_text + 102232 /* "SPICE(UNKNOWNREFDIR)" */, 20);
-            _CHKOUT_core(_text + 101656 /* "SGFREF" */, 6);
+            SETMSG(__text + 101936 /* "The generic DAF segment you attempted to read has an unsupported reference directory structure. The integer code given for this structure is #. The likely cause of this anomaly is that your version of SPICELIB needs to be updated. Contact your system administrator or NAIF for a toolkit update. " */, 295);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &myreft);
+            SIGERR(__text + 102232 /* "SPICE(UNKNOWNREFDIR)" */, 20);
+            _CHKOUT_core(__text + 101656 /* "SGFREF" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 101656 /* "SGFREF" */, 6);
+        _CHKOUT_core(__text + 101656 /* "SGFREF" */, 6);
         return;
     }
 
@@ -378,14 +378,14 @@ public unsafe partial class SpiceLib
     private void _SGFREF_scoped(int* handle, double* descr, int* first, int* last, double* values)
     {
         // SGFREF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGFREF_core(handle, descr, first, last, values);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

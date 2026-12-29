@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKGEO()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        int* first = (int*)(_state + 44);
+        byte* __state = _stateMemory.Allocate(48);
+        int* first = (int*)(__state + 44);
         first[0] = 1;
-        _state_SPKGEO = _state;
-        return _state;
+        _state_SPKGEO = __state;
+        return __state;
     }
 
     // $Procedure SPKGEO ( S/P Kernel, geometric state )
@@ -536,40 +536,40 @@ public unsafe partial class SpiceLib
         // In-line Function Definitions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chlen = 20;
         const int ssb = 0;
         const int ninert = 21;
-        byte* _state = _state_SPKGEO;
-        if (_state == null)
+        byte* __state = _state_SPKGEO;
+        if (__state == null)
         {
-            _state = _load_SPKGEO();
+            __state = _load_SPKGEO();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svref = _state + 8;
-        int* svrefi = (int*)(_state + 40);
-        int* first = (int*)(_state + 44);
-        byte* _locals = _region.Start + 16880;
+        int* svctr1 = (int*)(__state + 0);
+        byte* svref = __state + 8;
+        int* svrefi = (int*)(__state + 40);
+        int* first = (int*)(__state + 44);
+        byte* __locals = _region.Start + 16880;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1864];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1864];
+            __locals = __onStack;
         }
-        byte* ident = _locals + 1664;
-        byte* tname = _locals + 1704;
-        byte* oname = _locals + 1744;
-        byte* tstring = _locals + 1784;
-        double* descr = (double*)_locals;
-        double* sobs = (double*)(_locals + 40);
-        double* starg = (double*)(_locals + 88);
-        double* stemp = (double*)(_locals + 1048);
-        double* stxfrm = (double*)(_locals + 1096);
-        double* rot = (double*)(_locals + 1384);
-        double* vtemp = (double*)(_locals + 1456);
+        byte* ident = __locals + 1664;
+        byte* tname = __locals + 1704;
+        byte* oname = __locals + 1744;
+        byte* tstring = __locals + 1784;
+        double* descr = (double*)__locals;
+        double* sobs = (double*)(__locals + 40);
+        double* starg = (double*)(__locals + 88);
+        double* stemp = (double*)(__locals + 1048);
+        double* stxfrm = (double*)(__locals + 1096);
+        double* rot = (double*)(__locals + 1384);
+        double* vtemp = (double*)(__locals + 1456);
         int cframe = 0;
         int cobs = 0;
-        int* ctarg = (int*)(_locals + 1504);
-        int* tframe = (int*)(_locals + 1584);
+        int* ctarg = (int*)(__locals + 1504);
+        int* tframe = (int*)(__locals + 1584);
         int ctpos = 0;
         int handle = 0;
         int i = 0;
@@ -579,8 +579,8 @@ public unsafe partial class SpiceLib
         int tmpfrm = 0;
         int found = 0;
         int nofrm = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         static bool isinrt(int tmpfrm, int cframe) => cframe > 0 && cframe <= ninert && tmpfrm > 0 && tmpfrm <= ninert;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int obs_value = *obs;
@@ -597,7 +597,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+            _CHKIN_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
         }
 
         //
@@ -621,8 +621,8 @@ public unsafe partial class SpiceLib
         {
             *lt = 0.0;
 
-            CLEARD(Arg(&_i1, 6), state);
-            _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+            CLEARD(Arg(&__i1, 6), state);
+            _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
             *first = first_value;
             return;
         }
@@ -703,24 +703,24 @@ public unsafe partial class SpiceLib
         {
             if (FRSTNP(@ref, ref_len) > 0)
             {
-                SETMSG(_text + 114568 /* "The string supplied to specify the reference frame, ('#') contains non-printing characters.  The two most common causes for this kind of error are: 1. an error in the call to SPKGEO; 2. an uninitialized variable. " */, 213);
-                _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
+                SETMSG(__text + 114568 /* "The string supplied to specify the reference frame, ('#') contains non-printing characters.  The two most common causes for this kind of error are: 1. an error in the call to SPKGEO; 2. an uninitialized variable. " */, 213);
+                _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
             }
-            else if (IsEqual(@ref, ref_len, _text + 488 /* " " */, 1))
+            else if (IsEqual(@ref, ref_len, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 114784 /* "The string supplied to specify the reference frame is blank.  The most common cause for this kind of error is an uninitialized variable. " */, 137);
+                SETMSG(__text + 114784 /* "The string supplied to specify the reference frame is blank.  The most common cause for this kind of error is an uninitialized variable. " */, 137);
             }
             else
             {
-                SETMSG(_text + 114928 /* "The string supplied to specify the reference frame was '#'.  This frame is not recognized. Possible causes for this error are: 1. failure to load the frame definition into the kernel pool; 2. An out-of-date edition of the toolkit. " */, 231);
-                _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
+                SETMSG(__text + 114928 /* "The string supplied to specify the reference frame was '#'.  This frame is not recognized. Possible causes for this error are: 1. failure to load the frame definition into the kernel pool; 2. An out-of-date edition of the toolkit. " */, 231);
+                _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
             }
 
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                 *first = first_value;
                 return;
             }
@@ -747,7 +747,7 @@ public unsafe partial class SpiceLib
         ctarg[i - 1] = *targ;
         found = 1;
 
-        CLEARD(Arg(&_i1, 6), &starg[i * 6 - 6]);
+        CLEARD(Arg(&__i1, 6), &starg[i * 6 - 6]);
 
         while (found != 0 && (i < chlen) && (ctarg[i - 1] != obs_value) && (ctarg[i - 1] != ssb))
         {
@@ -780,7 +780,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                 *first = first_value;
                 return;
             }
@@ -822,7 +822,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                        _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -835,7 +835,7 @@ public unsafe partial class SpiceLib
                     //
                     if (tframe[19] == tmpfrm)
                     {
-                        MOVED(&starg[114], Arg(&_i1, 6), vtemp);
+                        MOVED(&starg[114], Arg(&__i1, 6), vtemp);
                     }
                     else if (isinrt(tframe[19], tmpfrm))
                     {
@@ -849,15 +849,15 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                            _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                             *first = first_value;
                             return;
                         }
 
-                        MXVG(stxfrm, &starg[114], Arg(&_i1, 6), Arg(&_i2, 6), vtemp);
+                        MXVG(stxfrm, &starg[114], Arg(&__i1, 6), Arg(&__i2, 6), vtemp);
                     }
 
-                    VADDG(vtemp, stemp, Arg(&_i1, 6), &starg[114]);
+                    VADDG(vtemp, stemp, Arg(&__i1, 6), &starg[114]);
 
                     tframe[19] = tmpfrm;
                 }
@@ -868,7 +868,7 @@ public unsafe partial class SpiceLib
                 //
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                    _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -898,7 +898,7 @@ public unsafe partial class SpiceLib
         // the first values for COBS and SOBS.
         //
         cobs = obs_value;
-        CLEARD(Arg(&_i1, 6), sobs);
+        CLEARD(Arg(&__i1, 6), sobs);
 
         //
         // Perhaps we have a common node already.
@@ -962,7 +962,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                    _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -988,8 +988,8 @@ public unsafe partial class SpiceLib
                     //
                     if (legs > 0)
                     {
-                        VADDG(sobs, stemp, Arg(&_i1, 6), vtemp);
-                        MOVED(vtemp, Arg(&_i1, 6), sobs);
+                        VADDG(sobs, stemp, Arg(&__i1, 6), vtemp);
+                        MOVED(vtemp, Arg(&__i1, 6), sobs);
                     }
                 }
                 else if (isinrt(cframe, tmpfrm))
@@ -997,7 +997,7 @@ public unsafe partial class SpiceLib
                     IRFROT(&cframe, &tmpfrm, rot);
                     _MXV_core(rot, &sobs[0], &vtemp[0]);
                     _MXV_core(rot, &sobs[3], &vtemp[3]);
-                    VADDG(vtemp, stemp, Arg(&_i1, 6), sobs);
+                    VADDG(vtemp, stemp, Arg(&__i1, 6), sobs);
                     cframe = tmpfrm;
                 }
                 else
@@ -1006,13 +1006,13 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                        _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                         *first = first_value;
                         return;
                     }
 
-                    MXVG(stxfrm, sobs, Arg(&_i1, 6), Arg(&_i2, 6), vtemp);
-                    VADDG(vtemp, stemp, Arg(&_i1, 6), sobs);
+                    MXVG(stxfrm, sobs, Arg(&__i1, 6), Arg(&__i2, 6), vtemp);
+                    VADDG(vtemp, stemp, Arg(&__i1, 6), sobs);
                     cframe = tmpfrm;
                 }
 
@@ -1030,7 +1030,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1047,9 +1047,9 @@ public unsafe partial class SpiceLib
 
             if (found != 0)
             {
-                PREFIX(_text + 115160 /* "# (" */, 3, Arg(&_i1, 0), tname, 40);
-                SUFFIX(_text + 96648 /* ")" */, 1, Arg(&_i1, 0), tname, 40);
-                _REPMI_core(tname, 40, _text + 992 /* "#" */, 1, targ, tname, 40);
+                PREFIX(__text + 115160 /* "# (" */, 3, Arg(&__i1, 0), tname, 40);
+                SUFFIX(__text + 96648 /* ")" */, 1, Arg(&__i1, 0), tname, 40);
+                _REPMI_core(tname, 40, __text + 992 /* "#" */, 1, targ, tname, 40);
             }
             else
             {
@@ -1061,9 +1061,9 @@ public unsafe partial class SpiceLib
 
             if (found != 0)
             {
-                PREFIX(_text + 115160 /* "# (" */, 3, Arg(&_i1, 0), oname, 40);
-                SUFFIX(_text + 96648 /* ")" */, 1, Arg(&_i1, 0), oname, 40);
-                _REPMI_core(oname, 40, _text + 992 /* "#" */, 1, obs, oname, 40);
+                PREFIX(__text + 115160 /* "# (" */, 3, Arg(&__i1, 0), oname, 40);
+                SUFFIX(__text + 96648 /* ")" */, 1, Arg(&__i1, 0), oname, 40);
+                _REPMI_core(oname, 40, __text + 992 /* "#" */, 1, obs, oname, 40);
                 obs_value = *obs;
             }
             else
@@ -1072,14 +1072,14 @@ public unsafe partial class SpiceLib
                 obs_value = *obs;
             }
 
-            SETMSG(_text + 115168 /* "Insufficient ephemeris data has been loaded to compute the state of TARG relative to OBS at the ephemeris epoch #. " */, 115);
+            SETMSG(__text + 115168 /* "Insufficient ephemeris data has been loaded to compute the state of TARG relative to OBS at the ephemeris epoch #. " */, 115);
 
             ETCAL(et, tstring, 80);
-            _ERRCH_core(_text + 115288 /* "TARG" */, 4, tname, 40);
-            _ERRCH_core(_text + 115296 /* "OBS" */, 3, oname, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tstring, 80);
-            SIGERR(_text + 115304 /* "SPICE(SPKINSUFFDATA)" */, 20);
-            _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+            _ERRCH_core(__text + 115288 /* "TARG" */, 4, tname, 40);
+            _ERRCH_core(__text + 115296 /* "OBS" */, 3, oname, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tstring, 80);
+            SIGERR(__text + 115304 /* "SPICE(SPKINSUFFDATA)" */, 20);
+            _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
             *first = first_value;
             return;
         }
@@ -1126,21 +1126,21 @@ public unsafe partial class SpiceLib
             tframe[0] = cframe;
         }
 
-        int _last1 = ctpos - 1;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = ctpos - 1;
+        for (i = 2; i <= __last1; i += 1)
         {
             if (tframe[i - 1] == tframe[i + 1 - 1])
             {
-                VADDG(&starg[i * 6 - 6], &starg[(i + 1) * 6 - 6], Arg(&_i1, 6), vtemp);
-                MOVED(vtemp, Arg(&_i1, 6), &starg[(i + 1) * 6 - 6]);
+                VADDG(&starg[i * 6 - 6], &starg[(i + 1) * 6 - 6], Arg(&__i1, 6), vtemp);
+                MOVED(vtemp, Arg(&__i1, 6), &starg[(i + 1) * 6 - 6]);
             }
             else if (isinrt(tframe[i - 1], tframe[i + 1 - 1]))
             {
                 IRFROT(&tframe[i - 1], &tframe[i + 1 - 1], rot);
                 _MXV_core(rot, &starg[i * 6 - 6], &stemp[0]);
                 _MXV_core(rot, &starg[i * 6 - 3], &stemp[3]);
-                VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&_i1, 6), vtemp);
-                MOVED(vtemp, Arg(&_i1, 6), &starg[(i + 1) * 6 - 6]);
+                VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&__i1, 6), vtemp);
+                MOVED(vtemp, Arg(&__i1, 6), &starg[(i + 1) * 6 - 6]);
             }
             else
             {
@@ -1148,14 +1148,14 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                    _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                     *first = first_value;
                     return;
                 }
 
-                MXVG(stxfrm, &starg[i * 6 - 6], Arg(&_i1, 6), Arg(&_i2, 6), stemp);
-                VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&_i1, 6), vtemp);
-                MOVED(vtemp, Arg(&_i1, 6), &starg[(i + 1) * 6 - 6]);
+                MXVG(stxfrm, &starg[i * 6 - 6], Arg(&__i1, 6), Arg(&__i2, 6), stemp);
+                VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&__i1, 6), vtemp);
+                MOVED(vtemp, Arg(&__i1, 6), &starg[(i + 1) * 6 - 6]);
             }
         }
 
@@ -1167,7 +1167,7 @@ public unsafe partial class SpiceLib
         //
         if (tframe[ctpos - 1] == cframe)
         {
-            VSUBG(&starg[ctpos * 6 - 6], sobs, Arg(&_i1, 6), state);
+            VSUBG(&starg[ctpos * 6 - 6], sobs, Arg(&__i1, 6), state);
         }
         else if (tframe[ctpos - 1] == refid)
         {
@@ -1189,12 +1189,12 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                    _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                     *first = first_value;
                     return;
                 }
 
-                MXVG(stxfrm, sobs, Arg(&_i1, 6), Arg(&_i2, 6), stemp);
+                MXVG(stxfrm, sobs, Arg(&__i1, 6), Arg(&__i2, 6), stemp);
             }
 
             //
@@ -1202,7 +1202,7 @@ public unsafe partial class SpiceLib
             // Set CFRAME to reflect this.
             //
             cframe = refid;
-            VSUBG(&starg[ctpos * 6 - 6], stemp, Arg(&_i1, 6), state);
+            VSUBG(&starg[ctpos * 6 - 6], stemp, Arg(&__i1, 6), state);
         }
         else if (isinrt(tframe[ctpos - 1], cframe))
         {
@@ -1213,7 +1213,7 @@ public unsafe partial class SpiceLib
             IRFROT(&tframe[ctpos - 1], &cframe, rot);
             _MXV_core(rot, &starg[ctpos * 6 - 6], &stemp[0]);
             _MXV_core(rot, &starg[ctpos * 6 - 3], &stemp[3]);
-            VSUBG(stemp, sobs, Arg(&_i1, 6), state);
+            VSUBG(stemp, sobs, Arg(&__i1, 6), state);
         }
         else
         {
@@ -1224,13 +1224,13 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                 *first = first_value;
                 return;
             }
 
-            MXVG(stxfrm, &starg[ctpos * 6 - 6], Arg(&_i1, 6), Arg(&_i2, 6), stemp);
-            VSUBG(stemp, sobs, Arg(&_i1, 6), state);
+            MXVG(stxfrm, &starg[ctpos * 6 - 6], Arg(&__i1, 6), Arg(&__i2, 6), stemp);
+            VSUBG(stemp, sobs, Arg(&__i1, 6), state);
         }
 
         //
@@ -1252,7 +1252,7 @@ public unsafe partial class SpiceLib
             IRFROT(&cframe, &refid, rot);
             _MXV_core(rot, &state[0], &stemp[0]);
             _MXV_core(rot, &state[3], &stemp[3]);
-            MOVED(stemp, Arg(&_i1, 6), state);
+            MOVED(stemp, Arg(&__i1, 6), state);
         }
         else
         {
@@ -1260,18 +1260,18 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+                _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
                 *first = first_value;
                 return;
             }
 
-            MXVG(stxfrm, state, Arg(&_i1, 6), Arg(&_i2, 6), stemp);
-            MOVED(stemp, Arg(&_i1, 6), state);
+            MXVG(stxfrm, state, Arg(&__i1, 6), Arg(&__i2, 6), stemp);
+            MOVED(stemp, Arg(&__i1, 6), state);
         }
 
         *lt = VNORM(state) / CLIGHT();
 
-        _CHKOUT_core(_text + 114560 /* RNAME = "SPKGEO" */, 6);
+        _CHKOUT_core(__text + 114560 /* RNAME = "SPKGEO" */, 6);
         *first = first_value;
         return;
     }
@@ -1280,14 +1280,14 @@ public unsafe partial class SpiceLib
     private void _SPKGEO_scoped(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* state, double* lt)
     {
         // SPKGEO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKGEO_core(targ, et, @ref, ref_len, obs, state, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

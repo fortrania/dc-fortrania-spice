@@ -163,10 +163,10 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nstr = 0;
         int pos = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard error handling.
@@ -177,7 +177,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 54408 /* "SBREM_1" */, 7);
+            _SpiceLib.CHKIN(__text + 54408 /* "SBREM_1" */, 7);
         }
 
         //
@@ -199,13 +199,13 @@ public unsafe partial class Support
             // Remove the name from the name list, and the string from the
             // line buffer.
             //
-            _SpiceLib.REMLAC(Arg(&_i1, 1), &pos, names + 6 * names_len, names_len, &nstr);
+            _SpiceLib.REMLAC(Arg(&__i1, 1), &pos, names + 6 * names_len, names_len, &nstr);
             _SpiceLib.SCARDC(&nstr, names, names_len);
 
             LBREM_1(&pos, ptrs, buffer, buffer_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 54408 /* "SBREM_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 54408 /* "SBREM_1" */, 7);
         return;
     }
 }

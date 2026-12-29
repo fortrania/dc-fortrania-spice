@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GFRPRT()
     {
-        byte* _state = _stateMemory.Allocate(88);
-        _state_GFRPRT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(88);
+        _state_GFRPRT = __state;
+        return __state;
     }
 
     // $Procedure GFRPRT ( GF, progress reporting package )
@@ -546,30 +546,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 70632 /* "GFRPRT" */, 6);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 70632 /* "GFRPRT" */, 6);
+        byte* __text = _textBlock;
+        CHKIN(__text + 70632 /* "GFRPRT" */, 6);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 70632 /* "GFRPRT" */, 6);
         return;
     }
 
     // $Procedure GFREPI ( GF, progress report initialization )
     public void GFREPI(double* window, byte* begmss, int begmss_len, byte* endmss, int endmss_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxbegm = 55;
         const int mxendm = 13;
         const int fprint = 32;
         const int lprint = 126;
-        byte* _state = _state_GFRPRT;
-        if (_state == null)
+        byte* __state = _state_GFRPRT;
+        if (__state == null)
         {
-            _state = _load_GFRPRT();
+            __state = _load_GFRPRT();
         }
-        byte* copyb = _state + 0;
-        byte* copye = _state + 56;
-        double* remain = (double*)(_state + 72);
-        double* t0 = (double*)(_state + 80);
+        byte* copyb = __state + 0;
+        byte* copye = __state + 56;
+        double* remain = (double*)(__state + 72);
+        double* t0 = (double*)(__state + 80);
         double ave = 0;
         double measur = 0;
         double stddev = 0;
@@ -577,8 +577,8 @@ public unsafe partial class SpiceLib
         int i = 0;
         int @long = 0;
         int @short = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double t0_value = *t0;
 
@@ -761,7 +761,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 70640 /* "GFREPI" */, 6);
+        CHKIN(__text + 70640 /* "GFREPI" */, 6);
 
         //
         // Check to see if either the message prefix or suffix
@@ -769,22 +769,22 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(begmss, begmss_len) > mxbegm)
         {
-            SETMSG(_text + 70648 /* "Progress report prefix message contains # characters; limit is #." */, 65);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, LASTNB(begmss, begmss_len)));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, mxbegm));
-            SIGERR(_text + 70720 /* "SPICE(MESSAGETOOLONG)" */, 21);
-            CHKOUT(_text + 70640 /* "GFREPI" */, 6);
+            SETMSG(__text + 70648 /* "Progress report prefix message contains # characters; limit is #." */, 65);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, LASTNB(begmss, begmss_len)));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, mxbegm));
+            SIGERR(__text + 70720 /* "SPICE(MESSAGETOOLONG)" */, 21);
+            CHKOUT(__text + 70640 /* "GFREPI" */, 6);
             *t0 = t0_value;
             return;
         }
 
         if (LASTNB(endmss, endmss_len) > mxendm)
         {
-            SETMSG(_text + 70744 /* "Progress report suffix message contains # characters; limit is #." */, 65);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, LASTNB(endmss, endmss_len)));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, mxendm));
-            SIGERR(_text + 70720 /* "SPICE(MESSAGETOOLONG)" */, 21);
-            CHKOUT(_text + 70640 /* "GFREPI" */, 6);
+            SETMSG(__text + 70744 /* "Progress report suffix message contains # characters; limit is #." */, 65);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, LASTNB(endmss, endmss_len)));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, mxendm));
+            SIGERR(__text + 70720 /* "SPICE(MESSAGETOOLONG)" */, 21);
+            CHKOUT(__text + 70640 /* "GFREPI" */, 6);
             *t0 = t0_value;
             return;
         }
@@ -793,33 +793,33 @@ public unsafe partial class SpiceLib
         // Now check that all the characters in the message prefix and
         // suffix can be printed.
         //
-        int _last1 = LASTNB(begmss, begmss_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(begmss, begmss_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             chrcod = (int)(begmss + i - 1)[0];
 
             if ((chrcod < fprint) || (chrcod > lprint))
             {
-                SETMSG(_text + 70816 /* "The progress report message prefix contains a nonprintable character; ASCII code is #." */, 86);
-                ERRINT(_text + 992 /* "#" */, 1, &chrcod);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                CHKOUT(_text + 70640 /* "GFREPI" */, 6);
+                SETMSG(__text + 70816 /* "The progress report message prefix contains a nonprintable character; ASCII code is #." */, 86);
+                ERRINT(__text + 992 /* "#" */, 1, &chrcod);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                CHKOUT(__text + 70640 /* "GFREPI" */, 6);
                 *t0 = t0_value;
                 return;
             }
         }
 
-        int _last2 = LASTNB(endmss, endmss_len);
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = LASTNB(endmss, endmss_len);
+        for (i = 1; i <= __last2; i += 1)
         {
             chrcod = (int)(endmss + i - 1)[0];
 
             if ((chrcod < fprint) || (chrcod > lprint))
             {
-                SETMSG(_text + 70904 /* "The progress report message suffix contains a nonprintable character; ASCII code is #." */, 86);
-                ERRINT(_text + 992 /* "#" */, 1, &chrcod);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                CHKOUT(_text + 70640 /* "GFREPI" */, 6);
+                SETMSG(__text + 70904 /* "The progress report message suffix contains a nonprintable character; ASCII code is #." */, 86);
+                ERRINT(__text + 992 /* "#" */, 1, &chrcod);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                CHKOUT(__text + 70640 /* "GFREPI" */, 6);
                 *t0 = t0_value;
                 return;
             }
@@ -833,11 +833,11 @@ public unsafe partial class SpiceLib
         // reporter.
         //
         WNSUMD(window, &measur, &ave, &stddev, &@short, &@long);
-        ZZGFTSWK(&measur, Arg(&_d1, 1.0), Arg(&_i1, 4), begmss, begmss_len, endmss, endmss_len);
+        ZZGFTSWK(&measur, Arg(&__d1, 1.0), Arg(&__i1, 4), begmss, begmss_len, endmss, endmss_len);
 
         if (FAILED())
         {
-            CHKOUT(_text + 70640 /* "GFREPI" */, 6);
+            CHKOUT(__text + 70640 /* "GFREPI" */, 6);
             *t0 = t0_value;
             return;
         }
@@ -857,7 +857,7 @@ public unsafe partial class SpiceLib
             *remain = 0.0;
         }
 
-        CHKOUT(_text + 70640 /* "GFREPI" */, 6);
+        CHKOUT(__text + 70640 /* "GFREPI" */, 6);
         *t0 = t0_value;
         return;
     }
@@ -865,14 +865,14 @@ public unsafe partial class SpiceLib
     // $Procedure GFREPU ( GF, progress report update )
     public void GFREPU(double* ivbeg, double* ivend, double* time)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_GFRPRT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GFRPRT;
+        if (__state == null)
         {
-            _state = _load_GFRPRT();
+            __state = _load_GFRPRT();
         }
-        double* remain = (double*)(_state + 72);
-        double* t0 = (double*)(_state + 80);
+        double* remain = (double*)(__state + 72);
+        double* t0 = (double*)(__state + 80);
         double incr = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double remain_value = *remain;
@@ -1053,7 +1053,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 70992 /* "GFREPU" */, 6);
+        CHKIN(__text + 70992 /* "GFREPU" */, 6);
 
         //
         // Do a few error checks before getting started.
@@ -1062,11 +1062,11 @@ public unsafe partial class SpiceLib
         //
         if (*ivend < *ivbeg)
         {
-            SETMSG(_text + 71000 /* "Interval endpoints are #:#; endpoints must be in increasing order." */, 66);
-            ERRDP(_text + 992 /* "#" */, 1, ivbeg);
-            ERRDP(_text + 992 /* "#" */, 1, ivend);
-            SIGERR(_text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
-            CHKOUT(_text + 70992 /* "GFREPU" */, 6);
+            SETMSG(__text + 71000 /* "Interval endpoints are #:#; endpoints must be in increasing order." */, 66);
+            ERRDP(__text + 992 /* "#" */, 1, ivbeg);
+            ERRDP(__text + 992 /* "#" */, 1, ivend);
+            SIGERR(__text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
+            CHKOUT(__text + 70992 /* "GFREPU" */, 6);
             *remain = remain_value;
             *t0 = t0_value;
             return;
@@ -1078,12 +1078,12 @@ public unsafe partial class SpiceLib
         //
         if ((*time < *ivbeg) || (*time > *ivend))
         {
-            SETMSG(_text + 71072 /* "TIME should be in interval #:# but is #." */, 40);
-            ERRDP(_text + 992 /* "#" */, 1, time);
-            ERRDP(_text + 992 /* "#" */, 1, ivbeg);
-            ERRDP(_text + 992 /* "#" */, 1, ivend);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 70992 /* "GFREPU" */, 6);
+            SETMSG(__text + 71072 /* "TIME should be in interval #:# but is #." */, 40);
+            ERRDP(__text + 992 /* "#" */, 1, time);
+            ERRDP(__text + 992 /* "#" */, 1, ivbeg);
+            ERRDP(__text + 992 /* "#" */, 1, ivend);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 70992 /* "GFREPU" */, 6);
             *remain = remain_value;
             *t0 = t0_value;
             return;
@@ -1126,7 +1126,7 @@ public unsafe partial class SpiceLib
         //
         ZZGFWKIN(&incr);
 
-        CHKOUT(_text + 70992 /* "GFREPU" */, 6);
+        CHKOUT(__text + 70992 /* "GFREPU" */, 6);
         *remain = remain_value;
         *t0 = t0_value;
         return;
@@ -1147,31 +1147,31 @@ public unsafe partial class SpiceLib
     // What GFREPF does, reached from its entry and from the cores of the project that call it.
     internal void _GFREPF_core()
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_GFRPRT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GFRPRT;
+        if (__state == null)
         {
-            _state = _load_GFRPRT();
+            __state = _load_GFRPRT();
         }
-        byte* copyb = _state + 0;
-        byte* copye = _state + 56;
-        byte* _locals = _region.Start;
+        byte* copyb = __state + 0;
+        byte* copye = __state + 56;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* begin = _locals;
-        byte* end = _locals + 55;
+        byte* begin = __locals;
+        byte* end = __locals + 55;
         double freq = 0;
         double incr = 0;
         double total = 0;
         int stdout = 0;
         int tcheck = 0;
         int unit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         // $ Abstract
         //
@@ -1290,10 +1290,10 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 71120 /* "GFREPF" */, 6);
+        _CHKIN_core(__text + 71120 /* "GFREPF" */, 6);
 
-        ZZGFWKAD(Arg(&_d1, 0.0), Arg(&_i1, 1), copyb, 55, copye, 13);
-        _ZZGFWKIN_core(Arg(&_d1, 0.0));
+        ZZGFWKAD(Arg(&__d1, 0.0), Arg(&__i1, 1), copyb, 55, copye, 13);
+        _ZZGFWKIN_core(Arg(&__d1, 0.0));
 
         //
         // Determine whether progress report output is currently
@@ -1301,7 +1301,7 @@ public unsafe partial class SpiceLib
         //
         ZZGFWKMO(&unit, &total, &freq, &tcheck, begin, 55, end, 13, &incr);
 
-        _STDIO_core(_text + 71128 /* "STDOUT" */, 6, &stdout);
+        _STDIO_core(__text + 71128 /* "STDOUT" */, 6, &stdout);
 
         if (unit != stdout)
         {
@@ -1309,7 +1309,7 @@ public unsafe partial class SpiceLib
             // We're not currently writing to standard output, so we're
             // done.
             //
-            _CHKOUT_core(_text + 71120 /* "GFREPF" */, 6);
+            _CHKOUT_core(__text + 71120 /* "GFREPF" */, 6);
             return;
         }
 
@@ -1334,9 +1334,9 @@ public unsafe partial class SpiceLib
         // interest of minimizing the number of places where I/O is
         // performed, we rely on ZZGFDSPS to do that job.
         //
-        ZZGFDSPS(Arg(&_i1, 1), _text + 488 /* " " */, 1, _text /* "A" */, 1, Arg(&_i2, 1));
+        ZZGFDSPS(Arg(&__i1, 1), __text + 488 /* " " */, 1, __text /* "A" */, 1, Arg(&__i2, 1));
 
-        _CHKOUT_core(_text + 71120 /* "GFREPF" */, 6);
+        _CHKOUT_core(__text + 71120 /* "GFREPF" */, 6);
         return;
     }
 
@@ -1344,14 +1344,14 @@ public unsafe partial class SpiceLib
     private void _GFREPF_scoped()
     {
         // GFREPF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFREPF_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -140,36 +140,36 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int n = 0;
         int targ = 0;
         int obs = 0;
         double dt = 0;
         double lt = 0;
         double drvel = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        double* srhat = (double*)_locals;
-        double* state = (double*)(_locals + 48);
-        double* dfdt = (double*)(_locals + 96);
-        double* state1 = (double*)(_locals + 144);
-        double* state2 = (double*)(_locals + 192);
-        byte* @ref = _locals + 240;
-        byte* abcorr = _locals + 252;
-        double _d1 = 0;
+        double* srhat = (double*)__locals;
+        double* state = (double*)(__locals + 48);
+        double* dfdt = (double*)(__locals + 96);
+        double* state1 = (double*)(__locals + 144);
+        double* state2 = (double*)(__locals + 192);
+        byte* @ref = __locals + 240;
+        byte* abcorr = __locals + 252;
+        double __d1 = 0;
         dt = 1.0;
         n = 6;
         targ = 301;
-        Assign(@ref, 12, _text /* "J2000" */, 5);
-        Assign(abcorr, 12, _text + 5248 /* "NONE" */, 4);
+        Assign(@ref, 12, __text /* "J2000" */, 5);
+        Assign(abcorr, 12, __text + 5248 /* "NONE" */, 4);
         obs = 10;
 
-        _SpiceLib.SPKEZ(&targ, Arg(&_d1, *et - dt), @ref, 12, abcorr, 12, &obs, state1, &lt);
-        _SpiceLib.SPKEZ(&targ, Arg(&_d1, *et + dt), @ref, 12, abcorr, 12, &obs, state2, &lt);
+        _SpiceLib.SPKEZ(&targ, Arg(&__d1, *et - dt), @ref, 12, abcorr, 12, &obs, state1, &lt);
+        _SpiceLib.SPKEZ(&targ, Arg(&__d1, *et + dt), @ref, 12, abcorr, 12, &obs, state2, &lt);
 
         //
         // Approximate the derivative of the position and velocity by
@@ -207,14 +207,14 @@ public unsafe partial class TSpiceMain
     private void _GFRRDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // GFRRDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFRRDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HX2INT()
     {
-        byte* _state = _stateMemory.Allocate(56);
-        int* first = (int*)(_state + 52);
+        byte* __state = _stateMemory.Allocate(56);
+        int* first = (int*)(__state + 52);
         first[0] = 1;
-        _state_HX2INT = _state;
-        return _state;
+        _state_HX2INT = __state;
+        return __state;
     }
 
     // $Procedure HX2INT  ( Signed hexadecimal string to integer )
@@ -366,27 +366,27 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @base = 16;
-        byte* _state = _state_HX2INT;
-        if (_state == null)
+        byte* __state = _state_HX2INT;
+        if (__state == null)
         {
-            _state = _load_HX2INT();
+            __state = _load_HX2INT();
         }
-        int* digbeg = (int*)(_state + 0);
-        int* digend = (int*)(_state + 4);
-        int* iminus = (int*)(_state + 8);
-        int* iplus = (int*)(_state + 12);
-        int* ispace = (int*)(_state + 16);
-        int* lccbeg = (int*)(_state + 20);
-        int* lccend = (int*)(_state + 24);
-        int* maxi = (int*)(_state + 28);
-        int* maxmod = (int*)(_state + 32);
-        int* mini = (int*)(_state + 36);
-        int* minmod = (int*)(_state + 40);
-        int* uccbeg = (int*)(_state + 44);
-        int* uccend = (int*)(_state + 48);
-        int* first = (int*)(_state + 52);
+        int* digbeg = (int*)(__state + 0);
+        int* digend = (int*)(__state + 4);
+        int* iminus = (int*)(__state + 8);
+        int* iplus = (int*)(__state + 12);
+        int* ispace = (int*)(__state + 16);
+        int* lccbeg = (int*)(__state + 20);
+        int* lccend = (int*)(__state + 24);
+        int* maxi = (int*)(__state + 28);
+        int* maxmod = (int*)(__state + 32);
+        int* mini = (int*)(__state + 36);
+        int* minmod = (int*)(__state + 40);
+        int* uccbeg = (int*)(__state + 44);
+        int* uccend = (int*)(__state + 48);
+        int* first = (int*)(__state + 52);
         int idigit = 0;
         int letter = 0;
         int pos = 0;
@@ -430,15 +430,15 @@ public unsafe partial class SpiceLib
             // hexadecimal digits, the space, the plus sign, and the minus
             // sign in the character sequence.
             //
-            digbeg_value = (int)(_text + 22080 /* "0" */)[0];
-            digend_value = (int)(_text + 71664 /* "9" */)[0];
-            uccbeg_value = (int)_text /* "A" */[0];
-            uccend_value = (int)(_text + 96 /* "F" */)[0];
-            lccbeg_value = (int)(_text + 8 /* "a" */)[0];
-            lccend_value = (int)(_text + 53400 /* "f" */)[0];
-            iminus_value = (int)(_text + 38184 /* "-" */)[0];
-            iplus_value = (int)(_text + 38176 /* "+" */)[0];
-            ispace_value = (int)(_text + 488 /* " " */)[0];
+            digbeg_value = (int)(__text + 22080 /* "0" */)[0];
+            digend_value = (int)(__text + 71664 /* "9" */)[0];
+            uccbeg_value = (int)__text /* "A" */[0];
+            uccend_value = (int)(__text + 96 /* "F" */)[0];
+            lccbeg_value = (int)(__text + 8 /* "a" */)[0];
+            lccend_value = (int)(__text + 53400 /* "f" */)[0];
+            iminus_value = (int)(__text + 38184 /* "-" */)[0];
+            iplus_value = (int)(__text + 38176 /* "+" */)[0];
+            ispace_value = (int)(__text + 488 /* " " */)[0];
 
             //
             // Initialize some boundary values for error checking while
@@ -460,10 +460,10 @@ public unsafe partial class SpiceLib
         //
         // If the string is blank, set the error flag and return immediately.
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
         {
             *error = 1;
-            Assign(errmsg, errmsg_len, _text + 71672 /* "ERROR: A blank input string is not allowed." */, 43);
+            Assign(errmsg, errmsg_len, __text + 71672 /* "ERROR: A blank input string is not allowed." */, 43);
             *digbeg = digbeg_value;
             *digend = digend_value;
             *iminus = iminus_value;
@@ -484,7 +484,7 @@ public unsafe partial class SpiceLib
         //
         // Initialize a few other things.
         //
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         tmpnum = 0;
 
         //
@@ -515,7 +515,7 @@ public unsafe partial class SpiceLib
         {
             if (strend <= string_len)
             {
-                if (!IsEqual(@string + strend - 1, string_len - strend + 1, _text + 488 /* " " */, 1))
+                if (!IsEqual(@string + strend - 1, string_len - strend + 1, __text + 488 /* " " */, 1))
                 {
                     strend = strend + 1;
                 }
@@ -601,8 +601,8 @@ public unsafe partial class SpiceLib
                 else
                 {
                     *error = 1;
-                    Assign(errmsg, errmsg_len, _text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
+                    Assign(errmsg, errmsg_len, __text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
                     *digbeg = digbeg_value;
                     *digend = digend_value;
                     *iminus = iminus_value;
@@ -633,7 +633,7 @@ public unsafe partial class SpiceLib
                 else
                 {
                     *error = 1;
-                    Assign(errmsg, errmsg_len, _text + 71944 /* "ERROR: Integer too small to be represented." */, 43);
+                    Assign(errmsg, errmsg_len, __text + 71944 /* "ERROR: Integer too small to be represented." */, 43);
                     *digbeg = digbeg_value;
                     *digend = digend_value;
                     *iminus = iminus_value;
@@ -673,8 +673,8 @@ public unsafe partial class SpiceLib
                 else
                 {
                     *error = 1;
-                    Assign(errmsg, errmsg_len, _text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
+                    Assign(errmsg, errmsg_len, __text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
                     *digbeg = digbeg_value;
                     *digend = digend_value;
                     *iminus = iminus_value;
@@ -705,7 +705,7 @@ public unsafe partial class SpiceLib
                 else
                 {
                     *error = 1;
-                    Assign(errmsg, errmsg_len, _text + 71992 /* "ERROR: Integer too large to be represented." */, 43);
+                    Assign(errmsg, errmsg_len, __text + 71992 /* "ERROR: Integer too large to be represented." */, 43);
                     *digbeg = digbeg_value;
                     *digend = digend_value;
                     *iminus = iminus_value;

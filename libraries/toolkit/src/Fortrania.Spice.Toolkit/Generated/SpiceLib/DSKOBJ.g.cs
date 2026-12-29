@@ -304,30 +304,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dladsz = 8;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        byte* arch = _locals + 256;
-        byte* kertyp = _locals + 260;
-        double* dskdsc = (double*)_locals;
+        byte* arch = __locals + 256;
+        byte* kertyp = __locals + 260;
+        double* dskdsc = (double*)__locals;
         int bid = 0;
-        int* dladsc = (int*)(_locals + 192);
+        int* dladsc = (int*)(__locals + 192);
         int handle = 0;
-        int* nxtdsc = (int*)(_locals + 224);
+        int* nxtdsc = (int*)(__locals + 224);
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 41288 /* "DSKOBJ" */, 6);
+        _CHKIN_core(__text + 41288 /* "DSKOBJ" */, 6);
 
         //
         // See whether GETFAT thinks we've got a DSK file.
@@ -336,35 +336,35 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 41288 /* "DSKOBJ" */, 6);
+            _CHKOUT_core(__text + 41288 /* "DSKOBJ" */, 6);
             return;
         }
 
-        if (IsEqual(arch, 4, _text + 7312 /* "XFR" */, 3))
+        if (IsEqual(arch, 4, __text + 7312 /* "XFR" */, 3))
         {
-            SETMSG(_text + 41296 /* "Input file # has architecture #. The file must be a binary DSK file to be readable by this routine. If the input file is an DSK file in transfer format, run TOBIN on the file to convert it to binary format." */, 206);
-            _ERRCH_core(_text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, 4);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            _CHKOUT_core(_text + 41288 /* "DSKOBJ" */, 6);
+            SETMSG(__text + 41296 /* "Input file # has architecture #. The file must be a binary DSK file to be readable by this routine. If the input file is an DSK file in transfer format, run TOBIN on the file to convert it to binary format." */, 206);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, 4);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            _CHKOUT_core(__text + 41288 /* "DSKOBJ" */, 6);
             return;
         }
-        else if (!IsEqual(arch, 4, _text + 26792 /* "DAS" */, 3))
+        else if (!IsEqual(arch, 4, __text + 26792 /* "DAS" */, 3))
         {
-            SETMSG(_text + 41504 /* "Input file # has architecture #. The file must be a binary DSK file to be readable by this routine. Binary DSK files have DAS architecture. If you expected the file to be a binary DSK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 341);
-            _ERRCH_core(_text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, 4);
-            SIGERR(_text + 7904 /* "SPICE(INVALIDARCHTYPE)" */, 22);
-            _CHKOUT_core(_text + 41288 /* "DSKOBJ" */, 6);
+            SETMSG(__text + 41504 /* "Input file # has architecture #. The file must be a binary DSK file to be readable by this routine. Binary DSK files have DAS architecture. If you expected the file to be a binary DSK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 341);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, 4);
+            SIGERR(__text + 7904 /* "SPICE(INVALIDARCHTYPE)" */, 22);
+            _CHKOUT_core(__text + 41288 /* "DSKOBJ" */, 6);
             return;
         }
-        else if (!IsEqual(kertyp, 4, _text + 41848 /* "DSK" */, 3))
+        else if (!IsEqual(kertyp, 4, __text + 41848 /* "DSK" */, 3))
         {
-            SETMSG(_text + 41856 /* "Input file # has file type #. The file must be a binary DSK file to be readable by this routine. If you expected the file to be a binary DSK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 298);
-            _ERRCH_core(_text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kertyp, 4);
-            SIGERR(_text + 8240 /* "SPICE(INVALIDFILETYPE)" */, 22);
-            _CHKOUT_core(_text + 41288 /* "DSKOBJ" */, 6);
+            SETMSG(__text + 41856 /* "Input file # has file type #. The file must be a binary DSK file to be readable by this routine. If you expected the file to be a binary DSK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 298);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kertyp, 4);
+            SIGERR(__text + 8240 /* "SPICE(INVALIDFILETYPE)" */, 22);
+            _CHKOUT_core(__text + 41288 /* "DSKOBJ" */, 6);
             return;
         }
 
@@ -376,7 +376,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 41288 /* "DSKOBJ" */, 6);
+            _CHKOUT_core(__text + 41288 /* "DSKOBJ" */, 6);
             return;
         }
 
@@ -386,7 +386,7 @@ public unsafe partial class SpiceLib
             // Get the DSK descriptor of the current segment.
             // This is where we'll find the body ID code.
             //
-            MOVEI(nxtdsc, Arg(&_i1, dladsz), dladsc);
+            MOVEI(nxtdsc, Arg(&__i1, dladsz), dladsc);
 
             DSKGD(&handle, dladsc, dskdsc);
 
@@ -410,14 +410,14 @@ public unsafe partial class SpiceLib
                 // We're going to signal an error. Close the DSK
                 // first.
                 //
-                _DSKCLS_core(&handle, Arg(&_i1, 0));
+                _DSKCLS_core(&handle, Arg(&__i1, 0));
 
-                SETMSG(_text + 42160 /* "Cannot append body ID # to cell while reading DSK file #. Cell size is #." */, 73);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &bid);
-                _ERRCH_core(_text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZEI(bodids)));
-                SIGERR(_text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
-                _CHKOUT_core(_text + 41288 /* "DSKOBJ" */, 6);
+                SETMSG(__text + 42160 /* "Cannot append body ID # to cell while reading DSK file #. Cell size is #." */, 73);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &bid);
+                _ERRCH_core(__text + 992 /* "#" */, 1, dskfnm, dskfnm_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZEI(bodids)));
+                SIGERR(__text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
+                _CHKOUT_core(__text + 41288 /* "DSKOBJ" */, 6);
                 return;
             }
 
@@ -429,11 +429,11 @@ public unsafe partial class SpiceLib
             DLAFNS(&handle, dladsc, nxtdsc, &found);
         }
 
-        VALIDI(Arg(&_i1, SIZEI(bodids)), Arg(&_i2, CARDI(bodids)), bodids);
+        VALIDI(Arg(&__i1, SIZEI(bodids)), Arg(&__i2, CARDI(bodids)), bodids);
 
         _DASCLS_core(&handle);
 
-        _CHKOUT_core(_text + 41288 /* "DSKOBJ" */, 6);
+        _CHKOUT_core(__text + 41288 /* "DSKOBJ" */, 6);
         return;
     }
 
@@ -441,14 +441,14 @@ public unsafe partial class SpiceLib
     private void _DSKOBJ_scoped(byte* dskfnm, int dskfnm_len, int* bodids)
     {
         // DSKOBJ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKOBJ_core(dskfnm, dskfnm_len, bodids);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

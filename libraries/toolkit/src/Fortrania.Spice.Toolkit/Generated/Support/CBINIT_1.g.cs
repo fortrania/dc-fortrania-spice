@@ -157,8 +157,8 @@ public unsafe partial class Support
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
 
         //
         // Standard error handling.
@@ -169,24 +169,24 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1600 /* "CBINIT_1" */, 8);
+            _SpiceLib.CHKIN(__text + 1600 /* "CBINIT_1" */, 8);
 
             if (buffer_len < 8)
             {
-                _SpiceLib.SETMSG(_text + 1616 /* "Length is #." */, 12);
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, Arg(&_i1, buffer_len));
+                _SpiceLib.SETMSG(__text + 1616 /* "Length is #." */, 12);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, Arg(&__i1, buffer_len));
 
-                _SpiceLib.SIGERR(_text + 1632 /* "SPICE(NOTLEGALCB)" */, 17);
-                _SpiceLib.CHKOUT(_text + 1600 /* "CBINIT_1" */, 8);
+                _SpiceLib.SIGERR(__text + 1632 /* "SPICE(NOTLEGALCB)" */, 17);
+                _SpiceLib.CHKOUT(__text + 1600 /* "CBINIT_1" */, 8);
                 return;
             }
             else if (*dim < 1)
             {
-                _SpiceLib.SETMSG(_text + 1656 /* "Dimension is #." */, 15);
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, dim);
+                _SpiceLib.SETMSG(__text + 1656 /* "Dimension is #." */, 15);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, dim);
 
-                _SpiceLib.SIGERR(_text + 1632 /* "SPICE(NOTLEGALCB)" */, 17);
-                _SpiceLib.CHKOUT(_text + 1600 /* "CBINIT_1" */, 8);
+                _SpiceLib.SIGERR(__text + 1632 /* "SPICE(NOTLEGALCB)" */, 17);
+                _SpiceLib.CHKOUT(__text + 1600 /* "CBINIT_1" */, 8);
                 return;
             }
         }
@@ -196,7 +196,7 @@ public unsafe partial class Support
         //
         _SpiceLib.ENCHAR(dim, buffer, 8);
 
-        _SpiceLib.CHKOUT(_text + 1600 /* "CBINIT_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 1600 /* "CBINIT_1" */, 8);
         return;
     }
 }

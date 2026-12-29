@@ -198,18 +198,18 @@ public unsafe partial class CKBriefMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 50040;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 50040;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* tdsph1 = _locals;
-        byte* tdsph2 = _locals + 256;
+        byte* tdsph1 = __locals;
+        byte* tdsph2 = __locals + 256;
         int i = 0;
         int k = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nobj_value = *nobj;
 
@@ -226,33 +226,33 @@ public unsafe partial class CKBriefMain
             {
                 if (*fdsp != 0)
                 {
-                    Assign(tdsph1, 256, _text + 5528 /* "Frames                     Interval Begin #######   Interval End #######     AV  Relative to FRAME" */, 98);
-                    Assign(tdsph2, 256, _text + 5632 /* "-------------------------- ------------------------ ------------------------ --- -----------------" */, 98);
+                    Assign(tdsph1, 256, __text + 5528 /* "Frames                     Interval Begin #######   Interval End #######     AV  Relative to FRAME" */, 98);
+                    Assign(tdsph2, 256, __text + 5632 /* "-------------------------- ------------------------ ------------------------ --- -----------------" */, 98);
                 }
                 else
                 {
-                    Assign(tdsph1, 256, _text + 5736 /* "Frames                     Interval Begin #######   Interval End #######     AV  " */, 81);
-                    Assign(tdsph2, 256, _text + 5824 /* "-------------------------- ------------------------ ------------------------ --- " */, 81);
+                    Assign(tdsph1, 256, __text + 5736 /* "Frames                     Interval Begin #######   Interval End #######     AV  " */, 81);
+                    Assign(tdsph2, 256, __text + 5824 /* "-------------------------- ------------------------ ------------------------ --- " */, 81);
                 }
             }
             else
             {
                 if (*fdsp != 0)
                 {
-                    Assign(tdsph1, 256, _text + 5912 /* "Objects  Interval Begin #######   Interval End #######     AV  Relative to FRAME" */, 80);
-                    Assign(tdsph2, 256, _text + 6000 /* "-------- ------------------------ ------------------------ --- -----------------" */, 80);
+                    Assign(tdsph1, 256, __text + 5912 /* "Objects  Interval Begin #######   Interval End #######     AV  Relative to FRAME" */, 80);
+                    Assign(tdsph2, 256, __text + 6000 /* "-------- ------------------------ ------------------------ --- -----------------" */, 80);
                 }
                 else
                 {
-                    Assign(tdsph1, 256, _text + 6088 /* "Objects  Interval Begin #######   Interval End #######     AV  " */, 63);
-                    Assign(tdsph2, 256, _text + 6152 /* "-------- ------------------------ ------------------------ --- " */, 63);
+                    Assign(tdsph1, 256, __text + 6088 /* "Objects  Interval Begin #######   Interval End #######     AV  " */, 63);
+                    Assign(tdsph2, 256, __text + 6152 /* "-------- ------------------------ ------------------------ --- " */, 63);
                 }
             }
 
-            REPMCW(tdsph1, 256, _text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&_i1, _SpiceLib.RTRIM(_text + 6216 /* "#######" */, 7)), tdsph1, 256);
-            REPMCW(tdsph1, 256, _text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&_i1, _SpiceLib.RTRIM(_text + 6216 /* "#######" */, 7)), tdsph1, 256);
+            REPMCW(tdsph1, 256, __text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&__i1, _SpiceLib.RTRIM(__text + 6216 /* "#######" */, 7)), tdsph1, 256);
+            REPMCW(tdsph1, 256, __text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&__i1, _SpiceLib.RTRIM(__text + 6216 /* "#######" */, 7)), tdsph1, 256);
 
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
             _SpiceLib.TOSTDO(tdsph1, 256);
             _SpiceLib.TOSTDO(tdsph2, 256);
         }
@@ -264,8 +264,8 @@ public unsafe partial class CKBriefMain
         //
         if (!(*gdsp != 0))
         {
-            int _last1 = nobj_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = nobj_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 _PRINST_core(&ids[i - 1], &tstrts[i - 1], &tends[i - 1], &avfs[i - 1], &frames[i - 1], tout, tout_len, fdsp, tdsp, gdsp, ndsp);
             }
@@ -366,14 +366,14 @@ public unsafe partial class CKBriefMain
     private void _DISPSM_scoped(int* nobj, int* ids, double* tstrts, double* tends, int* avfs, int* frames, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
         // DISPSM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DISPSM_core(nobj, ids, tstrts, tends, avfs, frames, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

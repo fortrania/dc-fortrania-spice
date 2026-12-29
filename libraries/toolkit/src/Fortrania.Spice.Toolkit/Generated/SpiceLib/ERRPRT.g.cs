@@ -335,16 +335,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwrd = 10;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[200];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[200];
+            __locals = __onStack;
         }
-        byte* words = _locals;
-        byte* upword = _locals + 90;
+        byte* words = __locals;
+        byte* upword = __locals + 90;
         int numwrd = 0;
         int i = 0;
         int @short = 0;
@@ -353,26 +353,26 @@ public unsafe partial class SpiceLib
         int trace = 0;
         int dfault = 0;
         int status = 0;
-        byte* upop = _locals + 99;
-        byte* locop = _locals + 102;
-        byte* _s1 = _locals + 105;
-        int _i1 = 0;
+        byte* upop = __locals + 99;
+        byte* locop = __locals + 102;
+        byte* __s1 = __locals + 105;
+        int __i1 = 0;
 
         //
         // Executable Code:
         //
 
-        _CHKIN_core(_text + 54688 /* "ERRPRT" */, 6);
+        _CHKIN_core(__text + 54688 /* "ERRPRT" */, 6);
 
         //
         // We first initialize the message selection flags to
         // correspond to the current selection of error messages:
         //
-        @short = _MSGSEL_core(_text + 54696 /* "SHORT" */, 5) ? 1 : 0;
-        @long = _MSGSEL_core(_text + 54704 /* "LONG" */, 4) ? 1 : 0;
-        expl = _MSGSEL_core(_text + 54712 /* "EXPLAIN" */, 7) ? 1 : 0;
-        trace = _MSGSEL_core(_text + 54720 /* "TRACEBACK" */, 9) ? 1 : 0;
-        dfault = _MSGSEL_core(_text + 6120 /* "DEFAULT" */, 7) ? 1 : 0;
+        @short = _MSGSEL_core(__text + 54696 /* "SHORT" */, 5) ? 1 : 0;
+        @long = _MSGSEL_core(__text + 54704 /* "LONG" */, 4) ? 1 : 0;
+        expl = _MSGSEL_core(__text + 54712 /* "EXPLAIN" */, 7) ? 1 : 0;
+        trace = _MSGSEL_core(__text + 54720 /* "TRACEBACK" */, 9) ? 1 : 0;
+        dfault = _MSGSEL_core(__text + 6120 /* "DEFAULT" */, 7) ? 1 : 0;
 
         //
         // We save the operation string as input, and get
@@ -381,67 +381,67 @@ public unsafe partial class SpiceLib
         LJUST(op, op_len, upop, 3);
         UCASE(upop, 3, upop, 3);
 
-        if (IsEqual(upop, 3, _text + 54176 /* "GET" */, 3))
+        if (IsEqual(upop, 3, __text + 54176 /* "GET" */, 3))
         {
             //
             // Construct a string indicating which messages are enabled.
             //
-            Assign(list, list_len, _text + 488 /* " " */, 1);
+            Assign(list, list_len, __text + 488 /* " " */, 1);
 
             if (@short != 0)
             {
-                Assign(list, list_len, _text + 54696 /* "SHORT" */, 5);
+                Assign(list, list_len, __text + 54696 /* "SHORT" */, 5);
             }
 
             if (@long != 0)
             {
-                if (IsEqual(list, list_len, _text + 488 /* " " */, 1))
+                if (IsEqual(list, list_len, __text + 488 /* " " */, 1))
                 {
-                    Assign(list, list_len, _text + 54704 /* "LONG" */, 4);
+                    Assign(list, list_len, __text + 54704 /* "LONG" */, 4);
                 }
                 else
                 {
-                    SUFFIX(_text + 54736 /* ", LONG" */, 6, Arg(&_i1, 0), list, list_len);
+                    SUFFIX(__text + 54736 /* ", LONG" */, 6, Arg(&__i1, 0), list, list_len);
                 }
             }
 
             if (expl != 0)
             {
-                if (IsEqual(list, list_len, _text + 488 /* " " */, 1))
+                if (IsEqual(list, list_len, __text + 488 /* " " */, 1))
                 {
-                    Assign(list, list_len, _text + 54712 /* "EXPLAIN" */, 7);
+                    Assign(list, list_len, __text + 54712 /* "EXPLAIN" */, 7);
                 }
                 else
                 {
-                    SUFFIX(_text + 54744 /* ", EXPLAIN" */, 9, Arg(&_i1, 0), list, list_len);
+                    SUFFIX(__text + 54744 /* ", EXPLAIN" */, 9, Arg(&__i1, 0), list, list_len);
                 }
             }
 
             if (trace != 0)
             {
-                if (IsEqual(list, list_len, _text + 488 /* " " */, 1))
+                if (IsEqual(list, list_len, __text + 488 /* " " */, 1))
                 {
-                    Assign(list, list_len, _text + 54720 /* "TRACEBACK" */, 9);
+                    Assign(list, list_len, __text + 54720 /* "TRACEBACK" */, 9);
                 }
                 else
                 {
-                    SUFFIX(_text + 54760 /* ", TRACEBACK" */, 11, Arg(&_i1, 0), list, list_len);
+                    SUFFIX(__text + 54760 /* ", TRACEBACK" */, 11, Arg(&__i1, 0), list, list_len);
                 }
             }
 
             if (dfault != 0)
             {
-                if (IsEqual(list, list_len, _text + 488 /* " " */, 1))
+                if (IsEqual(list, list_len, __text + 488 /* " " */, 1))
                 {
-                    Assign(list, list_len, _text + 6120 /* "DEFAULT" */, 7);
+                    Assign(list, list_len, __text + 6120 /* "DEFAULT" */, 7);
                 }
                 else
                 {
-                    SUFFIX(_text + 54776 /* ", DEFAULT" */, 9, Arg(&_i1, 0), list, list_len);
+                    SUFFIX(__text + 54776 /* ", DEFAULT" */, 9, Arg(&__i1, 0), list, list_len);
                 }
             }
         }
-        else if (IsEqual(upop, 3, _text + 54184 /* "SET" */, 3))
+        else if (IsEqual(upop, 3, __text + 54184 /* "SET" */, 3))
         {
             //
             // We parse the list of words, converting each word
@@ -458,37 +458,37 @@ public unsafe partial class SpiceLib
             //
             //
 
-            _LPARSE_core(list, list_len, _text + 54792 /* "," */, 1, Arg(&_i1, maxwrd), &numwrd, words, 9);
+            _LPARSE_core(list, list_len, __text + 54792 /* "," */, 1, Arg(&__i1, maxwrd), &numwrd, words, 9);
 
-            int _last1 = numwrd;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = numwrd;
+            for (i = 1; i <= __last1; i += 1)
             {
                 UCASE(words + (i - 1) * 9, 9, upword, 9);
 
-                if (IsEqual(upword, 9, _text + 54696 /* "SHORT" */, 5))
+                if (IsEqual(upword, 9, __text + 54696 /* "SHORT" */, 5))
                 {
                     @short = 1;
                 }
-                else if (IsEqual(upword, 9, _text + 54704 /* "LONG" */, 4))
+                else if (IsEqual(upword, 9, __text + 54704 /* "LONG" */, 4))
                 {
                     @long = 1;
                 }
-                else if (IsEqual(upword, 9, _text + 54712 /* "EXPLAIN" */, 7))
+                else if (IsEqual(upword, 9, __text + 54712 /* "EXPLAIN" */, 7))
                 {
                     expl = 1;
                 }
-                else if (IsEqual(upword, 9, _text + 54720 /* "TRACEBACK" */, 9))
+                else if (IsEqual(upword, 9, __text + 54720 /* "TRACEBACK" */, 9))
                 {
                     trace = 1;
                 }
-                else if (IsEqual(upword, 9, _text + 54800 /* "ALL" */, 3))
+                else if (IsEqual(upword, 9, __text + 54800 /* "ALL" */, 3))
                 {
                     @short = 1;
                     @long = 1;
                     expl = 1;
                     trace = 1;
                 }
-                else if (IsEqual(upword, 9, _text + 6120 /* "DEFAULT" */, 7))
+                else if (IsEqual(upword, 9, __text + 6120 /* "DEFAULT" */, 7))
                 {
                     @short = 1;
                     @long = 1;
@@ -496,7 +496,7 @@ public unsafe partial class SpiceLib
                     trace = 1;
                     dfault = 1;
                 }
-                else if (IsEqual(upword, 9, _text + 54808 /* "NONE" */, 4))
+                else if (IsEqual(upword, 9, __text + 54808 /* "NONE" */, 4))
                 {
                     @short = 0;
                     @long = 0;
@@ -504,14 +504,14 @@ public unsafe partial class SpiceLib
                     trace = 0;
                     dfault = 0;
                 }
-                else if (!IsEqual(upword, 9, _text + 488 /* " " */, 1))
+                else if (!IsEqual(upword, 9, __text + 488 /* " " */, 1))
                 {
                     //
                     // Oops! Invalid word...
                     //
-                    SETMSG(Concat(_s1, 89).Add(_text + 54816 /* "ERRPRT: An invalid list item was found in the error message list.  The word was:" */, 80).Add(words + (i - 1) * 9, 9).End(&_i1), _i1);
+                    SETMSG(Concat(__s1, 89).Add(__text + 54816 /* "ERRPRT: An invalid list item was found in the error message list.  The word was:" */, 80).Add(words + (i - 1) * 9, 9).End(&__i1), __i1);
 
-                    SIGERR(_text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22);
+                    SIGERR(__text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22);
                 }
 
                 //
@@ -540,12 +540,12 @@ public unsafe partial class SpiceLib
 
             Assign(locop, 3, op, op_len);
 
-            SETMSG(Concat(_s1, 65).Add(_text + 54928 /* "ERRPRT:  An invalid value of OP was supplied.  The value was: " */, 62).Add(locop, 3).End(&_i1), _i1);
+            SETMSG(Concat(__s1, 65).Add(__text + 54928 /* "ERRPRT:  An invalid value of OP was supplied.  The value was: " */, 62).Add(locop, 3).End(&__i1), __i1);
 
-            SIGERR(_text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
+            SIGERR(__text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
         }
 
-        _CHKOUT_core(_text + 54688 /* "ERRPRT" */, 6);
+        _CHKOUT_core(__text + 54688 /* "ERRPRT" */, 6);
         return;
     }
 
@@ -553,14 +553,14 @@ public unsafe partial class SpiceLib
     private void _ERRPRT_scoped(byte* op, int op_len, byte* list, int list_len)
     {
         // ERRPRT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRPRT_core(op, op_len, list, list_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

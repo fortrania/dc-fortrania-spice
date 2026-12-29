@@ -33,14 +33,14 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CK06()
     {
-        byte* _state = _stateMemory.Allocate(249653552);
-        int* pktszs = (int*)(_state + 249569468);
+        byte* __state = _stateMemory.Allocate(249653552);
+        int* pktszs = (int*)(__state + 249569468);
         pktszs[0] = 8;
         pktszs[1] = 4;
         pktszs[2] = 14;
         pktszs[3] = 7;
-        _state_F_CK06 = _state;
-        return _state;
+        _state_F_CK06 = __state;
+        return __state;
     }
 
     // $Procedure F_CK06 ( CK data type 06 tests )
@@ -167,7 +167,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int c06tp1 = 1;
         const int c06tp0 = 0;
         const int c06ps0 = 8;
@@ -182,101 +182,101 @@ public unsafe partial class TSpiceMain
         const int ni = 6;
         const double mtight = 1E-08;
         const double tight = 1E-10;
-        byte* _state = _state_F_CK06;
-        if (_state == null)
+        byte* __state = _state_F_CK06;
+        if (__state == null)
         {
-            _state = _load_F_CK06();
+            __state = _load_F_CK06();
         }
-        byte* ck = _state + 0;
-        byte* ckfram = _state + 256;
-        byte* name = _state + 288;
-        byte* segid = _state + 368;
-        byte* title = _state + 432;
-        byte* xref = _state + 1232;
-        byte* xrefs = _state + 1264;
-        double* av = (double*)(_state + 1360);
-        double* avbuff = (double*)(_state + 1384);
-        double* avq = (double*)(_state + 20161384);
-        double* avvs = (double*)(_state + 20161416);
-        double* cktol = (double*)(_state + 40321416);
-        double* clkout = (double*)(_state + 40321424);
-        double* cmat = (double*)(_state + 40321432);
-        double* davv = (double*)(_state + 40321504);
-        double* dc = (double*)(_state + 40321528);
-        double* delta = (double*)(_state + 40321544);
-        double* descr = (double*)(_state + 40321552);
-        double* epochs = (double*)(_state + 40321592);
-        double* et = (double*)(_state + 47041592);
-        double* first = (double*)(_state + 47041600);
-        double* ivlbds = (double*)(_state + 47041608);
-        double* last = (double*)(_state + 47209616);
-        double* lstepc = (double*)(_state + 47209624);
-        double* packts = (double*)(_state + 47209632);
-        double* qneg = (double*)(_state + 100969632);
-        double* quats = (double*)(_state + 100969664);
-        double* rate = (double*)(_state + 127849664);
-        double* rates = (double*)(_state + 127849672);
-        double* record = (double*)(_state + 128017672);
-        double* sclkdp = (double*)(_state + 128019272);
-        double* t = (double*)(_state + 134739272);
-        double* t0 = (double*)(_state + 134739280);
-        double* t1 = (double*)(_state + 134739288);
-        double* tol = (double*)(_state + 134739296);
-        double* xav = (double*)(_state + 134739304);
-        double* xavvs = (double*)(_state + 134739328);
-        double* xcmat = (double*)(_state + 154899328);
-        double* xcmats = (double*)(_state + 154899400);
-        double* xdq = (double*)(_state + 215379400);
-        double* xepoch = (double*)(_state + 215379432);
-        double* xform = (double*)(_state + 222099432);
-        double* xivbds = (double*)(_state + 222099720);
-        double* xq = (double*)(_state + 222267728);
-        double* xquats = (double*)(_state + 222267760);
-        double* xrec = (double*)(_state + 249147760);
-        double* xt = (double*)(_state + 249149360);
-        int* begrec = (int*)(_state + 249149368);
-        int* degres = (int*)(_state + 249149372);
-        int* datidx = (int*)(_state + 249233372);
-        int* handle = (int*)(_state + 249317372);
-        int* i = (int*)(_state + 249317376);
-        int* ic = (int*)(_state + 249317380);
-        int* j = (int*)(_state + 249317404);
-        int* jmax = (int*)(_state + 249317408);
-        int* k = (int*)(_state + 249317412);
-        int* m = (int*)(_state + 249317416);
-        int* mnsgno = (int*)(_state + 249317420);
-        int* n = (int*)(_state + 249317424);
-        int* nintvl = (int*)(_state + 249317428);
-        int* nivals = (int*)(_state + 249317432);
-        int* nmini = (int*)(_state + 249317444);
-        int* npkts = (int*)(_state + 249317448);
-        int* nrec = (int*)(_state + 249401448);
-        int* nseg = (int*)(_state + 249401452);
-        int* pad = (int*)(_state + 249401456);
-        int* psizes = (int*)(_state + 249401460);
-        int* pktbeg = (int*)(_state + 249485460);
-        int* pktptr = (int*)(_state + 249569460);
-        int* pktsiz = (int*)(_state + 249569464);
-        int* pktszs = (int*)(_state + 249569468);
-        int* pkttot = (int*)(_state + 249569484);
-        int* rectot = (int*)(_state + 249569488);
-        int* segno = (int*)(_state + 249569492);
-        int* segptr = (int*)(_state + 249569496);
-        int* size = (int*)(_state + 249569500);
-        int* skip = (int*)(_state + 249569504);
-        int* subtps = (int*)(_state + 249569508);
-        int* subtyp = (int*)(_state + 249653508);
-        int* xinst = (int*)(_state + 249653512);
-        int* xinsts = (int*)(_state + 249653516);
-        int* winsiz = (int*)(_state + 249653528);
-        int* xwnsiz = (int*)(_state + 249653532);
-        int* found = (int*)(_state + 249653536);
-        int* sellst = (int*)(_state + 249653540);
-        int* xavflg = (int*)(_state + 249653544);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* ck = __state + 0;
+        byte* ckfram = __state + 256;
+        byte* name = __state + 288;
+        byte* segid = __state + 368;
+        byte* title = __state + 432;
+        byte* xref = __state + 1232;
+        byte* xrefs = __state + 1264;
+        double* av = (double*)(__state + 1360);
+        double* avbuff = (double*)(__state + 1384);
+        double* avq = (double*)(__state + 20161384);
+        double* avvs = (double*)(__state + 20161416);
+        double* cktol = (double*)(__state + 40321416);
+        double* clkout = (double*)(__state + 40321424);
+        double* cmat = (double*)(__state + 40321432);
+        double* davv = (double*)(__state + 40321504);
+        double* dc = (double*)(__state + 40321528);
+        double* delta = (double*)(__state + 40321544);
+        double* descr = (double*)(__state + 40321552);
+        double* epochs = (double*)(__state + 40321592);
+        double* et = (double*)(__state + 47041592);
+        double* first = (double*)(__state + 47041600);
+        double* ivlbds = (double*)(__state + 47041608);
+        double* last = (double*)(__state + 47209616);
+        double* lstepc = (double*)(__state + 47209624);
+        double* packts = (double*)(__state + 47209632);
+        double* qneg = (double*)(__state + 100969632);
+        double* quats = (double*)(__state + 100969664);
+        double* rate = (double*)(__state + 127849664);
+        double* rates = (double*)(__state + 127849672);
+        double* record = (double*)(__state + 128017672);
+        double* sclkdp = (double*)(__state + 128019272);
+        double* t = (double*)(__state + 134739272);
+        double* t0 = (double*)(__state + 134739280);
+        double* t1 = (double*)(__state + 134739288);
+        double* tol = (double*)(__state + 134739296);
+        double* xav = (double*)(__state + 134739304);
+        double* xavvs = (double*)(__state + 134739328);
+        double* xcmat = (double*)(__state + 154899328);
+        double* xcmats = (double*)(__state + 154899400);
+        double* xdq = (double*)(__state + 215379400);
+        double* xepoch = (double*)(__state + 215379432);
+        double* xform = (double*)(__state + 222099432);
+        double* xivbds = (double*)(__state + 222099720);
+        double* xq = (double*)(__state + 222267728);
+        double* xquats = (double*)(__state + 222267760);
+        double* xrec = (double*)(__state + 249147760);
+        double* xt = (double*)(__state + 249149360);
+        int* begrec = (int*)(__state + 249149368);
+        int* degres = (int*)(__state + 249149372);
+        int* datidx = (int*)(__state + 249233372);
+        int* handle = (int*)(__state + 249317372);
+        int* i = (int*)(__state + 249317376);
+        int* ic = (int*)(__state + 249317380);
+        int* j = (int*)(__state + 249317404);
+        int* jmax = (int*)(__state + 249317408);
+        int* k = (int*)(__state + 249317412);
+        int* m = (int*)(__state + 249317416);
+        int* mnsgno = (int*)(__state + 249317420);
+        int* n = (int*)(__state + 249317424);
+        int* nintvl = (int*)(__state + 249317428);
+        int* nivals = (int*)(__state + 249317432);
+        int* nmini = (int*)(__state + 249317444);
+        int* npkts = (int*)(__state + 249317448);
+        int* nrec = (int*)(__state + 249401448);
+        int* nseg = (int*)(__state + 249401452);
+        int* pad = (int*)(__state + 249401456);
+        int* psizes = (int*)(__state + 249401460);
+        int* pktbeg = (int*)(__state + 249485460);
+        int* pktptr = (int*)(__state + 249569460);
+        int* pktsiz = (int*)(__state + 249569464);
+        int* pktszs = (int*)(__state + 249569468);
+        int* pkttot = (int*)(__state + 249569484);
+        int* rectot = (int*)(__state + 249569488);
+        int* segno = (int*)(__state + 249569492);
+        int* segptr = (int*)(__state + 249569496);
+        int* size = (int*)(__state + 249569500);
+        int* skip = (int*)(__state + 249569504);
+        int* subtps = (int*)(__state + 249569508);
+        int* subtyp = (int*)(__state + 249653508);
+        int* xinst = (int*)(__state + 249653512);
+        int* xinsts = (int*)(__state + 249653516);
+        int* winsiz = (int*)(__state + 249653528);
+        int* xwnsiz = (int*)(__state + 249653532);
+        int* found = (int*)(__state + 249653536);
+        int* sellst = (int*)(__state + 249653540);
+        int* xavflg = (int*)(__state + 249653544);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -328,7 +328,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TOPEN(_text + 82016 /* "F_CK06" */, 6);
+        _TestUtil.TOPEN(__text + 82016 /* "F_CK06" */, 6);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -387,7 +387,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82024 /* "CKW06 setup" */, 11);
+        _TestUtil.TCASE(__text + 82024 /* "CKW06 setup" */, 11);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -417,19 +417,19 @@ public unsafe partial class TSpiceMain
         //
         *xinst = 3;
         *xavflg = 1;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 82040 /* "CK type 06 test segment" */, 23);
+        Assign(segid, 60, __text + 82040 /* "CK type 06 test segment" */, 23);
 
         //
         // Open a new CK file.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -451,7 +451,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -478,7 +478,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(__text + 82064 /* CK06E = "test06err.bc" */, 12, __text + 82080 /* "Type 06 CK error file" */, 21, Arg(&__i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -500,7 +500,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -535,8 +535,8 @@ public unsafe partial class TSpiceMain
         rectot_value = 0;
         pkttot_value = 0;
 
-        int _last1 = nintvl_value;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = nintvl_value;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             //
             // Update total counts of records and packet elements.
@@ -553,10 +553,10 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 82104 /* "Unexpected CK type 06 subtype # found in mini-segment #." */, 56);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &subtps[*i - 1]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
-                _SpiceLib.SIGERR(_text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21);
+                _SpiceLib.SETMSG(__text + 82104 /* "Unexpected CK type 06 subtype # found in mini-segment #." */, 56);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &subtps[*i - 1]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
+                _SpiceLib.SIGERR(__text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21);
 
                 *delta = delta_value;
                 *last = last_value;
@@ -579,7 +579,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -612,11 +612,11 @@ public unsafe partial class TSpiceMain
         }
 
         *pkttot = pkttot_value;
-        _SpiceLib.FILLD(Arg(&_d1, 0.5), pkttot, packts);
+        _SpiceLib.FILLD(Arg(&__d1, 0.5), pkttot, packts);
         pkttot_value = *pkttot;
 
-        int _last2 = rectot_value;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = rectot_value;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             sclkdp[*i - 1] = (double)*i;
         }
@@ -653,7 +653,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82192 /* "CKW06 error case: descriptor times swapped." */, 43);
+        _TestUtil.TCASE(__text + 82192 /* "CKW06 error case: descriptor times swapped." */, 43);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -707,7 +707,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -757,7 +757,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82264 /* "CKW06 error case: bad frame name." */, 33);
+        _TestUtil.TCASE(__text + 82264 /* "CKW06 error case: bad frame name." */, 33);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -785,7 +785,7 @@ public unsafe partial class TSpiceMain
         *last = last_value;
         *nintvl = nintvl_value;
         *sellst = sellst_value;
-        _SpiceLib.CKW06(handle, xinst, _text + 82304 /* "SPUD" */, 4, xavflg, first, last, segid, 60, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+        _SpiceLib.CKW06(handle, xinst, __text + 82304 /* "SPUD" */, 4, xavflg, first, last, segid, 60, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         last_value = *last;
         nintvl_value = *nintvl;
         sellst_value = *sellst;
@@ -811,7 +811,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -861,7 +861,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82312 /* "CKW06 error case: SEGID too long." */, 33);
+        _TestUtil.TCASE(__text + 82312 /* "CKW06 error case: SEGID too long." */, 33);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -889,7 +889,7 @@ public unsafe partial class TSpiceMain
         *last = last_value;
         *nintvl = nintvl_value;
         *sellst = sellst_value;
-        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, last, _text + 82352 /* "X                                               X" */, 49, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, last, __text + 82352 /* "X                                               X" */, 49, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         last_value = *last;
         nintvl_value = *nintvl;
         sellst_value = *sellst;
@@ -915,7 +915,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -965,7 +965,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82408 /* "CKW06 error case: unprintable SEGID characters." */, 47);
+        _TestUtil.TCASE(__text + 82408 /* "CKW06 error case: unprintable SEGID characters." */, 47);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1019,7 +1019,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1070,7 +1070,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82456 /* "CKW06 error case: non-positive mini-segment count" */, 49);
+        _TestUtil.TCASE(__text + 82456 /* "CKW06 error case: non-positive mini-segment count" */, 49);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1097,7 +1097,7 @@ public unsafe partial class TSpiceMain
 
         *last = last_value;
         *sellst = sellst_value;
-        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, last, segid, 60, Arg(&_i1, 0), npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, last, segid, 60, Arg(&__i1, 0), npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         last_value = *last;
         sellst_value = *sellst;
 
@@ -1122,7 +1122,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82512 /* "CKW06 error case: non-increasing mini-segment bounds" */, 52);
+        _TestUtil.TCASE(__text + 82512 /* "CKW06 error case: non-increasing mini-segment bounds" */, 52);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1232,7 +1232,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1288,7 +1288,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82592 /* "CKW06 error case: descriptor  start time is too early." */, 54);
+        _TestUtil.TCASE(__text + 82592 /* "CKW06 error case: descriptor  start time is too early." */, 54);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1316,7 +1316,7 @@ public unsafe partial class TSpiceMain
         *last = last_value;
         *nintvl = nintvl_value;
         *sellst = sellst_value;
-        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, Arg(&_d1, *first - 1.0), last, segid, 60, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, Arg(&__d1, *first - 1.0), last, segid, 60, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         last_value = *last;
         nintvl_value = *nintvl;
         sellst_value = *sellst;
@@ -1342,7 +1342,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1392,7 +1392,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82672 /* "CKW06 error case: descriptor end time is too late." */, 50);
+        _TestUtil.TCASE(__text + 82672 /* "CKW06 error case: descriptor end time is too late." */, 50);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1419,7 +1419,7 @@ public unsafe partial class TSpiceMain
 
         *nintvl = nintvl_value;
         *sellst = sellst_value;
-        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, Arg(&_d1, last_value + 1.0), segid, 60, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, Arg(&__d1, last_value + 1.0), segid, 60, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         nintvl_value = *nintvl;
         sellst_value = *sellst;
 
@@ -1444,7 +1444,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1494,7 +1494,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82728 /* "CKW06 error case: too few packets" */, 33);
+        _TestUtil.TCASE(__text + 82728 /* "CKW06 error case: too few packets" */, 33);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1550,7 +1550,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82768 /* "SPICE(TOOFEWPACKETS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82768 /* "SPICE(TOOFEWPACKETS)" */, 20, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1602,7 +1602,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82792 /* "CKW06 error case: invalid SCLK rate." */, 36);
+        _TestUtil.TCASE(__text + 82792 /* "CKW06 error case: invalid SCLK rate." */, 36);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1658,7 +1658,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82832 /* "SPICE(INVALIDSCLKRATE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82832 /* "SPICE(INVALIDSCLKRATE)" */, 22, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1715,7 +1715,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82832 /* "SPICE(INVALIDSCLKRATE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82832 /* "SPICE(INVALIDSCLKRATE)" */, 22, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1767,7 +1767,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82856 /* "CKW06 error case: invalid subtype." */, 34);
+        _TestUtil.TCASE(__text + 82856 /* "CKW06 error case: invalid subtype." */, 34);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1823,7 +1823,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1875,7 +1875,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82896 /* "CKW06 error case: polynomial degree too high." */, 45);
+        _TestUtil.TCASE(__text + 82896 /* "CKW06 error case: polynomial degree too high." */, 45);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -1931,7 +1931,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -1983,7 +1983,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82944 /* "CKW06 error case: polynomial degree too low." */, 44);
+        _TestUtil.TCASE(__text + 82944 /* "CKW06 error case: polynomial degree too low." */, 44);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2039,7 +2039,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2091,7 +2091,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 82992 /* "CKW06 error case:  odd window size." */, 35);
+        _TestUtil.TCASE(__text + 82992 /* "CKW06 error case:  odd window size." */, 35);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2147,7 +2147,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83032 /* "SPICE(BADWINDOWSIZE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83032 /* "SPICE(BADWINDOWSIZE)" */, 20, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2199,7 +2199,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83056 /* "CKW06 error case: epochs for first mini-segment are out of order." */, 65);
+        _TestUtil.TCASE(__text + 83056 /* "CKW06 error case: epochs for first mini-segment are out of order." */, 65);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2227,8 +2227,8 @@ public unsafe partial class TSpiceMain
         nintvl_value = 1;
         npkts[0] = 4;
 
-        int _last3 = npkts[0];
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = npkts[0];
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             sclkdp[*i - 1] = (double)*i;
         }
@@ -2270,7 +2270,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2322,7 +2322,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83128 /* "CKW06 error case: first mini-segment epoch follows interval start." */, 66);
+        _TestUtil.TCASE(__text + 83128 /* "CKW06 error case: first mini-segment epoch follows interval start." */, 66);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2378,7 +2378,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2430,7 +2430,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83224 /* "CKW06 error case: last mini-segment epoch precedes interval start." */, 66);
+        _TestUtil.TCASE(__text + 83224 /* "CKW06 error case: last mini-segment epoch precedes interval start." */, 66);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2455,8 +2455,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last4 = npkts[0];
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = npkts[0];
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             sclkdp[*i - 1] = (double)*i - npkts[0] - 1.0;
         }
@@ -2490,7 +2490,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2516,8 +2516,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last5 = npkts[0];
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = npkts[0];
+        for (*i = 1; *i <= __last5; *i += 1)
         {
             sclkdp[*i - 1] = (double)*i;
         }
@@ -2546,7 +2546,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83296 /* "CKW06 *non* error case: epochs for first mini-segment don't cover first mini-segment interval. A gap exists at the end of the first mini-segment." */, 145);
+        _TestUtil.TCASE(__text + 83296 /* "CKW06 *non* error case: epochs for first mini-segment don't cover first mini-segment interval. A gap exists at the end of the first mini-segment." */, 145);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2574,8 +2574,8 @@ public unsafe partial class TSpiceMain
         nintvl_value = 1;
         npkts[0] = 4;
 
-        int _last6 = npkts[0];
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = npkts[0];
+        for (*i = 1; *i <= __last6; *i += 1)
         {
             sclkdp[*i - 1] = (double)*i;
         }
@@ -2591,7 +2591,7 @@ public unsafe partial class TSpiceMain
         pkttot_value = c06ps1 * npkts[0];
 
         *pkttot = pkttot_value;
-        _SpiceLib.FILLD(Arg(&_d1, 0.5), pkttot, packts);
+        _SpiceLib.FILLD(Arg(&__d1, 0.5), pkttot, packts);
         pkttot_value = *pkttot;
 
         *last = last_value;
@@ -2623,7 +2623,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2649,8 +2649,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last7 = npkts[0];
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = npkts[0];
+        for (*i = 1; *i <= __last7; *i += 1)
         {
             sclkdp[*i - 1] = (double)*i;
         }
@@ -2679,7 +2679,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83448 /* "CKW06 error case: zero quaternion." */, 34);
+        _TestUtil.TCASE(__text + 83448 /* "CKW06 error case: zero quaternion." */, 34);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2704,7 +2704,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FILLD(Arg(&_d1, 0.0), Arg(&_i1, 4), packts);
+        _SpiceLib.FILLD(Arg(&__d1, 0.0), Arg(&__i1, 4), packts);
 
         *last = last_value;
         *nintvl = nintvl_value;
@@ -2735,7 +2735,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79904 /* "SPICE(ZEROQUATERNION)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79904 /* "SPICE(ZEROQUATERNION)" */, 21, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2761,8 +2761,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last8 = npkts[0];
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = npkts[0];
+        for (*i = 1; *i <= __last8; *i += 1)
         {
             sclkdp[*i - 1] = (double)*i;
         }
@@ -2791,7 +2791,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83488 /* "CKW06 error case: quaternion sign error for subtype 0." */, 54);
+        _TestUtil.TCASE(__text + 83488 /* "CKW06 error case: quaternion sign error for subtype 0." */, 54);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -2820,7 +2820,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
 
         *xinst = -1000;
         *xavflg = 1;
@@ -2905,7 +2905,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -2939,10 +2939,10 @@ public unsafe partial class TSpiceMain
 
         pktptr_value = 1;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), davv);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), davv);
 
-        int _last9 = *n;
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = *n;
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -2957,12 +2957,12 @@ public unsafe partial class TSpiceMain
             //
             if (*i == 5)
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
-        Assign(segid, 60, _text + 83544 /* "Subtype 0 test segment" */, 22);
+        Assign(segid, 60, __text + 83544 /* "Subtype 0 test segment" */, 22);
         sellst_value = 1;
 
         *last = last_value;
@@ -2993,7 +2993,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3043,7 +3043,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83592 /* "CKW06 error case: quaternion sign error for subtype 2." */, 54);
+        _TestUtil.TCASE(__text + 83592 /* "CKW06 error case: quaternion sign error for subtype 2." */, 54);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -3076,8 +3076,8 @@ public unsafe partial class TSpiceMain
 
         pktptr_value = 1;
 
-        int _last10 = *n;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = *n;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -3092,8 +3092,8 @@ public unsafe partial class TSpiceMain
             //
             if (*i == 6)
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
@@ -3125,7 +3125,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3175,7 +3175,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83648 /* "CKW06 non-error case: quaternion negation for subtype 1. Make sure no error is signaled." */, 88);
+        _TestUtil.TCASE(__text + 83648 /* "CKW06 non-error case: quaternion negation for subtype 1. Make sure no error is signaled." */, 88);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -3209,8 +3209,8 @@ public unsafe partial class TSpiceMain
 
         pktptr_value = 1;
 
-        int _last11 = *n;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = *n;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -3225,8 +3225,8 @@ public unsafe partial class TSpiceMain
             //
             if (*i == 7)
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
@@ -3258,7 +3258,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3308,7 +3308,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83744 /* "CKW06 non-error case: quaternion negation for subtype 3. Make sure no error is signaled." */, 88);
+        _TestUtil.TCASE(__text + 83744 /* "CKW06 non-error case: quaternion negation for subtype 3. Make sure no error is signaled." */, 88);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -3342,8 +3342,8 @@ public unsafe partial class TSpiceMain
 
         pktptr_value = 1;
 
-        int _last12 = *n;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = *n;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -3358,8 +3358,8 @@ public unsafe partial class TSpiceMain
             //
             if (*i == 8)
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
@@ -3391,7 +3391,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3449,7 +3449,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3512,7 +3512,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83840 /* "Test CKW06: create trivial subtype 1 segment." */, 45);
+        _TestUtil.TCASE(__text + 83840 /* "Test CKW06: create trivial subtype 1 segment." */, 45);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -3541,7 +3541,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
 
         *delta = delta_value;
         *last = last_value;
@@ -3564,7 +3564,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, packts, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, packts, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3611,7 +3611,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3652,16 +3652,16 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 83888 /* "Subtype 1 test segment" */, 22);
+        Assign(segid, 60, __text + 83888 /* "Subtype 1 test segment" */, 22);
 
         sellst_value = 1;
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
+            _SpiceLib.DELFIL(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -3683,7 +3683,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -3710,7 +3710,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, _text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, __text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, Arg(&__i1, 0), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -3732,7 +3732,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3794,7 +3794,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3844,7 +3844,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 83928 /* "Read data records from trivial subtype 1 segment" */, 48);
+        _TestUtil.TCASE(__text + 83928 /* "Read data records from trivial subtype 1 segment" */, 48);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -3869,7 +3869,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, handle);
+        _SpiceLib.DAFOPR(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -3891,7 +3891,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3942,7 +3942,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -3990,7 +3990,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4038,7 +4038,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4086,7 +4086,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4114,7 +4114,7 @@ public unsafe partial class TSpiceMain
 
         *rate = rate_value;
         *subtyp = subtyp_value;
-        _SpiceLib.CKMP06(handle, descr, Arg(&_i1, 1), rate, subtyp, winsiz, nrec, ivlbds, lstepc);
+        _SpiceLib.CKMP06(handle, descr, Arg(&__i1, 1), rate, subtyp, winsiz, nrec, ivlbds, lstepc);
         rate_value = *rate;
         nrec_value = *nrec;
         subtyp_value = *subtyp;
@@ -4140,7 +4140,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4168,10 +4168,10 @@ public unsafe partial class TSpiceMain
 
         pktsiz_value = c06ps1;
 
-        int _last13 = nrec_value;
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = nrec_value;
+        for (*i = 1; *i <= __last13; *i += 1)
         {
-            _SpiceLib.CKGR06(handle, descr, Arg(&_i1, 1), i, record);
+            _SpiceLib.CKGR06(handle, descr, Arg(&__i1, 1), i, record);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -4193,7 +4193,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -4223,8 +4223,8 @@ public unsafe partial class TSpiceMain
             // Check the record. The time tag is the first element.
             // We expect exact matches for all elements.
             //
-            Assign(name, 80, _text + 83984 /* "Time tag *" */, 10);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 83984 /* "Time tag *" */, 10);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -4246,7 +4246,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -4293,7 +4293,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &record[0], _text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, &record[0], __text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -4319,8 +4319,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84008 /* "Subtype code *" */, 14);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84008 /* "Subtype code *" */, 14);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -4342,103 +4342,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &record[1], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)subtps[0]), Arg(&_d2, 0.0), ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            Assign(name, 80, _text + 84024 /* "Clock rate *" */, 12);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -4485,7 +4389,103 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &record[2], _text + 1192 /* "=" */, 1, &rates[0], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, &record[1], __text + 1192 /* "=" */, 1, Arg(&__d1, (double)subtps[0]), Arg(&__d2, 0.0), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            Assign(name, 80, __text + 84024 /* "Clock rate *" */, 12);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKSD(name, 80, &record[2], __text + 1192 /* "=" */, 1, &rates[0], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -4514,8 +4514,8 @@ public unsafe partial class TSpiceMain
             //
             // Check the record data.
             //
-            Assign(name, 80, _text + 84040 /* "Quaternion *" */, 12);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84040 /* "Quaternion *" */, 12);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -4537,7 +4537,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -4586,7 +4586,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, &record[3], _text + 1192 /* "=" */, 1, &packts[*k - 1], pktsiz, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(name, 80, &record[3], __text + 1192 /* "=" */, 1, &packts[*k - 1], pktsiz, Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -4638,7 +4638,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4688,7 +4688,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84056 /* "Read data records from trivial subtype 1 segment. Open CK for write access but don't modify the file." */, 101);
+        _TestUtil.TCASE(__text + 84056 /* "Read data records from trivial subtype 1 segment. Open CK for write access but don't modify the file." */, 101);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -4713,7 +4713,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, handle);
+        _SpiceLib.DAFOPW(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -4735,7 +4735,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4786,7 +4786,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4834,7 +4834,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4882,7 +4882,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4930,7 +4930,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -4958,7 +4958,7 @@ public unsafe partial class TSpiceMain
 
         *rate = rate_value;
         *subtyp = subtyp_value;
-        _SpiceLib.CKMP06(handle, descr, Arg(&_i1, 1), rate, subtyp, winsiz, nrec, ivlbds, lstepc);
+        _SpiceLib.CKMP06(handle, descr, Arg(&__i1, 1), rate, subtyp, winsiz, nrec, ivlbds, lstepc);
         rate_value = *rate;
         nrec_value = *nrec;
         subtyp_value = *subtyp;
@@ -4984,7 +4984,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -5012,10 +5012,10 @@ public unsafe partial class TSpiceMain
 
         pktsiz_value = c06ps1;
 
-        int _last14 = nrec_value;
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = nrec_value;
+        for (*i = 1; *i <= __last14; *i += 1)
         {
-            _SpiceLib.CKGR06(handle, descr, Arg(&_i1, 1), i, record);
+            _SpiceLib.CKGR06(handle, descr, Arg(&__i1, 1), i, record);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -5037,7 +5037,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5067,8 +5067,8 @@ public unsafe partial class TSpiceMain
             // Check the record. The time tag is the first element.
             // We expect exact matches for all elements.
             //
-            Assign(name, 80, _text + 83984 /* "Time tag *" */, 10);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 83984 /* "Time tag *" */, 10);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -5090,7 +5090,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5137,7 +5137,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &record[0], _text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, &record[0], __text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5163,8 +5163,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84008 /* "Subtype code *" */, 14);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84008 /* "Subtype code *" */, 14);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -5186,103 +5186,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &record[1], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)subtps[0]), Arg(&_d2, 0.0), ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            Assign(name, 80, _text + 84024 /* "Clock rate *" */, 12);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5329,7 +5233,103 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &record[2], _text + 1192 /* "=" */, 1, &rates[0], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, &record[1], __text + 1192 /* "=" */, 1, Arg(&__d1, (double)subtps[0]), Arg(&__d2, 0.0), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            Assign(name, 80, __text + 84024 /* "Clock rate *" */, 12);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKSD(name, 80, &record[2], __text + 1192 /* "=" */, 1, &rates[0], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5358,8 +5358,8 @@ public unsafe partial class TSpiceMain
             //
             // Check the record data.
             //
-            Assign(name, 80, _text + 84040 /* "Quaternion *" */, 12);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84040 /* "Quaternion *" */, 12);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -5381,7 +5381,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5430,7 +5430,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, &record[3], _text + 1192 /* "=" */, 1, &packts[*k - 1], pktsiz, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(name, 80, &record[3], __text + 1192 /* "=" */, 1, &packts[*k - 1], pktsiz, Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5482,7 +5482,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -5532,7 +5532,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84160 /* "Read from trivial subtype 1 segment using CKGP" */, 46);
+        _TestUtil.TCASE(__text + 84160 /* "Read from trivial subtype 1 segment using CKGP" */, 46);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -5557,7 +5557,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
+        _SpiceLib.FURNSH(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -5579,7 +5579,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -5608,8 +5608,8 @@ public unsafe partial class TSpiceMain
         *cktol = 0.0;
         *tol = vtight;
 
-        int _last15 = nrec_value;
-        for (*i = 1; *i <= _last15; *i += 1)
+        int __last15 = nrec_value;
+        for (*i = 1; *i <= __last15; *i += 1)
         {
             _SpiceLib.CKGP(xinst, &sclkdp[*i - 1], cktol, xref, 32, cmat, clkout, found);
             *delta = delta_value;
@@ -5633,7 +5633,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5662,8 +5662,8 @@ public unsafe partial class TSpiceMain
             //
             // Make sure data were found.
             //
-            Assign(name, 80, _text + 84208 /* "FOUND *" */, 7);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84208 /* "FOUND *" */, 7);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -5685,7 +5685,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5732,7 +5732,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(name, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(name, 80, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5761,8 +5761,8 @@ public unsafe partial class TSpiceMain
             //
             // Check the output time.
             //
-            Assign(name, 80, _text + 84216 /* "CLKOUT *" */, 8);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84216 /* "CLKOUT *" */, 8);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -5784,7 +5784,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5831,7 +5831,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, clkout, _text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, clkout, __text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5860,8 +5860,8 @@ public unsafe partial class TSpiceMain
             //
             // Check the C-matrix. Some round-off will occur here.
             //
-            Assign(name, 80, _text + 84232 /* "CMAT *" */, 6);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84232 /* "CMAT *" */, 6);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -5883,7 +5883,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5933,7 +5933,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -5980,7 +5980,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -6007,7 +6007,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.UNLOAD(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
+        _SpiceLib.UNLOAD(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -6029,7 +6029,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6086,7 +6086,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84240 /* "Test CKW06: create segment containing mini-segments of all subtypes." */, 68);
+        _TestUtil.TCASE(__text + 84240 /* "Test CKW06: create segment containing mini-segments of all subtypes." */, 68);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -6116,10 +6116,10 @@ public unsafe partial class TSpiceMain
         //
         *xinst = -1000;
         *xavflg = 1;
-        Assign(xref, 32, _text + 328 /* "GALACTIC" */, 8);
-        Assign(ckfram, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(xref, 32, __text + 328 /* "GALACTIC" */, 8);
+        Assign(ckfram, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         nintvl_value = 4;
-        Assign(segid, 60, _text + 83888 /* "Subtype 1 test segment" */, 22);
+        Assign(segid, 60, __text + 83888 /* "Subtype 1 test segment" */, 22);
         sellst_value = 1;
         segno_value = 1;
         *n = 0;
@@ -6219,7 +6219,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6253,10 +6253,10 @@ public unsafe partial class TSpiceMain
         // Create quaternion derivatives from quaternions and avvs.
         // Pack quaternions and their derivatives into the PACKTS array.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 3), davv);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), davv);
 
-        int _last16 = npkts[0];
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = npkts[0];
+        for (*i = 1; *i <= __last16; *i += 1)
         {
             //
             // We're not using the derivative of angular velocity for
@@ -6348,7 +6348,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6386,7 +6386,7 @@ public unsafe partial class TSpiceMain
         // This mini-segment has subtype 1; we can just
         // transfer the quaternions into the packet array.
         //
-        _SpiceLib.MOVED(quats, Arg(&_i1, 4 * npkts[1]), &packts[pktptr_value - 1]);
+        _SpiceLib.MOVED(quats, Arg(&__i1, 4 * npkts[1]), &packts[pktptr_value - 1]);
 
         pktptr_value = pktptr_value + npkts[1] * pktsiz_value;
 
@@ -6469,7 +6469,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6504,8 +6504,8 @@ public unsafe partial class TSpiceMain
         // Pack quaternions and their derivatives, as well as the
         // avvs and their derivatives, into the PACKTS array.
         //
-        int _last17 = npkts[2];
-        for (*i = 1; *i <= _last17; *i += 1)
+        int __last17 = npkts[2];
+        for (*i = 1; *i <= __last17; *i += 1)
         {
             //
             // We need to generate a derivative of the AVV. We'll
@@ -6516,19 +6516,19 @@ public unsafe partial class TSpiceMain
             {
                 delta_value = (sclkdp[1] - sclkdp[0]) * rates[2];
 
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0 / delta_value), &avvs[(*i + 1) * 3 - 3], Arg(&_d2, -(1.0 / delta_value)), &avvs[*i * 3 - 3], davv);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0 / delta_value), &avvs[(*i + 1) * 3 - 3], Arg(&__d2, -(1.0 / delta_value)), &avvs[*i * 3 - 3], davv);
             }
             else if (*i < npkts[2])
             {
                 delta_value = (sclkdp[*i + 1 - 1] - sclkdp[*i - 1]) * rates[2] / 2;
 
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0 / delta_value), &avvs[(*i + 1) * 3 - 3], Arg(&_d2, -(1.0 / delta_value)), &avvs[(*i - 1) * 3 - 3], davv);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0 / delta_value), &avvs[(*i + 1) * 3 - 3], Arg(&__d2, -(1.0 / delta_value)), &avvs[(*i - 1) * 3 - 3], davv);
             }
             else
             {
                 delta_value = (sclkdp[*i - 1] - sclkdp[*i - 1 - 1]) * rates[2];
 
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0 / delta_value), &avvs[*i * 3 - 3], Arg(&_d2, -(1.0 / delta_value)), &avvs[(*i - 1) * 3 - 3], davv);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0 / delta_value), &avvs[*i * 3 - 3], Arg(&__d2, -(1.0 / delta_value)), &avvs[(*i - 1) * 3 - 3], davv);
             }
 
             *pktsiz = pktsiz_value;
@@ -6617,7 +6617,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6652,22 +6652,22 @@ public unsafe partial class TSpiceMain
         //
         // Copy both quaternions and avvs into the packet array.
         //
-        int _last18 = npkts[3];
-        for (*i = 1; *i <= _last18; *i += 1)
+        int __last18 = npkts[3];
+        for (*i = 1; *i <= __last18; *i += 1)
         {
-            _SpiceLib.MOVED(&quats[*i * 4 - 4], Arg(&_i1, 4), &packts[pktptr_value - 1]);
+            _SpiceLib.MOVED(&quats[*i * 4 - 4], Arg(&__i1, 4), &packts[pktptr_value - 1]);
             pktptr_value = pktptr_value + 4;
 
-            _SpiceLib.MOVED(&avvs[*i * 3 - 3], Arg(&_i1, 3), &packts[pktptr_value - 1]);
+            _SpiceLib.MOVED(&avvs[*i * 3 - 3], Arg(&__i1, 3), &packts[pktptr_value - 1]);
             pktptr_value = pktptr_value + 3;
         }
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11))
+        if (_SpiceLib.EXISTS(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+            _SpiceLib.DELFIL(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -6689,7 +6689,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -6716,7 +6716,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, _text + 84312 /* CK06MU = "ck06mult.bc" */, 11, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11, __text + 84312 /* CK06MU = "ck06mult.bc" */, 11, Arg(&__i1, 0), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -6738,7 +6738,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6800,7 +6800,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6856,7 +6856,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84328 /* "Examine the segment in the file CK06MU." */, 39);
+        _TestUtil.TCASE(__text + 84328 /* "Examine the segment in the file CK06MU." */, 39);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -6881,7 +6881,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
+        _SpiceLib.DAFOPR(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -6903,7 +6903,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6951,7 +6951,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -6999,7 +6999,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -7046,7 +7046,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -7094,7 +7094,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -7145,7 +7145,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -7192,7 +7192,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSI(_text + 84368 /* "NMINI" */, 5, nmini, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 84368 /* "NMINI" */, 5, nmini, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -7224,8 +7224,8 @@ public unsafe partial class TSpiceMain
         begrec_value = 1;
         pktptr_value = 1;
 
-        int _last19 = *nmini;
-        for (*i = 1; *i <= _last19; *i += 1)
+        int __last19 = *nmini;
+        for (*i = 1; *i <= __last19; *i += 1)
         {
             *rate = rate_value;
             *subtyp = subtyp_value;
@@ -7235,8 +7235,8 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            Assign(name, 80, _text + 84024 /* "Clock rate *" */, 12);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84024 /* "Clock rate *" */, 12);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -7258,7 +7258,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7305,7 +7305,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, rate, _text + 1192 /* "=" */, 1, &rates[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, rate, __text + 1192 /* "=" */, 1, &rates[*i - 1], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7331,8 +7331,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84008 /* "Subtype code *" */, 14);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84008 /* "Subtype code *" */, 14);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -7354,103 +7354,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKSI(name, 80, subtyp, _text + 1192 /* "=" */, 1, &subtps[*i - 1], Arg(&_i1, 0), ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            Assign(name, 80, _text + 84376 /* "Packet count *" */, 14);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7497,7 +7401,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSI(name, 80, nrec, _text + 1192 /* "=" */, 1, &npkts[*i - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(name, 80, subtyp, __text + 1192 /* "=" */, 1, &subtps[*i - 1], Arg(&__i1, 0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7523,8 +7427,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84392 /* "Window size *" */, 13);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84376 /* "Packet count *" */, 14);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -7546,7 +7450,103 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKSI(name, 80, nrec, __text + 1192 /* "=" */, 1, &npkts[*i - 1], Arg(&__i1, 0), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            Assign(name, 80, __text + 84392 /* "Window size *" */, 13);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7602,7 +7602,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSI(name, 80, winsiz, _text + 1192 /* "=" */, 1, xwnsiz, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(name, 80, winsiz, __text + 1192 /* "=" */, 1, xwnsiz, Arg(&__i1, 0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7628,8 +7628,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84408 /* "Interval start *" */, 16);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84408 /* "Interval start *" */, 16);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -7651,7 +7651,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7700,7 +7700,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &ivlbds[0], _text + 1192 /* "=" */, 1, xt, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, &ivlbds[0], __text + 1192 /* "=" */, 1, xt, Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7726,8 +7726,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84432 /* "Interval stop *" */, 15);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84432 /* "Interval stop *" */, 15);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -7749,7 +7749,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7798,7 +7798,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, &ivlbds[1], _text + 1192 /* "=" */, 1, xt, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, &ivlbds[1], __text + 1192 /* "=" */, 1, xt, Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7824,8 +7824,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84448 /* "Last epoch *" */, 12);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            Assign(name, 80, __text + 84448 /* "Last epoch *" */, 12);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -7847,7 +7847,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7896,7 +7896,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSD(name, 80, lstepc, _text + 1192 /* "=" */, 1, xt, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(name, 80, lstepc, __text + 1192 /* "=" */, 1, xt, Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -7927,8 +7927,8 @@ public unsafe partial class TSpiceMain
             //
             pktsiz_value = psizes[*i - 1];
 
-            int _last20 = npkts[*i - 1];
-            for (j_value = 1; j_value <= _last20; j_value += 1)
+            int __last20 = npkts[*i - 1];
+            for (j_value = 1; j_value <= __last20; j_value += 1)
             {
                 *j = j_value;
                 _SpiceLib.CKGR06(handle, descr, i, j, record);
@@ -7954,7 +7954,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -7985,8 +7985,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the record's time tag.
                 //
-                Assign(name, 80, _text + 84464 /* "Mini-segment *; record time tag *" */, 33);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+                Assign(name, 80, __text + 84464 /* "Mini-segment *; record time tag *" */, 33);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -8008,7 +8008,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8034,7 +8034,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -8057,7 +8057,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8106,7 +8106,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKSD(name, 80, &record[0], _text + 1192 /* "=" */, 1, xt, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(name, 80, &record[0], __text + 1192 /* "=" */, 1, xt, Arg(&__d1, 0.0), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8135,8 +8135,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the subtype and rate.
                 //
-                Assign(name, 80, _text + 84504 /* "Mini-segment *; record subtype *" */, 32);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+                Assign(name, 80, __text + 84504 /* "Mini-segment *; record subtype *" */, 32);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -8158,7 +8158,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8184,7 +8184,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -8207,152 +8207,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                ok_value = *ok;
-                delta_value = *delta;
-                last_value = *last;
-                rate_value = *rate;
-                t_value = *t;
-                t0_value = *t0;
-                t1_value = *t1;
-                begrec_value = *begrec;
-                j_value = *j;
-                jmax_value = *jmax;
-                m_value = *m;
-                nintvl_value = *nintvl;
-                nrec_value = *nrec;
-                pad_value = *pad;
-                pktptr_value = *pktptr;
-                pktsiz_value = *pktsiz;
-                pkttot_value = *pkttot;
-                rectot_value = *rectot;
-                segno_value = *segno;
-                segptr_value = *segptr;
-                skip_value = *skip;
-                subtyp_value = *subtyp;
-                winsiz_value = *winsiz;
-                sellst_value = *sellst;
-
-                *delta = delta_value;
-                *last = last_value;
-                *rate = rate_value;
-                *t = t_value;
-                *t0 = t0_value;
-                *t1 = t1_value;
-                *begrec = begrec_value;
-                *j = j_value;
-                *jmax = jmax_value;
-                *m = m_value;
-                *nintvl = nintvl_value;
-                *pad = pad_value;
-                *pktptr = pktptr_value;
-                *pktsiz = pktsiz_value;
-                *pkttot = pkttot_value;
-                *rectot = rectot_value;
-                *segno = segno_value;
-                *segptr = segptr_value;
-                *skip = skip_value;
-                *subtyp = subtyp_value;
-                *sellst = sellst_value;
-                _TestUtil.CHCKSI(name, 80, Arg(&_i1, Nint(record[1])), _text + 1192 /* "=" */, 1, subtyp, Arg(&_i2, 0), ok);
-                ok_value = *ok;
-                delta_value = *delta;
-                last_value = *last;
-                rate_value = *rate;
-                t_value = *t;
-                t0_value = *t0;
-                t1_value = *t1;
-                begrec_value = *begrec;
-                j_value = *j;
-                jmax_value = *jmax;
-                m_value = *m;
-                nintvl_value = *nintvl;
-                nrec_value = *nrec;
-                pad_value = *pad;
-                pktptr_value = *pktptr;
-                pktsiz_value = *pktsiz;
-                pkttot_value = *pkttot;
-                rectot_value = *rectot;
-                segno_value = *segno;
-                segptr_value = *segptr;
-                skip_value = *skip;
-                subtyp_value = *subtyp;
-                winsiz_value = *winsiz;
-                sellst_value = *sellst;
-
-                Assign(name, 80, _text + 84544 /* "Mini-segment *; record rate *" */, 29);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
-                *delta = delta_value;
-                *last = last_value;
-                *rate = rate_value;
-                *t = t_value;
-                *t0 = t0_value;
-                *t1 = t1_value;
-                *begrec = begrec_value;
-                *j = j_value;
-                *jmax = jmax_value;
-                *m = m_value;
-                *nintvl = nintvl_value;
-                *pad = pad_value;
-                *pktptr = pktptr_value;
-                *pktsiz = pktsiz_value;
-                *pkttot = pkttot_value;
-                *rectot = rectot_value;
-                *segno = segno_value;
-                *segptr = segptr_value;
-                *skip = skip_value;
-                *subtyp = subtyp_value;
-                *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                ok_value = *ok;
-                delta_value = *delta;
-                last_value = *last;
-                rate_value = *rate;
-                t_value = *t;
-                t0_value = *t0;
-                t1_value = *t1;
-                begrec_value = *begrec;
-                j_value = *j;
-                jmax_value = *jmax;
-                m_value = *m;
-                nintvl_value = *nintvl;
-                nrec_value = *nrec;
-                pad_value = *pad;
-                pktptr_value = *pktptr;
-                pktsiz_value = *pktsiz;
-                pkttot_value = *pkttot;
-                rectot_value = *rectot;
-                segno_value = *segno;
-                segptr_value = *segptr;
-                skip_value = *skip;
-                subtyp_value = *subtyp;
-                winsiz_value = *winsiz;
-                sellst_value = *sellst;
-                *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
-                j_value = *j;
-                *delta = delta_value;
-                *last = last_value;
-                *rate = rate_value;
-                *t = t_value;
-                *t0 = t0_value;
-                *t1 = t1_value;
-                *begrec = begrec_value;
-                *j = j_value;
-                *jmax = jmax_value;
-                *m = m_value;
-                *nintvl = nintvl_value;
-                *pad = pad_value;
-                *pktptr = pktptr_value;
-                *pktsiz = pktsiz_value;
-                *pkttot = pkttot_value;
-                *rectot = rectot_value;
-                *segno = segno_value;
-                *segptr = segptr_value;
-                *skip = skip_value;
-                *subtyp = subtyp_value;
-                *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8399,7 +8254,152 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKSD(name, 80, &record[2], _text + 1192 /* "=" */, 1, rate, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSI(name, 80, Arg(&__i1, Nint(record[1])), __text + 1192 /* "=" */, 1, subtyp, Arg(&__i2, 0), ok);
+                ok_value = *ok;
+                delta_value = *delta;
+                last_value = *last;
+                rate_value = *rate;
+                t_value = *t;
+                t0_value = *t0;
+                t1_value = *t1;
+                begrec_value = *begrec;
+                j_value = *j;
+                jmax_value = *jmax;
+                m_value = *m;
+                nintvl_value = *nintvl;
+                nrec_value = *nrec;
+                pad_value = *pad;
+                pktptr_value = *pktptr;
+                pktsiz_value = *pktsiz;
+                pkttot_value = *pkttot;
+                rectot_value = *rectot;
+                segno_value = *segno;
+                segptr_value = *segptr;
+                skip_value = *skip;
+                subtyp_value = *subtyp;
+                winsiz_value = *winsiz;
+                sellst_value = *sellst;
+
+                Assign(name, 80, __text + 84544 /* "Mini-segment *; record rate *" */, 29);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
+                *delta = delta_value;
+                *last = last_value;
+                *rate = rate_value;
+                *t = t_value;
+                *t0 = t0_value;
+                *t1 = t1_value;
+                *begrec = begrec_value;
+                *j = j_value;
+                *jmax = jmax_value;
+                *m = m_value;
+                *nintvl = nintvl_value;
+                *pad = pad_value;
+                *pktptr = pktptr_value;
+                *pktsiz = pktsiz_value;
+                *pkttot = pkttot_value;
+                *rectot = rectot_value;
+                *segno = segno_value;
+                *segptr = segptr_value;
+                *skip = skip_value;
+                *subtyp = subtyp_value;
+                *sellst = sellst_value;
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                ok_value = *ok;
+                delta_value = *delta;
+                last_value = *last;
+                rate_value = *rate;
+                t_value = *t;
+                t0_value = *t0;
+                t1_value = *t1;
+                begrec_value = *begrec;
+                j_value = *j;
+                jmax_value = *jmax;
+                m_value = *m;
+                nintvl_value = *nintvl;
+                nrec_value = *nrec;
+                pad_value = *pad;
+                pktptr_value = *pktptr;
+                pktsiz_value = *pktsiz;
+                pkttot_value = *pkttot;
+                rectot_value = *rectot;
+                segno_value = *segno;
+                segptr_value = *segptr;
+                skip_value = *skip;
+                subtyp_value = *subtyp;
+                winsiz_value = *winsiz;
+                sellst_value = *sellst;
+                *j = j_value;
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
+                j_value = *j;
+                *delta = delta_value;
+                *last = last_value;
+                *rate = rate_value;
+                *t = t_value;
+                *t0 = t0_value;
+                *t1 = t1_value;
+                *begrec = begrec_value;
+                *j = j_value;
+                *jmax = jmax_value;
+                *m = m_value;
+                *nintvl = nintvl_value;
+                *pad = pad_value;
+                *pktptr = pktptr_value;
+                *pktsiz = pktsiz_value;
+                *pkttot = pkttot_value;
+                *rectot = rectot_value;
+                *segno = segno_value;
+                *segptr = segptr_value;
+                *skip = skip_value;
+                *subtyp = subtyp_value;
+                *sellst = sellst_value;
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                ok_value = *ok;
+                delta_value = *delta;
+                last_value = *last;
+                rate_value = *rate;
+                t_value = *t;
+                t0_value = *t0;
+                t1_value = *t1;
+                begrec_value = *begrec;
+                j_value = *j;
+                jmax_value = *jmax;
+                m_value = *m;
+                nintvl_value = *nintvl;
+                nrec_value = *nrec;
+                pad_value = *pad;
+                pktptr_value = *pktptr;
+                pktsiz_value = *pktsiz;
+                pkttot_value = *pkttot;
+                rectot_value = *rectot;
+                segno_value = *segno;
+                segptr_value = *segptr;
+                skip_value = *skip;
+                subtyp_value = *subtyp;
+                winsiz_value = *winsiz;
+                sellst_value = *sellst;
+
+                *delta = delta_value;
+                *last = last_value;
+                *rate = rate_value;
+                *t = t_value;
+                *t0 = t0_value;
+                *t1 = t1_value;
+                *begrec = begrec_value;
+                *j = j_value;
+                *jmax = jmax_value;
+                *m = m_value;
+                *nintvl = nintvl_value;
+                *pad = pad_value;
+                *pktptr = pktptr_value;
+                *pktsiz = pktsiz_value;
+                *pkttot = pkttot_value;
+                *rectot = rectot_value;
+                *segno = segno_value;
+                *segptr = segptr_value;
+                *skip = skip_value;
+                *subtyp = subtyp_value;
+                *sellst = sellst_value;
+                _TestUtil.CHCKSD(name, 80, &record[2], __text + 1192 /* "=" */, 1, rate, Arg(&__d1, 0.0), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8428,8 +8428,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the data portion of the record.
                 //
-                Assign(name, 80, _text + 84576 /* "Mini-segment *; packet *" */, 24);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+                Assign(name, 80, __text + 84576 /* "Mini-segment *; packet *" */, 24);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -8451,7 +8451,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8477,7 +8477,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -8500,7 +8500,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8547,7 +8547,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKAD(name, 80, &record[3], _text + 1192 /* "=" */, 1, &packts[*k - 1], pktsiz, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(name, 80, &record[3], __text + 1192 /* "=" */, 1, &packts[*k - 1], pktsiz, Arg(&__d1, 0.0), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -8603,7 +8603,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -8659,7 +8659,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84608 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check first mini-segment." */, 90);
+        _TestUtil.TCASE(__text + 84608 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check first mini-segment." */, 90);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -8684,7 +8684,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+        _SpiceLib.FURNSH(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -8706,7 +8706,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -8808,7 +8808,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -8839,8 +8839,8 @@ public unsafe partial class TSpiceMain
         //
         pktptr_value = 1;
 
-        int _last21 = npkts[0];
-        for (*i = 1; *i <= _last21; *i += 1)
+        int __last21 = npkts[0];
+        for (*i = 1; *i <= __last21; *i += 1)
         {
             j_value = begrec_value - 1 + *i;
 
@@ -8866,7 +8866,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -8913,7 +8913,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -8944,7 +8944,7 @@ public unsafe partial class TSpiceMain
             //
             *k = pktptr_value + (*i - 1) * pktsiz_value;
 
-            _SpiceLib.MOVED(&packts[*k - 1], Arg(&_i1, 4), xq);
+            _SpiceLib.MOVED(&packts[*k - 1], Arg(&__i1, 4), xq);
 
             _SpiceLib.Q2M(xq, xcmat);
             *delta = delta_value;
@@ -8968,7 +8968,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -8996,8 +8996,8 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.VEQU(&avvs[j_value * 3 - 3], xav);
 
-            Assign(name, 80, _text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 1), name, 80);
+            Assign(name, 80, __text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 1), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9019,7 +9019,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9044,7 +9044,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
             sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9066,54 +9066,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9139,8 +9092,6 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84728 /* "Mini-segment *;  * AVV" */, 22);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 1), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9162,7 +9113,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9187,7 +9138,9 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
             sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+
+            Assign(name, 80, __text + 84728 /* "Mini-segment *;  * AVV" */, 22);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 1), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9209,7 +9162,54 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9262,7 +9262,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, med), ok);
+            _TestUtil.CHCKAD(name, 80, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, med), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9313,7 +9313,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84752 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check second mini-segment." */, 91);
+        _TestUtil.TCASE(__text + 84752 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check second mini-segment." */, 91);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -9415,7 +9415,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -9443,8 +9443,8 @@ public unsafe partial class TSpiceMain
 
         pktptr_value = npkts[0] * psizes[0] + 1;
 
-        int _last22 = npkts[1];
-        for (*i = 1; *i <= _last22; *i += 1)
+        int __last22 = npkts[1];
+        for (*i = 1; *i <= __last22; *i += 1)
         {
             _SpiceLib.CKGPAV(xinst, &epochs[*i - 1], cktol, xref, 32, cmat, av, clkout, found);
             *delta = delta_value;
@@ -9468,7 +9468,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9515,7 +9515,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9546,7 +9546,7 @@ public unsafe partial class TSpiceMain
             //
             *k = pktptr_value + (*i - 1) * pktsiz_value;
 
-            _SpiceLib.MOVED(&packts[*k - 1], Arg(&_i1, 4), xq);
+            _SpiceLib.MOVED(&packts[*k - 1], Arg(&__i1, 4), xq);
 
             _SpiceLib.Q2M(xq, xcmat);
             *delta = delta_value;
@@ -9570,7 +9570,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9604,8 +9604,8 @@ public unsafe partial class TSpiceMain
             //
             //  CALL VSCLIP ( 1/RATES(2), XAV )
 
-            Assign(name, 80, _text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 2), name, 80);
+            Assign(name, 80, __text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 2), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9627,7 +9627,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9652,7 +9652,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
             sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9674,54 +9674,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9747,8 +9700,6 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84728 /* "Mini-segment *;  * AVV" */, 22);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 2), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9770,7 +9721,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9795,7 +9746,9 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
             sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+
+            Assign(name, 80, __text + 84728 /* "Mini-segment *;  * AVV" */, 22);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 2), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -9817,7 +9770,54 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9870,7 +9870,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, med), ok);
+            _TestUtil.CHCKAD(name, 80, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, med), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -9921,7 +9921,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84848 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check third mini-segment." */, 90);
+        _TestUtil.TCASE(__text + 84848 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check third mini-segment." */, 90);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -10024,7 +10024,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -10052,8 +10052,8 @@ public unsafe partial class TSpiceMain
 
         pktptr_value = pktptr_value + npkts[1] * psizes[1];
 
-        int _last23 = npkts[2];
-        for (*i = 1; *i <= _last23; *i += 1)
+        int __last23 = npkts[2];
+        for (*i = 1; *i <= __last23; *i += 1)
         {
             _SpiceLib.CKGPAV(xinst, &epochs[*i - 1], cktol, xref, 32, cmat, av, clkout, found);
             *delta = delta_value;
@@ -10077,7 +10077,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10124,7 +10124,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10155,7 +10155,7 @@ public unsafe partial class TSpiceMain
             //
             *k = pktptr_value + (*i - 1) * pktsiz_value;
 
-            _SpiceLib.MOVED(&packts[*k - 1], Arg(&_i1, 4), xq);
+            _SpiceLib.MOVED(&packts[*k - 1], Arg(&__i1, 4), xq);
 
             _SpiceLib.Q2M(xq, xcmat);
             *delta = delta_value;
@@ -10179,7 +10179,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10213,8 +10213,8 @@ public unsafe partial class TSpiceMain
             //
             //  CALL VSCLIP ( 1/RATES(3), XAV )
 
-            Assign(name, 80, _text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 3), name, 80);
+            Assign(name, 80, __text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 3), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -10236,7 +10236,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10261,7 +10261,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
             sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -10283,150 +10283,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            Assign(name, 80, _text + 84728 /* "Mini-segment *;  * AVV" */, 22);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 3), name, 80);
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10473,7 +10330,150 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            Assign(name, 80, __text + 84728 /* "Mini-segment *;  * AVV" */, 22);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 3), name, 80);
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKAD(name, 80, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10524,7 +10524,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 84944 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check fourth mini-segment." */, 91);
+        _TestUtil.TCASE(__text + 84944 /* "Look up and check data from CK06MU. Look ups occur at time tags. Check fourth mini-segment." */, 91);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -10624,7 +10624,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -10657,8 +10657,8 @@ public unsafe partial class TSpiceMain
             pktptr_value = pktptr_value + npkts[*i - 1] * psizes[*i - 1];
         }
 
-        int _last25 = npkts[3];
-        for (*i = 1; *i <= _last25; *i += 1)
+        int __last25 = npkts[3];
+        for (*i = 1; *i <= __last25; *i += 1)
         {
             _SpiceLib.CKGPAV(xinst, &epochs[*i - 1], cktol, xref, 32, cmat, av, clkout, found);
             *delta = delta_value;
@@ -10682,7 +10682,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10729,7 +10729,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10760,7 +10760,7 @@ public unsafe partial class TSpiceMain
             //
             *k = pktptr_value + (*i - 1) * pktsiz_value;
 
-            _SpiceLib.MOVED(&packts[*k - 1], Arg(&_i1, 4), xq);
+            _SpiceLib.MOVED(&packts[*k - 1], Arg(&__i1, 4), xq);
 
             _SpiceLib.Q2M(xq, xcmat);
             *delta = delta_value;
@@ -10784,7 +10784,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10812,8 +10812,8 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.VEQU(&avvs[*i * 3 - 3], xav);
 
-            Assign(name, 80, _text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 4), name, 80);
+            Assign(name, 80, __text + 84704 /* "Mini-segment *;  * CMAT" */, 23);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 4), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -10835,7 +10835,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10860,7 +10860,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
             sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -10882,7 +10882,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10932,7 +10932,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -10958,8 +10958,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 84728 /* "Mini-segment *;  * AVV" */, 22);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, 4), name, 80);
+            Assign(name, 80, __text + 84728 /* "Mini-segment *;  * AVV" */, 22);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, 4), name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -10981,7 +10981,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -11006,7 +11006,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
             sellst_value = *sellst;
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, i, name, 80);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -11028,7 +11028,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -11078,7 +11078,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(name, 80, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(name, 80, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -11105,7 +11105,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.UNLOAD(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+        _SpiceLib.UNLOAD(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11127,7 +11127,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11165,7 +11165,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 800, _text + 85040 /* "Create a trivial segment with an invalid subtype. Try to read from this segment." */, 80);
+        Assign(title, 800, __text + 85040 /* "Create a trivial segment with an invalid subtype. Try to read from this segment." */, 80);
 
         *delta = delta_value;
         *last = last_value;
@@ -11217,7 +11217,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
 
         *delta = delta_value;
         *last = last_value;
@@ -11240,7 +11240,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, packts, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, packts, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11287,7 +11287,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11332,16 +11332,16 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 83888 /* "Subtype 1 test segment" */, 22);
+        Assign(segid, 60, __text + 83888 /* "Subtype 1 test segment" */, 22);
 
         sellst_value = 1;
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -11363,7 +11363,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -11390,7 +11390,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(__text + 82064 /* CK06E = "test06err.bc" */, 12, __text + 82080 /* "Type 06 CK error file" */, 21, Arg(&__i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11412,7 +11412,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11474,7 +11474,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11503,7 +11503,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11525,7 +11525,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11577,7 +11577,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11624,7 +11624,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11653,7 +11653,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11675,7 +11675,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11725,7 +11725,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 85128 /* "Try to read record with AV." */, 27);
+        _TestUtil.TCASE(__text + 85128 /* "Try to read record with AV." */, 27);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -11753,7 +11753,7 @@ public unsafe partial class TSpiceMain
         //
         // Use the CK from the previous test case.
         //
-        _SpiceLib.DAFOPR(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPR(__text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11775,7 +11775,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11823,7 +11823,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11871,7 +11871,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11919,7 +11919,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -11945,7 +11945,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.CKR06(handle, descr, &xivbds[0], Arg(&_d1, 0.0), Arg(&_i1, 1), record, found);
+        _SpiceLib.CKR06(handle, descr, &xivbds[0], Arg(&__d1, 0.0), Arg(&__i1, 1), record, found);
 
         *delta = delta_value;
         *last = last_value;
@@ -11968,7 +11968,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 85160 /* "SPICE(NOAVDATA)" */, 15, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 85160 /* "SPICE(NOAVDATA)" */, 15, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12018,7 +12018,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 85176 /* "Bad segment data type" */, 21);
+        _TestUtil.TCASE(__text + 85176 /* "Bad segment data type" */, 21);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -12043,12 +12043,12 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         ic[2] = -3;
 
-        _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, descr);
+        _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, descr);
 
-        _SpiceLib.CKR06(handle, descr, &xivbds[0], Arg(&_d1, 0.0), Arg(&_i1, 0), record, found);
+        _SpiceLib.CKR06(handle, descr, &xivbds[0], Arg(&__d1, 0.0), Arg(&__i1, 0), record, found);
 
         *delta = delta_value;
         *last = last_value;
@@ -12071,7 +12071,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 85200 /* "SPICE(WRONGCKTYPE)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 85200 /* "SPICE(WRONGCKTYPE)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12122,7 +12122,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12151,7 +12151,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 800, _text + 85224 /* "Create a trivial segment with subtype 0 and a quaternion sign error. Try to read from this segment." */, 99);
+        Assign(title, 800, __text + 85224 /* "Create a trivial segment with subtype 0 and a quaternion sign error. Try to read from this segment." */, 99);
 
         *delta = delta_value;
         *last = last_value;
@@ -12203,7 +12203,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
         subtyp_value = c06tp0;
         pktsiz_value = c06ps0;
 
@@ -12228,7 +12228,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12275,7 +12275,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12301,8 +12301,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last26 = *n;
-        for (*i = 1; *i <= _last26; *i += 1)
+        int __last26 = *n;
+        for (*i = 1; *i <= __last26; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -12332,7 +12332,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -12363,8 +12363,8 @@ public unsafe partial class TSpiceMain
             //
             if (*i == 6)
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
@@ -12383,16 +12383,16 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 83544 /* "Subtype 0 test segment" */, 22);
+        Assign(segid, 60, __text + 83544 /* "Subtype 0 test segment" */, 22);
 
         sellst_value = 1;
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -12414,7 +12414,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -12441,7 +12441,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(__text + 82064 /* CK06E = "test06err.bc" */, 12, __text + 82080 /* "Type 06 CK error file" */, 21, Arg(&__i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -12463,7 +12463,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12525,7 +12525,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12554,7 +12554,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -12576,7 +12576,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12628,7 +12628,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12675,7 +12675,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12704,7 +12704,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -12726,7 +12726,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12755,7 +12755,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 800, _text + 85328 /* "Create a trivial segment with subtype 2 and a quaternion sign error. Try to read from this segment." */, 99);
+        Assign(title, 800, __text + 85328 /* "Create a trivial segment with subtype 2 and a quaternion sign error. Try to read from this segment." */, 99);
 
         *delta = delta_value;
         *last = last_value;
@@ -12807,7 +12807,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
         subtyp_value = c06tp2;
         pktsiz_value = c06ps2;
 
@@ -12832,7 +12832,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12879,7 +12879,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -12905,8 +12905,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last27 = *n;
-        for (*i = 1; *i <= _last27; *i += 1)
+        int __last27 = *n;
+        for (*i = 1; *i <= __last27; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -12936,7 +12936,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -12967,8 +12967,8 @@ public unsafe partial class TSpiceMain
             //
             if (*i == 7)
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
@@ -12987,16 +12987,16 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 85432 /* "Subtype 2 test segment" */, 22);
+        Assign(segid, 60, __text + 85432 /* "Subtype 2 test segment" */, 22);
 
         sellst_value = 1;
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -13018,7 +13018,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -13045,7 +13045,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(__text + 82064 /* CK06E = "test06err.bc" */, 12, __text + 82080 /* "Type 06 CK error file" */, 21, Arg(&__i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13067,7 +13067,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13129,7 +13129,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13158,7 +13158,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13180,7 +13180,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13232,7 +13232,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13279,7 +13279,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13308,7 +13308,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13330,7 +13330,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13359,7 +13359,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 800, _text + 85456 /* "Create a trivial segment with subtype 2 and a window size equivalent to 2 mod 4. Try to read from this segment." */, 111);
+        Assign(title, 800, __text + 85456 /* "Create a trivial segment with subtype 2 and a window size equivalent to 2 mod 4. Try to read from this segment." */, 111);
 
         *delta = delta_value;
         *last = last_value;
@@ -13411,7 +13411,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
         subtyp_value = c06tp2;
         pktsiz_value = c06ps2;
 
@@ -13436,7 +13436,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13483,7 +13483,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13509,8 +13509,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last28 = *n;
-        for (*i = 1; *i <= _last28; *i += 1)
+        int __last28 = *n;
+        for (*i = 1; *i <= __last28; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -13540,7 +13540,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -13582,16 +13582,16 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 85432 /* "Subtype 2 test segment" */, 22);
+        Assign(segid, 60, __text + 85432 /* "Subtype 2 test segment" */, 22);
 
         sellst_value = 1;
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -13613,7 +13613,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -13640,7 +13640,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(__text + 82064 /* CK06E = "test06err.bc" */, 12, __text + 82080 /* "Type 06 CK error file" */, 21, Arg(&__i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13662,7 +13662,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13724,7 +13724,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13753,7 +13753,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13775,7 +13775,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13827,7 +13827,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13874,7 +13874,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13903,7 +13903,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13925,7 +13925,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -13954,7 +13954,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 800, _text + 85592 /* "Create a trivial segment with subtype 1 and an even window size. Try to read from this segment." */, 95);
+        Assign(title, 800, __text + 85592 /* "Create a trivial segment with subtype 1 and an even window size. Try to read from this segment." */, 95);
 
         *delta = delta_value;
         *last = last_value;
@@ -14002,7 +14002,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPW(__text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14024,7 +14024,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14074,7 +14074,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14121,7 +14121,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14147,8 +14147,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last29 = *n;
-        for (*i = 1; *i <= _last29; *i += 1)
+        int __last29 = *n;
+        for (*i = 1; *i <= __last29; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -14178,7 +14178,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -14220,7 +14220,7 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 83888 /* "Subtype 1 test segment" */, 22);
+        Assign(segid, 60, __text + 83888 /* "Subtype 1 test segment" */, 22);
 
         sellst_value = 1;
 
@@ -14260,7 +14260,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14289,7 +14289,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14311,7 +14311,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14341,7 +14341,7 @@ public unsafe partial class TSpiceMain
         // Try a lookup.
         //
         *cktol = 0.0;
-        _SpiceLib.CKGP(Arg(&_i1, -2000), &sclkdp[5], cktol, xref, 32, cmat, clkout, found);
+        _SpiceLib.CKGP(Arg(&__i1, -2000), &sclkdp[5], cktol, xref, 32, cmat, clkout, found);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14363,7 +14363,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14410,7 +14410,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14439,7 +14439,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14461,7 +14461,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14490,7 +14490,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 800, _text + 85688 /* "Create a trivial segment with subtype 1 and window size too small. Try to read from this segment." */, 97);
+        Assign(title, 800, __text + 85688 /* "Create a trivial segment with subtype 1 and window size too small. Try to read from this segment." */, 97);
 
         *delta = delta_value;
         *last = last_value;
@@ -14538,7 +14538,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPW(__text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14560,7 +14560,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14610,7 +14610,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14657,7 +14657,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14683,8 +14683,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last30 = *n;
-        for (*i = 1; *i <= _last30; *i += 1)
+        int __last30 = *n;
+        for (*i = 1; *i <= __last30; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -14714,7 +14714,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -14756,7 +14756,7 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 83888 /* "Subtype 1 test segment" */, 22);
+        Assign(segid, 60, __text + 83888 /* "Subtype 1 test segment" */, 22);
 
         sellst_value = 1;
 
@@ -14796,7 +14796,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14825,7 +14825,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14847,7 +14847,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14877,7 +14877,7 @@ public unsafe partial class TSpiceMain
         // Try a lookup.
         //
         *cktol = 0.0;
-        _SpiceLib.CKGP(Arg(&_i1, -2000), &sclkdp[5], cktol, xref, 32, cmat, clkout, found);
+        _SpiceLib.CKGP(Arg(&__i1, -2000), &sclkdp[5], cktol, xref, 32, cmat, clkout, found);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14899,7 +14899,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14946,7 +14946,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -14975,7 +14975,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14997,7 +14997,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15026,7 +15026,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 800, _text + 85792 /* "Create a trivial segment with subtype 1 and window size too large. Try to read from this segment." */, 97);
+        Assign(title, 800, __text + 85792 /* "Create a trivial segment with subtype 1 and window size too large. Try to read from this segment." */, 97);
 
         *delta = delta_value;
         *last = last_value;
@@ -15074,7 +15074,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPW(__text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15096,7 +15096,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15146,7 +15146,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15193,7 +15193,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15219,8 +15219,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last31 = *n;
-        for (*i = 1; *i <= _last31; *i += 1)
+        int __last31 = *n;
+        for (*i = 1; *i <= __last31; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -15250,7 +15250,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -15292,7 +15292,7 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 83888 /* "Subtype 1 test segment" */, 22);
+        Assign(segid, 60, __text + 83888 /* "Subtype 1 test segment" */, 22);
 
         sellst_value = 1;
 
@@ -15332,7 +15332,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15361,7 +15361,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15383,7 +15383,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15413,7 +15413,7 @@ public unsafe partial class TSpiceMain
         // Try a lookup.
         //
         *cktol = 0.0;
-        _SpiceLib.CKGP(Arg(&_i1, -2000), &sclkdp[5], cktol, xref, 32, cmat, clkout, found);
+        _SpiceLib.CKGP(Arg(&__i1, -2000), &sclkdp[5], cktol, xref, 32, cmat, clkout, found);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15435,7 +15435,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15482,7 +15482,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15511,7 +15511,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15533,7 +15533,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15570,7 +15570,7 @@ public unsafe partial class TSpiceMain
         // the quaternions had compatible signs.
         //
 
-        Assign(title, 800, _text + 85896 /* "Create a trivial segment with subtype 1 and a quaternion sign error. Try to read from this segment." */, 99);
+        Assign(title, 800, __text + 85896 /* "Create a trivial segment with subtype 1 and a quaternion sign error. Try to read from this segment." */, 99);
 
         *delta = delta_value;
         *last = last_value;
@@ -15622,7 +15622,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
         subtyp_value = c06tp1;
         pktsiz_value = c06ps1;
 
@@ -15647,7 +15647,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15694,7 +15694,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15720,8 +15720,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last32 = *n;
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = *n;
+        for (*i = 1; *i <= __last32; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -15751,7 +15751,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -15783,8 +15783,8 @@ public unsafe partial class TSpiceMain
             //
             if (_SpiceLib.EVEN(i))
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
@@ -15803,16 +15803,16 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 86000 /* "Partially inverted subtype 1 segment" */, 36);
+        Assign(segid, 60, __text + 86000 /* "Partially inverted subtype 1 segment" */, 36);
 
         sellst_value = 1;
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -15834,7 +15834,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -15861,7 +15861,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(__text + 82064 /* CK06E = "test06err.bc" */, 12, __text + 82080 /* "Type 06 CK error file" */, 21, Arg(&__i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15883,7 +15883,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15942,7 +15942,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -15993,7 +15993,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16040,7 +16040,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16066,8 +16066,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last33 = *n;
-        for (*i = 1; *i <= _last33; *i += 1)
+        int __last33 = *n;
+        for (*i = 1; *i <= __last33; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -16097,7 +16097,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -16139,7 +16139,7 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 86040 /* "Normal subtype 1 test segment" */, 29);
+        Assign(segid, 60, __text + 86040 /* "Normal subtype 1 test segment" */, 29);
 
         sellst_value = 1;
 
@@ -16171,7 +16171,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16222,7 +16222,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16251,7 +16251,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -16273,7 +16273,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16302,14 +16302,14 @@ public unsafe partial class TSpiceMain
         //
         // Try lookups for each instrument.
         //
-        int _last34 = *n - 1;
-        for (*i = 1; *i <= _last34; *i += 1)
+        int __last34 = *n - 1;
+        for (*i = 1; *i <= __last34; *i += 1)
         {
             t_value = (sclkdp[*i - 1] + sclkdp[*i + 1 - 1]) / 2;
 
             *cktol = 0.0;
             *t = t_value;
-            _SpiceLib.CKGPAV(Arg(&_i1, -2000), t, cktol, xref, 32, xcmat, xav, clkout, found);
+            _SpiceLib.CKGPAV(Arg(&__i1, -2000), t, cktol, xref, 32, xcmat, xav, clkout, found);
             t_value = *t;
             *delta = delta_value;
             *last = last_value;
@@ -16332,7 +16332,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -16378,103 +16378,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 86072 /* "FOUND 1" */, 7, found, Arg(&_i1, 1), ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *t = t_value;
-            _SpiceLib.CKGPAV(Arg(&_i1, -1000), t, cktol, xref, 32, cmat, av, clkout, found);
-            t_value = *t;
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 86080 /* "FOUND 2" */, 7, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 86072 /* "FOUND 1" */, 7, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -16500,6 +16404,9 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
+            *t = t_value;
+            _SpiceLib.CKGPAV(Arg(&__i1, -1000), t, cktol, xref, 32, cmat, av, clkout, found);
+            t_value = *t;
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -16521,7 +16428,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -16567,7 +16474,100 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKSL(__text + 86080 /* "FOUND 2" */, 7, found, Arg(&__i1, 1), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -16597,7 +16597,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -16619,7 +16619,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16654,7 +16654,7 @@ public unsafe partial class TSpiceMain
         // for subtype 3.
         //
 
-        Assign(title, 800, _text + 86088 /* "Create a trivial segment with subtype 3 and a quaternion sign error. Try to read from this segment." */, 99);
+        Assign(title, 800, __text + 86088 /* "Create a trivial segment with subtype 3 and a quaternion sign error. Try to read from this segment." */, 99);
 
         *delta = delta_value;
         *last = last_value;
@@ -16706,7 +16706,7 @@ public unsafe partial class TSpiceMain
         *mnsgno = 1;
         begrec_value = 1;
         *n = 201;
-        Assign(xref, 32, _text + 408 /* "MARSIAU" */, 7);
+        Assign(xref, 32, __text + 408 /* "MARSIAU" */, 7);
         subtyp_value = c06tp3;
         pktsiz_value = c06ps3;
 
@@ -16731,7 +16731,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16778,7 +16778,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -16804,8 +16804,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last35 = *n;
-        for (*i = 1; *i <= _last35; *i += 1)
+        int __last35 = *n;
+        for (*i = 1; *i <= __last35; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -16835,7 +16835,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -16867,8 +16867,8 @@ public unsafe partial class TSpiceMain
             //
             if (_SpiceLib.EVEN(i))
             {
-                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&_i1, 4), qneg);
-                _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &packts[pktptr_value - 1]);
+                _SpiceLib.VMINUG(&packts[pktptr_value - 1], Arg(&__i1, 4), qneg);
+                _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &packts[pktptr_value - 1]);
             }
         }
 
@@ -16887,16 +16887,16 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 86192 /* "Partially inverted subtype 3 segment" */, 36);
+        Assign(segid, 60, __text + 86192 /* "Partially inverted subtype 3 segment" */, 36);
 
         sellst_value = 1;
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -16918,7 +16918,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -16945,7 +16945,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(__text + 82064 /* CK06E = "test06err.bc" */, 12, __text + 82080 /* "Type 06 CK error file" */, 21, Arg(&__i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -16967,7 +16967,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17026,7 +17026,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17077,7 +17077,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&_d1, 1.0), sclkdp, quats, avvs, ok);
+        T_GENC06(segno, mnsgno, begrec, n, xref, 32, Arg(&__d1, 1.0), sclkdp, quats, avvs, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17124,7 +17124,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17150,8 +17150,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last36 = *n;
-        for (*i = 1; *i <= _last36; *i += 1)
+        int __last36 = *n;
+        for (*i = 1; *i <= __last36; *i += 1)
         {
             pktptr_value = 1 + (*i - 1) * pktsiz_value;
 
@@ -17181,7 +17181,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -17223,7 +17223,7 @@ public unsafe partial class TSpiceMain
         *first = xivbds[0];
         last_value = xivbds[1];
 
-        Assign(segid, 60, _text + 86232 /* "Normal subtype 3 test segment" */, 29);
+        Assign(segid, 60, __text + 86232 /* "Normal subtype 3 test segment" */, 29);
 
         sellst_value = 1;
 
@@ -17255,7 +17255,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17306,7 +17306,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17335,7 +17335,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -17357,7 +17357,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17386,14 +17386,14 @@ public unsafe partial class TSpiceMain
         //
         // Try lookups for each instrument.
         //
-        int _last37 = *n - 1;
-        for (*i = 1; *i <= _last37; *i += 1)
+        int __last37 = *n - 1;
+        for (*i = 1; *i <= __last37; *i += 1)
         {
             t_value = (sclkdp[*i - 1] + sclkdp[*i + 1 - 1]) / 2;
 
             *cktol = 0.0;
             *t = t_value;
-            _SpiceLib.CKGPAV(Arg(&_i1, -2000), t, cktol, xref, 32, xcmat, xav, clkout, found);
+            _SpiceLib.CKGPAV(Arg(&__i1, -2000), t, cktol, xref, 32, xcmat, xav, clkout, found);
             t_value = *t;
             *delta = delta_value;
             *last = last_value;
@@ -17416,7 +17416,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -17462,103 +17462,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 86072 /* "FOUND 1" */, 7, found, Arg(&_i1, 1), ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-
-            *t = t_value;
-            _SpiceLib.CKGPAV(Arg(&_i1, -1000), t, cktol, xref, 32, cmat, av, clkout, found);
-            t_value = *t;
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            ok_value = *ok;
-            delta_value = *delta;
-            last_value = *last;
-            rate_value = *rate;
-            t_value = *t;
-            t0_value = *t0;
-            t1_value = *t1;
-            begrec_value = *begrec;
-            j_value = *j;
-            jmax_value = *jmax;
-            m_value = *m;
-            nintvl_value = *nintvl;
-            nrec_value = *nrec;
-            pad_value = *pad;
-            pktptr_value = *pktptr;
-            pktsiz_value = *pktsiz;
-            pkttot_value = *pkttot;
-            rectot_value = *rectot;
-            segno_value = *segno;
-            segptr_value = *segptr;
-            skip_value = *skip;
-            subtyp_value = *subtyp;
-            winsiz_value = *winsiz;
-            sellst_value = *sellst;
-            *delta = delta_value;
-            *last = last_value;
-            *rate = rate_value;
-            *t = t_value;
-            *t0 = t0_value;
-            *t1 = t1_value;
-            *begrec = begrec_value;
-            *j = j_value;
-            *jmax = jmax_value;
-            *m = m_value;
-            *nintvl = nintvl_value;
-            *pad = pad_value;
-            *pktptr = pktptr_value;
-            *pktsiz = pktsiz_value;
-            *pkttot = pkttot_value;
-            *rectot = rectot_value;
-            *segno = segno_value;
-            *segptr = segptr_value;
-            *skip = skip_value;
-            *subtyp = subtyp_value;
-            *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 86080 /* "FOUND 2" */, 7, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 86072 /* "FOUND 1" */, 7, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -17584,6 +17488,9 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
+            *t = t_value;
+            _SpiceLib.CKGPAV(Arg(&__i1, -1000), t, cktol, xref, 32, cmat, av, clkout, found);
+            t_value = *t;
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -17605,7 +17512,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -17651,7 +17558,100 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKSL(__text + 86080 /* "FOUND 2" */, 7, found, Arg(&__i1, 1), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
+            ok_value = *ok;
+            delta_value = *delta;
+            last_value = *last;
+            rate_value = *rate;
+            t_value = *t;
+            t0_value = *t0;
+            t1_value = *t1;
+            begrec_value = *begrec;
+            j_value = *j;
+            jmax_value = *jmax;
+            m_value = *m;
+            nintvl_value = *nintvl;
+            nrec_value = *nrec;
+            pad_value = *pad;
+            pktptr_value = *pktptr;
+            pktsiz_value = *pktsiz;
+            pkttot_value = *pkttot;
+            rectot_value = *rectot;
+            segno_value = *segno;
+            segptr_value = *segptr;
+            skip_value = *skip;
+            subtyp_value = *subtyp;
+            winsiz_value = *winsiz;
+            sellst_value = *sellst;
+            *delta = delta_value;
+            *last = last_value;
+            *rate = rate_value;
+            *t = t_value;
+            *t0 = t0_value;
+            *t1 = t1_value;
+            *begrec = begrec_value;
+            *j = j_value;
+            *jmax = jmax_value;
+            *m = m_value;
+            *nintvl = nintvl_value;
+            *pad = pad_value;
+            *pktptr = pktptr_value;
+            *pktsiz = pktsiz_value;
+            *pkttot = pkttot_value;
+            *rectot = rectot_value;
+            *segno = segno_value;
+            *segptr = segptr_value;
+            *skip = skip_value;
+            *subtyp = subtyp_value;
+            *sellst = sellst_value;
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -17702,7 +17702,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 86264 /* "CKR06 error case: negative tolerance." */, 37);
+        _TestUtil.TCASE(__text + 86264 /* "CKR06 error case: negative tolerance." */, 37);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -17734,7 +17734,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel; open for DAF read access.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -17756,7 +17756,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17782,7 +17782,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPR(__text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -17804,7 +17804,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17852,7 +17852,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17900,7 +17900,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17948,7 +17948,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -17979,7 +17979,7 @@ public unsafe partial class TSpiceMain
         *cktol = -1.0;
 
         *t = t_value;
-        _SpiceLib.CKR06(handle, descr, t, cktol, Arg(&_i1, 1), record, found);
+        _SpiceLib.CKR06(handle, descr, t, cktol, Arg(&__i1, 1), record, found);
         t_value = *t;
         *delta = delta_value;
         *last = last_value;
@@ -18002,7 +18002,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 86304 /* "SPICE(NEGATIVETOL)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 86304 /* "SPICE(NEGATIVETOL)" */, 18, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18053,7 +18053,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18117,7 +18117,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 86328 /* "Tolerance is positive; lookup time precedes segment start by less than the tolerance. Populate data arrays for further tests." */, 125);
+        _TestUtil.TCASE(__text + 86328 /* "Tolerance is positive; lookup time precedes segment start by less than the tolerance. Populate data arrays for further tests." */, 125);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -18142,7 +18142,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
+        _SpiceLib.DAFOPR(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -18164,7 +18164,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18212,7 +18212,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18260,7 +18260,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18306,7 +18306,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18354,7 +18354,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18404,7 +18404,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18432,8 +18432,8 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            int _last38 = nintvl_value;
-            for (*i = 1; *i <= _last38; *i += 1)
+            int __last38 = nintvl_value;
+            for (*i = 1; *i <= __last38; *i += 1)
             {
                 _SpiceLib.CKMP06(handle, descr, i, &rates[*i - 1], &subtps[*i - 1], winsiz, &npkts[*i - 1], ivlbds, lstepc);
                 winsiz_value = *winsiz;
@@ -18458,7 +18458,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -18508,7 +18508,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18534,7 +18534,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+        _SpiceLib.FURNSH(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -18556,7 +18556,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18606,7 +18606,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 86456 /* "Tolerance is positive; lookup time precedes segment start by less than the tolerance." */, 85);
+        _TestUtil.TCASE(__text + 86456 /* "Tolerance is positive; lookup time precedes segment start by less than the tolerance." */, 85);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -18632,7 +18632,7 @@ public unsafe partial class TSpiceMain
         sellst_value = *sellst;
 
         *xinst = -1000;
-        Assign(xref, 32, _text + 328 /* "GALACTIC" */, 8);
+        Assign(xref, 32, __text + 328 /* "GALACTIC" */, 8);
         segno_value = 1;
 
         //
@@ -18711,7 +18711,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18769,7 +18769,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18816,7 +18816,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18866,7 +18866,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[0], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[0], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18915,7 +18915,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, mtight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, mtight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18941,7 +18941,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[0], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[0], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -18966,7 +18966,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -18998,8 +18998,8 @@ public unsafe partial class TSpiceMain
         // by these conversions; this error should dominate the
         // error in the AV test above.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 4), avq);
-        _SpiceLib.VSCL(Arg(&_d1, -0.5), av, &avq[1]);
+        _SpiceLib.CLEARD(Arg(&__i1, 4), avq);
+        _SpiceLib.VSCL(Arg(&__d1, -0.5), av, &avq[1]);
         _SpiceLib.QXQ(xq, avq, xdq);
         _SpiceLib.QDQ2AV(xq, xdq, av);
 
@@ -19024,7 +19024,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 86544 /* "AV 2" */, 4, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, mtight), ok);
+        _TestUtil.CHCKAD(__text + 86544 /* "AV 2" */, 4, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, mtight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19078,7 +19078,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19125,7 +19125,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19175,7 +19175,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[0], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[0], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19224,7 +19224,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, mtight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, mtight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19250,7 +19250,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[0], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[0], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -19275,7 +19275,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19325,7 +19325,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 86552 /* "Tolerance is positive; lookup time precedes segment start by more than the tolerance." */, 85);
+        _TestUtil.TCASE(__text + 86552 /* "Tolerance is positive; lookup time precedes segment start by more than the tolerance." */, 85);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -19350,7 +19350,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.UNLOAD(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+        _SpiceLib.UNLOAD(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -19372,7 +19372,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19401,7 +19401,7 @@ public unsafe partial class TSpiceMain
         *cktol = 0.5;
         t_value = epochs[0] - *cktol - 1E-06;
 
-        _SpiceLib.DAFOPR(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
+        _SpiceLib.DAFOPR(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -19423,7 +19423,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19471,7 +19471,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19519,7 +19519,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19567,7 +19567,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19594,7 +19594,7 @@ public unsafe partial class TSpiceMain
         sellst_value = *sellst;
 
         *t = t_value;
-        _SpiceLib.CKR06(handle, descr, t, cktol, Arg(&_i1, 0), record, found);
+        _SpiceLib.CKR06(handle, descr, t, cktol, Arg(&__i1, 0), record, found);
         t_value = *t;
         *delta = delta_value;
         *last = last_value;
@@ -19617,7 +19617,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19664,7 +19664,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19714,7 +19714,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 86640 /* "Tolerance is positive; lookup time exceeds segment stop by more than the tolerance." */, 83);
+        _TestUtil.TCASE(__text + 86640 /* "Tolerance is positive; lookup time exceeds segment stop by more than the tolerance." */, 83);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -19741,12 +19741,12 @@ public unsafe partial class TSpiceMain
 
         *cktol = 0.5;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
         t_value = dc[1] + *cktol + 1E-06;
 
         *t = t_value;
-        _SpiceLib.CKR06(handle, descr, t, cktol, Arg(&_i1, 0), record, found);
+        _SpiceLib.CKR06(handle, descr, t, cktol, Arg(&__i1, 0), record, found);
         t_value = *t;
         *delta = delta_value;
         *last = last_value;
@@ -19769,7 +19769,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19816,7 +19816,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19864,7 +19864,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -19914,7 +19914,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 86728 /* "Tolerance is positive; lookup time exceeds segment stop by less than the tolerance, but is too far from the last epoch of the last mini-segment for data to be found." */, 165);
+        _TestUtil.TCASE(__text + 86728 /* "Tolerance is positive; lookup time exceeds segment stop by less than the tolerance, but is too far from the last epoch of the last mini-segment for data to be found." */, 165);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -19939,7 +19939,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+        _SpiceLib.FURNSH(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -19961,7 +19961,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20063,7 +20063,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20119,7 +20119,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20166,7 +20166,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20216,7 +20216,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 86896 /* "Tolerance is positive; lookup time exceeds segment stop by less than the tolerance, and is close enough to the last epoch of the last mini-segment for data to be found." */, 168);
+        _TestUtil.TCASE(__text + 86896 /* "Tolerance is positive; lookup time exceeds segment stop by less than the tolerance, and is close enough to the last epoch of the last mini-segment for data to be found." */, 168);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -20317,7 +20317,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20373,7 +20373,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20420,7 +20420,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20470,7 +20470,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20519,7 +20519,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20545,7 +20545,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -20570,7 +20570,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20623,7 +20623,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20670,7 +20670,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20720,7 +20720,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20769,7 +20769,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20795,7 +20795,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -20820,7 +20820,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -20870,7 +20870,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87072 /* "Lookup time is gap midpoint; tolerance is zero" */, 46);
+        _TestUtil.TCASE(__text + 87072 /* "Lookup time is gap midpoint; tolerance is zero" */, 46);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -20897,7 +20897,7 @@ public unsafe partial class TSpiceMain
 
         *xinst = -1000;
         *xavflg = 1;
-        Assign(xref, 32, _text + 328 /* "GALACTIC" */, 8);
+        Assign(xref, 32, __text + 328 /* "GALACTIC" */, 8);
         nintvl_value = 4;
         sellst_value = 1;
         segno_value = 1;
@@ -20978,7 +20978,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21035,7 +21035,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21082,7 +21082,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21132,7 +21132,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87120 /* "Lookup time is gap midpoint; tolerance is positive but too small to find pointing." */, 82);
+        _TestUtil.TCASE(__text + 87120 /* "Lookup time is gap midpoint; tolerance is positive but too small to find pointing." */, 82);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -21184,7 +21184,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21231,7 +21231,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21281,7 +21281,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87208 /* "Lookup time is in gap and is before gap midpoint; tolerance is 1/2 gap length. Mini-segment is not the last." */, 108);
+        _TestUtil.TCASE(__text + 87208 /* "Lookup time is in gap and is before gap midpoint; tolerance is 1/2 gap length. Mini-segment is not the last." */, 108);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -21334,7 +21334,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21381,7 +21381,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21431,7 +21431,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21480,7 +21480,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21506,7 +21506,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -21531,7 +21531,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21584,7 +21584,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21631,7 +21631,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21681,7 +21681,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21730,7 +21730,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21756,7 +21756,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -21781,7 +21781,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21831,7 +21831,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87320 /* "Lookup time is in gap and is after gap midpoint; tolerance is 1/2 gap length." */, 77);
+        _TestUtil.TCASE(__text + 87320 /* "Lookup time is in gap and is after gap midpoint; tolerance is 1/2 gap length." */, 77);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -21884,7 +21884,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -21931,7 +21931,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22034,7 +22034,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22081,7 +22081,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[0], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[0], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22130,7 +22130,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22156,7 +22156,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[0], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[0], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -22181,7 +22181,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22234,7 +22234,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22281,7 +22281,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22338,7 +22338,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[0], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[0], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22387,7 +22387,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22413,7 +22413,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[0], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[0], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -22438,7 +22438,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22488,7 +22488,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87400 /* "Lookup time is in gap and is before gap midpoint in last mini-segment; tolerance is 1/2 gap length." */, 99);
+        _TestUtil.TCASE(__text + 87400 /* "Lookup time is in gap and is before gap midpoint in last mini-segment; tolerance is 1/2 gap length." */, 99);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -22590,7 +22590,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22642,7 +22642,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22689,7 +22689,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22736,7 +22736,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, &epochs[*n - 1], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22785,7 +22785,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22811,7 +22811,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&_i1, 4), xq);
+        _SpiceLib.MOVED(&quats[*n * 4 - 4], Arg(&__i1, 4), xq);
 
         _SpiceLib.Q2M(xq, xcmat);
 
@@ -22836,7 +22836,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -22886,7 +22886,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87504 /* "Lookup time is in gap and is after gap midpoint in last mini-segment; tolerance is 1/2 gap length." */, 98);
+        _TestUtil.TCASE(__text + 87504 /* "Lookup time is in gap and is after gap midpoint in last mini-segment; tolerance is 1/2 gap length." */, 98);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -22988,7 +22988,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23040,7 +23040,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23087,7 +23087,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23113,7 +23113,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.UNLOAD(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+        _SpiceLib.UNLOAD(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -23135,7 +23135,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23195,7 +23195,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87608 /* "Create CK for packet selection logic tests." */, 43);
+        _TestUtil.TCASE(__text + 87608 /* "Create CK for packet selection logic tests." */, 43);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -23231,11 +23231,11 @@ public unsafe partial class TSpiceMain
         //
         // The selection flag indicates "select last."
         //
-        Assign(ck, 255, _text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
+        Assign(ck, 255, __text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
 
         *xinst = -1000;
-        Assign(xref, 32, _text + 328 /* "GALACTIC" */, 8);
-        Assign(ckfram, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(xref, 32, __text + 328 /* "GALACTIC" */, 8);
+        Assign(ckfram, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         segno_value = 1;
         sellst_value = 1;
 
@@ -23270,8 +23270,8 @@ public unsafe partial class TSpiceMain
         *n = 1;
         pktptr_value = 1;
 
-        int _last39 = nintvl_value;
-        for (*mnsgno = 1; *mnsgno <= _last39; *mnsgno += 1)
+        int __last39 = nintvl_value;
+        for (*mnsgno = 1; *mnsgno <= __last39; *mnsgno += 1)
         {
             //
             // Record the index of the first non-pad time tag of
@@ -23358,7 +23358,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -23396,11 +23396,11 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.MOVED(epochs, &npkts[*mnsgno - 1], &sclkdp[*n - 1]);
 
-            _SpiceLib.MOVED(avvs, Arg(&_i1, 3 * npkts[*mnsgno - 1]), &xavvs[*n * 3 - 3]);
-            _SpiceLib.MOVED(quats, Arg(&_i1, 4 * npkts[*mnsgno - 1]), &xquats[*n * 4 - 4]);
+            _SpiceLib.MOVED(avvs, Arg(&__i1, 3 * npkts[*mnsgno - 1]), &xavvs[*n * 3 - 3]);
+            _SpiceLib.MOVED(quats, Arg(&__i1, 4 * npkts[*mnsgno - 1]), &xquats[*n * 4 - 4]);
 
-            int _last40 = npkts[*mnsgno - 1];
-            for (j_value = 1; j_value <= _last40; j_value += 1)
+            int __last40 = npkts[*mnsgno - 1];
+            for (j_value = 1; j_value <= __last40; j_value += 1)
             {
                 _SpiceLib.Q2M(&quats[j_value * 4 - 4], &xcmats[(*n - 1 + j_value) * 9 - 9]);
             }
@@ -23408,10 +23408,10 @@ public unsafe partial class TSpiceMain
             //
             // We're not using angular acceleration.
             //
-            _SpiceLib.CLEARD(Arg(&_i1, 3), davv);
+            _SpiceLib.CLEARD(Arg(&__i1, 3), davv);
 
-            int _last41 = npkts[*mnsgno - 1];
-            for (j_value = 1; j_value <= _last41; j_value += 1)
+            int __last41 = npkts[*mnsgno - 1];
+            for (j_value = 1; j_value <= __last41; j_value += 1)
             {
                 T_XSUBTP(&quats[j_value * 4 - 4], &avvs[j_value * 3 - 3], davv, &subtps[*mnsgno - 1], &psizes[*mnsgno - 1], record);
                 *delta = delta_value;
@@ -23435,7 +23435,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -23518,7 +23518,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -23545,7 +23545,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(ck, 255, ck, 255, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(ck, 255, ck, 255, Arg(&__i1, 0), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -23567,7 +23567,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23621,7 +23621,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23669,7 +23669,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23738,7 +23738,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87672 /* "Set up CKR06 reduction of order tests." */, 38);
+        _TestUtil.TCASE(__text + 87672 /* "Set up CKR06 reduction of order tests." */, 38);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -23763,7 +23763,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        Assign(ck, 255, _text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
+        Assign(ck, 255, __text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
 
         _SpiceLib.DAFOPR(ck, 255, handle);
         *delta = delta_value;
@@ -23787,7 +23787,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23835,7 +23835,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23883,7 +23883,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23931,7 +23931,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -23986,7 +23986,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -24042,7 +24042,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -24097,7 +24097,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24129,15 +24129,15 @@ public unsafe partial class TSpiceMain
         // See whether CKR06 returns the expected window for
         // request times near the left boundary of the interval.
         //
-        int _last42 = pad_value + 2;
-        for (*i = (1 + winsiz_value / 2); *i >= _last42; *i -= 1)
+        int __last42 = pad_value + 2;
+        for (*i = (1 + winsiz_value / 2); *i >= __last42; *i -= 1)
         {
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 800, _text + 87712 /* "CK06B0: Reduction of order on left side. Request time is between tags at indices # and #." */, 89);
+            Assign(title, 800, __text + 87712 /* "CK06B0: Reduction of order on left side. Request time is between tags at indices # and #." */, 89);
 
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, Arg(&_i1, *i - 1), title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, Arg(&__i1, *i - 1), title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -24159,7 +24159,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24185,7 +24185,7 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -24207,7 +24207,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24288,8 +24288,8 @@ public unsafe partial class TSpiceMain
             //
             *n = *i + (winsiz_value / 2) - 1;
 
-            int _last43 = *n;
-            for (j_value = 1; j_value <= _last43; j_value += 1)
+            int __last43 = *n;
+            for (j_value = 1; j_value <= __last43; j_value += 1)
             {
                 *j = j_value;
                 _SpiceLib.CKGR06(handle, descr, mnsgno, j, record);
@@ -24315,7 +24315,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -24370,7 +24370,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -24430,7 +24430,7 @@ public unsafe partial class TSpiceMain
             // Look up the record for request time SCLKDP.
             //
             *t = t_value;
-            _SpiceLib.CKR06(handle, descr, t, Arg(&_d1, 0.0), Arg(&_i1, 1), record, found);
+            _SpiceLib.CKR06(handle, descr, t, Arg(&__d1, 0.0), Arg(&__i1, 1), record, found);
             t_value = *t;
             *delta = delta_value;
             *last = last_value;
@@ -24453,7 +24453,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24500,7 +24500,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24526,8 +24526,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 87808 /* "Record # packet count" */, 21);
-            _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+            Assign(name, 80, __text + 87808 /* "Record # packet count" */, 21);
+            _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -24549,7 +24549,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24596,7 +24596,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSI(name, 80, Arg(&_i1, Nint(record[2])), _text + 1192 /* "=" */, 1, n, Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(name, 80, Arg(&__i1, Nint(record[2])), __text + 1192 /* "=" */, 1, n, Arg(&__i2, 0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24624,8 +24624,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 87832 /* "Record #" */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 87832 /* "Record #" */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -24647,7 +24647,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -24696,7 +24696,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKAD(name, 80, record, _text + 1192 /* "=" */, 1, xrec, size, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(name, 80, record, __text + 1192 /* "=" */, 1, xrec, size, Arg(&__d1, 0.0), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -24753,7 +24753,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 87848 /* "Determine the right hand pad size." */, 34);
+        _TestUtil.TCASE(__text + 87848 /* "Determine the right hand pad size." */, 34);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -24803,7 +24803,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -24858,7 +24858,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24890,8 +24890,8 @@ public unsafe partial class TSpiceMain
         // See whether CKR06 returns the expected window for
         // request times near the right boundary of the interval.
         //
-        int _last44 = nrec_value - pad_value;
-        for (*i = (nrec_value - winsiz_value / 2 + 1); *i <= _last44; *i += 1)
+        int __last44 = nrec_value - pad_value;
+        for (*i = (nrec_value - winsiz_value / 2 + 1); *i <= __last44; *i += 1)
         {
             //
             // --- Case: ------------------------------------------------------
@@ -24903,9 +24903,9 @@ public unsafe partial class TSpiceMain
             //
             m_value = *i - (nrec_value - winsiz_value / 2);
 
-            Assign(title, 800, _text + 87888 /* "CK06B0: Reduction of order on left side. Request time is between tags at indices # and #. Iteration = #." */, 104);
+            Assign(title, 800, __text + 87888 /* "CK06B0: Reduction of order on left side. Request time is between tags at indices # and #. Iteration = #." */, 104);
 
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, Arg(&_i1, *i - 1), title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, Arg(&__i1, *i - 1), title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -24927,7 +24927,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -24953,7 +24953,7 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -24975,7 +24975,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -25002,7 +25002,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
 
             *m = m_value;
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, m, title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, m, title, 800);
             m_value = *m;
             *delta = delta_value;
             *last = last_value;
@@ -25025,7 +25025,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -25106,8 +25106,8 @@ public unsafe partial class TSpiceMain
             //
             *n = winsiz_value + 1 - m_value;
 
-            int _last45 = *n;
-            for (j_value = 1; j_value <= _last45; j_value += 1)
+            int __last45 = *n;
+            for (j_value = 1; j_value <= __last45; j_value += 1)
             {
                 *k = nrec_value - *n + j_value;
 
@@ -25133,7 +25133,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -25188,7 +25188,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -25249,7 +25249,7 @@ public unsafe partial class TSpiceMain
             // Look up the record for request time SCLKDP.
             //
             *t = t_value;
-            _SpiceLib.CKR06(handle, descr, t, Arg(&_d1, 0.0), Arg(&_i1, 1), record, found);
+            _SpiceLib.CKR06(handle, descr, t, Arg(&__d1, 0.0), Arg(&__i1, 1), record, found);
             t_value = *t;
             *delta = delta_value;
             *last = last_value;
@@ -25272,7 +25272,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -25319,7 +25319,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -25345,8 +25345,8 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
             sellst_value = *sellst;
 
-            Assign(name, 80, _text + 87808 /* "Record # packet count" */, 21);
-            _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+            Assign(name, 80, __text + 87808 /* "Record # packet count" */, 21);
+            _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -25368,7 +25368,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -25415,7 +25415,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKSI(name, 80, Arg(&_i1, Nint(record[2])), _text + 1192 /* "=" */, 1, n, Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(name, 80, Arg(&__i1, Nint(record[2])), __text + 1192 /* "=" */, 1, n, Arg(&__i2, 0), ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -25443,8 +25443,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 87832 /* "Record #" */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 87832 /* "Record #" */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -25466,7 +25466,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -25515,7 +25515,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKAD(name, 80, record, _text + 1192 /* "=" */, 1, xrec, size, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(name, 80, record, __text + 1192 /* "=" */, 1, xrec, size, Arg(&__d1, 0.0), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -25565,7 +25565,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -25621,7 +25621,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 88000 /* "Packet selection logic test: look up data at time tags." */, 55);
+        _TestUtil.TCASE(__text + 88000 /* "Packet selection logic test: look up data at time tags." */, 55);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -25646,7 +25646,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        Assign(ck, 255, _text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
+        Assign(ck, 255, __text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
         _SpiceLib.FURNSH(ck, 255);
         *delta = delta_value;
         *last = last_value;
@@ -25669,7 +25669,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -25701,8 +25701,8 @@ public unsafe partial class TSpiceMain
         *n = 1;
         pktptr_value = 1;
 
-        int _last46 = nintvl_value;
-        for (*mnsgno = 1; *mnsgno <= _last46; *mnsgno += 1)
+        int __last46 = nintvl_value;
+        for (*mnsgno = 1; *mnsgno <= __last46; *mnsgno += 1)
         {
             //
             // Create the expected CMAT and AV values.
@@ -25733,7 +25733,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -25768,7 +25768,7 @@ public unsafe partial class TSpiceMain
             while (t_value < xivbds[*mnsgno + 1 - 1])
             {
                 _SpiceLib.VEQU(&xavvs[j_value * 3 - 3], xav);
-                _SpiceLib.MOVED(&xcmats[j_value * 9 - 9], Arg(&_i1, 9), xcmat);
+                _SpiceLib.MOVED(&xcmats[j_value * 9 - 9], Arg(&__i1, 9), xcmat);
 
                 //
                 // Look up pointing data.
@@ -25797,7 +25797,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -25825,7 +25825,7 @@ public unsafe partial class TSpiceMain
 
                 if (!(ok_value != 0))
                 {
-                    _SpiceLib.SIGERR(_text + 88056 /* "NO POINTING" */, 11);
+                    _SpiceLib.SIGERR(__text + 88056 /* "NO POINTING" */, 11);
                     *delta = delta_value;
                     *last = last_value;
                     *rate = rate_value;
@@ -25847,7 +25847,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -25917,7 +25917,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -25946,8 +25946,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Check output time.
                 //
-                Assign(name, 80, _text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                Assign(name, 80, __text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -25969,7 +25969,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -25995,7 +25995,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -26018,7 +26018,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26065,7 +26065,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKSD(name, 80, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(name, 80, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26095,8 +26095,8 @@ public unsafe partial class TSpiceMain
                 // Check C-matrix.
                 //
 
-                Assign(name, 80, _text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                Assign(name, 80, __text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -26118,7 +26118,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26144,7 +26144,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -26167,7 +26167,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26214,7 +26214,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26243,8 +26243,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Check AV.
                 //
-                Assign(name, 80, _text + 88136 /* "Mini-segment *; AV no. *" */, 24);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                Assign(name, 80, __text + 88136 /* "Mini-segment *; AV no. *" */, 24);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -26266,7 +26266,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26292,7 +26292,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -26315,7 +26315,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26386,7 +26386,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKAD(name, 80, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                _TestUtil.CHCKAD(name, 80, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26477,7 +26477,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 88168 /* "Packet selection logic test: look up data at midpoints between time tags." */, 73);
+        _TestUtil.TCASE(__text + 88168 /* "Packet selection logic test: look up data at midpoints between time tags." */, 73);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -26502,8 +26502,8 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        int _last47 = nintvl_value;
-        for (*mnsgno = 1; *mnsgno <= _last47; *mnsgno += 1)
+        int __last47 = nintvl_value;
+        for (*mnsgno = 1; *mnsgno <= __last47; *mnsgno += 1)
         {
             //
             // Create the expected CMAT and AV values.
@@ -26554,7 +26554,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26602,7 +26602,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26665,7 +26665,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26693,7 +26693,7 @@ public unsafe partial class TSpiceMain
 
                 if (!(ok_value != 0))
                 {
-                    _SpiceLib.SIGERR(_text + 88056 /* "NO POINTING" */, 11);
+                    _SpiceLib.SIGERR(__text + 88056 /* "NO POINTING" */, 11);
                     *delta = delta_value;
                     *last = last_value;
                     *rate = rate_value;
@@ -26715,7 +26715,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -26785,7 +26785,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26814,8 +26814,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Check output time.
                 //
-                Assign(name, 80, _text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                Assign(name, 80, __text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -26837,7 +26837,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26863,7 +26863,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -26886,7 +26886,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26933,7 +26933,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKSD(name, 80, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(name, 80, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -26984,7 +26984,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27010,8 +27010,8 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
 
-                Assign(name, 80, _text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                Assign(name, 80, __text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -27033,7 +27033,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27059,7 +27059,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -27082,7 +27082,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27132,7 +27132,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27161,8 +27161,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Check angular velocity.
                 //
-                Assign(name, 80, _text + 88136 /* "Mini-segment *; AV no. *" */, 24);
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                Assign(name, 80, __text + 88136 /* "Mini-segment *; AV no. *" */, 24);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                 *delta = delta_value;
                 *last = last_value;
                 *rate = rate_value;
@@ -27184,7 +27184,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27210,7 +27210,7 @@ public unsafe partial class TSpiceMain
                 winsiz_value = *winsiz;
                 sellst_value = *sellst;
                 *j = j_value;
-                _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *last = last_value;
@@ -27233,7 +27233,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27303,7 +27303,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKAD(name, 80, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                _TestUtil.CHCKAD(name, 80, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27365,7 +27365,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -27425,7 +27425,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 88248 /* "Create CKs for interval selection logic tests." */, 46);
+        _TestUtil.TCASE(__text + 88248 /* "Create CKs for interval selection logic tests." */, 46);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -27462,7 +27462,7 @@ public unsafe partial class TSpiceMain
         // The selection flag for the first CK is set to indicate
         // "select first."
         //
-        Assign(ck, 255, _text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
+        Assign(ck, 255, __text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
 
         //
         // Create the CK.
@@ -27491,7 +27491,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -27518,7 +27518,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(ck, 255, ck, 255, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(ck, 255, ck, 255, Arg(&__i1, 0), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -27540,7 +27540,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -27568,16 +27568,16 @@ public unsafe partial class TSpiceMain
 
         *nseg = 3;
 
-        int _last49 = *nseg;
-        for (*i = 1; *i <= _last49; *i += 1)
+        int __last49 = *nseg;
+        for (*i = 1; *i <= __last49; *i += 1)
         {
             xinsts[*i - 1] = -(1000 * *i);
         }
 
-        Assign(xrefs, 32, _text + 328 /* "GALACTIC" */, 8);
-        Assign(xrefs + 1 * 32, 32, _text + 408 /* "MARSIAU" */, 7);
-        Assign(xrefs + 2 * 32, 32, _text + 328 /* "GALACTIC" */, 8);
-        Assign(ckfram, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(xrefs, 32, __text + 328 /* "GALACTIC" */, 8);
+        Assign(xrefs + 1 * 32, 32, __text + 408 /* "MARSIAU" */, 7);
+        Assign(xrefs + 2 * 32, 32, __text + 328 /* "GALACTIC" */, 8);
+        Assign(ckfram, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         sellst_value = 0;
 
@@ -27594,8 +27594,8 @@ public unsafe partial class TSpiceMain
         *n = 0;
         segptr_value = 0;
 
-        int _last50 = *nseg;
-        for (segno_value = 1; segno_value <= _last50; segno_value += 1)
+        int __last50 = *nseg;
+        for (segno_value = 1; segno_value <= __last50; segno_value += 1)
         {
             segptr_value = segptr_value + *n;
 
@@ -27606,8 +27606,8 @@ public unsafe partial class TSpiceMain
             nintvl_value = nivals[segno_value - 1];
             Assign(xref, 32, xrefs + (segno_value - 1) * 32, 32);
 
-            int _last51 = nintvl_value;
-            for (*i = 1; *i <= _last51; *i += 1)
+            int __last51 = nintvl_value;
+            for (*i = 1; *i <= __last51; *i += 1)
             {
                 if (*i % 3 == 0)
                 {
@@ -27644,8 +27644,8 @@ public unsafe partial class TSpiceMain
             *n = 1;
             pktptr_value = 1;
 
-            int _last52 = nintvl_value;
-            for (*mnsgno = 1; *mnsgno <= _last52; *mnsgno += 1)
+            int __last52 = nintvl_value;
+            for (*mnsgno = 1; *mnsgno <= __last52; *mnsgno += 1)
             {
                 //
                 // Record the index of the first non-pad time tag of
@@ -27732,7 +27732,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -27771,11 +27771,11 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.MOVED(epochs, &npkts[*mnsgno - 1], &sclkdp[*n - 1]);
 
                 _SpiceLib.MOVED(epochs, &npkts[*mnsgno - 1], &xepoch[segptr_value + *n - 1]);
-                _SpiceLib.MOVED(avvs, Arg(&_i1, 3 * npkts[*mnsgno - 1]), &xavvs[(segptr_value + *n) * 3 - 3]);
-                _SpiceLib.MOVED(quats, Arg(&_i1, 4 * npkts[*mnsgno - 1]), &xquats[(segptr_value + *n) * 4 - 4]);
+                _SpiceLib.MOVED(avvs, Arg(&__i1, 3 * npkts[*mnsgno - 1]), &xavvs[(segptr_value + *n) * 3 - 3]);
+                _SpiceLib.MOVED(quats, Arg(&__i1, 4 * npkts[*mnsgno - 1]), &xquats[(segptr_value + *n) * 4 - 4]);
 
-                int _last53 = npkts[*mnsgno - 1];
-                for (j_value = 1; j_value <= _last53; j_value += 1)
+                int __last53 = npkts[*mnsgno - 1];
+                for (j_value = 1; j_value <= __last53; j_value += 1)
                 {
                     _SpiceLib.Q2M(&quats[j_value * 4 - 4], &xcmats[(segptr_value + *n + j_value - 1) * 9 - 9]);
                 }
@@ -27783,10 +27783,10 @@ public unsafe partial class TSpiceMain
                 //
                 // We're not using angular acceleration.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, 3), davv);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), davv);
 
-                int _last54 = npkts[*mnsgno - 1];
-                for (j_value = 1; j_value <= _last54; j_value += 1)
+                int __last54 = npkts[*mnsgno - 1];
+                for (j_value = 1; j_value <= __last54; j_value += 1)
                 {
                     T_XSUBTP(&quats[j_value * 4 - 4], &avvs[j_value * 3 - 3], davv, &subtps[*mnsgno - 1], &psizes[*mnsgno - 1], record);
                     *delta = delta_value;
@@ -27810,7 +27810,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -27894,7 +27894,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -27946,7 +27946,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -27976,7 +27976,7 @@ public unsafe partial class TSpiceMain
         // "select last." Other than that, the CK is identical to
         // the first.
         //
-        Assign(ck, 255, _text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
+        Assign(ck, 255, __text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
 
         //
         // Create the CK.
@@ -28005,7 +28005,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -28032,7 +28032,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(ck, 255, ck, 255, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(ck, 255, ck, 255, Arg(&__i1, 0), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -28054,7 +28054,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -28084,16 +28084,16 @@ public unsafe partial class TSpiceMain
 
         *nseg = 3;
 
-        int _last55 = *nseg;
-        for (*i = 1; *i <= _last55; *i += 1)
+        int __last55 = *nseg;
+        for (*i = 1; *i <= __last55; *i += 1)
         {
             xinsts[*i - 1] = -(1000 * *i);
         }
 
-        Assign(xrefs, 32, _text + 328 /* "GALACTIC" */, 8);
-        Assign(xrefs + 1 * 32, 32, _text + 408 /* "MARSIAU" */, 7);
-        Assign(xrefs + 2 * 32, 32, _text + 328 /* "GALACTIC" */, 8);
-        Assign(ckfram, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(xrefs, 32, __text + 328 /* "GALACTIC" */, 8);
+        Assign(xrefs + 1 * 32, 32, __text + 408 /* "MARSIAU" */, 7);
+        Assign(xrefs + 2 * 32, 32, __text + 328 /* "GALACTIC" */, 8);
+        Assign(ckfram, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         sellst_value = 1;
 
@@ -28110,8 +28110,8 @@ public unsafe partial class TSpiceMain
         *n = 0;
         segptr_value = 0;
 
-        int _last56 = *nseg;
-        for (segno_value = 1; segno_value <= _last56; segno_value += 1)
+        int __last56 = *nseg;
+        for (segno_value = 1; segno_value <= __last56; segno_value += 1)
         {
             segptr_value = segptr_value + *n;
 
@@ -28122,8 +28122,8 @@ public unsafe partial class TSpiceMain
             nintvl_value = nivals[segno_value - 1];
             Assign(xref, 32, xrefs + (segno_value - 1) * 32, 32);
 
-            int _last57 = nintvl_value;
-            for (*i = 1; *i <= _last57; *i += 1)
+            int __last57 = nintvl_value;
+            for (*i = 1; *i <= __last57; *i += 1)
             {
                 if (*i % 3 == 0)
                 {
@@ -28160,8 +28160,8 @@ public unsafe partial class TSpiceMain
             *n = 1;
             pktptr_value = 1;
 
-            int _last58 = nintvl_value;
-            for (*mnsgno = 1; *mnsgno <= _last58; *mnsgno += 1)
+            int __last58 = nintvl_value;
+            for (*mnsgno = 1; *mnsgno <= __last58; *mnsgno += 1)
             {
                 //
                 // Record the index of the first non-pad time tag of
@@ -28181,8 +28181,8 @@ public unsafe partial class TSpiceMain
                 rate_value = rates[*mnsgno - 1];
                 subtyp_value = subtps[*mnsgno - 1];
 
-                _SpiceLib.MOVED(&xquats[(segptr_value + *n) * 4 - 4], Arg(&_i1, 4 * npkts[*mnsgno - 1]), quats);
-                _SpiceLib.MOVED(&xavvs[(segptr_value + *n) * 3 - 3], Arg(&_i1, 3 * npkts[*mnsgno - 1]), avvs);
+                _SpiceLib.MOVED(&xquats[(segptr_value + *n) * 4 - 4], Arg(&__i1, 4 * npkts[*mnsgno - 1]), quats);
+                _SpiceLib.MOVED(&xavvs[(segptr_value + *n) * 3 - 3], Arg(&__i1, 3 * npkts[*mnsgno - 1]), avvs);
                 _SpiceLib.MOVED(&xepoch[segptr_value + *n - 1], &npkts[*mnsgno - 1], epochs);
 
                 //
@@ -28200,10 +28200,10 @@ public unsafe partial class TSpiceMain
                 //
                 // We're not using angular acceleration.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, 3), davv);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), davv);
 
-                int _last59 = npkts[*mnsgno - 1];
-                for (j_value = 1; j_value <= _last59; j_value += 1)
+                int __last59 = npkts[*mnsgno - 1];
+                for (j_value = 1; j_value <= __last59; j_value += 1)
                 {
                     T_XSUBTP(&quats[j_value * 4 - 4], &avvs[j_value * 3 - 3], davv, &subtps[*mnsgno - 1], &psizes[*mnsgno - 1], record);
                     *delta = delta_value;
@@ -28227,7 +28227,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -28311,7 +28311,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -28363,7 +28363,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -28397,12 +28397,12 @@ public unsafe partial class TSpiceMain
         //
         // Perform tests on CK06B1.
         //
-        Assign(ck, 255, _text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
+        Assign(ck, 255, __text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
         sellst_value = 0;
 
-        Assign(title, 800, _text + 88328 /* "Interval/Packet selection logic test:  look up data at time tags within all three segments of CK #." */, 99);
+        Assign(title, 800, __text + 88328 /* "Interval/Packet selection logic test:  look up data at time tags within all three segments of CK #." */, 99);
 
-        _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, ck, 255, title, 800);
+        _SpiceLib.REPMC(title, 800, __text + 1000 /* "#" */, 1, ck, 255, title, 800);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -28424,7 +28424,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -28521,7 +28521,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -28550,8 +28550,8 @@ public unsafe partial class TSpiceMain
         *n = 0;
         segptr_value = 0;
 
-        int _last60 = *nseg;
-        for (segno_value = 1; segno_value <= _last60; segno_value += 1)
+        int __last60 = *nseg;
+        for (segno_value = 1; segno_value <= __last60; segno_value += 1)
         {
             segptr_value = segptr_value + *n;
 
@@ -28559,12 +28559,12 @@ public unsafe partial class TSpiceMain
             // --- Case: ------------------------------------------------------
             //
 
-            Assign(title, 800, _text + 88432 /* "Interval/Packet selection logic test:  look up data at time tags within segment # of CK #." */, 90);
+            Assign(title, 800, __text + 88432 /* "Interval/Packet selection logic test:  look up data at time tags within segment # of CK #." */, 90);
 
             *segno = segno_value;
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, segno, title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, segno, title, 800);
             segno_value = *segno;
-            _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, ck, 255, title, 800);
+            _SpiceLib.REPMC(title, 800, __text + 1000 /* "#" */, 1, ck, 255, title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -28586,7 +28586,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -28662,8 +28662,8 @@ public unsafe partial class TSpiceMain
             nintvl_value = nivals[segno_value - 1];
             Assign(xref, 32, xrefs + (segno_value - 1) * 32, 32);
 
-            int _last61 = nintvl_value;
-            for (*i = 1; *i <= _last61; *i += 1)
+            int __last61 = nintvl_value;
+            for (*i = 1; *i <= __last61; *i += 1)
             {
                 if (*i % 3 == 0)
                 {
@@ -28698,8 +28698,8 @@ public unsafe partial class TSpiceMain
             *n = 1;
             pktptr_value = 1;
 
-            int _last62 = nintvl_value;
-            for (*mnsgno = 1; *mnsgno <= _last62; *mnsgno += 1)
+            int __last62 = nintvl_value;
+            for (*mnsgno = 1; *mnsgno <= __last62; *mnsgno += 1)
             {
                 //
                 // Record the index of the first non-pad time tag of
@@ -28733,10 +28733,10 @@ public unsafe partial class TSpiceMain
                 skip_value = 1;
             }
 
-            int _step63 = skip_value;
-            int _last63 = nintvl_value;
+            int __step63 = skip_value;
+            int __last63 = nintvl_value;
             *mnsgno = 1;
-            for (int _count63 = (int)((_last63 - *mnsgno + _step63) / _step63); _count63 > 0; _count63--, *mnsgno += _step63)
+            for (int __count63 = (int)((__last63 - *mnsgno + __step63) / __step63); __count63 > 0; __count63--, *mnsgno += __step63)
             {
                 j_value = datidx[*mnsgno - 1];
 
@@ -28756,9 +28756,9 @@ public unsafe partial class TSpiceMain
                 {
                     t_value = sclkdp[j_value - 1];
 
-                    _SpiceLib.MOVED(&xavvs[(segptr_value + j_value) * 3 - 3], Arg(&_i1, 3), xav);
+                    _SpiceLib.MOVED(&xavvs[(segptr_value + j_value) * 3 - 3], Arg(&__i1, 3), xav);
 
-                    _SpiceLib.MOVED(&xcmats[(segptr_value + j_value) * 9 - 9], Arg(&_i1, 9), xcmat);
+                    _SpiceLib.MOVED(&xcmats[(segptr_value + j_value) * 9 - 9], Arg(&__i1, 9), xcmat);
 
                     //
                     // Look up pointing data.
@@ -28789,7 +28789,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -28817,7 +28817,7 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        _SpiceLib.SIGERR(_text + 88056 /* "NO POINTING" */, 11);
+                        _SpiceLib.SIGERR(__text + 88056 /* "NO POINTING" */, 11);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -28839,7 +28839,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -28909,7 +28909,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -28959,7 +28959,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -28990,8 +28990,8 @@ public unsafe partial class TSpiceMain
                         //
                         // Re-check with a more specific item name.
                         //
-                        Assign(name, 80, _text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -29013,7 +29013,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29039,7 +29039,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -29062,7 +29062,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29109,7 +29109,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKSD(name, 80, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                        _TestUtil.CHCKSD(name, 80, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29160,7 +29160,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -29188,8 +29188,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -29211,7 +29211,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29237,7 +29237,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -29260,7 +29260,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29307,7 +29307,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29377,7 +29377,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -29405,8 +29405,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88136 /* "Mini-segment *; AV no. *" */, 24);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88136 /* "Mini-segment *; AV no. *" */, 24);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -29428,7 +29428,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29454,7 +29454,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -29477,7 +29477,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29524,7 +29524,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -29572,19 +29572,19 @@ public unsafe partial class TSpiceMain
         //     between consecutive time tags. This set of tests
         //     is for segments using the "select first" option.
         //
-        int _last64 = *nseg;
-        for (segno_value = 1; segno_value <= _last64; segno_value += 1)
+        int __last64 = *nseg;
+        for (segno_value = 1; segno_value <= __last64; segno_value += 1)
         {
             //
             // --- Case: ------------------------------------------------------
             //
 
-            Assign(title, 800, _text + 88528 /* "Interval/Packet selection logic test:  look up data at midpoints between time tags within segment # of CK #." */, 108);
+            Assign(title, 800, __text + 88528 /* "Interval/Packet selection logic test:  look up data at midpoints between time tags within segment # of CK #." */, 108);
 
             *segno = segno_value;
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, segno, title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, segno, title, 800);
             segno_value = *segno;
-            _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, ck, 255, title, 800);
+            _SpiceLib.REPMC(title, 800, __text + 1000 /* "#" */, 1, ck, 255, title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -29606,7 +29606,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -29684,8 +29684,8 @@ public unsafe partial class TSpiceMain
             nintvl_value = nivals[segno_value - 1];
             Assign(xref, 32, xrefs + (segno_value - 1) * 32, 32);
 
-            int _last65 = nintvl_value;
-            for (*i = 1; *i <= _last65; *i += 1)
+            int __last65 = nintvl_value;
+            for (*i = 1; *i <= __last65; *i += 1)
             {
                 if (*i % 3 == 0)
                 {
@@ -29720,8 +29720,8 @@ public unsafe partial class TSpiceMain
             *n = 1;
             pktptr_value = 1;
 
-            int _last66 = nintvl_value;
-            for (*mnsgno = 1; *mnsgno <= _last66; *mnsgno += 1)
+            int __last66 = nintvl_value;
+            for (*mnsgno = 1; *mnsgno <= __last66; *mnsgno += 1)
             {
                 //
                 // Record the index of the first non-pad time tag of
@@ -29756,7 +29756,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -29814,10 +29814,10 @@ public unsafe partial class TSpiceMain
                 skip_value = 1;
             }
 
-            int _step67 = skip_value;
-            int _last67 = nintvl_value;
+            int __step67 = skip_value;
+            int __last67 = nintvl_value;
             *mnsgno = 1;
-            for (int _count67 = (int)((_last67 - *mnsgno + _step67) / _step67); _count67 > 0; _count67--, *mnsgno += _step67)
+            for (int __count67 = (int)((__last67 - *mnsgno + __step67) / __step67); __count67 > 0; __count67--, *mnsgno += __step67)
             {
                 rate_value = rates[*mnsgno - 1];
                 j_value = datidx[*mnsgno - 1];
@@ -29858,7 +29858,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -29914,7 +29914,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -29942,7 +29942,7 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        _SpiceLib.SIGERR(_text + 88056 /* "NO POINTING" */, 11);
+                        _SpiceLib.SIGERR(__text + 88056 /* "NO POINTING" */, 11);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -29964,7 +29964,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30034,7 +30034,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -30084,7 +30084,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -30115,8 +30115,8 @@ public unsafe partial class TSpiceMain
                         //
                         // Re-check with a more specific item name.
                         //
-                        Assign(name, 80, _text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -30138,7 +30138,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30164,7 +30164,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -30187,7 +30187,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30234,7 +30234,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKSD(name, 80, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                        _TestUtil.CHCKSD(name, 80, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30285,7 +30285,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -30313,8 +30313,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -30336,7 +30336,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30362,7 +30362,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -30385,7 +30385,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30432,7 +30432,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30502,7 +30502,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -30530,8 +30530,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88136 /* "Mini-segment *; AV no. *" */, 24);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88136 /* "Mini-segment *; AV no. *" */, 24);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -30553,7 +30553,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30579,7 +30579,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -30602,7 +30602,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30649,7 +30649,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -30712,7 +30712,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -30745,12 +30745,12 @@ public unsafe partial class TSpiceMain
         //
         // Perform tests on CK06B2.
         //
-        Assign(ck, 255, _text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
+        Assign(ck, 255, __text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
         sellst_value = 1;
 
-        Assign(title, 800, _text + 88328 /* "Interval/Packet selection logic test:  look up data at time tags within all three segments of CK #." */, 99);
+        Assign(title, 800, __text + 88328 /* "Interval/Packet selection logic test:  look up data at time tags within all three segments of CK #." */, 99);
 
-        _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, ck, 255, title, 800);
+        _SpiceLib.REPMC(title, 800, __text + 1000 /* "#" */, 1, ck, 255, title, 800);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -30772,7 +30772,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -30869,7 +30869,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -30898,8 +30898,8 @@ public unsafe partial class TSpiceMain
         *n = 0;
         segptr_value = 0;
 
-        int _last68 = *nseg;
-        for (segno_value = 1; segno_value <= _last68; segno_value += 1)
+        int __last68 = *nseg;
+        for (segno_value = 1; segno_value <= __last68; segno_value += 1)
         {
             segptr_value = segptr_value + *n;
 
@@ -30907,12 +30907,12 @@ public unsafe partial class TSpiceMain
             // --- Case: ------------------------------------------------------
             //
 
-            Assign(title, 800, _text + 88432 /* "Interval/Packet selection logic test:  look up data at time tags within segment # of CK #." */, 90);
+            Assign(title, 800, __text + 88432 /* "Interval/Packet selection logic test:  look up data at time tags within segment # of CK #." */, 90);
 
             *segno = segno_value;
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, segno, title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, segno, title, 800);
             segno_value = *segno;
-            _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, ck, 255, title, 800);
+            _SpiceLib.REPMC(title, 800, __text + 1000 /* "#" */, 1, ck, 255, title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -30934,7 +30934,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -31010,8 +31010,8 @@ public unsafe partial class TSpiceMain
             nintvl_value = nivals[segno_value - 1];
             Assign(xref, 32, xrefs + (segno_value - 1) * 32, 32);
 
-            int _last69 = nintvl_value;
-            for (*i = 1; *i <= _last69; *i += 1)
+            int __last69 = nintvl_value;
+            for (*i = 1; *i <= __last69; *i += 1)
             {
                 if (*i % 3 == 0)
                 {
@@ -31046,8 +31046,8 @@ public unsafe partial class TSpiceMain
             *n = 1;
             pktptr_value = 1;
 
-            int _last70 = nintvl_value;
-            for (*mnsgno = 1; *mnsgno <= _last70; *mnsgno += 1)
+            int __last70 = nintvl_value;
+            for (*mnsgno = 1; *mnsgno <= __last70; *mnsgno += 1)
             {
                 //
                 // Record the index of the first non-pad time tag of
@@ -31090,10 +31090,10 @@ public unsafe partial class TSpiceMain
 
             *n = 1;
 
-            int _step71 = skip_value;
-            int _last71 = nintvl_value;
+            int __step71 = skip_value;
+            int __last71 = nintvl_value;
             *mnsgno = 1;
-            for (int _count71 = (int)((_last71 - *mnsgno + _step71) / _step71); _count71 > 0; _count71--, *mnsgno += _step71)
+            for (int __count71 = (int)((__last71 - *mnsgno + __step71) / __step71); __count71 > 0; __count71--, *mnsgno += __step71)
             {
                 j_value = datidx[*mnsgno - 1];
 
@@ -31117,8 +31117,8 @@ public unsafe partial class TSpiceMain
                 {
                     t_value = sclkdp[j_value - 1];
 
-                    _SpiceLib.MOVED(&xquats[(segptr_value + j_value) * 4 - 4], Arg(&_i1, 4), xq);
-                    _SpiceLib.MOVED(&xavvs[(segptr_value + j_value) * 3 - 3], Arg(&_i1, 3), xav);
+                    _SpiceLib.MOVED(&xquats[(segptr_value + j_value) * 4 - 4], Arg(&__i1, 4), xq);
+                    _SpiceLib.MOVED(&xavvs[(segptr_value + j_value) * 3 - 3], Arg(&__i1, 3), xav);
 
                     _SpiceLib.Q2M(xq, xcmat);
                     *delta = delta_value;
@@ -31142,7 +31142,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -31195,7 +31195,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -31223,7 +31223,7 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        _SpiceLib.SIGERR(_text + 88056 /* "NO POINTING" */, 11);
+                        _SpiceLib.SIGERR(__text + 88056 /* "NO POINTING" */, 11);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -31245,7 +31245,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31315,7 +31315,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -31365,7 +31365,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -31396,8 +31396,8 @@ public unsafe partial class TSpiceMain
                         //
                         // Re-check with a more specific item name.
                         //
-                        Assign(name, 80, _text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -31419,7 +31419,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31445,7 +31445,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -31468,7 +31468,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31515,7 +31515,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKSD(name, 80, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                        _TestUtil.CHCKSD(name, 80, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31566,7 +31566,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -31594,8 +31594,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -31617,7 +31617,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31643,7 +31643,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -31666,7 +31666,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31713,7 +31713,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31783,7 +31783,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -31811,8 +31811,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88136 /* "Mini-segment *; AV no. *" */, 24);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88136 /* "Mini-segment *; AV no. *" */, 24);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -31834,7 +31834,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31860,7 +31860,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -31883,7 +31883,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31930,7 +31930,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -31983,19 +31983,19 @@ public unsafe partial class TSpiceMain
         //     CK is CK06B2.
         //
 
-        int _last72 = *nseg;
-        for (segno_value = 1; segno_value <= _last72; segno_value += 1)
+        int __last72 = *nseg;
+        for (segno_value = 1; segno_value <= __last72; segno_value += 1)
         {
             //
             // --- Case: ------------------------------------------------------
             //
 
-            Assign(title, 800, _text + 88528 /* "Interval/Packet selection logic test:  look up data at midpoints between time tags within segment # of CK #." */, 108);
+            Assign(title, 800, __text + 88528 /* "Interval/Packet selection logic test:  look up data at midpoints between time tags within segment # of CK #." */, 108);
 
             *segno = segno_value;
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, segno, title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, segno, title, 800);
             segno_value = *segno;
-            _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, ck, 255, title, 800);
+            _SpiceLib.REPMC(title, 800, __text + 1000 /* "#" */, 1, ck, 255, title, 800);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -32017,7 +32017,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -32094,10 +32094,10 @@ public unsafe partial class TSpiceMain
             *xinst = xinsts[segno_value - 1];
             nintvl_value = nivals[segno_value - 1];
             Assign(xref, 32, xrefs + (segno_value - 1) * 32, 32);
-            Assign(ckfram, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+            Assign(ckfram, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-            int _last73 = nintvl_value;
-            for (*i = 1; *i <= _last73; *i += 1)
+            int __last73 = nintvl_value;
+            for (*i = 1; *i <= __last73; *i += 1)
             {
                 if (*i % 3 == 0)
                 {
@@ -32132,8 +32132,8 @@ public unsafe partial class TSpiceMain
             *n = 1;
             pktptr_value = 1;
 
-            int _last74 = nintvl_value;
-            for (*mnsgno = 1; *mnsgno <= _last74; *mnsgno += 1)
+            int __last74 = nintvl_value;
+            for (*mnsgno = 1; *mnsgno <= __last74; *mnsgno += 1)
             {
                 //
                 // Record the index of the first non-pad time tag of
@@ -32168,7 +32168,7 @@ public unsafe partial class TSpiceMain
                 *skip = skip_value;
                 *subtyp = subtyp_value;
                 *sellst = sellst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 delta_value = *delta;
                 last_value = *last;
@@ -32239,10 +32239,10 @@ public unsafe partial class TSpiceMain
                 skip_value = 1;
             }
 
-            int _step75 = skip_value;
-            int _last75 = nintvl_value;
+            int __step75 = skip_value;
+            int __last75 = nintvl_value;
             *mnsgno = 1;
-            for (int _count75 = (int)((_last75 - *mnsgno + _step75) / _step75); _count75 > 0; _count75--, *mnsgno += _step75)
+            for (int __count75 = (int)((__last75 - *mnsgno + __step75) / __step75); __count75 > 0; __count75--, *mnsgno += __step75)
             {
                 rate_value = rates[*mnsgno - 1];
                 j_value = datidx[*mnsgno - 1];
@@ -32283,7 +32283,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -32338,7 +32338,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -32366,7 +32366,7 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        _SpiceLib.SIGERR(_text + 88056 /* "NO POINTING" */, 11);
+                        _SpiceLib.SIGERR(__text + 88056 /* "NO POINTING" */, 11);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -32388,7 +32388,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -32458,7 +32458,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -32508,7 +32508,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -32539,8 +32539,8 @@ public unsafe partial class TSpiceMain
                         //
                         // Re-check with a more specific item name.
                         //
-                        Assign(name, 80, _text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88072 /* "Mini-segment *; CLKOUT no. *" */, 28);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -32562,7 +32562,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -32588,7 +32588,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -32611,7 +32611,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -32658,7 +32658,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKSD(name, 80, clkout, _text + 3432 /* "~" */, 1, t, Arg(&_d1, 0.0), ok);
+                        _TestUtil.CHCKSD(name, 80, clkout, __text + 3432 /* "~" */, 1, t, Arg(&__d1, 0.0), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -32709,7 +32709,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -32737,8 +32737,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88104 /* "Mini-segment *; CMAT no. *" */, 26);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -32760,7 +32760,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -32786,7 +32786,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -32809,7 +32809,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -32856,7 +32856,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(name, 80, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(name, 80, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -32926,7 +32926,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                     ok_value = *ok;
                     delta_value = *delta;
                     last_value = *last;
@@ -32954,8 +32954,8 @@ public unsafe partial class TSpiceMain
 
                     if (!(ok_value != 0))
                     {
-                        Assign(name, 80, _text + 88136 /* "Mini-segment *; AV no. *" */, 24);
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, mnsgno, name, 80);
+                        Assign(name, 80, __text + 88136 /* "Mini-segment *; AV no. *" */, 24);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, mnsgno, name, 80);
                         *delta = delta_value;
                         *last = last_value;
                         *rate = rate_value;
@@ -32977,7 +32977,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -33003,7 +33003,7 @@ public unsafe partial class TSpiceMain
                         winsiz_value = *winsiz;
                         sellst_value = *sellst;
                         *j = j_value;
-                        _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, j, name, 80);
+                        _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, j, name, 80);
                         j_value = *j;
                         *delta = delta_value;
                         *last = last_value;
@@ -33026,7 +33026,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -33073,7 +33073,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
                         ok_value = *ok;
                         delta_value = *delta;
                         last_value = *last;
@@ -33136,7 +33136,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -33186,7 +33186,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.TCASE(_text + 81792 /* "Clean up:  delete CK files." */, 27);
+        _TestUtil.TCASE(__text + 81792 /* "Clean up:  delete CK files." */, 27);
         delta_value = *delta;
         last_value = *last;
         rate_value = *rate;
@@ -33233,7 +33233,7 @@ public unsafe partial class TSpiceMain
         *skip = skip_value;
         *subtyp = subtyp_value;
         *sellst = sellst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         delta_value = *delta;
         last_value = *last;
@@ -33259,9 +33259,9 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33283,7 +33283,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -33310,9 +33310,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11))
+        if (_SpiceLib.EXISTS(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
+            _SpiceLib.DELFIL(__text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33334,7 +33334,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -33361,9 +33361,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 88640 /* CK06T0 = "ck06t0.bc" */, 9))
+        if (_SpiceLib.EXISTS(__text + 88640 /* CK06T0 = "ck06t0.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 88640 /* CK06T0 = "ck06t0.bc" */, 9);
+            _SpiceLib.DELFIL(__text + 88640 /* CK06T0 = "ck06t0.bc" */, 9);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33385,7 +33385,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -33412,9 +33412,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
+            _SpiceLib.DELFIL(__text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33436,7 +33436,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -33463,9 +33463,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 87656 /* CK06B0 = "ck06big0.bc" */, 11))
+        if (_SpiceLib.EXISTS(__text + 87656 /* CK06B0 = "ck06big0.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
+            _SpiceLib.DELFIL(__text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33487,7 +33487,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -33514,9 +33514,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 88296 /* CK06B1 = "ck06big1.bc" */, 11))
+        if (_SpiceLib.EXISTS(__text + 88296 /* CK06B1 = "ck06big1.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
+            _SpiceLib.DELFIL(__text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33538,7 +33538,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;
@@ -33565,9 +33565,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 88312 /* CK06B2 = "ck06big2.bc" */, 11))
+        if (_SpiceLib.EXISTS(__text + 88312 /* CK06B2 = "ck06big2.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
+            _SpiceLib.DELFIL(__text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33589,7 +33589,7 @@ public unsafe partial class TSpiceMain
             *skip = skip_value;
             *subtyp = subtyp_value;
             *sellst = sellst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             delta_value = *delta;
             last_value = *last;

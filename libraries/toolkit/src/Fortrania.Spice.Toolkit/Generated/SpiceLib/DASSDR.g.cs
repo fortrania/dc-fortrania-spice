@@ -33,17 +33,17 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASSDR()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* next = (int*)(_state + 0);
-        int* prev = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(24);
+        int* next = (int*)(__state + 0);
+        int* prev = (int*)(__state + 12);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
         prev[0] = 3;
         prev[1] = 1;
         prev[2] = 2;
-        _state_DASSDR = _state;
-        return _state;
+        _state_DASSDR = __state;
+        return __state;
     }
 
     // $Procedure DASSDR ( DAS, segregate data records )
@@ -320,47 +320,47 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwi = 256;
         const int dir = 4;
         const int begdsc = 9;
         const int @char = 1;
         const int dp = 2;
         const int rngbas = 2;
-        byte* _state = _state_DASSDR;
-        if (_state == null)
+        byte* __state = _state_DASSDR;
+        if (__state == null)
         {
-            _state = _load_DASSDR();
+            __state = _load_DASSDR();
         }
-        int* next = (int*)(_state + 0);
-        int* prev = (int*)(_state + 12);
-        byte* _locals = _region.Start + 18864;
+        int* next = (int*)(__state + 0);
+        int* prev = (int*)(__state + 12);
+        byte* __locals = _region.Start + 18864;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4152];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4152];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 23016;
+        byte* __large = _region.Start + 23016;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[2048];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[2048];
+            __large = __largeOnStack;
         }
-        byte* crec = _locals + 2100;
-        byte* savec = _locals + 3124;
-        double* drec = (double*)_locals;
-        double* saved = (double*)(_locals + 1024);
+        byte* crec = __locals + 2100;
+        byte* savec = __locals + 3124;
+        double* drec = (double*)__locals;
+        double* saved = (double*)(__locals + 1024);
         int @base = 0;
-        int* count = (int*)(_locals + 2048);
+        int* count = (int*)(__locals + 2048);
         int dest = 0;
         int drbase = 0;
         int free = 0;
         int i = 0;
-        int* irec = (int*)_large;
+        int* irec = (int*)__large;
         int j = 0;
-        int* lastla = (int*)(_locals + 2064);
-        int* lastrc = (int*)(_locals + 2076);
-        int* lastwd = (int*)(_locals + 2088);
+        int* lastla = (int*)(__locals + 2064);
+        int* lastrc = (int*)(__locals + 2076);
+        int* lastwd = (int*)(__locals + 2088);
         int loc = 0;
         int lrec = 0;
         int ltype = 0;
@@ -376,7 +376,7 @@ public unsafe partial class SpiceLib
         int pos = 0;
         int prvtyp = 0;
         int recno = 0;
-        int* savei = (int*)(_large + 1024);
+        int* savei = (int*)(__large + 1024);
         int savtyp = 0;
         int scrhan = 0;
         int start = 0;
@@ -384,9 +384,9 @@ public unsafe partial class SpiceLib
         int type = 0;
         int unit = 0;
         int more = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -397,14 +397,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 31224 /* "DASSDR" */, 6);
+            _CHKIN_core(__text + 31224 /* "DASSDR" */, 6);
         }
 
         //
         // Before starting, make sure that this DAS file is open for
         // writing.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         //
         // Get the logical unit for this file.
@@ -413,7 +413,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+            _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
             return;
         }
 
@@ -424,7 +424,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+            _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
             return;
         }
 
@@ -453,7 +453,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+            _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
             return;
         }
 
@@ -470,7 +470,7 @@ public unsafe partial class SpiceLib
         //
         // We also must maintain a count of records of each type.
         //
-        CLEARI(Arg(&_i1, 4), count);
+        CLEARI(Arg(&__i1, 4), count);
 
         //
         // Get the file summary for the DAS file to be segregated.
@@ -479,7 +479,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+            _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
             return;
         }
 
@@ -488,7 +488,7 @@ public unsafe partial class SpiceLib
         // descriptor in the file, and also find the type of the descriptor
         // LTYPE.
         //
-        MAXAI(lastrc, Arg(&_i1, 3), &lrec, &loc);
+        MAXAI(lastrc, Arg(&__i1, 3), &lrec, &loc);
         lword = 0;
 
         for (i = 1; i <= 3; i += 1)
@@ -510,11 +510,11 @@ public unsafe partial class SpiceLib
             //
             // Read the directory record.
             //
-            DASRRI(handle, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), irec);
+            DASRRI(handle, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), irec);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                 return;
             }
 
@@ -527,12 +527,12 @@ public unsafe partial class SpiceLib
             // Add the data type (`directory') and count (1) of the current
             // record to the inverse order vector.
             //
-            _DASADI_core(&scrhan, Arg(&_i1, 1), Arg(&_i2, dir));
-            _DASADI_core(&scrhan, Arg(&_i1, 1), &count[3]);
+            _DASADI_core(&scrhan, Arg(&__i1, 1), Arg(&__i2, dir));
+            _DASADI_core(&scrhan, Arg(&__i1, 1), &count[3]);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                 return;
             }
 
@@ -561,15 +561,15 @@ public unsafe partial class SpiceLib
                 // Update our inverse order vector to describe the positions
                 // of the N records described by the current descriptor.
                 //
-                int _last2 = n;
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = n;
+                for (j = 1; j <= __last2; j += 1)
                 {
-                    _DASADI_core(&scrhan, Arg(&_i1, 1), &type);
-                    _DASADI_core(&scrhan, Arg(&_i1, 1), Arg(&_i2, count[type - 1] + j));
+                    _DASADI_core(&scrhan, Arg(&__i1, 1), &type);
+                    _DASADI_core(&scrhan, Arg(&__i1, 1), Arg(&__i2, count[type - 1] + j));
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                        _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                         return;
                     }
                 }
@@ -619,7 +619,7 @@ public unsafe partial class SpiceLib
         // seen.  Set TOTAL to the total number of records that we've going
         // to permute.
         //
-        total = SUMAI(count, Arg(&_i1, 4));
+        total = SUMAI(count, Arg(&__i1, 4));
 
         //
         // The next step is to build a true order vector.  Let BASE be
@@ -642,15 +642,15 @@ public unsafe partial class SpiceLib
         // fashion using DASUDI.
         //
         //
-        int _last3 = 2 * total;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = 2 * total;
+        for (i = 1; i <= __last3; i += 1)
         {
-            _DASADI_core(&scrhan, Arg(&_i1, 1), Arg(&_i2, 0));
+            _DASADI_core(&scrhan, Arg(&__i1, 1), Arg(&__i2, 0));
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+            _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
             return;
         }
 
@@ -674,15 +674,15 @@ public unsafe partial class SpiceLib
         // can ignore it.
         //
         //
-        int _last4 = total;
-        for (i = 2; i <= _last4; i += 1)
+        int __last4 = total;
+        for (i = 2; i <= __last4; i += 1)
         {
-            DASRDI(&scrhan, Arg(&_i1, (2 * i) - 1), Arg(&_i2, (2 * i) - 1), &type);
-            DASRDI(&scrhan, Arg(&_i1, 2 * i), Arg(&_i2, 2 * i), &dest);
+            DASRDI(&scrhan, Arg(&__i1, (2 * i) - 1), Arg(&__i2, (2 * i) - 1), &type);
+            DASRDI(&scrhan, Arg(&__i1, 2 * i), Arg(&__i2, 2 * i), &dest);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                 return;
             }
 
@@ -715,7 +715,7 @@ public unsafe partial class SpiceLib
             // The value of element DEST of the order vector is I.
             // Write this value to location BASE + DEST.
             //
-            DASUDI(&scrhan, Arg(&_i1, @base + dest), Arg(&_i2, @base + dest), &i);
+            DASUDI(&scrhan, Arg(&__i1, @base + dest), Arg(&__i2, @base + dest), &i);
 
             //
             // We want the ith element of the order vector to give us the
@@ -724,11 +724,11 @@ public unsafe partial class SpiceLib
             // of the type array to give us the type of the record currently
             // occupying position i.
             //
-            DASUDI(&scrhan, Arg(&_i1, @base + i + total), Arg(&_i2, @base + i + total), &type);
+            DASUDI(&scrhan, Arg(&__i1, @base + i + total), Arg(&__i2, @base + i + total), &type);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                 return;
             }
         }
@@ -784,29 +784,29 @@ public unsafe partial class SpiceLib
             // This will allow us to avoid any untoward interactions between
             // the buffers for different data types.
             //
-            DASRDI(&scrhan, Arg(&_i1, @base + total + start), Arg(&_i2, @base + total + start), &savtyp);
+            DASRDI(&scrhan, Arg(&__i1, @base + total + start), Arg(&__i2, @base + total + start), &savtyp);
 
-            DASRDI(&scrhan, Arg(&_i1, @base + start), Arg(&_i2, @base + start), &offset);
+            DASRDI(&scrhan, Arg(&__i1, @base + start), Arg(&__i2, @base + start), &offset);
 
             //
             // Save the record at the location DRBASE + START.
             //
             if (savtyp == @char)
             {
-                DASIOC(_text + 6952 /* "READ" */, 4, &unit, Arg(&_i1, drbase + start), savec, 1024);
+                DASIOC(__text + 6952 /* "READ" */, 4, &unit, Arg(&__i1, drbase + start), savec, 1024);
             }
             else if (savtyp == dp)
             {
-                DASIOD(_text + 6952 /* "READ" */, 4, &unit, Arg(&_i1, drbase + start), saved);
+                DASIOD(__text + 6952 /* "READ" */, 4, &unit, Arg(&__i1, drbase + start), saved);
             }
             else
             {
-                DASIOI(_text + 6952 /* "READ" */, 4, &unit, Arg(&_i1, drbase + start), savei);
+                DASIOI(__text + 6952 /* "READ" */, 4, &unit, Arg(&__i1, drbase + start), savei);
             }
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                 return;
             }
 
@@ -822,7 +822,7 @@ public unsafe partial class SpiceLib
                 // Mark the order vector element by writing its negative
                 // back to the location it came from.
                 //
-                DASUDI(&scrhan, Arg(&_i1, @base + i), Arg(&_i2, @base + i), Arg(&_i3, -offset));
+                DASUDI(&scrhan, Arg(&__i1, @base + i), Arg(&__i2, @base + i), Arg(&__i3, -offset));
 
                 //
                 // Move the record at location
@@ -840,11 +840,11 @@ public unsafe partial class SpiceLib
                 // record required to perform the move, are dependent on the
                 // data type of the record to be moved.
                 //
-                DASRDI(&scrhan, Arg(&_i1, @base + total + offset), Arg(&_i2, @base + total + offset), &type);
+                DASRDI(&scrhan, Arg(&__i1, @base + total + offset), Arg(&__i2, @base + total + offset), &type);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                    _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                     return;
                 }
 
@@ -856,23 +856,23 @@ public unsafe partial class SpiceLib
                 {
                     if (type == @char)
                     {
-                        DASIOC(_text + 6952 /* "READ" */, 4, &unit, Arg(&_i1, drbase + offset), crec, 1024);
-                        DASIOC(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, drbase + i), crec, 1024);
+                        DASIOC(__text + 6952 /* "READ" */, 4, &unit, Arg(&__i1, drbase + offset), crec, 1024);
+                        DASIOC(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, drbase + i), crec, 1024);
                     }
                     else if (type == dp)
                     {
-                        DASIOD(_text + 6952 /* "READ" */, 4, &unit, Arg(&_i1, drbase + offset), drec);
-                        DASIOD(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, drbase + i), drec);
+                        DASIOD(__text + 6952 /* "READ" */, 4, &unit, Arg(&__i1, drbase + offset), drec);
+                        DASIOD(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, drbase + i), drec);
                     }
                     else
                     {
-                        DASIOI(_text + 6952 /* "READ" */, 4, &unit, Arg(&_i1, drbase + offset), irec);
-                        DASIOI(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, drbase + i), irec);
+                        DASIOI(__text + 6952 /* "READ" */, 4, &unit, Arg(&__i1, drbase + offset), irec);
+                        DASIOI(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, drbase + i), irec);
                     }
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                        _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                         return;
                     }
                 }
@@ -883,12 +883,12 @@ public unsafe partial class SpiceLib
                 //
                 i = offset;
 
-                DASRDI(&scrhan, Arg(&_i1, @base + i), Arg(&_i2, @base + i), &offset);
-                DASRDI(&scrhan, Arg(&_i1, @base + i + total), Arg(&_i2, @base + i + total), &type);
+                DASRDI(&scrhan, Arg(&__i1, @base + i), Arg(&__i2, @base + i), &offset);
+                DASRDI(&scrhan, Arg(&__i1, @base + i + total), Arg(&__i2, @base + i + total), &type);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                    _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                     return;
                 }
             }
@@ -900,26 +900,26 @@ public unsafe partial class SpiceLib
             //
             if (savtyp == @char)
             {
-                DASIOC(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, drbase + i), savec, 1024);
+                DASIOC(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, drbase + i), savec, 1024);
             }
             else if (savtyp == dp)
             {
-                DASIOD(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, drbase + i), saved);
+                DASIOD(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, drbase + i), saved);
             }
             else
             {
-                DASIOI(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, drbase + i), savei);
+                DASIOI(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, drbase + i), savei);
             }
 
             //
             // Mark the order vector element by writing its negative
             // back to the location it came from.
             //
-            DASUDI(&scrhan, Arg(&_i1, @base + i), Arg(&_i2, @base + i), Arg(&_i3, -start));
+            DASUDI(&scrhan, Arg(&__i1, @base + i), Arg(&__i2, @base + i), Arg(&__i3, -start));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                 return;
             }
 
@@ -938,11 +938,11 @@ public unsafe partial class SpiceLib
             {
                 start = start + 1;
 
-                DASRDI(&scrhan, Arg(&_i1, @base + start), Arg(&_i2, @base + start), &offset);
+                DASRDI(&scrhan, Arg(&__i1, @base + start), Arg(&__i2, @base + start), &offset);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+                    _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
                     return;
                 }
             }
@@ -997,7 +997,7 @@ public unsafe partial class SpiceLib
         //
         recno = drbase + 1;
 
-        CLEARI(Arg(&_i1, nwi), irec);
+        CLEARI(Arg(&__i1, nwi), irec);
 
         //
         // Set the logical address ranges in the directory record, for each
@@ -1081,7 +1081,7 @@ public unsafe partial class SpiceLib
         // write mechanism; this could trash the file by dumping buffered
         // records in the wrong places.
         //
-        DASIOI(_text + 6944 /* "WRITE" */, 5, &unit, &recno, irec);
+        DASIOI(__text + 6944 /* "WRITE" */, 5, &unit, &recno, irec);
 
         //
         // Write out the updated file summary.
@@ -1096,7 +1096,7 @@ public unsafe partial class SpiceLib
         DASWBR(&scrhan);
         DASLLC(&scrhan);
 
-        _CHKOUT_core(_text + 31224 /* "DASSDR" */, 6);
+        _CHKOUT_core(__text + 31224 /* "DASSDR" */, 6);
         return;
     }
 
@@ -1104,14 +1104,14 @@ public unsafe partial class SpiceLib
     private void _DASSDR_scoped(int* handle)
     {
         // DASSDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASSDR_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

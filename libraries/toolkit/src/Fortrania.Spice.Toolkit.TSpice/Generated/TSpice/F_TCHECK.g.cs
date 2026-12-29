@@ -161,15 +161,15 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nmods = 5;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[560];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[560];
+            __locals = __onStack;
         }
-        byte* yesno = _locals + 48;
+        byte* yesno = __locals + 48;
         int year = 0;
         int mon = 0;
         int day = 0;
@@ -177,14 +177,14 @@ public unsafe partial class TSpiceMain
         int min = 0;
         int sec = 0;
         int i = 0;
-        double* tvec = (double*)_locals;
-        byte* type = _locals + 51;
+        double* tvec = (double*)__locals;
+        byte* type = __locals + 51;
         int mods = 0;
-        byte* modify = _locals + 54;
+        byte* modify = __locals + 54;
         int pass = 0;
-        byte* error = _locals + 79;
-        byte* messge = _locals + 319;
-        int _i1 = 0;
+        byte* error = __locals + 79;
+        byte* messge = __locals + 319;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
@@ -193,38 +193,38 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= nmods; i += 1)
         {
-            Assign(modify + (i - 1) * 5, 5, _text + 1072 /* " " */, 1);
+            Assign(modify + (i - 1) * 5, 5, __text + 1072 /* " " */, 1);
         }
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 399696 /* "F_TCHECK" */, 8);
+        _TestUtil.TOPEN(__text + 399696 /* "F_TCHECK" */, 8);
 
-        _TestUtil.TCASE(_text + 399712 /* "Make sure we can set and get the checking status. " */, 50);
+        _TestUtil.TCASE(__text + 399712 /* "Make sure we can set and get the checking status. " */, 50);
 
-        _SpiceLib.TPARCH(_text + 378088 /* "NO" */, 2);
+        _SpiceLib.TPARCH(__text + 378088 /* "NO" */, 2);
         _SpiceLib.TCHCKD(yesno, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 399768 /* "YESNO" */, 5, yesno, 3, _text + 1192 /* "=" */, 1, _text + 378088 /* "NO" */, 2, ok);
+        _TestUtil._CHCKSC_core(__text + 399768 /* "YESNO" */, 5, yesno, 3, __text + 1192 /* "=" */, 1, __text + 378088 /* "NO" */, 2, ok);
         ok_value = *ok;
 
-        _SpiceLib.TPARCH(_text + 399776 /* "yes" */, 3);
+        _SpiceLib.TPARCH(__text + 399776 /* "yes" */, 3);
         _SpiceLib.TCHCKD(yesno, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 399768 /* "YESNO" */, 5, yesno, 3, _text + 1192 /* "=" */, 1, _text + 399784 /* "YES" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 399768 /* "YESNO" */, 5, yesno, 3, __text + 1192 /* "=" */, 1, __text + 399784 /* "YES" */, 3, ok);
         ok_value = *ok;
 
-        _SpiceLib.TPARCH(_text + 378088 /* "NO" */, 2);
+        _SpiceLib.TPARCH(__text + 378088 /* "NO" */, 2);
         _SpiceLib.TCHCKD(yesno, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 399768 /* "YESNO" */, 5, yesno, 3, _text + 1192 /* "=" */, 1, _text + 378088 /* "NO" */, 2, ok);
+        _TestUtil._CHCKSC_core(__text + 399768 /* "YESNO" */, 5, yesno, 3, __text + 1192 /* "=" */, 1, __text + 378088 /* "NO" */, 2, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 399792 /* "With checking turned off make sure that no checks are performed. " */, 65);
+        _TestUtil.TCASE(__text + 399792 /* "With checking turned off make sure that no checks are performed. " */, 65);
 
         tvec[0] = 1993000000000.0;
         tvec[1] = 23.0;
@@ -235,16 +235,16 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
 
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 399872 /* "Checking on:  JAN -1, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 399872 /* "Checking on:  JAN -1, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 1.0;
@@ -255,15 +255,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 399912 /* "Checking on:  JAN 32, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 399912 /* "Checking on:  JAN 32, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 1.0;
@@ -274,15 +274,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 399952 /* "Checking on:  Feb 30, 1996 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 399952 /* "Checking on:  Feb 30, 1996 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1996.0;
         tvec[1] = 2.0;
@@ -293,15 +293,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 399992 /* "Checking on:  Feb 29, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 399992 /* "Checking on:  Feb 29, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 2.0;
@@ -312,15 +312,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400032 /* "Checking on:  Mar 32, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400032 /* "Checking on:  Mar 32, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 3.0;
@@ -331,15 +331,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400072 /* "Checking on:  Apr 31, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400072 /* "Checking on:  Apr 31, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 4.0;
@@ -350,15 +350,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400112 /* "Checking on:  May 32, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400112 /* "Checking on:  May 32, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 5.0;
@@ -369,15 +369,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400152 /* "Checking on:  Jun 31, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400152 /* "Checking on:  Jun 31, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 6.0;
@@ -388,15 +388,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400192 /* "Checking on:  Jul 32, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400192 /* "Checking on:  Jul 32, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -407,15 +407,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400232 /* "Checking on:  Aug 32, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400232 /* "Checking on:  Aug 32, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 8.0;
@@ -426,15 +426,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400272 /* "Checking on:  Sep 31, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400272 /* "Checking on:  Sep 31, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 9.0;
@@ -445,15 +445,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400312 /* "Checking on:  Oct 32, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400312 /* "Checking on:  Oct 32, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 10.0;
@@ -464,15 +464,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400352 /* "Checking on:  Nov 31, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400352 /* "Checking on:  Nov 31, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 11.0;
@@ -483,15 +483,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400392 /* "Checking on:  Dec 32, 1995 12:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400392 /* "Checking on:  Dec 32, 1995 12:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 12.0;
@@ -502,15 +502,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400432 /* "Checking on:  Jul 31, 1995 24:13:29" */, 35);
+        _TestUtil.TCASE(__text + 400432 /* "Checking on:  Jul 31, 1995 24:13:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -521,15 +521,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400472 /* "Checking on:  Jul 31, 1995 12:60:29" */, 35);
+        _TestUtil.TCASE(__text + 400472 /* "Checking on:  Jul 31, 1995 12:60:29" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -540,15 +540,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400512 /* "Checking on:  Jul 31, 1995 12:13:60" */, 35);
+        _TestUtil.TCASE(__text + 400512 /* "Checking on:  Jul 31, 1995 12:13:60" */, 35);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -559,15 +559,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400552 /* "Checking on:  Jul 31, 1995 13:13:29 A.M." */, 40);
+        _TestUtil.TCASE(__text + 400552 /* "Checking on:  Jul 31, 1995 13:13:29 A.M." */, 40);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -577,17 +577,17 @@ public unsafe partial class TSpiceMain
         tvec[5] = 29.0;
 
         mods = 1;
-        Assign(modify + 3 * 5, 5, _text + 174672 /* "A.M." */, 4);
+        Assign(modify + 3 * 5, 5, __text + 174672 /* "A.M." */, 4);
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400600 /* "Checking on:  \"Jul.3\" 1, 1995 00:00:00" */, 38);
+        _TestUtil.TCASE(__text + 400600 /* "Checking on:  \"Jul.3\" 1, 1995 00:00:00" */, 38);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.3;
@@ -598,15 +598,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400640 /* "Checking on:  Jul 31.3, 1995 12:13:59" */, 37);
+        _TestUtil.TCASE(__text + 400640 /* "Checking on:  Jul 31.3, 1995 12:13:59" */, 37);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -617,15 +617,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400680 /* "Checking on:  Jul 31, 1995 12.3:13:59" */, 37);
+        _TestUtil.TCASE(__text + 400680 /* "Checking on:  Jul 31, 1995 12.3:13:59" */, 37);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -636,15 +636,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400720 /* "Checking on:  Jul 31, 1995 12:13.3:59" */, 37);
+        _TestUtil.TCASE(__text + 400720 /* "Checking on:  Jul 31, 1995 12:13.3:59" */, 37);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 7.0;
@@ -655,15 +655,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400760 /* "Checking on:  Jan  1, 1995.2 00:00:00" */, 37);
+        _TestUtil.TCASE(__text + 400760 /* "Checking on:  Jan  1, 1995.2 00:00:00" */, 37);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.2;
         tvec[1] = 1.0;
@@ -674,15 +674,15 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400800 /* "Checking on:  1995-366// 00:00:00" */, 33);
+        _TestUtil.TCASE(__text + 400800 /* "Checking on:  1995-366// 00:00:00" */, 33);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         tvec[0] = 1995.0;
         tvec[1] = 366.0;
@@ -693,18 +693,18 @@ public unsafe partial class TSpiceMain
 
         mods = 0;
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 0), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 400848 /* "With checking turned on, make sure that normal items are not rejected. (YMD) " */, 77);
+        _TestUtil.TCASE(__text + 400848 /* "With checking turned on, make sure that normal items are not rejected. (YMD) " */, 77);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         mods = 0;
-        Assign(type, 3, _text + 399864 /* "YMD" */, 3);
+        Assign(type, 3, __text + 399864 /* "YMD" */, 3);
 
         sec = 0;
         min = 0;
@@ -761,22 +761,22 @@ public unsafe partial class TSpiceMain
                         tvec[5] = (double)sec;
 
                         _SpiceLib.TCHECK(tvec, type, 3, &mods, modify, 5, &pass, error, 240);
-                        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+                        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
                         ok_value = *ok;
 
                         if (!(ok_value != 0))
                         {
-                            Assign(messge, 240, _text + 400928 /* "Year #, Month #, Day #, Hour #, Minute #, Second #. " */, 52);
+                            Assign(messge, 240, __text + 400928 /* "Year #, Month #, Day #, Hour #, Minute #, Second #. " */, 52);
 
-                            _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &year, messge, 240);
-                            _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &mon, messge, 240);
-                            _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &day, messge, 240);
-                            _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &hr, messge, 240);
-                            _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &min, messge, 240);
-                            _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &sec, messge, 240);
+                            _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &year, messge, 240);
+                            _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &mon, messge, 240);
+                            _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &day, messge, 240);
+                            _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &hr, messge, 240);
+                            _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &min, messge, 240);
+                            _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &sec, messge, 240);
 
-                            _TestUtil._TSTLOG_core(messge, 240, Arg(&_i1, 1));
-                            _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._TSTLOG_core(messge, 240, Arg(&__i1, 1));
+                            _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                         }
                     }
@@ -784,12 +784,12 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil.TCASE(_text + 400984 /* "With checking turned on, make sure that normal items are not rejected. (YD) " */, 76);
+        _TestUtil.TCASE(__text + 400984 /* "With checking turned on, make sure that normal items are not rejected. (YD) " */, 76);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
         mods = 0;
-        Assign(type, 3, _text + 400840 /* "YD" */, 2);
+        Assign(type, 3, __text + 400840 /* "YD" */, 2);
 
         for (year = 1995; year <= 1996; year += 1)
         {
@@ -826,28 +826,28 @@ public unsafe partial class TSpiceMain
                     tvec[4] = (double)sec;
 
                     _SpiceLib.TCHECK(tvec, type, 3, &mods, modify, 5, &pass, error, 240);
-                    _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
                     ok_value = *ok;
 
                     if (!(ok_value != 0))
                     {
-                        Assign(messge, 240, _text + 401064 /* "Year #, Day #, Hour #, Minute #, Second #. " */, 43);
+                        Assign(messge, 240, __text + 401064 /* "Year #, Day #, Hour #, Minute #, Second #. " */, 43);
 
-                        _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &year, messge, 240);
-                        _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &day, messge, 240);
-                        _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &hr, messge, 240);
-                        _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &min, messge, 240);
-                        _SpiceLib.REPMI(messge, 240, _text + 1000 /* "#" */, 1, &sec, messge, 240);
+                        _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &year, messge, 240);
+                        _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &day, messge, 240);
+                        _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &hr, messge, 240);
+                        _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &min, messge, 240);
+                        _SpiceLib.REPMI(messge, 240, __text + 1000 /* "#" */, 1, &sec, messge, 240);
 
-                        _TestUtil._TSTLOG_core(messge, 240, Arg(&_i1, 1));
-                        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._TSTLOG_core(messge, 240, Arg(&__i1, 1));
+                        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                     }
                 }
             }
         }
 
-        _TestUtil.TCASE(_text + 401112 /* "Make sure that an epoch during a potential leapsecond is not regarded as erroneous. " */, 84);
+        _TestUtil.TCASE(__text + 401112 /* "Make sure that an epoch during a potential leapsecond is not regarded as erroneous. " */, 84);
 
         tvec[0] = 1995.0;
         tvec[1] = 12.0;
@@ -856,17 +856,17 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401200 /* "1995 DEC 31 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401200 /* "1995 DEC 31 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
         tvec[0] = 1995.0;
@@ -876,15 +876,15 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.1;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401224 /* "1995 JUN 30 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401224 /* "1995 JUN 30 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -894,17 +894,17 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401248 /* "1996 DEC 31 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401248 /* "1996 DEC 31 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -914,15 +914,15 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.1;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401272 /* "1996 JUN 30 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401272 /* "1996 JUN 30 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
         tvec[0] = 1995.0;
@@ -931,15 +931,15 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401296 /* "1995-365 // 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401296 /* "1995-365 // 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -948,17 +948,17 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401320 /* "1996-366 // 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401320 /* "1996-366 // 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
         tvec[0] = 1995.0;
@@ -967,17 +967,17 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401344 /* "1995-182 // 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401344 /* "1995-182 // 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -986,20 +986,20 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401368 /* "1995-183 // 23:59:60.1" */, 22, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401368 /* "1995-183 // 23:59:60.1" */, 22, Arg(&__i1, 1));
         }
 
-        _TestUtil.TCASE(_text + 401392 /* "Make sure that an epoch during a potential leapsecond is not regarded as erroneous. ( 11:00 P.M. subcase." */, 105);
+        _TestUtil.TCASE(__text + 401392 /* "Make sure that an epoch during a potential leapsecond is not regarded as erroneous. ( 11:00 P.M. subcase." */, 105);
 
         tvec[0] = 1995.0;
         tvec[1] = 12.0;
@@ -1009,19 +1009,19 @@ public unsafe partial class TSpiceMain
         tvec[5] = 60.1;
 
         mods = 1;
-        Assign(modify + 3 * 5, 5, _text + 174688 /* "P.M." */, 4);
+        Assign(modify + 3 * 5, 5, __text + 174688 /* "P.M." */, 4);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401504 /* "1995 DEC 31 P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401504 /* "1995 DEC 31 P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
         tvec[0] = 1995.0;
@@ -1031,15 +1031,15 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.1;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401536 /* "1995 JUN 30 P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401536 /* "1995 JUN 30 P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -1049,17 +1049,17 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401568 /* "1996 DEC 31 P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401568 /* "1996 DEC 31 P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -1069,15 +1069,15 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.1;
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401600 /* "1996 JUN 30 P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401600 /* "1996 JUN 30 P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
         tvec[0] = 1995.0;
@@ -1086,15 +1086,15 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401632 /* "1995-365 // P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401632 /* "1995-365 // P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -1103,17 +1103,17 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401664 /* "1996-366 // P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401664 /* "1996-366 // P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
         tvec[0] = 1995.0;
@@ -1122,17 +1122,17 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401696 /* "1995-182 // P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401696 /* "1995-182 // P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
         tvec[0] = 1996.0;
@@ -1141,22 +1141,22 @@ public unsafe partial class TSpiceMain
         tvec[3] = 59.0;
         tvec[4] = 60.1;
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        _SpiceLib.TCHECK(tvec, _text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 400840 /* "YD" */, 2, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401728 /* "1995-183 // P.M. 11:59:60.1" */, 27, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401728 /* "1995-183 // P.M. 11:59:60.1" */, 27, Arg(&__i1, 1));
         }
 
-        _SpiceLib.TPARCH(_text + 378088 /* "NO" */, 2);
+        _SpiceLib.TPARCH(__text + 378088 /* "NO" */, 2);
 
-        _TestUtil.TCASE(_text + 401760 /* "Make sure that B.C. leap years are not rejected." */, 48);
+        _TestUtil.TCASE(__text + 401760 /* "Make sure that B.C. leap years are not rejected." */, 48);
 
         //
         // Set the year to 1 B.C.
@@ -1172,22 +1172,22 @@ public unsafe partial class TSpiceMain
 
         for (i = 1; i <= nmods; i += 1)
         {
-            Assign(modify + (i - 1) * 5, 5, _text + 1072 /* " " */, 1);
+            Assign(modify + (i - 1) * 5, 5, __text + 1072 /* " " */, 1);
         }
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        Assign(modify, 5, _text + 401816 /* "B.C." */, 4);
+        Assign(modify, 5, __text + 401816 /* "B.C." */, 4);
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401824 /* "B.C. 1 FEB 29" */, 13, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401824 /* "B.C. 1 FEB 29" */, 13, Arg(&__i1, 1));
         }
 
         //
@@ -1204,25 +1204,25 @@ public unsafe partial class TSpiceMain
 
         for (i = 1; i <= nmods; i += 1)
         {
-            Assign(modify + (i - 1) * 5, 5, _text + 1072 /* " " */, 1);
+            Assign(modify + (i - 1) * 5, 5, __text + 1072 /* " " */, 1);
         }
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
 
-        Assign(modify, 5, _text + 401816 /* "B.C." */, 4);
+        Assign(modify, 5, __text + 401816 /* "B.C." */, 4);
 
-        _SpiceLib.TCHECK(tvec, _text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
-        _TestUtil._CHCKSL_core(_text + 176448 /* "PASS" */, 4, &pass, Arg(&_i1, 1), ok);
+        _SpiceLib.TCHECK(tvec, __text + 399864 /* "YMD" */, 3, &mods, modify, 5, &pass, error, 240);
+        _TestUtil._CHCKSL_core(__text + 176448 /* "PASS" */, 4, &pass, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 240, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 240, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
         {
-            _TestUtil._TSTLOG_core(_text + 401840 /* "B.C. 109 FEB 29" */, 15, Arg(&_i1, 1));
+            _TestUtil._TSTLOG_core(__text + 401840 /* "B.C. 109 FEB 29" */, 15, Arg(&__i1, 1));
         }
 
-        _SpiceLib.TPARCH(_text + 378088 /* "NO" */, 2);
+        _SpiceLib.TPARCH(__text + 378088 /* "NO" */, 2);
 
         _TestUtil.T_SUCCESS(ok);
         ok_value = *ok;
@@ -1233,14 +1233,14 @@ public unsafe partial class TSpiceMain
     private void _F_TCHECK_scoped(int* ok)
     {
         // F_TCHECK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TCHECK_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

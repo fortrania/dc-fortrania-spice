@@ -427,33 +427,33 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sidlen = 40;
         const int dtype = 2;
         const int nd = 2;
         const int ni = 5;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* etstr = _locals + 76;
-        byte* netstr = _locals + 116;
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        byte* etstr = __locals + 76;
+        byte* netstr = __locals + 116;
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         double ltime = 0;
         double mid = 0;
         double numrec = 0;
         double radius = 0;
         double rsize = 0;
         int i = 0;
-        int* icd = (int*)(_locals + 56);
+        int* icd = (int*)(__locals + 56);
         int k = 0;
         int ninrec = 0;
         int refcod = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double intlen_value = *intlen;
         int n_value = *n;
@@ -468,7 +468,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 89984 /* "PCKW02" */, 6);
+            _CHKIN_core(__text + 89984 /* "PCKW02" */, 6);
         }
 
         //
@@ -476,11 +476,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value <= 0)
         {
-            SETMSG(_text + 89992 /* "The number of sets of Euler anglecoefficients is not positive. N = #" */, 68);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 89992 /* "The number of sets of Euler anglecoefficients is not positive. N = #" */, 68);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 90064 /* "SPICE(NUMCOEFFSNOTPOS)" */, 22);
-            _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+            SIGERR(__text + 90064 /* "SPICE(NUMCOEFFSNOTPOS)" */, 22);
+            _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
             return;
         }
 
@@ -489,11 +489,11 @@ public unsafe partial class SpiceLib
         //
         if (intlen_value <= 0)
         {
-            SETMSG(_text + 90088 /* "The interval length is not positive.N = #" */, 41);
-            _ERRDP_core(_text + 992 /* "#" */, 1, intlen);
+            SETMSG(__text + 90088 /* "The interval length is not positive.N = #" */, 41);
+            _ERRDP_core(__text + 992 /* "#" */, 1, intlen);
             intlen_value = *intlen;
-            SIGERR(_text + 90136 /* "SPICE(INTLENNOTPOS)" */, 19);
-            _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+            SIGERR(__text + 90136 /* "SPICE(INTLENNOTPOS)" */, 19);
+            _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
             return;
         }
 
@@ -504,10 +504,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
             return;
         }
 
@@ -516,13 +516,13 @@ public unsafe partial class SpiceLib
         //
         if (*first > *last)
         {
-            SETMSG(_text + 90160 /* "The segment start time: # is greater than the segment end time: #" */, 65);
+            SETMSG(__text + 90160 /* "The segment start time: # is greater than the segment end time: #" */, 65);
             ETCAL(first, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
             ETCAL(last, netstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, netstr, 40);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, netstr, 40);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
             return;
         }
 
@@ -532,14 +532,14 @@ public unsafe partial class SpiceLib
         //
         if (*first < btime_value)
         {
-            SETMSG(_text + 90232 /* "The segment descriptor start time: # is less than the beginning time of the segment data: #" */, 91);
+            SETMSG(__text + 90232 /* "The segment descriptor start time: # is less than the beginning time of the segment data: #" */, 91);
             ETCAL(first, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
             ETCAL(btime, etstr, 40);
             btime_value = *btime;
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
             return;
         }
 
@@ -550,23 +550,23 @@ public unsafe partial class SpiceLib
         ltime = btime_value + n_value * intlen_value;
         if (*last > ltime)
         {
-            SETMSG(_text + 90328 /* "The segment descriptor end time: # is greater than the end time of the segment data: #" */, 86);
+            SETMSG(__text + 90328 /* "The segment descriptor end time: # is greater than the end time of the segment data: #" */, 86);
             ETCAL(last, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
             ETCAL(&ltime, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
             return;
         }
 
         //
         // Now check the validity of the segment identifier.
         //
-        CHCKID(_text + 90416 /* "PCK segment identifier" */, 22, Arg(&_i1, sidlen), segid, segid_len);
+        CHCKID(__text + 90416 /* "PCK segment identifier" */, 22, Arg(&__i1, sidlen), segid, segid_len);
         if (FAILED())
         {
-            _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+            _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
             return;
         }
 
@@ -587,7 +587,7 @@ public unsafe partial class SpiceLib
         //
         // Pack the segment descriptor.
         //
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd, descr);
 
         //
         // Begin a new segment of PCK type 2 form:
@@ -617,8 +617,8 @@ public unsafe partial class SpiceLib
         //
         // Fill segment with N records of data.
         //
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Calculate the midpoint and radius of the time of each
@@ -627,8 +627,8 @@ public unsafe partial class SpiceLib
             radius = intlen_value / 2;
             mid = btime_value + radius + (i - 1) * intlen_value;
 
-            DAFADA(&mid, Arg(&_i1, 1));
-            DAFADA(&radius, Arg(&_i1, 1));
+            DAFADA(&mid, Arg(&__i1, 1));
+            DAFADA(&radius, Arg(&__i1, 1));
 
             //
             // Put one set of coefficients into the segment.
@@ -641,33 +641,33 @@ public unsafe partial class SpiceLib
         //
         // Store the initial epoch of the first record.
         //
-        DAFADA(btime, Arg(&_i1, 1));
+        DAFADA(btime, Arg(&__i1, 1));
         btime_value = *btime;
 
         //
         // Store the length of interval covered by each record.
         //
-        DAFADA(intlen, Arg(&_i1, 1));
+        DAFADA(intlen, Arg(&__i1, 1));
         intlen_value = *intlen;
 
         //
         // Store the size of each record (total number of array elements).
         //
         rsize = 2 + ninrec;
-        DAFADA(&rsize, Arg(&_i1, 1));
+        DAFADA(&rsize, Arg(&__i1, 1));
 
         //
         // Store the number of records contained in the segment.
         //
         numrec = n_value;
-        DAFADA(&numrec, Arg(&_i1, 1));
+        DAFADA(&numrec, Arg(&__i1, 1));
 
         //
         // End this segment.
         //
         DAFENA();
 
-        _CHKOUT_core(_text + 89984 /* "PCKW02" */, 6);
+        _CHKOUT_core(__text + 89984 /* "PCKW02" */, 6);
         return;
     }
 
@@ -675,14 +675,14 @@ public unsafe partial class SpiceLib
     private void _PCKW02_scoped(int* handle, int* clssid, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* btime)
     {
         // PCKW02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKW02_core(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, btime);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

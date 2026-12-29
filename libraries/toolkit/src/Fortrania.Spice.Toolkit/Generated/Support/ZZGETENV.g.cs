@@ -350,14 +350,14 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 2720;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 2720;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* myvalu = _locals;
+        byte* myvalu = __locals;
 
         //
         // Standard SPICE error handling.
@@ -368,7 +368,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 60496 /* "ZZGETENV" */, 8);
+            _SpiceLib._CHKIN_core(__text + 60496 /* "ZZGETENV" */, 8);
         }
 
         //
@@ -379,26 +379,26 @@ public unsafe partial class Support
         //    3) If we got a nonblank value, see if it will fit in the
         //       space provided.
         //
-        if (IsEqual(envvar, envvar_len, _text + 48 /* " " */, 1))
+        if (IsEqual(envvar, envvar_len, __text + 48 /* " " */, 1))
         {
-            Assign(myvalu, 255, _text + 48 /* " " */, 1);
+            Assign(myvalu, 255, __text + 48 /* " " */, 1);
         }
         else
         {
             _context.GetEnvironment(envvar, envvar_len, myvalu, 255);
 
-            if (!IsEqual(myvalu, 255, _text + 48 /* " " */, 1))
+            if (!IsEqual(myvalu, 255, __text + 48 /* " " */, 1))
             {
                 if (_SpiceLib.RTRIM(myvalu, 255) > value_len)
                 {
-                    Assign(myvalu, 255, _text + 48 /* " " */, 1);
+                    Assign(myvalu, 255, __text + 48 /* " " */, 1);
                 }
             }
         }
 
         Assign(value, value_len, myvalu, 255);
 
-        _SpiceLib._CHKOUT_core(_text + 60496 /* "ZZGETENV" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 60496 /* "ZZGETENV" */, 8);
         return;
     }
 
@@ -406,14 +406,14 @@ public unsafe partial class Support
     private void _ZZGETENV_scoped(byte* envvar, int envvar_len, byte* value, int value_len)
     {
         // ZZGETENV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGETENV_core(envvar, envvar_len, value, value_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

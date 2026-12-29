@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SETERR()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_SETERR = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_SETERR = __state;
+        return __state;
     }
 
     // $Procedure SETERR ( Set Error Status )
@@ -198,12 +198,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _state = _state_SETERR;
-        if (_state == null)
+        byte* __state = _state_SETERR;
+        if (__state == null)
         {
-            _state = _load_SETERR();
+            __state = _load_SETERR();
         }
-        int* svstat = (int*)(_state + 0);
+        int* svstat = (int*)(__state + 0);
         int seterr = 0;
 
         //
@@ -225,12 +225,12 @@ public unsafe partial class SpiceLib
     // $Procedure FAILED ( Error Status Indicator )
     public bool FAILED()
     {
-        byte* _state = _state_SETERR;
-        if (_state == null)
+        byte* __state = _state_SETERR;
+        if (__state == null)
         {
-            _state = _load_SETERR();
+            __state = _load_SETERR();
         }
-        int* svstat = (int*)(_state + 0);
+        int* svstat = (int*)(__state + 0);
         int failed = 0;
 
         // $ Abstract

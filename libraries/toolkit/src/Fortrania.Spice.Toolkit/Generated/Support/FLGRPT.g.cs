@@ -89,23 +89,23 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int j = 0;
         int k = 0;
         int l = 0;
         int width = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[720];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[720];
+            __locals = __onStack;
         }
-        int* free = (int*)_locals;
-        byte* hard = _locals + 516;
-        byte* letter = _locals + 517;
-        byte* style = _locals + 518;
-        int _i1 = 0;
+        int* free = (int*)__locals;
+        byte* hard = __locals + 516;
+        byte* letter = __locals + 517;
+        byte* style = __locals + 518;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nitems_value = *nitems;
         if (_SpiceLib.RETURN())
@@ -113,15 +113,15 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib._CHKIN_core(_text + 35192 /* "FLGRPT" */, 6);
+        _SpiceLib._CHKIN_core(__text + 35192 /* "FLGRPT" */, 6);
 
         //
         // First find the widest of the names:
         //
         width = 0;
 
-        int _last1 = nitems_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nitems_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (_SpiceLib.RTRIM(names + (i - 1) * names_len, names_len) > width)
             {
@@ -133,8 +133,8 @@ public unsafe partial class Support
         // Now for each of the NAME/VALUE pairs construct a style
         // string using NAMES and run the VALUES through NICEPR_1.
         //
-        int _last2 = nitems_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nitems_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // First we need to find a character that is not used
@@ -146,14 +146,14 @@ public unsafe partial class Support
                 free[j] = 1;
             }
 
-            int _last4 = width;
-            for (j = 1; j <= _last4; j += 1)
+            int __last4 = width;
+            for (j = 1; j <= __last4; j += 1)
             {
                 free[(int)(names + (i - 1) * names_len + j - 1)[0]] = 0;
             }
 
-            int _last5 = values_len;
-            for (j = 1; j <= _last5; j += 1)
+            int __last5 = values_len;
+            for (j = 1; j <= __last5; j += 1)
             {
                 free[(int)(values + (i - 1) * values_len + j - 1)[0]] = 0;
             }
@@ -172,14 +172,14 @@ public unsafe partial class Support
             //
             NSPMRG(style, 200);
 
-            _SpiceLib.SUFFIX(_text + 35200 /* "HARDSPACE" */, 9, Arg(&_i1, 1), style, 200);
-            _SpiceLib.SUFFIX(hard, 1, Arg(&_i1, 1), style, 200);
-            _SpiceLib.SUFFIX(_text + 33968 /* "FLAG" */, 4, Arg(&_i1, 1), style, 200);
+            _SpiceLib.SUFFIX(__text + 35200 /* "HARDSPACE" */, 9, Arg(&__i1, 1), style, 200);
+            _SpiceLib.SUFFIX(hard, 1, Arg(&__i1, 1), style, 200);
+            _SpiceLib.SUFFIX(__text + 33968 /* "FLAG" */, 4, Arg(&__i1, 1), style, 200);
 
             l = _SpiceLib.RTRIM(style, 200) + 2;
 
-            int _last6 = width;
-            for (k = 1; k <= _last6; k += 1)
+            int __last6 = width;
+            for (k = 1; k <= __last6; k += 1)
             {
                 *letter = *(names + (i - 1) * names_len + k - 1);
 
@@ -202,12 +202,12 @@ public unsafe partial class Support
             //
             // Ok.  Now just ship the stuff to the output routines.
             //
-            if ((IsEqual(names + (i - 1) * names_len, names_len, _text + 48 /* " " */, 1)) && (IsEqual(values + (i - 1) * values_len, values_len, _text + 48 /* " " */, 1)))
+            if ((IsEqual(names + (i - 1) * names_len, names_len, __text + 48 /* " " */, 1)) && (IsEqual(values + (i - 1) * values_len, values_len, __text + 48 /* " " */, 1)))
             {
                 *(style + l - 1 - 1) = *hard;
                 _NICEPR_1_core(hard, 1, style, l, (delegate*<object, byte*, int, void>)myio, myio_target);
             }
-            else if (IsEqual(values + (i - 1) * values_len, values_len, _text + 48 /* " " */, 1))
+            else if (IsEqual(values + (i - 1) * values_len, values_len, __text + 48 /* " " */, 1))
             {
                 *(style + l - 1 - 1) = *hard;
                 _NICEPR_1_core(hard, 1, style, l, (delegate*<object, byte*, int, void>)myio, myio_target);
@@ -218,7 +218,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 35192 /* "FLGRPT" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 35192 /* "FLGRPT" */, 6);
         return;
     }
 
@@ -226,14 +226,14 @@ public unsafe partial class Support
     private void _FLGRPT_scoped(int* nitems, byte* names, int names_len, byte* values, int values_len, void* myio, object myio_target)
     {
         // FLGRPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FLGRPT_core(nitems, names, names_len, values, values_len, myio, myio_target);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

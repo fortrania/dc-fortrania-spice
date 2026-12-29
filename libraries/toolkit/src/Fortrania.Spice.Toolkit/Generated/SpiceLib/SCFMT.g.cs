@@ -419,7 +419,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int type = 0;
 
         //
@@ -431,7 +431,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 99664 /* "SCFMT" */, 5);
+            CHKIN(__text + 99664 /* "SCFMT" */, 5);
         }
 
         //
@@ -447,14 +447,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 99672 /* "Clock type # is not supported. " */, 31);
-            ERRINT(_text + 992 /* "#" */, 1, &type);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            CHKOUT(_text + 99664 /* "SCFMT" */, 5);
+            SETMSG(__text + 99672 /* "Clock type # is not supported. " */, 31);
+            ERRINT(__text + 992 /* "#" */, 1, &type);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            CHKOUT(__text + 99664 /* "SCFMT" */, 5);
             return;
         }
 
-        CHKOUT(_text + 99664 /* "SCFMT" */, 5);
+        CHKOUT(__text + 99664 /* "SCFMT" */, 5);
         return;
     }
 }

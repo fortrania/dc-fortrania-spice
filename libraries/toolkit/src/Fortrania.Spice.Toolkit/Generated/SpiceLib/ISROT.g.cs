@@ -263,27 +263,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int isrot = 0;
         double d = 0;
         double n1 = 0;
         double n2 = 0;
         double n3 = 0;
-        byte* _locals = _region.Start + 153072;
+        byte* __locals = _region.Start + 153072;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* unit = (double*)_locals;
+        double* unit = (double*)__locals;
         int detok = 0;
         int normok = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
-        double _d4 = 0;
-        double _d5 = 0;
-        double _d6 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
+        double __d4 = 0;
+        double __d5 = 0;
+        double __d6 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double ntol_value = *ntol;
         double dtol_value = *dtol;
@@ -298,7 +298,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 75880 /* "ISROT" */, 5);
+            _CHKIN_core(__text + 75880 /* "ISROT" */, 5);
         }
 
         //
@@ -308,22 +308,22 @@ public unsafe partial class SpiceLib
         {
             isrot = 0;
 
-            SETMSG(_text + 75888 /* "NTOL should be non-negative; it is #." */, 37);
-            _ERRDP_core(_text + 992 /* "#" */, 1, ntol);
+            SETMSG(__text + 75888 /* "NTOL should be non-negative; it is #." */, 37);
+            _ERRDP_core(__text + 992 /* "#" */, 1, ntol);
             ntol_value = *ntol;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 75880 /* "ISROT" */, 5);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 75880 /* "ISROT" */, 5);
             return isrot != 0;
         }
         else if (dtol_value < 0.0)
         {
             isrot = 0;
 
-            SETMSG(_text + 75928 /* "DTOL should be non-negative; it is #." */, 37);
-            _ERRDP_core(_text + 992 /* "#" */, 1, dtol);
+            SETMSG(__text + 75928 /* "DTOL should be non-negative; it is #." */, 37);
+            _ERRDP_core(__text + 992 /* "#" */, 1, dtol);
             dtol_value = *dtol;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 75880 /* "ISROT" */, 5);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 75880 /* "ISROT" */, 5);
             return isrot != 0;
         }
 
@@ -342,9 +342,9 @@ public unsafe partial class SpiceLib
 
         d = DET(unit);
 
-        normok = (n1 == BRCKTD(&n1, Arg(&_d1, 1.0 - ntol_value), Arg(&_d2, 1.0 + ntol_value))) && (n2 == BRCKTD(&n2, Arg(&_d3, 1.0 - ntol_value), Arg(&_d4, 1.0 + ntol_value))) && (n3 == BRCKTD(&n3, Arg(&_d5, 1.0 - ntol_value), Arg(&_d6, 1.0 + ntol_value))) ? 1 : 0;
+        normok = (n1 == BRCKTD(&n1, Arg(&__d1, 1.0 - ntol_value), Arg(&__d2, 1.0 + ntol_value))) && (n2 == BRCKTD(&n2, Arg(&__d3, 1.0 - ntol_value), Arg(&__d4, 1.0 + ntol_value))) && (n3 == BRCKTD(&n3, Arg(&__d5, 1.0 - ntol_value), Arg(&__d6, 1.0 + ntol_value))) ? 1 : 0;
 
-        detok = d == BRCKTD(&d, Arg(&_d1, 1.0 - dtol_value), Arg(&_d2, 1.0 + dtol_value)) ? 1 : 0;
+        detok = d == BRCKTD(&d, Arg(&__d1, 1.0 - dtol_value), Arg(&__d2, 1.0 + dtol_value)) ? 1 : 0;
 
         if (normok != 0 && detok != 0)
         {
@@ -355,7 +355,7 @@ public unsafe partial class SpiceLib
             isrot = 0;
         }
 
-        _CHKOUT_core(_text + 75880 /* "ISROT" */, 5);
+        _CHKOUT_core(__text + 75880 /* "ISROT" */, 5);
         return isrot != 0;
     }
 
@@ -363,14 +363,14 @@ public unsafe partial class SpiceLib
     private bool _ISROT_scoped(double* m, double* ntol, double* dtol)
     {
         // ISROT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ISROT_core(m, ntol, dtol);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

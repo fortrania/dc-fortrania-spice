@@ -267,52 +267,52 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dyn = 5;
         const double ex13 = 1E-13;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1944];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1944];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2968;
+        byte* __large = _region.Start + 2968;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4000];
+            __large = __largeOnStack;
         }
-        byte* deftxt = _large;
-        byte* frname = _locals + 1872;
-        byte* ident = _locals + 1904;
-        double* av0 = (double*)_locals;
-        double* av1 = (double*)(_locals + 24);
-        double* av2 = (double*)(_locals + 48);
+        byte* deftxt = __large;
+        byte* frname = __locals + 1872;
+        byte* ident = __locals + 1904;
+        double* av0 = (double*)__locals;
+        double* av1 = (double*)(__locals + 24);
+        double* av2 = (double*)(__locals + 48);
         double clkout = 0;
-        double* cmat0 = (double*)(_locals + 72);
-        double* cmat1 = (double*)(_locals + 144);
-        double* cmat2 = (double*)(_locals + 216);
-        double* dc = (double*)(_locals + 288);
+        double* cmat0 = (double*)(__locals + 72);
+        double* cmat1 = (double*)(__locals + 144);
+        double* cmat2 = (double*)(__locals + 216);
+        double* dc = (double*)(__locals + 288);
         double dlt = 0;
         double et = 0;
         double etcorr = 0;
         double lt = 0;
-        double* pos0 = (double*)(_locals + 304);
-        double* pos1 = (double*)(_locals + 328);
-        double* pos2 = (double*)(_locals + 352);
-        double* r = (double*)(_locals + 376);
+        double* pos0 = (double*)(__locals + 304);
+        double* pos1 = (double*)(__locals + 328);
+        double* pos2 = (double*)(__locals + 352);
+        double* r = (double*)(__locals + 376);
         double sclkdp = 0;
-        double* state0 = (double*)(_locals + 448);
-        double* state1 = (double*)(_locals + 496);
-        double* state2 = (double*)(_locals + 544);
-        double* stobs = (double*)(_locals + 592);
-        double* sum = (double*)(_locals + 640);
-        double* xf2 = (double*)(_locals + 680);
-        double* xf3 = (double*)(_locals + 968);
-        double* xf4 = (double*)(_locals + 1256);
-        double* xform = (double*)(_locals + 1544);
+        double* state0 = (double*)(__locals + 448);
+        double* state1 = (double*)(__locals + 496);
+        double* state2 = (double*)(__locals + 544);
+        double* stobs = (double*)(__locals + 592);
+        double* sum = (double*)(__locals + 640);
+        double* xf2 = (double*)(__locals + 680);
+        double* xf3 = (double*)(__locals + 968);
+        double* xf4 = (double*)(__locals + 1256);
+        double* xform = (double*)(__locals + 1544);
         int center = 0;
         int @class = 0;
         int clkid = 0;
@@ -320,16 +320,16 @@ public unsafe partial class TSpiceMain
         int col = 0;
         int frcode = 0;
         int han = 0;
-        int* handle = (int*)(_locals + 1832);
-        int* ic = (int*)(_locals + 1848);
+        int* handle = (int*)(__locals + 1832);
+        int* ic = (int*)(__locals + 1848);
         int instid = 0;
         int rc2cde = 0;
         int row = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Saved variables
@@ -342,62 +342,62 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 148568 /* "F_DYN05" */, 7);
+        _TestUtil.TOPEN(__text + 148568 /* "F_DYN05" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 145960 /* "Create test inputs for comprehensive mean-of-date test." */, 55);
+        _TestUtil.TCASE(__text + 145960 /* "Create test inputs for comprehensive mean-of-date test." */, 55);
 
         //
         // Create and load kernels.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&__i1, 1), &handle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._T_PCK08_core(_text + 142176 /* TXTPCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._T_PCK08_core(__text + 142176 /* TXTPCK = "test_dyn.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TSTCK3(_text + 148576 /* CKNM = "test_ck3.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &handle[1]);
+        _TestUtil.TSTCK3(__text + 148576 /* CKNM = "test_ck3.bc" */, 11, __text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__i3, 0), &handle[1]);
 
         //
         // Define a CK frame associated with instrument -10001; the pointing
         // for this instrument is given by the CK created by the test
         // utility TSTCK3.
         //
-        Assign(deftxt, 80, _text + 148608 /* "FRAME_CK_-10001                  =  -10001" */, 42);
-        Assign(deftxt + 1 * 80, 80, _text + 148656 /* "FRAME_-10001_NAME                = 'CK_-10001'" */, 46);
-        Assign(deftxt + 2 * 80, 80, _text + 148704 /* "FRAME_-10001_CLASS               =  3" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 148744 /* "FRAME_-10001_CLASS_ID            =  -10001" */, 42);
-        Assign(deftxt + 4 * 80, 80, _text + 148792 /* "FRAME_-10001_CENTER              =  -9" */, 38);
-        Assign(deftxt + 5 * 80, 80, _text + 148832 /* "FRAME_-10001_RELATIVE            = 'J2000'" */, 42);
+        Assign(deftxt, 80, __text + 148608 /* "FRAME_CK_-10001                  =  -10001" */, 42);
+        Assign(deftxt + 1 * 80, 80, __text + 148656 /* "FRAME_-10001_NAME                = 'CK_-10001'" */, 46);
+        Assign(deftxt + 2 * 80, 80, __text + 148704 /* "FRAME_-10001_CLASS               =  3" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 148744 /* "FRAME_-10001_CLASS_ID            =  -10001" */, 42);
+        Assign(deftxt + 4 * 80, 80, __text + 148792 /* "FRAME_-10001_CENTER              =  -9" */, 38);
+        Assign(deftxt + 5 * 80, 80, __text + 148832 /* "FRAME_-10001_RELATIVE            = 'J2000'" */, 42);
 
         //
         // Load the CK_-10001 frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 6));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 6));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define a CK frame associated with instrument -9901; the pointing
         // for this instrument is given by the CK created by the test
         // utility TSTCK3.
         //
-        Assign(deftxt, 80, _text + 148880 /* "FRAME_CK_-9901                   =  -9901" */, 41);
-        Assign(deftxt + 1 * 80, 80, _text + 148928 /* "FRAME_-9901_NAME                 = 'CK_-9901'" */, 45);
-        Assign(deftxt + 2 * 80, 80, _text + 148976 /* "FRAME_-9901_CLASS                =  3" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 149016 /* "FRAME_-9901_CLASS_ID             =  -9901" */, 41);
-        Assign(deftxt + 4 * 80, 80, _text + 149064 /* "FRAME_-9901_CENTER               =  -9" */, 38);
-        Assign(deftxt + 5 * 80, 80, _text + 149104 /* "FRAME_-9901_RELATIVE             = 'GALACTIC'" */, 45);
+        Assign(deftxt, 80, __text + 148880 /* "FRAME_CK_-9901                   =  -9901" */, 41);
+        Assign(deftxt + 1 * 80, 80, __text + 148928 /* "FRAME_-9901_NAME                 = 'CK_-9901'" */, 45);
+        Assign(deftxt + 2 * 80, 80, __text + 148976 /* "FRAME_-9901_CLASS                =  3" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 149016 /* "FRAME_-9901_CLASS_ID             =  -9901" */, 41);
+        Assign(deftxt + 4 * 80, 80, __text + 149064 /* "FRAME_-9901_CENTER               =  -9" */, 38);
+        Assign(deftxt + 5 * 80, 80, __text + 149104 /* "FRAME_-9901_RELATIVE             = 'GALACTIC'" */, 45);
 
         //
         // Load the CK_-9901 frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 6));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 6));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We'll need to several dynamic frames. Since the purpose of the
@@ -406,263 +406,263 @@ public unsafe partial class TSpiceMain
         // the required recursion levels associated with transformations
         // between the frames and the J2000 frame.
         //
-        Assign(deftxt, 80, _text + 149152 /* "FRAME_RECUR_1                    =  2399001" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 149200 /* "FRAME_2399001_NAME               = 'RECUR_1'" */, 44);
-        Assign(deftxt + 2 * 80, 80, _text + 146144 /* "FRAME_2399001_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 146184 /* "FRAME_2399001_CLASS_ID           =  2399001" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 146232 /* "FRAME_2399001_CENTER             =  399" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 146272 /* "FRAME_2399001_RELATIVE           = 'J2000'" */, 42);
-        Assign(deftxt + 6 * 80, 80, _text + 146320 /* "FRAME_2399001_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 146368 /* "FRAME_2399001_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 146416 /* "FRAME_2399001_PRI_AXIS       = 'X'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 149248 /* "FRAME_2399001_PRI_VECTOR_DEF       = 'TARGET_NEAR_POINT'" */, 56);
-        Assign(deftxt + 10 * 80, 80, _text + 146520 /* "FRAME_2399001_PRI_OBSERVER       = 'EARTH'" */, 42);
-        Assign(deftxt + 11 * 80, 80, _text + 146568 /* "FRAME_2399001_PRI_TARGET         = 'SUN'" */, 40);
-        Assign(deftxt + 12 * 80, 80, _text + 146616 /* "FRAME_2399001_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 13 * 80, 80, _text + 146664 /* "FRAME_2399001_SEC_AXIS       = '-Y'" */, 35);
-        Assign(deftxt + 14 * 80, 80, _text + 146704 /* "FRAME_2399001_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 15 * 80, 80, _text + 146776 /* "FRAME_2399001_SEC_OBSERVER       = 'SUN'" */, 40);
-        Assign(deftxt + 16 * 80, 80, _text + 146824 /* "FRAME_2399001_SEC_TARGET       = 'EARTH'" */, 40);
-        Assign(deftxt + 17 * 80, 80, _text + 146872 /* "FRAME_2399001_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 18 * 80, 80, _text + 146920 /* "FRAME_2399001_SEC_FRAME          = 'J2000'" */, 42);
-        Assign(deftxt + 19 * 80, 80, _text + 146968 /* "FRAME_2399001_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 149152 /* "FRAME_RECUR_1                    =  2399001" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 149200 /* "FRAME_2399001_NAME               = 'RECUR_1'" */, 44);
+        Assign(deftxt + 2 * 80, 80, __text + 146144 /* "FRAME_2399001_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 146184 /* "FRAME_2399001_CLASS_ID           =  2399001" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 146232 /* "FRAME_2399001_CENTER             =  399" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 146272 /* "FRAME_2399001_RELATIVE           = 'J2000'" */, 42);
+        Assign(deftxt + 6 * 80, 80, __text + 146320 /* "FRAME_2399001_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 146368 /* "FRAME_2399001_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 146416 /* "FRAME_2399001_PRI_AXIS       = 'X'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 149248 /* "FRAME_2399001_PRI_VECTOR_DEF       = 'TARGET_NEAR_POINT'" */, 56);
+        Assign(deftxt + 10 * 80, 80, __text + 146520 /* "FRAME_2399001_PRI_OBSERVER       = 'EARTH'" */, 42);
+        Assign(deftxt + 11 * 80, 80, __text + 146568 /* "FRAME_2399001_PRI_TARGET         = 'SUN'" */, 40);
+        Assign(deftxt + 12 * 80, 80, __text + 146616 /* "FRAME_2399001_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 13 * 80, 80, __text + 146664 /* "FRAME_2399001_SEC_AXIS       = '-Y'" */, 35);
+        Assign(deftxt + 14 * 80, 80, __text + 146704 /* "FRAME_2399001_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 15 * 80, 80, __text + 146776 /* "FRAME_2399001_SEC_OBSERVER       = 'SUN'" */, 40);
+        Assign(deftxt + 16 * 80, 80, __text + 146824 /* "FRAME_2399001_SEC_TARGET       = 'EARTH'" */, 40);
+        Assign(deftxt + 17 * 80, 80, __text + 146872 /* "FRAME_2399001_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 18 * 80, 80, __text + 146920 /* "FRAME_2399001_SEC_FRAME          = 'J2000'" */, 42);
+        Assign(deftxt + 19 * 80, 80, __text + 146968 /* "FRAME_2399001_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the RECUR_1 frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define a two-vector frame using a constant vector and
         // requiring one level of recursion for evaluation.
         //
-        Assign(deftxt, 80, _text + 149312 /* "FRAME_RECUR_1B                    =  2399002" */, 44);
-        Assign(deftxt + 1 * 80, 80, _text + 149360 /* "FRAME_2399002_NAME               = 'RECUR_1B'" */, 45);
-        Assign(deftxt + 2 * 80, 80, _text + 149408 /* "FRAME_2399002_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 149448 /* "FRAME_2399002_CLASS_ID           =  2399002" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 149496 /* "FRAME_2399002_CENTER             =  399" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 149536 /* "FRAME_2399002_RELATIVE           = 'J2000'" */, 42);
-        Assign(deftxt + 6 * 80, 80, _text + 149584 /* "FRAME_2399002_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 149632 /* "FRAME_2399002_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 149680 /* "FRAME_2399002_PRI_AXIS       = 'X'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 149720 /* "FRAME_2399002_PRI_VECTOR_DEF       = 'CONSTANT'" */, 47);
-        Assign(deftxt + 10 * 80, 80, _text + 149768 /* "FRAME_2399002_PRI_FRAME          = 'IAU_SUN'" */, 44);
-        Assign(deftxt + 11 * 80, 80, _text + 149816 /* "FRAME_2399002_PRI_OBSERVER       = 'EARTH'" */, 42);
-        Assign(deftxt + 12 * 80, 80, _text + 149864 /* "FRAME_2399002_PRI_ABCORR         = 'LT'" */, 39);
-        Assign(deftxt + 13 * 80, 80, _text + 149904 /* "FRAME_2399002_PRI_SPEC         = 'LATITUDINAL'" */, 46);
-        Assign(deftxt + 14 * 80, 80, _text + 149952 /* "FRAME_2399002_PRI_UNITS         = 'DEGREES'" */, 43);
-        Assign(deftxt + 15 * 80, 80, _text + 150000 /* "FRAME_2399002_PRI_LONGITUDE          =  60.0" */, 44);
-        Assign(deftxt + 16 * 80, 80, _text + 150048 /* "FRAME_2399002_PRI_LATITUDE          = -30.0" */, 43);
-        Assign(deftxt + 17 * 80, 80, _text + 150096 /* "FRAME_2399002_SEC_AXIS       = '-Y'" */, 35);
-        Assign(deftxt + 18 * 80, 80, _text + 150136 /* "FRAME_2399002_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 19 * 80, 80, _text + 150208 /* "FRAME_2399002_SEC_OBSERVER       = 'SUN'" */, 40);
-        Assign(deftxt + 20 * 80, 80, _text + 150256 /* "FRAME_2399002_SEC_TARGET       = 'EARTH'" */, 40);
-        Assign(deftxt + 21 * 80, 80, _text + 150304 /* "FRAME_2399002_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 22 * 80, 80, _text + 150352 /* "FRAME_2399002_SEC_FRAME          = 'J2000'" */, 42);
-        Assign(deftxt + 23 * 80, 80, _text + 150400 /* "FRAME_2399002_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 149312 /* "FRAME_RECUR_1B                    =  2399002" */, 44);
+        Assign(deftxt + 1 * 80, 80, __text + 149360 /* "FRAME_2399002_NAME               = 'RECUR_1B'" */, 45);
+        Assign(deftxt + 2 * 80, 80, __text + 149408 /* "FRAME_2399002_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 149448 /* "FRAME_2399002_CLASS_ID           =  2399002" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 149496 /* "FRAME_2399002_CENTER             =  399" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 149536 /* "FRAME_2399002_RELATIVE           = 'J2000'" */, 42);
+        Assign(deftxt + 6 * 80, 80, __text + 149584 /* "FRAME_2399002_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 149632 /* "FRAME_2399002_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 149680 /* "FRAME_2399002_PRI_AXIS       = 'X'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 149720 /* "FRAME_2399002_PRI_VECTOR_DEF       = 'CONSTANT'" */, 47);
+        Assign(deftxt + 10 * 80, 80, __text + 149768 /* "FRAME_2399002_PRI_FRAME          = 'IAU_SUN'" */, 44);
+        Assign(deftxt + 11 * 80, 80, __text + 149816 /* "FRAME_2399002_PRI_OBSERVER       = 'EARTH'" */, 42);
+        Assign(deftxt + 12 * 80, 80, __text + 149864 /* "FRAME_2399002_PRI_ABCORR         = 'LT'" */, 39);
+        Assign(deftxt + 13 * 80, 80, __text + 149904 /* "FRAME_2399002_PRI_SPEC         = 'LATITUDINAL'" */, 46);
+        Assign(deftxt + 14 * 80, 80, __text + 149952 /* "FRAME_2399002_PRI_UNITS         = 'DEGREES'" */, 43);
+        Assign(deftxt + 15 * 80, 80, __text + 150000 /* "FRAME_2399002_PRI_LONGITUDE          =  60.0" */, 44);
+        Assign(deftxt + 16 * 80, 80, __text + 150048 /* "FRAME_2399002_PRI_LATITUDE          = -30.0" */, 43);
+        Assign(deftxt + 17 * 80, 80, __text + 150096 /* "FRAME_2399002_SEC_AXIS       = '-Y'" */, 35);
+        Assign(deftxt + 18 * 80, 80, __text + 150136 /* "FRAME_2399002_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 19 * 80, 80, __text + 150208 /* "FRAME_2399002_SEC_OBSERVER       = 'SUN'" */, 40);
+        Assign(deftxt + 20 * 80, 80, __text + 150256 /* "FRAME_2399002_SEC_TARGET       = 'EARTH'" */, 40);
+        Assign(deftxt + 21 * 80, 80, __text + 150304 /* "FRAME_2399002_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 22 * 80, 80, __text + 150352 /* "FRAME_2399002_SEC_FRAME          = 'J2000'" */, 42);
+        Assign(deftxt + 23 * 80, 80, __text + 150400 /* "FRAME_2399002_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the RECUR_1B frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 24));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 24));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the RECUR_2 frame.
         //
-        Assign(deftxt, 80, _text + 150456 /* "FRAME_RECUR_2                    =  2401000" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 150504 /* "FRAME_2401000_NAME               = 'RECUR_2'" */, 44);
-        Assign(deftxt + 2 * 80, 80, _text + 143288 /* "FRAME_2401000_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 143328 /* "FRAME_2401000_CLASS_ID           =  2401000" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 143376 /* "FRAME_2401000_CENTER             =  401" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 143416 /* "FRAME_2401000_RELATIVE           = 'IAU_MARS'" */, 45);
-        Assign(deftxt + 6 * 80, 80, _text + 143464 /* "FRAME_2401000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 143512 /* "FRAME_2401000_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 143560 /* "FRAME_2401000_PRI_AXIS       = 'Z'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 143600 /* "FRAME_2401000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
-        Assign(deftxt + 10 * 80, 80, _text + 143664 /* "FRAME_2401000_PRI_OBSERVER       = 'PHOBOS'" */, 43);
-        Assign(deftxt + 11 * 80, 80, _text + 143712 /* "FRAME_2401000_PRI_TARGET         = 'MARS'" */, 41);
-        Assign(deftxt + 12 * 80, 80, _text + 143760 /* "FRAME_2401000_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 13 * 80, 80, _text + 143808 /* "FRAME_2401000_SEC_AXIS       = '-X'" */, 35);
-        Assign(deftxt + 14 * 80, 80, _text + 143848 /* "FRAME_2401000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 15 * 80, 80, _text + 143920 /* "FRAME_2401000_SEC_OBSERVER       = 'PHOBOS'" */, 43);
-        Assign(deftxt + 16 * 80, 80, _text + 143968 /* "FRAME_2401000_SEC_TARGET       = 'MARS'" */, 39);
-        Assign(deftxt + 17 * 80, 80, _text + 144008 /* "FRAME_2401000_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 18 * 80, 80, _text + 150552 /* "FRAME_2401000_SEC_FRAME          = 'RECUR_1'" */, 44);
-        Assign(deftxt + 19 * 80, 80, _text + 144104 /* "FRAME_2401000_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 150456 /* "FRAME_RECUR_2                    =  2401000" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 150504 /* "FRAME_2401000_NAME               = 'RECUR_2'" */, 44);
+        Assign(deftxt + 2 * 80, 80, __text + 143288 /* "FRAME_2401000_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 143328 /* "FRAME_2401000_CLASS_ID           =  2401000" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 143376 /* "FRAME_2401000_CENTER             =  401" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 143416 /* "FRAME_2401000_RELATIVE           = 'IAU_MARS'" */, 45);
+        Assign(deftxt + 6 * 80, 80, __text + 143464 /* "FRAME_2401000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 143512 /* "FRAME_2401000_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 143560 /* "FRAME_2401000_PRI_AXIS       = 'Z'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 143600 /* "FRAME_2401000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
+        Assign(deftxt + 10 * 80, 80, __text + 143664 /* "FRAME_2401000_PRI_OBSERVER       = 'PHOBOS'" */, 43);
+        Assign(deftxt + 11 * 80, 80, __text + 143712 /* "FRAME_2401000_PRI_TARGET         = 'MARS'" */, 41);
+        Assign(deftxt + 12 * 80, 80, __text + 143760 /* "FRAME_2401000_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 13 * 80, 80, __text + 143808 /* "FRAME_2401000_SEC_AXIS       = '-X'" */, 35);
+        Assign(deftxt + 14 * 80, 80, __text + 143848 /* "FRAME_2401000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 15 * 80, 80, __text + 143920 /* "FRAME_2401000_SEC_OBSERVER       = 'PHOBOS'" */, 43);
+        Assign(deftxt + 16 * 80, 80, __text + 143968 /* "FRAME_2401000_SEC_TARGET       = 'MARS'" */, 39);
+        Assign(deftxt + 17 * 80, 80, __text + 144008 /* "FRAME_2401000_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 18 * 80, 80, __text + 150552 /* "FRAME_2401000_SEC_FRAME          = 'RECUR_1'" */, 44);
+        Assign(deftxt + 19 * 80, 80, __text + 144104 /* "FRAME_2401000_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the RECUR_2 frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define a two-vector frame using a constant vector and
         // requiring two levels of recursion for evaluation.
         //
         //
-        Assign(deftxt, 80, _text + 150600 /* "FRAME_RECUR_2B                    =  2399003" */, 44);
-        Assign(deftxt + 1 * 80, 80, _text + 150648 /* "FRAME_2399003_NAME               = 'RECUR_2B'" */, 45);
-        Assign(deftxt + 2 * 80, 80, _text + 150696 /* "FRAME_2399003_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 150736 /* "FRAME_2399003_CLASS_ID           =  2399003" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 150784 /* "FRAME_2399003_CENTER             =  399" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 150824 /* "FRAME_2399003_RELATIVE           = 'J2000'" */, 42);
-        Assign(deftxt + 6 * 80, 80, _text + 150872 /* "FRAME_2399003_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 150920 /* "FRAME_2399003_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 150968 /* "FRAME_2399003_PRI_AXIS       = 'X'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 151008 /* "FRAME_2399003_PRI_VECTOR_DEF       = 'CONSTANT'" */, 47);
-        Assign(deftxt + 10 * 80, 80, _text + 151056 /* "FRAME_2399003_PRI_FRAME          = 'RECUR_1B'" */, 45);
-        Assign(deftxt + 11 * 80, 80, _text + 151104 /* "FRAME_2399003_PRI_OBSERVER       = 'SUN'" */, 40);
-        Assign(deftxt + 12 * 80, 80, _text + 151152 /* "FRAME_2399003_PRI_ABCORR         = 'XS'" */, 39);
-        Assign(deftxt + 13 * 80, 80, _text + 151192 /* "FRAME_2399003_PRI_SPEC         = 'LATITUDINAL'" */, 46);
-        Assign(deftxt + 14 * 80, 80, _text + 151240 /* "FRAME_2399003_PRI_UNITS         = 'DEGREES'" */, 43);
-        Assign(deftxt + 15 * 80, 80, _text + 151288 /* "FRAME_2399003_PRI_LONGITUDE          =  60.0" */, 44);
-        Assign(deftxt + 16 * 80, 80, _text + 151336 /* "FRAME_2399003_PRI_LATITUDE          = -30.0" */, 43);
-        Assign(deftxt + 17 * 80, 80, _text + 151384 /* "FRAME_2399003_SEC_AXIS       = '-Y'" */, 35);
-        Assign(deftxt + 18 * 80, 80, _text + 151424 /* "FRAME_2399003_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 19 * 80, 80, _text + 151496 /* "FRAME_2399003_SEC_OBSERVER       = 'SUN'" */, 40);
-        Assign(deftxt + 20 * 80, 80, _text + 151544 /* "FRAME_2399003_SEC_TARGET       = 'EARTH'" */, 40);
-        Assign(deftxt + 21 * 80, 80, _text + 151592 /* "FRAME_2399003_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 22 * 80, 80, _text + 151640 /* "FRAME_2399003_SEC_FRAME          = 'J2000'" */, 42);
-        Assign(deftxt + 23 * 80, 80, _text + 151688 /* "FRAME_2399003_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 150600 /* "FRAME_RECUR_2B                    =  2399003" */, 44);
+        Assign(deftxt + 1 * 80, 80, __text + 150648 /* "FRAME_2399003_NAME               = 'RECUR_2B'" */, 45);
+        Assign(deftxt + 2 * 80, 80, __text + 150696 /* "FRAME_2399003_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 150736 /* "FRAME_2399003_CLASS_ID           =  2399003" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 150784 /* "FRAME_2399003_CENTER             =  399" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 150824 /* "FRAME_2399003_RELATIVE           = 'J2000'" */, 42);
+        Assign(deftxt + 6 * 80, 80, __text + 150872 /* "FRAME_2399003_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 150920 /* "FRAME_2399003_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 150968 /* "FRAME_2399003_PRI_AXIS       = 'X'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 151008 /* "FRAME_2399003_PRI_VECTOR_DEF       = 'CONSTANT'" */, 47);
+        Assign(deftxt + 10 * 80, 80, __text + 151056 /* "FRAME_2399003_PRI_FRAME          = 'RECUR_1B'" */, 45);
+        Assign(deftxt + 11 * 80, 80, __text + 151104 /* "FRAME_2399003_PRI_OBSERVER       = 'SUN'" */, 40);
+        Assign(deftxt + 12 * 80, 80, __text + 151152 /* "FRAME_2399003_PRI_ABCORR         = 'XS'" */, 39);
+        Assign(deftxt + 13 * 80, 80, __text + 151192 /* "FRAME_2399003_PRI_SPEC         = 'LATITUDINAL'" */, 46);
+        Assign(deftxt + 14 * 80, 80, __text + 151240 /* "FRAME_2399003_PRI_UNITS         = 'DEGREES'" */, 43);
+        Assign(deftxt + 15 * 80, 80, __text + 151288 /* "FRAME_2399003_PRI_LONGITUDE          =  60.0" */, 44);
+        Assign(deftxt + 16 * 80, 80, __text + 151336 /* "FRAME_2399003_PRI_LATITUDE          = -30.0" */, 43);
+        Assign(deftxt + 17 * 80, 80, __text + 151384 /* "FRAME_2399003_SEC_AXIS       = '-Y'" */, 35);
+        Assign(deftxt + 18 * 80, 80, __text + 151424 /* "FRAME_2399003_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 19 * 80, 80, __text + 151496 /* "FRAME_2399003_SEC_OBSERVER       = 'SUN'" */, 40);
+        Assign(deftxt + 20 * 80, 80, __text + 151544 /* "FRAME_2399003_SEC_TARGET       = 'EARTH'" */, 40);
+        Assign(deftxt + 21 * 80, 80, __text + 151592 /* "FRAME_2399003_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 22 * 80, 80, __text + 151640 /* "FRAME_2399003_SEC_FRAME          = 'J2000'" */, 42);
+        Assign(deftxt + 23 * 80, 80, __text + 151688 /* "FRAME_2399003_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the RECUR_2B frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 24));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 24));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the RECUR_3 frame.  This frame is used to test
         // error detection when excessive recursion depth is required
         // to evaluate a dynamic frame.
         //
-        Assign(deftxt, 80, _text + 151744 /* "FRAME_RECUR_3                    =  2499000" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 151792 /* "FRAME_2499000_NAME               = 'RECUR_3'" */, 44);
-        Assign(deftxt + 2 * 80, 80, _text + 151840 /* "FRAME_2499000_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 151880 /* "FRAME_2499000_CLASS_ID           =  2499000" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 151928 /* "FRAME_2499000_CENTER             =  401" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 151968 /* "FRAME_2499000_RELATIVE           = 'IAU_MARS'" */, 45);
-        Assign(deftxt + 6 * 80, 80, _text + 152016 /* "FRAME_2499000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 152064 /* "FRAME_2499000_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 152112 /* "FRAME_2499000_PRI_AXIS       = 'Z'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 152152 /* "FRAME_2499000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
-        Assign(deftxt + 10 * 80, 80, _text + 152216 /* "FRAME_2499000_PRI_OBSERVER       = 'MARS'" */, 41);
-        Assign(deftxt + 11 * 80, 80, _text + 152264 /* "FRAME_2499000_PRI_TARGET         = 'SUN'" */, 40);
-        Assign(deftxt + 12 * 80, 80, _text + 152312 /* "FRAME_2499000_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 13 * 80, 80, _text + 152360 /* "FRAME_2499000_SEC_AXIS       = '-X'" */, 35);
-        Assign(deftxt + 14 * 80, 80, _text + 152400 /* "FRAME_2499000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 15 * 80, 80, _text + 152472 /* "FRAME_2499000_SEC_OBSERVER       = 'MARS'" */, 41);
-        Assign(deftxt + 16 * 80, 80, _text + 152520 /* "FRAME_2499000_SEC_TARGET       = 'SUN'" */, 38);
-        Assign(deftxt + 17 * 80, 80, _text + 152560 /* "FRAME_2499000_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 18 * 80, 80, _text + 152608 /* "FRAME_2499000_SEC_FRAME          = 'RECUR_2'" */, 44);
-        Assign(deftxt + 19 * 80, 80, _text + 152656 /* "FRAME_2499000_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 151744 /* "FRAME_RECUR_3                    =  2499000" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 151792 /* "FRAME_2499000_NAME               = 'RECUR_3'" */, 44);
+        Assign(deftxt + 2 * 80, 80, __text + 151840 /* "FRAME_2499000_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 151880 /* "FRAME_2499000_CLASS_ID           =  2499000" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 151928 /* "FRAME_2499000_CENTER             =  401" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 151968 /* "FRAME_2499000_RELATIVE           = 'IAU_MARS'" */, 45);
+        Assign(deftxt + 6 * 80, 80, __text + 152016 /* "FRAME_2499000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 152064 /* "FRAME_2499000_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 152112 /* "FRAME_2499000_PRI_AXIS       = 'Z'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 152152 /* "FRAME_2499000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
+        Assign(deftxt + 10 * 80, 80, __text + 152216 /* "FRAME_2499000_PRI_OBSERVER       = 'MARS'" */, 41);
+        Assign(deftxt + 11 * 80, 80, __text + 152264 /* "FRAME_2499000_PRI_TARGET         = 'SUN'" */, 40);
+        Assign(deftxt + 12 * 80, 80, __text + 152312 /* "FRAME_2499000_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 13 * 80, 80, __text + 152360 /* "FRAME_2499000_SEC_AXIS       = '-X'" */, 35);
+        Assign(deftxt + 14 * 80, 80, __text + 152400 /* "FRAME_2499000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 15 * 80, 80, __text + 152472 /* "FRAME_2499000_SEC_OBSERVER       = 'MARS'" */, 41);
+        Assign(deftxt + 16 * 80, 80, __text + 152520 /* "FRAME_2499000_SEC_TARGET       = 'SUN'" */, 38);
+        Assign(deftxt + 17 * 80, 80, __text + 152560 /* "FRAME_2499000_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 18 * 80, 80, __text + 152608 /* "FRAME_2499000_SEC_FRAME          = 'RECUR_2'" */, 44);
+        Assign(deftxt + 19 * 80, 80, __text + 152656 /* "FRAME_2499000_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the RECUR_3 frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the RECUR_3B frame.  This frame is used to test
         // error detection when excessive recursion depth is required
         // to evaluate a dynamic frame.
         //
-        Assign(deftxt, 80, _text + 152712 /* "FRAME_RECUR_3B                   =  2499001" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 152760 /* "FRAME_2499001_NAME               = 'RECUR_3B'" */, 45);
-        Assign(deftxt + 2 * 80, 80, _text + 152808 /* "FRAME_2499001_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 152848 /* "FRAME_2499001_CLASS_ID           =  2499001" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 152896 /* "FRAME_2499001_CENTER             =  401" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 152936 /* "FRAME_2499001_RELATIVE           = 'IAU_MARS'" */, 45);
-        Assign(deftxt + 6 * 80, 80, _text + 152984 /* "FRAME_2499001_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 153032 /* "FRAME_2499001_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 153080 /* "FRAME_2499001_PRI_AXIS       = 'Z'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 153120 /* "FRAME_2499001_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
-        Assign(deftxt + 10 * 80, 80, _text + 153184 /* "FRAME_2499001_PRI_OBSERVER       = 'MARS'" */, 41);
-        Assign(deftxt + 11 * 80, 80, _text + 153232 /* "FRAME_2499001_PRI_TARGET         = 'SUN'" */, 40);
-        Assign(deftxt + 12 * 80, 80, _text + 153280 /* "FRAME_2499001_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 13 * 80, 80, _text + 153328 /* "FRAME_2499001_SEC_AXIS       = '-X'" */, 35);
-        Assign(deftxt + 14 * 80, 80, _text + 153368 /* "FRAME_2499001_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 15 * 80, 80, _text + 153440 /* "FRAME_2499001_SEC_OBSERVER       = 'MARS'" */, 41);
-        Assign(deftxt + 16 * 80, 80, _text + 153488 /* "FRAME_2499001_SEC_TARGET       = 'SUN'" */, 38);
-        Assign(deftxt + 17 * 80, 80, _text + 153528 /* "FRAME_2499001_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 18 * 80, 80, _text + 153576 /* "FRAME_2499001_SEC_FRAME          = 'RECUR_2B'" */, 45);
-        Assign(deftxt + 19 * 80, 80, _text + 153624 /* "FRAME_2499001_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 152712 /* "FRAME_RECUR_3B                   =  2499001" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 152760 /* "FRAME_2499001_NAME               = 'RECUR_3B'" */, 45);
+        Assign(deftxt + 2 * 80, 80, __text + 152808 /* "FRAME_2499001_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 152848 /* "FRAME_2499001_CLASS_ID           =  2499001" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 152896 /* "FRAME_2499001_CENTER             =  401" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 152936 /* "FRAME_2499001_RELATIVE           = 'IAU_MARS'" */, 45);
+        Assign(deftxt + 6 * 80, 80, __text + 152984 /* "FRAME_2499001_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 153032 /* "FRAME_2499001_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 153080 /* "FRAME_2499001_PRI_AXIS       = 'Z'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 153120 /* "FRAME_2499001_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
+        Assign(deftxt + 10 * 80, 80, __text + 153184 /* "FRAME_2499001_PRI_OBSERVER       = 'MARS'" */, 41);
+        Assign(deftxt + 11 * 80, 80, __text + 153232 /* "FRAME_2499001_PRI_TARGET         = 'SUN'" */, 40);
+        Assign(deftxt + 12 * 80, 80, __text + 153280 /* "FRAME_2499001_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 13 * 80, 80, __text + 153328 /* "FRAME_2499001_SEC_AXIS       = '-X'" */, 35);
+        Assign(deftxt + 14 * 80, 80, __text + 153368 /* "FRAME_2499001_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 15 * 80, 80, __text + 153440 /* "FRAME_2499001_SEC_OBSERVER       = 'MARS'" */, 41);
+        Assign(deftxt + 16 * 80, 80, __text + 153488 /* "FRAME_2499001_SEC_TARGET       = 'SUN'" */, 38);
+        Assign(deftxt + 17 * 80, 80, __text + 153528 /* "FRAME_2499001_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 18 * 80, 80, __text + 153576 /* "FRAME_2499001_SEC_FRAME          = 'RECUR_2B'" */, 45);
+        Assign(deftxt + 19 * 80, 80, __text + 153624 /* "FRAME_2499001_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the RECUR_3B frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the EARTH_MEAN_OF_DATE frame.
         //
-        Assign(deftxt, 80, _text + 153680 /* "FRAME_EARTH_MEAN_OF_DATE         =  2399004" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 153728 /* "FRAME_2399004_NAME               = 'EARTH_MEAN_OF_DATE'" */, 55);
-        Assign(deftxt + 2 * 80, 80, _text + 153784 /* "FRAME_2399004_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 153824 /* "FRAME_2399004_CLASS_ID           =  2399004" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 153872 /* "FRAME_2399004_CENTER             =  399" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 153912 /* "FRAME_2399004_RELATIVE           = 'J2000'" */, 42);
-        Assign(deftxt + 6 * 80, 80, _text + 153960 /* "FRAME_2399004_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
-        Assign(deftxt + 7 * 80, 80, _text + 154008 /* "FRAME_2399004_FAMILY             = 'MEAN_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
-        Assign(deftxt + 8 * 80, 80, _text + 154080 /* "FRAME_2399004_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
-        Assign(deftxt + 9 * 80, 80, _text + 154128 /* "FRAME_2399004_ROTATION_STATE    = 'ROTATING'" */, 44);
+        Assign(deftxt, 80, __text + 153680 /* "FRAME_EARTH_MEAN_OF_DATE         =  2399004" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 153728 /* "FRAME_2399004_NAME               = 'EARTH_MEAN_OF_DATE'" */, 55);
+        Assign(deftxt + 2 * 80, 80, __text + 153784 /* "FRAME_2399004_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 153824 /* "FRAME_2399004_CLASS_ID           =  2399004" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 153872 /* "FRAME_2399004_CENTER             =  399" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 153912 /* "FRAME_2399004_RELATIVE           = 'J2000'" */, 42);
+        Assign(deftxt + 6 * 80, 80, __text + 153960 /* "FRAME_2399004_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
+        Assign(deftxt + 7 * 80, 80, __text + 154008 /* "FRAME_2399004_FAMILY             = 'MEAN_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
+        Assign(deftxt + 8 * 80, 80, __text + 154080 /* "FRAME_2399004_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
+        Assign(deftxt + 9 * 80, 80, __text + 154128 /* "FRAME_2399004_ROTATION_STATE    = 'ROTATING'" */, 44);
 
         //
         // Load the EARTH_MEAN_OF_DATE frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 10));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 10));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the EARTH_TRUE_OF_DATE frame.
         //
-        Assign(deftxt, 80, _text + 154176 /* "FRAME_EARTH_TRUE_OF_DATE         =  2399005" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 154224 /* "FRAME_2399005_NAME               = 'EARTH_TRUE_OF_DATE'" */, 55);
-        Assign(deftxt + 2 * 80, 80, _text + 154280 /* "FRAME_2399005_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 154320 /* "FRAME_2399005_CLASS_ID           =  2399005" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 154368 /* "FRAME_2399005_CENTER             =  399" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 154408 /* "FRAME_2399005_RELATIVE           = 'J2000'" */, 42);
-        Assign(deftxt + 6 * 80, 80, _text + 154456 /* "FRAME_2399005_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
-        Assign(deftxt + 7 * 80, 80, _text + 154504 /* "FRAME_2399005_FAMILY             = 'TRUE_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
-        Assign(deftxt + 8 * 80, 80, _text + 154576 /* "FRAME_2399005_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
-        Assign(deftxt + 9 * 80, 80, _text + 154624 /* "FRAME_2399005_NUT_MODEL   = 'EARTH_IAU_1980'" */, 44);
-        Assign(deftxt + 10 * 80, 80, _text + 154672 /* "FRAME_2399005_ROTATION_STATE    = 'ROTATING'" */, 44);
+        Assign(deftxt, 80, __text + 154176 /* "FRAME_EARTH_TRUE_OF_DATE         =  2399005" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 154224 /* "FRAME_2399005_NAME               = 'EARTH_TRUE_OF_DATE'" */, 55);
+        Assign(deftxt + 2 * 80, 80, __text + 154280 /* "FRAME_2399005_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 154320 /* "FRAME_2399005_CLASS_ID           =  2399005" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 154368 /* "FRAME_2399005_CENTER             =  399" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 154408 /* "FRAME_2399005_RELATIVE           = 'J2000'" */, 42);
+        Assign(deftxt + 6 * 80, 80, __text + 154456 /* "FRAME_2399005_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
+        Assign(deftxt + 7 * 80, 80, __text + 154504 /* "FRAME_2399005_FAMILY             = 'TRUE_EQUATOR_AND_EQUINOX_OF_DATE'" */, 69);
+        Assign(deftxt + 8 * 80, 80, __text + 154576 /* "FRAME_2399005_PREC_MODEL   = 'EARTH_IAU_1976'" */, 45);
+        Assign(deftxt + 9 * 80, 80, __text + 154624 /* "FRAME_2399005_NUT_MODEL   = 'EARTH_IAU_1980'" */, 44);
+        Assign(deftxt + 10 * 80, 80, __text + 154672 /* "FRAME_2399005_ROTATION_STATE    = 'ROTATING'" */, 44);
 
         //
         // Load the EARTH_TRUE_OF_DATE frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 11));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 11));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the MARS_EULER frame.
         //
-        Assign(deftxt, 80, _text + 154720 /* "FRAME_MARS_EULER                 =  2499002" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 154768 /* "FRAME_2499002_NAME               = 'MARS_EULER'" */, 47);
-        Assign(deftxt + 2 * 80, 80, _text + 154816 /* "FRAME_2499002_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 154856 /* "FRAME_2499002_CLASS_ID           =  2499002" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 154904 /* "FRAME_2499002_CENTER             =  499" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 154944 /* "FRAME_2499002_RELATIVE           = 'J2000'" */, 42);
-        Assign(deftxt + 6 * 80, 80, _text + 154992 /* "FRAME_2499002_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
-        Assign(deftxt + 7 * 80, 80, _text + 155040 /* "FRAME_2499002_FAMILY             = 'EULER'" */, 42);
-        Assign(deftxt + 8 * 80, 80, _text + 155088 /* "FRAME_2499002_EPOCH              =  @2000-NOV-23/04:25:00" */, 57);
-        Assign(deftxt + 9 * 80, 80, _text + 155152 /* "FRAME_2499002_UNITS              =  'DEGREES'" */, 45);
-        Assign(deftxt + 10 * 80, 80, _text + 155200 /* "FRAME_2499002_AXES               = ( 1  3  2 )" */, 46);
-        Assign(deftxt + 11 * 80, 80, _text + 155248 /* "FRAME_2499002_ANGLE_1_COEFFS     = (  1      2.D-10 )" */, 53);
-        Assign(deftxt + 12 * 80, 80, _text + 155304 /* "FRAME_2499002_ANGLE_2_COEFFS     = (  3      4.D-10 )" */, 53);
-        Assign(deftxt + 13 * 80, 80, _text + 155360 /* "FRAME_2499002_ANGLE_3_COEFFS     = (  5      6.D-10 )" */, 53);
-        Assign(deftxt + 14 * 80, 80, _text + 155416 /* "FRAME_2499002_ROTATION_STATE    = 'ROTATING'" */, 44);
+        Assign(deftxt, 80, __text + 154720 /* "FRAME_MARS_EULER                 =  2499002" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 154768 /* "FRAME_2499002_NAME               = 'MARS_EULER'" */, 47);
+        Assign(deftxt + 2 * 80, 80, __text + 154816 /* "FRAME_2499002_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 154856 /* "FRAME_2499002_CLASS_ID           =  2499002" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 154904 /* "FRAME_2499002_CENTER             =  499" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 154944 /* "FRAME_2499002_RELATIVE           = 'J2000'" */, 42);
+        Assign(deftxt + 6 * 80, 80, __text + 154992 /* "FRAME_2499002_DEF_STYLE   = 'PARAMETERIZED'" */, 43);
+        Assign(deftxt + 7 * 80, 80, __text + 155040 /* "FRAME_2499002_FAMILY             = 'EULER'" */, 42);
+        Assign(deftxt + 8 * 80, 80, __text + 155088 /* "FRAME_2499002_EPOCH              =  @2000-NOV-23/04:25:00" */, 57);
+        Assign(deftxt + 9 * 80, 80, __text + 155152 /* "FRAME_2499002_UNITS              =  'DEGREES'" */, 45);
+        Assign(deftxt + 10 * 80, 80, __text + 155200 /* "FRAME_2499002_AXES               = ( 1  3  2 )" */, 46);
+        Assign(deftxt + 11 * 80, 80, __text + 155248 /* "FRAME_2499002_ANGLE_1_COEFFS     = (  1      2.D-10 )" */, 53);
+        Assign(deftxt + 12 * 80, 80, __text + 155304 /* "FRAME_2499002_ANGLE_2_COEFFS     = (  3      4.D-10 )" */, 53);
+        Assign(deftxt + 13 * 80, 80, __text + 155360 /* "FRAME_2499002_ANGLE_3_COEFFS     = (  5      6.D-10 )" */, 53);
+        Assign(deftxt + 14 * 80, 80, __text + 155416 /* "FRAME_2499002_ROTATION_STATE    = 'ROTATING'" */, 44);
 
         //
         // Load the MARS_EULER frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 15));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 15));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         //      Start out by checking the FRAMEX interfaces.  These
@@ -671,42 +671,42 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155464 /* "Map name RECUR_2 to an ID code, and back." */, 41);
+        _TestUtil.TCASE(__text + 155464 /* "Map name RECUR_2 to an ID code, and back." */, 41);
 
         rc2cde = 2401000;
-        _SpiceLib.NAMFRM(_text + 155512 /* "RECUR_2" */, 7, &frcode);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, &rc2cde, Arg(&_i1, 0), ok);
+        _SpiceLib.NAMFRM(__text + 155512 /* "RECUR_2" */, 7, &frcode);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, &rc2cde, Arg(&__i1, 0), ok);
 
         _SpiceLib.FRMNAM(&rc2cde, frname, 32);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 155512 /* "RECUR_2" */, 7, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 155512 /* "RECUR_2" */, 7, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155520 /* "Look up frame info for RECUR_2" */, 30);
+        _TestUtil.TCASE(__text + 155520 /* "Look up frame info for RECUR_2" */, 30);
 
         _SpiceLib.FRINFO(&rc2cde, &center, &@class, &clssid, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // The frame class is "dynamic."  The parameter DYN is defined
         // in frmtyp.inc.
         //
-        _TestUtil._CHCKSI_core(_text + 155552 /* "CLASS" */, 5, &@class, _text + 1192 /* "=" */, 1, Arg(&_i1, dyn), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 155552 /* "CLASS" */, 5, &@class, __text + 1192 /* "=" */, 1, Arg(&__i1, dyn), Arg(&__i2, 0), ok);
 
         //
         // The class ID is just the frame ID in this case.
         //
-        _TestUtil._CHCKSI_core(_text + 155560 /* "CLASS ID" */, 8, &clssid, _text + 1192 /* "=" */, 1, &rc2cde, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 155560 /* "CLASS ID" */, 8, &clssid, __text + 1192 /* "=" */, 1, &rc2cde, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155576 /* "Get the center of frame RECUR_2" */, 31);
+        _TestUtil.TCASE(__text + 155576 /* "Get the center of frame RECUR_2" */, 31);
 
         //
         // This case is quite obscure:  we're making RECUR_2 the
@@ -716,31 +716,31 @@ public unsafe partial class TSpiceMain
         // is a bad idea, unless the new frame is an improved body-fixed
         // frame for the object in question.
         //
-        _SpiceLib.PCPOOL(_text + 155608 /* "OBJECT_401_FRAME" */, 16, Arg(&_i1, 1), _text + 155512 /* "RECUR_2" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 155608 /* "OBJECT_401_FRAME" */, 16, Arg(&__i1, 1), __text + 155512 /* "RECUR_2" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the center using CIDFRM first, then CNMFRM.
         //
-        _SpiceLib.CIDFRM(Arg(&_i1, 401), &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CIDFRM(Arg(&__i1, 401), &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, &rc2cde, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 155512 /* "RECUR_2" */, 7, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, &rc2cde, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 155512 /* "RECUR_2" */, 7, ok);
 
-        _SpiceLib.CNMFRM(_text + 136864 /* "PHOBOS" */, 6, &frcode, frname, 32, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CNMFRM(__text + 136864 /* "PHOBOS" */, 6, &frcode, frname, 32, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, &rc2cde, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 155512 /* "RECUR_2" */, 7, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 75096 /* "FRCODE" */, 6, &frcode, __text + 1192 /* "=" */, 1, &rc2cde, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 75112 /* "FRNAME" */, 6, frname, 32, __text + 1192 /* "=" */, 1, __text + 155512 /* "RECUR_2" */, 7, ok);
 
         //
         // Delete the OBJECT_401_FRAME kernel variable.
         //
-        _SpiceLib.DVPOOL(_text + 155608 /* "OBJECT_401_FRAME" */, 16);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 155608 /* "OBJECT_401_FRAME" */, 16);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         //      Now we want to perform an SXFORM test:  transform between
@@ -750,34 +750,34 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155632 /* "SXFORM test:  create and test transformation between RECUR_2 and RECUR_2B." */, 74);
+        _TestUtil.TCASE(__text + 155632 /* "SXFORM test:  create and test transformation between RECUR_2 and RECUR_2B." */, 74);
 
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the transformation matrix.
         //
-        _SpiceLib.SXFORM(_text + 155512 /* "RECUR_2" */, 7, _text + 155728 /* "RECUR_2B" */, 8, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text + 155512 /* "RECUR_2" */, 7, __text + 155728 /* "RECUR_2B" */, 8, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create transformations from RECUR_2 to J2000 and from
         // J2000 to RECUR_2B.  Compose and compare to XFORM.
         //
-        _SpiceLib.SXFORM(_text + 155512 /* "RECUR_2" */, 7, _text /* "J2000" */, 5, &et, xf2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text + 155512 /* "RECUR_2" */, 7, __text /* "J2000" */, 5, &et, xf2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 155728 /* "RECUR_2B" */, 8, &et, xf3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 155728 /* "RECUR_2B" */, 8, &et, xf3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MXMG(xf3, xf2, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xf4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.MXMG(xf3, xf2, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xf4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compare results.
         //
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3440 /* "~/" */, 2, xf4, Arg(&_i1, 36), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3440 /* "~/" */, 2, xf4, Arg(&__i1, 36), Arg(&__d1, ex13), ok);
 
         //
         //      Now test the SPK interfaces.
@@ -787,7 +787,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155744 /* "Check SPKEZR/SPKPOS using the frame RECUR_2." */, 44);
+        _TestUtil.TCASE(__text + 155744 /* "Check SPKEZR/SPKPOS using the frame RECUR_2." */, 44);
 
         //
         // For each SPK API routine, we'll verify that the SPK routine
@@ -796,8 +796,8 @@ public unsafe partial class TSpiceMain
         // then using SXFORM or PXFORM to convert the state to the
         // dynamic frame.
         //
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the light time from the center of the frame RECUR_2
@@ -805,41 +805,41 @@ public unsafe partial class TSpiceMain
         // ETCORR.  The inertial to dynamic frame transformation XFORM will
         // be computed at this epoch.
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 499), &et, _text /* "J2000" */, 5, stobs);
-        _SpiceLib.SPKLTC(Arg(&_i1, 401), &et, _text /* "J2000" */, 5, _text + 141632 /* "LT+S" */, 4, stobs, state0, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 499), &et, __text /* "J2000" */, 5, stobs);
+        _SpiceLib.SPKLTC(Arg(&__i1, 401), &et, __text /* "J2000" */, 5, __text + 141632 /* "LT+S" */, 4, stobs, state0, &lt, &dlt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the transformation from J2000 to the dynamic frame at
         // the aberration corrected epoch.
         //
-        _SpiceLib.ZZCOREPC(_text + 141632 /* "LT+S" */, 4, &et, &lt, &etcorr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZCOREPC(__text + 141632 /* "LT+S" */, 4, &et, &lt, &etcorr);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &etcorr, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &etcorr, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &etcorr, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &etcorr, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text + 155512 /* "RECUR_2" */, 7, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text + 155512 /* "RECUR_2" */, 7, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text + 155512 /* "RECUR_2" */, 7, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, pos0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text + 155512 /* "RECUR_2" */, 7, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, pos0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the inertial frame, then
         // transform to the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Adjust the derivative of the state transformation to reflect
@@ -853,34 +853,34 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
         _SpiceLib.MXV(r, pos1, pos2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position from SPKPOS.
         //
-        _TestUtil._CHCKAD_core(_text + 155824 /* "POS0" */, 4, pos0, _text + 3440 /* "~/" */, 2, pos2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155824 /* "POS0" */, 4, pos0, __text + 3440 /* "~/" */, 2, pos2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155832 /* "Check SPKEZR/SPKPOS using the frame RECUR_2B." */, 45);
+        _TestUtil.TCASE(__text + 155832 /* "Check SPKEZR/SPKPOS using the frame RECUR_2B." */, 45);
 
         //
         // This test is a repeat of the previous one, but we use a
         // frame whose constant vector is defined relative to a
         // dynamic frame.
         //
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the light time from the center of the frame RECUR_2
@@ -891,41 +891,41 @@ public unsafe partial class TSpiceMain
         // RECUR_2B is centered at the earth.
         //
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 499), &et, _text /* "J2000" */, 5, stobs);
-        _SpiceLib.SPKLTC(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, _text + 141648 /* "XLT+S" */, 5, stobs, state0, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 499), &et, __text /* "J2000" */, 5, stobs);
+        _SpiceLib.SPKLTC(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, __text + 141648 /* "XLT+S" */, 5, stobs, state0, &lt, &dlt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the transformation from J2000 to the dynamic frame at
         // the aberration corrected epoch.
         //
-        _SpiceLib.ZZCOREPC(_text + 141648 /* "XLT+S" */, 5, &et, &lt, &etcorr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZCOREPC(__text + 141648 /* "XLT+S" */, 5, &et, &lt, &etcorr);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 155728 /* "RECUR_2B" */, 8, &etcorr, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 155728 /* "RECUR_2B" */, 8, &etcorr, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 155728 /* "RECUR_2B" */, 8, &etcorr, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 155728 /* "RECUR_2B" */, 8, &etcorr, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text + 155728 /* "RECUR_2B" */, 8, _text + 141648 /* "XLT+S" */, 5, _text + 5176 /* "MARS" */, 4, state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text + 155728 /* "RECUR_2B" */, 8, __text + 141648 /* "XLT+S" */, 5, __text + 5176 /* "MARS" */, 4, state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text + 155728 /* "RECUR_2B" */, 8, _text + 141648 /* "XLT+S" */, 5, _text + 5176 /* "MARS" */, 4, pos0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text + 155728 /* "RECUR_2B" */, 8, __text + 141648 /* "XLT+S" */, 5, __text + 5176 /* "MARS" */, 4, pos0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the inertial frame, then
         // transform to the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141648 /* "XLT+S" */, 5, _text + 5176 /* "MARS" */, 4, state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141648 /* "XLT+S" */, 5, __text + 5176 /* "MARS" */, 4, state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141648 /* "XLT+S" */, 5, _text + 5176 /* "MARS" */, 4, pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141648 /* "XLT+S" */, 5, __text + 5176 /* "MARS" */, 4, pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Adjust the derivative of the state transformation to reflect
@@ -939,21 +939,21 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
         _SpiceLib.MXV(r, pos1, pos2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position from SPKPOS.
         //
-        _TestUtil._CHCKAD_core(_text + 155824 /* "POS0" */, 4, pos0, _text + 3440 /* "~/" */, 2, pos2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155824 /* "POS0" */, 4, pos0, __text + 3440 /* "~/" */, 2, pos2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         //      Exercise the code for evaluting frames of the remaining
@@ -962,7 +962,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155880 /* "Check SPKEZR/SPKPOS using the frame EARTH_MEAN_OF_DATE." */, 55);
+        _TestUtil.TCASE(__text + 155880 /* "Check SPKEZR/SPKPOS using the frame EARTH_MEAN_OF_DATE." */, 55);
 
         //
         // Compute the light time from the center of the frame
@@ -970,41 +970,41 @@ public unsafe partial class TSpiceMain
         // the "aberration corrected epoch" ETCORR.  The inertial to dynamic
         // frame transformation XFORM will be computed at this epoch.
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 499), &et, _text /* "J2000" */, 5, stobs);
-        _SpiceLib.SPKLTC(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, _text + 141624 /* "LT" */, 2, stobs, state0, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 499), &et, __text /* "J2000" */, 5, stobs);
+        _SpiceLib.SPKLTC(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, __text + 141624 /* "LT" */, 2, stobs, state0, &lt, &dlt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the transformation from J2000 to the dynamic frame at
         // the aberration corrected epoch.
         //
-        _SpiceLib.ZZCOREPC(_text + 141624 /* "LT" */, 2, &et, &lt, &etcorr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZCOREPC(__text + 141624 /* "LT" */, 2, &et, &lt, &etcorr);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, &etcorr, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, &etcorr, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, &etcorr, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, &etcorr, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, pos0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text + 155936 /* "EARTH_MEAN_OF_DATE" */, 18, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, pos0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the inertial frame, then
         // transform to the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Adjust the derivative of the state transformation to reflect
@@ -1018,26 +1018,26 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
         _SpiceLib.MXV(r, pos1, pos2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position from SPKPOS.
         //
-        _TestUtil._CHCKAD_core(_text + 155824 /* "POS0" */, 4, pos0, _text + 3440 /* "~/" */, 2, pos2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155824 /* "POS0" */, 4, pos0, __text + 3440 /* "~/" */, 2, pos2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 155960 /* "Check SPKEZR/SPKPOS using the frame EARTH_TRUE_OF_DATE." */, 55);
+        _TestUtil.TCASE(__text + 155960 /* "Check SPKEZR/SPKPOS using the frame EARTH_TRUE_OF_DATE." */, 55);
 
         //
         // Compute the light time from the center of the frame
@@ -1045,41 +1045,41 @@ public unsafe partial class TSpiceMain
         // the "aberration corrected epoch" ETCORR.  The inertial to dynamic
         // frame transformation XFORM will be computed at this epoch.
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 499), &et, _text /* "J2000" */, 5, stobs);
-        _SpiceLib.SPKLTC(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, _text + 141632 /* "LT+S" */, 4, stobs, state0, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 499), &et, __text /* "J2000" */, 5, stobs);
+        _SpiceLib.SPKLTC(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, __text + 141632 /* "LT+S" */, 4, stobs, state0, &lt, &dlt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the transformation from J2000 to the dynamic frame at
         // the aberration corrected epoch.
         //
-        _SpiceLib.ZZCOREPC(_text + 141624 /* "LT" */, 2, &et, &lt, &etcorr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZCOREPC(__text + 141624 /* "LT" */, 2, &et, &lt, &etcorr);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, &etcorr, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, &etcorr, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, &etcorr, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, &etcorr, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, pos0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text + 156016 /* "EARTH_TRUE_OF_DATE" */, 18, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, pos0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the inertial frame, then
         // transform to the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5064 /* "EARTH" */, 5, &et, _text /* "J2000" */, 5, _text + 141624 /* "LT" */, 2, _text + 5176 /* "MARS" */, 4, pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5064 /* "EARTH" */, 5, &et, __text /* "J2000" */, 5, __text + 141624 /* "LT" */, 2, __text + 5176 /* "MARS" */, 4, pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Adjust the derivative of the state transformation to reflect
@@ -1093,26 +1093,26 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
         _SpiceLib.MXV(r, pos1, pos2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position from SPKPOS.
         //
-        _TestUtil._CHCKAD_core(_text + 155824 /* "POS0" */, 4, pos0, _text + 3440 /* "~/" */, 2, pos2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155824 /* "POS0" */, 4, pos0, __text + 3440 /* "~/" */, 2, pos2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 156040 /* "Check SPKEZR/SPKPOS using the frame MARS_EULER." */, 47);
+        _TestUtil.TCASE(__text + 156040 /* "Check SPKEZR/SPKPOS using the frame MARS_EULER." */, 47);
 
         //
         // Compute the light time from the center of the frame MARS_EULER to
@@ -1120,42 +1120,42 @@ public unsafe partial class TSpiceMain
         // The inertial to dynamic frame transformation XFORM will be
         // computed at this epoch.
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, stobs);
-        _SpiceLib.SPKLTC(Arg(&_i1, 499), &et, _text /* "J2000" */, 5, _text + 141632 /* "LT+S" */, 4, stobs, state0, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, stobs);
+        _SpiceLib.SPKLTC(Arg(&__i1, 499), &et, __text /* "J2000" */, 5, __text + 141632 /* "LT+S" */, 4, stobs, state0, &lt, &dlt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the transformation from J2000 to the dynamic frame at
         // the aberration corrected epoch.
         //
-        _SpiceLib.ZZCOREPC(_text + 141664 /* "CN+S" */, 4, &et, &lt, &etcorr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZCOREPC(__text + 141664 /* "CN+S" */, 4, &et, &lt, &etcorr);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 156088 /* "MARS_EULER" */, 10, &etcorr, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 156088 /* "MARS_EULER" */, 10, &etcorr, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 156088 /* "MARS_EULER" */, 10, &etcorr, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 156088 /* "MARS_EULER" */, 10, &etcorr, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the inertial frame, then
         // transform to the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5176 /* "MARS" */, 4, &et, _text + 156088 /* "MARS_EULER" */, 10, _text + 141664 /* "CN+S" */, 4, _text + 5064 /* "EARTH" */, 5, state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5176 /* "MARS" */, 4, &et, __text + 156088 /* "MARS_EULER" */, 10, __text + 141664 /* "CN+S" */, 4, __text + 5064 /* "EARTH" */, 5, state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5176 /* "MARS" */, 4, &et, _text + 156088 /* "MARS_EULER" */, 10, _text + 141664 /* "CN+S" */, 4, _text + 5064 /* "EARTH" */, 5, pos0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5176 /* "MARS" */, 4, &et, __text + 156088 /* "MARS_EULER" */, 10, __text + 141664 /* "CN+S" */, 4, __text + 5064 /* "EARTH" */, 5, pos0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state in the inertial frame, then transform to
         // the dynamic frame.
         //
-        _SpiceLib.SPKEZR(_text + 5176 /* "MARS" */, 4, &et, _text /* "J2000" */, 5, _text + 141664 /* "CN+S" */, 4, _text + 5064 /* "EARTH" */, 5, state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZR(__text + 5176 /* "MARS" */, 4, &et, __text /* "J2000" */, 5, __text + 141664 /* "CN+S" */, 4, __text + 5064 /* "EARTH" */, 5, state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 5176 /* "MARS" */, 4, &et, _text /* "J2000" */, 5, _text + 141664 /* "CN+S" */, 4, _text + 5064 /* "EARTH" */, 5, pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 5176 /* "MARS" */, 4, &et, __text /* "J2000" */, 5, __text + 141664 /* "CN+S" */, 4, __text + 5064 /* "EARTH" */, 5, pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Adjust the derivative of the state transformation to reflect
@@ -1169,21 +1169,21 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
         _SpiceLib.MXV(r, pos1, pos2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position from SPKPOS.
         //
-        _TestUtil._CHCKAD_core(_text + 155824 /* "POS0" */, 4, pos0, _text + 3440 /* "~/" */, 2, pos2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155824 /* "POS0" */, 4, pos0, __text + 3440 /* "~/" */, 2, pos2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         //      Suppose we do a lookup requiring three levels of recursion?
@@ -1194,14 +1194,14 @@ public unsafe partial class TSpiceMain
         //      SPKEZR:  catch error when evaluating two-vector frame
         //      defined using velocity vector.
         //
-        _TestUtil.TCASE(_text + 156104 /* "Check SPKEZR using the frame RECUR_3. In this test, the error should be caught in routine ZZSPKEZ1." */, 99);
+        _TestUtil.TCASE(__text + 156104 /* "Check SPKEZR using the frame RECUR_3. In this test, the error should be caught in routine ZZSPKEZ1." */, 99);
 
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKEZR(_text + 136864 /* "PHOBOS" */, 6, &et, _text + 156208 /* "RECUR_3" */, 7, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, state0, &lt);
+        _SpiceLib.SPKEZR(__text + 136864 /* "PHOBOS" */, 6, &et, __text + 156208 /* "RECUR_3" */, 7, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, state0, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1212,22 +1212,22 @@ public unsafe partial class TSpiceMain
         //      obtaining a state vector, the error will be trapped in ZZSPKEZ1
         //      rather than the position-only analog ZZSPKZP1.
         //
-        _TestUtil.TCASE(_text + 156104 /* "Check SPKEZR using the frame RECUR_3. In this test, the error should be caught in routine ZZSPKEZ1." */, 99);
+        _TestUtil.TCASE(__text + 156104 /* "Check SPKEZR using the frame RECUR_3. In this test, the error should be caught in routine ZZSPKEZ1." */, 99);
 
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 136864 /* "PHOBOS" */, 6, &et, _text + 156208 /* "RECUR_3" */, 7, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, pos0, &lt);
+        _SpiceLib.SPKPOS(__text + 136864 /* "PHOBOS" */, 6, &et, __text + 156208 /* "RECUR_3" */, 7, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, pos0, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
 
         //
         // Make sure ZZSPKZP1 can trap the recursion error.  Note:
         // this case should be excluded in Icy testing.
         //
-        _SpiceLib.ZZSPKZP1(Arg(&_i1, 401), &et, _text + 156240 /* "RECUR_1" */, 7, _text + 141632 /* "LT+S" */, 4, Arg(&_i2, 499), pos0, &lt);
+        _SpiceLib.ZZSPKZP1(Arg(&__i1, 401), &et, __text + 156240 /* "RECUR_1" */, 7, __text + 141632 /* "LT+S" */, 4, Arg(&__i2, 499), pos0, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1236,14 +1236,14 @@ public unsafe partial class TSpiceMain
         //      SPKEZR:  catch error when evaluating two-vector frame
         //      defined using constant vector.
         //
-        _TestUtil.TCASE(_text + 156248 /* "Check SPKEZR using the frame RECUR_3B. In this test, the error should be caught in routine ZZFRMCH1." */, 100);
+        _TestUtil.TCASE(__text + 156248 /* "Check SPKEZR using the frame RECUR_3B. In this test, the error should be caught in routine ZZFRMCH1." */, 100);
 
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKEZR(_text + 136864 /* "PHOBOS" */, 6, &et, _text + 156352 /* "RECUR_3B" */, 8, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, state0, &lt);
+        _SpiceLib.SPKEZR(__text + 136864 /* "PHOBOS" */, 6, &et, __text + 156352 /* "RECUR_3B" */, 8, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, state0, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1251,14 +1251,14 @@ public unsafe partial class TSpiceMain
         //      SPKPOS:  catch error when evaluating two-vector frame
         //      defined using constant vector.
         //
-        _TestUtil.TCASE(_text + 156368 /* "Check SPKPOS using the frame RECUR_3B. In this test, the error should be caught in routine ZZFRMCH1." */, 100);
+        _TestUtil.TCASE(__text + 156368 /* "Check SPKPOS using the frame RECUR_3B. In this test, the error should be caught in routine ZZFRMCH1." */, 100);
 
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 136864 /* "PHOBOS" */, 6, &et, _text + 156352 /* "RECUR_3B" */, 8, _text + 141632 /* "LT+S" */, 4, _text + 5176 /* "MARS" */, 4, pos0, &lt);
+        _SpiceLib.SPKPOS(__text + 136864 /* "PHOBOS" */, 6, &et, __text + 156352 /* "RECUR_3B" */, 8, __text + 141632 /* "LT+S" */, 4, __text + 5176 /* "MARS" */, 4, pos0, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
 
         //
         //      Now test the rest of the SPK API routines.  We'll use just
@@ -1272,7 +1272,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 156472 /* "Check SPKEZ/SPKEZP using the frame RECUR_1." */, 43);
+        _TestUtil.TCASE(__text + 156472 /* "Check SPKEZ/SPKEZP using the frame RECUR_1." */, 43);
 
         //
         // Compute the light time from the center of the frame RECUR_2
@@ -1280,41 +1280,41 @@ public unsafe partial class TSpiceMain
         // ETCORR.  The inertial to dynamic frame transformation XFORM will
         // be computed at this epoch.
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 499), &et, _text /* "J2000" */, 5, stobs);
-        _SpiceLib.SPKLTC(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, _text + 141648 /* "XLT+S" */, 5, stobs, state0, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 499), &et, __text /* "J2000" */, 5, stobs);
+        _SpiceLib.SPKLTC(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, __text + 141648 /* "XLT+S" */, 5, stobs, state0, &lt, &dlt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the transformation from J2000 to the dynamic frame at
         // the aberration corrected epoch.
         //
-        _SpiceLib.ZZCOREPC(_text + 141648 /* "XLT+S" */, 5, &et, &lt, &etcorr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZCOREPC(__text + 141648 /* "XLT+S" */, 5, &et, &lt, &etcorr);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 156240 /* "RECUR_1" */, 7, &etcorr, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 156240 /* "RECUR_1" */, 7, &etcorr, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 156240 /* "RECUR_1" */, 7, &etcorr, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 156240 /* "RECUR_1" */, 7, &etcorr, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the dynamic frame.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, 399), &et, _text + 156240 /* "RECUR_1" */, 7, _text + 141648 /* "XLT+S" */, 5, Arg(&_i2, 499), state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(Arg(&__i1, 399), &et, __text + 156240 /* "RECUR_1" */, 7, __text + 141648 /* "XLT+S" */, 5, Arg(&__i2, 499), state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 399), &et, _text + 156240 /* "RECUR_1" */, 7, _text + 141648 /* "XLT+S" */, 5, Arg(&_i2, 499), pos0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZP(Arg(&__i1, 399), &et, __text + 156240 /* "RECUR_1" */, 7, __text + 141648 /* "XLT+S" */, 5, Arg(&__i2, 499), pos0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the inertial frame, then
         // transform to the dynamic frame.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, _text + 141648 /* "XLT+S" */, 5, Arg(&_i2, 499), state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, __text + 141648 /* "XLT+S" */, 5, Arg(&__i2, 499), state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, _text + 141648 /* "XLT+S" */, 5, Arg(&_i2, 499), pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZP(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, __text + 141648 /* "XLT+S" */, 5, Arg(&__i2, 499), pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Adjust the derivative of the state transformation to reflect
@@ -1328,70 +1328,70 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
         _SpiceLib.MXV(r, pos1, pos2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position from SPKEZP.
         //
-        _TestUtil._CHCKAD_core(_text + 155824 /* "POS0" */, 4, pos0, _text + 3440 /* "~/" */, 2, pos2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155824 /* "POS0" */, 4, pos0, __text + 3440 /* "~/" */, 2, pos2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 156520 /* "Check SPKGEO/SPKGPS using the frame RECUR_1." */, 44);
+        _TestUtil.TCASE(__text + 156520 /* "Check SPKGEO/SPKGPS using the frame RECUR_1." */, 44);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 156240 /* "RECUR_1" */, 7, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 156240 /* "RECUR_1" */, 7, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 156240 /* "RECUR_1" */, 7, &et, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 156240 /* "RECUR_1" */, 7, &et, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the dynamic frame.
         //
-        _SpiceLib.SPKGEO(Arg(&_i1, 399), &et, _text + 156240 /* "RECUR_1" */, 7, Arg(&_i2, 499), state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKGEO(Arg(&__i1, 399), &et, __text + 156240 /* "RECUR_1" */, 7, Arg(&__i2, 499), state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, 399), &et, _text + 156240 /* "RECUR_1" */, 7, Arg(&_i2, 499), pos0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKGPS(Arg(&__i1, 399), &et, __text + 156240 /* "RECUR_1" */, 7, Arg(&__i2, 499), pos0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state and position in the inertial frame, then
         // transform to the dynamic frame.
         //
-        _SpiceLib.SPKGEO(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, Arg(&_i2, 499), state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKGEO(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, Arg(&__i2, 499), state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, Arg(&_i2, 499), pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKGPS(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, Arg(&__i2, 499), pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
         _SpiceLib.MXV(r, pos1, pos2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // Check position from SPKGPS. Measure error in relative terms. We
@@ -1399,7 +1399,7 @@ public unsafe partial class TSpiceMain
         // implementation differences between the two computation paths), so
         // use a slightly larger tolerance.
         //
-        _TestUtil._CHCKAD_core(_text + 155824 /* "POS0" */, 4, pos0, _text + 3440 /* "~/" */, 2, pos2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155824 /* "POS0" */, 4, pos0, __text + 3440 /* "~/" */, 2, pos2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         //      Check SPKSSB.  Note:  there's no position-only analog of SPKSSB.
@@ -1407,56 +1407,56 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 156568 /* "Check SPKSSB using the frame RECUR_2." */, 37);
+        _TestUtil.TCASE(__text + 156568 /* "Check SPKSSB using the frame RECUR_2." */, 37);
 
         //
         // SPKSSB computes only geometric states, so the dynamic frame
         // is evaluated at ET.
         //
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state in the dynamic frame.
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 155512 /* "RECUR_2" */, 7, state0);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 155512 /* "RECUR_2" */, 7, state0);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state in the inertial frame, then transform to
         // the dynamic frame.
         //
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, state1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, state1);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 156608 /* "Check SPKAPP/SPKAPO using the frame RECUR_2." */, 44);
+        _TestUtil.TCASE(__text + 156608 /* "Check SPKAPP/SPKAPO using the frame RECUR_2." */, 44);
 
         //
         // SPKAPP supports only inertial frames.  However, we want to make
         // sure this routine rejects dynamic frames if they're provided as
         // inputs.
         //
-        _SpiceLib.SPKAPP(Arg(&_i1, 499), &et, _text + 155512 /* "RECUR_2" */, 7, state0, _text + 141632 /* "LT+S" */, 4, state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _SpiceLib.SPKAPP(Arg(&__i1, 499), &et, __text + 155512 /* "RECUR_2" */, 7, state0, __text + 141632 /* "LT+S" */, 4, state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         //
         // Ditto for SPKAPO.
         //
-        _SpiceLib.SPKAPO(Arg(&_i1, 499), &et, _text + 155512 /* "RECUR_2" */, 7, state0, _text + 141632 /* "LT+S" */, 4, pos1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _SpiceLib.SPKAPO(Arg(&__i1, 499), &et, __text + 155512 /* "RECUR_2" */, 7, state0, __text + 141632 /* "LT+S" */, 4, pos1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         //
         //      Check SPKPV.  Note:  this test need not be done for Icy.
@@ -1464,42 +1464,42 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 156672 /* "Check SPKPV using the frame RECUR_2." */, 36);
+        _TestUtil.TCASE(__text + 156672 /* "Check SPKPV using the frame RECUR_2." */, 36);
 
         //
         // SPKPV computes only geometric states, so the dynamic frame
         // is evaluated at ET.
         //
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state in the dynamic frame.
         //
-        _SpiceLib.SPKSFS(Arg(&_i1, 399), &et, &han, sum, ident, 40, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKSFS(Arg(&__i1, 399), &et, &han, sum, ident, 40, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.SPKPV(&han, sum, &et, _text + 155512 /* "RECUR_2" */, 7, state0, &center);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPV(&han, sum, &et, __text + 155512 /* "RECUR_2" */, 7, state0, &center);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state in the inertial frame, then transform to
         // the dynamic frame.
         //
-        _SpiceLib.SPKPV(&han, sum, &et, _text /* "J2000" */, 5, state1, &center);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPV(&han, sum, &et, __text /* "J2000" */, 5, state1, &center);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         //      Check the CK interfaces.
@@ -1507,70 +1507,70 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 156712 /* "Look up attitude of object -10001 relative to frame RECUR_2 using CKGP." */, 71);
+        _TestUtil.TCASE(__text + 156712 /* "Look up attitude of object -10001 relative to frame RECUR_2 using CKGP." */, 71);
 
         instid = -10001;
         clkid = -9;
 
-        _SpiceLib.STR2ET(_text + 156784 /* "2005 JAN 1 12:00 TDB" */, 20, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 156784 /* "2005 JAN 1 12:00 TDB" */, 20, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SCE2C(&clkid, &et, &sclkdp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up pointing relative to frame RECUR_2.
         //
-        _SpiceLib.CKGP(&instid, &sclkdp, Arg(&_d1, 0.0), _text + 155512 /* "RECUR_2" */, 7, cmat0, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.CKGP(&instid, &sclkdp, Arg(&__d1, 0.0), __text + 155512 /* "RECUR_2" */, 7, cmat0, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Look up pointing relative to frame J2000; convert to
         // pointing relative to RECUR_2.
         //
-        _SpiceLib.CKGP(&instid, &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, cmat1, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.CKGP(&instid, &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, cmat1, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &et, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &et, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.MXMT(cmat1, r, cmat2);
 
         //
         // Compare C-matrices.
         //
-        _TestUtil._CHCKAD_core(_text + 156808 /* "CMAT0" */, 5, cmat0, _text + 3432 /* "~" */, 1, cmat2, Arg(&_i1, 9), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 156808 /* "CMAT0" */, 5, cmat0, __text + 3432 /* "~" */, 1, cmat2, Arg(&__i1, 9), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 156816 /* "Look up attitude of object -10001 relative to frame RECUR_2 using CKGPAV." */, 73);
+        _TestUtil.TCASE(__text + 156816 /* "Look up attitude of object -10001 relative to frame RECUR_2 using CKGPAV." */, 73);
 
         //
         // Look up pointing relative to frame RECUR_2.
         //
-        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&_d1, 0.0), _text + 155512 /* "RECUR_2" */, 7, cmat0, av0, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&__d1, 0.0), __text + 155512 /* "RECUR_2" */, 7, cmat0, av0, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up pointing relative to frame J2000; convert to
         // pointing relative to RECUR_2.
         //
-        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, cmat1, av1, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, cmat1, av1, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &et, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &et, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.MXMT(cmat1, r, cmat2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compare C-matrices.
         //
-        _TestUtil._CHCKAD_core(_text + 156808 /* "CMAT0" */, 5, cmat0, _text + 3432 /* "~" */, 1, cmat2, Arg(&_i1, 9), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 156808 /* "CMAT0" */, 5, cmat0, __text + 3432 /* "~" */, 1, cmat2, Arg(&__i1, 9), Arg(&__d1, ex13), ok);
 
         //
         // Compare angular velocity vectors.  To do this, we first
@@ -1579,29 +1579,29 @@ public unsafe partial class TSpiceMain
         // to J2000.  We start by looking up the state transformation
         // from RECUR_2 to J2000.
         //
-        _SpiceLib.SXFORM(_text + 155512 /* "RECUR_2" */, 7, _text /* "J2000" */, 5, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text + 155512 /* "RECUR_2" */, 7, __text /* "J2000" */, 5, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the state transformation from J2000 to CK_-10001.
         //
         _SpiceLib.RAV2XF(cmat1, av1, xf2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the state transformation from RECUR_2 to CK_-10001.
         // Extract the angular velocity from this transformation.
         //
-        _SpiceLib.MXMG(xf2, xform, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xf3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.MXMG(xf2, xform, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xf3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.XF2RAV(xf3, cmat2, av2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check AV0.
         //
-        _TestUtil._CHCKAD_core(_text + 156896 /* "AV0" */, 3, av0, _text + 3432 /* "~" */, 1, av2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 156896 /* "AV0" */, 3, av0, __text + 3432 /* "~" */, 1, av2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         //      Check the PCK interfaces.
@@ -1613,18 +1613,18 @@ public unsafe partial class TSpiceMain
         //      TISBOD is supposed to support only inertial base frames.
         //      Make sure that a dynamic base frame is rejected.
         //
-        _TestUtil.TCASE(_text + 156904 /* "Look up attitude of Mars relative to frame RECUR_1 using TISBOD." */, 64);
+        _TestUtil.TCASE(__text + 156904 /* "Look up attitude of Mars relative to frame RECUR_1 using TISBOD." */, 64);
 
-        _SpiceLib.TISBOD(_text + 156240 /* "RECUR_1" */, 7, Arg(&_i1, 499), &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
+        _SpiceLib.TISBOD(__text + 156240 /* "RECUR_1" */, 7, Arg(&__i1, 499), &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
 
         //
         // Same deal for TIPBOD.
         //
-        _TestUtil.TCASE(_text + 156976 /* "Look up attitude of Mars relative to frame RECUR_1 using TIPBOD." */, 64);
+        _TestUtil.TCASE(__text + 156976 /* "Look up attitude of Mars relative to frame RECUR_1 using TIPBOD." */, 64);
 
-        _SpiceLib.TIPBOD(_text + 156240 /* "RECUR_1" */, 7, Arg(&_i1, 499), &et, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
+        _SpiceLib.TIPBOD(__text + 156240 /* "RECUR_1" */, 7, Arg(&__i1, 499), &et, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
 
         //
         //      Now we're going to perform tests using SPK and CK files that use
@@ -1636,13 +1636,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157048 /* "Create an SPK for tests using dynamic base frames." */, 50);
+        _TestUtil.TCASE(__text + 157048 /* "Create an SPK for tests using dynamic base frames." */, 50);
 
         //
         // Start with the SPK file.  Create but don't load the file.
         //
-        _TestUtil._TSTSPK_core(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, Arg(&_i1, 0), &handle[2]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, Arg(&__i1, 0), &handle[2]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Locate the segment for the Jupiter barycenter; change the
@@ -1654,100 +1654,100 @@ public unsafe partial class TSpiceMain
         // Change the frame for the Uranus barycenter to RECUR_3.  This
         // segment should become unusable; we'll check this later.
         //
-        _SpiceLib.DAFOPW(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, &handle[2]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFOPW(__text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, &handle[2]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle[2]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFFNA(&found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         while (found != 0)
         {
             _SpiceLib.DAFGS(sum);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.DAFUS(sum, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DAFUS(sum, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (ic[0] == 5)
             {
                 //
                 // Update the descriptor.
                 //
-                _SpiceLib.NAMFRM(_text + 155512 /* "RECUR_2" */, 7, &ic[2]);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.NAMFRM(__text + 155512 /* "RECUR_2" */, 7, &ic[2]);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ic[0] = ic[0] * 100;
 
-                _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, sum);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Write the new descriptor.
                 //
                 _SpiceLib.DAFRS(sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
             else if (ic[0] == 6)
             {
                 //
                 // Update the descriptor.
                 //
-                _SpiceLib.NAMFRM(_text + 155728 /* "RECUR_2B" */, 8, &ic[2]);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.NAMFRM(__text + 155728 /* "RECUR_2B" */, 8, &ic[2]);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ic[0] = ic[0] * 100;
 
-                _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, sum);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Write the new descriptor.
                 //
                 _SpiceLib.DAFRS(sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
             else if (ic[0] == 7)
             {
                 //
                 // Update the descriptor.
                 //
-                _SpiceLib.NAMFRM(_text + 156208 /* "RECUR_3" */, 7, &ic[2]);
+                _SpiceLib.NAMFRM(__text + 156208 /* "RECUR_3" */, 7, &ic[2]);
                 ic[0] = ic[0] * 100;
 
-                _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, sum);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Write the new descriptor.
                 //
                 _SpiceLib.DAFRS(sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             _SpiceLib.DAFFNA(&found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // Close the modified SPK file.
         //
         _SpiceLib.DAFCLS(&handle[2]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157120 /* "Look up state of body 500 relative to the sun, in frame RECUR_2. Compare to state of Jupiter barycenter in frame DE-96" */, 118);
+        _TestUtil.TCASE(__text + 157120 /* "Look up state of body 500 relative to the sun, in frame RECUR_2. Compare to state of Jupiter barycenter in frame DE-96" */, 118);
 
         //
         // Load our modified SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, &handle[2]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKLEF(__text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, &handle[2]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 155712 /* "2005 JAN 1" */, 10, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the state of body 500 relative to the solar system
@@ -1755,27 +1755,27 @@ public unsafe partial class TSpiceMain
         // that of the Jupiter barycenter relative to the solar system
         // barycenter in frame DE-96.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, 500), &et, _text + 155512 /* "RECUR_2" */, 7, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 10), state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(Arg(&__i1, 500), &et, __text + 155512 /* "RECUR_2" */, 7, __text + 5248 /* "NONE" */, 4, Arg(&__i2, 10), state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The frame DE-96 is what's used for this segment by TSTSPK.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, 5), &et, _text + 136 /* "DE-96" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 10), state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(Arg(&__i1, 5), &et, __text + 136 /* "DE-96" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i2, 10), state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state1, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state1, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state1[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state1[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157240 /* "Look up state of body 500 relative to  body 600 in frame RECUR_1. " */, 66);
+        _TestUtil.TCASE(__text + 157240 /* "Look up state of body 500 relative to  body 600 in frame RECUR_1. " */, 66);
 
         //
         // Look up the state of body 600 relative to the solar system
@@ -1783,42 +1783,42 @@ public unsafe partial class TSpiceMain
         // that of the Jupiter barycenter relative to the solar system
         // barycenter in frame DE-102.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, 600), &et, _text + 156240 /* "RECUR_1" */, 7, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 500), state0, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(Arg(&__i1, 600), &et, __text + 156240 /* "RECUR_1" */, 7, __text + 5248 /* "NONE" */, 4, Arg(&__i2, 500), state0, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the same state using the J2000 frame.  Map to
         // RECUR_1 and compare.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, 600), &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 500), state1, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(Arg(&__i1, 600), &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i2, 500), state1, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 156240 /* "RECUR_1" */, 7, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 156240 /* "RECUR_1" */, 7, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state2);
+        _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state2);
 
         //
         // Check position and velocity separately.  Measure error in
         // relative terms.
         //
-        _TestUtil._CHCKAD_core(_text + 155792 /* "STATE0 position" */, 15, state0, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155792 /* "STATE0 position" */, 15, state0, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
-        _TestUtil._CHCKAD_core(_text + 155808 /* "STATE0 velocity" */, 15, &state0[3], _text + 3440 /* "~/" */, 2, &state2[3], Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 155808 /* "STATE0 velocity" */, 15, &state0[3], __text + 3440 /* "~/" */, 2, &state2[3], Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157312 /* "Look up state of the Uranus barycenter relative to the sun, in frame J2000. Our Uranus barycenter segment has a dynamic base frame requiring three levels of recursion for evaluation." */, 182);
+        _TestUtil.TCASE(__text + 157312 /* "Look up state of the Uranus barycenter relative to the sun, in frame J2000. Our Uranus barycenter segment has a dynamic base frame requiring three levels of recursion for evaluation." */, 182);
 
         //
         // Look up the state of body 700 relative to the solar system
         // barycenter in the dynamic frame RECUR_3.  We expect an error
         // to be signaled.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, 700), &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 10), state0, &lt);
+        _SpiceLib.SPKEZ(Arg(&__i1, 700), &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i2, 10), state0, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
 
         //
         //      Now create a CK containing a segment with dynamic base
@@ -1827,13 +1827,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157496 /* "Create a CK for tests using dynamic base frames." */, 48);
+        _TestUtil.TCASE(__text + 157496 /* "Create a CK for tests using dynamic base frames." */, 48);
 
         //
         // Start with the CK file.  Create but don't load the file.
         //
-        _TestUtil.TSTCK3(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTCK3(__text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, __text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&__i1, 0), Arg(&__i2, 0), Arg(&__i3, 0), &handle[3]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Locate the segment for the instrument -9901; change the descriptor
@@ -1844,22 +1844,22 @@ public unsafe partial class TSpiceMain
         // Change the frame for the instrument -10000 to RECUR_3.  This
         // segment should become unusable; we'll check this later.
         //
-        _SpiceLib.DAFOPW(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFOPW(__text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFFNA(&found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         while (found != 0)
         {
             _SpiceLib.DAFGS(sum);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.DAFUS(sum, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DAFUS(sum, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (ic[0] == -10001)
             {
@@ -1867,57 +1867,57 @@ public unsafe partial class TSpiceMain
                 // Update the descriptor.  For CK descriptors, the frame
                 // ID is in the second element of the integer component.
                 //
-                _SpiceLib.NAMFRM(_text + 155512 /* "RECUR_2" */, 7, &ic[1]);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.NAMFRM(__text + 155512 /* "RECUR_2" */, 7, &ic[1]);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ic[0] = ic[0] + 100;
 
-                _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, sum);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Write the new descriptor.
                 //
                 _SpiceLib.DAFRS(sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
             else if (ic[0] == -10000)
             {
                 //
                 // Update the descriptor.
                 //
-                _SpiceLib.NAMFRM(_text + 156208 /* "RECUR_3" */, 7, &ic[1]);
+                _SpiceLib.NAMFRM(__text + 156208 /* "RECUR_3" */, 7, &ic[1]);
                 ic[0] = ic[0] + 100;
 
-                _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, sum);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Write the new descriptor.
                 //
                 _SpiceLib.DAFRS(sum);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             _SpiceLib.DAFFNA(&found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // Close the modified CK file.
         //
         _SpiceLib.DAFCLS(&handle[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157568 /* "Look up pointing of instrument -9901 in frame RECUR_2." */, 54);
+        _TestUtil.TCASE(__text + 157568 /* "Look up pointing of instrument -9901 in frame RECUR_2." */, 54);
 
         //
         // Load the CK containing data of interest.
         //
-        _SpiceLib.CKLPF(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CKLPF(__text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the pointing and angular velocity of instrument -9901 in
@@ -1927,48 +1927,48 @@ public unsafe partial class TSpiceMain
         instid = -9901;
         clkid = -9;
 
-        _SpiceLib.STR2ET(_text + 156784 /* "2005 JAN 1 12:00 TDB" */, 20, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 156784 /* "2005 JAN 1 12:00 TDB" */, 20, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SCE2C(&clkid, &et, &sclkdp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up pointing relative to frame RECUR_2.
         //
-        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&_d1, 0.0), _text + 155512 /* "RECUR_2" */, 7, cmat0, av0, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 157624 /* "-9901 FOUND" */, 11, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&__d1, 0.0), __text + 155512 /* "RECUR_2" */, 7, cmat0, av0, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 157624 /* "-9901 FOUND" */, 11, &found, Arg(&__i1, 1), ok);
 
         //
         // Look up the same data for instrument -10001 using the
         // J2000 frame (base frame for instrument -10001).
         // Compare.
         //
-        _SpiceLib.CKGPAV(Arg(&_i1, -10001), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, cmat1, av1, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 157640 /* "-10001 FOUND" */, 12, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.CKGPAV(Arg(&__i1, -10001), &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, cmat1, av1, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 157640 /* "-10001 FOUND" */, 12, &found, Arg(&__i1, 1), ok);
 
         //
         // Compare C-matrices.
         //
-        _TestUtil._CHCKAD_core(_text + 156808 /* "CMAT0" */, 5, cmat0, _text + 3432 /* "~" */, 1, cmat1, Arg(&_i1, 9), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 156808 /* "CMAT0" */, 5, cmat0, __text + 3432 /* "~" */, 1, cmat1, Arg(&__i1, 9), Arg(&__d1, ex13), ok);
 
         //
         // Compare angular velocity vectors.
         //
-        _TestUtil._CHCKAD_core(_text + 156896 /* "AV0" */, 3, av0, _text + 3432 /* "~" */, 1, av1, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 156896 /* "AV0" */, 3, av0, __text + 3432 /* "~" */, 1, av1, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157656 /* "Look up pointing of instrument -9901 in frame J2000.  This forces the CK subsystem to do a dynamic frame transformation." */, 120);
+        _TestUtil.TCASE(__text + 157656 /* "Look up pointing of instrument -9901 in frame J2000.  This forces the CK subsystem to do a dynamic frame transformation." */, 120);
 
         //
         // Load the CK containing data of interest.
         //
-        _SpiceLib.CKLPF(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CKLPF(__text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up the pointing and angular velocity of instrument -9901 in
@@ -1979,41 +1979,41 @@ public unsafe partial class TSpiceMain
         instid = -9901;
         clkid = -9;
 
-        _SpiceLib.STR2ET(_text + 156784 /* "2005 JAN 1 12:00 TDB" */, 20, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 156784 /* "2005 JAN 1 12:00 TDB" */, 20, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SCE2C(&clkid, &et, &sclkdp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up pointing relative to frame J2000.
         //
-        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, cmat0, av0, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 157624 /* "-9901 FOUND" */, 11, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.CKGPAV(&instid, &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, cmat0, av0, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 157624 /* "-9901 FOUND" */, 11, &found, Arg(&__i1, 1), ok);
 
         //
         // Look up the same data for instrument -10001 using the
         // J2000 frame (base frame for instrument -10001).
         // Compare.
         //
-        _SpiceLib.CKGPAV(Arg(&_i1, -10001), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, cmat1, av1, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 157640 /* "-10001 FOUND" */, 12, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.CKGPAV(Arg(&__i1, -10001), &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, cmat1, av1, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 157640 /* "-10001 FOUND" */, 12, &found, Arg(&__i1, 1), ok);
 
         //
         // Get the  J2000 to RECUR_2 position transformation matrix.
         // Right-multiply CMAT1 by this.
         //
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &et, r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &et, r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.MXM(cmat1, r, cmat2);
 
         //
         // Compare C-matrices.
         //
-        _TestUtil._CHCKAD_core(_text + 156808 /* "CMAT0" */, 5, cmat0, _text + 3432 /* "~" */, 1, cmat2, Arg(&_i1, 9), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 156808 /* "CMAT0" */, 5, cmat0, __text + 3432 /* "~" */, 1, cmat2, Arg(&__i1, 9), Arg(&__d1, ex13), ok);
 
         //
         // Compare angular velocity vectors. To simplify the computations,
@@ -2029,10 +2029,10 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.RAV2XF(cmat1, av1, xf2);
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 155512 /* "RECUR_2" */, 7, &et, xf3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 155512 /* "RECUR_2" */, 7, &et, xf3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MXMG(xf2, xf3, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xf4);
+        _SpiceLib.MXMG(xf2, xf3, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xf4);
 
         //
         // Extract angular velocity from XF4.
@@ -2042,20 +2042,20 @@ public unsafe partial class TSpiceMain
         //
         // Check AV0.
         //
-        _TestUtil._CHCKAD_core(_text + 156896 /* "AV0" */, 3, av0, _text + 3432 /* "~" */, 1, av2, Arg(&_i1, 3), Arg(&_d1, ex13), ok);
+        _TestUtil._CHCKAD_core(__text + 156896 /* "AV0" */, 3, av0, __text + 3432 /* "~" */, 1, av2, Arg(&__i1, 3), Arg(&__d1, ex13), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 157784 /* "Look up pointing of instrument -9900 in frame J2000.  The segment for -9900 has a dynamic base frame requiring three levels of recursion for evaluation." */, 152);
+        _TestUtil.TCASE(__text + 157784 /* "Look up pointing of instrument -9900 in frame J2000.  The segment for -9900 has a dynamic base frame requiring three levels of recursion for evaluation." */, 152);
 
         //
         // Look up the state of body 700 relative to the solar system
         // barycenter in the dynamic frame RECUR_3.  We expect an error
         // to be signaled.
         //
-        _SpiceLib.CKGPAV(Arg(&_i1, -9900), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, cmat0, av0, &clkout, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
+        _SpiceLib.CKGPAV(Arg(&__i1, -9900), &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, cmat0, av0, &clkout, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156216 /* "SPICE(RECURSIONTOODEEP)" */, 23, ok);
 
         //
         // End of test cases.
@@ -2065,24 +2065,24 @@ public unsafe partial class TSpiceMain
         // Clean up the SPK and CK files.
         //
         _SpiceLib.SPKUEF(&handle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 142160 /* SPK = "test_dyn.bsp" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 142160 /* SPK = "test_dyn.bsp" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.CKUPF(&handle[1]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 148576 /* CKNM = "test_ck3.bc" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 148576 /* CKNM = "test_ck3.bc" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKUEF(&handle[2]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.CKUPF(&handle[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 157552 /* CK2 = "tst_dyn2.bc" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.
@@ -2095,14 +2095,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN05_scoped(int* ok)
     {
         // F_DYN05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DYN05_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

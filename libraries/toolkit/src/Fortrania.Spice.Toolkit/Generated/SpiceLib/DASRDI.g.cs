@@ -343,8 +343,8 @@ public unsafe partial class SpiceLib
         int numint = 0;
         int recno = 0;
         int wordno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
 
@@ -352,7 +352,7 @@ public unsafe partial class SpiceLib
         // Find out the physical location of the first integer.  If FIRST
         // is invalid, DASA2L will take care of the problem.
         //
-        DASA2L(handle, Arg(&_i1, @int), first, &clbase, &clsize, &recno, &wordno);
+        DASA2L(handle, Arg(&__i1, @int), first, &clbase, &clsize, &recno, &wordno);
         first_value = *first;
 
         if (FAILED())
@@ -371,7 +371,7 @@ public unsafe partial class SpiceLib
         //
         n = Math.Min(numint, nwi - wordno + 1);
 
-        DASRRI(handle, &recno, &wordno, Arg(&_i1, wordno + n - 1), data);
+        DASRRI(handle, &recno, &wordno, Arg(&__i1, wordno + n - 1), data);
 
         nread = n;
         recno = recno + 1;
@@ -400,7 +400,7 @@ public unsafe partial class SpiceLib
                 //
                 n = Math.Min(numint - nread, nwi);
 
-                DASRRI(handle, &recno, Arg(&_i1, 1), &n, &data[nread + 1 - 1]);
+                DASRRI(handle, &recno, Arg(&__i1, 1), &n, &data[nread + 1 - 1]);
 
                 nread = nread + n;
                 recno = recno + 1;
@@ -412,7 +412,7 @@ public unsafe partial class SpiceLib
                 // read from.  The first integer in this
                 // cluster has address FIRST + NREAD.
                 //
-                DASA2L(handle, Arg(&_i1, @int), Arg(&_i2, first_value + nread), &clbase, &clsize, &recno, &wordno);
+                DASA2L(handle, Arg(&__i1, @int), Arg(&__i2, first_value + nread), &clbase, &clsize, &recno, &wordno);
             }
         }
 

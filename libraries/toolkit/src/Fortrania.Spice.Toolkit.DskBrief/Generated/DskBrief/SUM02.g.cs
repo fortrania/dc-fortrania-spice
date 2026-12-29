@@ -33,13 +33,13 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SUM02()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        byte* coord = _state + 0;
+        byte* __state = _stateMemory.Allocate(8);
+        byte* coord = __state + 0;
         *coord = (byte)'X';
         *(coord + 1) = (byte)'Y';
         *(coord + 2) = (byte)'Z';
-        _state_SUM02 = _state;
-        return _state;
+        _state_SUM02 = __state;
+        return __state;
     }
 
     // $Procedure   SUM02 ( DSKBRIEF, summarize type 2 segment )
@@ -192,80 +192,80 @@ public unsafe partial class DskBriefMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_SUM02;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SUM02;
+        if (__state == null)
         {
-            _state = _load_SUM02();
+            __state = _load_SUM02();
         }
-        byte* coord = _state + 0;
-        byte* _locals = _region.Start + 272;
+        byte* coord = __state + 0;
+        byte* __locals = _region.Start + 272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1032];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1032];
+            __locals = __onStack;
         }
-        byte* labels = _locals + 104;
-        byte* outlin = _locals + 500;
-        byte* table = _locals + 632;
-        double* voxori = (double*)_locals;
+        byte* labels = __locals + 104;
+        byte* outlin = __locals + 500;
+        byte* table = __locals + 632;
+        double* voxori = (double*)__locals;
         double voxsiz = 0;
-        double* vtxbds = (double*)(_locals + 24);
+        double* vtxbds = (double*)(__locals + 24);
         int cgscal = 0;
-        int* cgrext = (int*)(_locals + 72);
+        int* cgrext = (int*)(__locals + 72);
         int i = 0;
         int ncgr = 0;
         int np = 0;
         int nv = 0;
         int nvxtot = 0;
         int start1 = 0;
-        int* starts = (int*)(_locals + 84);
+        int* starts = (int*)(__locals + 84);
         int voxnpl = 0;
         int voxnpt = 0;
         int vtxnpl = 0;
-        int* vgrext = (int*)(_locals + 92);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* vgrext = (int*)(__locals + 92);
+        int __i1 = 0;
+        int __i2 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 7896 /* "SUM02" */, 5);
+        _SpiceLib.CHKIN(__text + 7896 /* "SUM02" */, 5);
 
         //
         // Display type 2 parameters.
         //
-        _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
 
-        _SpiceLib.TOSTDO(_text + 7904 /* "    Type 2 parameters" */, 21);
-        _SpiceLib.TOSTDO(_text + 7928 /* "    -----------------" */, 21);
+        _SpiceLib.TOSTDO(__text + 7904 /* "    Type 2 parameters" */, 21);
+        _SpiceLib.TOSTDO(__text + 7928 /* "    -----------------" */, 21);
 
         _SpiceLib.DSKB02(handle, dladsc, &nv, &np, &nvxtot, vtxbds, &voxsiz, voxori, vgrext, &cgscal, &vtxnpl, &voxnpt, &voxnpl);
 
         //
         // Show vertex and plate counts.
         //
-        Assign(outlin, 132, _text + 7952 /* "      Number of vertices:                 #" */, 43);
-        _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &nv, outlin, 132);
+        Assign(outlin, 132, __text + 7952 /* "      Number of vertices:                 #" */, 43);
+        _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &nv, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
-        Assign(outlin, 132, _text + 8000 /* "      Number of plates:                   #" */, 43);
-        _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &np, outlin, 132);
+        Assign(outlin, 132, __text + 8000 /* "      Number of plates:                   #" */, 43);
+        _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &np, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
         //
         // Show voxel size.
         //
-        Assign(outlin, 132, _text + 8048 /* "      Voxel edge length (km):             #" */, 43);
-        _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, &voxsiz, nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+        Assign(outlin, 132, __text + 8048 /* "      Voxel edge length (km):             #" */, 43);
+        _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, &voxsiz, nsig, __text + 8096 /* "E" */, 1, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
         //
         // Show voxel grid count.
         //
-        Assign(outlin, 132, _text + 8104 /* "      Number of voxels:                   #" */, 43);
-        _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &nvxtot, outlin, 132);
+        Assign(outlin, 132, __text + 8104 /* "      Number of voxels:                   #" */, 43);
+        _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &nvxtot, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
         //
@@ -273,9 +273,9 @@ public unsafe partial class DskBriefMain
         //
         if (cgscal < 1)
         {
-            _SpiceLib.SETMSG(_text + 8152 /* "Coarse voxel grid scale is #; this scale should be an integer > 0" */, 65);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &cgscal);
-            _SpiceLib.SIGERR(_text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.SETMSG(__text + 8152 /* "Coarse voxel grid scale is #; this scale should be an integer > 0" */, 65);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &cgscal);
+            _SpiceLib.SIGERR(__text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
         }
 
         ncgr = 1;
@@ -286,18 +286,18 @@ public unsafe partial class DskBriefMain
             ncgr = ncgr * cgrext[i - 1];
         }
 
-        Assign(outlin, 132, _text + 8224 /* "      Number of coarse voxels:            #" */, 43);
-        _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &ncgr, outlin, 132);
+        Assign(outlin, 132, __text + 8224 /* "      Number of coarse voxels:            #" */, 43);
+        _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &ncgr, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
         //
         // Show voxel grid extents.
         //
-        Assign(outlin, 132, _text + 8272 /* "      Voxel grid X, Y, Z extents:         # # #" */, 47);
+        Assign(outlin, 132, __text + 8272 /* "      Voxel grid X, Y, Z extents:         # # #" */, 47);
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &vgrext[i - 1], outlin, 132);
+            _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &vgrext[i - 1], outlin, 132);
         }
 
         _SpiceLib.TOSTDO(outlin, 132);
@@ -305,11 +305,11 @@ public unsafe partial class DskBriefMain
         //
         // Show coarse voxel grid extents.
         //
-        Assign(outlin, 132, _text + 8320 /* "      Coarse voxel grid X, Y, Z extents:  # # #" */, 47);
+        Assign(outlin, 132, __text + 8320 /* "      Coarse voxel grid X, Y, Z extents:  # # #" */, 47);
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &cgrext[i - 1], outlin, 132);
+            _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &cgrext[i - 1], outlin, 132);
         }
 
         _SpiceLib.TOSTDO(outlin, 132);
@@ -319,34 +319,34 @@ public unsafe partial class DskBriefMain
         //
         for (i = 1; i <= 3; i += 1)
         {
-            Assign(labels + (i - 1) * 132, 132, _text + 8368 /* "      Min, max vertex # value (km):" */, 35);
-            _SpiceLib.REPMC(labels + (i - 1) * 132, 132, _text + 168 /* "#" */, 1, coord + (i - 1), 1, labels + (i - 1) * 132, 132);
+            Assign(labels + (i - 1) * 132, 132, __text + 8368 /* "      Min, max vertex # value (km):" */, 35);
+            _SpiceLib.REPMC(labels + (i - 1) * 132, 132, __text + 168 /* "#" */, 1, coord + (i - 1), 1, labels + (i - 1) * 132, 132);
         }
 
         start1 = 43;
 
-        _CORTAB_core(Arg(&_i1, 3), labels, 132, &start1, nsig, Arg(&_i2, 2), vtxbds, starts, table, 132);
+        _CORTAB_core(Arg(&__i1, 3), labels, 132, &start1, nsig, Arg(&__i2, 2), vtxbds, starts, table, 132);
 
         for (i = 1; i <= 3; i += 1)
         {
             _SpiceLib.TOSTDO(table + (i - 1) * 132, 132);
         }
 
-        _SpiceLib.CHKOUT(_text + 7896 /* "SUM02" */, 5);
+        _SpiceLib.CHKOUT(__text + 7896 /* "SUM02" */, 5);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SUM02_scoped(int* handle, int* dladsc, int* nsig)
     {
         // SUM02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SUM02_core(handle, dladsc, nsig);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

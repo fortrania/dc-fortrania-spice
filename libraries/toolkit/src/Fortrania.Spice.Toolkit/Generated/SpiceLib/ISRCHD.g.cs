@@ -178,8 +178,8 @@ public unsafe partial class SpiceLib
         double value_value = *value;
         isrchd = 0;
 
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (array[i - 1] == value_value)
             {

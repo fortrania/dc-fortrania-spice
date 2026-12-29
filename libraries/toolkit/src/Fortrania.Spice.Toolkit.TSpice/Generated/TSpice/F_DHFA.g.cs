@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DHFA()
     {
-        byte* _state = _stateMemory.Allocate(184);
-        double* one6 = (double*)(_state + 48);
+        byte* __state = _stateMemory.Allocate(184);
+        double* one6 = (double*)(__state + 48);
         new Span<double>(one6, 6).Fill(1.0);
-        _state_F_DHFA = _state;
-        return _state;
+        _state_F_DHFA = __state;
+        return __state;
     }
 
     // $Procedure F_DHFA ( DHFA, DVSEP family tests )
@@ -153,57 +153,57 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double rbody = 1000.0;
         const double tight = 1E-12;
-        byte* _state = _state_F_DHFA;
-        if (_state == null)
+        byte* __state = _state_F_DHFA;
+        if (__state == null)
         {
-            _state = _load_F_DHFA();
+            __state = _load_F_DHFA();
         }
-        double* zero6 = (double*)(_state + 0);
-        double* one6 = (double*)(_state + 48);
-        double* val = (double*)(_state + 96);
-        double* adot = (double*)(_state + 104);
-        double* r = (double*)(_state + 112);
-        double* bodyr = (double*)(_state + 120);
-        double* state = (double*)(_state + 128);
-        int* seed = (int*)(_state + 176);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double* zero6 = (double*)(__state + 0);
+        double* one6 = (double*)(__state + 48);
+        double* val = (double*)(__state + 96);
+        double* adot = (double*)(__state + 104);
+        double* r = (double*)(__state + 112);
+        double* bodyr = (double*)(__state + 120);
+        double* state = (double*)(__state + 128);
+        int* seed = (int*)(__state + 176);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 122336 /* "F_DHFA" */, 6);
+        _TestUtil.TOPEN(__text + 122336 /* "F_DHFA" */, 6);
 
         //
         // Case 1
         //
-        _TestUtil.TCASE(_text + 122344 /* "Non-positive body radius." */, 25);
+        _TestUtil.TCASE(__text + 122344 /* "Non-positive body radius." */, 25);
 
         *seed = -1804030;
-        *bodyr = _TestUtil.T_RANDD(Arg(&_d1, -199999999.0), Arg(&_d2, 0.0), seed);
+        *bodyr = _TestUtil.T_RANDD(Arg(&__d1, -199999999.0), Arg(&__d2, 0.0), seed);
 
         *val = _SpiceLib.DHFA(one6, bodyr);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122376 /* "SPICE(BADRADIUS)" */, 16, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122376 /* "SPICE(BADRADIUS)" */, 16, ok);
 
         //
         // Case 2
         //
-        _TestUtil.TCASE(_text + 122400 /* "Position vector equals zero vector." */, 35);
+        _TestUtil.TCASE(__text + 122400 /* "Position vector equals zero vector." */, 35);
 
-        *val = _SpiceLib.DHFA(zero6, Arg(&_d1, rbody));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        *val = _SpiceLib.DHFA(zero6, Arg(&__d1, rbody));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
 
         //
         // Case 3
         //
-        _TestUtil.TCASE(_text + 122464 /* "Range less-than body radius." */, 28);
+        _TestUtil.TCASE(__text + 122464 /* "Range less-than body radius." */, 28);
 
-        *val = _SpiceLib.DHFA(one6, Arg(&_d1, rbody));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122496 /* "SPICE(BADGEOMETRY)" */, 18, ok);
+        *val = _SpiceLib.DHFA(one6, Arg(&__d1, rbody));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122496 /* "SPICE(BADGEOMETRY)" */, 18, ok);
 
         //
         // Case 4
@@ -213,7 +213,7 @@ public unsafe partial class TSpiceMain
         // -   -
         // R . V = 0
         //
-        _TestUtil.TCASE(_text + 122520 /* "DHFA Circular orbits." */, 21);
+        _TestUtil.TCASE(__text + 122520 /* "DHFA Circular orbits." */, 21);
 
         //     .
         // x * x = 1
@@ -229,10 +229,10 @@ public unsafe partial class TSpiceMain
         state[4] = -(0.5 * 1.1E-12);
         state[5] = 0.5 * 23000000000.0;
 
-        *val = _SpiceLib.DHFA(state, Arg(&_d1, rbody));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *val = _SpiceLib.DHFA(state, Arg(&__d1, rbody));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 122544 /* "DHFA Circular" */, 13, val, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil.CHCKSD(__text + 122544 /* "DHFA Circular" */, 13, val, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // Case 5
@@ -242,7 +242,7 @@ public unsafe partial class TSpiceMain
         // -   -
         // R . V = 1
         //
-        _TestUtil.TCASE(_text + 122560 /* "DHFA Linear orbits." */, 19);
+        _TestUtil.TCASE(__text + 122560 /* "DHFA Linear orbits." */, 19);
 
         //     .
         // x * x = 1/3
@@ -274,10 +274,10 @@ public unsafe partial class TSpiceMain
         *adot = -(rbody / Math.Sqrt(*r * *r - rbody * rbody));
         *adot = *adot / (*r * *r);
 
-        *val = _SpiceLib.DHFA(state, Arg(&_d1, rbody));
+        *val = _SpiceLib.DHFA(state, Arg(&__d1, rbody));
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSD(_text + 122584 /* "DHFA Linear" */, 11, val, _text + 3432 /* "~" */, 1, adot, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSD(__text + 122584 /* "DHFA Linear" */, 11, val, __text + 3432 /* "~" */, 1, adot, Arg(&__d1, tight), ok);
 
         _TestUtil.T_SUCCESS(ok);
 

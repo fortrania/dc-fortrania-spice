@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
 
         //
@@ -233,7 +233,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 147712 /* "VALIDD" */, 6);
+            CHKIN(__text + 147712 /* "VALIDD" */, 6);
         }
 
         //
@@ -241,12 +241,12 @@ public unsafe partial class SpiceLib
         //
         if (*n > *size)
         {
-            SETMSG(_text + 147640 /* "Size of un-validated set is too small.  Size is #, size required is #. " */, 71);
+            SETMSG(__text + 147640 /* "Size of un-validated set is too small.  Size is #, size required is #. " */, 71);
 
-            ERRINT(_text + 992 /* "#" */, 1, size);
-            ERRINT(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 147712 /* "VALIDD" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, size);
+            ERRINT(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 147712 /* "VALIDD" */, 6);
             return;
         }
 
@@ -262,7 +262,7 @@ public unsafe partial class SpiceLib
         SSIZED(size, a);
         SCARDD(&card, a);
 
-        CHKOUT(_text + 147712 /* "VALIDD" */, 6);
+        CHKOUT(__text + 147712 /* "VALIDD" */, 6);
         return;
     }
 }

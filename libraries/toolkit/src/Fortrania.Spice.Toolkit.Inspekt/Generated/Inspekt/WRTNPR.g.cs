@@ -151,18 +151,18 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
         const int dp = 2;
-        byte* _large = _region.Start + 16176;
+        byte* __large = _region.Start + 16176;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[48000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[48000];
+            __large = __largeOnStack;
         }
-        byte* row = _large;
-        byte* line = _large + 16000;
-        byte* temp = _large + 32000;
+        byte* row = __large;
+        byte* line = __large + 16000;
+        byte* temp = __large + 32000;
         int num = 0;
         int j = 0;
         int i = 0;
@@ -177,18 +177,18 @@ public unsafe partial class InspektMain
         int @null = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
-        Assign(row, 16000, _text + 16 /* " " */, 1);
+        Assign(row, 16000, __text + 16 /* " " */, 1);
         put = 1;
 
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             CLQ2ID(&idlist[i], &myid);
             CLNCMP(&idlist[i], &num);
-            CLGAI(&myid, _text + 872 /* "TYPE" */, 4, &dummy, &thstyp);
+            CLGAI(&myid, __text + 872 /* "TYPE" */, 4, &dummy, &thstyp);
 
             doquot = thstyp != @int && thstyp != dp ? 1 : 0;
-            Assign(temp, 16000, _text + 16 /* " " */, 1);
+            Assign(temp, 16000, __text + 16 /* " " */, 1);
 
             //
             // Get the print value for each component of the current column of
@@ -201,17 +201,17 @@ public unsafe partial class InspektMain
 
             @null = 0;
 
-            int _last2 = num;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = num;
+            for (j = 1; j <= __last2; j += 1)
             {
-                Assign(line, 16000, _text + 16 /* " " */, 1);
+                Assign(line, 16000, __text + 16 /* " " */, 1);
                 CLPVAL(&idlist[i], &j, line, 16000, &width);
 
                 //
                 // If we get a null or absent value, we have to quote this
                 // item.  If we haven't already done so, we still have time.
                 //
-                if (IsEqual(line, 16000, _text + 2880 /* "<null>" */, 6) || IsEqual(line, 16000, _text + 2864 /* "<absent>" */, 8))
+                if (IsEqual(line, 16000, __text + 2880 /* "<null>" */, 6) || IsEqual(line, 16000, __text + 2864 /* "<absent>" */, 8))
                 {
                     if (!(doquot != 0))
                     {
@@ -230,8 +230,8 @@ public unsafe partial class InspektMain
                     limit = _SpiceLib.LASTNB(line, 16000);
                 }
 
-                int _last3 = limit;
-                for (k = 1; k <= _last3; k += 1)
+                int __last3 = limit;
+                for (k = 1; k <= __last3; k += 1)
                 {
                     SETCHR(line + k - 1, 1, &put, row, 16000);
                     if (doquot != 0 && *(line + k - 1) == *quote)
@@ -242,7 +242,7 @@ public unsafe partial class InspektMain
 
                 if (j != num && limit != 0 && !(@null != 0))
                 {
-                    SETCHR(_text + 16 /* " " */, 1, &put, row, 16000);
+                    SETCHR(__text + 16 /* " " */, 1, &put, row, 16000);
                 }
             }
 
@@ -275,14 +275,14 @@ public unsafe partial class InspektMain
     private void _WRTNPR_scoped(int* idlist, int* n, byte* del, int del_len, byte* quote, int quote_len)
     {
         // WRTNPR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _WRTNPR_core(idlist, n, del, del_len, quote, quote_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

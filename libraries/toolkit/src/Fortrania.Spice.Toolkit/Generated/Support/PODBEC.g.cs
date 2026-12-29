@@ -169,7 +169,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int number = 0;
         int offset = 0;
 
@@ -182,7 +182,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53016 /* "PODBEC" */, 6);
+            _SpiceLib.CHKIN(__text + 53016 /* "PODBEC" */, 6);
         }
 
         //
@@ -193,7 +193,7 @@ public unsafe partial class Support
         *begin = offset + 1;
         *end = offset + number;
 
-        _SpiceLib.CHKOUT(_text + 53016 /* "PODBEC" */, 6);
+        _SpiceLib.CHKOUT(__text + 53016 /* "PODBEC" */, 6);
         return;
     }
 }

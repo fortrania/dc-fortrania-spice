@@ -236,7 +236,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int wncard = 0;
 
         //
@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
             return wncard;
         }
 
-        CHKIN(_text + 148200 /* "WNCARD" */, 6);
+        CHKIN(__text + 148200 /* "WNCARD" */, 6);
 
         wncard = CARDD(window);
 
@@ -257,10 +257,10 @@ public unsafe partial class SpiceLib
         //
         if (!EVEN(&wncard))
         {
-            SETMSG(_text + 148208 /* "Invalid window size, a window should have an even number of elements. The size was #." */, 85);
-            ERRINT(_text + 992 /* "#" */, 1, &wncard);
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 148200 /* "WNCARD" */, 6);
+            SETMSG(__text + 148208 /* "Invalid window size, a window should have an even number of elements. The size was #." */, 85);
+            ERRINT(__text + 992 /* "#" */, 1, &wncard);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 148200 /* "WNCARD" */, 6);
             wncard = 0;
             return wncard;
         }
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         //
         wncard = wncard / 2;
 
-        CHKOUT(_text + 148200 /* "WNCARD" */, 6);
+        CHKOUT(__text + 148200 /* "WNCARD" */, 6);
         return wncard;
     }
 }

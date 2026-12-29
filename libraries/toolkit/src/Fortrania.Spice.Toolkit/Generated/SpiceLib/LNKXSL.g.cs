@@ -248,12 +248,12 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int free = 0;
         int next = 0;
         int node = 0;
         int prev = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int head_value = *head;
         int tail_value = *tail;
@@ -264,32 +264,32 @@ public unsafe partial class SpiceLib
         //
         if ((head_value < 1) || (head_value > pool[10]) || (tail_value < 1) || (tail_value > pool[10]))
         {
-            CHKIN(_text + 83368 /* "LNKXSL" */, 6);
-            SETMSG(_text + 82392 /* "HEAD was #.  TAIL was #. Valid range is 1 to #." */, 47);
-            ERRINT(_text + 992 /* "#" */, 1, head);
+            CHKIN(__text + 83368 /* "LNKXSL" */, 6);
+            SETMSG(__text + 82392 /* "HEAD was #.  TAIL was #. Valid range is 1 to #." */, 47);
+            ERRINT(__text + 992 /* "#" */, 1, head);
             head_value = *head;
-            ERRINT(_text + 992 /* "#" */, 1, tail);
+            ERRINT(__text + 992 /* "#" */, 1, tail);
             tail_value = *tail;
-            ERRINT(_text + 992 /* "#" */, 1, &pool[10]);
-            SIGERR(_text + 82440 /* "SPICE(INVALIDNODE)" */, 18);
-            CHKOUT(_text + 83368 /* "LNKXSL" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[10]);
+            SIGERR(__text + 82440 /* "SPICE(INVALIDNODE)" */, 18);
+            CHKOUT(__text + 83368 /* "LNKXSL" */, 6);
             return;
         }
         else if ((pool[head_value * 2 + 11] == free) || (pool[tail_value * 2 + 11] == free))
         {
-            CHKIN(_text + 83368 /* "LNKXSL" */, 6);
-            SETMSG(_text + 82464 /* "Node HEAD: node number = #; backward pointer = #;  forward pointer = #. Node TAIL: node number = #; backward pointer = #;  forward pointer = #. (\"FREE\" is #)" */, 157);
-            ERRINT(_text + 992 /* "#" */, 1, head);
+            CHKIN(__text + 83368 /* "LNKXSL" */, 6);
+            SETMSG(__text + 82464 /* "Node HEAD: node number = #; backward pointer = #;  forward pointer = #. Node TAIL: node number = #; backward pointer = #;  forward pointer = #. (\"FREE\" is #)" */, 157);
+            ERRINT(__text + 992 /* "#" */, 1, head);
             head_value = *head;
-            ERRINT(_text + 992 /* "#" */, 1, &pool[head_value * 2 + 11]);
-            ERRINT(_text + 992 /* "#" */, 1, &pool[head_value * 2 + 10]);
-            ERRINT(_text + 992 /* "#" */, 1, tail);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[head_value * 2 + 11]);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[head_value * 2 + 10]);
+            ERRINT(__text + 992 /* "#" */, 1, tail);
             tail_value = *tail;
-            ERRINT(_text + 992 /* "#" */, 1, &pool[tail_value * 2 + 11]);
-            ERRINT(_text + 992 /* "#" */, 1, &pool[tail_value * 2 + 10]);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, free));
-            SIGERR(_text + 82624 /* "SPICE(UNALLOCATEDNODE)" */, 22);
-            CHKOUT(_text + 83368 /* "LNKXSL" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[tail_value * 2 + 11]);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[tail_value * 2 + 10]);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, free));
+            SIGERR(__text + 82624 /* "SPICE(UNALLOCATEDNODE)" */, 22);
+            CHKOUT(__text + 83368 /* "LNKXSL" */, 6);
             return;
         }
 
@@ -309,14 +309,14 @@ public unsafe partial class SpiceLib
         //
         if (node != tail_value)
         {
-            CHKIN(_text + 83368 /* "LNKXSL" */, 6);
-            SETMSG(_text + 82648 /* "Node # cannot be found by forward traversal, starting at node #." */, 64);
-            ERRINT(_text + 992 /* "#" */, 1, tail);
+            CHKIN(__text + 83368 /* "LNKXSL" */, 6);
+            SETMSG(__text + 82648 /* "Node # cannot be found by forward traversal, starting at node #." */, 64);
+            ERRINT(__text + 992 /* "#" */, 1, tail);
             tail_value = *tail;
-            ERRINT(_text + 992 /* "#" */, 1, head);
+            ERRINT(__text + 992 /* "#" */, 1, head);
             head_value = *head;
-            SIGERR(_text + 82720 /* "SPICE(INVALIDSUBLIST)" */, 21);
-            CHKOUT(_text + 83368 /* "LNKXSL" */, 6);
+            SIGERR(__text + 82720 /* "SPICE(INVALIDSUBLIST)" */, 21);
+            CHKOUT(__text + 83368 /* "LNKXSL" */, 6);
             return;
         }
 

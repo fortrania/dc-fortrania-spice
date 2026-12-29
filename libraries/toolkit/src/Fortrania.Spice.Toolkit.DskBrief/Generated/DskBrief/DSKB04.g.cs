@@ -266,7 +266,7 @@ public unsafe partial class DskBriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kwfmtv = 2;
         const int kwnr = 3;
         const int kwnc = 4;
@@ -281,42 +281,42 @@ public unsafe partial class DskBriefMain
         const int maxdsz = 7;
         const int kwxd = 22;
         const int kwnvd = 23;
-        byte* _locals = _region.Start + 1552;
+        byte* __locals = _region.Start + 1552;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[248];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[248];
+            __locals = __onStack;
         }
-        double* dpbuff = (double*)_locals;
-        double* dskdsc = (double*)(_locals + 56);
+        double* dpbuff = (double*)__locals;
+        double* dskdsc = (double*)(__locals + 56);
         int dskfmt = 0;
         int dtype = 0;
         int n = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 200 /* "DSKB04" */, 6);
+        _SpiceLib.CHKIN(__text + 200 /* "DSKB04" */, 6);
 
         _SpiceLib.DSKGD(handle, dladsc, dskdsc);
 
         //
         // Check the DSK format version.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwfmtv), Arg(&_i2, 1), Arg(&_i3, 1), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwfmtv), Arg(&__i2, 1), Arg(&__i3, 1), &n, dpbuff);
 
         dskfmt = Nint(dpbuff[0]);
 
         if (dskfmt != 3)
         {
-            _SpiceLib.SETMSG(_text + 208 /* "DSK format version was expected to be 3 but was #. Only version 3 is supported by this software version." */, 104);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &dskfmt);
-            _SpiceLib.SIGERR(_text + 320 /* "SPICE(VERSIONMISMATCH)" */, 22);
-            _SpiceLib.CHKOUT(_text + 200 /* "DSKB04" */, 6);
+            _SpiceLib.SETMSG(__text + 208 /* "DSK format version was expected to be 3 but was #. Only version 3 is supported by this software version." */, 104);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &dskfmt);
+            _SpiceLib.SIGERR(__text + 320 /* "SPICE(VERSIONMISMATCH)" */, 22);
+            _SpiceLib.CHKOUT(__text + 200 /* "DSKB04" */, 6);
             return;
         }
 
@@ -327,58 +327,58 @@ public unsafe partial class DskBriefMain
 
         if (dtype != 4)
         {
-            _SpiceLib.SETMSG(_text + 344 /* "Input segment must be type 4 but is type #. HANDLE = #; DLA base addresses are INTEGER: #; DP: #; CHAR: #." */, 106);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &dtype);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, handle);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &dladsc[2]);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &dladsc[4]);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &dladsc[6]);
-            _SpiceLib.SIGERR(_text + 456 /* "SPICE(BADDATATYPE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 200 /* "DSKB04" */, 6);
+            _SpiceLib.SETMSG(__text + 344 /* "Input segment must be type 4 but is type #. HANDLE = #; DLA base addresses are INTEGER: #; DP: #; CHAR: #." */, 106);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &dtype);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, handle);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &dladsc[2]);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &dladsc[4]);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &dladsc[6]);
+            _SpiceLib.SIGERR(__text + 456 /* "SPICE(BADDATATYPE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 200 /* "DSKB04" */, 6);
             return;
         }
 
         //
         // Fetch the fixed-size double precision data items.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwnr), Arg(&_i2, 1), Arg(&_i3, 1), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwnr), Arg(&__i2, 1), Arg(&__i3, 1), &n, dpbuff);
         *nr = Nint(dpbuff[0]);
 
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwnc), Arg(&_i2, 1), Arg(&_i3, 1), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwnc), Arg(&__i2, 1), Arg(&__i3, 1), &n, dpbuff);
         *nc = Nint(dpbuff[0]);
 
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwpsz1), Arg(&_i2, 1), Arg(&_i3, 1), &n, co1psz);
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwpsz2), Arg(&_i2, 1), Arg(&_i3, 1), &n, co2psz);
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwctr1), Arg(&_i2, 1), Arg(&_i3, 1), &n, cent1);
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwctr2), Arg(&_i2, 1), Arg(&_i3, 1), &n, cent2);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwpsz1), Arg(&__i2, 1), Arg(&__i3, 1), &n, co1psz);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwpsz2), Arg(&__i2, 1), Arg(&__i3, 1), &n, co2psz);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwctr1), Arg(&__i2, 1), Arg(&__i3, 1), &n, cent1);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwctr2), Arg(&__i2, 1), Arg(&__i3, 1), &n, cent2);
 
         //
         // Map the d.p. null flag to a type LOGICAL value.
         // Note that the identifier TRUE below refers to a d.p.
         // parameter.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwnlok), Arg(&_i2, 1), Arg(&_i3, 1), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwnlok), Arg(&__i2, 1), Arg(&__i3, 1), &n, dpbuff);
 
         *nullok = dpbuff[0] == @true ? 1 : 0;
 
         //
         // Fetch the null value marker itself.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwnull), Arg(&_i2, 1), Arg(&_i3, 1), &n, nulval);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwnull), Arg(&__i2, 1), Arg(&__i3, 1), &n, nulval);
 
         //
         // Fetch the interpolation algorithm descriptor. The caller
         // is responsible for providing enough room.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwitpd), Arg(&_i2, 1), Arg(&_i3, maxdsz), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwitpd), Arg(&__i2, 1), Arg(&__i3, maxdsz), &n, dpbuff);
 
         if (*mxitpd < n)
         {
-            _SpiceLib.SETMSG(_text + 480 /* "The interpolation descriptor size is #; only # elements were provided in the output array." */, 90);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &n);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, mxitpd);
-            _SpiceLib.SIGERR(_text + 576 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-            _SpiceLib.CHKOUT(_text + 200 /* "DSKB04" */, 6);
+            _SpiceLib.SETMSG(__text + 480 /* "The interpolation descriptor size is #; only # elements were provided in the output array." */, 90);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &n);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, mxitpd);
+            _SpiceLib.SIGERR(__text + 576 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+            _SpiceLib.CHKOUT(__text + 200 /* "DSKB04" */, 6);
             return;
         }
 
@@ -388,15 +388,15 @@ public unsafe partial class DskBriefMain
         // Fetch the intercept algorithm descriptor. The caller
         // is responsible for providing enough room.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwxd), Arg(&_i2, 1), Arg(&_i3, maxdsz), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwxd), Arg(&__i2, 1), Arg(&__i3, maxdsz), &n, dpbuff);
 
         if (*mxxd < n)
         {
-            _SpiceLib.SETMSG(_text + 600 /* "The intercept descriptor size is #; only # elements were provided in the output array." */, 86);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &n);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, mxxd);
-            _SpiceLib.SIGERR(_text + 576 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-            _SpiceLib.CHKOUT(_text + 200 /* "DSKB04" */, 6);
+            _SpiceLib.SETMSG(__text + 600 /* "The intercept descriptor size is #; only # elements were provided in the output array." */, 86);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &n);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, mxxd);
+            _SpiceLib.SIGERR(__text + 576 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+            _SpiceLib.CHKOUT(__text + 200 /* "DSKB04" */, 6);
             return;
         }
 
@@ -406,21 +406,21 @@ public unsafe partial class DskBriefMain
         // Fetch the normal vector algorithm descriptor. The caller
         // is responsible for providing enough room.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwnvd), Arg(&_i2, 1), Arg(&_i3, maxdsz), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwnvd), Arg(&__i2, 1), Arg(&__i3, maxdsz), &n, dpbuff);
 
         if (*mxnvd < n)
         {
-            _SpiceLib.SETMSG(_text + 600 /* "The intercept descriptor size is #; only # elements were provided in the output array." */, 86);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &n);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, mxnvd);
-            _SpiceLib.SIGERR(_text + 576 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-            _SpiceLib.CHKOUT(_text + 200 /* "DSKB04" */, 6);
+            _SpiceLib.SETMSG(__text + 600 /* "The intercept descriptor size is #; only # elements were provided in the output array." */, 86);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &n);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, mxnvd);
+            _SpiceLib.SIGERR(__text + 576 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+            _SpiceLib.CHKOUT(__text + 200 /* "DSKB04" */, 6);
             return;
         }
 
         _SpiceLib.MOVED(dpbuff, &n, nvdsc);
 
-        _SpiceLib.CHKOUT(_text + 200 /* "DSKB04" */, 6);
+        _SpiceLib.CHKOUT(__text + 200 /* "DSKB04" */, 6);
         return;
     }
 
@@ -428,14 +428,14 @@ public unsafe partial class DskBriefMain
     private void _DSKB04_scoped(int* handle, int* dladsc, int* mxitpd, int* mxxd, int* mxnvd, int* nr, int* nc, double* co1psz, double* co2psz, double* cent1, double* cent2, int* nullok, double* nulval, double* itpdsc, double* xdsc, double* nvdsc)
     {
         // DSKB04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKB04_core(handle, dladsc, mxitpd, mxxd, mxnvd, nr, nc, co1psz, co2psz, cent1, cent2, nullok, nulval, itpdsc, xdsc, nvdsc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

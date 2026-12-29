@@ -33,15 +33,15 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FIXUNI()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(128);
-        byte* vars = _state + 0;
-        Assign(vars, 32, _text + 6224 /* "DELTET/DELTA_T_A" */, 16);
-        Assign(vars + 32, 32, _text + 6248 /* "DELTET/K" */, 8);
-        Assign(vars + 64, 32, _text + 6264 /* "DELTET/EB" */, 9);
-        Assign(vars + 96, 32, _text + 6280 /* "DELTET/M" */, 8);
-        _state_FIXUNI = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(128);
+        byte* vars = __state + 0;
+        Assign(vars, 32, __text + 6224 /* "DELTET/DELTA_T_A" */, 16);
+        Assign(vars + 32, 32, __text + 6248 /* "DELTET/K" */, 8);
+        Assign(vars + 64, 32, __text + 6264 /* "DELTET/EB" */, 9);
+        Assign(vars + 96, 32, __text + 6280 /* "DELTET/M" */, 8);
+        _state_FIXUNI = __state;
+        return __state;
     }
 
     // $Procedure      FIXUNI ( Temporary fix for UNITIM bug. )
@@ -107,21 +107,21 @@ public unsafe partial class CKBriefMain
         // Initial values of VARS correspond to those in UNITIM.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int needed = 4;
-        byte* _state = _state_FIXUNI;
-        if (_state == null)
+        byte* __state = _state_FIXUNI;
+        if (__state == null)
         {
-            _state = _load_FIXUNI();
+            __state = _load_FIXUNI();
         }
-        byte* vars = _state + 0;
-        int _i1 = 0;
+        byte* vars = __state + 0;
+        int __i1 = 0;
 
         //
         // The only thing this routine has to do is to set watchers
         // to fix the problem in UNITIM.
         //
-        _SpiceLib.SWPOOL(_text + 6296 /* "UNITIM" */, 6, Arg(&_i1, needed), vars, 32);
+        _SpiceLib.SWPOOL(__text + 6296 /* "UNITIM" */, 6, Arg(&__i1, needed), vars, 32);
 
         //
         // All done. Bye-bye.

@@ -266,13 +266,13 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _locals = _region.Start + 1256;
+        byte* __locals = _region.Start + 1256;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* tmpchr = _locals;
+        byte* tmpchr = __locals;
         int i = 0;
         *tmpchr = *action;
         i = *handle;
@@ -287,14 +287,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKRBCK_scoped(byte* action, int action_len, int* handle, int* segdsc, int* coldsc, int* recno)
     {
         // ZZEKRBCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKRBCK_core(action, action_len, handle, segdsc, coldsc, recno);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

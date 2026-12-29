@@ -89,32 +89,32 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[720];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[720];
+            __locals = __onStack;
         }
-        double* sxform = (double*)_locals;
-        double* temp = (double*)(_locals + 360);
-        double* output = (double*)(_locals + 432);
-        double* expect = (double*)(_locals + 504);
-        double* rot1 = (double*)(_locals + 576);
-        double* rot2 = (double*)(_locals + 648);
+        double* sxform = (double*)__locals;
+        double* temp = (double*)(__locals + 360);
+        double* output = (double*)(__locals + 432);
+        double* expect = (double*)(__locals + 504);
+        double* rot1 = (double*)(__locals + 576);
+        double* rot2 = (double*)(__locals + 648);
         int i = 0;
         int j = 0;
         int n = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         static int delta(int i, int j) => -((Math.Abs(i - j) - 1) / (Math.Abs(i - j) + 1));
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 562056 /* "F_ZZRXR" */, 7);
+        _TestUtil.TOPEN(__text + 562056 /* "F_ZZRXR" */, 7);
 
-        _TestUtil.TCASE(_text + 562064 /* "Test out the case when N = 0. We should get the 3x3 identity matrix in this case." */, 81);
+        _TestUtil.TCASE(__text + 562064 /* "Test out the case when N = 0. We should get the 3x3 identity matrix in this case." */, 81);
 
         for (j = 1; j <= 3; j += 1)
         {
@@ -128,10 +128,10 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZRXR(sxform, &n, output);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, expect, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539040 /* "Test the case when N = 1.  For this case the output should be a copy of the input." */, 82);
+        _TestUtil.TCASE(__text + 539040 /* "Test the case when N = 1.  For this case the output should be a copy of the input." */, 82);
 
         for (j = 1; j <= 3; j += 1)
         {
@@ -155,10 +155,10 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZRXR(sxform, &n, output);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, expect, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539128 /* "N = 2, Actual product computed." */, 31);
+        _TestUtil.TCASE(__text + 539128 /* "N = 2, Actual product computed." */, 31);
 
         for (j = 1; j <= 3; j += 1)
         {
@@ -206,10 +206,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.MXM(&sxform[9], &sxform[0], expect);
         _SpiceLib.ZZRXR(sxform, &n, output);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, expect, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539160 /* "Three matrices multiplied together" */, 34);
+        _TestUtil.TCASE(__text + 539160 /* "Three matrices multiplied together" */, 34);
 
         for (j = 1; j <= 3; j += 1)
         {
@@ -233,10 +233,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.MXM(temp, &sxform[0], expect);
         _SpiceLib.ZZRXR(sxform, &n, output);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, expect, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539200 /* "Four matrices multiplied together" */, 33);
+        _TestUtil.TCASE(__text + 539200 /* "Four matrices multiplied together" */, 33);
 
         n = 4;
 
@@ -262,10 +262,10 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZRXR(sxform, &n, output);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, expect, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539240 /* "Five matrices multiplied together" */, 33);
+        _TestUtil.TCASE(__text + 539240 /* "Five matrices multiplied together" */, 33);
 
         n = 5;
 
@@ -292,8 +292,8 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZRXR(sxform, &n, output);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 117072 /* "OUTPUT" */, 6, output, __text + 1192 /* "=" */, 1, expect, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -303,14 +303,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZRXR_scoped(int* ok)
     {
         // F_ZZRXR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZRXR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

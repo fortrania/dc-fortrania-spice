@@ -267,18 +267,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _locals = _region.Start + 149328;
+        byte* __locals = _region.Start + 149328;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* vcross = (double*)_locals;
+        double* vcross = (double*)__locals;
         double vmag = 0;
         double maxv1 = 0;
         double maxv2 = 0;
-        double* tv1 = (double*)(_locals + 24);
-        double* tv2 = (double*)(_locals + 48);
+        double* tv1 = (double*)(__locals + 24);
+        double* tv2 = (double*)(__locals + 48);
 
         //
         // Get the biggest component of each of the two vectors.
@@ -347,14 +347,14 @@ public unsafe partial class SpiceLib
     private void _UCRSS_scoped(double* v1, double* v2, double* vout)
     {
         // UCRSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _UCRSS_core(v1, v2, vout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

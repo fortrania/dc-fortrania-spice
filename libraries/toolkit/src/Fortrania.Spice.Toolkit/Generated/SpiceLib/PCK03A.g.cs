@@ -371,7 +371,7 @@ public unsafe partial class SpiceLib
         // Spicelib functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICELIB error handling.
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 87928 /* "PCK03A" */, 6);
+            CHKIN(__text + 87928 /* "PCK03A" */, 6);
         }
 
         //
@@ -391,11 +391,11 @@ public unsafe partial class SpiceLib
         //
         if (*ncsets <= 0)
         {
-            SETMSG(_text + 87936 /* "The number of coefficient sets and epochs to be added to the PCK segment in the file '#' was not positive. Its value was: #." */, 124);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            ERRINT(_text + 992 /* "#" */, 1, ncsets);
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            CHKOUT(_text + 87928 /* "PCK03A" */, 6);
+            SETMSG(__text + 87936 /* "The number of coefficient sets and epochs to be added to the PCK segment in the file '#' was not positive. Its value was: #." */, 124);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, ncsets);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            CHKOUT(__text + 87928 /* "PCK03A" */, 6);
             return;
         }
 
@@ -409,7 +409,7 @@ public unsafe partial class SpiceLib
         // Leave it up to the caller.
         //
 
-        CHKOUT(_text + 87928 /* "PCK03A" */, 6);
+        CHKOUT(__text + 87928 /* "PCK03A" */, 6);
         return;
     }
 }

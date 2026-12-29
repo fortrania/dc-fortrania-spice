@@ -175,7 +175,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int wdcnt = 0;
         int n = 0;
         int loc = 0;
@@ -190,7 +190,7 @@ public unsafe partial class SpiceLib
         //
         // Trivial case first.
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
         {
             wdcnt = 0;
             return wdcnt;

@@ -282,20 +282,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int ck4dtp = 4;
-        byte* _locals = _region.Start + 152664;
+        byte* __locals = _region.Start + 152664;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        double* dcd = (double*)_locals;
-        int* icd = (int*)(_locals + 16);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* dcd = (double*)__locals;
+        int* icd = (int*)(__locals + 16);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -306,21 +306,21 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 10152 /* "CKNR04" */, 6);
+            _CHKIN_core(__text + 10152 /* "CKNR04" */, 6);
         }
 
         //
         // Check whether our segment is of the type 4 by unpacking
         // descriptor and checking value of its third integer component.
         //
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         if (icd[2] != ck4dtp)
         {
-            SETMSG(_text + 10160 /* "Data type of the segment should be 4: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 10152 /* "CKNR04" */, 6);
+            SETMSG(__text + 10160 /* "Data type of the segment should be 4: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 10152 /* "CKNR04" */, 6);
             return;
         }
 
@@ -329,12 +329,12 @@ public unsafe partial class SpiceLib
         // SGMETA. This number is a meta item 12 (see sgparam.inc for
         // details.)
         //
-        _SGMETA_core(handle, descr, Arg(&_i1, 12), nrec);
+        _SGMETA_core(handle, descr, Arg(&__i1, 12), nrec);
 
         //
         // All done.
         //
-        _CHKOUT_core(_text + 10152 /* "CKNR04" */, 6);
+        _CHKOUT_core(__text + 10152 /* "CKNR04" */, 6);
 
         return;
     }
@@ -343,14 +343,14 @@ public unsafe partial class SpiceLib
     private void _CKNR04_scoped(int* handle, double* descr, int* nrec)
     {
         // CKNR04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKNR04_core(handle, descr, nrec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

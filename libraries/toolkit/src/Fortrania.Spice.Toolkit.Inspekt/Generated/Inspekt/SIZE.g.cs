@@ -126,14 +126,14 @@ public unsafe partial class InspektMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int beginc = 0;
         int endc = 0;
         int beginn = 0;
         int endn = 0;
         int begint = 0;
         int endt = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling
@@ -144,7 +144,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 976 /* "SIZE" */, 4);
+            _SpiceLib.CHKIN(__text + 976 /* "SIZE" */, 4);
         }
 
         //
@@ -159,31 +159,31 @@ public unsafe partial class InspektMain
         // In either case, the control sequence is delimited by '{',
         // and the variable or parameter name is delimited by '}'.
         //
-        beginc = _SpiceLib.NCPOS(source, source_len, _text + 16 /* " " */, 1, Arg(&_i1, 1));
-        endc = _SpiceLib.CPOS(source, source_len, _text + 15336 /* "{" */, 1, &beginc) - 1;
+        beginc = _SpiceLib.NCPOS(source, source_len, __text + 16 /* " " */, 1, Arg(&__i1, 1));
+        endc = _SpiceLib.CPOS(source, source_len, __text + 15336 /* "{" */, 1, &beginc) - 1;
 
-        beginn = _SpiceLib.CPOS(source, source_len, _text + 15336 /* "{" */, 1, &endc) + 1;
-        endn = _SpiceLib.CPOS(source, source_len, _text + 15344 /* "}" */, 1, &beginn) - 1;
+        beginn = _SpiceLib.CPOS(source, source_len, __text + 15336 /* "{" */, 1, &endc) + 1;
+        endn = _SpiceLib.CPOS(source, source_len, __text + 15344 /* "}" */, 1, &beginn) - 1;
 
         //
         // Set the name size. Go back for the type template if this
         // is a variable.
         //
-        if (IsEqual(source + beginc - 1, endc - beginc + 1, _text + 15112 /* "@setvarsize" */, 11))
+        if (IsEqual(source + beginc - 1, endc - beginc + 1, __text + 15112 /* "@setvarsize" */, 11))
         {
-            PARAMS(_text + 3872 /* "SET" */, 3, _text + 6392 /* "VARNAMESIZE" */, 11, Arg(&_i1, _SpiceLib.NBLEN(source + beginn - 1, endn - beginn + 1)));
+            PARAMS(__text + 3872 /* "SET" */, 3, __text + 6392 /* "VARNAMESIZE" */, 11, Arg(&__i1, _SpiceLib.NBLEN(source + beginn - 1, endn - beginn + 1)));
 
-            begint = _SpiceLib.CPOS(source, source_len, _text + 15336 /* "{" */, 1, &endn) + 1;
-            endt = _SpiceLib.CPOS(source, source_len, _text + 15344 /* "}" */, 1, &begint) - 1;
+            begint = _SpiceLib.CPOS(source, source_len, __text + 15336 /* "{" */, 1, &endn) + 1;
+            endt = _SpiceLib.CPOS(source, source_len, __text + 15344 /* "}" */, 1, &begint) - 1;
 
-            PARAMS(_text + 3872 /* "SET" */, 3, _text + 6424 /* "VARTYPESIZE" */, 11, Arg(&_i1, _SpiceLib.NBLEN(source + begint - 1, endt - begint + 1)));
+            PARAMS(__text + 3872 /* "SET" */, 3, __text + 6424 /* "VARTYPESIZE" */, 11, Arg(&__i1, _SpiceLib.NBLEN(source + begint - 1, endt - begint + 1)));
         }
-        else if (IsEqual(source + beginc - 1, endc - beginc + 1, _text + 15128 /* "@setparamsize" */, 13))
+        else if (IsEqual(source + beginc - 1, endc - beginc + 1, __text + 15128 /* "@setparamsize" */, 13))
         {
-            PARAMS(_text + 3872 /* "SET" */, 3, _text + 6360 /* "PARAMNAMESIZE" */, 13, Arg(&_i1, _SpiceLib.NBLEN(source + beginn - 1, endn - beginn + 1)));
+            PARAMS(__text + 3872 /* "SET" */, 3, __text + 6360 /* "PARAMNAMESIZE" */, 13, Arg(&__i1, _SpiceLib.NBLEN(source + beginn - 1, endn - beginn + 1)));
         }
 
-        _SpiceLib.CHKOUT(_text + 976 /* "SIZE" */, 4);
+        _SpiceLib.CHKOUT(__text + 976 /* "SIZE" */, 4);
         return;
     }
 }

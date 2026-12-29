@@ -622,14 +622,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start + 166592;
+        byte* __locals = _region.Start + 166592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* cross = (double*)_locals;
-        double _d1 = 0;
+        double* cross = (double*)__locals;
+        double __d1 = 0;
 
         //
         // Compute the scalar part of the product.
@@ -642,7 +642,7 @@ public unsafe partial class SpiceLib
         //
         _VCRSS_core(&q1[1], &q2[1], cross);
 
-        VLCOM3(&q1[0], &q2[1], &q2[0], &q1[1], Arg(&_d1, 1.0), cross, &qout[1]);
+        VLCOM3(&q1[0], &q2[1], &q2[0], &q1[1], Arg(&__d1, 1.0), cross, &qout[1]);
 
         return;
     }
@@ -651,14 +651,14 @@ public unsafe partial class SpiceLib
     private void _QXQ_scoped(double* q1, double* q2, double* qout)
     {
         // QXQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QXQ_core(q1, q2, qout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

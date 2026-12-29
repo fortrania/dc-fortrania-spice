@@ -236,25 +236,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 150872;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 150872;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[216];
+            __locals = __onStack;
         }
-        double* eulang = (double*)_locals;
-        double* mav = (double*)(_locals + 48);
-        double* rot = (double*)(_locals + 72);
-        double* drotdt = (double*)(_locals + 144);
+        double* eulang = (double*)__locals;
+        double* mav = (double*)(__locals + 48);
+        double* rot = (double*)(__locals + 72);
+        double* drotdt = (double*)(__locals + 144);
         int ncoeff = 0;
         int degree = 0;
         int cofloc = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -265,7 +265,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 89344 /* "PCKE03" */, 6);
+            _CHKIN_core(__text + 89344 /* "PCKE03" */, 6);
         }
 
         //
@@ -352,7 +352,7 @@ public unsafe partial class SpiceLib
         //
         // Compute the rotation associated with the Euler angles.
         //
-        _EUL2M_core(&eulang[2], &eulang[1], &eulang[0], Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), rot);
+        _EUL2M_core(&eulang[2], &eulang[1], &eulang[0], Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), rot);
 
         //
         // This rotation transforms positions relative to the inertial
@@ -425,7 +425,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 89344 /* "PCKE03" */, 6);
+        _CHKOUT_core(__text + 89344 /* "PCKE03" */, 6);
         return;
     }
 
@@ -433,14 +433,14 @@ public unsafe partial class SpiceLib
     private void _PCKE03_scoped(double* et, double* record, double* rotmat)
     {
         // PCKE03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKE03_core(et, record, rotmat);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

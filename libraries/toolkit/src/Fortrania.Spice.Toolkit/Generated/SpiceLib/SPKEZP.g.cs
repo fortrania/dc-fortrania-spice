@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKEZP()
     {
-        byte* _state = _stateMemory.Allocate(264);
-        int* first = (int*)(_state + 200);
+        byte* __state = _stateMemory.Allocate(264);
+        int* first = (int*)(__state + 200);
         first[0] = 1;
-        _state_SPKEZP = _state;
-        return _state;
+        _state_SPKEZP = __state;
+        return __state;
     }
 
     // $Procedure SPKEZP ( S/P Kernel, easy position )
@@ -888,31 +888,31 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
-        byte* _state = _state_SPKEZP;
-        if (_state == null)
+        byte* __state = _state_SPKEZP;
+        if (__state == null)
         {
-            _state = _load_SPKEZP();
+            __state = _load_SPKEZP();
         }
-        double* ltcent = (double*)(_state + 0);
-        double* sobs = (double*)(_state + 8);
-        double* postn = (double*)(_state + 56);
-        double* temp = (double*)(_state + 80);
-        double* xform = (double*)(_state + 104);
-        int* center = (int*)(_state + 176);
-        int* fj2000 = (int*)(_state + 180);
-        int* i = (int*)(_state + 184);
-        int* reqfrm = (int*)(_state + 188);
-        int* type = (int*)(_state + 192);
-        int* typeid = (int*)(_state + 196);
-        int* first = (int*)(_state + 200);
-        int* found = (int*)(_state + 204);
-        int* xmit = (int*)(_state + 208);
-        int* svctr1 = (int*)(_state + 212);
-        byte* svref = _state + 224;
-        int* svreqf = (int*)(_state + 256);
-        double _d1 = 0;
+        double* ltcent = (double*)(__state + 0);
+        double* sobs = (double*)(__state + 8);
+        double* postn = (double*)(__state + 56);
+        double* temp = (double*)(__state + 80);
+        double* xform = (double*)(__state + 104);
+        int* center = (int*)(__state + 176);
+        int* fj2000 = (int*)(__state + 180);
+        int* i = (int*)(__state + 184);
+        int* reqfrm = (int*)(__state + 188);
+        int* type = (int*)(__state + 192);
+        int* typeid = (int*)(__state + 196);
+        int* first = (int*)(__state + 200);
+        int* found = (int*)(__state + 204);
+        int* xmit = (int*)(__state + 208);
+        int* svctr1 = (int*)(__state + 212);
+        byte* svref = __state + 224;
+        int* svreqf = (int*)(__state + 256);
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double ltcent_value = *ltcent;
         int i_value = *i;
@@ -932,7 +932,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+            CHKIN(__text + 114032 /* RNAME = "SPKEZP" */, 6);
         }
 
         //
@@ -940,7 +940,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            NAMFRM(_text + 2944 /* "J2000" */, 5, fj2000);
+            NAMFRM(__text + 2944 /* "J2000" */, 5, fj2000);
 
             //
             // Initialize counter.
@@ -955,7 +955,7 @@ public unsafe partial class SpiceLib
         // transmitted radiation.
         //
         i_value = LTRIM(abcorr, abcorr_len);
-        xmit_value = EQCHR(abcorr + i_value - 1, 1, _text + 144 /* "X" */, 1) ? 1 : 0;
+        xmit_value = EQCHR(abcorr + i_value - 1, 1, __text + 144 /* "X" */, 1) ? 1 : 0;
 
         //
         // If we only want geometric positions, then compute just that.
@@ -965,7 +965,7 @@ public unsafe partial class SpiceLib
         // apparent position of the target body relative to the observer
         // with the requested aberration corrections.
         //
-        if (EQSTR(abcorr, abcorr_len, _text + 54808 /* "NONE" */, 4))
+        if (EQSTR(abcorr, abcorr_len, __text + 54808 /* "NONE" */, 4))
         {
             SPKGPS(targ, et, @ref, ref_len, obs, ptarg, lt);
         }
@@ -979,10 +979,10 @@ public unsafe partial class SpiceLib
 
             if (*reqfrm == 0)
             {
-                SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
-                ERRCH(_text + 992 /* "#" */, 1, @ref, ref_len);
-                SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-                CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+                SETMSG(__text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
+                ERRCH(__text + 992 /* "#" */, 1, @ref, ref_len);
+                SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+                CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -994,7 +994,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+                CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1004,10 +1004,10 @@ public unsafe partial class SpiceLib
 
             if (!(*found != 0))
             {
-                SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
-                ERRCH(_text + 992 /* "#" */, 1, @ref, ref_len);
-                SIGERR(_text + 114008 /* "SPICE(UNKNOWNFRAME2)" */, 20);
-                CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+                SETMSG(__text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
+                ERRCH(__text + 992 /* "#" */, 1, @ref, ref_len);
+                SIGERR(__text + 114008 /* "SPICE(UNKNOWNFRAME2)" */, 20);
+                CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
 
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1024,7 +1024,7 @@ public unsafe partial class SpiceLib
             {
                 SPKSSB(obs, et, @ref, ref_len, sobs);
                 SPKAPO(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, ptarg, lt);
-                CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+                CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1042,12 +1042,12 @@ public unsafe partial class SpiceLib
             //
             // We also need the light time to the center of the frame.
             //
-            SPKSSB(obs, et, _text + 2944 /* "J2000" */, 5, sobs);
-            SPKAPO(targ, et, _text + 2944 /* "J2000" */, 5, sobs, abcorr, abcorr_len, postn, lt);
+            SPKSSB(obs, et, __text + 2944 /* "J2000" */, 5, sobs);
+            SPKAPO(targ, et, __text + 2944 /* "J2000" */, 5, sobs, abcorr, abcorr_len, postn, lt);
 
             if (FAILED())
             {
-                CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+                CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1066,7 +1066,7 @@ public unsafe partial class SpiceLib
             else
             {
                 *ltcent = ltcent_value;
-                SPKAPO(center, et, _text + 2944 /* "J2000" */, 5, sobs, abcorr, abcorr_len, temp, ltcent);
+                SPKAPO(center, et, __text + 2944 /* "J2000" */, 5, sobs, abcorr, abcorr_len, temp, ltcent);
                 ltcent_value = *ltcent;
             }
 
@@ -1076,7 +1076,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+                CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1099,11 +1099,11 @@ public unsafe partial class SpiceLib
             // Get the rotation from J2000 to the requested frame
             // and convert the position.
             //
-            REFCHG(fj2000, reqfrm, Arg(&_d1, *et - ltcent_value), xform);
+            REFCHG(fj2000, reqfrm, Arg(&__d1, *et - ltcent_value), xform);
 
             if (FAILED())
             {
-                CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+                CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1114,7 +1114,7 @@ public unsafe partial class SpiceLib
             MXV(xform, postn, ptarg);
         }
 
-        CHKOUT(_text + 114032 /* RNAME = "SPKEZP" */, 6);
+        CHKOUT(__text + 114032 /* RNAME = "SPKEZP" */, 6);
         *ltcent = ltcent_value;
         *i = i_value;
         *first = first_value;

@@ -180,7 +180,7 @@ public unsafe partial class BriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -191,45 +191,45 @@ public unsafe partial class BriefMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 5696 /* "DISTIM" */, 6);
+            _SpiceLib.CHKIN(__text + 5696 /* "DISTIM" */, 6);
         }
 
         //
         // Set outputs.
         //
-        if (IsEqual(timtyp, timtyp_len, _text + 2928 /* "ETCAL" */, 5))
+        if (IsEqual(timtyp, timtyp_len, __text + 2928 /* "ETCAL" */, 5))
         {
-            Assign(timlbl, timlbl_len, _text + 5704 /* "ET" */, 2);
+            Assign(timlbl, timlbl_len, __text + 5704 /* "ET" */, 2);
             _SpiceLib.ETCAL(et, timstr, timstr_len);
         }
-        else if (IsEqual(timtyp, timtyp_len, _text + 3552 /* "UTCCAL" */, 6))
+        else if (IsEqual(timtyp, timtyp_len, __text + 3552 /* "UTCCAL" */, 6))
         {
-            Assign(timlbl, timlbl_len, _text + 5712 /* "UTC" */, 3);
-            _SpiceLib.TIMOUT(et, _text + 5720 /* UCLPIC = "YYYY-MON-DD HR:MN:SC.###" */, 24, timstr, timstr_len);
+            Assign(timlbl, timlbl_len, __text + 5712 /* "UTC" */, 3);
+            _SpiceLib.TIMOUT(et, __text + 5720 /* UCLPIC = "YYYY-MON-DD HR:MN:SC.###" */, 24, timstr, timstr_len);
         }
-        else if (IsEqual(timtyp, timtyp_len, _text + 3560 /* "UTCDOY" */, 6))
+        else if (IsEqual(timtyp, timtyp_len, __text + 3560 /* "UTCDOY" */, 6))
         {
-            Assign(timlbl, timlbl_len, _text + 5712 /* "UTC" */, 3);
-            _SpiceLib.TIMOUT(et, _text + 5752 /* UDYPIC = "YYYY-DOY // HR:MN:SC.###" */, 24, timstr, timstr_len);
+            Assign(timlbl, timlbl_len, __text + 5712 /* "UTC" */, 3);
+            _SpiceLib.TIMOUT(et, __text + 5752 /* UDYPIC = "YYYY-DOY // HR:MN:SC.###" */, 24, timstr, timstr_len);
         }
-        else if (IsEqual(timtyp, timtyp_len, _text + 3568 /* "ETSEC" */, 5))
+        else if (IsEqual(timtyp, timtyp_len, __text + 3568 /* "ETSEC" */, 5))
         {
-            Assign(timlbl, timlbl_len, _text + 5704 /* "ET" */, 2);
-            _SpiceLib.DPFMT(et, _text + 5784 /* ESCPIC = "xxxxxxxxxxxxxxxxx.xxxxxx" */, 24, timstr, timstr_len);
+            Assign(timlbl, timlbl_len, __text + 5704 /* "ET" */, 2);
+            _SpiceLib.DPFMT(et, __text + 5784 /* ESCPIC = "xxxxxxxxxxxxxxxxx.xxxxxx" */, 24, timstr, timstr_len);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 5816 /* "Time type '#' is not recognized." */, 32);
-            _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, timtyp, timtyp_len);
-            _SpiceLib.SIGERR(_text + 5856 /* "SPICE(BADTIMEFORMAT)" */, 20);
-            _SpiceLib.CHKOUT(_text + 5696 /* "DISTIM" */, 6);
+            _SpiceLib.SETMSG(__text + 5816 /* "Time type '#' is not recognized." */, 32);
+            _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, timtyp, timtyp_len);
+            _SpiceLib.SIGERR(__text + 5856 /* "SPICE(BADTIMEFORMAT)" */, 20);
+            _SpiceLib.CHKOUT(__text + 5696 /* "DISTIM" */, 6);
             return;
         }
 
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 5696 /* "DISTIM" */, 6);
+        _SpiceLib.CHKOUT(__text + 5696 /* "DISTIM" */, 6);
         return;
     }
 }

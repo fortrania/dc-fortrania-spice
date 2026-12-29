@@ -334,25 +334,25 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int blank = 0;
         int slash = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* word = _locals;
-        byte* dir = _locals + 255;
+        byte* word = __locals;
+        byte* dir = __locals + 255;
         int inlen = 0;
         int wrdlen = 0;
         int dirlen = 0;
         int outlen = 0;
         int keep = 0;
         int need = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -363,18 +363,18 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 34464 /* "EXPFNM_1" */, 8);
+            _SpiceLib._CHKIN_core(__text + 34464 /* "EXPFNM_1" */, 8);
         }
 
         //
         // If the input filename is blank, that's an error.
         //
-        if (IsEqual(infil, infil_len, _text + 48 /* " " */, 1))
+        if (IsEqual(infil, infil_len, __text + 48 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 34480 /* "The input filename '#' was blank." */, 33);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, infil, infil_len);
-            _SpiceLib.SIGERR(_text + 34520 /* "SPICE(BADFILENAME)" */, 18);
-            _SpiceLib._CHKOUT_core(_text + 34464 /* "EXPFNM_1" */, 8);
+            _SpiceLib.SETMSG(__text + 34480 /* "The input filename '#' was blank." */, 33);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, infil, infil_len);
+            _SpiceLib.SIGERR(__text + 34520 /* "SPICE(BADFILENAME)" */, 18);
+            _SpiceLib._CHKOUT_core(__text + 34464 /* "EXPFNM_1" */, 8);
             return;
         }
 
@@ -382,21 +382,21 @@ public unsafe partial class Support
         // If there are blanks anywhere in the filename, SPICELIB
         // considers the filename to be invalid.
         //
-        blank = _SpiceLib.POS(infil, _SpiceLib.RTRIM(infil, infil_len), _text + 48 /* " " */, 1, Arg(&_i1, 1));
+        blank = _SpiceLib.POS(infil, _SpiceLib.RTRIM(infil, infil_len), __text + 48 /* " " */, 1, Arg(&__i1, 1));
 
         if (blank != 0)
         {
-            _SpiceLib.SETMSG(_text + 34544 /* "The input filename '#' had blank characters in it." */, 50);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, infil, infil_len);
-            _SpiceLib.SIGERR(_text + 34520 /* "SPICE(BADFILENAME)" */, 18);
-            _SpiceLib._CHKOUT_core(_text + 34464 /* "EXPFNM_1" */, 8);
+            _SpiceLib.SETMSG(__text + 34544 /* "The input filename '#' had blank characters in it." */, 50);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, infil, infil_len);
+            _SpiceLib.SIGERR(__text + 34520 /* "SPICE(BADFILENAME)" */, 18);
+            _SpiceLib._CHKOUT_core(__text + 34464 /* "EXPFNM_1" */, 8);
             return;
         }
 
         //
         // Look for a slash in the filename.
         //
-        slash = _SpiceLib.POS(infil, infil_len, _text + 1760 /* "/" */, 1, Arg(&_i1, 1));
+        slash = _SpiceLib.POS(infil, infil_len, __text + 1760 /* "/" */, 1, Arg(&__i1, 1));
 
         //
         // If we found a slash in a position other than the first
@@ -415,7 +415,7 @@ public unsafe partial class Support
             // the expanded filename. If it wasn't, just return the original
             // input filename.
             //
-            if (!IsEqual(dir, 255, _text + 48 /* " " */, 1))
+            if (!IsEqual(dir, 255, __text + 48 /* " " */, 1))
             {
                 Assign(outfil, outfil_len, infil, infil_len);
 
@@ -433,16 +433,16 @@ public unsafe partial class Support
                 //
                 if (need > outlen)
                 {
-                    _SpiceLib.SETMSG(_text + 34600 /* "The expanded filename for the input filename '#' exceeded the length of the output filename. The expanded name was # characters too long." */, 137);
-                    _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, infil, infil_len);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, Arg(&_i1, need - outlen));
-                    _SpiceLib.SIGERR(_text + 34744 /* "SPICE(STRINGTOOSMALL)" */, 21);
-                    _SpiceLib._CHKOUT_core(_text + 34464 /* "EXPFNM_1" */, 8);
+                    _SpiceLib.SETMSG(__text + 34600 /* "The expanded filename for the input filename '#' exceeded the length of the output filename. The expanded name was # characters too long." */, 137);
+                    _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, infil, infil_len);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, Arg(&__i1, need - outlen));
+                    _SpiceLib.SIGERR(__text + 34744 /* "SPICE(STRINGTOOSMALL)" */, 21);
+                    _SpiceLib._CHKOUT_core(__text + 34464 /* "EXPFNM_1" */, 8);
                     return;
                 }
                 else
                 {
-                    _SpiceLib._REPSUB_core(infil, infil_len, Arg(&_i1, 1), Arg(&_i2, slash - 1), dir, _SpiceLib.RTRIM(dir, 255), outfil, outfil_len);
+                    _SpiceLib._REPSUB_core(infil, infil_len, Arg(&__i1, 1), Arg(&__i2, slash - 1), dir, _SpiceLib.RTRIM(dir, 255), outfil, outfil_len);
                 }
             }
             else
@@ -461,13 +461,13 @@ public unsafe partial class Support
 
             _context.GetEnvironment(infil, infil_len, outfil, outfil_len);
 
-            if (IsEqual(outfil, outfil_len, _text + 48 /* " " */, 1))
+            if (IsEqual(outfil, outfil_len, __text + 48 /* " " */, 1))
             {
                 Assign(outfil, outfil_len, infil, infil_len);
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 34464 /* "EXPFNM_1" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 34464 /* "EXPFNM_1" */, 8);
         return;
     }
 
@@ -475,14 +475,14 @@ public unsafe partial class Support
     private void _EXPFNM_1_scoped(byte* infil, int infil_len, byte* outfil, int outfil_len)
     {
         // EXPFNM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EXPFNM_1_core(infil, infil_len, outfil, outfil_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

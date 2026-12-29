@@ -171,27 +171,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int cdscsz = 11;
         const int cnamsz = 32;
-        byte* _locals = _region.Start + 144;
+        byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* cname = _locals;
+        byte* cname = __locals;
         int dscbas = 0;
         int i = 0;
         int mbase = 0;
         int nambas = 0;
         int ncols = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Use discovery check-in.
@@ -221,14 +221,14 @@ public unsafe partial class SpiceLib
             // Get the character base address of the column name from the
             // current descriptor.
             //
-            DASRDI(handle, Arg(&_i1, dscbas + 1), Arg(&_i2, dscbas + cdscsz), coldsc);
+            DASRDI(handle, Arg(&__i1, dscbas + 1), Arg(&__i2, dscbas + cdscsz), coldsc);
 
             nambas = coldsc[4];
 
             //
             // Look up the name and compare.
             //
-            DASRDC(handle, Arg(&_i1, nambas + 1), Arg(&_i2, nambas + cnamsz), Arg(&_i3, 1), Arg(&_i4, cnamsz), cname, 32);
+            DASRDC(handle, Arg(&__i1, nambas + 1), Arg(&__i2, nambas + cnamsz), Arg(&__i3, 1), Arg(&__i4, cnamsz), cname, 32);
 
             if (EQSTR(cname, 32, column, column_len))
             {
@@ -242,13 +242,13 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            _CHKIN_core(_text + 180096 /* "ZZEKCDSC" */, 8);
-            SETMSG(_text + 180112 /* "Descriptor for column # was not found. Segment base = #; file = #." */, 66);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, column_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &mbase);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 180096 /* "ZZEKCDSC" */, 8);
+            _CHKIN_core(__text + 180096 /* "ZZEKCDSC" */, 8);
+            SETMSG(__text + 180112 /* "Descriptor for column # was not found. Segment base = #; file = #." */, 66);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, column_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &mbase);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 180096 /* "ZZEKCDSC" */, 8);
             return;
         }
     }
@@ -257,14 +257,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKCDSC_scoped(int* handle, int* segdsc, byte* column, int column_len, int* coldsc)
     {
         // ZZEKCDSC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKCDSC_core(handle, segdsc, column, column_len, coldsc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,17 +33,17 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PLTNP()
     {
-        byte* _state = _stateMemory.Allocate(1304);
-        int* next = (int*)(_state + 1256);
-        int* pred = (int*)(_state + 1268);
+        byte* __state = _stateMemory.Allocate(1304);
+        int* next = (int*)(__state + 1256);
+        int* pred = (int*)(__state + 1268);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
         pred[0] = 3;
         pred[1] = 1;
         pred[2] = 2;
-        _state_F_PLTNP = _state;
-        return _state;
+        _state_F_PLTNP = __state;
+        return __state;
     }
 
     // $Procedure F_PLTNP ( PLTNP tests )
@@ -167,7 +167,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
         const int nshape = 5;
         const int nscale = 8;
@@ -180,53 +180,53 @@ public unsafe partial class TSpiceMain
         const double tight = 1E-12;
         const double loose = 1E-05;
         const double medtol = 1E-09;
-        byte* _state = _state_F_PLTNP;
-        if (_state == null)
+        byte* __state = _state_F_PLTNP;
+        if (__state == null)
         {
-            _state = _load_F_PLTNP();
+            __state = _load_F_PLTNP();
         }
-        byte* title = _state + 0;
-        double* alt = (double*)(_state + 256);
-        double* angle = (double*)(_state + 264);
-        double* dist = (double*)(_state + 272);
-        double* dir = (double*)(_state + 280);
-        double* edge = (double*)(_state + 304);
-        double* edgnml = (double*)(_state + 376);
-        double* l = (double*)(_state + 448);
-        double* normal = (double*)(_state + 456);
-        double* pnear = (double*)(_state + 480);
-        double* offset = (double*)(_state + 504);
-        double* point = (double*)(_state + 528);
-        double* r = (double*)(_state + 552);
-        double* s = (double*)(_state + 560);
-        double* scale = (double*)(_state + 568);
-        double* sep = (double*)(_state + 576);
-        double* shapes = (double*)(_state + 584);
-        double* tol = (double*)(_state + 944);
-        double* uedge = (double*)(_state + 952);
-        double* v1 = (double*)(_state + 976);
-        double* v2 = (double*)(_state + 1000);
-        double* v3 = (double*)(_state + 1024);
-        double* vtemp = (double*)(_state + 1048);
-        double* xdist = (double*)(_state + 1072);
-        double* xform = (double*)(_state + 1080);
-        double* xpnear = (double*)(_state + 1152);
-        double* xshape = (double*)(_state + 1176);
-        int* altix = (int*)(_state + 1248);
-        int* i = (int*)(_state + 1252);
-        int* next = (int*)(_state + 1256);
-        int* pred = (int*)(_state + 1268);
-        int* rix = (int*)(_state + 1280);
-        int* scalix = (int*)(_state + 1284);
-        int* shapix = (int*)(_state + 1288);
-        int* uix = (int*)(_state + 1292);
-        int* vix = (int*)(_state + 1296);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* alt = (double*)(__state + 256);
+        double* angle = (double*)(__state + 264);
+        double* dist = (double*)(__state + 272);
+        double* dir = (double*)(__state + 280);
+        double* edge = (double*)(__state + 304);
+        double* edgnml = (double*)(__state + 376);
+        double* l = (double*)(__state + 448);
+        double* normal = (double*)(__state + 456);
+        double* pnear = (double*)(__state + 480);
+        double* offset = (double*)(__state + 504);
+        double* point = (double*)(__state + 528);
+        double* r = (double*)(__state + 552);
+        double* s = (double*)(__state + 560);
+        double* scale = (double*)(__state + 568);
+        double* sep = (double*)(__state + 576);
+        double* shapes = (double*)(__state + 584);
+        double* tol = (double*)(__state + 944);
+        double* uedge = (double*)(__state + 952);
+        double* v1 = (double*)(__state + 976);
+        double* v2 = (double*)(__state + 1000);
+        double* v3 = (double*)(__state + 1024);
+        double* vtemp = (double*)(__state + 1048);
+        double* xdist = (double*)(__state + 1072);
+        double* xform = (double*)(__state + 1080);
+        double* xpnear = (double*)(__state + 1152);
+        double* xshape = (double*)(__state + 1176);
+        int* altix = (int*)(__state + 1248);
+        int* i = (int*)(__state + 1252);
+        int* next = (int*)(__state + 1256);
+        int* pred = (int*)(__state + 1268);
+        int* rix = (int*)(__state + 1280);
+        int* scalix = (int*)(__state + 1284);
+        int* shapix = (int*)(__state + 1288);
+        int* uix = (int*)(__state + 1292);
+        int* vix = (int*)(__state + 1296);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double alt_value = *alt;
         double l_value = *l;
@@ -256,7 +256,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.TOPEN(_text + 272560 /* "F_PLTNP" */, 7);
+        _TestUtil.TOPEN(__text + 272560 /* "F_PLTNP" */, 7);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -279,7 +279,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272568 /* "Degenerate case: plate is a single point." */, 41);
+        Assign(title, 255, __text + 272568 /* "Degenerate case: plate is a single point." */, 41);
 
         *alt = alt_value;
         *l = l_value;
@@ -307,11 +307,11 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v1);
         _SpiceLib.VEQU(v1, v2);
         _SpiceLib.VEQU(v1, v3);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), point);
 
         _SpiceLib.VEQU(v1, xpnear);
         *xdist = 5.0;
@@ -329,7 +329,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -356,7 +356,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -381,7 +381,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -398,7 +398,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272616 /* "Degenerate case: plate is a single point. Input point coincides with plate." */, 75);
+        Assign(title, 255, __text + 272616 /* "Degenerate case: plate is a single point. Input point coincides with plate." */, 75);
 
         *alt = alt_value;
         *l = l_value;
@@ -426,7 +426,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v1);
         _SpiceLib.VEQU(v1, v2);
         _SpiceLib.VEQU(v1, v3);
 
@@ -448,7 +448,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -475,7 +475,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3432 /* "~" */, 1, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3432 /* "~" */, 1, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -500,7 +500,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 252000 /* "~~" */, 2, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 252000 /* "~~" */, 2, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -517,7 +517,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272696 /* "Degenerate case: plate is a line segment bounded by V1 and V2." */, 62);
+        Assign(title, 255, __text + 272696 /* "Degenerate case: plate is a line segment bounded by V1 and V2." */, 62);
 
         *alt = alt_value;
         *l = l_value;
@@ -545,12 +545,12 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 6.0), Arg(&_d2, 8.0), Arg(&_d3, 10.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 6.0), Arg(&__d2, 8.0), Arg(&__d3, 10.0), v2);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v1, Arg(&_d2, 0.5), v2, v3);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v1, Arg(&__d2, 0.5), v2, v3);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), point);
 
         _SpiceLib.VEQU(v1, xpnear);
         *xdist = 5.0;
@@ -568,7 +568,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -620,7 +620,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -637,7 +637,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272760 /* "Degenerate case: plate is a line segment bounded by V1 and V2. Input point is interior of segment. " */, 99);
+        Assign(title, 255, __text + 272760 /* "Degenerate case: plate is a line segment bounded by V1 and V2. Input point is interior of segment. " */, 99);
 
         *alt = alt_value;
         *l = l_value;
@@ -665,12 +665,12 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 6.0), Arg(&_d2, 8.0), Arg(&_d3, 10.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 6.0), Arg(&__d2, 8.0), Arg(&__d3, 10.0), v2);
 
         _SpiceLib.VEQU(v2, v3);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v1, Arg(&_d2, 0.5), v2, point);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v1, Arg(&__d2, 0.5), v2, point);
 
         _SpiceLib.VEQU(point, xpnear);
         *xdist = 0.0;
@@ -688,7 +688,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -715,7 +715,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -740,7 +740,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -757,7 +757,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272864 /* "Degenerate case: plate is a line segment bounded by V1 and V3." */, 62);
+        Assign(title, 255, __text + 272864 /* "Degenerate case: plate is a line segment bounded by V1 and V3." */, 62);
 
         *alt = alt_value;
         *l = l_value;
@@ -785,12 +785,12 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 6.0), Arg(&_d2, 8.0), Arg(&_d3, 10.0), v3);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 6.0), Arg(&__d2, 8.0), Arg(&__d3, 10.0), v3);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v1, Arg(&_d2, 0.5), v3, v2);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v1, Arg(&__d2, 0.5), v3, v2);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), point);
 
         _SpiceLib.VEQU(v1, xpnear);
         *xdist = 5.0;
@@ -808,7 +808,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -835,7 +835,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -860,7 +860,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -877,7 +877,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272928 /* "Degenerate case: plate is a line segment bounded by V1 and V3. Input point is interior of segment. " */, 99);
+        Assign(title, 255, __text + 272928 /* "Degenerate case: plate is a line segment bounded by V1 and V3. Input point is interior of segment. " */, 99);
 
         *alt = alt_value;
         *l = l_value;
@@ -905,12 +905,12 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 6.0), Arg(&_d2, 8.0), Arg(&_d3, 10.0), v3);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 6.0), Arg(&__d2, 8.0), Arg(&__d3, 10.0), v3);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v1, Arg(&_d2, 0.5), v3, v2);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v1, Arg(&__d2, 0.5), v3, v2);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v1, Arg(&_d2, 0.5), v2, point);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v1, Arg(&__d2, 0.5), v2, point);
 
         _SpiceLib.VEQU(point, xpnear);
         *xdist = 0.0;
@@ -928,7 +928,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -955,7 +955,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -980,7 +980,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -997,7 +997,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273032 /* "Degenerate case: plate is a line segment bounded by V2 and V3." */, 62);
+        Assign(title, 255, __text + 273032 /* "Degenerate case: plate is a line segment bounded by V2 and V3." */, 62);
 
         *alt = alt_value;
         *l = l_value;
@@ -1025,12 +1025,12 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, 6.0), Arg(&_d2, 8.0), Arg(&_d3, 10.0), v3);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 6.0), Arg(&__d2, 8.0), Arg(&__d3, 10.0), v3);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v2, Arg(&_d2, 0.5), v3, v1);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v2, Arg(&__d2, 0.5), v3, v1);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), point);
 
         _SpiceLib.VEQU(v2, xpnear);
         *xdist = 5.0;
@@ -1048,7 +1048,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1075,7 +1075,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1100,7 +1100,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1117,7 +1117,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273096 /* "Degenerate case: plate is a line segment bounded by V2 and V3. Input point is interior of segment. " */, 99);
+        Assign(title, 255, __text + 273096 /* "Degenerate case: plate is a line segment bounded by V2 and V3. Input point is interior of segment. " */, 99);
 
         *alt = alt_value;
         *l = l_value;
@@ -1145,12 +1145,12 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, 6.0), Arg(&_d2, 8.0), Arg(&_d3, 10.0), v3);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 6.0), Arg(&__d2, 8.0), Arg(&__d3, 10.0), v3);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v2, Arg(&_d2, 0.5), v3, v1);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v2, Arg(&__d2, 0.5), v3, v1);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), v2, Arg(&_d2, 0.5), v3, point);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), v2, Arg(&__d2, 0.5), v3, point);
 
         _SpiceLib.VEQU(point, xpnear);
         *xdist = 0.0;
@@ -1168,7 +1168,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1195,7 +1195,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1220,7 +1220,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1249,7 +1249,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273200 /* "Trivial case: plate is in X-Y plane; point is on +Z axis." */, 57);
+        Assign(title, 255, __text + 273200 /* "Trivial case: plate is in X-Y plane; point is on +Z axis." */, 57);
 
         *alt = alt_value;
         *l = l_value;
@@ -1277,12 +1277,12 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), v3);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), v3);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), point);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), xpnear);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), xpnear);
 
         *xdist = 3.0;
 
@@ -1299,7 +1299,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1326,7 +1326,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1351,7 +1351,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1372,7 +1372,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273264 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is below (in the -Y sense) the bottom edge of the plate." */, 124);
+        Assign(title, 255, __text + 273264 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is below (in the -Y sense) the bottom edge of the plate." */, 124);
 
         *alt = alt_value;
         *l = l_value;
@@ -1400,8 +1400,8 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), point);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), xpnear);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), xpnear);
 
         *xdist = Math.Sqrt(10.0);
 
@@ -1418,7 +1418,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1445,7 +1445,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1470,7 +1470,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1487,7 +1487,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273392 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is below the bottom edge of the plate and shifted in the -X direction." */, 138);
+        Assign(title, 255, __text + 273392 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is below the bottom edge of the plate and shifted in the -X direction." */, 138);
 
         *alt = alt_value;
         *l = l_value;
@@ -1515,7 +1515,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, -2.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, -2.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), point);
         _SpiceLib.VEQU(v1, xpnear);
 
         *xdist = Math.Sqrt(11.0);
@@ -1533,7 +1533,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1560,7 +1560,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1585,7 +1585,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1602,7 +1602,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273536 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is below the bottom edge of the plate and shifted in the +X direction." */, 138);
+        Assign(title, 255, __text + 273536 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is below the bottom edge of the plate and shifted in the +X direction." */, 138);
 
         *alt = alt_value;
         *l = l_value;
@@ -1630,7 +1630,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), point);
         _SpiceLib.VEQU(v2, xpnear);
 
         *xdist = Math.Sqrt(11.0);
@@ -1648,7 +1648,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1675,7 +1675,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1700,7 +1700,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1717,7 +1717,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273680 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the bottom edge of the plate but below outward normal to the left edge emanating from the lower left corner." */, 203);
+        Assign(title, 255, __text + 273680 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the bottom edge of the plate but below outward normal to the left edge emanating from the lower left corner." */, 203);
 
         *alt = alt_value;
         *l = l_value;
@@ -1745,7 +1745,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, -4.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, -4.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), point);
         _SpiceLib.VEQU(v1, xpnear);
 
         *xdist = Math.Sqrt(19.0);
@@ -1763,7 +1763,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1790,7 +1790,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1815,7 +1815,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1832,7 +1832,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 273888 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the bottom edge of the plate but below outward normal to the right edge emanating from the lower right corner." */, 205);
+        Assign(title, 255, __text + 273888 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the bottom edge of the plate but below outward normal to the right edge emanating from the lower right corner." */, 205);
 
         *alt = alt_value;
         *l = l_value;
@@ -1860,7 +1860,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), point);
         _SpiceLib.VEQU(v2, xpnear);
 
         *xdist = Math.Sqrt(19.0);
@@ -1878,7 +1878,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1905,7 +1905,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1930,7 +1930,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -1947,7 +1947,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 274096 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the left edge emanating from the lower left corner." */, 147);
+        Assign(title, 255, __text + 274096 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the left edge emanating from the lower left corner." */, 147);
 
         *alt = alt_value;
         *l = l_value;
@@ -1975,7 +1975,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, -3.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, -3.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), point);
         _SpiceLib.VEQU(v1, xpnear);
 
         *xdist = Math.Sqrt(14.0);
@@ -1993,7 +1993,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2020,7 +2020,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2045,7 +2045,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2062,7 +2062,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 274248 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the right edge emanating from the lower right corner." */, 149);
+        Assign(title, 255, __text + 274248 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the right edge emanating from the lower right corner." */, 149);
 
         *alt = alt_value;
         *l = l_value;
@@ -2090,7 +2090,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), point);
         _SpiceLib.VEQU(v2, xpnear);
 
         *xdist = Math.Sqrt(14.0);
@@ -2108,7 +2108,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2135,7 +2135,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2160,7 +2160,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2177,7 +2177,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 274400 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the outward normal to the left edge emanating from the lower left corner." */, 168);
+        Assign(title, 255, __text + 274400 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the outward normal to the left edge emanating from the lower left corner." */, 168);
 
         *alt = alt_value;
         *l = l_value;
@@ -2205,13 +2205,13 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 1.0), Arg(&_d3, 0.0), offset);
+        _SpiceLib.VPACK(Arg(&__d1, 0.5), Arg(&__d2, 1.0), Arg(&__d3, 0.0), offset);
 
         _SpiceLib.VADD(v1, offset, xpnear);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), normal);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), v1, Arg(&_d2, 1.0), offset, Arg(&_d3, 2.0), normal, point);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), v1, Arg(&__d2, 1.0), offset, Arg(&__d3, 2.0), normal, point);
 
         point[2] = 3.0;
 
@@ -2230,7 +2230,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2257,7 +2257,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2282,7 +2282,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2299,7 +2299,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 274576 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the outward normal to the right edge emanating from the lower right corner." */, 170);
+        Assign(title, 255, __text + 274576 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense) the outward normal to the right edge emanating from the lower right corner." */, 170);
 
         *alt = alt_value;
         *l = l_value;
@@ -2327,13 +2327,13 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, -0.5), Arg(&_d2, 1.0), Arg(&_d3, 0.0), offset);
+        _SpiceLib.VPACK(Arg(&__d1, -0.5), Arg(&__d2, 1.0), Arg(&__d3, 0.0), offset);
 
         _SpiceLib.VADD(v2, offset, xpnear);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), normal);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), v2, Arg(&_d2, 1.0), offset, Arg(&_d3, 2.0), normal, point);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), v2, Arg(&__d2, 1.0), offset, Arg(&__d3, 2.0), normal, point);
 
         point[2] = 3.0;
 
@@ -2352,7 +2352,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2379,7 +2379,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2404,7 +2404,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2421,7 +2421,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 274752 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the left edge emanating from the top (in the +Y sense) vertex." */, 158);
+        Assign(title, 255, __text + 274752 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the left edge emanating from the top (in the +Y sense) vertex." */, 158);
 
         *alt = alt_value;
         *l = l_value;
@@ -2451,9 +2451,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VEQU(v3, xpnear);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), normal);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), v3, Arg(&_d2, 2.0), normal, point);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), v3, Arg(&__d2, 2.0), normal, point);
 
         point[2] = 3.0;
 
@@ -2472,7 +2472,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2499,7 +2499,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2524,7 +2524,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2541,7 +2541,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 274912 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the right edge emanating from the top (in the +Y sense) vertex." */, 159);
+        Assign(title, 255, __text + 274912 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is on the outward normal to the right edge emanating from the top (in the +Y sense) vertex." */, 159);
 
         *alt = alt_value;
         *l = l_value;
@@ -2571,9 +2571,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VEQU(v3, xpnear);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), normal);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), v3, Arg(&_d2, 2.0), normal, point);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), v3, Arg(&__d2, 2.0), normal, point);
 
         point[2] = 3.0;
 
@@ -2592,7 +2592,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2619,7 +2619,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2644,7 +2644,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2661,7 +2661,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 275072 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense)the outward normal to the left edge emanating from the top (in the +Y sense) vertex." */, 178);
+        Assign(title, 255, __text + 275072 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense)the outward normal to the left edge emanating from the top (in the +Y sense) vertex." */, 178);
 
         *alt = alt_value;
         *l = l_value;
@@ -2691,9 +2691,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VEQU(v3, xpnear);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), normal);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), v3, Arg(&_d2, 2.0), normal, point);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), v3, Arg(&__d2, 2.0), normal, point);
 
         point[1] = point[1] + 1.0;
         point[2] = 3.0;
@@ -2713,7 +2713,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2740,7 +2740,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2765,7 +2765,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2782,7 +2782,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 275256 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense)the outward normal to the right edge emanating from the top (in the +Y sense) vertex." */, 179);
+        Assign(title, 255, __text + 275256 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense)the outward normal to the right edge emanating from the top (in the +Y sense) vertex." */, 179);
 
         *alt = alt_value;
         *l = l_value;
@@ -2812,9 +2812,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VEQU(v3, xpnear);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), normal);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), v3, Arg(&_d2, 2.0), normal, point);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), v3, Arg(&__d2, 2.0), normal, point);
 
         point[1] = point[1] + 1.0;
         point[2] = 3.0;
@@ -2834,7 +2834,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2861,7 +2861,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2886,7 +2886,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2903,7 +2903,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 275440 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense)the top vertex." */, 109);
+        Assign(title, 255, __text + 275440 /* "Exterior case: plate is in X-Y plane; X-Y plane projection of point is above (in the +Y sense)the top vertex." */, 109);
 
         *alt = alt_value;
         *l = l_value;
@@ -2931,7 +2931,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 3.0), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 3.0), Arg(&__d3, 3.0), point);
 
         _SpiceLib.VEQU(v3, xpnear);
 
@@ -2950,7 +2950,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -2977,7 +2977,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3002,7 +3002,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3025,7 +3025,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 275552 /* "Interior case: plate is in X-Y plane; X-Y plane projection of point is below (in the -Y sense)the top vertex." */, 109);
+        Assign(title, 255, __text + 275552 /* "Interior case: plate is in X-Y plane; X-Y plane projection of point is below (in the -Y sense)the top vertex." */, 109);
 
         *alt = alt_value;
         *l = l_value;
@@ -3053,7 +3053,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.9), Arg(&_d3, 3.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.9), Arg(&__d3, 3.0), point);
 
         _SpiceLib.VEQU(point, xpnear);
         xpnear[2] = 0.0;
@@ -3073,7 +3073,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3100,7 +3100,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3125,7 +3125,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3142,7 +3142,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 275664 /* "Interior case: plate is in X-Y plane; X-Y plane projection of point is above (in the -Y sense)and to the right of the lower left vertex." */, 136);
+        Assign(title, 255, __text + 275664 /* "Interior case: plate is in X-Y plane; X-Y plane projection of point is above (in the -Y sense)and to the right of the lower left vertex." */, 136);
 
         *alt = alt_value;
         *l = l_value;
@@ -3170,7 +3170,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.1), Arg(&_d2, 0.1), Arg(&_d3, 3.0), offset);
+        _SpiceLib.VPACK(Arg(&__d1, 0.1), Arg(&__d2, 0.1), Arg(&__d3, 3.0), offset);
 
         _SpiceLib.VADD(v1, offset, point);
 
@@ -3192,7 +3192,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3219,7 +3219,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3244,7 +3244,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3261,7 +3261,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 275808 /* "Interior case: plate is in X-Y plane; X-Y plane projection of point is above (in the -Y sense)and to the left of the lower right vertex." */, 136);
+        Assign(title, 255, __text + 275808 /* "Interior case: plate is in X-Y plane; X-Y plane projection of point is above (in the -Y sense)and to the left of the lower right vertex." */, 136);
 
         *alt = alt_value;
         *l = l_value;
@@ -3289,7 +3289,7 @@ public unsafe partial class TSpiceMain
         shapix_value = *shapix;
         uix_value = *uix;
 
-        _SpiceLib.VPACK(Arg(&_d1, -0.1), Arg(&_d2, 0.1), Arg(&_d3, 3.0), offset);
+        _SpiceLib.VPACK(Arg(&__d1, -0.1), Arg(&__d2, 0.1), Arg(&__d3, 3.0), offset);
 
         _SpiceLib.VADD(v2, offset, point);
 
@@ -3311,7 +3311,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3338,7 +3338,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3363,7 +3363,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3388,7 +3388,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        Assign(title, 255, _text + 100784 /* "Setup" */, 5);
+        Assign(title, 255, __text + 100784 /* "Setup" */, 5);
 
         *alt = alt_value;
         *l = l_value;
@@ -3421,46 +3421,46 @@ public unsafe partial class TSpiceMain
         //
         //    Shape 1 is an acute triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[3]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &shapes[6]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &shapes[6]);
 
         //
         // Shape 2 is a right triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[9]);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[12]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &shapes[15]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[9]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[12]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &shapes[15]);
 
         //
         // Shape 3 is an obtuse triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -4.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[18]);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[21]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &shapes[24]);
+        _SpiceLib.VPACK(Arg(&__d1, -4.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[18]);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[21]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &shapes[24]);
 
         //
         // Shape 4 is a needle-like, acute triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[27]);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[30]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 10000.0), Arg(&_d3, 0.0), &shapes[33]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[27]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[30]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 10000.0), Arg(&__d3, 0.0), &shapes[33]);
 
         //
         // Shape 5 is an almost flat, obtuse triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -10000.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[36]);
-        _SpiceLib.VPACK(Arg(&_d1, 10000.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), &shapes[39]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &shapes[42]);
+        _SpiceLib.VPACK(Arg(&__d1, -10000.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[36]);
+        _SpiceLib.VPACK(Arg(&__d1, 10000.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), &shapes[39]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &shapes[42]);
 
         //
         // Create an offset vector and a transformation; we'll use
         // these to move the shapes away from the origin and from
         // the X-Y plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -17.0), Arg(&_d2, 13.0), Arg(&_d3, 23.0), offset);
+        _SpiceLib.VPACK(Arg(&__d1, -17.0), Arg(&__d2, 13.0), Arg(&__d3, 23.0), offset);
 
-        _SpiceLib.EUL2M(Arg(&_d1, 30.0 * _SpiceLib.RPD()), Arg(&_d2, -(10.0 * _SpiceLib.RPD())), Arg(&_d3, 70.0 * _SpiceLib.RPD()), Arg(&_i1, 3), Arg(&_i2, 2), Arg(&_i3, 3), xform);
+        _SpiceLib.EUL2M(Arg(&__d1, 30.0 * _SpiceLib.RPD()), Arg(&__d2, -(10.0 * _SpiceLib.RPD())), Arg(&__d3, 70.0 * _SpiceLib.RPD()), Arg(&__i1, 3), Arg(&__i2, 2), Arg(&__i3, 3), xform);
 
         *alt = alt_value;
         *l = l_value;
@@ -3474,7 +3474,7 @@ public unsafe partial class TSpiceMain
         *scalix = scalix_value;
         *shapix = shapix_value;
         *uix = uix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         l_value = *l;
         r_value = *r;
@@ -3595,7 +3595,7 @@ public unsafe partial class TSpiceMain
                             *scalix = scalix_value;
                             *shapix = shapix_value;
                             *uix = uix_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             alt_value = *alt;
                             l_value = *l;
                             r_value = *r;
@@ -3629,30 +3629,30 @@ public unsafe partial class TSpiceMain
                                 //
                                 r_value = scale_value * (Math.Pow(10.0, (2.0 * (rix_value - minr))));
 
-                                Assign(title, 255, _text + 275952 /* "Near point should be vertex #: SHAPIX = #; SCALIX = #; ALTIX = #; VIX = #; UIX = #, RIX = #; R   = #; ALT = #." */, 110);
+                                Assign(title, 255, __text + 275952 /* "Near point should be vertex #: SHAPIX = #; SCALIX = #; ALTIX = #; VIX = #; UIX = #, RIX = #; R   = #; ALT = #." */, 110);
 
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, vix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, vix, title, 255);
                                 *shapix = shapix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, shapix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, shapix, title, 255);
                                 shapix_value = *shapix;
                                 *scalix = scalix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, scalix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, scalix, title, 255);
                                 scalix_value = *scalix;
                                 *altix = altix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, altix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, altix, title, 255);
                                 altix_value = *altix;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, vix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, vix, title, 255);
                                 *uix = uix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, uix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, uix, title, 255);
                                 uix_value = *uix;
                                 *rix = rix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, rix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, rix, title, 255);
                                 rix_value = *rix;
                                 *r = r_value;
-                                _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, r, Arg(&_i1, 14), title, 255);
+                                _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, r, Arg(&__i1, 14), title, 255);
                                 r_value = *r;
                                 *alt = alt_value;
-                                _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, alt, Arg(&_i1, 14), title, 255);
+                                _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, alt, Arg(&__i1, 14), title, 255);
                                 alt_value = *alt;
                                 *alt = alt_value;
                                 *l = l_value;
@@ -3666,7 +3666,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -3711,7 +3711,7 @@ public unsafe partial class TSpiceMain
                                 //
                                 *alt = alt_value;
                                 *r = r_value;
-                                _SpiceLib.VLCOM3(Arg(&_d1, 1.0), &xshape[*vix * 3 - 3], r, dir, alt, normal, point);
+                                _SpiceLib.VLCOM3(Arg(&__d1, 1.0), &xshape[*vix * 3 - 3], r, dir, alt, normal, point);
                                 alt_value = *alt;
                                 r_value = *r;
                                 *alt = alt_value;
@@ -3726,7 +3726,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -3757,7 +3757,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -3798,7 +3798,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+                                _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -3840,7 +3840,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, &xshape[*vix * 3 - 3], Arg(&_i1, 3), tol, ok);
+                                _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, &xshape[*vix * 3 - 3], Arg(&__i1, 3), tol, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -3874,32 +3874,32 @@ public unsafe partial class TSpiceMain
                                 //
                                 s_value = l_value * ((double)uix_value / (double)nu);
 
-                                Assign(title, 255, _text + 276064 /* "Near point should be on the edge: SHAPIX = #; SCALIX = #; ALTIX = #; VIX = #; UIX = #, RIX = #; R   = #; S = #; ALT = #." */, 120);
+                                Assign(title, 255, __text + 276064 /* "Near point should be on the edge: SHAPIX = #; SCALIX = #; ALTIX = #; VIX = #; UIX = #, RIX = #; R   = #; S = #; ALT = #." */, 120);
 
                                 *shapix = shapix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, shapix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, shapix, title, 255);
                                 shapix_value = *shapix;
                                 *scalix = scalix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, scalix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, scalix, title, 255);
                                 scalix_value = *scalix;
                                 *altix = altix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, altix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, altix, title, 255);
                                 altix_value = *altix;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, vix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, vix, title, 255);
                                 *uix = uix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, uix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, uix, title, 255);
                                 uix_value = *uix;
                                 *rix = rix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, rix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, rix, title, 255);
                                 rix_value = *rix;
                                 *r = r_value;
-                                _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, r, Arg(&_i1, 14), title, 255);
+                                _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, r, Arg(&__i1, 14), title, 255);
                                 r_value = *r;
                                 *s = s_value;
-                                _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, s, Arg(&_i1, 14), title, 255);
+                                _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, s, Arg(&__i1, 14), title, 255);
                                 s_value = *s;
                                 *alt = alt_value;
-                                _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, alt, Arg(&_i1, 14), title, 255);
+                                _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, alt, Arg(&__i1, 14), title, 255);
                                 alt_value = *alt;
                                 *alt = alt_value;
                                 *l = l_value;
@@ -3913,7 +3913,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -3972,7 +3972,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -3991,7 +3991,7 @@ public unsafe partial class TSpiceMain
                                 //
                                 *r = r_value;
                                 *s = s_value;
-                                _SpiceLib.VLCOM3(Arg(&_d1, 1.0), &xshape[*vix * 3 - 3], r, &edgnml[*vix * 3 - 3], s, uedge, vtemp);
+                                _SpiceLib.VLCOM3(Arg(&__d1, 1.0), &xshape[*vix * 3 - 3], r, &edgnml[*vix * 3 - 3], s, uedge, vtemp);
                                 r_value = *r;
                                 s_value = *s;
                                 *alt = alt_value;
@@ -4006,7 +4006,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -4021,7 +4021,7 @@ public unsafe partial class TSpiceMain
                                 uix_value = *uix;
 
                                 *alt = alt_value;
-                                _SpiceLib.VLCOM(Arg(&_d1, 1.0), vtemp, alt, normal, point);
+                                _SpiceLib.VLCOM(Arg(&__d1, 1.0), vtemp, alt, normal, point);
                                 alt_value = *alt;
 
                                 //
@@ -4041,7 +4041,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -4093,7 +4093,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+                                _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -4135,7 +4135,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+                                _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -4160,26 +4160,26 @@ public unsafe partial class TSpiceMain
                                 //                       computed. We'll create the projection of the
                                 //                       point using linear combinations of the vertices.
                                 //
-                                Assign(title, 255, _text + 276192 /* "Near point should be in the interior of the triangle: SHAPIX = #; SCALIX = #; ALTIX = #; VIX = #; UIX = #, RIX = #; ALT = #. " */, 125);
+                                Assign(title, 255, __text + 276192 /* "Near point should be in the interior of the triangle: SHAPIX = #; SCALIX = #; ALTIX = #; VIX = #; UIX = #, RIX = #; ALT = #. " */, 125);
 
                                 *shapix = shapix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, shapix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, shapix, title, 255);
                                 shapix_value = *shapix;
                                 *scalix = scalix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, scalix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, scalix, title, 255);
                                 scalix_value = *scalix;
                                 *altix = altix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, altix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, altix, title, 255);
                                 altix_value = *altix;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, vix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, vix, title, 255);
                                 *uix = uix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, uix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, uix, title, 255);
                                 uix_value = *uix;
                                 *rix = rix_value;
-                                _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, rix, title, 255);
+                                _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, rix, title, 255);
                                 rix_value = *rix;
                                 *alt = alt_value;
-                                _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, alt, Arg(&_i1, 14), title, 255);
+                                _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, alt, Arg(&__i1, 14), title, 255);
                                 alt_value = *alt;
                                 *alt = alt_value;
                                 *l = l_value;
@@ -4193,7 +4193,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -4248,13 +4248,13 @@ public unsafe partial class TSpiceMain
                                 // is the expected near point. Use a convex
                                 // combination of the vertices.
                                 //
-                                _SpiceLib.VLCOM3(Arg(&_d1, 1.0 - s_value), &xshape[*vix * 3 - 3], Arg(&_d2, s_value * (1.0 - r_value)), &xshape[next[*vix - 1] * 3 - 3], Arg(&_d3, s_value * r_value), &xshape[pred[*vix - 1] * 3 - 3], xpnear);
+                                _SpiceLib.VLCOM3(Arg(&__d1, 1.0 - s_value), &xshape[*vix * 3 - 3], Arg(&__d2, s_value * (1.0 - r_value)), &xshape[next[*vix - 1] * 3 - 3], Arg(&__d3, s_value * r_value), &xshape[pred[*vix - 1] * 3 - 3], xpnear);
 
                                 //
                                 // Generate the point.
                                 //
                                 *alt = alt_value;
-                                _SpiceLib.VLCOM(Arg(&_d1, 1.0), xpnear, alt, normal, point);
+                                _SpiceLib.VLCOM(Arg(&__d1, 1.0), xpnear, alt, normal, point);
                                 alt_value = *alt;
 
                                 //
@@ -4274,7 +4274,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -4327,7 +4327,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+                                _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;
@@ -4369,7 +4369,7 @@ public unsafe partial class TSpiceMain
                                 *scalix = scalix_value;
                                 *shapix = shapix_value;
                                 *uix = uix_value;
-                                _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+                                _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
                                 alt_value = *alt;
                                 l_value = *l;
                                 r_value = *r;

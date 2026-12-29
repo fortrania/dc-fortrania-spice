@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKSCA()
     {
-        byte* _state = _stateMemory.Allocate(10000064);
-        int* first = (int*)(_state + 10000060);
+        byte* __state = _stateMemory.Allocate(10000064);
+        int* first = (int*)(__state + 10000060);
         first[0] = 1;
-        _state_ZZEKSCA = _state;
-        return _state;
+        _state_ZZEKSCA = __state;
+        return __state;
     }
 
     // $Procedure      ZZEKSCA ( EK, scratch area )
@@ -318,7 +318,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -329,27 +329,27 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 191384 /* "ZZEKSCA" */, 7);
+            CHKIN(__text + 191384 /* "ZZEKSCA" */, 7);
         }
 
         //
         // This routine should never be called directly.
         //
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 191384 /* "ZZEKSCA" */, 7);
+        CHKOUT(__text + 191384 /* "ZZEKSCA" */, 7);
         return;
     }
 
     // $Procedure    ZZEKSTOP  ( EK scratch area, stack top )
     public void ZZEKSTOP(int* top)
     {
-        byte* _state = _state_ZZEKSCA;
-        if (_state == null)
+        byte* __state = _state_ZZEKSCA;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCA();
+            __state = _load_ZZEKSCA();
         }
-        int* t = (int*)(_state + 10000056);
+        int* t = (int*)(__state + 10000056);
 
         // $ Abstract
         //
@@ -470,25 +470,25 @@ public unsafe partial class SpiceLib
     public void ZZEKSPSH(int* n, int* idata)
     {
         const int memsiz = 2500000;
-        byte* _state = _state_ZZEKSCA;
-        if (_state == null)
+        byte* __state = _state_ZZEKSCA;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCA();
+            __state = _load_ZZEKSCA();
         }
-        int* b = (int*)(_state + 0);
-        int* e = (int*)(_state + 8);
-        int* i = (int*)(_state + 12);
-        int* lastc = (int*)(_state + 16);
-        int* lastd = (int*)(_state + 20);
-        int* lasti = (int*)(_state + 24);
-        int* numadd = (int*)(_state + 28);
-        int* remain = (int*)(_state + 40);
-        int* rt = (int*)(_state + 44);
-        int* scrhan = (int*)(_state + 48);
-        int* scrtch = (int*)(_state + 52);
-        int* start = (int*)(_state + 10000052);
-        int* t = (int*)(_state + 10000056);
-        int* first = (int*)(_state + 10000060);
+        int* b = (int*)(__state + 0);
+        int* e = (int*)(__state + 8);
+        int* i = (int*)(__state + 12);
+        int* lastc = (int*)(__state + 16);
+        int* lastd = (int*)(__state + 20);
+        int* lasti = (int*)(__state + 24);
+        int* numadd = (int*)(__state + 28);
+        int* remain = (int*)(__state + 40);
+        int* rt = (int*)(__state + 44);
+        int* scrhan = (int*)(__state + 48);
+        int* scrtch = (int*)(__state + 52);
+        int* start = (int*)(__state + 10000052);
+        int* t = (int*)(__state + 10000056);
+        int* first = (int*)(__state + 10000060);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -679,8 +679,8 @@ public unsafe partial class SpiceLib
         {
             numadd_value = Math.Min(n_value, memsiz - t_value);
 
-            int _last1 = numadd_value;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = numadd_value;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 scrtch[t_value + i_value - 1] = idata[i_value - 1];
             }
@@ -796,25 +796,25 @@ public unsafe partial class SpiceLib
     // $Procedure    ZZEKSPOP  ( EK scratch area, pop data )
     public void ZZEKSPOP(int* n, int* idata)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int memsiz = 2500000;
-        byte* _state = _state_ZZEKSCA;
-        if (_state == null)
+        byte* __state = _state_ZZEKSCA;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCA();
+            __state = _load_ZZEKSCA();
         }
-        int* b = (int*)(_state + 0);
-        int* @base = (int*)(_state + 4);
-        int* e = (int*)(_state + 8);
-        int* i = (int*)(_state + 12);
-        int* numrd = (int*)(_state + 32);
-        int* rb = (int*)(_state + 36);
-        int* remain = (int*)(_state + 40);
-        int* scrhan = (int*)(_state + 48);
-        int* scrtch = (int*)(_state + 52);
-        int* start = (int*)(_state + 10000052);
-        int* t = (int*)(_state + 10000056);
-        int* first = (int*)(_state + 10000060);
+        int* b = (int*)(__state + 0);
+        int* @base = (int*)(__state + 4);
+        int* e = (int*)(__state + 8);
+        int* i = (int*)(__state + 12);
+        int* numrd = (int*)(__state + 32);
+        int* rb = (int*)(__state + 36);
+        int* remain = (int*)(__state + 40);
+        int* scrhan = (int*)(__state + 48);
+        int* scrtch = (int*)(__state + 52);
+        int* start = (int*)(__state + 10000052);
+        int* t = (int*)(__state + 10000056);
+        int* first = (int*)(__state + 10000060);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -988,12 +988,12 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 0)
         {
-            CHKIN(_text + 191392 /* "ZZEKSPOP" */, 8);
-            SETMSG(_text + 191408 /* "Pop count must be non-negative; call requests popping # elements." */, 65);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            CHKIN(__text + 191392 /* "ZZEKSPOP" */, 8);
+            SETMSG(__text + 191408 /* "Pop count must be non-negative; call requests popping # elements." */, 65);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 191392 /* "ZZEKSPOP" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 191392 /* "ZZEKSPOP" */, 8);
             *@base = @base_value;
             *i = i_value;
             *numrd = numrd_value;
@@ -1011,15 +1011,15 @@ public unsafe partial class SpiceLib
             // stack.
             //
 
-            CHKIN(_text + 191392 /* "ZZEKSPOP" */, 8);
-            SETMSG(_text + 191480 /* "EK stack pointer = #; call requests popping # items." */, 52);
+            CHKIN(__text + 191392 /* "ZZEKSPOP" */, 8);
+            SETMSG(__text + 191480 /* "EK stack pointer = #; call requests popping # items." */, 52);
             *t = t_value;
-            ERRINT(_text + 992 /* "#" */, 1, t);
+            ERRINT(__text + 992 /* "#" */, 1, t);
             t_value = *t;
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 191392 /* "ZZEKSPOP" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 191392 /* "ZZEKSPOP" */, 8);
             *@base = @base_value;
             *i = i_value;
             *numrd = numrd_value;
@@ -1040,8 +1040,8 @@ public unsafe partial class SpiceLib
         {
             numrd_value = Math.Min(n_value, memsiz - @base_value);
 
-            int _last1 = numrd_value;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = numrd_value;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 idata[i_value - 1] = scrtch[@base_value + i_value - 1];
             }
@@ -1098,15 +1098,15 @@ public unsafe partial class SpiceLib
     // $Procedure    ZZEKSDEC  ( EK scratch area, decrement stack pointer )
     public void ZZEKSDEC(int* n)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZEKSCA;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZEKSCA;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCA();
+            __state = _load_ZZEKSCA();
         }
-        int* scrhan = (int*)(_state + 48);
-        int* t = (int*)(_state + 10000056);
-        int* first = (int*)(_state + 10000060);
+        int* scrhan = (int*)(__state + 48);
+        int* t = (int*)(__state + 10000056);
+        int* first = (int*)(__state + 10000060);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int t_value = *t;
         int first_value = *first;
@@ -1252,11 +1252,11 @@ public unsafe partial class SpiceLib
         //
         if (*n < 0)
         {
-            CHKIN(_text + 191536 /* "ZZEKSDEC" */, 8);
-            SETMSG(_text + 191552 /* "Decrement value must be non-negative; call requests decrement by #." */, 67);
-            ERRINT(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 191536 /* "ZZEKSDEC" */, 8);
+            CHKIN(__text + 191536 /* "ZZEKSDEC" */, 8);
+            SETMSG(__text + 191552 /* "Decrement value must be non-negative; call requests decrement by #." */, 67);
+            ERRINT(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 191536 /* "ZZEKSDEC" */, 8);
             *t = t_value;
             *first = first_value;
             return;
@@ -1268,14 +1268,14 @@ public unsafe partial class SpiceLib
             // the current stack depth.
             //
 
-            CHKIN(_text + 191536 /* "ZZEKSDEC" */, 8);
-            SETMSG(_text + 191624 /* "EK stack pointer = #; call requests  decrement by #." */, 52);
+            CHKIN(__text + 191536 /* "ZZEKSDEC" */, 8);
+            SETMSG(__text + 191624 /* "EK stack pointer = #; call requests  decrement by #." */, 52);
             *t = t_value;
-            ERRINT(_text + 992 /* "#" */, 1, t);
+            ERRINT(__text + 992 /* "#" */, 1, t);
             t_value = *t;
-            ERRINT(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 191536 /* "ZZEKSDEC" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 191536 /* "ZZEKSDEC" */, 8);
             *t = t_value;
             *first = first_value;
             return;
@@ -1291,19 +1291,19 @@ public unsafe partial class SpiceLib
     // $Procedure    ZZEKSUPD  ( EK scratch area, update )
     public void ZZEKSUPD(int* beg, int* end, int* idata)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int memsiz = 2500000;
-        byte* _state = _state_ZZEKSCA;
-        if (_state == null)
+        byte* __state = _state_ZZEKSCA;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCA();
+            __state = _load_ZZEKSCA();
         }
-        int* i = (int*)(_state + 12);
-        int* scrhan = (int*)(_state + 48);
-        int* scrtch = (int*)(_state + 52);
-        int* t = (int*)(_state + 10000056);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* i = (int*)(__state + 12);
+        int* scrhan = (int*)(__state + 48);
+        int* scrtch = (int*)(__state + 52);
+        int* t = (int*)(__state + 10000056);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int beg_value = *beg;
         int end_value = *end;
@@ -1463,25 +1463,25 @@ public unsafe partial class SpiceLib
         //
         if ((beg_value < 1) || (beg_value > *t))
         {
-            CHKIN(_text + 191680 /* "ZZEKSUPD" */, 8);
-            SETMSG(_text + 191696 /* "Start address BEG was #; valid range is 1:#" */, 43);
-            ERRINT(_text + 992 /* "#" */, 1, beg);
+            CHKIN(__text + 191680 /* "ZZEKSUPD" */, 8);
+            SETMSG(__text + 191696 /* "Start address BEG was #; valid range is 1:#" */, 43);
+            ERRINT(__text + 992 /* "#" */, 1, beg);
             beg_value = *beg;
-            ERRINT(_text + 992 /* "#" */, 1, t);
-            SIGERR(_text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
-            CHKOUT(_text + 191680 /* "ZZEKSUPD" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, t);
+            SIGERR(__text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
+            CHKOUT(__text + 191680 /* "ZZEKSUPD" */, 8);
             *i = i_value;
             return;
         }
         else if ((end_value < 1) || (end_value > *t))
         {
-            CHKIN(_text + 191680 /* "ZZEKSUPD" */, 8);
-            SETMSG(_text + 191744 /* "End address END was #; valid range is 1:#" */, 41);
-            ERRINT(_text + 992 /* "#" */, 1, end);
+            CHKIN(__text + 191680 /* "ZZEKSUPD" */, 8);
+            SETMSG(__text + 191744 /* "End address END was #; valid range is 1:#" */, 41);
+            ERRINT(__text + 992 /* "#" */, 1, end);
             end_value = *end;
-            ERRINT(_text + 992 /* "#" */, 1, t);
-            SIGERR(_text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
-            CHKOUT(_text + 191680 /* "ZZEKSUPD" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, t);
+            SIGERR(__text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
+            CHKOUT(__text + 191680 /* "ZZEKSUPD" */, 8);
             *i = i_value;
             return;
         }
@@ -1497,8 +1497,8 @@ public unsafe partial class SpiceLib
             // If the entire range is in memory, fine.  Update the range
             // now.
             //
-            int _last1 = end_value;
-            for (i_value = beg_value; i_value <= _last1; i_value += 1)
+            int __last1 = end_value;
+            for (i_value = beg_value; i_value <= __last1; i_value += 1)
             {
                 scrtch[i_value - 1] = idata[i_value - beg_value + 1 - 1];
             }
@@ -1517,14 +1517,14 @@ public unsafe partial class SpiceLib
             // Now update the rest of the range, which is in the scratch
             // DAS file.
             //
-            DASUDI(scrhan, Arg(&_i1, 1), Arg(&_i2, end_value - memsiz), &idata[memsiz - beg_value + 2 - 1]);
+            DASUDI(scrhan, Arg(&__i1, 1), Arg(&__i2, end_value - memsiz), &idata[memsiz - beg_value + 2 - 1]);
         }
         else
         {
             //
             // The whole range is in the DAS file.
             //
-            DASUDI(scrhan, Arg(&_i1, beg_value - memsiz), Arg(&_i2, end_value - memsiz), idata);
+            DASUDI(scrhan, Arg(&__i1, beg_value - memsiz), Arg(&__i2, end_value - memsiz), idata);
         }
 
         *i = i_value;
@@ -1534,19 +1534,19 @@ public unsafe partial class SpiceLib
     // $Procedure    ZZEKSRD  ( EK scratch area, read )
     public void ZZEKSRD(int* beg, int* end, int* idata)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int memsiz = 2500000;
-        byte* _state = _state_ZZEKSCA;
-        if (_state == null)
+        byte* __state = _state_ZZEKSCA;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCA();
+            __state = _load_ZZEKSCA();
         }
-        int* i = (int*)(_state + 12);
-        int* scrhan = (int*)(_state + 48);
-        int* scrtch = (int*)(_state + 52);
-        int* t = (int*)(_state + 10000056);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* i = (int*)(__state + 12);
+        int* scrhan = (int*)(__state + 48);
+        int* scrtch = (int*)(__state + 52);
+        int* t = (int*)(__state + 10000056);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int beg_value = *beg;
         int end_value = *end;
@@ -1703,25 +1703,25 @@ public unsafe partial class SpiceLib
         //
         if ((beg_value < 1) || (beg_value > *t))
         {
-            CHKIN(_text + 191792 /* "ZZEKSRD" */, 7);
-            SETMSG(_text + 191696 /* "Start address BEG was #; valid range is 1:#" */, 43);
-            ERRINT(_text + 992 /* "#" */, 1, beg);
+            CHKIN(__text + 191792 /* "ZZEKSRD" */, 7);
+            SETMSG(__text + 191696 /* "Start address BEG was #; valid range is 1:#" */, 43);
+            ERRINT(__text + 992 /* "#" */, 1, beg);
             beg_value = *beg;
-            ERRINT(_text + 992 /* "#" */, 1, t);
-            SIGERR(_text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
-            CHKOUT(_text + 191792 /* "ZZEKSRD" */, 7);
+            ERRINT(__text + 992 /* "#" */, 1, t);
+            SIGERR(__text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
+            CHKOUT(__text + 191792 /* "ZZEKSRD" */, 7);
             *i = i_value;
             return;
         }
         else if ((end_value < 1) || (end_value > *t))
         {
-            CHKIN(_text + 191792 /* "ZZEKSRD" */, 7);
-            SETMSG(_text + 191744 /* "End address END was #; valid range is 1:#" */, 41);
-            ERRINT(_text + 992 /* "#" */, 1, end);
+            CHKIN(__text + 191792 /* "ZZEKSRD" */, 7);
+            SETMSG(__text + 191744 /* "End address END was #; valid range is 1:#" */, 41);
+            ERRINT(__text + 992 /* "#" */, 1, end);
             end_value = *end;
-            ERRINT(_text + 992 /* "#" */, 1, t);
-            SIGERR(_text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
-            CHKOUT(_text + 191792 /* "ZZEKSRD" */, 7);
+            ERRINT(__text + 992 /* "#" */, 1, t);
+            SIGERR(__text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
+            CHKOUT(__text + 191792 /* "ZZEKSRD" */, 7);
             *i = i_value;
             return;
         }
@@ -1737,8 +1737,8 @@ public unsafe partial class SpiceLib
             // If the entire range is in memory, fine.  Read from the range
             // now.
             //
-            int _last1 = end_value;
-            for (i_value = beg_value; i_value <= _last1; i_value += 1)
+            int __last1 = end_value;
+            for (i_value = beg_value; i_value <= __last1; i_value += 1)
             {
                 idata[i_value - beg_value + 1 - 1] = scrtch[i_value - 1];
             }
@@ -1757,14 +1757,14 @@ public unsafe partial class SpiceLib
             // Now read the rest of the range, which is in the scratch
             // DAS file.
             //
-            DASRDI(scrhan, Arg(&_i1, 1), Arg(&_i2, end_value - memsiz), &idata[memsiz - beg_value + 2 - 1]);
+            DASRDI(scrhan, Arg(&__i1, 1), Arg(&__i2, end_value - memsiz), &idata[memsiz - beg_value + 2 - 1]);
         }
         else
         {
             //
             // The whole range is in the DAS file.
             //
-            DASRDI(scrhan, Arg(&_i1, beg_value - memsiz), Arg(&_i2, end_value - memsiz), idata);
+            DASRDI(scrhan, Arg(&__i1, beg_value - memsiz), Arg(&__i2, end_value - memsiz), idata);
         }
 
         *i = i_value;
@@ -1775,16 +1775,16 @@ public unsafe partial class SpiceLib
     public void ZZEKSCLN()
     {
         const int memsiz = 2500000;
-        byte* _state = _state_ZZEKSCA;
-        if (_state == null)
+        byte* __state = _state_ZZEKSCA;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCA();
+            __state = _load_ZZEKSCA();
         }
-        int* scrhan = (int*)(_state + 48);
-        int* scrtch = (int*)(_state + 52);
-        int* t = (int*)(_state + 10000056);
-        int* first = (int*)(_state + 10000060);
-        int _i1 = 0;
+        int* scrhan = (int*)(__state + 48);
+        int* scrtch = (int*)(__state + 52);
+        int* t = (int*)(__state + 10000056);
+        int* first = (int*)(__state + 10000060);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -1901,7 +1901,7 @@ public unsafe partial class SpiceLib
         //
         // Clean out the stack buffer.
         //
-        CLEARI(Arg(&_i1, memsiz), scrtch);
+        CLEARI(Arg(&__i1, memsiz), scrtch);
         *t = 0;
 
         //

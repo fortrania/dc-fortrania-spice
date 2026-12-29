@@ -227,7 +227,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int nptr = 0;
         int nval = 0;
@@ -235,9 +235,9 @@ public unsafe partial class SpiceLib
         int locval = 0;
         int dimval = 0;
         int oldsym = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 135336 /* "SYSETD" */, 6);
+            CHKIN(__text + 135336 /* "SYSETD" */, 6);
         }
 
         //
@@ -272,12 +272,12 @@ public unsafe partial class SpiceLib
         //
         if (oldsym != 0)
         {
-            locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+            locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
             dimval = tabptr[locsym + 5];
 
             if (dimval > 1)
             {
-                REMLAD(Arg(&_i1, dimval - 1), &locval, &tabval[6], &nval);
+                REMLAD(Arg(&__i1, dimval - 1), &locval, &tabval[6], &nval);
                 SCARDD(&nval, tabval);
             }
 
@@ -291,21 +291,21 @@ public unsafe partial class SpiceLib
             // room for one extra addition in all three tables.
             //
 
-            SETMSG(_text + 135344 /* "SYSETD: Addition of the new symbol # causes an overflow in the name table." */, 74);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20);
+            SETMSG(__text + 135344 /* "SYSETD: Addition of the new symbol # causes an overflow in the name table." */, 74);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20);
         }
         else if (nptr >= SIZEI(tabptr))
         {
-            SETMSG(_text + 135424 /* "SYSETD: Addition of the new symbol # causes an overflow in the pointer table." */, 77);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23);
+            SETMSG(__text + 135424 /* "SYSETD: Addition of the new symbol # causes an overflow in the pointer table." */, 77);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23);
         }
         else if (nval >= SIZED(tabval))
         {
-            SETMSG(_text + 135504 /* "SYSETD: Addition of the new symbol # causes an overflow in the value table." */, 75);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
+            SETMSG(__text + 135504 /* "SYSETD: Addition of the new symbol # causes an overflow in the value table." */, 75);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
         }
         else
         {
@@ -314,19 +314,19 @@ public unsafe partial class SpiceLib
             // symbol dimension one, and put the value in the right place.
             //
 
-            INSLAC(name, name_len, Arg(&_i1, 1), Arg(&_i2, locsym + 1), tabsym + 6 * tabsym_len, tabsym_len, &nsym);
+            INSLAC(name, name_len, Arg(&__i1, 1), Arg(&__i2, locsym + 1), tabsym + 6 * tabsym_len, tabsym_len, &nsym);
             SCARDC(&nsym, tabsym, tabsym_len);
 
-            INSLAI(Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, locsym + 1), &tabptr[6], &nptr);
+            INSLAI(Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__i3, locsym + 1), &tabptr[6], &nptr);
             SCARDI(&nptr, tabptr);
 
             locval = SUMAI(&tabptr[6], &locsym) + 1;
 
-            INSLAD(value, Arg(&_i1, 1), &locval, &tabval[6], &nval);
+            INSLAD(value, Arg(&__i1, 1), &locval, &tabval[6], &nval);
             SCARDD(&nval, tabval);
         }
 
-        CHKOUT(_text + 135336 /* "SYSETD" */, 6);
+        CHKOUT(__text + 135336 /* "SYSETD" */, 6);
         return;
     }
 }

@@ -170,26 +170,26 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double dmob = 0;
-        byte* _locals = _region.Start + 144752;
+        byte* __locals = _region.Start + 144752;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dvnut = (double*)_locals;
-        double* eulang = (double*)(_locals + 32);
+        double* dvnut = (double*)__locals;
+        double* eulang = (double*)(__locals + 32);
         double mob = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 198576 /* "ZZENUT80" */, 8);
+        _CHKIN_core(__text + 198576 /* "ZZENUT80" */, 8);
 
         //
         // Get nutation angles and their rates.  We're expecting
@@ -247,9 +247,9 @@ public unsafe partial class SpiceLib
         eulang[4] = -dvnut[2];
         eulang[5] = dmob;
 
-        _EUL2XF_core(eulang, Arg(&_i1, 1), Arg(&_i2, 3), Arg(&_i3, 1), nutxf);
+        _EUL2XF_core(eulang, Arg(&__i1, 1), Arg(&__i2, 3), Arg(&__i3, 1), nutxf);
 
-        _CHKOUT_core(_text + 198576 /* "ZZENUT80" */, 8);
+        _CHKOUT_core(__text + 198576 /* "ZZENUT80" */, 8);
         return;
     }
 
@@ -257,14 +257,14 @@ public unsafe partial class SpiceLib
     private void _ZZENUT80_scoped(double* et, double* nutxf)
     {
         // ZZENUT80 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZENUT80_core(et, nutxf);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

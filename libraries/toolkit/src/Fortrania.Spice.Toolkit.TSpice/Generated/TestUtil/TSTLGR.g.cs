@@ -33,20 +33,20 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTLGR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2864);
-        int* opnerr = (int*)(_state + 2852);
-        byte* extra = _state + 1344;
-        byte* seen = _state + 8;
-        byte* hide = _state + 136;
-        byte* mymark = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2864);
+        int* opnerr = (int*)(__state + 2852);
+        byte* extra = __state + 1344;
+        byte* seen = __state + 8;
+        byte* hide = __state + 136;
+        byte* mymark = __state + 0;
         opnerr[0] = 1;
-        Assign(extra, 1000, _text + 248 /* " " */, 1);
-        Assign(seen, 128, _text + 28864 /* "LEFT 1 RIGHT 78" */, 15);
-        Assign(hide, 128, _text + 28864 /* "LEFT 1 RIGHT 78" */, 15);
+        Assign(extra, 1000, __text + 248 /* " " */, 1);
+        Assign(seen, 128, __text + 28864 /* "LEFT 1 RIGHT 78" */, 15);
+        Assign(hide, 128, __text + 28864 /* "LEFT 1 RIGHT 78" */, 15);
         *mymark = (byte)'#';
-        _state_TSTLGR = _state;
-        return _state;
+        _state_TSTLGR = __state;
+        return __state;
     }
 
     private static void _TSTLGR_passes_TSTWLN(object target, byte* a1, int a1_len)
@@ -215,33 +215,33 @@ public unsafe partial class TestUtil
     // What TSTLOG does, reached from its entry and from the cores of the project that call it.
     internal void _TSTLOG_core(byte* messge, int messge_len, int* errlog)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* seen = _state + 8;
-        byte* hide = _state + 136;
-        byte* name = _state + 264;
-        byte* cname = _state + 344;
-        byte* extra = _state + 1344;
-        byte* env = _state + 2344;
-        byte* time = _state + 2424;
-        byte* versn = _state + 2504;
-        byte* errfil = _state + 2584;
-        int* pnum = (int*)(_state + 2840);
-        int* fnum = (int*)(_state + 2844);
-        int* opnerr = (int*)(_state + 2852);
-        int* show = (int*)(_state + 2856);
-        byte* _locals = _region.Start + 1546864;
+        byte* seen = __state + 8;
+        byte* hide = __state + 136;
+        byte* name = __state + 264;
+        byte* cname = __state + 344;
+        byte* extra = __state + 1344;
+        byte* env = __state + 2344;
+        byte* time = __state + 2424;
+        byte* versn = __state + 2504;
+        byte* errfil = __state + 2584;
+        int* pnum = (int*)(__state + 2840);
+        int* fnum = (int*)(__state + 2844);
+        int* opnerr = (int*)(__state + 2852);
+        int* show = (int*)(__state + 2856);
+        byte* __locals = _region.Start + 1546864;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int errlog_value = *errlog;
 
@@ -269,12 +269,12 @@ public unsafe partial class TestUtil
             {
                 *opnerr = 0;
 
-                _TSTFIL_core(_text + 28880 /* "ERR{0-9}{0-9}{0-9}{0-9}.LOG" */, 27, _text + 22928 /* "SAVE" */, 4, errfil, 255);
+                _TSTFIL_core(__text + 28880 /* "ERR{0-9}{0-9}{0-9}{0-9}.LOG" */, 27, __text + 22928 /* "SAVE" */, 4, errfil, 255);
 
                 TSTGET(env, 80, versn, 80, time, 80);
-                TSTIOA(_text + 22928 /* "SAVE" */, 4);
-                TSTIOH(_text + 22560 /* "SCREEN" */, 6);
-                TSTIOH(_text + 22936 /* "LOG" */, 3);
+                TSTIOA(__text + 22928 /* "SAVE" */, 4);
+                TSTIOH(__text + 22560 /* "SCREEN" */, 6);
+                TSTIOH(__text + 22936 /* "LOG" */, 3);
 
                 TSTWLN(env, 80);
                 TSTWLN(versn, 80);
@@ -285,9 +285,9 @@ public unsafe partial class TestUtil
             // Activate the port for reporting errors, inhibit writing to the
             // screen or log file.
             //
-            TSTIOA(_text + 22928 /* "SAVE" */, 4);
-            TSTIOA(_text + 22560 /* "SCREEN" */, 6);
-            TSTIOA(_text + 22936 /* "LOG" */, 3);
+            TSTIOA(__text + 22928 /* "SAVE" */, 4);
+            TSTIOA(__text + 22560 /* "SCREEN" */, 6);
+            TSTIOA(__text + 22936 /* "LOG" */, 3);
 
             //
             // If there had been no previous errors reported for this
@@ -296,12 +296,12 @@ public unsafe partial class TestUtil
             //
             if (*pnum == 0)
             {
-                TSTWLN(_text + 248 /* " " */, 1);
-                TSTWLN(_text + 28912 /* "A test failure occurred in the test family:" */, 43);
-                TSTWLN(_text + 248 /* " " */, 1);
-                TSTWLN(Concat(_s1, 89).Add(_text + 28960 /* "Family : " */, 9).Add(name, 80).End(&_i1), _i1);
-                _Support.NICEPR_1(cname, 1000, _text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
+                TSTWLN(__text + 28912 /* "A test failure occurred in the test family:" */, 43);
+                TSTWLN(__text + 248 /* " " */, 1);
+                TSTWLN(Concat(__s1, 89).Add(__text + 28960 /* "Family : " */, 9).Add(name, 80).End(&__i1), __i1);
+                _Support.NICEPR_1(cname, 1000, __text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
             else if (*pnum != *fnum)
             {
@@ -310,24 +310,24 @@ public unsafe partial class TestUtil
                 // test case we note the failure for this test case.
                 //
 
-                TSTWLN(_text + 248 /* " " */, 1);
-                TSTWLN(_text + 29024 /* "Test Case FAILURE. " */, 19);
-                _Support.NICEPR_1(cname, 1000, _text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
+                TSTWLN(__text + 29024 /* "Test Case FAILURE. " */, 19);
+                _Support.NICEPR_1(cname, 1000, __text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
 
             //
             // Reactivate the screen and log file.
             //
-            TSTIOA(_text + 22560 /* "SCREEN" */, 6);
-            TSTIOA(_text + 22936 /* "LOG" */, 3);
+            TSTIOA(__text + 22560 /* "SCREEN" */, 6);
+            TSTIOA(__text + 22936 /* "LOG" */, 3);
         }
 
         if (errlog_value != 0)
         {
-            if (IsEqual(messge, messge_len, _text + 248 /* " " */, 1))
+            if (IsEqual(messge, messge_len, __text + 248 /* " " */, 1))
             {
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
             else
             {
@@ -335,7 +335,7 @@ public unsafe partial class TestUtil
                 {
                     _Support.NICEPR_1(extra, 1000, hide, 128, &_TSTLGR_passes_TSTWLN, this);
                     *show = 0;
-                    TSTWLN(_text + 248 /* " " */, 1);
+                    TSTWLN(__text + 248 /* " " */, 1);
                 }
 
                 _Support.NICEPR_1(messge, messge_len, hide, 128, &_TSTLGR_passes_TSTWLN, this);
@@ -343,9 +343,9 @@ public unsafe partial class TestUtil
         }
         else
         {
-            if (IsEqual(messge, messge_len, _text + 248 /* " " */, 1))
+            if (IsEqual(messge, messge_len, __text + 248 /* " " */, 1))
             {
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
             else
             {
@@ -357,7 +357,7 @@ public unsafe partial class TestUtil
         // Inhibit writing to the error log.
         //
 
-        TSTIOH(_text + 22928 /* "SAVE" */, 4);
+        TSTIOH(__text + 22928 /* "SAVE" */, 4);
 
         return;
     }
@@ -366,14 +366,14 @@ public unsafe partial class TestUtil
     private void _TSTLOG_scoped(byte* messge, int messge_len, int* errlog)
     {
         // TSTLOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TSTLOG_core(messge, messge_len, errlog);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -383,13 +383,13 @@ public unsafe partial class TestUtil
     //
     public void TSTLGS(byte* gstyle, int gstyle_len, byte* fstyle, int fstyle_len)
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* seen = _state + 8;
-        byte* hide = _state + 136;
+        byte* seen = __state + 8;
+        byte* hide = __state + 136;
 
         //   Version
         //
@@ -409,13 +409,13 @@ public unsafe partial class TestUtil
     //
     public void TSTSTY(byte* gstyle, int gstyle_len, byte* fstyle, int fstyle_len)
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* seen = _state + 8;
-        byte* hide = _state + 136;
+        byte* seen = __state + 8;
+        byte* hide = __state + 136;
 
         //   Version
         //
@@ -446,33 +446,33 @@ public unsafe partial class TestUtil
     // What VRBLOG does, reached from its entry and from the cores of the project that call it.
     internal void _VRBLOG_core(byte* messge, int messge_len, int* errlog)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* seen = _state + 8;
-        byte* hide = _state + 136;
-        byte* name = _state + 264;
-        byte* cname = _state + 344;
-        byte* extra = _state + 1344;
-        byte* env = _state + 2344;
-        byte* time = _state + 2424;
-        byte* versn = _state + 2504;
-        byte* errfil = _state + 2584;
-        int* pnum = (int*)(_state + 2840);
-        int* fnum = (int*)(_state + 2844);
-        int* opnerr = (int*)(_state + 2852);
-        int* show = (int*)(_state + 2856);
-        byte* _locals = _region.Start;
+        byte* seen = __state + 8;
+        byte* hide = __state + 136;
+        byte* name = __state + 264;
+        byte* cname = __state + 344;
+        byte* extra = __state + 1344;
+        byte* env = __state + 2344;
+        byte* time = __state + 2424;
+        byte* versn = __state + 2504;
+        byte* errfil = __state + 2584;
+        int* pnum = (int*)(__state + 2840);
+        int* fnum = (int*)(__state + 2844);
+        int* opnerr = (int*)(__state + 2852);
+        int* show = (int*)(__state + 2856);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int errlog_value = *errlog;
 
@@ -500,12 +500,12 @@ public unsafe partial class TestUtil
             {
                 *opnerr = 0;
 
-                _TSTFIL_core(_text + 28880 /* "ERR{0-9}{0-9}{0-9}{0-9}.LOG" */, 27, _text + 22928 /* "SAVE" */, 4, errfil, 255);
+                _TSTFIL_core(__text + 28880 /* "ERR{0-9}{0-9}{0-9}{0-9}.LOG" */, 27, __text + 22928 /* "SAVE" */, 4, errfil, 255);
 
                 TSTGET(env, 80, versn, 80, time, 80);
-                TSTIOA(_text + 22928 /* "SAVE" */, 4);
-                TSTIOH(_text + 22560 /* "SCREEN" */, 6);
-                TSTIOH(_text + 22936 /* "LOG" */, 3);
+                TSTIOA(__text + 22928 /* "SAVE" */, 4);
+                TSTIOH(__text + 22560 /* "SCREEN" */, 6);
+                TSTIOH(__text + 22936 /* "LOG" */, 3);
 
                 TSTWLN(env, 80);
                 TSTWLN(versn, 80);
@@ -516,9 +516,9 @@ public unsafe partial class TestUtil
             // Activate the port for reporting errors, inhibit writing to the
             // screen or log file.
             //
-            TSTIOA(_text + 22928 /* "SAVE" */, 4);
-            TSTIOA(_text + 22560 /* "SCREEN" */, 6);
-            TSTIOA(_text + 22936 /* "LOG" */, 3);
+            TSTIOA(__text + 22928 /* "SAVE" */, 4);
+            TSTIOA(__text + 22560 /* "SCREEN" */, 6);
+            TSTIOA(__text + 22936 /* "LOG" */, 3);
 
             //
             // If there had been no previous errors reported for this
@@ -527,12 +527,12 @@ public unsafe partial class TestUtil
             //
             if (*pnum == 0)
             {
-                TSTWLN(_text + 248 /* " " */, 1);
-                TSTWLN(_text + 28912 /* "A test failure occurred in the test family:" */, 43);
-                TSTWLN(_text + 248 /* " " */, 1);
-                TSTWLN(Concat(_s1, 89).Add(_text + 28960 /* "Family : " */, 9).Add(name, 80).End(&_i1), _i1);
-                _Support.NICEPR_1(cname, 1000, _text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
+                TSTWLN(__text + 28912 /* "A test failure occurred in the test family:" */, 43);
+                TSTWLN(__text + 248 /* " " */, 1);
+                TSTWLN(Concat(__s1, 89).Add(__text + 28960 /* "Family : " */, 9).Add(name, 80).End(&__i1), __i1);
+                _Support.NICEPR_1(cname, 1000, __text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
             else if (*pnum != *fnum)
             {
@@ -541,17 +541,17 @@ public unsafe partial class TestUtil
                 // test case we note the failure for this test case.
                 //
 
-                TSTWLN(_text + 248 /* " " */, 1);
-                TSTWLN(_text + 29024 /* "Test Case FAILURE. " */, 19);
-                _Support.NICEPR_1(cname, 1000, _text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
+                TSTWLN(__text + 29024 /* "Test Case FAILURE. " */, 19);
+                _Support.NICEPR_1(cname, 1000, __text + 28976 /* "LEFT 1 RIGHT 78 HARDSPACE ^ FLAG CASE^^^:" */, 41, &_TSTLGR_passes_TSTWLN, this);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
 
             //
             // Reactivate the screen and log file.
             //
-            TSTIOA(_text + 22560 /* "SCREEN" */, 6);
-            TSTIOA(_text + 22936 /* "LOG" */, 3);
+            TSTIOA(__text + 22560 /* "SCREEN" */, 6);
+            TSTIOA(__text + 22936 /* "LOG" */, 3);
         }
 
         //
@@ -559,16 +559,16 @@ public unsafe partial class TestUtil
         //
         if (errlog_value != 0)
         {
-            if (IsEqual(messge, messge_len, _text + 248 /* " " */, 1))
+            if (IsEqual(messge, messge_len, __text + 248 /* " " */, 1))
             {
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
             else
             {
                 if (*show != 0)
                 {
                     _Support.NICEPR_1(extra, 1000, hide, 128, &_TSTLGR_passes_TSTWLN, this);
-                    TSTWLN(_text + 248 /* " " */, 1);
+                    TSTWLN(__text + 248 /* " " */, 1);
                     *show = 0;
                 }
 
@@ -581,9 +581,9 @@ public unsafe partial class TestUtil
             // Otherwise we write out the message only if in verbose mode.
             //
 
-            if (IsEqual(messge, messge_len, _text + 248 /* " " */, 1))
+            if (IsEqual(messge, messge_len, __text + 248 /* " " */, 1))
             {
-                TSTWLN(_text + 248 /* " " */, 1);
+                TSTWLN(__text + 248 /* " " */, 1);
             }
             else
             {
@@ -595,7 +595,7 @@ public unsafe partial class TestUtil
         // Inhibit writing to the error log.
         //
 
-        TSTIOH(_text + 22928 /* "SAVE" */, 4);
+        TSTIOH(__text + 22928 /* "SAVE" */, 4);
 
         return;
     }
@@ -604,14 +604,14 @@ public unsafe partial class TestUtil
     private void _VRBLOG_scoped(byte* messge, int messge_len, int* errlog)
     {
         // VRBLOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VRBLOG_core(messge, messge_len, errlog);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -621,14 +621,14 @@ public unsafe partial class TestUtil
     //
     public void TSTMSG(byte* marker, int marker_len, byte* messge, int messge_len)
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* mymark = _state + 0;
-        byte* extra = _state + 1344;
-        int* show = (int*)(_state + 2856);
+        byte* mymark = __state + 0;
+        byte* extra = __state + 1344;
+        int* show = (int*)(__state + 2856);
         *mymark = *marker;
         Assign(extra, 1000, messge, messge_len);
         *show = 1;
@@ -640,13 +640,13 @@ public unsafe partial class TestUtil
     //
     public void TSTMSI(int* @int)
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* mymark = _state + 0;
-        byte* extra = _state + 1344;
+        byte* mymark = __state + 0;
+        byte* extra = __state + 1344;
         _SpiceLib.REPMI(extra, 1000, mymark, 1, @int, extra, 1000);
         return;
     }
@@ -656,30 +656,30 @@ public unsafe partial class TestUtil
     //
     public void TSTMSD(double* dp)
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* mymark = _state + 0;
-        byte* extra = _state + 1344;
-        int _i1 = 0;
-        _SpiceLib.REPMD(extra, 1000, mymark, 1, dp, Arg(&_i1, 14), extra, 1000);
+        byte* mymark = __state + 0;
+        byte* extra = __state + 1344;
+        int __i1 = 0;
+        _SpiceLib.REPMD(extra, 1000, mymark, 1, dp, Arg(&__i1, 14), extra, 1000);
         return;
     }
 
     public void TSTMSF(double* dp)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* mymark = _state + 0;
-        byte* extra = _state + 1344;
-        int _i1 = 0;
-        _SpiceLib.REPMF(extra, 1000, mymark, 1, dp, Arg(&_i1, 14), _text + 29048 /* "F" */, 1, extra, 1000);
+        byte* mymark = __state + 0;
+        byte* extra = __state + 1344;
+        int __i1 = 0;
+        _SpiceLib.REPMF(extra, 1000, mymark, 1, dp, Arg(&__i1, 14), __text + 29048 /* "F" */, 1, extra, 1000);
         return;
     }
 
@@ -688,14 +688,14 @@ public unsafe partial class TestUtil
     //
     public void TSTMSC(byte* messge, int messge_len)
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* mymark = _state + 0;
-        byte* extra = _state + 1344;
-        int* r = (int*)(_state + 2848);
+        byte* mymark = __state + 0;
+        byte* extra = __state + 1344;
+        int* r = (int*)(__state + 2848);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int r_value = *r;
         r_value = _SpiceLib.RTRIM(messge, messge_len);
@@ -708,14 +708,14 @@ public unsafe partial class TestUtil
     // $Procedure TSTMSO ( Replace marker with ordinal )
     public void TSTMSO(int* @int, byte* marker, int marker_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* mymark = _state + 0;
-        byte* extra = _state + 1344;
+        byte* mymark = __state + 0;
+        byte* extra = __state + 1344;
 
         // $ Abstract
         //
@@ -819,7 +819,7 @@ public unsafe partial class TestUtil
 
         if ((*marker != 'C') && (*marker != 'c') && (*marker != 'l') && (*marker != 'u') && (*marker != 'L') && (*marker != 'U'))
         {
-            _SpiceLib.REPMOT(extra, 1000, mymark, 1, @int, _text + 29056 /* "l" */, 1, extra, 1000);
+            _SpiceLib.REPMOT(extra, 1000, mymark, 1, @int, __text + 29056 /* "l" */, 1, extra, 1000);
         }
         else
         {
@@ -830,17 +830,17 @@ public unsafe partial class TestUtil
 
     public void TSTMST(int* @int, byte* marker, int marker_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        byte* mymark = _state + 0;
-        byte* extra = _state + 1344;
+        byte* mymark = __state + 0;
+        byte* extra = __state + 1344;
         if ((*marker != 'C') && (*marker != 'c') && (*marker != 'l') && (*marker != 'u') && (*marker != 'L') && (*marker != 'U'))
         {
-            _SpiceLib.REPMCT(extra, 1000, mymark, 1, @int, _text + 29056 /* "l" */, 1, extra, 1000);
+            _SpiceLib.REPMCT(extra, 1000, mymark, 1, @int, __text + 29056 /* "l" */, 1, extra, 1000);
         }
         else
         {
@@ -854,12 +854,12 @@ public unsafe partial class TestUtil
     //
     public void TSTMOF()
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        int* show = (int*)(_state + 2856);
+        int* show = (int*)(__state + 2856);
         *show = 0;
 
         return;
@@ -868,12 +868,12 @@ public unsafe partial class TestUtil
     // $Procedure ZZTSTRE (reset the error log file flag)
     public void ZZTSTRE()
     {
-        byte* _state = _state_TSTLGR;
-        if (_state == null)
+        byte* __state = _state_TSTLGR;
+        if (__state == null)
         {
-            _state = _load_TSTLGR();
+            __state = _load_TSTLGR();
         }
-        int* opnerr = (int*)(_state + 2852);
+        int* opnerr = (int*)(__state + 2852);
 
         // $ Abstract
         //

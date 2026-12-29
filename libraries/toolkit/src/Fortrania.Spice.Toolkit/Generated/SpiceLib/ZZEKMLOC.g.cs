@@ -190,13 +190,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sgtidx = 1;
         int nseg = 0;
         int tbase = 0;
         int tree = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Use discovery check-in.
@@ -214,12 +214,12 @@ public unsafe partial class SpiceLib
         //
         if ((*segno < 1) || (*segno > nseg))
         {
-            CHKIN(_text + 183360 /* "ZZEKMLOC" */, 8);
-            SETMSG(_text + 183376 /* "Segment number = #; valid range is 1:#." */, 39);
-            ERRINT(_text + 992 /* "#" */, 1, segno);
-            ERRINT(_text + 992 /* "#" */, 1, &nseg);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 183360 /* "ZZEKMLOC" */, 8);
+            CHKIN(__text + 183360 /* "ZZEKMLOC" */, 8);
+            SETMSG(__text + 183376 /* "Segment number = #; valid range is 1:#." */, 39);
+            ERRINT(__text + 992 /* "#" */, 1, segno);
+            ERRINT(__text + 992 /* "#" */, 1, &nseg);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 183360 /* "ZZEKMLOC" */, 8);
             return;
         }
 
@@ -227,12 +227,12 @@ public unsafe partial class SpiceLib
         // Find the segment in the segment tree.
         // Obtain the base address of the first integer page.
         //
-        tbase = ZZEKTRBS(Arg(&_i1, 1));
+        tbase = ZZEKTRBS(Arg(&__i1, 1));
 
         //
         // Look up the head node of the segment tree.
         //
-        DASRDI(handle, Arg(&_i1, tbase + sgtidx), Arg(&_i2, tbase + sgtidx), &tree);
+        DASRDI(handle, Arg(&__i1, tbase + sgtidx), Arg(&__i2, tbase + sgtidx), &tree);
 
         //
         // Get the segment pointer for the segment having index SEGNO.

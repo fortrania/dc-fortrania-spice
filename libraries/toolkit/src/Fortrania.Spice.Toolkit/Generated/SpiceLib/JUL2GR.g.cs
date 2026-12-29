@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_JUL2GR()
     {
-        byte* _state = _stateMemory.Allocate(224);
-        int* first = (int*)(_state + 216);
-        int* extra = (int*)(_state + 72);
-        int* dpjan0 = (int*)(_state + 168);
-        int* dpbegl = (int*)(_state + 120);
+        byte* __state = _stateMemory.Allocate(224);
+        int* first = (int*)(__state + 216);
+        int* extra = (int*)(__state + 72);
+        int* dpjan0 = (int*)(__state + 168);
+        int* dpbegl = (int*)(__state + 120);
         first[0] = 1;
         new Span<int>(extra + 2, 10).Fill(1);
         dpjan0[1] = 31;
@@ -62,8 +62,8 @@ public unsafe partial class SpiceLib
         dpbegl[9] = 274;
         dpbegl[10] = 305;
         dpbegl[11] = 335;
-        _state_JUL2GR = _state;
-        return _state;
+        _state_JUL2GR = __state;
+        return __state;
     }
 
     // $Procedure JUL2GR (Julian to Gregorian Calendar)
@@ -397,35 +397,35 @@ public unsafe partial class SpiceLib
         const int dp400y = 146097;
         const int dp100y = 36524;
         const int dp1y = 365;
-        byte* _state = _state_JUL2GR;
-        if (_state == null)
+        byte* __state = _state_JUL2GR;
+        if (__state == null)
         {
-            _state = _load_JUL2GR();
+            __state = _load_JUL2GR();
         }
-        int* dayg = (int*)(_state + 0);
-        int* dayj = (int*)(_state + 4);
-        int* dofyr = (int*)(_state + 8);
-        int* dy = (int*)(_state + 12);
-        int* m = (int*)(_state + 16);
-        int* m100 = (int*)(_state + 20);
-        int* m4 = (int*)(_state + 24);
-        int* m400 = (int*)(_state + 28);
-        int* mon = (int*)(_state + 32);
-        int* offset = (int*)(_state + 36);
-        int* offstg = (int*)(_state + 40);
-        int* offstj = (int*)(_state + 44);
-        int* rdayg = (int*)(_state + 48);
-        int* rdayj = (int*)(_state + 52);
-        int* tmpday = (int*)(_state + 56);
-        int* tmpyr = (int*)(_state + 60);
-        int* yr = (int*)(_state + 64);
-        int* yroff = (int*)(_state + 68);
-        int* extra = (int*)(_state + 72);
-        int* dpbegl = (int*)(_state + 120);
-        int* dpjan0 = (int*)(_state + 168);
-        int* first = (int*)(_state + 216);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* dayg = (int*)(__state + 0);
+        int* dayj = (int*)(__state + 4);
+        int* dofyr = (int*)(__state + 8);
+        int* dy = (int*)(__state + 12);
+        int* m = (int*)(__state + 16);
+        int* m100 = (int*)(__state + 20);
+        int* m4 = (int*)(__state + 24);
+        int* m400 = (int*)(__state + 28);
+        int* mon = (int*)(__state + 32);
+        int* offset = (int*)(__state + 36);
+        int* offstg = (int*)(__state + 40);
+        int* offstj = (int*)(__state + 44);
+        int* rdayg = (int*)(__state + 48);
+        int* rdayj = (int*)(__state + 52);
+        int* tmpday = (int*)(__state + 56);
+        int* tmpyr = (int*)(__state + 60);
+        int* yr = (int*)(__state + 64);
+        int* yroff = (int*)(__state + 68);
+        int* extra = (int*)(__state + 72);
+        int* dpbegl = (int*)(__state + 120);
+        int* dpjan0 = (int*)(__state + 168);
+        int* first = (int*)(__state + 216);
+        int __i1 = 0;
+        int __i2 = 0;
         static int gydays(int yr) => 365 * (yr - 1) + ((yr - 1) / 4) - ((yr - 1) / 100) + ((yr - 1) / 400);
         static int divble(int yr, int m) => Math.Max(0, 1 + ((Math.Abs(yr) / m) * m) - Math.Abs(yr));
         static int gldays(int yr) => divble(yr, 4) - divble(yr, 100) + divble(yr, 400);
@@ -478,7 +478,7 @@ public unsafe partial class SpiceLib
         // Make local copies of the year, month and day.  Then get the
         // YEARs into a positive range.
         //
-        RMAINI(Arg(&_i1, month_value - 1), Arg(&_i2, 12), yroff, mon);
+        RMAINI(Arg(&__i1, month_value - 1), Arg(&__i2, 12), yroff, mon);
 
         *yr = year_value + *yroff;
         *mon = *mon + 1;
@@ -487,7 +487,7 @@ public unsafe partial class SpiceLib
         if (*yr <= 0)
         {
             *m4 = m4_value;
-            RMAINI(yr, Arg(&_i1, 4), m4, tmpyr);
+            RMAINI(yr, Arg(&__i1, 4), m4, tmpyr);
             m4_value = *m4;
             *yr = *tmpyr;
 
@@ -526,7 +526,7 @@ public unsafe partial class SpiceLib
         //
 
         *dayg = dayg_value;
-        RMAINI(dayg, Arg(&_i1, dp400y), m400, tmpday);
+        RMAINI(dayg, Arg(&__i1, dp400y), m400, tmpday);
         dayg_value = *dayg;
         dayg_value = *tmpday;
 
@@ -549,14 +549,14 @@ public unsafe partial class SpiceLib
         if (gldays(*yr) == 0)
         {
             *dofyr = dofyr_value;
-            *mon = LSTLTI(dofyr, Arg(&_i1, 12), dpjan0);
+            *mon = LSTLTI(dofyr, Arg(&__i1, 12), dpjan0);
             dofyr_value = *dofyr;
             *dy = dofyr_value - dpjan0[*mon - 1];
         }
         else
         {
             *dofyr = dofyr_value;
-            *mon = LSTLTI(dofyr, Arg(&_i1, 12), dpbegl);
+            *mon = LSTLTI(dofyr, Arg(&__i1, 12), dpbegl);
             dofyr_value = *dofyr;
             *dy = dofyr_value - dpbegl[*mon - 1];
         }
@@ -588,34 +588,34 @@ public unsafe partial class SpiceLib
         const int dp400y = 146097;
         const int dp4y = 1461;
         const int dp1y = 365;
-        byte* _state = _state_JUL2GR;
-        if (_state == null)
+        byte* __state = _state_JUL2GR;
+        if (__state == null)
         {
-            _state = _load_JUL2GR();
+            __state = _load_JUL2GR();
         }
-        int* dayg = (int*)(_state + 0);
-        int* dayj = (int*)(_state + 4);
-        int* dofyr = (int*)(_state + 8);
-        int* dy = (int*)(_state + 12);
-        int* m = (int*)(_state + 16);
-        int* m4 = (int*)(_state + 24);
-        int* m400 = (int*)(_state + 28);
-        int* mon = (int*)(_state + 32);
-        int* offset = (int*)(_state + 36);
-        int* offstg = (int*)(_state + 40);
-        int* offstj = (int*)(_state + 44);
-        int* rdayg = (int*)(_state + 48);
-        int* rdayj = (int*)(_state + 52);
-        int* tmpday = (int*)(_state + 56);
-        int* tmpyr = (int*)(_state + 60);
-        int* yr = (int*)(_state + 64);
-        int* yroff = (int*)(_state + 68);
-        int* extra = (int*)(_state + 72);
-        int* dpbegl = (int*)(_state + 120);
-        int* dpjan0 = (int*)(_state + 168);
-        int* first = (int*)(_state + 216);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* dayg = (int*)(__state + 0);
+        int* dayj = (int*)(__state + 4);
+        int* dofyr = (int*)(__state + 8);
+        int* dy = (int*)(__state + 12);
+        int* m = (int*)(__state + 16);
+        int* m4 = (int*)(__state + 24);
+        int* m400 = (int*)(__state + 28);
+        int* mon = (int*)(__state + 32);
+        int* offset = (int*)(__state + 36);
+        int* offstg = (int*)(__state + 40);
+        int* offstj = (int*)(__state + 44);
+        int* rdayg = (int*)(__state + 48);
+        int* rdayj = (int*)(__state + 52);
+        int* tmpday = (int*)(__state + 56);
+        int* tmpyr = (int*)(__state + 60);
+        int* yr = (int*)(__state + 64);
+        int* yroff = (int*)(__state + 68);
+        int* extra = (int*)(__state + 72);
+        int* dpbegl = (int*)(__state + 120);
+        int* dpjan0 = (int*)(__state + 168);
+        int* first = (int*)(__state + 216);
+        int __i1 = 0;
+        int __i2 = 0;
         static int gydays(int yr) => 365 * (yr - 1) + ((yr - 1) / 4) - ((yr - 1) / 100) + ((yr - 1) / 400);
         static int divble(int yr, int m) => Math.Max(0, 1 + ((Math.Abs(yr) / m) * m) - Math.Abs(yr));
         static int gldays(int yr) => divble(yr, 4) - divble(yr, 100) + divble(yr, 400);
@@ -870,7 +870,7 @@ public unsafe partial class SpiceLib
         // Make Local Copies of YEAR, MONTH and DAY and get YEAR into
         // a positive range.
         //
-        RMAINI(Arg(&_i1, month_value - 1), Arg(&_i2, 12), yroff, mon);
+        RMAINI(Arg(&__i1, month_value - 1), Arg(&__i2, 12), yroff, mon);
 
         *yr = year_value + *yroff;
         *mon = *mon + 1;
@@ -879,7 +879,7 @@ public unsafe partial class SpiceLib
         if (*yr <= 0)
         {
             *m400 = m400_value;
-            RMAINI(yr, Arg(&_i1, 400), m400, tmpyr);
+            RMAINI(yr, Arg(&__i1, 400), m400, tmpyr);
             m400_value = *m400;
             *yr = *tmpyr;
 
@@ -918,7 +918,7 @@ public unsafe partial class SpiceLib
         //
 
         *dayj = dayj_value;
-        RMAINI(dayj, Arg(&_i1, dp4y), m4, tmpday);
+        RMAINI(dayj, Arg(&__i1, dp4y), m4, tmpday);
         dayj_value = *dayj;
         dayj_value = *tmpday;
 
@@ -935,14 +935,14 @@ public unsafe partial class SpiceLib
         if (jldays(*yr) == 0)
         {
             *dofyr = dofyr_value;
-            *mon = LSTLTI(dofyr, Arg(&_i1, 12), dpjan0);
+            *mon = LSTLTI(dofyr, Arg(&__i1, 12), dpjan0);
             dofyr_value = *dofyr;
             *dy = dofyr_value - dpjan0[*mon - 1];
         }
         else
         {
             *dofyr = dofyr_value;
-            *mon = LSTLTI(dofyr, Arg(&_i1, 12), dpbegl);
+            *mon = LSTLTI(dofyr, Arg(&__i1, 12), dpbegl);
             dofyr_value = *dofyr;
             *dy = dofyr_value - dpbegl[*mon - 1];
         }

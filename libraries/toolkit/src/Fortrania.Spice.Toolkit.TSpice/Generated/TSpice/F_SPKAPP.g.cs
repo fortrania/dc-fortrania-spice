@@ -94,192 +94,192 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[272];
+            __locals = __onStack;
         }
-        byte* error = _locals + 192;
+        byte* error = __locals + 192;
         double et = 0;
         double elt = 0;
         double lt = 0;
-        double* sobs = (double*)_locals;
-        double* state = (double*)(_locals + 48);
-        double* state2 = (double*)(_locals + 96);
-        double* estate = (double*)(_locals + 144);
+        double* sobs = (double*)__locals;
+        double* state = (double*)(__locals + 48);
+        double* state2 = (double*)(__locals + 96);
+        double* estate = (double*)(__locals + 144);
         int spkhan = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 349312 /* "F_SPKAPP" */, 8);
+        _TestUtil.TOPEN(__text + 349312 /* "F_SPKAPP" */, 8);
 
-        _TestUtil.KILFIL(_text + 296320 /* "test_pck.ker" */, 12);
-        _TestUtil.TSTPCK(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._TSTSPK_core(_text + 348176 /* "test_spk.bsp" */, 12, Arg(&_i1, 1), &spkhan);
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _TestUtil.KILFIL(__text + 296320 /* "test_pck.ker" */, 12);
+        _TestUtil.TSTPCK(__text + 296320 /* "test_pck.ker" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._TSTSPK_core(__text + 348176 /* "test_spk.bsp" */, 12, Arg(&__i1, 1), &spkhan);
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
 
-        _TestUtil.TCASE(_text + 348192 /* "Make sure unrecognized aberration corrections are handle as exceptions. " */, 72);
+        _TestUtil.TCASE(__text + 348192 /* "Make sure unrecognized aberration corrections are handle as exceptions. " */, 72);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 499), &et, _text /* "J2000" */, 5, sobs, _text + 348272 /* "LTIME" */, 5, state, &lt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 499), &et, __text /* "J2000" */, 5, sobs, __text + 348272 /* "LTIME" */, 5, state, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
 
-        _TestUtil.TCASE(_text + 348280 /* "Make sure that non-inertial frames are detected and diagnosed as unacceptable. " */, 79);
+        _TestUtil.TCASE(__text + 348280 /* "Make sure that non-inertial frames are detected and diagnosed as unacceptable. " */, 79);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 4456 /* "IAU_EARTH" */, 9, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 499), &et, _text + 4456 /* "IAU_EARTH" */, 9, sobs, _text + 5248 /* "NONE" */, 4, state, &lt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 4456 /* "IAU_EARTH" */, 9, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 499), &et, __text + 4456 /* "IAU_EARTH" */, 9, sobs, __text + 5248 /* "NONE" */, 4, state, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
-        _TestUtil.TCASE(_text + 349328 /* "Compare SPKAPP and SPKGEO when no corrections are requested " */, 60);
+        _TestUtil.TCASE(__text + 349328 /* "Compare SPKAPP and SPKGEO when no corrections are requested " */, 60);
 
-        _SpiceLib.SPKGEO(Arg(&_i1, 499), &et, _text + 280 /* "DE-125" */, 6, Arg(&_i2, 399), estate, &elt);
+        _SpiceLib.SPKGEO(Arg(&__i1, 499), &et, __text + 280 /* "DE-125" */, 6, Arg(&__i2, 399), estate, &elt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 499), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 5248 /* "NONE" */, 4, state, &lt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 499), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 5248 /* "NONE" */, 4, state, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 6), Arg(&_d1, 1E-12), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 6), Arg(&__d1, 1E-12), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-12), ok);
 
-        _TestUtil.TCASE(_text + 349392 /* "Compare SPKAPP and SPKAPP_O ( the old version ) when light time only is requested. " */, 83);
+        _TestUtil.TCASE(__text + 349392 /* "Compare SPKAPP and SPKAPP_O ( the old version ) when light time only is requested. " */, 83);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 499), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141624 /* "LT" */, 2, state, &lt);
-        _SPKAPP_O_core(Arg(&_i1, 499), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141624 /* "LT" */, 2, estate, &elt);
-
-        elt = _SpiceLib.VNORM(estate) / _SpiceLib.CLIGHT();
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 6), Arg(&_d1, 1E-12), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-12), ok);
-
-        _TestUtil.TCASE(_text + 349480 /* "Compare SPKAPP and SPKAPP_O when light time plus stellar aberration corrections are applied. " */, 93);
-
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 499), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141632 /* "LT+S" */, 4, state, &lt);
-        _SPKAPP_O_core(Arg(&_i1, 499), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141632 /* "LT+S" */, 4, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 499), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141624 /* "LT" */, 2, state, &lt);
+        _SPKAPP_O_core(Arg(&__i1, 499), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141624 /* "LT" */, 2, estate, &elt);
 
         elt = _SpiceLib.VNORM(estate) / _SpiceLib.CLIGHT();
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 6), Arg(&_d1, 1E-12), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 6), Arg(&__d1, 1E-12), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-12), ok);
 
-        _TestUtil.TCASE(_text + 348616 /* "Examine the differences in LT and STATES for when simple light time corrections are applied versus converged light time corrections. " */, 133);
+        _TestUtil.TCASE(__text + 349480 /* "Compare SPKAPP and SPKAPP_O when light time plus stellar aberration corrections are applied. " */, 93);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141624 /* "LT" */, 2, state, &lt);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141656 /* "CN" */, 2, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 499), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141632 /* "LT+S" */, 4, state, &lt);
+        _SPKAPP_O_core(Arg(&__i1, 499), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141632 /* "LT+S" */, 4, estate, &elt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 6), Arg(&_d1, 1E-10), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3432 /* "~" */, 1, &elt, Arg(&_d1, 1E-07), ok);
+        elt = _SpiceLib.VNORM(estate) / _SpiceLib.CLIGHT();
 
-        _TestUtil.TCASE(_text + 349576 /* "Repeat for the transmission case." */, 33);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 6), Arg(&__d1, 1E-12), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-12), ok);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141640 /* "XLT" */, 3, state, &lt);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141672 /* "XCN" */, 3, estate, &elt);
+        _TestUtil.TCASE(__text + 348616 /* "Examine the differences in LT and STATES for when simple light time corrections are applied versus converged light time corrections. " */, 133);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 6), Arg(&_d1, 1E-10), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3432 /* "~" */, 1, &elt, Arg(&_d1, 1E-07), ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141624 /* "LT" */, 2, state, &lt);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141656 /* "CN" */, 2, estate, &elt);
 
-        _TestUtil.TCASE(_text + 349616 /* "Repeat, using blanks and mixed case for REF, where REF is inertial" */, 66);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 6), Arg(&__d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3432 /* "~" */, 1, &elt, Arg(&__d1, 1E-07), ok);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 349688 /* " d E- 125 " */, 10, sobs, _text + 141640 /* "XLT" */, 3, state, &lt);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141672 /* "XCN" */, 3, estate, &elt);
+        _TestUtil.TCASE(__text + 349576 /* "Repeat for the transmission case." */, 33);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 6), Arg(&_d1, 1E-10), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3432 /* "~" */, 1, &elt, Arg(&_d1, 1E-07), ok);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141640 /* "XLT" */, 3, state, &lt);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141672 /* "XCN" */, 3, estate, &elt);
 
-        _TestUtil.TCASE(_text + 348752 /* "Test transmit light time:  make sure XLT corrections gives negative of position obtained when target observer vector is computed using at ET+LT using LT correction." */, 164);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 6), Arg(&__d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3432 /* "~" */, 1, &elt, Arg(&__d1, 1E-07), ok);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141640 /* "XLT" */, 3, estate, &elt);
+        _TestUtil.TCASE(__text + 349616 /* "Repeat, using blanks and mixed case for REF, where REF is inertial" */, 66);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 799), Arg(&_d1, et + elt), _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 399), Arg(&_d1, et + elt), _text + 280 /* "DE-125" */, 6, sobs, _text + 141624 /* "LT" */, 2, state, &lt);
-        _SpiceLib.VMINUG(state, Arg(&_i1, 6), state2);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 349688 /* " d E- 125 " */, 10, sobs, __text + 141640 /* "XLT" */, 3, state, &lt);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141672 /* "XCN" */, 3, estate, &elt);
 
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-08), ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state2, _text + 3584 /* "~~/" */, 3, estate, Arg(&_i1, 3), Arg(&_d1, 1E-08), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 6), Arg(&__d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3432 /* "~" */, 1, &elt, Arg(&__d1, 1E-07), ok);
 
-        _TestUtil.TCASE(_text + 348920 /* "Test transmit light time:  make sure XCN corrections gives negative of position obtained when target observer vector is computed using at ET+LT using CN correction." */, 164);
+        _TestUtil.TCASE(__text + 348752 /* "Test transmit light time:  make sure XLT corrections gives negative of position obtained when target observer vector is computed using at ET+LT using LT correction." */, 164);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141672 /* "XCN" */, 3, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141640 /* "XLT" */, 3, estate, &elt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 799), Arg(&_d1, et + elt), _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 399), Arg(&_d1, et + elt), _text + 280 /* "DE-125" */, 6, sobs, _text + 141656 /* "CN" */, 2, state, &lt);
-        _SpiceLib.VMINUG(state, Arg(&_i1, 6), state2);
+        _SpiceLib.SPKSSB(Arg(&__i1, 799), Arg(&__d1, et + elt), __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 399), Arg(&__d1, et + elt), __text + 280 /* "DE-125" */, 6, sobs, __text + 141624 /* "LT" */, 2, state, &lt);
+        _SpiceLib.VMINUG(state, Arg(&__i1, 6), state2);
 
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state2, _text + 3584 /* "~~/" */, 3, estate, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-08), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state2, __text + 3584 /* "~~/" */, 3, estate, Arg(&__i1, 3), Arg(&__d1, 1E-08), ok);
 
-        _TestUtil.TCASE(_text + 349088 /* "Repeat, using mixed case and white space in flag." */, 49);
+        _TestUtil.TCASE(__text + 348920 /* "Test transmit light time:  make sure XCN corrections gives negative of position obtained when target observer vector is computed using at ET+LT using CN correction." */, 164);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 349704 /* "de-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 349144 /* " Xc N" */, 5, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141672 /* "XCN" */, 3, estate, &elt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 799), Arg(&_d1, et + elt), _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 399), Arg(&_d1, et + elt), _text + 280 /* "DE-125" */, 6, sobs, _text + 349152 /* "C n" */, 3, state, &lt);
-        _SpiceLib.VMINUG(state, Arg(&_i1, 6), state2);
+        _SpiceLib.SPKSSB(Arg(&__i1, 799), Arg(&__d1, et + elt), __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 399), Arg(&__d1, et + elt), __text + 280 /* "DE-125" */, 6, sobs, __text + 141656 /* "CN" */, 2, state, &lt);
+        _SpiceLib.VMINUG(state, Arg(&__i1, 6), state2);
 
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state2, _text + 3584 /* "~~/" */, 3, estate, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state2, __text + 3584 /* "~~/" */, 3, estate, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 349160 /* "Test transmit stellar aberration:  make sure correction is same as that obtained by using LT only and then applying STLABX. " */, 124);
+        _TestUtil.TCASE(__text + 349088 /* "Repeat, using mixed case and white space in flag." */, 49);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141648 /* "XLT+S" */, 5, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 349704 /* "de-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 349144 /* " Xc N" */, 5, estate, &elt);
 
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141640 /* "XLT" */, 3, state, &lt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 799), Arg(&__d1, et + elt), __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 399), Arg(&__d1, et + elt), __text + 280 /* "DE-125" */, 6, sobs, __text + 349152 /* "C n" */, 3, state, &lt);
+        _SpiceLib.VMINUG(state, Arg(&__i1, 6), state2);
 
-        _SpiceLib.STLABX(state, &sobs[3], state2);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state2, __text + 3584 /* "~~/" */, 3, estate, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state2, _text + 3584 /* "~~/" */, 3, estate, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+        _TestUtil.TCASE(__text + 349160 /* "Test transmit stellar aberration:  make sure correction is same as that obtained by using LT only and then applying STLABX. " */, 124);
 
-        _TestUtil.TCASE(_text + 349088 /* "Repeat, using mixed case and white space in flag." */, 49);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141648 /* "XLT+S" */, 5, estate, &elt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 349288 /* " X lT+ s" */, 8, estate, &elt);
-
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 349304 /* "XlT" */, 3, state, &lt);
-
-        _SpiceLib.STLABX(state, &sobs[3], state2);
-
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state2, _text + 3584 /* "~~/" */, 3, estate, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
-
-        _TestUtil.TCASE(_text + 349712 /* "Test \"CN\" transmit stellar aberration:  make sure correction is same as that obtained by using CN only and then applying STLABX. " */, 129);
-
-        _SpiceLib.SPKSSB(Arg(&_i1, 399), &et, _text + 280 /* "DE-125" */, 6, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141680 /* "XCN+S" */, 5, estate, &elt);
-
-        _SpiceLib.SPKAPP(Arg(&_i1, 799), &et, _text + 280 /* "DE-125" */, 6, sobs, _text + 141672 /* "XCN" */, 3, state, &lt);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141640 /* "XLT" */, 3, state, &lt);
 
         _SpiceLib.STLABX(state, &sobs[3], state2);
 
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state2, _text + 3584 /* "~~/" */, 3, estate, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state2, __text + 3584 /* "~~/" */, 3, estate, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
+
+        _TestUtil.TCASE(__text + 349088 /* "Repeat, using mixed case and white space in flag." */, 49);
+
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 349288 /* " X lT+ s" */, 8, estate, &elt);
+
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 349304 /* "XlT" */, 3, state, &lt);
+
+        _SpiceLib.STLABX(state, &sobs[3], state2);
+
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state2, __text + 3584 /* "~~/" */, 3, estate, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
+
+        _TestUtil.TCASE(__text + 349712 /* "Test \"CN\" transmit stellar aberration:  make sure correction is same as that obtained by using CN only and then applying STLABX. " */, 129);
+
+        _SpiceLib.SPKSSB(Arg(&__i1, 399), &et, __text + 280 /* "DE-125" */, 6, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141680 /* "XCN+S" */, 5, estate, &elt);
+
+        _SpiceLib.SPKAPP(Arg(&__i1, 799), &et, __text + 280 /* "DE-125" */, 6, sobs, __text + 141672 /* "XCN" */, 3, state, &lt);
+
+        _SpiceLib.STLABX(state, &sobs[3], state2);
+
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state2, __text + 3584 /* "~~/" */, 3, estate, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
         //
         // That's all folks.
         //
         _SpiceLib.SPKUEF(&spkhan);
-        _TestUtil.KILFIL(_text + 348176 /* "test_spk.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 348176 /* "test_spk.bsp" */, 12);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -289,14 +289,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKAPP_scoped(int* ok)
     {
         // F_SPKAPP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKAPP_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

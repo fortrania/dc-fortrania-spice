@@ -149,43 +149,43 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int daf = 1;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[576];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[576];
+            __locals = __onStack;
         }
-        byte* altfnm = _locals;
-        byte* binfmt = _locals + 255;
-        byte* arch = _locals + 275;
-        byte* fname = _locals + 295;
-        byte* method = _locals + 550;
+        byte* altfnm = __locals;
+        byte* binfmt = __locals + 255;
+        byte* arch = __locals + 275;
+        byte* fname = __locals + 295;
+        byte* method = __locals + 550;
         int althan = 0;
         int handle = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 115960 /* "F_DDHFNH" */, 8);
+        _TestUtil.TOPEN(__text + 115960 /* "F_DDHFNH" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115976 /* "F_DDHFNH Initialization" */, 23);
+        _TestUtil.TCASE(__text + 115976 /* "F_DDHFNH Initialization" */, 23);
 
         //
         // Setup the test cases.
         //
-        Assign(fname, 255, _text + 115048 /* "test.fil" */, 8);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
-        Assign(method, 20, _text + 103688 /* "READ" */, 4);
+        Assign(fname, 255, __text + 115048 /* "test.fil" */, 8);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
+        Assign(method, 20, __text + 103688 /* "READ" */, 4);
         handle = 0;
         found = 1;
 
@@ -193,14 +193,14 @@ public unsafe partial class TSpiceMain
         // Get the native binary file format string to utilize in
         // creating the test file.
         //
-        _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, binfmt, 20);
+        _SpiceLib.ZZPLATFM(__text + 114776 /* "FILE_FORMAT" */, 11, binfmt, 20);
 
         _TestUtil.KILFIL(fname, 255);
 
         //
         // Create FNAME.
         //
-        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 116000 /* "DAF/CK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&__i1, daf), Arg(&__i2, 2), binfmt, 20, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i3, 1), Arg(&__i4, 0), __text + 116000 /* "DAF/CK  " */, 8);
 
         //
         // Open the file.
@@ -210,12 +210,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 116016 /* "Exercise Nominal ZZDDHFNH Logic" */, 31);
+        _TestUtil.TCASE(__text + 116016 /* "Exercise Nominal ZZDDHFNH Logic" */, 31);
 
         //
         // Now exercise ZZDDHFNH.
@@ -225,80 +225,80 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 116048 /* "ALTHAN" */, 6, &althan, _text + 1192 /* "=" */, 1, &handle, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 116048 /* "ALTHAN" */, 6, &althan, __text + 1192 /* "=" */, 1, &handle, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 116056 /* "Exercise LJUST of FNAME Logic" */, 29);
+        _TestUtil.TCASE(__text + 116056 /* "Exercise LJUST of FNAME Logic" */, 29);
 
         //
         // Now exercise the insignificance of leading white space.
         //
-        Concat(altfnm, 255).Add(_text + 116088 /* "       " */, 7).Add(fname, 255).Pad();
+        Concat(altfnm, 255).Add(__text + 116088 /* "       " */, 7).Add(fname, 255).Pad();
 
         _SpiceLib.ZZDDHFNH(altfnm, 255, &althan, &found);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 116048 /* "ALTHAN" */, 6, &althan, _text + 1192 /* "=" */, 1, &handle, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 116048 /* "ALTHAN" */, 6, &althan, __text + 1192 /* "=" */, 1, &handle, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 116096 /* "Exercise Blank Filename Exception" */, 33);
+        _TestUtil.TCASE(__text + 116096 /* "Exercise Blank Filename Exception" */, 33);
 
         //
         // Lastly exercise 2 "NOT FOUND" cases.
         //
-        _SpiceLib.ZZDDHFNH(_text + 116136 /* "     " */, 5, &althan, &found);
+        _SpiceLib.ZZDDHFNH(__text + 116136 /* "     " */, 5, &althan, &found);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 116048 /* "ALTHAN" */, 6, &althan, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 116048 /* "ALTHAN" */, 6, &althan, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 116144 /* "Exercise Unknown Filename Exception" */, 35);
+        _TestUtil.TCASE(__text + 116144 /* "Exercise Unknown Filename Exception" */, 35);
 
-        _SpiceLib.ZZDDHFNH(_text + 116184 /* "BOGUS_FILENAME_GOES_HERE" */, 24, &althan, &found);
+        _SpiceLib.ZZDDHFNH(__text + 116184 /* "BOGUS_FILENAME_GOES_HERE" */, 24, &althan, &found);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 116048 /* "ALTHAN" */, 6, &althan, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 116048 /* "ALTHAN" */, 6, &althan, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         //
@@ -312,14 +312,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHFNH_scoped(int* ok)
     {
         // F_DDHFNH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHFNH_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,17 +33,17 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASACR()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* next = (int*)(_state + 0);
-        int* prev = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(24);
+        int* next = (int*)(__state + 0);
+        int* prev = (int*)(__state + 12);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
         prev[0] = 3;
         prev[1] = 1;
         prev[2] = 2;
-        _state_DASACR = _state;
-        return _state;
+        _state_DASACR = __state;
+        return __state;
     }
 
     // $Procedure DASACR ( DAS, add comment records )
@@ -286,33 +286,33 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwi = 256;
         const int begdsc = 9;
         const int @char = 1;
         const int dp = 2;
-        byte* _state = _state_DASACR;
-        if (_state == null)
+        byte* __state = _state_DASACR;
+        if (__state == null)
         {
-            _state = _load_DASACR();
+            __state = _load_DASACR();
         }
-        int* next = (int*)(_state + 0);
-        int* prev = (int*)(_state + 12);
-        byte* _locals = _region.Start + 18848;
+        int* next = (int*)(__state + 0);
+        int* prev = (int*)(__state + 12);
+        byte* __locals = _region.Start + 18848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4136];
+            __locals = __onStack;
         }
-        byte* recc = _locals + 3108;
-        double* recd = (double*)_locals;
+        byte* recc = __locals + 3108;
+        double* recd = (double*)__locals;
         int @base = 0;
-        int* dirrec = (int*)(_locals + 1024);
+        int* dirrec = (int*)(__locals + 1024);
         int free = 0;
         int i = 0;
-        int* lastla = (int*)(_locals + 2048);
-        int* lastrc = (int*)(_locals + 2060);
-        int* lastwd = (int*)(_locals + 2072);
+        int* lastla = (int*)(__locals + 2048);
+        int* lastrc = (int*)(__locals + 2060);
+        int* lastwd = (int*)(__locals + 2072);
         int loc = 0;
         int lrec = 0;
         int lindex = 0;
@@ -325,10 +325,10 @@ public unsafe partial class SpiceLib
         int nxttyp = 0;
         int pos = 0;
         int prec = 0;
-        int* reci = (int*)(_locals + 2084);
+        int* reci = (int*)(__locals + 2084);
         int type = 0;
         int unit = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -340,7 +340,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 26888 /* "DASACR" */, 6);
+        _CHKIN_core(__text + 26888 /* "DASACR" */, 6);
 
         //
         // Programmer's note: the calls to
@@ -357,16 +357,16 @@ public unsafe partial class SpiceLib
         // Make sure this DAS file is open for writing.  Signal an error if
         // not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         //
         // Get the logical unit for this DAS file.
         //
-        _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+        _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 26888 /* "DASACR" */, 6);
+            _CHKOUT_core(__text + 26888 /* "DASACR" */, 6);
             return;
         }
 
@@ -375,11 +375,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 0)
         {
-            SETMSG(_text + 26896 /* "Number of comment records to add must be non-negative.  Actual number requested was #." */, 86);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 26896 /* "Number of comment records to add must be non-negative.  Actual number requested was #." */, 86);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 26984 /* "SPICE(DASINVALIDCOUNT)" */, 22);
-            _CHKOUT_core(_text + 26888 /* "DASACR" */, 6);
+            SIGERR(__text + 26984 /* "SPICE(DASINVALIDCOUNT)" */, 22);
+            _CHKOUT_core(__text + 26888 /* "DASACR" */, 6);
             return;
         }
 
@@ -404,7 +404,7 @@ public unsafe partial class SpiceLib
         // Find the record and word positions LREC and LWORD of the last
         // descriptor in the file.
         //
-        MAXAI(lastrc, Arg(&_i1, 3), &lrec, &loc);
+        MAXAI(lastrc, Arg(&__i1, 3), &lrec, &loc);
         lword = 0;
 
         for (i = 1; i <= 3; i += 1)
@@ -430,8 +430,8 @@ public unsafe partial class SpiceLib
             //
             //    NRESVR + NCOMR + N + 2
             //
-            CLEARI(Arg(&_i1, nwi), dirrec);
-            DASIOI(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, nresvr + ncomr + n_value + 2), dirrec);
+            CLEARI(Arg(&__i1, nwi), dirrec);
+            DASIOI(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, nresvr + ncomr + n_value + 2), dirrec);
         }
         else
         {
@@ -451,7 +451,7 @@ public unsafe partial class SpiceLib
                 //
                 // Read the current directory record.
                 //
-                DASIOI(_text + 6952 /* "READ" */, 4, &unit, &nrec, dirrec);
+                DASIOI(__text + 6952 /* "READ" */, 4, &unit, &nrec, dirrec);
 
                 //
                 // Find the data type, size, and base record number of the
@@ -471,8 +471,8 @@ public unsafe partial class SpiceLib
                     lindex = nwi;
                 }
 
-                int _last2 = lindex;
-                for (i = begdsc + 2; i <= _last2; i += 1)
+                int __last2 = lindex;
+                for (i = begdsc + 2; i <= __last2; i += 1)
                 {
                     if (dirrec[i - 1] < 0)
                     {
@@ -533,23 +533,23 @@ public unsafe partial class SpiceLib
                     //
                     // Move the current cluster.
                     //
-                    int _last3 = @base;
-                    for (i = @base + Math.Abs(dirrec[pos - 1]) - 1; i >= _last3; i -= 1)
+                    int __last3 = @base;
+                    for (i = @base + Math.Abs(dirrec[pos - 1]) - 1; i >= __last3; i -= 1)
                     {
                         if (type == @char)
                         {
-                            DASIOC(_text + 6952 /* "READ" */, 4, &unit, &i, recc, 1024);
-                            DASIOC(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, i + n_value), recc, 1024);
+                            DASIOC(__text + 6952 /* "READ" */, 4, &unit, &i, recc, 1024);
+                            DASIOC(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, i + n_value), recc, 1024);
                         }
                         else if (type == dp)
                         {
-                            DASIOD(_text + 6952 /* "READ" */, 4, &unit, &i, recd);
-                            DASIOD(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, i + n_value), recd);
+                            DASIOD(__text + 6952 /* "READ" */, 4, &unit, &i, recd);
+                            DASIOD(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, i + n_value), recd);
                         }
                         else
                         {
-                            DASIOI(_text + 6952 /* "READ" */, 4, &unit, &i, reci);
-                            DASIOI(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, i + n_value), reci);
+                            DASIOI(__text + 6952 /* "READ" */, 4, &unit, &i, reci);
+                            DASIOI(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, i + n_value), reci);
                         }
                     }
 
@@ -583,7 +583,7 @@ public unsafe partial class SpiceLib
                 //
                 // Move the current directory record.
                 //
-                DASIOI(_text + 6944 /* "WRITE" */, 5, &unit, Arg(&_i1, nrec + n_value), dirrec);
+                DASIOI(__text + 6944 /* "WRITE" */, 5, &unit, Arg(&__i1, nrec + n_value), dirrec);
 
                 //
                 // Consider the previous directory.
@@ -614,7 +614,7 @@ public unsafe partial class SpiceLib
 
         DASUFS(handle, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _CHKOUT_core(_text + 26888 /* "DASACR" */, 6);
+        _CHKOUT_core(__text + 26888 /* "DASACR" */, 6);
         return;
     }
 
@@ -622,14 +622,14 @@ public unsafe partial class SpiceLib
     private void _DASACR_scoped(int* handle, int* n)
     {
         // DASACR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASACR_core(handle, n);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

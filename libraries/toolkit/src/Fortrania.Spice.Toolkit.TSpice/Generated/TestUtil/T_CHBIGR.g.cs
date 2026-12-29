@@ -263,8 +263,8 @@ public unsafe partial class TestUtil
         work[(2 - 1) * (degp_value + 2)] = 1.0;
         work[(2 - 1) * (degp_value + 2) + 1] = 0.0;
 
-        int _last1 = nterms + 1;
-        for (i = 3; i <= _last1; i += 1)
+        int __last1 = nterms + 1;
+        for (i = 3; i <= __last1; i += 1)
         {
             //
             // Compute
@@ -287,8 +287,8 @@ public unsafe partial class TestUtil
         // Compute the definite integral for each expansion. Evaluate each
         // expansion as well.
         //
-        int _last2 = ndim_value;
-        for (dix = 1; dix <= _last2; dix += 1)
+        int __last2 = ndim_value;
+        for (dix = 1; dix <= __last2; dix += 1)
         {
             itgrlp[dix - 1] = 0.0;
             p[dix - 1] = 0.0;
@@ -348,8 +348,8 @@ public unsafe partial class TestUtil
         // Scale the integral to account for the change of variables
         // (from the original domain to [1-,1]).
         //
-        int _last4 = ndim_value;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = ndim_value;
+        for (i = 1; i <= __last4; i += 1)
         {
             itgrlp[i - 1] = radius * itgrlp[i - 1];
         }

@@ -147,8 +147,8 @@ public unsafe partial class SpiceLib
         //
         zzddhclu = 0;
 
-        int _last1 = *nut;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nut;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (utlck[i - 1] != 0)
             {

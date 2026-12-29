@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2SELD()
     {
-        byte* _state = _stateMemory.Allocate(112);
-        _state_M2SELD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(112);
+        _state_M2SELD = __state;
+        return __state;
     }
 
     // $Procedure M2SELD ( META/2 --- select a named double precision number )
@@ -321,20 +321,20 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2SELD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2SELD;
+        if (__state == null)
         {
-            _state = _load_M2SELD();
+            __state = _load_M2SELD();
         }
-        byte* error = _state + 0;
-        double* mydp = (double*)(_state + 80);
-        int* b = (int*)(_state + 88);
-        int* e = (int*)(_state + 92);
-        int* f = (int*)(_state + 96);
-        int* l = (int*)(_state + 100);
-        int* p = (int*)(_state + 104);
-        int* pnter = (int*)(_state + 108);
+        byte* error = __state + 0;
+        double* mydp = (double*)(__state + 80);
+        int* b = (int*)(__state + 88);
+        int* e = (int*)(__state + 92);
+        int* f = (int*)(__state + 96);
+        int* l = (int*)(__state + 100);
+        int* p = (int*)(__state + 104);
+        int* pnter = (int*)(__state + 108);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int e_value = *e;
@@ -369,10 +369,10 @@ public unsafe partial class Support
         {
             if (*(@string + p_value - 1) != ' ')
             {
-                _SpiceLib.CHKIN(_text + 48920 /* "M2SELD" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib.CHKOUT(_text + 48920 /* "M2SELD" */, 6);
+                _SpiceLib.CHKIN(__text + 48920 /* "M2SELD" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib.CHKOUT(__text + 48920 /* "M2SELD" */, 6);
                 *f = f_value;
                 *l = l_value;
                 *p = p_value;
@@ -384,10 +384,10 @@ public unsafe partial class Support
         {
             if (*(@string + f_value - 1) != ' ')
             {
-                _SpiceLib.CHKIN(_text + 48920 /* "M2SELD" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib.CHKOUT(_text + 48920 /* "M2SELD" */, 6);
+                _SpiceLib.CHKIN(__text + 48920 /* "M2SELD" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib.CHKOUT(__text + 48920 /* "M2SELD" */, 6);
                 *f = f_value;
                 *l = l_value;
                 *p = p_value;
@@ -397,10 +397,10 @@ public unsafe partial class Support
 
         if ((*(@string + b_value - 1) == ' ') || (*(@string + e_value - 1) == ' '))
         {
-            _SpiceLib.CHKIN(_text + 48920 /* "M2SELD" */, 6);
-            _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-            _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-            _SpiceLib.CHKOUT(_text + 48920 /* "M2SELD" */, 6);
+            _SpiceLib.CHKIN(__text + 48920 /* "M2SELD" */, 6);
+            _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+            _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+            _SpiceLib.CHKOUT(__text + 48920 /* "M2SELD" */, 6);
             *f = f_value;
             *l = l_value;
             *p = p_value;
@@ -413,12 +413,12 @@ public unsafe partial class Support
         //
         _SpiceLib.NPARSD(@string + b_value - 1, e_value - b_value + 1, mydp, error, 80, pnter);
 
-        if (!IsEqual(error, 80, _text + 48 /* " " */, 1))
+        if (!IsEqual(error, 80, __text + 48 /* " " */, 1))
         {
-            _SpiceLib.CHKIN(_text + 48920 /* "M2SELD" */, 6);
-            _SpiceLib.SETMSG(_text + 46288 /* "The item requested could not be parsed as an integer. a number." */, 63);
-            _SpiceLib.SIGERR(_text + 46352 /* "META/2(CORRUPTEDNUMBER)" */, 23);
-            _SpiceLib.CHKOUT(_text + 48920 /* "M2SELD" */, 6);
+            _SpiceLib.CHKIN(__text + 48920 /* "M2SELD" */, 6);
+            _SpiceLib.SETMSG(__text + 46288 /* "The item requested could not be parsed as an integer. a number." */, 63);
+            _SpiceLib.SIGERR(__text + 46352 /* "META/2(CORRUPTEDNUMBER)" */, 23);
+            _SpiceLib.CHKOUT(__text + 48920 /* "M2SELD" */, 6);
             *f = f_value;
             *l = l_value;
             *p = p_value;

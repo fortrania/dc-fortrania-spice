@@ -162,29 +162,29 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3040];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3040];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4064;
+        byte* __large = _region.Start + 4064;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[3680];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[3680];
+            __large = __largeOnStack;
         }
-        byte* insys = _locals + 1372;
-        byte* outsys = _locals + 2044;
-        byte* ntvec = _locals + 2716;
-        byte* @string = _locals + 2940;
-        byte* estrng = _locals + 2972;
-        byte* badker = _large;
-        byte* goodkr = _large + 1840;
-        double* etvec = (double*)_locals;
-        double* tvec = (double*)(_locals + 56);
-        double* tvecs = (double*)(_locals + 112);
+        byte* insys = __locals + 1372;
+        byte* outsys = __locals + 2044;
+        byte* ntvec = __locals + 2716;
+        byte* @string = __locals + 2940;
+        byte* estrng = __locals + 2972;
+        byte* badker = __large;
+        byte* goodkr = __large + 1840;
+        double* etvec = (double*)__locals;
+        double* tvec = (double*)(__locals + 56);
+        double* tvecs = (double*)(__locals + 112);
         double tdt1 = 0;
         double tdt2 = 0;
         double diff = 0;
@@ -196,66 +196,66 @@ public unsafe partial class TSpiceMain
         int j = 0;
         int k = 0;
         int nlines = 0;
-        int* size = (int*)(_locals + 1288);
-        byte* _s1 = _locals + 3004;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int* size = (int*)(__locals + 1288);
+        byte* __s1 = __locals + 3004;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         nlines = 23;
 
-        Assign(badker, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(badker + 1 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(badker + 2 * 80, 80, _text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
-        Assign(badker + 3 * 80, 80, _text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
-        Assign(badker + 4 * 80, 80, _text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
-        Assign(badker + 5 * 80, 80, _text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
-        Assign(badker + 6 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(badker + 7 * 80, 80, _text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
-        Assign(badker + 8 * 80, 80, _text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
-        Assign(badker + 9 * 80, 80, _text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
-        Assign(badker + 10 * 80, 80, _text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
-        Assign(badker + 11 * 80, 80, _text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
-        Assign(badker + 12 * 80, 80, _text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
-        Assign(badker + 13 * 80, 80, _text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
-        Assign(badker + 14 * 80, 80, _text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
-        Assign(badker + 15 * 80, 80, _text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
-        Assign(badker + 16 * 80, 80, _text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
-        Assign(badker + 17 * 80, 80, _text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
-        Assign(badker + 18 * 80, 80, _text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
-        Assign(badker + 19 * 80, 80, _text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
-        Assign(badker + 20 * 80, 80, _text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
-        Assign(badker + 21 * 80, 80, _text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
-        Assign(badker + 22 * 80, 80, _text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
+        Assign(badker, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(badker + 1 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(badker + 2 * 80, 80, __text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
+        Assign(badker + 3 * 80, 80, __text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
+        Assign(badker + 4 * 80, 80, __text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
+        Assign(badker + 5 * 80, 80, __text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
+        Assign(badker + 6 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(badker + 7 * 80, 80, __text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
+        Assign(badker + 8 * 80, 80, __text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
+        Assign(badker + 9 * 80, 80, __text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
+        Assign(badker + 10 * 80, 80, __text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
+        Assign(badker + 11 * 80, 80, __text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
+        Assign(badker + 12 * 80, 80, __text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
+        Assign(badker + 13 * 80, 80, __text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
+        Assign(badker + 14 * 80, 80, __text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
+        Assign(badker + 15 * 80, 80, __text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
+        Assign(badker + 16 * 80, 80, __text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
+        Assign(badker + 17 * 80, 80, __text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
+        Assign(badker + 18 * 80, 80, __text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
+        Assign(badker + 19 * 80, 80, __text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
+        Assign(badker + 20 * 80, 80, __text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
+        Assign(badker + 21 * 80, 80, __text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
+        Assign(badker + 22 * 80, 80, __text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
 
-        Assign(goodkr, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(goodkr + 1 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(goodkr + 2 * 80, 80, _text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
-        Assign(goodkr + 3 * 80, 80, _text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
-        Assign(goodkr + 4 * 80, 80, _text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
-        Assign(goodkr + 5 * 80, 80, _text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
-        Assign(goodkr + 6 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(goodkr + 7 * 80, 80, _text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
-        Assign(goodkr + 8 * 80, 80, _text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
-        Assign(goodkr + 9 * 80, 80, _text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
-        Assign(goodkr + 10 * 80, 80, _text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
-        Assign(goodkr + 11 * 80, 80, _text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
-        Assign(goodkr + 12 * 80, 80, _text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
-        Assign(goodkr + 13 * 80, 80, _text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
-        Assign(goodkr + 14 * 80, 80, _text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
-        Assign(goodkr + 15 * 80, 80, _text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
-        Assign(goodkr + 16 * 80, 80, _text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
-        Assign(goodkr + 17 * 80, 80, _text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
-        Assign(goodkr + 18 * 80, 80, _text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
-        Assign(goodkr + 19 * 80, 80, _text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
-        Assign(goodkr + 20 * 80, 80, _text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
-        Assign(goodkr + 21 * 80, 80, _text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
-        Assign(goodkr + 22 * 80, 80, _text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
+        Assign(goodkr, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(goodkr + 1 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(goodkr + 2 * 80, 80, __text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
+        Assign(goodkr + 3 * 80, 80, __text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
+        Assign(goodkr + 4 * 80, 80, __text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
+        Assign(goodkr + 5 * 80, 80, __text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
+        Assign(goodkr + 6 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(goodkr + 7 * 80, 80, __text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
+        Assign(goodkr + 8 * 80, 80, __text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
+        Assign(goodkr + 9 * 80, 80, __text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
+        Assign(goodkr + 10 * 80, 80, __text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
+        Assign(goodkr + 11 * 80, 80, __text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
+        Assign(goodkr + 12 * 80, 80, __text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
+        Assign(goodkr + 13 * 80, 80, __text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
+        Assign(goodkr + 14 * 80, 80, __text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
+        Assign(goodkr + 15 * 80, 80, __text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
+        Assign(goodkr + 16 * 80, 80, __text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
+        Assign(goodkr + 17 * 80, 80, __text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
+        Assign(goodkr + 18 * 80, 80, __text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
+        Assign(goodkr + 19 * 80, 80, __text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
+        Assign(goodkr + 20 * 80, 80, __text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
+        Assign(goodkr + 21 * 80, 80, __text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
+        Assign(goodkr + 22 * 80, 80, __text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 456912 /* "F_TTRANS" */, 8);
+        _TestUtil.TOPEN(__text + 456912 /* "F_TTRANS" */, 8);
 
         tvec[0] = 1995.0;
         tvec[1] = 2.0;
@@ -269,64 +269,64 @@ public unsafe partial class TSpiceMain
         // Try the "no LSK" test case twice to make sure we get
         // the same error diagnosis both times.
         //
-        _TestUtil.TCASE(_text + 456928 /* "Check the 'NOLEAPSECONDS' exception. " */, 37);
+        _TestUtil.TCASE(__text + 456928 /* "Check the 'NOLEAPSECONDS' exception. " */, 37);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.TTRANS(_text + 170712 /* "ET" */, 2, _text + 399864 /* "YMD" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 456968 /* "SPICE(NOLEAPSECONDS)" */, 20, ok);
+        _SpiceLib.TTRANS(__text + 170712 /* "ET" */, 2, __text + 399864 /* "YMD" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 456968 /* "SPICE(NOLEAPSECONDS)" */, 20, ok);
 
-        _SpiceLib.TTRANS(_text + 170712 /* "ET" */, 2, _text + 399864 /* "YMD" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 456968 /* "SPICE(NOLEAPSECONDS)" */, 20, ok);
+        _SpiceLib.TTRANS(__text + 170712 /* "ET" */, 2, __text + 399864 /* "YMD" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 456968 /* "SPICE(NOLEAPSECONDS)" */, 20, ok);
 
         //
         // Try the "bad LSK" test case twice to make sure we get
         // the same error diagnosis both times.
         //
-        _TestUtil.TCASE(_text + 456992 /* "Check to make sure a leapsecond out of order error is properly diagnosed. " */, 74);
+        _TestUtil.TCASE(__text + 456992 /* "Check to make sure a leapsecond out of order error is properly diagnosed. " */, 74);
 
-        _TestUtil.TSTTXT(_text + 175928 /* "testleap.ker" */, 12, badker, 80, &nlines, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.TTRANS(_text + 170712 /* "ET" */, 2, _text + 399864 /* "YMD" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 457072 /* "SPICE(BADLEAPSECONDS)" */, 21, ok);
+        _TestUtil.TSTTXT(__text + 175928 /* "testleap.ker" */, 12, badker, 80, &nlines, Arg(&__i1, 1), Arg(&__i2, 0));
+        _SpiceLib.TTRANS(__text + 170712 /* "ET" */, 2, __text + 399864 /* "YMD" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 457072 /* "SPICE(BADLEAPSECONDS)" */, 21, ok);
 
-        _SpiceLib.TTRANS(_text + 170712 /* "ET" */, 2, _text + 399864 /* "YMD" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 457072 /* "SPICE(BADLEAPSECONDS)" */, 21, ok);
+        _SpiceLib.TTRANS(__text + 170712 /* "ET" */, 2, __text + 399864 /* "YMD" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 457072 /* "SPICE(BADLEAPSECONDS)" */, 21, ok);
 
-        _TestUtil.TCASE(_text + 457096 /* "Make sure that an unknown time system is properly diagnosed when the first system is unknown. " */, 94);
+        _TestUtil.TCASE(__text + 457096 /* "Make sure that an unknown time system is properly diagnosed when the first system is unknown. " */, 94);
 
         _SpiceLib.CLPOOL();
-        _TestUtil.TSTTXT(_text + 175928 /* "testleap.ker" */, 12, goodkr, 80, &nlines, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTTXT(__text + 175928 /* "testleap.ker" */, 12, goodkr, 80, &nlines, Arg(&__i1, 1), Arg(&__i2, 0));
 
-        _SpiceLib.TTRANS(_text + 457192 /* "ETF" */, 3, _text + 399864 /* "YMD" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 457200 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25, ok);
+        _SpiceLib.TTRANS(__text + 457192 /* "ETF" */, 3, __text + 399864 /* "YMD" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 457200 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25, ok);
 
-        _TestUtil.TCASE(_text + 457232 /* "Make sure that an unknown time system is properly diagnosed when the second system is unknown. " */, 95);
+        _TestUtil.TCASE(__text + 457232 /* "Make sure that an unknown time system is properly diagnosed when the second system is unknown. " */, 95);
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 457328 /* "DMY" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 457200 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 457328 /* "DMY" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 457200 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25, ok);
 
-        _TestUtil.TCASE(_text + 457336 /* "Without checking the validity of TTRANS, make sure that all of the advertised time systems are recognized and that TVEC changes from it's input value to a different output value. " */, 179);
+        _TestUtil.TCASE(__text + 457336 /* "Without checking the validity of TTRANS, make sure that all of the advertised time systems are recognized and that TVEC changes from it's input value to a different output value. " */, 179);
 
-        Assign(insys, 32, _text + 399864 /* "YMD" */, 3);
-        Assign(insys + 1 * 32, 32, _text + 457520 /* "YMDF" */, 4);
-        Assign(insys + 2 * 32, 32, _text + 400840 /* "YD" */, 2);
-        Assign(insys + 3 * 32, 32, _text + 457528 /* "YDF" */, 3);
-        Assign(insys + 4 * 32, 32, _text + 457536 /* "YD.D" */, 4);
-        Assign(insys + 5 * 32, 32, _text + 457544 /* "YD.DF" */, 5);
-        Assign(insys + 6 * 32, 32, _text + 457552 /* "DAYSEC" */, 6);
-        Assign(insys + 7 * 32, 32, _text + 457560 /* "DP2000" */, 6);
-        Assign(insys + 8 * 32, 32, _text + 457568 /* "JDUTC" */, 5);
-        Assign(insys + 9 * 32, 32, _text + 457576 /* "FORMAL" */, 6);
-        Assign(insys + 10 * 32, 32, _text + 457584 /* "YWD" */, 3);
-        Assign(insys + 11 * 32, 32, _text + 457592 /* "YWDF" */, 4);
-        Assign(insys + 12 * 32, 32, _text + 457600 /* "YMWD" */, 4);
-        Assign(insys + 13 * 32, 32, _text + 457608 /* "YMWDF" */, 5);
-        Assign(insys + 14 * 32, 32, _text + 373208 /* "TAI" */, 3);
-        Assign(insys + 15 * 32, 32, _text + 312272 /* "TDT" */, 3);
-        Assign(insys + 16 * 32, 32, _text + 96480 /* "TDB" */, 3);
-        Assign(insys + 17 * 32, 32, _text + 457616 /* "JED" */, 3);
-        Assign(insys + 18 * 32, 32, _text + 170712 /* "ET" */, 2);
-        Assign(insys + 19 * 32, 32, _text + 457624 /* "JDTDB" */, 5);
-        Assign(insys + 20 * 32, 32, _text + 457632 /* "JDTDT" */, 5);
+        Assign(insys, 32, __text + 399864 /* "YMD" */, 3);
+        Assign(insys + 1 * 32, 32, __text + 457520 /* "YMDF" */, 4);
+        Assign(insys + 2 * 32, 32, __text + 400840 /* "YD" */, 2);
+        Assign(insys + 3 * 32, 32, __text + 457528 /* "YDF" */, 3);
+        Assign(insys + 4 * 32, 32, __text + 457536 /* "YD.D" */, 4);
+        Assign(insys + 5 * 32, 32, __text + 457544 /* "YD.DF" */, 5);
+        Assign(insys + 6 * 32, 32, __text + 457552 /* "DAYSEC" */, 6);
+        Assign(insys + 7 * 32, 32, __text + 457560 /* "DP2000" */, 6);
+        Assign(insys + 8 * 32, 32, __text + 457568 /* "JDUTC" */, 5);
+        Assign(insys + 9 * 32, 32, __text + 457576 /* "FORMAL" */, 6);
+        Assign(insys + 10 * 32, 32, __text + 457584 /* "YWD" */, 3);
+        Assign(insys + 11 * 32, 32, __text + 457592 /* "YWDF" */, 4);
+        Assign(insys + 12 * 32, 32, __text + 457600 /* "YMWD" */, 4);
+        Assign(insys + 13 * 32, 32, __text + 457608 /* "YMWDF" */, 5);
+        Assign(insys + 14 * 32, 32, __text + 373208 /* "TAI" */, 3);
+        Assign(insys + 15 * 32, 32, __text + 312272 /* "TDT" */, 3);
+        Assign(insys + 16 * 32, 32, __text + 96480 /* "TDB" */, 3);
+        Assign(insys + 17 * 32, 32, __text + 457616 /* "JED" */, 3);
+        Assign(insys + 18 * 32, 32, __text + 170712 /* "ET" */, 2);
+        Assign(insys + 19 * 32, 32, __text + 457624 /* "JDTDB" */, 5);
+        Assign(insys + 20 * 32, 32, __text + 457632 /* "JDTDT" */, 5);
 
         for (i = 1; i <= 21; i += 1)
         {
@@ -470,19 +470,19 @@ public unsafe partial class TSpiceMain
                 }
 
                 _SpiceLib.TTRANS(insys + (i - 1) * 32, 32, outsys + (j - 1) * 32, 32, tvec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
-        _TestUtil.TCASE(_text + 457640 /* "This test checks for internal consistency. Each pair is of possible input and output systems are converted \"there and back again\". " */, 131);
+        _TestUtil.TCASE(__text + 457640 /* "This test checks for internal consistency. Each pair is of possible input and output systems are converted \"there and back again\". " */, 131);
 
-        Assign(ntvec, 32, _text + 457776 /* "TVEC(1)" */, 7);
-        Assign(ntvec + 1 * 32, 32, _text + 457784 /* "TVEC(2)" */, 7);
-        Assign(ntvec + 2 * 32, 32, _text + 457792 /* "TVEC(3)" */, 7);
-        Assign(ntvec + 3 * 32, 32, _text + 457800 /* "TVEC(4)" */, 7);
-        Assign(ntvec + 4 * 32, 32, _text + 457808 /* "TVEC(5)" */, 7);
-        Assign(ntvec + 5 * 32, 32, _text + 457816 /* "TVEC(6)" */, 7);
-        Assign(ntvec + 6 * 32, 32, _text + 457824 /* "TVEC(7)" */, 7);
+        Assign(ntvec, 32, __text + 457776 /* "TVEC(1)" */, 7);
+        Assign(ntvec + 1 * 32, 32, __text + 457784 /* "TVEC(2)" */, 7);
+        Assign(ntvec + 2 * 32, 32, __text + 457792 /* "TVEC(3)" */, 7);
+        Assign(ntvec + 3 * 32, 32, __text + 457800 /* "TVEC(4)" */, 7);
+        Assign(ntvec + 4 * 32, 32, __text + 457808 /* "TVEC(5)" */, 7);
+        Assign(ntvec + 5 * 32, 32, __text + 457816 /* "TVEC(6)" */, 7);
+        Assign(ntvec + 6 * 32, 32, __text + 457824 /* "TVEC(7)" */, 7);
 
         for (i = 1; i <= 21; i += 1)
         {
@@ -490,7 +490,7 @@ public unsafe partial class TSpiceMain
             {
                 if (*(outsys + (j - 1) * 32) != 'J')
                 {
-                    _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 457832 /* "Input system #, Output System #" */, 31);
+                    _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 457832 /* "Input system #, Output System #" */, 31);
                     _TestUtil.TSTMSC(insys + (i - 1) * 32, 32);
                     _TestUtil.TSTMSC(outsys + (j - 1) * 32, 32);
 
@@ -500,23 +500,23 @@ public unsafe partial class TSpiceMain
                     }
 
                     _SpiceLib.TTRANS(insys + (i - 1) * 32, 32, outsys + (j - 1) * 32, 32, tvec);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _SpiceLib.TTRANS(outsys + (j - 1) * 32, 32, insys + (i - 1) * 32, 32, tvec);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    int _last10 = size[i - 1] - 1;
-                    for (k = 1; k <= _last10; k += 1)
+                    int __last10 = size[i - 1] - 1;
+                    for (k = 1; k <= __last10; k += 1)
                     {
-                        _TestUtil._CHCKSD_core(ntvec + (k - 1) * 32, 32, &tvec[k - 1], _text + 1192 /* "=" */, 1, &tvecs[k + i * 7 - 8], Arg(&_d1, 0.0), ok);
+                        _TestUtil._CHCKSD_core(ntvec + (k - 1) * 32, 32, &tvec[k - 1], __text + 1192 /* "=" */, 1, &tvecs[k + i * 7 - 8], Arg(&__d1, 0.0), ok);
                     }
 
                     k = size[i - 1];
-                    _TestUtil._CHCKSD_core(ntvec + (k - 1) * 32, 32, &tvec[k - 1], _text + 3432 /* "~" */, 1, &tvecs[k + i * 7 - 8], Arg(&_d1, 1E-07), ok);
+                    _TestUtil._CHCKSD_core(ntvec + (k - 1) * 32, 32, &tvec[k - 1], __text + 3432 /* "~" */, 1, &tvecs[k + i * 7 - 8], Arg(&__d1, 1E-07), ok);
                 }
             }
         }
 
-        _TestUtil.TCASE(_text + 457864 /* "Check to make sure that when we cross a leapsecond boundary in UTC components that the corresponding TDT change by the right amount." */, 132);
+        _TestUtil.TCASE(__text + 457864 /* "Check to make sure that when we cross a leapsecond boundary in UTC components that the corresponding TDT change by the right amount." */, 132);
 
         tvec[0] = 1989.0;
         tvec[1] = 12.0;
@@ -525,8 +525,8 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 59.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 312272 /* "TDT" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 312272 /* "TDT" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         tdt1 = tvec[0];
 
@@ -537,20 +537,20 @@ public unsafe partial class TSpiceMain
         tvec[4] = 0.0;
         tvec[5] = 0.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 312272 /* "TDT" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 312272 /* "TDT" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         tdt2 = tvec[0];
         diff = tdt2 - tdt1;
 
-        _TestUtil._CHCKSD_core(_text + 458000 /* "DIFF" */, 4, &diff, _text + 1192 /* "=" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 458000 /* "DIFF" */, 4, &diff, __text + 1192 /* "=" */, 1, Arg(&__d1, 2.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 458008 /* "Continuing the last case, make sure that TDT epochs that occur during leapseconds are properly transformed when returning to YMD UTC format. " */, 141);
+        _TestUtil.TCASE(__text + 458008 /* "Continuing the last case, make sure that TDT epochs that occur during leapseconds are properly transformed when returning to YMD UTC format. " */, 141);
 
         tvec[0] = tdt2 - 0.5;
 
-        _SpiceLib.TTRANS(_text + 312272 /* "TDT" */, 3, _text + 399864 /* "YMD" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 312272 /* "TDT" */, 3, __text + 399864 /* "YMD" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         etvec[0] = 1989.0;
         etvec[1] = 12.0;
@@ -559,9 +559,9 @@ public unsafe partial class TSpiceMain
         etvec[4] = 59.0;
         etvec[5] = 60.5;
 
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 458152 /* "Make sure that we can get the day of the week and week of the month correct. " */, 77);
+        _TestUtil.TCASE(__text + 458152 /* "Make sure that we can get the day of the week and week of the month correct. " */, 77);
 
         tvec[0] = 1996.0;
         tvec[1] = 5.0;
@@ -578,12 +578,12 @@ public unsafe partial class TSpiceMain
         etvec[5] = 0.0;
         etvec[6] = 0.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 457600 /* "YMWD" */, 4, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 457600 /* "YMWD" */, 4, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 7), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 7), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 458232 /* "The value of JDUTC should not change during a leapsecond, make sure that it doesn't. " */, 85);
+        _TestUtil.TCASE(__text + 458232 /* "The value of JDUTC should not change during a leapsecond, make sure that it doesn't. " */, 85);
 
         tvec[0] = 1989.0;
         tvec[1] = 12.0;
@@ -592,8 +592,8 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 457568 /* "JDUTC" */, 5, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 457568 /* "JDUTC" */, 5, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         jdutc1 = tvec[0];
 
@@ -604,12 +604,12 @@ public unsafe partial class TSpiceMain
         tvec[4] = 59.0;
         tvec[5] = 60.5;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 457568 /* "JDUTC" */, 5, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 457568 /* "JDUTC" */, 5, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         jdutc2 = tvec[0];
 
-        _TestUtil._CHCKSD_core(_text + 457568 /* "JDUTC" */, 5, &jdutc2, _text + 1192 /* "=" */, 1, &jdutc1, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 457568 /* "JDUTC" */, 5, &jdutc2, __text + 1192 /* "=" */, 1, &jdutc1, Arg(&__d1, 0.0), ok);
 
         tvec[0] = 1990.0;
         tvec[1] = 1.0;
@@ -618,31 +618,14 @@ public unsafe partial class TSpiceMain
         tvec[4] = 0.0;
         tvec[5] = 0.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 457568 /* "JDUTC" */, 5, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 457568 /* "JDUTC" */, 5, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         jdutc2 = tvec[0];
 
-        _TestUtil._CHCKSD_core(_text + 457568 /* "JDUTC" */, 5, &jdutc2, _text + 1192 /* "=" */, 1, &jdutc1, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 457568 /* "JDUTC" */, 5, &jdutc2, __text + 1192 /* "=" */, 1, &jdutc1, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 458320 /* "Using a format time system we should be able to convert to FORMAL and then predict the string that will be returned by ETCAL. " */, 126);
-
-        tvec[0] = 1996.0;
-        tvec[1] = 5.0;
-        tvec[2] = 24.0;
-        tvec[3] = 3.0;
-        tvec[4] = 11.0;
-        tvec[5] = 12.0;
-
-        Assign(estrng, 32, _text + 458448 /* "1996 MAY 24 03:11:12.000" */, 24);
-
-        _SpiceLib.TTRANS(_text + 457520 /* "YMDF" */, 4, _text + 457576 /* "FORMAL" */, 6, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _SpiceLib.ETCAL(&tvec[0], @string, 32);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 32, _text + 1192 /* "=" */, 1, estrng, 32, ok);
-
-        _TestUtil.TCASE(_text + 458480 /* "We can also predict the TDT time string associated with an epoch and use ETCAL to check this prediction. " */, 105);
+        _TestUtil.TCASE(__text + 458320 /* "Using a format time system we should be able to convert to FORMAL and then predict the string that will be returned by ETCAL. " */, 126);
 
         tvec[0] = 1996.0;
         tvec[1] = 5.0;
@@ -651,15 +634,32 @@ public unsafe partial class TSpiceMain
         tvec[4] = 11.0;
         tvec[5] = 12.0;
 
-        Assign(estrng, 32, _text + 458592 /* "1996 MAY 24 03:12:09.184" */, 24);
+        Assign(estrng, 32, __text + 458448 /* "1996 MAY 24 03:11:12.000" */, 24);
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 312272 /* "TDT" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 457520 /* "YMDF" */, 4, __text + 457576 /* "FORMAL" */, 6, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ETCAL(&tvec[0], @string, 32);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 32, _text + 1192 /* "=" */, 1, estrng, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 32, __text + 1192 /* "=" */, 1, estrng, 32, ok);
 
-        _TestUtil.TCASE(_text + 458624 /* "There were two leapseconds in 1972, make sure that we can compute the actual number of seconds in 1972. " */, 104);
+        _TestUtil.TCASE(__text + 458480 /* "We can also predict the TDT time string associated with an epoch and use ETCAL to check this prediction. " */, 105);
+
+        tvec[0] = 1996.0;
+        tvec[1] = 5.0;
+        tvec[2] = 24.0;
+        tvec[3] = 3.0;
+        tvec[4] = 11.0;
+        tvec[5] = 12.0;
+
+        Assign(estrng, 32, __text + 458592 /* "1996 MAY 24 03:12:09.184" */, 24);
+
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 312272 /* "TDT" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ETCAL(&tvec[0], @string, 32);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 32, __text + 1192 /* "=" */, 1, estrng, 32, ok);
+
+        _TestUtil.TCASE(__text + 458624 /* "There were two leapseconds in 1972, make sure that we can compute the actual number of seconds in 1972. " */, 104);
 
         tvec[0] = 1972.0;
         tvec[1] = 1.0;
@@ -668,8 +668,8 @@ public unsafe partial class TSpiceMain
         tvec[4] = 0.0;
         tvec[5] = 0.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 312272 /* "TDT" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 312272 /* "TDT" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         tdt1 = tvec[0];
 
         tvec[0] = 1973.0;
@@ -679,30 +679,16 @@ public unsafe partial class TSpiceMain
         tvec[4] = 0.0;
         tvec[5] = 0.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 312272 /* "TDT" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 312272 /* "TDT" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         tdt2 = tvec[0];
         diff = tdt2 - tdt1;
 
         secnds = 366.0 * 86400.0 + 2.0;
 
-        _TestUtil._CHCKSD_core(_text + 458000 /* "DIFF" */, 4, &diff, _text + 1192 /* "=" */, 1, &secnds, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 458000 /* "DIFF" */, 4, &diff, __text + 1192 /* "=" */, 1, &secnds, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 458736 /* "Make sure that the FORMAL time associated with 2000 Jan 1 12:00:00 is zero. " */, 76);
-
-        tvec[0] = 2000.0;
-        tvec[1] = 1.0;
-        tvec[2] = 1.0;
-        tvec[3] = 12.0;
-        tvec[4] = 0.0;
-        tvec[5] = 0.0;
-
-        _SpiceLib.TTRANS(_text + 457520 /* "YMDF" */, 4, _text + 457576 /* "FORMAL" */, 6, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSD_core(_text + 457776 /* "TVEC(1)" */, 7, &tvec[0], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
-
-        _TestUtil.TCASE(_text + 458816 /* "Make sure that the TDT time associated with 2000 Jan 1 12:00:00 is zero. 57.184" */, 79);
+        _TestUtil.TCASE(__text + 458736 /* "Make sure that the FORMAL time associated with 2000 Jan 1 12:00:00 is zero. " */, 76);
 
         tvec[0] = 2000.0;
         tvec[1] = 1.0;
@@ -711,23 +697,37 @@ public unsafe partial class TSpiceMain
         tvec[4] = 0.0;
         tvec[5] = 0.0;
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 312272 /* "TDT" */, 3, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 457520 /* "YMDF" */, 4, __text + 457576 /* "FORMAL" */, 6, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 457776 /* "TVEC(1)" */, 7, &tvec[0], _text + 1192 /* "=" */, 1, Arg(&_d1, 57.184), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 457776 /* "TVEC(1)" */, 7, &tvec[0], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 458896 /* "Make sure that we get the correct julian date for 0.0D0 ET. " */, 60);
+        _TestUtil.TCASE(__text + 458816 /* "Make sure that the TDT time associated with 2000 Jan 1 12:00:00 is zero. 57.184" */, 79);
+
+        tvec[0] = 2000.0;
+        tvec[1] = 1.0;
+        tvec[2] = 1.0;
+        tvec[3] = 12.0;
+        tvec[4] = 0.0;
+        tvec[5] = 0.0;
+
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 312272 /* "TDT" */, 3, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSD_core(__text + 457776 /* "TVEC(1)" */, 7, &tvec[0], __text + 1192 /* "=" */, 1, Arg(&__d1, 57.184), Arg(&__d2, 0.0), ok);
+
+        _TestUtil.TCASE(__text + 458896 /* "Make sure that we get the correct julian date for 0.0D0 ET. " */, 60);
 
         tvec[0] = 0.0;
 
-        _SpiceLib.TTRANS(_text + 312272 /* "TDT" */, 3, _text + 457632 /* "JDTDT" */, 5, &tvec[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 312272 /* "TDT" */, 3, __text + 457632 /* "JDTDT" */, 5, &tvec[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         jd = _SpiceLib.J2000();
 
-        _TestUtil._CHCKSD_core(_text + 454272 /* "JD" */, 2, &jd, _text + 1192 /* "=" */, 1, &tvec[0], Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 454272 /* "JD" */, 2, &jd, __text + 1192 /* "=" */, 1, &tvec[0], Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 458960 /* "Make sure that ancient epochs are handled according to specification.  We use ETCAL to assist with this. " */, 105);
+        _TestUtil.TCASE(__text + 458960 /* "Make sure that ancient epochs are handled according to specification.  We use ETCAL to assist with this. " */, 105);
 
         tvec[0] = -333.0;
         tvec[1] = 5.0;
@@ -736,13 +736,13 @@ public unsafe partial class TSpiceMain
         tvec[4] = 11.0;
         tvec[5] = 12.0;
 
-        Assign(estrng, 32, _text + 459072 /* "334 B.C. MAY 24 03:11:12.000" */, 28);
+        Assign(estrng, 32, __text + 459072 /* "334 B.C. MAY 24 03:11:12.000" */, 28);
 
-        _SpiceLib.TTRANS(_text + 399864 /* "YMD" */, 3, _text + 457576 /* "FORMAL" */, 6, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(__text + 399864 /* "YMD" */, 3, __text + 457576 /* "FORMAL" */, 6, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ETCAL(&tvec[0], @string, 32);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 32, _text + 1192 /* "=" */, 1, estrng, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 32, __text + 1192 /* "=" */, 1, estrng, 32, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -752,14 +752,14 @@ public unsafe partial class TSpiceMain
     private void _F_TTRANS_scoped(int* ok)
     {
         // F_TTRANS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TTRANS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

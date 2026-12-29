@@ -175,7 +175,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ispace = 32;
         int lastnb = 0;
         int i = 0;
@@ -183,7 +183,7 @@ public unsafe partial class SpiceLib
         //
         // Just like it says in the header.
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
         {
             lastnb = 0;
         }

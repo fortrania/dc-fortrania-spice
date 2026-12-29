@@ -218,30 +218,30 @@ public unsafe partial class SpiceLib
         int nsvloc = 0;
         int ntab = 0;
         int ntloc = 0;
-        byte* _locals = _region.Start + 131320;
+        byte* __locals = _region.Start + 131320;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* pcpair = (int*)_locals;
+        int* pcpair = (int*)__locals;
         int ptarg = 0;
         int ptbase = 0;
         int ptrloc = 0;
         int rc = 0;
         int rbase = 0;
-        int* rowvec = (int*)(_locals + 8);
+        int* rowvec = (int*)(__locals + 8);
         int rtarg = 0;
         int rvsize = 0;
-        int* segvec = (int*)(_locals + 52);
+        int* segvec = (int*)(__locals + 52);
         int setbas = 0;
         int size = 0;
         int sizloc = 0;
         int svbase = 0;
         int svsize = 0;
         int vtarg = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int jrsbas_value = *jrsbas;
 
@@ -285,8 +285,8 @@ public unsafe partial class SpiceLib
         nrvdel = 0;
         vtarg = jrsbas_value + jsvbas;
 
-        int _last1 = nsv;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nsv;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // The location of the row count is CNTLOC.  The row vector base
@@ -309,12 +309,12 @@ public unsafe partial class SpiceLib
 
                 nrvdel = 0;
 
-                int _last2 = rc;
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = rc;
+                for (j = 1; j <= __last2; j += 1)
                 {
                     rbase = jrsbas_value + setbas + (j - 1) * rvsize;
 
-                    ZZEKSRD(Arg(&_i1, rbase + 1), Arg(&_i2, rbase + 1), &rowvec[0]);
+                    ZZEKSRD(Arg(&__i1, rbase + 1), Arg(&__i2, rbase + 1), &rowvec[0]);
 
                     if (rowvec[0] == 0)
                     {
@@ -342,8 +342,8 @@ public unsafe partial class SpiceLib
                 // We need to shift the current segment vector to its
                 // destination.
                 //
-                ZZEKSRD(Arg(&_i1, svbase + 1), Arg(&_i2, svbase + svsize), segvec);
-                ZZEKSUPD(Arg(&_i1, vtarg + 1), Arg(&_i2, vtarg + svsize), segvec);
+                ZZEKSRD(Arg(&__i1, svbase + 1), Arg(&__i2, svbase + svsize), segvec);
+                ZZEKSUPD(Arg(&__i1, vtarg + 1), Arg(&__i2, vtarg + svsize), segvec);
 
                 vtarg = vtarg + svsize;
             }
@@ -372,8 +372,8 @@ public unsafe partial class SpiceLib
             newnsv = nsv - nsvdel;
             ptarg = jrsbas_value + jsvbas + (newnsv) * svsize;
 
-            int _last3 = nsv;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = nsv;
+            for (i = 1; i <= __last3; i += 1)
             {
                 //
                 // The row count is RC.
@@ -391,8 +391,8 @@ public unsafe partial class SpiceLib
                     // Shift the current row vector pointer and row vector
                     // count.
                     //
-                    ZZEKSRD(Arg(&_i1, ptbase + 1), Arg(&_i2, ptbase + 2), pcpair);
-                    ZZEKSUPD(Arg(&_i1, ptarg + 1), Arg(&_i2, ptarg + 2), pcpair);
+                    ZZEKSRD(Arg(&__i1, ptbase + 1), Arg(&__i2, ptbase + 2), pcpair);
+                    ZZEKSUPD(Arg(&__i1, ptarg + 1), Arg(&__i2, ptarg + 2), pcpair);
 
                     ptarg = ptarg + 2;
                 }
@@ -424,8 +424,8 @@ public unsafe partial class SpiceLib
         //
         rtarg = jrsbas_value + jsvbas + newnsv * (svsize + 2);
 
-        int _last4 = newnsv;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = newnsv;
+        for (i = 1; i <= __last4; i += 1)
         {
             //
             // Find the row count and row pointer for the current segment
@@ -447,7 +447,7 @@ public unsafe partial class SpiceLib
             rbase = jrsbas_value + setbas;
             delta = rtarg - rbase;
 
-            ZZEKSUPD(&ptrloc, &ptrloc, Arg(&_i1, setbas + delta));
+            ZZEKSUPD(&ptrloc, &ptrloc, Arg(&__i1, setbas + delta));
 
             //
             // Shift the row vectors for the current segment vector,
@@ -455,10 +455,10 @@ public unsafe partial class SpiceLib
             //
             nrvdel = 0;
 
-            int _last5 = rc;
-            for (j = 1; j <= _last5; j += 1)
+            int __last5 = rc;
+            for (j = 1; j <= __last5; j += 1)
             {
-                ZZEKSRD(Arg(&_i1, rbase + 1), Arg(&_i2, rbase + rvsize), rowvec);
+                ZZEKSRD(Arg(&__i1, rbase + 1), Arg(&__i2, rbase + rvsize), rowvec);
 
                 if (rowvec[0] == 0)
                 {
@@ -475,7 +475,7 @@ public unsafe partial class SpiceLib
                     //
                     rowvec[rvsize - 1] = jsvbas + (i - 1) * svsize;
 
-                    ZZEKSUPD(Arg(&_i1, rtarg + 1), Arg(&_i2, rtarg + rvsize), rowvec);
+                    ZZEKSUPD(Arg(&__i1, rtarg + 1), Arg(&__i2, rtarg + rvsize), rowvec);
 
                     rbase = rbase + rvsize;
                     rtarg = rtarg + rvsize;
@@ -491,7 +491,7 @@ public unsafe partial class SpiceLib
             //
             if (nrvdel > 0)
             {
-                ZZEKSUPD(&cntloc, &cntloc, Arg(&_i1, rc - nrvdel));
+                ZZEKSUPD(&cntloc, &cntloc, Arg(&__i1, rc - nrvdel));
             }
         }
 
@@ -500,8 +500,8 @@ public unsafe partial class SpiceLib
         //
         nr = 0;
 
-        int _last6 = newnsv;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = newnsv;
+        for (i = 1; i <= __last6; i += 1)
         {
             cntloc = jrsbas_value + jsvbas + newnsv * svsize + (i - 1) * 2 + 2;
 
@@ -523,14 +523,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKJSQZ_scoped(int* jrsbas)
     {
         // ZZEKJSQZ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKJSQZ_core(jrsbas);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRECBOX()
     {
-        byte* _state = _stateMemory.Allocate(176);
-        _state_F_ZZRECBOX = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(176);
+        _state_F_ZZRECBOX = __state;
+        return __state;
     }
 
     // $Procedure F_ZZRECBOX ( ZZRECBOX tests )
@@ -152,27 +152,27 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_ZZRECBOX;
-        if (_state == null)
+        byte* __state = _state_F_ZZRECBOX;
+        if (__state == null)
         {
-            _state = _load_F_ZZRECBOX();
+            __state = _load_F_ZZRECBOX();
         }
-        double* bounds = (double*)(_state + 0);
-        double* center = (double*)(_state + 48);
-        double* lx = (double*)(_state + 72);
-        double* ly = (double*)(_state + 80);
-        double* lz = (double*)(_state + 88);
-        double* radius = (double*)(_state + 96);
-        double* tol = (double*)(_state + 104);
-        double* xctr = (double*)(_state + 112);
-        double* xr = (double*)(_state + 136);
-        double* xlx = (double*)(_state + 144);
-        double* xly = (double*)(_state + 152);
-        double* xlz = (double*)(_state + 160);
-        int* i = (int*)(_state + 168);
-        int _i1 = 0;
+        double* bounds = (double*)(__state + 0);
+        double* center = (double*)(__state + 48);
+        double* lx = (double*)(__state + 72);
+        double* ly = (double*)(__state + 80);
+        double* lz = (double*)(__state + 88);
+        double* radius = (double*)(__state + 96);
+        double* tol = (double*)(__state + 104);
+        double* xctr = (double*)(__state + 112);
+        double* xr = (double*)(__state + 136);
+        double* xlx = (double*)(__state + 144);
+        double* xly = (double*)(__state + 152);
+        double* xlz = (double*)(__state + 160);
+        int* i = (int*)(__state + 168);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -184,7 +184,7 @@ public unsafe partial class TSpiceMain
         // Open the test family.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 561896 /* "F_ZZRECBOX" */, 10);
+        _TestUtil.TOPEN(__text + 561896 /* "F_ZZRECBOX" */, 10);
         i_value = *i;
 
         // ***********************************************************************
@@ -197,7 +197,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 561912 /* "Box includes origin." */, 20);
+        _TestUtil.TCASE(__text + 561912 /* "Box includes origin." */, 20);
         i_value = *i;
 
         bounds[0] = -1.0;
@@ -222,34 +222,34 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZRECBOX(bounds, center, lx, ly, lz, radius);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *tol = vtight;
 
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3584 /* "~~/" */, 3, xctr, Arg(&__i1, 3), tol, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561936 /* "LX" */, 2, lx, _text + 3432 /* "~" */, 1, xlx, tol, ok);
+        _TestUtil.CHCKSD(__text + 561936 /* "LX" */, 2, lx, __text + 3432 /* "~" */, 1, xlx, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561944 /* "LY" */, 2, ly, _text + 3432 /* "~" */, 1, xly, tol, ok);
+        _TestUtil.CHCKSD(__text + 561944 /* "LY" */, 2, ly, __text + 3432 /* "~" */, 1, xly, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xr, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xr, tol, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 561952 /* "Box excludes origin." */, 20);
+        _TestUtil.TCASE(__text + 561952 /* "Box excludes origin." */, 20);
         i_value = *i;
 
         bounds[0] = 3.0;
@@ -274,27 +274,27 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZRECBOX(bounds, center, lx, ly, lz, radius);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *tol = vtight;
 
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3584 /* "~~/" */, 3, xctr, Arg(&__i1, 3), tol, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561936 /* "LX" */, 2, lx, _text + 3432 /* "~" */, 1, xlx, tol, ok);
+        _TestUtil.CHCKSD(__text + 561936 /* "LX" */, 2, lx, __text + 3432 /* "~" */, 1, xlx, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561944 /* "LY" */, 2, ly, _text + 3432 /* "~" */, 1, xly, tol, ok);
+        _TestUtil.CHCKSD(__text + 561944 /* "LY" */, 2, ly, __text + 3432 /* "~" */, 1, xly, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xr, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xr, tol, ok);
         i_value = *i;
 
         // ***********************************************************************
@@ -306,7 +306,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
+        _TestUtil.TCASE(__text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
         i_value = *i;
 
         bounds[0] = 1.0;
@@ -320,7 +320,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZRECBOX(bounds, center, lx, ly, lz, radius);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
         i_value = *i;
 
         //

@@ -33,9 +33,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MCHBOC()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_MCHBOC = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_MCHBOC = __state;
+        return __state;
     }
 
     public bool MCHBOC(int* @object, int* size, int* id, int* cent)
@@ -48,12 +48,12 @@ public unsafe partial class BriefMain
 
     public bool IDMCH(int* @object, int* size)
     {
-        byte* _state = _state_MCHBOC;
-        if (_state == null)
+        byte* __state = _state_MCHBOC;
+        if (__state == null)
         {
-            _state = _load_MCHBOC();
+            __state = _load_MCHBOC();
         }
-        int* @ref = (int*)(_state + 0);
+        int* @ref = (int*)(__state + 0);
         int idmch = 0;
         idmch = @object[0] <= @ref[@object[4] - 1] && @object[1] >= @ref[@object[4] - 1] ? 1 : 0;
 
@@ -62,12 +62,12 @@ public unsafe partial class BriefMain
 
     public bool IDSET(int* id, int* cent)
     {
-        byte* _state = _state_MCHBOC;
-        if (_state == null)
+        byte* __state = _state_MCHBOC;
+        if (__state == null)
         {
-            _state = _load_MCHBOC();
+            __state = _load_MCHBOC();
         }
-        int* @ref = (int*)(_state + 0);
+        int* @ref = (int*)(__state + 0);
         int idset = 0;
         @ref[0] = *id;
         @ref[1] = *cent;

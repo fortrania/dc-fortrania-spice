@@ -65,7 +65,7 @@ public unsafe partial class BriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int ptr = 0;
         int val = 0;
         int ok = 0;
@@ -73,7 +73,7 @@ public unsafe partial class BriefMain
         //
         // First check the object.
         //
-        OBJCHK(_text + 6464 /* "OBJCF1" */, 6, obj, objlis, &ok);
+        OBJCHK(__text + 6464 /* "OBJCF1" */, 6, obj, objlis, &ok);
 
         if (!(ok != 0))
         {

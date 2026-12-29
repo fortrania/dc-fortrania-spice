@@ -198,13 +198,13 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 230928 /* "ZZNWPOOL" */, 8);
+        CHKIN(__text + 230928 /* "ZZNWPOOL" */, 8);
 
         //
         // Fetch the agents watching VARNAM into the set NOTIFY.
@@ -219,7 +219,7 @@ public unsafe partial class SpiceLib
         UNIONC(notify, notify_len, agents, agents_len, agtwrk, agtwrk_len);
         COPYC(agtwrk, agtwrk_len, agents, agents_len);
 
-        CHKOUT(_text + 230928 /* "ZZNWPOOL" */, 8);
+        CHKOUT(__text + 230928 /* "ZZNWPOOL" */, 8);
         return;
     }
 }

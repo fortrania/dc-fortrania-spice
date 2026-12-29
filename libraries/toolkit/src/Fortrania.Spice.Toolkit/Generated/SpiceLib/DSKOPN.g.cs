@@ -221,17 +221,17 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 42240 /* "DSKOPN" */, 6);
+        CHKIN(__text + 42240 /* "DSKOPN" */, 6);
 
-        DLAOPN(fname, fname_len, _text + 41848 /* "DSK" */, 3, ifname, ifname_len, ncomch, handle);
+        DLAOPN(fname, fname_len, __text + 41848 /* "DSK" */, 3, ifname, ifname_len, ncomch, handle);
 
-        CHKOUT(_text + 42240 /* "DSKOPN" */, 6);
+        CHKOUT(__text + 42240 /* "DSKOPN" */, 6);
         return;
     }
 }

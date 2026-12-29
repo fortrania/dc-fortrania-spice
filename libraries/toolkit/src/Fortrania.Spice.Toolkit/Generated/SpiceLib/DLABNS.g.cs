@@ -453,27 +453,27 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int llbidx = 2;
         const int lleidx = 3;
         const int nulptr = -1;
         const int dladsz = 8;
         const int fwdidx = 2;
         int addr = 0;
-        byte* _locals = _region.Start + 312;
+        byte* __locals = _region.Start + 312;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* sgptrs = (int*)_locals;
-        int* descr = (int*)(_locals + 8);
+        int* sgptrs = (int*)__locals;
+        int* descr = (int*)(__locals + 8);
         int lastc = 0;
         int lastd = 0;
         int lasti = 0;
         int @this = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -483,17 +483,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 37752 /* "DLABNS" */, 6);
+        _CHKIN_core(__text + 37752 /* "DLABNS" */, 6);
 
         //
         // Make sure the input handle refers to a DAS file that
         // is open for write access.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 37752 /* "DLABNS" */, 6);
+            _CHKOUT_core(__text + 37752 /* "DLABNS" */, 6);
             return;
         }
 
@@ -502,7 +502,7 @@ public unsafe partial class SpiceLib
         // descriptors in the file.  If no segments are present,
         // the pointers will contain the value NULPTR.
         //
-        DASRDI(handle, Arg(&_i1, llbidx), Arg(&_i2, lleidx), sgptrs);
+        DASRDI(handle, Arg(&__i1, llbidx), Arg(&__i2, lleidx), sgptrs);
 
         //
         // Find the last DAS logical addresses in use for each data type.
@@ -517,7 +517,7 @@ public unsafe partial class SpiceLib
         // due to the initialization of the file's last segment pointer
         // to NULPTR.
         //
-        FILLI(Arg(&_i1, nulptr), Arg(&_i2, dladsz), descr);
+        FILLI(Arg(&__i1, nulptr), Arg(&__i2, dladsz), descr);
 
         descr[0] = sgptrs[1];
 
@@ -540,7 +540,7 @@ public unsafe partial class SpiceLib
         //
         // Append the descriptor to the file.
         //
-        _DASADI_core(handle, Arg(&_i1, dladsz), descr);
+        _DASADI_core(handle, Arg(&__i1, dladsz), descr);
 
         //
         // THIS is the pointer to the current descriptor.
@@ -565,10 +565,10 @@ public unsafe partial class SpiceLib
         //
         if (sgptrs[0] == nulptr)
         {
-            DASUDI(handle, Arg(&_i1, llbidx), Arg(&_i2, llbidx), &@this);
+            DASUDI(handle, Arg(&__i1, llbidx), Arg(&__i2, llbidx), &@this);
         }
 
-        DASUDI(handle, Arg(&_i1, lleidx), Arg(&_i2, lleidx), &@this);
+        DASUDI(handle, Arg(&__i1, lleidx), Arg(&__i2, lleidx), &@this);
 
         //
         // Leave the file open.  The segment is now ready to be
@@ -576,7 +576,7 @@ public unsafe partial class SpiceLib
         // DASADI should be used to append data to the segment.
         //
 
-        _CHKOUT_core(_text + 37752 /* "DLABNS" */, 6);
+        _CHKOUT_core(__text + 37752 /* "DLABNS" */, 6);
         return;
     }
 
@@ -584,14 +584,14 @@ public unsafe partial class SpiceLib
     private void _DLABNS_scoped(int* handle)
     {
         // DLABNS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DLABNS_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

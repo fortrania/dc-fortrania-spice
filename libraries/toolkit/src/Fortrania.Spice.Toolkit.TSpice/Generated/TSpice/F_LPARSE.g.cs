@@ -157,33 +157,33 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxn = 10;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1032];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1032];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2056;
+        byte* __large = _region.Start + 2056;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[3184];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[3184];
+            __large = __largeOnStack;
         }
-        byte* chritm = _locals;
-        byte* delim = _locals + 10;
-        byte* delims = _locals + 11;
-        byte* list = _locals + 91;
-        byte* items = _locals + 171;
-        byte* itmset = _large;
-        byte* naritm = _locals + 471;
-        byte* title = _locals + 491;
-        byte* xitems = _locals + 731;
+        byte* chritm = __locals;
+        byte* delim = __locals + 10;
+        byte* delims = __locals + 11;
+        byte* list = __locals + 91;
+        byte* items = __locals + 171;
+        byte* itmset = __large;
+        byte* naritm = __locals + 471;
+        byte* title = __locals + 491;
+        byte* xitems = __locals + 731;
         int n = 0;
         int nmax = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Saved values
@@ -196,272 +196,272 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 253824 /* "F_LPARSE" */, 8);
+        _TestUtil.TOPEN(__text + 253824 /* "F_LPARSE" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 253840 /* "LPARSE test:  header example 1" */, 30);
+        Assign(title, 240, __text + 253840 /* "LPARSE test:  header example 1" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 253872 /* "  A number of words   separated   by spaces   " */, 46);
+        Assign(list, 80, __text + 253872 /* "  A number of words   separated   by spaces   " */, 46);
 
-        Assign(xitems, 30, _text + 1832 /* "A" */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 253920 /* "number" */, 6);
-        Assign(xitems + 2 * 30, 30, _text + 253928 /* "of" */, 2);
-        Assign(xitems + 3 * 30, 30, _text + 253936 /* "words" */, 5);
-        Assign(xitems + 4 * 30, 30, _text + 253944 /* "separated" */, 9);
-        Assign(xitems + 5 * 30, 30, _text + 253960 /* "by" */, 2);
-        Assign(xitems + 6 * 30, 30, _text + 253968 /* "spaces" */, 6);
+        Assign(xitems, 30, __text + 1832 /* "A" */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 253920 /* "number" */, 6);
+        Assign(xitems + 2 * 30, 30, __text + 253928 /* "of" */, 2);
+        Assign(xitems + 3 * 30, 30, __text + 253936 /* "words" */, 5);
+        Assign(xitems + 4 * 30, 30, __text + 253944 /* "separated" */, 9);
+        Assign(xitems + 5 * 30, 30, __text + 253960 /* "by" */, 2);
+        Assign(xitems + 6 * 30, 30, __text + 253968 /* "spaces" */, 6);
 
-        _SpiceLib.LPARSE(list, 80, _text + 1072 /* " " */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSE(list, 80, __text + 1072 /* " " */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 253976 /* "LPARSE test:  header example 1, with comma as delimiter." */, 56);
+        Assign(title, 240, __text + 253976 /* "LPARSE test:  header example 1, with comma as delimiter." */, 56);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(xitems, 30, _text + 254040 /* "A number of words   separated   by spaces" */, 41);
+        Assign(xitems, 30, __text + 254040 /* "A number of words   separated   by spaces" */, 41);
 
         *delim = (byte)',';
-        _SpiceLib.LPARSE(list, 80, delim, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSE(list, 80, delim, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254088 /* "LPARSE test:  header example 2" */, 30);
+        Assign(title, 240, __text + 254088 /* "LPARSE test:  header example 2" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254120 /* "//option1//option2/ //" */, 22);
+        Assign(list, 80, __text + 254120 /* "//option1//option2/ //" */, 22);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 2 * 30, 30, _text + 254144 /* "option1" */, 7);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 254152 /* "option2" */, 7);
-        Assign(xitems + 5 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 6 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 7 * 30, 30, _text + 1072 /* " " */, 1);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 2 * 30, 30, __text + 254144 /* "option1" */, 7);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 254152 /* "option2" */, 7);
+        Assign(xitems + 5 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 6 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 7 * 30, 30, __text + 1072 /* " " */, 1);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), _text + 146040 /* "/" */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), __text + 146040 /* "/" */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254160 /* "LPARSE test:  header example 3" */, 30);
+        Assign(title, 240, __text + 254160 /* "LPARSE test:  header example 3" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
+        Assign(list, 80, __text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254224 /* "bob" */, 3);
-        Assign(xitems + 2 * 30, 30, _text + 254232 /* "carol" */, 5);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 254240 /* "ted" */, 3);
-        Assign(xitems + 5 * 30, 30, _text + 254248 /* "alice" */, 5);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254224 /* "bob" */, 3);
+        Assign(xitems + 2 * 30, 30, __text + 254232 /* "carol" */, 5);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 254240 /* "ted" */, 3);
+        Assign(xitems + 5 * 30, 30, __text + 254248 /* "alice" */, 5);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), _text + 169080 /* "," */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), __text + 169080 /* "," */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254256 /* "LPARSE test:  header example 3, narrow item array" */, 49);
+        Assign(title, 240, __text + 254256 /* "LPARSE test:  header example 3, narrow item array" */, 49);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
+        Assign(list, 80, __text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254312 /* "bo" */, 2);
-        Assign(xitems + 2 * 30, 30, _text + 254320 /* "ca" */, 2);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 254328 /* "te" */, 2);
-        Assign(xitems + 5 * 30, 30, _text + 254336 /* "al" */, 2);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254312 /* "bo" */, 2);
+        Assign(xitems + 2 * 30, 30, __text + 254320 /* "ca" */, 2);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 254328 /* "te" */, 2);
+        Assign(xitems + 5 * 30, 30, __text + 254336 /* "al" */, 2);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), _text + 169080 /* "," */, 1, Arg(&_i1, maxn), &n, naritm, 2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), __text + 169080 /* "," */, 1, Arg(&__i1, maxn), &n, naritm, 2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, naritm, 2, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 240, _text + 254344 /* "LPARSE test:  header example 3, 1-char item array" */, 49);
-
-        _TestUtil.TCASE(title, 240);
-
-        Assign(list, 80, _text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
-
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254400 /* "b" */, 1);
-        Assign(xitems + 2 * 30, 30, _text + 254408 /* "c" */, 1);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 254416 /* "t" */, 1);
-        Assign(xitems + 5 * 30, 30, _text + 254424 /* "a" */, 1);
-
-        //
-        // Use RTRIM to remove trailing blanks from the list.
-        //
-        *delim = (byte)',';
-
-        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), delim, 1, Arg(&_i1, maxn), &n, chritm, 1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
-
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, chritm, 1, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, naritm, 2, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254432 /* "LPARSE test:  header example 3, ITEMS dim = 2" */, 45);
+        Assign(title, 240, __text + 254344 /* "LPARSE test:  header example 3, 1-char item array" */, 49);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
+        Assign(list, 80, __text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254224 /* "bob" */, 3);
-
-        //
-        // Use RTRIM to remove trailing blanks from the list.
-        //
-        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), _text + 169080 /* "," */, 1, Arg(&_i1, 2), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 240, _text + 254480 /* "LPARSE test:  list with single non-blank delimiter" */, 50);
-
-        _TestUtil.TCASE(title, 240);
-
-        Assign(list, 80, _text + 169080 /* "," */, 1);
-
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 1072 /* " " */, 1);
-
-        //
-        // Use RTRIM to remove trailing blanks from the list.
-        //
-        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), _text + 169080 /* "," */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 240, _text + 254536 /* "LPARSE test:  blank list, non-blank delimiter" */, 45);
-
-        _TestUtil.TCASE(title, 240);
-
-        Assign(list, 80, _text + 1072 /* " " */, 1);
-
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-
-        //
-        // Use RTRIM to remove trailing blanks from the list.
-        //
-        _SpiceLib.LPARSE(list, 80, _text + 169080 /* "," */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 240, _text + 254584 /* "LPARSE test:  blank list, blank delimiter" */, 41);
-
-        _TestUtil.TCASE(title, 240);
-
-        Assign(list, 80, _text + 1072 /* " " */, 1);
-
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-
-        //
-        // Use RTRIM to remove trailing blanks from the list.
-        //
-        _SpiceLib.LPARSE(list, 80, _text + 1072 /* " " */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 240, _text + 254632 /* "LPARSE test:  consecutive non-blank delimiters" */, 46);
-
-        _TestUtil.TCASE(title, 240);
-
-        Assign(list, 80, _text + 254680 /* ",,,,,,," */, 7);
-
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 2 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 5 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 6 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 7 * 30, 30, _text + 1072 /* " " */, 1);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254400 /* "b" */, 1);
+        Assign(xitems + 2 * 30, 30, __text + 254408 /* "c" */, 1);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 254416 /* "t" */, 1);
+        Assign(xitems + 5 * 30, 30, __text + 254424 /* "a" */, 1);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
         *delim = (byte)',';
 
-        _SpiceLib.LPARSE(list, 80, delim, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), delim, 1, Arg(&__i1, maxn), &n, chritm, 1);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, chritm, 1, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 240, __text + 254432 /* "LPARSE test:  header example 3, ITEMS dim = 2" */, 45);
+
+        _TestUtil.TCASE(title, 240);
+
+        Assign(list, 80, __text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
+
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254224 /* "bob" */, 3);
+
+        //
+        // Use RTRIM to remove trailing blanks from the list.
+        //
+        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), __text + 169080 /* "," */, 1, Arg(&__i1, 2), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 240, __text + 254480 /* "LPARSE test:  list with single non-blank delimiter" */, 50);
+
+        _TestUtil.TCASE(title, 240);
+
+        Assign(list, 80, __text + 169080 /* "," */, 1);
+
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 1072 /* " " */, 1);
+
+        //
+        // Use RTRIM to remove trailing blanks from the list.
+        //
+        _SpiceLib.LPARSE(list, _SpiceLib.RTRIM(list, 80), __text + 169080 /* "," */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 240, __text + 254536 /* "LPARSE test:  blank list, non-blank delimiter" */, 45);
+
+        _TestUtil.TCASE(title, 240);
+
+        Assign(list, 80, __text + 1072 /* " " */, 1);
+
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+
+        //
+        // Use RTRIM to remove trailing blanks from the list.
+        //
+        _SpiceLib.LPARSE(list, 80, __text + 169080 /* "," */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 240, __text + 254584 /* "LPARSE test:  blank list, blank delimiter" */, 41);
+
+        _TestUtil.TCASE(title, 240);
+
+        Assign(list, 80, __text + 1072 /* " " */, 1);
+
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+
+        //
+        // Use RTRIM to remove trailing blanks from the list.
+        //
+        _SpiceLib.LPARSE(list, 80, __text + 1072 /* " " */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 240, __text + 254632 /* "LPARSE test:  consecutive non-blank delimiters" */, 46);
+
+        _TestUtil.TCASE(title, 240);
+
+        Assign(list, 80, __text + 254680 /* ",,,,,,," */, 7);
+
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 2 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 5 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 6 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 7 * 30, 30, __text + 1072 /* " " */, 1);
+
+        //
+        // Use RTRIM to remove trailing blanks from the list.
+        //
+        *delim = (byte)',';
+
+        _SpiceLib.LPARSE(list, 80, delim, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
+
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         // *************************************************************
         //
@@ -474,214 +474,214 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254688 /* "LPARSM test:  header example 1" */, 30);
+        Assign(title, 240, __text + 254688 /* "LPARSM test:  header example 1" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 253872 /* "  A number of words   separated   by spaces   " */, 46);
+        Assign(list, 80, __text + 253872 /* "  A number of words   separated   by spaces   " */, 46);
 
-        Assign(xitems, 30, _text + 1832 /* "A" */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 253920 /* "number" */, 6);
-        Assign(xitems + 2 * 30, 30, _text + 253928 /* "of" */, 2);
-        Assign(xitems + 3 * 30, 30, _text + 253936 /* "words" */, 5);
-        Assign(xitems + 4 * 30, 30, _text + 253944 /* "separated" */, 9);
-        Assign(xitems + 5 * 30, 30, _text + 253960 /* "by" */, 2);
-        Assign(xitems + 6 * 30, 30, _text + 253968 /* "spaces" */, 6);
+        Assign(xitems, 30, __text + 1832 /* "A" */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 253920 /* "number" */, 6);
+        Assign(xitems + 2 * 30, 30, __text + 253928 /* "of" */, 2);
+        Assign(xitems + 3 * 30, 30, __text + 253936 /* "words" */, 5);
+        Assign(xitems + 4 * 30, 30, __text + 253944 /* "separated" */, 9);
+        Assign(xitems + 5 * 30, 30, __text + 253960 /* "by" */, 2);
+        Assign(xitems + 6 * 30, 30, __text + 253968 /* "spaces" */, 6);
 
-        _SpiceLib.LPARSM(list, 80, _text + 1072 /* " " */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSM(list, 80, __text + 1072 /* " " */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254720 /* "LPARSM test:  header example 2" */, 30);
+        Assign(title, 240, __text + 254720 /* "LPARSM test:  header example 2" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254752 /* "  1986-187// 13:15:12.184 " */, 26);
+        Assign(list, 80, __text + 254752 /* "  1986-187// 13:15:12.184 " */, 26);
 
-        Assign(delims, 80, _text + 254784 /* " ,/-:" */, 5);
+        Assign(delims, 80, __text + 254784 /* " ,/-:" */, 5);
 
         //
         // Use NMAX rather than the "standard" MAXN.
         //
         nmax = 20;
 
-        Assign(xitems, 30, _text + 254792 /* "1986" */, 4);
-        Assign(xitems + 1 * 30, 30, _text + 254800 /* "187" */, 3);
-        Assign(xitems + 2 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 3 * 30, 30, _text + 254808 /* "13" */, 2);
-        Assign(xitems + 4 * 30, 30, _text + 254816 /* "15" */, 2);
-        Assign(xitems + 5 * 30, 30, _text + 254824 /* "12.184" */, 6);
+        Assign(xitems, 30, __text + 254792 /* "1986" */, 4);
+        Assign(xitems + 1 * 30, 30, __text + 254800 /* "187" */, 3);
+        Assign(xitems + 2 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 3 * 30, 30, __text + 254808 /* "13" */, 2);
+        Assign(xitems + 4 * 30, 30, __text + 254816 /* "15" */, 2);
+        Assign(xitems + 5 * 30, 30, __text + 254824 /* "12.184" */, 6);
 
         _SpiceLib.LPARSM(list, 80, delims, 80, &nmax, &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 240, _text + 254832 /* "LPARSM test:  LPARSE header example 3" */, 37);
-
-        _TestUtil.TCASE(title, 240);
-
-        Assign(list, 80, _text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
-
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254224 /* "bob" */, 3);
-        Assign(xitems + 2 * 30, 30, _text + 254232 /* "carol" */, 5);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 254240 /* "ted" */, 3);
-        Assign(xitems + 5 * 30, 30, _text + 254248 /* "alice" */, 5);
-
-        //
-        // Use RTRIM to remove trailing blanks from the list.
-        //
-        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), _text + 169080 /* "," */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
-
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254872 /* "LPARSM test:  LPARSE header example 3 with narrow item array" */, 60);
+        Assign(title, 240, __text + 254832 /* "LPARSM test:  LPARSE header example 3" */, 37);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
+        Assign(list, 80, __text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254312 /* "bo" */, 2);
-        Assign(xitems + 2 * 30, 30, _text + 254320 /* "ca" */, 2);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 254328 /* "te" */, 2);
-        Assign(xitems + 5 * 30, 30, _text + 254336 /* "al" */, 2);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254224 /* "bob" */, 3);
+        Assign(xitems + 2 * 30, 30, __text + 254232 /* "carol" */, 5);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 254240 /* "ted" */, 3);
+        Assign(xitems + 5 * 30, 30, __text + 254248 /* "alice" */, 5);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), _text + 169080 /* "," */, 1, Arg(&_i1, maxn), &n, naritm, 2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), __text + 169080 /* "," */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, naritm, 2, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 240, __text + 254872 /* "LPARSM test:  LPARSE header example 3 with narrow item array" */, 60);
+
+        _TestUtil.TCASE(title, 240);
+
+        Assign(list, 80, __text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
+
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254312 /* "bo" */, 2);
+        Assign(xitems + 2 * 30, 30, __text + 254320 /* "ca" */, 2);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 254328 /* "te" */, 2);
+        Assign(xitems + 5 * 30, 30, __text + 254336 /* "al" */, 2);
+
+        //
+        // Use RTRIM to remove trailing blanks from the list.
+        //
+        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), __text + 169080 /* "," */, 1, Arg(&__i1, maxn), &n, naritm, 2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
+
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, naritm, 2, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254936 /* "LPARSM test:  LPARSE header example 3, with blank and comma both considered delimiters" */, 86);
+        Assign(title, 240, __text + 254936 /* "LPARSM test:  LPARSE header example 3, with blank and comma both considered delimiters" */, 86);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
+        Assign(list, 80, __text + 254192 /* " ,bob,   carol,, ted,  alice" */, 28);
 
-        Assign(delims, 80, _text + 255024 /* " ," */, 2);
+        Assign(delims, 80, __text + 255024 /* " ," */, 2);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254224 /* "bob" */, 3);
-        Assign(xitems + 2 * 30, 30, _text + 254232 /* "carol" */, 5);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 254240 /* "ted" */, 3);
-        Assign(xitems + 5 * 30, 30, _text + 254248 /* "alice" */, 5);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254224 /* "bob" */, 3);
+        Assign(xitems + 2 * 30, 30, __text + 254232 /* "carol" */, 5);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 254240 /* "ted" */, 3);
+        Assign(xitems + 5 * 30, 30, __text + 254248 /* "alice" */, 5);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), delims, 80, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), delims, 80, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 254480 /* "LPARSE test:  list with single non-blank delimiter" */, 50);
+        Assign(title, 240, __text + 254480 /* "LPARSE test:  list with single non-blank delimiter" */, 50);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 169080 /* "," */, 1);
+        Assign(list, 80, __text + 169080 /* "," */, 1);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 1072 /* " " */, 1);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 1072 /* " " */, 1);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), _text + 169080 /* "," */, 1, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), __text + 169080 /* "," */, 1, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255032 /* "LPARSM test:  list starting and ending with single non-blank delimiter" */, 70);
+        Assign(title, 240, __text + 255032 /* "LPARSM test:  list starting and ending with single non-blank delimiter" */, 70);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(delims, 80, _text + 255104 /* ",:" */, 2);
-        Assign(list, 80, _text + 255112 /* ", :" */, 3);
+        Assign(delims, 80, __text + 255104 /* ",:" */, 2);
+        Assign(list, 80, __text + 255112 /* ", :" */, 3);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 2 * 30, 30, _text + 1072 /* " " */, 1);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 2 * 30, 30, __text + 1072 /* " " */, 1);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), delims, 80, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSM(list, _SpiceLib.RTRIM(list, 80), delims, 80, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255120 /* "LPARSM test:  consecutive non-blank delimiters" */, 46);
+        Assign(title, 240, __text + 255120 /* "LPARSM test:  consecutive non-blank delimiters" */, 46);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254680 /* ",,,,,,," */, 7);
+        Assign(list, 80, __text + 254680 /* ",,,,,,," */, 7);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 2 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 3 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 4 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 5 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 6 * 30, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 7 * 30, 30, _text + 1072 /* " " */, 1);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 2 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 3 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 4 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 5 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 6 * 30, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 7 * 30, 30, __text + 1072 /* " " */, 1);
 
         //
         // Use RTRIM to remove trailing blanks from the list.
         //
-        Assign(delims, 80, _text + 169080 /* "," */, 1);
+        Assign(delims, 80, __text + 169080 /* "," */, 1);
 
-        _SpiceLib.LPARSM(list, 80, delims, 80, Arg(&_i1, maxn), &n, items, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LPARSM(list, 80, delims, 80, Arg(&__i1, maxn), &n, items, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, items, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, items, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         // *************************************************************
         //
@@ -694,144 +694,144 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255168 /* "LPARSS test:  header example 1" */, 30);
+        Assign(title, 240, __text + 255168 /* "LPARSS test:  header example 1" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
         //
         // Initialize item set.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxn), itmset, 30);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxn), itmset, 30);
 
-        Assign(list, 80, _text + 255200 /* "  A number of words   separated   by spaces." */, 44);
+        Assign(list, 80, __text + 255200 /* "  A number of words   separated   by spaces." */, 44);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 1832 /* "A" */, 1);
-        Assign(xitems + 2 * 30, 30, _text + 253960 /* "by" */, 2);
-        Assign(xitems + 3 * 30, 30, _text + 253920 /* "number" */, 6);
-        Assign(xitems + 4 * 30, 30, _text + 253928 /* "of" */, 2);
-        Assign(xitems + 5 * 30, 30, _text + 253944 /* "separated" */, 9);
-        Assign(xitems + 6 * 30, 30, _text + 253968 /* "spaces" */, 6);
-        Assign(xitems + 7 * 30, 30, _text + 253936 /* "words" */, 5);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 1832 /* "A" */, 1);
+        Assign(xitems + 2 * 30, 30, __text + 253960 /* "by" */, 2);
+        Assign(xitems + 3 * 30, 30, __text + 253920 /* "number" */, 6);
+        Assign(xitems + 4 * 30, 30, __text + 253928 /* "of" */, 2);
+        Assign(xitems + 5 * 30, 30, __text + 253944 /* "separated" */, 9);
+        Assign(xitems + 6 * 30, 30, __text + 253968 /* "spaces" */, 6);
+        Assign(xitems + 7 * 30, 30, __text + 253936 /* "words" */, 5);
 
-        Assign(delims, 80, _text + 255248 /* " ,." */, 3);
+        Assign(delims, 80, __text + 255248 /* " ,." */, 3);
 
         _SpiceLib.LPARSS(list, 80, delims, 80, itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         n = _SpiceLib.CARDC(itmset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 255256 /* "CARDC(ITMSET)" */, 13, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 255256 /* "CARDC(ITMSET)" */, 13, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255272 /* "LPARSS test:  header example 2" */, 30);
+        Assign(title, 240, __text + 255272 /* "LPARSS test:  header example 2" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 254752 /* "  1986-187// 13:15:12.184 " */, 26);
-        Assign(delims, 80, _text + 254784 /* " ,/-:" */, 5);
+        Assign(list, 80, __text + 254752 /* "  1986-187// 13:15:12.184 " */, 26);
+        Assign(delims, 80, __text + 254784 /* " ,/-:" */, 5);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 254824 /* "12.184" */, 6);
-        Assign(xitems + 2 * 30, 30, _text + 254808 /* "13" */, 2);
-        Assign(xitems + 3 * 30, 30, _text + 254816 /* "15" */, 2);
-        Assign(xitems + 4 * 30, 30, _text + 254800 /* "187" */, 3);
-        Assign(xitems + 5 * 30, 30, _text + 254792 /* "1986" */, 4);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 254824 /* "12.184" */, 6);
+        Assign(xitems + 2 * 30, 30, __text + 254808 /* "13" */, 2);
+        Assign(xitems + 3 * 30, 30, __text + 254816 /* "15" */, 2);
+        Assign(xitems + 4 * 30, 30, __text + 254800 /* "187" */, 3);
+        Assign(xitems + 5 * 30, 30, __text + 254792 /* "1986" */, 4);
 
         _SpiceLib.LPARSS(list, 80, delims, 80, itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         n = _SpiceLib.CARDC(itmset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 255256 /* "CARDC(ITMSET)" */, 13, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 255256 /* "CARDC(ITMSET)" */, 13, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255304 /* "LPARSS test:  header example 3" */, 30);
+        Assign(title, 240, __text + 255304 /* "LPARSS test:  header example 3" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 255336 /* "  ,This,  is, ,an,, example, " */, 29);
-        Assign(delims, 80, _text + 255024 /* " ," */, 2);
+        Assign(list, 80, __text + 255336 /* "  ,This,  is, ,an,, example, " */, 29);
+        Assign(delims, 80, __text + 255024 /* " ," */, 2);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 255368 /* "This" */, 4);
-        Assign(xitems + 2 * 30, 30, _text + 255376 /* "an" */, 2);
-        Assign(xitems + 3 * 30, 30, _text + 255384 /* "example" */, 7);
-        Assign(xitems + 4 * 30, 30, _text + 255392 /* "is" */, 2);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 255368 /* "This" */, 4);
+        Assign(xitems + 2 * 30, 30, __text + 255376 /* "an" */, 2);
+        Assign(xitems + 3 * 30, 30, __text + 255384 /* "example" */, 7);
+        Assign(xitems + 4 * 30, 30, __text + 255392 /* "is" */, 2);
 
         _SpiceLib.LPARSS(list, 80, delims, 80, itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         n = _SpiceLib.CARDC(itmset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 255256 /* "CARDC(ITMSET)" */, 13, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 255256 /* "CARDC(ITMSET)" */, 13, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255400 /* "LPARSS test:  header example 4" */, 30);
+        Assign(title, 240, __text + 255400 /* "LPARSS test:  header example 4" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 255432 /* "Mary had a little lamb, little lamb whose fleece was white      as snow." */, 72);
-        Assign(delims, 80, _text + 255248 /* " ,." */, 3);
+        Assign(list, 80, __text + 255432 /* "Mary had a little lamb, little lamb whose fleece was white      as snow." */, 72);
+        Assign(delims, 80, __text + 255248 /* " ,." */, 3);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, 6), itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, 6), itmset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.LPARSS(list, 80, delims, 80, itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255512 /* "LPARSS test:  header example 5" */, 30);
+        Assign(title, 240, __text + 255512 /* "LPARSS test:  header example 5" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        Assign(list, 80, _text + 255544 /* "1 2 3 4 5 6 7 8 9 10." */, 21);
-        Assign(delims, 80, _text + 255568 /* " ." */, 2);
+        Assign(list, 80, __text + 255544 /* "1 2 3 4 5 6 7 8 9 10." */, 21);
+        Assign(delims, 80, __text + 255568 /* " ." */, 2);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, 10), itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, 10), itmset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.LPARSS(list, 80, delims, 80, itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 255576 /* "LPARSS test:  header example 6" */, 30);
+        Assign(title, 240, __text + 255576 /* "LPARSS test:  header example 6" */, 30);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, 100), itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, 100), itmset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(list, 80, _text + 255544 /* "1 2 3 4 5 6 7 8 9 10." */, 21);
-        Assign(delims, 80, _text + 116680 /* "." */, 1);
+        Assign(list, 80, __text + 255544 /* "1 2 3 4 5 6 7 8 9 10." */, 21);
+        Assign(delims, 80, __text + 116680 /* "." */, 1);
 
-        Assign(xitems, 30, _text + 1072 /* " " */, 1);
-        Assign(xitems + 1 * 30, 30, _text + 255608 /* "1 2 3 4 5 6 7 8 9 10" */, 20);
+        Assign(xitems, 30, __text + 1072 /* " " */, 1);
+        Assign(xitems + 1 * 30, 30, __text + 255608 /* "1 2 3 4 5 6 7 8 9 10" */, 20);
 
         _SpiceLib.LPARSS(list, 80, delims, _SpiceLib.RTRIM(delims, 80), itmset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         n = _SpiceLib.CARDC(itmset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 255256 /* "CARDC(ITMSET)" */, 13, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 255256 /* "CARDC(ITMSET)" */, 13, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, itmset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitems, 30, &n, ok);
 
         //
         // Close out the test family.
@@ -844,14 +844,14 @@ public unsafe partial class TSpiceMain
     private void _F_LPARSE_scoped(int* ok)
     {
         // F_LPARSE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_LPARSE_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,16 +33,16 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DPSTRE()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(24);
-        int* first = (int*)(_state + 20);
-        int* maxsav = (int*)(_state + 0);
-        byte* fmtstr = _state + 8;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(24);
+        int* first = (int*)(__state + 20);
+        int* maxsav = (int*)(__state + 0);
+        byte* fmtstr = __state + 8;
         first[0] = 1;
         maxsav[0] = 14;
-        Assign(fmtstr, 10, _text + 33776 /* "(1PE20.13)" */, 10);
-        _state_DPSTRE = _state;
-        return _state;
+        Assign(fmtstr, 10, __text + 33776 /* "(1PE20.13)" */, 10);
+        _state_DPSTRE = __state;
+        return __state;
     }
 
     // $Procedure      DPSTRE ( Double Precision Number to Character )
@@ -248,26 +248,26 @@ public unsafe partial class Support
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mostdg = 33;
-        byte* _state = _state_DPSTRE;
-        if (_state == null)
+        byte* __state = _state_DPSTRE;
+        if (__state == null)
         {
-            _state = _load_DPSTRE();
+            __state = _load_DPSTRE();
         }
-        int* maxsav = (int*)(_state + 0);
-        byte* fmtstr = _state + 8;
-        int* first = (int*)(_state + 20);
+        int* maxsav = (int*)(__state + 0);
+        byte* fmtstr = __state + 8;
+        int* first = (int*)(__state + 20);
         int iostat = 0;
         int maxsig = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* numstr = _locals;
-        int _i1 = 0;
+        byte* numstr = __locals;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int maxsav_value = *maxsav;
         int first_value = *first;
@@ -297,9 +297,9 @@ public unsafe partial class Support
             //
             if (first_value != 0 || maxsig != maxsav_value)
             {
-                Assign(fmtstr, 10, _text + 33792 /* FMTPIC = "(1PE#.#)" */, 8);
-                _SpiceLib._REPMI_core(fmtstr, 10, _text + 112 /* "#" */, 1, Arg(&_i1, maxsig + 6), fmtstr, 10);
-                _SpiceLib._REPMI_core(fmtstr, 10, _text + 112 /* "#" */, 1, Arg(&_i1, maxsig - 1), fmtstr, 10);
+                Assign(fmtstr, 10, __text + 33792 /* FMTPIC = "(1PE#.#)" */, 8);
+                _SpiceLib._REPMI_core(fmtstr, 10, __text + 112 /* "#" */, 1, Arg(&__i1, maxsig + 6), fmtstr, 10);
+                _SpiceLib._REPMI_core(fmtstr, 10, __text + 112 /* "#" */, 1, Arg(&__i1, maxsig - 1), fmtstr, 10);
 
                 maxsav_value = maxsig;
                 first_value = 0;
@@ -310,9 +310,9 @@ public unsafe partial class Support
             // declared to have enough room for any allowed numbers of
             // significant digits. We should not get any errors.
             //
-            var _writer1 = _io.BeginFormattedWrite(numstr, 40, 1, new(fmtstr, 10));
-            _writer1.Write(*x);
-            iostat = _writer1.End();
+            var __writer1 = _io.BeginFormattedWrite(numstr, 40, 1, new(fmtstr, 10));
+            __writer1.Write(*x);
+            iostat = __writer1.End();
 
             //
             // This is fail safe check. Since we made the format string
@@ -322,13 +322,13 @@ public unsafe partial class Support
             //
             if (iostat != 0)
             {
-                _SpiceLib._CHKIN_core(_text + 33808 /* "DPSTRE" */, 6);
-                _SpiceLib.SETMSG(_text + 33816 /* "Bug. FORTRAN WRITE failed; number = #; format = #; IOSTAT = #" */, 61);
-                _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, x);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, fmtstr, 10);
-                _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 33880 /* "SPICE(BUGWRITEFAILED)" */, 21);
-                _SpiceLib._CHKOUT_core(_text + 33808 /* "DPSTRE" */, 6);
+                _SpiceLib._CHKIN_core(__text + 33808 /* "DPSTRE" */, 6);
+                _SpiceLib.SETMSG(__text + 33816 /* "Bug. FORTRAN WRITE failed; number = #; format = #; IOSTAT = #" */, 61);
+                _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, x);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, fmtstr, 10);
+                _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 33880 /* "SPICE(BUGWRITEFAILED)" */, 21);
+                _SpiceLib._CHKOUT_core(__text + 33808 /* "DPSTRE" */, 6);
                 *maxsav = maxsav_value;
                 *first = first_value;
                 return;
@@ -358,14 +358,14 @@ public unsafe partial class Support
     private void _DPSTRE_scoped(double* x, int* sigdig, byte* @string, int string_len)
     {
         // DPSTRE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DPSTRE_core(x, sigdig, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

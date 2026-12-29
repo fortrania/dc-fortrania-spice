@@ -319,17 +319,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double pltar = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* cp = (double*)_locals;
-        double* edge1 = (double*)(_locals + 24);
-        double* edge2 = (double*)(_locals + 48);
+        double* cp = (double*)__locals;
+        double* edge1 = (double*)(__locals + 24);
+        double* edge2 = (double*)(__locals + 48);
         int i = 0;
         int j = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -354,12 +354,12 @@ public unsafe partial class SpiceLib
         //
         if (np_value < 0)
         {
-            _CHKIN_core(_text + 91600 /* "PLTAR" */, 5);
-            SETMSG(_text + 91608 /* "Plate count must be non-negative but NP = #." */, 44);
-            _ERRINT_core(_text + 992 /* "#" */, 1, np);
+            _CHKIN_core(__text + 91600 /* "PLTAR" */, 5);
+            SETMSG(__text + 91608 /* "Plate count must be non-negative but NP = #." */, 44);
+            _ERRINT_core(__text + 992 /* "#" */, 1, np);
             np_value = *np;
-            SIGERR(_text + 40448 /* "SPICE(BADPLATECOUNT)" */, 20);
-            _CHKOUT_core(_text + 91600 /* "PLTAR" */, 5);
+            SIGERR(__text + 40448 /* "SPICE(BADPLATECOUNT)" */, 20);
+            _CHKOUT_core(__text + 91600 /* "PLTAR" */, 5);
             return pltar;
         }
 
@@ -373,41 +373,41 @@ public unsafe partial class SpiceLib
 
         if (nv_value < 3)
         {
-            _CHKIN_core(_text + 91600 /* "PLTAR" */, 5);
-            SETMSG(_text + 91656 /* "At least 3 vertices are needed, but NV = #." */, 43);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nv);
+            _CHKIN_core(__text + 91600 /* "PLTAR" */, 5);
+            SETMSG(__text + 91656 /* "At least 3 vertices are needed, but NV = #." */, 43);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nv);
             nv_value = *nv;
-            SIGERR(_text + 91704 /* "SPICE(TOOFEWVERTICES)" */, 21);
-            _CHKOUT_core(_text + 91600 /* "PLTAR" */, 5);
+            SIGERR(__text + 91704 /* "SPICE(TOOFEWVERTICES)" */, 21);
+            _CHKOUT_core(__text + 91600 /* "PLTAR" */, 5);
             return pltar;
         }
 
         //
         // Make sure the vertex indices are in the range [1, NV].
         //
-        int _last1 = np_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = np_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             for (j = 1; j <= 3; j += 1)
             {
                 if ((plates[j + i * 3 - 4] < 1) || (plates[j + i * 3 - 4] > nv_value))
                 {
-                    _CHKIN_core(_text + 91600 /* "PLTAR" */, 5);
-                    SETMSG(_text + 91728 /* "Vertex indices must be in the range [1, NV] for all SPICE language versions. The input value of NV was #. Vertex index # in plate # was #. (The vertex and plate numbers in this message are 1-based as well.)" */, 206);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, nv);
+                    _CHKIN_core(__text + 91600 /* "PLTAR" */, 5);
+                    SETMSG(__text + 91728 /* "Vertex indices must be in the range [1, NV] for all SPICE language versions. The input value of NV was #. Vertex index # in plate # was #. (The vertex and plate numbers in this message are 1-based as well.)" */, 206);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, nv);
                     nv_value = *nv;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &plates[j + i * 3 - 4]);
-                    SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-                    _CHKOUT_core(_text + 91600 /* "PLTAR" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &plates[j + i * 3 - 4]);
+                    SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+                    _CHKOUT_core(__text + 91600 /* "PLTAR" */, 5);
                     return pltar;
                 }
             }
         }
 
-        int _last3 = np_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = np_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Take the cross product of two edges of the Ith plate.
@@ -436,14 +436,14 @@ public unsafe partial class SpiceLib
     private double _PLTAR_scoped(int* nv, double* vrtces, int* np, int* plates)
     {
         // PLTAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PLTAR_core(nv, vrtces, np, plates);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

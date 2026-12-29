@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSCLK()
     {
-        byte* _state = _stateMemory.Allocate(160);
-        int* first = (int*)(_state + 156);
+        byte* __state = _stateMemory.Allocate(160);
+        int* first = (int*)(__state + 156);
         first[0] = 1;
-        _state_ZZSCLK = _state;
-        return _state;
+        _state_ZZSCLK = __state;
+        return __state;
     }
 
     // $Procedure    ZZSCLK ( Is there and SCLK for a CKID )
@@ -181,35 +181,35 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxids = 10;
-        byte* _state = _state_ZZSCLK;
-        if (_state == null)
+        byte* __state = _state_ZZSCLK;
+        if (__state == null)
         {
-            _state = _load_ZZSCLK();
+            __state = _load_ZZSCLK();
         }
-        int* dtsize = (int*)(_state + 0);
-        int* known = (int*)(_state + 28);
-        int* passed = (int*)(_state + 92);
-        int* first = (int*)(_state + 156);
+        int* dtsize = (int*)(__state + 0);
+        int* known = (int*)(__state + 28);
+        int* passed = (int*)(__state + 92);
+        int* first = (int*)(__state + 156);
         int zzsclk = 0;
-        byte* _locals = _region.Start + 149832;
+        byte* __locals = _region.Start + 149832;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* sclk = _locals;
-        byte* sclkvr = _locals + 32;
-        byte* type = _locals + 256;
-        byte* agent = _locals + 288;
+        byte* sclk = __locals;
+        byte* sclkvr = __locals + 32;
+        byte* type = __locals + 256;
+        byte* agent = __locals + 288;
         int i = 0;
         int n = 0;
         int keepid = 0;
         int update = 0;
         int watch = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         zzsclk = 0;
@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
             return zzsclk != 0;
         }
 
-        _CHKIN_core(_text + 241560 /* "ZZSCLK" */, 6);
+        _CHKIN_core(__text + 241560 /* "ZZSCLK" */, 6);
 
         if (first_value != 0)
         {
@@ -237,8 +237,8 @@ public unsafe partial class SpiceLib
             dtsize[5] = 1;
             dtsize[6] = 1;
 
-            SSIZEI(Arg(&_i1, maxids), known);
-            SSIZEI(Arg(&_i1, maxids), passed);
+            SSIZEI(Arg(&__i1, maxids), known);
+            SSIZEI(Arg(&__i1, maxids), passed);
         }
 
         //
@@ -246,8 +246,8 @@ public unsafe partial class SpiceLib
         // SCLK kernel loaded for the CKID provided in the calling inputs.
         // If not, we'll use the default -CKID/1000 for the SCLK ID.
         //
-        _INTSTR_core(Arg(&_i1, -*sclkid), sclk, 32);
-        Concat(agent, 32).Add(_text + 241560 /* "ZZSCLK" */, 6).Add(sclk, 32).Pad();
+        _INTSTR_core(Arg(&__i1, -*sclkid), sclk, 32);
+        Concat(agent, 32).Add(__text + 241560 /* "ZZSCLK" */, 6).Add(sclk, 32).Pad();
 
         //
         // See if this is an ID-code we've encountered before.  If it
@@ -286,7 +286,7 @@ public unsafe partial class SpiceLib
             // The test for an SCLK will not have changed either.
             //
             zzsclk = ELEMI(sclkid, passed) ? 1 : 0;
-            _CHKOUT_core(_text + 241560 /* "ZZSCLK" */, 6);
+            _CHKOUT_core(__text + 241560 /* "ZZSCLK" */, 6);
             *first = first_value;
             return zzsclk != 0;
         }
@@ -298,13 +298,13 @@ public unsafe partial class SpiceLib
         // Construct all of the expected SCLK variables are
         // available for this SCLK.
         //
-        Concat(sclkvr, 32).Add(_text + 241568 /* "SCLK_DATA_TYPE_" */, 15).Add(sclk, 32).Pad();
-        Concat(sclkvr + 1 * 32, 32).Add(_text + 241584 /* "SCLK01_N_FIELDS_" */, 16).Add(sclk, 32).Pad();
-        Concat(sclkvr + 2 * 32, 32).Add(_text + 241608 /* "SCLK01_MODULI_" */, 14).Add(sclk, 32).Pad();
-        Concat(sclkvr + 3 * 32, 32).Add(_text + 241624 /* "SCLK01_OFFSETS_" */, 15).Add(sclk, 32).Pad();
-        Concat(sclkvr + 4 * 32, 32).Add(_text + 241640 /* "SCLK01_COEFFICIENTS_" */, 20).Add(sclk, 32).Pad();
-        Concat(sclkvr + 5 * 32, 32).Add(_text + 241664 /* "SCLK_PARTITION_START_" */, 21).Add(sclk, 32).Pad();
-        Concat(sclkvr + 6 * 32, 32).Add(_text + 241688 /* "SCLK_PARTITION_END_" */, 19).Add(sclk, 32).Pad();
+        Concat(sclkvr, 32).Add(__text + 241568 /* "SCLK_DATA_TYPE_" */, 15).Add(sclk, 32).Pad();
+        Concat(sclkvr + 1 * 32, 32).Add(__text + 241584 /* "SCLK01_N_FIELDS_" */, 16).Add(sclk, 32).Pad();
+        Concat(sclkvr + 2 * 32, 32).Add(__text + 241608 /* "SCLK01_MODULI_" */, 14).Add(sclk, 32).Pad();
+        Concat(sclkvr + 3 * 32, 32).Add(__text + 241624 /* "SCLK01_OFFSETS_" */, 15).Add(sclk, 32).Pad();
+        Concat(sclkvr + 4 * 32, 32).Add(__text + 241640 /* "SCLK01_COEFFICIENTS_" */, 20).Add(sclk, 32).Pad();
+        Concat(sclkvr + 5 * 32, 32).Add(__text + 241664 /* "SCLK_PARTITION_START_" */, 21).Add(sclk, 32).Pad();
+        Concat(sclkvr + 6 * 32, 32).Add(__text + 241688 /* "SCLK_PARTITION_END_" */, 19).Add(sclk, 32).Pad();
 
         //
         // If we are supposed to watch for this agent, we add him to
@@ -312,7 +312,7 @@ public unsafe partial class SpiceLib
         //
         if (watch != 0)
         {
-            SWPOOL(agent, 32, Arg(&_i1, 7), sclkvr, 32);
+            SWPOOL(agent, 32, Arg(&__i1, 7), sclkvr, 32);
             CVPOOL(agent, 32, &update);
         }
 
@@ -324,7 +324,7 @@ public unsafe partial class SpiceLib
         {
             DTPOOL(sclkvr + (i - 1) * 32, 32, &found, &n, type, 32);
 
-            if (!(found != 0) || !IsEqual(type, 32, _text + 120 /* "N" */, 1) || (n / dtsize[i - 1]) * dtsize[i - 1] != n)
+            if (!(found != 0) || !IsEqual(type, 32, __text + 120 /* "N" */, 1) || (n / dtsize[i - 1]) * dtsize[i - 1] != n)
             {
                 //
                 // We don't have adequate SCLK data for the specified
@@ -332,7 +332,7 @@ public unsafe partial class SpiceLib
                 // that have passed the test.
                 //
                 REMOVI(sclkid, passed);
-                _CHKOUT_core(_text + 241560 /* "ZZSCLK" */, 6);
+                _CHKOUT_core(__text + 241560 /* "ZZSCLK" */, 6);
                 *first = first_value;
                 return zzsclk != 0;
             }
@@ -351,7 +351,7 @@ public unsafe partial class SpiceLib
         // As far as we can tell, everything looks ok.
         //
         zzsclk = 1;
-        _CHKOUT_core(_text + 241560 /* "ZZSCLK" */, 6);
+        _CHKOUT_core(__text + 241560 /* "ZZSCLK" */, 6);
         *first = first_value;
         return zzsclk != 0;
     }
@@ -360,14 +360,14 @@ public unsafe partial class SpiceLib
     private bool _ZZSCLK_scoped(int* ckid, int* sclkid)
     {
         // ZZSCLK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZSCLK_core(ckid, sclkid);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

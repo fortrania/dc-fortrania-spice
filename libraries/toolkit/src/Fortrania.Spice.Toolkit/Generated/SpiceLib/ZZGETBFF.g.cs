@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGETBFF()
     {
-        byte* _state = _stateMemory.Allocate(32);
-        int* int1st = (int*)(_state + 0);
-        int* int2nd = (int*)(_state + 16);
+        byte* __state = _stateMemory.Allocate(32);
+        int* int1st = (int*)(__state + 0);
+        int* int2nd = (int*)(__state + 16);
         int1st[0] = 1075576832;
         int2nd[1] = 1075576832;
         int1st[2] = 16444;
         int1st[3] = 16864;
-        _state_ZZGETBFF = _state;
-        return _state;
+        _state_ZZGETBFF = __state;
+        return __state;
     }
 
     // $Procedure ZZGETBFF ( Private --- Get Binary File Format )
@@ -227,22 +227,22 @@ public unsafe partial class SpiceLib
 
         const double dpvalu = 7.0;
         const int numbff = 4;
-        byte* _state = _state_ZZGETBFF;
-        if (_state == null)
+        byte* __state = _state_ZZGETBFF;
+        if (__state == null)
         {
-            _state = _load_ZZGETBFF();
+            __state = _load_ZZGETBFF();
         }
-        int* int1st = (int*)(_state + 0);
-        int* int2nd = (int*)(_state + 16);
-        byte* _locals = _region.Start + 131856;
+        int* int1st = (int*)(__state + 0);
+        int* int2nd = (int*)(__state + 16);
+        byte* __locals = _region.Start + 131856;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        double* dequiv = (double*)(_e1 + 0);
-        int* iequiv = (int*)(_e1 + 0);
+        byte* __e1 = __locals;
+        double* dequiv = (double*)(__e1 + 0);
+        int* iequiv = (int*)(__e1 + 0);
         int i = 0;
 
         //
@@ -271,14 +271,14 @@ public unsafe partial class SpiceLib
     private void _ZZGETBFF_scoped(int* bffid)
     {
         // ZZGETBFF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGETBFF_core(bffid);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

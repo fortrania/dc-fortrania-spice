@@ -401,7 +401,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lt = 0;
 
         //
@@ -412,14 +412,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 203936 /* "ZZGFCOST" */, 8);
+        CHKIN(__text + 203936 /* "ZZGFCOST" */, 8);
 
         //
         // No result was found yet.
         //
         *found = 0;
 
-        if (IsEqual(vecdef, vecdef_len, _text + 70608 /* POSDEF = "POSITION" */, 8))
+        if (IsEqual(vecdef, vecdef_len, __text + 70608 /* POSDEF = "POSITION" */, 8))
         {
             //
             // Find the observer-target state vector.
@@ -428,7 +428,7 @@ public unsafe partial class SpiceLib
 
             *found = 1;
         }
-        else if (IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
+        else if (IsEqual(vecdef, vecdef_len, __text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
         {
             //
             // The caller has requested the state of a sub-observer point.
@@ -437,7 +437,7 @@ public unsafe partial class SpiceLib
 
             *found = 1;
         }
-        else if (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+        else if (IsEqual(vecdef, vecdef_len, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
         {
             //
             // The caller has requested the state of a surface intercept
@@ -447,10 +447,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 203888 /* "The coordinate quantity # is not recognized." */, 44);
-            ERRCH(_text + 992 /* "#" */, 1, vecdef, vecdef_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            CHKOUT(_text + 203936 /* "ZZGFCOST" */, 8);
+            SETMSG(__text + 203888 /* "The coordinate quantity # is not recognized." */, 44);
+            ERRCH(__text + 992 /* "#" */, 1, vecdef, vecdef_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            CHKOUT(__text + 203936 /* "ZZGFCOST" */, 8);
             return;
         }
 
@@ -465,7 +465,7 @@ public unsafe partial class SpiceLib
         //    - a SPICE error occurred
         //
 
-        CHKOUT(_text + 203936 /* "ZZGFCOST" */, 8);
+        CHKOUT(__text + 203936 /* "ZZGFCOST" */, 8);
         return;
     }
 }

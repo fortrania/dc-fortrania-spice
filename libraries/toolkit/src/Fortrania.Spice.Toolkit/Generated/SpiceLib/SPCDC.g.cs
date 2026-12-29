@@ -234,14 +234,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* ifname = _locals;
+        byte* ifname = __locals;
         int bward = 0;
         int free = 0;
         int fward = 0;
@@ -258,7 +258,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 108672 /* "SPCDC" */, 5);
+            _CHKIN_core(__text + 108672 /* "SPCDC" */, 5);
         }
 
         //
@@ -280,7 +280,7 @@ public unsafe partial class SpiceLib
         //
         _DAFRRR_core(handle, &nrr);
 
-        _CHKOUT_core(_text + 108672 /* "SPCDC" */, 5);
+        _CHKOUT_core(__text + 108672 /* "SPCDC" */, 5);
         return;
     }
 
@@ -288,14 +288,14 @@ public unsafe partial class SpiceLib
     private void _SPCDC_scoped(int* handle)
     {
         // SPCDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPCDC_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

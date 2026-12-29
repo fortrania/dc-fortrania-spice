@@ -347,15 +347,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[152];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[152];
+            __locals = __onStack;
         }
-        byte* card = _locals;
-        byte* tmpcas = _locals + 145;
+        byte* card = __locals;
+        byte* tmpcas = __locals + 145;
         int mrknbf = 0;
         int mrknbl = 0;
         int mrkpsb = 0;
@@ -369,7 +369,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 97160 /* "REPMCT" */, 6);
+        _CHKIN_core(__text + 97160 /* "REPMCT" */, 6);
 
         //
         // Bail out if RTCASE is not recognized.
@@ -379,21 +379,21 @@ public unsafe partial class SpiceLib
 
         if ((*tmpcas != 'U') && (*tmpcas != 'L') && (*tmpcas != 'C'))
         {
-            SETMSG(_text + 97168 /* "Case (#) must be U, L, or C." */, 28);
-            _ERRCH_core(_text + 992 /* "#" */, 1, rtcase, 1);
-            SIGERR(_text + 97200 /* "SPICE(INVALIDCASE)" */, 18);
-            _CHKOUT_core(_text + 97160 /* "REPMCT" */, 6);
+            SETMSG(__text + 97168 /* "Case (#) must be U, L, or C." */, 28);
+            _ERRCH_core(__text + 992 /* "#" */, 1, rtcase, 1);
+            SIGERR(__text + 97200 /* "SPICE(INVALIDCASE)" */, 18);
+            _CHKOUT_core(__text + 97160 /* "REPMCT" */, 6);
             return;
         }
 
         //
         // If MARKER is blank, no substitution is possible.
         //
-        if (IsEqual(marker, marker_len, _text + 488 /* " " */, 1))
+        if (IsEqual(marker, marker_len, __text + 488 /* " " */, 1))
         {
             Assign(@out, out_len, @in, in_len);
 
-            _CHKOUT_core(_text + 97160 /* "REPMCT" */, 6);
+            _CHKOUT_core(__text + 97160 /* "REPMCT" */, 6);
             return;
         }
 
@@ -411,7 +411,7 @@ public unsafe partial class SpiceLib
         {
             Assign(@out, out_len, @in, in_len);
 
-            _CHKOUT_core(_text + 97160 /* "REPMCT" */, 6);
+            _CHKOUT_core(__text + 97160 /* "REPMCT" */, 6);
             return;
         }
 
@@ -441,7 +441,7 @@ public unsafe partial class SpiceLib
         //
         _REPSUB_core(@in, in_len, &mrkpsb, &mrkpse, card, LASTNB(card, 145), @out, out_len);
 
-        _CHKOUT_core(_text + 97160 /* "REPMCT" */, 6);
+        _CHKOUT_core(__text + 97160 /* "REPMCT" */, 6);
         return;
     }
 
@@ -449,14 +449,14 @@ public unsafe partial class SpiceLib
     private void _REPMCT_scoped(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
         // REPMCT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPMCT_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

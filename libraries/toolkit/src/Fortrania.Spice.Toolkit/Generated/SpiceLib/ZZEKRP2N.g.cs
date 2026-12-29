@@ -178,15 +178,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzekrp2n = 0;
-        byte* _locals = _region.Start + 140296;
+        byte* __locals = _region.Start + 140296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* segdsc = (int*)_locals;
+        int* segdsc = (int*)__locals;
         int stype = 0;
 
         //
@@ -209,13 +209,13 @@ public unsafe partial class SpiceLib
 
             if (zzekrp2n == 0)
             {
-                _CHKIN_core(_text + 190872 /* "ZZEKRP2N" */, 8);
-                SETMSG(_text + 190888 /* "Record having pointer # not found in segment # of file #" */, 56);
-                _ERRINT_core(_text + 992 /* "#" */, 1, recptr);
-                _ERRINT_core(_text + 992 /* "#" */, 1, segno);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 190872 /* "ZZEKRP2N" */, 8);
+                _CHKIN_core(__text + 190872 /* "ZZEKRP2N" */, 8);
+                SETMSG(__text + 190888 /* "Record having pointer # not found in segment # of file #" */, 56);
+                _ERRINT_core(__text + 992 /* "#" */, 1, recptr);
+                _ERRINT_core(__text + 992 /* "#" */, 1, segno);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 190872 /* "ZZEKRP2N" */, 8);
             }
         }
         else if (stype == 2)
@@ -224,13 +224,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 190872 /* "ZZEKRP2N" */, 8);
-            SETMSG(_text + 190952 /* "Segment type # is not supported.  SEGNO = #. File = #." */, 54);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &stype);
-            _ERRINT_core(_text + 992 /* "#" */, 1, segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 190872 /* "ZZEKRP2N" */, 8);
+            _CHKIN_core(__text + 190872 /* "ZZEKRP2N" */, 8);
+            SETMSG(__text + 190952 /* "Segment type # is not supported.  SEGNO = #. File = #." */, 54);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &stype);
+            _ERRINT_core(__text + 992 /* "#" */, 1, segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 190872 /* "ZZEKRP2N" */, 8);
         }
 
         return zzekrp2n;
@@ -240,14 +240,14 @@ public unsafe partial class SpiceLib
     private int _ZZEKRP2N_scoped(int* handle, int* segno, int* recptr)
     {
         // ZZEKRP2N called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKRP2N_core(handle, segno, recptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

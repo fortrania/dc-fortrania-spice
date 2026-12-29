@@ -256,8 +256,8 @@ public unsafe partial class SpiceLib
 
         while (gap > 0)
         {
-            int _last1 = ndim_value;
-            for (i = gap + 1; i <= _last1; i += 1)
+            int __last1 = ndim_value;
+            for (i = gap + 1; i <= __last1; i += 1)
             {
                 j = i - gap;
                 while (j > 0)

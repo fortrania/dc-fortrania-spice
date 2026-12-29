@@ -33,23 +33,23 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFSEP()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(562200);
-        byte* corr = _state + 80;
-        byte* shapes = _state + 800;
-        Assign(corr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 80, 80, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 160, 80, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 240, 80, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 320, 80, _text + 215432 /* " cn + s" */, 7);
-        Assign(corr + 400, 80, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 480, 80, _text + 215440 /* "XLT + S" */, 7);
-        Assign(corr + 560, 80, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 640, 80, _text + 141680 /* "XCN+S" */, 5);
-        Assign(shapes, 80, _text + 179872 /* "POINT" */, 5);
-        Assign(shapes + 80, 80, _text + 217744 /* "SPHERE" */, 6);
-        _state_F_GFSEP = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(562200);
+        byte* corr = __state + 80;
+        byte* shapes = __state + 800;
+        Assign(corr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 80, 80, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 160, 80, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 240, 80, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 320, 80, __text + 215432 /* " cn + s" */, 7);
+        Assign(corr + 400, 80, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 480, 80, __text + 215440 /* "XLT + S" */, 7);
+        Assign(corr + 560, 80, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 640, 80, __text + 141680 /* "XCN+S" */, 5);
+        Assign(shapes, 80, __text + 179872 /* "POINT" */, 5);
+        Assign(shapes + 80, 80, __text + 217744 /* "SPHERE" */, 6);
+        _state_F_GFSEP = __state;
+        return __state;
     }
 
     // $Procedure F_GFSEP ( GFSEP family tests )
@@ -202,61 +202,61 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 10000;
         const int nwsep = 5;
         const double medium = 1E-08;
         const int ncorr = 9;
         const double cnvtol = 1E-06;
-        byte* _state = _state_F_GFSEP;
-        if (_state == null)
+        byte* __state = _state_F_GFSEP;
+        if (__state == null)
         {
-            _state = _load_F_GFSEP();
+            __state = _load_F_GFSEP();
         }
-        byte* abcorr = _state + 0;
-        byte* corr = _state + 80;
-        byte* shapes = _state + 800;
-        byte* targ1 = _state + 960;
-        byte* targ2 = _state + 1040;
-        byte* shape1 = _state + 1120;
-        byte* shape2 = _state + 1200;
-        byte* frame1 = _state + 1280;
-        byte* frame2 = _state + 1360;
-        byte* title = _state + 1440;
-        byte* time0 = _state + 1520;
-        byte* time1 = _state + 1576;
-        double* left = (double*)(_state + 1632);
-        double* right = (double*)(_state + 1640);
-        double* posa = (double*)(_state + 1648);
-        double* posb = (double*)(_state + 1672);
-        double* rada = (double*)(_state + 1696);
-        double* radb = (double*)(_state + 1720);
-        double* hanga = (double*)(_state + 1744);
-        double* hangb = (double*)(_state + 1752);
-        double* adjust = (double*)(_state + 1760);
-        double* cnfine = (double*)(_state + 1768);
-        double* pi_ = (double*)(_state + 81816);
-        double* et0 = (double*)(_state + 81824);
-        double* et1 = (double*)(_state + 81832);
-        double* beg = (double*)(_state + 81840);
-        double* end = (double*)(_state + 81848);
-        double* lt = (double*)(_state + 81856);
-        double* refval = (double*)(_state + 81864);
-        double* result = (double*)(_state + 81872);
-        double* step = (double*)(_state + 161920);
-        double* work = (double*)(_state + 161928);
-        double* sep = (double*)(_state + 562168);
-        int* han1 = (int*)(_state + 562176);
-        int* i = (int*)(_state + 562180);
-        int* j = (int*)(_state + 562184);
-        int* count = (int*)(_state + 562188);
-        int* dim = (int*)(_state + 562192);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* corr = __state + 80;
+        byte* shapes = __state + 800;
+        byte* targ1 = __state + 960;
+        byte* targ2 = __state + 1040;
+        byte* shape1 = __state + 1120;
+        byte* shape2 = __state + 1200;
+        byte* frame1 = __state + 1280;
+        byte* frame2 = __state + 1360;
+        byte* title = __state + 1440;
+        byte* time0 = __state + 1520;
+        byte* time1 = __state + 1576;
+        double* left = (double*)(__state + 1632);
+        double* right = (double*)(__state + 1640);
+        double* posa = (double*)(__state + 1648);
+        double* posb = (double*)(__state + 1672);
+        double* rada = (double*)(__state + 1696);
+        double* radb = (double*)(__state + 1720);
+        double* hanga = (double*)(__state + 1744);
+        double* hangb = (double*)(__state + 1752);
+        double* adjust = (double*)(__state + 1760);
+        double* cnfine = (double*)(__state + 1768);
+        double* pi_ = (double*)(__state + 81816);
+        double* et0 = (double*)(__state + 81824);
+        double* et1 = (double*)(__state + 81832);
+        double* beg = (double*)(__state + 81840);
+        double* end = (double*)(__state + 81848);
+        double* lt = (double*)(__state + 81856);
+        double* refval = (double*)(__state + 81864);
+        double* result = (double*)(__state + 81872);
+        double* step = (double*)(__state + 161920);
+        double* work = (double*)(__state + 161928);
+        double* sep = (double*)(__state + 562168);
+        int* han1 = (int*)(__state + 562176);
+        int* i = (int*)(__state + 562180);
+        int* j = (int*)(__state + 562184);
+        int* count = (int*)(__state + 562188);
+        int* dim = (int*)(__state + 562192);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TOPEN(_text + 229600 /* "F_GFSEP" */, 7);
+        _TestUtil.TOPEN(__text + 229600 /* "F_GFSEP" */, 7);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -278,7 +278,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -286,20 +286,20 @@ public unsafe partial class TSpiceMain
         //
         // Create an LSK, load using FURNSH.
         //
-        _TestUtil.ZZTSTLSK(_text + 229608 /* LSK = "gfsep.tls" */, 9);
+        _TestUtil.ZZTSTLSK(__text + 229608 /* LSK = "gfsep.tls" */, 9);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.FURNSH(_text + 229608 /* LSK = "gfsep.tls" */, 9);
+        _SpiceLib.FURNSH(__text + 229608 /* LSK = "gfsep.tls" */, 9);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -307,20 +307,20 @@ public unsafe partial class TSpiceMain
         //
         // Create a PCK, load using FURNSH.
         //
-        _TestUtil.ZZTSTPCK(_text + 229624 /* PCK = "gfsep.pck" */, 9);
+        _TestUtil.ZZTSTPCK(__text + 229624 /* PCK = "gfsep.pck" */, 9);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.FURNSH(_text + 229624 /* PCK = "gfsep.pck" */, 9);
+        _SpiceLib.FURNSH(__text + 229624 /* PCK = "gfsep.pck" */, 9);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -328,20 +328,20 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil.NATPCK(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&__i1, 0), Arg(&__i2, 1));
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
+        _SpiceLib.FURNSH(__text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -349,20 +349,20 @@ public unsafe partial class TSpiceMain
         //
         // Create the SPK for Nat's Solar System.
         //
-        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), han1);
+        _TestUtil.NATSPK(__text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&__i1, 1), han1);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _SpiceLib.FURNSH(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -370,14 +370,14 @@ public unsafe partial class TSpiceMain
         //
         // Create a confinement window from ET0 and ET1.
         //
-        Assign(time0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(time1, 50, _text + 216032 /* "2000 APR 1  00:00:00 TDB" */, 24);
+        Assign(time0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(time1, 50, __text + 216032 /* "2000 APR 1  00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(time0, 50, et0);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -386,17 +386,17 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -405,7 +405,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -420,25 +420,25 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 215536 /* "Non-positive step size" */, 22);
+        _TestUtil.TCASE(__text + 215536 /* "Non-positive step size" */, 22);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
         *step = 0.0;
         *adjust = 0.0;
-        Assign(targ1, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(targ2, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 217728 /* "NULL" */, 4);
+        Assign(targ1, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ2, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 217728 /* "NULL" */, 4);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -449,56 +449,56 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 225920 /* "Non unique body IDs." */, 20);
+        _TestUtil.TCASE(__text + 225920 /* "Non unique body IDs." */, 20);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
         *step = _SpiceLib.SPD();
-        Assign(targ1, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ1, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ1, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 5056 /* "MOON" */, 4, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 5056 /* "MOON" */, 4, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ1, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 5064 /* "EARTH" */, 5, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 5064 /* "EARTH" */, 5, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -509,23 +509,23 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 225944 /* "Invalid aberration correction specifier" */, 39);
+        _TestUtil.TCASE(__text + 225944 /* "Invalid aberration correction specifier" */, 39);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ1, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, _text + 102184 /* "X" */, 1, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, __text + 102184 /* "X" */, 1, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -536,23 +536,23 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 225984 /* "Invalid relations operator" */, 26);
+        _TestUtil.TCASE(__text + 225984 /* "Invalid relations operator" */, 26);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ1, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 226016 /* "==" */, 2, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 226016 /* "==" */, 2, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -563,55 +563,55 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 226024 /* "Invalid body names" */, 18);
+        _TestUtil.TCASE(__text + 226024 /* "Invalid body names" */, 18);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 102184 /* "X" */, 1);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(targ1, 80, __text + 102184 /* "X" */, 1);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 215104 /* "ABSMAX" */, 6, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 215104 /* "ABSMAX" */, 6, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 102184 /* "X" */, 1);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 217728 /* "NULL" */, 4);
+        Assign(targ1, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 102184 /* "X" */, 1);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 217728 /* "NULL" */, 4);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 5056 /* "MOON" */, 4, _text + 215104 /* "ABSMAX" */, 6, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 5056 /* "MOON" */, 4, __text + 215104 /* "ABSMAX" */, 6, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 217728 /* "NULL" */, 4);
+        Assign(targ1, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 217728 /* "NULL" */, 4);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 102184 /* "X" */, 1, _text + 215104 /* "ABSMAX" */, 6, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 102184 /* "X" */, 1, __text + 215104 /* "ABSMAX" */, 6, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -622,24 +622,24 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 215728 /* "Negative adjustment value" */, 25);
+        _TestUtil.TCASE(__text + 215728 /* "Negative adjustment value" */, 25);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
         *adjust = -1.0;
-        Assign(targ1, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 217728 /* "NULL" */, 4);
+        Assign(targ1, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 217728 /* "NULL" */, 4);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 215104 /* "ABSMAX" */, 6, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 215104 /* "ABSMAX" */, 6, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -650,7 +650,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 215848 /* "Ephemeris data unavailable" */, 26);
+        _TestUtil.TCASE(__text + 215848 /* "Ephemeris data unavailable" */, 26);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -660,18 +660,18 @@ public unsafe partial class TSpiceMain
         //
         // A vehicle/probe has a point shape so frame name not processed.
         //
-        Assign(targ1, 80, _text + 226048 /* "DAWN" */, 4);
-        Assign(shape1, 80, _text + 179872 /* "POINT" */, 5);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5176 /* "MARS" */, 4);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(targ1, 80, __text + 226048 /* "DAWN" */, 4);
+        Assign(shape1, 80, __text + 179872 /* "POINT" */, 5);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5176 /* "MARS" */, 4);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 126888 /* "IAU_MARS" */, 8);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 215104 /* "ABSMAX" */, 6, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 215104 /* "ABSMAX" */, 6, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -682,40 +682,40 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 229640 /* "Unknown shape name." */, 19);
+        _TestUtil.TCASE(__text + 229640 /* "Unknown shape name." */, 19);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
         *step = _SpiceLib.SPD();
-        Assign(targ1, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape1, 80, _text + 229664 /* "PANCAKE" */, 7);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 217728 /* "NULL" */, 4);
+        Assign(targ1, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape1, 80, __text + 229664 /* "PANCAKE" */, 7);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 217728 /* "NULL" */, 4);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        Assign(targ1, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape2, 80, _text + 229672 /* "BLOB" */, 4);
-        Assign(frame2, 80, _text + 217728 /* "NULL" */, 4);
+        Assign(targ1, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape2, 80, __text + 229672 /* "BLOB" */, 4);
+        Assign(frame2, 80, __text + 217728 /* "NULL" */, 4);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -726,33 +726,33 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 229680 /* "Invalid value for MW" */, 20);
+        _TestUtil.TCASE(__text + 229680 /* "Invalid value for MW" */, 20);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
         *step = _SpiceLib.SPD();
-        Assign(targ1, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame1, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(targ2, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(frame2, 80, _text + 217728 /* "NULL" */, 4);
+        Assign(targ1, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame1, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(targ2, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(frame2, 80, __text + 217728 /* "NULL" */, 4);
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, 1), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, 1), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), adjust, step, cnfine, Arg(&_i1, 3), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, corr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), adjust, step, cnfine, Arg(&__i1, 3), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -763,7 +763,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 214992 /* "ABSMIN" */, 6);
+        _TestUtil.TCASE(__text + 214992 /* "ABSMIN" */, 6);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -783,24 +783,24 @@ public unsafe partial class TSpiceMain
         // Store the time bounds of our search interval in
         // the CNFINE confinement window.
         //
-        _SpiceLib.STR2ET(_text + 229704 /* "2000 JAN 01 TDB" */, 15, et0);
-        _SpiceLib.STR2ET(_text + 229720 /* "2000 JAN 02 TDB" */, 15, et1);
+        _SpiceLib.STR2ET(__text + 229704 /* "2000 JAN 01 TDB" */, 15, et0);
+        _SpiceLib.STR2ET(__text + 229720 /* "2000 JAN 02 TDB" */, 15, et1);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(et0, et1, cnfine);
 
-        Assign(frame1, 80, _text + 223632 /* "ALPHAFIXED" */, 10);
-        Assign(frame2, 80, _text + 178760 /* "BETAFIXED" */, 9);
+        Assign(frame1, 80, __text + 223632 /* "ALPHAFIXED" */, 10);
+        Assign(frame2, 80, __text + 178760 /* "BETAFIXED" */, 9);
 
         for (i_value = 1; i_value <= 2; i_value += 1)
         {
             for (j_value = 1; j_value <= 2; j_value += 1)
             {
-                _SpiceLib.GFSEP(_text + 219176 /* "ALPHA" */, 5, shapes + (i_value - 1) * 80, 80, frame1, 80, _text + 179448 /* "BETA" */, 4, shapes + (j_value - 1) * 80, 80, frame2, 80, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+                _SpiceLib.GFSEP(__text + 219176 /* "ALPHA" */, 5, shapes + (i_value - 1) * 80, 80, frame1, 80, __text + 179448 /* "BETA" */, 4, shapes + (j_value - 1) * 80, 80, frame2, 80, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -813,17 +813,17 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
 
                 if (count_value == 1)
                 {
-                    _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                    _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                    _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, beg, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, posa, lt);
-                    _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, beg, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, posb, lt);
+                    _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, beg, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, posa, lt);
+                    _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, beg, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                     //
                     // The angular separation should be within the MEDIUM
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
                     *i = i_value;
                     *j = j_value;
                     *count = count_value;
-                    _TestUtil.CHCKSD(_text + 214872 /* "LOCMIN" */, 6, Arg(&_d1, _SpiceLib.VSEP(posa, posb)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, medium), ok);
+                    _TestUtil.CHCKSD(__text + 214872 /* "LOCMIN" */, 6, Arg(&__d1, _SpiceLib.VSEP(posa, posb)), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, medium), ok);
                     i_value = *i;
                     j_value = *j;
                     count_value = *count;
@@ -840,20 +840,20 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), dim, rada);
+        _SpiceLib.BODVRD(__text + 219176 /* "ALPHA" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), dim, rada);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKSI(_text + 229736 /* "BODVRD ALPHA" */, 12, dim, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 229736 /* "BODVRD ALPHA" */, 12, dim, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.BODVRD(_text + 179448 /* "BETA" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), dim, radb);
+        _SpiceLib.BODVRD(__text + 179448 /* "BETA" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), dim, radb);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKSI(_text + 229736 /* "BODVRD ALPHA" */, 12, dim, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 229736 /* "BODVRD ALPHA" */, 12, dim, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -862,10 +862,10 @@ public unsafe partial class TSpiceMain
         // Perform the test blocks for each aberration correction value.
         //
 
-        Assign(targ1, 80, _text + 219176 /* "ALPHA" */, 5);
-        Assign(frame1, 80, _text + 223632 /* "ALPHAFIXED" */, 10);
-        Assign(targ2, 80, _text + 179448 /* "BETA" */, 4);
-        Assign(frame2, 80, _text + 178760 /* "BETAFIXED" */, 9);
+        Assign(targ1, 80, __text + 219176 /* "ALPHA" */, 5);
+        Assign(frame1, 80, __text + 223632 /* "ALPHAFIXED" */, 10);
+        Assign(targ2, 80, __text + 179448 /* "BETA" */, 4);
+        Assign(frame2, 80, __text + 178760 /* "BETAFIXED" */, 9);
 
         for (j_value = 1; j_value <= ncorr; j_value += 1)
         {
@@ -874,7 +874,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 11
             //
-            _SpiceLib.REPMC(_text + 229752 /* "Relative =, sphere/sphere #" */, 27, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229752 /* "Relative =, sphere/sphere #" */, 27, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -883,8 +883,8 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
+            Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
 
             //
             // Perform a simple search using ALPHA and BETA for times
@@ -892,11 +892,11 @@ public unsafe partial class TSpiceMain
             //
             *refval = 0.0;
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -909,7 +909,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -920,10 +920,10 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 2)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 *hanga = Math.Asin(rada[0] / _SpiceLib.VNORM(posa));
                 *hangb = Math.Asin(radb[0] / _SpiceLib.VNORM(posb));
@@ -935,7 +935,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, _SpiceLib.VSEP(posa, posb)), _text + 3432 /* "~" */, 1, Arg(&_d2, *hanga + *hangb), Arg(&_d3, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, _SpiceLib.VSEP(posa, posb)), __text + 3432 /* "~" */, 1, Arg(&__d2, *hanga + *hangb), Arg(&__d3, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -944,7 +944,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 12
             //
-            _SpiceLib.REPMC(_text + 229784 /* "Relative =, sphere/point #" */, 26, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229784 /* "Relative =, sphere/point #" */, 26, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -953,16 +953,16 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(shape2, 80, _text + 179872 /* "POINT" */, 5);
+            Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(shape2, 80, __text + 179872 /* "POINT" */, 5);
 
             *refval = 0.0;
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -975,7 +975,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -986,10 +986,10 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 2)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 *hanga = Math.Asin(rada[0] / _SpiceLib.VNORM(posa));
 
@@ -1000,7 +1000,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, _SpiceLib.VSEP(posa, posb)), _text + 3432 /* "~" */, 1, hanga, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, _SpiceLib.VSEP(posa, posb)), __text + 3432 /* "~" */, 1, hanga, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1009,7 +1009,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 13
             //
-            _SpiceLib.REPMC(_text + 229816 /* "Relative =, point/sphere #" */, 26, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229816 /* "Relative =, point/sphere #" */, 26, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1018,16 +1018,16 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 179872 /* "POINT" */, 5);
-            Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
+            Assign(shape1, 80, __text + 179872 /* "POINT" */, 5);
+            Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
 
             *refval = 0.0;
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 1192 /* "=" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 1192 /* "=" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1040,7 +1040,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1051,10 +1051,10 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 2)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 *hangb = Math.Asin(radb[0] / _SpiceLib.VNORM(posb));
 
@@ -1065,7 +1065,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, _SpiceLib.VSEP(posa, posb)), _text + 3432 /* "~" */, 1, hangb, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, _SpiceLib.VSEP(posa, posb)), __text + 3432 /* "~" */, 1, hangb, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1077,21 +1077,21 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.TCASE(_text + 229848 /* "Relative =, point/point" */, 23);
+            _TestUtil.TCASE(__text + 229848 /* "Relative =, point/point" */, 23);
             i_value = *i;
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 179872 /* "POINT" */, 5);
-            Assign(shape2, 80, _text + 179872 /* "POINT" */, 5);
+            Assign(shape1, 80, __text + 179872 /* "POINT" */, 5);
+            Assign(shape2, 80, __text + 179872 /* "POINT" */, 5);
 
             *refval = 0.0;
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1105,7 +1105,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1116,10 +1116,10 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 //
                 // The angular separation should be within the MEDIUM
@@ -1128,7 +1128,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(_text + 229848 /* "Relative =, point/point" */, 23, Arg(&_d1, _SpiceLib.VSEP(posa, posb)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, medium), ok);
+                _TestUtil.CHCKSD(__text + 229848 /* "Relative =, point/point" */, 23, Arg(&__d1, _SpiceLib.VSEP(posa, posb)), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1137,7 +1137,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 15
             //
-            _SpiceLib.REPMC(_text + 229872 /* "ABSMAX #, sphere/sphere" */, 23, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229872 /* "ABSMAX #, sphere/sphere" */, 23, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1146,14 +1146,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
+            Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1166,7 +1166,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1176,19 +1176,19 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 *hanga = Math.Asin(rada[0] / _SpiceLib.VNORM(posa));
                 *hangb = Math.Asin(radb[0] / _SpiceLib.VNORM(posb));
 
-                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada[0], &radb[0], Arg(&_i3, 10), abcorr, 80, _text /* "J2000" */, 5);
+                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada[0], &radb[0], Arg(&__i3, 10), abcorr, 80, __text /* "J2000" */, 5);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1200,7 +1200,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, *pi_ - (*hanga + *hangb)), _text + 3432 /* "~" */, 1, sep, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, *pi_ - (*hanga + *hangb)), __text + 3432 /* "~" */, 1, sep, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1209,7 +1209,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 16
             //
-            _SpiceLib.REPMC(_text + 229896 /* "ABSMAX #, sphere/point" */, 22, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229896 /* "ABSMAX #, sphere/point" */, 22, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1218,14 +1218,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(shape2, 80, _text + 179872 /* "POINT" */, 5);
+            Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(shape2, 80, __text + 179872 /* "POINT" */, 5);
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1238,7 +1238,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1248,9 +1248,9 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
 
                 *hanga = Math.Asin(rada[0] / _SpiceLib.VNORM(posa));
 
@@ -1259,11 +1259,11 @@ public unsafe partial class TSpiceMain
                 // tolerance of body BETA's half angle.
                 //
 
-                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada[0], Arg(&_d1, 0.0), Arg(&_i3, 10), abcorr, 80, _text /* "J2000" */, 5);
+                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada[0], Arg(&__d1, 0.0), Arg(&__i3, 10), abcorr, 80, __text /* "J2000" */, 5);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1275,7 +1275,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, *pi_ - *hanga), _text + 3432 /* "~" */, 1, sep, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, *pi_ - *hanga), __text + 3432 /* "~" */, 1, sep, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1284,7 +1284,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 17
             //
-            _SpiceLib.REPMC(_text + 229920 /* "ABSMAX #, point/sphere" */, 22, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229920 /* "ABSMAX #, point/sphere" */, 22, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1293,14 +1293,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 179872 /* "POINT" */, 5);
-            Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
+            Assign(shape1, 80, __text + 179872 /* "POINT" */, 5);
+            Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1313,7 +1313,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1323,9 +1323,9 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 *hangb = Math.Asin(radb[0] / _SpiceLib.VNORM(posb));
 
@@ -1334,11 +1334,11 @@ public unsafe partial class TSpiceMain
                 // tolerance of body BETA's half angle.
                 //
 
-                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&_i1, 1000), Arg(&_i2, 2000), Arg(&_d1, 0.0), &radb[0], Arg(&_i3, 10), abcorr, 80, _text /* "J2000" */, 5);
+                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&__i1, 1000), Arg(&__i2, 2000), Arg(&__d1, 0.0), &radb[0], Arg(&__i3, 10), abcorr, 80, __text /* "J2000" */, 5);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1350,7 +1350,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, *pi_ - *hangb), _text + 3432 /* "~" */, 1, sep, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, *pi_ - *hangb), __text + 3432 /* "~" */, 1, sep, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1359,7 +1359,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 18
             //
-            _SpiceLib.REPMC(_text + 229944 /* "ABSMAX #, point/point" */, 21, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229944 /* "ABSMAX #, point/point" */, 21, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1368,14 +1368,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 179872 /* "POINT" */, 5);
-            Assign(shape2, 80, _text + 179872 /* "POINT" */, 5);
+            Assign(shape1, 80, __text + 179872 /* "POINT" */, 5);
+            Assign(shape2, 80, __text + 179872 /* "POINT" */, 5);
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1388,7 +1388,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1398,18 +1398,18 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
                 //
                 // The angular separation should be within the MEDIUM
                 // tolerance of body BETA's half angle.
                 //
 
-                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&_i1, 1000), Arg(&_i2, 2000), Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_i3, 10), abcorr, 80, _text /* "J2000" */, 5);
+                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&__i1, 1000), Arg(&__i2, 2000), Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__i3, 10), abcorr, 80, __text /* "J2000" */, 5);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1421,7 +1421,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, pi_, _text + 3432 /* "~" */, 1, sep, Arg(&_d1, medium), ok);
+                _TestUtil.CHCKSD(title, 80, pi_, __text + 3432 /* "~" */, 1, sep, Arg(&__d1, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1430,7 +1430,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 19
             //
-            _SpiceLib.REPMC(_text + 229968 /* "ABSMIN #, sphere/sphere" */, 23, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229968 /* "ABSMIN #, sphere/sphere" */, 23, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1439,14 +1439,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
+            Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1459,7 +1459,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1469,10 +1469,10 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 *hanga = Math.Asin(rada[0] / _SpiceLib.VNORM(posa));
                 *hangb = Math.Asin(radb[0] / _SpiceLib.VNORM(posb));
@@ -1482,11 +1482,11 @@ public unsafe partial class TSpiceMain
                 // tolerance of body BETA's half angle.
                 //
 
-                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada[0], &radb[0], Arg(&_i3, 10), abcorr, 80, _text /* "J2000" */, 5);
+                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada[0], &radb[0], Arg(&__i3, 10), abcorr, 80, __text /* "J2000" */, 5);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1498,7 +1498,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, -(*hanga + *hangb)), _text + 3432 /* "~" */, 1, sep, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, -(*hanga + *hangb)), __text + 3432 /* "~" */, 1, sep, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1507,7 +1507,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 20
             //
-            _SpiceLib.REPMC(_text + 229992 /* "ABSMIN #, sphere/point" */, 22, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 229992 /* "ABSMIN #, sphere/point" */, 22, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1516,14 +1516,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(shape2, 80, _text + 179872 /* "POINT" */, 5);
+            Assign(shape1, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(shape2, 80, __text + 179872 /* "POINT" */, 5);
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1536,7 +1536,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1546,9 +1546,9 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ1, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posa, lt);
+                _SpiceLib.SPKPOS(targ1, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posa, lt);
 
                 *hanga = Math.Asin(rada[0] / _SpiceLib.VNORM(posa));
 
@@ -1557,11 +1557,11 @@ public unsafe partial class TSpiceMain
                 // tolerance of body BETA's half angle.
                 //
 
-                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada[0], Arg(&_d1, 0.0), Arg(&_i3, 10), abcorr, 80, _text /* "J2000" */, 5);
+                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada[0], Arg(&__d1, 0.0), Arg(&__i3, 10), abcorr, 80, __text /* "J2000" */, 5);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1573,7 +1573,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, -*hanga), _text + 3432 /* "~" */, 1, sep, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, -*hanga), __text + 3432 /* "~" */, 1, sep, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1582,7 +1582,7 @@ public unsafe partial class TSpiceMain
             //
             // Case 21
             //
-            _SpiceLib.REPMC(_text + 230016 /* "ABSMIN #, point/sphere" */, 22, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(__text + 230016 /* "ABSMIN #, point/sphere" */, 22, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
             *i = i_value;
             *j = j_value;
             *count = count_value;
@@ -1591,14 +1591,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             count_value = *count;
 
-            Assign(shape1, 80, _text + 179872 /* "POINT" */, 5);
-            Assign(shape2, 80, _text + 217744 /* "SPHERE" */, 6);
+            Assign(shape1, 80, __text + 179872 /* "POINT" */, 5);
+            Assign(shape2, 80, __text + 217744 /* "SPHERE" */, 6);
 
-            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, _text + 138264 /* "SUN" */, 3, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+            _SpiceLib.GFSEP(targ1, 80, shape1, 80, frame1, 80, targ2, 80, shape2, 80, frame2, 80, abcorr, 80, __text + 138264 /* "SUN" */, 3, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1611,7 +1611,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *count = count_value;
-            _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             count_value = *count;
@@ -1621,9 +1621,9 @@ public unsafe partial class TSpiceMain
             //
             if (count_value == 1)
             {
-                _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+                _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
 
-                _SpiceLib.SPKPOS(targ2, 80, beg, _text /* "J2000" */, 5, abcorr, 80, _text + 138264 /* "SUN" */, 3, posb, lt);
+                _SpiceLib.SPKPOS(targ2, 80, beg, __text /* "J2000" */, 5, abcorr, 80, __text + 138264 /* "SUN" */, 3, posb, lt);
 
                 *hangb = Math.Asin(radb[0] / _SpiceLib.VNORM(posb));
 
@@ -1632,11 +1632,11 @@ public unsafe partial class TSpiceMain
                 // tolerance of body BETA's half angle.
                 //
 
-                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&_i1, 1000), Arg(&_i2, 2000), Arg(&_d1, 0.0), &radb[0], Arg(&_i3, 10), abcorr, 80, _text /* "J2000" */, 5);
+                *sep = _SpiceLib.ZZSEPQ(beg, Arg(&__i1, 1000), Arg(&__i2, 2000), Arg(&__d1, 0.0), &radb[0], Arg(&__i3, 10), abcorr, 80, __text /* "J2000" */, 5);
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1648,7 +1648,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *count = count_value;
-                _TestUtil.CHCKSD(title, 80, Arg(&_d1, -*hangb), _text + 3432 /* "~" */, 1, sep, Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(title, 80, Arg(&__d1, -*hangb), __text + 3432 /* "~" */, 1, sep, Arg(&__d2, medium), ok);
                 i_value = *i;
                 j_value = *j;
                 count_value = *count;
@@ -1658,7 +1658,7 @@ public unsafe partial class TSpiceMain
         //
         // Case 22
         //
-        Assign(title, 80, _text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
+        Assign(title, 80, __text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
         *i = i_value;
         *j = j_value;
         *count = count_value;
@@ -1675,23 +1675,23 @@ public unsafe partial class TSpiceMain
         *step = 60.0;
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(frame1, 80, _text + 223632 /* "ALPHAFIXED" */, 10);
-        Assign(frame2, 80, _text + 178760 /* "BETAFIXED" */, 9);
+        Assign(frame1, 80, __text + 223632 /* "ALPHAFIXED" */, 10);
+        Assign(frame2, 80, __text + 178760 /* "BETAFIXED" */, 9);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.GFSEP(_text + 219176 /* "ALPHA" */, 5, shapes, 80, frame1, 80, _text + 179448 /* "BETA" */, 4, shapes, 80, frame2, 80, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(__text + 219176 /* "ALPHA" */, 5, shapes, 80, frame1, 80, __text + 179448 /* "BETA" */, 4, shapes, 80, frame2, 80, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -1701,25 +1701,25 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -1728,20 +1728,20 @@ public unsafe partial class TSpiceMain
         // Reset tol.
         //
 
-        _SpiceLib.GFSTOL(Arg(&_d1, 0.0001));
+        _SpiceLib.GFSTOL(Arg(&__d1, 0.0001));
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.GFSEP(_text + 219176 /* "ALPHA" */, 5, shapes, 80, frame1, 80, _text + 179448 /* "BETA" */, 4, shapes, 80, frame2, 80, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
+        _SpiceLib.GFSEP(__text + 219176 /* "ALPHA" */, 5, shapes, 80, frame1, 80, __text + 179448 /* "BETA" */, 4, shapes, 80, frame2, 80, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -1751,16 +1751,16 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -1773,7 +1773,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKSD(title, 80, beg, _text + 75104 /* "!=" */, 2, left, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(title, 80, beg, __text + 75104 /* "!=" */, 2, left, Arg(&__d1, 0.0), ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
@@ -1781,7 +1781,7 @@ public unsafe partial class TSpiceMain
         //
         // Reset the convergence tolerance.
         //
-        _SpiceLib.GFSTOL(Arg(&_d1, cnvtol));
+        _SpiceLib.GFSTOL(Arg(&__d1, cnvtol));
 
         //
         // Case n
@@ -1789,45 +1789,45 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 229624 /* PCK = "gfsep.pck" */, 9);
+        _SpiceLib.DELFIL(__text + 229624 /* PCK = "gfsep.pck" */, 9);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.DELFIL(_text + 229608 /* LSK = "gfsep.tls" */, 9);
+        _SpiceLib.DELFIL(__text + 229608 /* LSK = "gfsep.tls" */, 9);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;
 
-        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
+        _SpiceLib.DELFIL(__text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         *j = j_value;
         *count = count_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         count_value = *count;

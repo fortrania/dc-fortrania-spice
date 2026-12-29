@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LX4UNS()
     {
-        byte* _state = _stateMemory.Allocate(1552);
-        int* doinit = (int*)(_state + 1544);
+        byte* __state = _stateMemory.Allocate(1552);
+        int* doinit = (int*)(__state + 1544);
         doinit[0] = 1;
-        _state_LX4UNS = _state;
-        return _state;
+        _state_LX4UNS = __state;
+        return __state;
     }
 
     // $Procedure LX4UNS (Scan for unsigned integer)
@@ -225,18 +225,18 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int minc = -128;
         const int maxc = 255;
-        byte* _state = _state_LX4UNS;
-        if (_state == null)
+        byte* __state = _state_LX4UNS;
+        if (__state == null)
         {
-            _state = _load_LX4UNS();
+            __state = _load_LX4UNS();
         }
-        int* i = (int*)(_state + 0);
-        int* l = (int*)(_state + 4);
-        int* digit = (int*)(_state + 8);
-        int* doinit = (int*)(_state + 1544);
+        int* i = (int*)(__state + 0);
+        int* l = (int*)(__state + 4);
+        int* digit = (int*)(__state + 8);
+        int* doinit = (int*)(__state + 1544);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         int last_value = *last;
@@ -258,16 +258,16 @@ public unsafe partial class SpiceLib
                 digit[i_value + 128] = 0;
             }
 
-            digit[(int)(_text + 22080 /* "0" */)[0] + 128] = 1;
-            digit[(int)(_text + 22072 /* "1" */)[0] + 128] = 1;
-            digit[(int)(_text + 84136 /* "2" */)[0] + 128] = 1;
-            digit[(int)(_text + 84144 /* "3" */)[0] + 128] = 1;
-            digit[(int)(_text + 84152 /* "4" */)[0] + 128] = 1;
-            digit[(int)(_text + 84160 /* "5" */)[0] + 128] = 1;
-            digit[(int)(_text + 84168 /* "6" */)[0] + 128] = 1;
-            digit[(int)(_text + 84176 /* "7" */)[0] + 128] = 1;
-            digit[(int)(_text + 84184 /* "8" */)[0] + 128] = 1;
-            digit[(int)(_text + 71664 /* "9" */)[0] + 128] = 1;
+            digit[(int)(__text + 22080 /* "0" */)[0] + 128] = 1;
+            digit[(int)(__text + 22072 /* "1" */)[0] + 128] = 1;
+            digit[(int)(__text + 84136 /* "2" */)[0] + 128] = 1;
+            digit[(int)(__text + 84144 /* "3" */)[0] + 128] = 1;
+            digit[(int)(__text + 84152 /* "4" */)[0] + 128] = 1;
+            digit[(int)(__text + 84160 /* "5" */)[0] + 128] = 1;
+            digit[(int)(__text + 84168 /* "6" */)[0] + 128] = 1;
+            digit[(int)(__text + 84176 /* "7" */)[0] + 128] = 1;
+            digit[(int)(__text + 84184 /* "8" */)[0] + 128] = 1;
+            digit[(int)(__text + 71664 /* "9" */)[0] + 128] = 1;
         }
 
         last_value = first_value - 1;
@@ -290,8 +290,8 @@ public unsafe partial class SpiceLib
         // Now for the real work of the routine. Examine characters one
         // at a time...
         //
-        int _last2 = l_value;
-        for (i_value = first_value; i_value <= _last2; i_value += 1)
+        int __last2 = l_value;
+        for (i_value = first_value; i_value <= __last2; i_value += 1)
         {
             //
             // If this character is a digit, move the LAST pointer one

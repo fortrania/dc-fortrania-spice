@@ -324,7 +324,7 @@ public unsafe partial class TestUtil
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int @int = 3;
         const int dp = 2;
@@ -332,7 +332,7 @@ public unsafe partial class TestUtil
         const int tnamsz = 64;
         const int ifalse = -1;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int mxrows_value = *mxrows;
         int segtyp_value = *segtyp;
@@ -349,7 +349,7 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53296 /* "TSTSCH" */, 6);
+            _SpiceLib.CHKIN(__text + 53296 /* "TSTSCH" */, 6);
         }
 
         //
@@ -357,11 +357,11 @@ public unsafe partial class TestUtil
         //
         if (mxrows_value < 10)
         {
-            _SpiceLib.SETMSG(_text + 53304 /* "Sorry, MXROWS was #; must be at least 10." */, 41);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, mxrows);
+            _SpiceLib.SETMSG(__text + 53304 /* "Sorry, MXROWS was #; must be at least 10." */, 41);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, mxrows);
             mxrows_value = *mxrows;
-            _SpiceLib.SIGERR(_text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib.CHKOUT(_text + 53296 /* "TSTSCH" */, 6);
+            _SpiceLib.SIGERR(__text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib.CHKOUT(__text + 53296 /* "TSTSCH" */, 6);
             *segtyp = segtyp_value;
             *ncols = ncols_value;
             return;
@@ -371,20 +371,20 @@ public unsafe partial class TestUtil
         // The table-specific assignments follow.  Declaration strings are
         // built at the end, since the logic is identical for each table.
         //
-        if (IsEqual(table, table_len, _text + 27384 /* "SCALAR_1" */, 8))
+        if (IsEqual(table, table_len, __text + 27384 /* "SCALAR_1" */, 8))
         {
             segtyp_value = 1;
             *nrows = 10;
             ncols_value = 8;
 
-            Assign(cnames, cnames_len, _text + 27856 /* "TABLE_NAME" */, 10);
-            Assign(cnames + 1 * cnames_len, cnames_len, _text + 27872 /* "FILE_NO" */, 7);
-            Assign(cnames + 2 * cnames_len, cnames_len, _text + 27880 /* "SEGMENT_NO" */, 10);
-            Assign(cnames + 3 * cnames_len, cnames_len, _text + 27896 /* "ROW_NO" */, 6);
-            Assign(cnames + 4 * cnames_len, cnames_len, _text + 27904 /* "C_COL_1" */, 7);
-            Assign(cnames + 5 * cnames_len, cnames_len, _text + 27928 /* "D_COL_1" */, 7);
-            Assign(cnames + 6 * cnames_len, cnames_len, _text + 27936 /* "I_COL_1" */, 7);
-            Assign(cnames + 7 * cnames_len, cnames_len, _text + 27944 /* "T_COL_1" */, 7);
+            Assign(cnames, cnames_len, __text + 27856 /* "TABLE_NAME" */, 10);
+            Assign(cnames + 1 * cnames_len, cnames_len, __text + 27872 /* "FILE_NO" */, 7);
+            Assign(cnames + 2 * cnames_len, cnames_len, __text + 27880 /* "SEGMENT_NO" */, 10);
+            Assign(cnames + 3 * cnames_len, cnames_len, __text + 27896 /* "ROW_NO" */, 6);
+            Assign(cnames + 4 * cnames_len, cnames_len, __text + 27904 /* "C_COL_1" */, 7);
+            Assign(cnames + 5 * cnames_len, cnames_len, __text + 27928 /* "D_COL_1" */, 7);
+            Assign(cnames + 6 * cnames_len, cnames_len, __text + 27936 /* "I_COL_1" */, 7);
+            Assign(cnames + 7 * cnames_len, cnames_len, __text + 27944 /* "T_COL_1" */, 7);
 
             dtypes[0] = chr;
             dtypes[1] = @int;
@@ -402,8 +402,8 @@ public unsafe partial class TestUtil
             stlens[0] = tnamsz;
             stlens[4] = ifalse;
 
-            int _last1 = ncols_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = ncols_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 dims[i - 1] = 1;
                 indexd[i - 1] = 0;
@@ -419,31 +419,31 @@ public unsafe partial class TestUtil
             cclass[6] = 1;
             cclass[7] = 2;
         }
-        else if (IsEqual(table, table_len, _text + 27400 /* "SCALAR_2" */, 8))
+        else if (IsEqual(table, table_len, __text + 27400 /* "SCALAR_2" */, 8))
         {
             segtyp_value = 1;
             *nrows = mxrows_value;
             ncols_value = 19;
 
-            Assign(cnames, cnames_len, _text + 27856 /* "TABLE_NAME" */, 10);
-            Assign(cnames + 1 * cnames_len, cnames_len, _text + 27872 /* "FILE_NO" */, 7);
-            Assign(cnames + 2 * cnames_len, cnames_len, _text + 27880 /* "SEGMENT_NO" */, 10);
-            Assign(cnames + 3 * cnames_len, cnames_len, _text + 27896 /* "ROW_NO" */, 6);
-            Assign(cnames + 4 * cnames_len, cnames_len, _text + 27904 /* "C_COL_1" */, 7);
-            Assign(cnames + 5 * cnames_len, cnames_len, _text + 28000 /* "C_COL_2" */, 7);
-            Assign(cnames + 6 * cnames_len, cnames_len, _text + 28032 /* "C_COL_3" */, 7);
-            Assign(cnames + 7 * cnames_len, cnames_len, _text + 28040 /* "C_COL_4" */, 7);
-            Assign(cnames + 8 * cnames_len, cnames_len, _text + 28048 /* "C_COL_5" */, 7);
-            Assign(cnames + 9 * cnames_len, cnames_len, _text + 28056 /* "C_COL_6" */, 7);
-            Assign(cnames + 10 * cnames_len, cnames_len, _text + 27928 /* "D_COL_1" */, 7);
-            Assign(cnames + 11 * cnames_len, cnames_len, _text + 28064 /* "D_COL_2" */, 7);
-            Assign(cnames + 12 * cnames_len, cnames_len, _text + 28072 /* "D_COL_3" */, 7);
-            Assign(cnames + 13 * cnames_len, cnames_len, _text + 27936 /* "I_COL_1" */, 7);
-            Assign(cnames + 14 * cnames_len, cnames_len, _text + 28080 /* "I_COL_2" */, 7);
-            Assign(cnames + 15 * cnames_len, cnames_len, _text + 28088 /* "I_COL_3" */, 7);
-            Assign(cnames + 16 * cnames_len, cnames_len, _text + 27944 /* "T_COL_1" */, 7);
-            Assign(cnames + 17 * cnames_len, cnames_len, _text + 28096 /* "T_COL_2" */, 7);
-            Assign(cnames + 18 * cnames_len, cnames_len, _text + 28104 /* "T_COL_3" */, 7);
+            Assign(cnames, cnames_len, __text + 27856 /* "TABLE_NAME" */, 10);
+            Assign(cnames + 1 * cnames_len, cnames_len, __text + 27872 /* "FILE_NO" */, 7);
+            Assign(cnames + 2 * cnames_len, cnames_len, __text + 27880 /* "SEGMENT_NO" */, 10);
+            Assign(cnames + 3 * cnames_len, cnames_len, __text + 27896 /* "ROW_NO" */, 6);
+            Assign(cnames + 4 * cnames_len, cnames_len, __text + 27904 /* "C_COL_1" */, 7);
+            Assign(cnames + 5 * cnames_len, cnames_len, __text + 28000 /* "C_COL_2" */, 7);
+            Assign(cnames + 6 * cnames_len, cnames_len, __text + 28032 /* "C_COL_3" */, 7);
+            Assign(cnames + 7 * cnames_len, cnames_len, __text + 28040 /* "C_COL_4" */, 7);
+            Assign(cnames + 8 * cnames_len, cnames_len, __text + 28048 /* "C_COL_5" */, 7);
+            Assign(cnames + 9 * cnames_len, cnames_len, __text + 28056 /* "C_COL_6" */, 7);
+            Assign(cnames + 10 * cnames_len, cnames_len, __text + 27928 /* "D_COL_1" */, 7);
+            Assign(cnames + 11 * cnames_len, cnames_len, __text + 28064 /* "D_COL_2" */, 7);
+            Assign(cnames + 12 * cnames_len, cnames_len, __text + 28072 /* "D_COL_3" */, 7);
+            Assign(cnames + 13 * cnames_len, cnames_len, __text + 27936 /* "I_COL_1" */, 7);
+            Assign(cnames + 14 * cnames_len, cnames_len, __text + 28080 /* "I_COL_2" */, 7);
+            Assign(cnames + 15 * cnames_len, cnames_len, __text + 28088 /* "I_COL_3" */, 7);
+            Assign(cnames + 16 * cnames_len, cnames_len, __text + 27944 /* "T_COL_1" */, 7);
+            Assign(cnames + 17 * cnames_len, cnames_len, __text + 28096 /* "T_COL_2" */, 7);
+            Assign(cnames + 18 * cnames_len, cnames_len, __text + 28104 /* "T_COL_3" */, 7);
 
             dtypes[0] = chr;
             dtypes[1] = @int;
@@ -477,8 +477,8 @@ public unsafe partial class TestUtil
             stlens[8] = 20;
             stlens[9] = 20;
 
-            int _last2 = ncols_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = ncols_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 dims[i - 1] = 1;
                 indexd[i - 1] = 1;
@@ -505,20 +505,20 @@ public unsafe partial class TestUtil
             cclass[17] = 2;
             cclass[18] = 2;
         }
-        else if (IsEqual(table, table_len, _text + 27416 /* "SCALAR_3" */, 8))
+        else if (IsEqual(table, table_len, __text + 27416 /* "SCALAR_3" */, 8))
         {
             segtyp_value = 2;
             *nrows = 10;
             ncols_value = 8;
 
-            Assign(cnames, cnames_len, _text + 27856 /* "TABLE_NAME" */, 10);
-            Assign(cnames + 1 * cnames_len, cnames_len, _text + 27872 /* "FILE_NO" */, 7);
-            Assign(cnames + 2 * cnames_len, cnames_len, _text + 27880 /* "SEGMENT_NO" */, 10);
-            Assign(cnames + 3 * cnames_len, cnames_len, _text + 27896 /* "ROW_NO" */, 6);
-            Assign(cnames + 4 * cnames_len, cnames_len, _text + 27904 /* "C_COL_1" */, 7);
-            Assign(cnames + 5 * cnames_len, cnames_len, _text + 27928 /* "D_COL_1" */, 7);
-            Assign(cnames + 6 * cnames_len, cnames_len, _text + 27936 /* "I_COL_1" */, 7);
-            Assign(cnames + 7 * cnames_len, cnames_len, _text + 27944 /* "T_COL_1" */, 7);
+            Assign(cnames, cnames_len, __text + 27856 /* "TABLE_NAME" */, 10);
+            Assign(cnames + 1 * cnames_len, cnames_len, __text + 27872 /* "FILE_NO" */, 7);
+            Assign(cnames + 2 * cnames_len, cnames_len, __text + 27880 /* "SEGMENT_NO" */, 10);
+            Assign(cnames + 3 * cnames_len, cnames_len, __text + 27896 /* "ROW_NO" */, 6);
+            Assign(cnames + 4 * cnames_len, cnames_len, __text + 27904 /* "C_COL_1" */, 7);
+            Assign(cnames + 5 * cnames_len, cnames_len, __text + 27928 /* "D_COL_1" */, 7);
+            Assign(cnames + 6 * cnames_len, cnames_len, __text + 27936 /* "I_COL_1" */, 7);
+            Assign(cnames + 7 * cnames_len, cnames_len, __text + 27944 /* "T_COL_1" */, 7);
 
             dtypes[0] = chr;
             dtypes[1] = @int;
@@ -536,8 +536,8 @@ public unsafe partial class TestUtil
             stlens[0] = tnamsz;
             stlens[4] = 20;
 
-            int _last3 = ncols_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = ncols_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 dims[i - 1] = 1;
                 indexd[i - 1] = 0;
@@ -553,28 +553,28 @@ public unsafe partial class TestUtil
             cclass[6] = 7;
             cclass[7] = 8;
         }
-        else if (IsEqual(table, table_len, _text + 27432 /* "SCALAR_4" */, 8))
+        else if (IsEqual(table, table_len, __text + 27432 /* "SCALAR_4" */, 8))
         {
             segtyp_value = 2;
             *nrows = mxrows_value;
             ncols_value = 16;
 
-            Assign(cnames, cnames_len, _text + 27856 /* "TABLE_NAME" */, 10);
-            Assign(cnames + 1 * cnames_len, cnames_len, _text + 27872 /* "FILE_NO" */, 7);
-            Assign(cnames + 2 * cnames_len, cnames_len, _text + 27880 /* "SEGMENT_NO" */, 10);
-            Assign(cnames + 3 * cnames_len, cnames_len, _text + 27896 /* "ROW_NO" */, 6);
-            Assign(cnames + 4 * cnames_len, cnames_len, _text + 27904 /* "C_COL_1" */, 7);
-            Assign(cnames + 5 * cnames_len, cnames_len, _text + 28000 /* "C_COL_2" */, 7);
-            Assign(cnames + 6 * cnames_len, cnames_len, _text + 28032 /* "C_COL_3" */, 7);
-            Assign(cnames + 7 * cnames_len, cnames_len, _text + 27928 /* "D_COL_1" */, 7);
-            Assign(cnames + 8 * cnames_len, cnames_len, _text + 28064 /* "D_COL_2" */, 7);
-            Assign(cnames + 9 * cnames_len, cnames_len, _text + 28072 /* "D_COL_3" */, 7);
-            Assign(cnames + 10 * cnames_len, cnames_len, _text + 27936 /* "I_COL_1" */, 7);
-            Assign(cnames + 11 * cnames_len, cnames_len, _text + 28080 /* "I_COL_2" */, 7);
-            Assign(cnames + 12 * cnames_len, cnames_len, _text + 28088 /* "I_COL_3" */, 7);
-            Assign(cnames + 13 * cnames_len, cnames_len, _text + 27944 /* "T_COL_1" */, 7);
-            Assign(cnames + 14 * cnames_len, cnames_len, _text + 28096 /* "T_COL_2" */, 7);
-            Assign(cnames + 15 * cnames_len, cnames_len, _text + 28104 /* "T_COL_3" */, 7);
+            Assign(cnames, cnames_len, __text + 27856 /* "TABLE_NAME" */, 10);
+            Assign(cnames + 1 * cnames_len, cnames_len, __text + 27872 /* "FILE_NO" */, 7);
+            Assign(cnames + 2 * cnames_len, cnames_len, __text + 27880 /* "SEGMENT_NO" */, 10);
+            Assign(cnames + 3 * cnames_len, cnames_len, __text + 27896 /* "ROW_NO" */, 6);
+            Assign(cnames + 4 * cnames_len, cnames_len, __text + 27904 /* "C_COL_1" */, 7);
+            Assign(cnames + 5 * cnames_len, cnames_len, __text + 28000 /* "C_COL_2" */, 7);
+            Assign(cnames + 6 * cnames_len, cnames_len, __text + 28032 /* "C_COL_3" */, 7);
+            Assign(cnames + 7 * cnames_len, cnames_len, __text + 27928 /* "D_COL_1" */, 7);
+            Assign(cnames + 8 * cnames_len, cnames_len, __text + 28064 /* "D_COL_2" */, 7);
+            Assign(cnames + 9 * cnames_len, cnames_len, __text + 28072 /* "D_COL_3" */, 7);
+            Assign(cnames + 10 * cnames_len, cnames_len, __text + 27936 /* "I_COL_1" */, 7);
+            Assign(cnames + 11 * cnames_len, cnames_len, __text + 28080 /* "I_COL_2" */, 7);
+            Assign(cnames + 12 * cnames_len, cnames_len, __text + 28088 /* "I_COL_3" */, 7);
+            Assign(cnames + 13 * cnames_len, cnames_len, __text + 27944 /* "T_COL_1" */, 7);
+            Assign(cnames + 14 * cnames_len, cnames_len, __text + 28096 /* "T_COL_2" */, 7);
+            Assign(cnames + 15 * cnames_len, cnames_len, __text + 28104 /* "T_COL_3" */, 7);
 
             dtypes[0] = chr;
             dtypes[1] = @int;
@@ -602,8 +602,8 @@ public unsafe partial class TestUtil
             stlens[5] = 20;
             stlens[6] = 20;
 
-            int _last4 = ncols_value;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = ncols_value;
+            for (i = 1; i <= __last4; i += 1)
             {
                 dims[i - 1] = 1;
                 indexd[i - 1] = 1;
@@ -627,24 +627,24 @@ public unsafe partial class TestUtil
             cclass[14] = 8;
             cclass[15] = 8;
         }
-        else if (IsEqual(table, table_len, _text + 27448 /* "VECTOR_1" */, 8))
+        else if (IsEqual(table, table_len, __text + 27448 /* "VECTOR_1" */, 8))
         {
             segtyp_value = 1;
             *nrows = 3;
             ncols_value = 12;
 
-            Assign(cnames, cnames_len, _text + 27856 /* "TABLE_NAME" */, 10);
-            Assign(cnames + 1 * cnames_len, cnames_len, _text + 27872 /* "FILE_NO" */, 7);
-            Assign(cnames + 2 * cnames_len, cnames_len, _text + 27880 /* "SEGMENT_NO" */, 10);
-            Assign(cnames + 3 * cnames_len, cnames_len, _text + 27896 /* "ROW_NO" */, 6);
-            Assign(cnames + 4 * cnames_len, cnames_len, _text + 27904 /* "C_COL_1" */, 7);
-            Assign(cnames + 5 * cnames_len, cnames_len, _text + 28000 /* "C_COL_2" */, 7);
-            Assign(cnames + 6 * cnames_len, cnames_len, _text + 27928 /* "D_COL_1" */, 7);
-            Assign(cnames + 7 * cnames_len, cnames_len, _text + 28064 /* "D_COL_2" */, 7);
-            Assign(cnames + 8 * cnames_len, cnames_len, _text + 27936 /* "I_COL_1" */, 7);
-            Assign(cnames + 9 * cnames_len, cnames_len, _text + 28080 /* "I_COL_2" */, 7);
-            Assign(cnames + 10 * cnames_len, cnames_len, _text + 27944 /* "T_COL_1" */, 7);
-            Assign(cnames + 11 * cnames_len, cnames_len, _text + 28096 /* "T_COL_2" */, 7);
+            Assign(cnames, cnames_len, __text + 27856 /* "TABLE_NAME" */, 10);
+            Assign(cnames + 1 * cnames_len, cnames_len, __text + 27872 /* "FILE_NO" */, 7);
+            Assign(cnames + 2 * cnames_len, cnames_len, __text + 27880 /* "SEGMENT_NO" */, 10);
+            Assign(cnames + 3 * cnames_len, cnames_len, __text + 27896 /* "ROW_NO" */, 6);
+            Assign(cnames + 4 * cnames_len, cnames_len, __text + 27904 /* "C_COL_1" */, 7);
+            Assign(cnames + 5 * cnames_len, cnames_len, __text + 28000 /* "C_COL_2" */, 7);
+            Assign(cnames + 6 * cnames_len, cnames_len, __text + 27928 /* "D_COL_1" */, 7);
+            Assign(cnames + 7 * cnames_len, cnames_len, __text + 28064 /* "D_COL_2" */, 7);
+            Assign(cnames + 8 * cnames_len, cnames_len, __text + 27936 /* "I_COL_1" */, 7);
+            Assign(cnames + 9 * cnames_len, cnames_len, __text + 28080 /* "I_COL_2" */, 7);
+            Assign(cnames + 10 * cnames_len, cnames_len, __text + 27944 /* "T_COL_1" */, 7);
+            Assign(cnames + 11 * cnames_len, cnames_len, __text + 28096 /* "T_COL_2" */, 7);
 
             dtypes[0] = chr;
             dtypes[1] = @int;
@@ -680,8 +680,8 @@ public unsafe partial class TestUtil
             dims[10] = 6;
             dims[11] = ifalse;
 
-            int _last5 = ncols_value;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = ncols_value;
+            for (i = 1; i <= __last5; i += 1)
             {
                 indexd[i - 1] = 0;
                 nullok[i - 1] = 0;
@@ -700,32 +700,32 @@ public unsafe partial class TestUtil
             cclass[10] = 5;
             cclass[11] = 5;
         }
-        else if (IsEqual(table, table_len, _text + 27464 /* "VECTOR_2" */, 8))
+        else if (IsEqual(table, table_len, __text + 27464 /* "VECTOR_2" */, 8))
         {
             segtyp_value = 1;
             *nrows = 3;
             ncols_value = 20;
 
-            Assign(cnames, cnames_len, _text + 27856 /* "TABLE_NAME" */, 10);
-            Assign(cnames + 1 * cnames_len, cnames_len, _text + 27872 /* "FILE_NO" */, 7);
-            Assign(cnames + 2 * cnames_len, cnames_len, _text + 27880 /* "SEGMENT_NO" */, 10);
-            Assign(cnames + 3 * cnames_len, cnames_len, _text + 27896 /* "ROW_NO" */, 6);
-            Assign(cnames + 4 * cnames_len, cnames_len, _text + 27904 /* "C_COL_1" */, 7);
-            Assign(cnames + 5 * cnames_len, cnames_len, _text + 28000 /* "C_COL_2" */, 7);
-            Assign(cnames + 6 * cnames_len, cnames_len, _text + 28032 /* "C_COL_3" */, 7);
-            Assign(cnames + 7 * cnames_len, cnames_len, _text + 28040 /* "C_COL_4" */, 7);
-            Assign(cnames + 8 * cnames_len, cnames_len, _text + 27928 /* "D_COL_1" */, 7);
-            Assign(cnames + 9 * cnames_len, cnames_len, _text + 28064 /* "D_COL_2" */, 7);
-            Assign(cnames + 10 * cnames_len, cnames_len, _text + 28072 /* "D_COL_3" */, 7);
-            Assign(cnames + 11 * cnames_len, cnames_len, _text + 28328 /* "D_COL_4" */, 7);
-            Assign(cnames + 12 * cnames_len, cnames_len, _text + 27936 /* "I_COL_1" */, 7);
-            Assign(cnames + 13 * cnames_len, cnames_len, _text + 28080 /* "I_COL_2" */, 7);
-            Assign(cnames + 14 * cnames_len, cnames_len, _text + 28088 /* "I_COL_3" */, 7);
-            Assign(cnames + 15 * cnames_len, cnames_len, _text + 28336 /* "I_COL_4" */, 7);
-            Assign(cnames + 16 * cnames_len, cnames_len, _text + 27944 /* "T_COL_1" */, 7);
-            Assign(cnames + 17 * cnames_len, cnames_len, _text + 28096 /* "T_COL_2" */, 7);
-            Assign(cnames + 18 * cnames_len, cnames_len, _text + 28104 /* "T_COL_3" */, 7);
-            Assign(cnames + 19 * cnames_len, cnames_len, _text + 28344 /* "T_COL_4" */, 7);
+            Assign(cnames, cnames_len, __text + 27856 /* "TABLE_NAME" */, 10);
+            Assign(cnames + 1 * cnames_len, cnames_len, __text + 27872 /* "FILE_NO" */, 7);
+            Assign(cnames + 2 * cnames_len, cnames_len, __text + 27880 /* "SEGMENT_NO" */, 10);
+            Assign(cnames + 3 * cnames_len, cnames_len, __text + 27896 /* "ROW_NO" */, 6);
+            Assign(cnames + 4 * cnames_len, cnames_len, __text + 27904 /* "C_COL_1" */, 7);
+            Assign(cnames + 5 * cnames_len, cnames_len, __text + 28000 /* "C_COL_2" */, 7);
+            Assign(cnames + 6 * cnames_len, cnames_len, __text + 28032 /* "C_COL_3" */, 7);
+            Assign(cnames + 7 * cnames_len, cnames_len, __text + 28040 /* "C_COL_4" */, 7);
+            Assign(cnames + 8 * cnames_len, cnames_len, __text + 27928 /* "D_COL_1" */, 7);
+            Assign(cnames + 9 * cnames_len, cnames_len, __text + 28064 /* "D_COL_2" */, 7);
+            Assign(cnames + 10 * cnames_len, cnames_len, __text + 28072 /* "D_COL_3" */, 7);
+            Assign(cnames + 11 * cnames_len, cnames_len, __text + 28328 /* "D_COL_4" */, 7);
+            Assign(cnames + 12 * cnames_len, cnames_len, __text + 27936 /* "I_COL_1" */, 7);
+            Assign(cnames + 13 * cnames_len, cnames_len, __text + 28080 /* "I_COL_2" */, 7);
+            Assign(cnames + 14 * cnames_len, cnames_len, __text + 28088 /* "I_COL_3" */, 7);
+            Assign(cnames + 15 * cnames_len, cnames_len, __text + 28336 /* "I_COL_4" */, 7);
+            Assign(cnames + 16 * cnames_len, cnames_len, __text + 27944 /* "T_COL_1" */, 7);
+            Assign(cnames + 17 * cnames_len, cnames_len, __text + 28096 /* "T_COL_2" */, 7);
+            Assign(cnames + 18 * cnames_len, cnames_len, __text + 28104 /* "T_COL_3" */, 7);
+            Assign(cnames + 19 * cnames_len, cnames_len, __text + 28344 /* "T_COL_4" */, 7);
 
             dtypes[0] = chr;
             dtypes[1] = @int;
@@ -779,8 +779,8 @@ public unsafe partial class TestUtil
             dims[18] = ifalse;
             dims[19] = ifalse;
 
-            int _last6 = ncols_value;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = ncols_value;
+            for (i = 1; i <= __last6; i += 1)
             {
                 indexd[i - 1] = i <= 4 ? 1 : 0;
                 nullok[i - 1] = i > 4 ? 1 : 0;
@@ -809,10 +809,10 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 28400 /* "Table # does not exist." */, 23);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, table, table_len);
-            _SpiceLib.SIGERR(_text + 28424 /* "SPICE(NOSUCHTABLE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 53296 /* "TSTSCH" */, 6);
+            _SpiceLib.SETMSG(__text + 28400 /* "Table # does not exist." */, 23);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, table, table_len);
+            _SpiceLib.SIGERR(__text + 28424 /* "SPICE(NOSUCHTABLE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 53296 /* "TSTSCH" */, 6);
             *segtyp = segtyp_value;
             *ncols = ncols_value;
             return;
@@ -821,39 +821,39 @@ public unsafe partial class TestUtil
         //
         // Build the declaration strings for the columns.
         //
-        int _last7 = ncols_value;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = ncols_value;
+        for (i = 1; i <= __last7; i += 1)
         {
             //
             // Fill in the data type assigment.  For string-valued columns,
             // this includes a string length.
             //
-            Assign(decls + (i - 1) * decls_len, decls_len, _text + 53376 /* "DATATYPE = " */, 11);
+            Assign(decls + (i - 1) * decls_len, decls_len, __text + 53376 /* "DATATYPE = " */, 11);
 
             if (dtypes[i - 1] == chr)
             {
-                _SpiceLib.SUFFIX(_text + 53392 /* "CHARACTER*(#)" */, 13, Arg(&_i1, 1), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53392 /* "CHARACTER*(#)" */, 13, Arg(&__i1, 1), decls + (i - 1) * decls_len, decls_len);
 
                 if (stlens[i - 1] > 0)
                 {
-                    _SpiceLib.REPMI(decls + (i - 1) * decls_len, decls_len, _text + 240 /* "#" */, 1, &stlens[i - 1], decls + (i - 1) * decls_len, decls_len);
+                    _SpiceLib.REPMI(decls + (i - 1) * decls_len, decls_len, __text + 240 /* "#" */, 1, &stlens[i - 1], decls + (i - 1) * decls_len, decls_len);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(decls + (i - 1) * decls_len, decls_len, _text + 240 /* "#" */, 1, _text + 7312 /* "*" */, 1, decls + (i - 1) * decls_len, decls_len);
+                    _SpiceLib.REPMC(decls + (i - 1) * decls_len, decls_len, __text + 240 /* "#" */, 1, __text + 7312 /* "*" */, 1, decls + (i - 1) * decls_len, decls_len);
                 }
             }
             else if (dtypes[i - 1] == dp)
             {
-                _SpiceLib.SUFFIX(_text + 53408 /* "DOUBLE PRECISION" */, 16, Arg(&_i1, 1), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53408 /* "DOUBLE PRECISION" */, 16, Arg(&__i1, 1), decls + (i - 1) * decls_len, decls_len);
             }
             else if (dtypes[i - 1] == @int)
             {
-                _SpiceLib.SUFFIX(_text + 53432 /* "INTEGER" */, 7, Arg(&_i1, 1), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53432 /* "INTEGER" */, 7, Arg(&__i1, 1), decls + (i - 1) * decls_len, decls_len);
             }
             else
             {
-                _SpiceLib.SUFFIX(_text + 53440 /* "TIME" */, 4, Arg(&_i1, 1), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53440 /* "TIME" */, 4, Arg(&__i1, 1), decls + (i - 1) * decls_len, decls_len);
             }
 
             //
@@ -862,18 +862,18 @@ public unsafe partial class TestUtil
             //
             if (dims[i - 1] > 1)
             {
-                _SpiceLib.SUFFIX(_text + 53448 /* ", SIZE = #" */, 10, Arg(&_i1, 0), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53448 /* ", SIZE = #" */, 10, Arg(&__i1, 0), decls + (i - 1) * decls_len, decls_len);
 
-                _SpiceLib.REPMI(decls + (i - 1) * decls_len, decls_len, _text + 240 /* "#" */, 1, &dims[i - 1], decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.REPMI(decls + (i - 1) * decls_len, decls_len, __text + 240 /* "#" */, 1, &dims[i - 1], decls + (i - 1) * decls_len, decls_len);
             }
             else if (dims[i - 1] == ifalse)
             {
                 //
                 // This column has variable dimension.
                 //
-                _SpiceLib.SUFFIX(_text + 53448 /* ", SIZE = #" */, 10, Arg(&_i1, 0), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53448 /* ", SIZE = #" */, 10, Arg(&__i1, 0), decls + (i - 1) * decls_len, decls_len);
 
-                _SpiceLib.REPMC(decls + (i - 1) * decls_len, decls_len, _text + 240 /* "#" */, 1, _text + 53464 /* "VARIABLE" */, 8, decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.REPMC(decls + (i - 1) * decls_len, decls_len, __text + 240 /* "#" */, 1, __text + 53464 /* "VARIABLE" */, 8, decls + (i - 1) * decls_len, decls_len);
             }
 
             //
@@ -881,7 +881,7 @@ public unsafe partial class TestUtil
             //
             if (indexd[i - 1] != 0)
             {
-                _SpiceLib.SUFFIX(_text + 53480 /* ", INDEXED = TRUE" */, 16, Arg(&_i1, 0), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53480 /* ", INDEXED = TRUE" */, 16, Arg(&__i1, 0), decls + (i - 1) * decls_len, decls_len);
             }
 
             //
@@ -889,7 +889,7 @@ public unsafe partial class TestUtil
             //
             if (nullok[i - 1] != 0)
             {
-                _SpiceLib.SUFFIX(_text + 53504 /* ", NULLS_OK = TRUE" */, 17, Arg(&_i1, 0), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53504 /* ", NULLS_OK = TRUE" */, 17, Arg(&__i1, 0), decls + (i - 1) * decls_len, decls_len);
             }
 
             //
@@ -898,11 +898,11 @@ public unsafe partial class TestUtil
             //
             if (segtyp_value == 2)
             {
-                _SpiceLib.SUFFIX(_text + 53528 /* ", FIXED_COUNT = TRUE" */, 20, Arg(&_i1, 0), decls + (i - 1) * decls_len, decls_len);
+                _SpiceLib.SUFFIX(__text + 53528 /* ", FIXED_COUNT = TRUE" */, 20, Arg(&__i1, 0), decls + (i - 1) * decls_len, decls_len);
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 53296 /* "TSTSCH" */, 6);
+        _SpiceLib.CHKOUT(__text + 53296 /* "TSTSCH" */, 6);
         *segtyp = segtyp_value;
         *ncols = ncols_value;
         return;

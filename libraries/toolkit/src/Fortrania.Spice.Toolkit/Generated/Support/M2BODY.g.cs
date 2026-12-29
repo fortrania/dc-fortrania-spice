@@ -181,13 +181,13 @@ public unsafe partial class Support
 
 
         int m2body = 0;
-        byte* _locals = _region.Start + 1600;
+        byte* __locals = _region.Start + 1600;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* copy = _locals;
+        byte* copy = __locals;
         int idcode = 0;
         int found = 0;
         if (M2INT(word, word_len))
@@ -209,14 +209,14 @@ public unsafe partial class Support
     private bool _M2BODY_scoped(byte* word, int word_len)
     {
         // M2BODY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _M2BODY_core(word, word_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

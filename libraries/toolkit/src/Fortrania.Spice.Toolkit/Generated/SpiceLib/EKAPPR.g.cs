@@ -464,20 +464,20 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         int mbase = 0;
         int mp = 0;
         int nrec = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* segdsc = (int*)_locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        int* segdsc = (int*)__locals;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -488,7 +488,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49312 /* "EKAPPR" */, 6);
+            _CHKIN_core(__text + 49312 /* "EKAPPR" */, 6);
         }
 
         //
@@ -498,11 +498,11 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49312 /* "EKAPPR" */, 6);
+            _CHKOUT_core(__text + 49312 /* "EKAPPR" */, 6);
             return;
         }
 
@@ -515,11 +515,11 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49312 /* "EKAPPR" */, 6);
+            _CHKOUT_core(__text + 49312 /* "EKAPPR" */, 6);
             return;
         }
 
-        DASRDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASRDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
         //
         // Obtain the number of records already present.
@@ -533,7 +533,7 @@ public unsafe partial class SpiceLib
 
         _EKINSR_core(handle, segno, recno);
 
-        _CHKOUT_core(_text + 49312 /* "EKAPPR" */, 6);
+        _CHKOUT_core(__text + 49312 /* "EKAPPR" */, 6);
         return;
     }
 
@@ -541,14 +541,14 @@ public unsafe partial class SpiceLib
     private void _EKAPPR_scoped(int* handle, int* segno, int* recno)
     {
         // EKAPPR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKAPPR_core(handle, segno, recno);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

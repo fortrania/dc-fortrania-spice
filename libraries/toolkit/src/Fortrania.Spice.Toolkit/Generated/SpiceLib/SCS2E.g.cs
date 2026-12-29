@@ -301,7 +301,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double sclkdp = 0;
 
         //
@@ -313,7 +313,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 100912 /* "SCS2E" */, 5);
+            CHKIN(__text + 100912 /* "SCS2E" */, 5);
         }
 
         //
@@ -322,7 +322,7 @@ public unsafe partial class SpiceLib
         SCENCD(sc, sclkch, sclkch_len, &sclkdp);
         SCT2E(sc, &sclkdp, et);
 
-        CHKOUT(_text + 100912 /* "SCS2E" */, 5);
+        CHKOUT(__text + 100912 /* "SCS2E" */, 5);
         return;
     }
 }

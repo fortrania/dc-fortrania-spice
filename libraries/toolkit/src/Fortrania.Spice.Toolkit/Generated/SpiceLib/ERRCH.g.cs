@@ -294,15 +294,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 374784;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3680];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3680];
+            __locals = __onStack;
         }
-        byte* lngmsg = _locals;
-        byte* tmpmsg = _locals + 1840;
+        byte* lngmsg = __locals;
+        byte* tmpmsg = __locals + 1840;
         int mrkpos = 0;
 
         //
@@ -357,13 +357,13 @@ public unsafe partial class SpiceLib
                     //
                     // There's more of the long message after the marker.
                     //
-                    if (!IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+                    if (!IsEqual(@string, string_len, __text + 488 /* " " */, 1))
                     {
                         Concat(tmpmsg, 1840).Add(lngmsg, mrkpos - 1).Add(@string + FRSTNB(@string, string_len) - 1, LASTNB(@string, string_len) - FRSTNB(@string, string_len) + 1).Add(lngmsg + mrkpos + NBLEN(marker, marker_len) - 1, 1840 - (mrkpos + NBLEN(marker, marker_len)) + 1).Pad();
                     }
                     else
                     {
-                        Concat(tmpmsg, 1840).Add(lngmsg, mrkpos - 1).Add(_text + 488 /* " " */, 1).Add(lngmsg + mrkpos + NBLEN(marker, marker_len) - 1, 1840 - (mrkpos + NBLEN(marker, marker_len)) + 1).Pad();
+                        Concat(tmpmsg, 1840).Add(lngmsg, mrkpos - 1).Add(__text + 488 /* " " */, 1).Add(lngmsg + mrkpos + NBLEN(marker, marker_len) - 1, 1840 - (mrkpos + NBLEN(marker, marker_len)) + 1).Pad();
                     }
                 }
                 else
@@ -371,13 +371,13 @@ public unsafe partial class SpiceLib
                     //
                     // The long error message ends with MARKER.
                     //
-                    if (!IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+                    if (!IsEqual(@string, string_len, __text + 488 /* " " */, 1))
                     {
                         Concat(tmpmsg, 1840).Add(lngmsg, mrkpos - 1).Add(@string + FRSTNB(@string, string_len) - 1, LASTNB(@string, string_len) - FRSTNB(@string, string_len) + 1).Pad();
                     }
                     else
                     {
-                        Concat(tmpmsg, 1840).Add(lngmsg, mrkpos - 1).Add(_text + 488 /* " " */, 1).Pad();
+                        Concat(tmpmsg, 1840).Add(lngmsg, mrkpos - 1).Add(__text + 488 /* " " */, 1).Pad();
                     }
                 }
             }
@@ -391,13 +391,13 @@ public unsafe partial class SpiceLib
                     //
                     // There's more of the long message after the marker...
                     //
-                    if (!IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+                    if (!IsEqual(@string, string_len, __text + 488 /* " " */, 1))
                     {
                         Concat(tmpmsg, 1840).Add(@string + FRSTNB(@string, string_len) - 1, LASTNB(@string, string_len) - FRSTNB(@string, string_len) + 1).Add(lngmsg + 1 + NBLEN(marker, marker_len) - 1, 1840 - (1 + NBLEN(marker, marker_len)) + 1).Pad();
                     }
                     else
                     {
-                        Concat(tmpmsg, 1840).Add(_text + 488 /* " " */, 1).Add(lngmsg + 1 + NBLEN(marker, marker_len) - 1, 1840 - (1 + NBLEN(marker, marker_len)) + 1).Pad();
+                        Concat(tmpmsg, 1840).Add(__text + 488 /* " " */, 1).Add(lngmsg + 1 + NBLEN(marker, marker_len) - 1, 1840 - (1 + NBLEN(marker, marker_len)) + 1).Pad();
                     }
                 }
                 else
@@ -405,13 +405,13 @@ public unsafe partial class SpiceLib
                     //
                     // The marker's the whole string:
                     //
-                    if (!IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+                    if (!IsEqual(@string, string_len, __text + 488 /* " " */, 1))
                     {
                         Assign(tmpmsg, 1840, @string + FRSTNB(@string, string_len) - 1, LASTNB(@string, string_len) - FRSTNB(@string, string_len) + 1);
                     }
                     else
                     {
-                        Assign(tmpmsg, 1840, _text + 488 /* " " */, 1);
+                        Assign(tmpmsg, 1840, __text + 488 /* " " */, 1);
                     }
                 }
             }
@@ -427,14 +427,14 @@ public unsafe partial class SpiceLib
     private void _ERRCH_scoped(byte* marker, int marker_len, byte* @string, int string_len)
     {
         // ERRCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRCH_core(marker, marker_len, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

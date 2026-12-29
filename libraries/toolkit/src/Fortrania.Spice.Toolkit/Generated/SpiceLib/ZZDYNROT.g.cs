@@ -33,25 +33,25 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDYNROT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(992);
-        byte* axes = _state + 0;
-        int* first = (int*)(_state + 984);
-        byte* itmcof = _state + 136;
-        byte* itmsep = _state + 616;
-        byte* vname = _state + 968;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(992);
+        byte* axes = __state + 0;
+        int* first = (int*)(__state + 984);
+        byte* itmcof = __state + 136;
+        byte* itmsep = __state + 616;
+        byte* vname = __state + 968;
         *axes = (byte)'X';
         *(axes + 1) = (byte)'Y';
         *(axes + 2) = (byte)'Z';
         first[0] = 1;
-        Assign(itmcof, 32, _text + 169464 /* "ANGLE_1_COEFFS" */, 14);
-        Assign(itmcof + 32, 32, _text + 169480 /* "ANGLE_2_COEFFS" */, 14);
-        Assign(itmcof + 64, 32, _text + 169496 /* "ANGLE_3_COEFFS" */, 14);
-        Assign(itmsep, 32, _text + 169512 /* "ANGLE_SEP_TOL" */, 13);
-        Assign(vname, 4, _text + 169528 /* "PRI_" */, 4);
-        Assign(vname + 4, 4, _text + 169536 /* "SEC_" */, 4);
-        _state_ZZDYNROT = _state;
-        return _state;
+        Assign(itmcof, 32, __text + 169464 /* "ANGLE_1_COEFFS" */, 14);
+        Assign(itmcof + 32, 32, __text + 169480 /* "ANGLE_2_COEFFS" */, 14);
+        Assign(itmcof + 64, 32, __text + 169496 /* "ANGLE_3_COEFFS" */, 14);
+        Assign(itmsep, 32, __text + 169512 /* "ANGLE_SEP_TOL" */, 13);
+        Assign(vname, 4, __text + 169528 /* "PRI_" */, 4);
+        Assign(vname + 4, 4, __text + 169536 /* "SEC_" */, 4);
+        _state_ZZDYNROT = __state;
+        return __state;
     }
 
     // $Procedure ZZDYNROT ( Dynamic position transformation evaluation )
@@ -415,119 +415,119 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
         const double lbsep = 0.001;
         const int maxcof = 20;
         const int mxnfac = 10;
-        byte* _state = _state_ZZDYNROT;
-        if (_state == null)
+        byte* __state = _state_ZZDYNROT;
+        if (__state == null)
         {
-            _state = _load_ZZDYNROT();
+            __state = _load_ZZDYNROT();
         }
-        byte* axes = _state + 0;
-        byte* itmabc = _state + 8;
-        byte* itmaxe = _state + 72;
-        byte* itmcof = _state + 136;
-        byte* itmdec = _state + 232;
-        byte* itmfrm = _state + 296;
-        byte* itmlat = _state + 360;
-        byte* itmlon = _state + 424;
-        byte* itmobs = _state + 488;
-        byte* itmra = _state + 552;
-        byte* itmsep = _state + 616;
-        byte* itmspc = _state + 648;
-        byte* itmtrg = _state + 712;
-        byte* itmunt = _state + 776;
-        byte* itmvdf = _state + 840;
-        byte* itmvec = _state + 904;
-        byte* vname = _state + 968;
-        int* earth = (int*)(_state + 976);
-        int* j2000 = (int*)(_state + 980);
-        int* first = (int*)(_state + 984);
-        byte* _locals = _region.Start + 112080;
+        byte* axes = __state + 0;
+        byte* itmabc = __state + 8;
+        byte* itmaxe = __state + 72;
+        byte* itmcof = __state + 136;
+        byte* itmdec = __state + 232;
+        byte* itmfrm = __state + 296;
+        byte* itmlat = __state + 360;
+        byte* itmlon = __state + 424;
+        byte* itmobs = __state + 488;
+        byte* itmra = __state + 552;
+        byte* itmsep = __state + 616;
+        byte* itmspc = __state + 648;
+        byte* itmtrg = __state + 712;
+        byte* itmunt = __state + 776;
+        byte* itmvdf = __state + 840;
+        byte* itmvec = __state + 904;
+        byte* vname = __state + 968;
+        int* earth = (int*)(__state + 976);
+        int* j2000 = (int*)(__state + 980);
+        int* first = (int*)(__state + 984);
+        byte* __locals = _region.Start + 112080;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3896];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3896];
+            __locals = __onStack;
         }
-        byte* abcorr = _locals + 2068;
-        byte* axname = _locals + 2073;
-        byte* basnam = _locals + 2153;
-        byte* cfrmnm = _locals + 2185;
-        byte* ctrnam = _locals + 2217;
-        byte* cvcorr = _locals + 2253;
-        byte* dynstl = _locals + 2258;
-        byte* dynfam = _locals + 2338;
-        byte* fframs = _locals + 2418;
-        byte* inname = _locals + 2738;
-        byte* nutmod = _locals + 2770;
-        byte* oblmod = _locals + 2850;
-        byte* prcmod = _locals + 2930;
-        byte* rotsta = _locals + 3010;
-        byte* spec = _locals + 3090;
-        byte* tframs = _locals + 3170;
-        byte* timstr = _locals + 3490;
-        byte* tmpfam = _locals + 3540;
-        byte* units = _locals + 3620;
-        byte* vecdef = _locals + 3700;
-        byte* velfrm = _locals + 3860;
+        byte* abcorr = __locals + 2068;
+        byte* axname = __locals + 2073;
+        byte* basnam = __locals + 2153;
+        byte* cfrmnm = __locals + 2185;
+        byte* ctrnam = __locals + 2217;
+        byte* cvcorr = __locals + 2253;
+        byte* dynstl = __locals + 2258;
+        byte* dynfam = __locals + 2338;
+        byte* fframs = __locals + 2418;
+        byte* inname = __locals + 2738;
+        byte* nutmod = __locals + 2770;
+        byte* oblmod = __locals + 2850;
+        byte* prcmod = __locals + 2930;
+        byte* rotsta = __locals + 3010;
+        byte* spec = __locals + 3090;
+        byte* tframs = __locals + 3170;
+        byte* timstr = __locals + 3490;
+        byte* tmpfam = __locals + 3540;
+        byte* units = __locals + 3620;
+        byte* vecdef = __locals + 3700;
+        byte* velfrm = __locals + 3860;
         double alt = 0;
-        double* angles = (double*)_locals;
-        double* coeffs = (double*)(_locals + 16);
-        double* ctrpos = (double*)(_locals + 496);
+        double* angles = (double*)__locals;
+        double* coeffs = (double*)(__locals + 16);
+        double* ctrpos = (double*)(__locals + 496);
         double dec = 0;
         double delta = 0;
-        double* dirvec = (double*)(_locals + 520);
+        double* dirvec = (double*)(__locals + 520);
         double dmob = 0;
         double epoch = 0;
-        double* eulang = (double*)(_locals + 544);
+        double* eulang = (double*)(__locals + 544);
         double fet = 0;
         double lat = 0;
         double lon = 0;
         double lt = 0;
         double minsep = 0;
         double mob = 0;
-        double* nutxf = (double*)(_locals + 568);
-        double* oblr = (double*)(_locals + 856);
-        double* pnear = (double*)(_locals + 928);
-        double* pobs = (double*)(_locals + 952);
-        double* poly = (double*)(_locals + 976);
-        double* precxf = (double*)(_locals + 992);
-        double* ptemp = (double*)(_locals + 1280);
-        double* r2000 = (double*)(_locals + 1304);
+        double* nutxf = (double*)(__locals + 568);
+        double* oblr = (double*)(__locals + 856);
+        double* pnear = (double*)(__locals + 928);
+        double* pobs = (double*)(__locals + 952);
+        double* poly = (double*)(__locals + 976);
+        double* precxf = (double*)(__locals + 992);
+        double* ptemp = (double*)(__locals + 1280);
+        double* r2000 = (double*)(__locals + 1304);
         double ra = 0;
-        double* radii = (double*)(_locals + 1376);
-        double* rinv = (double*)(_locals + 1400);
-        double* rnut = (double*)(_locals + 1472);
-        double* rout = (double*)(_locals + 1544);
-        double* rprec = (double*)(_locals + 1616);
-        double* rtemp = (double*)(_locals + 1688);
+        double* radii = (double*)(__locals + 1376);
+        double* rinv = (double*)(__locals + 1400);
+        double* rnut = (double*)(__locals + 1472);
+        double* rout = (double*)(__locals + 1544);
+        double* rprec = (double*)(__locals + 1616);
+        double* rtemp = (double*)(__locals + 1688);
         double sep = 0;
-        double* stemp = (double*)(_locals + 1760);
-        double* stobs = (double*)(_locals + 1808);
-        double* tipm = (double*)(_locals + 1856);
+        double* stemp = (double*)(__locals + 1760);
+        double* stobs = (double*)(__locals + 1808);
+        double* tipm = (double*)(__locals + 1856);
         double t0 = 0;
-        double* v2 = (double*)(_locals + 1928);
+        double* v2 = (double*)(__locals + 1928);
         double vet = 0;
         double vflt = 0;
-        int* axis = (int*)(_locals + 1976);
+        int* axis = (int*)(__locals + 1976);
         int cfrmid = 0;
         int cvobs = 0;
-        int* degs = (int*)(_locals + 1984);
+        int* degs = (int*)(__locals + 1984);
         int frcls = 0;
         int frctr = 0;
         int frcid = 0;
         int frid = 0;
         int fromid = 0;
         int i = 0;
-        int* iaxes = (int*)(_locals + 1996);
+        int* iaxes = (int*)(__locals + 1996);
         int m = 0;
         int n = 0;
         int obs = 0;
         int targ = 0;
         int toid = 0;
-        int* corblk = (int*)(_locals + 2008);
+        int* corblk = (int*)(__locals + 2008);
         int fnd = 0;
         int frozen = 0;
         int meanec = 0;
@@ -535,11 +535,11 @@ public unsafe partial class SpiceLib
         int negate = 0;
         int ofdate = 0;
         int trueeq = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int earth_value = *earth;
         int j2000_value = *j2000;
@@ -550,21 +550,21 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+        _CHKIN_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
 
         if (first_value != 0)
         {
             //
             // Get the ID code for the J2000 frame.
             //
-            IRFNUM(_text + 2944 /* "J2000" */, 5, j2000);
+            IRFNUM(__text + 2944 /* "J2000" */, 5, j2000);
             j2000_value = *j2000;
 
             //
             // Get the ID code for the earth (we needn't check the found
             // flag).
             //
-            BODN2C(_text + 169560 /* "EARTH" */, 5, earth, &fnd);
+            BODN2C(__text + 169560 /* "EARTH" */, 5, earth, &fnd);
             earth_value = *earth;
 
             //
@@ -576,67 +576,67 @@ public unsafe partial class SpiceLib
                 //
                 // Vector axis:
                 //
-                Concat(itmaxe + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169568 /* "AXIS" */, 4).Pad();
+                Concat(itmaxe + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169568 /* "AXIS" */, 4).Pad();
 
                 //
                 // Vector definition:
                 //
-                Concat(itmvdf + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169576 /* "VECTOR_DEF" */, 10).Pad();
+                Concat(itmvdf + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169576 /* "VECTOR_DEF" */, 10).Pad();
 
                 //
                 // Vector aberration correction:
                 //
-                Concat(itmabc + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 68688 /* "ABCORR" */, 6).Pad();
+                Concat(itmabc + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 68688 /* "ABCORR" */, 6).Pad();
 
                 //
                 // Vector frame:
                 //
-                Concat(itmfrm + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169592 /* "FRAME" */, 5).Pad();
+                Concat(itmfrm + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169592 /* "FRAME" */, 5).Pad();
 
                 //
                 // Vector observer:
                 //
-                Concat(itmobs + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 1408 /* "OBSERVER" */, 8).Pad();
+                Concat(itmobs + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 1408 /* "OBSERVER" */, 8).Pad();
 
                 //
                 // Vector target:
                 //
-                Concat(itmtrg + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 68680 /* "TARGET" */, 6).Pad();
+                Concat(itmtrg + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 68680 /* "TARGET" */, 6).Pad();
 
                 //
                 // Vector longitude:
                 //
-                Concat(itmlon + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169600 /* "LONGITUDE" */, 9).Pad();
+                Concat(itmlon + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169600 /* "LONGITUDE" */, 9).Pad();
 
                 //
                 // Vector latitude:
                 //
-                Concat(itmlat + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169616 /* "LATITUDE" */, 8).Pad();
+                Concat(itmlat + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169616 /* "LATITUDE" */, 8).Pad();
 
                 //
                 // Vector right ascension:
                 //
-                Concat(itmra + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 126472 /* "RA" */, 2).Pad();
+                Concat(itmra + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 126472 /* "RA" */, 2).Pad();
 
                 //
                 // Vector declination:
                 //
-                Concat(itmdec + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 55856 /* "DEC" */, 3).Pad();
+                Concat(itmdec + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 55856 /* "DEC" */, 3).Pad();
 
                 //
                 // Vector units:
                 //
-                Concat(itmunt + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169632 /* "UNITS" */, 5).Pad();
+                Concat(itmunt + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169632 /* "UNITS" */, 5).Pad();
 
                 //
                 // Constant vector coordinate specification:
                 //
-                Concat(itmspc + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169640 /* "SPEC" */, 4).Pad();
+                Concat(itmspc + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169640 /* "SPEC" */, 4).Pad();
 
                 //
                 // Constant vector in cartesian coordinates, literal value:
                 //
-                Concat(itmvec + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(_text + 169648 /* "VECTOR" */, 6).Pad();
+                Concat(itmvec + (i - 1) * 32, 32).Add(vname + (i - 1) * 4, 4).Add(__text + 169648 /* "VECTOR" */, 6).Pad();
             }
 
             first_value = 0;
@@ -645,7 +645,7 @@ public unsafe partial class SpiceLib
         //
         // Initialize the output arguments.
         //
-        CLEARD(Arg(&_i1, 9), rotate);
+        CLEARD(Arg(&__i1, 9), rotate);
 
         *basfrm = 0;
 
@@ -654,13 +654,13 @@ public unsafe partial class SpiceLib
         // arithmetic operations using bogus, possibly large,
         // undefined values.
         //
-        CLEARD(Arg(&_i1, 36), nutxf);
-        CLEARD(Arg(&_i1, 9), oblr);
-        CLEARD(Arg(&_i1, 36), precxf);
-        CLEARD(Arg(&_i1, 9), r2000);
-        CLEARD(Arg(&_i1, 9), rtemp);
-        CLEARD(Arg(&_i1, 9), rinv);
-        CLEARD(Arg(&_i1, 9), tipm);
+        CLEARD(Arg(&__i1, 36), nutxf);
+        CLEARD(Arg(&__i1, 9), oblr);
+        CLEARD(Arg(&__i1, 36), precxf);
+        CLEARD(Arg(&__i1, 9), r2000);
+        CLEARD(Arg(&__i1, 9), rtemp);
+        CLEARD(Arg(&__i1, 9), rinv);
+        CLEARD(Arg(&__i1, 9), tipm);
 
         mob = 0.0;
         dmob = 0.0;
@@ -675,11 +675,11 @@ public unsafe partial class SpiceLib
         //
         // We need the name of the base frame.
         //
-        _ZZDYNFID_core(inname, 32, infram, _text + 169656 /* KWBFRM = "RELATIVE" */, 8, basfrm);
+        _ZZDYNFID_core(inname, 32, infram, __text + 169656 /* KWBFRM = "RELATIVE" */, 8, basfrm);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
             *first = first_value;
             return;
         }
@@ -692,11 +692,11 @@ public unsafe partial class SpiceLib
         // Look up the dynamic frame definition style from the kernel pool.
         // The kernel variable's name might be specified by name or ID.
         //
-        _ZZDYNVAC_core(inname, 32, infram, _text + 169672 /* KWSTYL = "DEF_STYLE" */, 9, Arg(&_i1, 1), &n, dynstl, 80);
+        _ZZDYNVAC_core(inname, 32, infram, __text + 169672 /* KWSTYL = "DEF_STYLE" */, 9, Arg(&__i1, 1), &n, dynstl, 80);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
             *first = first_value;
             return;
         }
@@ -705,22 +705,22 @@ public unsafe partial class SpiceLib
         // At this time, the only supported dynamic frame definition style is
         // PARAMETERIZED.
         //
-        if (EQSTR(dynstl, 80, _text + 169688 /* KVPARM = "PARAMETERIZED" */, 13))
+        if (EQSTR(dynstl, 80, __text + 169688 /* KVPARM = "PARAMETERIZED" */, 13))
         {
             //
             // Parameterized dynamic frames belong to families.  Look up
             // the family for this frame.
             //
-            _ZZDYNVAC_core(inname, 32, infram, _text + 169704 /* KWFFAM = "FAMILY" */, 6, Arg(&_i1, 1), &n, dynfam, 80);
+            _ZZDYNVAC_core(inname, 32, infram, __text + 169704 /* KWFFAM = "FAMILY" */, 6, Arg(&__i1, 1), &n, dynfam, 80);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                 *first = first_value;
                 return;
             }
 
-            CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), dynfam, 80, tmpfam, 80);
+            CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), dynfam, 80, tmpfam, 80);
             UCASE(tmpfam, 80, dynfam, 80);
 
             //
@@ -731,9 +731,9 @@ public unsafe partial class SpiceLib
             //    TRUEEQ   True equator and equinox of date
             //    MEANEC   Mean ecliptic and equinox of date
             //
-            meaneq = IsEqual(dynfam, 80, _text + 169712 /* KVMEQT = "MEAN_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
-            trueeq = IsEqual(dynfam, 80, _text + 169752 /* KVTEQT = "TRUE_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
-            meanec = IsEqual(dynfam, 80, _text + 169792 /* KVMECL = "MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE" */, 33) ? 1 : 0;
+            meaneq = IsEqual(dynfam, 80, __text + 169712 /* KVMEQT = "MEAN_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
+            trueeq = IsEqual(dynfam, 80, __text + 169752 /* KVTEQT = "TRUE_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
+            meanec = IsEqual(dynfam, 80, __text + 169792 /* KVMECL = "MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE" */, 33) ? 1 : 0;
 
             ofdate = meaneq != 0 || meanec != 0 || trueeq != 0 ? 1 : 0;
 
@@ -746,11 +746,11 @@ public unsafe partial class SpiceLib
             // specified; let FROZEN receive the FOUND flag value
             // returned by ZZDYNOAD.
             //
-            _ZZDYNOAD_core(inname, 32, infram, _text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12, Arg(&_i1, 1), &n, &t0, &frozen);
+            _ZZDYNOAD_core(inname, 32, infram, __text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12, Arg(&__i1, 1), &n, &t0, &frozen);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                 *first = first_value;
                 return;
             }
@@ -769,11 +769,11 @@ public unsafe partial class SpiceLib
             // semantic checking:  there's no use made of the fact that
             // the rotation state is 'ROTATING' or 'INERTIAL'.
             //
-            _ZZDYNOAC_core(inname, 32, infram, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14, Arg(&_i1, 1), &n, rotsta, 80, &fnd);
+            _ZZDYNOAC_core(inname, 32, infram, __text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14, Arg(&__i1, 1), &n, rotsta, 80, &fnd);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                 *first = first_value;
                 return;
             }
@@ -783,16 +783,16 @@ public unsafe partial class SpiceLib
                 //
                 // Catch invalid rotation states here.
                 //
-                if ((!EQSTR(rotsta, 80, _text + 170408 /* KVROTG = "ROTATING" */, 8)) && (!EQSTR(rotsta, 80, _text + 170392 /* KVINRT = "INERTIAL" */, 8)))
+                if ((!EQSTR(rotsta, 80, __text + 170408 /* KVROTG = "ROTATING" */, 8)) && (!EQSTR(rotsta, 80, __text + 170392 /* KVINRT = "INERTIAL" */, 8)))
                 {
-                    SETMSG(_text + 170424 /* "Definition of frame # contains # specification #. The only valid rotation states are # or #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 186);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, rotsta, 80);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170408 /* KVROTG = "ROTATING" */, 8);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170392 /* KVINRT = "INERTIAL" */, 8);
-                    SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    SETMSG(__text + 170424 /* "Definition of frame # contains # specification #. The only valid rotation states are # or #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 186);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, rotsta, 80);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 170408 /* KVROTG = "ROTATING" */, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 170392 /* KVINRT = "INERTIAL" */, 8);
+                    SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -805,12 +805,12 @@ public unsafe partial class SpiceLib
             //
             if (frozen != 0 && fnd != 0)
             {
-                SETMSG(_text + 169864 /* "Definition of frame # contains both # and # keywords; at most one of these must be present in the frame definition. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 209);
-                _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
-                SIGERR(_text + 170080 /* "SPICE(FRAMEDEFERROR)" */, 20);
-                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                SETMSG(__text + 169864 /* "Definition of frame # contains both # and # keywords; at most one of these must be present in the frame definition. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 209);
+                _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
+                SIGERR(__text + 170080 /* "SPICE(FRAMEDEFERROR)" */, 20);
+                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                 *first = first_value;
                 return;
             }
@@ -822,13 +822,13 @@ public unsafe partial class SpiceLib
             //
             if (ofdate != 0 && (!(frozen != 0)) && (!(fnd != 0)))
             {
-                SETMSG(_text + 170104 /* "Definition of frame #, which belongs to parameterized dynamic frame family #, contains neither # nor # keywords; frames in this family require exactly one of these in their frame definitions. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 285);
-                _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, dynfam, 80);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
-                SIGERR(_text + 170080 /* "SPICE(FRAMEDEFERROR)" */, 20);
-                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                SETMSG(__text + 170104 /* "Definition of frame #, which belongs to parameterized dynamic frame family #, contains neither # nor # keywords; frames in this family require exactly one of these in their frame definitions. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 285);
+                _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, dynfam, 80);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
+                SIGERR(__text + 170080 /* "SPICE(FRAMEDEFERROR)" */, 20);
+                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                 *first = first_value;
                 return;
             }
@@ -849,11 +849,11 @@ public unsafe partial class SpiceLib
                 // Fetch the name of the true equator and equinox of date
                 // precession model.
                 //
-                _ZZDYNVAC_core(inname, 32, infram, _text + 170616 /* KWPRCM = "PREC_MODEL" */, 10, Arg(&_i1, 1), &n, prcmod, 80);
+                _ZZDYNVAC_core(inname, 32, infram, __text + 170616 /* KWPRCM = "PREC_MODEL" */, 10, Arg(&__i1, 1), &n, prcmod, 80);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -861,7 +861,7 @@ public unsafe partial class SpiceLib
                 //
                 // Get the precession transformation.
                 //
-                if (EQSTR(prcmod, 80, _text + 170632 /* KVM001 = "EARTH_IAU_1976" */, 14))
+                if (EQSTR(prcmod, 80, __text + 170632 /* KVM001 = "EARTH_IAU_1976" */, 14))
                 {
                     //
                     // This is the 1976 IAU earth precession model.
@@ -877,13 +877,13 @@ public unsafe partial class SpiceLib
                             _INTSTR_core(center, ctrnam, 36);
                         }
 
-                        SETMSG(_text + 170648 /* "Definition of frame # specifies frame center # and precession model #. This precession model is not applicable to body #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 215);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170632 /* KVM001 = "EARTH_IAU_1976" */, 14);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                        SIGERR(_text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        SETMSG(__text + 170648 /* "Definition of frame # specifies frame center # and precession model #. This precession model is not applicable to body #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 215);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, ctrnam, 36);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, __text + 170632 /* KVM001 = "EARTH_IAU_1976" */, 14);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, ctrnam, 36);
+                        SIGERR(__text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -894,9 +894,9 @@ public unsafe partial class SpiceLib
                     //
                     _ZZEPRC76_core(&t0, precxf);
 
-                    MOVED(&precxf[0], Arg(&_i1, 3), &rprec[0]);
-                    MOVED(&precxf[6], Arg(&_i1, 3), &rprec[3]);
-                    MOVED(&precxf[12], Arg(&_i1, 3), &rprec[6]);
+                    MOVED(&precxf[0], Arg(&__i1, 3), &rprec[0]);
+                    MOVED(&precxf[6], Arg(&__i1, 3), &rprec[3]);
+                    MOVED(&precxf[12], Arg(&__i1, 3), &rprec[6]);
 
                     //
                     // If we're in the mean-of-date case, invert this
@@ -910,11 +910,11 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    SETMSG(_text + 170888 /* "Definition of frame # specifies precession model #, which is not recognized. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 170);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, prcmod, 80);
-                    SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    SETMSG(__text + 170888 /* "Definition of frame # specifies precession model #, which is not recognized. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 170);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, prcmod, 80);
+                    SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -930,11 +930,11 @@ public unsafe partial class SpiceLib
                     // We need a nutation transformation as well. Get the name
                     // of the nutation model.
                     //
-                    _ZZDYNVAC_core(inname, 32, infram, _text + 171064 /* KWNUTM = "NUT_MODEL" */, 9, Arg(&_i1, 1), &n, nutmod, 80);
+                    _ZZDYNVAC_core(inname, 32, infram, __text + 171064 /* KWNUTM = "NUT_MODEL" */, 9, Arg(&__i1, 1), &n, nutmod, 80);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -942,7 +942,7 @@ public unsafe partial class SpiceLib
                     //
                     // Get the nutation transformation.
                     //
-                    if (EQSTR(nutmod, 80, _text + 171080 /* KVM002 = "EARTH_IAU_1980" */, 14))
+                    if (EQSTR(nutmod, 80, __text + 171080 /* KVM002 = "EARTH_IAU_1980" */, 14))
                     {
                         //
                         // This is the 1980 IAU earth nutation model.
@@ -958,13 +958,13 @@ public unsafe partial class SpiceLib
                                 _INTSTR_core(center, ctrnam, 36);
                             }
 
-                            SETMSG(_text + 171096 /* "Definition of frame # specifies frame center # and nutation model #. This nutation model is not applicable to body #.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 212);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 171080 /* KVM002 = "EARTH_IAU_1980" */, 14);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                            SIGERR(_text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            SETMSG(__text + 171096 /* "Definition of frame # specifies frame center # and nutation model #. This nutation model is not applicable to body #.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 212);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, ctrnam, 36);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 171080 /* KVM002 = "EARTH_IAU_1980" */, 14);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, ctrnam, 36);
+                            SIGERR(__text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -975,9 +975,9 @@ public unsafe partial class SpiceLib
                         //
                         _ZZENUT80_core(&t0, nutxf);
 
-                        MOVED(&nutxf[0], Arg(&_i1, 3), &rnut[0]);
-                        MOVED(&nutxf[6], Arg(&_i1, 3), &rnut[3]);
-                        MOVED(&nutxf[12], Arg(&_i1, 3), &rnut[6]);
+                        MOVED(&nutxf[0], Arg(&__i1, 3), &rnut[0]);
+                        MOVED(&nutxf[6], Arg(&__i1, 3), &rnut[3]);
+                        MOVED(&nutxf[12], Arg(&__i1, 3), &rnut[6]);
 
                         //
                         // Find the rotation from the J2000 frame to the earth
@@ -988,11 +988,11 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        SETMSG(_text + 171312 /* "Definition of frame # specifies nutation model #, which is not recognized. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 168);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, nutmod, 80);
-                        SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        SETMSG(__text + 171312 /* "Definition of frame # specifies nutation model #, which is not recognized. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 168);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, nutmod, 80);
+                        SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1003,11 +1003,11 @@ public unsafe partial class SpiceLib
                     // We need a mean obliquity transformation as well.
                     // Get the name of the obliquity model.
                     //
-                    _ZZDYNVAC_core(inname, 32, infram, _text + 171488 /* KWOBQM = "OBLIQ_MODEL" */, 11, Arg(&_i1, 1), &n, oblmod, 80);
+                    _ZZDYNVAC_core(inname, 32, infram, __text + 171488 /* KWOBQM = "OBLIQ_MODEL" */, 11, Arg(&__i1, 1), &n, oblmod, 80);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1015,7 +1015,7 @@ public unsafe partial class SpiceLib
                     //
                     // Get the obliquity transformation.
                     //
-                    if (EQSTR(oblmod, 80, _text + 171080 /* KVM003 = "EARTH_IAU_1980" */, 14))
+                    if (EQSTR(oblmod, 80, __text + 171080 /* KVM003 = "EARTH_IAU_1980" */, 14))
                     {
                         //
                         // This is the 1980 IAU earth mean obliquity of
@@ -1032,13 +1032,13 @@ public unsafe partial class SpiceLib
                                 _INTSTR_core(center, ctrnam, 36);
                             }
 
-                            SETMSG(_text + 171504 /* "Definition of frame # specifies frame center # and obliquity model #.  This obliquity model is not applicable to body #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 214);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 171080 /* KVM003 = "EARTH_IAU_1980" */, 14);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                            SIGERR(_text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            SETMSG(__text + 171504 /* "Definition of frame # specifies frame center # and obliquity model #.  This obliquity model is not applicable to body #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 214);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, ctrnam, 36);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 171080 /* KVM003 = "EARTH_IAU_1980" */, 14);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, ctrnam, 36);
+                            SIGERR(__text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1055,7 +1055,7 @@ public unsafe partial class SpiceLib
                         // zero; the axes are arbitrary, as long as the
                         // middle axis is distinct from the other two.
                         //
-                        _EUL2M_core(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &mob, Arg(&_i1, 1), Arg(&_i2, 3), Arg(&_i3, 1), oblr);
+                        _EUL2M_core(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &mob, Arg(&__i1, 1), Arg(&__i2, 3), Arg(&__i3, 1), oblr);
 
                         //
                         // Find the rotation from the J2000 to the
@@ -1066,11 +1066,11 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        SETMSG(_text + 171720 /* "Definition of frame # specifies obliquity model #, which is not recognized. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 169);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, oblmod, 80);
-                        SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        SETMSG(__text + 171720 /* "Definition of frame # specifies obliquity model #, which is not recognized. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 169);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, oblmod, 80);
+                        SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1094,10 +1094,10 @@ public unsafe partial class SpiceLib
                     //
                     // Otherwise, RTEMP is the matrix we want.
                     //
-                    MOVED(rtemp, Arg(&_i1, 9), rotate);
+                    MOVED(rtemp, Arg(&__i1, 9), rotate);
                 }
             }
-            else if (IsEqual(dynfam, 80, _text + 171896 /* KV2VEC = "TWO-VECTOR" */, 10))
+            else if (IsEqual(dynfam, 80, __text + 171896 /* KV2VEC = "TWO-VECTOR" */, 10))
             {
                 //
                 // Now ROTATE is the state transformation mapping from
@@ -1113,7 +1113,7 @@ public unsafe partial class SpiceLib
                 // Fetch the specifications of the primary and secondary
                 // axes.
                 //
-                CLEARD(Arg(&_i1, 6), v2);
+                CLEARD(Arg(&__i1, 6), v2);
 
                 for (i = 1; i <= 2; i += 1)
                 {
@@ -1121,16 +1121,16 @@ public unsafe partial class SpiceLib
                     // Get the name of the axis associated with the Ith
                     // defining vector.
                     //
-                    _ZZDYNVAC_core(inname, 32, infram, itmaxe + (i - 1) * 32, 32, Arg(&_i1, 1), &n, axname, 80);
+                    _ZZDYNVAC_core(inname, 32, infram, itmaxe + (i - 1) * 32, 32, Arg(&__i1, 1), &n, axname, 80);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
 
-                    CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), axname, 80, axname, 80);
+                    CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), axname, 80, axname, 80);
                     UCASE(axname, 80, axname, 80);
 
                     //
@@ -1138,19 +1138,19 @@ public unsafe partial class SpiceLib
                     //
                     negate = *axname == '-' ? 1 : 0;
 
-                    CMPRSS(_text + 38184 /* "-" */, 1, Arg(&_i1, 0), axname, 80, axname, 80);
-                    CMPRSS(_text + 38176 /* "+" */, 1, Arg(&_i1, 0), axname, 80, axname, 80);
+                    CMPRSS(__text + 38184 /* "-" */, 1, Arg(&__i1, 0), axname, 80, axname, 80);
+                    CMPRSS(__text + 38176 /* "+" */, 1, Arg(&__i1, 0), axname, 80, axname, 80);
 
-                    axis[i - 1] = ISRCHC(axname, 80, Arg(&_i1, 3), axes, 1);
+                    axis[i - 1] = ISRCHC(axname, 80, Arg(&__i1, 3), axes, 1);
 
                     if (axis[i - 1] == 0)
                     {
-                        SETMSG(_text + 171912 /* "Definition of frame # associates vector # with axis #.  The only valid axis values are { X, -X, Y, -Y, Z, -Z }. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 205);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, axname, 80);
-                        SIGERR(_text + 172120 /* "SPICE(INVALIDAXIS)" */, 18);
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        SETMSG(__text + 171912 /* "Definition of frame # associates vector # with axis #.  The only valid axis values are { X, -X, Y, -Y, Z, -Z }. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 205);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, axname, 80);
+                        SIGERR(__text + 172120 /* "SPICE(INVALIDAXIS)" */, 18);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1166,19 +1166,19 @@ public unsafe partial class SpiceLib
                     // VECDEF(I) indicates the vector definition method
                     // for the Ith vector.
                     //
-                    _ZZDYNVAC_core(inname, 32, infram, itmvdf + (i - 1) * 32, 32, Arg(&_i1, 1), &n, vecdef + (i - 1) * 80, 80);
+                    _ZZDYNVAC_core(inname, 32, infram, itmvdf + (i - 1) * 32, 32, Arg(&__i1, 1), &n, vecdef + (i - 1) * 80, 80);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
 
-                    CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), vecdef + (i - 1) * 80, 80, vecdef + (i - 1) * 80, 80);
+                    CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), vecdef + (i - 1) * 80, 80, vecdef + (i - 1) * 80, 80);
                     UCASE(vecdef + (i - 1) * 80, 80, vecdef + (i - 1) * 80, 80);
 
-                    if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172144 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24))
+                    if (IsEqual(vecdef + (i - 1) * 80, 80, __text + 172144 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24))
                     {
                         //
                         // The vector is the position of a target relative
@@ -1190,21 +1190,21 @@ public unsafe partial class SpiceLib
 
                         _ZZDYNBID_core(inname, 32, infram, itmobs + (i - 1) * 32, 32, &obs);
 
-                        _ZZDYNVAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&_i1, 1), &n, abcorr, 5);
+                        _ZZDYNVAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&__i1, 1), &n, abcorr, 5);
 
                         //
                         // Look up the Ith position vector in the J2000 frame.
                         //
-                        ZZSPKZP0(&targ, &t0, _text + 2944 /* "J2000" */, 5, abcorr, 5, &obs, &v2[i * 3 - 3], &lt);
+                        ZZSPKZP0(&targ, &t0, __text + 2944 /* "J2000" */, 5, abcorr, 5, &obs, &v2[i * 3 - 3], &lt);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
                     }
-                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172176 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24))
+                    else if (IsEqual(vecdef + (i - 1) * 80, 80, __text + 172176 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24))
                     {
                         //
                         // At this point, V2(*,I) contains position relative to
@@ -1221,7 +1221,7 @@ public unsafe partial class SpiceLib
 
                         _ZZDYNBID_core(inname, 32, infram, itmobs + (i - 1) * 32, 32, &obs);
 
-                        _ZZDYNVAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&_i1, 1), &n, abcorr, 5);
+                        _ZZDYNVAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&__i1, 1), &n, abcorr, 5);
 
                         //
                         // We need to know the frame in which the velocity is
@@ -1237,7 +1237,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1264,7 +1264,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1282,11 +1282,11 @@ public unsafe partial class SpiceLib
 
                             if (!(fnd != 0))
                             {
-                                SETMSG(_text + 172208 /* "In definition of frame #, the frame associated with a velocity vector has frame ID code #, but no frame center, frame class, or frame class ID was found by FRINFO.  This situation MAY be caused by an error in a frame kernel in which the frame is defined. The problem also could be indicative of a SPICELIB bug." */, 310);
-                                _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                                _ERRINT_core(_text + 992 /* "#" */, 1, &frid);
-                                SIGERR(_text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
-                                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                SETMSG(__text + 172208 /* "In definition of frame #, the frame associated with a velocity vector has frame ID code #, but no frame center, frame class, or frame class ID was found by FRINFO.  This situation MAY be caused by an error in a frame kernel in which the frame is defined. The problem also could be indicative of a SPICELIB bug." */, 310);
+                                _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                                _ERRINT_core(__text + 992 /* "#" */, 1, &frid);
+                                SIGERR(__text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
+                                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1297,12 +1297,12 @@ public unsafe partial class SpiceLib
                                 // Obtain light time from the observer to the
                                 // frame's center.
                                 //
-                                ZZSPKZP0(&frctr, &t0, _text + 2944 /* "J2000" */, 5, abcorr, 5, &obs, ctrpos, &vflt);
+                                ZZSPKZP0(&frctr, &t0, __text + 2944 /* "J2000" */, 5, abcorr, 5, &obs, ctrpos, &vflt);
                                 _ZZCOREPC_core(abcorr, 5, &t0, &vflt, &vet);
 
                                 if (FAILED())
                                 {
-                                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                     *first = first_value;
                                     return;
                                 }
@@ -1324,16 +1324,16 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                 *first = first_value;
                                 return;
                             }
 
                             _MXV_core(r2000, &v2[i * 3 - 3], ptemp);
-                            MOVED(ptemp, Arg(&_i1, 3), &v2[i * 3 - 3]);
+                            MOVED(ptemp, Arg(&__i1, 3), &v2[i * 3 - 3]);
                         }
                     }
-                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172520 /* KVNEAR = "TARGET_NEAR_POINT" */, 17))
+                    else if (IsEqual(vecdef + (i - 1) * 80, 80, __text + 172520 /* KVNEAR = "TARGET_NEAR_POINT" */, 17))
                     {
                         //
                         // At this point, V2(*,I) contains velocity
@@ -1349,7 +1349,7 @@ public unsafe partial class SpiceLib
 
                         _ZZDYNBID_core(inname, 32, infram, itmobs + (i - 1) * 32, 32, &obs);
 
-                        _ZZDYNVAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&_i1, 1), &n, abcorr, 5);
+                        _ZZDYNVAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&__i1, 1), &n, abcorr, 5);
 
                         //
                         // The vector points from an observer to the
@@ -1369,12 +1369,12 @@ public unsafe partial class SpiceLib
 
                         if (!(fnd != 0))
                         {
-                            SETMSG(_text + 172544 /* "Definition of frame # requires definition of body-fixed frame associated with target body #. A call to CIDFRM indicated no body-fixed frame is associated with the target body.  This situation can arise when a frame kernel defining the target's body-fixed frame  lacks the OBJECT_<ID>_FRAME or OBJECT_<name>_FRAME keywords.  The problem also could be caused by an error in a frame kernel in which the parameterized two-vector dynamic frame # is defined." */, 452);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &targ);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                            SIGERR(_text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            SETMSG(__text + 172544 /* "Definition of frame # requires definition of body-fixed frame associated with target body #. A call to CIDFRM indicated no body-fixed frame is associated with the target body.  This situation can arise when a frame kernel defining the target's body-fixed frame  lacks the OBJECT_<ID>_FRAME or OBJECT_<name>_FRAME keywords.  The problem also could be caused by an error in a frame kernel in which the parameterized two-vector dynamic frame # is defined." */, 452);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &targ);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                            SIGERR(__text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1386,7 +1386,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1404,7 +1404,7 @@ public unsafe partial class SpiceLib
                         //
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1415,7 +1415,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1446,14 +1446,14 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
 
                         _MXV_core(tipm, ptemp, &v2[i * 3 - 3]);
                     }
-                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 173336 /* KVCONS = "CONSTANT" */, 8))
+                    else if (IsEqual(vecdef + (i - 1) * 80, 80, __text + 173336 /* KVCONS = "CONSTANT" */, 8))
                     {
                         //
                         // At this point, V2(*,I) contains position of the near
@@ -1489,25 +1489,25 @@ public unsafe partial class SpiceLib
                         // If so, an observer must be associated with the
                         // frame.  Look up the correction first.
                         //
-                        _ZZDYNOAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&_i1, 1), &n, cvcorr, 5, &fnd);
+                        _ZZDYNOAC_core(inname, 32, infram, itmabc + (i - 1) * 32, 32, Arg(&__i1, 1), &n, cvcorr, 5, &fnd);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
 
                         if (!(fnd != 0))
                         {
-                            Assign(cvcorr, 5, _text + 54808 /* "NONE" */, 4);
+                            Assign(cvcorr, 5, __text + 54808 /* "NONE" */, 4);
                         }
 
                         _ZZPRSCOR_core(cvcorr, 5, corblk);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1526,11 +1526,11 @@ public unsafe partial class SpiceLib
                             //
                             if (corblk[1] != 0 && corblk[2] != 0)
                             {
-                                SETMSG(_text + 173352 /* "Definition of frame # specifies aberration correction # for constant vector.  Light time and stellar aberration corrections are mutually exclusive for constant vectors used in two-vector parameterized dynamic frame definitions.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 322);
-                                _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                                _ERRCH_core(_text + 992 /* "#" */, 1, cvcorr, 5);
-                                SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-                                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                SETMSG(__text + 173352 /* "Definition of frame # specifies aberration correction # for constant vector.  Light time and stellar aberration corrections are mutually exclusive for constant vectors used in two-vector parameterized dynamic frame definitions.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 322);
+                                _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                                _ERRCH_core(__text + 992 /* "#" */, 1, cvcorr, 5);
+                                SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+                                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1548,11 +1548,11 @@ public unsafe partial class SpiceLib
 
                                 if (!(fnd != 0))
                                 {
-                                    SETMSG(_text + 173680 /* "In definition of frame #, the frame associated with a constant vector has frame ID code #, but no frame center, frame class, or frame class ID was found by FRINFO.  This situation MAY be caused by an error in a frame kernel in which the frame is defined. The problem also could be indicative of a SPICELIB bug." */, 310);
-                                    _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                                    _ERRINT_core(_text + 992 /* "#" */, 1, &frid);
-                                    SIGERR(_text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
-                                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                    SETMSG(__text + 173680 /* "In definition of frame #, the frame associated with a constant vector has frame ID code #, but no frame center, frame class, or frame class ID was found by FRINFO.  This situation MAY be caused by an error in a frame kernel in which the frame is defined. The problem also could be indicative of a SPICELIB bug." */, 310);
+                                    _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                                    _ERRINT_core(__text + 992 /* "#" */, 1, &frid);
+                                    SIGERR(__text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
+                                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                     *first = first_value;
                                     return;
                                 }
@@ -1571,7 +1571,7 @@ public unsafe partial class SpiceLib
                                     // Obtain light time from the observer to the
                                     // frame's center.
                                     //
-                                    ZZSPKZP0(&frctr, &t0, _text + 2944 /* "J2000" */, 5, cvcorr, 5, &cvobs, ctrpos, &lt);
+                                    ZZSPKZP0(&frctr, &t0, __text + 2944 /* "J2000" */, 5, cvcorr, 5, &cvobs, ctrpos, &lt);
 
                                     //
                                     // Find the evaluation epoch for the frame.
@@ -1580,7 +1580,7 @@ public unsafe partial class SpiceLib
 
                                     if (FAILED())
                                     {
-                                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                         *first = first_value;
                                         return;
                                     }
@@ -1601,11 +1601,11 @@ public unsafe partial class SpiceLib
                                 //
                                 _ZZDYNBID_core(inname, 32, infram, itmobs + (i - 1) * 32, 32, &cvobs);
 
-                                ZZSPKSB0(&cvobs, &t0, _text + 2944 /* "J2000" */, 5, stobs);
+                                ZZSPKSB0(&cvobs, &t0, __text + 2944 /* "J2000" */, 5, stobs);
 
                                 if (FAILED())
                                 {
-                                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                     *first = first_value;
                                     return;
                                 }
@@ -1615,70 +1615,70 @@ public unsafe partial class SpiceLib
                         //
                         // Get the constant vector specification.
                         //
-                        _ZZDYNVAC_core(inname, 32, infram, itmspc + (i - 1) * 32, 32, Arg(&_i1, 1), &n, spec, 80);
+                        _ZZDYNVAC_core(inname, 32, infram, itmspc + (i - 1) * 32, 32, Arg(&__i1, 1), &n, spec, 80);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
 
-                        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), spec, 80, spec, 80);
+                        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), spec, 80, spec, 80);
                         UCASE(spec, 80, spec, 80);
 
-                        if (IsEqual(spec, 80, _text + 149944 /* KVRECC = "RECTANGULAR" */, 11))
+                        if (IsEqual(spec, 80, __text + 149944 /* KVRECC = "RECTANGULAR" */, 11))
                         {
                             //
                             // The coordinate system is rectangular.
                             //
                             // Look up the constant vector.
                             //
-                            _ZZDYNVAD_core(inname, 32, infram, itmvec + (i - 1) * 32, 32, Arg(&_i1, 3), &n, dirvec);
+                            _ZZDYNVAD_core(inname, 32, infram, itmvec + (i - 1) * 32, 32, Arg(&__i1, 3), &n, dirvec);
                         }
-                        else if ((IsEqual(spec, 80, _text + 149976 /* KVLATC = "LATITUDINAL" */, 11)) || (IsEqual(spec, 80, _text + 173992 /* KVRADC = "RA/DEC" */, 6)))
+                        else if ((IsEqual(spec, 80, __text + 149976 /* KVLATC = "LATITUDINAL" */, 11)) || (IsEqual(spec, 80, __text + 173992 /* KVRADC = "RA/DEC" */, 6)))
                         {
                             //
                             // The coordinate system is latitudinal or RA/DEC.
                             //
                             // Look up the units associated with the angles.
                             //
-                            _ZZDYNVAC_core(inname, 32, infram, itmunt + (i - 1) * 32, 32, Arg(&_i1, 1), &n, units, 80);
+                            _ZZDYNVAC_core(inname, 32, infram, itmunt + (i - 1) * 32, 32, Arg(&__i1, 1), &n, units, 80);
 
-                            if (IsEqual(spec, 80, _text + 149976 /* KVLATC = "LATITUDINAL" */, 11))
+                            if (IsEqual(spec, 80, __text + 149976 /* KVLATC = "LATITUDINAL" */, 11))
                             {
                                 //
                                 // Look up longitude and latitude.
                                 //
-                                _ZZDYNVAD_core(inname, 32, infram, itmlon + (i - 1) * 32, 32, Arg(&_i1, 1), &n, &lon);
+                                _ZZDYNVAD_core(inname, 32, infram, itmlon + (i - 1) * 32, 32, Arg(&__i1, 1), &n, &lon);
 
-                                _ZZDYNVAD_core(inname, 32, infram, itmlat + (i - 1) * 32, 32, Arg(&_i1, 1), &n, &lat);
+                                _ZZDYNVAD_core(inname, 32, infram, itmlat + (i - 1) * 32, 32, Arg(&__i1, 1), &n, &lat);
 
                                 //
                                 // Convert angles from input units to radians.
                                 //
-                                _CONVRT_core(&lon, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[0]);
-                                _CONVRT_core(&lat, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[1]);
+                                _CONVRT_core(&lon, units, 80, __text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[0]);
+                                _CONVRT_core(&lat, units, 80, __text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[1]);
                             }
                             else
                             {
                                 //
                                 // Look up RA and DEC.
                                 //
-                                _ZZDYNVAD_core(inname, 32, infram, itmra + (i - 1) * 32, 32, Arg(&_i1, 1), &n, &ra);
+                                _ZZDYNVAD_core(inname, 32, infram, itmra + (i - 1) * 32, 32, Arg(&__i1, 1), &n, &ra);
 
-                                _ZZDYNVAD_core(inname, 32, infram, itmdec + (i - 1) * 32, 32, Arg(&_i1, 1), &n, &dec);
+                                _ZZDYNVAD_core(inname, 32, infram, itmdec + (i - 1) * 32, 32, Arg(&__i1, 1), &n, &dec);
 
                                 //
                                 // Convert angles from input units to radians.
                                 //
-                                _CONVRT_core(&ra, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[0]);
-                                _CONVRT_core(&dec, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[1]);
+                                _CONVRT_core(&ra, units, 80, __text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[0]);
+                                _CONVRT_core(&dec, units, 80, __text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[1]);
                             }
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1686,15 +1686,15 @@ public unsafe partial class SpiceLib
                             //
                             // Now  produce a direction vector.
                             //
-                            LATREC(Arg(&_d1, 1.0), &angles[0], &angles[1], dirvec);
+                            LATREC(Arg(&__d1, 1.0), &angles[0], &angles[1], dirvec);
                         }
                         else
                         {
-                            SETMSG(_text + 174000 /* "Definition of two-vector parameterized dynamic frame # includes constant vector specification #, which is not supported.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 215);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, spec, 80);
-                            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                            SETMSG(__text + 174000 /* "Definition of two-vector parameterized dynamic frame # includes constant vector specification #, which is not supported.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 215);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, spec, 80);
+                            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1718,7 +1718,7 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1754,7 +1754,7 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1771,11 +1771,11 @@ public unsafe partial class SpiceLib
                         // J2000.
                         //
 
-                        SETMSG(_text + 174216 /* "Definition of two-vector parameterized dynamic frame # includes vector definition #, which is not supported.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 203);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, vecdef + (i - 1) * 80, 80);
-                        SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        SETMSG(__text + 174216 /* "Definition of two-vector parameterized dynamic frame # includes vector definition #, which is not supported.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 203);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, vecdef + (i - 1) * 80, 80);
+                        SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1786,7 +1786,7 @@ public unsafe partial class SpiceLib
                     if (negate != 0)
                     {
                         VMINUS(&v2[i * 3 - 3], ptemp);
-                        MOVED(ptemp, Arg(&_i1, 3), &v2[i * 3 - 3]);
+                        MOVED(ptemp, Arg(&__i1, 3), &v2[i * 3 - 3]);
                     }
                 }
 
@@ -1795,11 +1795,11 @@ public unsafe partial class SpiceLib
                 // the defining vectors.  Use the default value if none
                 // was supplied.
                 //
-                _ZZDYNOAD_core(inname, 32, infram, itmsep, 32, Arg(&_i1, 1), &n, &minsep, &fnd);
+                _ZZDYNOAD_core(inname, 32, infram, itmsep, 32, Arg(&__i1, 1), &n, &minsep, &fnd);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1825,14 +1825,14 @@ public unsafe partial class SpiceLib
                 {
                     ETCAL(&t0, timstr, 50);
 
-                    SETMSG(_text + 174424 /* "Angular separation of vectors defining two-vector parameterized dynamic frame # is # (radians); minimum allowed difference of separation from 0 or Pi is # radians.  Evaluation epoch is #.  Extreme loss of precision can occur when defining vectors are nearly linearly dependent.  This type of error can be due to using a dynamic frame outside of the time range for which it is meant. It also can be due to a conceptual error pertaining to the frame's definition, or to an implementation error in the frame kernel containing the frame definition. However, if you wish to proceed with this computation, the # keyword can be used in the frame definition to adjust the separation limit." */, 681);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &sep);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &minsep);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 50);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169512 /* KWATOL = "ANGLE_SEP_TOL" */, 13);
-                    SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    SETMSG(__text + 174424 /* "Angular separation of vectors defining two-vector parameterized dynamic frame # is # (radians); minimum allowed difference of separation from 0 or Pi is # radians.  Evaluation epoch is #.  Extreme loss of precision can occur when defining vectors are nearly linearly dependent.  This type of error can be due to using a dynamic frame outside of the time range for which it is meant. It also can be due to a conceptual error pertaining to the frame's definition, or to an implementation error in the frame kernel containing the frame definition. However, if you wish to proceed with this computation, the # keyword can be used in the frame definition to adjust the separation limit." */, 681);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &sep);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &minsep);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 50);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 169512 /* KWATOL = "ANGLE_SEP_TOL" */, 13);
+                    SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1848,14 +1848,14 @@ public unsafe partial class SpiceLib
 
                 if (*basfrm != j2000_value)
                 {
-                    MOVED(rotate, Arg(&_i1, 9), rtemp);
+                    MOVED(rotate, Arg(&__i1, 9), rtemp);
 
                     _ZZREFCH0_core(j2000, basfrm, &t0, r2000);
                     j2000_value = *j2000;
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1863,7 +1863,7 @@ public unsafe partial class SpiceLib
                     _MXM_core(r2000, rtemp, rotate);
                 }
             }
-            else if (IsEqual(dynfam, 80, _text + 175112 /* KVEULR = "EULER" */, 5))
+            else if (IsEqual(dynfam, 80, __text + 175112 /* KVEULR = "EULER" */, 5))
             {
                 //
                 // ROTATE is set.
@@ -1887,14 +1887,14 @@ public unsafe partial class SpiceLib
                 //
                 epoch = 0.0;
 
-                _ZZDYNVAD_core(inname, 32, infram, _text + 175120 /* KWEPOC = "EPOCH" */, 5, Arg(&_i1, 1), &n, &epoch);
+                _ZZDYNVAD_core(inname, 32, infram, __text + 175120 /* KWEPOC = "EPOCH" */, 5, Arg(&__i1, 1), &n, &epoch);
 
                 delta = t0 - epoch;
 
                 //
                 // Now the axis sequence.
                 //
-                _ZZDYNVAI_core(inname, 32, infram, _text + 175128 /* KWEUAX = "AXES" */, 4, Arg(&_i1, 3), &n, iaxes);
+                _ZZDYNVAI_core(inname, 32, infram, __text + 175128 /* KWEUAX = "AXES" */, 4, Arg(&__i1, 3), &n, iaxes);
 
                 //
                 // Now the coefficients for the angles.
@@ -1907,7 +1907,7 @@ public unsafe partial class SpiceLib
                     //
                     n = 0;
 
-                    _ZZDYNVAD_core(inname, 32, infram, itmcof + (i - 1) * 32, 32, Arg(&_i1, maxcof), &n, &coeffs[i * 20 - 20]);
+                    _ZZDYNVAD_core(inname, 32, infram, itmcof + (i - 1) * 32, 32, Arg(&__i1, maxcof), &n, &coeffs[i * 20 - 20]);
 
                     //
                     // Set the polynomial degree for the Ith angle.
@@ -1918,11 +1918,11 @@ public unsafe partial class SpiceLib
                 //
                 // Look up the units associated with the angles.
                 //
-                _ZZDYNVAC_core(inname, 32, infram, _text + 169632 /* KWUNIT = "UNITS" */, 5, Arg(&_i1, 1), &n, units, 80);
+                _ZZDYNVAC_core(inname, 32, infram, __text + 169632 /* KWUNIT = "UNITS" */, 5, Arg(&__i1, 1), &n, units, 80);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1933,12 +1933,12 @@ public unsafe partial class SpiceLib
                 //
                 for (i = 1; i <= 3; i += 1)
                 {
-                    POLYDS(&coeffs[i * 20 - 20], &degs[i - 1], Arg(&_i1, 0), &delta, poly);
+                    POLYDS(&coeffs[i * 20 - 20], &degs[i - 1], Arg(&__i1, 0), &delta, poly);
 
                     //
                     // Convert units.  Fill in the Euler angle vector.
                     //
-                    _CONVRT_core(&poly[0], units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &eulang[i - 1]);
+                    _CONVRT_core(&poly[0], units, 80, __text + 5896 /* KVRADN = "RADIANS" */, 7, &eulang[i - 1]);
                 }
 
                 //
@@ -1947,7 +1947,7 @@ public unsafe partial class SpiceLib
                 //
                 _EUL2M_core(&eulang[0], &eulang[1], &eulang[2], &iaxes[0], &iaxes[1], &iaxes[2], rotate);
             }
-            else if (IsEqual(dynfam, 80, _text + 175136 /* KVPROD = "PRODUCT" */, 7))
+            else if (IsEqual(dynfam, 80, __text + 175136 /* KVPROD = "PRODUCT" */, 7))
             {
                 //
                 // This is the end of the work specific to Euler frames.
@@ -1962,24 +1962,24 @@ public unsafe partial class SpiceLib
                 //
                 // Look up the "from" and "to" frames that define the product.
                 //
-                _ZZDYNVAC_core(inname, 32, infram, _text + 175144 /* KWFFRM = "FROM_FRAMES" */, 11, Arg(&_i1, mxnfac), &m, fframs, 32);
-                _ZZDYNVAC_core(inname, 32, infram, _text + 175160 /* KWTFRM = "TO_FRAMES" */, 9, Arg(&_i1, mxnfac), &n, tframs, 32);
+                _ZZDYNVAC_core(inname, 32, infram, __text + 175144 /* KWFFRM = "FROM_FRAMES" */, 11, Arg(&__i1, mxnfac), &m, fframs, 32);
+                _ZZDYNVAC_core(inname, 32, infram, __text + 175160 /* KWTFRM = "TO_FRAMES" */, 9, Arg(&__i1, mxnfac), &n, tframs, 32);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
 
                 if (n != m)
                 {
-                    SETMSG(_text + 175176 /* "Definition of product parameterized dynamic frame # has # \"from\" frames and # \"to\" frames. These counts must match." */, 115);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &m);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &n);
-                    SIGERR(_text + 175296 /* "SPICE(BADFRAMECOUNT)" */, 20);
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    SETMSG(__text + 175176 /* "Definition of product parameterized dynamic frame # has # \"from\" frames and # \"to\" frames. These counts must match." */, 115);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &m);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &n);
+                    SIGERR(__text + 175296 /* "SPICE(BADFRAMECOUNT)" */, 20);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1999,15 +1999,15 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                    _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                     *first = first_value;
                     return;
                 }
 
-                int _last5 = n;
-                for (i = 2; i <= _last5; i += 1)
+                int __last5 = n;
+                for (i = 2; i <= __last5; i += 1)
                 {
-                    MOVED(rotate, Arg(&_i1, 9), rtemp);
+                    MOVED(rotate, Arg(&__i1, 9), rtemp);
 
                     NAMFRM(fframs + (i - 1) * 32, 32, &fromid);
                     NAMFRM(tframs + (i - 1) * 32, 32, &toid);
@@ -2016,22 +2016,22 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                         *first = first_value;
                         return;
                     }
 
                     _MXM_core(rotate, rtemp, rout);
-                    MOVED(rout, Arg(&_i1, 9), rotate);
+                    MOVED(rout, Arg(&__i1, 9), rotate);
                 }
             }
             else
             {
-                SETMSG(_text + 175320 /* "Dynamic frame family # (in definition of frame #) is not supported. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 161);
-                _ERRCH_core(_text + 992 /* "#" */, 1, dynfam, 80);
-                _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+                SETMSG(__text + 175320 /* "Dynamic frame family # (in definition of frame #) is not supported. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 161);
+                _ERRCH_core(__text + 992 /* "#" */, 1, dynfam, 80);
+                _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
                 *first = first_value;
                 return;
             }
@@ -2043,11 +2043,11 @@ public unsafe partial class SpiceLib
             // parameterized dynamic frame families.
             //
 
-            SETMSG(_text + 175488 /* "Dynamic frame style # (in definition of frame #) is not supported. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 160);
-            _ERRCH_core(_text + 992 /* "#" */, 1, dynstl, 80);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+            SETMSG(__text + 175488 /* "Dynamic frame style # (in definition of frame #) is not supported. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 160);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dynstl, 80);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inname, 32);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
             *first = first_value;
             return;
         }
@@ -2058,7 +2058,7 @@ public unsafe partial class SpiceLib
         //
         // ROTATE and BASFRM is set.
         //
-        _CHKOUT_core(_text + 176376 /* RNAME = "ZZDYNROT" */, 8);
+        _CHKOUT_core(__text + 176376 /* RNAME = "ZZDYNROT" */, 8);
         *first = first_value;
         return;
     }
@@ -2067,14 +2067,14 @@ public unsafe partial class SpiceLib
     private void _ZZDYNROT_scoped(int* infram, int* center, double* et, double* rotate, int* basfrm)
     {
         // ZZDYNROT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNROT_core(infram, center, et, rotate, basfrm);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

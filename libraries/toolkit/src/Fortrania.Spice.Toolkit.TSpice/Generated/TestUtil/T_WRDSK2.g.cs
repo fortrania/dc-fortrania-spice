@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_WRDSK2()
     {
-        byte* _state = _stateMemory.Allocate(240800512);
-        int* small1 = (int*)(_state + 240800508);
+        byte* __state = _stateMemory.Allocate(240800512);
+        int* small1 = (int*)(__state + 240800508);
         small1[0] = 1;
-        _state_T_WRDSK2 = _state;
-        return _state;
+        _state_T_WRDSK2 = __state;
+        return __state;
     }
 
     private static void _T_WRDSK2_passes_T_TORCRV(object target, double* a1, double* a2, double* a3, double* a4)
@@ -269,10 +269,10 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 201248 /* "T_WRDSK2" */, 8);
-        _SpiceLib.SIGERR(_text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 201248 /* "T_WRDSK2" */, 8);
+        byte* __text = _textBlock;
+        _SpiceLib.CHKIN(__text + 201248 /* "T_WRDSK2" */, 8);
+        _SpiceLib.SIGERR(__text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 201248 /* "T_WRDSK2" */, 8);
         return;
     }
 
@@ -291,30 +291,30 @@ public unsafe partial class TestUtil
     // What T_WRTPLT does, reached from its entry and from the cores of the project that call it.
     internal void _T_WRTPLT_core(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int voxpsz = 4000000;
         const int voxlsz = 16000000;
         const int ixifix = 100007;
         const int mxixsz = 20100007;
         const int worksz = 8000000;
         const int dclass = 2;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        int* work = (int*)(_state + 96000080);
-        int* spaixi = (int*)(_state + 160400480);
+        int* work = (int*)(__state + 96000080);
+        int* spaixi = (int*)(__state + 160400480);
         double finscl = 0;
         double mncor3 = 0;
         double mxcor3 = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* spaixd = (double*)_locals;
+        double* spaixd = (double*)__locals;
         int corscl = 0;
         int framid = 0;
         int handle = 0;
@@ -322,7 +322,7 @@ public unsafe partial class TestUtil
         int vlsize = 0;
         int vmapsz = 0;
         int vpsize = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -528,7 +528,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201264 /* "T_WRTPLT" */, 8);
+        _SpiceLib.CHKIN(__text + 201264 /* "T_WRTPLT" */, 8);
 
         //
         // Convert the frame name to an ID code.
@@ -537,10 +537,10 @@ public unsafe partial class TestUtil
 
         if (framid == 0)
         {
-            _SpiceLib.SETMSG(_text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, frname, frname_len);
-            _SpiceLib.SIGERR(_text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201264 /* "T_WRTPLT" */, 8);
+            _SpiceLib.SETMSG(__text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, frname, frname_len);
+            _SpiceLib.SIGERR(__text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201264 /* "T_WRTPLT" */, 8);
             return;
         }
 
@@ -575,7 +575,7 @@ public unsafe partial class TestUtil
             spxisz = mxixsz;
         }
 
-        _SpiceLib.DSKMI2(nv, usrvrt, np, usrplt, &finscl, &corscl, Arg(&_i1, worksz), &vpsize, &vlsize, makvtl, &spxisz, work, spaixd, spaixi);
+        _SpiceLib.DSKMI2(nv, usrvrt, np, usrplt, &finscl, &corscl, Arg(&__i1, worksz), &vpsize, &vlsize, makvtl, &spxisz, work, spaixd, spaixi);
 
         //
         // Generate bounds for the 3rd coordinate.
@@ -584,7 +584,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201264 /* "T_WRTPLT" */, 8);
+            _SpiceLib.CHKOUT(__text + 201264 /* "T_WRTPLT" */, 8);
             return;
         }
 
@@ -603,17 +603,17 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, corsys, corpar, &bounds[0], &bounds[1], &bounds[2], &bounds[3], &mncor3, &mxcor3, first, last, nv, usrvrt, np, usrplt, spaixd, spaixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, corsys, corpar, &bounds[0], &bounds[1], &bounds[2], &bounds[3], &mncor3, &mxcor3, first, last, nv, usrvrt, np, usrplt, spaixd, spaixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 1));
 
-        _SpiceLib.CHKOUT(_text + 201264 /* "T_WRTPLT" */, 8);
+        _SpiceLib.CHKOUT(__text + 201264 /* "T_WRTPLT" */, 8);
         return;
     }
 
@@ -621,14 +621,14 @@ public unsafe partial class TestUtil
     private void _T_WRTPLT_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
     {
         // T_WRTPLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_WRTPLT_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, nv, np, usrvrt, usrplt, makvtl, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -647,7 +647,7 @@ public unsafe partial class TestUtil
     // What T_WRTPLZ does, reached from its entry and from the cores of the project that call it.
     internal void _T_WRTPLZ_core(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int voxpsz = 4000000;
         const int voxlsz = 16000000;
         const int mxixsz = 20100007;
@@ -655,40 +655,40 @@ public unsafe partial class TestUtil
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        int* work = (int*)(_state + 96000080);
-        int* spaixi = (int*)(_state + 160400480);
+        int* work = (int*)(__state + 96000080);
+        int* spaixi = (int*)(__state + 160400480);
         double et0 = 0;
         double et1 = 0;
         double finscl = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        double* locpar = (double*)_locals;
+        double* locpar = (double*)__locals;
         double mncor1 = 0;
         double mncor2 = 0;
         double mncor3 = 0;
         double mxcor1 = 0;
         double mxcor2 = 0;
         double mxcor3 = 0;
-        double* spaixd = (double*)(_locals + 80);
+        double* spaixd = (double*)(__locals + 80);
         int corscl = 0;
         int framid = 0;
         int handle = 0;
         int spxisz = 0;
         int vlsize = 0;
         int vpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         // $ Abstract
         //
@@ -860,7 +860,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201352 /* "T_WRTPLZ" */, 8);
+        _SpiceLib.CHKIN(__text + 201352 /* "T_WRTPLZ" */, 8);
 
         //
         // Convert the frame name to an ID code.
@@ -869,10 +869,10 @@ public unsafe partial class TestUtil
 
         if (framid == 0)
         {
-            _SpiceLib.SETMSG(_text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, frname, frname_len);
-            _SpiceLib.SIGERR(_text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201352 /* "T_WRTPLZ" */, 8);
+            _SpiceLib.SETMSG(__text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, frname, frname_len);
+            _SpiceLib.SIGERR(__text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201352 /* "T_WRTPLZ" */, 8);
             return;
         }
 
@@ -895,16 +895,16 @@ public unsafe partial class TestUtil
         vlsize = voxlsz;
         spxisz = mxixsz;
 
-        _SpiceLib.DSKMI2(nv, usrvrt, np, usrplt, &finscl, &corscl, Arg(&_i1, worksz), Arg(&_i2, voxpsz), Arg(&_i3, voxlsz), Arg(&_i4, 0), &spxisz, work, spaixd, spaixi);
+        _SpiceLib.DSKMI2(nv, usrvrt, np, usrplt, &finscl, &corscl, Arg(&__i1, worksz), Arg(&__i2, voxpsz), Arg(&__i3, voxlsz), Arg(&__i4, 0), &spxisz, work, spaixd, spaixi);
 
         //
         // Generate bounds for the 3rd coordinate.
         //
-        _SpiceLib.DSKRB2(nv, usrvrt, np, usrplt, Arg(&_i1, latsys), locpar, &mncor3, &mxcor3);
+        _SpiceLib.DSKRB2(nv, usrvrt, np, usrplt, Arg(&__i1, latsys), locpar, &mncor3, &mxcor3);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201352 /* "T_WRTPLZ" */, 8);
+            _SpiceLib.CHKOUT(__text + 201352 /* "T_WRTPLZ" */, 8);
             return;
         }
 
@@ -916,7 +916,7 @@ public unsafe partial class TestUtil
         mncor2 = -_SpiceLib.HALFPI();
         mxcor2 = _SpiceLib.HALFPI();
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), locpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), locpar);
 
         et0 = -(100 * _SpiceLib.JYEAR());
         et1 = 100 * _SpiceLib.JYEAR();
@@ -936,17 +936,17 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, Arg(&_i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, nv, usrvrt, np, usrplt, spaixd, spaixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, Arg(&__i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, nv, usrvrt, np, usrplt, spaixd, spaixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 1));
 
-        _SpiceLib.CHKOUT(_text + 201352 /* "T_WRTPLZ" */, 8);
+        _SpiceLib.CHKOUT(__text + 201352 /* "T_WRTPLZ" */, 8);
         return;
     }
 
@@ -954,14 +954,14 @@ public unsafe partial class TestUtil
     private void _T_WRTPLZ_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
     {
         // T_WRTPLZ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_WRTPLZ_core(bodyid, surfid, frname, frname_len, nv, np, usrvrt, usrplt, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -980,7 +980,7 @@ public unsafe partial class TestUtil
     // What T_ELDSK2 does, reached from its entry and from the cores of the project that call it.
     internal void _T_ELDSK2_core(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 2000000;
         const int maxp = 4000000;
         const int voxpsz = 4000000;
@@ -989,25 +989,25 @@ public unsafe partial class TestUtil
         const int mxixsz = 20100007;
         const int worksz = 8000000;
         const int dclass = 2;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        double* vrtces = (double*)(_state + 80);
-        int* plates = (int*)(_state + 48000080);
-        int* work = (int*)(_state + 96000080);
-        int* spaixi = (int*)(_state + 160400480);
+        double* vrtces = (double*)(__state + 80);
+        int* plates = (int*)(__state + 48000080);
+        int* work = (int*)(__state + 96000080);
+        int* spaixi = (int*)(__state + 160400480);
         double finscl = 0;
         double mncor3 = 0;
         double mxcor3 = 0;
-        byte* _locals = _region.Start + 1592;
+        byte* __locals = _region.Start + 1592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* spaixd = (double*)_locals;
+        double* spaixd = (double*)__locals;
         int corscl = 0;
         int framid = 0;
         int handle = 0;
@@ -1017,8 +1017,8 @@ public unsafe partial class TestUtil
         int vlsize = 0;
         int vmapsz = 0;
         int vpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -1239,7 +1239,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201368 /* "T_ELDSK2" */, 8);
+        _SpiceLib.CHKIN(__text + 201368 /* "T_ELDSK2" */, 8);
 
         //
         // Convert the frame name to an ID code.
@@ -1248,21 +1248,21 @@ public unsafe partial class TestUtil
 
         if (framid == 0)
         {
-            _SpiceLib.SETMSG(_text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, frname, frname_len);
-            _SpiceLib.SIGERR(_text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201368 /* "T_ELDSK2" */, 8);
+            _SpiceLib.SETMSG(__text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, frname, frname_len);
+            _SpiceLib.SIGERR(__text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201368 /* "T_ELDSK2" */, 8);
             return;
         }
 
         //
         // Create vertices and plates.
         //
-        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), &lnv, vrtces, &lnp, plates);
+        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), &lnv, vrtces, &lnp, plates);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201368 /* "T_ELDSK2" */, 8);
+            _SpiceLib.CHKOUT(__text + 201368 /* "T_ELDSK2" */, 8);
             return;
         }
 
@@ -1297,7 +1297,7 @@ public unsafe partial class TestUtil
             spxisz = mxixsz;
         }
 
-        _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&_i1, worksz), &vpsize, &vlsize, makvtl, &spxisz, work, spaixd, spaixi);
+        _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&__i1, worksz), &vpsize, &vlsize, makvtl, &spxisz, work, spaixd, spaixi);
 
         //
         // Generate bounds for the 3rd coordinate.
@@ -1306,7 +1306,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201368 /* "T_ELDSK2" */, 8);
+            _SpiceLib.CHKOUT(__text + 201368 /* "T_ELDSK2" */, 8);
             return;
         }
 
@@ -1325,17 +1325,17 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, corsys, corpar, &bounds[0], &bounds[1], &bounds[2], &bounds[3], &mncor3, &mxcor3, first, last, &lnv, vrtces, &lnp, plates, spaixd, spaixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, corsys, corpar, &bounds[0], &bounds[1], &bounds[2], &bounds[3], &mncor3, &mxcor3, first, last, &lnv, vrtces, &lnp, plates, spaixd, spaixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 1));
 
-        _SpiceLib.CHKOUT(_text + 201368 /* "T_ELDSK2" */, 8);
+        _SpiceLib.CHKOUT(__text + 201368 /* "T_ELDSK2" */, 8);
         return;
     }
 
@@ -1343,14 +1343,14 @@ public unsafe partial class TestUtil
     private void _T_ELDSK2_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
     {
         // T_ELDSK2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ELDSK2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1369,7 +1369,7 @@ public unsafe partial class TestUtil
     // What T_ELDS2Z does, reached from its entry and from the cores of the project that call it.
     internal void _T_ELDS2Z_core(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 2000000;
         const int maxp = 4000000;
         const int voxpsz = 4000000;
@@ -1379,33 +1379,33 @@ public unsafe partial class TestUtil
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        double* vrtces = (double*)(_state + 80);
-        int* plates = (int*)(_state + 48000080);
-        int* work = (int*)(_state + 96000080);
-        int* spaixi = (int*)(_state + 160400480);
+        double* vrtces = (double*)(__state + 80);
+        int* plates = (int*)(__state + 48000080);
+        int* work = (int*)(__state + 96000080);
+        int* spaixi = (int*)(__state + 160400480);
         double et0 = 0;
         double et1 = 0;
         double finscl = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[184];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[184];
+            __locals = __onStack;
         }
-        double* locpar = (double*)_locals;
+        double* locpar = (double*)__locals;
         double mncor1 = 0;
         double mncor2 = 0;
         double mncor3 = 0;
         double mxcor1 = 0;
         double mxcor2 = 0;
         double mxcor3 = 0;
-        double* radii = (double*)(_locals + 80);
-        double* spaixd = (double*)(_locals + 104);
+        double* radii = (double*)(__locals + 80);
+        double* spaixd = (double*)(__locals + 104);
         int corscl = 0;
         int framid = 0;
         int handle = 0;
@@ -1415,10 +1415,10 @@ public unsafe partial class TestUtil
         int spxisz = 0;
         int vlsize = 0;
         int vpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         // $ Abstract
         //
@@ -1600,7 +1600,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201384 /* "T_ELDS2Z" */, 8);
+        _SpiceLib.CHKIN(__text + 201384 /* "T_ELDS2Z" */, 8);
 
         //
         // Convert the frame name to an ID code.
@@ -1609,32 +1609,32 @@ public unsafe partial class TestUtil
 
         if (framid == 0)
         {
-            _SpiceLib.SETMSG(_text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, frname, frname_len);
-            _SpiceLib.SIGERR(_text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201384 /* "T_ELDS2Z" */, 8);
+            _SpiceLib.SETMSG(__text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, frname, frname_len);
+            _SpiceLib.SIGERR(__text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201384 /* "T_ELDS2Z" */, 8);
             return;
         }
 
         //
         // Get target body radii from the kernel pool.
         //
-        _SpiceLib.BODVCD(bodyid, _text + 6920 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
+        _SpiceLib.BODVCD(bodyid, __text + 6920 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201384 /* "T_ELDS2Z" */, 8);
+            _SpiceLib.CHKOUT(__text + 201384 /* "T_ELDS2Z" */, 8);
             return;
         }
 
         //
         // Create vertices and plates.
         //
-        _Support.ZZELLPLT(&radii[0], &radii[1], &radii[2], nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), &lnv, vrtces, &lnp, plates);
+        _Support.ZZELLPLT(&radii[0], &radii[1], &radii[2], nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), &lnv, vrtces, &lnp, plates);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201384 /* "T_ELDS2Z" */, 8);
+            _SpiceLib.CHKOUT(__text + 201384 /* "T_ELDS2Z" */, 8);
             return;
         }
 
@@ -1657,16 +1657,16 @@ public unsafe partial class TestUtil
         vlsize = voxlsz;
         spxisz = mxixsz;
 
-        _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&_i1, worksz), Arg(&_i2, voxpsz), Arg(&_i3, voxlsz), Arg(&_i4, 0), &spxisz, work, spaixd, spaixi);
+        _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&__i1, worksz), Arg(&__i2, voxpsz), Arg(&__i3, voxlsz), Arg(&__i4, 0), &spxisz, work, spaixd, spaixi);
 
         //
         // Generate bounds for the 3rd coordinate.
         //
-        _SpiceLib.DSKRB2(&lnv, vrtces, &lnp, plates, Arg(&_i1, latsys), locpar, &mncor3, &mxcor3);
+        _SpiceLib.DSKRB2(&lnv, vrtces, &lnp, plates, Arg(&__i1, latsys), locpar, &mncor3, &mxcor3);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201384 /* "T_ELDS2Z" */, 8);
+            _SpiceLib.CHKOUT(__text + 201384 /* "T_ELDS2Z" */, 8);
             return;
         }
 
@@ -1681,7 +1681,7 @@ public unsafe partial class TestUtil
         et0 = -(_SpiceLib.JYEAR() * 100);
         et1 = _SpiceLib.JYEAR() * 100;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), locpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), locpar);
 
         //
         // Write the file.
@@ -1698,17 +1698,17 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, Arg(&_i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, vrtces, &lnp, plates, spaixd, spaixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, Arg(&__i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, vrtces, &lnp, plates, spaixd, spaixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 1));
 
-        _SpiceLib.CHKOUT(_text + 201384 /* "T_ELDS2Z" */, 8);
+        _SpiceLib.CHKOUT(__text + 201384 /* "T_ELDS2Z" */, 8);
         return;
     }
 
@@ -1716,14 +1716,14 @@ public unsafe partial class TestUtil
     private void _T_ELDS2Z_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
     {
         // T_ELDS2Z called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ELDS2Z_core(bodyid, surfid, frname, frname_len, nlon, nlat, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1742,33 +1742,33 @@ public unsafe partial class TestUtil
     // What T_SMLDSK does, reached from its entry and from the cores of the project that call it.
     internal void _T_SMLDSK_core(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int smlisz = 100100;
         const int nsypar = 10;
         const int worksz = 8000000;
         const int dclass = 2;
         const int latsys = 1;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        double* smlixd = (double*)(_state + 0);
-        double* vrtces = (double*)(_state + 80);
-        int* plates = (int*)(_state + 48000080);
-        int* work = (int*)(_state + 96000080);
-        int* smlixi = (int*)(_state + 160000080);
-        int* small1 = (int*)(_state + 240800508);
+        double* smlixd = (double*)(__state + 0);
+        double* vrtces = (double*)(__state + 80);
+        int* plates = (int*)(__state + 48000080);
+        int* work = (int*)(__state + 96000080);
+        int* smlixi = (int*)(__state + 160000080);
+        int* small1 = (int*)(__state + 240800508);
         double et0 = 0;
         double et1 = 0;
         double finscl = 0;
-        byte* _locals = _region.Start + 1298296;
+        byte* __locals = _region.Start + 1298296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* locpar = (double*)_locals;
+        double* locpar = (double*)__locals;
         double mncor1 = 0;
         double mncor2 = 0;
         double mncor3 = 0;
@@ -1783,11 +1783,11 @@ public unsafe partial class TestUtil
         int spxisz = 0;
         int vlsize = 0;
         int vpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int small1_value = *small1;
 
@@ -1932,7 +1932,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201400 /* "T_SMLDSK" */, 8);
+        _SpiceLib.CHKIN(__text + 201400 /* "T_SMLDSK" */, 8);
 
         //
         // Convert the frame name to an ID code.
@@ -1941,10 +1941,10 @@ public unsafe partial class TestUtil
 
         if (framid == 0)
         {
-            _SpiceLib.SETMSG(_text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, frname, frname_len);
-            _SpiceLib.SIGERR(_text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201400 /* "T_SMLDSK" */, 8);
+            _SpiceLib.SETMSG(__text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, frname, frname_len);
+            _SpiceLib.SIGERR(__text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201400 /* "T_SMLDSK" */, 8);
             *small1 = small1_value;
             return;
         }
@@ -1952,9 +1952,9 @@ public unsafe partial class TestUtil
         lnp = 1;
         lnv = 3;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &vrtces[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &vrtces[3]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &vrtces[6]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &vrtces[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &vrtces[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &vrtces[6]);
 
         plates[0] = 1;
         plates[1] = 2;
@@ -1980,15 +1980,15 @@ public unsafe partial class TestUtil
         et0 = -(_SpiceLib.JYEAR() * 100);
         et1 = _SpiceLib.JYEAR() * 100;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), locpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), locpar);
 
         if (small1_value != 0)
         {
-            _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&_i1, worksz), &vpsize, &vlsize, Arg(&_i2, 0), &spxisz, work, smlixd, smlixi);
+            _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&__i1, worksz), &vpsize, &vlsize, Arg(&__i2, 0), &spxisz, work, smlixd, smlixi);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 201400 /* "T_SMLDSK" */, 8);
+                _SpiceLib.CHKOUT(__text + 201400 /* "T_SMLDSK" */, 8);
                 *small1 = small1_value;
                 return;
             }
@@ -2011,17 +2011,17 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, Arg(&_i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, vrtces, &lnp, plates, smlixd, smlixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, Arg(&__i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, vrtces, &lnp, plates, smlixd, smlixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 0));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 0));
 
-        _SpiceLib.CHKOUT(_text + 201400 /* "T_SMLDSK" */, 8);
+        _SpiceLib.CHKOUT(__text + 201400 /* "T_SMLDSK" */, 8);
         *small1 = small1_value;
         return;
     }
@@ -2030,14 +2030,14 @@ public unsafe partial class TestUtil
     private void _T_SMLDSK_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
         // T_SMLDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SMLDSK_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2056,7 +2056,7 @@ public unsafe partial class TestUtil
     // What T_CG does, reached from its entry and from the cores of the project that call it.
     internal void _T_CG_core(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int voxpsz = 4000000;
         const int voxlsz = 16000000;
         const int mxixsz = 20100007;
@@ -2064,32 +2064,32 @@ public unsafe partial class TestUtil
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        double* vrtces = (double*)(_state + 80);
-        int* plates = (int*)(_state + 48000080);
-        int* work = (int*)(_state + 96000080);
-        int* spaixi = (int*)(_state + 160400480);
+        double* vrtces = (double*)(__state + 80);
+        int* plates = (int*)(__state + 48000080);
+        int* work = (int*)(__state + 96000080);
+        int* spaixi = (int*)(__state + 160400480);
         double et0 = 0;
         double et1 = 0;
         double finscl = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        double* locpar = (double*)_locals;
+        double* locpar = (double*)__locals;
         double mncor1 = 0;
         double mncor2 = 0;
         double mncor3 = 0;
         double mxcor1 = 0;
         double mxcor2 = 0;
         double mxcor3 = 0;
-        double* spaixd = (double*)(_locals + 80);
+        double* spaixd = (double*)(__locals + 80);
         int corscl = 0;
         int handle = 0;
         int lnp = 0;
@@ -2099,10 +2099,10 @@ public unsafe partial class TestUtil
         int spxisz = 0;
         int vlsize = 0;
         int vpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         // $ Abstract
         //
@@ -2246,7 +2246,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201416 /* "T_CG" */, 4);
+        _SpiceLib.CHKIN(__text + 201416 /* "T_CG" */, 4);
 
         //
         // Treat the local vertex and plate arrays as cells,
@@ -2267,7 +2267,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201416 /* "T_CG" */, 4);
+            _SpiceLib.CHKOUT(__text + 201416 /* "T_CG" */, 4);
             return;
         }
 
@@ -2291,16 +2291,16 @@ public unsafe partial class TestUtil
         vlsize = voxlsz;
         spxisz = mxixsz;
 
-        _SpiceLib.DSKMI2(&lnv, &vrtces[6], &lnp, &plates[6], &finscl, &corscl, Arg(&_i1, worksz), Arg(&_i2, voxpsz), Arg(&_i3, voxlsz), Arg(&_i4, 0), &spxisz, work, spaixd, spaixi);
+        _SpiceLib.DSKMI2(&lnv, &vrtces[6], &lnp, &plates[6], &finscl, &corscl, Arg(&__i1, worksz), Arg(&__i2, voxpsz), Arg(&__i3, voxlsz), Arg(&__i4, 0), &spxisz, work, spaixd, spaixi);
 
         //
         // Generate bounds for the 3rd coordinate.
         //
-        _SpiceLib.DSKRB2(&lnv, &vrtces[6], &lnp, &plates[6], Arg(&_i1, latsys), locpar, &mncor3, &mxcor3);
+        _SpiceLib.DSKRB2(&lnv, &vrtces[6], &lnp, &plates[6], Arg(&__i1, latsys), locpar, &mncor3, &mxcor3);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201416 /* "T_CG" */, 4);
+            _SpiceLib.CHKOUT(__text + 201416 /* "T_CG" */, 4);
             return;
         }
 
@@ -2315,7 +2315,7 @@ public unsafe partial class TestUtil
         et0 = -(_SpiceLib.JYEAR() * 100);
         et1 = _SpiceLib.JYEAR() * 100;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), locpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), locpar);
 
         //
         // Write the file.
@@ -2332,17 +2332,17 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, Arg(&_i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, &vrtces[6], &lnp, &plates[6], spaixd, spaixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, Arg(&__i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, &vrtces[6], &lnp, &plates[6], spaixd, spaixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 1));
 
-        _SpiceLib.CHKOUT(_text + 201416 /* "T_CG" */, 4);
+        _SpiceLib.CHKOUT(__text + 201416 /* "T_CG" */, 4);
         return;
     }
 
@@ -2350,14 +2350,14 @@ public unsafe partial class TestUtil
     private void _T_CG_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
         // T_CG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CG_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2376,7 +2376,7 @@ public unsafe partial class TestUtil
     // What T_SECDS2 does, reached from its entry and from the cores of the project that call it.
     internal void _T_SECDS2_core(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, int* usepad, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
@@ -2388,15 +2388,15 @@ public unsafe partial class TestUtil
         const int mxixsz = 20100007;
         const int worksz = 8000000;
         const int dclass = 2;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        double* vrtces = (double*)(_state + 80);
-        int* plates = (int*)(_state + 48000080);
-        int* work = (int*)(_state + 96000080);
-        int* spaixi = (int*)(_state + 160400480);
+        double* vrtces = (double*)(__state + 80);
+        int* plates = (int*)(__state + 48000080);
+        int* work = (int*)(__state + 96000080);
+        int* spaixi = (int*)(__state + 160400480);
         double adjlat = 0;
         double delta = 0;
         double dlat = 0;
@@ -2409,13 +2409,13 @@ public unsafe partial class TestUtil
         double mncor3 = 0;
         double mxcor3 = 0;
         double q = 0;
-        byte* _locals = _region.Start + 1432;
+        byte* __locals = _region.Start + 1432;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* spaixd = (double*)_locals;
+        double* spaixd = (double*)__locals;
         int corscl = 0;
         int framid = 0;
         int handle = 0;
@@ -2427,8 +2427,8 @@ public unsafe partial class TestUtil
         int vlsize = 0;
         int vmapsz = 0;
         int vpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -2690,17 +2690,17 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201424 /* "T_SECDS2" */, 8);
+        _SpiceLib.CHKIN(__text + 201424 /* "T_SECDS2" */, 8);
 
         //
         // Check coordinate system.
         //
         if ((*corsys != latsys) && (*corsys != pdtsys) && (*corsys != recsys))
         {
-            _SpiceLib.SETMSG(_text + 201440 /* "Input coordinate system code was #. Only latitudinal, planetodetic, and rectangular coordinates are currently supported by this routine." */, 136);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, corsys);
-            _SpiceLib.SIGERR(_text + 55616 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+            _SpiceLib.SETMSG(__text + 201440 /* "Input coordinate system code was #. Only latitudinal, planetodetic, and rectangular coordinates are currently supported by this routine." */, 136);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, corsys);
+            _SpiceLib.SIGERR(__text + 55616 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
             return;
         }
 
@@ -2711,10 +2711,10 @@ public unsafe partial class TestUtil
 
         if (framid == 0)
         {
-            _SpiceLib.SETMSG(_text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, frname, frname_len);
-            _SpiceLib.SIGERR(_text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+            _SpiceLib.SETMSG(__text + 201280 /* "Could not convert frame name # to an ID code." */, 45);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, frname, frname_len);
+            _SpiceLib.SIGERR(__text + 201328 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
             return;
         }
 
@@ -2723,19 +2723,19 @@ public unsafe partial class TestUtil
         //
         if (*nlat < 1)
         {
-            _SpiceLib.SETMSG(_text + 201584 /* "Latitude band count must be positive but was #." */, 47);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nlat);
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+            _SpiceLib.SETMSG(__text + 201584 /* "Latitude band count must be positive but was #." */, 47);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nlat);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
             return;
         }
 
         if (*nlon < 1)
         {
-            _SpiceLib.SETMSG(_text + 201632 /* "Longitude band count must be positive but was #." */, 48);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nlon);
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+            _SpiceLib.SETMSG(__text + 201632 /* "Longitude band count must be positive but was #." */, 48);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nlon);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
             return;
         }
 
@@ -2744,11 +2744,11 @@ public unsafe partial class TestUtil
         //
         if (bounds[3] < bounds[2])
         {
-            _SpiceLib.SETMSG(_text + 201688 /* "Latitude bounds are out of order: bounds are #:#." */, 49);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &bounds[2]);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &bounds[3]);
-            _SpiceLib.SIGERR(_text + 201744 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-            _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+            _SpiceLib.SETMSG(__text + 201688 /* "Latitude bounds are out of order: bounds are #:#." */, 49);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &bounds[2]);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &bounds[3]);
+            _SpiceLib.SIGERR(__text + 201744 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+            _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
             return;
         }
 
@@ -2765,10 +2765,10 @@ public unsafe partial class TestUtil
         {
             if (*corsys != latsys)
             {
-                _SpiceLib.SETMSG(_text + 201768 /* "Padding generation was requested for coordinate system #. This service is available only for planetocentric coordinates." */, 120);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, corsys);
-                _SpiceLib.SIGERR(_text + 55616 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+                _SpiceLib.SETMSG(__text + 201768 /* "Padding generation was requested for coordinate system #. This service is available only for planetocentric coordinates." */, 120);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, corsys);
+                _SpiceLib.SIGERR(__text + 55616 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
                 return;
             }
 
@@ -2815,7 +2815,7 @@ public unsafe partial class TestUtil
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+                    _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
                     return;
                 }
 
@@ -2866,7 +2866,7 @@ public unsafe partial class TestUtil
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+                    _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
                     return;
                 }
 
@@ -2914,19 +2914,19 @@ public unsafe partial class TestUtil
             //
             // Create a vertex and plate set that includes padding.
             //
-            _Support.ZZELLSEC(a, b, c, &minlon, &maxlon, &minlat, &maxlat, &lnlon, &lnlat, Arg(&_i1, maxv), Arg(&_i2, maxp), &lnv, vrtces, &lnp, plates);
+            _Support.ZZELLSEC(a, b, c, &minlon, &maxlon, &minlat, &maxlat, &lnlon, &lnlat, Arg(&__i1, maxv), Arg(&__i2, maxp), &lnv, vrtces, &lnp, plates);
         }
         else
         {
             //
             // Create a vertex and plate set only for the specified region.
             //
-            _Support.ZZELLSEC(a, b, c, &bounds[0], &bounds[1], &bounds[2], &bounds[3], nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), &lnv, vrtces, &lnp, plates);
+            _Support.ZZELLSEC(a, b, c, &bounds[0], &bounds[1], &bounds[2], &bounds[3], nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), &lnv, vrtces, &lnp, plates);
         }
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+            _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
             return;
         }
 
@@ -2961,7 +2961,7 @@ public unsafe partial class TestUtil
             spxisz = mxixsz;
         }
 
-        _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&_i1, worksz), &vpsize, &vlsize, makvtl, &spxisz, work, spaixd, spaixi);
+        _SpiceLib.DSKMI2(&lnv, vrtces, &lnp, plates, &finscl, &corscl, Arg(&__i1, worksz), &vpsize, &vlsize, makvtl, &spxisz, work, spaixd, spaixi);
 
         //
         // Generate bounds for the 3rd coordinate.
@@ -2970,7 +2970,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+            _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
             return;
         }
 
@@ -2989,17 +2989,17 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, corsys, corpar, &bounds[0], &bounds[1], &bounds[2], &bounds[3], &mncor3, &mxcor3, first, last, &lnv, vrtces, &lnp, plates, spaixd, spaixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, corsys, corpar, &bounds[0], &bounds[1], &bounds[2], &bounds[3], &mncor3, &mxcor3, first, last, &lnv, vrtces, &lnp, plates, spaixd, spaixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 1));
 
-        _SpiceLib.CHKOUT(_text + 201424 /* "T_SECDS2" */, 8);
+        _SpiceLib.CHKOUT(__text + 201424 /* "T_SECDS2" */, 8);
         return;
     }
 
@@ -3007,14 +3007,14 @@ public unsafe partial class TestUtil
     private void _T_SECDS2_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, int* usepad, byte* dsk, int dsk_len)
     {
         // T_SECDS2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SECDS2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -3033,7 +3033,7 @@ public unsafe partial class TestUtil
     // What T_TORUS does, reached from its entry and from the cores of the project that call it.
     internal void _T_TORUS_core(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 2000000;
         const int maxp = 4000000;
         const int voxpsz = 4000000;
@@ -3043,39 +3043,39 @@ public unsafe partial class TestUtil
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;
-        byte* _state = _state_T_WRDSK2;
-        if (_state == null)
+        byte* __state = _state_T_WRDSK2;
+        if (__state == null)
         {
-            _state = _load_T_WRDSK2();
+            __state = _load_T_WRDSK2();
         }
-        double* vrtces = (double*)(_state + 80);
-        int* plates = (int*)(_state + 48000080);
-        int* work = (int*)(_state + 96000080);
-        int* spaixi = (int*)(_state + 160400480);
-        byte* _locals = _region.Start + 1024;
+        double* vrtces = (double*)(__state + 80);
+        int* plates = (int*)(__state + 48000080);
+        int* work = (int*)(__state + 96000080);
+        int* spaixi = (int*)(__state + 160400480);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[280];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[280];
+            __locals = __onStack;
         }
-        double* c0 = (double*)_locals;
-        double* d0 = (double*)(_locals + 24);
+        double* c0 = (double*)__locals;
+        double* d0 = (double*)(__locals + 24);
         double et0 = 0;
         double et1 = 0;
         double finscl = 0;
-        double* locpar = (double*)(_locals + 48);
+        double* locpar = (double*)(__locals + 48);
         double mncor1 = 0;
         double mncor2 = 0;
         double mncor3 = 0;
         double mxcor1 = 0;
         double mxcor2 = 0;
         double mxcor3 = 0;
-        double* spaixd = (double*)(_locals + 128);
+        double* spaixd = (double*)(__locals + 128);
         double theta = 0;
         double twist = 0;
-        double* v0 = (double*)(_locals + 208);
-        double* x = (double*)(_locals + 232);
-        double* y = (double*)(_locals + 256);
+        double* v0 = (double*)(__locals + 208);
+        double* x = (double*)(__locals + 232);
+        double* y = (double*)(__locals + 256);
         int @base = 0;
         int corscl = 0;
         int handle = 0;
@@ -3086,9 +3086,9 @@ public unsafe partial class TestUtil
         int spxisz = 0;
         int vlsize = 0;
         int vpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int npolyv_value = *npolyv;
 
@@ -3273,24 +3273,24 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 201896 /* "T_TORUS" */, 7);
+        _SpiceLib.CHKIN(__text + 201896 /* "T_TORUS" */, 7);
 
         if (npolyv_value < 3)
         {
-            _SpiceLib.SETMSG(_text + 201904 /* "Polygon side count # must be at least three." */, 44);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, npolyv);
+            _SpiceLib.SETMSG(__text + 201904 /* "Polygon side count # must be at least three." */, 44);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, npolyv);
             npolyv_value = *npolyv;
-            _SpiceLib.SIGERR(_text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib.CHKOUT(_text + 201896 /* "T_TORUS" */, 7);
+            _SpiceLib.SIGERR(__text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib.CHKOUT(__text + 201896 /* "T_TORUS" */, 7);
             return;
         }
 
         if (*ncross < 3)
         {
-            _SpiceLib.SETMSG(_text + 201952 /* "Cross section count # must be at least three." */, 45);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, ncross);
-            _SpiceLib.SIGERR(_text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib.CHKOUT(_text + 201896 /* "T_TORUS" */, 7);
+            _SpiceLib.SETMSG(__text + 201952 /* "Cross section count # must be at least three." */, 45);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, ncross);
+            _SpiceLib.SIGERR(__text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib.CHKOUT(__text + 201896 /* "T_TORUS" */, 7);
             return;
         }
 
@@ -3302,7 +3302,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201896 /* "T_TORUS" */, 7);
+            _SpiceLib.CHKOUT(__text + 201896 /* "T_TORUS" */, 7);
             return;
         }
 
@@ -3314,7 +3314,7 @@ public unsafe partial class TestUtil
         // Start by generating a first vertex on the polygon. V0 is a point
         // on the central curve.
         //
-        T_TORCRV(Arg(&_d1, 0.0), c0, d0, &twist);
+        T_TORCRV(Arg(&__d1, 0.0), c0, d0, &twist);
 
         _SpiceLib.FRAME(d0, x, y);
 
@@ -3325,8 +3325,8 @@ public unsafe partial class TestUtil
         //
         _SpiceLib.VEQU(v0, &vrtces[0]);
 
-        int _last1 = npolyv_value;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = npolyv_value;
+        for (i = 2; i <= __last1; i += 1)
         {
             //
             // NPOLYV has been checked to ensure it's non-zero.
@@ -3344,18 +3344,18 @@ public unsafe partial class TestUtil
         size = 3 * (maxv - npolyv_value - 2);
 
         _SpiceLib.SSIZED(&size, &vrtces[@base * 3 - 3]);
-        _SpiceLib.SSIZEI(Arg(&_i1, 3 * maxp), plates);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3 * maxp), plates);
 
         //
         // Create a tube centered on the central curve. This is the
         // torus.
         //
-        _ZZPSTUBE_core(npolyv, vrtces, &_T_WRDSK2_passes_T_TORCRV, this, ncross, Arg(&_i1, 1), &vrtces[@base * 3 - 3], plates);
+        _ZZPSTUBE_core(npolyv, vrtces, &_T_WRDSK2_passes_T_TORCRV, this, ncross, Arg(&__i1, 1), &vrtces[@base * 3 - 3], plates);
         npolyv_value = *npolyv;
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201896 /* "T_TORUS" */, 7);
+            _SpiceLib.CHKOUT(__text + 201896 /* "T_TORUS" */, 7);
             return;
         }
 
@@ -3384,16 +3384,16 @@ public unsafe partial class TestUtil
         vlsize = voxlsz;
         spxisz = mxixsz;
 
-        _SpiceLib.DSKMI2(&lnv, &vrtces[(@base + 2) * 3 - 3], &lnp, &plates[6], &finscl, &corscl, Arg(&_i1, worksz), &vpsize, &vlsize, Arg(&_i2, 0), &spxisz, work, spaixd, spaixi);
+        _SpiceLib.DSKMI2(&lnv, &vrtces[(@base + 2) * 3 - 3], &lnp, &plates[6], &finscl, &corscl, Arg(&__i1, worksz), &vpsize, &vlsize, Arg(&__i2, 0), &spxisz, work, spaixd, spaixi);
 
         //
         // Generate bounds for the 3rd coordinate.
         //
-        _SpiceLib.DSKRB2(&lnv, &vrtces[(@base + 2) * 3 - 3], &lnp, &plates[6], Arg(&_i1, latsys), locpar, &mncor3, &mxcor3);
+        _SpiceLib.DSKRB2(&lnv, &vrtces[(@base + 2) * 3 - 3], &lnp, &plates[6], Arg(&__i1, latsys), locpar, &mncor3, &mxcor3);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 201896 /* "T_TORUS" */, 7);
+            _SpiceLib.CHKOUT(__text + 201896 /* "T_TORUS" */, 7);
             return;
         }
 
@@ -3412,7 +3412,7 @@ public unsafe partial class TestUtil
             //
             // Open a new file.
             //
-            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.DSKOPN(dsk, dsk_len, dsk, dsk_len, Arg(&__i1, 0), &handle);
         }
 
         //
@@ -3426,19 +3426,19 @@ public unsafe partial class TestUtil
         et0 = -(_SpiceLib.JYEAR() * 100);
         et1 = _SpiceLib.JYEAR() * 100;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), locpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), locpar);
 
         //
         // Write the file.
         //
-        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&_i1, dclass), frname, frname_len, Arg(&_i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, &vrtces[(@base + 2) * 3 - 3], &lnp, &plates[6], spaixd, spaixi);
+        _SpiceLib.DSKW02(&handle, bodyid, surfid, Arg(&__i1, dclass), frname, frname_len, Arg(&__i2, latsys), locpar, &mncor1, &mxcor1, &mncor2, &mxcor2, &mncor3, &mxcor3, &et0, &et1, &lnv, &vrtces[(@base + 2) * 3 - 3], &lnp, &plates[6], spaixd, spaixi);
 
         //
         // Close the file.
         //
-        _SpiceLib.DSKCLS(&handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(&handle, Arg(&__i1, 1));
 
-        _SpiceLib.CHKOUT(_text + 201896 /* "T_TORUS" */, 7);
+        _SpiceLib.CHKOUT(__text + 201896 /* "T_TORUS" */, 7);
         return;
     }
 
@@ -3446,14 +3446,14 @@ public unsafe partial class TestUtil
     private void _T_TORUS_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
     {
         // T_TORUS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_TORUS_core(bodyid, surfid, frname, frname_len, npolyv, ncross, r, rcross, center, normal, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -223,7 +223,7 @@ public unsafe partial class ChronosMain
         // SPICELIB functions.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxitr = 100;
         double et = 0;
         int lsecs = 0;
@@ -233,15 +233,15 @@ public unsafe partial class ChronosMain
         int i = 0;
         int intspd = 0;
         int daysec = 0;
-        byte* _locals = _region.Start + 57568;
+        byte* __locals = _region.Start + 57568;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* time = _locals;
-        byte* ampm = _locals + 24;
-        int _i1 = 0;
+        byte* time = __locals;
+        byte* ampm = __locals + 24;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double scrate_value = *scrate;
         int secoff_value = *secoff;
@@ -255,7 +255,7 @@ public unsafe partial class ChronosMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 12352 /* "LSTMID" */, 6);
+            _SpiceLib.CHKIN(__text + 12352 /* "LSTMID" */, 6);
         }
 
         et = *inpet;
@@ -266,15 +266,15 @@ public unsafe partial class ChronosMain
         //
         if (secoff_value < 0 || secoff_value > intspd)
         {
-            _SpiceLib.SETMSG(_text + 12360 /* "Input offset expressed as count of local seconds must be between 0 and 86400." */, 77);
-            _SpiceLib.SIGERR(_text + 12440 /* "SPICE(BADTIMEOFFSET)" */, 20);
+            _SpiceLib.SETMSG(__text + 12360 /* "Input offset expressed as count of local seconds must be between 0 and 86400." */, 77);
+            _SpiceLib.SIGERR(__text + 12440 /* "SPICE(BADTIMEOFFSET)" */, 20);
         }
 
         //
         // Set initial ET for our iterations depending on whether we need
         // compute ET for nearest, previous, or next given LST.
         //
-        if (IsEqual(mntype, mntype_len, _text + 7552 /* "NEAREST" */, 7))
+        if (IsEqual(mntype, mntype_len, __text + 7552 /* "NEAREST" */, 7))
         {
             //
             // Leave initial ET unchanged and assign non-zero LSECS just to
@@ -282,13 +282,13 @@ public unsafe partial class ChronosMain
             //
             lsecs = 1;
         }
-        else if (IsEqual(mntype, mntype_len, _text + 5704 /* "PREVIOUS" */, 8))
+        else if (IsEqual(mntype, mntype_len, __text + 5704 /* "PREVIOUS" */, 8))
         {
             //
             // Adjust current ET by the number of ET second between current
             // local time and previous desired local time.
             //
-            _SpiceLib.ET2LST(&et, bodyid, lon, _text + 8744 /* "PLANETOCENTRIC" */, 14, &hr, &mn, &sc, time, 24, ampm, 6);
+            _SpiceLib.ET2LST(&et, bodyid, lon, __text + 8744 /* "PLANETOCENTRIC" */, 14, &hr, &mn, &sc, time, 24, ampm, 6);
 
             lsecs = hr * 3600 + mn * 60 + sc - secoff_value;
             if (lsecs < 0)
@@ -298,13 +298,13 @@ public unsafe partial class ChronosMain
 
             et = et - scrate_value * lsecs;
         }
-        else if (IsEqual(mntype, mntype_len, _text + 12464 /* "NEXT" */, 4))
+        else if (IsEqual(mntype, mntype_len, __text + 12464 /* "NEXT" */, 4))
         {
             //
             // Adjust current ET by the number of ET second between current
             // local time and following desired local time.
             //
-            _SpiceLib.ET2LST(&et, bodyid, lon, _text + 8744 /* "PLANETOCENTRIC" */, 14, &hr, &mn, &sc, time, 24, ampm, 6);
+            _SpiceLib.ET2LST(&et, bodyid, lon, __text + 8744 /* "PLANETOCENTRIC" */, 14, &hr, &mn, &sc, time, 24, ampm, 6);
 
             lsecs = intspd - (hr * 3600 + mn * 60 + sc - secoff_value);
             if (lsecs >= intspd)
@@ -319,9 +319,9 @@ public unsafe partial class ChronosMain
             //
             // Unrecognizable MNTYPE. Complain and exit.
             //
-            _SpiceLib.SETMSG(_text + 12472 /* "Cannot recognize specification of the kind of local midnight to compute '#'. Recognizable values are 'NEAREST', 'PREVIOUS' and 'NEXT'." */, 134);
-            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, mntype, mntype_len);
-            _SpiceLib.SIGERR(_text + 12608 /* "SPICE(BADMIDNIGHTTYPE)" */, 22);
+            _SpiceLib.SETMSG(__text + 12472 /* "Cannot recognize specification of the kind of local midnight to compute '#'. Recognizable values are 'NEAREST', 'PREVIOUS' and 'NEXT'." */, 134);
+            _SpiceLib.ERRCH(__text + 416 /* "#" */, 1, mntype, mntype_len);
+            _SpiceLib.SIGERR(__text + 12608 /* "SPICE(BADMIDNIGHTTYPE)" */, 22);
         }
 
         //
@@ -336,7 +336,7 @@ public unsafe partial class ChronosMain
             //
             // Get local time at current ET.
             //
-            _SpiceLib.ET2LST(&et, bodyid, lon, _text + 8744 /* "PLANETOCENTRIC" */, 14, &hr, &mn, &sc, time, 24, ampm, 6);
+            _SpiceLib.ET2LST(&et, bodyid, lon, __text + 8744 /* "PLANETOCENTRIC" */, 14, &hr, &mn, &sc, time, 24, ampm, 6);
 
             //
             // Compute the number of local seconds since last midnight.
@@ -388,9 +388,9 @@ public unsafe partial class ChronosMain
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 12632 /* "More than # iterations in the loop determining local solar time midnight ET." */, 76);
-                    _SpiceLib.ERRINT(_text + 416 /* "#" */, 1, Arg(&_i1, maxitr));
-                    _SpiceLib.SIGERR(_text + 12712 /* "SPICE(TOOMANYITERATIONS)" */, 24);
+                    _SpiceLib.SETMSG(__text + 12632 /* "More than # iterations in the loop determining local solar time midnight ET." */, 76);
+                    _SpiceLib.ERRINT(__text + 416 /* "#" */, 1, Arg(&__i1, maxitr));
+                    _SpiceLib.SIGERR(__text + 12712 /* "SPICE(TOOMANYITERATIONS)" */, 24);
                 }
             }
         }
@@ -400,7 +400,7 @@ public unsafe partial class ChronosMain
         //
         *mnet = et;
 
-        _SpiceLib.CHKOUT(_text + 12352 /* "LSTMID" */, 6);
+        _SpiceLib.CHKOUT(__text + 12352 /* "LSTMID" */, 6);
         return;
     }
 
@@ -408,14 +408,14 @@ public unsafe partial class ChronosMain
     private void _LSTMID_scoped(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
     {
         // LSTMID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LSTMID_core(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

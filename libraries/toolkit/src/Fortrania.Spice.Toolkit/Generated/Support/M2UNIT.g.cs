@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2UNIT()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_M2UNIT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_M2UNIT = __state;
+        return __state;
     }
 
     // $Procedure      M2UNIT ( Determine whether a word is a unit spec )
@@ -159,13 +159,13 @@ public unsafe partial class Support
         //
 
 
-        byte* _state = _state_M2UNIT;
-        if (_state == null)
+        byte* __state = _state_M2UNIT;
+        if (__state == null)
         {
-            _state = _load_M2UNIT();
+            __state = _load_M2UNIT();
         }
-        int* start = (int*)(_state + 0);
-        int* end = (int*)(_state + 4);
+        int* start = (int*)(__state + 0);
+        int* end = (int*)(__state + 4);
         int m2unit = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int start_value = *start;

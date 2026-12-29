@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2HAVE()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_M2HAVE = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_M2HAVE = __state;
+        return __state;
     }
 
     // $Procedure      M2HAVE ( META/2 --- How many matches do we have )
@@ -193,12 +193,12 @@ public unsafe partial class Support
         //
 
 
-        byte* _state = _state_M2HAVE;
-        if (_state == null)
+        byte* __state = _state_M2HAVE;
+        if (__state == null)
         {
-            _state = _load_M2HAVE();
+            __state = _load_M2HAVE();
         }
-        int* size = (int*)(_state + 0);
+        int* size = (int*)(__state + 0);
         int m2have = 0;
 
         //

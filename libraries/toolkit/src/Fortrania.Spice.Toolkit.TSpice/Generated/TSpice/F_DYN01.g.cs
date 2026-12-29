@@ -33,33 +33,33 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DYN01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(3320);
-        byte* abcorr = _state + 0;
-        int* abpair = (int*)(_state + 3176);
-        byte* axdef = _state + 488;
-        byte* basefr = _state + 1448;
-        byte* bodies = _state + 1512;
-        byte* corsys = _state + 1672;
-        double* e = (double*)(_state + 3032);
-        int* otpair = (int*)(_state + 3236);
-        byte* vecdef = _state + 2072;
-        byte* vecfrm = _state + 2392;
-        byte* vecstr = _state + 2792;
-        byte* angstr = _state + 168;
-        byte* units = _state + 1912;
-        int* dims = (int*)(_state + 3216);
-        Assign(abcorr, 15, _text + 5248 /* "NONE" */, 4);
-        Assign(abcorr + 15, 15, _text + 141624 /* "LT" */, 2);
-        Assign(abcorr + 30, 15, _text + 141632 /* "LT+S" */, 4);
-        Assign(abcorr + 45, 15, _text + 141640 /* "XLT" */, 3);
-        Assign(abcorr + 60, 15, _text + 141648 /* "XLT+S" */, 5);
-        Assign(abcorr + 75, 15, _text + 141656 /* "CN" */, 2);
-        Assign(abcorr + 90, 15, _text + 141664 /* "CN+S" */, 4);
-        Assign(abcorr + 105, 15, _text + 141672 /* "XCN" */, 3);
-        Assign(abcorr + 120, 15, _text + 141680 /* "XCN+S" */, 5);
-        Assign(abcorr + 135, 15, _text + 141688 /* "S" */, 1);
-        Assign(abcorr + 150, 15, _text + 141696 /* "XS" */, 2);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(3320);
+        byte* abcorr = __state + 0;
+        int* abpair = (int*)(__state + 3176);
+        byte* axdef = __state + 488;
+        byte* basefr = __state + 1448;
+        byte* bodies = __state + 1512;
+        byte* corsys = __state + 1672;
+        double* e = (double*)(__state + 3032);
+        int* otpair = (int*)(__state + 3236);
+        byte* vecdef = __state + 2072;
+        byte* vecfrm = __state + 2392;
+        byte* vecstr = __state + 2792;
+        byte* angstr = __state + 168;
+        byte* units = __state + 1912;
+        int* dims = (int*)(__state + 3216);
+        Assign(abcorr, 15, __text + 5248 /* "NONE" */, 4);
+        Assign(abcorr + 15, 15, __text + 141624 /* "LT" */, 2);
+        Assign(abcorr + 30, 15, __text + 141632 /* "LT+S" */, 4);
+        Assign(abcorr + 45, 15, __text + 141640 /* "XLT" */, 3);
+        Assign(abcorr + 60, 15, __text + 141648 /* "XLT+S" */, 5);
+        Assign(abcorr + 75, 15, __text + 141656 /* "CN" */, 2);
+        Assign(abcorr + 90, 15, __text + 141664 /* "CN+S" */, 4);
+        Assign(abcorr + 105, 15, __text + 141672 /* "XCN" */, 3);
+        Assign(abcorr + 120, 15, __text + 141680 /* "XCN+S" */, 5);
+        Assign(abcorr + 135, 15, __text + 141688 /* "S" */, 1);
+        Assign(abcorr + 150, 15, __text + 141696 /* "XS" */, 2);
         abpair[0] = 1;
         abpair[1] = 1;
         abpair[2] = 1;
@@ -70,30 +70,30 @@ public unsafe partial class TSpiceMain
         abpair[7] = 3;
         abpair[8] = 4;
         abpair[9] = 4;
-        Assign(axdef, 80, _text + 102152 /* "Z" */, 1);
-        Assign(axdef + 80, 80, _text + 102184 /* "X" */, 1);
-        Assign(axdef + 160, 80, _text + 141704 /* "-x" */, 2);
-        for (var _k = 3; _k < 5; _k++)
+        Assign(axdef, 80, __text + 102152 /* "Z" */, 1);
+        Assign(axdef + 80, 80, __text + 102184 /* "X" */, 1);
+        Assign(axdef + 160, 80, __text + 141704 /* "-x" */, 2);
+        for (var __k = 3; __k < 5; __k++)
         {
-            Assign(axdef + _k * 80, 80, _text + 141712 /* " Y " */, 3);
+            Assign(axdef + __k * 80, 80, __text + 141712 /* " Y " */, 3);
         }
-        Assign(axdef + 400, 80, _text + 141720 /* "-z" */, 2);
-        Assign(axdef + 480, 80, _text + 141728 /* " -  y " */, 6);
-        Assign(axdef + 560, 80, _text + 141736 /* "  X" */, 3);
-        Assign(axdef + 640, 80, _text + 141744 /* " z" */, 2);
-        Assign(axdef + 720, 80, _text + 141752 /* " - x " */, 5);
-        Assign(axdef + 800, 80, _text + 141760 /* "- Z" */, 3);
-        Assign(axdef + 880, 80, _text + 141768 /* " - y " */, 5);
-        Assign(basefr, 32, _text /* "J2000" */, 5);
-        Assign(basefr + 32, 32, _text + 141776 /* "GSE" */, 3);
-        Assign(bodies, 32, _text + 136864 /* "PHOBOS" */, 6);
-        Assign(bodies + 32, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(bodies + 64, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(bodies + 96, 32, _text + 5056 /* "MOON" */, 4);
-        Assign(bodies + 128, 32, _text + 138264 /* "SUN" */, 3);
-        Assign(corsys, 80, _text + 141784 /* "'RECTANGULAR'" */, 13);
-        Assign(corsys + 80, 80, _text + 141800 /* "'LATITUDINAL'" */, 13);
-        Assign(corsys + 160, 80, _text + 141816 /* "'RA/DEC'" */, 8);
+        Assign(axdef + 400, 80, __text + 141720 /* "-z" */, 2);
+        Assign(axdef + 480, 80, __text + 141728 /* " -  y " */, 6);
+        Assign(axdef + 560, 80, __text + 141736 /* "  X" */, 3);
+        Assign(axdef + 640, 80, __text + 141744 /* " z" */, 2);
+        Assign(axdef + 720, 80, __text + 141752 /* " - x " */, 5);
+        Assign(axdef + 800, 80, __text + 141760 /* "- Z" */, 3);
+        Assign(axdef + 880, 80, __text + 141768 /* " - y " */, 5);
+        Assign(basefr, 32, __text /* "J2000" */, 5);
+        Assign(basefr + 32, 32, __text + 141776 /* "GSE" */, 3);
+        Assign(bodies, 32, __text + 136864 /* "PHOBOS" */, 6);
+        Assign(bodies + 32, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(bodies + 64, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(bodies + 96, 32, __text + 5056 /* "MOON" */, 4);
+        Assign(bodies + 128, 32, __text + 138264 /* "SUN" */, 3);
+        Assign(corsys, 80, __text + 141784 /* "'RECTANGULAR'" */, 13);
+        Assign(corsys + 80, 80, __text + 141800 /* "'LATITUDINAL'" */, 13);
+        Assign(corsys + 160, 80, __text + 141816 /* "'RA/DEC'" */, 8);
         e[0] = 1.0;
         e[4] = 1.0;
         e[8] = 1.0;
@@ -117,31 +117,31 @@ public unsafe partial class TSpiceMain
         otpair[17] = 5;
         otpair[18] = 3;
         otpair[19] = 4;
-        Assign(vecdef, 80, _text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24);
-        Assign(vecdef + 80, 80, _text + 141864 /* "TARGET_NEAR_POINT" */, 17);
-        Assign(vecdef + 160, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24);
-        Assign(vecdef + 240, 80, _text + 141920 /* "CONSTANT" */, 8);
-        Assign(vecfrm, 80, _text /* "J2000" */, 5);
-        Assign(vecfrm + 80, 80, _text + 141776 /* "GSE" */, 3);
-        Assign(vecfrm + 160, 80, _text + 141936 /* "PHOBOS_RADIAL" */, 13);
-        Assign(vecfrm + 240, 80, _text + 141952 /* "TARGET_FRAME" */, 12);
-        Assign(vecfrm + 320, 80, _text + 141968 /* "OBSERVER_FRAME" */, 14);
-        Assign(vecstr, 80, _text + 141984 /* "( 1,  0,  1 )" */, 13);
-        Assign(vecstr + 80, 80, _text + 142000 /* "( 1,  1,  0 )" */, 13);
-        Assign(vecstr + 160, 80, _text + 142016 /* "( 0,  1,  1 )" */, 13);
-        Assign(angstr, 80, _text + 142032 /* "-69.761" */, 7);
-        Assign(angstr + 80, 80, _text + 142040 /* " 78.565" */, 7);
-        Assign(angstr + 160, 80, _text + 142048 /* "-1" */, 2);
-        Assign(angstr + 240, 80, _text + 142056 /* " 1" */, 2);
-        Assign(units, 80, _text + 142064 /* "'DEGREES'" */, 9);
-        Assign(units + 80, 80, _text + 142080 /* "'RADIANS'" */, 9);
+        Assign(vecdef, 80, __text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24);
+        Assign(vecdef + 80, 80, __text + 141864 /* "TARGET_NEAR_POINT" */, 17);
+        Assign(vecdef + 160, 80, __text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24);
+        Assign(vecdef + 240, 80, __text + 141920 /* "CONSTANT" */, 8);
+        Assign(vecfrm, 80, __text /* "J2000" */, 5);
+        Assign(vecfrm + 80, 80, __text + 141776 /* "GSE" */, 3);
+        Assign(vecfrm + 160, 80, __text + 141936 /* "PHOBOS_RADIAL" */, 13);
+        Assign(vecfrm + 240, 80, __text + 141952 /* "TARGET_FRAME" */, 12);
+        Assign(vecfrm + 320, 80, __text + 141968 /* "OBSERVER_FRAME" */, 14);
+        Assign(vecstr, 80, __text + 141984 /* "( 1,  0,  1 )" */, 13);
+        Assign(vecstr + 80, 80, __text + 142000 /* "( 1,  1,  0 )" */, 13);
+        Assign(vecstr + 160, 80, __text + 142016 /* "( 0,  1,  1 )" */, 13);
+        Assign(angstr, 80, __text + 142032 /* "-69.761" */, 7);
+        Assign(angstr + 80, 80, __text + 142040 /* " 78.565" */, 7);
+        Assign(angstr + 160, 80, __text + 142048 /* "-1" */, 2);
+        Assign(angstr + 240, 80, __text + 142056 /* " 1" */, 2);
+        Assign(units, 80, __text + 142064 /* "'DEGREES'" */, 9);
+        Assign(units + 80, 80, __text + 142080 /* "'RADIANS'" */, 9);
         dims[0] = 5;
         dims[1] = 2;
         dims[2] = 5;
         dims[3] = 12;
         dims[4] = 12;
-        _state_F_DYN01 = _state;
-        return _state;
+        _state_F_DYN01 = __state;
+        return __state;
     }
 
     // $Procedure F_DYN01 ( Dynamic Frame Test Family 01 )
@@ -486,7 +486,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double dm14 = 1E-14;
         const double dm7 = 1E-07;
         const double dm9 = 1E-09;
@@ -506,79 +506,79 @@ public unsafe partial class TSpiceMain
         const double dm5 = 1E-05;
         const double dm1 = 0.1;
         const double dm10 = 1E-10;
-        byte* _state = _state_F_DYN01;
-        if (_state == null)
+        byte* __state = _state_F_DYN01;
+        if (__state == null)
         {
-            _state = _load_F_DYN01();
+            __state = _load_F_DYN01();
         }
-        byte* abcorr = _state + 0;
-        byte* angstr = _state + 168;
-        byte* axdef = _state + 488;
-        byte* basefr = _state + 1448;
-        byte* bodies = _state + 1512;
-        byte* corsys = _state + 1672;
-        byte* units = _state + 1912;
-        byte* vecdef = _state + 2072;
-        byte* vecfrm = _state + 2392;
-        byte* vecstr = _state + 2792;
-        double* e = (double*)(_state + 3032);
-        double* zr = (double*)(_state + 3104);
-        int* abpair = (int*)(_state + 3176);
-        int* dims = (int*)(_state + 3216);
-        int* otpair = (int*)(_state + 3236);
-        byte* _locals = _region.Start + 1024;
+        byte* abcorr = __state + 0;
+        byte* angstr = __state + 168;
+        byte* axdef = __state + 488;
+        byte* basefr = __state + 1448;
+        byte* bodies = __state + 1512;
+        byte* corsys = __state + 1672;
+        byte* units = __state + 1912;
+        byte* vecdef = __state + 2072;
+        byte* vecfrm = __state + 2392;
+        byte* vecstr = __state + 2792;
+        double* e = (double*)(__state + 3032);
+        double* zr = (double*)(__state + 3104);
+        int* abpair = (int*)(__state + 3176);
+        int* dims = (int*)(__state + 3216);
+        int* otpair = (int*)(__state + 3236);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3864];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3864];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4888;
+        byte* __large = _region.Start + 4888;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[8000];
+            __large = __largeOnStack;
         }
-        byte* axname = _locals + 2196;
-        byte* bframe = _locals + 2276;
-        byte* casmsg = _locals + 2308;
-        byte* center = _locals + 2388;
-        byte* cor = _locals + 2420;
-        byte* deftxt = _large;
-        byte* deftx2 = _large + 4000;
-        byte* frname = _locals + 2435;
-        byte* obs = _locals + 2467;
-        byte* ord = _locals + 2499;
-        byte* pricor = _locals + 2503;
-        byte* prifrm = _locals + 2518;
-        byte* priobs = _locals + 2550;
-        byte* pritrg = _locals + 2582;
-        byte* privdf = _locals + 2614;
-        byte* privf = _locals + 2694;
-        byte* seccor = _locals + 2726;
-        byte* secfrm = _locals + 2741;
-        byte* secobs = _locals + 2773;
-        byte* sectrg = _locals + 2805;
-        byte* secvdf = _locals + 2837;
-        byte* secvf = _locals + 2917;
-        byte* targ = _locals + 2949;
-        byte* tmpstr = _locals + 2981;
-        byte* tokens = _locals + 3061;
-        byte* trgfrm = _locals + 3621;
-        byte* vdf = _locals + 3653;
-        byte* vfr = _locals + 3733;
-        byte* vframe = _locals + 3813;
-        byte* frstem = _locals + 3845;
+        byte* axname = __locals + 2196;
+        byte* bframe = __locals + 2276;
+        byte* casmsg = __locals + 2308;
+        byte* center = __locals + 2388;
+        byte* cor = __locals + 2420;
+        byte* deftxt = __large;
+        byte* deftx2 = __large + 4000;
+        byte* frname = __locals + 2435;
+        byte* obs = __locals + 2467;
+        byte* ord = __locals + 2499;
+        byte* pricor = __locals + 2503;
+        byte* prifrm = __locals + 2518;
+        byte* priobs = __locals + 2550;
+        byte* pritrg = __locals + 2582;
+        byte* privdf = __locals + 2614;
+        byte* privf = __locals + 2694;
+        byte* seccor = __locals + 2726;
+        byte* secfrm = __locals + 2741;
+        byte* secobs = __locals + 2773;
+        byte* sectrg = __locals + 2805;
+        byte* secvdf = __locals + 2837;
+        byte* secvf = __locals + 2917;
+        byte* targ = __locals + 2949;
+        byte* tmpstr = __locals + 2981;
+        byte* tokens = __locals + 3061;
+        byte* trgfrm = __locals + 3621;
+        byte* vdf = __locals + 3653;
+        byte* vfr = __locals + 3733;
+        byte* vframe = __locals + 3813;
+        byte* frstem = __locals + 3845;
         double alt = 0;
         double axsign = 0;
         double clt = 0;
-        double* convec = (double*)_locals;
-        double* cstate = (double*)(_locals + 24);
+        double* convec = (double*)__locals;
+        double* cstate = (double*)(__locals + 24);
         double delta = 0;
         double deterr = 0;
         double dmag = 0;
-        double* drdiff = (double*)(_locals + 72);
+        double* drdiff = (double*)(__locals + 72);
         double drlerr = 0;
-        double* drvblk = (double*)(_locals + 144);
+        double* drvblk = (double*)(__locals + 144);
         double drverr = 0;
         double et = 0;
         double etcorr = 0;
@@ -589,32 +589,32 @@ public unsafe partial class TSpiceMain
         double lt = 0;
         double maxder = 0;
         double nrmerr = 0;
-        double* pos = (double*)(_locals + 216);
-        double* privec = (double*)(_locals + 240);
-        double* r = (double*)(_locals + 264);
-        double* r2 = (double*)(_locals + 336);
-        double* r3 = (double*)(_locals + 408);
-        double* r4 = (double*)(_locals + 480);
-        double* rminus = (double*)(_locals + 552);
-        double* rplus = (double*)(_locals + 624);
-        double* secvec = (double*)(_locals + 696);
-        double* spoint = (double*)(_locals + 720);
-        double* state = (double*)(_locals + 744);
-        double* stobs = (double*)(_locals + 792);
+        double* pos = (double*)(__locals + 216);
+        double* privec = (double*)(__locals + 240);
+        double* r = (double*)(__locals + 264);
+        double* r2 = (double*)(__locals + 336);
+        double* r3 = (double*)(__locals + 408);
+        double* r4 = (double*)(__locals + 480);
+        double* rminus = (double*)(__locals + 552);
+        double* rplus = (double*)(__locals + 624);
+        double* secvec = (double*)(__locals + 696);
+        double* spoint = (double*)(__locals + 720);
+        double* state = (double*)(__locals + 744);
+        double* stobs = (double*)(__locals + 792);
         double tol = 0;
-        double* v = (double*)(_locals + 840);
-        double* vtemp = (double*)(_locals + 864);
-        double* xf2000 = (double*)(_locals + 888);
-        double* xfb2j = (double*)(_locals + 1176);
-        double* xf2 = (double*)(_locals + 1464);
-        double* xform = (double*)(_locals + 1752);
+        double* v = (double*)(__locals + 840);
+        double* vtemp = (double*)(__locals + 864);
+        double* xf2000 = (double*)(__locals + 888);
+        double* xfb2j = (double*)(__locals + 1176);
+        double* xf2 = (double*)(__locals + 1464);
+        double* xform = (double*)(__locals + 1752);
         int axindx = 0;
         int axpair = 0;
         int @case = 0;
         int cent = 0;
         int @class = 0;
         int clssid = 0;
-        int* coords = (int*)(_locals + 2040);
+        int* coords = (int*)(__locals + 2040);
         int coridx = 0;
         int dx = 0;
         int frcode = 0;
@@ -635,48 +635,48 @@ public unsafe partial class TSpiceMain
         int bigerr = 0;
         int found = 0;
         int go = 0;
-        int* iscon = (int*)(_locals + 2060);
-        int* isvel = (int*)(_locals + 2068);
-        int* priblk = (int*)(_locals + 2076);
+        int* iscon = (int*)(__locals + 2060);
+        int* isvel = (int*)(__locals + 2068);
+        int* priblk = (int*)(__locals + 2076);
         int tstdrv = 0;
-        int* secblk = (int*)(_locals + 2136);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int* secblk = (int*)(__locals + 2136);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 142096 /* "F_DYN01" */, 7);
+        _TestUtil.TOPEN(__text + 142096 /* "F_DYN01" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 142104 /* "Create test inputs for comprehensive two-vector test." */, 53);
+        _TestUtil.TCASE(__text + 142104 /* "Create test inputs for comprehensive two-vector test." */, 53);
 
         //
         // Create and load kernels.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TSTPCK(_text + 142176 /* PCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 142176 /* PCK = "test_dyn.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Modify the prime meridian constants for Phobos to
         // make the rotation period deviate more from the orbital
         // period.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 35.06), Arg(&_d2, 100.0), Arg(&_d3, 0.0), v);
-        _SpiceLib.PDPOOL(_text + 142192 /* "BODY401_PM" */, 10, Arg(&_i1, 3), v);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.VPACK(Arg(&__d1, 35.06), Arg(&__d2, 100.0), Arg(&__d3, 0.0), v);
+        _SpiceLib.PDPOOL(__text + 142192 /* "BODY401_PM" */, 10, Arg(&__i1, 3), v);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We'll need to create two non-inertial frames:  one to
@@ -684,62 +684,62 @@ public unsafe partial class TSpiceMain
         // with velocity and constant vectors.  We'll the GSE
         // frame as one and a Mars radial frame as the other.
         //
-        Assign(deftxt, 80, _text + 142208 /* "FRAME_GSE                        =  2399000" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 142256 /* "FRAME_2399000_NAME               = 'GSE'" */, 40);
-        Assign(deftxt + 2 * 80, 80, _text + 142304 /* "FRAME_2399000_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 142344 /* "FRAME_2399000_CLASS_ID           =  2399000" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 142392 /* "FRAME_2399000_CENTER             =  399" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 142432 /* "FRAME_2399000_RELATIVE           = 'J2000'" */, 42);
-        Assign(deftxt + 6 * 80, 80, _text + 142480 /* "FRAME_2399000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 142528 /* "FRAME_2399000_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 142576 /* "FRAME_2399000_PRI_AXIS       = 'X'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 142616 /* "FRAME_2399000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
-        Assign(deftxt + 10 * 80, 80, _text + 142680 /* "FRAME_2399000_PRI_OBSERVER       = 'EARTH'" */, 42);
-        Assign(deftxt + 11 * 80, 80, _text + 142728 /* "FRAME_2399000_PRI_TARGET         = 'SUN'" */, 40);
-        Assign(deftxt + 12 * 80, 80, _text + 142776 /* "FRAME_2399000_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 13 * 80, 80, _text + 142824 /* "FRAME_2399000_SEC_AXIS       = '-Y'" */, 35);
-        Assign(deftxt + 14 * 80, 80, _text + 142864 /* "FRAME_2399000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 15 * 80, 80, _text + 142936 /* "FRAME_2399000_SEC_OBSERVER       = 'SUN'" */, 40);
-        Assign(deftxt + 16 * 80, 80, _text + 142984 /* "FRAME_2399000_SEC_TARGET       = 'EARTH'" */, 40);
-        Assign(deftxt + 17 * 80, 80, _text + 143032 /* "FRAME_2399000_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 18 * 80, 80, _text + 143080 /* "FRAME_2399000_SEC_FRAME          = 'J2000'" */, 42);
-        Assign(deftxt + 19 * 80, 80, _text + 143128 /* "FRAME_2399000_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 142208 /* "FRAME_GSE                        =  2399000" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 142256 /* "FRAME_2399000_NAME               = 'GSE'" */, 40);
+        Assign(deftxt + 2 * 80, 80, __text + 142304 /* "FRAME_2399000_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 142344 /* "FRAME_2399000_CLASS_ID           =  2399000" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 142392 /* "FRAME_2399000_CENTER             =  399" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 142432 /* "FRAME_2399000_RELATIVE           = 'J2000'" */, 42);
+        Assign(deftxt + 6 * 80, 80, __text + 142480 /* "FRAME_2399000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 142528 /* "FRAME_2399000_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 142576 /* "FRAME_2399000_PRI_AXIS       = 'X'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 142616 /* "FRAME_2399000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
+        Assign(deftxt + 10 * 80, 80, __text + 142680 /* "FRAME_2399000_PRI_OBSERVER       = 'EARTH'" */, 42);
+        Assign(deftxt + 11 * 80, 80, __text + 142728 /* "FRAME_2399000_PRI_TARGET         = 'SUN'" */, 40);
+        Assign(deftxt + 12 * 80, 80, __text + 142776 /* "FRAME_2399000_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 13 * 80, 80, __text + 142824 /* "FRAME_2399000_SEC_AXIS       = '-Y'" */, 35);
+        Assign(deftxt + 14 * 80, 80, __text + 142864 /* "FRAME_2399000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 15 * 80, 80, __text + 142936 /* "FRAME_2399000_SEC_OBSERVER       = 'SUN'" */, 40);
+        Assign(deftxt + 16 * 80, 80, __text + 142984 /* "FRAME_2399000_SEC_TARGET       = 'EARTH'" */, 40);
+        Assign(deftxt + 17 * 80, 80, __text + 143032 /* "FRAME_2399000_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 18 * 80, 80, __text + 143080 /* "FRAME_2399000_SEC_FRAME          = 'J2000'" */, 42);
+        Assign(deftxt + 19 * 80, 80, __text + 143128 /* "FRAME_2399000_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the GSE frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define the PHOBOS_RADIAL frame.
         //
-        Assign(deftxt, 80, _text + 143184 /* "FRAME_PHOBOS_RADIAL              =  2401000" */, 43);
-        Assign(deftxt + 1 * 80, 80, _text + 143232 /* "FRAME_2401000_NAME               = 'PHOBOS_RADIAL'" */, 50);
-        Assign(deftxt + 2 * 80, 80, _text + 143288 /* "FRAME_2401000_CLASS              =  5" */, 37);
-        Assign(deftxt + 3 * 80, 80, _text + 143328 /* "FRAME_2401000_CLASS_ID           =  2401000" */, 43);
-        Assign(deftxt + 4 * 80, 80, _text + 143376 /* "FRAME_2401000_CENTER             =  401" */, 39);
-        Assign(deftxt + 5 * 80, 80, _text + 143416 /* "FRAME_2401000_RELATIVE           = 'IAU_MARS'" */, 45);
-        Assign(deftxt + 6 * 80, 80, _text + 143464 /* "FRAME_2401000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
-        Assign(deftxt + 7 * 80, 80, _text + 143512 /* "FRAME_2401000_FAMILY             = 'TWO-VECTOR'" */, 47);
-        Assign(deftxt + 8 * 80, 80, _text + 143560 /* "FRAME_2401000_PRI_AXIS       = 'Z'" */, 34);
-        Assign(deftxt + 9 * 80, 80, _text + 143600 /* "FRAME_2401000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
-        Assign(deftxt + 10 * 80, 80, _text + 143664 /* "FRAME_2401000_PRI_OBSERVER       = 'PHOBOS'" */, 43);
-        Assign(deftxt + 11 * 80, 80, _text + 143712 /* "FRAME_2401000_PRI_TARGET         = 'MARS'" */, 41);
-        Assign(deftxt + 12 * 80, 80, _text + 143760 /* "FRAME_2401000_PRI_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 13 * 80, 80, _text + 143808 /* "FRAME_2401000_SEC_AXIS       = '-X'" */, 35);
-        Assign(deftxt + 14 * 80, 80, _text + 143848 /* "FRAME_2401000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
-        Assign(deftxt + 15 * 80, 80, _text + 143920 /* "FRAME_2401000_SEC_OBSERVER       = 'PHOBOS'" */, 43);
-        Assign(deftxt + 16 * 80, 80, _text + 143968 /* "FRAME_2401000_SEC_TARGET       = 'MARS'" */, 39);
-        Assign(deftxt + 17 * 80, 80, _text + 144008 /* "FRAME_2401000_SEC_ABCORR         = 'NONE'" */, 41);
-        Assign(deftxt + 18 * 80, 80, _text + 144056 /* "FRAME_2401000_SEC_FRAME          = 'J2000'" */, 42);
-        Assign(deftxt + 19 * 80, 80, _text + 144104 /* "FRAME_2401000_ROTATION_STATE       =  'ROTATING'" */, 48);
+        Assign(deftxt, 80, __text + 143184 /* "FRAME_PHOBOS_RADIAL              =  2401000" */, 43);
+        Assign(deftxt + 1 * 80, 80, __text + 143232 /* "FRAME_2401000_NAME               = 'PHOBOS_RADIAL'" */, 50);
+        Assign(deftxt + 2 * 80, 80, __text + 143288 /* "FRAME_2401000_CLASS              =  5" */, 37);
+        Assign(deftxt + 3 * 80, 80, __text + 143328 /* "FRAME_2401000_CLASS_ID           =  2401000" */, 43);
+        Assign(deftxt + 4 * 80, 80, __text + 143376 /* "FRAME_2401000_CENTER             =  401" */, 39);
+        Assign(deftxt + 5 * 80, 80, __text + 143416 /* "FRAME_2401000_RELATIVE           = 'IAU_MARS'" */, 45);
+        Assign(deftxt + 6 * 80, 80, __text + 143464 /* "FRAME_2401000_DEF_STYLE       = 'PARAMETERIZED'" */, 47);
+        Assign(deftxt + 7 * 80, 80, __text + 143512 /* "FRAME_2401000_FAMILY             = 'TWO-VECTOR'" */, 47);
+        Assign(deftxt + 8 * 80, 80, __text + 143560 /* "FRAME_2401000_PRI_AXIS       = 'Z'" */, 34);
+        Assign(deftxt + 9 * 80, 80, __text + 143600 /* "FRAME_2401000_PRI_VECTOR_DEF       = 'OBSERVER_TARGET_POSITION'" */, 63);
+        Assign(deftxt + 10 * 80, 80, __text + 143664 /* "FRAME_2401000_PRI_OBSERVER       = 'PHOBOS'" */, 43);
+        Assign(deftxt + 11 * 80, 80, __text + 143712 /* "FRAME_2401000_PRI_TARGET         = 'MARS'" */, 41);
+        Assign(deftxt + 12 * 80, 80, __text + 143760 /* "FRAME_2401000_PRI_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 13 * 80, 80, __text + 143808 /* "FRAME_2401000_SEC_AXIS       = '-X'" */, 35);
+        Assign(deftxt + 14 * 80, 80, __text + 143848 /* "FRAME_2401000_SEC_VECTOR_DEF       =  'OBSERVER_TARGET_VELOCITY'" */, 64);
+        Assign(deftxt + 15 * 80, 80, __text + 143920 /* "FRAME_2401000_SEC_OBSERVER       = 'PHOBOS'" */, 43);
+        Assign(deftxt + 16 * 80, 80, __text + 143968 /* "FRAME_2401000_SEC_TARGET       = 'MARS'" */, 39);
+        Assign(deftxt + 17 * 80, 80, __text + 144008 /* "FRAME_2401000_SEC_ABCORR         = 'NONE'" */, 41);
+        Assign(deftxt + 18 * 80, 80, __text + 144056 /* "FRAME_2401000_SEC_FRAME          = 'J2000'" */, 42);
+        Assign(deftxt + 19 * 80, 80, __text + 144104 /* "FRAME_2401000_ROTATION_STATE       =  'ROTATING'" */, 48);
 
         //
         // Load the PHOBOS_RADIAL frame definition.
         //
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -747,12 +747,12 @@ public unsafe partial class TSpiceMain
         //
         //      First test:  examine the GSE frame.
         //
-        _TestUtil.TCASE(_text + 144160 /* "Check GSE-to-J2000 frame transformation." */, 40);
+        _TestUtil.TCASE(__text + 144160 /* "Check GSE-to-J2000 frame transformation." */, 40);
 
         et = 10000000.0;
 
-        _SpiceLib.SXFORM(_text + 141776 /* "GSE" */, 3, _text /* "J2000" */, 5, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text + 141776 /* "GSE" */, 3, __text /* "J2000" */, 5, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Perform "sanity checks" on the returned matrix. Make sure the
@@ -762,10 +762,10 @@ public unsafe partial class TSpiceMain
         //
         delta = 1.0;
 
-        _SpiceLib.PXFORM(_text + 141776 /* "GSE" */, 3, _text /* "J2000" */, 5, Arg(&_d1, et - delta), rminus);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.PXFORM(_text + 141776 /* "GSE" */, 3, _text /* "J2000" */, 5, Arg(&_d1, et + delta), rplus);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text + 141776 /* "GSE" */, 3, __text /* "J2000" */, 5, Arg(&__d1, et - delta), rminus);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text + 141776 /* "GSE" */, 3, __text /* "J2000" */, 5, Arg(&__d1, et + delta), rplus);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil._T_XFORM_core(xform, rminus, rplus, &delta, &nrmerr, &deterr, &drverr, &drlerr, drdiff);
 
@@ -774,24 +774,24 @@ public unsafe partial class TSpiceMain
         // determinant error.
         //
         tol = dm14;
-        _TestUtil._CHCKSD_core(_text + 144208 /* "DETERR" */, 6, &deterr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144208 /* "DETERR" */, 6, &deterr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // Check norms of rows and columns in the rotation blocks.
         //
-        _TestUtil._CHCKSD_core(_text + 144216 /* "NRMERR" */, 6, &nrmerr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144216 /* "NRMERR" */, 6, &nrmerr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // Check the absolute derivative error.
         //
         tol = 8 * dm14;
-        _TestUtil._CHCKSD_core(_text + 144224 /* "DRVERR" */, 6, &drverr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144224 /* "DRVERR" */, 6, &drverr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // Check the relative derivative error.
         //
         tol = 0.6 * dm7;
-        _TestUtil._CHCKSD_core(_text + 144232 /* "DRLERR" */, 6, &drlerr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144232 /* "DRLERR" */, 6, &drlerr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -799,12 +799,12 @@ public unsafe partial class TSpiceMain
         //
         //      Second test:  examine the PHOBOS_RADIAL frame.
         //
-        _TestUtil.TCASE(_text + 144240 /* "Check PHOBOS_RADIAL-to-IAU_MARS frame transformation." */, 53);
+        _TestUtil.TCASE(__text + 144240 /* "Check PHOBOS_RADIAL-to-IAU_MARS frame transformation." */, 53);
 
         et = 10000000.0;
 
-        _SpiceLib.SXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Perform "sanity checks" on the returned matrix. Make sure the
@@ -814,10 +814,10 @@ public unsafe partial class TSpiceMain
         //
         delta = 1.0;
 
-        _SpiceLib.PXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, Arg(&_d1, et - delta), rminus);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.PXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, Arg(&_d1, et + delta), rplus);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, Arg(&__d1, et - delta), rminus);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, Arg(&__d1, et + delta), rplus);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil._T_XFORM_core(xform, rminus, rplus, &delta, &nrmerr, &deterr, &drverr, &drlerr, drdiff);
 
@@ -826,24 +826,24 @@ public unsafe partial class TSpiceMain
         // determinant error.
         //
         tol = dm14;
-        _TestUtil._CHCKSD_core(_text + 144208 /* "DETERR" */, 6, &deterr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144208 /* "DETERR" */, 6, &deterr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // Check norms of rows and columns in the rotation blocks.
         //
-        _TestUtil._CHCKSD_core(_text + 144216 /* "NRMERR" */, 6, &nrmerr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144216 /* "NRMERR" */, 6, &nrmerr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // Check the absolute derivative error.
         //
         tol = dm9;
-        _TestUtil._CHCKSD_core(_text + 144224 /* "DRVERR" */, 6, &drverr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144224 /* "DRVERR" */, 6, &drverr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // Check the relative derivative error.
         //
         tol = 5 * dm7;
-        _TestUtil._CHCKSD_core(_text + 144232 /* "DRLERR" */, 6, &drlerr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 144232 /* "DRLERR" */, 6, &drlerr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -851,18 +851,18 @@ public unsafe partial class TSpiceMain
         //
         //      Create an inertial version of the PHOBOS_RADIAL frame.
         //
-        _TestUtil.TCASE(_text + 144296 /* "Test INERTIAL version of PHOBOS_RADIAL frame." */, 45);
+        _TestUtil.TCASE(__text + 144296 /* "Test INERTIAL version of PHOBOS_RADIAL frame." */, 45);
 
-        _SpiceLib.MOVEC(deftxt, 80, Arg(&_i1, 20), deftx2, 80);
+        _SpiceLib.MOVEC(deftxt, 80, Arg(&__i1, 20), deftx2, 80);
 
-        _SpiceLib.REPMC(deftx2 + 19 * 80, 80, _text + 144344 /* KVROTG = "ROTATING" */, 8, _text + 144360 /* KVINRT = "INERTIAL" */, 8, deftx2 + 19 * 80, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.REPMC(deftx2 + 19 * 80, 80, __text + 144344 /* KVROTG = "ROTATING" */, 8, __text + 144360 /* KVINRT = "INERTIAL" */, 8, deftx2 + 19 * 80, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftx2, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftx2, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, &et, xf2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, &et, xf2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compare the PHOBOS_RADIAL to IAU_MARS transformation
@@ -879,7 +879,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil._CHCKAD_core(_text + 144376 /* "Upper left block" */, 16, r2, _text + 3432 /* "~" */, 1, r, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 144376 /* "Upper left block" */, 16, r2, __text + 3432 /* "~" */, 1, r, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
         for (i = 4; i <= 6; i += 1)
         {
@@ -890,25 +890,25 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil._CHCKAD_core(_text + 144400 /* "Lower right block" */, 17, r2, _text + 3432 /* "~" */, 1, r, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 144400 /* "Lower right block" */, 17, r2, __text + 3432 /* "~" */, 1, r, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
         //
         // Check results from PXFORM.
         //
-        _SpiceLib.PXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, &et, r3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, &et, r3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 144424 /* "PXFORM rotation" */, 15, r3, _text + 3432 /* "~" */, 1, r2, Arg(&_i1, 9), Arg(&_d1, dm14), ok);
+        _TestUtil._CHCKAD_core(__text + 144424 /* "PXFORM rotation" */, 15, r3, __text + 3432 /* "~" */, 1, r2, Arg(&__i1, 9), Arg(&__d1, dm14), ok);
 
         //
         // Check the derivative matrix:  when we compose the transformation
         // XF2 with the IAU_MARS-to-J2000 transformation, we should
         // get a result with derivative block zero.
         //
-        _SpiceLib.SXFORM(_text + 126888 /* "IAU_MARS" */, 8, _text /* "J2000" */, 5, &et, xf2000);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SXFORM(__text + 126888 /* "IAU_MARS" */, 8, __text /* "J2000" */, 5, &et, xf2000);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MXMG(xf2000, xf2, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xfb2j);
+        _SpiceLib.MXMG(xf2000, xf2, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xfb2j);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -918,7 +918,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil._CHCKAD_core(_text + 144440 /* "Derivative block" */, 16, r, _text + 3432 /* "~" */, 1, zr, Arg(&_i1, 9), Arg(&_d1, dm16), ok);
+        _TestUtil._CHCKAD_core(__text + 144440 /* "Derivative block" */, 16, r, __text + 3432 /* "~" */, 1, zr, Arg(&__i1, 9), Arg(&__d1, dm16), ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -926,31 +926,31 @@ public unsafe partial class TSpiceMain
         //
         //      Create a frozen version of the PHOBOS_RADIAL frame.
         //
-        _TestUtil.TCASE(_text + 144464 /* "Test FROZEN version of PHOBOS_RADIAL frame." */, 43);
+        _TestUtil.TCASE(__text + 144464 /* "Test FROZEN version of PHOBOS_RADIAL frame." */, 43);
 
         //
         // Expunge the optional ROTATN_STATE keyword from the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 144512 /* "FRAME_2401000_ROTATION_STATE" */, 28);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 144512 /* "FRAME_2401000_ROTATION_STATE" */, 28);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Initialize the frame definition.
         //
-        _SpiceLib.MOVEC(deftxt, 80, Arg(&_i1, 20), deftx2, 80);
+        _SpiceLib.MOVEC(deftxt, 80, Arg(&__i1, 20), deftx2, 80);
 
         //
         // Blank out the ROTATN_STATE assignment for this frame.
         //
-        Assign(deftx2 + 19 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(deftx2 + 19 * 80, 80, __text + 1072 /* " " */, 1);
 
         //
         // Set the freeze epoch equal to 1.E7 seconds past J2000 TDB.
         //
-        Assign(deftx2 + 20 * 80, 80, _text + 144544 /* "FRAME_2401000_FREEZE_EPOCH       = @2000-117/05:46:40" */, 53);
+        Assign(deftx2 + 20 * 80, 80, __text + 144544 /* "FRAME_2401000_FREEZE_EPOCH       = @2000-117/05:46:40" */, 53);
 
-        _SpiceLib.LMPOOL(deftx2, 80, Arg(&_i1, 21));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftx2, 80, Arg(&__i1, 21));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Although we look up XF2 at ET 0.D0, we should get the
@@ -958,9 +958,9 @@ public unsafe partial class TSpiceMain
         // frame at ET 1.E7, except that the derivative block has
         // been zeroed out.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 36), xf2);
-        _SpiceLib.SXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, Arg(&_d1, 0.0), xf2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, 36), xf2);
+        _SpiceLib.SXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, Arg(&__d1, 0.0), xf2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compare the PHOBOS_RADIAL to IAU_MARS transformation
@@ -977,7 +977,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil._CHCKAD_core(_text + 144376 /* "Upper left block" */, 16, r2, _text + 3432 /* "~" */, 1, r, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 144376 /* "Upper left block" */, 16, r2, __text + 3432 /* "~" */, 1, r, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
         for (i = 4; i <= 6; i += 1)
         {
@@ -988,15 +988,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil._CHCKAD_core(_text + 144400 /* "Lower right block" */, 17, r2, _text + 3432 /* "~" */, 1, r, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 144400 /* "Lower right block" */, 17, r2, __text + 3432 /* "~" */, 1, r, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
         //
         // Check results from PXFORM.
         //
-        _SpiceLib.PXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, &et, r3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, &et, r3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 144424 /* "PXFORM rotation" */, 15, r3, _text + 3432 /* "~" */, 1, r2, Arg(&_i1, 9), Arg(&_d1, dm14), ok);
+        _TestUtil._CHCKAD_core(__text + 144424 /* "PXFORM rotation" */, 15, r3, __text + 3432 /* "~" */, 1, r2, Arg(&__i1, 9), Arg(&__d1, dm14), ok);
 
         //
         // Check the derivative matrix:  we should have derivative block
@@ -1010,7 +1010,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil._CHCKAD_core(_text + 144440 /* "Derivative block" */, 16, r, _text + 3432 /* "~" */, 1, zr, Arg(&_i1, 9), Arg(&_d1, dm16), ok);
+        _TestUtil._CHCKAD_core(__text + 144440 /* "Derivative block" */, 16, r, __text + 3432 /* "~" */, 1, zr, Arg(&__i1, 9), Arg(&__d1, dm16), ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1021,29 +1021,29 @@ public unsafe partial class TSpiceMain
         //      Mars-Sun vector. Start with the PHOBOS_RADIAL frame as a
         //      template.
         //
-        _TestUtil.TCASE(_text + 144600 /* "Test FROZEN two-position vector frame." */, 38);
+        _TestUtil.TCASE(__text + 144600 /* "Test FROZEN two-position vector frame." */, 38);
 
         //
         // Initialize the frame definition.
         //
-        _SpiceLib.MOVEC(deftxt, 80, Arg(&_i1, 20), deftx2, 80);
+        _SpiceLib.MOVEC(deftxt, 80, Arg(&__i1, 20), deftx2, 80);
 
         //
         // Blank out the ROTATN_STATE assignment for this frame.
         //
-        Assign(deftx2 + 19 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(deftx2 + 19 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, _text + 141888 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24, _text + 141832 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
-        _SpiceLib.REPMC(deftx2 + 16 * 80, 80, _text + 5176 /* "MARS" */, 4, _text + 138264 /* "SUN" */, 3, deftx2 + 16 * 80, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, __text + 141888 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24, __text + 141832 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
+        _SpiceLib.REPMC(deftx2 + 16 * 80, 80, __text + 5176 /* "MARS" */, 4, __text + 138264 /* "SUN" */, 3, deftx2 + 16 * 80, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set the freeze epoch equal to 1.E7 seconds past J2000 TDB.
         //
-        Assign(deftx2 + 20 * 80, 80, _text + 144544 /* "FRAME_2401000_FREEZE_EPOCH       = @2000-117/05:46:40" */, 53);
+        Assign(deftx2 + 20 * 80, 80, __text + 144544 /* "FRAME_2401000_FREEZE_EPOCH       = @2000-117/05:46:40" */, 53);
 
-        _SpiceLib.LMPOOL(deftx2, 80, Arg(&_i1, 21));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftx2, 80, Arg(&__i1, 21));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Although we look up XF2 at ET 0.D0, we should get the
@@ -1051,9 +1051,9 @@ public unsafe partial class TSpiceMain
         // frame at ET 1.E7, except that the derivative block has
         // been zeroed out.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 36), xf2);
-        _SpiceLib.SXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, Arg(&_d1, 0.0), xf2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, 36), xf2);
+        _SpiceLib.SXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, Arg(&__d1, 0.0), xf2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the upper left rotation block from XF2.
@@ -1069,10 +1069,10 @@ public unsafe partial class TSpiceMain
         //
         // Check results from PXFORM.
         //
-        _SpiceLib.PXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, &et, r3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, &et, r3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 144424 /* "PXFORM rotation" */, 15, r3, _text + 3432 /* "~" */, 1, r2, Arg(&_i1, 9), Arg(&_d1, dm14), ok);
+        _TestUtil._CHCKAD_core(__text + 144424 /* "PXFORM rotation" */, 15, r3, __text + 3432 /* "~" */, 1, r2, Arg(&__i1, 9), Arg(&__d1, dm14), ok);
 
         //
         // Check the derivative matrix:  we should have derivative block
@@ -1086,7 +1086,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _TestUtil._CHCKAD_core(_text + 144440 /* "Derivative block" */, 16, r, _text + 3432 /* "~" */, 1, zr, Arg(&_i1, 9), Arg(&_d1, dm16), ok);
+        _TestUtil._CHCKAD_core(__text + 144440 /* "Derivative block" */, 16, r, __text + 3432 /* "~" */, 1, zr, Arg(&__i1, 9), Arg(&__d1, dm16), ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1097,45 +1097,45 @@ public unsafe partial class TSpiceMain
         //      Phobos-Mars position vector. Start with the PHOBOS_RADIAL frame
         //      as a template.
         //
-        _TestUtil.TCASE(_text + 144640 /* "Test linearly dependent two-position vector frame." */, 50);
+        _TestUtil.TCASE(__text + 144640 /* "Test linearly dependent two-position vector frame." */, 50);
 
         //
         // Initialize the frame definition.
         //
-        _SpiceLib.MOVEC(deftxt, 80, Arg(&_i1, 20), deftx2, 80);
+        _SpiceLib.MOVEC(deftxt, 80, Arg(&__i1, 20), deftx2, 80);
 
         //
         // Blank out the ROTATN_STATE assignment for this frame.
         //
-        Assign(deftx2 + 19 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(deftx2 + 19 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, _text + 141888 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24, _text + 141832 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, __text + 141888 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24, __text + 141832 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftx2, 80, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftx2, 80, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure error is caught by both SXFORM and PXFORM.
         //
-        _SpiceLib.SXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, Arg(&_d1, 0.0), xf2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.SXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, Arg(&__d1, 0.0), xf2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
 
-        _SpiceLib.PXFORM(_text + 141936 /* "PHOBOS_RADIAL" */, 13, _text + 126888 /* "IAU_MARS" */, 8, Arg(&_d1, 0.0), r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.PXFORM(__text + 141936 /* "PHOBOS_RADIAL" */, 13, __text + 126888 /* "IAU_MARS" */, 8, Arg(&__d1, 0.0), r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
 
         //
         // Expunge the optional FREEZE_EPOCH keyword from the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 144696 /* "FRAME_2401000_FREEZE_EPOCH" */, 26);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 144696 /* "FRAME_2401000_FREEZE_EPOCH" */, 26);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Restore the original PHOBOS_RADIAL frame definition.
         //
-        Assign(deftxt + 20 * 80, 80, _text + 1072 /* " " */, 1);
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 21));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        Assign(deftxt + 20 * 80, 80, __text + 1072 /* " " */, 1);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 21));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Proceed to the general test cases.
@@ -1151,7 +1151,7 @@ public unsafe partial class TSpiceMain
         // test.
         //
 
-        ncart = _SpiceLib.PRODAI(dims, Arg(&_i1, ndims));
+        ncart = _SpiceLib.PRODAI(dims, Arg(&__i1, ndims));
 
         //
         // All of the variables initialized here are used for debugging.
@@ -1164,15 +1164,15 @@ public unsafe partial class TSpiceMain
         nskip = 0;
         maxder = 0.0;
 
-        int _last17 = ncart;
-        for (@case = 1; @case <= _last17; @case += 1)
+        int __last17 = ncart;
+        for (@case = 1; @case <= __last17; @case += 1)
         {
             //
             // Find the multi-dimensional coordinates of the current
             // case in the cartesian product of the test input sets.
             //
-            _TestUtil.MULTIX(Arg(&_i1, 1), Arg(&_i2, ndims), dims, &@case, coords);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.MULTIX(Arg(&__i1, 1), Arg(&__i2, ndims), dims, &@case, coords);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set frame definition parameters defined by COORDS.
@@ -1251,7 +1251,7 @@ public unsafe partial class TSpiceMain
                     // The vector is an observer-target position.
                     //
                     Assign(vdf, 80, vecdef, 80);
-                    Assign(vfr, 80, _text + 1072 /* " " */, 1);
+                    Assign(vfr, 80, __text + 1072 /* " " */, 1);
                 }
                 else if (j == 2)
                 {
@@ -1259,7 +1259,7 @@ public unsafe partial class TSpiceMain
                     // The vector is an observer-near point position.
                     //
                     Assign(vdf, 80, vecdef + 1 * 80, 80);
-                    Assign(vfr, 80, _text + 1072 /* " " */, 1);
+                    Assign(vfr, 80, __text + 1072 /* " " */, 1);
                 }
                 else if ((j >= 3) && (j <= 2 + nvecfr))
                 {
@@ -1312,43 +1312,43 @@ public unsafe partial class TSpiceMain
                 //
                 if (iscon[i - 1] != 0)
                 {
-                    if (IsEqual(abcorr + (j - 1) * 15, 15, _text + 141632 /* "LT+S" */, 4))
+                    if (IsEqual(abcorr + (j - 1) * 15, 15, __text + 141632 /* "LT+S" */, 4))
                     {
                         //
                         // Set the correction for this vector to 'LT'
                         //
-                        j = _SpiceLib.ISRCHC(_text + 141624 /* "LT" */, 2, Arg(&_i1, nabcrr), abcorr, 15);
+                        j = _SpiceLib.ISRCHC(__text + 141624 /* "LT" */, 2, Arg(&__i1, nabcrr), abcorr, 15);
                     }
-                    else if (IsEqual(abcorr + (j - 1) * 15, 15, _text + 141640 /* "XLT" */, 3))
+                    else if (IsEqual(abcorr + (j - 1) * 15, 15, __text + 141640 /* "XLT" */, 3))
                     {
                         //
                         // Set the correction for this vector to 'S'
                         //
-                        j = _SpiceLib.ISRCHC(_text + 141688 /* "S" */, 1, Arg(&_i1, nabcrr), abcorr, 15);
+                        j = _SpiceLib.ISRCHC(__text + 141688 /* "S" */, 1, Arg(&__i1, nabcrr), abcorr, 15);
                     }
-                    else if (IsEqual(abcorr + (j - 1) * 15, 15, _text + 141648 /* "XLT+S" */, 5))
+                    else if (IsEqual(abcorr + (j - 1) * 15, 15, __text + 141648 /* "XLT+S" */, 5))
                     {
                         //
                         // Set the correction for this vector to 'XS'
                         //
-                        j = _SpiceLib.ISRCHC(_text + 141696 /* "XS" */, 2, Arg(&_i1, nabcrr), abcorr, 15);
+                        j = _SpiceLib.ISRCHC(__text + 141696 /* "XS" */, 2, Arg(&__i1, nabcrr), abcorr, 15);
                     }
-                    else if (IsEqual(abcorr + (j - 1) * 15, 15, _text + 5248 /* "NONE" */, 4))
+                    else if (IsEqual(abcorr + (j - 1) * 15, 15, __text + 5248 /* "NONE" */, 4))
                     {
                         //
                         // Set the correction for this vector to 'NONE'
                         //
-                        j = _SpiceLib.ISRCHC(_text + 5248 /* "NONE" */, 4, Arg(&_i1, nabcrr), abcorr, 15);
+                        j = _SpiceLib.ISRCHC(__text + 5248 /* "NONE" */, 4, Arg(&__i1, nabcrr), abcorr, 15);
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 144728 /* "Unexpected aberration correction # was encountered when mapping correction for constant vector #.Case is #." */, 107);
-                        _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, abcorr + (j - 1) * 15, 15);
-                        _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                        _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &@case);
-                        _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                        _SpiceLib.SETMSG(__text + 144728 /* "Unexpected aberration correction # was encountered when mapping correction for constant vector #.Case is #." */, 107);
+                        _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, abcorr + (j - 1) * 15, 15);
+                        _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &i);
+                        _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &@case);
+                        _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
 
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         return;
                     }
@@ -1416,7 +1416,7 @@ public unsafe partial class TSpiceMain
             // and target are from the set { Phobos, Mars } for both
             // vectors.
             //
-            if ((IsEqual(prifrm, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) || (IsEqual(secfrm, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)))
+            if ((IsEqual(prifrm, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)) || (IsEqual(secfrm, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)))
             {
                 //
                 // Note: this code must change if the observer-target pairs
@@ -1432,7 +1432,7 @@ public unsafe partial class TSpiceMain
             // Similar problem for the earth and sun when the velocity
             // frame is GSE:
             //
-            if ((IsEqual(prifrm, 32, _text + 141776 /* "GSE" */, 3)) || (IsEqual(secfrm, 32, _text + 141776 /* "GSE" */, 3)))
+            if ((IsEqual(prifrm, 32, __text + 141776 /* "GSE" */, 3)) || (IsEqual(secfrm, 32, __text + 141776 /* "GSE" */, 3)))
             {
                 //
                 // Note: this code must change if the observer-target pairs
@@ -1473,14 +1473,14 @@ public unsafe partial class TSpiceMain
                 //
                 // First comes the frame name-to-frame code assignment.
                 //
-                Assign(frname, 32, _text + 144840 /* "TWOVEC_DYN_FRAME" */, 16);
+                Assign(frname, 32, __text + 144840 /* "TWOVEC_DYN_FRAME" */, 16);
                 frcode = -2000000000;
 
-                Assign(deftxt, 80, _text + 144864 /* "FRAME_#          = #" */, 20);
-                _SpiceLib.REPMC(deftxt, 80, _text + 1000 /* "#" */, 1, frname, 32, deftxt, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _SpiceLib.REPMI(deftxt, 80, _text + 1000 /* "#" */, 1, &frcode, deftxt, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(deftxt, 80, __text + 144864 /* "FRAME_#          = #" */, 20);
+                _SpiceLib.REPMC(deftxt, 80, __text + 1000 /* "#" */, 1, frname, 32, deftxt, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(deftxt, 80, __text + 1000 /* "#" */, 1, &frcode, deftxt, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // We'll use the kernel variable name "stem"
@@ -1490,63 +1490,63 @@ public unsafe partial class TSpiceMain
                 // repeatedly, so instead of making thousands of REPMI
                 // calls, we just create this stem here.
                 //
-                _SpiceLib.REPMI(_text + 144888 /* "FRAME_#_" */, 8, _text + 1000 /* "#" */, 1, &frcode, frstem, 18);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(__text + 144888 /* "FRAME_#_" */, 8, __text + 1000 /* "#" */, 1, &frcode, frstem, 18);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                Concat(deftxt + 1 * 80, 80).Add(frstem, 18).Add(_text + 144904 /* "NAME             = '#'" */, 22).Pad();
-                _SpiceLib.REPMC(deftxt + 1 * 80, 80, _text + 1000 /* "#" */, 1, frname, 32, deftxt + 1 * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Concat(deftxt + 1 * 80, 80).Add(frstem, 18).Add(__text + 144904 /* "NAME             = '#'" */, 22).Pad();
+                _SpiceLib.REPMC(deftxt + 1 * 80, 80, __text + 1000 /* "#" */, 1, frname, 32, deftxt + 1 * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Frame class and class ID come next.
                 //
-                Concat(deftxt + 2 * 80, 80).Add(frstem, 18).Add(_text + 144928 /* "CLASS            = 5" */, 20).Pad();
+                Concat(deftxt + 2 * 80, 80).Add(frstem, 18).Add(__text + 144928 /* "CLASS            = 5" */, 20).Pad();
 
-                Concat(deftxt + 3 * 80, 80).Add(frstem, 18).Add(_text + 144952 /* "CLASS_ID         = #" */, 20).Pad();
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _SpiceLib.REPMI(deftxt + 3 * 80, 80, _text + 1000 /* "#" */, 1, &frcode, deftxt + 3 * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Concat(deftxt + 3 * 80, 80).Add(frstem, 18).Add(__text + 144952 /* "CLASS_ID         = #" */, 20).Pad();
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(deftxt + 3 * 80, 80, __text + 1000 /* "#" */, 1, &frcode, deftxt + 3 * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // The frame center is always the primary vector's
                 // observer, for now.  The center must be specified
                 // via a code.
                 //
-                Concat(deftxt + 4 * 80, 80).Add(frstem, 18).Add(_text + 144976 /* "CENTER           = #" */, 20).Pad();
+                Concat(deftxt + 4 * 80, 80).Add(frstem, 18).Add(__text + 144976 /* "CENTER           = #" */, 20).Pad();
 
                 _SpiceLib.BODN2C(priobs, 32, &j, &found);
 
                 if (!(found != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 145000 /* "No ID code for #." */, 17);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, priobs, 32);
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.SETMSG(__text + 145000 /* "No ID code for #." */, 17);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, priobs, 32);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                 }
 
-                _SpiceLib.REPMI(deftxt + 4 * 80, 80, _text + 1000 /* "#" */, 1, &j, deftxt + 4 * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(deftxt + 4 * 80, 80, __text + 1000 /* "#" */, 1, &j, deftxt + 4 * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Set the base frame.
                 //
-                Concat(deftxt + 5 * 80, 80).Add(frstem, 18).Add(_text + 145024 /* "RELATIVE         = '#'" */, 22).Pad();
-                _SpiceLib.REPMC(deftxt + 5 * 80, 80, _text + 1000 /* "#" */, 1, bframe, 32, deftxt + 5 * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Concat(deftxt + 5 * 80, 80).Add(frstem, 18).Add(__text + 145024 /* "RELATIVE         = '#'" */, 22).Pad();
+                _SpiceLib.REPMC(deftxt + 5 * 80, 80, __text + 1000 /* "#" */, 1, bframe, 32, deftxt + 5 * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Set the frame definition style and family.
                 //
-                Concat(deftxt + 6 * 80, 80).Add(frstem, 18).Add(_text + 145048 /* "DEF_STYLE       = 'PARAMETERIZED'" */, 33).Pad();
-                _SpiceLib.REPMI(deftxt + 6 * 80, 80, _text + 1000 /* "#" */, 1, &frcode, deftxt + 6 * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Concat(deftxt + 6 * 80, 80).Add(frstem, 18).Add(__text + 145048 /* "DEF_STYLE       = 'PARAMETERIZED'" */, 33).Pad();
+                _SpiceLib.REPMI(deftxt + 6 * 80, 80, __text + 1000 /* "#" */, 1, &frcode, deftxt + 6 * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                Concat(deftxt + 7 * 80, 80).Add(frstem, 18).Add(_text + 145088 /* "FAMILY             = 'TWO-VECTOR'" */, 33).Pad();
-                _SpiceLib.REPMI(deftxt + 7 * 80, 80, _text + 1000 /* "#" */, 1, &frcode, deftxt + 7 * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Concat(deftxt + 7 * 80, 80).Add(frstem, 18).Add(__text + 145088 /* "FAMILY             = 'TWO-VECTOR'" */, 33).Pad();
+                _SpiceLib.REPMI(deftxt + 7 * 80, 80, __text + 1000 /* "#" */, 1, &frcode, deftxt + 7 * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                Concat(deftxt + 8 * 80, 80).Add(frstem, 18).Add(_text + 145128 /* "ROTATION_STATE       =  'ROTATING'" */, 34).Pad();
-                _SpiceLib.REPMI(deftxt + 8 * 80, 80, _text + 1000 /* "#" */, 1, &frcode, deftxt + 8 * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Concat(deftxt + 8 * 80, 80).Add(frstem, 18).Add(__text + 145128 /* "ROTATION_STATE       =  'ROTATING'" */, 34).Pad();
+                _SpiceLib.REPMI(deftxt + 8 * 80, 80, __text + 1000 /* "#" */, 1, &frcode, deftxt + 8 * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Create definition assignments for the primary and secondary
@@ -1563,9 +1563,9 @@ public unsafe partial class TSpiceMain
                 // so we don't end up with residual values from other test
                 // cases in these names.
                 //
-                Assign(privf, 32, _text + 1072 /* " " */, 1);
-                Assign(secvf, 32, _text + 1072 /* " " */, 1);
-                Assign(vframe, 32, _text + 1072 /* " " */, 1);
+                Assign(privf, 32, __text + 1072 /* " " */, 1);
+                Assign(secvf, 32, __text + 1072 /* " " */, 1);
+                Assign(vframe, 32, __text + 1072 /* " " */, 1);
 
                 for (i = 1; i <= 2; i += 1)
                 {
@@ -1575,7 +1575,7 @@ public unsafe partial class TSpiceMain
                         // On the first pass, set up definitions for the
                         // primary vector.
                         //
-                        Assign(ord, 4, _text + 145168 /* "PRI_" */, 4);
+                        Assign(ord, 4, __text + 145168 /* "PRI_" */, 4);
                         Assign(vdf, 80, privdf, 80);
                         Assign(vfr, 80, prifrm, 32);
                         Assign(cor, 15, pricor, 15);
@@ -1588,7 +1588,7 @@ public unsafe partial class TSpiceMain
                         // On the second pass, set up definitions for the
                         // secondary vector.
                         //
-                        Assign(ord, 4, _text + 145176 /* "SEC_" */, 4);
+                        Assign(ord, 4, __text + 145176 /* "SEC_" */, 4);
                         Assign(vdf, 80, secvdf, 80);
                         Assign(vfr, 80, secfrm, 32);
                         Assign(cor, 15, seccor, 15);
@@ -1600,48 +1600,48 @@ public unsafe partial class TSpiceMain
                     // Identify the axis { +/-X, +/-Y, +/-Z } associated
                     // with the current vector.
                     //
-                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145184 /* "AXIS         = '#'" */, 18).Pad();
+                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145184 /* "AXIS         = '#'" */, 18).Pad();
 
-                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, _text + 1000 /* "#" */, 1, axdef + (i + axpair * 2 - 3) * 80, 80, deftxt + (dx - 1) * 80, 80);
+                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, __text + 1000 /* "#" */, 1, axdef + (i + axpair * 2 - 3) * 80, 80, deftxt + (dx - 1) * 80, 80);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dx = dx + 1;
 
                     //
                     // Set the current vector definition.
                     //
-                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145208 /* "VECTOR_DEF     = '#'" */, 20).Pad();
-                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, _text + 1000 /* "#" */, 1, vdf, 80, deftxt + (dx - 1) * 80, 80);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145208 /* "VECTOR_DEF     = '#'" */, 20).Pad();
+                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, __text + 1000 /* "#" */, 1, vdf, 80, deftxt + (dx - 1) * 80, 80);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dx = dx + 1;
 
                     //
                     // Set the current vector observer.
                     //
-                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145232 /* "OBSERVER     = '#'" */, 18).Pad();
-                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, _text + 1000 /* "#" */, 1, obs, 32, deftxt + (dx - 1) * 80, 80);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145232 /* "OBSERVER     = '#'" */, 18).Pad();
+                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, __text + 1000 /* "#" */, 1, obs, 32, deftxt + (dx - 1) * 80, 80);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dx = dx + 1;
 
                     //
                     // Set the current vector target.  Constant vectors
                     // don't have targets.
                     //
-                    if (!IsEqual(vdf, 80, _text + 141920 /* "CONSTANT" */, 8))
+                    if (!IsEqual(vdf, 80, __text + 141920 /* "CONSTANT" */, 8))
                     {
-                        Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145256 /* "TARGET     = '#'" */, 16).Pad();
-                        _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, _text + 1000 /* "#" */, 1, targ, 32, deftxt + (dx - 1) * 80, 80);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145256 /* "TARGET     = '#'" */, 16).Pad();
+                        _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, __text + 1000 /* "#" */, 1, targ, 32, deftxt + (dx - 1) * 80, 80);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dx = dx + 1;
                     }
 
                     //
                     // Set the current vector's aberration correction.
                     //
-                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145280 /* "ABCORR     = '#'" */, 16).Pad();
+                    Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145280 /* "ABCORR     = '#'" */, 16).Pad();
 
-                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, _text + 1000 /* "#" */, 1, cor, 15, deftxt + (dx - 1) * 80, 80);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, __text + 1000 /* "#" */, 1, cor, 15, deftxt + (dx - 1) * 80, 80);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dx = dx + 1;
 
                     //
@@ -1649,45 +1649,45 @@ public unsafe partial class TSpiceMain
                     // Velocity vectors and constant vectors have associated
                     // frames.
                     //
-                    if ((IsEqual(vdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)) || (IsEqual(vdf, 80, _text + 141920 /* "CONSTANT" */, 8)))
+                    if ((IsEqual(vdf, 80, __text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)) || (IsEqual(vdf, 80, __text + 141920 /* "CONSTANT" */, 8)))
                     {
-                        if ((IsEqual(vfr, 80, _text /* "J2000" */, 5)) || (IsEqual(vfr, 80, _text + 136560 /* "IAU_JUPITER" */, 11)) || (IsEqual(vfr, 80, _text + 141776 /* "GSE" */, 3)) || (IsEqual(vfr, 80, _text + 132376 /* "IAU_PHOBOS" */, 10)) || (IsEqual(vfr, 80, _text + 141936 /* "PHOBOS_RADIAL" */, 13)))
+                        if ((IsEqual(vfr, 80, __text /* "J2000" */, 5)) || (IsEqual(vfr, 80, __text + 136560 /* "IAU_JUPITER" */, 11)) || (IsEqual(vfr, 80, __text + 141776 /* "GSE" */, 3)) || (IsEqual(vfr, 80, __text + 132376 /* "IAU_PHOBOS" */, 10)) || (IsEqual(vfr, 80, __text + 141936 /* "PHOBOS_RADIAL" */, 13)))
                         {
                             Assign(vframe, 32, vfr, 80);
                         }
-                        else if (IsEqual(vfr, 80, _text + 145304 /* "BASE_FRAME" */, 10))
+                        else if (IsEqual(vfr, 80, __text + 145304 /* "BASE_FRAME" */, 10))
                         {
                             Assign(vframe, 32, bframe, 32);
                         }
-                        else if (IsEqual(vfr, 80, _text + 141968 /* "OBSERVER_FRAME" */, 14))
+                        else if (IsEqual(vfr, 80, __text + 141968 /* "OBSERVER_FRAME" */, 14))
                         {
                             _SpiceLib.CNMFRM(obs, 32, &vfcode, vframe, 32, &found);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             if (!(found != 0))
                             {
-                                _SpiceLib.SETMSG(_text + 145320 /* "No frame info for #." */, 20);
-                                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, obs, 32);
-                                _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                                _SpiceLib.SETMSG(__text + 145320 /* "No frame info for #." */, 20);
+                                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, obs, 32);
+                                _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                             }
                         }
-                        else if (IsEqual(vfr, 80, _text + 141952 /* "TARGET_FRAME" */, 12))
+                        else if (IsEqual(vfr, 80, __text + 141952 /* "TARGET_FRAME" */, 12))
                         {
                             _SpiceLib.CNMFRM(targ, 32, &vfcode, vframe, 32, &found);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             if (!(found != 0))
                             {
-                                _SpiceLib.SETMSG(_text + 145320 /* "No frame info for #." */, 20);
-                                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, targ, 32);
-                                _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                                _SpiceLib.SETMSG(__text + 145320 /* "No frame info for #." */, 20);
+                                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, targ, 32);
+                                _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                             }
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 145344 /* "Unexpected velocity frame token: #" */, 34);
-                            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, vfr, 80);
-                            _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                            _SpiceLib.SETMSG(__text + 145344 /* "Unexpected velocity frame token: #" */, 34);
+                            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, vfr, 80);
+                            _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                         }
 
                         //
@@ -1702,10 +1702,10 @@ public unsafe partial class TSpiceMain
                             Assign(secvf, 32, vframe, 32);
                         }
 
-                        Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145384 /* "FRAME        = '#'" */, 18).Pad();
+                        Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145384 /* "FRAME        = '#'" */, 18).Pad();
 
-                        _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, _text + 1000 /* "#" */, 1, vframe, 32, deftxt + (dx - 1) * 80, 80);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _SpiceLib.REPMC(deftxt + (dx - 1) * 80, 80, __text + 1000 /* "#" */, 1, vframe, 32, deftxt + (dx - 1) * 80, 80);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dx = dx + 1;
                     }
 
@@ -1738,7 +1738,7 @@ public unsafe partial class TSpiceMain
                     //
                     //
                     //
-                    if (IsEqual(vdf, 80, _text + 141920 /* "CONSTANT" */, 8))
+                    if (IsEqual(vdf, 80, __text + 141920 /* "CONSTANT" */, 8))
                     {
                         if (i == 1)
                         {
@@ -1758,12 +1758,12 @@ public unsafe partial class TSpiceMain
                             //
                             sysidx = 1;
 
-                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145408 /* "SPEC         = " */, 15).Add(corsys + (sysidx - 1) * 80, 80).Pad();
+                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145408 /* "SPEC         = " */, 15).Add(corsys + (sysidx - 1) * 80, 80).Pad();
                             dx = dx + 1;
 
-                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145424 /* "VECTOR       = " */, 15).Pad();
+                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145424 /* "VECTOR       = " */, 15).Pad();
 
-                            _SpiceLib.SUFFIX(vecstr + (j - 1) * 80, 80, Arg(&_i1, 1), deftxt + (dx - 1) * 80, 80);
+                            _SpiceLib.SUFFIX(vecstr + (j - 1) * 80, 80, Arg(&__i1, 1), deftxt + (dx - 1) * 80, 80);
                             dx = dx + 1;
 
                             //
@@ -1774,13 +1774,13 @@ public unsafe partial class TSpiceMain
                             // left of the left parenthesis), so start with
                             // token #2.
                             //
-                            _SpiceLib.LPARSM(vecstr + (j - 1) * 80, 80, _text + 145440 /* "()," */, 3, Arg(&_i1, 7), &n, tokens, 80);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _SpiceLib.LPARSM(vecstr + (j - 1) * 80, 80, __text + 145440 /* "()," */, 3, Arg(&__i1, 7), &n, tokens, 80);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             for (l = 2; l <= 4; l += 1)
                             {
                                 _SpiceLib.PRSDP(tokens + (l - 1) * 80, 80, &convec[l - 1 - 1]);
-                                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             }
                         }
                         else
@@ -1804,7 +1804,7 @@ public unsafe partial class TSpiceMain
                                 sysidx = 3;
                             }
 
-                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145408 /* "SPEC         = " */, 15).Add(corsys + (sysidx - 1) * 80, 80).Pad();
+                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145408 /* "SPEC         = " */, 15).Add(corsys + (sysidx - 1) * 80, 80).Pad();
                             dx = dx + 1;
 
                             //
@@ -1812,63 +1812,63 @@ public unsafe partial class TSpiceMain
                             //
                             k = j - 3;
 
-                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145448 /* "UNITS        = " */, 15).Add(units + (k - 1) * 80, 80).Pad();
+                            Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145448 /* "UNITS        = " */, 15).Add(units + (k - 1) * 80, 80).Pad();
                             dx = dx + 1;
 
                             if (j == 4)
                             {
-                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145464 /* "LONGITUDE    = " */, 15).Pad();
+                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145464 /* "LONGITUDE    = " */, 15).Pad();
                             }
                             else
                             {
-                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145480 /* "RA           = " */, 15).Pad();
+                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145480 /* "RA           = " */, 15).Pad();
                             }
 
-                            _SpiceLib.SUFFIX(angstr + (k * 2 - 2) * 80, 80, Arg(&_i1, 1), deftxt + (dx - 1) * 80, 80);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _SpiceLib.SUFFIX(angstr + (k * 2 - 2) * 80, 80, Arg(&__i1, 1), deftxt + (dx - 1) * 80, 80);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             //
                             // Save the longitude as a d.p. number.
                             //
                             _SpiceLib.PRSDP(angstr + (k * 2 - 2) * 80, 80, &lon0);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             dx = dx + 1;
 
                             if (j == 4)
                             {
-                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145496 /* "LATITUDE     = " */, 15).Pad();
+                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145496 /* "LATITUDE     = " */, 15).Pad();
                             }
                             else
                             {
-                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(_text + 145512 /* "DEC          = " */, 15).Pad();
+                                Concat(deftxt + (dx - 1) * 80, 80).Add(frstem, 18).Add(ord, 4).Add(__text + 145512 /* "DEC          = " */, 15).Pad();
                             }
 
-                            _SpiceLib.SUFFIX(angstr + (k * 2 - 1) * 80, 80, Arg(&_i1, 1), deftxt + (dx - 1) * 80, 80);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _SpiceLib.SUFFIX(angstr + (k * 2 - 1) * 80, 80, Arg(&__i1, 1), deftxt + (dx - 1) * 80, 80);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             dx = dx + 1;
 
                             //
                             // Save the latitude as a d.p. number.
                             //
                             _SpiceLib.PRSDP(angstr + (k * 2 - 1) * 80, 80, &lat0);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             //
                             // Convert the numeric lat/lon values to radians.
                             //
-                            _SpiceLib.CMPRSS(_text + 116648 /* "'" */, 1, Arg(&_i1, 0), units + (k - 1) * 80, 80, tmpstr, 80);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _SpiceLib.CMPRSS(__text + 116648 /* "'" */, 1, Arg(&__i1, 0), units + (k - 1) * 80, 80, tmpstr, 80);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                            _SpiceLib.CONVRT(&lat0, tmpstr, 80, _text + 808 /* KVRADN = "RADIANS" */, 7, &lat);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                            _SpiceLib.CONVRT(&lon0, tmpstr, 80, _text + 808 /* KVRADN = "RADIANS" */, 7, &lon);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _SpiceLib.CONVRT(&lat0, tmpstr, 80, __text + 808 /* KVRADN = "RADIANS" */, 7, &lat);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                            _SpiceLib.CONVRT(&lon0, tmpstr, 80, __text + 808 /* KVRADN = "RADIANS" */, 7, &lon);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             //
                             // Produce a d.p. constant vector.
                             //
-                            _SpiceLib.LATREC(Arg(&_d1, 1.0), &lon, &lat, convec);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _SpiceLib.LATREC(Arg(&__d1, 1.0), &lon, &lat, convec);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         }
 
                         //
@@ -1889,8 +1889,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Enter the frame definition into the kernel pool.
                 //
-                _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, dx - 1));
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, dx - 1));
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 //            Here's where the testing begins.
@@ -1898,8 +1898,8 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                _SpiceLib.REPMI(_text + 145528 /* "SXFORM test number #.  Test results against those from PXFORM." */, 62, _text + 1000 /* "#" */, 1, &@case, casmsg, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(__text + 145528 /* "SXFORM test number #.  Test results against those from PXFORM." */, 62, __text + 1000 /* "#" */, 1, &@case, casmsg, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 _TestUtil.TCASE(casmsg, 80);
 
                 //
@@ -1910,7 +1910,7 @@ public unsafe partial class TSpiceMain
                 // WRITE (*,*) 'F_DYN01:  SXFORM CALL <<<<<<<<<<<<<<<<<<'
 
                 _SpiceLib.SXFORM(frname, 32, bframe, 32, &et, xform);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // IF ( .NOT. OK ) THEN
@@ -1925,7 +1925,7 @@ public unsafe partial class TSpiceMain
                 // WRITE (*,*) 'F_DYN01:  DONE <<<<<<<<<<<<<<<<<<'
 
                 _SpiceLib.PXFORM(frname, 32, bframe, 32, &et, r);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Extract the derivative block from XFORM into DRVBLK.
@@ -1940,7 +1940,7 @@ public unsafe partial class TSpiceMain
                     }
                 }
 
-                dmag = _SpiceLib.VNORMG(drvblk, Arg(&_i1, 9));
+                dmag = _SpiceLib.VNORMG(drvblk, Arg(&__i1, 9));
 
                 //
                 // Extract the rotation block from XFORM into R2.
@@ -1953,7 +1953,7 @@ public unsafe partial class TSpiceMain
                     }
                 }
 
-                _TestUtil._CHCKAD_core(_text + 145592 /* "SXFORM vs PXFORM" */, 16, r2, _text + 3432 /* "~" */, 1, r, Arg(&_i1, 9), Arg(&_d1, dm12), ok);
+                _TestUtil._CHCKAD_core(__text + 145592 /* "SXFORM vs PXFORM" */, 16, r2, __text + 3432 /* "~" */, 1, r, Arg(&__i1, 9), Arg(&__d1, dm12), ok);
 
                 //
                 // These statements may be useful for debugging.
@@ -1985,10 +1985,10 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                _SpiceLib.REPMI(_text + 145616 /* "PXFORM test number #.  Primary vector def = #." */, 46, _text + 1000 /* "#" */, 1, &@case, casmsg, 80);
-                _SpiceLib.REPMC(casmsg, 80, _text + 1000 /* "#" */, 1, privdf, 80, casmsg, 80);
+                _SpiceLib.REPMI(__text + 145616 /* "PXFORM test number #.  Primary vector def = #." */, 46, __text + 1000 /* "#" */, 1, &@case, casmsg, 80);
+                _SpiceLib.REPMC(casmsg, 80, __text + 1000 /* "#" */, 1, privdf, 80, casmsg, 80);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 _TestUtil.TCASE(casmsg, 80);
 
                 //
@@ -1996,7 +1996,7 @@ public unsafe partial class TSpiceMain
                 //
                 Assign(axname, 80, axdef + (axpair * 2 - 2) * 80, 80);
 
-                if (Index(axname, 80, _text + 124168 /* "-" */, 1) > 0)
+                if (Index(axname, 80, __text + 124168 /* "-" */, 1) > 0)
                 {
                     axsign = -1.0;
                 }
@@ -2005,13 +2005,13 @@ public unsafe partial class TSpiceMain
                     axsign = 1.0;
                 }
 
-                _SpiceLib.CMPRSS(_text + 124168 /* "-" */, 1, Arg(&_i1, 0), axname, 80, axname, 80);
+                _SpiceLib.CMPRSS(__text + 124168 /* "-" */, 1, Arg(&__i1, 0), axname, 80, axname, 80);
 
-                if (_SpiceLib.EQSTR(axname, 80, _text + 102184 /* "X" */, 1))
+                if (_SpiceLib.EQSTR(axname, 80, __text + 102184 /* "X" */, 1))
                 {
                     axindx = 1;
                 }
-                else if (_SpiceLib.EQSTR(axname, 80, _text + 145664 /* "Y" */, 1))
+                else if (_SpiceLib.EQSTR(axname, 80, __text + 145664 /* "Y" */, 1))
                 {
                     axindx = 2;
                 }
@@ -2026,13 +2026,13 @@ public unsafe partial class TSpiceMain
                 // frame.  The vector should match the current axis
                 // specification for the primary defining vector.
                 //
-                if (IsEqual(privdf, 80, _text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24))
+                if (IsEqual(privdf, 80, __text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24))
                 {
-                    _SpiceLib.SPKPOS(pritrg, 32, &et, _text /* "J2000" */, 5, pricor, 15, priobs, 32, v, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.SPKPOS(pritrg, 32, &et, __text /* "J2000" */, 5, pricor, 15, priobs, 32, v, &lt);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r2, v, vtemp);
                     _SpiceLib.VSCL(&axsign, vtemp, v);
@@ -2041,14 +2041,14 @@ public unsafe partial class TSpiceMain
                     //
                     // PRIVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145672 /* "PRIVEC" */, 6, privec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145672 /* "PRIVEC" */, 6, privec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
-                else if (IsEqual(privdf, 80, _text + 141864 /* "TARGET_NEAR_POINT" */, 17))
+                else if (IsEqual(privdf, 80, __text + 141864 /* "TARGET_NEAR_POINT" */, 17))
                 {
                     //
                     // Find the specified near point.
                     //
-                    _SpiceLib.SUBPT(_text + 145680 /* "NEAR POINT" */, 10, pritrg, 32, &et, pricor, 15, priobs, 32, spoint, &alt);
+                    _SpiceLib.SUBPT(__text + 145680 /* "NEAR POINT" */, 10, pritrg, 32, &et, pricor, 15, priobs, 32, spoint, &alt);
 
                     //
                     // We actually need to use the position transformation
@@ -2059,15 +2059,15 @@ public unsafe partial class TSpiceMain
                     // Get the light time LT from the observer to target
                     // center.
                     //
-                    _SpiceLib.SPKPOS(pritrg, 32, &et, _text /* "J2000" */, 5, pricor, 15, priobs, 32, pos, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.SPKPOS(pritrg, 32, &et, __text /* "J2000" */, 5, pricor, 15, priobs, 32, pos, &lt);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the epoch associated with the target by
                     // adjusting ET by LT.
                     //
                     _SpiceLib.ZZCOREPC(pricor, 15, &et, &lt, &etcorr);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the position transformation from the target
@@ -2076,11 +2076,11 @@ public unsafe partial class TSpiceMain
                     // frame.
                     //
                     _SpiceLib.CNMFRM(pritrg, 32, &j, trgfrm, 32, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145696 /* "TARGET FRAME FOUND" */, 18, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145696 /* "TARGET FRAME FOUND" */, 18, &found, Arg(&__i1, 1), ok);
 
-                    _SpiceLib.PXFORM(trgfrm, 32, _text /* "J2000" */, 5, &etcorr, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(trgfrm, 32, __text /* "J2000" */, 5, &etcorr, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r2, spoint, v);
 
@@ -2095,8 +2095,8 @@ public unsafe partial class TSpiceMain
                     // at ET.  Rotate the observer-near point vector into this
                     // frame.
                     //
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r3);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r3);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r3, vtemp, v);
 
@@ -2109,9 +2109,9 @@ public unsafe partial class TSpiceMain
                     //
                     // PRIVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145672 /* "PRIVEC" */, 6, privec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145672 /* "PRIVEC" */, 6, privec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
-                else if (IsEqual(privdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24))
+                else if (IsEqual(privdf, 80, __text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24))
                 {
                     //
                     // Look up the velocity vector in the specified frame.
@@ -2120,7 +2120,7 @@ public unsafe partial class TSpiceMain
                     // frame, yields an invalid result.
                     //
                     _SpiceLib.SPKEZR(pritrg, 32, &et, privf, 32, pricor, 15, priobs, 32, state, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // We actually need to use the position transformation
@@ -2135,37 +2135,37 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.NAMFRM(privf, 32, &j);
                     _SpiceLib.FRINFO(&j, &cent, &@class, &clssid, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&__i1, 1), ok);
 
                     _SpiceLib.BODC2N(&cent, center, 32, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&__i1, 1), ok);
 
                     //
                     // Get the light time CLT from the observer to the center
                     // of the frame in which we looked up the velocity.
                     //
                     _SpiceLib.SPKEZR(center, 32, &et, privf, 32, pricor, 15, priobs, 32, cstate, &clt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the epoch associated with the center of the
                     // frame by adjusting ET by CLT.
                     //
                     _SpiceLib.ZZCOREPC(pricor, 15, &et, &clt, &etcorr);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the position transformation from PRIVF at
                     // ETCORR to the current frame at ET.  We must do
                     // this in two steps, passing through J2000.
                     //
-                    _SpiceLib.PXFORM(privf, 32, _text /* "J2000" */, 5, &etcorr, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(privf, 32, __text /* "J2000" */, 5, &etcorr, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r3);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r3);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXM(r3, r2, r4);
 
@@ -2180,9 +2180,9 @@ public unsafe partial class TSpiceMain
                     //
                     // PRIVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145672 /* "PRIVEC" */, 6, privec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145672 /* "PRIVEC" */, 6, privec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
-                else if (IsEqual(privdf, 80, _text + 141920 /* "CONSTANT" */, 8))
+                else if (IsEqual(privdf, 80, __text + 141920 /* "CONSTANT" */, 8))
                 {
                     //
                     // The primary vector is a constant; the vector is
@@ -2198,12 +2198,12 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.NAMFRM(privf, 32, &j);
                     _SpiceLib.FRINFO(&j, &cent, &@class, &clssid, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&__i1, 1), ok);
 
                     _SpiceLib.BODC2N(&cent, center, 32, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&__i1, 1), ok);
 
                     //
                     // Parse the aberration correction for the primary
@@ -2220,7 +2220,7 @@ public unsafe partial class TSpiceMain
                         // defined.
                         //
                         _SpiceLib.SPKEZR(center, 32, &et, privf, 32, pricor, 15, priobs, 32, cstate, &clt);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     }
                     else
                     {
@@ -2237,7 +2237,7 @@ public unsafe partial class TSpiceMain
                     // frame by adjusting ET by CLT.
                     //
                     _SpiceLib.ZZCOREPC(pricor, 15, &et, &clt, &etcorr);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // We now want to express the constant vector in
@@ -2255,8 +2255,8 @@ public unsafe partial class TSpiceMain
                     // Find the position transformation from PRIVF at
                     // ETCORR to J2000.  Apply to PRIVEC.
                     //
-                    _SpiceLib.PXFORM(privf, 32, _text /* "J2000" */, 5, &etcorr, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(privf, 32, __text /* "J2000" */, 5, &etcorr, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r2, privec, v);
 
@@ -2269,10 +2269,10 @@ public unsafe partial class TSpiceMain
                         // solar system barycenter at ET, in the J2000 frame.
                         //
                         _SpiceLib.BODN2C(priobs, 32, &j, &found);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                        _SpiceLib.SPKSSB(&j, &et, _text /* "J2000" */, 5, stobs);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _SpiceLib.SPKSSB(&j, &et, __text /* "J2000" */, 5, stobs);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         if (priblk[4] != 0)
                         {
@@ -2299,8 +2299,8 @@ public unsafe partial class TSpiceMain
                     // Look up the rotation from J2000 to the current frame
                     // at ET.  Apply to our constant vector.
                     //
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r3);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r3);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _SpiceLib.MXV(r3, v, privec);
 
                     //
@@ -2312,18 +2312,18 @@ public unsafe partial class TSpiceMain
                     //
                     // PRIVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145672 /* "PRIVEC" */, 6, privec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145672 /* "PRIVEC" */, 6, privec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
                 else
                 {
                     //
                     // We have an unrecognized vector definition.
                     //
-                    _SpiceLib.SETMSG(_text + 145768 /* "F_DYN01 encountered vector definition #." */, 40);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, privdf, 80);
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.SETMSG(__text + 145768 /* "F_DYN01 encountered vector definition #." */, 40);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, privdf, 80);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 //
@@ -2336,10 +2336,10 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                _SpiceLib.REPMI(_text + 145816 /* "PXFORM test number #.  Secondary vector def = #." */, 48, _text + 1000 /* "#" */, 1, &@case, casmsg, 80);
-                _SpiceLib.REPMC(casmsg, 80, _text + 1000 /* "#" */, 1, secvdf, 80, casmsg, 80);
+                _SpiceLib.REPMI(__text + 145816 /* "PXFORM test number #.  Secondary vector def = #." */, 48, __text + 1000 /* "#" */, 1, &@case, casmsg, 80);
+                _SpiceLib.REPMC(casmsg, 80, __text + 1000 /* "#" */, 1, secvdf, 80, casmsg, 80);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 _TestUtil.TCASE(casmsg, 80);
 
                 //
@@ -2347,7 +2347,7 @@ public unsafe partial class TSpiceMain
                 //
                 Assign(axname, 80, axdef + (axpair * 2 - 1) * 80, 80);
 
-                if (Index(axname, 80, _text + 124168 /* "-" */, 1) > 0)
+                if (Index(axname, 80, __text + 124168 /* "-" */, 1) > 0)
                 {
                     axsign = -1.0;
                 }
@@ -2356,13 +2356,13 @@ public unsafe partial class TSpiceMain
                     axsign = 1.0;
                 }
 
-                _SpiceLib.CMPRSS(_text + 124168 /* "-" */, 1, Arg(&_i1, 0), axname, 80, axname, 80);
+                _SpiceLib.CMPRSS(__text + 124168 /* "-" */, 1, Arg(&__i1, 0), axname, 80, axname, 80);
 
-                if (_SpiceLib.EQSTR(axname, 80, _text + 102184 /* "X" */, 1))
+                if (_SpiceLib.EQSTR(axname, 80, __text + 102184 /* "X" */, 1))
                 {
                     axindx = 1;
                 }
-                else if (_SpiceLib.EQSTR(axname, 80, _text + 145664 /* "Y" */, 1))
+                else if (_SpiceLib.EQSTR(axname, 80, __text + 145664 /* "Y" */, 1))
                 {
                     axindx = 2;
                 }
@@ -2378,13 +2378,13 @@ public unsafe partial class TSpiceMain
                 // should match the current axis specification for the
                 // secondary defining vector.
                 //
-                if (IsEqual(secvdf, 80, _text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24))
+                if (IsEqual(secvdf, 80, __text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24))
                 {
-                    _SpiceLib.SPKPOS(sectrg, 32, &et, _text /* "J2000" */, 5, seccor, 15, secobs, 32, v, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.SPKPOS(sectrg, 32, &et, __text /* "J2000" */, 5, seccor, 15, secobs, 32, v, &lt);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r2, v, vtemp);
                     _SpiceLib.VSCL(&axsign, vtemp, v);
@@ -2400,14 +2400,14 @@ public unsafe partial class TSpiceMain
                     //
                     // SECVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145872 /* "SECVEC" */, 6, secvec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145872 /* "SECVEC" */, 6, secvec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
-                else if (IsEqual(secvdf, 80, _text + 141864 /* "TARGET_NEAR_POINT" */, 17))
+                else if (IsEqual(secvdf, 80, __text + 141864 /* "TARGET_NEAR_POINT" */, 17))
                 {
                     //
                     // Find the specified near point.
                     //
-                    _SpiceLib.SUBPT(_text + 145680 /* "NEAR POINT" */, 10, sectrg, 32, &et, seccor, 15, secobs, 32, spoint, &alt);
+                    _SpiceLib.SUBPT(__text + 145680 /* "NEAR POINT" */, 10, sectrg, 32, &et, seccor, 15, secobs, 32, spoint, &alt);
 
                     //
                     // We actually need to use the position transformation
@@ -2418,15 +2418,15 @@ public unsafe partial class TSpiceMain
                     // Get the light time LT from the observer to target
                     // center.
                     //
-                    _SpiceLib.SPKPOS(sectrg, 32, &et, _text /* "J2000" */, 5, seccor, 15, secobs, 32, pos, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.SPKPOS(sectrg, 32, &et, __text /* "J2000" */, 5, seccor, 15, secobs, 32, pos, &lt);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the epoch associated with the target by
                     // adjusting ET by LT.
                     //
                     _SpiceLib.ZZCOREPC(seccor, 15, &et, &lt, &etcorr);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the position transformation from the target
@@ -2435,11 +2435,11 @@ public unsafe partial class TSpiceMain
                     // frame.
                     //
                     _SpiceLib.CNMFRM(sectrg, 32, &j, trgfrm, 32, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145696 /* "TARGET FRAME FOUND" */, 18, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145696 /* "TARGET FRAME FOUND" */, 18, &found, Arg(&__i1, 1), ok);
 
-                    _SpiceLib.PXFORM(trgfrm, 32, _text /* "J2000" */, 5, &etcorr, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(trgfrm, 32, __text /* "J2000" */, 5, &etcorr, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r2, spoint, v);
 
@@ -2454,8 +2454,8 @@ public unsafe partial class TSpiceMain
                     // at ET.  Rotate the observer-near point vector into this
                     // frame.
                     //
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r3);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r3);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r3, vtemp, v);
 
@@ -2475,9 +2475,9 @@ public unsafe partial class TSpiceMain
                     //
                     // SECVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145872 /* "SECVEC" */, 6, secvec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145872 /* "SECVEC" */, 6, secvec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
-                else if (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24))
+                else if (IsEqual(secvdf, 80, __text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24))
                 {
                     //
                     // Look up the velocity vector in the specified frame.
@@ -2487,7 +2487,7 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.SPKEZR(sectrg, 32, &et, secvf, 32, seccor, 15, secobs, 32, state, &lt);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     // WRITE (*,*) 'F_DYN01:'
                     // WRITE (*,*) 'STATE = ', STATE
@@ -2510,37 +2510,37 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.NAMFRM(secvf, 32, &j);
                     _SpiceLib.FRINFO(&j, &cent, &@class, &clssid, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&__i1, 1), ok);
 
                     _SpiceLib.BODC2N(&cent, center, 32, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&__i1, 1), ok);
 
                     //
                     // Get the light time CLT from the observer to the center
                     // of the frame in which we looked up the velocity.
                     //
                     _SpiceLib.SPKEZR(center, 32, &et, secvf, 32, seccor, 15, secobs, 32, cstate, &clt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the epoch associated with the center of the
                     // frame by adjusting ET by CLT.
                     //
                     _SpiceLib.ZZCOREPC(seccor, 15, &et, &clt, &etcorr);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the position transformation from SECVF at
                     // ETCORR to the current frame at ET.  We must do
                     // this in two steps, passing through J2000.
                     //
-                    _SpiceLib.PXFORM(secvf, 32, _text /* "J2000" */, 5, &etcorr, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(secvf, 32, __text /* "J2000" */, 5, &etcorr, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r3);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r3);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXM(r3, r2, r4);
 
@@ -2570,9 +2570,9 @@ public unsafe partial class TSpiceMain
                     //
                     // SECVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145872 /* "SECVEC" */, 6, secvec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145872 /* "SECVEC" */, 6, secvec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
-                else if (IsEqual(secvdf, 80, _text + 141920 /* "CONSTANT" */, 8))
+                else if (IsEqual(secvdf, 80, __text + 141920 /* "CONSTANT" */, 8))
                 {
                     //
                     // The secondary vector is a constant; the vector is
@@ -2588,12 +2588,12 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.NAMFRM(secvf, 32, &j);
                     _SpiceLib.FRINFO(&j, &cent, &@class, &clssid, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145720 /* "FRAME CENTER FOUND" */, 18, &found, Arg(&__i1, 1), ok);
 
                     _SpiceLib.BODC2N(&cent, center, 32, &found);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKSL_core(_text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&_i1, 1), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSL_core(__text + 145744 /* "CENTER NAME FOUND" */, 17, &found, Arg(&__i1, 1), ok);
 
                     //
                     // Parse the aberration correction for the secondary
@@ -2610,7 +2610,7 @@ public unsafe partial class TSpiceMain
                         // defined.
                         //
                         _SpiceLib.SPKEZR(center, 32, &et, secvf, 32, seccor, 15, secobs, 32, cstate, &clt);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     }
                     else
                     {
@@ -2627,7 +2627,7 @@ public unsafe partial class TSpiceMain
                     // frame by adjusting ET by CLT.
                     //
                     _SpiceLib.ZZCOREPC(seccor, 15, &et, &clt, &etcorr);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // We now want to express the constant vector in
@@ -2645,8 +2645,8 @@ public unsafe partial class TSpiceMain
                     // Find the position transformation from SECVF at
                     // ETCORR to J2000.  Apply to SECVEC.
                     //
-                    _SpiceLib.PXFORM(secvf, 32, _text /* "J2000" */, 5, &etcorr, r2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(secvf, 32, __text /* "J2000" */, 5, &etcorr, r2);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(r2, secvec, v);
 
@@ -2659,10 +2659,10 @@ public unsafe partial class TSpiceMain
                         // solar system barycenter at ET, in the J2000 frame.
                         //
                         _SpiceLib.BODN2C(secobs, 32, &j, &found);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                        _SpiceLib.SPKSSB(&j, &et, _text /* "J2000" */, 5, stobs);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _SpiceLib.SPKSSB(&j, &et, __text /* "J2000" */, 5, stobs);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         if (secblk[4] != 0)
                         {
@@ -2689,8 +2689,8 @@ public unsafe partial class TSpiceMain
                     // Look up the rotation from J2000 to the current frame
                     // at ET.  Apply to our constant vector.
                     //
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, frname, 32, &et, r3);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, frname, 32, &et, r3);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _SpiceLib.MXV(r3, v, secvec);
 
                     //
@@ -2709,25 +2709,25 @@ public unsafe partial class TSpiceMain
                     //
                     // SECVEC should match the axis indicated by AXINDX.
                     //
-                    _TestUtil._CHCKAD_core(_text + 145872 /* "SECVEC" */, 6, secvec, _text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&_i1, 3), Arg(&_d1, dm12), ok);
+                    _TestUtil._CHCKAD_core(__text + 145872 /* "SECVEC" */, 6, secvec, __text + 3432 /* "~" */, 1, &e[axindx * 3 - 3], Arg(&__i1, 3), Arg(&__d1, dm12), ok);
                 }
                 else
                 {
                     //
                     // We have an unrecognized vector definition.
                     //
-                    _SpiceLib.SETMSG(_text + 145768 /* "F_DYN01 encountered vector definition #." */, 40);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, secvdf, 80);
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.SETMSG(__text + 145768 /* "F_DYN01 encountered vector definition #." */, 40);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, secvdf, 80);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                _SpiceLib.REPMI(_text + 145880 /* "SXFORM test number #.  Test derivative block." */, 45, _text + 1000 /* "#" */, 1, &@case, casmsg, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(__text + 145880 /* "SXFORM test number #.  Test derivative block." */, 45, __text + 1000 /* "#" */, 1, &@case, casmsg, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 _TestUtil.TCASE(casmsg, 80);
 
                 //
@@ -2739,26 +2739,26 @@ public unsafe partial class TSpiceMain
                 //
                 delta = 1.0;
 
-                _SpiceLib.PXFORM(frname, 32, bframe, 32, Arg(&_d1, et - delta), rminus);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _SpiceLib.PXFORM(frname, 32, bframe, 32, Arg(&_d1, et + delta), rplus);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.PXFORM(frname, 32, bframe, 32, Arg(&__d1, et - delta), rminus);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _SpiceLib.PXFORM(frname, 32, bframe, 32, Arg(&__d1, et + delta), rplus);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _TestUtil._T_XFORM_core(xform, rminus, rplus, &delta, &nrmerr, &deterr, &drverr, &drlerr, drdiff);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Check the error measurements we've made.  First
                 // up is the determinant error.
                 //
                 tol = dm14;
-                _TestUtil._CHCKSD_core(_text + 144208 /* "DETERR" */, 6, &deterr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+                _TestUtil._CHCKSD_core(__text + 144208 /* "DETERR" */, 6, &deterr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
                 //
                 // Check norms of rows and columns in the rotation
                 // blocks.
                 //
-                _TestUtil._CHCKSD_core(_text + 144216 /* "NRMERR" */, 6, &nrmerr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+                _TestUtil._CHCKSD_core(__text + 144216 /* "NRMERR" */, 6, &nrmerr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
                 //
                 // Check the derivative error when measured against
@@ -2766,7 +2766,7 @@ public unsafe partial class TSpiceMain
                 //
                 maxder = Math.Max(maxder, drverr);
 
-                if ((Index(pricor, 15, _text + 141688 /* "S" */, 1) > 0) || (Index(seccor, 15, _text + 141688 /* "S" */, 1) > 0))
+                if ((Index(pricor, 15, __text + 141688 /* "S" */, 1) > 0) || (Index(seccor, 15, __text + 141688 /* "S" */, 1) > 0))
                 {
                     tol = dm4;
                 }
@@ -2777,7 +2777,7 @@ public unsafe partial class TSpiceMain
                     tol = 5E-07;
                 }
 
-                _TestUtil._CHCKSD_core(_text + 144224 /* "DRVERR" */, 6, &drverr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+                _TestUtil._CHCKSD_core(__text + 144224 /* "DRVERR" */, 6, &drverr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
                 //
                 //    These statements may be useful for debugging.
@@ -2826,7 +2826,7 @@ public unsafe partial class TSpiceMain
                 tstdrv = 1;
                 tol = 0.0;
 
-                if ((IsEqual(pricor, 15, _text + 5248 /* "NONE" */, 4)) && (IsEqual(seccor, 15, _text + 5248 /* "NONE" */, 4)))
+                if ((IsEqual(pricor, 15, __text + 5248 /* "NONE" */, 4)) && (IsEqual(seccor, 15, __text + 5248 /* "NONE" */, 4)))
                 {
                     //
                     // No aberration corrections are used.
@@ -2848,12 +2848,12 @@ public unsafe partial class TSpiceMain
                         nskip = nskip + 1;
                         tstdrv = 0;
                     }
-                    else if (IsEqual(privf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13))
+                    else if (IsEqual(privf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13))
                     {
                         // TOL =  DM5
                         tol = dm4;
                     }
-                    else if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(pritrg, 32, _text + 5176 /* "MARS" */, 4)) && (IsEqual(privf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(privdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(priobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(pritrg, 32, __text + 5176 /* "MARS" */, 4)) && (IsEqual(privf, 32, __text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(privdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         // TOL =  DM4
                         tol = dm6;
@@ -2863,19 +2863,19 @@ public unsafe partial class TSpiceMain
                         // WRITE (*,*) 'IAU_PHOBOS, NPR = ', NPR
                     }
 
-                    if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    if ((IsEqual(secobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, __text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm4);
                     }
-                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, __text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm3);
                     }
-                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 145928 /* "IAU-EARTH" */, 9)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, __text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, __text + 145928 /* "IAU-EARTH" */, 9)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm3);
                     }
-                    else if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm2);
                     }
@@ -2913,7 +2913,7 @@ public unsafe partial class TSpiceMain
                         }
                     }
                 }
-                else if ((Index(pricor, 15, _text + 141624 /* "LT" */, 2) > 0) || (Index(seccor, 15, _text + 141624 /* "LT" */, 2) > 0) || (Index(pricor, 15, _text + 141656 /* "CN" */, 2) > 0) || (Index(seccor, 15, _text + 141656 /* "CN" */, 2) > 0) || (Index(pricor, 15, _text + 141688 /* "S" */, 1) > 0) || (Index(seccor, 15, _text + 141688 /* "S" */, 1) > 0))
+                else if ((Index(pricor, 15, __text + 141624 /* "LT" */, 2) > 0) || (Index(seccor, 15, __text + 141624 /* "LT" */, 2) > 0) || (Index(pricor, 15, __text + 141656 /* "CN" */, 2) > 0) || (Index(seccor, 15, __text + 141656 /* "CN" */, 2) > 0) || (Index(pricor, 15, __text + 141688 /* "S" */, 1) > 0) || (Index(seccor, 15, __text + 141688 /* "S" */, 1) > 0))
                 {
                     //
                     // The tolerance has been set for the pure geometric
@@ -2933,12 +2933,12 @@ public unsafe partial class TSpiceMain
                     //
                     bigerr = 0;
 
-                    if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    if ((IsEqual(secobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, __text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         bigerr = 1;
                         tol = dm4;
                     }
-                    else if ((IsEqual(privdf, 80, _text + 141920 /* "CONSTANT" */, 8)) && (IsEqual(privf, 32, _text + 141776 /* "GSE" */, 3)) && (IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)))
+                    else if ((IsEqual(privdf, 80, __text + 141920 /* "CONSTANT" */, 8)) && (IsEqual(privf, 32, __text + 141776 /* "GSE" */, 3)) && (IsEqual(secobs, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, __text + 138264 /* "SUN" */, 3)))
                     {
                         //
                         // The velocity is just noise for many of these
@@ -2948,17 +2948,17 @@ public unsafe partial class TSpiceMain
                         tol = 0.0;
                         tstdrv = 0;
                     }
-                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, __text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         bigerr = 1;
                         tol = dm2;
                     }
-                    else if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         bigerr = 1;
                         tol = dm2;
                     }
-                    else if ((IsEqual(privdf, 80, _text + 141920 /* "CONSTANT" */, 8)) && (IsEqual(secvdf, 80, _text + 141920 /* "CONSTANT" */, 8)))
+                    else if ((IsEqual(privdf, 80, __text + 141920 /* "CONSTANT" */, 8)) && (IsEqual(secvdf, 80, __text + 141920 /* "CONSTANT" */, 8)))
                     {
                         //
                         // The velocity is just noise for many of these
@@ -2975,29 +2975,29 @@ public unsafe partial class TSpiceMain
                     //
                     if (tstdrv != 0)
                     {
-                        if (Index(pricor, 15, _text + 141688 /* "S" */, 1) > 0)
+                        if (Index(pricor, 15, __text + 141688 /* "S" */, 1) > 0)
                         {
-                            if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privf, 32, _text + 141776 /* "GSE" */, 3)))
+                            if ((IsEqual(priobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privf, 32, __text + 141776 /* "GSE" */, 3)))
                             {
                                 bigerr = 1;
                                 tol = dm1;
                             }
-                            else if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)))
+                            else if ((IsEqual(priobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)))
                             {
                                 bigerr = 1;
                                 tol = dm3;
                             }
-                            else if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privdf, 80, _text + 141832 /* OTP = "OBSERVER_TARGET_POSITION" */, 24)))
+                            else if ((IsEqual(priobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privdf, 80, __text + 141832 /* OTP = "OBSERVER_TARGET_POSITION" */, 24)))
                             {
                                 bigerr = 1;
                                 tol = dm3;
                             }
 
-                            if ((IsEqual(priobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(pritrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(privdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                            if ((IsEqual(priobs, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(pritrg, 32, __text + 138264 /* "SUN" */, 3)) && (IsEqual(privdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                             {
                                 bigerr = 1;
 
-                                if (IsEqual(privf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13))
+                                if (IsEqual(privf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13))
                                 {
                                     //
                                     // The derivative in this case suffers
@@ -3017,13 +3017,13 @@ public unsafe partial class TSpiceMain
                             }
                         }
 
-                        if (Index(seccor, 15, _text + 141688 /* "S" */, 1) > 0)
+                        if (Index(seccor, 15, __text + 141688 /* "S" */, 1) > 0)
                         {
-                            if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
+                            if ((IsEqual(secobs, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, __text + 138264 /* "SUN" */, 3)) && (IsEqual(secvdf, 80, __text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                             {
                                 bigerr = 1;
 
-                                if (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13))
+                                if (IsEqual(secvf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13))
                                 {
                                     //
                                     // The derivative in this case suffers
@@ -3041,12 +3041,12 @@ public unsafe partial class TSpiceMain
                                     tol = dm1;
                                 }
                             }
-                            else if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)))
+                            else if ((IsEqual(secobs, 32, __text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, __text + 5064 /* "EARTH" */, 5)))
                             {
                                 bigerr = 1;
                                 tol = dm1;
                             }
-                            else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)))
+                            else if ((IsEqual(secobs, 32, __text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, __text + 141936 /* "PHOBOS_RADIAL" */, 13)))
                             {
                                 bigerr = 1;
                                 tol = Math.Max(tol, dm3);
@@ -3110,7 +3110,7 @@ public unsafe partial class TSpiceMain
                     tol = Math.Max(tol, 1E-07 / dmag);
 
                     // WRITE (*,*) 'USING TOL = ', TOL
-                    _TestUtil._CHCKSD_core(_text + 144232 /* "DRLERR" */, 6, &drlerr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
+                    _TestUtil._CHCKSD_core(__text + 144232 /* "DRLERR" */, 6, &drlerr, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), &tol, ok);
 
                     //
                     //     These statements may be useful for debugging.
@@ -3187,14 +3187,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN01_scoped(int* ok)
     {
         // F_DYN01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DYN01_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_ZZGFSOLV()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        _state_T_ZZGFSOLV = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(16);
+        _state_T_ZZGFSOLV = __state;
+        return __state;
     }
 
     //
@@ -43,10 +43,10 @@ public unsafe partial class TSpiceMain
     //
     public void T_ZZGFSOLV(double* et, int* in_con, double* val, double* ivbeg, double* ivend, int* nval)
     {
-        byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 637744 /* "T_ZZGFSOLV" */, 10);
-        _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 637744 /* "T_ZZGFSOLV" */, 10);
+        byte* __text = _textBlock;
+        _SpiceLib.CHKIN(__text + 637744 /* "T_ZZGFSOLV" */, 10);
+        _SpiceLib.SIGERR(__text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 637744 /* "T_ZZGFSOLV" */, 10);
 
         return;
     }
@@ -58,12 +58,12 @@ public unsafe partial class TSpiceMain
     //
     public void T_UDQLT(double* et, int* in_con)
     {
-        byte* _state = _state_T_ZZGFSOLV;
-        if (_state == null)
+        byte* __state = _state_T_ZZGFSOLV;
+        if (__state == null)
         {
-            _state = _load_T_ZZGFSOLV();
+            __state = _load_T_ZZGFSOLV();
         }
-        double* crit = (double*)(_state + 0);
+        double* crit = (double*)(__state + 0);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -94,12 +94,12 @@ public unsafe partial class TSpiceMain
     //
     public void ZZCRITS(double* val)
     {
-        byte* _state = _state_T_ZZGFSOLV;
-        if (_state == null)
+        byte* __state = _state_T_ZZGFSOLV;
+        if (__state == null)
         {
-            _state = _load_T_ZZGFSOLV();
+            __state = _load_T_ZZGFSOLV();
         }
-        double* crit = (double*)(_state + 0);
+        double* crit = (double*)(__state + 0);
         *crit = *val;
 
         return;
@@ -110,12 +110,12 @@ public unsafe partial class TSpiceMain
     //
     public void ZZCRITG(double* val)
     {
-        byte* _state = _state_T_ZZGFSOLV;
-        if (_state == null)
+        byte* __state = _state_T_ZZGFSOLV;
+        if (__state == null)
         {
-            _state = _load_T_ZZGFSOLV();
+            __state = _load_T_ZZGFSOLV();
         }
-        double* crit = (double*)(_state + 0);
+        double* crit = (double*)(__state + 0);
         *val = *crit;
 
         return;
@@ -126,12 +126,12 @@ public unsafe partial class TSpiceMain
     //
     public void T_REPU(double* ivbeg, double* ivend, double* et)
     {
-        byte* _state = _state_T_ZZGFSOLV;
-        if (_state == null)
+        byte* __state = _state_T_ZZGFSOLV;
+        if (__state == null)
         {
-            _state = _load_T_ZZGFSOLV();
+            __state = _load_T_ZZGFSOLV();
         }
-        int* nrpt = (int*)(_state + 8);
+        int* nrpt = (int*)(__state + 8);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nrpt_value = *nrpt;
 
@@ -150,12 +150,12 @@ public unsafe partial class TSpiceMain
     //
     public void ZZNRPTG(int* nval)
     {
-        byte* _state = _state_T_ZZGFSOLV;
-        if (_state == null)
+        byte* __state = _state_T_ZZGFSOLV;
+        if (__state == null)
         {
-            _state = _load_T_ZZGFSOLV();
+            __state = _load_T_ZZGFSOLV();
         }
-        int* nrpt = (int*)(_state + 8);
+        int* nrpt = (int*)(__state + 8);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nrpt_value = *nrpt;
         *nval = nrpt_value;
@@ -170,12 +170,12 @@ public unsafe partial class TSpiceMain
     //
     public void ZZRPTI()
     {
-        byte* _state = _state_T_ZZGFSOLV;
-        if (_state == null)
+        byte* __state = _state_T_ZZGFSOLV;
+        if (__state == null)
         {
-            _state = _load_T_ZZGFSOLV();
+            __state = _load_T_ZZGFSOLV();
         }
-        int* nrpt = (int*)(_state + 8);
+        int* nrpt = (int*)(__state + 8);
         *nrpt = 0;
 
         return;

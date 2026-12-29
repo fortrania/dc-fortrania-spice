@@ -33,35 +33,35 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CHUNK()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(768);
-        byte* terms = _state + 0;
-        Assign(terms, 32, _text + 48 /* "|endliteral    " */, 15);
-        Assign(terms + 32, 32, _text + 64 /* "!endliteral    " */, 15);
-        Assign(terms + 64, 32, _text + 80 /* "@chapter       " */, 15);
-        Assign(terms + 96, 32, _text + 96 /* "@section       " */, 15);
-        Assign(terms + 128, 32, _text + 112 /* "@setvarsize    " */, 15);
-        Assign(terms + 160, 32, _text + 128 /* "@var           " */, 15);
-        Assign(terms + 192, 32, _text + 144 /* "@setparamsize  " */, 15);
-        Assign(terms + 224, 32, _text + 160 /* "@param         " */, 15);
-        Assign(terms + 256, 32, _text + 176 /* "@literal       " */, 15);
-        Assign(terms + 288, 32, _text + 192 /* "@literalitem   " */, 15);
-        Assign(terms + 320, 32, _text + 208 /* "@literalparam  " */, 15);
-        Assign(terms + 352, 32, _text + 224 /* "@literalvar    " */, 15);
-        Assign(terms + 384, 32, _text + 240 /* "@exliteral     " */, 15);
-        Assign(terms + 416, 32, _text + 256 /* "@exliteralitem " */, 15);
-        Assign(terms + 448, 32, _text + 272 /* "@exliteralparam" */, 15);
-        Assign(terms + 480, 32, _text + 288 /* "@exliteralvar  " */, 15);
-        Assign(terms + 512, 32, _text + 304 /* "@newlist       " */, 15);
-        Assign(terms + 544, 32, _text + 320 /* "@newpage       " */, 15);
-        Assign(terms + 576, 32, _text + 336 /* "@numitem       " */, 15);
-        Assign(terms + 608, 32, _text + 352 /* "@paritem       " */, 15);
-        Assign(terms + 640, 32, _text + 368 /* "@symitem       " */, 15);
-        Assign(terms + 672, 32, _text + 384 /* "@moreparam     " */, 15);
-        Assign(terms + 704, 32, _text + 400 /* "@morevar       " */, 15);
-        Assign(terms + 736, 32, _text + 416 /* "               " */, 15);
-        _state_CHUNK = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(768);
+        byte* terms = __state + 0;
+        Assign(terms, 32, __text + 48 /* "|endliteral    " */, 15);
+        Assign(terms + 32, 32, __text + 64 /* "!endliteral    " */, 15);
+        Assign(terms + 64, 32, __text + 80 /* "@chapter       " */, 15);
+        Assign(terms + 96, 32, __text + 96 /* "@section       " */, 15);
+        Assign(terms + 128, 32, __text + 112 /* "@setvarsize    " */, 15);
+        Assign(terms + 160, 32, __text + 128 /* "@var           " */, 15);
+        Assign(terms + 192, 32, __text + 144 /* "@setparamsize  " */, 15);
+        Assign(terms + 224, 32, __text + 160 /* "@param         " */, 15);
+        Assign(terms + 256, 32, __text + 176 /* "@literal       " */, 15);
+        Assign(terms + 288, 32, __text + 192 /* "@literalitem   " */, 15);
+        Assign(terms + 320, 32, __text + 208 /* "@literalparam  " */, 15);
+        Assign(terms + 352, 32, __text + 224 /* "@literalvar    " */, 15);
+        Assign(terms + 384, 32, __text + 240 /* "@exliteral     " */, 15);
+        Assign(terms + 416, 32, __text + 256 /* "@exliteralitem " */, 15);
+        Assign(terms + 448, 32, __text + 272 /* "@exliteralparam" */, 15);
+        Assign(terms + 480, 32, __text + 288 /* "@exliteralvar  " */, 15);
+        Assign(terms + 512, 32, __text + 304 /* "@newlist       " */, 15);
+        Assign(terms + 544, 32, __text + 320 /* "@newpage       " */, 15);
+        Assign(terms + 576, 32, __text + 336 /* "@numitem       " */, 15);
+        Assign(terms + 608, 32, __text + 352 /* "@paritem       " */, 15);
+        Assign(terms + 640, 32, __text + 368 /* "@symitem       " */, 15);
+        Assign(terms + 672, 32, __text + 384 /* "@moreparam     " */, 15);
+        Assign(terms + 704, 32, __text + 400 /* "@morevar       " */, 15);
+        Assign(terms + 736, 32, __text + 416 /* "               " */, 15);
+        _state_CHUNK = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -136,13 +136,13 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_CHUNK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_CHUNK;
+        if (__state == null)
         {
-            _state = _load_CHUNK();
+            __state = _load_CHUNK();
         }
-        byte* terms = _state + 0;
+        byte* terms = __state + 0;
         int endbuf = 0;
         int term = 0;
         int nterm = 0;
@@ -150,15 +150,15 @@ public unsafe partial class InspektMain
         int j = 0;
         int begin = 0;
         int end = 0;
-        byte* _locals = _region.Start + 8;
+        byte* __locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* cseq = _locals;
+        byte* cseq = __locals;
         int index = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         int last_value = *last;
@@ -176,7 +176,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 432 /* "CHUNK" */, 5);
+            _SpiceLib.CHKIN(__text + 432 /* "CHUNK" */, 5);
         }
 
         //
@@ -189,7 +189,7 @@ public unsafe partial class InspektMain
 
         j = _SpiceLib.LTRIM(buffer + (first_value + 5) * buffer_len, buffer_len);
 
-        while ((first_value < endbuf) && ((IsEqual(buffer + (first_value + 5) * buffer_len, buffer_len, _text + 16 /* " " */, 1)) || (IsEqual(buffer + (first_value + 5) * buffer_len + j - 1, buffer_len - j + 1, _text + 440 /* "@newpage" */, 8))))
+        while ((first_value < endbuf) && ((IsEqual(buffer + (first_value + 5) * buffer_len, buffer_len, __text + 16 /* " " */, 1)) || (IsEqual(buffer + (first_value + 5) * buffer_len + j - 1, buffer_len - j + 1, __text + 440 /* "@newpage" */, 8))))
         {
             first_value = first_value + 1;
         }
@@ -202,17 +202,17 @@ public unsafe partial class InspektMain
         // chunk is terminated by the beginning of another chunk, a
         // blank line, or a @newpage.
         //
-        begin = Math.Max(1, _SpiceLib.NCPOS(buffer + (first_value + 5) * buffer_len, buffer_len, _text + 456 /* "  " */, 2, Arg(&_i1, 1)));
-        end = Math.Max(begin, _SpiceLib.CPOS(buffer + (first_value + 5) * buffer_len, buffer_len, _text + 464 /* " {" */, 2, &begin) - 1);
+        begin = Math.Max(1, _SpiceLib.NCPOS(buffer + (first_value + 5) * buffer_len, buffer_len, __text + 456 /* "  " */, 2, Arg(&__i1, 1)));
+        end = Math.Max(begin, _SpiceLib.CPOS(buffer + (first_value + 5) * buffer_len, buffer_len, __text + 464 /* " {" */, 2, &begin) - 1);
 
         Assign(cseq, 32, buffer + (first_value + 5) * buffer_len + begin - 1, end - begin + 1);
 
-        if (IsEqual(cseq, 8, _text + 472 /* "@literal" */, 8))
+        if (IsEqual(cseq, 8, __text + 472 /* "@literal" */, 8))
         {
             term = 1;
             nterm = 1;
         }
-        else if (IsEqual(cseq, 10, _text + 488 /* "@exliteral" */, 10))
+        else if (IsEqual(cseq, 10, __text + 488 /* "@exliteral" */, 10))
         {
             term = 2;
             nterm = 1;
@@ -233,15 +233,15 @@ public unsafe partial class InspektMain
         {
             last_value = last_value + 1;
 
-            if (IsEqual(buffer + (last_value + 5) * buffer_len, buffer_len, _text + 16 /* " " */, 1))
+            if (IsEqual(buffer + (last_value + 5) * buffer_len, buffer_len, __text + 16 /* " " */, 1))
             {
-                Assign(cseq, 32, _text + 16 /* " " */, 1);
+                Assign(cseq, 32, __text + 16 /* " " */, 1);
             }
             else
             {
-                begin = _SpiceLib.NCPOS(buffer + (last_value + 5) * buffer_len, buffer_len, _text + 456 /* "  " */, 2, Arg(&_i1, 1));
+                begin = _SpiceLib.NCPOS(buffer + (last_value + 5) * buffer_len, buffer_len, __text + 456 /* "  " */, 2, Arg(&__i1, 1));
 
-                end = Math.Max(begin, _SpiceLib.CPOS(buffer + (last_value + 5) * buffer_len, buffer_len, _text + 464 /* " {" */, 2, &begin) - 1);
+                end = Math.Max(begin, _SpiceLib.CPOS(buffer + (last_value + 5) * buffer_len, buffer_len, __text + 464 /* " {" */, 2, &begin) - 1);
 
                 Assign(cseq, 32, buffer + (last_value + 5) * buffer_len + begin - 1, end - begin + 1);
             }
@@ -257,7 +257,7 @@ public unsafe partial class InspektMain
             last_value = last_value - 1;
         }
 
-        _SpiceLib.CHKOUT(_text + 432 /* "CHUNK" */, 5);
+        _SpiceLib.CHKOUT(__text + 432 /* "CHUNK" */, 5);
         *first = first_value;
         *last = last_value;
         return;
@@ -267,14 +267,14 @@ public unsafe partial class InspektMain
     private void _CHUNK_scoped(byte* buffer, int buffer_len, int* first, int* last)
     {
         // CHUNK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHUNK_core(buffer, buffer_len, first, last);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

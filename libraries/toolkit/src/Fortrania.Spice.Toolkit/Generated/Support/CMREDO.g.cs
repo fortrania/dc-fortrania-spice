@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CMREDO()
     {
-        byte* _state = _stateMemory.Allocate(480);
-        int* first = (int*)(_state + 476);
+        byte* __state = _stateMemory.Allocate(480);
+        int* first = (int*)(__state + 476);
         first[0] = 1;
-        _state_CMREDO = _state;
-        return _state;
+        _state_CMREDO = __state;
+        return __state;
     }
 
     // $Procedure      CMREDO ( COMMND loop trap )
@@ -165,24 +165,24 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int keybrd = 2;
-        byte* _state = _state_CMREDO;
-        if (_state == null)
+        byte* __state = _state_CMREDO;
+        if (__state == null)
         {
-            _state = _load_CMREDO();
+            __state = _load_CMREDO();
         }
-        byte* start = _state + 0;
-        byte* exit = _state + 32;
-        byte* stop = _state + 64;
-        byte* frstwd = _state + 96;
-        byte* scndwd = _state + 128;
-        byte* rest = _state + 160;
-        int* b1 = (int*)(_state + 460);
-        int* b2 = (int*)(_state + 464);
-        int* e1 = (int*)(_state + 468);
-        int* e2 = (int*)(_state + 472);
-        int* first = (int*)(_state + 476);
+        byte* start = __state + 0;
+        byte* exit = __state + 32;
+        byte* stop = __state + 64;
+        byte* frstwd = __state + 96;
+        byte* scndwd = __state + 128;
+        byte* rest = __state + 160;
+        int* b1 = (int*)(__state + 460);
+        int* b2 = (int*)(__state + 464);
+        int* e1 = (int*)(__state + 468);
+        int* e2 = (int*)(__state + 472);
+        int* first = (int*)(__state + 476);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -190,9 +190,9 @@ public unsafe partial class Support
 
         if (first_value != 0)
         {
-            TRNLAT(_text + 2992 /* "STOP" */, 4, stop, 32);
-            TRNLAT(_text + 2984 /* "EXIT" */, 4, exit, 32);
-            TRNLAT(_text + 3000 /* "START" */, 5, start, 32);
+            TRNLAT(__text + 2992 /* "STOP" */, 4, stop, 32);
+            TRNLAT(__text + 2984 /* "EXIT" */, 4, exit, 32);
+            TRNLAT(__text + 3000 /* "START" */, 5, start, 32);
 
             first_value = 0;
         }
@@ -208,14 +208,14 @@ public unsafe partial class Support
         *e1 = _SpiceLib.RTRIM(frstwd, 32);
         *e2 = _SpiceLib.RTRIM(scndwd, 32);
 
-        if (!IsEqual(rest, 300, _text + 48 /* " " */, 1))
+        if (!IsEqual(rest, 300, __text + 48 /* " " */, 1))
         {
             *trap = 0;
             *first = first_value;
             return;
         }
 
-        if (IsEqual(frstwd, 32, _text + 48 /* " " */, 1))
+        if (IsEqual(frstwd, 32, __text + 48 /* " " */, 1))
         {
             *trap = 0;
             *first = first_value;
@@ -229,14 +229,14 @@ public unsafe partial class Support
             *first = first_value;
             return;
         }
-        else if (IsEqual(frstwd, 32, exit, 32) && IsEqual(scndwd, 32, _text + 48 /* " " */, 1) && *from != keybrd)
+        else if (IsEqual(frstwd, 32, exit, 32) && IsEqual(scndwd, 32, __text + 48 /* " " */, 1) && *from != keybrd)
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
             *first = first_value;
             return;
         }
-        else if (IsEqual(frstwd, 32, stop, 32) && IsEqual(scndwd, 32, _text + 48 /* " " */, 1) && *from != keybrd)
+        else if (IsEqual(frstwd, 32, stop, 32) && IsEqual(scndwd, 32, __text + 48 /* " " */, 1) && *from != keybrd)
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
@@ -249,43 +249,43 @@ public unsafe partial class Support
             *first = first_value;
             return;
         }
-        else if (IsEqual(scndwd, 32, _text + 48 /* " " */, 1) && !M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6))
+        else if (IsEqual(scndwd, 32, __text + 48 /* " " */, 1) && !M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6))
         {
             *trap = 0;
             *first = first_value;
             return;
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6) && M2WMCH(scndwd, 32, b2, e2, _text + 3016 /* "@int(1:20)" */, 10))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6) && M2WMCH(scndwd, 32, b2, e2, __text + 3016 /* "@int(1:20)" */, 10))
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6) && M2WMCH(scndwd, 32, b2, e2, _text + 3032 /* "ALL" */, 3))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6) && M2WMCH(scndwd, 32, b2, e2, __text + 3032 /* "ALL" */, 3))
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3040 /* "EDIT" */, 4) && M2WMCH(scndwd, 32, b2, e2, _text + 3016 /* "@int(1:20)" */, 10))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3040 /* "EDIT" */, 4) && M2WMCH(scndwd, 32, b2, e2, __text + 3016 /* "@int(1:20)" */, 10))
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3048 /* "DO" */, 2) && M2WMCH(scndwd, 32, b2, e2, _text + 3016 /* "@int(1:20)" */, 10))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3048 /* "DO" */, 2) && M2WMCH(scndwd, 32, b2, e2, __text + 3016 /* "@int(1:20)" */, 10))
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3008 /* "RECALL" */, 6) && !IsEqual(scndwd, 32, _text + 48 /* " " */, 1) && IsEqual(rest, 300, _text + 48 /* " " */, 1))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3008 /* "RECALL" */, 6) && !IsEqual(scndwd, 32, __text + 48 /* " " */, 1) && IsEqual(rest, 300, __text + 48 /* " " */, 1))
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3040 /* "EDIT" */, 4) && !IsEqual(scndwd, 32, _text + 48 /* " " */, 1) && IsEqual(rest, 300, _text + 48 /* " " */, 1))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3040 /* "EDIT" */, 4) && !IsEqual(scndwd, 32, __text + 48 /* " " */, 1) && IsEqual(rest, 300, __text + 48 /* " " */, 1))
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);
         }
-        else if (M2WMCH(frstwd, 32, b1, e1, _text + 3048 /* "DO" */, 2) && !IsEqual(scndwd, 32, _text + 48 /* " " */, 1) && IsEqual(rest, 300, _text + 48 /* " " */, 1))
+        else if (M2WMCH(frstwd, 32, b1, e1, __text + 3048 /* "DO" */, 2) && !IsEqual(scndwd, 32, __text + 48 /* " " */, 1) && IsEqual(rest, 300, __text + 48 /* " " */, 1))
         {
             *trap = 1;
             PUTCOM(commnd, commnd_len, from);

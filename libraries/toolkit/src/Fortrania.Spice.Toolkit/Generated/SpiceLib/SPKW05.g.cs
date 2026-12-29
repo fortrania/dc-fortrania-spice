@@ -394,28 +394,28 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int fprint = 32;
         const int lprint = 126;
         const int sidlen = 40;
         const int dtype = 5;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         int i = 0;
         int refcod = 0;
         int value = 0;
-        int* icd = (int*)(_locals + 56);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int* icd = (int*)(__locals + 56);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -428,15 +428,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 121552 /* "SPKW05" */, 6);
+            _CHKIN_core(__text + 121552 /* "SPKW05" */, 6);
         }
 
         if (*gm <= 0.0)
         {
-            SETMSG(_text + 121560 /* "GM = #; Non-positive gravitational parameter" */, 44);
-            _ERRDP_core(_text + 992 /* "#" */, 1, gm);
-            SIGERR(_text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
-            _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+            SETMSG(__text + 121560 /* "GM = #; Non-positive gravitational parameter" */, 44);
+            _ERRDP_core(__text + 992 /* "#" */, 1, gm);
+            SIGERR(__text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
+            _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
             return;
         }
 
@@ -447,10 +447,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
             return;
         }
 
@@ -459,11 +459,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value <= 0)
         {
-            SETMSG(_text + 121608 /* "The number of states and epochs is not positive. N = #" */, 54);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 121608 /* "The number of states and epochs is not positive. N = #" */, 54);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 121664 /* "SPICE(NUMSTATESNOTPOS)" */, 22);
-            _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+            SIGERR(__text + 121664 /* "SPICE(NUMSTATESNOTPOS)" */, 22);
+            _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
             return;
         }
 
@@ -471,15 +471,15 @@ public unsafe partial class SpiceLib
         // Check the input epochs to make sure that they form a
         // strictly increasing sequence.
         //
-        int _last1 = n_value;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 2; i <= __last1; i += 1)
         {
             if (epochs[i - 1] <= epochs[i - 1 - 1])
             {
-                SETMSG(_text + 121688 /* "Epoch # is out of order. " */, 25);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[i - 1]);
-                SIGERR(_text + 121720 /* "SPICE(UNORDEREDTIMES)" */, 21);
-                _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+                SETMSG(__text + 121688 /* "Epoch # is out of order. " */, 25);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[i - 1]);
+                SIGERR(__text + 121720 /* "SPICE(UNORDEREDTIMES)" */, 21);
+                _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
                 return;
             }
         }
@@ -489,27 +489,27 @@ public unsafe partial class SpiceLib
         //
         if (*first > *last)
         {
-            SETMSG(_text + 120912 /* "The segment start time: # is greater then the segment end time: #" */, 65);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+            SETMSG(__text + 120912 /* "The segment start time: # is greater then the segment end time: #" */, 65);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
             return;
         }
 
         //
         // Now check that all the characters in the segid can be printed.
         //
-        int _last2 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last2; i += 1)
         {
             value = (int)(segid + i - 1)[0];
 
             if ((value < fprint) || (value > lprint))
             {
-                SETMSG(_text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+                SETMSG(__text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
                 return;
             }
         }
@@ -519,9 +519,9 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
             return;
         }
 
@@ -543,7 +543,7 @@ public unsafe partial class SpiceLib
         //
         // Pack the segment descriptor.
         //
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd, descr);
 
         //
         // Begin a new segment.
@@ -552,7 +552,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+            _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
             return;
         }
 
@@ -560,7 +560,7 @@ public unsafe partial class SpiceLib
         // This could hardly be simpler. Stuff the states into the segment,
         // followed by the epochs.
         //
-        DAFADA(states, Arg(&_i1, 6 * n_value));
+        DAFADA(states, Arg(&__i1, 6 * n_value));
         DAFADA(epochs, n);
         n_value = *n;
 
@@ -572,15 +572,15 @@ public unsafe partial class SpiceLib
 
         while (i <= n_value)
         {
-            DAFADA(&epochs[i - 1], Arg(&_i1, 1));
+            DAFADA(&epochs[i - 1], Arg(&__i1, 1));
             i = i + 100;
         }
 
         //
         // Store the GM of the central body, and the number of states.
         //
-        DAFADA(gm, Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)n_value), Arg(&_i1, 1));
+        DAFADA(gm, Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)n_value), Arg(&__i1, 1));
 
         //
         // If anything went wrong, don't end the segment.
@@ -590,7 +590,7 @@ public unsafe partial class SpiceLib
             DAFENA();
         }
 
-        _CHKOUT_core(_text + 121552 /* "SPKW05" */, 6);
+        _CHKOUT_core(__text + 121552 /* "SPKW05" */, 6);
         return;
     }
 
@@ -598,14 +598,14 @@ public unsafe partial class SpiceLib
     private void _SPKW05_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* gm, int* n, double* states, double* epochs)
     {
         // SPKW05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW05_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, gm, n, states, epochs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

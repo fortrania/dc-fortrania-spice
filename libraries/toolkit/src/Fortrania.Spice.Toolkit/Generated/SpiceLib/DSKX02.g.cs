@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKX02()
     {
-        byte* _state = _stateMemory.Allocate(5078016);
-        double* grdext = (double*)(_state + 192);
+        byte* __state = _stateMemory.Allocate(5078016);
+        double* grdext = (double*)(__state + 192);
         grdext[0] = -1.0;
         grdext[1] = -1.0;
         grdext[2] = -1.0;
-        _state_DSKX02 = _state;
-        return _state;
+        _state_DSKX02 = __state;
+        return __state;
     }
 
     // $Procedure DSKX02 ( DSK, ray-surface intercept, type 2 )
@@ -943,7 +943,7 @@ public unsafe partial class SpiceLib
         // Statement functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 200;
         const double vtxtol = 1E-12;
         const int maxcgr = 100000;
@@ -958,64 +958,64 @@ public unsafe partial class SpiceLib
         const int kwvert = 19;
         const int keysgr = 2;
         const int none = 0;
-        byte* _state = _state_DSKX02;
-        if (_state == null)
+        byte* __state = _state_DSKX02;
+        if (__state == null)
         {
-            _state = _load_DSKX02();
+            __state = _load_DSKX02();
         }
-        double* dskdsc = (double*)(_state + 0);
-        double* grdext = (double*)(_state + 192);
-        double* grdtol = (double*)(_state + 216);
-        double* vbuff = (double*)(_state + 224);
-        double* voxori = (double*)(_state + 5024);
-        double* voxsiz = (double*)(_state + 5048);
-        double* vtxbds = (double*)(_state + 5056);
-        double* xtol = (double*)(_state + 5104);
-        int* cgrext = (int*)(_state + 5112);
-        int* cgrptr = (int*)(_state + 5124);
-        int* cgscal = (int*)(_state + 405124);
-        int* cgscl2 = (int*)(_state + 405128);
-        int* corsys = (int*)(_state + 405132);
-        int* ncgr = (int*)(_state + 405136);
-        int* np = (int*)(_state + 405140);
-        int* nv = (int*)(_state + 405144);
-        int* nvxtot = (int*)(_state + 405148);
-        int* ordvec = (int*)(_state + 405152);
-        int* platid = (int*)(_state + 1429152);
-        int* prvdsc = (int*)(_state + 2453152);
-        int* prvhan = (int*)(_state + 2453184);
-        int* source = (int*)(_state + 2453188);
-        int* vgrext = (int*)(_state + 3477188);
-        int* vidxs = (int*)(_state + 3477200);
-        int* voxlst = (int*)(_state + 3478000);
-        int* voxnpl = (int*)(_state + 4078000);
-        int* voxnpt = (int*)(_state + 4078004);
-        int* vtxnpl = (int*)(_state + 4078008);
-        int* vxlcg = (int*)(_state + 4078012);
-        int* vxlout = (int*)(_state + 4678012);
-        int* vxlstr = (int*)(_state + 4878012);
-        byte* _locals = _region.Start + 105112;
+        double* dskdsc = (double*)(__state + 0);
+        double* grdext = (double*)(__state + 192);
+        double* grdtol = (double*)(__state + 216);
+        double* vbuff = (double*)(__state + 224);
+        double* voxori = (double*)(__state + 5024);
+        double* voxsiz = (double*)(__state + 5048);
+        double* vtxbds = (double*)(__state + 5056);
+        double* xtol = (double*)(__state + 5104);
+        int* cgrext = (int*)(__state + 5112);
+        int* cgrptr = (int*)(__state + 5124);
+        int* cgscal = (int*)(__state + 405124);
+        int* cgscl2 = (int*)(__state + 405128);
+        int* corsys = (int*)(__state + 405132);
+        int* ncgr = (int*)(__state + 405136);
+        int* np = (int*)(__state + 405140);
+        int* nv = (int*)(__state + 405144);
+        int* nvxtot = (int*)(__state + 405148);
+        int* ordvec = (int*)(__state + 405152);
+        int* platid = (int*)(__state + 1429152);
+        int* prvdsc = (int*)(__state + 2453152);
+        int* prvhan = (int*)(__state + 2453184);
+        int* source = (int*)(__state + 2453188);
+        int* vgrext = (int*)(__state + 3477188);
+        int* vidxs = (int*)(__state + 3477200);
+        int* voxlst = (int*)(__state + 3478000);
+        int* voxnpl = (int*)(__state + 4078000);
+        int* voxnpt = (int*)(__state + 4078004);
+        int* vtxnpl = (int*)(__state + 4078008);
+        int* vxlcg = (int*)(__state + 4078012);
+        int* vxlout = (int*)(__state + 4678012);
+        int* vxlstr = (int*)(__state + 4878012);
+        byte* __locals = _region.Start + 105112;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[480];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[480];
+            __locals = __onStack;
         }
-        double* coord = (double*)_locals;
-        double* edges = (double*)(_locals + 24);
+        double* coord = (double*)__locals;
+        double* edges = (double*)(__locals + 24);
         double greedm = 0;
-        double* hitcor = (double*)(_locals + 96);
+        double* hitcor = (double*)(__locals + 96);
         double near = 0;
-        double* normal = (double*)(_locals + 120);
-        double* obsmat = (double*)(_locals + 144);
-        double* points = (double*)(_locals + 216);
+        double* normal = (double*)(__locals + 120);
+        double* obsmat = (double*)(__locals + 144);
+        double* points = (double*)(__locals + 216);
         double scale = 0;
-        double* udir = (double*)(_locals + 288);
-        double* vtx2 = (double*)(_locals + 312);
-        double* vtxoff = (double*)(_locals + 336);
+        double* udir = (double*)(__locals + 288);
+        double* vtx2 = (double*)(__locals + 312);
+        double* vtxoff = (double*)(__locals + 336);
         double xpdfrc = 0;
-        double* xpnts = (double*)(_locals + 360);
-        double* xpt2 = (double*)(_locals + 432);
-        int* cgxyz = (int*)(_locals + 456);
+        double* xpnts = (double*)(__locals + 360);
+        double* xpt2 = (double*)(__locals + 432);
+        int* cgxyz = (int*)(__locals + 456);
         int cvid = 0;
         int dim = 0;
         int final = 0;
@@ -1041,7 +1041,7 @@ public unsafe partial class SpiceLib
         int to = 0;
         int totplt = 0;
         int vi = 0;
-        int* vids = (int*)(_locals + 468);
+        int* vids = (int*)(__locals + 468);
         int vloc = 0;
         int voxptr = 0;
         int vxc1 = 0;
@@ -1055,11 +1055,11 @@ public unsafe partial class SpiceLib
         int inseg = 0;
         int invox = 0;
         int newseg = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         static int vox2id(int i1, int i2, int i3, int dim1, int dim2) => i1 + dim1 * (i2 + i3 * dim2 - (1 + dim2));
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double grdtol_value = *grdtol;
@@ -1081,7 +1081,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 45472 /* "DSKX02" */, 6);
+        _CHKIN_core(__text + 45472 /* "DSKX02" */, 6);
 
         //
         // Until we have better knowledge we assume there is no intersection.
@@ -1094,16 +1094,16 @@ public unsafe partial class SpiceLib
         //
         // Initialize the vertex buffer.
         //
-        CLEARI(Arg(&_i1, bufsiz), vidxs);
+        CLEARI(Arg(&__i1, bufsiz), vidxs);
 
         //
         // Check whether the ray direction vector is the zero vector.
         //
         if (VZERO(raydir))
         {
-            SETMSG(_text + 45480 /* "Ray direction is the zero vector." */, 33);
-            SIGERR(_text + 45520 /* "SPICE(RAYISZEROVECTOR)" */, 22);
-            _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+            SETMSG(__text + 45480 /* "Ray direction is the zero vector." */, 33);
+            SIGERR(__text + 45520 /* "SPICE(RAYISZEROVECTOR)" */, 22);
+            _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
             *grdtol = grdtol_value;
             *xtol = xtol_value;
             *cgscl2 = cgscl2_value;
@@ -1157,7 +1157,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                 *grdtol = grdtol_value;
                 *xtol = xtol_value;
                 *cgscl2 = cgscl2_value;
@@ -1171,10 +1171,10 @@ public unsafe partial class SpiceLib
             //
             if (voxsiz_value == 0)
             {
-                SETMSG(_text + 45544 /* "Voxel size is zero. This is an error in the DSK file attached to handle #." */, 74);
-                _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                SETMSG(__text + 45544 /* "Voxel size is zero. This is an error in the DSK file attached to handle #." */, 74);
+                _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                 *grdtol = grdtol_value;
                 *xtol = xtol_value;
                 *cgscl2 = cgscl2_value;
@@ -1198,11 +1198,11 @@ public unsafe partial class SpiceLib
             //
             if (cgscal_value < 1)
             {
-                SETMSG(_text + 45624 /* "Coarse grid scale = #; should be >= 1." */, 38);
-                _ERRINT_core(_text + 992 /* "#" */, 1, cgscal);
+                SETMSG(__text + 45624 /* "Coarse grid scale = #; should be >= 1." */, 38);
+                _ERRINT_core(__text + 992 /* "#" */, 1, cgscal);
                 cgscal_value = *cgscal;
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                 *grdtol = grdtol_value;
                 *xtol = xtol_value;
                 *cgscl2 = cgscl2_value;
@@ -1225,11 +1225,11 @@ public unsafe partial class SpiceLib
 
             if (*ncgr > maxcgr)
             {
-                SETMSG(_text + 45664 /* "Coarse grid size NCGR = #. Buffer size = #" */, 42);
-                _ERRINT_core(_text + 992 /* "#" */, 1, ncgr);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxcgr));
-                SIGERR(_text + 45712 /* "SPICE(GRIDTOOLARGE)" */, 19);
-                _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                SETMSG(__text + 45664 /* "Coarse grid size NCGR = #. Buffer size = #" */, 42);
+                _ERRINT_core(__text + 992 /* "#" */, 1, ncgr);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxcgr));
+                SIGERR(__text + 45712 /* "SPICE(GRIDTOOLARGE)" */, 19);
+                _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                 *grdtol = grdtol_value;
                 *xtol = xtol_value;
                 *cgscl2 = cgscl2_value;
@@ -1237,13 +1237,13 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _DSKI02_core(handle, dladsc, Arg(&_i1, kwcgpt), Arg(&_i2, 1), Arg(&_i3, maxcgr), &dim, cgrptr);
+            _DSKI02_core(handle, dladsc, Arg(&__i1, kwcgpt), Arg(&__i2, 1), Arg(&__i3, maxcgr), &dim, cgrptr);
 
             DSKGD(handle, dladsc, dskdsc);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                 *grdtol = grdtol_value;
                 *xtol = xtol_value;
                 *cgscl2 = cgscl2_value;
@@ -1255,7 +1255,7 @@ public unsafe partial class SpiceLib
 
             prvhan_value = *handle;
 
-            MOVEI(dladsc, Arg(&_i1, dladsz), prvdsc);
+            MOVEI(dladsc, Arg(&__i1, dladsz), prvdsc);
         }
 
         //
@@ -1263,7 +1263,7 @@ public unsafe partial class SpiceLib
         // is inside a voxel. The expansion fraction must be fetched
         // on every call to DSKX02.
         //
-        DSKGTL(Arg(&_i1, keyxfr), &xpdfrc);
+        DSKGTL(Arg(&__i1, keyxfr), &xpdfrc);
 
         xtol_value = xpdfrc * Math.Max(Math.Max(Math.Abs(grdext[0]), Math.Abs(grdext[1])), Math.Abs(grdext[2]));
 
@@ -1275,7 +1275,7 @@ public unsafe partial class SpiceLib
 
         if (!(boxhit != 0))
         {
-            _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+            _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
             *grdtol = grdtol_value;
             *xtol = xtol_value;
             *cgscl2 = cgscl2_value;
@@ -1293,11 +1293,11 @@ public unsafe partial class SpiceLib
         //
         // Determine the voxels hit by the ray.
         //
-        _XDDA_core(coord, udir, vgrext, Arg(&_i1, nvxlst), &nvxout, voxlst);
+        _XDDA_core(coord, udir, vgrext, Arg(&__i1, nvxlst), &nvxout, voxlst);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+            _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
             *grdtol = grdtol_value;
             *xtol = xtol_value;
             *cgscl2 = cgscl2_value;
@@ -1311,7 +1311,7 @@ public unsafe partial class SpiceLib
         //
         if (nvxout == 0)
         {
-            _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+            _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
             *grdtol = grdtol_value;
             *xtol = xtol_value;
             *cgscl2 = cgscl2_value;
@@ -1340,7 +1340,7 @@ public unsafe partial class SpiceLib
             // margin. Move the ray-grid intercept away from the grid to
             // improve numeric performance.
             //
-            VLCOM3(Arg(&_d1, 1.0), voxori, voxsiz, coord, Arg(&_d2, -1.0), udir, vtx2);
+            VLCOM3(Arg(&__d1, 1.0), voxori, voxsiz, coord, Arg(&__d2, -1.0), udir, vtx2);
             voxsiz_value = *voxsiz;
         }
 
@@ -1360,8 +1360,8 @@ public unsafe partial class SpiceLib
         //
         to = 0;
 
-        int _last3 = nvxout;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nvxout;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Find the coordinates, then the ID, of the coarse voxel
@@ -1407,7 +1407,7 @@ public unsafe partial class SpiceLib
         //
         if (nvxout == 0)
         {
-            _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+            _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
             *grdtol = grdtol_value;
             *xtol = xtol_value;
             *cgscl2 = cgscl2_value;
@@ -1449,8 +1449,8 @@ public unsafe partial class SpiceLib
 
             plroom = maxpl;
 
-            int _last6 = grpend;
-            for (vi = grpbeg; vi <= _last6; vi += 1)
+            int __last6 = grpend;
+            for (vi = grpbeg; vi <= __last6; vi += 1)
             {
                 //
                 // Look up the plate list pointer for this voxel.
@@ -1473,11 +1473,11 @@ public unsafe partial class SpiceLib
                 //
                 j = vxlstr[vi - 1] + offset - 1;
 
-                _DSKI02_core(handle, dladsc, Arg(&_i1, kwvxpt), &j, Arg(&_i2, 1), &dim, &voxptr);
+                _DSKI02_core(handle, dladsc, Arg(&__i1, kwvxpt), &j, Arg(&__i2, 1), &dim, &voxptr);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                    _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                     *grdtol = grdtol_value;
                     *xtol = xtol_value;
                     *cgscl2 = cgscl2_value;
@@ -1494,11 +1494,11 @@ public unsafe partial class SpiceLib
                     //
                     // Get the plate count for this voxel.
                     //
-                    _DSKI02_core(handle, dladsc, Arg(&_i1, kwvxpl), &voxptr, Arg(&_i2, 1), &dim, &nplate);
+                    _DSKI02_core(handle, dladsc, Arg(&__i1, kwvxpl), &voxptr, Arg(&__i2, 1), &dim, &nplate);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                        _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                         *grdtol = grdtol_value;
                         *xtol = xtol_value;
                         *cgscl2 = cgscl2_value;
@@ -1514,11 +1514,11 @@ public unsafe partial class SpiceLib
                         //
                         // Get the plate list for this voxel.
                         //
-                        _DSKI02_core(handle, dladsc, Arg(&_i1, kwvxpl), Arg(&_i2, voxptr + 1), &nplate, &dim, &platid[pntr - 1]);
+                        _DSKI02_core(handle, dladsc, Arg(&__i1, kwvxpl), Arg(&__i2, voxptr + 1), &nplate, &dim, &platid[pntr - 1]);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                            _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                             *grdtol = grdtol_value;
                             *xtol = xtol_value;
                             *cgscl2 = cgscl2_value;
@@ -1530,12 +1530,12 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        SETMSG(_text + 45736 /* "NPLATE = #. Available room in PLATID array = #. Array size = #." */, 63);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &nplate);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &plroom);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxpl));
-                        SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-                        _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                        SETMSG(__text + 45736 /* "NPLATE = #. Available room in PLATID array = #. Array size = #." */, 63);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &nplate);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &plroom);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxpl));
+                        SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                        _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                         *grdtol = grdtol_value;
                         *xtol = xtol_value;
                         *cgscl2 = cgscl2_value;
@@ -1587,8 +1587,8 @@ public unsafe partial class SpiceLib
             //
             minidx = ordvec[0];
 
-            int _last7 = totplt;
-            for (i = 2; i <= _last7; i += 1)
+            int __last7 = totplt;
+            for (i = 2; i <= __last7; i += 1)
             {
                 //
                 // The condition below uses absolute value because the plate
@@ -1642,7 +1642,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                 *grdtol = grdtol_value;
                 *xtol = xtol_value;
                 *cgscl2 = cgscl2_value;
@@ -1697,11 +1697,11 @@ public unsafe partial class SpiceLib
                         //
                         start = 3 * (j - 1) + 1;
 
-                        _DSKI02_core(handle, dladsc, Arg(&_i1, kwplat), &start, Arg(&_i2, 3), &dim, vids);
+                        _DSKI02_core(handle, dladsc, Arg(&__i1, kwplat), &start, Arg(&__i2, 3), &dim, vids);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                            _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                             *grdtol = grdtol_value;
                             *xtol = xtol_value;
                             *cgscl2 = cgscl2_value;
@@ -1734,11 +1734,11 @@ public unsafe partial class SpiceLib
                                 //
                                 start = 3 * (vids[k - 1] - 1) + 1;
 
-                                DSKD02(handle, dladsc, Arg(&_i1, kwvert), &start, Arg(&_i2, 3), &dim, &points[k * 3 - 3]);
+                                DSKD02(handle, dladsc, Arg(&__i1, kwvert), &start, Arg(&__i2, 3), &dim, &points[k * 3 - 3]);
 
                                 if (FAILED())
                                 {
-                                    _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+                                    _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
                                     *grdtol = grdtol_value;
                                     *xtol = xtol_value;
                                     *cgscl2 = cgscl2_value;
@@ -1774,7 +1774,7 @@ public unsafe partial class SpiceLib
                         // members of the edge rays. Finally see if the ray
                         // lies inside the tetrahedron.
                         //
-                        VSUBG(points, obsmat, Arg(&_i1, 9), edges);
+                        VSUBG(points, obsmat, Arg(&__i1, 9), edges);
 
                         _PLTEXP_core(edges, &xpdfrc, xpnts);
 
@@ -1817,7 +1817,7 @@ public unsafe partial class SpiceLib
                                 //    ___    ____   __________
                                 //    XPT2 = VTX2 + SCALE*UDIR
                                 //
-                                VLCOM(Arg(&_d1, 1.0), vtx2, &scale, udir, xpt2);
+                                VLCOM(Arg(&__d1, 1.0), vtx2, &scale, udir, xpt2);
 
                                 //
                                 // Compute the voxel grid coordinates of the
@@ -1848,9 +1848,9 @@ public unsafe partial class SpiceLib
                                     // segment's boundaries, where the boundaries
                                     // are extended using the "greedy" margin.
                                     //
-                                    DSKGTL(Arg(&_i1, keysgr), &greedm);
+                                    DSKGTL(Arg(&__i1, keysgr), &greedm);
 
-                                    ZZINVELT(xpt2, corsys, &dskdsc[6], &dskdsc[16], &greedm, Arg(&_i1, none), &inseg);
+                                    ZZINVELT(xpt2, corsys, &dskdsc[6], &dskdsc[16], &greedm, Arg(&__i1, none), &inseg);
 
                                     if (inseg != 0)
                                     {
@@ -1887,8 +1887,8 @@ public unsafe partial class SpiceLib
                                     //
                                     w = Math.Abs(j);
 
-                                    int _last9 = totplt;
-                                    for (k = 1; k <= _last9; k += 1)
+                                    int __last9 = totplt;
+                                    for (k = 1; k <= __last9; k += 1)
                                     {
                                         if (Math.Abs(platid[k - 1]) == w)
                                         {
@@ -1934,7 +1934,7 @@ public unsafe partial class SpiceLib
         //
         // That's all folks.
         //
-        _CHKOUT_core(_text + 45472 /* "DSKX02" */, 6);
+        _CHKOUT_core(__text + 45472 /* "DSKX02" */, 6);
         *grdtol = grdtol_value;
         *xtol = xtol_value;
         *cgscl2 = cgscl2_value;
@@ -1946,14 +1946,14 @@ public unsafe partial class SpiceLib
     private void _DSKX02_scoped(int* handle, int* dladsc, double* vertex, double* raydir, int* plid, double* xpt, int* found)
     {
         // DSKX02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKX02_core(handle, dladsc, vertex, raydir, plid, xpt, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

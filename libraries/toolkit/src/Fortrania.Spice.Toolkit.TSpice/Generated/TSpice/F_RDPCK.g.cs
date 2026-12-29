@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_RDPCK()
     {
-        byte* _state = _stateMemory.Allocate(60552);
-        _state_F_RDPCK = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(60552);
+        _state_F_RDPCK = __state;
+        return __state;
     }
 
     // $Procedure      F_RDPCK ( Text PCK reader tests )
@@ -246,84 +246,84 @@ public unsafe partial class TSpiceMain
         // Save all variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxset = 1000;
         const double tight = 1E-12;
         const double medium = 2E-10;
         const int maxbuf = 800;
         const double vtight = 1E-14;
-        byte* _state = _state_F_RDPCK;
-        if (_state == null)
+        byte* __state = _state_F_RDPCK;
+        if (__state == null)
         {
-            _state = _load_F_RDPCK();
+            __state = _load_F_RDPCK();
         }
-        byte* dtype = _state + 0;
-        byte* line = _state + 8;
-        byte* idstr = _state + 208;
-        byte* kvdeg = _state + 240;
-        byte* kvname = _state + 272;
-        byte* kvphas = _state + 304;
-        byte* kvnams = _state + 336;
-        byte* pck = _state + 32528;
-        byte* qname = _state + 32784;
-        byte* title = _state + 32984;
-        byte* xname = _state + 33184;
-        double* phsbuf = (double*)(_state + 33216);
-        double* b2j = (double*)(_state + 39616);
-        double* cmat = (double*)(_state + 39688);
-        double* dec = (double*)(_state + 39720);
-        double* delta = (double*)(_state + 39728);
-        double* detm = (double*)(_state + 39736);
-        double* et = (double*)(_state + 39744);
-        double* eul0 = (double*)(_state + 39752);
-        double* eul2 = (double*)(_state + 39776);
-        double* eulsta = (double*)(_state + 39800);
-        double* j2b = (double*)(_state + 39848);
-        double* lambda = (double*)(_state + 39920);
-        double* mi = (double*)(_state + 39928);
-        double* ra = (double*)(_state + 39960);
-        double* radii = (double*)(_state + 39968);
-        double* rj2e = (double*)(_state + 39992);
-        double* rvec = (double*)(_state + 40064);
-        double* savbuf = (double*)(_state + 40080);
-        double* t = (double*)(_state + 46480);
-        double* tc = (double*)(_state + 46488);
-        double* tipm = (double*)(_state + 46496);
-        double* tipm2 = (double*)(_state + 46568);
-        double* tj2e = (double*)(_state + 46640);
-        double* tmpmat = (double*)(_state + 46928);
-        double* tmpxf = (double*)(_state + 47000);
-        double* tsipm = (double*)(_state + 47288);
-        double* tsipm2 = (double*)(_state + 47576);
-        double* w = (double*)(_state + 47864);
-        double* xdec = (double*)(_state + 47872);
-        double* xdtipm = (double*)(_state + 47880);
-        double* xlmbda = (double*)(_state + 47952);
-        double* xra = (double*)(_state + 47960);
-        double* xrad = (double*)(_state + 47968);
-        double* xtipm = (double*)(_state + 47992);
-        double* xtsipm = (double*)(_state + 48064);
-        double* xw = (double*)(_state + 48352);
-        double* zmat = (double*)(_state + 48360);
-        int* angset = (int*)(_state + 48432);
-        int* code = (int*)(_state + 52456);
-        int* h = (int*)(_state + 52460);
-        int* i = (int*)(_state + 52464);
-        int* j = (int*)(_state + 52468);
-        int* k = (int*)(_state + 52472);
-        int* n = (int*)(_state + 52476);
-        int* ncoeff = (int*)(_state + 52480);
-        int* xt = (int*)(_state + 52484);
-        int* radset = (int*)(_state + 52488);
-        int* refid = (int*)(_state + 56512);
-        int* xset = (int*)(_state + 56516);
-        int* found = (int*)(_state + 60540);
-        int* modok = (int*)(_state + 60544);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* dtype = __state + 0;
+        byte* line = __state + 8;
+        byte* idstr = __state + 208;
+        byte* kvdeg = __state + 240;
+        byte* kvname = __state + 272;
+        byte* kvphas = __state + 304;
+        byte* kvnams = __state + 336;
+        byte* pck = __state + 32528;
+        byte* qname = __state + 32784;
+        byte* title = __state + 32984;
+        byte* xname = __state + 33184;
+        double* phsbuf = (double*)(__state + 33216);
+        double* b2j = (double*)(__state + 39616);
+        double* cmat = (double*)(__state + 39688);
+        double* dec = (double*)(__state + 39720);
+        double* delta = (double*)(__state + 39728);
+        double* detm = (double*)(__state + 39736);
+        double* et = (double*)(__state + 39744);
+        double* eul0 = (double*)(__state + 39752);
+        double* eul2 = (double*)(__state + 39776);
+        double* eulsta = (double*)(__state + 39800);
+        double* j2b = (double*)(__state + 39848);
+        double* lambda = (double*)(__state + 39920);
+        double* mi = (double*)(__state + 39928);
+        double* ra = (double*)(__state + 39960);
+        double* radii = (double*)(__state + 39968);
+        double* rj2e = (double*)(__state + 39992);
+        double* rvec = (double*)(__state + 40064);
+        double* savbuf = (double*)(__state + 40080);
+        double* t = (double*)(__state + 46480);
+        double* tc = (double*)(__state + 46488);
+        double* tipm = (double*)(__state + 46496);
+        double* tipm2 = (double*)(__state + 46568);
+        double* tj2e = (double*)(__state + 46640);
+        double* tmpmat = (double*)(__state + 46928);
+        double* tmpxf = (double*)(__state + 47000);
+        double* tsipm = (double*)(__state + 47288);
+        double* tsipm2 = (double*)(__state + 47576);
+        double* w = (double*)(__state + 47864);
+        double* xdec = (double*)(__state + 47872);
+        double* xdtipm = (double*)(__state + 47880);
+        double* xlmbda = (double*)(__state + 47952);
+        double* xra = (double*)(__state + 47960);
+        double* xrad = (double*)(__state + 47968);
+        double* xtipm = (double*)(__state + 47992);
+        double* xtsipm = (double*)(__state + 48064);
+        double* xw = (double*)(__state + 48352);
+        double* zmat = (double*)(__state + 48360);
+        int* angset = (int*)(__state + 48432);
+        int* code = (int*)(__state + 52456);
+        int* h = (int*)(__state + 52460);
+        int* i = (int*)(__state + 52464);
+        int* j = (int*)(__state + 52468);
+        int* k = (int*)(__state + 52472);
+        int* n = (int*)(__state + 52476);
+        int* ncoeff = (int*)(__state + 52480);
+        int* xt = (int*)(__state + 52484);
+        int* radset = (int*)(__state + 52488);
+        int* refid = (int*)(__state + 56512);
+        int* xset = (int*)(__state + 56516);
+        int* found = (int*)(__state + 60540);
+        int* modok = (int*)(__state + 60544);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double detm_value = *detm;
@@ -358,7 +358,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TOPEN(_text + 299728 /* "F_RDPCK" */, 7);
+        _TestUtil.TOPEN(__text + 299728 /* "F_RDPCK" */, 7);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -392,7 +392,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 11728 /* "Setup:  create full text PCK file." */, 34);
+        _TestUtil.TCASE(__text + 11728 /* "Setup:  create full text PCK file." */, 34);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        Assign(pck, 255, _text + 299736 /* "test_0011.tpc" */, 13);
+        Assign(pck, 255, __text + 299736 /* "test_0011.tpc" */, 13);
 
         if (_SpiceLib.EXISTS(pck, 255))
         {
@@ -428,7 +428,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -461,7 +461,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -481,7 +481,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK file, load it, and delete it.
         //
-        _TestUtil.T_PCK11(pck, 255, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK11(pck, 255, Arg(&__i1, 1), Arg(&__i2, 1));
 
         *delta = delta_value;
         *detm = detm_value;
@@ -497,7 +497,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -545,7 +545,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 299752 /* "Check the set of bodies for which rotation data are provided." */, 61);
+        _TestUtil.TCASE(__text + 299752 /* "Check the set of bodies for which rotation data are provided." */, 61);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -562,8 +562,8 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxset), xset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxset), angset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxset), xset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxset), angset);
 
         _TestUtil.T_PCKAST(xset);
         *delta = delta_value;
@@ -580,7 +580,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -598,7 +598,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.GNPOOL(_text + 299816 /* "BODY*_PM" */, 8, Arg(&_i1, 1), Arg(&_i2, maxset), n, kvnams + 6 * 32, 32, found);
+        _SpiceLib.GNPOOL(__text + 299816 /* "BODY*_PM" */, 8, Arg(&__i1, 1), Arg(&__i2, maxset), n, kvnams + 6 * 32, 32, found);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -614,7 +614,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -632,7 +632,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.VALIDC(Arg(&_i1, maxset), n, kvnams, 32);
+        _SpiceLib.VALIDC(Arg(&__i1, maxset), n, kvnams, 32);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
 
         while (i_value <= _SpiceLib.CARDC(kvnams, 32))
         {
-            if (Index(kvnams + (i_value + 5) * 32, 32, _text + 299832 /* "NUT_PREC" */, 8) > 0)
+            if (Index(kvnams + (i_value + 5) * 32, 32, __text + 299832 /* "NUT_PREC" */, 8) > 0)
             {
                 _SpiceLib.REMOVC(kvnams + (i_value + 5) * 32, 32, kvnams, 32);
             }
@@ -696,7 +696,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 299848 /* "PM names found" */, 14, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 299848 /* "PM names found" */, 14, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -729,7 +729,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSI(_text + 299864 /* "Number of PM names" */, 18, n, _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.CARDI(xset)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 299864 /* "Number of PM names" */, 18, n, __text + 1192 /* "=" */, 1, Arg(&__i1, _SpiceLib.CARDI(xset)), Arg(&__i2, 0), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 299888 /* "Check bodies in set expected to have rotation data against those present in the kernel." */, 87);
+        _TestUtil.TCASE(__text + 299888 /* "Check bodies in set expected to have rotation data against those present in the kernel." */, 87);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -784,12 +784,12 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        int _last1 = _SpiceLib.CARDI(xset);
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = _SpiceLib.CARDI(xset);
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
-            Assign(xname, 32, _text + 174616 /* "BODY#_PM" */, 8);
+            Assign(xname, 32, __text + 174616 /* "BODY#_PM" */, 8);
 
-            _SpiceLib.REPMI(xname, 32, _text + 1000 /* "#" */, 1, &xset[i_value + 5], xname, 32);
+            _SpiceLib.REPMI(xname, 32, __text + 1000 /* "#" */, 1, &xset[i_value + 5], xname, 32);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -804,7 +804,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -829,8 +829,8 @@ public unsafe partial class TSpiceMain
             *j = _SpiceLib.BSRCHC(xname, 32, n, kvnams + 6 * 32, 32);
             n_value = *n;
 
-            Assign(qname, 200, _text + 299976 /* "# is present in kernel?" */, 23);
-            _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, xname, 32, qname, 200);
+            Assign(qname, 200, __text + 299976 /* "# is present in kernel?" */, 23);
+            _SpiceLib.REPMC(qname, 200, __text + 1000 /* "#" */, 1, xname, 32, qname, 200);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -845,7 +845,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -876,7 +876,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKSL(qname, 200, Arg(&_i1, (*j > 0) ? 1 : 0), Arg(&_i2, 1), ok);
+            _TestUtil.CHCKSL(qname, 200, Arg(&__i1, (*j > 0) ? 1 : 0), Arg(&__i2, 1), ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -911,7 +911,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 300000 /* "Check bodies having rotation data in kernel against those in the expected set." */, 78);
+        _TestUtil.TCASE(__text + 300000 /* "Check bodies having rotation data in kernel against those in the expected set." */, 78);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -932,20 +932,20 @@ public unsafe partial class TSpiceMain
         // Check each name in the actual set for presence in the
         // expected name set.
         //
-        int _last2 = _SpiceLib.CARDC(kvnams, 32);
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = _SpiceLib.CARDC(kvnams, 32);
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             //
             // Get the ID code of the current name.
             //
             Assign(idstr, 32, kvnams + (i_value + 5) * 32 + 4, 28);
 
-            *j = Index(idstr, 32, _text + 116664 /* "_" */, 1);
+            *j = Index(idstr, 32, __text + 116664 /* "_" */, 1);
 
             _SpiceLib.PRSINT(idstr, *j - 1, code);
 
-            Assign(qname, 200, _text + 300080 /* "# is present in expected set?" */, 29);
-            _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, code, qname, 200);
+            Assign(qname, 200, __text + 300080 /* "# is present in expected set?" */, 29);
+            _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, code, qname, 200);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -991,7 +991,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKSL(qname, 200, Arg(&_i1, _SpiceLib.ELEMI(code, xset) ? 1 : 0), Arg(&_i2, 1), ok);
+            _TestUtil.CHCKSL(qname, 200, Arg(&__i1, _SpiceLib.ELEMI(code, xset) ? 1 : 0), Arg(&__i2, 1), ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -1018,7 +1018,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete body -10 from the set used for the normal test cases.
         //
-        _SpiceLib.REMOVI(Arg(&_i1, -10), angset);
+        _SpiceLib.REMOVI(Arg(&__i1, -10), angset);
 
         //
         // Perform BODEUL tests.
@@ -1031,8 +1031,8 @@ public unsafe partial class TSpiceMain
         // out with magnitude much larger than 2*pi.  The error in W
         // is the largest source of error in the matrix TIPM.
         //
-        int _last3 = _SpiceLib.CARDI(angset);
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = _SpiceLib.CARDI(angset);
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             for (xt_value = -5; xt_value <= 5; xt_value += 1)
             {
@@ -1041,11 +1041,11 @@ public unsafe partial class TSpiceMain
                 //
                 et_value = xt_value * 10 * _SpiceLib.JYEAR();
 
-                Assign(line, 200, _text + 300112 /* "BODEUL test: Check Euler angles for # at ET #." */, 46);
+                Assign(line, 200, __text + 300112 /* "BODEUL test: Check Euler angles for # at ET #." */, 46);
 
-                _SpiceLib.REPMI(line, 200, _text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
+                _SpiceLib.REPMI(line, 200, __text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
                 *et = et_value;
-                _SpiceLib.REPMD(line, 200, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), line, 200);
+                _SpiceLib.REPMD(line, 200, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), line, 200);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1061,7 +1061,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1131,7 +1131,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1179,7 +1179,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1210,7 +1210,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKSD(_text + 102512 /* "RA" */, 2, ra, _text + 3432 /* "~" */, 1, xra, Arg(&_d1, tight), ok);
+                _TestUtil.CHCKSD(__text + 102512 /* "RA" */, 2, ra, __text + 3432 /* "~" */, 1, xra, Arg(&__d1, tight), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1240,7 +1240,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKSD(_text + 102520 /* "DEC" */, 3, dec, _text + 3432 /* "~" */, 1, xdec, Arg(&_d1, tight), ok);
+                _TestUtil.CHCKSD(__text + 102520 /* "DEC" */, 3, dec, __text + 3432 /* "~" */, 1, xdec, Arg(&__d1, tight), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1270,7 +1270,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKSD(_text + 300160 /* "W" */, 1, w, _text + 3432 /* "~" */, 1, xw, Arg(&_d1, medium), ok);
+                _TestUtil.CHCKSD(__text + 300160 /* "W" */, 1, w, __text + 3432 /* "~" */, 1, xw, Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1297,7 +1297,7 @@ public unsafe partial class TSpiceMain
         // Obtain the position and state transformations from the J2000
         // to the ECLIPJ2000 frame.  These will be used later.
         //
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 456 /* "ECLIPJ2000" */, 10, Arg(&_d1, 0.0), rj2e);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 456 /* "ECLIPJ2000" */, 10, Arg(&__d1, 0.0), rj2e);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -1312,7 +1312,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -1329,7 +1329,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 456 /* "ECLIPJ2000" */, 10, Arg(&_d1, 0.0), tj2e);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 456 /* "ECLIPJ2000" */, 10, Arg(&__d1, 0.0), tj2e);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -1344,7 +1344,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -1361,8 +1361,8 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        int _last5 = _SpiceLib.CARDI(angset);
-        for (i_value = 1; i_value <= _last5; i_value += 1)
+        int __last5 = _SpiceLib.CARDI(angset);
+        for (i_value = 1; i_value <= __last5; i_value += 1)
         {
             for (xt_value = -5; xt_value <= 5; xt_value += 1)
             {
@@ -1371,11 +1371,11 @@ public unsafe partial class TSpiceMain
                 //
                 et_value = xt_value * 10 * _SpiceLib.JYEAR();
 
-                Assign(line, 200, _text + 300168 /* "BODMAT test: Check attitude matrix for # at ET #." */, 49);
+                Assign(line, 200, __text + 300168 /* "BODMAT test: Check attitude matrix for # at ET #." */, 49);
 
-                _SpiceLib.REPMI(line, 200, _text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
+                _SpiceLib.REPMI(line, 200, __text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
                 *et = et_value;
-                _SpiceLib.REPMD(line, 200, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), line, 200);
+                _SpiceLib.REPMD(line, 200, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), line, 200);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1430,7 +1430,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1448,7 +1448,7 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 *xw = xw_value;
-                _SpiceLib.EUL2M(xw, Arg(&_d1, _SpiceLib.HALFPI() - xdec_value), Arg(&_d2, _SpiceLib.HALFPI() + xra_value), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), xtipm);
+                _SpiceLib.EUL2M(xw, Arg(&__d1, _SpiceLib.HALFPI() - xdec_value), Arg(&__d2, _SpiceLib.HALFPI() + xra_value), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), xtipm);
                 xw_value = *xw;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1464,7 +1464,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1501,7 +1501,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1532,7 +1532,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1555,10 +1555,10 @@ public unsafe partial class TSpiceMain
                 //
                 //              Test TIPBOD.
                 //
-                Assign(line, 200, _text + 300232 /* "TIPBOD test: Check attitude matrix for # at ET #." */, 49);
-                _SpiceLib.REPMI(line, 200, _text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
+                Assign(line, 200, __text + 300232 /* "TIPBOD test: Check attitude matrix for # at ET #." */, 49);
+                _SpiceLib.REPMI(line, 200, __text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
                 *et = et_value;
-                _SpiceLib.REPMD(line, 200, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), line, 200);
+                _SpiceLib.REPMD(line, 200, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), line, 200);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1592,7 +1592,7 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 *et = et_value;
-                _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &angset[i_value + 5], et, tipm);
+                _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &angset[i_value + 5], et, tipm);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1608,7 +1608,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1639,7 +1639,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1668,7 +1668,7 @@ public unsafe partial class TSpiceMain
                 //              body-fixed frame directly.
                 //
                 *et = et_value;
-                _SpiceLib.TIPBOD(_text + 456 /* "ECLIPJ2000" */, 10, &angset[i_value + 5], et, tipm);
+                _SpiceLib.TIPBOD(__text + 456 /* "ECLIPJ2000" */, 10, &angset[i_value + 5], et, tipm);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1684,7 +1684,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1702,7 +1702,7 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 _SpiceLib.MXM(tipm, rj2e, tmpmat);
-                _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), tipm);
+                _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), tipm);
 
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1718,7 +1718,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1745,10 +1745,10 @@ public unsafe partial class TSpiceMain
         // We use discrete derivatives of the Euler angles to examine the
         // derivative portion of the state transformation matrix.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 9), zmat);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), zmat);
 
-        int _last7 = _SpiceLib.CARDI(angset);
-        for (i_value = 1; i_value <= _last7; i_value += 1)
+        int __last7 = _SpiceLib.CARDI(angset);
+        for (i_value = 1; i_value <= __last7; i_value += 1)
         {
             for (xt_value = -5; xt_value <= 5; xt_value += 1)
             {
@@ -1757,11 +1757,11 @@ public unsafe partial class TSpiceMain
                 //
                 et_value = xt_value * 10 * _SpiceLib.JYEAR();
 
-                Assign(line, 200, _text + 300288 /* "TISBOD: check state transformation matrix for # at ET #." */, 56);
+                Assign(line, 200, __text + 300288 /* "TISBOD: check state transformation matrix for # at ET #." */, 56);
 
-                _SpiceLib.REPMI(line, 200, _text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
+                _SpiceLib.REPMI(line, 200, __text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
                 *et = et_value;
-                _SpiceLib.REPMD(line, 200, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), line, 200);
+                _SpiceLib.REPMD(line, 200, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), line, 200);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1777,7 +1777,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1847,7 +1847,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1865,7 +1865,7 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 *xw = xw_value;
-                _SpiceLib.EUL2M(xw, Arg(&_d1, _SpiceLib.HALFPI() - xdec_value), Arg(&_d2, _SpiceLib.HALFPI() + xra_value), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), xtipm);
+                _SpiceLib.EUL2M(xw, Arg(&__d1, _SpiceLib.HALFPI() - xdec_value), Arg(&__d2, _SpiceLib.HALFPI() + xra_value), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), xtipm);
                 xw_value = *xw;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1881,7 +1881,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1899,7 +1899,7 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 *et = et_value;
-                _SpiceLib.TISBOD(_text /* "J2000" */, 5, &angset[i_value + 5], et, tsipm);
+                _SpiceLib.TISBOD(__text /* "J2000" */, 5, &angset[i_value + 5], et, tsipm);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -1915,7 +1915,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1959,7 +1959,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300352 /* "TSIPM (upper left block)" */, 24, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300352 /* "TSIPM (upper left block)" */, 24, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -1998,7 +1998,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300384 /* "TSIPM (lower right block)" */, 25, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300384 /* "TSIPM (lower right block)" */, 25, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2037,7 +2037,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300416 /* "TSIPM (upper right block)" */, 25, tmpmat, _text + 3432 /* "~" */, 1, zmat, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300416 /* "TSIPM (upper right block)" */, 25, tmpmat, __text + 3432 /* "~" */, 1, zmat, Arg(&__i1, 9), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2067,7 +2067,7 @@ public unsafe partial class TSpiceMain
                 //
                 *xra = xra_value;
                 *xw = xw_value;
-                _TestUtil.T_PCKANG(&angset[i_value + 5], Arg(&_d1, et_value - delta_value), xra, xdec, xw);
+                _TestUtil.T_PCKANG(&angset[i_value + 5], Arg(&__d1, et_value - delta_value), xra, xdec, xw);
                 xdec_value = *xdec;
                 xra_value = *xra;
                 xw_value = *xw;
@@ -2085,7 +2085,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2111,7 +2111,7 @@ public unsafe partial class TSpiceMain
                 //
                 *xra = xra_value;
                 *xw = xw_value;
-                _TestUtil.T_PCKANG(&angset[i_value + 5], Arg(&_d1, et_value + delta_value), xra, xdec, xw);
+                _TestUtil.T_PCKANG(&angset[i_value + 5], Arg(&__d1, et_value + delta_value), xra, xdec, xw);
                 xdec_value = *xdec;
                 xra_value = *xra;
                 xw_value = *xw;
@@ -2129,7 +2129,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2154,7 +2154,7 @@ public unsafe partial class TSpiceMain
                 // Find the derivatives.
                 //
                 *delta = delta_value;
-                _SpiceLib.QDERIV(Arg(&_i1, 3), eul0, eul2, delta, &eulsta[3]);
+                _SpiceLib.QDERIV(Arg(&__i1, 3), eul0, eul2, delta, &eulsta[3]);
                 delta_value = *delta;
 
                 //
@@ -2183,7 +2183,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2201,13 +2201,13 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 *xw = xw_value;
-                _SpiceLib.VPACK(xw, Arg(&_d1, _SpiceLib.HALFPI() - xdec_value), Arg(&_d2, _SpiceLib.HALFPI() + xra_value), eulsta);
+                _SpiceLib.VPACK(xw, Arg(&__d1, _SpiceLib.HALFPI() - xdec_value), Arg(&__d2, _SpiceLib.HALFPI() + xra_value), eulsta);
                 xw_value = *xw;
 
                 //
                 // Now find the expected state transformation at ET.
                 //
-                _SpiceLib.EUL2XF(eulsta, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), xtsipm);
+                _SpiceLib.EUL2XF(eulsta, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), xtsipm);
 
                 //
                 // Extract the derivative block from the expected state
@@ -2246,7 +2246,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300448 /* "TSIPM derivative (lower left block)" */, 35, tmpmat, _text + 3432 /* "~" */, 1, xdtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300448 /* "TSIPM derivative (lower left block)" */, 35, tmpmat, __text + 3432 /* "~" */, 1, xdtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2269,11 +2269,11 @@ public unsafe partial class TSpiceMain
                 //
                 //              Repeat the TISBOD test using a non-native input frame.
                 //
-                Assign(line, 200, _text + 300488 /* "TISBOD: check state transformation matrix for # at ET #.  Use ECLIPJ2000 as input frame." */, 88);
+                Assign(line, 200, __text + 300488 /* "TISBOD: check state transformation matrix for # at ET #.  Use ECLIPJ2000 as input frame." */, 88);
 
-                _SpiceLib.REPMI(line, 200, _text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
+                _SpiceLib.REPMI(line, 200, __text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
                 *et = et_value;
-                _SpiceLib.REPMD(line, 200, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), line, 200);
+                _SpiceLib.REPMD(line, 200, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), line, 200);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -2289,7 +2289,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2337,7 +2337,7 @@ public unsafe partial class TSpiceMain
                 xt_value = *xt;
                 modok_value = *modok;
                 *et = et_value;
-                _SpiceLib.TISBOD(_text + 456 /* "ECLIPJ2000" */, 10, &angset[i_value + 5], et, tsipm2);
+                _SpiceLib.TISBOD(__text + 456 /* "ECLIPJ2000" */, 10, &angset[i_value + 5], et, tsipm2);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -2353,7 +2353,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2370,8 +2370,8 @@ public unsafe partial class TSpiceMain
                 xt_value = *xt;
                 modok_value = *modok;
 
-                _SpiceLib.MXMG(tsipm2, tj2e, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), tmpxf);
-                _SpiceLib.MOVED(tmpxf, Arg(&_i1, 36), tsipm2);
+                _SpiceLib.MXMG(tsipm2, tj2e, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), tmpxf);
+                _SpiceLib.MOVED(tmpxf, Arg(&__i1, 36), tsipm2);
 
                 //
                 // Compare against TSIPM from the previous test.
@@ -2390,7 +2390,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300584 /* "TSIPM2" */, 6, tsipm2, _text + 3432 /* "~" */, 1, tsipm, Arg(&_i1, 36), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300584 /* "TSIPM2" */, 6, tsipm2, __text + 3432 /* "~" */, 1, tsipm, Arg(&__i1, 36), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2416,11 +2416,11 @@ public unsafe partial class TSpiceMain
                 //              of the keyword, but not that for higher-order phase
                 //              angle expressions.
                 //
-                Assign(line, 200, _text + 300592 /* "TISBOD: check state transformation matrix for # at ET #.  Use ECLIPJ2000 as input frame. Set max phase angle degree via keyword." */, 128);
+                Assign(line, 200, __text + 300592 /* "TISBOD: check state transformation matrix for # at ET #.  Use ECLIPJ2000 as input frame. Set max phase angle degree via keyword." */, 128);
 
-                _SpiceLib.REPMI(line, 200, _text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
+                _SpiceLib.REPMI(line, 200, __text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
                 *et = et_value;
-                _SpiceLib.REPMD(line, 200, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), line, 200);
+                _SpiceLib.REPMD(line, 200, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), line, 200);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -2436,7 +2436,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2488,7 +2488,7 @@ public unsafe partial class TSpiceMain
                 // Insert the keyword for BODY#_MAX_PHASE_DEGREE for this
                 // body into the kernel pool.
                 //
-                _SpiceLib.REPMI(_text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22, _text + 1000 /* "#" */, 1, &angset[i_value + 5], kvname, 32);
+                _SpiceLib.REPMI(__text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22, __text + 1000 /* "#" */, 1, &angset[i_value + 5], kvname, 32);
                 *delta = delta_value;
                 *detm = detm_value;
                 *et = et_value;
@@ -2503,7 +2503,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2523,7 +2523,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Set the maximum degree to the default, which is 1.
                 //
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 1));
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 1));
                 *delta = delta_value;
                 *detm = detm_value;
                 *et = et_value;
@@ -2538,7 +2538,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2556,7 +2556,7 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 *et = et_value;
-                _SpiceLib.TISBOD(_text + 456 /* "ECLIPJ2000" */, 10, &angset[i_value + 5], et, tsipm2);
+                _SpiceLib.TISBOD(__text + 456 /* "ECLIPJ2000" */, 10, &angset[i_value + 5], et, tsipm2);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -2572,7 +2572,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2589,8 +2589,8 @@ public unsafe partial class TSpiceMain
                 xt_value = *xt;
                 modok_value = *modok;
 
-                _SpiceLib.MXMG(tsipm2, tj2e, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), tmpxf);
-                _SpiceLib.MOVED(tmpxf, Arg(&_i1, 36), tsipm2);
+                _SpiceLib.MXMG(tsipm2, tj2e, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), tmpxf);
+                _SpiceLib.MOVED(tmpxf, Arg(&__i1, 36), tsipm2);
 
                 //
                 // Compare against TSIPM from the previous test.
@@ -2609,7 +2609,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKAD(_text + 300584 /* "TSIPM2" */, 6, tsipm2, _text + 3432 /* "~" */, 1, tsipm, Arg(&_i1, 36), Arg(&_d1, medium), ok);
+                _TestUtil.CHCKAD(__text + 300584 /* "TSIPM2" */, 6, tsipm2, __text + 3432 /* "~" */, 1, tsipm, Arg(&__i1, 36), Arg(&__d1, medium), ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2644,7 +2644,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2675,11 +2675,11 @@ public unsafe partial class TSpiceMain
                 //              polynomial coefficients, so in this test case we'll
                 //              test BODEUL using them as well.
                 //
-                Assign(line, 200, _text + 300728 /* "TISBOD and BODEUL: check state transformation matrix and Euler angles for # at ET #. Use J2000 as input frame. Generate cubic phase angle polynomials and use those instead of the originals." */, 189);
+                Assign(line, 200, __text + 300728 /* "TISBOD and BODEUL: check state transformation matrix and Euler angles for # at ET #. Use J2000 as input frame. Generate cubic phase angle polynomials and use those instead of the originals." */, 189);
 
-                _SpiceLib.REPMI(line, 200, _text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
+                _SpiceLib.REPMI(line, 200, __text + 1000 /* "#" */, 1, &angset[i_value + 5], line, 200);
                 *et = et_value;
-                _SpiceLib.REPMD(line, 200, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), line, 200);
+                _SpiceLib.REPMD(line, 200, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), line, 200);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -2695,7 +2695,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2747,7 +2747,7 @@ public unsafe partial class TSpiceMain
                 // Get the expected results.
                 //
                 *et = et_value;
-                _SpiceLib.TISBOD(_text /* "J2000" */, 5, &angset[i_value + 5], et, tsipm);
+                _SpiceLib.TISBOD(__text /* "J2000" */, 5, &angset[i_value + 5], et, tsipm);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -2763,7 +2763,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2781,7 +2781,7 @@ public unsafe partial class TSpiceMain
                 modok_value = *modok;
 
                 *et = et_value;
-                _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &angset[i_value + 5], et, tipm);
+                _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &angset[i_value + 5], et, tipm);
                 et_value = *et;
                 *delta = delta_value;
                 *detm = detm_value;
@@ -2797,7 +2797,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2836,7 +2836,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2875,7 +2875,7 @@ public unsafe partial class TSpiceMain
                 *ncoeff = ncoeff_value;
                 *xt = xt_value;
                 *modok = modok_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 detm_value = *detm;
                 et_value = *et;
@@ -2892,15 +2892,15 @@ public unsafe partial class TSpiceMain
                 xt_value = *xt;
                 modok_value = *modok;
 
-                modok_value = _SpiceLib.BODFND(refid, _text + 300920 /* "NUT_PREC_ANGLES" */, 15) && !_SpiceLib.BODFND(refid, _text + 300936 /* "MAX_PHASE_DEGREE" */, 16) ? 1 : 0;
+                modok_value = _SpiceLib.BODFND(refid, __text + 300920 /* "NUT_PREC_ANGLES" */, 15) && !_SpiceLib.BODFND(refid, __text + 300936 /* "MAX_PHASE_DEGREE" */, 16) ? 1 : 0;
 
                 if (modok_value != 0)
                 {
                     //
                     // Fetch the original phase angle coefficients.
                     //
-                    Assign(kvphas, 32, _text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
-                    _SpiceLib.REPMI(kvphas, 32, _text + 1000 /* "#" */, 1, refid, kvphas, 32);
+                    Assign(kvphas, 32, __text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
+                    _SpiceLib.REPMI(kvphas, 32, __text + 1000 /* "#" */, 1, refid, kvphas, 32);
                     *delta = delta_value;
                     *detm = detm_value;
                     *et = et_value;
@@ -2915,7 +2915,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -2933,7 +2933,7 @@ public unsafe partial class TSpiceMain
                     modok_value = *modok;
 
                     *n = n_value;
-                    _SpiceLib.GDPOOL(kvphas, 32, Arg(&_i1, 1), Arg(&_i2, maxbuf / 2), n, savbuf, found);
+                    _SpiceLib.GDPOOL(kvphas, 32, Arg(&__i1, 1), Arg(&__i2, maxbuf / 2), n, savbuf, found);
                     n_value = *n;
                     *delta = delta_value;
                     *detm = detm_value;
@@ -2949,7 +2949,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -2980,7 +2980,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3002,7 +3002,7 @@ public unsafe partial class TSpiceMain
                     // this body into the kernel pool, setting the phase
                     // angle polynomial degree to 3.
 
-                    _SpiceLib.REPMI(_text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22, _text + 1000 /* "#" */, 1, refid, kvdeg, 32);
+                    _SpiceLib.REPMI(__text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22, __text + 1000 /* "#" */, 1, refid, kvdeg, 32);
                     *delta = delta_value;
                     *detm = detm_value;
                     *et = et_value;
@@ -3017,7 +3017,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3034,7 +3034,7 @@ public unsafe partial class TSpiceMain
                     xt_value = *xt;
                     modok_value = *modok;
 
-                    _SpiceLib.PIPOOL(kvdeg, 32, Arg(&_i1, 1), Arg(&_i2, 3));
+                    _SpiceLib.PIPOOL(kvdeg, 32, Arg(&__i1, 1), Arg(&__i2, 3));
                     *delta = delta_value;
                     *detm = detm_value;
                     *et = et_value;
@@ -3049,7 +3049,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3128,8 +3128,8 @@ public unsafe partial class TSpiceMain
                     tc_value = et_value / t_value;
                     ncoeff_value = n_value / 2;
 
-                    int _last19 = ncoeff_value;
-                    for (*j = 1; *j <= _last19; *j += 1)
+                    int __last19 = ncoeff_value;
+                    for (*j = 1; *j <= __last19; *j += 1)
                     {
                         h_value = 2 * (*j - 1) + 1;
                         k_value = 4 * (*j - 1) + 1;
@@ -3169,8 +3169,8 @@ public unsafe partial class TSpiceMain
                                 // can't continue if we do. Force the test
                                 // system to catch the error.
                                 //
-                                _SpiceLib.SETMSG(_text + 300960 /* "Cubic polynomial solution matrix is singular." */, 45);
-                                _SpiceLib.SIGERR(_text + 214312 /* "SPICE(TESTERROR)" */, 16);
+                                _SpiceLib.SETMSG(__text + 300960 /* "Cubic polynomial solution matrix is singular." */, 45);
+                                _SpiceLib.SIGERR(__text + 214312 /* "SPICE(TESTERROR)" */, 16);
                                 *delta = delta_value;
                                 *detm = detm_value;
                                 *et = et_value;
@@ -3185,7 +3185,7 @@ public unsafe partial class TSpiceMain
                                 *ncoeff = ncoeff_value;
                                 *xt = xt_value;
                                 *modok = modok_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 delta_value = *delta;
                                 detm_value = *detm;
                                 et_value = *et;
@@ -3213,7 +3213,7 @@ public unsafe partial class TSpiceMain
                                 mi[1] = -(cmat[1] / detm_value);
                                 mi[3] = cmat[0] / detm_value;
 
-                                _SpiceLib.MXVG(mi, rvec, Arg(&_i1, 2), Arg(&_i2, 2), &phsbuf[k_value + 2 - 1]);
+                                _SpiceLib.MXVG(mi, rvec, Arg(&__i1, 2), Arg(&__i2, 2), &phsbuf[k_value + 2 - 1]);
                             }
                         }
                     }
@@ -3221,7 +3221,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Insert the new coefficients into the kernel pool.
                     //
-                    _SpiceLib.PDPOOL(kvphas, 32, Arg(&_i1, 4 * ncoeff_value), phsbuf);
+                    _SpiceLib.PDPOOL(kvphas, 32, Arg(&__i1, 4 * ncoeff_value), phsbuf);
                     *delta = delta_value;
                     *detm = detm_value;
                     *et = et_value;
@@ -3236,7 +3236,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3254,7 +3254,7 @@ public unsafe partial class TSpiceMain
                     modok_value = *modok;
 
                     *et = et_value;
-                    _SpiceLib.TISBOD(_text /* "J2000" */, 5, &angset[i_value + 5], et, tsipm2);
+                    _SpiceLib.TISBOD(__text /* "J2000" */, 5, &angset[i_value + 5], et, tsipm2);
                     et_value = *et;
                     *delta = delta_value;
                     *detm = detm_value;
@@ -3270,7 +3270,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3288,7 +3288,7 @@ public unsafe partial class TSpiceMain
                     modok_value = *modok;
 
                     *et = et_value;
-                    _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &angset[i_value + 5], et, tipm2);
+                    _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &angset[i_value + 5], et, tipm2);
                     et_value = *et;
                     *delta = delta_value;
                     *detm = detm_value;
@@ -3304,7 +3304,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3339,7 +3339,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKAD(_text + 301008 /* "TIPM2" */, 5, tipm2, _text + 3432 /* "~" */, 1, tipm, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKAD(__text + 301008 /* "TIPM2" */, 5, tipm2, __text + 3432 /* "~" */, 1, tipm, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3370,7 +3370,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKAD(_text + 300584 /* "TSIPM2" */, 6, tsipm2, _text + 3432 /* "~" */, 1, tsipm, Arg(&_i1, 36), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 300584 /* "TSIPM2" */, 6, tsipm2, __text + 3432 /* "~" */, 1, tsipm, Arg(&__i1, 36), Arg(&__d1, tight), ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3407,7 +3407,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3438,7 +3438,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKSD(_text + 102512 /* "RA" */, 2, ra, _text + 3432 /* "~" */, 1, xra, Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKSD(__text + 102512 /* "RA" */, 2, ra, __text + 3432 /* "~" */, 1, xra, Arg(&__d1, vtight), ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3468,7 +3468,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKSD(_text + 102520 /* "DEC" */, 3, dec, _text + 3432 /* "~" */, 1, xdec, Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKSD(__text + 102520 /* "DEC" */, 3, dec, __text + 3432 /* "~" */, 1, xdec, Arg(&__d1, vtight), ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3498,7 +3498,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKSD(_text + 300160 /* "W" */, 1, w, _text + 3432 /* "~" */, 1, xw, Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKSD(__text + 300160 /* "W" */, 1, w, __text + 3432 /* "~" */, 1, xw, Arg(&__d1, vtight), ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3533,7 +3533,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKSD(_text + 301016 /* "LAMBDA" */, 6, lambda, _text + 3432 /* "~" */, 1, xlmbda, Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 301016 /* "LAMBDA" */, 6, lambda, __text + 3432 /* "~" */, 1, xlmbda, Arg(&__d1, 0.0), ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3553,7 +3553,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Restore the original phase angle coefficients.
                     //
-                    _SpiceLib.PDPOOL(kvphas, 32, Arg(&_i1, 2 * ncoeff_value), savbuf);
+                    _SpiceLib.PDPOOL(kvphas, 32, Arg(&__i1, 2 * ncoeff_value), savbuf);
                     *delta = delta_value;
                     *detm = detm_value;
                     *et = et_value;
@@ -3568,7 +3568,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3605,7 +3605,7 @@ public unsafe partial class TSpiceMain
                     *ncoeff = ncoeff_value;
                     *xt = xt_value;
                     *modok = modok_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     detm_value = *detm;
                     et_value = *et;
@@ -3649,7 +3649,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 301024 /* "TISBOD error case: invalid phase degree" */, 39);
+        _TestUtil.TCASE(__text + 301024 /* "TISBOD error case: invalid phase degree" */, 39);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3675,7 +3675,7 @@ public unsafe partial class TSpiceMain
         //
         *refid = 3;
 
-        _SpiceLib.REPMI(_text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22, _text + 1000 /* "#" */, 1, refid, kvdeg, 32);
+        _SpiceLib.REPMI(__text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22, __text + 1000 /* "#" */, 1, refid, kvdeg, 32);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -3690,7 +3690,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3707,7 +3707,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(kvdeg, 32, Arg(&_i1, 1), Arg(&_i2, 4));
+        _SpiceLib.PIPOOL(kvdeg, 32, Arg(&__i1, 1), Arg(&__i2, 4));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -3722,7 +3722,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3739,7 +3739,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, Arg(&_i1, 399), Arg(&_d1, 0.0), tsipm);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, Arg(&__i1, 399), Arg(&__d1, 0.0), tsipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -3754,7 +3754,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301064 /* "SPICE(DEGREEOUTOFRANGE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301064 /* "SPICE(DEGREEOUTOFRANGE)" */, 23, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3771,7 +3771,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(kvdeg, 32, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(kvdeg, 32, Arg(&__i1, 1), Arg(&__i2, 0));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -3786,7 +3786,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3803,7 +3803,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, Arg(&_i1, 399), Arg(&_d1, 0.0), tsipm);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, Arg(&__i1, 399), Arg(&__d1, 0.0), tsipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -3818,7 +3818,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301064 /* "SPICE(DEGREEOUTOFRANGE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301064 /* "SPICE(DEGREEOUTOFRANGE)" */, 23, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3850,7 +3850,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3897,7 +3897,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 301088 /* "TIPBOD lookup of matrix for body -10" */, 36);
+        _TestUtil.TCASE(__text + 301088 /* "TIPBOD lookup of matrix for body -10" */, 36);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3916,7 +3916,7 @@ public unsafe partial class TSpiceMain
 
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
-        _SpiceLib.BODMAT(Arg(&_i1, 10), Arg(&_d1, 0.0), xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), Arg(&__d1, 0.0), xtipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -3931,7 +3931,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -3949,7 +3949,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *et = et_value;
-        _SpiceLib.TIPBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tipm);
+        _SpiceLib.TIPBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -3965,106 +3965,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.TCASE(_text + 301128 /* "TIPBOD error case: lookup of matrix for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
-        n_value = *n;
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4095,73 +3996,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *et = et_value;
-        _SpiceLib.TIPBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tipm);
-        et_value = *et;
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4195,7 +4030,172 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 301352 /* "TIPBOD error case: lookup of matrix for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
+        _TestUtil.TCASE(__text + 301128 /* "TIPBOD error case: lookup of matrix for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *n = n_value;
+        _SpiceLib.DTPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
+        n_value = *n;
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *et = et_value;
+        _SpiceLib.TIPBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tipm);
+        et_value = *et;
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.TCASE(__text + 301352 /* "TIPBOD error case: lookup of matrix for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4215,7 +4215,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete competing epoch spec first.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4230,7 +4230,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4248,7 +4248,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
+        _SpiceLib.DTPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -4264,7 +4264,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4295,7 +4295,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4312,7 +4312,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PDPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4327,7 +4327,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4345,7 +4345,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *et = et_value;
-        _SpiceLib.TIPBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tipm);
+        _SpiceLib.TIPBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -4361,7 +4361,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4398,7 +4398,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 301576 /* "TIPBOD: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords." */, 130);
+        _TestUtil.TCASE(__text + 301576 /* "TIPBOD: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords." */, 130);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4418,7 +4418,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the competing keywords.
         //
-        _SpiceLib.DVPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
+        _SpiceLib.DVPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4433,7 +4433,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4450,7 +4450,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
+        _SpiceLib.DVPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4465,7 +4465,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4485,7 +4485,7 @@ public unsafe partial class TSpiceMain
         //
         // Add the new keywords.
         //
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4500,7 +4500,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4517,7 +4517,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4532,7 +4532,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4558,7 +4558,7 @@ public unsafe partial class TSpiceMain
         //
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
-        _SpiceLib.BODMAT(Arg(&_i1, 10), Arg(&_d1, 0.0), xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), Arg(&__d1, 0.0), xtipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4573,7 +4573,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4591,7 +4591,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *et = et_value;
-        _SpiceLib.TIPBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tipm);
+        _SpiceLib.TIPBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -4607,7 +4607,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4638,7 +4638,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4675,7 +4675,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 301712 /* "TISBOD lookup of matrix for body -10" */, 36);
+        _TestUtil.TCASE(__text + 301712 /* "TISBOD lookup of matrix for body -10" */, 36);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4695,7 +4695,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the competing keywords.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4710,7 +4710,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4727,7 +4727,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
+        _SpiceLib.DVPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4742,7 +4742,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4762,7 +4762,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the old keywords.
         //
-        _SpiceLib.PDPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4777,7 +4777,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4794,7 +4794,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4809,7 +4809,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4826,7 +4826,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, Arg(&_i1, 10), Arg(&_d1, 0.0), xtsipm);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, Arg(&__i1, 10), Arg(&__d1, 0.0), xtsipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -4841,7 +4841,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4861,7 +4861,7 @@ public unsafe partial class TSpiceMain
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
         *et = et_value;
-        _SpiceLib.TISBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tsipm);
+        _SpiceLib.TISBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tsipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -4877,7 +4877,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4908,7 +4908,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 301752 /* "TSIPM" */, 5, tsipm, _text + 3432 /* "~" */, 1, xtsipm, Arg(&_i1, 36), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 301752 /* "TSIPM" */, 5, tsipm, __text + 3432 /* "~" */, 1, xtsipm, Arg(&__i1, 36), Arg(&__d1, tight), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -4938,172 +4938,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.TCASE(_text + 301760 /* "TISBOD error case: lookup of matrix for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
-        n_value = *n;
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *et = et_value;
-        _SpiceLib.TISBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tsipm);
-        et_value = *et;
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5137,7 +4972,172 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 301888 /* "TISBOD error case: lookup of matrix for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
+        _TestUtil.TCASE(__text + 301760 /* "TISBOD error case: lookup of matrix for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *n = n_value;
+        _SpiceLib.DTPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
+        n_value = *n;
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *et = et_value;
+        _SpiceLib.TISBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tsipm);
+        et_value = *et;
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.TCASE(__text + 301888 /* "TISBOD error case: lookup of matrix for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5157,7 +5157,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete competing epoch spec first.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5172,7 +5172,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5190,7 +5190,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
+        _SpiceLib.DTPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -5206,7 +5206,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5237,7 +5237,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5254,7 +5254,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PDPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5269,7 +5269,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5287,7 +5287,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *et = et_value;
-        _SpiceLib.TISBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tsipm);
+        _SpiceLib.TISBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tsipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -5303,7 +5303,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5340,7 +5340,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302016 /* "TISBOD: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords." */, 130);
+        _TestUtil.TCASE(__text + 302016 /* "TISBOD: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords." */, 130);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5360,7 +5360,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the competing keywords.
         //
-        _SpiceLib.DVPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
+        _SpiceLib.DVPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5375,7 +5375,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5392,7 +5392,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
+        _SpiceLib.DVPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5407,7 +5407,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5427,7 +5427,7 @@ public unsafe partial class TSpiceMain
         //
         // Add the new keywords.
         //
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5442,7 +5442,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5459,7 +5459,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5474,7 +5474,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5500,7 +5500,7 @@ public unsafe partial class TSpiceMain
         //
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, Arg(&_i1, 10), Arg(&_d1, 0.0), xtsipm);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, Arg(&__i1, 10), Arg(&__d1, 0.0), xtsipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5515,7 +5515,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5533,7 +5533,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *et = et_value;
-        _SpiceLib.TISBOD(_text + 16 /* "B1950" */, 5, Arg(&_i1, -10), et, tsipm);
+        _SpiceLib.TISBOD(__text + 16 /* "B1950" */, 5, Arg(&__i1, -10), et, tsipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -5549,7 +5549,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5580,7 +5580,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 301752 /* "TSIPM" */, 5, tsipm, _text + 3432 /* "~" */, 1, xtsipm, Arg(&_i1, 36), Arg(&_d1, medium), ok);
+        _TestUtil.CHCKAD(__text + 301752 /* "TSIPM" */, 5, tsipm, __text + 3432 /* "~" */, 1, xtsipm, Arg(&__i1, 36), Arg(&__d1, medium), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5617,7 +5617,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302152 /* "BODMAT lookup of matrix for body -10" */, 36);
+        _TestUtil.TCASE(__text + 302152 /* "BODMAT lookup of matrix for body -10" */, 36);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5637,7 +5637,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the competing keywords.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5652,7 +5652,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5669,7 +5669,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
+        _SpiceLib.DVPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5684,7 +5684,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5704,7 +5704,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the old keywords.
         //
-        _SpiceLib.PDPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5719,7 +5719,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5736,7 +5736,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5751,7 +5751,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5768,7 +5768,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODMAT(Arg(&_i1, 10), Arg(&_d1, 0.0), xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), Arg(&__d1, 0.0), xtipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5783,7 +5783,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5805,7 +5805,7 @@ public unsafe partial class TSpiceMain
         // right by the transformation from J2000 to B1950, so do the same
         // to the expected matrix.
         //
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 16 /* "B1950" */, 5, Arg(&_d1, 0.0), j2b);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 16 /* "B1950" */, 5, Arg(&__d1, 0.0), j2b);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -5820,7 +5820,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5843,7 +5843,7 @@ public unsafe partial class TSpiceMain
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
         *et = et_value;
-        _SpiceLib.BODMAT(Arg(&_i1, -10), et, tipm);
+        _SpiceLib.BODMAT(Arg(&__i1, -10), et, tipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -5859,7 +5859,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5890,7 +5890,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -5920,172 +5920,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.TCASE(_text + 302192 /* "BODMAT error case: lookup of matrix for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
-        n_value = *n;
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        detm_value = *detm;
-        et_value = *et;
-        t_value = *t;
-        tc_value = *tc;
-        xdec_value = *xdec;
-        xra_value = *xra;
-        xw_value = *xw;
-        h_value = *h;
-        i_value = *i;
-        k_value = *k;
-        n_value = *n;
-        ncoeff_value = *ncoeff;
-        xt_value = *xt;
-        modok_value = *modok;
-
-        *et = et_value;
-        _SpiceLib.BODMAT(Arg(&_i1, -10), et, tsipm);
-        et_value = *et;
-        *delta = delta_value;
-        *detm = detm_value;
-        *et = et_value;
-        *t = t_value;
-        *tc = tc_value;
-        *xra = xra_value;
-        *xw = xw_value;
-        *h = h_value;
-        *i = i_value;
-        *k = k_value;
-        *n = n_value;
-        *ncoeff = ncoeff_value;
-        *xt = xt_value;
-        *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6119,7 +5954,172 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302320 /* "BODMAT error case: lookup of matrix for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
+        _TestUtil.TCASE(__text + 302192 /* "BODMAT error case: lookup of matrix for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *n = n_value;
+        _SpiceLib.DTPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
+        n_value = *n;
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        *et = et_value;
+        _SpiceLib.BODMAT(Arg(&__i1, -10), et, tsipm);
+        et_value = *et;
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
+        delta_value = *delta;
+        detm_value = *detm;
+        et_value = *et;
+        t_value = *t;
+        tc_value = *tc;
+        xdec_value = *xdec;
+        xra_value = *xra;
+        xw_value = *xw;
+        h_value = *h;
+        i_value = *i;
+        k_value = *k;
+        n_value = *n;
+        ncoeff_value = *ncoeff;
+        xt_value = *xt;
+        modok_value = *modok;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *delta = delta_value;
+        *detm = detm_value;
+        *et = et_value;
+        *t = t_value;
+        *tc = tc_value;
+        *xra = xra_value;
+        *xw = xw_value;
+        *h = h_value;
+        *i = i_value;
+        *k = k_value;
+        *n = n_value;
+        *ncoeff = ncoeff_value;
+        *xt = xt_value;
+        *modok = modok_value;
+        _TestUtil.TCASE(__text + 302320 /* "BODMAT error case: lookup of matrix for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6139,7 +6139,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete competing epoch spec first.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6154,7 +6154,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6172,7 +6172,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
+        _SpiceLib.DTPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -6188,7 +6188,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6219,7 +6219,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6236,7 +6236,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PDPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6251,7 +6251,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6269,7 +6269,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *et = et_value;
-        _SpiceLib.BODMAT(Arg(&_i1, -10), et, tsipm);
+        _SpiceLib.BODMAT(Arg(&__i1, -10), et, tsipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -6285,7 +6285,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6322,7 +6322,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302448 /* "BODMAT: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords." */, 130);
+        _TestUtil.TCASE(__text + 302448 /* "BODMAT: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords." */, 130);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6342,7 +6342,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the competing keywords.
         //
-        _SpiceLib.DVPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
+        _SpiceLib.DVPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6357,7 +6357,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6374,7 +6374,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
+        _SpiceLib.DVPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6389,7 +6389,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6409,7 +6409,7 @@ public unsafe partial class TSpiceMain
         //
         // Add the new keywords.
         //
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6424,7 +6424,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6441,7 +6441,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6456,7 +6456,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6484,7 +6484,7 @@ public unsafe partial class TSpiceMain
         // right by the transformation from J2000 to B1950, so do the same
         // to the expected matrix.
         //
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 16 /* "B1950" */, 5, Arg(&_d1, 0.0), j2b);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 16 /* "B1950" */, 5, Arg(&__d1, 0.0), j2b);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6499,7 +6499,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6516,7 +6516,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODMAT(Arg(&_i1, 10), Arg(&_d1, 0.0), xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), Arg(&__d1, 0.0), xtipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6531,7 +6531,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6554,7 +6554,7 @@ public unsafe partial class TSpiceMain
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
         *et = et_value;
-        _SpiceLib.BODMAT(Arg(&_i1, -10), et, tipm);
+        _SpiceLib.BODMAT(Arg(&__i1, -10), et, tipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -6570,7 +6570,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6601,7 +6601,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6645,7 +6645,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302584 /* "BODEUL lookup of angles for body -10, epoch B9150" */, 49);
+        _TestUtil.TCASE(__text + 302584 /* "BODEUL lookup of angles for body -10, epoch B9150" */, 49);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6665,7 +6665,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the competing keywords.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6680,7 +6680,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6697,7 +6697,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
+        _SpiceLib.DVPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6712,7 +6712,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6732,7 +6732,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the old keywords.
         //
-        _SpiceLib.PDPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6747,7 +6747,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6764,7 +6764,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6779,7 +6779,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6796,7 +6796,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODMAT(Arg(&_i1, 10), Arg(&_d1, 0.0), xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), Arg(&__d1, 0.0), xtipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6811,7 +6811,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6831,7 +6831,7 @@ public unsafe partial class TSpiceMain
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
         *et = et_value;
-        _SpiceLib.BODEUL(Arg(&_i1, -10), et, ra, dec, w, lambda);
+        _SpiceLib.BODEUL(Arg(&__i1, -10), et, ra, dec, w, lambda);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -6847,7 +6847,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6864,7 +6864,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.EUL2M(w, Arg(&_d1, _SpiceLib.HALFPI() - *dec), Arg(&_d2, _SpiceLib.HALFPI() + *ra), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), tipm);
+        _SpiceLib.EUL2M(w, Arg(&__d1, _SpiceLib.HALFPI() - *dec), Arg(&__d2, _SpiceLib.HALFPI() + *ra), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), tipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6879,7 +6879,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6903,7 +6903,7 @@ public unsafe partial class TSpiceMain
         // matrix so we obtain the matrix defined by the angles derived
         // directly from the PCK constants.
         //
-        _SpiceLib.PXFORM(_text + 16 /* "B1950" */, 5, _text /* "J2000" */, 5, Arg(&_d1, 0.0), b2j);
+        _SpiceLib.PXFORM(__text + 16 /* "B1950" */, 5, __text /* "J2000" */, 5, Arg(&__d1, 0.0), b2j);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -6918,7 +6918,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6936,7 +6936,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         _SpiceLib.MXM(tipm, b2j, tmpmat);
-        _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), tipm);
+        _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), tipm);
 
         //
         // Compare to the J2000-to-bodyfixed matrix for body 10 at ET 0.
@@ -6955,7 +6955,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -6991,7 +6991,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302640 /* "BODEUL lookup of angles for body -10, epoch J2000" */, 49);
+        _TestUtil.TCASE(__text + 302640 /* "BODEUL lookup of angles for body -10, epoch J2000" */, 49);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7011,7 +7011,7 @@ public unsafe partial class TSpiceMain
         et_value = (_SpiceLib.J2000() - _SpiceLib.B1950()) * _SpiceLib.SPD();
 
         *et = et_value;
-        _SpiceLib.BODMAT(Arg(&_i1, 10), et, xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), et, xtipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -7027,7 +7027,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7044,7 +7044,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODEUL(Arg(&_i1, -10), Arg(&_d1, 0.0), ra, dec, w, lambda);
+        _SpiceLib.BODEUL(Arg(&__i1, -10), Arg(&__d1, 0.0), ra, dec, w, lambda);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7059,7 +7059,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7076,7 +7076,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.EUL2M(w, Arg(&_d1, _SpiceLib.HALFPI() - *dec), Arg(&_d2, _SpiceLib.HALFPI() + *ra), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), tipm);
+        _SpiceLib.EUL2M(w, Arg(&__d1, _SpiceLib.HALFPI() - *dec), Arg(&__d2, _SpiceLib.HALFPI() + *ra), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), tipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7091,7 +7091,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7108,7 +7108,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PXFORM(_text + 16 /* "B1950" */, 5, _text /* "J2000" */, 5, Arg(&_d1, 0.0), b2j);
+        _SpiceLib.PXFORM(__text + 16 /* "B1950" */, 5, __text /* "J2000" */, 5, Arg(&__d1, 0.0), b2j);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7123,7 +7123,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7141,7 +7141,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         _SpiceLib.MXM(tipm, b2j, tmpmat);
-        _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), tipm);
+        _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), tipm);
 
         *delta = delta_value;
         *detm = detm_value;
@@ -7157,7 +7157,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7195,7 +7195,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSD(_text + 301016 /* "LAMBDA" */, 6, lambda, _text + 3432 /* "~" */, 1, xlmbda, Arg(&_d1, medium), ok);
+        _TestUtil.CHCKSD(__text + 301016 /* "LAMBDA" */, 6, lambda, __text + 3432 /* "~" */, 1, xlmbda, Arg(&__d1, medium), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7229,7 +7229,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302696 /* "BODEUL error case: lookup of angles for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
+        _TestUtil.TCASE(__text + 302696 /* "BODEUL error case: lookup of angles for body -10 when both *CONSTANTS_JED_EPOCH and *CONSTS_JED_EPOCH keywords are present." */, 123);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7247,7 +7247,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
+        _SpiceLib.DTPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27, found, n, dtype, 1);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -7263,7 +7263,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7294,7 +7294,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7311,7 +7311,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7326,7 +7326,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7343,7 +7343,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODEUL(Arg(&_i1, -10), Arg(&_d1, 0.0), ra, dec, w, lambda);
+        _SpiceLib.BODEUL(Arg(&__i1, -10), Arg(&__d1, 0.0), ra, dec, w, lambda);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7358,7 +7358,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301320 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7392,7 +7392,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302824 /* "BODEUL error case: lookup of angles for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
+        _TestUtil.TCASE(__text + 302824 /* "BODEUL error case: lookup of angles for body -10 when both *_CONSTANTS_REF_FRAME and *CONSTS_REF_FRAME keywords are present." */, 124);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7412,7 +7412,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete competing epoch spec first.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7427,7 +7427,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7445,7 +7445,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.DTPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
+        _SpiceLib.DTPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27, found, n, dtype, 1);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -7461,7 +7461,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7492,7 +7492,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7509,7 +7509,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PDPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7524,7 +7524,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7541,7 +7541,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODEUL(Arg(&_i1, -10), Arg(&_d1, 0.0), ra, dec, w, lambda);
+        _SpiceLib.BODEUL(Arg(&__i1, -10), Arg(&__d1, 0.0), ra, dec, w, lambda);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7556,7 +7556,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 301544 /* "SPICE(COMPETINGFRAMESPEC)" */, 25, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7593,7 +7593,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 302952 /* "BODEUL: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords. Epoch is B1950." */, 146);
+        _TestUtil.TCASE(__text + 302952 /* "BODEUL: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords. Epoch is B1950." */, 146);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7614,10 +7614,10 @@ public unsafe partial class TSpiceMain
         // Delete the competing keywords.
         //
 
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
-        _SpiceLib.DVPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
 
-        _SpiceLib.DVPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
+        _SpiceLib.DVPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7632,7 +7632,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7649,7 +7649,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
+        _SpiceLib.DVPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7664,7 +7664,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7685,7 +7685,7 @@ public unsafe partial class TSpiceMain
         // Add the new keywords.
         //
 
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7700,7 +7700,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7717,7 +7717,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7732,7 +7732,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7749,7 +7749,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODMAT(Arg(&_i1, 10), Arg(&_d1, 0.0), xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), Arg(&__d1, 0.0), xtipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7764,7 +7764,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7784,7 +7784,7 @@ public unsafe partial class TSpiceMain
         et_value = (_SpiceLib.B1950() - _SpiceLib.J2000()) * _SpiceLib.SPD();
 
         *et = et_value;
-        _SpiceLib.BODEUL(Arg(&_i1, -10), et, ra, dec, w, lambda);
+        _SpiceLib.BODEUL(Arg(&__i1, -10), et, ra, dec, w, lambda);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -7800,7 +7800,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7817,7 +7817,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.EUL2M(w, Arg(&_d1, _SpiceLib.HALFPI() - *dec), Arg(&_d2, _SpiceLib.HALFPI() + *ra), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), tipm);
+        _SpiceLib.EUL2M(w, Arg(&__d1, _SpiceLib.HALFPI() - *dec), Arg(&__d2, _SpiceLib.HALFPI() + *ra), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), tipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7832,7 +7832,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7856,7 +7856,7 @@ public unsafe partial class TSpiceMain
         // matrix so we obtain the matrix defined by the angles derived
         // directly from the PCK constants.
         //
-        _SpiceLib.PXFORM(_text + 16 /* "B1950" */, 5, _text /* "J2000" */, 5, Arg(&_d1, 0.0), b2j);
+        _SpiceLib.PXFORM(__text + 16 /* "B1950" */, 5, __text /* "J2000" */, 5, Arg(&__d1, 0.0), b2j);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7871,7 +7871,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7889,7 +7889,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         _SpiceLib.MXM(tipm, b2j, tmpmat);
-        _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), tipm);
+        _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), tipm);
 
         //
         // Compare to the J2000-to-bodyfixed matrix for body 10 at ET 0.
@@ -7908,7 +7908,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7945,7 +7945,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 303104 /* "BODEUL: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords. Epoch is J2000." */, 146);
+        _TestUtil.TCASE(__text + 303104 /* "BODEUL: lookup B1950 to body-fixed transformation matrix for body -10 using both *CONSTS_JED_EPOCH and *CONSTS_REF_FRAME keywords. Epoch is J2000." */, 146);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -7965,10 +7965,10 @@ public unsafe partial class TSpiceMain
         //
         // Delete the competing keywords.
         //
-        _SpiceLib.DVPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
-        _SpiceLib.DVPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
+        _SpiceLib.DVPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24);
+        _SpiceLib.DVPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24);
 
-        _SpiceLib.DVPOOL(_text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
+        _SpiceLib.DVPOOL(__text + 301256 /* "BODY-10_CONSTANTS_JED_EPOCH" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -7983,7 +7983,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8000,7 +8000,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.DVPOOL(_text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
+        _SpiceLib.DVPOOL(__text + 301480 /* "BODY-10_CONSTANTS_REF_FRAME" */, 27);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -8015,7 +8015,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8035,7 +8035,7 @@ public unsafe partial class TSpiceMain
         //
         // Add the new keywords.
         //
-        _SpiceLib.PDPOOL(_text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&_i1, 1), Arg(&_d1, _SpiceLib.B1950()));
+        _SpiceLib.PDPOOL(__text + 301288 /* "BODY-10_CONSTS_JED_EPOCH" */, 24, Arg(&__i1, 1), Arg(&__d1, _SpiceLib.B1950()));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -8050,7 +8050,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8067,7 +8067,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.PIPOOL(_text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&_i1, 1), Arg(&_i2, 2));
+        _SpiceLib.PIPOOL(__text + 301512 /* "BODY-10_CONSTS_REF_FRAME" */, 24, Arg(&__i1, 1), Arg(&__i2, 2));
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -8082,7 +8082,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8102,7 +8102,7 @@ public unsafe partial class TSpiceMain
         et_value = (_SpiceLib.J2000() - _SpiceLib.B1950()) * _SpiceLib.SPD();
 
         *et = et_value;
-        _SpiceLib.BODMAT(Arg(&_i1, 10), et, xtipm);
+        _SpiceLib.BODMAT(Arg(&__i1, 10), et, xtipm);
         et_value = *et;
         *delta = delta_value;
         *detm = detm_value;
@@ -8118,7 +8118,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8135,7 +8135,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.BODEUL(Arg(&_i1, -10), Arg(&_d1, 0.0), ra, dec, w, lambda);
+        _SpiceLib.BODEUL(Arg(&__i1, -10), Arg(&__d1, 0.0), ra, dec, w, lambda);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -8150,7 +8150,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8167,7 +8167,7 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.EUL2M(w, Arg(&_d1, _SpiceLib.HALFPI() - *dec), Arg(&_d2, _SpiceLib.HALFPI() + *ra), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), tipm);
+        _SpiceLib.EUL2M(w, Arg(&__d1, _SpiceLib.HALFPI() - *dec), Arg(&__d2, _SpiceLib.HALFPI() + *ra), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), tipm);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -8182,7 +8182,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8206,7 +8206,7 @@ public unsafe partial class TSpiceMain
         // matrix so we obtain the matrix defined by the angles derived
         // directly from the PCK constants.
         //
-        _SpiceLib.PXFORM(_text + 16 /* "B1950" */, 5, _text /* "J2000" */, 5, Arg(&_d1, 0.0), b2j);
+        _SpiceLib.PXFORM(__text + 16 /* "B1950" */, 5, __text /* "J2000" */, 5, Arg(&__d1, 0.0), b2j);
         *delta = delta_value;
         *detm = detm_value;
         *et = et_value;
@@ -8221,7 +8221,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8239,7 +8239,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         _SpiceLib.MXM(tipm, b2j, tmpmat);
-        _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), tipm);
+        _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), tipm);
 
         //
         // Compare to the J2000-to-bodyfixed matrix for body 10 at ET 0.
@@ -8258,7 +8258,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKAD(_text + 300224 /* "TIPM" */, 4, tipm, _text + 3432 /* "~" */, 1, xtipm, Arg(&_i1, 9), Arg(&_d1, medium), ok);
+        _TestUtil.CHCKAD(__text + 300224 /* "TIPM" */, 4, tipm, __text + 3432 /* "~" */, 1, xtipm, Arg(&__i1, 9), Arg(&__d1, medium), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8304,7 +8304,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 303256 /* "Check the set of bodies for which radius data are provided." */, 59);
+        _TestUtil.TCASE(__text + 303256 /* "Check the set of bodies for which radius data are provided." */, 59);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8321,8 +8321,8 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxset), xset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxset), radset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxset), xset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxset), radset);
 
         _TestUtil.T_PCKRST(xset);
         *delta = delta_value;
@@ -8339,7 +8339,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8357,7 +8357,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.GNPOOL(_text + 303320 /* "BODY*_RADII" */, 11, Arg(&_i1, 1), Arg(&_i2, maxset), n, kvnams + 6 * 32, 32, found);
+        _SpiceLib.GNPOOL(__text + 303320 /* "BODY*_RADII" */, 11, Arg(&__i1, 1), Arg(&__i2, maxset), n, kvnams + 6 * 32, 32, found);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -8373,7 +8373,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8391,7 +8391,7 @@ public unsafe partial class TSpiceMain
         modok_value = *modok;
 
         *n = n_value;
-        _SpiceLib.VALIDC(Arg(&_i1, maxset), n, kvnams, 32);
+        _SpiceLib.VALIDC(Arg(&__i1, maxset), n, kvnams, 32);
         n_value = *n;
         *delta = delta_value;
         *detm = detm_value;
@@ -8407,7 +8407,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8438,7 +8438,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSL(_text + 303336 /* "RADII names found" */, 17, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 303336 /* "RADII names found" */, 17, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8471,7 +8471,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKSI(_text + 303360 /* "Number of RADII names" */, 21, n, _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.CARDI(xset)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 303360 /* "Number of RADII names" */, 21, n, __text + 1192 /* "=" */, 1, Arg(&__i1, _SpiceLib.CARDI(xset)), Arg(&__i2, 0), ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8509,7 +8509,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 303384 /* "Check bodies in set expected to have radius data against those present in the kernel." */, 85);
+        _TestUtil.TCASE(__text + 303384 /* "Check bodies in set expected to have radius data against those present in the kernel." */, 85);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8526,12 +8526,12 @@ public unsafe partial class TSpiceMain
         xt_value = *xt;
         modok_value = *modok;
 
-        int _last20 = _SpiceLib.CARDI(xset);
-        for (i_value = 1; i_value <= _last20; i_value += 1)
+        int __last20 = _SpiceLib.CARDI(xset);
+        for (i_value = 1; i_value <= __last20; i_value += 1)
         {
-            Assign(xname, 32, _text + 303472 /* "BODY#_RADII" */, 11);
+            Assign(xname, 32, __text + 303472 /* "BODY#_RADII" */, 11);
 
-            _SpiceLib.REPMI(xname, 32, _text + 1000 /* "#" */, 1, &xset[i_value + 5], xname, 32);
+            _SpiceLib.REPMI(xname, 32, __text + 1000 /* "#" */, 1, &xset[i_value + 5], xname, 32);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -8546,7 +8546,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8571,8 +8571,8 @@ public unsafe partial class TSpiceMain
             *j = _SpiceLib.BSRCHC(xname, 32, n, kvnams + 6 * 32, 32);
             n_value = *n;
 
-            Assign(qname, 200, _text + 299976 /* "# is present in kernel?" */, 23);
-            _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, xname, 32, qname, 200);
+            Assign(qname, 200, __text + 299976 /* "# is present in kernel?" */, 23);
+            _SpiceLib.REPMC(qname, 200, __text + 1000 /* "#" */, 1, xname, 32, qname, 200);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -8587,7 +8587,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8618,7 +8618,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKSL(qname, 200, Arg(&_i1, (*j > 0) ? 1 : 0), Arg(&_i2, 1), ok);
+            _TestUtil.CHCKSL(qname, 200, Arg(&__i1, (*j > 0) ? 1 : 0), Arg(&__i2, 1), ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8653,7 +8653,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 303488 /* "Check bodies having radius data in kernel against those in the expected set." */, 76);
+        _TestUtil.TCASE(__text + 303488 /* "Check bodies having radius data in kernel against those in the expected set." */, 76);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -8674,20 +8674,20 @@ public unsafe partial class TSpiceMain
         // Check each name in the actual set for presence in the
         // expected name set.
         //
-        int _last21 = _SpiceLib.CARDC(kvnams, 32);
-        for (i_value = 1; i_value <= _last21; i_value += 1)
+        int __last21 = _SpiceLib.CARDC(kvnams, 32);
+        for (i_value = 1; i_value <= __last21; i_value += 1)
         {
             //
             // Get the ID code of the current name.
             //
             Assign(idstr, 32, kvnams + (i_value + 5) * 32 + 4, 28);
 
-            *j = Index(idstr, 32, _text + 116664 /* "_" */, 1);
+            *j = Index(idstr, 32, __text + 116664 /* "_" */, 1);
 
             _SpiceLib.PRSINT(idstr, *j - 1, code);
 
-            Assign(qname, 200, _text + 300080 /* "# is present in expected set?" */, 29);
-            _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, code, qname, 200);
+            Assign(qname, 200, __text + 300080 /* "# is present in expected set?" */, 29);
+            _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, code, qname, 200);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -8702,7 +8702,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8733,7 +8733,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKSL(qname, 200, Arg(&_i1, _SpiceLib.ELEMI(code, xset) ? 1 : 0), Arg(&_i2, 1), ok);
+            _TestUtil.CHCKSL(qname, 200, Arg(&__i1, _SpiceLib.ELEMI(code, xset) ? 1 : 0), Arg(&__i2, 1), ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8763,11 +8763,11 @@ public unsafe partial class TSpiceMain
         //
         //     Check radii of each body in the expected set.
         //
-        int _last22 = _SpiceLib.CARDI(xset);
-        for (i_value = 1; i_value <= _last22; i_value += 1)
+        int __last22 = _SpiceLib.CARDI(xset);
+        for (i_value = 1; i_value <= __last22; i_value += 1)
         {
-            Assign(title, 200, _text + 303568 /* "Check radii of body #" */, 21);
-            _SpiceLib.REPMI(title, 200, _text + 1000 /* "#" */, 1, &xset[i_value + 5], title, 200);
+            Assign(title, 200, __text + 303568 /* "Check radii of body #" */, 21);
+            _SpiceLib.REPMI(title, 200, __text + 1000 /* "#" */, 1, &xset[i_value + 5], title, 200);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -8782,7 +8782,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8848,7 +8848,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8865,7 +8865,7 @@ public unsafe partial class TSpiceMain
             xt_value = *xt;
             modok_value = *modok;
 
-            _SpiceLib.BODVCD(&xset[i_value + 5], _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), j, radii);
+            _SpiceLib.BODVCD(&xset[i_value + 5], __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), j, radii);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -8880,7 +8880,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -8897,8 +8897,8 @@ public unsafe partial class TSpiceMain
             xt_value = *xt;
             modok_value = *modok;
 
-            Assign(qname, 200, _text + 303592 /* "Number of radii of body #" */, 25);
-            _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, &xset[i_value + 5], qname, 200);
+            Assign(qname, 200, __text + 303592 /* "Number of radii of body #" */, 25);
+            _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, &xset[i_value + 5], qname, 200);
             *delta = delta_value;
             *detm = detm_value;
             *et = et_value;
@@ -8913,71 +8913,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            delta_value = *delta;
-            detm_value = *detm;
-            et_value = *et;
-            t_value = *t;
-            tc_value = *tc;
-            xdec_value = *xdec;
-            xra_value = *xra;
-            xw_value = *xw;
-            h_value = *h;
-            i_value = *i;
-            k_value = *k;
-            n_value = *n;
-            ncoeff_value = *ncoeff;
-            xt_value = *xt;
-            modok_value = *modok;
-
-            *delta = delta_value;
-            *detm = detm_value;
-            *et = et_value;
-            *t = t_value;
-            *tc = tc_value;
-            *xra = xra_value;
-            *xw = xw_value;
-            *h = h_value;
-            *i = i_value;
-            *k = k_value;
-            *n = n_value;
-            *ncoeff = ncoeff_value;
-            *xt = xt_value;
-            *modok = modok_value;
-            _TestUtil.CHCKSI(qname, 200, j, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-            delta_value = *delta;
-            detm_value = *detm;
-            et_value = *et;
-            t_value = *t;
-            tc_value = *tc;
-            xdec_value = *xdec;
-            xra_value = *xra;
-            xw_value = *xw;
-            h_value = *h;
-            i_value = *i;
-            k_value = *k;
-            n_value = *n;
-            ncoeff_value = *ncoeff;
-            xt_value = *xt;
-            modok_value = *modok;
-
-            Assign(qname, 200, _text + 303624 /* "Radii of body #" */, 15);
-            _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, &xset[i_value + 5], qname, 200);
-            *delta = delta_value;
-            *detm = detm_value;
-            *et = et_value;
-            *t = t_value;
-            *tc = tc_value;
-            *xra = xra_value;
-            *xw = xw_value;
-            *h = h_value;
-            *i = i_value;
-            *k = k_value;
-            *n = n_value;
-            *ncoeff = ncoeff_value;
-            *xt = xt_value;
-            *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -9008,7 +8944,71 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKAD(qname, 200, radii, _text + 1192 /* "=" */, 1, xrad, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKSI(qname, 200, j, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+            delta_value = *delta;
+            detm_value = *detm;
+            et_value = *et;
+            t_value = *t;
+            tc_value = *tc;
+            xdec_value = *xdec;
+            xra_value = *xra;
+            xw_value = *xw;
+            h_value = *h;
+            i_value = *i;
+            k_value = *k;
+            n_value = *n;
+            ncoeff_value = *ncoeff;
+            xt_value = *xt;
+            modok_value = *modok;
+
+            Assign(qname, 200, __text + 303624 /* "Radii of body #" */, 15);
+            _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, &xset[i_value + 5], qname, 200);
+            *delta = delta_value;
+            *detm = detm_value;
+            *et = et_value;
+            *t = t_value;
+            *tc = tc_value;
+            *xra = xra_value;
+            *xw = xw_value;
+            *h = h_value;
+            *i = i_value;
+            *k = k_value;
+            *n = n_value;
+            *ncoeff = ncoeff_value;
+            *xt = xt_value;
+            *modok = modok_value;
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            delta_value = *delta;
+            detm_value = *detm;
+            et_value = *et;
+            t_value = *t;
+            tc_value = *tc;
+            xdec_value = *xdec;
+            xra_value = *xra;
+            xw_value = *xw;
+            h_value = *h;
+            i_value = *i;
+            k_value = *k;
+            n_value = *n;
+            ncoeff_value = *ncoeff;
+            xt_value = *xt;
+            modok_value = *modok;
+
+            *delta = delta_value;
+            *detm = detm_value;
+            *et = et_value;
+            *t = t_value;
+            *tc = tc_value;
+            *xra = xra_value;
+            *xw = xw_value;
+            *h = h_value;
+            *i = i_value;
+            *k = k_value;
+            *n = n_value;
+            *ncoeff = ncoeff_value;
+            *xt = xt_value;
+            *modok = modok_value;
+            _TestUtil.CHCKAD(qname, 200, radii, __text + 1192 /* "=" */, 1, xrad, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;
@@ -9043,7 +9043,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -9075,7 +9075,7 @@ public unsafe partial class TSpiceMain
         *ncoeff = ncoeff_value;
         *xt = xt_value;
         *modok = modok_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         detm_value = *detm;
         et_value = *et;
@@ -9109,7 +9109,7 @@ public unsafe partial class TSpiceMain
             *ncoeff = ncoeff_value;
             *xt = xt_value;
             *modok = modok_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             detm_value = *detm;
             et_value = *et;

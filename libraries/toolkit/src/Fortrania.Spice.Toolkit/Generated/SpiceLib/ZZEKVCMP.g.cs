@@ -307,7 +307,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eq = 1;
         const int cdscsz = 11;
         const int sdscsz = 24;
@@ -318,27 +318,27 @@ public unsafe partial class SpiceLib
         const int ge = 2;
         const int ne = 6;
         int zzekvcmp = 0;
-        byte* _locals = _region.Start + 131496;
+        byte* __locals = _region.Start + 131496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        int* cldscs = (int*)_locals;
+        int* cldscs = (int*)__locals;
         int col = 0;
         int colidx = 0;
-        int* colptr = (int*)(_locals + 88);
-        int* dtype = (int*)(_locals + 96);
-        int* elidxs = (int*)(_locals + 104);
-        int* hans = (int*)(_locals + 112);
+        int* colptr = (int*)(__locals + 88);
+        int* dtype = (int*)(__locals + 96);
+        int* elidxs = (int*)(__locals + 104);
+        int* hans = (int*)(__locals + 112);
         int i = 0;
         int j = 0;
         int rel = 0;
-        int* rows = (int*)(_locals + 120);
-        int* segs = (int*)(_locals + 128);
-        int* sgdscs = (int*)(_locals + 136);
+        int* rows = (int*)(__locals + 120);
+        int* segs = (int*)(__locals + 128);
+        int* sgdscs = (int*)(__locals + 136);
         int tabidx = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int op_value = *op;
         int ncols_value = *ncols;
@@ -390,14 +390,14 @@ public unsafe partial class SpiceLib
                 hans[i - 1] = sthan[segs[i - 1] - 1];
                 colptr[i - 1] = stdtpt[segs[i - 1] - 1];
 
-                int _last2 = colidx;
-                for (j = 2; j <= _last2; j += 1)
+                int __last2 = colidx;
+                for (j = 2; j <= __last2; j += 1)
                 {
                     colptr[i - 1] = LNKNXT(&colptr[i - 1], dtpool);
                 }
 
-                MOVEI(&dtdscs[colptr[i - 1] * 11 - 11], Arg(&_i1, cdscsz), &cldscs[i * 11 - 11]);
-                MOVEI(&stsdsc[segs[i - 1] * 24 - 24], Arg(&_i1, sdscsz), &sgdscs[i * 24 - 24]);
+                MOVEI(&dtdscs[colptr[i - 1] * 11 - 11], Arg(&__i1, cdscsz), &cldscs[i * 11 - 11]);
+                MOVEI(&stsdsc[segs[i - 1] * 24 - 24], Arg(&__i1, sdscsz), &sgdscs[i * 24 - 24]);
 
                 dtype[i - 1] = dtdscs[colptr[i - 1] * 11 - 10];
                 elidxs[i - 1] = elts[col - 1];
@@ -426,15 +426,15 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                _CHKIN_core(_text + 196984 /* "ZZEKVCMP" */, 8);
-                SETMSG(_text + 197000 /* "Data type mismatch for order-by column having index #; type for segment # = #; type for segment # is #" */, 102);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &col);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &segs[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &dtype[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &segs[1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &dtype[1]);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 196984 /* "ZZEKVCMP" */, 8);
+                _CHKIN_core(__text + 196984 /* "ZZEKVCMP" */, 8);
+                SETMSG(__text + 197000 /* "Data type mismatch for order-by column having index #; type for segment # = #; type for segment # is #" */, 102);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &col);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &segs[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &dtype[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &segs[1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &dtype[1]);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 196984 /* "ZZEKVCMP" */, 8);
                 return zzekvcmp != 0;
             }
 
@@ -475,12 +475,12 @@ public unsafe partial class SpiceLib
             //
             zzekvcmp = 0;
 
-            _CHKIN_core(_text + 196984 /* "ZZEKVCMP" */, 8);
-            SETMSG(_text + 190136 /* "The relational operator # was not recognized." */, 45);
-            _ERRINT_core(_text + 992 /* "#" */, 1, op);
+            _CHKIN_core(__text + 196984 /* "ZZEKVCMP" */, 8);
+            SETMSG(__text + 190136 /* "The relational operator # was not recognized." */, 45);
+            _ERRINT_core(__text + 992 /* "#" */, 1, op);
             op_value = *op;
-            SIGERR(_text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
-            _CHKOUT_core(_text + 196984 /* "ZZEKVCMP" */, 8);
+            SIGERR(__text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
+            _CHKOUT_core(__text + 196984 /* "ZZEKVCMP" */, 8);
             return zzekvcmp != 0;
         }
 
@@ -491,14 +491,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKVCMP_scoped(int* op, int* ncols, int* tabs, int* cols, int* elts, int* senses, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* sgvec1, int* rwvec1, int* sgvec2, int* rwvec2)
     {
         // ZZEKVCMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKVCMP_core(op, ncols, tabs, cols, elts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, sgvec1, rwvec1, sgvec2, rwvec2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

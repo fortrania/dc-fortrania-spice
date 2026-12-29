@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZWIND2D()
     {
-        byte* _state = _stateMemory.Allocate(160120);
-        _state_F_ZZWIND2D = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(160120);
+        _state_F_ZZWIND2D = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZWIND2D ( Test ZZWIND2D )
@@ -155,22 +155,22 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_ZZWIND2D;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_ZZWIND2D;
+        if (__state == null)
         {
-            _state = _load_F_ZZWIND2D();
+            __state = _load_F_ZZWIND2D();
         }
-        byte* title = _state + 0;
-        double* point = (double*)(_state + 80);
-        double* theta = (double*)(_state + 96);
-        double* vertcs = (double*)(_state + 104);
-        int* j = (int*)(_state + 160104);
-        int* m = (int*)(_state + 160108);
-        int* n = (int*)(_state + 160112);
-        int* w = (int*)(_state + 160116);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* title = __state + 0;
+        double* point = (double*)(__state + 80);
+        double* theta = (double*)(__state + 96);
+        double* vertcs = (double*)(__state + 104);
+        int* j = (int*)(__state + 160104);
+        int* m = (int*)(__state + 160108);
+        int* n = (int*)(__state + 160112);
+        int* w = (int*)(__state + 160116);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double theta_value = *theta;
         int j_value = *j;
@@ -186,7 +186,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *j = j_value;
         *m = m_value;
-        _TestUtil.TOPEN(_text + 624480 /* "F_ZZWIND2D" */, 10);
+        _TestUtil.TOPEN(__text + 624480 /* "F_ZZWIND2D" */, 10);
         theta_value = *theta;
         j_value = *j;
         m_value = *m;
@@ -203,35 +203,35 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *j = j_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 624496 /* "Number of vertices is less than 3." */, 34);
+        _TestUtil.TCASE(__text + 624496 /* "Number of vertices is less than 3." */, 34);
         theta_value = *theta;
         j_value = *j;
         m_value = *m;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 2), point);
+        _SpiceLib.CLEARD(Arg(&__i1, 2), point);
 
         *n = 1;
-        _SpiceLib.CLEARD(Arg(&_i1, 2 * *n), vertcs);
+        _SpiceLib.CLEARD(Arg(&__i1, 2 * *n), vertcs);
 
         *w = _SpiceLib.ZZWIND2D(n, vertcs, point);
 
         *theta = theta_value;
         *j = j_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         theta_value = *theta;
         j_value = *j;
         m_value = *m;
 
         *n = 2;
-        _SpiceLib.CLEARD(Arg(&_i1, 2 * *n), vertcs);
+        _SpiceLib.CLEARD(Arg(&__i1, 2 * *n), vertcs);
 
         *w = _SpiceLib.ZZWIND2D(n, vertcs, point);
 
         *theta = theta_value;
         *j = j_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         theta_value = *theta;
         j_value = *j;
         m_value = *m;
@@ -250,9 +250,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624536 /* "Positively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
+            Assign(title, 80, __text + 624536 /* "Positively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -262,10 +262,10 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             m_value = *m;
 
-            _SpiceLib.CLEARD(Arg(&_i1, 2), point);
+            _SpiceLib.CLEARD(Arg(&__i1, 2), point);
 
-            int _last2 = *n;
-            for (j_value = 1; j_value <= _last2; j_value += 1)
+            int __last2 = *n;
+            for (j_value = 1; j_value <= __last2; j_value += 1)
             {
                 theta_value = (j_value - 1) * (2 * _SpiceLib.PI() / *n);
 
@@ -278,7 +278,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -286,7 +286,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -300,9 +300,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624616 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
+            Assign(title, 80, __text + 624616 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -312,10 +312,10 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             m_value = *m;
 
-            _SpiceLib.CLEARD(Arg(&_i1, 2), point);
+            _SpiceLib.CLEARD(Arg(&__i1, 2), point);
 
-            int _last4 = *n;
-            for (j_value = 1; j_value <= _last4; j_value += 1)
+            int __last4 = *n;
+            for (j_value = 1; j_value <= __last4; j_value += 1)
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
@@ -328,7 +328,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, Arg(&_i1, -1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, Arg(&__i1, -1), Arg(&__i2, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -350,9 +350,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624616 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
+            Assign(title, 80, __text + 624616 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -365,8 +365,8 @@ public unsafe partial class TSpiceMain
             point[0] = 2.0;
             point[1] = 3.0;
 
-            int _last6 = *n;
-            for (j_value = 1; j_value <= _last6; j_value += 1)
+            int __last6 = *n;
+            for (j_value = 1; j_value <= __last6; j_value += 1)
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
@@ -379,7 +379,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -387,7 +387,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -401,9 +401,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624696 /* "Positively oriented, regular polygon. N verts is #; POINT is not origin." */, 72);
+            Assign(title, 80, __text + 624696 /* "Positively oriented, regular polygon. N verts is #; POINT is not origin." */, 72);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -416,8 +416,8 @@ public unsafe partial class TSpiceMain
             point[0] = 2.0;
             point[1] = 3.0;
 
-            int _last8 = *n;
-            for (j_value = 1; j_value <= _last8; j_value += 1)
+            int __last8 = *n;
+            for (j_value = 1; j_value <= __last8; j_value += 1)
             {
                 theta_value = (j_value - 1) * (2 * _SpiceLib.PI() / *n);
 
@@ -430,7 +430,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -438,7 +438,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -449,9 +449,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624776 /* "Negatively oriented, regular polygon. N verts = #; POINT is not origin." */, 71);
+            Assign(title, 80, __text + 624776 /* "Negatively oriented, regular polygon. N verts = #; POINT is not origin." */, 71);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -464,8 +464,8 @@ public unsafe partial class TSpiceMain
             point[0] = 2.0;
             point[1] = 3.0;
 
-            int _last10 = *n;
-            for (j_value = 1; j_value <= _last10; j_value += 1)
+            int __last10 = *n;
+            for (j_value = 1; j_value <= __last10; j_value += 1)
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
@@ -478,7 +478,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -486,7 +486,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, Arg(&_i1, -1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, Arg(&__i1, -1), Arg(&__i2, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -501,9 +501,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624848 /* "Positively oriented, regular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 76);
+            Assign(title, 80, __text + 624848 /* "Positively oriented, regular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 76);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -518,8 +518,8 @@ public unsafe partial class TSpiceMain
 
             m_value = *n * *n;
 
-            int _last12 = m_value;
-            for (j_value = 1; j_value <= _last12; j_value += 1)
+            int __last12 = m_value;
+            for (j_value = 1; j_value <= __last12; j_value += 1)
             {
                 theta_value = (j_value - 1) * (2 * _SpiceLib.PI() / *n);
 
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, n, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, n, Arg(&__i1, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -557,9 +557,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624928 /* "Negatively oriented, irregular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 78);
+            Assign(title, 80, __text + 624928 /* "Negatively oriented, irregular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 78);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -574,8 +574,8 @@ public unsafe partial class TSpiceMain
 
             m_value = *n * *n;
 
-            int _last14 = m_value;
-            for (j_value = 1; j_value <= _last14; j_value += 1)
+            int __last14 = m_value;
+            for (j_value = 1; j_value <= __last14; j_value += 1)
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
@@ -593,7 +593,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -601,7 +601,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, Arg(&_i1, -*n), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, Arg(&__i1, -*n), Arg(&__i2, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -616,9 +616,9 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 625008 /* "Negatively oriented, irregular polygon. Wrap < -1. N verts = #; exterior POINT." */, 79);
+            Assign(title, 80, __text + 625008 /* "Negatively oriented, irregular polygon. Wrap < -1. N verts = #; exterior POINT." */, 79);
 
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, n, title, 80);
 
             *theta = theta_value;
             *j = j_value;
@@ -633,8 +633,8 @@ public unsafe partial class TSpiceMain
 
             m_value = *n * *n;
 
-            int _last16 = m_value;
-            for (j_value = 1; j_value <= _last16; j_value += 1)
+            int __last16 = m_value;
+            for (j_value = 1; j_value <= __last16; j_value += 1)
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
@@ -652,7 +652,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;
@@ -660,7 +660,7 @@ public unsafe partial class TSpiceMain
             *theta = theta_value;
             *j = j_value;
             *m = m_value;
-            _TestUtil.CHCKSI(_text + 300160 /* "W" */, 1, w, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 300160 /* "W" */, 1, w, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             theta_value = *theta;
             j_value = *j;
             m_value = *m;

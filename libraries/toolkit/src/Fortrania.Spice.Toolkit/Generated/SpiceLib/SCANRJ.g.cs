@@ -217,8 +217,8 @@ public unsafe partial class SpiceLib
         //
         j = 0;
 
-        int _last1 = ntokns_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ntokns_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (ISRCHI(&ident[i - 1], n, ids) == 0)
             {

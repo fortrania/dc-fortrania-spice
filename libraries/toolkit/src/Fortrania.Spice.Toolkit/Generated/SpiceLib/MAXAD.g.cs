@@ -191,8 +191,8 @@ public unsafe partial class SpiceLib
         maxval_value = array[0];
         *loc = 1;
 
-        int _last1 = ndim_value;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = ndim_value;
+        for (i = 2; i <= __last1; i += 1)
         {
             if (array[i - 1] > maxval_value)
             {

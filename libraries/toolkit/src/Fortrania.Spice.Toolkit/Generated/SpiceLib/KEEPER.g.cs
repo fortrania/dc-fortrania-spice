@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_KEEPER()
     {
-        byte* _state = _stateMemory.Allocate(1436416);
-        int* first = (int*)(_state + 1436408);
+        byte* __state = _stateMemory.Allocate(1436416);
+        int* first = (int*)(__state + 1436408);
         first[0] = 1;
-        _state_KEEPER = _state;
-        return _state;
+        _state_KEEPER = __state;
+        return __state;
     }
 
     // $Procedure KEEPER ( Keeps track of SPICE kernels )
@@ -640,11 +640,11 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 75968 /* "KEEPER" */, 6);
-        SETMSG(_text + 75976 /* "The routine KEEPER is an umbrella for a collection of entry points that manage the loading, tracking and unloading of SPICE kernels.  KEEPER should not be called directly. It is likely that a programming error has been made. " */, 225);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 75968 /* "KEEPER" */, 6);
+        byte* __text = _textBlock;
+        CHKIN(__text + 75968 /* "KEEPER" */, 6);
+        SETMSG(__text + 75976 /* "The routine KEEPER is an umbrella for a collection of entry points that manage the loading, tracking and unloading of SPICE kernels.  KEEPER should not be called directly. It is likely that a programming error has been made. " */, 225);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 75968 /* "KEEPER" */, 6);
         return;
     }
 
@@ -663,34 +663,34 @@ public unsafe partial class SpiceLib
     // What FURNSH does, reached from its entry and from the cores of the project that call it.
     internal void _FURNSH_core(byte* file, int file_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nknown = 3;
         const int filsiz = 255;
         const int maxfil = 5300;
-        byte* _state = _state_KEEPER;
-        if (_state == null)
+        byte* __state = _state_KEEPER;
+        if (__state == null)
         {
-            _state = _load_KEEPER();
+            __state = _load_KEEPER();
         }
-        byte* files = _state + 0;
-        int* handls = (int*)(_state + 1351500);
-        int* srces = (int*)(_state + 1372700);
-        byte* types = _state + 1393904;
-        int* loaded = (int*)(_state + 1436304);
-        byte* known = _state + 1436312;
-        int* first = (int*)(_state + 1436408);
-        byte* _locals = _region.Start;
+        byte* files = __state + 0;
+        int* handls = (int*)(__state + 1351500);
+        int* srces = (int*)(__state + 1372700);
+        byte* types = __state + 1393904;
+        int* loaded = (int*)(__state + 1436304);
+        byte* known = __state + 1436312;
+        int* first = (int*)(__state + 1436408);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1104];
+            __locals = __onStack;
         }
-        byte* norc = _locals;
-        byte* fil2ld = _locals + 1;
-        byte* pvalue = _locals + 256;
-        byte* symbol = _locals + 511;
-        byte* nofile = _locals + 591;
-        byte* thstyp = _locals + 1091;
+        byte* norc = __locals;
+        byte* fil2ld = __locals + 1;
+        byte* pvalue = __locals + 256;
+        byte* symbol = __locals + 511;
+        byte* nofile = __locals + 591;
+        byte* thstyp = __locals + 1091;
         int cursrc = 0;
         int d = 0;
         int dollar = 0;
@@ -711,9 +711,9 @@ public unsafe partial class SpiceLib
         int ok = 0;
         int paths = 0;
         int update = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int loaded_value = *loaded;
         int first_value = *first;
@@ -1359,18 +1359,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 76208 /* "FURNSH" */, 6);
+        _CHKIN_core(__text + 76208 /* "FURNSH" */, 6);
 
         if (first_value != 0)
         {
             first_value = 0;
-            Assign(known, 32, _text + 76216 /* "KERNELS_TO_LOAD" */, 15);
-            Assign(known + 1 * 32, 32, _text + 76232 /* "PATH_SYMBOLS" */, 12);
-            Assign(known + 2 * 32, 32, _text + 76248 /* "PATH_VALUES" */, 11);
+            Assign(known, 32, __text + 76216 /* "KERNELS_TO_LOAD" */, 15);
+            Assign(known + 1 * 32, 32, __text + 76232 /* "PATH_SYMBOLS" */, 12);
+            Assign(known + 2 * 32, 32, __text + 76248 /* "PATH_VALUES" */, 11);
             loaded_value = 0;
 
-            SWPOOL(_text + 76208 /* "FURNSH" */, 6, Arg(&_i1, nknown), known, 32);
-            CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+            SWPOOL(__text + 76208 /* "FURNSH" */, 6, Arg(&__i1, nknown), known, 32);
+            CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
         }
 
         //
@@ -1378,12 +1378,12 @@ public unsafe partial class SpiceLib
         //
         if (RTRIM(file, file_len) > filsiz)
         {
-            SETMSG(_text + 76264 /* "Input file name <#> has length @ characters. The limit on the length of file names stored by FURNSH is @ characters." */, 116);
-            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-            _ERRINT_core(_text + 76384 /* "@" */, 1, Arg(&_i1, RTRIM(file, file_len)));
-            _ERRINT_core(_text + 76384 /* "@" */, 1, Arg(&_i1, filsiz));
-            SIGERR(_text + 76392 /* "SPICE(FILENAMETOOLONG)" */, 22);
-            _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+            SETMSG(__text + 76264 /* "Input file name <#> has length @ characters. The limit on the length of file names stored by FURNSH is @ characters." */, 116);
+            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+            _ERRINT_core(__text + 76384 /* "@" */, 1, Arg(&__i1, RTRIM(file, file_len)));
+            _ERRINT_core(__text + 76384 /* "@" */, 1, Arg(&__i1, filsiz));
+            SIGERR(__text + 76392 /* "SPICE(FILENAMETOOLONG)" */, 22);
+            _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
             *loaded = loaded_value;
             *first = first_value;
             return;
@@ -1394,11 +1394,11 @@ public unsafe partial class SpiceLib
         //
         if (loaded_value == maxfil)
         {
-            SETMSG(_text + 76416 /* "There is no room left in KEEPER to load another SPICE kernel.  The current limit on the number of files that can be loaded is #.  If you really need more than this many files, you should increase the parameter MAXFIL in the subroutine KEEPER. " */, 243);
+            SETMSG(__text + 76416 /* "There is no room left in KEEPER to load another SPICE kernel.  The current limit on the number of files that can be loaded is #.  If you really need more than this many files, you should increase the parameter MAXFIL in the subroutine KEEPER. " */, 243);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxfil));
-            SIGERR(_text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
-            _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxfil));
+            SIGERR(__text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
+            _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
             *loaded = loaded_value;
             *first = first_value;
             return;
@@ -1409,19 +1409,19 @@ public unsafe partial class SpiceLib
         // have any affect on FURNSH's watch so we check the watcher
         // here prior to the call to ZZLDKER.
         //
-        CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+        CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
 
         //
         // Set a preliminary value for the error message in case the
         // call to ZZLDKER doesn't succeed.
         //
-        Assign(nofile, 500, _text + 76688 /* "The attempt to load \"#\" by the routine FURNSH failed. It #" */, 58);
+        Assign(nofile, 500, __text + 76688 /* "The attempt to load \"#\" by the routine FURNSH failed. It #" */, 58);
 
         _ZZLDKER_core(file, file_len, nofile, 500, thstyp, 8, &myhand);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+            _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
             *loaded = loaded_value;
             *first = first_value;
             return;
@@ -1435,7 +1435,7 @@ public unsafe partial class SpiceLib
         handls[loaded_value - 1] = myhand;
         srces[loaded_value - 1] = 0;
 
-        CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+        CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
 
         if (!(update != 0))
         {
@@ -1443,7 +1443,7 @@ public unsafe partial class SpiceLib
             // Nothing to do.  None of the control variables
             // were set in FILE.
             //
-            _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+            _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
             *loaded = loaded_value;
             *first = first_value;
             return;
@@ -1453,7 +1453,7 @@ public unsafe partial class SpiceLib
         // See what is present in the kernel pool: Are any path symbols
         // defined?
         //
-        DTPOOL(_text + 76232 /* "PATH_SYMBOLS" */, 12, &paths, &npaths, norc, 1);
+        DTPOOL(__text + 76232 /* "PATH_SYMBOLS" */, 12, &paths, &npaths, norc, 1);
 
         if (paths != 0 && (*norc == 'C'))
         {
@@ -1463,7 +1463,7 @@ public unsafe partial class SpiceLib
             // might span multiple array elements.
             //
             i = 1;
-            _STPOOL_core(_text + 76248 /* "PATH_VALUES" */, 11, &i, _text + 38176 /* "+" */, 1, pvalue, 255, &size, &ok);
+            _STPOOL_core(__text + 76248 /* "PATH_VALUES" */, 11, &i, __text + 38176 /* "+" */, 1, pvalue, 255, &size, &ok);
 
             while (ok != 0 && (!FAILED()))
             {
@@ -1472,25 +1472,25 @@ public unsafe partial class SpiceLib
                 //
                 if (size > filsiz)
                 {
-                    SETMSG(_text + 76752 /* "In meta-kernel <#>, the path at index # in the PATH_VALUES list has length # characters; the limit is # characters." */, 115);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &size);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, filsiz));
-                    SIGERR(_text + 76872 /* "SPICE(PATHTOOLONG)" */, 18);
-                    _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                    SETMSG(__text + 76752 /* "In meta-kernel <#>, the path at index # in the PATH_VALUES list has length # characters; the limit is # characters." */, 115);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &size);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, filsiz));
+                    SIGERR(__text + 76872 /* "SPICE(PATHTOOLONG)" */, 18);
+                    _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                     *loaded = loaded_value;
                     *first = first_value;
                     return;
                 }
 
                 i = i + 1;
-                _STPOOL_core(_text + 76248 /* "PATH_VALUES" */, 11, &i, _text + 38176 /* "+" */, 1, pvalue, 255, &size, &ok);
+                _STPOOL_core(__text + 76248 /* "PATH_VALUES" */, 11, &i, __text + 38176 /* "+" */, 1, pvalue, 255, &size, &ok);
             }
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                 *loaded = loaded_value;
                 *first = first_value;
                 return;
@@ -1500,11 +1500,11 @@ public unsafe partial class SpiceLib
 
             if (npvals != npaths)
             {
-                SETMSG(_text + 76896 /* "Number of path symbols is #; number of path values is #; counts must match." */, 75);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &npaths);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &npvals);
-                SIGERR(_text + 76976 /* "SPICE(PATHMISMATCH)" */, 19);
-                _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                SETMSG(__text + 76896 /* "Number of path symbols is #; number of path values is #; counts must match." */, 75);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &npaths);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &npvals);
+                SIGERR(__text + 76976 /* "SPICE(PATHMISMATCH)" */, 19);
+                _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                 *loaded = loaded_value;
                 *first = first_value;
                 return;
@@ -1519,7 +1519,7 @@ public unsafe partial class SpiceLib
         // This kernel appears to be a legitimate meta-text kernel. Mark
         // it as such and then process its contents.
         //
-        Assign(types + (loaded_value - 1) * 8, 8, _text + 77000 /* "META" */, 4);
+        Assign(types + (loaded_value - 1) * 8, 8, __text + 77000 /* "META" */, 4);
 
         //
         // Now load all kernels specified in the KERNELS_TO_LOAD variable.
@@ -1527,7 +1527,7 @@ public unsafe partial class SpiceLib
         filnum = 1;
         fidx = 1;
 
-        _SEPOOL_core(_text + 76216 /* "KERNELS_TO_LOAD" */, 15, &fidx, _text + 38176 /* "+" */, 1, fil2ld, 255, &fnmlen, &lidx, &ok);
+        _SEPOOL_core(__text + 76216 /* "KERNELS_TO_LOAD" */, 15, &fidx, __text + 38176 /* "+" */, 1, fil2ld, 255, &fnmlen, &lidx, &ok);
 
         while (ok != 0 && (!FAILED()))
         {
@@ -1536,13 +1536,13 @@ public unsafe partial class SpiceLib
             //
             if (fnmlen > filsiz)
             {
-                SETMSG(_text + 77008 /* "In meta-kernel <#>, the file name at index # in the KERNELS_TO_LOAD list has length # characters; the limit is # characters." */, 124);
-                _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &filnum);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &fnmlen);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, filsiz));
-                SIGERR(_text + 76392 /* "SPICE(FILENAMETOOLONG)" */, 22);
-                _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                SETMSG(__text + 77008 /* "In meta-kernel <#>, the file name at index # in the KERNELS_TO_LOAD list has length # characters; the limit is # characters." */, 124);
+                _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &filnum);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &fnmlen);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, filsiz));
+                SIGERR(__text + 76392 /* "SPICE(FILENAMETOOLONG)" */, 22);
+                _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                 *loaded = loaded_value;
                 *first = first_value;
                 return;
@@ -1553,11 +1553,11 @@ public unsafe partial class SpiceLib
             //
             if (loaded_value == maxfil)
             {
-                SETMSG(_text + 77136 /* "There is no room left in KEEPER to load another SPICE kernel. The current limit on the number of files that can be loaded is #." */, 127);
+                SETMSG(__text + 77136 /* "There is no room left in KEEPER to load another SPICE kernel. The current limit on the number of files that can be loaded is #." */, 127);
 
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxfil));
-                SIGERR(_text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
-                _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxfil));
+                SIGERR(__text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
+                _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                 *loaded = loaded_value;
                 *first = first_value;
                 return;
@@ -1570,7 +1570,7 @@ public unsafe partial class SpiceLib
             if (paths != 0)
             {
                 start = 1;
-                dollar = POS(fil2ld, 255, _text + 77264 /* "$" */, 1, &start);
+                dollar = POS(fil2ld, 255, __text + 77264 /* "$" */, 1, &start);
 
                 while (dollar > 0)
                 {
@@ -1585,14 +1585,14 @@ public unsafe partial class SpiceLib
                     use = 0;
                     d = dollar;
 
-                    int _last1 = npaths;
-                    for (i = 1; i <= _last1; i += 1)
+                    int __last1 = npaths;
+                    for (i = 1; i <= __last1; i += 1)
                     {
-                        GCPOOL(_text + 76232 /* "PATH_SYMBOLS" */, 12, &i, Arg(&_i1, 1), &n, symbol, 80, &fnd);
+                        GCPOOL(__text + 76232 /* "PATH_SYMBOLS" */, 12, &i, Arg(&__i1, 1), &n, symbol, 80, &fnd);
 
                         r = RTRIM(symbol, 80);
 
-                        if (r > size && SAMSUB(symbol, 80, Arg(&_i1, 1), &r, fil2ld, 255, Arg(&_i2, d + 1), Arg(&_i3, d + r)))
+                        if (r > size && SAMSUB(symbol, 80, Arg(&__i1, 1), &r, fil2ld, 255, Arg(&__i2, d + 1), Arg(&__i3, d + r)))
                         {
                             use = i;
                             size = r;
@@ -1610,7 +1610,7 @@ public unsafe partial class SpiceLib
                         // path values. Note that we've already checked that
                         // the path value will fit in PVALUE.
                         //
-                        _STPOOL_core(_text + 76248 /* "PATH_VALUES" */, 11, &use, _text + 38176 /* "+" */, 1, pvalue, 255, &n, &fnd);
+                        _STPOOL_core(__text + 76248 /* "PATH_VALUES" */, 11, &use, __text + 38176 /* "+" */, 1, pvalue, 255, &n, &fnd);
 
                         //
                         // When the path is substituted for the symbol, the
@@ -1619,22 +1619,22 @@ public unsafe partial class SpiceLib
                         //
                         if ((fnmlen + n - size - 1) > filsiz)
                         {
-                            SETMSG(_text + 77272 /* "In meta-kernel <#>, the path at index # in the PATH_SYMBOLS list has # characters and the file name at index # has # characters. The combined path and file name has # characters; the limit is # characters." */, 205);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &use);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &n);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &filnum);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &fnmlen);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, fnmlen + n));
-                            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, filsiz));
-                            SIGERR(_text + 76392 /* "SPICE(FILENAMETOOLONG)" */, 22);
-                            _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                            SETMSG(__text + 77272 /* "In meta-kernel <#>, the path at index # in the PATH_SYMBOLS list has # characters and the file name at index # has # characters. The combined path and file name has # characters; the limit is # characters." */, 205);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &use);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &n);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &filnum);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &fnmlen);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, fnmlen + n));
+                            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, filsiz));
+                            SIGERR(__text + 76392 /* "SPICE(FILENAMETOOLONG)" */, 22);
+                            _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                             *loaded = loaded_value;
                             *first = first_value;
                             return;
                         }
 
-                        _REPSUB_core(fil2ld, 255, &d, Arg(&_i1, d + size), pvalue, n, fil2ld, 255);
+                        _REPSUB_core(fil2ld, 255, &d, Arg(&__i1, d + size), pvalue, n, fil2ld, 255);
                     }
 
                     //
@@ -1642,7 +1642,7 @@ public unsafe partial class SpiceLib
                     // place we found one.
                     //
                     start = dollar + 1;
-                    dollar = POS(fil2ld, 255, _text + 77264 /* "$" */, 1, &start);
+                    dollar = POS(fil2ld, 255, __text + 77264 /* "$" */, 1, &start);
                 }
             }
 
@@ -1652,28 +1652,28 @@ public unsafe partial class SpiceLib
             // kernel.  Make up a message template for use if ZZLDKER
             // runs into a problem.
             //
-            Assign(nofile, 500, _text + 77480 /* "The @ file '#' specified by KERNELS_TO_LOAD in the file @ #" */, 59);
+            Assign(nofile, 500, __text + 77480 /* "The @ file '#' specified by KERNELS_TO_LOAD in the file @ #" */, 59);
 
-            _REPMOT_core(nofile, 500, _text + 76384 /* "@" */, 1, &filnum, _text + 104 /* "L" */, 1, nofile, 500);
-            REPMC(nofile, 500, _text + 76384 /* "@" */, 1, file, file_len, nofile, 500);
+            _REPMOT_core(nofile, 500, __text + 76384 /* "@" */, 1, &filnum, __text + 104 /* "L" */, 1, nofile, 500);
+            REPMC(nofile, 500, __text + 76384 /* "@" */, 1, file, file_len, nofile, 500);
 
             _ZZLDKER_core(fil2ld, 255, nofile, 500, thstyp, 8, &myhand);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                 *loaded = loaded_value;
                 *first = first_value;
                 return;
             }
 
-            if (IsEqual(thstyp, 8, _text + 77544 /* "TEXT" */, 4))
+            if (IsEqual(thstyp, 8, __text + 77544 /* "TEXT" */, 4))
             {
                 //
                 // See if we stepped on any of the recognized variables.  If
                 // we did, there's no point in trying to continue.
                 //
-                CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+                CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
 
                 if (update != 0)
                 {
@@ -1690,14 +1690,14 @@ public unsafe partial class SpiceLib
                     // Take care of any watcher activation caused by the
                     // mop-up of the preceding loop.
                     //
-                    CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+                    CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
 
-                    SETMSG(_text + 77552 /* "Hmmm.  This is interesting. In the meta-text kernel '#' you've requested that the text kernel '#' be loaded. This second file is also a \"meta-text\" kernel and specifies new kernel loading instructions. Although you receive high marks for creativity, this path is fraught with peril and can not be supported by FURNSH. " */, 318);
+                    SETMSG(__text + 77552 /* "Hmmm.  This is interesting. In the meta-text kernel '#' you've requested that the text kernel '#' be loaded. This second file is also a \"meta-text\" kernel and specifies new kernel loading instructions. Although you receive high marks for creativity, this path is fraught with peril and can not be supported by FURNSH. " */, 318);
 
-                    _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, fil2ld, 255);
-                    SIGERR(_text + 77872 /* "SPICE(RECURSIVELOADING)" */, 23);
-                    _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, fil2ld, 255);
+                    SIGERR(__text + 77872 /* "SPICE(RECURSIVELOADING)" */, 23);
+                    _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
                     *loaded = loaded_value;
                     *first = first_value;
                     return;
@@ -1720,7 +1720,7 @@ public unsafe partial class SpiceLib
             filnum = filnum + 1;
             fidx = lidx + 1;
 
-            _SEPOOL_core(_text + 76216 /* "KERNELS_TO_LOAD" */, 15, &fidx, _text + 38176 /* "+" */, 1, fil2ld, 255, &fnmlen, &lidx, &ok);
+            _SEPOOL_core(__text + 76216 /* "KERNELS_TO_LOAD" */, 15, &fidx, __text + 38176 /* "+" */, 1, fil2ld, 255, &fnmlen, &lidx, &ok);
         }
 
         //
@@ -1731,9 +1731,9 @@ public unsafe partial class SpiceLib
             DVPOOL(known + (i - 1) * 32, 32);
         }
 
-        CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+        CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
 
-        _CHKOUT_core(_text + 76208 /* "FURNSH" */, 6);
+        _CHKOUT_core(__text + 76208 /* "FURNSH" */, 6);
         *loaded = loaded_value;
         *first = first_value;
         return;
@@ -1743,28 +1743,28 @@ public unsafe partial class SpiceLib
     private void _FURNSH_scoped(byte* file, int file_len)
     {
         // FURNSH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FURNSH_core(file, file_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure KTOTAL ( Kernel Totals )
     public void KTOTAL(byte* kind, int kind_len, int* count)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_KEEPER;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_KEEPER;
+        if (__state == null)
         {
-            _state = _load_KEEPER();
+            __state = _load_KEEPER();
         }
-        byte* types = _state + 1393904;
-        int* loaded = (int*)(_state + 1436304);
+        byte* types = __state + 1393904;
+        int* loaded = (int*)(__state + 1436304);
         int b = 0;
         int e = 0;
         int i = 0;
@@ -2088,7 +2088,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 77896 /* "KTOTAL" */, 6);
+        CHKIN(__text + 77896 /* "KTOTAL" */, 6);
 
         //
         // Parse KIND to see which kernels are of interest.
@@ -2106,22 +2106,22 @@ public unsafe partial class SpiceLib
 
         while (b > 0)
         {
-            if (EQSTR(kind + b - 1, e - b + 1, _text + 54800 /* "ALL" */, 3))
+            if (EQSTR(kind + b - 1, e - b + 1, __text + 54800 /* "ALL" */, 3))
             {
                 count_value = loaded_value;
-                CHKOUT(_text + 77896 /* "KTOTAL" */, 6);
+                CHKOUT(__text + 77896 /* "KTOTAL" */, 6);
                 *count = count_value;
                 return;
             }
             else
             {
-                dock = dock != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 7928 /* "CK" */, 2) ? 1 : 0;
-                dodsk = dodsk != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 41848 /* "DSK" */, 3) ? 1 : 0;
-                doek = doek != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 192 /* "EK" */, 2) ? 1 : 0;
-                dometa = dometa != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 77000 /* "META" */, 4) ? 1 : 0;
-                dopck = dopck != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 77904 /* "PCK" */, 3) ? 1 : 0;
-                dospk = dospk != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 184 /* "SPK" */, 3) ? 1 : 0;
-                dotext = dotext != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 77544 /* "TEXT" */, 4) ? 1 : 0;
+                dock = dock != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 7928 /* "CK" */, 2) ? 1 : 0;
+                dodsk = dodsk != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 41848 /* "DSK" */, 3) ? 1 : 0;
+                doek = doek != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 192 /* "EK" */, 2) ? 1 : 0;
+                dometa = dometa != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 77000 /* "META" */, 4) ? 1 : 0;
+                dopck = dopck != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 77904 /* "PCK" */, 3) ? 1 : 0;
+                dospk = dospk != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 184 /* "SPK" */, 3) ? 1 : 0;
+                dotext = dotext != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 77544 /* "TEXT" */, 4) ? 1 : 0;
             }
 
             start = e + 1;
@@ -2130,10 +2130,10 @@ public unsafe partial class SpiceLib
 
         count_value = 0;
 
-        int _last1 = loaded_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = loaded_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            add = (IsEqual(types + (i - 1) * 8, 8, _text + 7928 /* "CK" */, 2) && dock != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 41848 /* "DSK" */, 3) && dodsk != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 192 /* "EK" */, 2) && doek != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 77000 /* "META" */, 4) && dometa != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 77904 /* "PCK" */, 3) && dopck != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 184 /* "SPK" */, 3) && dospk != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 77544 /* "TEXT" */, 4) && dotext != 0) ? 1 : 0;
+            add = (IsEqual(types + (i - 1) * 8, 8, __text + 7928 /* "CK" */, 2) && dock != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 41848 /* "DSK" */, 3) && dodsk != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 192 /* "EK" */, 2) && doek != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 77000 /* "META" */, 4) && dometa != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 77904 /* "PCK" */, 3) && dopck != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 184 /* "SPK" */, 3) && dospk != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 77544 /* "TEXT" */, 4) && dotext != 0) ? 1 : 0;
 
             if (add != 0)
             {
@@ -2141,7 +2141,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 77896 /* "KTOTAL" */, 6);
+        CHKOUT(__text + 77896 /* "KTOTAL" */, 6);
         *count = count_value;
         return;
     }
@@ -2149,17 +2149,17 @@ public unsafe partial class SpiceLib
     // $Procedure KDATA ( Kernel Data )
     public void KDATA(int* which, byte* kind, int kind_len, byte* file, int file_len, byte* filtyp, int filtyp_len, byte* srcfil, int srcfil_len, int* handle, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_KEEPER;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_KEEPER;
+        if (__state == null)
         {
-            _state = _load_KEEPER();
+            __state = _load_KEEPER();
         }
-        byte* files = _state + 0;
-        int* handls = (int*)(_state + 1351500);
-        int* srces = (int*)(_state + 1372700);
-        byte* types = _state + 1393904;
-        int* loaded = (int*)(_state + 1436304);
+        byte* files = __state + 0;
+        int* handls = (int*)(__state + 1351500);
+        int* srces = (int*)(__state + 1372700);
+        byte* types = __state + 1393904;
+        int* loaded = (int*)(__state + 1436304);
         int b = 0;
         int e = 0;
         int hits = 0;
@@ -2538,9 +2538,9 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        Assign(file, file_len, _text + 488 /* " " */, 1);
-        Assign(filtyp, filtyp_len, _text + 488 /* " " */, 1);
-        Assign(srcfil, srcfil_len, _text + 488 /* " " */, 1);
+        Assign(file, file_len, __text + 488 /* " " */, 1);
+        Assign(filtyp, filtyp_len, __text + 488 /* " " */, 1);
+        Assign(srcfil, srcfil_len, __text + 488 /* " " */, 1);
         *handle = 0;
         *found = 0;
 
@@ -2564,7 +2564,7 @@ public unsafe partial class SpiceLib
 
         while (b > 0)
         {
-            if (EQSTR(kind + b - 1, e - b + 1, _text + 54800 /* "ALL" */, 3))
+            if (EQSTR(kind + b - 1, e - b + 1, __text + 54800 /* "ALL" */, 3))
             {
                 //
                 // There's no point in going on, we can fill in the output
@@ -2583,13 +2583,13 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                dock = dock != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 7928 /* "CK" */, 2) ? 1 : 0;
-                dodsk = dodsk != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 41848 /* "DSK" */, 3) ? 1 : 0;
-                doek = doek != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 192 /* "EK" */, 2) ? 1 : 0;
-                dometa = dometa != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 77000 /* "META" */, 4) ? 1 : 0;
-                dopck = dopck != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 77904 /* "PCK" */, 3) ? 1 : 0;
-                dospk = dospk != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 184 /* "SPK" */, 3) ? 1 : 0;
-                dotext = dotext != 0 || EQSTR(kind + b - 1, e - b + 1, _text + 77544 /* "TEXT" */, 4) ? 1 : 0;
+                dock = dock != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 7928 /* "CK" */, 2) ? 1 : 0;
+                dodsk = dodsk != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 41848 /* "DSK" */, 3) ? 1 : 0;
+                doek = doek != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 192 /* "EK" */, 2) ? 1 : 0;
+                dometa = dometa != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 77000 /* "META" */, 4) ? 1 : 0;
+                dopck = dopck != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 77904 /* "PCK" */, 3) ? 1 : 0;
+                dospk = dospk != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 184 /* "SPK" */, 3) ? 1 : 0;
+                dotext = dotext != 0 || EQSTR(kind + b - 1, e - b + 1, __text + 77544 /* "TEXT" */, 4) ? 1 : 0;
             }
 
             start = e + 1;
@@ -2602,10 +2602,10 @@ public unsafe partial class SpiceLib
         //
         hits = 0;
 
-        int _last1 = loaded_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = loaded_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            add = (IsEqual(types + (i - 1) * 8, 8, _text + 7928 /* "CK" */, 2) && dock != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 41848 /* "DSK" */, 3) && dodsk != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 192 /* "EK" */, 2) && doek != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 77000 /* "META" */, 4) && dometa != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 77904 /* "PCK" */, 3) && dopck != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 184 /* "SPK" */, 3) && dospk != 0) || (IsEqual(types + (i - 1) * 8, 8, _text + 77544 /* "TEXT" */, 4) && dotext != 0) ? 1 : 0;
+            add = (IsEqual(types + (i - 1) * 8, 8, __text + 7928 /* "CK" */, 2) && dock != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 41848 /* "DSK" */, 3) && dodsk != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 192 /* "EK" */, 2) && doek != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 77000 /* "META" */, 4) && dometa != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 77904 /* "PCK" */, 3) && dopck != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 184 /* "SPK" */, 3) && dospk != 0) || (IsEqual(types + (i - 1) * 8, 8, __text + 77544 /* "TEXT" */, 4) && dotext != 0) ? 1 : 0;
 
             if (add != 0)
             {
@@ -2637,17 +2637,17 @@ public unsafe partial class SpiceLib
     // $Procedure KINFO ( Kernel Information )
     public void KINFO(byte* file, int file_len, byte* filtyp, int filtyp_len, byte* srcfil, int srcfil_len, int* handle, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_KEEPER;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_KEEPER;
+        if (__state == null)
         {
-            _state = _load_KEEPER();
+            __state = _load_KEEPER();
         }
-        byte* files = _state + 0;
-        int* handls = (int*)(_state + 1351500);
-        int* srces = (int*)(_state + 1372700);
-        byte* types = _state + 1393904;
-        int* loaded = (int*)(_state + 1436304);
+        byte* files = __state + 0;
+        int* handls = (int*)(__state + 1351500);
+        int* srces = (int*)(__state + 1372700);
+        byte* types = __state + 1393904;
+        int* loaded = (int*)(__state + 1436304);
         int i = 0;
 
         // $ Abstract
@@ -2965,8 +2965,8 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        Assign(filtyp, filtyp_len, _text + 488 /* " " */, 1);
-        Assign(srcfil, srcfil_len, _text + 488 /* " " */, 1);
+        Assign(filtyp, filtyp_len, __text + 488 /* " " */, 1);
+        Assign(srcfil, srcfil_len, __text + 488 /* " " */, 1);
         *handle = 0;
         *found = 0;
 
@@ -2990,17 +2990,17 @@ public unsafe partial class SpiceLib
     // $Procedure KCLEAR ( Keeper clear )
     public void KCLEAR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_KEEPER;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_KEEPER;
+        if (__state == null)
         {
-            _state = _load_KEEPER();
+            __state = _load_KEEPER();
         }
-        byte* files = _state + 0;
-        int* handls = (int*)(_state + 1351500);
-        int* srces = (int*)(_state + 1372700);
-        byte* types = _state + 1393904;
-        int* loaded = (int*)(_state + 1436304);
+        byte* files = __state + 0;
+        int* handls = (int*)(__state + 1351500);
+        int* srces = (int*)(__state + 1372700);
+        byte* types = __state + 1393904;
+        int* loaded = (int*)(__state + 1436304);
         int i = 0;
         int update = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -3257,7 +3257,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 77912 /* "KCLEAR" */, 6);
+        CHKIN(__text + 77912 /* "KCLEAR" */, 6);
 
         //
         // Unloading all kernels is actually much less work than
@@ -3265,26 +3265,26 @@ public unsafe partial class SpiceLib
         // binary kernels via the "unload" routines for their
         // respective subsystems, then clear the kernel pool.
         //
-        int _last1 = loaded_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = loaded_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            if (IsEqual(types + (i - 1) * 8, 8, _text + 184 /* "SPK" */, 3))
+            if (IsEqual(types + (i - 1) * 8, 8, __text + 184 /* "SPK" */, 3))
             {
                 SPKUEF(&handls[i - 1]);
             }
-            else if (IsEqual(types + (i - 1) * 8, 8, _text + 7928 /* "CK" */, 2))
+            else if (IsEqual(types + (i - 1) * 8, 8, __text + 7928 /* "CK" */, 2))
             {
                 CKUPF(&handls[i - 1]);
             }
-            else if (IsEqual(types + (i - 1) * 8, 8, _text + 77904 /* "PCK" */, 3))
+            else if (IsEqual(types + (i - 1) * 8, 8, __text + 77904 /* "PCK" */, 3))
             {
                 PCKUOF(&handls[i - 1]);
             }
-            else if (IsEqual(types + (i - 1) * 8, 8, _text + 192 /* "EK" */, 2))
+            else if (IsEqual(types + (i - 1) * 8, 8, __text + 192 /* "EK" */, 2))
             {
                 EKUEF(&handls[i - 1]);
             }
-            else if (IsEqual(types + (i - 1) * 8, 8, _text + 41848 /* "DSK" */, 3))
+            else if (IsEqual(types + (i - 1) * 8, 8, __text + 41848 /* "DSK" */, 3))
             {
                 ZZDSKUSF(&handls[i - 1]);
             }
@@ -3297,13 +3297,13 @@ public unsafe partial class SpiceLib
         // KEEPER's database arrays.  This step may occasionally
         // be helpful for debugging.
         //
-        int _last2 = loaded_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = loaded_value;
+        for (i = 1; i <= __last2; i += 1)
         {
-            Assign(files + (i - 1) * 255, 255, _text + 488 /* " " */, 1);
+            Assign(files + (i - 1) * 255, 255, __text + 488 /* " " */, 1);
             handls[i - 1] = 0;
             srces[i - 1] = 0;
-            Assign(types + (i - 1) * 8, 8, _text + 488 /* " " */, 1);
+            Assign(types + (i - 1) * 8, 8, __text + 488 /* " " */, 1);
         }
 
         //
@@ -3319,9 +3319,9 @@ public unsafe partial class SpiceLib
         // Clear this indication by calling CVPOOL.  (This is done for
         // safety; the current implementation of FURNSH doesn't require it.)
         //
-        CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+        CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
 
-        CHKOUT(_text + 77912 /* "KCLEAR" */, 6);
+        CHKOUT(__text + 77912 /* "KCLEAR" */, 6);
         *loaded = loaded_value;
         return;
     }
@@ -3329,19 +3329,19 @@ public unsafe partial class SpiceLib
     // $Procedure UNLOAD ( Unload a kernel )
     public void UNLOAD(byte* file, int file_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nknown = 3;
-        byte* _state = _state_KEEPER;
-        if (_state == null)
+        byte* __state = _state_KEEPER;
+        if (__state == null)
         {
-            _state = _load_KEEPER();
+            __state = _load_KEEPER();
         }
-        byte* files = _state + 0;
-        int* handls = (int*)(_state + 1351500);
-        int* srces = (int*)(_state + 1372700);
-        byte* types = _state + 1393904;
-        int* loaded = (int*)(_state + 1436304);
-        byte* known = _state + 1436312;
+        byte* files = __state + 0;
+        int* handls = (int*)(__state + 1351500);
+        int* srces = (int*)(__state + 1372700);
+        byte* types = __state + 1393904;
+        int* loaded = (int*)(__state + 1436304);
+        byte* known = __state + 1436312;
         int i = 0;
         int j = 0;
         int k = 0;
@@ -3359,7 +3359,7 @@ public unsafe partial class SpiceLib
         int gotit = 0;
         int single = 0;
         int update = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int loaded_value = *loaded;
 
@@ -3877,7 +3877,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 77920 /* "UNLOAD" */, 6);
+        CHKIN(__text + 77920 /* "UNLOAD" */, 6);
 
         didspk = 0;
         didpck = 0;
@@ -3911,7 +3911,7 @@ public unsafe partial class SpiceLib
         //
         if (!(gotit != 0))
         {
-            CHKOUT(_text + 77920 /* "UNLOAD" */, 6);
+            CHKOUT(__text + 77920 /* "UNLOAD" */, 6);
             return;
         }
 
@@ -3927,7 +3927,7 @@ public unsafe partial class SpiceLib
         // across all file types. We don't need to rely on file
         // names.
         //
-        if ((IsEqual(types + (i - 1) * 8, 8, _text + 184 /* "SPK" */, 3)) || (IsEqual(types + (i - 1) * 8, 8, _text + 7928 /* "CK" */, 2)) || (IsEqual(types + (i - 1) * 8, 8, _text + 41848 /* "DSK" */, 3)) || (IsEqual(types + (i - 1) * 8, 8, _text + 192 /* "EK" */, 2)) || (IsEqual(types + (i - 1) * 8, 8, _text + 77904 /* "PCK" */, 3)))
+        if ((IsEqual(types + (i - 1) * 8, 8, __text + 184 /* "SPK" */, 3)) || (IsEqual(types + (i - 1) * 8, 8, __text + 7928 /* "CK" */, 2)) || (IsEqual(types + (i - 1) * 8, 8, __text + 41848 /* "DSK" */, 3)) || (IsEqual(types + (i - 1) * 8, 8, __text + 192 /* "EK" */, 2)) || (IsEqual(types + (i - 1) * 8, 8, __text + 77904 /* "PCK" */, 3)))
         {
             //
             // Count the occurrences of the file in the database.
@@ -3945,7 +3945,7 @@ public unsafe partial class SpiceLib
                     // a text kernel with a random, matching handle
                     // value.
                     //
-                    if ((!IsEqual(types + (j - 1) * 8, 8, _text + 77544 /* "TEXT" */, 4)) && (!IsEqual(types + (j - 1) * 8, 8, _text + 77000 /* "META" */, 4)))
+                    if ((!IsEqual(types + (j - 1) * 8, 8, __text + 77544 /* "TEXT" */, 4)) && (!IsEqual(types + (j - 1) * 8, 8, __text + 77000 /* "META" */, 4)))
                     {
                         nmult = nmult + 1;
                     }
@@ -3957,7 +3957,7 @@ public unsafe partial class SpiceLib
             single = nmult == 1 ? 1 : 0;
         }
 
-        if (IsEqual(types + (i - 1) * 8, 8, _text + 184 /* "SPK" */, 3))
+        if (IsEqual(types + (i - 1) * 8, 8, __text + 184 /* "SPK" */, 3))
         {
             if (single != 0)
             {
@@ -3966,7 +3966,7 @@ public unsafe partial class SpiceLib
 
             didspk = 1;
         }
-        else if (IsEqual(types + (i - 1) * 8, 8, _text + 7928 /* "CK" */, 2))
+        else if (IsEqual(types + (i - 1) * 8, 8, __text + 7928 /* "CK" */, 2))
         {
             if (single != 0)
             {
@@ -3975,7 +3975,7 @@ public unsafe partial class SpiceLib
 
             didck = 1;
         }
-        else if (IsEqual(types + (i - 1) * 8, 8, _text + 41848 /* "DSK" */, 3))
+        else if (IsEqual(types + (i - 1) * 8, 8, __text + 41848 /* "DSK" */, 3))
         {
             if (single != 0)
             {
@@ -3984,7 +3984,7 @@ public unsafe partial class SpiceLib
 
             diddsk = 1;
         }
-        else if (IsEqual(types + (i - 1) * 8, 8, _text + 77904 /* "PCK" */, 3))
+        else if (IsEqual(types + (i - 1) * 8, 8, __text + 77904 /* "PCK" */, 3))
         {
             if (single != 0)
             {
@@ -3993,7 +3993,7 @@ public unsafe partial class SpiceLib
 
             didpck = 1;
         }
-        else if (IsEqual(types + (i - 1) * 8, 8, _text + 192 /* "EK" */, 2))
+        else if (IsEqual(types + (i - 1) * 8, 8, __text + 192 /* "EK" */, 2))
         {
             if (single != 0)
             {
@@ -4002,12 +4002,12 @@ public unsafe partial class SpiceLib
 
             didek = 1;
         }
-        else if (IsEqual(types + (i - 1) * 8, 8, _text + 77544 /* "TEXT" */, 4))
+        else if (IsEqual(types + (i - 1) * 8, 8, __text + 77544 /* "TEXT" */, 4))
         {
             CLPOOL();
             didtxt = 1;
         }
-        else if (IsEqual(types + (i - 1) * 8, 8, _text + 77000 /* "META" */, 4))
+        else if (IsEqual(types + (i - 1) * 8, 8, __text + 77000 /* "META" */, 4))
         {
             //
             // This is a special case, we need to undo the effect of loading
@@ -4017,8 +4017,8 @@ public unsafe partial class SpiceLib
             didtxt = 1;
             src = i;
 
-            int _last1 = src + 1;
-            for (j = loaded_value; j >= _last1; j -= 1)
+            int __last1 = src + 1;
+            for (j = loaded_value; j >= __last1; j -= 1)
             {
                 if (srces[j - 1] == src)
                 {
@@ -4034,7 +4034,7 @@ public unsafe partial class SpiceLib
                     // this test on each loop pass, since the count
                     // may have changed since the last pass.
                     //
-                    if ((IsEqual(types + (j - 1) * 8, 8, _text + 184 /* "SPK" */, 3)) || (IsEqual(types + (j - 1) * 8, 8, _text + 7928 /* "CK" */, 2)) || (IsEqual(types + (j - 1) * 8, 8, _text + 41848 /* "DSK" */, 3)) || (IsEqual(types + (j - 1) * 8, 8, _text + 192 /* "EK" */, 2)) || (IsEqual(types + (j - 1) * 8, 8, _text + 77904 /* "PCK" */, 3)))
+                    if ((IsEqual(types + (j - 1) * 8, 8, __text + 184 /* "SPK" */, 3)) || (IsEqual(types + (j - 1) * 8, 8, __text + 7928 /* "CK" */, 2)) || (IsEqual(types + (j - 1) * 8, 8, __text + 41848 /* "DSK" */, 3)) || (IsEqual(types + (j - 1) * 8, 8, __text + 192 /* "EK" */, 2)) || (IsEqual(types + (j - 1) * 8, 8, __text + 77904 /* "PCK" */, 3)))
                     {
                         //
                         // Count the occurrences of the file in the database.
@@ -4052,7 +4052,7 @@ public unsafe partial class SpiceLib
                                 // text kernel with a random, matching handle
                                 // value.
                                 //
-                                if ((!IsEqual(types + (k - 1) * 8, 8, _text + 77544 /* "TEXT" */, 4)) && (!IsEqual(types + (k - 1) * 8, 8, _text + 77000 /* "META" */, 4)))
+                                if ((!IsEqual(types + (k - 1) * 8, 8, __text + 77544 /* "TEXT" */, 4)) && (!IsEqual(types + (k - 1) * 8, 8, __text + 77000 /* "META" */, 4)))
                                 {
                                     nmult = nmult + 1;
                                 }
@@ -4064,7 +4064,7 @@ public unsafe partial class SpiceLib
                         single = nmult == 1 ? 1 : 0;
                     }
 
-                    if (IsEqual(types + (j - 1) * 8, 8, _text + 184 /* "SPK" */, 3))
+                    if (IsEqual(types + (j - 1) * 8, 8, __text + 184 /* "SPK" */, 3))
                     {
                         if (single != 0)
                         {
@@ -4073,7 +4073,7 @@ public unsafe partial class SpiceLib
 
                         didspk = 1;
                     }
-                    else if (IsEqual(types + (j - 1) * 8, 8, _text + 7928 /* "CK" */, 2))
+                    else if (IsEqual(types + (j - 1) * 8, 8, __text + 7928 /* "CK" */, 2))
                     {
                         if (single != 0)
                         {
@@ -4082,7 +4082,7 @@ public unsafe partial class SpiceLib
 
                         didck = 1;
                     }
-                    else if (IsEqual(types + (j - 1) * 8, 8, _text + 41848 /* "DSK" */, 3))
+                    else if (IsEqual(types + (j - 1) * 8, 8, __text + 41848 /* "DSK" */, 3))
                     {
                         if (single != 0)
                         {
@@ -4091,7 +4091,7 @@ public unsafe partial class SpiceLib
 
                         diddsk = 1;
                     }
-                    else if (IsEqual(types + (j - 1) * 8, 8, _text + 77904 /* "PCK" */, 3))
+                    else if (IsEqual(types + (j - 1) * 8, 8, __text + 77904 /* "PCK" */, 3))
                     {
                         if (single != 0)
                         {
@@ -4100,7 +4100,7 @@ public unsafe partial class SpiceLib
 
                         didpck = 1;
                     }
-                    else if (IsEqual(types + (j - 1) * 8, 8, _text + 192 /* "EK" */, 2))
+                    else if (IsEqual(types + (j - 1) * 8, 8, __text + 192 /* "EK" */, 2))
                     {
                         if (single != 0)
                         {
@@ -4113,10 +4113,10 @@ public unsafe partial class SpiceLib
                     n1 = loaded_value;
                     n2 = loaded_value;
                     n3 = loaded_value;
-                    REMLAC(Arg(&_i1, 1), &j, files, 255, &n1);
-                    REMLAC(Arg(&_i1, 1), &j, types, 8, &n2);
-                    REMLAI(Arg(&_i1, 1), &j, srces, &n3);
-                    REMLAI(Arg(&_i1, 1), &j, handls, loaded);
+                    REMLAC(Arg(&__i1, 1), &j, files, 255, &n1);
+                    REMLAC(Arg(&__i1, 1), &j, types, 8, &n2);
+                    REMLAI(Arg(&__i1, 1), &j, srces, &n3);
+                    REMLAI(Arg(&__i1, 1), &j, handls, loaded);
                     loaded_value = *loaded;
 
                     //
@@ -4129,8 +4129,8 @@ public unsafe partial class SpiceLib
                     // So, we need examine only those entries from index J
                     // upwards.
                     //
-                    int _last2 = loaded_value;
-                    for (k = j; k <= _last2; k += 1)
+                    int __last2 = loaded_value;
+                    for (k = j; k <= __last2; k += 1)
                     {
                         if (srces[k - 1] > j)
                         {
@@ -4156,18 +4156,18 @@ public unsafe partial class SpiceLib
         n1 = loaded_value;
         n2 = loaded_value;
         n3 = loaded_value;
-        REMLAC(Arg(&_i1, 1), &i, files, 255, &n1);
-        REMLAC(Arg(&_i1, 1), &i, types, 8, &n2);
-        REMLAI(Arg(&_i1, 1), &i, srces, &n3);
-        REMLAI(Arg(&_i1, 1), &i, handls, loaded);
+        REMLAC(Arg(&__i1, 1), &i, files, 255, &n1);
+        REMLAC(Arg(&__i1, 1), &i, types, 8, &n2);
+        REMLAI(Arg(&__i1, 1), &i, srces, &n3);
+        REMLAI(Arg(&__i1, 1), &i, handls, loaded);
         loaded_value = *loaded;
 
         //
         // Update any source pointers affected by the deletion of the Ith
         // database entry.
         //
-        int _last3 = loaded_value;
-        for (j = i; j <= _last3; j += 1)
+        int __last3 = loaded_value;
+        for (j = i; j <= __last3; j += 1)
         {
             if (srces[j - 1] > i)
             {
@@ -4185,14 +4185,14 @@ public unsafe partial class SpiceLib
         //
         if (didtxt != 0)
         {
-            int _last4 = loaded_value;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = loaded_value;
+            for (i = 1; i <= __last4; i += 1)
             {
-                if (IsEqual(types + (i - 1) * 8, 8, _text + 77544 /* "TEXT" */, 4) || IsEqual(types + (i - 1) * 8, 8, _text + 77000 /* "META" */, 4))
+                if (IsEqual(types + (i - 1) * 8, 8, __text + 77544 /* "TEXT" */, 4) || IsEqual(types + (i - 1) * 8, 8, __text + 77000 /* "META" */, 4))
                 {
                     LDPOOL(files + (i - 1) * 255, 255);
 
-                    if (IsEqual(types + (i - 1) * 8, 8, _text + 77000 /* "META" */, 4))
+                    if (IsEqual(types + (i - 1) * 8, 8, __text + 77000 /* "META" */, 4))
                     {
                         //
                         // Clean up any debris that may have been left lying
@@ -4203,7 +4203,7 @@ public unsafe partial class SpiceLib
                             DVPOOL(known + (j - 1) * 32, 32);
                         }
 
-                        CVPOOL(_text + 76208 /* "FURNSH" */, 6, &update);
+                        CVPOOL(__text + 76208 /* "FURNSH" */, 6, &update);
                     }
                 }
             }
@@ -4215,10 +4215,10 @@ public unsafe partial class SpiceLib
         //
         if (didspk != 0)
         {
-            int _last6 = loaded_value;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = loaded_value;
+            for (i = 1; i <= __last6; i += 1)
             {
-                if (IsEqual(types + (i - 1) * 8, 8, _text + 184 /* "SPK" */, 3))
+                if (IsEqual(types + (i - 1) * 8, 8, __text + 184 /* "SPK" */, 3))
                 {
                     SPKLEF(files + (i - 1) * 255, 255, &handls[i - 1]);
                 }
@@ -4232,10 +4232,10 @@ public unsafe partial class SpiceLib
         //
         if (didck != 0)
         {
-            int _last7 = loaded_value;
-            for (i = 1; i <= _last7; i += 1)
+            int __last7 = loaded_value;
+            for (i = 1; i <= __last7; i += 1)
             {
-                if (IsEqual(types + (i - 1) * 8, 8, _text + 7928 /* "CK" */, 2))
+                if (IsEqual(types + (i - 1) * 8, 8, __text + 7928 /* "CK" */, 2))
                 {
                     CKLPF(files + (i - 1) * 255, 255, &handls[i - 1]);
                 }
@@ -4249,10 +4249,10 @@ public unsafe partial class SpiceLib
         //
         if (diddsk != 0)
         {
-            int _last8 = loaded_value;
-            for (i = 1; i <= _last8; i += 1)
+            int __last8 = loaded_value;
+            for (i = 1; i <= __last8; i += 1)
             {
-                if (IsEqual(types + (i - 1) * 8, 8, _text + 41848 /* "DSK" */, 3))
+                if (IsEqual(types + (i - 1) * 8, 8, __text + 41848 /* "DSK" */, 3))
                 {
                     ZZDSKLSF(files + (i - 1) * 255, 255, &handls[i - 1]);
                 }
@@ -4266,10 +4266,10 @@ public unsafe partial class SpiceLib
         //
         if (didpck != 0)
         {
-            int _last9 = loaded_value;
-            for (i = 1; i <= _last9; i += 1)
+            int __last9 = loaded_value;
+            for (i = 1; i <= __last9; i += 1)
             {
-                if (IsEqual(types + (i - 1) * 8, 8, _text + 77904 /* "PCK" */, 3))
+                if (IsEqual(types + (i - 1) * 8, 8, __text + 77904 /* "PCK" */, 3))
                 {
                     PCKLOF(files + (i - 1) * 255, 255, &handls[i - 1]);
                 }
@@ -4283,17 +4283,17 @@ public unsafe partial class SpiceLib
         //
         if (didek != 0)
         {
-            int _last10 = loaded_value;
-            for (i = 1; i <= _last10; i += 1)
+            int __last10 = loaded_value;
+            for (i = 1; i <= __last10; i += 1)
             {
-                if (IsEqual(types + (i - 1) * 8, 8, _text + 192 /* "EK" */, 2))
+                if (IsEqual(types + (i - 1) * 8, 8, __text + 192 /* "EK" */, 2))
                 {
                     EKLEF(files + (i - 1) * 255, 255, &handls[i - 1]);
                 }
             }
         }
 
-        CHKOUT(_text + 77920 /* "UNLOAD" */, 6);
+        CHKOUT(__text + 77920 /* "UNLOAD" */, 6);
         return;
     }
 }

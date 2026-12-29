@@ -234,8 +234,8 @@ public unsafe partial class SpiceLib
         int i = 0;
 
         //
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             vout[i - 1] = -vin[i - 1];
         }

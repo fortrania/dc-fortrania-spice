@@ -243,7 +243,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mnkeyc = 41;
         const int trkeyr = 5;
         const int trdatr = 172;
@@ -251,24 +251,24 @@ public unsafe partial class SpiceLib
         const int trkidr = 88;
         const int mxkeyr = 82;
         const int @int = 3;
-        byte* _locals = _region.Start + 176;
+        byte* __locals = _region.Start + 176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3080];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3080];
+            __locals = __onStack;
         }
-        int* c1page = (int*)_locals;
-        int* c2page = (int*)(_locals + 1024);
-        int* child = (int*)(_locals + 2048);
+        int* c1page = (int*)__locals;
+        int* c2page = (int*)(__locals + 1024);
+        int* child = (int*)(__locals + 2048);
         int delta = 0;
         int i = 0;
         int middle = 0;
         int nlkeys = 0;
         int nrkeys = 0;
         int root = 0;
-        int* rpage = (int*)(_locals + 2056);
+        int* rpage = (int*)(__locals + 2056);
         int sum = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in for speed.
@@ -284,11 +284,11 @@ public unsafe partial class SpiceLib
         //
         if (nrkeys != 1)
         {
-            _CHKIN_core(_text + 194648 /* "ZZEKTR31" */, 8);
-            SETMSG(_text + 194664 /* "Number of keys in root = #; should be 1." */, 40);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrkeys);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 194648 /* "ZZEKTR31" */, 8);
+            _CHKIN_core(__text + 194648 /* "ZZEKTR31" */, 8);
+            SETMSG(__text + 194664 /* "Number of keys in root = #; should be 1." */, 40);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrkeys);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 194648 /* "ZZEKTR31" */, 8);
             return;
         }
 
@@ -311,13 +311,13 @@ public unsafe partial class SpiceLib
         //
         if (sum != (2 * mnkeyc - 1))
         {
-            _CHKIN_core(_text + 194648 /* "ZZEKTR31" */, 8);
-            SETMSG(_text + 194712 /* "Number of keys in nodes LEFT = #; in RIGHT = #; counts summing to # were expected." */, 82);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nlkeys);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrkeys);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, 2 * mnkeyc - 1));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 194648 /* "ZZEKTR31" */, 8);
+            _CHKIN_core(__text + 194648 /* "ZZEKTR31" */, 8);
+            SETMSG(__text + 194712 /* "Number of keys in nodes LEFT = #; in RIGHT = #; counts summing to # were expected." */, 82);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nlkeys);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrkeys);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, 2 * mnkeyc - 1));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 194648 /* "ZZEKTR31" */, 8);
             return;
         }
 
@@ -336,7 +336,7 @@ public unsafe partial class SpiceLib
         //
         MOVEI(&c1page[1], &nlkeys, &rpage[5]);
         MOVEI(&c1page[128], &nlkeys, &rpage[172]);
-        MOVEI(&c1page[64], Arg(&_i1, nlkeys + 1), &rpage[88]);
+        MOVEI(&c1page[64], Arg(&__i1, nlkeys + 1), &rpage[88]);
 
         //
         // Copy in the keys, data pointers, and child pointers from the
@@ -347,14 +347,14 @@ public unsafe partial class SpiceLib
         middle = nlkeys + 1;
         delta = rpage[trkeyr + middle - 1];
 
-        int _last1 = nrkeys;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nrkeys;
+        for (i = 1; i <= __last1; i += 1)
         {
             rpage[trkeyr + middle + i - 1] = c2page[trkeyc + i - 1] + delta;
         }
 
         MOVEI(&c2page[128], &nrkeys, &rpage[trdatr + middle + 1 - 1]);
-        MOVEI(&c2page[64], Arg(&_i1, nrkeys + 1), &rpage[trkidr + middle + 1 - 1]);
+        MOVEI(&c2page[64], Arg(&__i1, nrkeys + 1), &rpage[trkidr + middle + 1 - 1]);
 
         //
         // Now the root must be updated.  The root now contains
@@ -375,7 +375,7 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 2; i += 1)
         {
-            ZZEKPGFR(handle, Arg(&_i1, @int), &child[i - 1]);
+            ZZEKPGFR(handle, Arg(&__i1, @int), &child[i - 1]);
         }
 
         return;
@@ -385,14 +385,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTR31_scoped(int* handle, int* tree)
     {
         // ZZEKTR31 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTR31_core(handle, tree);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

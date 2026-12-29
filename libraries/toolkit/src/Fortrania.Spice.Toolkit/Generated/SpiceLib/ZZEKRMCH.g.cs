@@ -263,7 +263,7 @@ public unsafe partial class SpiceLib
 
         int zzekrmch = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ncnstr_value = *ncnstr;
 
@@ -284,7 +284,7 @@ public unsafe partial class SpiceLib
                 //
                 // See whether the row satisfies the Ith constraint.
                 //
-                zzekrmch = ZZEKSCMP(&ops[i - 1], handle, segdsc, &cdscrs[i * 11 - 11], row, &elts[i - 1], &vtypes[i - 1], chrbuf + cbegs[i - 1] - 1, cends[i - 1] - cbegs[i - 1] + 1, &dvals[i - 1], &ivals[i - 1], Arg(&_i1, 0)) ? 1 : 0;
+                zzekrmch = ZZEKSCMP(&ops[i - 1], handle, segdsc, &cdscrs[i * 11 - 11], row, &elts[i - 1], &vtypes[i - 1], chrbuf + cbegs[i - 1] - 1, cends[i - 1] - cbegs[i - 1] + 1, &dvals[i - 1], &ivals[i - 1], Arg(&__i1, 0)) ? 1 : 0;
             }
 
             //

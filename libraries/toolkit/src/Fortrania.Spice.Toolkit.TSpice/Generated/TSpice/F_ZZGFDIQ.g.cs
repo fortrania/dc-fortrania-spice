@@ -33,20 +33,20 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFDIQ()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1032);
-        byte* corr = _state + 80;
-        Assign(corr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 80, 80, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 160, 80, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 240, 80, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 320, 80, _text + 215432 /* " cn + s" */, 7);
-        Assign(corr + 400, 80, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 480, 80, _text + 215440 /* "XLT + S" */, 7);
-        Assign(corr + 560, 80, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 640, 80, _text + 141680 /* "XCN+S" */, 5);
-        _state_F_ZZGFDIQ = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1032);
+        byte* corr = __state + 80;
+        Assign(corr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 80, 80, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 160, 80, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 240, 80, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 320, 80, __text + 215432 /* " cn + s" */, 7);
+        Assign(corr + 400, 80, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 480, 80, __text + 215440 /* "XLT + S" */, 7);
+        Assign(corr + 560, 80, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 640, 80, __text + 141680 /* "XCN+S" */, 5);
+        _state_F_ZZGFDIQ = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZGFDIQ ( ZZGFDIQ tests )
@@ -167,34 +167,34 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsamp = 50;
         const int ncorr = 9;
         const double vtight = 1E-12;
-        byte* _state = _state_F_ZZGFDIQ;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFDIQ;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFDIQ();
+            __state = _load_F_ZZGFDIQ();
         }
-        byte* abcorr = _state + 0;
-        byte* corr = _state + 80;
-        byte* title = _state + 800;
-        byte* timstr = _state + 880;
-        double* dist = (double*)(_state + 936);
-        double* et = (double*)(_state + 944);
-        double* et0 = (double*)(_state + 952);
-        double* lt = (double*)(_state + 960);
-        double* pos = (double*)(_state + 968);
-        double* stepsz = (double*)(_state + 992);
-        double* xdist = (double*)(_state + 1000);
-        int* handle = (int*)(_state + 1008);
-        int* i = (int*)(_state + 1012);
-        int* j = (int*)(_state + 1016);
-        int* obsrvr = (int*)(_state + 1020);
-        int* target = (int*)(_state + 1024);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* abcorr = __state + 0;
+        byte* corr = __state + 80;
+        byte* title = __state + 800;
+        byte* timstr = __state + 880;
+        double* dist = (double*)(__state + 936);
+        double* et = (double*)(__state + 944);
+        double* et0 = (double*)(__state + 952);
+        double* lt = (double*)(__state + 960);
+        double* pos = (double*)(__state + 968);
+        double* stepsz = (double*)(__state + 992);
+        double* xdist = (double*)(__state + 1000);
+        int* handle = (int*)(__state + 1008);
+        int* i = (int*)(__state + 1012);
+        int* j = (int*)(__state + 1016);
+        int* obsrvr = (int*)(__state + 1020);
+        int* target = (int*)(__state + 1024);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double et0_value = *et0;
         double stepsz_value = *stepsz;
@@ -205,14 +205,14 @@ public unsafe partial class TSpiceMain
         //
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.TOPEN(_text + 516832 /* "F_ZZGFDIQ" */, 9);
+        _TestUtil.TOPEN(__text + 516832 /* "F_ZZGFDIQ" */, 9);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -223,7 +223,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.TSTLSK();
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -231,10 +231,10 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 516848 /* SPK = "zzgfdiq.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 516848 /* SPK = "zzgfdiq.bsp" */, 11, Arg(&__i1, 1), handle);
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -253,52 +253,52 @@ public unsafe partial class TSpiceMain
         //
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 215880 /* "Bad aberration correction specifiers" */, 36);
+        _TestUtil.TCASE(__text + 215880 /* "Bad aberration correction specifiers" */, 36);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.ZZGFDIQ(Arg(&_i1, 301), Arg(&_d1, 0.0), _text + 141688 /* "S" */, 1, Arg(&_i2, 399), pos);
+        _SpiceLib.ZZGFDIQ(Arg(&__i1, 301), Arg(&__d1, 0.0), __text + 141688 /* "S" */, 1, Arg(&__i2, 399), pos);
 
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.ZZGFDIQ(Arg(&_i1, 301), Arg(&_d1, 0.0), _text + 141696 /* "XS" */, 2, Arg(&_i2, 399), pos);
+        _SpiceLib.ZZGFDIQ(Arg(&__i1, 301), Arg(&__d1, 0.0), __text + 141696 /* "XS" */, 2, Arg(&__i2, 399), pos);
 
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.ZZGFDIQ(Arg(&_i1, 301), Arg(&_d1, 0.0), _text + 215920 /* "RLT" */, 3, Arg(&_i2, 399), pos);
+        _SpiceLib.ZZGFDIQ(Arg(&__i1, 301), Arg(&__d1, 0.0), __text + 215920 /* "RLT" */, 3, Arg(&__i2, 399), pos);
 
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.ZZGFDIQ(Arg(&_i1, 301), Arg(&_d1, 0.0), _text + 215928 /* "XRLT" */, 4, Arg(&_i2, 399), pos);
+        _SpiceLib.ZZGFDIQ(Arg(&__i1, 301), Arg(&__d1, 0.0), __text + 215928 /* "XRLT" */, 4, Arg(&__i2, 399), pos);
 
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.ZZGFDIQ(Arg(&_i1, 301), Arg(&_d1, 0.0), _text + 215936 /* "z" */, 1, Arg(&_i2, 399), pos);
+        _SpiceLib.ZZGFDIQ(Arg(&__i1, 301), Arg(&__d1, 0.0), __text + 215936 /* "z" */, 1, Arg(&__i2, 399), pos);
 
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -308,24 +308,24 @@ public unsafe partial class TSpiceMain
         //
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 215848 /* "Ephemeris data unavailable" */, 26);
+        _TestUtil.TCASE(__text + 215848 /* "Ephemeris data unavailable" */, 26);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, __text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et);
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.ZZGFDIQ(Arg(&_i1, 9511010), et, _text + 141632 /* "LT+S" */, 4, Arg(&_i2, 399), pos);
+        _SpiceLib.ZZGFDIQ(Arg(&__i1, 9511010), et, __text + 141632 /* "LT+S" */, 4, Arg(&__i2, 399), pos);
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -340,12 +340,12 @@ public unsafe partial class TSpiceMain
         // Check values returned by ZZGFDIQ entry points for each aberration
         // correction and a variety of times.
         //
-        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, __text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et0);
         et0_value = *et0;
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -381,10 +381,10 @@ public unsafe partial class TSpiceMain
                 // ---- Case -------------------------------------------------------------
                 //
 
-                Assign(title, 80, _text + 516880 /* "ZZGFDIQ: check #-# distance. ABCORR = #." */, 40);
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, obsrvr, title, 80);
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, target, title, 80);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+                Assign(title, 80, __text + 516880 /* "ZZGFDIQ: check #-# distance. ABCORR = #." */, 40);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, obsrvr, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, target, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
                 *stepsz = stepsz_value;
                 *i = i_value;
@@ -396,15 +396,15 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.ZZGFDIQ(target, et, abcorr, 80, obsrvr, dist);
                 *stepsz = stepsz_value;
                 *i = i_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 et0_value = *et0;
                 stepsz_value = *stepsz;
                 i_value = *i;
 
-                _SpiceLib.SPKEZP(target, et, _text /* "J2000" */, 5, abcorr, 80, obsrvr, pos, lt);
+                _SpiceLib.SPKEZP(target, et, __text /* "J2000" */, 5, abcorr, 80, obsrvr, pos, lt);
                 *stepsz = stepsz_value;
                 *i = i_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 et0_value = *et0;
                 stepsz_value = *stepsz;
                 i_value = *i;
@@ -416,7 +416,7 @@ public unsafe partial class TSpiceMain
                 //
                 *stepsz = stepsz_value;
                 *i = i_value;
-                _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, Arg(&_d1, vtight), ok);
+                _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, Arg(&__d1, vtight), ok);
                 et0_value = *et0;
                 stepsz_value = *stepsz;
                 i_value = *i;
@@ -428,7 +428,7 @@ public unsafe partial class TSpiceMain
         //
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -436,15 +436,15 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(handle);
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 516848 /* SPK = "zzgfdiq.bsp" */, 11);
+        _SpiceLib.DELFIL(__text + 516848 /* SPK = "zzgfdiq.bsp" */, 11);
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;

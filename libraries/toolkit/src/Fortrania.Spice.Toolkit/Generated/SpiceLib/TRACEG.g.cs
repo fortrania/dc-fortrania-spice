@@ -243,8 +243,8 @@ public unsafe partial class SpiceLib
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ndim_value = *ndim;
         traceg = 0.0;
-        int _last1 = ndim_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ndim_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             traceg = traceg + matrix[i + (i - 1) * (ndim_value) - 1];
         }

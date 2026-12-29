@@ -223,22 +223,22 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int plnsns = 0;
-        byte* _locals = _region.Start + 6536;
+        byte* __locals = _region.Start + 6536;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* type = _locals;
-        byte* item = _locals + 1;
+        byte* type = __locals;
+        byte* item = __locals + 1;
         double rate = 0;
         int n = 0;
         int value = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // The earth is a special case so we just handle it here.
@@ -252,8 +252,8 @@ public unsafe partial class SpiceLib
         //
         // Create the name of the item to look up in the kernel pool.
         //
-        Assign(item, 32, _text + 38944 /* "BODY#_PM" */, 8);
-        _REPMI_core(item, 32, _text + 992 /* "#" */, 1, bodid, item, 32);
+        Assign(item, 32, __text + 38944 /* "BODY#_PM" */, 8);
+        _REPMI_core(item, 32, __text + 992 /* "#" */, 1, bodid, item, 32);
 
         //
         // See if this item exists in the kernel pool.
@@ -266,7 +266,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            GDPOOL(item, 32, Arg(&_i1, 2), Arg(&_i2, 1), &n, &rate, &found);
+            GDPOOL(item, 32, Arg(&__i1, 2), Arg(&__i2, 1), &n, &rate, &found);
 
             //
             // If the rate of change of the prime meridian is negative
@@ -294,14 +294,14 @@ public unsafe partial class SpiceLib
     private int _PLNSNS_scoped(int* bodid)
     {
         // PLNSNS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PLNSNS_core(bodid);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

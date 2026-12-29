@@ -171,8 +171,8 @@ public unsafe partial class SpiceLib
         //
         x = Pow(parcod_value, (nsets_value - 1));
 
-        int _last1 = nsets_value - 1;
-        for (k = 0; k <= _last1; k += 1)
+        int __last1 = nsets_value - 1;
+        for (k = 0; k <= __last1; k += 1)
         {
             i[nsets_value - k - 1] = (int)(dpcoef_value / x);
             dpcoef_value = dpcoef_value - i[nsets_value - k - 1] * x;

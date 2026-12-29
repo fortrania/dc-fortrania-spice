@@ -83,42 +83,42 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxid = 10;
         int id1 = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[648];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[648];
+            __locals = __onStack;
         }
-        int* id2 = (int*)_locals;
-        int* id3 = (int*)(_locals + 8);
+        int* id2 = (int*)__locals;
+        int* id3 = (int*)(__locals + 8);
         int idsz = 0;
-        int* list1 = (int*)(_locals + 20);
-        int* list2 = (int*)(_locals + 60);
-        int* list3 = (int*)(_locals + 140);
-        int* pool1 = (int*)(_locals + 260);
-        int* pool2 = (int*)(_locals + 388);
-        int* pool3 = (int*)(_locals + 516);
+        int* list1 = (int*)(__locals + 20);
+        int* list2 = (int*)(__locals + 60);
+        int* list3 = (int*)(__locals + 140);
+        int* pool1 = (int*)(__locals + 260);
+        int* pool2 = (int*)(__locals + 388);
+        int* pool3 = (int*)(__locals + 516);
         int at = 0;
         int presnt = 0;
         int i = 0;
         int j = 0;
         int head = 0;
         int tail = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 253488 /* "F_LOCATI" */, 8);
+        _TestUtil.TOPEN(__text + 253488 /* "F_LOCATI" */, 8);
 
-        _SpiceLib.LNKINI(Arg(&_i1, maxid), pool1);
-        _SpiceLib.LNKINI(Arg(&_i1, maxid), pool2);
-        _SpiceLib.LNKINI(Arg(&_i1, maxid), pool3);
+        _SpiceLib.LNKINI(Arg(&__i1, maxid), pool1);
+        _SpiceLib.LNKINI(Arg(&__i1, maxid), pool2);
+        _SpiceLib.LNKINI(Arg(&__i1, maxid), pool3);
 
-        _TestUtil.TCASE(_text + 253504 /* "Make sure that the node returned by LOCATI is always the head of a list. 1-D case" */, 81);
+        _TestUtil.TCASE(__text + 253504 /* "Make sure that the node returned by LOCATI is always the head of a list. 1-D case" */, 81);
 
         idsz = 1;
 
@@ -130,12 +130,12 @@ public unsafe partial class TSpiceMain
             _SpiceLib.LOCATI(&id1, &idsz, list1, pool1, &at, &presnt);
             head = _SpiceLib.LNKHL(&at, pool1);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 253600 /* "AT" */, 2, &at, _text + 1192 /* "=" */, 1, &j, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 253600 /* "AT" */, 2, &at, __text + 1192 /* "=" */, 1, &j, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-            _TestUtil._CHCKSI_core(_text + 253616 /* "LIST1" */, 5, &list1[at - 1], _text + 1192 /* "=" */, 1, &id1, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 253616 /* "LIST1" */, 5, &list1[at - 1], __text + 1192 /* "=" */, 1, &id1, Arg(&__i1, 0), ok);
         }
 
         //
@@ -148,12 +148,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.LOCATI(&id1, &idsz, list1, pool1, &at, &presnt);
         head = _SpiceLib.LNKHL(&at, pool1);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 253624 /* "TAIL" */, 4, &tail, _text + 1192 /* "=" */, 1, &head, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253624 /* "TAIL" */, 4, &tail, __text + 1192 /* "=" */, 1, &head, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 253616 /* "LIST1" */, 5, &list1[at - 1], _text + 1192 /* "=" */, 1, &id1, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253616 /* "LIST1" */, 5, &list1[at - 1], __text + 1192 /* "=" */, 1, &id1, Arg(&__i1, 0), ok);
 
         //
         // Make sure that we can find and ID that is in the list.
@@ -161,25 +161,25 @@ public unsafe partial class TSpiceMain
         id1 = 5;
 
         _SpiceLib.LOCATI(&id1, &idsz, list1, pool1, &at, &presnt);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 75104 /* "!=" */, 2, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 75104 /* "!=" */, 2, &at, Arg(&__i1, 0), ok);
 
         head = _SpiceLib.LNKHL(&at, pool1);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 253616 /* "LIST1" */, 5, &list1[at - 1], _text + 1192 /* "=" */, 1, &id1, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253616 /* "LIST1" */, 5, &list1[at - 1], __text + 1192 /* "=" */, 1, &id1, Arg(&__i1, 0), ok);
 
         _SpiceLib.LOCATI(&id1, &idsz, list1, pool1, &at, &presnt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 253616 /* "LIST1" */, 5, &list1[at - 1], _text + 1192 /* "=" */, 1, &id1, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253616 /* "LIST1" */, 5, &list1[at - 1], __text + 1192 /* "=" */, 1, &id1, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 253632 /* "Make sure that the node returned by LOCATI is always the head of a list. 2-D case" */, 81);
+        _TestUtil.TCASE(__text + 253632 /* "Make sure that the node returned by LOCATI is always the head of a list. 2-D case" */, 81);
 
         idsz = 2;
 
@@ -192,12 +192,12 @@ public unsafe partial class TSpiceMain
             _SpiceLib.LOCATI(id2, &idsz, list2, pool2, &at, &presnt);
             head = _SpiceLib.LNKHL(&at, pool2);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 253600 /* "AT" */, 2, &at, _text + 1192 /* "=" */, 1, &j, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 253600 /* "AT" */, 2, &at, __text + 1192 /* "=" */, 1, &j, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-            _TestUtil._CHCKAI_core(_text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], _text + 1192 /* "=" */, 1, id2, &idsz, ok);
+            _TestUtil._CHCKAI_core(__text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], __text + 1192 /* "=" */, 1, id2, &idsz, ok);
         }
 
         //
@@ -212,12 +212,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.LOCATI(id2, &idsz, list2, pool2, &at, &presnt);
         head = _SpiceLib.LNKHL(&at, pool2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 253624 /* "TAIL" */, 4, &tail, _text + 1192 /* "=" */, 1, &head, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253624 /* "TAIL" */, 4, &tail, __text + 1192 /* "=" */, 1, &head, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], _text + 1192 /* "=" */, 1, id2, &idsz, ok);
+        _TestUtil._CHCKAI_core(__text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], __text + 1192 /* "=" */, 1, id2, &idsz, ok);
 
         //
         // Make sure that we can find and ID that is in the list.
@@ -226,25 +226,25 @@ public unsafe partial class TSpiceMain
         id2[1] = 5;
 
         _SpiceLib.LOCATI(id2, &idsz, list2, pool2, &at, &presnt);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 75104 /* "!=" */, 2, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 75104 /* "!=" */, 2, &at, Arg(&__i1, 0), ok);
 
         head = _SpiceLib.LNKHL(&at, pool2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], _text + 1192 /* "=" */, 1, id2, &idsz, ok);
+        _TestUtil._CHCKAI_core(__text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], __text + 1192 /* "=" */, 1, id2, &idsz, ok);
 
         _SpiceLib.LOCATI(id2, &idsz, list2, pool2, &at, &presnt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], _text + 1192 /* "=" */, 1, id2, &idsz, ok);
+        _TestUtil._CHCKAI_core(__text + 253720 /* "LIST2" */, 5, &list2[at * 2 - 2], __text + 1192 /* "=" */, 1, id2, &idsz, ok);
 
-        _TestUtil.TCASE(_text + 253728 /* "Make sure that the node returned by LOCATI is always the head of a list. 3-D case" */, 81);
+        _TestUtil.TCASE(__text + 253728 /* "Make sure that the node returned by LOCATI is always the head of a list. 3-D case" */, 81);
 
         idsz = 3;
 
@@ -258,12 +258,12 @@ public unsafe partial class TSpiceMain
             _SpiceLib.LOCATI(id3, &idsz, list3, pool3, &at, &presnt);
             head = _SpiceLib.LNKHL(&at, pool3);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 253600 /* "AT" */, 2, &at, _text + 1192 /* "=" */, 1, &j, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 253600 /* "AT" */, 2, &at, __text + 1192 /* "=" */, 1, &j, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-            _TestUtil._CHCKAI_core(_text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], _text + 1192 /* "=" */, 1, id3, &idsz, ok);
+            _TestUtil._CHCKAI_core(__text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], __text + 1192 /* "=" */, 1, id3, &idsz, ok);
         }
 
         //
@@ -278,12 +278,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.LOCATI(id3, &idsz, list3, pool3, &at, &presnt);
         head = _SpiceLib.LNKHL(&at, pool3);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 253624 /* "TAIL" */, 4, &tail, _text + 1192 /* "=" */, 1, &head, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253624 /* "TAIL" */, 4, &tail, __text + 1192 /* "=" */, 1, &head, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], _text + 1192 /* "=" */, 1, id3, &idsz, ok);
+        _TestUtil._CHCKAI_core(__text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], __text + 1192 /* "=" */, 1, id3, &idsz, ok);
 
         //
         // Make sure that we can find and ID that is in the list.
@@ -293,23 +293,23 @@ public unsafe partial class TSpiceMain
         id3[2] = 5;
 
         _SpiceLib.LOCATI(id3, &idsz, list3, pool3, &at, &presnt);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 75104 /* "!=" */, 2, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 75104 /* "!=" */, 2, &at, Arg(&__i1, 0), ok);
 
         head = _SpiceLib.LNKHL(&at, pool3);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], _text + 1192 /* "=" */, 1, id3, &idsz, ok);
+        _TestUtil._CHCKAI_core(__text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], __text + 1192 /* "=" */, 1, id3, &idsz, ok);
 
         _SpiceLib.LOCATI(id3, &idsz, list3, pool3, &at, &presnt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 253608 /* "HEAD" */, 4, &head, _text + 1192 /* "=" */, 1, &at, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 253592 /* "PRESNT" */, 6, &presnt, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 253608 /* "HEAD" */, 4, &head, __text + 1192 /* "=" */, 1, &at, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], _text + 1192 /* "=" */, 1, id3, &idsz, ok);
+        _TestUtil._CHCKAI_core(__text + 253816 /* "LIST3" */, 5, &list3[at * 3 - 3], __text + 1192 /* "=" */, 1, id3, &idsz, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -319,14 +319,14 @@ public unsafe partial class TSpiceMain
     private void _F_LOCATI_scoped(int* ok)
     {
         // F_LOCATI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_LOCATI_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -166,36 +166,36 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numarc = 2;
         const int numamh = 4;
         const int read = 1;
         const int @new = 4;
         const int scrtch = 3;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1192];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2216;
+        byte* __large = _region.Start + 2216;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4080];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4080];
+            __large = __largeOnStack;
         }
-        byte* tblfnm = _large;
-        int* tblamh = (int*)_locals;
-        int* tblarc = (int*)(_locals + 64);
-        int* tblbff = (int*)(_locals + 128);
-        int* tblhan = (int*)(_locals + 192);
-        byte* fname = _locals + 264;
-        byte* fnmpat = _locals + 519;
-        byte* stramh = _locals + 774;
-        byte* strarc = _locals + 806;
-        byte* strbff = _locals + 822;
-        byte* tcstr = _locals + 854;
-        byte* tststr = _locals + 934;
+        byte* tblfnm = __large;
+        int* tblamh = (int*)__locals;
+        int* tblarc = (int*)(__locals + 64);
+        int* tblbff = (int*)(__locals + 128);
+        int* tblhan = (int*)(__locals + 192);
+        byte* fname = __locals + 264;
+        byte* fnmpat = __locals + 519;
+        byte* stramh = __locals + 774;
+        byte* strarc = __locals + 806;
+        byte* strbff = __locals + 822;
+        byte* tcstr = __locals + 854;
+        byte* tststr = __locals + 934;
         int filcnt = 0;
         int i = 0;
         int intamh = 0;
@@ -206,27 +206,27 @@ public unsafe partial class TSpiceMain
         int k = 0;
         int natbff = 0;
         int numsup = 0;
-        int* supbff = (int*)(_locals + 256);
+        int* supbff = (int*)(__locals + 256);
         int unit = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 118712 /* "F_DDHNFO" */, 8);
+        _TestUtil.TOPEN(__text + 118712 /* "F_DDHNFO" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118728 /* "F_DDHNFO Initialization" */, 23);
+        _TestUtil.TCASE(__text + 118728 /* "F_DDHNFO Initialization" */, 23);
 
         //
         // Set the filename pattern we will use.
         //
-        Assign(fnmpat, 255, _text + 114936 /* "test#.fil" */, 9);
+        Assign(fnmpat, 255, __text + 114936 /* "test#.fil" */, 9);
 
         //
         // Fetch some initialization data.
@@ -239,7 +239,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= (numarc * numamh); i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tblfnm + (i - 1) * 255, 255);
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tblfnm + (i - 1) * 255, 255);
             tblarc[i - 1] = i % numarc + 1;
             tblamh[i - 1] = (i - 1) / numarc + 1;
             tblbff[i - 1] = natbff;
@@ -251,8 +251,8 @@ public unsafe partial class TSpiceMain
         //
         i = (numarc * numamh);
 
-        int _last2 = numsup;
-        for (j = 1; j <= _last2; j += 1)
+        int __last2 = numsup;
+        for (j = 1; j <= __last2; j += 1)
         {
             //
             // We are going to ignore the native binary file format, since
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
                 {
                     i = i + 1;
 
-                    _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tblfnm + (i - 1) * 255, 255);
+                    _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tblfnm + (i - 1) * 255, 255);
                     tblarc[i - 1] = i % numarc + 1;
                     tblamh[i - 1] = read;
                     tblbff[i - 1] = supbff[j - 1];
@@ -284,8 +284,8 @@ public unsafe partial class TSpiceMain
         //
         // Now create the files.
         //
-        int _last4 = filcnt;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = filcnt;
+        for (i = 1; i <= __last4; i += 1)
         {
             //
             // Only create files for access methods that are not 'NEW'
@@ -296,7 +296,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Create the file.
                 //
-                T_CPTFIL(tblfnm + (i - 1) * 255, 255, &tblarc[i - 1], Arg(&_i1, 2), strbff + (tblbff[i - 1] - 1) * 8, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+                T_CPTFIL(tblfnm + (i - 1) * 255, 255, &tblarc[i - 1], Arg(&__i1, 2), strbff + (tblbff[i - 1] - 1) * 8, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
             }
 
             //
@@ -309,25 +309,25 @@ public unsafe partial class TSpiceMain
         // Now that we have finished all of the initialization stuff,
         // Perform the checks on each of the files in the test table.
         //
-        int _last5 = filcnt;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = filcnt;
+        for (i = 1; i <= __last5; i += 1)
         {
             //
             // Treat each file as an individual case.  Generate the
             // TCASE string automatically from the data in the table.
             //
-            Assign(tcstr, 80, _text + 118752 /* "Exercise - # # # Nominal Logic" */, 30);
+            Assign(tcstr, 80, __text + 118752 /* "Exercise - # # # Nominal Logic" */, 30);
 
-            _SpiceLib.REPMC(tcstr, 80, _text + 1000 /* "#" */, 1, stramh + (tblamh[i - 1] - 1) * 8, 8, tcstr, 80);
-            _SpiceLib.REPMC(tcstr, 80, _text + 1000 /* "#" */, 1, strbff + (tblbff[i - 1] - 1) * 8, 8, tcstr, 80);
-            _SpiceLib.REPMC(tcstr, 80, _text + 1000 /* "#" */, 1, strarc + (tblarc[i - 1] - 1) * 8, 8, tcstr, 80);
+            _SpiceLib.REPMC(tcstr, 80, __text + 1000 /* "#" */, 1, stramh + (tblamh[i - 1] - 1) * 8, 8, tcstr, 80);
+            _SpiceLib.REPMC(tcstr, 80, __text + 1000 /* "#" */, 1, strbff + (tblbff[i - 1] - 1) * 8, 8, tcstr, 80);
+            _SpiceLib.REPMC(tcstr, 80, __text + 1000 /* "#" */, 1, strarc + (tblarc[i - 1] - 1) * 8, 8, tcstr, 80);
 
             _TestUtil.TCASE(tcstr, 80);
 
             //
             // Now setup the inputs and outputs.
             //
-            Assign(fname, 255, _text + 1072 /* " " */, 1);
+            Assign(fname, 255, __text + 1072 /* " " */, 1);
             intarc = 0;
             intbff = 0;
             intamh = 0;
@@ -341,12 +341,12 @@ public unsafe partial class TSpiceMain
             //
             // Check for the absence of an exception.
             //
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Check outputs.
             //
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
             //
             // Handle the case of scratch filenames separately.
@@ -358,48 +358,48 @@ public unsafe partial class TSpiceMain
                 // INQUIRE on the UNIT associated with the scratch
                 // handle.
                 //
-                _SpiceLib.ZZDDHHLU(&tblhan[i - 1], strarc + (tblarc[i - 1] - 1) * 8, 8, Arg(&_i1, 0), &unit);
+                _SpiceLib.ZZDDHHLU(&tblhan[i - 1], strarc + (tblarc[i - 1] - 1) * 8, 8, Arg(&__i1, 0), &unit);
 
                 //
                 // Set the default value of the filename, in case the
                 // INQUIRE does not change it.
                 //
-                Assign(tststr, 255, _text + 118784 /* "# SCRATCH FILE" */, 14);
-                _SpiceLib.REPMC(tststr, 255, _text + 1000 /* "#" */, 1, strarc + (tblarc[i - 1] - 1) * 8, 8, tststr, 255);
+                Assign(tststr, 255, __text + 118784 /* "# SCRATCH FILE" */, 14);
+                _SpiceLib.REPMC(tststr, 255, __text + 1000 /* "#" */, 1, strarc + (tblarc[i - 1] - 1) * 8, 8, tststr, 255);
 
                 iostat = _io.InquireUnit(ProgramUnits.F_DDHNFO.Value, unit, name: tststr, nameLength: 255);
 
                 //
                 // Check the IOSTAT from the INQUIRE.
                 //
-                _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             }
             else
             {
                 Assign(tststr, 255, tblfnm + (i - 1) * 255, 255);
             }
 
-            _TestUtil._CHCKSC_core(_text + 103760 /* "FNAME" */, 5, fname, 255, _text + 1192 /* "=" */, 1, tststr, 255, ok);
+            _TestUtil._CHCKSC_core(__text + 103760 /* "FNAME" */, 5, fname, 255, __text + 1192 /* "=" */, 1, tststr, 255, ok);
 
-            _TestUtil._CHCKSI_core(_text + 115136 /* "INTARC" */, 6, &intarc, _text + 1192 /* "=" */, 1, &tblarc[i - 1], Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 118800 /* "INTBFF" */, 6, &intbff, _text + 1192 /* "=" */, 1, &tblbff[i - 1], Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 115144 /* "INTAMH" */, 6, &intamh, _text + 1192 /* "=" */, 1, &tblamh[i - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 115136 /* "INTARC" */, 6, &intarc, __text + 1192 /* "=" */, 1, &tblarc[i - 1], Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 118800 /* "INTBFF" */, 6, &intbff, __text + 1192 /* "=" */, 1, &tblbff[i - 1], Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 115144 /* "INTAMH" */, 6, &intamh, __text + 1192 /* "=" */, 1, &tblamh[i - 1], Arg(&__i1, 0), ok);
         }
 
         //
         // Check for the absence of a rogue exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118808 /* "Exercise Handle Not Found Exception Logic" */, 41);
+        _TestUtil.TCASE(__text + 118808 /* "Exercise Handle Not Found Exception Logic" */, 41);
 
         //
         // Setup inputs and outputs.
         //
-        Assign(fname, 255, _text + 118856 /* "BOGUS FILENAME" */, 14);
+        Assign(fname, 255, __text + 118856 /* "BOGUS FILENAME" */, 14);
         intarc = 1;
         intbff = 1;
         intamh = 1;
@@ -408,33 +408,33 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module on the zero-valued handle.
         //
-        _SpiceLib.ZZDDHNFO(Arg(&_i1, 0), fname, 255, &intarc, &intbff, &intamh, &found);
+        _SpiceLib.ZZDDHNFO(Arg(&__i1, 0), fname, 255, &intarc, &intbff, &intamh, &found);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSC_core(_text + 103760 /* "FNAME" */, 5, fname, 255, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 103760 /* "FNAME" */, 5, fname, 255, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 115136 /* "INTARC" */, 6, &intarc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 118800 /* "INTBFF" */, 6, &intbff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 115144 /* "INTAMH" */, 6, &intamh, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 115136 /* "INTARC" */, 6, &intarc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 118800 /* "INTBFF" */, 6, &intbff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 115144 /* "INTAMH" */, 6, &intamh, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118872 /* "Exercise Handle Opposite Sign Exception Logic" */, 45);
+        _TestUtil.TCASE(__text + 118872 /* "Exercise Handle Opposite Sign Exception Logic" */, 45);
 
         //
         // Setup inputs and outputs.
         //
-        Assign(fname, 255, _text + 118856 /* "BOGUS FILENAME" */, 14);
+        Assign(fname, 255, __text + 118856 /* "BOGUS FILENAME" */, 14);
         intarc = 1;
         intbff = 1;
         intamh = 1;
@@ -443,33 +443,33 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module on the negative of an existing, in-use handle.
         //
-        _SpiceLib.ZZDDHNFO(Arg(&_i1, -tblhan[0]), fname, 255, &intarc, &intbff, &intamh, &found);
+        _SpiceLib.ZZDDHNFO(Arg(&__i1, -tblhan[0]), fname, 255, &intarc, &intbff, &intamh, &found);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSC_core(_text + 103760 /* "FNAME" */, 5, fname, 255, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 103760 /* "FNAME" */, 5, fname, 255, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 115136 /* "INTARC" */, 6, &intarc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 118800 /* "INTBFF" */, 6, &intbff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 115144 /* "INTAMH" */, 6, &intamh, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 115136 /* "INTARC" */, 6, &intarc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 118800 /* "INTBFF" */, 6, &intbff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 115144 /* "INTAMH" */, 6, &intamh, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // ----------------------------------------------------------------
         //
         //     Now clean up.
         //
-        int _last6 = filcnt;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = filcnt;
+        for (i = 1; i <= __last6; i += 1)
         {
-            _SpiceLib.ZZDDHCLS(&tblhan[i - 1], strarc + (tblarc[i - 1] - 1) * 8, 8, Arg(&_i1, 0));
+            _SpiceLib.ZZDDHCLS(&tblhan[i - 1], strarc + (tblarc[i - 1] - 1) * 8, 8, Arg(&__i1, 0));
             _TestUtil.KILFIL(tblfnm + (i - 1) * 255, 255);
         }
 
@@ -484,14 +484,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHNFO_scoped(int* ok)
     {
         // F_DDHNFO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHNFO_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -265,7 +265,7 @@ public unsafe partial class SpiceLib
         // Local variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int update = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int savcde_value = *savcde;
@@ -301,7 +301,7 @@ public unsafe partial class SpiceLib
             //
             // Check in because NAMFRM may fail.
             //
-            CHKIN(_text + 228352 /* "ZZNAMFRM" */, 8);
+            CHKIN(__text + 228352 /* "ZZNAMFRM" */, 8);
 
             //
             // POOL state changed, or the saved name was never successfully
@@ -316,7 +316,7 @@ public unsafe partial class SpiceLib
             //
             // Check out.
             //
-            CHKOUT(_text + 228352 /* "ZZNAMFRM" */, 8);
+            CHKOUT(__text + 228352 /* "ZZNAMFRM" */, 8);
         }
 
         *savcde = savcde_value;

@@ -787,28 +787,28 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int inertl = 1;
-        byte* _locals = _region.Start + 1944;
+        byte* __locals = _region.Start + 1944;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[600];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[600];
+            __locals = __onStack;
         }
-        byte* segid = _locals + 560;
-        double* av = (double*)_locals;
-        double* dcd = (double*)(_locals + 24);
-        double* descr = (double*)(_locals + 40);
+        byte* segid = __locals + 560;
+        double* av = (double*)__locals;
+        double* dcd = (double*)(__locals + 24);
+        double* descr = (double*)(__locals + 40);
         double et = 0;
-        double* omega = (double*)(_locals + 80);
-        double* rot = (double*)(_locals + 104);
-        double* tmpmat = (double*)(_locals + 176);
-        double* xform = (double*)(_locals + 248);
+        double* omega = (double*)(__locals + 80);
+        double* rot = (double*)(__locals + 104);
+        double* tmpmat = (double*)(__locals + 176);
+        double* xform = (double*)(__locals + 248);
         int center = 0;
         int handle = 0;
-        int* icd = (int*)(_locals + 536);
+        int* icd = (int*)(__locals + 536);
         int refreq = 0;
         int refseg = 0;
         int sclk = 0;
@@ -819,8 +819,8 @@ public unsafe partial class TSpiceMain
         int pfnd = 0;
         int sfnd = 0;
         int gotit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -831,7 +831,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1576 /* "CKGP_O" */, 6);
+            _SpiceLib.CHKIN(__text + 1576 /* "CKGP_O" */, 6);
         }
 
         //
@@ -846,7 +846,7 @@ public unsafe partial class TSpiceMain
         //
         if (*tol < 0.0)
         {
-            _SpiceLib.CHKOUT(_text + 1576 /* "CKGP_O" */, 6);
+            _SpiceLib.CHKOUT(__text + 1576 /* "CKGP_O" */, 6);
             return;
         }
 
@@ -876,7 +876,7 @@ public unsafe partial class TSpiceMain
                 // Found one. If the C-matrix doesn't already rotate from the
                 // requested frame, convert it to one that does.
                 //
-                _SpiceLib.DAFUS(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+                _SpiceLib.DAFUS(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
                 refseg = icd[1];
 
                 //
@@ -909,7 +909,7 @@ public unsafe partial class TSpiceMain
                         // Look up the spacecraft clock id to use to conver
                         // the output CLKOUT to ET.
                         //
-                        _SpiceLib.CKMETA(inst, _text + 1584 /* "SCLK" */, 4, &sclk);
+                        _SpiceLib.CKMETA(inst, __text + 1584 /* "SCLK" */, 4, &sclk);
                         _SpiceLib.SCT2E(&sclk, clkout, &et);
                     }
 
@@ -925,7 +925,7 @@ public unsafe partial class TSpiceMain
                     //
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 1576 /* "CKGP_O" */, 6);
+                        _SpiceLib.CHKOUT(__text + 1576 /* "CKGP_O" */, 6);
                         return;
                     }
 
@@ -939,19 +939,19 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.XF2RAV(xform, rot, omega);
                     _SpiceLib.MXM(cmat, rot, tmpmat);
-                    _SpiceLib.MOVED(tmpmat, Arg(&_i1, 9), cmat);
+                    _SpiceLib.MOVED(tmpmat, Arg(&__i1, 9), cmat);
                 }
 
                 *found = 1;
 
-                _SpiceLib.CHKOUT(_text + 1576 /* "CKGP_O" */, 6);
+                _SpiceLib.CHKOUT(__text + 1576 /* "CKGP_O" */, 6);
                 return;
             }
 
             _SpiceLib.CKSNS(&handle, descr, segid, 40, &sfnd);
         }
 
-        _SpiceLib.CHKOUT(_text + 1576 /* "CKGP_O" */, 6);
+        _SpiceLib.CHKOUT(__text + 1576 /* "CKGP_O" */, 6);
         return;
     }
 
@@ -959,14 +959,14 @@ public unsafe partial class TSpiceMain
     private void _CKGP_O_scoped(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
         // CKGP_O called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGP_O_core(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

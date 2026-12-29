@@ -182,7 +182,7 @@ public unsafe partial class SpiceLib
         const int @int = 3;
         int idx = 0;
         int tree = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in.
@@ -211,8 +211,8 @@ public unsafe partial class SpiceLib
         //
         // Zero out the page's link count and forward pointer.
         //
-        ZZEKSLNK(handle, type, p, Arg(&_i1, 0));
-        ZZEKSFWD(handle, type, p, Arg(&_i1, 0));
+        ZZEKSLNK(handle, type, p, Arg(&__i1, 0));
+        ZZEKSFWD(handle, type, p, Arg(&__i1, 0));
 
         //
         // Update the segment's metadata.  For type 1 segments,

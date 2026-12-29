@@ -172,7 +172,7 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
         int lunit = 0;
         int opened = 0;
@@ -184,17 +184,17 @@ public unsafe partial class TestUtil
         {
             return;
         }
-        _SpiceLib.CHKIN(_text + 6456 /* "KILFIL" */, 6);
+        _SpiceLib.CHKIN(__text + 6456 /* "KILFIL" */, 6);
 
         //
         // Check to see if the filename we got is blank. If it is, signal an
         // error and return.
         //
-        if (IsEqual(filnam, filnam_len, _text + 248 /* " " */, 1))
+        if (IsEqual(filnam, filnam_len, __text + 248 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 6464 /* "The file name is blank." */, 23);
-            _SpiceLib.SIGERR(_text + 6488 /* "SPICE(BLANKFILENAME)" */, 20);
-            _SpiceLib.CHKOUT(_text + 6456 /* "KILFIL" */, 6);
+            _SpiceLib.SETMSG(__text + 6464 /* "The file name is blank." */, 23);
+            _SpiceLib.SIGERR(__text + 6488 /* "SPICE(BLANKFILENAME)" */, 20);
+            _SpiceLib.CHKOUT(__text + 6456 /* "KILFIL" */, 6);
             return;
         }
 
@@ -203,7 +203,7 @@ public unsafe partial class TestUtil
         //
         if (!_SpiceLib.EXISTS(filnam, filnam_len))
         {
-            _SpiceLib.CHKOUT(_text + 6456 /* "KILFIL" */, 6);
+            _SpiceLib.CHKOUT(__text + 6456 /* "KILFIL" */, 6);
             return;
         }
 
@@ -219,11 +219,11 @@ public unsafe partial class TestUtil
         //
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 6512 /* "INQUIRE statement failed for file '#'. IOSTAT = #." */, 50);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, filnam, filnam_len);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 6568 /* "SPICE(INQUIREFAILED)" */, 20);
-            _SpiceLib.CHKOUT(_text + 6456 /* "KILFIL" */, 6);
+            _SpiceLib.SETMSG(__text + 6512 /* "INQUIRE statement failed for file '#'. IOSTAT = #." */, 50);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, filnam, filnam_len);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 6568 /* "SPICE(INQUIREFAILED)" */, 20);
+            _SpiceLib.CHKOUT(__text + 6456 /* "KILFIL" */, 6);
             return;
         }
 
@@ -250,10 +250,10 @@ public unsafe partial class TestUtil
             //
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 6592 /* "Attempt to open the file '#' failed." */, 36);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, filnam, filnam_len);
-                _SpiceLib.SIGERR(_text + 6632 /* "SPICE(FILEOPENFAILED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 6456 /* "KILFIL" */, 6);
+                _SpiceLib.SETMSG(__text + 6592 /* "Attempt to open the file '#' failed." */, 36);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, filnam, filnam_len);
+                _SpiceLib.SIGERR(__text + 6632 /* "SPICE(FILEOPENFAILED)" */, 21);
+                _SpiceLib.CHKOUT(__text + 6456 /* "KILFIL" */, 6);
                 return;
             }
         }
@@ -268,14 +268,14 @@ public unsafe partial class TestUtil
         if (iostat != 0)
         {
             _io.Require(_io.Close(ProgramUnits.KILFIL.Value, lunit));
-            _SpiceLib.SETMSG(_text + 6656 /* "Attempt to delete the file '#' failed." */, 38);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, filnam, filnam_len);
-            _SpiceLib.SIGERR(_text + 6696 /* "SPICE(FILEDELETEFAILED)" */, 23);
-            _SpiceLib.CHKOUT(_text + 6456 /* "KILFIL" */, 6);
+            _SpiceLib.SETMSG(__text + 6656 /* "Attempt to delete the file '#' failed." */, 38);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, filnam, filnam_len);
+            _SpiceLib.SIGERR(__text + 6696 /* "SPICE(FILEDELETEFAILED)" */, 23);
+            _SpiceLib.CHKOUT(__text + 6456 /* "KILFIL" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 6456 /* "KILFIL" */, 6);
+        _SpiceLib.CHKOUT(__text + 6456 /* "KILFIL" */, 6);
         return;
     }
 }

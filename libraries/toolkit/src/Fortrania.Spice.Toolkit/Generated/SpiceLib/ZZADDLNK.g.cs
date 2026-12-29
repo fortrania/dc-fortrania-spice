@@ -250,7 +250,7 @@ public unsafe partial class SpiceLib
         // SPICE functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int aval_value = *aval;
         int ncell_value = *ncell;
@@ -264,19 +264,19 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 152432 /* "ZZADDLNK" */, 8);
+        CHKIN(__text + 152432 /* "ZZADDLNK" */, 8);
 
         //
         // Test the pointer array index AVAL.
         //
         if ((aval_value < 1) || (aval_value > *maxa))
         {
-            SETMSG(_text + 152448 /* "Index AVAL is out of range. AVAL = #1; valid range is 1:#2." */, 59);
-            ERRINT(_text + 24184 /* "#1" */, 2, aval);
+            SETMSG(__text + 152448 /* "Index AVAL is out of range. AVAL = #1; valid range is 1:#2." */, 59);
+            ERRINT(__text + 24184 /* "#1" */, 2, aval);
             aval_value = *aval;
-            ERRINT(_text + 24192 /* "#2" */, 2, maxa);
-            SIGERR(_text + 152512 /* "SPICE(AVALOUTOFRANGE)" */, 21);
-            CHKOUT(_text + 152432 /* "ZZADDLNK" */, 8);
+            ERRINT(__text + 24192 /* "#2" */, 2, maxa);
+            SIGERR(__text + 152512 /* "SPICE(AVALOUTOFRANGE)" */, 21);
+            CHKOUT(__text + 152432 /* "ZZADDLNK" */, 8);
             *ncell = ncell_value;
             return;
         }
@@ -288,13 +288,13 @@ public unsafe partial class SpiceLib
 
         if (ncell_value > *cellsz)
         {
-            SETMSG(_text + 152536 /* "NCELL larger than cell array. Cell index = #1. Array size = #2." */, 63);
+            SETMSG(__text + 152536 /* "NCELL larger than cell array. Cell index = #1. Array size = #2." */, 63);
             *ncell = ncell_value;
-            ERRINT(_text + 24184 /* "#1" */, 2, ncell);
+            ERRINT(__text + 24184 /* "#1" */, 2, ncell);
             ncell_value = *ncell;
-            ERRINT(_text + 24192 /* "#2" */, 2, cellsz);
-            SIGERR(_text + 152600 /* "SPICE(CELLARRAYTOOSMALL)" */, 24);
-            CHKOUT(_text + 152432 /* "ZZADDLNK" */, 8);
+            ERRINT(__text + 24192 /* "#2" */, 2, cellsz);
+            SIGERR(__text + 152600 /* "SPICE(CELLARRAYTOOSMALL)" */, 24);
+            CHKOUT(__text + 152432 /* "ZZADDLNK" */, 8);
             *ncell = ncell_value;
             return;
         }
@@ -308,7 +308,7 @@ public unsafe partial class SpiceLib
 
         pntrs[aval_value - 1] = ncell_value;
 
-        CHKOUT(_text + 152432 /* "ZZADDLNK" */, 8);
+        CHKOUT(__text + 152432 /* "ZZADDLNK" */, 8);
         *ncell = ncell_value;
         return;
     }

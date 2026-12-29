@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LSPCN()
     {
-        byte* _state = _stateMemory.Allocate(56);
-        int* first = (int*)(_state + 52);
+        byte* __state = _stateMemory.Allocate(56);
+        int* first = (int*)(__state + 52);
         first[0] = 1;
-        _state_LSPCN = _state;
-        return _state;
+        _state_LSPCN = __state;
+        return __state;
     }
 
     // $Procedure LSPCN  ( Longitude of the sun, planetocentric )
@@ -392,40 +392,40 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sun = 10;
-        byte* _state = _state_LSPCN;
-        if (_state == null)
+        byte* __state = _state_LSPCN;
+        if (__state == null)
         {
-            _state = _load_LSPCN();
+            __state = _load_LSPCN();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svbody = _state + 8;
-        int* svidcd = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* first = (int*)(_state + 52);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svbody = __state + 8;
+        int* svidcd = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* first = (int*)(__state + 52);
         double lspcn = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[312];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[312];
+            __locals = __onStack;
         }
-        double* uavel = (double*)_locals;
+        double* uavel = (double*)__locals;
         double lat = 0;
         double lt = 0;
-        double* npole = (double*)(_locals + 24);
-        double* pos = (double*)(_locals + 48);
+        double* npole = (double*)(__locals + 24);
+        double* pos = (double*)(__locals + 48);
         double radius = 0;
-        double* bstate = (double*)(_locals + 72);
-        double* sstate = (double*)(_locals + 120);
-        double* tipm = (double*)(_locals + 168);
-        double* trans = (double*)(_locals + 240);
+        double* bstate = (double*)(__locals + 72);
+        double* sstate = (double*)(__locals + 120);
+        double* tipm = (double*)(__locals + 168);
+        double* trans = (double*)(__locals + 240);
         int idcode = 0;
         int i = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -443,7 +443,7 @@ public unsafe partial class SpiceLib
             return lspcn;
         }
 
-        _CHKIN_core(_text + 83792 /* "LSPCN" */, 5);
+        _CHKIN_core(__text + 83792 /* "LSPCN" */, 5);
 
         //
         // Initialization.
@@ -465,10 +465,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 4000 /* "The body name # could not be translated to a NAIF ID code.  The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 147);
-            _ERRCH_core(_text + 992 /* "#" */, 1, body, body_len);
-            SIGERR(_text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
-            _CHKOUT_core(_text + 83792 /* "LSPCN" */, 5);
+            SETMSG(__text + 4000 /* "The body name # could not be translated to a NAIF ID code.  The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 147);
+            _ERRCH_core(__text + 992 /* "#" */, 1, body, body_len);
+            SIGERR(__text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
+            _CHKOUT_core(__text + 83792 /* "LSPCN" */, 5);
             *first = first_value;
             return lspcn;
         }
@@ -477,7 +477,7 @@ public unsafe partial class SpiceLib
         // Look up the direction of the North pole of the central body.
         // Note that TIPBOD does make use of binary PCK data if available.
         //
-        _TIPBOD_core(_text + 2944 /* REF = "J2000" */, 5, &idcode, et, tipm);
+        _TIPBOD_core(__text + 2944 /* REF = "J2000" */, 5, &idcode, et, tipm);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -487,7 +487,7 @@ public unsafe partial class SpiceLib
         //
         // Get the geometric state of the body relative to the sun.
         //
-        _SPKGEO_core(&idcode, et, _text + 2944 /* REF = "J2000" */, 5, Arg(&_i1, sun), bstate, &lt);
+        _SPKGEO_core(&idcode, et, __text + 2944 /* REF = "J2000" */, 5, Arg(&__i1, sun), bstate, &lt);
 
         //
         // Get the unit direction vector parallel to the angular velocity
@@ -512,11 +512,11 @@ public unsafe partial class SpiceLib
         // vector is associated with the +Z axis; the secondary vector
         // is associated with the +Y axis.
         //
-        _TWOVEC_core(uavel, Arg(&_i1, 3), npole, Arg(&_i2, 2), trans);
+        _TWOVEC_core(uavel, Arg(&__i1, 3), npole, Arg(&__i2, 2), trans);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 83792 /* "LSPCN" */, 5);
+            _CHKOUT_core(__text + 83792 /* "LSPCN" */, 5);
             *first = first_value;
             return lspcn;
         }
@@ -528,7 +528,7 @@ public unsafe partial class SpiceLib
         // aberration corrections, this is not necessarily the negative of
         // the state we've just found.
         //
-        SPKEZR(_text + 83800 /* "SUN" */, 3, et, _text + 2944 /* REF = "J2000" */, 5, abcorr, abcorr_len, body, body_len, sstate, &lt);
+        SPKEZR(__text + 83800 /* "SUN" */, 3, et, __text + 2944 /* REF = "J2000" */, 5, abcorr, abcorr_len, body, body_len, sstate, &lt);
 
         //
         // Now transform the position of the Sun into the "orbit plane
@@ -544,7 +544,7 @@ public unsafe partial class SpiceLib
         //
         RECRAD(pos, &radius, &lspcn, &lat);
 
-        _CHKOUT_core(_text + 83792 /* "LSPCN" */, 5);
+        _CHKOUT_core(__text + 83792 /* "LSPCN" */, 5);
         *first = first_value;
         return lspcn;
     }
@@ -553,14 +553,14 @@ public unsafe partial class SpiceLib
     private double _LSPCN_scoped(byte* body, int body_len, double* et, byte* abcorr, int abcorr_len)
     {
         // LSPCN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _LSPCN_core(body, body_len, et, abcorr, abcorr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

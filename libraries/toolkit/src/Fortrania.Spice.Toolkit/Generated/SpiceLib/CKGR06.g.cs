@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKGR06()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* pktszs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* pktszs = (int*)(__state + 0);
         pktszs[0] = 8;
         pktszs[1] = 4;
         pktszs[2] = 14;
         pktszs[3] = 7;
-        _state_CKGR06 = _state;
-        return _state;
+        _state_CKGR06 = __state;
+        return __state;
     }
 
     // $Procedure CKGR06 ( C-kernel, get record, type 06 )
@@ -636,7 +636,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int dtype = 6;
@@ -645,28 +645,28 @@ public unsafe partial class SpiceLib
         const int c06tp0 = 0;
         const int c06tp3 = 3;
         const int dirsiz = 100;
-        byte* _state = _state_CKGR06;
-        if (_state == null)
+        byte* __state = _state_CKGR06;
+        if (__state == null)
         {
-            _state = _load_CKGR06();
+            __state = _load_CKGR06();
         }
-        int* pktszs = (int*)(_state + 0);
-        byte* _locals = _region.Start;
+        int* pktszs = (int*)(__state + 0);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
-        double* dc = (double*)(_locals + 32);
-        double* dpdata = (double*)(_locals + 48);
+        double* buffer = (double*)__locals;
+        double* dc = (double*)(__locals + 32);
+        double* dpdata = (double*)(__locals + 48);
         double rate = 0;
         int baddr = 0;
         int bufbas = 0;
         int eaddr = 0;
         int epaddr = 0;
         int epcbas = 0;
-        int* ic = (int*)(_locals + 56);
+        int* ic = (int*)(__locals + 56);
         int minib = 0;
         int minie = 0;
         int nepdir = 0;
@@ -675,8 +675,8 @@ public unsafe partial class SpiceLib
         int pktsiz = 0;
         int ptrbas = 0;
         int subtyp = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int recno_value = *recno;
 
@@ -688,7 +688,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 9648 /* "CKGR06" */, 6);
+        _CHKIN_core(__text + 9648 /* "CKGR06" */, 6);
 
         //
         // The number of discrete pointing instances contained in a data
@@ -711,17 +711,17 @@ public unsafe partial class SpiceLib
         //    IC(6)  Final address of segment data
         //
         //
-        _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
         //
         // If this segment is not of data type 6, then signal an error.
         //
         if (ic[2] != dtype)
         {
-            SETMSG(_text + 9656 /* "Data type of the segment should be 6: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ic[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+            SETMSG(__text + 9656 /* "Data type of the segment should be 6: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ic[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
             return;
         }
 
@@ -737,7 +737,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+            _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
             return;
         }
 
@@ -745,11 +745,11 @@ public unsafe partial class SpiceLib
 
         if ((*msno < 1) || (*msno > nintvl))
         {
-            SETMSG(_text + 9728 /* "Mini-segment index must be in range 1:# but was #." */, 50);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nintvl);
-            _ERRINT_core(_text + 992 /* "#" */, 1, msno);
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+            SETMSG(__text + 9728 /* "Mini-segment index must be in range 1:# but was #." */, 50);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nintvl);
+            _ERRINT_core(__text + 992 /* "#" */, 1, msno);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
             return;
         }
 
@@ -765,11 +765,11 @@ public unsafe partial class SpiceLib
         //
         bufbas = ptrbas + *msno - 1;
 
-        DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + 2), buffer);
+        DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + 2), buffer);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+            _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
             return;
         }
 
@@ -781,11 +781,11 @@ public unsafe partial class SpiceLib
         //
         bufbas = minie - mctlsz;
 
-        DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + mctlsz), buffer);
+        DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + mctlsz), buffer);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+            _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
             return;
         }
 
@@ -803,11 +803,11 @@ public unsafe partial class SpiceLib
         //
         if ((subtyp < c06tp0) || (subtyp > c06tp3))
         {
-            SETMSG(_text + 9808 /* "Unexpected CK type 6 subtype # found in mini-segment #." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            _ERRINT_core(_text + 992 /* "#" */, 1, msno);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+            SETMSG(__text + 9808 /* "Unexpected CK type 6 subtype # found in mini-segment #." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            _ERRINT_core(__text + 992 /* "#" */, 1, msno);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
             return;
         }
 
@@ -818,12 +818,12 @@ public unsafe partial class SpiceLib
         //
         if ((recno_value < 1) || (recno_value > nrec))
         {
-            SETMSG(_text + 9864 /* "Record index must be in range 1:# but was #." */, 44);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrec);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
+            SETMSG(__text + 9864 /* "Record index must be in range 1:# but was #." */, 44);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrec);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            SIGERR(_text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
-            _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+            SIGERR(__text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
+            _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
             return;
         }
 
@@ -854,13 +854,13 @@ public unsafe partial class SpiceLib
         //
         bufbas = (minib - 1) + ((recno_value - 1) * pktsiz);
 
-        DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + pktsiz), &record[3]);
+        DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + pktsiz), &record[3]);
 
         //
         // The record is complete if DAFGDA did its job. We don't
         // check FAILED here since we're about to return.
         //
-        _CHKOUT_core(_text + 9648 /* "CKGR06" */, 6);
+        _CHKOUT_core(__text + 9648 /* "CKGR06" */, 6);
         return;
     }
 
@@ -868,14 +868,14 @@ public unsafe partial class SpiceLib
     private void _CKGR06_scoped(int* handle, double* descr, int* msno, int* recno, double* record)
     {
         // CKGR06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGR06_core(handle, descr, msno, recno, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

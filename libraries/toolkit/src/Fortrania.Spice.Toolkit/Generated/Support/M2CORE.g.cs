@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2CORE()
     {
-        byte* _state = _stateMemory.Allocate(1600);
-        int* pass1 = (int*)(_state + 1588);
+        byte* __state = _stateMemory.Allocate(1600);
+        int* pass1 = (int*)(__state + 1588);
         pass1[0] = 1;
-        _state_M2CORE = _state;
-        return _state;
+        _state_M2CORE = __state;
+        return __state;
     }
 
     // $Procedure      M2CORE ( META/2 core syntax checking routines. )
@@ -195,79 +195,79 @@ public unsafe partial class Support
     // What M2MTCH does, reached from its entry and from the cores of the project that call it.
     internal void _M2MTCH_core(byte* temp, int temp_len, int* tbeg, byte* keywds, int keywds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* m2code, int* score, byte* cause, int cause_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxbst = 10;
         const int metasc = 15;
         const int keysc = 100;
-        byte* _state = _state_M2CORE;
-        if (_state == null)
+        byte* __state = _state_M2CORE;
+        if (__state == null)
         {
-            _state = _load_M2CORE();
+            __state = _load_M2CORE();
         }
-        int* tbegin = (int*)(_state + 0);
-        int* sbegin = (int*)(_state + 4);
-        int* begout = (int*)(_state + 8);
-        int* slen = (int*)(_state + 12);
-        byte* root = _state + 16;
-        byte* phrase = _state + 48;
-        byte* artcle = _state + 168;
-        int* error = (int*)(_state + 172);
-        int* calwrd = (int*)(_state + 176);
-        int* keytbe = (int*)(_state + 180);
-        int* mspell = (int*)(_state + 184);
-        int* te = (int*)(_state + 188);
-        int* tb = (int*)(_state + 192);
-        int* tc = (int*)(_state + 196);
-        int* orignl = (int*)(_state + 200);
-        int* lower = (int*)(_state + 204);
-        int* upper = (int*)(_state + 208);
-        int* useend = (int*)(_state + 212);
-        int* uselst = (int*)(_state + 216);
-        int* usekey = (int*)(_state + 220);
-        int* endok = (int*)(_state + 224);
-        int* endchk = (int*)(_state + 228);
-        int* kb = (int*)(_state + 232);
-        int* ke = (int*)(_state + 236);
-        int* nkey = (int*)(_state + 240);
-        int* endit = (int*)(_state + 244);
-        int* mcount = (int*)(_state + 248);
-        int* count = (int*)(_state + 252);
-        int* dcount = (int*)(_state + 256);
-        int* sb = (int*)(_state + 260);
-        int* se = (int*)(_state + 264);
-        int* db = (int*)(_state + 268);
-        int* de = (int*)(_state + 272);
-        int* oversb = (int*)(_state + 276);
-        int* lastsb = (int*)(_state + 280);
-        int* overse = (int*)(_state + 284);
-        int* lastse = (int*)(_state + 288);
-        int* timeb = (int*)(_state + 292);
-        int* suffsb = (int*)(_state + 296);
-        int* suffse = (int*)(_state + 300);
-        int* tcode = (int*)(_state + 304);
-        int* keywrd = (int*)(_state + 308);
-        int* cmatch = (int*)(_state + 312);
-        byte* lowerc = _state + 320;
-        byte* upperc = _state + 384;
-        byte* countc = _state + 448;
-        int* scores = (int*)(_state + 512);
-        int* best = (int*)(_state + 576);
-        int* bscore = (int*)(_state + 640);
-        byte* known = _state + 648;
-        int* pbeg = (int*)(_state + 1160);
-        int* pend = (int*)(_state + 1164);
-        byte* mssg = _state + 1168;
-        int* pass1 = (int*)(_state + 1588);
-        int* i = (int*)(_state + 1592);
-        byte* _locals = _region.Start + 1592;
+        int* tbegin = (int*)(__state + 0);
+        int* sbegin = (int*)(__state + 4);
+        int* begout = (int*)(__state + 8);
+        int* slen = (int*)(__state + 12);
+        byte* root = __state + 16;
+        byte* phrase = __state + 48;
+        byte* artcle = __state + 168;
+        int* error = (int*)(__state + 172);
+        int* calwrd = (int*)(__state + 176);
+        int* keytbe = (int*)(__state + 180);
+        int* mspell = (int*)(__state + 184);
+        int* te = (int*)(__state + 188);
+        int* tb = (int*)(__state + 192);
+        int* tc = (int*)(__state + 196);
+        int* orignl = (int*)(__state + 200);
+        int* lower = (int*)(__state + 204);
+        int* upper = (int*)(__state + 208);
+        int* useend = (int*)(__state + 212);
+        int* uselst = (int*)(__state + 216);
+        int* usekey = (int*)(__state + 220);
+        int* endok = (int*)(__state + 224);
+        int* endchk = (int*)(__state + 228);
+        int* kb = (int*)(__state + 232);
+        int* ke = (int*)(__state + 236);
+        int* nkey = (int*)(__state + 240);
+        int* endit = (int*)(__state + 244);
+        int* mcount = (int*)(__state + 248);
+        int* count = (int*)(__state + 252);
+        int* dcount = (int*)(__state + 256);
+        int* sb = (int*)(__state + 260);
+        int* se = (int*)(__state + 264);
+        int* db = (int*)(__state + 268);
+        int* de = (int*)(__state + 272);
+        int* oversb = (int*)(__state + 276);
+        int* lastsb = (int*)(__state + 280);
+        int* overse = (int*)(__state + 284);
+        int* lastse = (int*)(__state + 288);
+        int* timeb = (int*)(__state + 292);
+        int* suffsb = (int*)(__state + 296);
+        int* suffse = (int*)(__state + 300);
+        int* tcode = (int*)(__state + 304);
+        int* keywrd = (int*)(__state + 308);
+        int* cmatch = (int*)(__state + 312);
+        byte* lowerc = __state + 320;
+        byte* upperc = __state + 384;
+        byte* countc = __state + 448;
+        int* scores = (int*)(__state + 512);
+        int* best = (int*)(__state + 576);
+        int* bscore = (int*)(__state + 640);
+        byte* known = __state + 648;
+        int* pbeg = (int*)(__state + 1160);
+        int* pend = (int*)(__state + 1164);
+        byte* mssg = __state + 1168;
+        int* pass1 = (int*)(__state + 1588);
+        int* i = (int*)(__state + 1592);
+        byte* __locals = _region.Start + 1592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int sbeg_value = *sbeg;
         int reason_value = *reason;
@@ -603,15 +603,15 @@ public unsafe partial class Support
         {
             pass1_value = 0;
 
-            _SpiceLib.SSIZEI(Arg(&_i1, maxbst), best);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxbst), scores);
-            _SpiceLib.SSIZEC(Arg(&_i1, maxbst), known, 32);
-            _SpiceLib.SCARDC(Arg(&_i1, 1), known, 32);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxbst), best);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxbst), scores);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxbst), known, 32);
+            _SpiceLib.SCARDC(Arg(&__i1, 1), known, 32);
         }
 
         slen_value = string_len;
 
-        Assign(cause, cause_len, _text + 48 /* " " */, 1);
+        Assign(cause, cause_len, __text + 48 /* " " */, 1);
         score_value = 0;
 
         *tbegin = *tbeg;
@@ -672,7 +672,7 @@ public unsafe partial class Support
             // LOWER and UPPER.
             //
             keytbe_value = M2KEYW(temp + tb_value - 1, te_value - tb_value + 1) ? 1 : 0;
-            calwrd_value = IsEqual(temp + tb_value - 1, tc_value - tb_value + 1, _text + 44184 /* "@calendar" */, 9) && !(keytbe_value != 0) ? 1 : 0;
+            calwrd_value = IsEqual(temp + tb_value - 1, tc_value - tb_value + 1, __text + 44184 /* "@calendar" */, 9) && !(keytbe_value != 0) ? 1 : 0;
 
             if ((orignl_value < tb_value) || (calwrd_value != 0))
             {
@@ -744,11 +744,11 @@ public unsafe partial class Support
                             // using META/2 properly.
                             //
 
-                            _SpiceLib._CHKIN_core(_text + 44200 /* "M2MTCH" */, 6);
-                            _SpiceLib.SETMSG(_text + 44208 /* "M2MTCH: Any META-KEY that is preceded by a variable length range template in a specification statement must be followed by a keyword. " */, 134);
+                            _SpiceLib._CHKIN_core(__text + 44200 /* "M2MTCH" */, 6);
+                            _SpiceLib.SETMSG(__text + 44208 /* "M2MTCH: Any META-KEY that is preceded by a variable length range template in a specification statement must be followed by a keyword. " */, 134);
 
-                            _SpiceLib.SIGERR(_text + 44344 /* "SPICE(KEYWORDNOTFOUND)" */, 22);
-                            _SpiceLib._CHKOUT_core(_text + 44200 /* "M2MTCH" */, 6);
+                            _SpiceLib.SIGERR(__text + 44344 /* "SPICE(KEYWORDNOTFOUND)" */, 22);
+                            _SpiceLib._CHKOUT_core(__text + 44200 /* "M2MTCH" */, 6);
 
                             *sbeg = sbeg_value;
                             *m2code = m2code_value;
@@ -801,7 +801,7 @@ public unsafe partial class Support
                         {
                             uselst_value = 1;
                             *nkey = nkey_value;
-                            endok_value = _SpiceLib.ESRCHC(_text + 44368 /* "@end" */, 4, nkey, keywds + 6 * keywds_len, keywds_len) != 0 ? 1 : 0;
+                            endok_value = _SpiceLib.ESRCHC(__text + 44368 /* "@end" */, 4, nkey, keywds + 6 * keywds_len, keywds_len) != 0 ? 1 : 0;
                             nkey_value = *nkey;
                         }
                         else
@@ -828,7 +828,7 @@ public unsafe partial class Support
                     *overse = 0;
                     *lastsb = sbegin_value;
                     *sbegin = sbegin_value;
-                    *lastse = _SpiceLib.POS(@string, string_len, _text + 48 /* " " */, 1, sbegin) - 1;
+                    *lastse = _SpiceLib.POS(@string, string_len, __text + 48 /* " " */, 1, sbegin) - 1;
                     sbegin_value = *sbegin;
 
                     while (!(endit_value != 0))
@@ -1000,7 +1000,7 @@ public unsafe partial class Support
                         }
                         else
                         {
-                            Assign(mssg, 420, _text + 48 /* " " */, 1);
+                            Assign(mssg, 420, __text + 48 /* " " */, 1);
                             _M2CAL_core(@string + timeb_value - 1, suffse_value - timeb_value + 1, mssg, 420, tcode);
                             tcode_value = *tcode;
 
@@ -1020,11 +1020,11 @@ public unsafe partial class Support
 
                                 if (reason_value != 0)
                                 {
-                                    Assign(cause, cause_len, _text + 44376 /* "I was not able to parse the calendar string \"" */, 45);
+                                    Assign(cause, cause_len, __text + 44376 /* "I was not able to parse the calendar string \"" */, 45);
 
-                                    _SpiceLib.SUFFIX(@string + timeb_value - 1, suffse_value - timeb_value + 1, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 44424 /* "\". " */, 3, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(@string + timeb_value - 1, suffse_value - timeb_value + 1, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 44424 /* "\". " */, 3, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause, cause_len);
 
                                     *timeb = timeb_value;
                                     *suffse = suffse_value;
@@ -1077,14 +1077,14 @@ public unsafe partial class Support
 
                         if (reason_value != 0)
                         {
-                            Assign(cause, cause_len, _text + 44432 /* "I was expecting to see at least # # at this point in the command string. I counted #. " */, 86);
+                            Assign(cause, cause_len, __text + 44432 /* "I was expecting to see at least # # at this point in the command string. I counted #. " */, 86);
 
                             *lower = lower_value;
                             M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, lower, phrase, 120);
                             lower_value = *lower;
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, lowerc, 64, cause, cause_len);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, countc, 64, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, lowerc, 64, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, countc, 64, cause, cause_len);
 
                             //
                             // OK. now we want to tack on the string and keep
@@ -1136,14 +1136,14 @@ public unsafe partial class Support
 
                         if (reason_value != 0)
                         {
-                            Assign(cause, cause_len, _text + 44520 /* "I was expecting to see at most # #. I counted #. I've marked the location of the problem for you. " */, 98);
+                            Assign(cause, cause_len, __text + 44520 /* "I was expecting to see at most # #. I counted #. I've marked the location of the problem for you. " */, 98);
 
                             *upper = upper_value;
                             M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, upper, phrase, 120);
                             upper_value = *upper;
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, upperc, 64, cause, cause_len);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, countc, 64, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, upperc, 64, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, countc, 64, cause, cause_len);
 
                             M2MARK(@string, string_len, oversb, overse, cause, cause_len);
                             Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
@@ -1283,13 +1283,13 @@ public unsafe partial class Support
                                     // Save the best matches for use in the
                                     // recovery entry point.
                                     //
-                                    int _last1 = _SpiceLib.CARDI(best);
-                                    for (i_value = 1; i_value <= _last1; i_value += 1)
+                                    int __last1 = _SpiceLib.CARDI(best);
+                                    for (i_value = 1; i_value <= __last1; i_value += 1)
                                     {
                                         Assign(known + (i_value + 5) * 32, 32, keywds + (best[i_value + 5] + 5) * keywds_len, keywds_len);
                                     }
 
-                                    _SpiceLib.SCARDC(Arg(&_i1, _SpiceLib.CARDI(best)), known, 32);
+                                    _SpiceLib.SCARDC(Arg(&__i1, _SpiceLib.CARDI(best)), known, 32);
                                 }
 
                                 //
@@ -1338,39 +1338,39 @@ public unsafe partial class Support
 
                             if (usekey_value != 0 && reason_value != 0)
                             {
-                                Assign(cause, cause_len, _text + 44624 /* "I was looking for the keyword \"" */, 31);
+                                Assign(cause, cause_len, __text + 44624 /* "I was looking for the keyword \"" */, 31);
 
-                                _SpiceLib.SUFFIX(temp + kb_value - 1, ke_value - kb_value + 1, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 44656 /* "\" when I reached the" */, 20, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 44680 /* "end of the input " */, 17, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 44704 /* "command. " */, 9, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(temp + kb_value - 1, ke_value - kb_value + 1, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 44656 /* "\" when I reached the" */, 20, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 44680 /* "end of the input " */, 17, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 44704 /* "command. " */, 9, Arg(&__i1, 1), cause, cause_len);
                             }
                             else if (uselst_value != 0 && reason_value != 0)
                             {
-                                Assign(cause, cause_len, _text + 44720 /* "I was looking for one of the keywords that follow when I reached the end of the input command.  Keywords: {" */, 107);
+                                Assign(cause, cause_len, __text + 44720 /* "I was looking for one of the keywords that follow when I reached the end of the input command.  Keywords: {" */, 107);
 
-                                int _last2 = nkey_value;
-                                for (i_value = 1; i_value <= _last2; i_value += 1)
+                                int __last2 = nkey_value;
+                                for (i_value = 1; i_value <= __last2; i_value += 1)
                                 {
-                                    _SpiceLib.SUFFIX(keywds + (i_value + 5) * keywds_len, keywds_len, Arg(&_i1, 2), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 44832 /* "," */, 1, Arg(&_i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(keywds + (i_value + 5) * keywds_len, keywds_len, Arg(&__i1, 2), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 44832 /* "," */, 1, Arg(&__i1, 0), cause, cause_len);
                                 }
 
-                                Assign(cause + QLSTNB(cause, cause_len) - 1, cause_len - QLSTNB(cause, cause_len) + 1, _text + 44840 /* " }." */, 3);
+                                Assign(cause + QLSTNB(cause, cause_len) - 1, cause_len - QLSTNB(cause, cause_len) + 1, __text + 44840 /* " }." */, 3);
                             }
 
                             if (reason_value != 0 && (bscore_value != 0))
                             {
                                 Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
-                                Assign(cause, cause_len, _text + 48 /* " " */, 1);
+                                Assign(cause, cause_len, __text + 48 /* " " */, 1);
 
-                                _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause, cause_len);
                                 *pbeg = pbeg_value;
                                 *pend = pend_value;
                                 M2MARK(@string, string_len, pbeg, pend, cause, cause_len);
                                 pbeg_value = *pbeg;
                                 pend_value = *pend;
-                                _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
+                                _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
                                 *pbeg = pbeg_value;
                                 *pend = pend_value;
                                 M2MARK(@string, string_len, pbeg, pend, cause + 1 * cause_len, cause_len);
@@ -1410,7 +1410,7 @@ public unsafe partial class Support
 
                                 if (reason_value != 0)
                                 {
-                                    Assign(cause, cause_len, _text + 44848 /* "The input command contains extra characters that are not part of a valid command.  " */, 83);
+                                    Assign(cause, cause_len, __text + 44848 /* "The input command contains extra characters that are not part of a valid command.  " */, 83);
 
                                     M2MARK(@string, string_len, sb, se, cause, cause_len);
 
@@ -1445,13 +1445,13 @@ public unsafe partial class Support
                                     // Save the best matches for use in the recovery
                                     // entry point.
                                     //
-                                    int _last3 = _SpiceLib.CARDI(best);
-                                    for (i_value = 1; i_value <= _last3; i_value += 1)
+                                    int __last3 = _SpiceLib.CARDI(best);
+                                    for (i_value = 1; i_value <= __last3; i_value += 1)
                                     {
                                         Assign(known + (i_value + 5) * 32, 32, keywds + (best[i_value + 5] + 5) * keywds_len, keywds_len);
                                     }
 
-                                    _SpiceLib.SCARDC(Arg(&_i1, _SpiceLib.CARDI(best)), known, 32);
+                                    _SpiceLib.SCARDC(Arg(&__i1, _SpiceLib.CARDI(best)), known, 32);
                                 }
 
                                 //
@@ -1517,21 +1517,21 @@ public unsafe partial class Support
                                         m2code_value = 105;
                                     }
 
-                                    Assign(mssg, 420, _text + 48 /* " " */, 1);
+                                    Assign(mssg, 420, __text + 48 /* " " */, 1);
                                 }
 
                                 if (reason_value != 0 && usekey_value != 0)
                                 {
-                                    Assign(cause, cause_len, _text + 44936 /* "I was looking for the " */, 22);
+                                    Assign(cause, cause_len, __text + 44936 /* "I was looking for the " */, 22);
 
-                                    _SpiceLib.SUFFIX(_text + 44960 /* "keyword \"" */, 9, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(temp + kb_value - 1, ke_value - kb_value + 1, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 44976 /* "\" when I " */, 9, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 44992 /* "encountered " */, 12, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45008 /* "the word \"" */, 10, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45024 /* "\".   " */, 5, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 44960 /* "keyword \"" */, 9, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(temp + kb_value - 1, ke_value - kb_value + 1, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 44976 /* "\" when I " */, 9, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 44992 /* "encountered " */, 12, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45008 /* "the word \"" */, 10, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45024 /* "\".   " */, 5, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause, cause_len);
                                     Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
                                     Assign(cause, cause_len, mssg, 420);
 
@@ -1540,25 +1540,25 @@ public unsafe partial class Support
                                 }
                                 else if (reason_value != 0 && uselst_value != 0)
                                 {
-                                    Assign(cause, cause_len, _text + 45032 /* "I was looking for one of the keywords in the list: { " */, 53);
+                                    Assign(cause, cause_len, __text + 45032 /* "I was looking for one of the keywords in the list: { " */, 53);
 
-                                    int _last4 = nkey_value;
-                                    for (i_value = 1; i_value <= _last4; i_value += 1)
+                                    int __last4 = nkey_value;
+                                    for (i_value = 1; i_value <= __last4; i_value += 1)
                                     {
-                                        _SpiceLib.SUFFIX(keywds + (i_value + 5) * keywds_len, keywds_len, Arg(&_i1, 1), cause, cause_len);
+                                        _SpiceLib.SUFFIX(keywds + (i_value + 5) * keywds_len, keywds_len, Arg(&__i1, 1), cause, cause_len);
 
                                         if (i_value != nkey_value)
                                         {
-                                            _SpiceLib.SUFFIX(_text + 44832 /* "," */, 1, Arg(&_i1, 0), cause, cause_len);
+                                            _SpiceLib.SUFFIX(__text + 44832 /* "," */, 1, Arg(&__i1, 0), cause, cause_len);
                                         }
                                     }
 
-                                    _SpiceLib.SUFFIX(_text + 45088 /* "}  when I " */, 10, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 44992 /* "encountered " */, 12, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45008 /* "the word \"" */, 10, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45024 /* "\".   " */, 5, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45088 /* "}  when I " */, 10, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 44992 /* "encountered " */, 12, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45008 /* "the word \"" */, 10, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45024 /* "\".   " */, 5, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause, cause_len);
 
                                     M2MARK(@string, string_len, sb, se, cause, cause_len);
                                     Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
@@ -1706,13 +1706,13 @@ public unsafe partial class Support
                                         // Save the best matches for use in the
                                         // recovery entry point.
                                         //
-                                        int _last5 = _SpiceLib.CARDI(best);
-                                        for (i_value = 1; i_value <= _last5; i_value += 1)
+                                        int __last5 = _SpiceLib.CARDI(best);
+                                        for (i_value = 1; i_value <= __last5; i_value += 1)
                                         {
                                             Assign(known + (i_value + 5) * 32, 32, keywds + (best[i_value + 5] + 5) * keywds_len, keywds_len);
                                         }
 
-                                        _SpiceLib.SCARDC(Arg(&_i1, _SpiceLib.CARDI(best)), known, 32);
+                                        _SpiceLib.SCARDC(Arg(&__i1, _SpiceLib.CARDI(best)), known, 32);
                                     }
 
                                     //
@@ -1764,46 +1764,46 @@ public unsafe partial class Support
                         {
                             error_value = 1;
 
-                            Assign(cause, cause_len, _text + 45104 /* "I was expecting to see between # and # # " */, 41);
+                            Assign(cause, cause_len, __text + 45104 /* "I was expecting to see between # and # # " */, 41);
 
                             *upper = upper_value;
                             M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, upper, phrase, 120);
                             upper_value = *upper;
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, lowerc, 64, cause, cause_len);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, upperc, 64, cause, cause_len);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, lowerc, 64, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, upperc, 64, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
 
                             if (usekey_value != 0)
                             {
-                                _SpiceLib.SUFFIX(_text + 45152 /* "followed by " */, 12, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45168 /* "the keyword, " */, 13, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(temp + kb_value - 1, ke_value - kb_value + 1, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 888 /* "." */, 1, Arg(&_i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45152 /* "followed by " */, 12, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45168 /* "the keyword, " */, 13, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(temp + kb_value - 1, ke_value - kb_value + 1, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 888 /* "." */, 1, Arg(&__i1, 0), cause, cause_len);
                             }
                             else if (uselst_value != 0)
                             {
-                                _SpiceLib.SUFFIX(_text + 45152 /* "followed by " */, 12, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45184 /* "one of the " */, 11, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45200 /* "keywords from the" */, 17, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45224 /* "list {" */, 6, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45152 /* "followed by " */, 12, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45184 /* "one of the " */, 11, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45200 /* "keywords from the" */, 17, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45224 /* "list {" */, 6, Arg(&__i1, 1), cause, cause_len);
 
-                                int _last6 = nkey_value;
-                                for (i_value = 1; i_value <= _last6; i_value += 1)
+                                int __last6 = nkey_value;
+                                for (i_value = 1; i_value <= __last6; i_value += 1)
                                 {
-                                    _SpiceLib.SUFFIX(keywds + (i_value + 5) * keywds_len, keywds_len, Arg(&_i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(keywds + (i_value + 5) * keywds_len, keywds_len, Arg(&__i1, 1), cause, cause_len);
 
                                     if (i_value != nkey_value)
                                     {
-                                        _SpiceLib.SUFFIX(_text + 44832 /* "," */, 1, Arg(&_i1, 1), cause, cause_len);
+                                        _SpiceLib.SUFFIX(__text + 44832 /* "," */, 1, Arg(&__i1, 1), cause, cause_len);
                                     }
                                 }
 
-                                _SpiceLib.SUFFIX(_text + 45232 /* "}." */, 2, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45232 /* "}." */, 2, Arg(&__i1, 1), cause, cause_len);
                             }
                             else if (useend_value != 0)
                             {
-                                _SpiceLib.SUFFIX(_text + 45240 /* "filling out the   " */, 18, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45264 /* "end of the string." */, 18, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45240 /* "filling out the   " */, 18, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45264 /* "end of the string." */, 18, Arg(&__i1, 1), cause, cause_len);
                             }
 
                             //
@@ -1826,19 +1826,19 @@ public unsafe partial class Support
                                 _SpiceLib.LCASE(countc, 64, countc, 64);
                             }
 
-                            _SpiceLib.SUFFIX(_text + 45288 /* "I had counted " */, 14, Arg(&_i1, 1), cause, cause_len);
-                            _SpiceLib.SUFFIX(countc, 64, Arg(&_i1, 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45288 /* "I had counted " */, 14, Arg(&__i1, 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(countc, 64, Arg(&__i1, 1), cause, cause_len);
 
                             if (mcount_value == 1)
                             {
-                                _SpiceLib.SUFFIX(_text + 45304 /* "such word" */, 9, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45304 /* "such word" */, 9, Arg(&__i1, 1), cause, cause_len);
                             }
                             else
                             {
-                                _SpiceLib.SUFFIX(_text + 45320 /* "such words" */, 10, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45320 /* "such words" */, 10, Arg(&__i1, 1), cause, cause_len);
                             }
 
-                            _SpiceLib.SUFFIX(_text + 45336 /* "when I encountered" */, 18, Arg(&_i1, 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45336 /* "when I encountered" */, 18, Arg(&__i1, 1), cause, cause_len);
                         }
 
                         //
@@ -1851,11 +1851,11 @@ public unsafe partial class Support
                         //
                         if (reason_value != 0 && (m2code_value < 100))
                         {
-                            _SpiceLib.SUFFIX(_text + 45008 /* "the word \"" */, 10, Arg(&_i1, 1), cause, cause_len);
-                            _SpiceLib.SUFFIX(@string + pbeg_value - 1, pend_value - pbeg_value + 1, Arg(&_i1, 0), cause, cause_len);
-                            _SpiceLib.SUFFIX(_text + 45360 /* "\" ." */, 3, Arg(&_i1, 0), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45008 /* "the word \"" */, 10, Arg(&__i1, 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(@string + pbeg_value - 1, pend_value - pbeg_value + 1, Arg(&__i1, 0), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45360 /* "\" ." */, 3, Arg(&__i1, 0), cause, cause_len);
 
-                            _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause, cause_len);
 
                             *pbeg = pbeg_value;
                             *pend = pend_value;
@@ -1866,9 +1866,9 @@ public unsafe partial class Support
                         }
                         else if (reason_value != 0 && (*se == 0))
                         {
-                            _SpiceLib.SUFFIX(_text + 45368 /* "the end of the input" */, 20, Arg(&_i1, 1), cause, cause_len);
-                            _SpiceLib.SUFFIX(_text + 45392 /* "string.    " */, 11, Arg(&_i1, 1), cause, cause_len);
-                            M2MARK(@string, string_len, Arg(&_i1, QLSTNB(@string, string_len) + 1), Arg(&_i2, QLSTNB(@string, string_len) + 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45368 /* "the end of the input" */, 20, Arg(&__i1, 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45392 /* "string.    " */, 11, Arg(&__i1, 1), cause, cause_len);
+                            M2MARK(@string, string_len, Arg(&__i1, QLSTNB(@string, string_len) + 1), Arg(&__i2, QLSTNB(@string, string_len) + 1), cause, cause_len);
                             Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
                         }
                         else if (reason_value != 0 && (*se != 0))
@@ -1877,9 +1877,9 @@ public unsafe partial class Support
                             // check for a misspell.
                             //
 
-                            _SpiceLib.SUFFIX(_text + 45008 /* "the word \"" */, 10, Arg(&_i1, 1), cause, cause_len);
-                            _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&_i1, 0), cause, cause_len);
-                            _SpiceLib.SUFFIX(_text + 45360 /* "\" ." */, 3, Arg(&_i1, 0), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45008 /* "the word \"" */, 10, Arg(&__i1, 1), cause, cause_len);
+                            _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&__i1, 0), cause, cause_len);
+                            _SpiceLib.SUFFIX(__text + 45360 /* "\" ." */, 3, Arg(&__i1, 0), cause, cause_len);
 
                             //
                             // If misspell likely mention that too.
@@ -1899,7 +1899,7 @@ public unsafe partial class Support
 
                             if ((_SpiceLib.CARDI(scores) > 0) && (scores[6] > cutoff_value))
                             {
-                                _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause, cause_len);
                             }
 
                             M2MARK(@string, string_len, sb, se, cause, cause_len);
@@ -1934,14 +1934,14 @@ public unsafe partial class Support
 
                             if (reason_value != 0)
                             {
-                                Assign(cause, cause_len, _text + 45408 /* "I was expecting to see # # when I ran out of words in the command string. " */, 74);
+                                Assign(cause, cause_len, __text + 45408 /* "I was expecting to see # # when I ran out of words in the command string. " */, 74);
 
-                                M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&_i1, 1), phrase, 120);
-                                Assign(artcle, 2, _SpiceLib.ANA(_s1, 2, phrase, 120, _text + 45488 /* "L" */, 1), 2);
-                                _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, artcle, 2, cause, cause_len);
-                                _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
+                                M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&__i1, 1), phrase, 120);
+                                Assign(artcle, 2, _SpiceLib.ANA(__s1, 2, phrase, 120, __text + 45488 /* "L" */, 1), 2);
+                                _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, artcle, 2, cause, cause_len);
+                                _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
 
-                                M2MARK(@string, string_len, Arg(&_i1, QLSTNB(@string, string_len) + 1), Arg(&_i2, QLSTNB(@string, string_len) + 1), cause, cause_len);
+                                M2MARK(@string, string_len, Arg(&__i1, QLSTNB(@string, string_len) + 1), Arg(&__i2, QLSTNB(@string, string_len) + 1), cause, cause_len);
 
                                 Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
                             }
@@ -1971,13 +1971,13 @@ public unsafe partial class Support
                             endit_value = 1;
                             if (reason_value != 0)
                             {
-                                Assign(cause, cause_len, _text + 45496 /* "I was expecting to see # # when I encounterd the word \"#\" in the command. " */, 74);
+                                Assign(cause, cause_len, __text + 45496 /* "I was expecting to see # # when I encounterd the word \"#\" in the command. " */, 74);
 
-                                M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&_i1, 1), phrase, 120);
-                                Assign(artcle, 2, _SpiceLib.ANA(_s1, 2, phrase, 120, _text + 45488 /* "L" */, 1), 2);
-                                _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, artcle, 2, cause, cause_len);
-                                _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
-                                _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, @string + *sb - 1, *se - *sb + 1, cause, cause_len);
+                                M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&__i1, 1), phrase, 120);
+                                Assign(artcle, 2, _SpiceLib.ANA(__s1, 2, phrase, 120, __text + 45488 /* "L" */, 1), 2);
+                                _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, artcle, 2, cause, cause_len);
+                                _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
+                                _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, @string + *sb - 1, *se - *sb + 1, cause, cause_len);
 
                                 M2MARK(@string, string_len, sb, se, cause, cause_len);
                                 Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
@@ -2035,7 +2035,7 @@ public unsafe partial class Support
                     if (keywrd_value != 0)
                     {
                         Assign(known + 6 * 32, 32, temp + tb_value - 1, tc_value - tb_value + 1);
-                        _SpiceLib.SCARDC(Arg(&_i1, 1), known, 32);
+                        _SpiceLib.SCARDC(Arg(&__i1, 1), known, 32);
 
                         if (*se > 0)
                         {
@@ -2078,15 +2078,15 @@ public unsafe partial class Support
                             {
                                 error_value = 1;
 
-                                Assign(cause, cause_len, _text + 45576 /* "I was expecting to see the keyword \"" */, 36);
+                                Assign(cause, cause_len, __text + 45576 /* "I was expecting to see the keyword \"" */, 36);
 
-                                _SpiceLib.SUFFIX(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&_i1, 0), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45616 /* "\" when I encountered" */, 20, Arg(&_i1, 0), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45008 /* "the word \"" */, 10, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&_i1, 0), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45640 /* "\" in the input " */, 15, Arg(&_i1, 0), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45656 /* "string.     " */, 12, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(mssg, 420, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&__i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45616 /* "\" when I encountered" */, 20, Arg(&__i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45008 /* "the word \"" */, 10, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&__i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45640 /* "\" in the input " */, 15, Arg(&__i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45656 /* "string.     " */, 12, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(mssg, 420, Arg(&__i1, 1), cause, cause_len);
                                 Assign(cause + 1 * cause_len, cause_len, cause, cause_len);
                                 Assign(cause, cause_len, mssg, 420);
                                 M2MARK(@string, string_len, sb, se, cause, cause_len);
@@ -2103,7 +2103,7 @@ public unsafe partial class Support
 
                                 if (*se > 0)
                                 {
-                                    _BESTWD_core(@string + *sb - 1, *se - *sb + 1, known, 32, Arg(&_i1, 1), best, scores, mssg, 420);
+                                    _BESTWD_core(@string + *sb - 1, *se - *sb + 1, known, 32, Arg(&__i1, 1), best, scores, mssg, 420);
                                 }
 
                                 if ((*sb != 0) && (_SpiceLib.CARDI(scores) > 0))
@@ -2114,27 +2114,27 @@ public unsafe partial class Support
 
                             if (reason_value != 0)
                             {
-                                Assign(cause, cause_len, _text + 45576 /* "I was expecting to see the keyword \"" */, 36);
+                                Assign(cause, cause_len, __text + 45576 /* "I was expecting to see the keyword \"" */, 36);
 
-                                _SpiceLib.SUFFIX(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&_i1, 0), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 44976 /* "\" when I " */, 9, Arg(&_i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&__i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 44976 /* "\" when I " */, 9, Arg(&__i1, 0), cause, cause_len);
 
                                 if (*sb == 0)
                                 {
-                                    _SpiceLib.SUFFIX(_text + 45672 /* "ran out of " */, 11, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45688 /* "characters in the" */, 17, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45712 /* "input string. " */, 14, Arg(&_i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45672 /* "ran out of " */, 11, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45688 /* "characters in the" */, 17, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45712 /* "input string. " */, 14, Arg(&__i1, 1), cause, cause_len);
 
                                     *sb = QLSTNB(@string, string_len) + 1;
                                     *se = *sb;
                                 }
                                 else
                                 {
-                                    _SpiceLib.SUFFIX(_text + 45728 /* "encountered" */, 11, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45008 /* "the word \"" */, 10, Arg(&_i1, 1), cause, cause_len);
-                                    _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45640 /* "\" in the input " */, 15, Arg(&_i1, 0), cause, cause_len);
-                                    _SpiceLib.SUFFIX(_text + 45656 /* "string.     " */, 12, Arg(&_i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45728 /* "encountered" */, 11, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45008 /* "the word \"" */, 10, Arg(&__i1, 1), cause, cause_len);
+                                    _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45640 /* "\" in the input " */, 15, Arg(&__i1, 0), cause, cause_len);
+                                    _SpiceLib.SUFFIX(__text + 45656 /* "string.     " */, 12, Arg(&__i1, 1), cause, cause_len);
                                 }
 
                                 M2MARK(@string, string_len, sb, se, cause, cause_len);
@@ -2153,26 +2153,26 @@ public unsafe partial class Support
 
                         if (reason_value != 0)
                         {
-                            Assign(cause, cause_len, _text + 45744 /* "I was expecting to see # # when I " */, 34);
+                            Assign(cause, cause_len, __text + 45744 /* "I was expecting to see # # when I " */, 34);
 
-                            M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&_i1, 1), phrase, 120);
-                            Assign(artcle, 2, _SpiceLib.ANA(_s1, 2, phrase, 120, _text + 45488 /* "L" */, 1), 2);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, artcle, 2, cause, cause_len);
-                            _SpiceLib.REPMC(cause, cause_len, _text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
+                            M2CLSS(temp + tb_value - 1, tc_value - tb_value + 1, Arg(&__i1, 1), phrase, 120);
+                            Assign(artcle, 2, _SpiceLib.ANA(__s1, 2, phrase, 120, __text + 45488 /* "L" */, 1), 2);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, artcle, 2, cause, cause_len);
+                            _SpiceLib.REPMC(cause, cause_len, __text + 112 /* "#" */, 1, phrase, 120, cause, cause_len);
 
                             if (*sb == 0)
                             {
-                                _SpiceLib.SUFFIX(_text + 45784 /* "ran out of characters" */, 21, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45808 /* "in the input string. " */, 21, Arg(&_i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45784 /* "ran out of characters" */, 21, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45808 /* "in the input string. " */, 21, Arg(&__i1, 1), cause, cause_len);
 
                                 *sb = QLSTNB(@string, string_len) + 1;
                                 *se = *sb;
                             }
                             else
                             {
-                                _SpiceLib.SUFFIX(_text + 45832 /* "encountered the word \"" */, 22, Arg(&_i1, 1), cause, cause_len);
-                                _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&_i1, 0), cause, cause_len);
-                                _SpiceLib.SUFFIX(_text + 45856 /* "\" in the input string." */, 22, Arg(&_i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45832 /* "encountered the word \"" */, 22, Arg(&__i1, 1), cause, cause_len);
+                                _SpiceLib.SUFFIX(@string + *sb - 1, *se - *sb + 1, Arg(&__i1, 0), cause, cause_len);
+                                _SpiceLib.SUFFIX(__text + 45856 /* "\" in the input string." */, 22, Arg(&__i1, 0), cause, cause_len);
                             }
 
                             M2MARK(@string, string_len, sb, se, cause, cause_len);
@@ -2247,14 +2247,14 @@ public unsafe partial class Support
     private void _M2MTCH_scoped(byte* temp, int temp_len, int* tbeg, byte* keywds, int keywds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* m2code, int* score, byte* cause, int cause_len)
     {
         // M2MTCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2MTCH_core(temp, temp_len, tbeg, keywds, keywds_len, @string, string_len, sbeg, reason, cutoff, m2code, score, cause, cause_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2263,14 +2263,14 @@ public unsafe partial class Support
     //
     public void M2RCVR(int* sbeg, int* send, byte* keywds, int keywds_len)
     {
-        byte* _state = _state_M2CORE;
-        if (_state == null)
+        byte* __state = _state_M2CORE;
+        if (__state == null)
         {
-            _state = _load_M2CORE();
+            __state = _load_M2CORE();
         }
-        byte* known = _state + 648;
-        int* pbeg = (int*)(_state + 1160);
-        int* pend = (int*)(_state + 1164);
+        byte* known = __state + 648;
+        int* pbeg = (int*)(__state + 1160);
+        int* pend = (int*)(__state + 1164);
 
         //
         // $ Abstract

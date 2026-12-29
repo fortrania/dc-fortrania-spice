@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_BODCOD()
     {
-        byte* _state = _stateMemory.Allocate(66272);
-        _state_F_BODCOD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(66272);
+        _state_F_BODCOD = __state;
+        return __state;
     }
 
     // $Procedure F_BODCOD ( Body Code/Name Mapping Test Family )
@@ -183,42 +183,42 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxe = 853;
         const int nroom = 14983;
         const int tkbase = 10000;
         const int nperm = 692;
         const int bdbase = 20000;
-        byte* _state = _state_F_BODCOD;
-        if (_state == null)
+        byte* __state = _state_F_BODCOD;
+        if (__state == null)
         {
-            _state = _load_F_BODCOD();
+            __state = _load_F_BODCOD();
         }
-        byte* basnam = _state + 0;
-        byte* basnor = _state + 30712;
-        byte* buffer = _state + 61424;
-        byte* hold = _state + 62224;
-        byte* name = _state + 62424;
-        byte* tkname = _state + 62624;
-        int* bascod = (int*)(_state + 62824);
-        int* code = (int*)(_state + 66236);
-        int* i = (int*)(_state + 66240);
-        int* j = (int*)(_state + 66244);
-        int* nvals = (int*)(_state + 66248);
-        int* restor = (int*)(_state + 66252);
-        int* usrctr = (int*)(_state + 66256);
-        int* found = (int*)(_state + 66264);
-        int* update = (int*)(_state + 66268);
-        byte* _locals = _region.Start + 1024;
+        byte* basnam = __state + 0;
+        byte* basnor = __state + 30712;
+        byte* buffer = __state + 61424;
+        byte* hold = __state + 62224;
+        byte* name = __state + 62424;
+        byte* tkname = __state + 62624;
+        int* bascod = (int*)(__state + 62824);
+        int* code = (int*)(__state + 66236);
+        int* i = (int*)(__state + 66240);
+        int* j = (int*)(__state + 66244);
+        int* nvals = (int*)(__state + 66248);
+        int* restor = (int*)(__state + 66252);
+        int* usrctr = (int*)(__state + 66256);
+        int* found = (int*)(__state + 66264);
+        int* update = (int*)(__state + 66268);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int found_value = *found;
 
@@ -226,14 +226,14 @@ public unsafe partial class TSpiceMain
         // Open the test family.
         //
         *found = found_value;
-        _TestUtil.TOPEN(_text + 8416 /* "F_BODCOD" */, 8);
+        _TestUtil.TOPEN(__text + 8416 /* "F_BODCOD" */, 8);
         found_value = *found;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 8432 /* "Check cleared state of test module ID codes." */, 44);
+        _TestUtil.TCASE(__text + 8432 /* "Check cleared state of test module ID codes." */, 44);
         found_value = *found;
 
         //
@@ -248,54 +248,54 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the built-in code/name arrays.
         //
-        _SpiceLib.ZZBODGET(Arg(&_i1, maxe), basnam, 36, basnor, 36, bascod, nvals);
+        _SpiceLib.ZZBODGET(Arg(&__i1, maxe), basnam, 36, basnor, 36, bascod, nvals);
 
         //
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 8480 /* "Multiple NAMES to a single code, BODDEF" */, 39);
+        _TestUtil.TCASE(__text + 8480 /* "Multiple NAMES to a single code, BODDEF" */, 39);
         found_value = *found;
 
-        _SpiceLib.BODDEF(_text + 8520 /* "F_BODCOD_TESTA" */, 14, Arg(&_i1, 1001));
+        _SpiceLib.BODDEF(__text + 8520 /* "F_BODCOD_TESTA" */, 14, Arg(&__i1, 1001));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that this assignment worked as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1001), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1001), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8520 /* "F_BODCOD_TESTA" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8520 /* "F_BODCOD_TESTA" */, 14, ok);
         found_value = *found;
 
         //
         // Now assign a new name to the same code using BODDEF.
         //
-        _SpiceLib.BODDEF(_text + 8552 /* "F_BODCOD_TEST" */, 13, Arg(&_i1, 1001));
+        _SpiceLib.BODDEF(__text + 8552 /* "F_BODCOD_TEST" */, 13, Arg(&__i1, 1001));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Verify that the newer name takes precedence.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1001), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1001), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8552 /* "F_BODCOD_TEST" */, 13, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8552 /* "F_BODCOD_TEST" */, 13, ok);
         found_value = *found;
 
         //
@@ -303,23 +303,23 @@ public unsafe partial class TSpiceMain
         // of ways.  Check a name that would occur "after" F_BODCOD_TESTA
         // in the list as well.
         //
-        _SpiceLib.BODDEF(_text + 8568 /* "F_BODCOD_TESTB" */, 14, Arg(&_i1, 1001));
+        _SpiceLib.BODDEF(__text + 8568 /* "F_BODCOD_TESTB" */, 14, Arg(&__i1, 1001));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Verify that the newer name takes precedence.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1001), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1001), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8568 /* "F_BODCOD_TESTB" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8568 /* "F_BODCOD_TESTB" */, 14, ok);
         found_value = *found;
 
         //
@@ -332,54 +332,54 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 8584 /* "Multiple NAMES to a single code, TEXT KERNEL" */, 44);
+        _TestUtil.TCASE(__text + 8584 /* "Multiple NAMES to a single code, TEXT KERNEL" */, 44);
         found_value = *found;
 
-        Assign(buffer, 80, _text + 8632 /* "NAIF_BODY_CODE = 1002" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 8656 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTC'" */, 33);
+        Assign(buffer, 80, __text + 8632 /* "NAIF_BODY_CODE = 1002" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 8656 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTC'" */, 33);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Verify that the assignment worked.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1002), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1002), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8696 /* "F_BODCOD_TESTC" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8696 /* "F_BODCOD_TESTC" */, 14, ok);
         found_value = *found;
 
         //
         // Now append a new name with the same code.
         //
-        Assign(buffer, 80, _text + 8712 /* "NAIF_BODY_CODE += 1002" */, 22);
-        Assign(buffer + 1 * 80, 80, _text + 8736 /* "NAIF_BODY_NAME += 'F_BODCOD_ATEST'" */, 34);
+        Assign(buffer, 80, __text + 8712 /* "NAIF_BODY_CODE += 1002" */, 22);
+        Assign(buffer + 1 * 80, 80, __text + 8736 /* "NAIF_BODY_NAME += 'F_BODCOD_ATEST'" */, 34);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Verify that the newer name takes precedence.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1002), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1002), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8776 /* "F_BODCOD_ATEST" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8776 /* "F_BODCOD_ATEST" */, 14, ok);
         found_value = *found;
 
         //
@@ -387,26 +387,26 @@ public unsafe partial class TSpiceMain
         // of ways.  Check a name that would occur "after" F_BODCOD_TESTC
         // in the list as well.
         //
-        Assign(buffer, 80, _text + 8712 /* "NAIF_BODY_CODE += 1002" */, 22);
-        Assign(buffer + 1 * 80, 80, _text + 8792 /* "NAIF_BODY_NAME += 'F_BODCOD_TESTD'" */, 34);
+        Assign(buffer, 80, __text + 8712 /* "NAIF_BODY_CODE += 1002" */, 22);
+        Assign(buffer + 1 * 80, 80, __text + 8792 /* "NAIF_BODY_NAME += 'F_BODCOD_TESTD'" */, 34);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Verify that the newer name takes precedence.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1002), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1002), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8832 /* "F_BODCOD_TESTD" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8832 /* "F_BODCOD_TESTD" */, 14, ok);
         found_value = *found;
 
         //
@@ -419,51 +419,51 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 8848 /* "Multiple NAMES to a single code, BODDEF then TEXT" */, 49);
+        _TestUtil.TCASE(__text + 8848 /* "Multiple NAMES to a single code, BODDEF then TEXT" */, 49);
         found_value = *found;
 
-        _SpiceLib.BODDEF(_text + 8904 /* "F_BODCOD_TESTE" */, 14, Arg(&_i1, 1003));
+        _SpiceLib.BODDEF(__text + 8904 /* "F_BODCOD_TESTE" */, 14, Arg(&__i1, 1003));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that this assignment worked as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1003), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1003), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8904 /* "F_BODCOD_TESTE" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8904 /* "F_BODCOD_TESTE" */, 14, ok);
         found_value = *found;
 
         //
         // Now add a new name with the text kernel system.
         //
-        Assign(buffer, 80, _text + 8920 /* "NAIF_BODY_CODE = 1003" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 8944 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTF'" */, 33);
+        Assign(buffer, 80, __text + 8920 /* "NAIF_BODY_CODE = 1003" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 8944 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTF'" */, 33);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Verify that the text-kernel name takes precedence.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1003), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1003), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8984 /* "F_BODCOD_TESTF" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8984 /* "F_BODCOD_TESTF" */, 14, ok);
         found_value = *found;
 
         //
@@ -476,51 +476,51 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9000 /* "Multiple NAMES to a single code, TEXT then BODDEF" */, 49);
+        _TestUtil.TCASE(__text + 9000 /* "Multiple NAMES to a single code, TEXT then BODDEF" */, 49);
         found_value = *found;
 
-        Assign(buffer, 80, _text + 9056 /* "NAIF_BODY_CODE = 1004" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 9080 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTG'" */, 33);
+        Assign(buffer, 80, __text + 9056 /* "NAIF_BODY_CODE = 1004" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 9080 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTG'" */, 33);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that this assignment worked as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1004), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1004), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9120 /* "F_BODCOD_TESTG" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9120 /* "F_BODCOD_TESTG" */, 14, ok);
         found_value = *found;
 
         //
         // Now add a new name with the text kernel system.
         //
-        _SpiceLib.BODDEF(_text + 9136 /* "F_BODCOD_TESTH" */, 14, Arg(&_i1, 1004));
+        _SpiceLib.BODDEF(__text + 9136 /* "F_BODCOD_TESTH" */, 14, Arg(&__i1, 1004));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Verify that the text-kernel name takes precedence.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1004), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1004), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9120 /* "F_BODCOD_TESTG" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9120 /* "F_BODCOD_TESTG" */, 14, ok);
         found_value = *found;
 
         //
@@ -533,48 +533,48 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9152 /* "Check whitespace/case-sensitivity on name, BODDEF" */, 49);
+        _TestUtil.TCASE(__text + 9152 /* "Check whitespace/case-sensitivity on name, BODDEF" */, 49);
         found_value = *found;
 
-        _SpiceLib.BODDEF(_text + 9208 /* "F_BODcOd_TestJ  space" */, 21, Arg(&_i1, 1007));
+        _SpiceLib.BODDEF(__text + 9208 /* "F_BODcOd_TestJ  space" */, 21, Arg(&__i1, 1007));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that the assignment works properly.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1007), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1007), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9208 /* "F_BODcOd_TestJ  space" */, 21, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9208 /* "F_BODcOd_TestJ  space" */, 21, ok);
         found_value = *found;
 
         //
         // Add the same name with different case/spacing.
         //
-        _SpiceLib.BODDEF(_text + 9232 /* "F_BoDCoD_TesTj    space" */, 23, Arg(&_i1, 1007));
+        _SpiceLib.BODDEF(__text + 9232 /* "F_BoDCoD_TesTj    space" */, 23, Arg(&__i1, 1007));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that the assignment worked properly.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1007), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1007), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9232 /* "F_BoDCoD_TesTj    space" */, 23, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9232 /* "F_BoDCoD_TesTj    space" */, 23, ok);
         found_value = *found;
 
         //
@@ -587,64 +587,64 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9256 /* "Check whitespace/case-sensitivity on name, TEXT" */, 47);
+        _TestUtil.TCASE(__text + 9256 /* "Check whitespace/case-sensitivity on name, TEXT" */, 47);
         found_value = *found;
 
-        Assign(buffer, 80, _text + 9304 /* "NAIF_BODY_CODE = 1008" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 9328 /* "NAIF_BODY_NAME = 'f_bodCoD_TesTK    blank'" */, 42);
+        Assign(buffer, 80, __text + 9304 /* "NAIF_BODY_CODE = 1008" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 9328 /* "NAIF_BODY_NAME = 'f_bodCoD_TesTK    blank'" */, 42);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that the assignment works properly.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1008), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1008), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9376 /* "f_bodCoD_TesTK    blank" */, 23, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9376 /* "f_bodCoD_TesTK    blank" */, 23, ok);
         found_value = *found;
 
         //
         // Attempt to override this with a BODDEF assignment.
         //
-        _SpiceLib.BODDEF(_text + 9400 /* "F_bodCOD_TESTK   space" */, 22, Arg(&_i1, 1008));
+        _SpiceLib.BODDEF(__text + 9400 /* "F_bodCOD_TESTK   space" */, 22, Arg(&__i1, 1008));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check to see that this assignment worked.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 9424 /* "F_BODCOD_TESTK SPACE" */, 20, code, found);
+        _SpiceLib.BODN2C(__text + 9424 /* "F_BODCOD_TESTK SPACE" */, 20, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1008), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1008), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // Now see that the latest text-kernel entry takes precedence.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1008), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1008), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9376 /* "f_bodCoD_TesTK    blank" */, 23, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9376 /* "f_bodCoD_TesTK    blank" */, 23, ok);
         found_value = *found;
 
         //
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9456 /* "Test diagnostics on text-kernel load." */, 37);
+        _TestUtil.TCASE(__text + 9456 /* "Test diagnostics on text-kernel load." */, 37);
         found_value = *found;
 
         //
@@ -669,13 +669,13 @@ public unsafe partial class TSpiceMain
         // Construct a text-kernel with name-code assignments that
         // will cause FURNSH to signal an error upon loading.
         //
-        Assign(tkname, 200, _text + 9496 /* "testtk.tk" */, 9);
+        Assign(tkname, 200, __text + 9496 /* "testtk.tk" */, 9);
 
-        Assign(buffer, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(buffer + 1 * 80, 80, _text + 9512 /* "NAIF_BODY_CODE = ( 1009, 1010 )" */, 31);
-        Assign(buffer + 2 * 80, 80, _text + 9544 /* "NAIF_BODY_NAME = ( 'SPUD' )" */, 27);
+        Assign(buffer, 80, _TestUtil.BEGDAT(__s1, 10), 10);
+        Assign(buffer + 1 * 80, 80, __text + 9512 /* "NAIF_BODY_CODE = ( 1009, 1010 )" */, 31);
+        Assign(buffer + 2 * 80, 80, __text + 9544 /* "NAIF_BODY_NAME = ( 'SPUD' )" */, 27);
 
-        _TestUtil.TSTTXT(tkname, 200, buffer, 80, Arg(&_i1, 3), Arg(&_i2, 0), Arg(&_i3, 1));
+        _TestUtil.TSTTXT(tkname, 200, buffer, 80, Arg(&__i1, 3), Arg(&__i2, 0), Arg(&__i3, 1));
 
         //
         // Load the kernel and verify that an error has been signaled.
@@ -683,7 +683,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.FURNSH(tkname, 200);
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         found_value = *found;
 
         _SpiceLib.CLPOOL();
@@ -694,11 +694,11 @@ public unsafe partial class TSpiceMain
         // is still floating around.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 399), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 399), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
@@ -715,60 +715,60 @@ public unsafe partial class TSpiceMain
         //     to BODDEF in N0053.
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9600 /* "BODDEF multiple codes to single name masking." */, 45);
+        _TestUtil.TCASE(__text + 9600 /* "BODDEF multiple codes to single name masking." */, 45);
         found_value = *found;
 
-        _SpiceLib.BODDEF(_text + 9648 /* "F_BODCOD_TESTI" */, 14, Arg(&_i1, 1005));
+        _SpiceLib.BODDEF(__text + 9648 /* "F_BODCOD_TESTI" */, 14, Arg(&__i1, 1005));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that this assignment worked as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1005), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1005), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9648 /* "F_BODCOD_TESTI" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9648 /* "F_BODCOD_TESTI" */, 14, ok);
         found_value = *found;
 
         //
         // Now attempt to assign F_BODCOD_TESTI a new ID code, this
         // should be allowed due to masking updates.
         //
-        _SpiceLib.BODDEF(_text + 9648 /* "F_BODCOD_TESTI" */, 14, Arg(&_i1, 1006));
+        _SpiceLib.BODDEF(__text + 9648 /* "F_BODCOD_TESTI" */, 14, Arg(&__i1, 1006));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that the results of the assignment work as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1006), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1006), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9648 /* "F_BODCOD_TESTI" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9648 /* "F_BODCOD_TESTI" */, 14, ok);
         found_value = *found;
 
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1005), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1005), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -781,71 +781,71 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9680 /* "TEXT multiple codes to single name masking." */, 43);
+        _TestUtil.TCASE(__text + 9680 /* "TEXT multiple codes to single name masking." */, 43);
         found_value = *found;
 
-        Assign(buffer, 80, _text + 9728 /* "NAIF_BODY_CODE = 1011" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 9752 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTL'" */, 33);
+        Assign(buffer, 80, __text + 9728 /* "NAIF_BODY_CODE = 1011" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 9752 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTL'" */, 33);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that this assignment worked as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1011), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1011), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9792 /* "F_BODCOD_TESTL" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9792 /* "F_BODCOD_TESTL" */, 14, ok);
         found_value = *found;
 
         //
         // Now attempt to assign F_BODCOD_TEST_L a new ID code.  This
         // should be allowed due to masking updates.
         //
-        Assign(buffer, 80, _text + 9808 /* "NAIF_BODY_CODE += 1012" */, 22);
-        Assign(buffer + 1 * 80, 80, _text + 9832 /* "NAIF_BODY_NAME += 'F_BODCOD_TESTL'" */, 34);
+        Assign(buffer, 80, __text + 9808 /* "NAIF_BODY_CODE += 1012" */, 22);
+        Assign(buffer + 1 * 80, 80, __text + 9832 /* "NAIF_BODY_NAME += 'F_BODCOD_TESTL'" */, 34);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that the results of the assignment work as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1012), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1012), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9792 /* "F_BODCOD_TESTL" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9792 /* "F_BODCOD_TESTL" */, 14, ok);
         found_value = *found;
 
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1011), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1011), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -858,75 +858,75 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9872 /* "Simple BODDEF masked by TEXT case." */, 34);
+        _TestUtil.TCASE(__text + 9872 /* "Simple BODDEF masked by TEXT case." */, 34);
         found_value = *found;
 
-        _SpiceLib.BODDEF(_text + 9912 /* "F_BODCOD_TESTM" */, 14, Arg(&_i1, 1013));
+        _SpiceLib.BODDEF(__text + 9912 /* "F_BODCOD_TESTM" */, 14, Arg(&__i1, 1013));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that this assignment worked as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1013), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1013), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9912 /* "F_BODCOD_TESTM" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9912 /* "F_BODCOD_TESTM" */, 14, ok);
         found_value = *found;
 
         //
         // Now load a definition that masks this name.
         //
-        Assign(buffer, 80, _text + 9928 /* "NAIF_BODY_CODE = 1014" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 9952 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTM'" */, 33);
+        Assign(buffer, 80, __text + 9928 /* "NAIF_BODY_CODE = 1014" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 9952 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTM'" */, 33);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Perform all of the necessary state checks at this point.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 9912 /* "F_BODCOD_TESTM" */, 14, code, found);
+        _SpiceLib.BODN2C(__text + 9912 /* "F_BODCOD_TESTM" */, 14, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1014), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1014), Arg(&__i2, 0), ok);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1014), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1014), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9912 /* "F_BODCOD_TESTM" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9912 /* "F_BODCOD_TESTM" */, 14, ok);
         found_value = *found;
 
         //
         // The original BODDEF code should now be effectively masked.
         //
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1013), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1013), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -935,34 +935,34 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CLPOOL();
 
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 9912 /* "F_BODCOD_TESTM" */, 14, code, found);
+        _SpiceLib.BODN2C(__text + 9912 /* "F_BODCOD_TESTM" */, 14, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1013), Arg(&_i2, 0), ok);
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1013), name, 200, found);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9912 /* "F_BODCOD_TESTM" */, 14, ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1013), Arg(&__i2, 0), ok);
         found_value = *found;
 
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1014), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1013), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9912 /* "F_BODCOD_TESTM" */, 14, ok);
+        found_value = *found;
+
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
+        *found = found_value;
+        _SpiceLib.BODC2N(Arg(&__i1, 1014), name, 200, found);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -975,79 +975,79 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 9992 /* "TEXT first, invisible BODDEF" */, 28);
+        _TestUtil.TCASE(__text + 9992 /* "TEXT first, invisible BODDEF" */, 28);
         found_value = *found;
 
         //
         // Load a definition via the text-kernel interface.
         //
-        Assign(buffer, 80, _text + 10024 /* "NAIF_BODY_CODE = 1015" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 10048 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTN'" */, 33);
+        Assign(buffer, 80, __text + 10024 /* "NAIF_BODY_CODE = 1015" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 10048 /* "NAIF_BODY_NAME = 'F_BODCOD_TESTN'" */, 33);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that this assignment worked as expected.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1015), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1015), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10088 /* "F_BODCOD_TESTN" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10088 /* "F_BODCOD_TESTN" */, 14, ok);
         found_value = *found;
 
         //
         // Now make a BODDEF assignment that would appear to be
         // invisible as a result of masking.
         //
-        _SpiceLib.BODDEF(_text + 10088 /* "F_BODCOD_TESTN" */, 14, Arg(&_i1, 1016));
+        _SpiceLib.BODDEF(__text + 10088 /* "F_BODCOD_TESTN" */, 14, Arg(&__i1, 1016));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Perform all of the necessary state checks at this point.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10088 /* "F_BODCOD_TESTN" */, 14, code, found);
+        _SpiceLib.BODN2C(__text + 10088 /* "F_BODCOD_TESTN" */, 14, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1015), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1015), Arg(&__i2, 0), ok);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1015), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1015), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10088 /* "F_BODCOD_TESTN" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10088 /* "F_BODCOD_TESTN" */, 14, ok);
         found_value = *found;
 
         //
         // The BODDEF code should now be effectively masked.
         //
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1016), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1016), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -1056,34 +1056,34 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CLPOOL();
 
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10088 /* "F_BODCOD_TESTN" */, 14, code, found);
+        _SpiceLib.BODN2C(__text + 10088 /* "F_BODCOD_TESTN" */, 14, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1016), Arg(&_i2, 0), ok);
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1016), name, 200, found);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10088 /* "F_BODCOD_TESTN" */, 14, ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1016), Arg(&__i2, 0), ok);
         found_value = *found;
 
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1015), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1016), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10088 /* "F_BODCOD_TESTN" */, 14, ok);
+        found_value = *found;
+
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
+        *found = found_value;
+        _SpiceLib.BODC2N(Arg(&__i1, 1015), name, 200, found);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -1096,93 +1096,93 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10104 /* "BODDEF overriding built-in codes" */, 32);
+        _TestUtil.TCASE(__text + 10104 /* "BODDEF overriding built-in codes" */, 32);
         found_value = *found;
 
         //
         // Obtain the current code for body to override.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 5064 /* "EARTH" */, 5, restor, found);
+        _SpiceLib.BODN2C(__text + 5064 /* "EARTH" */, 5, restor, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
 
         //
         // Now override the code for EARTH with a new one.
         //
-        _SpiceLib.BODDEF(_text + 5064 /* "EARTH" */, 5, Arg(&_i1, 1017));
+        _SpiceLib.BODDEF(__text + 5064 /* "EARTH" */, 5, Arg(&__i1, 1017));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that the assignment worked.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 5064 /* "EARTH" */, 5, code, found);
+        _SpiceLib.BODN2C(__text + 5064 /* "EARTH" */, 5, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1017), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1017), Arg(&__i2, 0), ok);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1017), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1017), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 5064 /* "EARTH" */, 5, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 5064 /* "EARTH" */, 5, ok);
         found_value = *found;
 
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
         _SpiceLib.BODC2N(restor, name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
         // Restore the original code for EARTH.
         //
-        _SpiceLib.BODDEF(_text + 5064 /* "EARTH" */, 5, restor);
+        _SpiceLib.BODDEF(__text + 5064 /* "EARTH" */, 5, restor);
 
         //
         // Check that it is restored.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 5064 /* "EARTH" */, 5, code, found);
+        _SpiceLib.BODN2C(__text + 5064 /* "EARTH" */, 5, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, restor, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, restor, Arg(&__i1, 0), ok);
         found_value = *found;
 
         *found = found_value;
         _SpiceLib.BODC2N(restor, name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 5064 /* "EARTH" */, 5, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 5064 /* "EARTH" */, 5, ok);
         found_value = *found;
 
         //
@@ -1195,66 +1195,66 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10144 /* "TEXT overriding built-in codes" */, 30);
+        _TestUtil.TCASE(__text + 10144 /* "TEXT overriding built-in codes" */, 30);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 5176 /* "MARS" */, 4, restor, found);
+        _SpiceLib.BODN2C(__text + 5176 /* "MARS" */, 4, restor, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
 
         //
         // Load a definition via the text-kernel interface that blasts
         // a built in code.
         //
-        Assign(buffer, 80, _text + 10176 /* "NAIF_BODY_CODE = 1018" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 10200 /* "NAIF_BODY_NAME = 'MARS'" */, 23);
+        Assign(buffer, 80, __text + 10176 /* "NAIF_BODY_CODE = 1018" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 10200 /* "NAIF_BODY_NAME = 'MARS'" */, 23);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         //
         // Check that the assignment worked.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 5176 /* "MARS" */, 4, code, found);
+        _SpiceLib.BODN2C(__text + 5176 /* "MARS" */, 4, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1018), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1018), Arg(&__i2, 0), ok);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1018), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1018), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 5176 /* "MARS" */, 4, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 5176 /* "MARS" */, 4, ok);
         found_value = *found;
 
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
         _SpiceLib.BODC2N(restor, name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -1266,23 +1266,23 @@ public unsafe partial class TSpiceMain
         // Check that it is restored.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 5176 /* "MARS" */, 4, code, found);
+        _SpiceLib.BODN2C(__text + 5176 /* "MARS" */, 4, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, restor, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, restor, Arg(&__i1, 0), ok);
         found_value = *found;
 
         *found = found_value;
         _SpiceLib.BODC2N(restor, name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 5176 /* "MARS" */, 4, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 5176 /* "MARS" */, 4, ok);
         found_value = *found;
 
         //
@@ -1295,7 +1295,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10224 /* "Fill TEXT buffer with unique entries" */, 36);
+        _TestUtil.TCASE(__text + 10224 /* "Fill TEXT buffer with unique entries" */, 36);
         found_value = *found;
 
         //
@@ -1303,13 +1303,13 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nroom; *i += 1)
         {
-            Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-            Assign(buffer + 1 * 80, 80, _text + 10288 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_#'" */, 35);
+            Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+            Assign(buffer + 1 * 80, 80, __text + 10288 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_#'" */, 35);
 
-            _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer, 80);
-            _SpiceLib.REPMI(buffer + 1 * 80, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer + 1 * 80, 80);
+            _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer, 80);
+            _SpiceLib.REPMI(buffer + 1 * 80, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer + 1 * 80, 80);
 
-            _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+            _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         }
 
         //
@@ -1317,23 +1317,23 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nroom; *i += 1)
         {
-            Assign(hold, 200, _text + 10328 /* "F_BODCOD_TEST_#" */, 15);
-            Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
-            _SpiceLib.REPMI(hold, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), hold, 200);
+            Assign(hold, 200, __text + 10328 /* "F_BODCOD_TEST_#" */, 15);
+            Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
+            _SpiceLib.REPMI(hold, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), hold, 200);
 
             *found = found_value;
-            _SpiceLib.BODC2N(Arg(&_i1, tkbase + *i), name, 200, found);
+            _SpiceLib.BODC2N(Arg(&__i1, tkbase + *i), name, 200, found);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, hold, 200, ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, hold, 200, ok);
             found_value = *found;
 
             *found = found_value;
@@ -1341,14 +1341,14 @@ public unsafe partial class TSpiceMain
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, tkbase + *i), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, tkbase + *i), Arg(&__i2, 0), ok);
             found_value = *found;
         }
 
@@ -1362,7 +1362,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10344 /* "Overflow TEXT buffer with unique entries." */, 41);
+        _TestUtil.TCASE(__text + 10344 /* "Overflow TEXT buffer with unique entries." */, 41);
         found_value = *found;
 
         //
@@ -1370,13 +1370,13 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nroom + 1; *i += 1)
         {
-            Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-            Assign(buffer + 1 * 80, 80, _text + 10288 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_#'" */, 35);
+            Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+            Assign(buffer + 1 * 80, 80, __text + 10288 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_#'" */, 35);
 
-            _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer, 80);
-            _SpiceLib.REPMI(buffer + 1 * 80, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer + 1 * 80, 80);
+            _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer, 80);
+            _SpiceLib.REPMI(buffer + 1 * 80, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer + 1 * 80, 80);
 
-            _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+            _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         }
 
         //
@@ -1384,19 +1384,19 @@ public unsafe partial class TSpiceMain
         // routine that causes the processing of the NAME/CODE kernel pool
         // variable pair.
         //
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, tkbase + 1), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, tkbase + 1), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
@@ -1409,7 +1409,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10416 /* "Fill TEXT buffer with doubled up entries." */, 41);
+        _TestUtil.TCASE(__text + 10416 /* "Fill TEXT buffer with doubled up entries." */, 41);
         found_value = *found;
 
         //
@@ -1417,13 +1417,13 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= (nroom / 2) * 2; *i += 1)
         {
-            Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-            Assign(buffer + 1 * 80, 80, _text + 10288 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_#'" */, 35);
+            Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+            Assign(buffer + 1 * 80, 80, __text + 10288 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_#'" */, 35);
 
-            _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer, 80);
-            _SpiceLib.REPMI(buffer + 1 * 80, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + ((*i + 1) / 2)), buffer + 1 * 80, 80);
+            _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer, 80);
+            _SpiceLib.REPMI(buffer + 1 * 80, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + ((*i + 1) / 2)), buffer + 1 * 80, 80);
 
-            _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+            _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         }
 
         //
@@ -1431,30 +1431,30 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= (nroom / 2) * 2; *i += 1)
         {
-            Assign(hold, 200, _text + 10328 /* "F_BODCOD_TEST_#" */, 15);
-            Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
-            _SpiceLib.REPMI(hold, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + ((*i + 1) / 2)), hold, 200);
+            Assign(hold, 200, __text + 10328 /* "F_BODCOD_TEST_#" */, 15);
+            Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
+            _SpiceLib.REPMI(hold, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + ((*i + 1) / 2)), hold, 200);
 
             *found = found_value;
-            _SpiceLib.BODC2N(Arg(&_i1, tkbase + *i), name, 200, found);
+            _SpiceLib.BODC2N(Arg(&__i1, tkbase + *i), name, 200, found);
             found_value = *found;
 
             if (*i % 2 == 0)
             {
                 *found = found_value;
-                _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 found_value = *found;
                 *found = found_value;
-                _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, hold, 200, ok);
+                _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, hold, 200, ok);
                 found_value = *found;
             }
             else
             {
                 *found = found_value;
-                _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
                 found_value = *found;
                 *found = found_value;
-                _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+                _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
                 found_value = *found;
             }
 
@@ -1463,14 +1463,14 @@ public unsafe partial class TSpiceMain
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, tkbase + *i + *i % 2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, tkbase + *i + *i % 2), Arg(&__i2, 0), ok);
             found_value = *found;
         }
 
@@ -1484,7 +1484,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10464 /* "Fill TEXT buffer with the same masked entries." */, 46);
+        _TestUtil.TCASE(__text + 10464 /* "Fill TEXT buffer with the same masked entries." */, 46);
         found_value = *found;
 
         //
@@ -1492,12 +1492,12 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nroom; *i += 1)
         {
-            Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-            Assign(buffer + 1 * 80, 80, _text + 10512 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_DUPES'" */, 39);
+            Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+            Assign(buffer + 1 * 80, 80, __text + 10512 /* "NAIF_BODY_NAME += 'F_BODCOD_TEST_DUPES'" */, 39);
 
-            _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer, 80);
+            _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer, 80);
 
-            _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+            _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         }
 
         //
@@ -1505,52 +1505,52 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nroom - 1; *i += 1)
         {
-            Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+            Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
 
             *found = found_value;
-            _SpiceLib.BODC2N(Arg(&_i1, tkbase + *i), name, 200, found);
+            _SpiceLib.BODC2N(Arg(&__i1, tkbase + *i), name, 200, found);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
             found_value = *found;
         }
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, tkbase + nroom), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, tkbase + nroom), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10552 /* "F_BODCOD_TEST_DUPES" */, 19, ok);
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.BODN2C(_text + 10552 /* "F_BODCOD_TEST_DUPES" */, 19, code, found);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10552 /* "F_BODCOD_TEST_DUPES" */, 19, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODN2C(__text + 10552 /* "F_BODCOD_TEST_DUPES" */, 19, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        found_value = *found;
+
+        *found = found_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, tkbase + nroom), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, tkbase + nroom), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
@@ -1566,7 +1566,7 @@ public unsafe partial class TSpiceMain
         //     BODDEF assignments (as of yet) can not be removed once made.
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10576 /* "Overflow BODDEF buffer." */, 23);
+        _TestUtil.TCASE(__text + 10576 /* "Overflow BODDEF buffer." */, 23);
         found_value = *found;
 
         //
@@ -1577,26 +1577,26 @@ public unsafe partial class TSpiceMain
         //
         *j = maxe - nperm;
 
-        int _last8 = *j;
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = *j;
+        for (*i = 1; *i <= __last8; *i += 1)
         {
-            Assign(name, 200, _text + 10328 /* "F_BODCOD_TEST_#" */, 15);
-            _SpiceLib.REPMI(name, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, bdbase + *i), name, 200);
+            Assign(name, 200, __text + 10328 /* "F_BODCOD_TEST_#" */, 15);
+            _SpiceLib.REPMI(name, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, bdbase + *i), name, 200);
 
-            _SpiceLib.BODDEF(name, 200, Arg(&_i1, bdbase + *i));
+            _SpiceLib.BODDEF(name, 200, Arg(&__i1, bdbase + *i));
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
         }
 
-        Assign(name, 200, _text + 10328 /* "F_BODCOD_TEST_#" */, 15);
-        _SpiceLib.REPMI(name, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, bdbase + *j + 1), name, 200);
+        Assign(name, 200, __text + 10328 /* "F_BODCOD_TEST_#" */, 15);
+        _SpiceLib.REPMI(name, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, bdbase + *j + 1), name, 200);
 
-        _SpiceLib.BODDEF(name, 200, Arg(&_i1, bdbase + *j + 1));
+        _SpiceLib.BODDEF(name, 200, Arg(&__i1, bdbase + *j + 1));
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 10600 /* "SPICE(TOOMANYPAIRS)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 10600 /* "SPICE(TOOMANYPAIRS)" */, 19, ok);
         found_value = *found;
 
         //
@@ -1609,126 +1609,126 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10624 /* "Check proper handling of spacing by TEXT" */, 40);
+        _TestUtil.TCASE(__text + 10624 /* "Check proper handling of spacing by TEXT" */, 40);
         found_value = *found;
 
-        Assign(buffer, 80, _text + 10672 /* "NAIF_BODY_CODE = 1019" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 10696 /* "NAIF_BODY_NAME = 'TEST ING'" */, 27);
-        Assign(buffer + 2 * 80, 80, _text + 10728 /* "NAIF_BODY_CODE += 1020" */, 22);
-        Assign(buffer + 3 * 80, 80, _text + 10752 /* "NAIF_BODY_NAME += 'TEST    ING'" */, 31);
-        Assign(buffer + 4 * 80, 80, _text + 10784 /* "NAIF_BODY_CODE += 1021" */, 22);
-        Assign(buffer + 5 * 80, 80, _text + 10808 /* "NAIF_BODY_NAME += 'TESTING'" */, 27);
+        Assign(buffer, 80, __text + 10672 /* "NAIF_BODY_CODE = 1019" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 10696 /* "NAIF_BODY_NAME = 'TEST ING'" */, 27);
+        Assign(buffer + 2 * 80, 80, __text + 10728 /* "NAIF_BODY_CODE += 1020" */, 22);
+        Assign(buffer + 3 * 80, 80, __text + 10752 /* "NAIF_BODY_NAME += 'TEST    ING'" */, 31);
+        Assign(buffer + 4 * 80, 80, __text + 10784 /* "NAIF_BODY_CODE += 1021" */, 22);
+        Assign(buffer + 5 * 80, 80, __text + 10808 /* "NAIF_BODY_NAME += 'TESTING'" */, 27);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 6));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 6));
 
         //
         // Check 'TESTING' -> 1021 mapping.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10840 /* "TESTING" */, 7, code, found);
+        _SpiceLib.BODN2C(__text + 10840 /* "TESTING" */, 7, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1021), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1021), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // Check 'TEST ING' -> 1020 (masked) mapping.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10848 /* "TEST ING" */, 8, code, found);
+        _SpiceLib.BODN2C(__text + 10848 /* "TEST ING" */, 8, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1020), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1020), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // Check 'TEST    ING' -> 1020 mapping.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10864 /* "TEST    ING" */, 11, code, found);
+        _SpiceLib.BODN2C(__text + 10864 /* "TEST    ING" */, 11, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1020), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1020), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // Lookup up the masked code, 1019.
         //
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1019), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1019), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
         // Lookup the 1020 -> 'TEST    ING' mapping.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1020), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1020), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10864 /* "TEST    ING" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10864 /* "TEST    ING" */, 11, ok);
         found_value = *found;
 
         //
         // Lookup the 1021 -> 'TESTING' mapping.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1021), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1021), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10840 /* "TESTING" */, 7, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10840 /* "TESTING" */, 7, ok);
         found_value = *found;
 
         //
@@ -1741,121 +1741,121 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10880 /* "Check proper handling of spacing by BODDEF" */, 42);
+        _TestUtil.TCASE(__text + 10880 /* "Check proper handling of spacing by BODDEF" */, 42);
         found_value = *found;
 
-        _SpiceLib.BODDEF(_text + 10928 /* "TEST ING2" */, 9, Arg(&_i1, 1019));
-        _SpiceLib.BODDEF(_text + 10944 /* "TEST    ING2" */, 12, Arg(&_i1, 1020));
-        _SpiceLib.BODDEF(_text + 10960 /* "TESTING2" */, 8, Arg(&_i1, 1021));
+        _SpiceLib.BODDEF(__text + 10928 /* "TEST ING2" */, 9, Arg(&__i1, 1019));
+        _SpiceLib.BODDEF(__text + 10944 /* "TEST    ING2" */, 12, Arg(&__i1, 1020));
+        _SpiceLib.BODDEF(__text + 10960 /* "TESTING2" */, 8, Arg(&__i1, 1021));
 
         //
         // Check 'TESTING2' -> 1021 mapping.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10960 /* "TESTING2" */, 8, code, found);
+        _SpiceLib.BODN2C(__text + 10960 /* "TESTING2" */, 8, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1021), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1021), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // Check 'TEST ING2' -> 1020 (masked) mapping.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10928 /* "TEST ING2" */, 9, code, found);
+        _SpiceLib.BODN2C(__text + 10928 /* "TEST ING2" */, 9, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1020), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1020), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // Check 'TEST    ING2' -> 1020 mapping.
         //
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 10944 /* "TEST    ING2" */, 12, code, found);
+        _SpiceLib.BODN2C(__text + 10944 /* "TEST    ING2" */, 12, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1020), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1020), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // Lookup up the masked code, 1019.
         //
-        Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1019), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1019), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
         found_value = *found;
 
         //
         // Lookup the 1020 -> 'TEST    ING2' mapping.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1020), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1020), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10944 /* "TEST    ING2" */, 12, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10944 /* "TEST    ING2" */, 12, ok);
         found_value = *found;
 
         //
         // Lookup the 1021 -> 'TESTING2' mapping.
         //
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1021), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1021), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 10960 /* "TESTING2" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 10960 /* "TESTING2" */, 8, ok);
         found_value = *found;
 
         //
@@ -1868,7 +1868,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 10976 /* "Replace all built-in assignments with uniques" */, 45);
+        _TestUtil.TCASE(__text + 10976 /* "Replace all built-in assignments with uniques" */, 45);
         found_value = *found;
 
         //
@@ -1879,7 +1879,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.BODDEF(basnam + (*i - 1) * 36, 36, i);
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
         }
 
@@ -1893,14 +1893,14 @@ public unsafe partial class TSpiceMain
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, basnam + (*i - 1) * 36, 36, ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, basnam + (*i - 1) * 36, 36, ok);
             found_value = *found;
 
             *found = found_value;
@@ -1908,14 +1908,14 @@ public unsafe partial class TSpiceMain
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
             found_value = *found;
         }
 
@@ -1926,7 +1926,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.BODDEF(basnam + (*i - 1) * 36, 36, &bascod[*i - 1]);
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
         }
 
@@ -1940,7 +1940,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 11024 /* "Point all built-ins at a single code." */, 37);
+        _TestUtil.TCASE(__text + 11024 /* "Point all built-ins at a single code." */, 37);
         found_value = *found;
 
         //
@@ -1948,9 +1948,9 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nperm; *i += 1)
         {
-            _SpiceLib.BODDEF(basnam + (*i - 1) * 36, 36, Arg(&_i1, 1));
+            _SpiceLib.BODDEF(basnam + (*i - 1) * 36, 36, Arg(&__i1, 1));
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
         }
 
@@ -1964,30 +1964,30 @@ public unsafe partial class TSpiceMain
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             found_value = *found;
         }
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1), name, 200, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, basnam + 691 * 36, 36, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, basnam + 691 * 36, 36, ok);
         found_value = *found;
 
         //
@@ -1997,7 +1997,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.BODDEF(basnam + (*i - 1) * 36, 36, &bascod[*i - 1]);
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
         }
 
@@ -2011,7 +2011,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 11064 /* "Point all built-ins at a single name." */, 37);
+        _TestUtil.TCASE(__text + 11064 /* "Point all built-ins at a single name." */, 37);
         found_value = *found;
 
         //
@@ -2019,9 +2019,9 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nperm; *i += 1)
         {
-            _SpiceLib.BODDEF(_text + 8544 /* "NAME" */, 4, &bascod[*i - 1]);
+            _SpiceLib.BODDEF(__text + 8544 /* "NAME" */, 4, &bascod[*i - 1]);
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
         }
 
@@ -2035,11 +2035,11 @@ public unsafe partial class TSpiceMain
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
 
             found_value = 0;
@@ -2057,7 +2057,7 @@ public unsafe partial class TSpiceMain
             }
 
             *found = found_value;
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, basnam + (*j - 1) * 36, 36, ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, basnam + (*j - 1) * 36, 36, ok);
             found_value = *found;
         }
 
@@ -2066,29 +2066,29 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 8544 /* "NAME" */, 4, ok);
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.BODN2C(_text + 8544 /* "NAME" */, 4, code, found);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 8544 /* "NAME" */, 4, ok);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODN2C(__text + 8544 /* "NAME" */, 4, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        found_value = *found;
+
+        *found = found_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, &bascod[691], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, &bascod[691], Arg(&__i1, 0), ok);
         found_value = *found;
 
         //
@@ -2098,7 +2098,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.BODDEF(basnam + (*i - 1) * 36, 36, &bascod[*i - 1]);
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
         }
 
@@ -2112,7 +2112,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 11104 /* "Check built-in assignment integrity." */, 36);
+        _TestUtil.TCASE(__text + 11104 /* "Check built-in assignment integrity." */, 36);
         found_value = *found;
 
         //
@@ -2122,21 +2122,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= nperm; *i += 1)
         {
             *code = 0;
-            Assign(name, 200, _text + 9664 /* "<UNCHANGED>" */, 11);
+            Assign(name, 200, __text + 9664 /* "<UNCHANGED>" */, 11);
 
             *found = found_value;
             _SpiceLib.BODN2C(basnam + (*i - 1) * 36, 36, code, found);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
             *found = found_value;
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, &bascod[*i - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, &bascod[*i - 1], Arg(&__i1, 0), ok);
             found_value = *found;
 
             *found = found_value;
@@ -2144,11 +2144,11 @@ public unsafe partial class TSpiceMain
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             found_value = *found;
 
             *found = found_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             found_value = *found;
 
             //
@@ -2174,7 +2174,7 @@ public unsafe partial class TSpiceMain
             // index with the highest precedent assignment for BASCOD(I).
             //
             *found = found_value;
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, basnam + (*j - 1) * 36, 36, ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, basnam + (*j - 1) * 36, 36, ok);
             found_value = *found;
         }
 
@@ -2188,78 +2188,78 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 11144 /* "Check name to ID translation by BODS2C" */, 38);
+        _TestUtil.TCASE(__text + 11144 /* "Check name to ID translation by BODS2C" */, 38);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODS2C(_text + 11184 /* "JUPITER" */, 7, code, found);
+        _SpiceLib.BODS2C(__text + 11184 /* "JUPITER" */, 7, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 599), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 599), Arg(&__i2, 0), ok);
         found_value = *found;
 
         *code = 777;
         *found = found_value;
-        _SpiceLib.BODS2C(_text + 11192 /* "JUP" */, 3, code, found);
+        _SpiceLib.BODS2C(__text + 11192 /* "JUP" */, 3, code, found);
         found_value = *found;
 
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 777), Arg(&_i2, 0), ok);
-        found_value = *found;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *found = found_value;
-        _TestUtil.TCASE(_text + 11200 /* "Check integer to ID translation by BODS2C" */, 41);
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.BODS2C(_text + 11248 /* "599" */, 3, code, found);
-        found_value = *found;
-
-        *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 599), Arg(&_i2, 0), ok);
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.BODS2C(_text + 11256 /* "1000000000" */, 10, code, found);
-        found_value = *found;
-
-        *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        found_value = *found;
-        *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000000000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 777), Arg(&__i2, 0), ok);
         found_value = *found;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *found = found_value;
-        _TestUtil.TCASE(_text + 11272 /* "Check ZZBODTRN counter update" */, 29);
+        _TestUtil.TCASE(__text + 11200 /* "Check integer to ID translation by BODS2C" */, 41);
+        found_value = *found;
+
+        *found = found_value;
+        _SpiceLib.BODS2C(__text + 11248 /* "599" */, 3, code, found);
+        found_value = *found;
+
+        *found = found_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 599), Arg(&__i2, 0), ok);
+        found_value = *found;
+
+        *found = found_value;
+        _SpiceLib.BODS2C(__text + 11256 /* "1000000000" */, 10, code, found);
+        found_value = *found;
+
+        *found = found_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        found_value = *found;
+        *found = found_value;
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000000000), Arg(&__i2, 0), ok);
+        found_value = *found;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *found = found_value;
+        _TestUtil.TCASE(__text + 11272 /* "Check ZZBODTRN counter update" */, 29);
         found_value = *found;
 
         //
@@ -2280,115 +2280,115 @@ public unsafe partial class TSpiceMain
         *update = 0;
         _SpiceLib.ZZBCTRCK(usrctr, update);
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 11304 /* "initial counter UPDATE" */, 22, update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 11304 /* "initial counter UPDATE" */, 22, update, Arg(&__i1, 1), ok);
         found_value = *found;
 
         *update = 1;
         _SpiceLib.ZZBCTRCK(usrctr, update);
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 11328 /* "no initial counter UPDATE" */, 25, update, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 11328 /* "no initial counter UPDATE" */, 25, update, Arg(&__i1, 0), ok);
         found_value = *found;
 
         //
         // Add a mapping to the POOL. Check counter after BODN2C.
         //
-        Assign(buffer, 80, _text + 8632 /* "NAIF_BODY_CODE = 1002" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 11360 /* "NAIF_BODY_NAME = 'F_BODCOD_1002'" */, 32);
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        Assign(buffer, 80, __text + 8632 /* "NAIF_BODY_CODE = 1002" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 11360 /* "NAIF_BODY_NAME = 'F_BODCOD_1002'" */, 32);
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODN2C(_text + 11400 /* "F_BODCOD_1002" */, 13, code, found);
+        _SpiceLib.BODN2C(__text + 11400 /* "F_BODCOD_1002" */, 13, code, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1002), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1002), Arg(&__i2, 0), ok);
         found_value = *found;
 
         *update = 0;
         _SpiceLib.ZZBCTRCK(usrctr, update);
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 11416 /* "Post-BODN2C counter UPDATE" */, 26, update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 11416 /* "Post-BODN2C counter UPDATE" */, 26, update, Arg(&__i1, 1), ok);
         found_value = *found;
 
         //
         // Add a mapping to the POOL. Check counter after BODC2N.
         //
-        Assign(buffer, 80, _text + 8920 /* "NAIF_BODY_CODE = 1003" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 11448 /* "NAIF_BODY_NAME = 'F_BODCOD_1003'" */, 32);
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        Assign(buffer, 80, __text + 8920 /* "NAIF_BODY_CODE = 1003" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 11448 /* "NAIF_BODY_NAME = 'F_BODCOD_1003'" */, 32);
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.BODC2N(Arg(&_i1, 1003), name, 200, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 1003), name, 200, found);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 200, _text + 1192 /* "=" */, 1, _text + 11488 /* "F_BODCOD_1003" */, 13, ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 200, __text + 1192 /* "=" */, 1, __text + 11488 /* "F_BODCOD_1003" */, 13, ok);
         found_value = *found;
 
         *update = 0;
         _SpiceLib.ZZBCTRCK(usrctr, update);
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 11504 /* "Post-BODC2N counter UPDATE" */, 26, update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 11504 /* "Post-BODC2N counter UPDATE" */, 26, update, Arg(&__i1, 1), ok);
         found_value = *found;
 
         //
         // Add a mapping using BODDEF. Check counter.
         //
-        _SpiceLib.BODDEF(_text + 11536 /* "F_BODCOD_1004" */, 13, Arg(&_i1, 1004));
+        _SpiceLib.BODDEF(__text + 11536 /* "F_BODCOD_1004" */, 13, Arg(&__i1, 1004));
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *update = 0;
         _SpiceLib.ZZBCTRCK(usrctr, update);
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 11552 /* "Post-BODDEF counter UPDATE" */, 26, update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 11552 /* "Post-BODDEF counter UPDATE" */, 26, update, Arg(&__i1, 1), ok);
         found_value = *found;
 
         //
         // Add a mapping to the POOL. Check counter after ZZBODKIK.
         //
-        Assign(buffer, 80, _text + 11584 /* "NAIF_BODY_CODE = 1005" */, 21);
-        Assign(buffer + 1 * 80, 80, _text + 11608 /* "NAIF_BODY_NAME = 'F_BODCOD_1005'" */, 32);
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        Assign(buffer, 80, __text + 11584 /* "NAIF_BODY_CODE = 1005" */, 21);
+        Assign(buffer + 1 * 80, 80, __text + 11608 /* "NAIF_BODY_NAME = 'F_BODCOD_1005'" */, 32);
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         _SpiceLib.ZZBODKIK();
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *update = 0;
         _SpiceLib.ZZBCTRCK(usrctr, update);
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 11648 /* "Post-ZZBODKIK counter UPDATE" */, 28, update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 11648 /* "Post-ZZBODKIK counter UPDATE" */, 28, update, Arg(&__i1, 1), ok);
         found_value = *found;
 
         //
@@ -2396,16 +2396,16 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZBODRST();
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
 
         *update = 0;
         _SpiceLib.ZZBCTRCK(usrctr, update);
         *found = found_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         found_value = *found;
         *found = found_value;
-        _TestUtil._CHCKSL_core(_text + 11680 /* "Post-ZZBODRST counter UPDATE" */, 28, update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 11680 /* "Post-ZZBODRST counter UPDATE" */, 28, update, Arg(&__i1, 1), ok);
         found_value = *found;
 
         //
@@ -2420,14 +2420,14 @@ public unsafe partial class TSpiceMain
     private void _F_BODCOD_scoped(int* ok)
     {
         // F_BODCOD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_BODCOD_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

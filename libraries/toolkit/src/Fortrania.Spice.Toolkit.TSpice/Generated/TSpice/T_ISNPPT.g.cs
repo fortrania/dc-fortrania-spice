@@ -59,22 +59,22 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int t_isnppt = 0;
         double altsgn = 0;
         double level = 0;
         double maxax = 0;
-        byte* _locals = _region.Start + 1688;
+        byte* __locals = _region.Start + 1688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* normal = (double*)_locals;
-        double* pvec = (double*)(_locals + 24);
+        double* normal = (double*)__locals;
+        double* pvec = (double*)(__locals + 24);
         double sep = 0;
         double xalt = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         //
         // Executable code.
@@ -112,7 +112,7 @@ public unsafe partial class TSpiceMain
 
         xalt = maxax + altsgn * _SpiceLib.VNORM(pvec);
 
-        _TestUtil._CHCKSD_core(_text + 633304 /* "MAXAX+ALT" */, 9, Arg(&_d1, maxax + *alt), _text + 3440 /* "~/" */, 2, &xalt, atol, ok);
+        _TestUtil._CHCKSD_core(__text + 633304 /* "MAXAX+ALT" */, 9, Arg(&__d1, maxax + *alt), __text + 3440 /* "~/" */, 2, &xalt, atol, ok);
 
         if (!(*ok != 0))
         {
@@ -139,7 +139,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the angular separation.
         //
-        _TestUtil._CHCKSD_core(_text + 271688 /* "SEP" */, 3, &sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), stol, ok);
+        _TestUtil._CHCKSD_core(__text + 271688 /* "SEP" */, 3, &sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), stol, ok);
 
         t_isnppt = *ok != 0 ? 1 : 0;
 
@@ -150,14 +150,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISNPPT_scoped(double* v, double* a, double* b, double* c, double* x, double* alt, double* atol, double* stol, int* ok)
     {
         // T_ISNPPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISNPPT_core(v, a, b, c, x, alt, atol, stol, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 

@@ -33,33 +33,33 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STR2ET()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1240);
-        byte* defzon = _state + 528;
-        byte* defsys = _state + 512;
-        byte* mixed = _state + 576;
-        byte* juln = _state + 560;
-        byte* gregrn = _state + 592;
-        byte* mname = _state + 712;
-        Assign(defzon, 16, _text + 488 /* " " */, 1);
-        Assign(defsys, 16, _text + 37096 /* "UTC" */, 3);
-        Assign(mixed, 16, _text + 127856 /* "MIXED" */, 5);
-        Assign(juln, 16, _text + 127864 /* "JULIAN" */, 6);
-        Assign(gregrn, 16, _text + 127872 /* "GREGORIAN" */, 9);
-        Assign(mname, 16, _text + 127888 /* "January" */, 7);
-        Assign(mname + 16, 16, _text + 127896 /* "February" */, 8);
-        Assign(mname + 32, 16, _text + 127912 /* "March" */, 5);
-        Assign(mname + 48, 16, _text + 127920 /* "April" */, 5);
-        Assign(mname + 64, 16, _text + 127928 /* "May" */, 3);
-        Assign(mname + 80, 16, _text + 127936 /* "June" */, 4);
-        Assign(mname + 96, 16, _text + 127944 /* "July" */, 4);
-        Assign(mname + 112, 16, _text + 127952 /* "August" */, 6);
-        Assign(mname + 128, 16, _text + 127960 /* "September" */, 9);
-        Assign(mname + 144, 16, _text + 127976 /* "October" */, 7);
-        Assign(mname + 160, 16, _text + 127984 /* "November" */, 8);
-        Assign(mname + 176, 16, _text + 128000 /* "December" */, 8);
-        _state_STR2ET = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1240);
+        byte* defzon = __state + 528;
+        byte* defsys = __state + 512;
+        byte* mixed = __state + 576;
+        byte* juln = __state + 560;
+        byte* gregrn = __state + 592;
+        byte* mname = __state + 712;
+        Assign(defzon, 16, __text + 488 /* " " */, 1);
+        Assign(defsys, 16, __text + 37096 /* "UTC" */, 3);
+        Assign(mixed, 16, __text + 127856 /* "MIXED" */, 5);
+        Assign(juln, 16, __text + 127864 /* "JULIAN" */, 6);
+        Assign(gregrn, 16, __text + 127872 /* "GREGORIAN" */, 9);
+        Assign(mname, 16, __text + 127888 /* "January" */, 7);
+        Assign(mname + 16, 16, __text + 127896 /* "February" */, 8);
+        Assign(mname + 32, 16, __text + 127912 /* "March" */, 5);
+        Assign(mname + 48, 16, __text + 127920 /* "April" */, 5);
+        Assign(mname + 64, 16, __text + 127928 /* "May" */, 3);
+        Assign(mname + 80, 16, __text + 127936 /* "June" */, 4);
+        Assign(mname + 96, 16, __text + 127944 /* "July" */, 4);
+        Assign(mname + 112, 16, __text + 127952 /* "August" */, 6);
+        Assign(mname + 128, 16, __text + 127960 /* "September" */, 9);
+        Assign(mname + 144, 16, __text + 127976 /* "October" */, 7);
+        Assign(mname + 160, 16, __text + 127984 /* "November" */, 8);
+        Assign(mname + 176, 16, __text + 128000 /* "December" */, 8);
+        _state_STR2ET = __state;
+        return __state;
     }
 
     // $Procedure STR2ET ( String to ET )
@@ -795,66 +795,66 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_STR2ET;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_STR2ET;
+        if (__state == null)
         {
-            _state = _load_STR2ET();
+            __state = _load_STR2ET();
         }
-        byte* pictur = _state + 0;
-        byte* error = _state + 80;
-        byte* calndr = _state + 480;
-        byte* check = _state + 496;
-        byte* defsys = _state + 512;
-        byte* defzon = _state + 528;
-        byte* forml = _state + 544;
-        byte* juln = _state + 560;
-        byte* mixed = _state + 576;
-        byte* gregrn = _state + 592;
-        byte* modify = _state + 608;
-        byte* type = _state + 688;
-        byte* hstr = _state + 704;
-        byte* mstr = _state + 706;
-        byte* mname = _state + 712;
-        double* dhoff = (double*)(_state + 904);
-        double* dmoff = (double*)(_state + 912);
-        double* extra = (double*)(_state + 920);
-        double* frac = (double*)(_state + 928);
-        double* hoff = (double*)(_state + 936);
-        double* hour = (double*)(_state + 944);
-        double* mdy = (double*)(_state + 952);
-        double* minute = (double*)(_state + 968);
-        double* moff = (double*)(_state + 976);
-        double* mon = (double*)(_state + 984);
-        double* secs = (double*)(_state + 1000);
-        double* tvec = (double*)(_state + 1008);
-        double* tvecm = (double*)(_state + 1072);
-        int* cyear = (int*)(_state + 1136);
-        int* gyear = (int*)(_state + 1140);
-        int* day = (int*)(_state + 1144);
-        int* doy = (int*)(_state + 1148);
-        int* i = (int*)(_state + 1152);
-        int* last = (int*)(_state + 1156);
-        int* month = (int*)(_state + 1160);
-        int* ntvec = (int*)(_state + 1164);
-        int* orgnyr = (int*)(_state + 1168);
-        int* year = (int*)(_state + 1172);
-        int* dy = (int*)(_state + 1176);
-        int* hr = (int*)(_state + 1180);
-        int* mm = (int*)(_state + 1184);
-        int* mn = (int*)(_state + 1188);
-        int* sc = (int*)(_state + 1192);
-        int* yr = (int*)(_state + 1196);
-        int* adjust = (int*)(_state + 1200);
-        int* dojul = (int*)(_state + 1204);
-        int* mods = (int*)(_state + 1208);
-        int* ok = (int*)(_state + 1212);
-        int* ok1 = (int*)(_state + 1216);
-        int* ok2 = (int*)(_state + 1220);
-        int* succes = (int*)(_state + 1224);
-        int* yabbrv = (int*)(_state + 1228);
-        int* zoned = (int*)(_state + 1232);
-        int _i1 = 0;
+        byte* pictur = __state + 0;
+        byte* error = __state + 80;
+        byte* calndr = __state + 480;
+        byte* check = __state + 496;
+        byte* defsys = __state + 512;
+        byte* defzon = __state + 528;
+        byte* forml = __state + 544;
+        byte* juln = __state + 560;
+        byte* mixed = __state + 576;
+        byte* gregrn = __state + 592;
+        byte* modify = __state + 608;
+        byte* type = __state + 688;
+        byte* hstr = __state + 704;
+        byte* mstr = __state + 706;
+        byte* mname = __state + 712;
+        double* dhoff = (double*)(__state + 904);
+        double* dmoff = (double*)(__state + 912);
+        double* extra = (double*)(__state + 920);
+        double* frac = (double*)(__state + 928);
+        double* hoff = (double*)(__state + 936);
+        double* hour = (double*)(__state + 944);
+        double* mdy = (double*)(__state + 952);
+        double* minute = (double*)(__state + 968);
+        double* moff = (double*)(__state + 976);
+        double* mon = (double*)(__state + 984);
+        double* secs = (double*)(__state + 1000);
+        double* tvec = (double*)(__state + 1008);
+        double* tvecm = (double*)(__state + 1072);
+        int* cyear = (int*)(__state + 1136);
+        int* gyear = (int*)(__state + 1140);
+        int* day = (int*)(__state + 1144);
+        int* doy = (int*)(__state + 1148);
+        int* i = (int*)(__state + 1152);
+        int* last = (int*)(__state + 1156);
+        int* month = (int*)(__state + 1160);
+        int* ntvec = (int*)(__state + 1164);
+        int* orgnyr = (int*)(__state + 1168);
+        int* year = (int*)(__state + 1172);
+        int* dy = (int*)(__state + 1176);
+        int* hr = (int*)(__state + 1180);
+        int* mm = (int*)(__state + 1184);
+        int* mn = (int*)(__state + 1188);
+        int* sc = (int*)(__state + 1192);
+        int* yr = (int*)(__state + 1196);
+        int* adjust = (int*)(__state + 1200);
+        int* dojul = (int*)(__state + 1204);
+        int* mods = (int*)(__state + 1208);
+        int* ok = (int*)(__state + 1212);
+        int* ok1 = (int*)(__state + 1216);
+        int* ok2 = (int*)(__state + 1220);
+        int* succes = (int*)(__state + 1224);
+        int* yabbrv = (int*)(__state + 1228);
+        int* zoned = (int*)(__state + 1232);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double extra_value = *extra;
         double frac_value = *frac;
@@ -909,19 +909,19 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 128016 /* "STR2ET" */, 6);
+        CHKIN(__text + 128016 /* "STR2ET" */, 6);
 
         //
         // Collect the current defaults.
         //
-        TIMDEF(_text + 54176 /* "GET" */, 3, _text + 128024 /* "SYSTEM" */, 6, defsys, 16);
-        TIMDEF(_text + 54176 /* "GET" */, 3, _text + 128032 /* "ZONE" */, 4, defzon, 16);
-        TIMDEF(_text + 54176 /* "GET" */, 3, _text + 128040 /* "CALENDAR" */, 8, calndr, 16);
+        TIMDEF(__text + 54176 /* "GET" */, 3, __text + 128024 /* "SYSTEM" */, 6, defsys, 16);
+        TIMDEF(__text + 54176 /* "GET" */, 3, __text + 128032 /* "ZONE" */, 4, defzon, 16);
+        TIMDEF(__text + 54176 /* "GET" */, 3, __text + 128040 /* "CALENDAR" */, 8, calndr, 16);
 
-        if (!IsEqual(defzon, 16, _text + 488 /* " " */, 1))
+        if (!IsEqual(defzon, 16, __text + 488 /* " " */, 1))
         {
-            PREFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 0), defzon, 16);
-            ZZUTCPM(defzon, 16, Arg(&_i1, 1), dhoff, dmoff, last, succes);
+            PREFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 0), defzon, 16);
+            ZZUTCPM(defzon, 16, Arg(&__i1, 1), dhoff, dmoff, last, succes);
         }
         else
         {
@@ -937,8 +937,8 @@ public unsafe partial class SpiceLib
         if (!(*succes != 0))
         {
             SETMSG(error, 400);
-            SIGERR(_text + 128064 /* "SPICE(UNPARSEDTIME)" */, 19);
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            SIGERR(__text + 128064 /* "SPICE(UNPARSEDTIME)" */, 19);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -970,14 +970,14 @@ public unsafe partial class SpiceLib
         // A system and time zone are incompatible components in a
         // time string.
         //
-        if (!IsEqual(modify + 2 * 16, 16, _text + 488 /* " " */, 1) && !IsEqual(modify + 4 * 16, 16, _text + 488 /* " " */, 1))
+        if (!IsEqual(modify + 2 * 16, 16, __text + 488 /* " " */, 1) && !IsEqual(modify + 4 * 16, 16, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 128088 /* "Both a time system and time zone have been specified in the input string (# and #). These are inconsistent. A time zone is a fixed offset from UTC. " */, 148);
+            SETMSG(__text + 128088 /* "Both a time system and time zone have been specified in the input string (# and #). These are inconsistent. A time zone is a fixed offset from UTC. " */, 148);
 
-            ERRCH(_text + 992 /* "#" */, 1, modify + 4 * 16, 16);
-            ERRCH(_text + 992 /* "#" */, 1, modify + 2 * 16, 16);
-            SIGERR(_text + 128240 /* "SPICE(TIMECONFLICT)" */, 19);
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, modify + 4 * 16, 16);
+            ERRCH(__text + 992 /* "#" */, 1, modify + 2 * 16, 16);
+            SIGERR(__text + 128240 /* "SPICE(TIMECONFLICT)" */, 19);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -1012,34 +1012,34 @@ public unsafe partial class SpiceLib
         //
         zoned_value = 0;
 
-        if (IsEqual(modify + 2 * 16, 16, _text + 488 /* " " */, 1) && IsEqual(modify + 4 * 16, 16, _text + 488 /* " " */, 1))
+        if (IsEqual(modify + 2 * 16, 16, __text + 488 /* " " */, 1) && IsEqual(modify + 4 * 16, 16, __text + 488 /* " " */, 1))
         {
             Assign(modify + 2 * 16, 16, defzon, 16);
             Assign(modify + 4 * 16, 16, defsys, 16);
             hoff_value = *dhoff;
             moff_value = *dmoff;
-            zoned_value = !IsEqual(modify + 2 * 16, 16, _text + 488 /* " " */, 1) ? 1 : 0;
+            zoned_value = !IsEqual(modify + 2 * 16, 16, __text + 488 /* " " */, 1) ? 1 : 0;
         }
-        else if (!IsEqual(modify + 2 * 16, 16, _text + 488 /* " " */, 1))
+        else if (!IsEqual(modify + 2 * 16, 16, __text + 488 /* " " */, 1))
         {
             //
             // Parse the time zone specification.  If we don't succeed
             // in the parsing, signal an error.
             //
             zoned_value = 1;
-            PREFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 0), modify + 2 * 16, 16);
+            PREFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 0), modify + 2 * 16, 16);
             *hoff = hoff_value;
             *moff = moff_value;
-            ZZUTCPM(modify + 2 * 16, 16, Arg(&_i1, 1), hoff, moff, last, succes);
+            ZZUTCPM(modify + 2 * 16, 16, Arg(&__i1, 1), hoff, moff, last, succes);
             hoff_value = *hoff;
             moff_value = *moff;
 
             if (!(*succes != 0))
             {
-                SETMSG(_text + 128264 /* "# is not a legitimate time zone specification. " */, 47);
-                ERRCH(_text + 992 /* "#" */, 1, modify + 2 * 16 + 2, 14);
-                SIGERR(_text + 128312 /* "SPICE(TIMEZONEERROR)" */, 20);
-                CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+                SETMSG(__text + 128264 /* "# is not a legitimate time zone specification. " */, 47);
+                ERRCH(__text + 992 /* "#" */, 1, modify + 2 * 16 + 2, 14);
+                SIGERR(__text + 128312 /* "SPICE(TIMEZONEERROR)" */, 20);
+                CHKOUT(__text + 128016 /* "STR2ET" */, 6);
                 *extra = extra_value;
                 *frac = frac_value;
                 *hoff = hoff_value;
@@ -1073,29 +1073,29 @@ public unsafe partial class SpiceLib
         // complications associated with it that the calendar strings
         // have.
         //
-        if (IsEqual(type, 16, _text + 56096 /* "JD" */, 2))
+        if (IsEqual(type, 16, __text + 56096 /* "JD" */, 2))
         {
-            if (IsEqual(modify + 4 * 16, 16, _text + 37096 /* "UTC" */, 3))
+            if (IsEqual(modify + 4 * 16, 16, __text + 37096 /* "UTC" */, 3))
             {
-                Assign(type, 16, _text + 56088 /* "JDUTC" */, 5);
+                Assign(type, 16, __text + 56088 /* "JDUTC" */, 5);
             }
-            else if (IsEqual(modify + 4 * 16, 16, _text + 8264 /* "TDB" */, 3))
+            else if (IsEqual(modify + 4 * 16, 16, __text + 8264 /* "TDB" */, 3))
             {
-                Assign(type, 16, _text + 128336 /* "JDTDB" */, 5);
+                Assign(type, 16, __text + 128336 /* "JDTDB" */, 5);
             }
-            else if (IsEqual(modify + 4 * 16, 16, _text + 98432 /* "TDT" */, 3))
+            else if (IsEqual(modify + 4 * 16, 16, __text + 98432 /* "TDT" */, 3))
             {
-                Assign(type, 16, _text + 128344 /* "JDTDT" */, 5);
+                Assign(type, 16, __text + 128344 /* "JDTDT" */, 5);
             }
             else
             {
-                Assign(type, 16, _text + 56088 /* "JDUTC" */, 5);
+                Assign(type, 16, __text + 56088 /* "JDUTC" */, 5);
             }
 
-            TTRANS(type, 16, _text + 8264 /* "TDB" */, 3, tvec);
+            TTRANS(type, 16, __text + 8264 /* "TDB" */, 3, tvec);
             *et = tvec[0];
 
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -1127,14 +1127,14 @@ public unsafe partial class SpiceLib
         // Set the indexes of the hours, minutes, seconds, etc. components
         // of the time vector.
         //
-        if (IsEqual(type, 16, _text + 56160 /* "YD" */, 2))
+        if (IsEqual(type, 16, __text + 56160 /* "YD" */, 2))
         {
             yr_value = 1;
             dy_value = 2;
             hr_value = 3;
             mn_value = 4;
             sc_value = 5;
-            Assign(forml, 16, _text + 128352 /* "YDF" */, 3);
+            Assign(forml, 16, __text + 128352 /* "YDF" */, 3);
         }
         else
         {
@@ -1144,14 +1144,14 @@ public unsafe partial class SpiceLib
             hr_value = 4;
             mn_value = 5;
             sc_value = 6;
-            Assign(forml, 16, _text + 128360 /* "YMDF" */, 4);
+            Assign(forml, 16, __text + 128360 /* "YMDF" */, 4);
         }
 
         //
         // Check the components for reasonableness.
         //
         TCHCKD(check, 16);
-        TPARCH(_text + 128368 /* "YES" */, 3);
+        TPARCH(__text + 128368 /* "YES" */, 3);
 
         //
         // If the calendar is NOT Gregorian, or if we have a time zone
@@ -1187,7 +1187,7 @@ public unsafe partial class SpiceLib
             //
             if (tvec[yr_value - 1] < 1580.0)
             {
-                MOVED(tvec, Arg(&_i1, 6), tvecm);
+                MOVED(tvec, Arg(&__i1, 6), tvecm);
 
                 tvecm[0] = tvecm[0] + 4.0;
 
@@ -1210,7 +1210,7 @@ public unsafe partial class SpiceLib
             // are no bounds in the years where we might be on a century.
             // So we just check twice for each time vector.
             //
-            MOVED(tvec, Arg(&_i1, 6), tvecm);
+            MOVED(tvec, Arg(&__i1, 6), tvecm);
 
             tvecm[0] = tvecm[0] + 4.0;
 
@@ -1242,8 +1242,8 @@ public unsafe partial class SpiceLib
         if (!(ok_value != 0))
         {
             SETMSG(error, 400);
-            SIGERR(_text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            SIGERR(__text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -1283,14 +1283,14 @@ public unsafe partial class SpiceLib
         // There are no leapseconds in the TDT and TDB time systems
         // This means that the seconds component must be less than 60.
         //
-        if (IsEqual(modify + 4 * 16, 16, _text + 98432 /* "TDT" */, 3) || IsEqual(modify + 4 * 16, 16, _text + 8264 /* "TDB" */, 3))
+        if (IsEqual(modify + 4 * 16, 16, __text + 98432 /* "TDT" */, 3) || IsEqual(modify + 4 * 16, 16, __text + 8264 /* "TDB" */, 3))
         {
             if (tvec[sc_value - 1] >= 60.0)
             {
-                SETMSG(_text + 128400 /* "The seconds component of time must be less than 60 for any calendar representation of #. " */, 89);
-                ERRCH(_text + 992 /* "#" */, 1, modify + 4 * 16, 16);
-                SIGERR(_text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
-                CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+                SETMSG(__text + 128400 /* "The seconds component of time must be less than 60 for any calendar representation of #. " */, 89);
+                ERRCH(__text + 992 /* "#" */, 1, modify + 4 * 16, 16);
+                SIGERR(__text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
+                CHKOUT(__text + 128016 /* "STR2ET" */, 6);
                 *extra = extra_value;
                 *frac = frac_value;
                 *hoff = hoff_value;
@@ -1322,11 +1322,11 @@ public unsafe partial class SpiceLib
         //
         // If a B.C. era marker is present we can't have a year abbreviation
         //
-        if (IsEqual(modify, 16, _text + 56216 /* "B.C." */, 4) && *yabbrv != 0)
+        if (IsEqual(modify, 16, __text + 56216 /* "B.C." */, 4) && *yabbrv != 0)
         {
-            SETMSG(_text + 128496 /* "The Year may be abbreviated only if the year belongs to the Christian Era (A.D.) " */, 81);
-            SIGERR(_text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            SETMSG(__text + 128496 /* "The Year may be abbreviated only if the year belongs to the Christian Era (A.D.) " */, 81);
+            SIGERR(__text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -1357,7 +1357,7 @@ public unsafe partial class SpiceLib
         //
         // If the era is B.C. we need to reset the year.
         //
-        if (IsEqual(modify, 16, _text + 56216 /* "B.C." */, 4))
+        if (IsEqual(modify, 16, __text + 56216 /* "B.C." */, 4))
         {
             tvec[yr_value - 1] = 1.0 - tvec[yr_value - 1];
         }
@@ -1366,14 +1366,14 @@ public unsafe partial class SpiceLib
         // If there is a A.M. or P.M. time string modifier, we need to adjust
         // the hours component of the time.
         //
-        if (IsEqual(modify + 3 * 16, 16, _text + 55744 /* "P.M." */, 4))
+        if (IsEqual(modify + 3 * 16, 16, __text + 55744 /* "P.M." */, 4))
         {
             if (tvec[hr_value - 1] < 12.0)
             {
                 tvec[hr_value - 1] = tvec[hr_value - 1] + 12.0;
             }
         }
-        else if (IsEqual(modify + 3 * 16, 16, _text + 55736 /* "A.M." */, 4))
+        else if (IsEqual(modify + 3 * 16, 16, __text + 55736 /* "A.M." */, 4))
         {
             if (tvec[hr_value - 1] >= 12.0)
             {
@@ -1396,7 +1396,7 @@ public unsafe partial class SpiceLib
             year_value = *year;
             tvec[yr_value - 1] = (double)year_value;
         }
-        else if (year_value < 100 && IsEqual(modify, 16, _text + 488 /* " " */, 1))
+        else if (year_value < 100 && IsEqual(modify, 16, __text + 488 /* " " */, 1))
         {
             *year = year_value;
             TEXPYR(year);
@@ -1413,7 +1413,7 @@ public unsafe partial class SpiceLib
             //
             // We need to check the components.
             //
-            if (IsEqual(type, 16, _text + 56160 /* "YD" */, 2))
+            if (IsEqual(type, 16, __text + 56160 /* "YD" */, 2))
             {
                 dojul_value = tvec[yr_value - 1] < 1582.0 || (tvec[yr_value - 1] == 1582.0 && tvec[dy_value - 1] < 279.0) ? 1 : 0;
             }
@@ -1439,7 +1439,7 @@ public unsafe partial class SpiceLib
         //
         if (dojul_value != 0)
         {
-            if (IsEqual(type, 16, _text + 56160 /* "YD" */, 2))
+            if (IsEqual(type, 16, __text + 56160 /* "YD" */, 2))
             {
                 year_value = (int)Math.Truncate(tvec[yr_value - 1]);
                 month_value = 1;
@@ -1488,12 +1488,12 @@ public unsafe partial class SpiceLib
         // The TDT and TDB calendars don't need to worry about time
         // zone adjustments.
         //
-        if (IsEqual(modify + 4 * 16, 16, _text + 98432 /* "TDT" */, 3))
+        if (IsEqual(modify + 4 * 16, 16, __text + 98432 /* "TDT" */, 3))
         {
-            TTRANS(forml, 16, _text + 128584 /* "FORMAL" */, 6, tvec);
-            TTRANS(_text + 98432 /* "TDT" */, 3, _text + 8264 /* "TDB" */, 3, tvec);
+            TTRANS(forml, 16, __text + 128584 /* "FORMAL" */, 6, tvec);
+            TTRANS(__text + 98432 /* "TDT" */, 3, __text + 8264 /* "TDB" */, 3, tvec);
             *et = tvec[0];
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -1520,11 +1520,11 @@ public unsafe partial class SpiceLib
             *zoned = zoned_value;
             return;
         }
-        else if (IsEqual(modify + 4 * 16, 16, _text + 8264 /* "TDB" */, 3))
+        else if (IsEqual(modify + 4 * 16, 16, __text + 8264 /* "TDB" */, 3))
         {
-            TTRANS(forml, 16, _text + 128584 /* "FORMAL" */, 6, &tvec[0]);
+            TTRANS(forml, 16, __text + 128584 /* "FORMAL" */, 6, &tvec[0]);
             *et = tvec[0];
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -1582,10 +1582,10 @@ public unsafe partial class SpiceLib
         if (adjust_value != 0)
         {
             TCHCKD(check, 16);
-            TPARCH(_text + 128368 /* "YES" */, 3);
+            TPARCH(__text + 128368 /* "YES" */, 3);
 
             *mods = 0;
-            Assign(modify + 3 * 16, 16, _text + 488 /* " " */, 1);
+            Assign(modify + 3 * 16, 16, __text + 488 /* " " */, 1);
 
             *ok = ok_value;
             TCHECK(tvec, type, 16, mods, modify, 16, ok, error, 400);
@@ -1601,9 +1601,9 @@ public unsafe partial class SpiceLib
             //
             // That's it we are ready to rumble.
             //
-            TTRANS(type, 16, _text + 8264 /* "TDB" */, 3, tvec);
+            TTRANS(type, 16, __text + 8264 /* "TDB" */, 3, tvec);
             *et = tvec[0];
-            CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+            CHKOUT(__text + 128016 /* "STR2ET" */, 6);
             *extra = extra_value;
             *frac = frac_value;
             *hoff = hoff_value;
@@ -1641,10 +1641,10 @@ public unsafe partial class SpiceLib
 
         if (zoned_value != 0 && dojul_value != 0)
         {
-            Assign(error, 400, _text + 128592 /* "The seconds component of '#' is out of range. On the Julian Calendar in the specified time zone  (#) leapseconds can occur during the year # only in the second that immediately follows the time #:#:59 on  # # and # #. " */, 218);
+            Assign(error, 400, __text + 128592 /* "The seconds component of '#' is out of range. On the Julian Calendar in the specified time zone  (#) leapseconds can occur during the year # only in the second that immediately follows the time #:#:59 on  # # and # #. " */, 218);
 
-            REPMC(error, 400, _text + 992 /* "#" */, 1, timstr, timstr_len, error, 400);
-            REPMC(error, 400, _text + 992 /* "#" */, 1, modify + 2 * 16 + 2, 14, error, 400);
+            REPMC(error, 400, __text + 992 /* "#" */, 1, timstr, timstr_len, error, 400);
+            REPMC(error, 400, __text + 992 /* "#" */, 1, modify + 2 * 16 + 2, 14, error, 400);
         }
         else if (zoned_value != 0)
         {
@@ -1652,10 +1652,10 @@ public unsafe partial class SpiceLib
             // If we had a time zone, we want to say what time zone
             // in the output string.
             //
-            Assign(error, 400, _text + 128816 /* "The seconds component of '#' is out of range. In the specified time zone  (#) leapseconds can occur during the year # only in the second that immediately follows the time #:#:59 on  # # and # #." */, 194);
+            Assign(error, 400, __text + 128816 /* "The seconds component of '#' is out of range. In the specified time zone  (#) leapseconds can occur during the year # only in the second that immediately follows the time #:#:59 on  # # and # #." */, 194);
 
-            REPMC(error, 400, _text + 992 /* "#" */, 1, timstr, timstr_len, error, 400);
-            REPMC(error, 400, _text + 992 /* "#" */, 1, modify + 2 * 16 + 2, 14, error, 400);
+            REPMC(error, 400, __text + 992 /* "#" */, 1, timstr, timstr_len, error, 400);
+            REPMC(error, 400, __text + 992 /* "#" */, 1, modify + 2 * 16 + 2, 14, error, 400);
         }
         else
         {
@@ -1663,16 +1663,16 @@ public unsafe partial class SpiceLib
             // No time zone, this case can only occur if we interpreted
             // the input string as a date on the Julian Calendar
             //
-            Assign(error, 400, _text + 129016 /* "The seconds component of '#' is out of range. Leapseconds can occur during the year # of the Julian calendar only in the second that immediately follows the time #:#:59  on # # and # #.' " */, 187);
+            Assign(error, 400, __text + 129016 /* "The seconds component of '#' is out of range. Leapseconds can occur during the year # of the Julian calendar only in the second that immediately follows the time #:#:59  on # # and # #.' " */, 187);
 
-            REPMC(error, 400, _text + 992 /* "#" */, 1, timstr, timstr_len, error, 400);
+            REPMC(error, 400, __text + 992 /* "#" */, 1, timstr, timstr_len, error, 400);
         }
 
         //
         // First fill in the year portion of the error message.
         //
         *orgnyr = orgnyr_value;
-        REPMI(error, 400, _text + 992 /* "#" */, 1, orgnyr, error, 400);
+        REPMI(error, 400, __text + 992 /* "#" */, 1, orgnyr, error, 400);
         orgnyr_value = *orgnyr;
 
         mon[0] = 6.0;
@@ -1717,14 +1717,14 @@ public unsafe partial class SpiceLib
         // strings in the message.
         //
         *hour = hour_value;
-        DPFMT(hour, _text + 55752 /* "0x" */, 2, hstr, 2);
+        DPFMT(hour, __text + 55752 /* "0x" */, 2, hstr, 2);
         hour_value = *hour;
         *minute = minute_value;
-        DPFMT(minute, _text + 55752 /* "0x" */, 2, mstr, 2);
+        DPFMT(minute, __text + 55752 /* "0x" */, 2, mstr, 2);
         minute_value = *minute;
 
-        REPMC(error, 400, _text + 992 /* "#" */, 1, hstr, 2, error, 400);
-        REPMC(error, 400, _text + 992 /* "#" */, 1, mstr, 2, error, 400);
+        REPMC(error, 400, __text + 992 /* "#" */, 1, hstr, 2, error, 400);
+        REPMC(error, 400, __text + 992 /* "#" */, 1, mstr, 2, error, 400);
 
         //
         // Last step we generate the month and day corresponding
@@ -1745,8 +1745,8 @@ public unsafe partial class SpiceLib
         //
         cyear_value = (int)Math.Truncate(tvec[yr_value - 1]);
 
-        int _last1 = cyear_value - 1;
-        for (gyear_value = cyear_value; gyear_value >= _last1; gyear_value -= 1)
+        int __last1 = cyear_value - 1;
+        for (gyear_value = cyear_value; gyear_value >= __last1; gyear_value -= 1)
         {
             for (i_value = 1; i_value <= 2; i_value += 1)
             {
@@ -1760,7 +1760,7 @@ public unsafe partial class SpiceLib
                 //
                 // Normalize the time vector.
                 //
-                TTRANS(_text + 128360 /* "YMDF" */, 4, _text + 128360 /* "YMDF" */, 4, tvec);
+                TTRANS(__text + 128360 /* "YMDF" */, 4, __text + 128360 /* "YMDF" */, 4, tvec);
 
                 year_value = Nint(tvec[0]);
                 month_value = Nint(tvec[1]);
@@ -1779,17 +1779,17 @@ public unsafe partial class SpiceLib
 
                 if (year_value == orgnyr_value)
                 {
-                    REPMC(error, 400, _text + 992 /* "#" */, 1, mname + (month_value - 1) * 16, 16, error, 400);
+                    REPMC(error, 400, __text + 992 /* "#" */, 1, mname + (month_value - 1) * 16, 16, error, 400);
                     *day = day_value;
-                    REPMI(error, 400, _text + 992 /* "#" */, 1, day, error, 400);
+                    REPMI(error, 400, __text + 992 /* "#" */, 1, day, error, 400);
                     day_value = *day;
                 }
             }
         }
 
         SETMSG(error, 400);
-        SIGERR(_text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
-        CHKOUT(_text + 128016 /* "STR2ET" */, 6);
+        SIGERR(__text + 128376 /* "SPICE(BADTIMESTRING)" */, 20);
+        CHKOUT(__text + 128016 /* "STR2ET" */, 6);
         *extra = extra_value;
         *frac = frac_value;
         *hoff = hoff_value;

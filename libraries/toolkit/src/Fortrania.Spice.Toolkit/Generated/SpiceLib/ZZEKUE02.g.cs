@@ -186,7 +186,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dptbas = 2;
         const int ifalse = -1;
         const int dp = 2;
@@ -200,8 +200,8 @@ public unsafe partial class SpiceLib
         int pbase = 0;
         int ptrloc = 0;
         int recno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -211,17 +211,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 196376 /* "ZZEKUE02" */, 8);
+        CHKIN(__text + 196376 /* "ZZEKUE02" */, 8);
 
         //
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            CHKOUT(_text + 196376 /* "ZZEKUE02" */, 8);
+            CHKOUT(__text + 196376 /* "ZZEKUE02" */, 8);
             return;
         }
 
@@ -252,12 +252,12 @@ public unsafe partial class SpiceLib
             }
             else if (idxtyp != ifalse)
             {
-                SETMSG(_text + 179384 /* "Column having index # in segment # has index type #." */, 52);
-                ERRINT(_text + 992 /* "#" */, 1, &coldsc[8]);
-                ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-                ERRINT(_text + 992 /* "#" */, 1, &idxtyp);
-                SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-                CHKOUT(_text + 196376 /* "ZZEKUE02" */, 8);
+                SETMSG(__text + 179384 /* "Column having index # in segment # has index type #." */, 52);
+                ERRINT(__text + 992 /* "#" */, 1, &coldsc[8]);
+                ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+                ERRINT(__text + 992 /* "#" */, 1, &idxtyp);
+                SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+                CHKOUT(__text + 196376 /* "ZZEKUE02" */, 8);
                 return;
             }
 
@@ -272,11 +272,11 @@ public unsafe partial class SpiceLib
                 // The data location used by the previous value is no longer
                 // needed, so we have one less link to this page.
                 //
-                ZZEKPGPG(Arg(&_i1, dp), &datptr, &p, &pbase);
-                ZZEKGLNK(handle, Arg(&_i1, dp), &p, &nlinks);
-                ZZEKSLNK(handle, Arg(&_i1, dp), &p, Arg(&_i2, nlinks - 1));
+                ZZEKPGPG(Arg(&__i1, dp), &datptr, &p, &pbase);
+                ZZEKGLNK(handle, Arg(&__i1, dp), &p, &nlinks);
+                ZZEKSLNK(handle, Arg(&__i1, dp), &p, Arg(&__i2, nlinks - 1));
 
-                DASUDI(handle, &ptrloc, &ptrloc, Arg(&_i1, @null));
+                DASUDI(handle, &ptrloc, &ptrloc, Arg(&__i1, @null));
             }
             else
             {
@@ -310,12 +310,12 @@ public unsafe partial class SpiceLib
                 }
                 else if (idxtyp != ifalse)
                 {
-                    SETMSG(_text + 179384 /* "Column having index # in segment # has index type #." */, 52);
-                    ERRINT(_text + 992 /* "#" */, 1, &coldsc[8]);
-                    ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-                    ERRINT(_text + 992 /* "#" */, 1, &idxtyp);
-                    SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-                    CHKOUT(_text + 196376 /* "ZZEKUE02" */, 8);
+                    SETMSG(__text + 179384 /* "Column having index # in segment # has index type #." */, 52);
+                    ERRINT(__text + 992 /* "#" */, 1, &coldsc[8]);
+                    ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+                    ERRINT(__text + 992 /* "#" */, 1, &idxtyp);
+                    SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+                    CHKOUT(__text + 196376 /* "ZZEKUE02" */, 8);
                     return;
                 }
 
@@ -325,7 +325,7 @@ public unsafe partial class SpiceLib
                 // data pointer to indicate an uninitialized value, so the
                 // data addition routine doesn't choke.
                 //
-                DASUDI(handle, &ptrloc, &ptrloc, Arg(&_i1, uninit));
+                DASUDI(handle, &ptrloc, &ptrloc, Arg(&__i1, uninit));
 
                 ZZEKAD02(handle, segdsc, coldsc, recptr, dval, isnull);
             }
@@ -344,17 +344,17 @@ public unsafe partial class SpiceLib
             //
             recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            SETMSG(_text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, &coldsc[8]);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 196376 /* "ZZEKUE02" */, 8);
+            SETMSG(__text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, &coldsc[8]);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 196376 /* "ZZEKUE02" */, 8);
             return;
         }
 
-        CHKOUT(_text + 196376 /* "ZZEKUE02" */, 8);
+        CHKOUT(__text + 196376 /* "ZZEKUE02" */, 8);
         return;
     }
 }

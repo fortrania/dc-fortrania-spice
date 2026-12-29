@@ -346,26 +346,26 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double alt = 0;
         double dp = 0;
         double lat = 0;
         double lon = 0;
-        byte* _locals = _region.Start + 128;
+        byte* __locals = _region.Start + 128;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        double* normal = (double*)_locals;
-        double* rtnvel = (double*)(_locals + 24);
-        double* vel = (double*)(_locals + 48);
-        double* xmat = (double*)(_locals + 72);
+        double* normal = (double*)__locals;
+        double* rtnvel = (double*)(__locals + 24);
+        double* vel = (double*)(__locals + 48);
+        double* xmat = (double*)(__locals + 72);
         int dpsign = 0;
         int i = 0;
-        int* rtnsgn = (int*)(_locals + 144);
-        int _i1 = 0;
-        double _d1 = 0;
+        int* rtnsgn = (int*)(__locals + 144);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int sense_value = *sense;
 
@@ -377,20 +377,20 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+        _CHKIN_core(__text + 205448 /* "ZZGFCPRX" */, 8);
 
         //
         // For planetographic coordinates, check the longitude sense.
         //
-        if (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+        if (IsEqual(corsys, corsys_len, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             if ((sense_value != 1) && (sense_value != -1))
             {
-                SETMSG(_text + 205464 /* "Longitude sense # should be 1 or -1." */, 36);
-                _ERRINT_core(_text + 992 /* "#" */, 1, sense);
+                SETMSG(__text + 205464 /* "Longitude sense # should be 1 or -1." */, 36);
+                _ERRINT_core(__text + 992 /* "#" */, 1, sense);
                 sense_value = *sense;
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
                 return;
             }
         }
@@ -409,9 +409,9 @@ public unsafe partial class SpiceLib
             // logic of the rest of the routine, since the case of
             // zero-velocity can be ignored.
             //
-            CLEARI(Arg(&_i1, 3), cdsign);
+            CLEARI(Arg(&__i1, 3), cdsign);
 
-            _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+            _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
             return;
         }
         else
@@ -422,7 +422,7 @@ public unsafe partial class SpiceLib
         //
         // The rectangular case is trivial; handle it now.
         //
-        if (IsEqual(corsys, corsys_len, _text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
+        if (IsEqual(corsys, corsys_len, __text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
         {
             //
             // The output system is rectangular. Just indicate the
@@ -450,7 +450,7 @@ public unsafe partial class SpiceLib
             //
             // All done.
             //
-            _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+            _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
             return;
         }
 
@@ -542,7 +542,7 @@ public unsafe partial class SpiceLib
             // Planetographic  Longitude, Latitude, Altitude
             //
             //
-            if (IsEqual(corsys, corsys_len, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
+            if (IsEqual(corsys, corsys_len, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
             {
                 //
                 // The radial derivative sign was computed; the
@@ -552,7 +552,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = 0;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
+            else if (IsEqual(corsys, corsys_len, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
             {
                 //
                 // The radial derivative sign was computed; the
@@ -572,7 +572,7 @@ public unsafe partial class SpiceLib
                 //
                 cdsign[1] = 0;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
+            else if (IsEqual(corsys, corsys_len, __text + 173992 /* RADSYS = "RA/DEC" */, 6))
             {
                 //
                 // RA/Dec derivatives are assigned in the same manner
@@ -582,7 +582,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = 0;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
+            else if (IsEqual(corsys, corsys_len, __text + 150008 /* GEOSYS = "GEODETIC" */, 8))
             {
                 //
                 // Altitude plays the role of radius for this
@@ -592,7 +592,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = dpsign;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+            else if (IsEqual(corsys, corsys_len, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Altitude plays the role of radius for this
@@ -602,7 +602,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = dpsign;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
+            else if (IsEqual(corsys, corsys_len, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
             {
                 cdsign[0] = 0;
                 cdsign[1] = 0;
@@ -625,17 +625,17 @@ public unsafe partial class SpiceLib
                 //
                 // If we end up here, we have an invalid coordinate system.
                 //
-                SETMSG(_text + 205504 /* "Coordinate system # is not supported. Verify that the coordinate system specifier matches a value from zzgf.inc." */, 112);
-                _ERRCH_core(_text + 992 /* "#" */, 1, corsys, corsys_len);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+                SETMSG(__text + 205504 /* "Coordinate system # is not supported. Verify that the coordinate system specifier matches a value from zzgf.inc." */, 112);
+                _ERRCH_core(__text + 992 /* "#" */, 1, corsys, corsys_len);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
                 return;
             }
 
             //
             // We've handled the on-Z-axis cases. Return now.
             //
-            _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+            _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
             return;
         }
 
@@ -646,7 +646,7 @@ public unsafe partial class SpiceLib
         // Planetodetic and planetographic coordinate systems are a special
         // case.
         //
-        if ((IsEqual(corsys, corsys_len, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
+        if ((IsEqual(corsys, corsys_len, __text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(corsys, corsys_len, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
         {
             //
             // Instead of defining the MRTN frame using the input
@@ -658,19 +658,19 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+                _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
                 return;
             }
 
-            LATREC(Arg(&_d1, 1.0), &lon, &lat, normal);
+            LATREC(Arg(&__d1, 1.0), &lon, &lat, normal);
         }
-        else if (IsEqual(corsys, corsys_len, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
+        else if (IsEqual(corsys, corsys_len, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             //
             // The normal vector is aligned with the local radial
             // direction; this vector is parallel to the X-Y plane.
             //
-            VPACK(&state[0], &state[1], Arg(&_d1, 0.0), normal);
+            VPACK(&state[0], &state[1], Arg(&__d1, 0.0), normal);
             VHATIP(normal);
         }
         else
@@ -722,13 +722,13 @@ public unsafe partial class SpiceLib
         //    Planetographic  Longitude, Latitude, Altitude
         //
         //
-        if (IsEqual(corsys, corsys_len, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
+        if (IsEqual(corsys, corsys_len, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
         {
             cdsign[0] = rtnsgn[0];
             cdsign[1] = rtnsgn[1];
             cdsign[2] = rtnsgn[2];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
+        else if (IsEqual(corsys, corsys_len, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
             //
             // For spherical coordinate systems, the sign of the
@@ -739,19 +739,19 @@ public unsafe partial class SpiceLib
             cdsign[1] = -rtnsgn[2];
             cdsign[2] = rtnsgn[1];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
+        else if (IsEqual(corsys, corsys_len, __text + 173992 /* RADSYS = "RA/DEC" */, 6))
         {
             cdsign[0] = rtnsgn[0];
             cdsign[1] = rtnsgn[1];
             cdsign[2] = rtnsgn[2];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
+        else if (IsEqual(corsys, corsys_len, __text + 150008 /* GEOSYS = "GEODETIC" */, 8))
         {
             cdsign[0] = rtnsgn[1];
             cdsign[1] = rtnsgn[2];
             cdsign[2] = rtnsgn[0];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(corsys, corsys_len, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             //
             // For planetographic coordinates, altitude and latitude
@@ -763,7 +763,7 @@ public unsafe partial class SpiceLib
             cdsign[1] = rtnsgn[2];
             cdsign[2] = rtnsgn[0];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
+        else if (IsEqual(corsys, corsys_len, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             cdsign[0] = rtnsgn[0];
             cdsign[1] = rtnsgn[1];
@@ -774,14 +774,14 @@ public unsafe partial class SpiceLib
             //
             // If we end up here, we have an invalid coordinate system.
             //
-            SETMSG(_text + 205504 /* "Coordinate system # is not supported. Verify that the coordinate system specifier matches a value from zzgf.inc." */, 112);
-            _ERRCH_core(_text + 992 /* "#" */, 1, corsys, corsys_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+            SETMSG(__text + 205504 /* "Coordinate system # is not supported. Verify that the coordinate system specifier matches a value from zzgf.inc." */, 112);
+            _ERRCH_core(__text + 992 /* "#" */, 1, corsys, corsys_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 205448 /* "ZZGFCPRX" */, 8);
+        _CHKOUT_core(__text + 205448 /* "ZZGFCPRX" */, 8);
         return;
     }
 
@@ -789,14 +789,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCPRX_scoped(double* state, byte* corsys, int corsys_len, double* re, double* f, int* sense, int* cdsign)
     {
         // ZZGFCPRX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCPRX_core(state, corsys, corsys_len, re, f, sense, cdsign);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

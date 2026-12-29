@@ -82,8 +82,8 @@ public unsafe partial class BriefMain
         size = objlis[3] - 1;
         mybeg = Math.Min(Math.Max(*start, 1), last);
 
-        int _last1 = last;
-        for (i = mybeg; i <= _last1; i += 1)
+        int __last1 = last;
+        for (i = mybeg; i <= __last1; i += 1)
         {
             *found = found_value;
             OBJNTH(objlis, &i, obj, found);

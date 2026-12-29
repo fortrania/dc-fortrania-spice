@@ -271,14 +271,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
+        byte* errmsg = __locals;
         int ptr = 0;
 
         //
@@ -286,12 +286,12 @@ public unsafe partial class SpiceLib
         //
         NPARSD(@string, string_len, dpval, errmsg, 320, &ptr);
 
-        if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+        if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
         {
-            _CHKIN_core(_text + 95344 /* "PRSDP" */, 5);
+            _CHKIN_core(__text + 95344 /* "PRSDP" */, 5);
             SETMSG(errmsg, 320);
-            SIGERR(_text + 95352 /* "SPICE(NOTADPNUMBER)" */, 19);
-            _CHKOUT_core(_text + 95344 /* "PRSDP" */, 5);
+            SIGERR(__text + 95352 /* "SPICE(NOTADPNUMBER)" */, 19);
+            _CHKOUT_core(__text + 95344 /* "PRSDP" */, 5);
             return;
         }
 
@@ -302,14 +302,14 @@ public unsafe partial class SpiceLib
     private void _PRSDP_scoped(byte* @string, int string_len, double* dpval)
     {
         // PRSDP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRSDP_core(@string, string_len, dpval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

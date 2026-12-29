@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2EUL()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* next = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* next = (int*)(__state + 0);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
-        _state_M2EUL = _state;
-        return _state;
+        _state_M2EUL = __state;
+        return __state;
     }
 
     // $Procedure M2EUL ( Matrix to Euler angles )
@@ -744,31 +744,31 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double ntol = 0.1;
         const double dtol = 0.1;
-        byte* _state = _state_M2EUL;
-        if (_state == null)
+        byte* __state = _state_M2EUL;
+        if (__state == null)
         {
-            _state = _load_M2EUL();
+            __state = _load_M2EUL();
         }
-        int* next = (int*)(_state + 0);
-        byte* _locals = _region.Start + 312;
+        int* next = (int*)(__state + 0);
+        byte* __locals = _region.Start + 312;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[216];
+            __locals = __onStack;
         }
-        double* change = (double*)_locals;
+        double* change = (double*)__locals;
         double sign = 0;
-        double* tmpmat = (double*)(_locals + 72);
-        double* tmprot = (double*)(_locals + 144);
+        double* tmpmat = (double*)(__locals + 72);
+        double* tmprot = (double*)(__locals + 144);
         int c = 0;
         int i = 0;
         int degen = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int axis3_value = *axis3;
         int axis2_value = *axis2;
@@ -783,7 +783,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 84480 /* "M2EUL" */, 5);
+            _CHKIN_core(__text + 84480 /* "M2EUL" */, 5);
         }
 
         //
@@ -794,15 +794,15 @@ public unsafe partial class SpiceLib
         //
         if (((axis3_value < 1) || (axis3_value > 3)) || ((axis2_value < 1) || (axis2_value > 3)) || ((axis1_value < 1) || (axis1_value > 3)))
         {
-            SETMSG(_text + 56408 /* "Axis numbers are #,  #,  #. " */, 28);
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis3);
+            SETMSG(__text + 56408 /* "Axis numbers are #,  #,  #. " */, 28);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis3);
             axis3_value = *axis3;
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis2);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis2);
             axis2_value = *axis2;
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis1);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis1);
             axis1_value = *axis1;
-            SIGERR(_text + 56440 /* "SPICE(BADAXISNUMBERS)" */, 21);
-            _CHKOUT_core(_text + 84480 /* "M2EUL" */, 5);
+            SIGERR(__text + 56440 /* "SPICE(BADAXISNUMBERS)" */, 21);
+            _CHKOUT_core(__text + 84480 /* "M2EUL" */, 5);
             return;
         }
         else if ((axis3_value == axis2_value) || (axis1_value == axis2_value))
@@ -811,26 +811,26 @@ public unsafe partial class SpiceLib
             // ...and the second axis number must differ from its neighbors.
             //
 
-            SETMSG(_text + 84488 /* "Middle axis matches neighbor: # # #." */, 36);
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis3);
+            SETMSG(__text + 84488 /* "Middle axis matches neighbor: # # #." */, 36);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis3);
             axis3_value = *axis3;
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis2);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis2);
             axis2_value = *axis2;
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis1);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis1);
             axis1_value = *axis1;
-            SIGERR(_text + 56440 /* "SPICE(BADAXISNUMBERS)" */, 21);
-            _CHKOUT_core(_text + 84480 /* "M2EUL" */, 5);
+            SIGERR(__text + 56440 /* "SPICE(BADAXISNUMBERS)" */, 21);
+            _CHKOUT_core(__text + 84480 /* "M2EUL" */, 5);
             return;
         }
-        else if (!_ISROT_core(r, Arg(&_d1, ntol), Arg(&_d2, dtol)))
+        else if (!_ISROT_core(r, Arg(&__d1, ntol), Arg(&__d2, dtol)))
         {
             //
             // R must be a rotation matrix, or we may as well forget it.
             //
 
-            SETMSG(_text + 84528 /* "Input matrix is not a rotation." */, 31);
-            SIGERR(_text + 84560 /* "SPICE(NOTAROTATION)" */, 19);
-            _CHKOUT_core(_text + 84480 /* "M2EUL" */, 5);
+            SETMSG(__text + 84528 /* "Input matrix is not a rotation." */, 31);
+            SIGERR(__text + 84560 /* "SPICE(NOTAROTATION)" */, 19);
+            _CHKOUT_core(__text + 84480 /* "M2EUL" */, 5);
             return;
         }
 
@@ -936,7 +936,7 @@ public unsafe partial class SpiceLib
             //
             // Set up the entries of CHANGE:
             //
-            CLEARD(Arg(&_i1, 9), change);
+            CLEARD(Arg(&__i1, 9), change);
 
             change[axis3_value + 5] = 1.0;
             change[axis2_value - 1] = 1.0;
@@ -1062,7 +1062,7 @@ public unsafe partial class SpiceLib
             //
             // Set up the entries of CHANGE:
             //
-            CLEARD(Arg(&_i1, 9), change);
+            CLEARD(Arg(&__i1, 9), change);
 
             change[axis3_value - 1] = 1.0;
             change[axis2_value + 2] = 1.0;
@@ -1150,7 +1150,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 84480 /* "M2EUL" */, 5);
+        _CHKOUT_core(__text + 84480 /* "M2EUL" */, 5);
         return;
     }
 
@@ -1158,14 +1158,14 @@ public unsafe partial class SpiceLib
     private void _M2EUL_scoped(double* r, int* axis3, int* axis2, int* axis1, double* angle3, double* angle2, double* angle1)
     {
         // M2EUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2EUL_core(r, axis3, axis2, axis1, angle3, angle2, angle1);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

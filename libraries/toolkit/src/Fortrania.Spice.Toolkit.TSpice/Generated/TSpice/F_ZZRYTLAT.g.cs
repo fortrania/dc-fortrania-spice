@@ -33,15 +33,15 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRYTLAT()
     {
-        byte* _state = _stateMemory.Allocate(296);
-        double* x = (double*)(_state + 168);
-        double* y = (double*)(_state + 240);
-        double* z = (double*)(_state + 264);
+        byte* __state = _stateMemory.Allocate(296);
+        double* x = (double*)(__state + 168);
+        double* y = (double*)(__state + 240);
+        double* z = (double*)(__state + 264);
         x[0] = 1.0;
         y[1] = 1.0;
         z[2] = 1.0;
-        _state_F_ZZRYTLAT = _state;
-        return _state;
+        _state_F_ZZRYTLAT = __state;
+        return __state;
     }
 
     // $Procedure F_ZZRYTLAT ( ZZRYTLAT tests )
@@ -174,42 +174,42 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-11;
         const double polmrg = 1E-08;
-        byte* _state = _state_F_ZZRYTLAT;
-        if (_state == null)
+        byte* __state = _state_F_ZZRYTLAT;
+        if (__state == null)
         {
-            _state = _load_F_ZZRYTLAT();
+            __state = _load_F_ZZRYTLAT();
         }
-        double* bounds = (double*)(_state + 0);
-        double* lat = (double*)(_state + 48);
-        double* lon = (double*)(_state + 56);
-        double* mag = (double*)(_state + 64);
-        double* margin = (double*)(_state + 72);
-        double* midlat = (double*)(_state + 80);
-        double* midlon = (double*)(_state + 88);
-        double* midr = (double*)(_state + 96);
-        double* r = (double*)(_state + 104);
-        double* raydir = (double*)(_state + 112);
-        double* tol = (double*)(_state + 136);
-        double* vertex = (double*)(_state + 144);
-        double* x = (double*)(_state + 168);
-        double* xpt = (double*)(_state + 192);
-        double* xxpt = (double*)(_state + 216);
-        double* y = (double*)(_state + 240);
-        double* z = (double*)(_state + 264);
-        int* nxpts = (int*)(_state + 288);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* bounds = (double*)(__state + 0);
+        double* lat = (double*)(__state + 48);
+        double* lon = (double*)(__state + 56);
+        double* mag = (double*)(__state + 64);
+        double* margin = (double*)(__state + 72);
+        double* midlat = (double*)(__state + 80);
+        double* midlon = (double*)(__state + 88);
+        double* midr = (double*)(__state + 96);
+        double* r = (double*)(__state + 104);
+        double* raydir = (double*)(__state + 112);
+        double* tol = (double*)(__state + 136);
+        double* vertex = (double*)(__state + 144);
+        double* x = (double*)(__state + 168);
+        double* xpt = (double*)(__state + 192);
+        double* xxpt = (double*)(__state + 216);
+        double* y = (double*)(__state + 240);
+        double* z = (double*)(__state + 264);
+        int* nxpts = (int*)(__state + 288);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 562832 /* "F_ZZRYTLAT" */, 10);
+        _TestUtil.TOPEN(__text + 562832 /* "F_ZZRYTLAT" */, 10);
 
         // ***********************************************************************
         //
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562848 /* "Hit on north polar cap. Margin = 0." */, 35);
+        _TestUtil.TCASE(__text + 562848 /* "Hit on north polar cap. Margin = 0." */, 35);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -238,28 +238,28 @@ public unsafe partial class TSpiceMain
         bounds[4] = 3000.0;
         bounds[5] = 3000.0 + 50;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &bounds[5], xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &bounds[5], xxpt);
 
         *margin = 0.0;
 
         *mag = 10000000000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562888 /* "Hit on south polar cap. Margin = 0." */, 35);
+        _TestUtil.TCASE(__text + 562888 /* "Hit on south polar cap. Margin = 0." */, 35);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -270,28 +270,28 @@ public unsafe partial class TSpiceMain
         bounds[4] = 3000.0;
         bounds[5] = 3000.0 + 50;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -bounds[5]), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -bounds[5]), xxpt);
 
         *margin = 0.0;
 
         *mag = 10000000000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562928 /* "Small element in northern hemisphere. Vertex is inside element. Margin = 0." */, 75);
+        _TestUtil.TCASE(__text + 562928 /* "Small element in northern hemisphere. Vertex is inside element. Margin = 0." */, 75);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -314,21 +314,21 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VEQU(xxpt, vertex);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563008 /* "Small element in northern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(__text + 563008 /* "Small element in northern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -354,18 +354,18 @@ public unsafe partial class TSpiceMain
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563112 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
+        _TestUtil.TCASE(__text + 563112 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -385,24 +385,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VSCL(Arg(&_d1, -*mag), xxpt, vertex);
+        _SpiceLib.VSCL(Arg(&__d1, -*mag), xxpt, vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563216 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
+        _TestUtil.TCASE(__text + 563216 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -422,24 +422,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VEQU(xxpt, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563320 /* "Small element in northern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(__text + 563320 /* "Small element in northern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -459,24 +459,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VSCL(Arg(&_d1, -*mag), xxpt, vertex);
+        _SpiceLib.VSCL(Arg(&__d1, -*mag), xxpt, vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563424 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 563424 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
 
         //
         // This case produces a single intercept of the ray with
@@ -500,24 +500,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563512 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Intercept is second solution. Margin = 0." */, 111);
+        _TestUtil.TCASE(__text + 563512 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Intercept is second solution. Margin = 0." */, 111);
 
         //
         // This case produces a single intercept of the ray with
@@ -551,24 +551,24 @@ public unsafe partial class TSpiceMain
         // ray hit the upper latitude cone once at pi radians away
         // from XXPT, then hit again at XXPT.
         //
-        _SpiceLib.LATREC(mag, midlon, Arg(&_d1, -(_SpiceLib.PI() / 5)), raydir);
+        _SpiceLib.LATREC(mag, midlon, Arg(&__d1, -(_SpiceLib.PI() / 5)), raydir);
         _SpiceLib.VSUB(xxpt, raydir, vertex);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563624 /* "Small element in northern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 563624 /* "Small element in northern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -588,19 +588,19 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -615,7 +615,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563712 /* "Small element in northern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 563712 /* "Small element in northern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -635,24 +635,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VEQU(y, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563800 /* "Small element in northern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 563800 /* "Small element in northern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -672,19 +672,19 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VEQU(x, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // The following tests use a volume element with a longitude extent
@@ -696,7 +696,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563888 /* "Small element in southern hemisphere. Vertex is inside element. Margin = 0." */, 75);
+        _TestUtil.TCASE(__text + 563888 /* "Small element in southern hemisphere. Vertex is inside element. Margin = 0." */, 75);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -719,21 +719,21 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VEQU(xxpt, vertex);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563968 /* "Small element in southern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(__text + 563968 /* "Small element in southern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -759,18 +759,18 @@ public unsafe partial class TSpiceMain
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564072 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
+        _TestUtil.TCASE(__text + 564072 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -790,24 +790,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VSCL(Arg(&_d1, -*mag), xxpt, vertex);
+        _SpiceLib.VSCL(Arg(&__d1, -*mag), xxpt, vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564176 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
+        _TestUtil.TCASE(__text + 564176 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -827,24 +827,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VEQU(xxpt, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564280 /* "Small element in southern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(__text + 564280 /* "Small element in southern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -864,24 +864,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VSCL(Arg(&_d1, -*mag), xxpt, vertex);
+        _SpiceLib.VSCL(Arg(&__d1, -*mag), xxpt, vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564384 /* "Small element in southern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 564384 /* "Small element in southern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -901,24 +901,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564472 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 564472 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -938,24 +938,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564560 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Intercept is second solution. Margin = 0." */, 111);
+        _TestUtil.TCASE(__text + 564560 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Intercept is second solution. Margin = 0." */, 111);
 
         //
         // This case produces a single intercept of the ray with
@@ -989,19 +989,19 @@ public unsafe partial class TSpiceMain
         // ray hit the lower latitude cone once at pi radians away
         // from XXPT, then hit again at XXPT.
         //
-        _SpiceLib.LATREC(mag, midlon, Arg(&_d1, -(_SpiceLib.PI() / 5)), raydir);
+        _SpiceLib.LATREC(mag, midlon, Arg(&__d1, -(_SpiceLib.PI() / 5)), raydir);
         _SpiceLib.VSUB(xxpt, raydir, vertex);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1016,7 +1016,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564672 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 564672 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1036,24 +1036,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VEQU(y, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564760 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(__text + 564760 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1073,19 +1073,19 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VEQU(x, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         //
@@ -1097,7 +1097,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564848 /* "Small element with southern boundary on the equator. Margin = 0." */, 64);
+        _TestUtil.TCASE(__text + 564848 /* "Small element with southern boundary on the equator. Margin = 0." */, 64);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1117,24 +1117,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564920 /* "Small element with northern boundary on the equator. Margin = 0." */, 64);
+        _TestUtil.TCASE(__text + 564920 /* "Small element with northern boundary on the equator. Margin = 0." */, 64);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1154,24 +1154,24 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564992 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +X axis." */, 74);
+        _TestUtil.TCASE(__text + 564992 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +X axis." */, 74);
 
         bounds[0] = -_SpiceLib.PI();
         bounds[1] = _SpiceLib.PI();
@@ -1185,26 +1185,26 @@ public unsafe partial class TSpiceMain
         *r = bounds[5];
         *midlat = (bounds[2] + bounds[3]) / 2;
 
-        _SpiceLib.LATREC(r, Arg(&_d1, 0.0), midlat, xxpt);
+        _SpiceLib.LATREC(r, Arg(&__d1, 0.0), midlat, xxpt);
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, x, vertex);
         _SpiceLib.VMINUS(x, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565072 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Y axis." */, 74);
+        _TestUtil.TCASE(__text + 565072 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Y axis." */, 74);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -1222,26 +1222,26 @@ public unsafe partial class TSpiceMain
         xxpt[1] = Math.Sqrt(*r * *r - Pow((*r - 1.0), 2));
         xxpt[2] = 0.0;
 
-        _SpiceLib.LATREC(r, Arg(&_d1, 0.0), midlat, xxpt);
+        _SpiceLib.LATREC(r, Arg(&__d1, 0.0), midlat, xxpt);
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VMINUS(y, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565152 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Z axis." */, 74);
+        _TestUtil.TCASE(__text + 565152 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Z axis." */, 74);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -1259,26 +1259,26 @@ public unsafe partial class TSpiceMain
         xxpt[1] = 0.0;
         xxpt[2] = Math.Sqrt(*r * *r - Pow((*r - 1.0), 2));
 
-        _SpiceLib.LATREC(r, Arg(&_d1, 0.0), midlat, xxpt);
+        _SpiceLib.LATREC(r, Arg(&__d1, 0.0), midlat, xxpt);
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(y, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565232 /* "Small element with wrap-around longitude. Margin = 0. Hit on west (left) longitude boundary." */, 92);
+        _TestUtil.TCASE(__text + 565232 /* "Small element with wrap-around longitude. Margin = 0. Hit on west (left) longitude boundary." */, 92);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -1297,22 +1297,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VEQU(x, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565328 /* "Small element with wrap-around longitude. Margin = 0. Hit on east (right) longitude boundary." */, 93);
+        _TestUtil.TCASE(__text + 565328 /* "Small element with wrap-around longitude. Margin = 0. Hit on east (right) longitude boundary." */, 93);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -1331,17 +1331,17 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VEQU(x, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         //
@@ -1359,7 +1359,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565424 /* "Small element in northern hemisphere. Vertex is inside element. Margin > 0. Interior case." */, 90);
+        _TestUtil.TCASE(__text + 565424 /* "Small element in northern hemisphere. Vertex is inside element. Margin > 0. Interior case." */, 90);
 
         *margin = 1E-08;
 
@@ -1381,21 +1381,21 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VEQU(xxpt, vertex);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565520 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 565520 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1422,18 +1422,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565648 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 565648 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1447,14 +1447,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565776 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond east longitude boundary." */, 152);
+        _TestUtil.TCASE(__text + 565776 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond east longitude boundary." */, 152);
 
         *margin = 1E-08;
 
@@ -1481,18 +1481,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565936 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond east longitude boundary." */, 152);
+        _TestUtil.TCASE(__text + 565936 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond east longitude boundary." */, 152);
 
         *margin = 1E-08;
 
@@ -1519,14 +1519,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566096 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 566096 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1553,18 +1553,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566224 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond west longitude boundary." */, 152);
+        _TestUtil.TCASE(__text + 566224 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond west longitude boundary." */, 152);
 
         *margin = 1E-08;
 
@@ -1591,18 +1591,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566384 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond west longitude boundary." */, 152);
+        _TestUtil.TCASE(__text + 566384 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond west longitude boundary." */, 152);
 
         *lon = bounds[0] - (*margin * 2);
 
@@ -1614,14 +1614,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566544 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 566544 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1648,18 +1648,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566672 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 566672 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -1671,14 +1671,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566800 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 566800 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1705,18 +1705,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566928 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 566928 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -1728,14 +1728,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567056 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 567056 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1762,18 +1762,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567184 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 124);
+        _TestUtil.TCASE(__text + 567184 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 124);
 
         *lat = bounds[2] - (*margin * 2);
 
@@ -1785,9 +1785,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // The following cases deal with hits on longitude boundaries.
@@ -1799,7 +1799,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567312 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 567312 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -1822,22 +1822,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VMINUS(y, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567448 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 567448 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
 
         *lat = bounds[2] - (*margin * 2);
 
@@ -1845,18 +1845,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VMINUS(y, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567584 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 567584 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -1885,22 +1885,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567720 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 567720 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -1908,18 +1908,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567856 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 567856 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There is no possibility of a hit
@@ -1929,7 +1929,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567992 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 567992 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -1958,18 +1958,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568128 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 568128 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -1998,22 +1998,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568264 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 568264 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Pick a radius value that makes it easy to miss the inner
@@ -2029,13 +2029,13 @@ public unsafe partial class TSpiceMain
         //
         *mag = 1.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         //        WEST LONGITUDE
@@ -2048,7 +2048,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568400 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 568400 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2071,22 +2071,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VEQU(y, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568536 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 568536 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
 
         *lat = bounds[2] - (*margin * 2);
 
@@ -2094,18 +2094,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VEQU(y, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568672 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 568672 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2134,22 +2134,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568808 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 568808 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -2157,18 +2157,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568944 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 568944 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There is no possibility of a hit
@@ -2178,7 +2178,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569080 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 569080 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2207,18 +2207,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569216 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 569216 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2247,22 +2247,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569352 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 569352 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Pick a radius value that makes it easy to miss the inner
@@ -2278,13 +2278,13 @@ public unsafe partial class TSpiceMain
         //
         *mag = 1.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), y, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), y, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // The following cases deal with hits on latitude boundaries.
@@ -2300,7 +2300,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569488 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 569488 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2323,22 +2323,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569624 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 569624 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2348,18 +2348,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569760 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 569760 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2382,22 +2382,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569896 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 569896 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2407,18 +2407,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570032 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 570032 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -2427,7 +2427,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570168 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 570168 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2456,18 +2456,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570304 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 570304 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2490,22 +2490,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570440 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 570440 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2532,13 +2532,13 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // SOUTHERN HEMISPHERE
@@ -2550,7 +2550,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570576 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 570576 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2573,22 +2573,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570712 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 570712 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2598,18 +2598,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570848 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 570848 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2632,22 +2632,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570984 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 570984 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2657,18 +2657,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571120 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 571120 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -2677,7 +2677,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571256 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 571256 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2704,19 +2704,19 @@ public unsafe partial class TSpiceMain
         // Choose the ray direction so that the ray skims past the
         // volume element.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), raydir, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), raydir, vertex);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571392 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 571392 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2739,22 +2739,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571528 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 571528 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2777,13 +2777,13 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         //
@@ -2798,7 +2798,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571664 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 571664 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2821,22 +2821,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571800 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 571800 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *lon = bounds[0] - (*margin * 2);
 
@@ -2844,18 +2844,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571936 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 571936 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2878,22 +2878,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572072 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 572072 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *lon = bounds[1] + (*margin * 2);
 
@@ -2901,18 +2901,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572208 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 572208 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -2921,7 +2921,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572344 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 572344 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2948,19 +2948,19 @@ public unsafe partial class TSpiceMain
         // Choose the ray direction so that the ray skims past the
         // volume element.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), raydir, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), raydir, vertex);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572480 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 572480 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2983,22 +2983,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572616 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 572616 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Choose R to ensure a miss.
@@ -3013,13 +3013,13 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         //
@@ -3033,7 +3033,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572752 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 572752 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3056,22 +3056,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572888 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 572888 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *lon = bounds[0] - (*margin * 2);
 
@@ -3079,18 +3079,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573024 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 573024 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3113,22 +3113,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573160 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 573160 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *lon = bounds[1] + (*margin * 2);
 
@@ -3136,18 +3136,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573296 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 573296 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -3156,7 +3156,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573432 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 573432 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -3179,18 +3179,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573568 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 573568 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -3204,22 +3204,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), x, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), x, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573704 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(__text + 573704 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Choose R to ensure a miss.
@@ -3234,13 +3234,13 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         //
@@ -3253,7 +3253,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573840 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 573840 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3274,22 +3274,22 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, lon, midlat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574040 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 574040 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3310,18 +3310,18 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, lon, midlat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574240 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 574240 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3342,22 +3342,22 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, lon, midlat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574440 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 574440 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3378,18 +3378,18 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, lon, midlat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574640 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 574640 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3410,22 +3410,22 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, midlon, lat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574840 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 574840 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3446,18 +3446,18 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, midlon, lat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575040 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 575040 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3478,22 +3478,22 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, midlon, lat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575240 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(__text + 575240 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3514,18 +3514,18 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.LATREC(r, midlon, lat, xxpt);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575440 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 575440 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3553,18 +3553,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575648 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 575648 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlat = (bounds[2] + bounds[3]) / 2;
 
@@ -3581,14 +3581,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575856 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 575856 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3615,18 +3615,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576064 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 576064 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlat = (bounds[2] + bounds[3]) / 2;
 
@@ -3642,14 +3642,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576272 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 576272 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3676,18 +3676,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576480 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 576480 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlon = (bounds[0] + bounds[1]) / 2;
 
@@ -3703,14 +3703,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576688 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 576688 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3737,18 +3737,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576896 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(__text + 576896 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlon = (bounds[0] + bounds[1]) / 2;
 
@@ -3764,9 +3764,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         //
@@ -3783,7 +3783,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577104 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 577104 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3810,18 +3810,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577240 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is below north latitude boundary, but above high latitude limit. Longitude is off by pi radians." */, 197);
+        _TestUtil.TCASE(__text + 577240 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is below north latitude boundary, but above high latitude limit. Longitude is off by pi radians." */, 197);
 
         *margin = 1E-08;
 
@@ -3848,18 +3848,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577440 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is below north latitude boundary, and below high latitude limit. Longitude is off by pi radians." */, 197);
+        _TestUtil.TCASE(__text + 577440 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is below north latitude boundary, and below high latitude limit. Longitude is off by pi radians." */, 197);
 
         *margin = 1E-08;
 
@@ -3886,14 +3886,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577640 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(__text + 577640 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3920,18 +3920,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577776 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is above south latitude boundary, but below low latitude limit. Longitude is off by pi radians." */, 196);
+        _TestUtil.TCASE(__text + 577776 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is above south latitude boundary, but below low latitude limit. Longitude is off by pi radians." */, 196);
 
         *margin = 1E-08;
 
@@ -3958,18 +3958,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577976 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is above south latitude boundary, and above low latitude limit. Longitude is off by pi radians." */, 196);
+        _TestUtil.TCASE(__text + 577976 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is above south latitude boundary, and above low latitude limit. Longitude is off by pi radians." */, 196);
 
         *margin = 1E-08;
 
@@ -3996,14 +3996,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578176 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on +Z axis; ray points in -Z direction." */, 109);
+        _TestUtil.TCASE(__text + 578176 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on +Z axis; ray points in -Z direction." */, 109);
 
         *margin = 1E-08;
 
@@ -4018,36 +4018,36 @@ public unsafe partial class TSpiceMain
 
         *mag = 10000000000.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &bounds[5], xxpt);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), mag, vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &bounds[5], xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), mag, vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578288 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on -Z axis; ray points in +Z direction." */, 109);
+        _TestUtil.TCASE(__text + 578288 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on -Z axis; ray points in +Z direction." */, 109);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -bounds[5]), xxpt);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -*mag), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -bounds[5]), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -*mag), vertex);
         _SpiceLib.VSUB(xxpt, vertex, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // The following cases deal with hits near the poles but outside
@@ -4060,7 +4060,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578400 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
+        _TestUtil.TCASE(__text + 578400 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
 
         *margin = 1E-08;
 
@@ -4081,22 +4081,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578528 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
+        _TestUtil.TCASE(__text + 578528 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
@@ -4106,18 +4106,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578656 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
+        _TestUtil.TCASE(__text + 578656 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
 
         *margin = 1E-08;
 
@@ -4138,22 +4138,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578784 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
+        _TestUtil.TCASE(__text + 578784 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
@@ -4163,13 +4163,13 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, mag, z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, mag, z, vertex);
         _SpiceLib.VMINUS(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // LOW LATITUDE, OUTER SPHERE
@@ -4178,7 +4178,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578912 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
+        _TestUtil.TCASE(__text + 578912 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
 
         *margin = 1E-08;
 
@@ -4199,22 +4199,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579040 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
+        _TestUtil.TCASE(__text + 579040 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;
@@ -4224,18 +4224,18 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579168 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
+        _TestUtil.TCASE(__text + 579168 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
 
         *margin = 1E-08;
 
@@ -4256,22 +4256,22 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579296 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
+        _TestUtil.TCASE(__text + 579296 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;
@@ -4281,13 +4281,13 @@ public unsafe partial class TSpiceMain
 
         *mag = 1000.0;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -*mag), z, vertex);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -*mag), z, vertex);
         _SpiceLib.VEQU(z, raydir);
 
         _SpiceLib.ZZRYTLAT(vertex, raydir, bounds, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         // ***********************************************************************
         //

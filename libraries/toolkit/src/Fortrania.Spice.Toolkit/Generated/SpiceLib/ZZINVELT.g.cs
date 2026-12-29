@@ -275,7 +275,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
@@ -290,14 +290,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 226776 /* "ZZINVELT" */, 8);
+        CHKIN(__text + 226776 /* "ZZINVELT" */, 8);
 
         if (*margin < 0.0)
         {
-            SETMSG(_text + 226560 /* "Margin must be non-negative but was #." */, 38);
-            ERRDP(_text + 992 /* "#" */, 1, margin);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 226776 /* "ZZINVELT" */, 8);
+            SETMSG(__text + 226560 /* "Margin must be non-negative but was #." */, 38);
+            ERRDP(__text + 992 /* "#" */, 1, margin);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 226776 /* "ZZINVELT" */, 8);
             return;
         }
 
@@ -319,15 +319,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 226792 /* "Coordinate system code # was not recognized." */, 44);
-            ERRINT(_text + 992 /* "#" */, 1, corsys);
+            SETMSG(__text + 226792 /* "Coordinate system code # was not recognized." */, 44);
+            ERRINT(__text + 992 /* "#" */, 1, corsys);
             corsys_value = *corsys;
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            CHKOUT(_text + 226776 /* "ZZINVELT" */, 8);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            CHKOUT(__text + 226776 /* "ZZINVELT" */, 8);
             return;
         }
 
-        CHKOUT(_text + 226776 /* "ZZINVELT" */, 8);
+        CHKOUT(__text + 226776 /* "ZZINVELT" */, 8);
         return;
     }
 }

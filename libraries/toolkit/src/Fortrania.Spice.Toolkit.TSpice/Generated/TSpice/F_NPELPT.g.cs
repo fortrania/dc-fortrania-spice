@@ -170,36 +170,36 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
         const int nrandm = 5000;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[664];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[664];
+            __locals = __onStack;
         }
-        byte* title = _locals + 264;
-        double* center = (double*)_locals;
+        byte* title = __locals + 264;
+        double* center = (double*)__locals;
         double dist = 0;
-        double* ellips = (double*)(_locals + 24);
-        double* point = (double*)(_locals + 96);
-        double* pnear = (double*)(_locals + 120);
+        double* ellips = (double*)(__locals + 24);
+        double* point = (double*)(__locals + 96);
+        double* pnear = (double*)(__locals + 120);
         double sfactr = 0;
-        double* smajor = (double*)(_locals + 144);
-        double* sminor = (double*)(_locals + 168);
-        double* v1 = (double*)(_locals + 192);
-        double* v2 = (double*)(_locals + 216);
+        double* smajor = (double*)(__locals + 144);
+        double* sminor = (double*)(__locals + 168);
+        double* v1 = (double*)(__locals + 192);
+        double* v2 = (double*)(__locals + 216);
         double xdist = 0;
-        double* xpt = (double*)(_locals + 240);
+        double* xpt = (double*)(__locals + 240);
         int i = 0;
         int j = 0;
         int seed = 0;
         int valpt = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Saved values
@@ -249,7 +249,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 260456 /* "F_NPELPT" */, 8);
+        _TestUtil.TOPEN(__text + 260456 /* "F_NPELPT" */, 8);
 
         //
         //     Run some simple tests where the correct results can be
@@ -258,18 +258,18 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 400, _text + 260472 /* "Ellipse is unit circle in x-y plane.  Point is (1,0,1)" */, 54);
-        _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
+        Assign(title, 400, __text + 260472 /* "Ellipse is unit circle in x-y plane.  Point is (1,0,1)" */, 54);
+        _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
         _TestUtil.TCASE(title, 400);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), point);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
         _SpiceLib.CGV2EL(center, v1, v2, ellips);
 
         _SpiceLib.NPELPT(point, ellips, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test results.
@@ -277,49 +277,49 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VEQU(v1, xpt);
         xdist = 1.0;
 
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 3432 /* "~" */, 1, &xdist, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 3432 /* "~" */, 1, &xdist, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 400, _text + 260528 /* "Ellipse is unit circle in z=5 plane.  Point is (4,0,1)" */, 54);
-        _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
+        Assign(title, 400, __text + 260528 /* "Ellipse is unit circle in z=5 plane.  Point is (4,0,1)" */, 54);
+        _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
         _TestUtil.TCASE(title, 400);
 
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), point);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), center);
         _SpiceLib.CGV2EL(center, v1, v2, ellips);
 
         _SpiceLib.NPELPT(point, ellips, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test results.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), xpt);
         xdist = 5.0;
 
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 3432 /* "~" */, 1, &xdist, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 3432 /* "~" */, 1, &xdist, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 400, _text + 260584 /* "Ellipse is unit circle in z=5 plane.  Point is (0,0,5)" */, 54);
-        _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
+        Assign(title, 400, __text + 260584 /* "Ellipse is unit circle in z=5 plane.  Point is (0,0,5)" */, 54);
+        _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
         _TestUtil.TCASE(title, 400);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), point);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), center);
         _SpiceLib.CGV2EL(center, v1, v2, ellips);
 
         _SpiceLib.NPELPT(point, ellips, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test results.
@@ -330,7 +330,7 @@ public unsafe partial class TSpiceMain
         //
         valpt = _T_ISNPEL_core(point, ellips, pnear, &dist, ok) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 260640 /* "Is near point on ellipse?" */, 25, &valpt, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 260640 /* "Is near point on ellipse?" */, 25, &valpt, Arg(&__i1, 1), ok);
 
         //
         // Now for some more difficult cases.  We'll generate the ellipses
@@ -355,52 +355,52 @@ public unsafe partial class TSpiceMain
             //
             // Get a scale factor.
             //
-            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -290.0), Arg(&_d2, 290.0), &seed));
+            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -290.0), Arg(&__d2, 290.0), &seed));
 
             //
             // Make up ellipse vectors.
             //
             for (j = 1; j <= 3; j += 1)
             {
-                center[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-                v1[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-                v2[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+                center[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+                v1[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+                v2[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
             }
 
             //
             // Pack the ellipse.
             //
             _SpiceLib.CGV2EL(center, v1, v2, ellips);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the semi-axes of this ellipse.
             //
             _SpiceLib.SAELGV(v1, v2, smajor, sminor);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // We also need a point.
             //
-            point[0] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            point[1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            point[2] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            point[0] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            point[1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            point[2] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-            Assign(title, 400, _text + 260672 /* "NPELPT Random case #.  CENTER = (#, #, #); V1 = (#, #, #); V2 = (#, #, #); POINT = (#, #, #)" */, 92);
+            Assign(title, 400, __text + 260672 /* "NPELPT Random case #.  CENTER = (#, #, #); V1 = (#, #, #); V2 = (#, #, #); POINT = (#, #, #)" */, 92);
 
-            _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &center[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &center[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &center[2], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &v1[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &v1[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &v1[2], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &v2[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &v2[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &v2[2], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &point[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &point[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &point[2], Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &center[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &center[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &center[2], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &v1[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &v1[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &v1[2], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &v2[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &v2[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &v2[2], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &point[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &point[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &point[2], Arg(&__i1, 14), title, 400);
 
             _TestUtil.TCASE(title, 400);
 
@@ -408,14 +408,14 @@ public unsafe partial class TSpiceMain
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.NPELPT(point, ellips, pnear, &dist);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Make sure point we found lies on the ellipse.
             //
             valpt = _T_ISNPEL_core(point, ellips, pnear, &dist, ok) ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 260640 /* "Is near point on ellipse?" */, 25, &valpt, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 260640 /* "Is near point on ellipse?" */, 25, &valpt, Arg(&__i1, 1), ok);
         }
 
         //
@@ -425,24 +425,24 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 260768 /* "NPELPT: ellipse has one zero-length axis." */, 41);
+        _TestUtil.TCASE(__text + 260768 /* "NPELPT: ellipse has one zero-length axis." */, 41);
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 3), point);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 3), point);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 2.0), Arg(&_d3, 2.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 2.0), Arg(&__d3, 2.0), center);
         _SpiceLib.CGV2EL(center, v1, v2, ellips);
 
         _SpiceLib.NPELPT(point, ellips, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
 
         //
         // Swap the semi-axes and repeat.
         //
         _SpiceLib.CGV2EL(center, v2, v1, ellips);
         _SpiceLib.NPELPT(point, ellips, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
 
         //
         // Close out the test family.
@@ -455,14 +455,14 @@ public unsafe partial class TSpiceMain
     private void _F_NPELPT_scoped(int* ok)
     {
         // F_NPELPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_NPELPT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

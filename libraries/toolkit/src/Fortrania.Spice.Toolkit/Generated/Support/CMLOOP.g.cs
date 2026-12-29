@@ -33,13 +33,13 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CMLOOP()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(6408);
-        byte* spcial = _state + 6392;
-        Assign(spcial, 8, _text + 48 /* " " */, 1);
-        Assign(spcial + 8, 8, _text + 1304 /* "?" */, 1);
-        _state_CMLOOP = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(6408);
+        byte* spcial = __state + 6392;
+        Assign(spcial, 8, __text + 48 /* " " */, 1);
+        Assign(spcial + 8, 8, __text + 1304 /* "?" */, 1);
+        _state_CMLOOP = __state;
+        return __state;
     }
 
     // $Proceedure CMLOOP ( Command line loop )
@@ -300,33 +300,33 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsp = 2;
-        byte* _state = _state_CMLOOP;
-        if (_state == null)
+        byte* __state = _state_CMLOOP;
+        if (__state == null)
         {
-            _state = _load_CMLOOP();
+            __state = _load_CMLOOP();
         }
-        byte* usenam = _state + 0;
-        byte* errflg = _state + 256;
-        int* dolog = (int*)(_state + 288);
-        byte* commnd = _state + 296;
-        byte* com2do = _state + 1320;
-        byte* error = _state + 2344;
-        int* problm = (int*)(_state + 5864);
-        byte* sstyle = _state + 5872;
-        byte* lstyle = _state + 5992;
-        byte* vstyle = _state + 6112;
-        byte* hstyle = _state + 6232;
-        int* from = (int*)(_state + 6352);
-        int* l = (int*)(_state + 6356);
-        int* rest = (int*)(_state + 6360);
-        int* log = (int*)(_state + 6364);
-        int* trap = (int*)(_state + 6380);
-        int* hit = (int*)(_state + 6384);
-        byte* spcial = _state + 6392;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* usenam = __state + 0;
+        byte* errflg = __state + 256;
+        int* dolog = (int*)(__state + 288);
+        byte* commnd = __state + 296;
+        byte* com2do = __state + 1320;
+        byte* error = __state + 2344;
+        int* problm = (int*)(__state + 5864);
+        byte* sstyle = __state + 5872;
+        byte* lstyle = __state + 5992;
+        byte* vstyle = __state + 6112;
+        byte* hstyle = __state + 6232;
+        int* from = (int*)(__state + 6352);
+        int* l = (int*)(__state + 6356);
+        int* rest = (int*)(__state + 6360);
+        int* log = (int*)(__state + 6364);
+        int* trap = (int*)(__state + 6380);
+        int* hit = (int*)(__state + 6384);
+        byte* spcial = __state + 6392;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int from_value = *from;
         int l_value = *l;
@@ -343,17 +343,17 @@ public unsafe partial class Support
         //
         // First, set up the SPICELIB error handling.
         //
-        Assign(error, 1760, _text + 48 /* " " */, 1);
-        Assign(error + 1 * 1760, 1760, _text + 48 /* " " */, 1);
-        Assign(commnd, 1024, _text + 48 /* " " */, 1);
+        Assign(error, 1760, __text + 48 /* " " */, 1);
+        Assign(error + 1 * 1760, 1760, __text + 48 /* " " */, 1);
+        Assign(commnd, 1024, __text + 48 /* " " */, 1);
 
         log[0] = 0;
         log[1] = 0;
         log[2] = 1;
         log[3] = 1;
 
-        _SpiceLib.ERRACT(_text + 2816 /* "SET" */, 3, _text + 2824 /* "RETURN" */, 6);
-        _SpiceLib.ERRDEV(_text + 2816 /* "SET" */, 3, _text + 2832 /* "NULL" */, 4);
+        _SpiceLib.ERRACT(__text + 2816 /* "SET" */, 3, __text + 2824 /* "RETURN" */, 6);
+        _SpiceLib.ERRDEV(__text + 2816 /* "SET" */, 3, __text + 2832 /* "NULL" */, 4);
 
         //
         // Set the prompt for the program.
@@ -364,22 +364,22 @@ public unsafe partial class Support
         // The following styles are for reporting errors to the
         // screen and log file respectively.
         //
-        TRNLAT(_text + 2840 /* "ERRFLAG" */, 7, errflg, 32);
+        TRNLAT(__text + 2840 /* "ERRFLAG" */, 7, errflg, 32);
 
-        Concat(sstyle, 120).Add(_text + 2848 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG " */, 38).Add(errflg, 32).Pad();
+        Concat(sstyle, 120).Add(__text + 2848 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG " */, 38).Add(errflg, 32).Pad();
 
-        Concat(lstyle, 120).Add(_text + 2848 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG " */, 38).Add(delim, 1).Add(errflg, QRTRIM(errflg, 32)).Add(_text + 2888 /* " LEADER " */, 8).Add(delim, 1).Add(_text + 2904 /* "-- LEFT 1 RIGHT 72 " */, 19).Pad();
+        Concat(lstyle, 120).Add(__text + 2848 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG " */, 38).Add(delim, 1).Add(errflg, QRTRIM(errflg, 32)).Add(__text + 2888 /* " LEADER " */, 8).Add(delim, 1).Add(__text + 2904 /* "-- LEFT 1 RIGHT 72 " */, 19).Pad();
 
         //
         // The following styles will be used for logging of
         // commands and for commenting them out.
         //
-        Assign(vstyle, 120, _text + 2928 /* "LEFT 1 RIGHT 78 " */, 16);
-        Concat(hstyle, 120).Add(_text + 2952 /* "LEFT 1 RIGHT 78 LEADER " */, 23).Add(delim, 1).Add(_text + 2976 /* "-- " */, 3).Pad();
+        Assign(vstyle, 120, __text + 2928 /* "LEFT 1 RIGHT 78 " */, 16);
+        Concat(hstyle, 120).Add(__text + 2952 /* "LEFT 1 RIGHT 78 LEADER " */, 23).Add(delim, 1).Add(__text + 2976 /* "-- " */, 3).Pad();
 
         NSPSTY(sstyle, 120, lstyle, 120);
         NSPLGS(vstyle, 120, hstyle, 120, delim, delim_len);
-        NSPSLR(Arg(&_i1, 1), Arg(&_i2, 78));
+        NSPSLR(Arg(&__i1, 1), Arg(&__i2, 78));
 
         //
         // See whether or not a log file should be used and if so
@@ -475,7 +475,7 @@ public unsafe partial class Support
                 *l = l_value;
                 *rest = rest_value;
                 *trap = trap_value;
-                NSPLOG(com2do, 1024, Arg(&_i1, 0));
+                NSPLOG(com2do, 1024, Arg(&__i1, 0));
                 from_value = *from;
                 l_value = *l;
                 rest_value = *rest;
@@ -556,7 +556,7 @@ public unsafe partial class Support
                 l_value = _SpiceLib.LTRIM(commnd, 1024);
                 rest_value = QRTRIM(commnd, 1024) + 1;
 
-                if (_SpiceLib.ISRCHC(commnd + l_value - 1, rest_value - l_value + 1, Arg(&_i1, nsp), spcial, 8) == 0)
+                if (_SpiceLib.ISRCHC(commnd + l_value - 1, rest_value - l_value + 1, Arg(&__i1, nsp), spcial, 8) == 0)
                 {
                     *l = l_value;
                     *rest = rest_value;
@@ -610,7 +610,7 @@ public unsafe partial class Support
                     *l = l_value;
                     *rest = rest_value;
                     *trap = trap_value;
-                    NSPLOG(com2do, 1024, Arg(&_i1, 0));
+                    NSPLOG(com2do, 1024, Arg(&__i1, 0));
                     from_value = *from;
                     l_value = *l;
                     rest_value = *rest;

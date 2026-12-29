@@ -270,12 +270,12 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int free = 0;
         int next = 0;
         int head = 0;
         int tail = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int prev_value = *prev;
         int list_value = *list;
@@ -298,32 +298,32 @@ public unsafe partial class SpiceLib
         //
         if ((prev_value > pool[10]) || (list_value < 1) || (list_value > pool[10]))
         {
-            CHKIN(_text + 82864 /* "LNKILA" */, 6);
-            SETMSG(_text + 82872 /* "PREV was #.  LIST was #. Valid range is 1 to #." */, 47);
-            ERRINT(_text + 992 /* "#" */, 1, prev);
+            CHKIN(__text + 82864 /* "LNKILA" */, 6);
+            SETMSG(__text + 82872 /* "PREV was #.  LIST was #. Valid range is 1 to #." */, 47);
+            ERRINT(__text + 992 /* "#" */, 1, prev);
             prev_value = *prev;
-            ERRINT(_text + 992 /* "#" */, 1, list);
+            ERRINT(__text + 992 /* "#" */, 1, list);
             list_value = *list;
-            ERRINT(_text + 992 /* "#" */, 1, &pool[10]);
-            SIGERR(_text + 82440 /* "SPICE(INVALIDNODE)" */, 18);
-            CHKOUT(_text + 82864 /* "LNKILA" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[10]);
+            SIGERR(__text + 82440 /* "SPICE(INVALIDNODE)" */, 18);
+            CHKOUT(__text + 82864 /* "LNKILA" */, 6);
             return;
         }
         else if ((pool[prev_value * 2 + 11] == free) || (pool[list_value * 2 + 11] == free))
         {
-            CHKIN(_text + 82864 /* "LNKILA" */, 6);
-            SETMSG(_text + 82920 /* "Node PREV: node number = #; backward pointer = #;  forward pointer = #. Node LIST: node number = #; backward pointer = #;  forward pointer = #. (\"FREE\" is #)" */, 157);
-            ERRINT(_text + 992 /* "#" */, 1, prev);
+            CHKIN(__text + 82864 /* "LNKILA" */, 6);
+            SETMSG(__text + 82920 /* "Node PREV: node number = #; backward pointer = #;  forward pointer = #. Node LIST: node number = #; backward pointer = #;  forward pointer = #. (\"FREE\" is #)" */, 157);
+            ERRINT(__text + 992 /* "#" */, 1, prev);
             prev_value = *prev;
-            ERRINT(_text + 992 /* "#" */, 1, &pool[prev_value * 2 + 11]);
-            ERRINT(_text + 992 /* "#" */, 1, &pool[prev_value * 2 + 10]);
-            ERRINT(_text + 992 /* "#" */, 1, list);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[prev_value * 2 + 11]);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[prev_value * 2 + 10]);
+            ERRINT(__text + 992 /* "#" */, 1, list);
             list_value = *list;
-            ERRINT(_text + 992 /* "#" */, 1, &pool[list_value * 2 + 11]);
-            ERRINT(_text + 992 /* "#" */, 1, &pool[list_value * 2 + 10]);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, free));
-            SIGERR(_text + 82624 /* "SPICE(UNALLOCATEDNODE)" */, 22);
-            CHKOUT(_text + 82864 /* "LNKILA" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[list_value * 2 + 11]);
+            ERRINT(__text + 992 /* "#" */, 1, &pool[list_value * 2 + 10]);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, free));
+            SIGERR(__text + 82624 /* "SPICE(UNALLOCATEDNODE)" */, 22);
+            CHKOUT(__text + 82864 /* "LNKILA" */, 6);
             return;
         }
 

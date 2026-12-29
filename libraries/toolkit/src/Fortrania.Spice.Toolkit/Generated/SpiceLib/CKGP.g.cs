@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKGP()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        int* first = (int*)(_state + 44);
+        byte* __state = _stateMemory.Allocate(48);
+        int* first = (int*)(__state + 44);
         first[0] = 1;
-        _state_CKGP = _state;
-        return _state;
+        _state_CKGP = __state;
+        return __state;
     }
 
     // $Procedure CKGP ( C-kernel, get pointing )
@@ -920,35 +920,35 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int inertl = 1;
-        byte* _state = _state_CKGP;
-        if (_state == null)
+        byte* __state = _state_CKGP;
+        if (__state == null)
         {
-            _state = _load_CKGP();
+            __state = _load_CKGP();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svref = _state + 8;
-        int* svrefr = (int*)(_state + 40);
-        int* first = (int*)(_state + 44);
-        byte* _locals = _region.Start;
+        int* svctr1 = (int*)(__state + 0);
+        byte* svref = __state + 8;
+        int* svrefr = (int*)(__state + 40);
+        int* first = (int*)(__state + 44);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[288];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[288];
+            __locals = __onStack;
         }
-        byte* segid = _locals + 248;
-        double* av = (double*)_locals;
-        double* dcd = (double*)(_locals + 24);
-        double* descr = (double*)(_locals + 40);
+        byte* segid = __locals + 248;
+        double* av = (double*)__locals;
+        double* dcd = (double*)(__locals + 24);
+        double* descr = (double*)(__locals + 40);
         double et = 0;
-        double* rot = (double*)(_locals + 80);
-        double* tmpmat = (double*)(_locals + 152);
+        double* rot = (double*)(__locals + 80);
+        double* tmpmat = (double*)(__locals + 152);
         int center = 0;
         int handle = 0;
-        int* icd = (int*)(_locals + 224);
+        int* icd = (int*)(__locals + 224);
         int refreq = 0;
         int refseg = 0;
         int sclk = 0;
@@ -959,8 +959,8 @@ public unsafe partial class SpiceLib
         int pfnd = 0;
         int sfnd = 0;
         int gotit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -974,7 +974,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 9096 /* "CKGP" */, 4);
+            _CHKIN_core(__text + 9096 /* "CKGP" */, 4);
         }
 
         //
@@ -1002,7 +1002,7 @@ public unsafe partial class SpiceLib
         //
         if (*tol < 0.0)
         {
-            _CHKOUT_core(_text + 9096 /* "CKGP" */, 4);
+            _CHKOUT_core(__text + 9096 /* "CKGP" */, 4);
             *first = first_value;
             return;
         }
@@ -1033,7 +1033,7 @@ public unsafe partial class SpiceLib
                 // Found one. If the C-matrix doesn't already rotate from the
                 // requested frame, convert it to one that does.
                 //
-                _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+                _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
                 refseg = icd[1];
 
                 //
@@ -1066,7 +1066,7 @@ public unsafe partial class SpiceLib
                         // Look up the spacecraft clock id to use to convert
                         // the output CLKOUT to ET.
                         //
-                        CKMETA(inst, _text + 208 /* "SCLK" */, 4, &sclk);
+                        CKMETA(inst, __text + 208 /* "SCLK" */, 4, &sclk);
                         SCT2E(&sclk, clkout, &et);
                     }
 
@@ -1082,7 +1082,7 @@ public unsafe partial class SpiceLib
                     //
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 9096 /* "CKGP" */, 4);
+                        _CHKOUT_core(__text + 9096 /* "CKGP" */, 4);
                         *first = first_value;
                         return;
                     }
@@ -1092,12 +1092,12 @@ public unsafe partial class SpiceLib
                     // it maps from request frame to C-matrix frame.
                     //
                     _MXM_core(cmat, rot, tmpmat);
-                    MOVED(tmpmat, Arg(&_i1, 9), cmat);
+                    MOVED(tmpmat, Arg(&__i1, 9), cmat);
                 }
 
                 *found = 1;
 
-                _CHKOUT_core(_text + 9096 /* "CKGP" */, 4);
+                _CHKOUT_core(__text + 9096 /* "CKGP" */, 4);
                 *first = first_value;
                 return;
             }
@@ -1105,7 +1105,7 @@ public unsafe partial class SpiceLib
             _CKSNS_core(&handle, descr, segid, 40, &sfnd);
         }
 
-        _CHKOUT_core(_text + 9096 /* "CKGP" */, 4);
+        _CHKOUT_core(__text + 9096 /* "CKGP" */, 4);
         *first = first_value;
         return;
     }
@@ -1114,14 +1114,14 @@ public unsafe partial class SpiceLib
     private void _CKGP_scoped(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
         // CKGP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGP_core(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -182,7 +182,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int b = 0;
         int dquote = 0;
         int e = 0;
@@ -206,17 +206,17 @@ public unsafe partial class Support
         //
         if (n_value <= 0)
         {
-            Assign(word, word_len, _text + 48 /* " " */, 1);
+            Assign(word, word_len, __text + 48 /* " " */, 1);
             *loc = 0;
             return;
         }
 
-        squote = (int)(_text + 880 /* "'" */)[0];
-        dquote = (int)(_text + 52336 /* "\"" */)[0];
+        squote = (int)(__text + 880 /* "'" */)[0];
+        dquote = (int)(__text + 52336 /* "\"" */)[0];
 
         spcial = (int)equote[0];
 
-        if (spcial == (int)(_text + 48 /* " " */)[0])
+        if (spcial == (int)(__text + 48 /* " " */)[0])
         {
             spcial = squote;
         }
@@ -228,8 +228,8 @@ public unsafe partial class Support
         oddsp = 0;
         inword = 0;
 
-        int _last1 = last;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = last;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Get the integer value of the I'th character of string.
@@ -318,7 +318,7 @@ public unsafe partial class Support
         else
         {
             *loc = 0;
-            Assign(word, word_len, _text + 48 /* " " */, 1);
+            Assign(word, word_len, __text + 48 /* " " */, 1);
         }
 
         return;

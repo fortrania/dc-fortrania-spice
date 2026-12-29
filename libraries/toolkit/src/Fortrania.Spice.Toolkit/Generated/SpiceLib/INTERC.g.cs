@@ -213,7 +213,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int apoint = 0;
         int bpoint = 0;
         int csize = 0;
@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         int bcard = 0;
         int ccard = 0;
         int over = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Set up the error processing.
@@ -230,21 +230,21 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 74752 /* "INTERC" */, 6);
+        CHKIN(__text + 74752 /* "INTERC" */, 6);
 
         //
         // Make sure output set elements are long enough.
         //
         if (c_len < Math.Max(a_len, b_len))
         {
-            SETMSG(_text + 18680 /* "Length of output cell is #.  Length required to contain result is #." */, 68);
+            SETMSG(__text + 18680 /* "Length of output cell is #.  Length required to contain result is #." */, 68);
 
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, c_len));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, Math.Max(a_len, b_len)));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, c_len));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, Math.Max(a_len, b_len)));
 
-            SIGERR(_text + 18752 /* "SPICE(ELEMENTSTOOSHORT)" */, 23);
+            SIGERR(__text + 18752 /* "SPICE(ELEMENTSTOOSHORT)" */, 23);
 
-            CHKOUT(_text + 74752 /* "INTERC" */, 6);
+            CHKOUT(__text + 74752 /* "INTERC" */, 6);
             return;
         }
 
@@ -328,11 +328,11 @@ public unsafe partial class SpiceLib
         //
         if (over > 0)
         {
-            EXCESS(&over, _text + 37688 /* "set" */, 3);
-            SIGERR(_text + 37696 /* "SPICE(SETEXCESS)" */, 16);
+            EXCESS(&over, __text + 37688 /* "set" */, 3);
+            SIGERR(__text + 37696 /* "SPICE(SETEXCESS)" */, 16);
         }
 
-        CHKOUT(_text + 74752 /* "INTERC" */, 6);
+        CHKOUT(__text + 74752 /* "INTERC" */, 6);
 
         return;
     }

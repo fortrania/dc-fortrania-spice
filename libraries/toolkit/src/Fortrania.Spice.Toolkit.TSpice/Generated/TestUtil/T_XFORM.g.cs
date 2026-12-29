@@ -215,26 +215,26 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double blerr = 0;
-        byte* _locals = _region.Start + 12888;
+        byte* __locals = _region.Start + 12888;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[672];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[672];
+            __locals = __onStack;
         }
-        double* drblck = (double*)_locals;
-        double* dscret = (double*)(_locals + 72);
-        double* dscrtr = (double*)(_locals + 144);
-        double* dsharp = (double*)(_locals + 216);
-        double* lrblck = (double*)(_locals + 264);
-        double* rstate = (double*)(_locals + 336);
-        double* ulblck = (double*)(_locals + 384);
-        double* urblck = (double*)(_locals + 456);
-        double* xpblck = (double*)(_locals + 528);
-        double* xpd = (double*)(_locals + 600);
+        double* drblck = (double*)__locals;
+        double* dscret = (double*)(__locals + 72);
+        double* dscrtr = (double*)(__locals + 144);
+        double* dsharp = (double*)(__locals + 216);
+        double* lrblck = (double*)(__locals + 264);
+        double* rstate = (double*)(__locals + 336);
+        double* ulblck = (double*)(__locals + 384);
+        double* urblck = (double*)(__locals + 456);
+        double* xpblck = (double*)(__locals + 528);
+        double* xpd = (double*)(__locals + 600);
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double nrmerr_value = *nrmerr;
         if (_SpiceLib.RETURN())
@@ -243,39 +243,39 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 202000 /* "T_XFORM" */, 7);
+        _SpiceLib.CHKIN(__text + 202000 /* "T_XFORM" */, 7);
 
         //
         // Extract the 3x3 blocks of the input state
         // transformation matrix.
         //
-        _SpiceLib.MOVED(&xform[0], Arg(&_i1, 3), &ulblck[0]);
-        _SpiceLib.MOVED(&xform[6], Arg(&_i1, 3), &ulblck[3]);
-        _SpiceLib.MOVED(&xform[12], Arg(&_i1, 3), &ulblck[6]);
+        _SpiceLib.MOVED(&xform[0], Arg(&__i1, 3), &ulblck[0]);
+        _SpiceLib.MOVED(&xform[6], Arg(&__i1, 3), &ulblck[3]);
+        _SpiceLib.MOVED(&xform[12], Arg(&__i1, 3), &ulblck[6]);
 
-        _SpiceLib.MOVED(&xform[18], Arg(&_i1, 3), &urblck[0]);
-        _SpiceLib.MOVED(&xform[24], Arg(&_i1, 3), &urblck[3]);
-        _SpiceLib.MOVED(&xform[30], Arg(&_i1, 3), &urblck[6]);
+        _SpiceLib.MOVED(&xform[18], Arg(&__i1, 3), &urblck[0]);
+        _SpiceLib.MOVED(&xform[24], Arg(&__i1, 3), &urblck[3]);
+        _SpiceLib.MOVED(&xform[30], Arg(&__i1, 3), &urblck[6]);
 
-        _SpiceLib.MOVED(&xform[3], Arg(&_i1, 3), &drblck[0]);
-        _SpiceLib.MOVED(&xform[9], Arg(&_i1, 3), &drblck[3]);
-        _SpiceLib.MOVED(&xform[15], Arg(&_i1, 3), &drblck[6]);
+        _SpiceLib.MOVED(&xform[3], Arg(&__i1, 3), &drblck[0]);
+        _SpiceLib.MOVED(&xform[9], Arg(&__i1, 3), &drblck[3]);
+        _SpiceLib.MOVED(&xform[15], Arg(&__i1, 3), &drblck[6]);
 
-        _SpiceLib.MOVED(&xform[21], Arg(&_i1, 3), &lrblck[0]);
-        _SpiceLib.MOVED(&xform[27], Arg(&_i1, 3), &lrblck[3]);
-        _SpiceLib.MOVED(&xform[33], Arg(&_i1, 3), &lrblck[6]);
+        _SpiceLib.MOVED(&xform[21], Arg(&__i1, 3), &lrblck[0]);
+        _SpiceLib.MOVED(&xform[27], Arg(&__i1, 3), &lrblck[3]);
+        _SpiceLib.MOVED(&xform[33], Arg(&__i1, 3), &lrblck[6]);
 
         //
         // The upper left and lower right blocks should be identical.
         //
-        blerr = _SpiceLib.VDISTG(ulblck, lrblck, Arg(&_i1, 9));
+        blerr = _SpiceLib.VDISTG(ulblck, lrblck, Arg(&__i1, 9));
 
         if (blerr != 0.0)
         {
-            _SpiceLib.SETMSG(_text + 202008 /* "L2 distance between blocks on main diagonal is #; this distance must be zero." */, 77);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &blerr);
-            _SpiceLib.SIGERR(_text + 202088 /* "SPICE(INVALIDMATRIX)" */, 20);
-            _SpiceLib.CHKOUT(_text + 202000 /* "T_XFORM" */, 7);
+            _SpiceLib.SETMSG(__text + 202008 /* "L2 distance between blocks on main diagonal is #; this distance must be zero." */, 77);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &blerr);
+            _SpiceLib.SIGERR(__text + 202088 /* "SPICE(INVALIDMATRIX)" */, 20);
+            _SpiceLib.CHKOUT(__text + 202000 /* "T_XFORM" */, 7);
             *nrmerr = nrmerr_value;
             return;
         }
@@ -307,11 +307,11 @@ public unsafe partial class TestUtil
         // Compute a discrete derivative of the upper left block using
         // the matrices corresponding to time offsets of +/- DELTA.
         //
-        _SpiceLib.QDERIV(Arg(&_i1, 9), rminus, rplus, delta, dscret);
+        _SpiceLib.QDERIV(Arg(&__i1, 9), rminus, rplus, delta, dscret);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 202000 /* "T_XFORM" */, 7);
+            _SpiceLib.CHKOUT(__text + 202000 /* "T_XFORM" */, 7);
             *nrmerr = nrmerr_value;
             return;
         }
@@ -350,15 +350,15 @@ public unsafe partial class TestUtil
         // Find the L2 error between the discrete derivative and the
         // derivative block of XFORM.  Also find the relative error.
         //
-        *drverr = _SpiceLib.VDISTG(dscret, drblck, Arg(&_i1, 9));
-        *drlerr = _SpiceLib.VRELG(dscret, drblck, Arg(&_i1, 9));
+        *drverr = _SpiceLib.VDISTG(dscret, drblck, Arg(&__i1, 9));
+        *drlerr = _SpiceLib.VRELG(dscret, drblck, Arg(&__i1, 9));
 
         //
         // Find the matrix difference of the derivatives.
         //
-        _SpiceLib.VSUBG(dscret, drblck, Arg(&_i1, 9), drdiff);
+        _SpiceLib.VSUBG(dscret, drblck, Arg(&__i1, 9), drdiff);
 
-        _SpiceLib.CHKOUT(_text + 202000 /* "T_XFORM" */, 7);
+        _SpiceLib.CHKOUT(__text + 202000 /* "T_XFORM" */, 7);
         *nrmerr = nrmerr_value;
         return;
     }
@@ -367,14 +367,14 @@ public unsafe partial class TestUtil
     private void _T_XFORM_scoped(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
     {
         // T_XFORM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_XFORM_core(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

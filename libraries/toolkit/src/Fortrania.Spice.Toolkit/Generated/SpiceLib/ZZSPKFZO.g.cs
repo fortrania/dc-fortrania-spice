@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSPKFZO()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(24);
-        int* pass1 = (int*)(_state + 12);
-        byte* prvcor = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(24);
+        int* pass1 = (int*)(__state + 12);
+        byte* prvcor = __state + 0;
         pass1[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        _state_ZZSPKFZO = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        _state_ZZSPKFZO = __state;
+        return __state;
     }
 
     // $Procedure ZZSPKFZO ( SPK function, easy reader, observer )
@@ -832,44 +832,44 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
-        byte* _state = _state_ZZSPKFZO;
-        if (_state == null)
+        byte* __state = _state_ZZSPKFZO;
+        if (__state == null)
         {
-            _state = _load_ZZSPKFZO();
+            __state = _load_ZZSPKFZO();
         }
-        byte* prvcor = _state + 0;
-        int* fj2000 = (int*)(_state + 8);
-        int* pass1 = (int*)(_state + 12);
-        int* usegeo = (int*)(_state + 16);
-        int* xmit = (int*)(_state + 20);
-        byte* _locals = _region.Start + 1608;
+        byte* prvcor = __state + 0;
+        int* fj2000 = (int*)(__state + 8);
+        int* pass1 = (int*)(__state + 12);
+        int* usegeo = (int*)(__state + 16);
+        int* xmit = (int*)(__state + 20);
+        byte* __locals = _region.Start + 1608;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[832];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[832];
+            __locals = __onStack;
         }
-        double* corxfm = (double*)_locals;
+        double* corxfm = (double*)__locals;
         double dlt = 0;
         double dltctr = 0;
         double ltcent = 0;
-        double* state = (double*)(_locals + 288);
-        double* stemp = (double*)(_locals + 336);
-        double* stobs = (double*)(_locals + 384);
-        double* stoctr = (double*)(_locals + 432);
-        double* xform = (double*)(_locals + 480);
+        double* state = (double*)(__locals + 288);
+        double* stemp = (double*)(__locals + 336);
+        double* stobs = (double*)(__locals + 384);
+        double* stoctr = (double*)(__locals + 432);
+        double* xform = (double*)(__locals + 480);
         int center = 0;
         int ltsign = 0;
         int obsctr = 0;
         int reqfrm = 0;
         int type = 0;
         int typeid = 0;
-        int* attblk = (int*)(_locals + 768);
+        int* attblk = (int*)(__locals + 768);
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -879,7 +879,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+        _CHKIN_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
 
         if (*pass1 != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -891,7 +891,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -920,7 +920,7 @@ public unsafe partial class SpiceLib
             //
             if (*pass1 != 0)
             {
-                NAMFRM(_text + 2944 /* "J2000" */, 5, fj2000);
+                NAMFRM(__text + 2944 /* "J2000" */, 5, fj2000);
 
                 *pass1 = 0;
             }
@@ -951,11 +951,11 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
-            VSUBG(stemp, stoctr, Arg(&_i1, 6), starg);
+            VSUBG(stemp, stoctr, Arg(&__i1, 6), starg);
 
             *lt = VNORM(starg) / CLIGHT();
         }
@@ -969,10 +969,10 @@ public unsafe partial class SpiceLib
 
             if (reqfrm == 0)
             {
-                SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
-                _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-                SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                SETMSG(__text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
+                _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+                SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+                _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -985,7 +985,7 @@ public unsafe partial class SpiceLib
             if (type == inertl)
             {
                 _ZZSPKFAO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt, &dlt);
-                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1002,11 +1002,11 @@ public unsafe partial class SpiceLib
             // variable STATE when we compute the inertial apparent state
             // of the target relative to the observer.
             //
-            _ZZSPKFAO_core(targ, et, _text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, obssub, obssub_target, state, lt, &dlt);
+            _ZZSPKFAO_core(targ, et, __text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, obssub, obssub_target, state, lt, &dlt);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1030,19 +1030,19 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                obssub(_context.SuspendCallScope(obssub_target), et, _text + 2944 /* "J2000" */, 5, &obsctr, stoctr);
+                obssub(_context.SuspendCallScope(obssub_target), et, __text + 2944 /* "J2000" */, 5, &obsctr, stoctr);
                 _context.ResumeCallScope();
-                SPKSSB(&obsctr, et, _text + 2944 /* "J2000" */, 5, stemp);
+                SPKSSB(&obsctr, et, __text + 2944 /* "J2000" */, 5, stemp);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                    _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                     return;
                 }
 
-                VADDG(stemp, stoctr, Arg(&_i1, 6), stobs);
+                VADDG(stemp, stoctr, Arg(&__i1, 6), stobs);
 
-                _SPKLTC_core(&center, et, _text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, stobs, stemp, &ltcent, &dltctr);
+                _SPKLTC_core(&center, et, __text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, stobs, stemp, &ltcent, &dltctr);
             }
 
             //
@@ -1051,7 +1051,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1074,11 +1074,11 @@ public unsafe partial class SpiceLib
             // Get the state transformation from J2000 to the requested frame
             // and convert the state.
             //
-            _FRMCHG_core(fj2000, &reqfrm, Arg(&_d1, *et + ltsign * ltcent), xform);
+            _FRMCHG_core(fj2000, &reqfrm, Arg(&__d1, *et + ltsign * ltcent), xform);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+                _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1097,10 +1097,10 @@ public unsafe partial class SpiceLib
             // Now apply the frame transformation CORXFM to produce the
             // state expressed relative to the request frame REQFRM.
             //
-            MXVG(corxfm, state, Arg(&_i1, 6), Arg(&_i2, 6), starg);
+            MXVG(corxfm, state, Arg(&__i1, 6), Arg(&__i2, 6), starg);
         }
 
-        _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
+        _CHKOUT_core(__text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
         return;
     }
 
@@ -1108,14 +1108,14 @@ public unsafe partial class SpiceLib
     private void _ZZSPKFZO_scoped(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt)
     {
         // ZZSPKFZO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKFZO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

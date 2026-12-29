@@ -259,7 +259,7 @@ public unsafe partial class DskBriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kwdsc = 1;
         const int dskdsz = 24;
         const int kwfmtv = 2;
@@ -308,13 +308,13 @@ public unsafe partial class DskBriefMain
         const int kwnvd = 23;
         const int kwaccd = 27;
         const int kwcgd = 24;
-        byte* _locals = _region.Start + 1800;
+        byte* __locals = _region.Start + 1800;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[800];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[800];
+            __locals = __onStack;
         }
-        double* dpbuff = (double*)_locals;
+        double* dpbuff = (double*)__locals;
         int addr = 0;
         int b = 0;
         int dpbase = 0;
@@ -350,12 +350,12 @@ public unsafe partial class DskBriefMain
 
         if (room_value <= 0)
         {
-            _SpiceLib.CHKIN(_text + 1664 /* "DSKD04" */, 6);
-            _SpiceLib.SETMSG(_text + 1672 /* "ROOM was #; must be positive." */, 29);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, room);
+            _SpiceLib.CHKIN(__text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SETMSG(__text + 1672 /* "ROOM was #; must be positive." */, 29);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, room);
             room_value = *room;
-            _SpiceLib.SIGERR(_text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SIGERR(__text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 1664 /* "DSKD04" */, 6);
             *n = n_value;
             return;
         }
@@ -366,15 +366,15 @@ public unsafe partial class DskBriefMain
         //
         if ((start_value < 1) || (start_value > dpsize))
         {
-            _SpiceLib.CHKIN(_text + 1664 /* "DSKD04" */, 6);
-            _SpiceLib.SETMSG(_text + 1728 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, item);
+            _SpiceLib.CHKIN(__text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SETMSG(__text + 1728 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, item);
             item_value = *item;
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &dpsize);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, start);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &dpsize);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, start);
             start_value = *start;
-            _SpiceLib.SIGERR(_text + 1872 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SIGERR(__text + 1872 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 1664 /* "DSKD04" */, 6);
             *n = n_value;
             return;
         }
@@ -827,23 +827,23 @@ public unsafe partial class DskBriefMain
         }
         else if (item_value == kwcgd)
         {
-            _SpiceLib.CHKIN(_text + 1664 /* "DSKD04" */, 6);
-            _SpiceLib.SETMSG(_text + 1896 /* "Keyword parameter #, which denotes the coarse grid data structure, is not yet supported." */, 88);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, item);
+            _SpiceLib.CHKIN(__text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SETMSG(__text + 1896 /* "Keyword parameter #, which denotes the coarse grid data structure, is not yet supported." */, 88);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, item);
             item_value = *item;
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 1664 /* "DSKD04" */, 6);
             *n = n_value;
             return;
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1664 /* "DSKD04" */, 6);
-            _SpiceLib.SETMSG(_text + 1992 /* "Keyword parameter # was not recognized." */, 39);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, item);
+            _SpiceLib.CHKIN(__text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SETMSG(__text + 1992 /* "Keyword parameter # was not recognized." */, 39);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, item);
             item_value = *item;
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 1664 /* "DSKD04" */, 6);
             *n = n_value;
             return;
         }
@@ -853,15 +853,15 @@ public unsafe partial class DskBriefMain
         //
         if ((start_value < 1) || (start_value > size))
         {
-            _SpiceLib.CHKIN(_text + 1664 /* "DSKD04" */, 6);
-            _SpiceLib.SETMSG(_text + 1728 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, item);
+            _SpiceLib.CHKIN(__text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SETMSG(__text + 1728 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, item);
             item_value = *item;
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &size);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, start);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &size);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, start);
             start_value = *start;
-            _SpiceLib.SIGERR(_text + 1872 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 1664 /* "DSKD04" */, 6);
+            _SpiceLib.SIGERR(__text + 1872 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 1664 /* "DSKD04" */, 6);
             *n = n_value;
             return;
         }
@@ -882,14 +882,14 @@ public unsafe partial class DskBriefMain
     private void _DSKD04_scoped(int* handle, int* dladsc, int* item, int* start, int* room, int* n, double* values)
     {
         // DSKD04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKD04_core(handle, dladsc, item, start, room, n, values);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

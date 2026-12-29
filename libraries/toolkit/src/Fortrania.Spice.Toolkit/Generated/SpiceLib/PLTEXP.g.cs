@@ -274,13 +274,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* sclctr = (double*)_locals;
+        double* sclctr = (double*)__locals;
         double d = 0;
         double s = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -333,14 +333,14 @@ public unsafe partial class SpiceLib
     private void _PLTEXP_scoped(double* iverts, double* delta, double* overts)
     {
         // PLTEXP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PLTEXP_core(iverts, delta, overts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -355,18 +355,18 @@ public unsafe partial class SpiceLib
         // Equivalences
         //
 
-        byte* _locals = _region.Start + 150032;
+        byte* __locals = _region.Start + 150032;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1000];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1000];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        double* dequiv = (double*)(_e1 + 0);
-        int* iequiv = (int*)(_e1 + 0);
+        byte* __e1 = __locals;
+        double* dequiv = (double*)(__e1 + 0);
+        int* iequiv = (int*)(__e1 + 0);
         int n = 0;
         int m = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Here's the deal: the DP components always precede the integer
@@ -383,7 +383,7 @@ public unsafe partial class SpiceLib
         m = Math.Min(250 - 2 * n, Math.Max(0, *ni));
 
         MOVEI(ic, &m, iequiv);
-        MOVED(dequiv, Arg(&_i1, (m - 1) / 2 + 1), &sum[n + 1 - 1]);
+        MOVED(dequiv, Arg(&__i1, (m - 1) / 2 + 1), &sum[n + 1 - 1]);
 
         return;
     }
@@ -392,14 +392,14 @@ public unsafe partial class SpiceLib
     private void _DAFPS_scoped(int* nd, int* ni, double* dc, int* ic, double* sum)
     {
         // DAFPS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFPS_core(nd, ni, dc, ic, sum);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -418,18 +418,18 @@ public unsafe partial class SpiceLib
     // What DAFUS does, reached from its entry and from the cores of the project that call it.
     internal void _DAFUS_core(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
-        byte* _locals = _region.Start + 154304;
+        byte* __locals = _region.Start + 154304;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1000];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1000];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        double* dequiv = (double*)(_e1 + 0);
-        int* iequiv = (int*)(_e1 + 0);
+        byte* __e1 = __locals;
+        double* dequiv = (double*)(__e1 + 0);
+        int* iequiv = (int*)(__e1 + 0);
         int n = 0;
         int m = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -744,7 +744,7 @@ public unsafe partial class SpiceLib
 
         m = Math.Min(250 - 2 * n, Math.Max(0, *ni));
 
-        MOVED(&sum[n + 1 - 1], Arg(&_i1, (m - 1) / 2 + 1), dequiv);
+        MOVED(&sum[n + 1 - 1], Arg(&__i1, (m - 1) / 2 + 1), dequiv);
         MOVEI(iequiv, &m, ic);
 
         return;
@@ -754,14 +754,14 @@ public unsafe partial class SpiceLib
     private void _DAFUS_scoped(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
         // DAFUS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFUS_core(sum, nd, ni, dc, ic);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

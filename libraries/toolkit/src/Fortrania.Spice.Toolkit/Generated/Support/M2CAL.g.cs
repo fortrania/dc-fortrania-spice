@@ -256,17 +256,17 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1600;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1600;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[232];
+            __locals = __onStack;
         }
-        byte* modify = _locals + 64;
-        byte* type = _locals + 144;
-        byte* pictur = _locals + 152;
-        double* tvec = (double*)_locals;
+        byte* modify = __locals + 64;
+        byte* type = __locals + 144;
+        byte* pictur = __locals + 152;
+        double* tvec = (double*)__locals;
         int ntvec = 0;
         int mods = 0;
         int succes = 0;
@@ -276,7 +276,7 @@ public unsafe partial class Support
             return;
         }
 
-        Assign(mssg, mssg_len, _text + 48 /* " " */, 1);
+        Assign(mssg, mssg_len, __text + 48 /* " " */, 1);
         *tcode = 0;
 
         _SpiceLib.TPARTV(utcstr, utcstr_len, tvec, &ntvec, type, 8, modify, 16, &mods, &yabbrv, &succes, pictur, 80, mssg, mssg_len);
@@ -285,7 +285,7 @@ public unsafe partial class Support
         {
             *tcode = 1;
         }
-        else if (IsEqual(type, 8, _text + 43064 /* "JD" */, 2))
+        else if (IsEqual(type, 8, __text + 43064 /* "JD" */, 2))
         {
         }
         else
@@ -309,14 +309,14 @@ public unsafe partial class Support
     private void _M2CAL_scoped(byte* utcstr, int utcstr_len, byte* mssg, int mssg_len, int* tcode)
     {
         // M2CAL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2CAL_core(utcstr, utcstr_len, mssg, mssg_len, tcode);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

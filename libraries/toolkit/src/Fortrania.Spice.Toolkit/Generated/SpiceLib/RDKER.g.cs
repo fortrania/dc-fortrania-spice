@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDKER()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(392);
-        int* frstim = (int*)(_state + 388);
-        byte* file = _state + 32;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(392);
+        int* frstim = (int*)(__state + 388);
+        byte* file = __state + 32;
         frstim[0] = 1;
-        Assign(file, 255, _text + 488 /* " " */, 1);
-        _state_RDKER = _state;
-        return _state;
+        Assign(file, 255, __text + 488 /* " " */, 1);
+        _state_RDKER = __state;
+        return __state;
     }
 
     // $Procedure RDKER ( Read a kernel file )
@@ -380,7 +380,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -391,7 +391,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 96416 /* "RDKER" */, 5);
+            CHKIN(__text + 96416 /* "RDKER" */, 5);
         }
 
         //
@@ -399,37 +399,37 @@ public unsafe partial class SpiceLib
         // If RDKER is called, an error is signaled.
         //
 
-        SETMSG(_text + 96424 /* "RDKER: You have called an entry which performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine RDKER." */, 150);
+        SETMSG(__text + 96424 /* "RDKER: You have called an entry which performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine RDKER." */, 150);
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 96416 /* "RDKER" */, 5);
+        CHKOUT(__text + 96416 /* "RDKER" */, 5);
         return;
     }
 
     // $Procedure RDKNEW ( Open and initialize a new kernel file )
     public void RDKNEW(byte* kernel, int kernel_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tabcde = 9;
         const int endoff = 3;
         const int indata = 2;
         const int intext = 1;
-        byte* _state = _state_RDKER;
-        if (_state == null)
+        byte* __state = _state_RDKER;
+        if (__state == null)
         {
-            _state = _load_RDKER();
+            __state = _load_RDKER();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* file = _state + 32;
-        byte* first = _state + 288;
-        int* i = (int*)(_state + 368);
-        int* r = (int*)(_state + 372);
-        int* status = (int*)(_state + 376);
-        int* linnum = (int*)(_state + 380);
-        int* end = (int*)(_state + 384);
-        int* frstim = (int*)(_state + 388);
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* file = __state + 32;
+        byte* first = __state + 288;
+        int* i = (int*)(__state + 368);
+        int* r = (int*)(__state + 372);
+        int* status = (int*)(__state + 376);
+        int* linnum = (int*)(__state + 380);
+        int* end = (int*)(__state + 384);
+        int* frstim = (int*)(__state + 388);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int r_value = *r;
@@ -637,7 +637,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 96576 /* "RDKNEW" */, 6);
+            CHKIN(__text + 96576 /* "RDKNEW" */, 6);
         }
 
         //
@@ -645,8 +645,8 @@ public unsafe partial class SpiceLib
         //
         if (frstim_value != 0)
         {
-            Assign(begdat, 10, _text + 96584 /* "\\begindata" */, 10);
-            Assign(begtxt, 10, _text + 96600 /* "\\begintext" */, 10);
+            Assign(begdat, 10, __text + 96584 /* "\\begindata" */, 10);
+            Assign(begtxt, 10, __text + 96600 /* "\\begintext" */, 10);
 
             frstim_value = 0;
         }
@@ -681,8 +681,8 @@ public unsafe partial class SpiceLib
         //
         r_value = RTRIM(first, 80);
 
-        int _last1 = r_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = r_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             if ((int)(first + i_value - 1)[0] == tabcde)
             {
@@ -716,7 +716,7 @@ public unsafe partial class SpiceLib
         //
         Assign(file, 255, kernel, kernel_len);
 
-        CHKOUT(_text + 96576 /* "RDKNEW" */, 6);
+        CHKOUT(__text + 96576 /* "RDKNEW" */, 6);
         *i = i_value;
         *r = r_value;
         *frstim = frstim_value;
@@ -726,23 +726,23 @@ public unsafe partial class SpiceLib
     // $Procedure RDKDAT ( Read the next data line from a kernel file )
     public void RDKDAT(byte* line, int line_len, int* eof)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int endoff = 3;
         const int intext = 1;
         const int tabcde = 9;
         const int indata = 2;
-        byte* _state = _state_RDKER;
-        if (_state == null)
+        byte* __state = _state_RDKER;
+        if (__state == null)
         {
-            _state = _load_RDKER();
+            __state = _load_RDKER();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* file = _state + 32;
-        int* i = (int*)(_state + 368);
-        int* r = (int*)(_state + 372);
-        int* status = (int*)(_state + 376);
-        int* linnum = (int*)(_state + 380);
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* file = __state + 32;
+        int* i = (int*)(__state + 368);
+        int* r = (int*)(__state + 372);
+        int* status = (int*)(__state + 376);
+        int* linnum = (int*)(__state + 380);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int eof_value = *eof;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -974,7 +974,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 96616 /* "RDKDAT" */, 6);
+            CHKIN(__text + 96616 /* "RDKDAT" */, 6);
         }
 
         //
@@ -984,7 +984,7 @@ public unsafe partial class SpiceLib
         if (status_value == endoff)
         {
             eof_value = 1;
-            CHKOUT(_text + 96616 /* "RDKDAT" */, 6);
+            CHKOUT(__text + 96616 /* "RDKDAT" */, 6);
             *eof = eof_value;
             *i = i_value;
             *r = r_value;
@@ -1002,9 +1002,9 @@ public unsafe partial class SpiceLib
         // the line number of the last line read and can return this
         // information from RDKLIN.
         //
-        Assign(line, line_len, _text + 488 /* BLANK = " " */, 1);
+        Assign(line, line_len, __text + 488 /* BLANK = " " */, 1);
 
-        while ((!FAILED()) && (status_value == intext || IsEqual(line, line_len, _text + 488 /* BLANK = " " */, 1)))
+        while ((!FAILED()) && (status_value == intext || IsEqual(line, line_len, __text + 488 /* BLANK = " " */, 1)))
         {
             *eof = eof_value;
             RDTEXT(file, 255, line, line_len, eof);
@@ -1015,8 +1015,8 @@ public unsafe partial class SpiceLib
             //
             r_value = RTRIM(line, line_len);
 
-            int _last1 = r_value;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = r_value;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 if ((int)(line + i_value - 1)[0] == tabcde)
                 {
@@ -1031,7 +1031,7 @@ public unsafe partial class SpiceLib
             {
                 status_value = endoff;
                 CLTEXT(file, 255);
-                CHKOUT(_text + 96616 /* "RDKDAT" */, 6);
+                CHKOUT(__text + 96616 /* "RDKDAT" */, 6);
                 *eof = eof_value;
                 *i = i_value;
                 *r = r_value;
@@ -1046,11 +1046,11 @@ public unsafe partial class SpiceLib
             else if (IsEqual(line, line_len, begdat, 10))
             {
                 status_value = indata;
-                Assign(line, line_len, _text + 488 /* BLANK = " " */, 1);
+                Assign(line, line_len, __text + 488 /* BLANK = " " */, 1);
             }
         }
 
-        CHKOUT(_text + 96616 /* "RDKDAT" */, 6);
+        CHKOUT(__text + 96616 /* "RDKDAT" */, 6);
         *eof = eof_value;
         *i = i_value;
         *r = r_value;
@@ -1062,13 +1062,13 @@ public unsafe partial class SpiceLib
     // $Procedure RDKLIN ( Reading kernel at line number )
     public void RDKLIN(byte* kernel, int kernel_len, int* number)
     {
-        byte* _state = _state_RDKER;
-        if (_state == null)
+        byte* __state = _state_RDKER;
+        if (__state == null)
         {
-            _state = _load_RDKER();
+            __state = _load_RDKER();
         }
-        byte* file = _state + 32;
-        int* linnum = (int*)(_state + 380);
+        byte* file = __state + 32;
+        int* linnum = (int*)(__state + 380);
 
         // $ Abstract
         //

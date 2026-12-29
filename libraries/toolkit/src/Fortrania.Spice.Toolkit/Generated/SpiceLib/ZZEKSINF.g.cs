@@ -288,7 +288,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int tnamsz = 64;
         const int cdoff = 24;
@@ -299,10 +299,10 @@ public unsafe partial class SpiceLib
         int ncols = 0;
         int nseg = 0;
         int p = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Standard SPICE error handling.
@@ -313,18 +313,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 193632 /* "ZZEKSINF" */, 8);
+            CHKIN(__text + 193632 /* "ZZEKSINF" */, 8);
         }
 
         //
         // Verify that the target file is a paged DAS EK open for read
         // access, or we can't summarize the file.
         //
-        ZZEKPGCH(handle, _text + 6952 /* "READ" */, 4);
+        ZZEKPGCH(handle, __text + 6952 /* "READ" */, 4);
 
         if (FAILED())
         {
-            CHKOUT(_text + 193632 /* "ZZEKSINF" */, 8);
+            CHKOUT(__text + 193632 /* "ZZEKSINF" */, 8);
             return;
         }
 
@@ -336,11 +336,11 @@ public unsafe partial class SpiceLib
 
         if ((*segno < 1) || (*segno > nseg))
         {
-            SETMSG(_text + 193648 /* "Segment index was #; valid range is 1:#" */, 39);
-            ERRINT(_text + 992 /* "#" */, 1, segno);
-            ERRINT(_text + 992 /* "#" */, 1, &nseg);
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 193632 /* "ZZEKSINF" */, 8);
+            SETMSG(__text + 193648 /* "Segment index was #; valid range is 1:#" */, 39);
+            ERRINT(__text + 992 /* "#" */, 1, segno);
+            ERRINT(__text + 992 /* "#" */, 1, &nseg);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 193632 /* "ZZEKSINF" */, 8);
             return;
         }
 
@@ -349,17 +349,17 @@ public unsafe partial class SpiceLib
         // segment's metadata location and look up the segment descriptor.
         //
         ZZEKMLOC(handle, segno, &p, &@base);
-        DASRDI(handle, Arg(&_i1, @base + 1), Arg(&_i2, @base + sdscsz), segdsc);
+        DASRDI(handle, Arg(&__i1, @base + 1), Arg(&__i2, @base + sdscsz), segdsc);
 
         //
         // Get the table name.  The table's base address is in the segment
         // descriptor.
         //
-        DASRDC(handle, Arg(&_i1, segdsc[3] + 1), Arg(&_i2, segdsc[3] + tnamsz), Arg(&_i3, 1), Arg(&_i4, tnamsz), tabnam, tabnam_len);
+        DASRDC(handle, Arg(&__i1, segdsc[3] + 1), Arg(&__i2, segdsc[3] + tnamsz), Arg(&__i3, 1), Arg(&__i4, tnamsz), tabnam, tabnam_len);
 
         if (tabnam_len > tnamsz)
         {
-            Assign(tabnam + 64, tabnam_len - 64, _text + 488 /* " " */, 1);
+            Assign(tabnam + 64, tabnam_len - 64, __text + 488 /* " " */, 1);
         }
 
         //
@@ -371,19 +371,19 @@ public unsafe partial class SpiceLib
         //
         ncols = segdsc[4];
 
-        DASRDI(handle, Arg(&_i1, @base + cdoff + 1), Arg(&_i2, @base + cdoff + ncols * cdscsz), cdscrs);
+        DASRDI(handle, Arg(&__i1, @base + cdoff + 1), Arg(&__i2, @base + cdoff + ncols * cdscsz), cdscrs);
 
         //
         // Now read the column names into the names array.
         //
-        DASRDC(handle, Arg(&_i1, segdsc[21] + 1), Arg(&_i2, segdsc[21] + ncols * cnamsz), Arg(&_i3, 1), Arg(&_i4, cnamsz), cnames, cnames_len);
+        DASRDC(handle, Arg(&__i1, segdsc[21] + 1), Arg(&__i2, segdsc[21] + ncols * cnamsz), Arg(&__i3, 1), Arg(&__i4, cnamsz), cnames, cnames_len);
 
         if (cnames_len > cnamsz)
         {
-            int _last1 = ncols;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = ncols;
+            for (i = 1; i <= __last1; i += 1)
             {
-                Assign(cnames + (i - 1) * cnames_len + 32, cnames_len - 32, _text + 488 /* " " */, 1);
+                Assign(cnames + (i - 1) * cnames_len + 32, cnames_len - 32, __text + 488 /* " " */, 1);
             }
         }
 
@@ -391,7 +391,7 @@ public unsafe partial class SpiceLib
         // All output arguments are set, or else FAILED() is .TRUE.
         //
 
-        CHKOUT(_text + 193632 /* "ZZEKSINF" */, 8);
+        CHKOUT(__text + 193632 /* "ZZEKSINF" */, 8);
         return;
     }
 }

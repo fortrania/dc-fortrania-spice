@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZPTPL02()
     {
-        byte* _state = _stateMemory.Allocate(112);
-        double* limit = (double*)(_state + 0);
-        int* pass1 = (int*)(_state + 104);
+        byte* __state = _stateMemory.Allocate(112);
+        double* limit = (double*)(__state + 0);
+        int* pass1 = (int*)(__state + 104);
         limit[0] = -1.0;
         pass1[0] = 1;
-        _state_ZZPTPL02 = _state;
-        return _state;
+        _state_ZZPTPL02 = __state;
+        return __state;
     }
 
     // $Procedure ZZPTPL02 ( DSK, map point to plate, type 2 )
@@ -314,7 +314,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kwvxor = 17;
         const int kwvxsz = 18;
         const int kwvgrx = 4;
@@ -328,47 +328,47 @@ public unsafe partial class SpiceLib
         const int bufsiz = 1000;
         const int kwplat = 9;
         const int kwvert = 19;
-        byte* _state = _state_ZZPTPL02;
-        if (_state == null)
+        byte* __state = _state_ZZPTPL02;
+        if (__state == null)
         {
-            _state = _load_ZZPTPL02();
+            __state = _load_ZZPTPL02();
         }
-        double* limit = (double*)(_state + 0);
-        double* maxr = (double*)(_state + 8);
-        double* voxori = (double*)(_state + 16);
-        double* voxsiz = (double*)(_state + 40);
-        int* cgrscl = (int*)(_state + 48);
-        int* corsys = (int*)(_state + 52);
-        int* prvdsc = (int*)(_state + 56);
-        int* prvhan = (int*)(_state + 88);
-        int* vgrext = (int*)(_state + 92);
-        int* pass1 = (int*)(_state + 104);
-        byte* _locals = _region.Start + 76560;
+        double* limit = (double*)(__state + 0);
+        double* maxr = (double*)(__state + 8);
+        double* voxori = (double*)(__state + 16);
+        double* voxsiz = (double*)(__state + 40);
+        int* cgrscl = (int*)(__state + 48);
+        int* corsys = (int*)(__state + 52);
+        int* prvdsc = (int*)(__state + 56);
+        int* prvhan = (int*)(__state + 88);
+        int* vgrext = (int*)(__state + 92);
+        int* pass1 = (int*)(__state + 104);
+        byte* __locals = _region.Start + 76560;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 76888;
+        byte* __large = _region.Start + 76888;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4000];
+            __large = __largeOnStack;
         }
-        double* boxctr = (double*)_locals;
+        double* boxctr = (double*)__locals;
         double dist = 0;
         double dmin = 0;
-        double* offset = (double*)(_locals + 24);
-        double* normal = (double*)(_locals + 48);
-        double* pnear = (double*)(_locals + 72);
-        double* pntoff = (double*)(_locals + 96);
+        double* offset = (double*)(__locals + 24);
+        double* normal = (double*)(__locals + 48);
+        double* pnear = (double*)(__locals + 72);
+        double* pntoff = (double*)(__locals + 96);
         double ptsrfm = 0;
-        double* vrttmp = (double*)(_locals + 120);
+        double* vrttmp = (double*)(__locals + 120);
         double xpdfrc = 0;
-        double* xverts = (double*)(_locals + 192);
-        int* cgrcor = (int*)(_locals + 264);
-        int* cgrext = (int*)(_locals + 276);
-        int* cgroff = (int*)(_locals + 288);
+        double* xverts = (double*)(__locals + 192);
+        int* cgrcor = (int*)(__locals + 264);
+        int* cgrext = (int*)(__locals + 276);
+        int* cgroff = (int*)(__locals + 288);
         int cgrptr = 0;
         int cgrvid = 0;
         int i = 0;
@@ -378,19 +378,19 @@ public unsafe partial class SpiceLib
         int nplate = 0;
         int nread = 0;
         int pidtmp = 0;
-        int* pltbuf = (int*)_large;
+        int* pltbuf = (int*)__large;
         int pltptr = 0;
-        int* plttmp = (int*)(_locals + 300);
+        int* plttmp = (int*)(__locals + 300);
         int ptrloc = 0;
         int ptroff = 0;
         int remain = 0;
         int start = 0;
-        int* vgrcor = (int*)(_locals + 312);
+        int* vgrcor = (int*)(__locals + 312);
         int vid = 0;
         int inside = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double limit_value = *limit;
         double voxsiz_value = *voxsiz;
@@ -403,7 +403,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 235016 /* "ZZPTPL02" */, 8);
+        _CHKIN_core(__text + 235016 /* "ZZPTPL02" */, 8);
 
         //
         // No plate has been found so far.
@@ -420,16 +420,16 @@ public unsafe partial class SpiceLib
             // We'll need to look up the voxel grid parameters for this
             // segment.
             //
-            DSKD02(handle, dladsc, Arg(&_i1, kwvxor), Arg(&_i2, 1), Arg(&_i3, 3), &n, voxori);
-            DSKD02(handle, dladsc, Arg(&_i1, kwvxsz), Arg(&_i2, 1), Arg(&_i3, 1), &n, voxsiz);
+            DSKD02(handle, dladsc, Arg(&__i1, kwvxor), Arg(&__i2, 1), Arg(&__i3, 3), &n, voxori);
+            DSKD02(handle, dladsc, Arg(&__i1, kwvxsz), Arg(&__i2, 1), Arg(&__i3, 1), &n, voxsiz);
             voxsiz_value = *voxsiz;
-            _DSKI02_core(handle, dladsc, Arg(&_i1, kwvgrx), Arg(&_i2, 1), Arg(&_i3, 3), &n, vgrext);
-            _DSKI02_core(handle, dladsc, Arg(&_i1, kwcgsc), Arg(&_i2, 1), Arg(&_i3, 1), &n, cgrscl);
+            _DSKI02_core(handle, dladsc, Arg(&__i1, kwvgrx), Arg(&__i2, 1), Arg(&__i3, 3), &n, vgrext);
+            _DSKI02_core(handle, dladsc, Arg(&__i1, kwcgsc), Arg(&__i2, 1), Arg(&__i3, 1), &n, cgrscl);
             cgrscl_value = *cgrscl;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                 *limit = limit_value;
                 *pass1 = pass1_value;
                 return;
@@ -437,9 +437,9 @@ public unsafe partial class SpiceLib
 
             if (voxsiz_value == 0.0)
             {
-                SETMSG(_text + 235032 /* "Voxel edge length is zero; length must be positive." */, 51);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                SETMSG(__text + 235032 /* "Voxel edge length is zero; length must be positive." */, 51);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                 *limit = limit_value;
                 *pass1 = pass1_value;
                 return;
@@ -447,9 +447,9 @@ public unsafe partial class SpiceLib
 
             if (cgrscl_value == 0)
             {
-                SETMSG(_text + 235088 /* "Coarse voxel scale is zero; scale must be positive." */, 51);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                SETMSG(__text + 235088 /* "Coarse voxel scale is zero; scale must be positive." */, 51);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                 *limit = limit_value;
                 *pass1 = pass1_value;
                 return;
@@ -461,7 +461,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                 *limit = limit_value;
                 *pass1 = pass1_value;
                 return;
@@ -473,7 +473,7 @@ public unsafe partial class SpiceLib
             // changes. Save the current handle and DLA descriptor.
             //
             *prvhan = *handle;
-            MOVEI(dladsc, Arg(&_i1, dladsz), prvdsc);
+            MOVEI(dladsc, Arg(&__i1, dladsz), prvdsc);
 
             pass1_value = 0;
         }
@@ -483,7 +483,7 @@ public unsafe partial class SpiceLib
         // the distance limit. This call must be made on every
         // call to ZZPTPL02.
         //
-        DSKGTL(Arg(&_i1, keyptm), &ptsrfm);
+        DSKGTL(Arg(&__i1, keyptm), &ptsrfm);
 
         limit_value = ptsrfm * *maxr;
 
@@ -491,17 +491,17 @@ public unsafe partial class SpiceLib
         // Look up the plate expansion fraction. This call must be made on
         // every call to ZZPTPL02.
         //
-        DSKGTL(Arg(&_i1, keyxfr), &xpdfrc);
+        DSKGTL(Arg(&__i1, keyxfr), &xpdfrc);
 
         //
         // Find out whether the point is within the volume element
         // bounding the segment.
         //
-        ZZINVELT(point, corsys, &dskdsc[6], &dskdsc[16], &ptsrfm, Arg(&_i1, 0), &inside);
+        ZZINVELT(point, corsys, &dskdsc[6], &dskdsc[16], &ptsrfm, Arg(&__i1, 0), &inside);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+            _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -513,7 +513,7 @@ public unsafe partial class SpiceLib
             // The point is too far from the segment to be considered
             // to lie on a plate in that segment.
             //
-            _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+            _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -530,7 +530,7 @@ public unsafe partial class SpiceLib
         {
             j = (int)(offset[i - 1] / voxsiz_value) + 1;
 
-            vgrcor[i - 1] = BRCKTI(&j, Arg(&_i1, 1), &vgrext[i - 1]);
+            vgrcor[i - 1] = BRCKTI(&j, Arg(&__i1, 1), &vgrext[i - 1]);
         }
 
         //
@@ -545,7 +545,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+            _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -565,11 +565,11 @@ public unsafe partial class SpiceLib
 
         cgrvid = ZZVOX2ID(cgrcor, cgrext);
 
-        _DSKI02_core(handle, dladsc, Arg(&_i1, kwcgpt), &cgrvid, Arg(&_i2, 1), &n, &cgrptr);
+        _DSKI02_core(handle, dladsc, Arg(&__i1, kwcgpt), &cgrvid, Arg(&__i2, 1), &n, &cgrptr);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+            _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -581,7 +581,7 @@ public unsafe partial class SpiceLib
             // There are no non-empty fine voxels, hence no plates, in the
             // coarse voxel we're looking at.
             //
-            _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+            _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -593,21 +593,21 @@ public unsafe partial class SpiceLib
         //
         ptrloc = (cgrptr - 1) + ptroff;
 
-        _DSKI02_core(handle, dladsc, Arg(&_i1, kwvxpt), &ptrloc, Arg(&_i2, 1), &n, &pltptr);
+        _DSKI02_core(handle, dladsc, Arg(&__i1, kwvxpt), &ptrloc, Arg(&__i2, 1), &n, &pltptr);
 
         if (FAILED() || (pltptr < 1))
         {
-            _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+            _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
         }
 
-        _DSKI02_core(handle, dladsc, Arg(&_i1, kwvxpl), &pltptr, Arg(&_i2, 1), &n, &nplate);
+        _DSKI02_core(handle, dladsc, Arg(&__i1, kwvxpl), &pltptr, Arg(&__i2, 1), &n, &nplate);
 
         if (FAILED() || (nplate < 1))
         {
-            _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+            _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -627,11 +627,11 @@ public unsafe partial class SpiceLib
             //
             // Look up the current set of plate IDs.
             //
-            _DSKI02_core(handle, dladsc, Arg(&_i1, kwvxpl), Arg(&_i2, pltptr + i), &nread, &n, pltbuf);
+            _DSKI02_core(handle, dladsc, Arg(&__i1, kwvxpl), Arg(&__i2, pltptr + i), &nread, &n, pltbuf);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                 *limit = limit_value;
                 *pass1 = pass1_value;
                 return;
@@ -642,25 +642,25 @@ public unsafe partial class SpiceLib
             // the distance of the point from that plate. Quit if we
             // find a match.
             //
-            int _last3 = nread;
-            for (j = 1; j <= _last3; j += 1)
+            int __last3 = nread;
+            for (j = 1; j <= __last3; j += 1)
             {
                 pidtmp = pltbuf[j - 1];
                 start = (3 * (pidtmp - 1)) + 1;
 
-                _DSKI02_core(handle, dladsc, Arg(&_i1, kwplat), &start, Arg(&_i2, 3), &n, plttmp);
+                _DSKI02_core(handle, dladsc, Arg(&__i1, kwplat), &start, Arg(&__i2, 3), &n, plttmp);
 
                 for (k = 1; k <= 3; k += 1)
                 {
                     vid = plttmp[k - 1];
                     start = (3 * (vid - 1)) + 1;
 
-                    DSKD02(handle, dladsc, Arg(&_i1, kwvert), &start, Arg(&_i2, 3), &n, &vrttmp[k * 3 - 3]);
+                    DSKD02(handle, dladsc, Arg(&__i1, kwvert), &start, Arg(&__i2, 3), &n, &vrttmp[k * 3 - 3]);
                 }
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                    _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                     *limit = limit_value;
                     *pass1 = pass1_value;
                     return;
@@ -675,7 +675,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                    _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                     *limit = limit_value;
                     *pass1 = pass1_value;
                     return;
@@ -701,7 +701,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+                        _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
                         *limit = limit_value;
                         *pass1 = pass1_value;
                         return;
@@ -727,8 +727,8 @@ public unsafe partial class SpiceLib
                         //
                         // Set the output vertices to the original version.
                         //
-                        MOVEI(plttmp, Arg(&_i1, 3), plate);
-                        MOVED(vrttmp, Arg(&_i1, 9), verts);
+                        MOVEI(plttmp, Arg(&__i1, 3), plate);
+                        MOVED(vrttmp, Arg(&__i1, 9), verts);
 
                         //
                         // We'll return the above values if we don't find
@@ -746,7 +746,7 @@ public unsafe partial class SpiceLib
             nread = Math.Min(remain, bufsiz);
         }
 
-        _CHKOUT_core(_text + 235016 /* "ZZPTPL02" */, 8);
+        _CHKOUT_core(__text + 235016 /* "ZZPTPL02" */, 8);
         *limit = limit_value;
         *pass1 = pass1_value;
         return;
@@ -756,14 +756,14 @@ public unsafe partial class SpiceLib
     private void _ZZPTPL02_scoped(int* handle, int* dladsc, double* dskdsc, double* point, int* plid, int* plate, double* verts, int* found)
     {
         // ZZPTPL02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPTPL02_core(handle, dladsc, dskdsc, point, plid, plate, verts, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -344,14 +344,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int update = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 155384 /* "ZZBODVCD" */, 8);
+        CHKIN(__text + 155384 /* "ZZBODVCD" */, 8);
 
         //
         // See whether the kernel pool state has changed since the
@@ -374,7 +374,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 155384 /* "ZZBODVCD" */, 8);
+        CHKOUT(__text + 155384 /* "ZZBODVCD" */, 8);
         return;
     }
 }

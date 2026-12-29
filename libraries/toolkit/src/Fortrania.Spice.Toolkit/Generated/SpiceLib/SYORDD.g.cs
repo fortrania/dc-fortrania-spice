@@ -199,12 +199,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int locsym = 0;
         int locval = 0;
         int n = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -215,7 +215,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 133664 /* "SYORDD" */, 6);
+            CHKIN(__text + 133664 /* "SYORDD" */, 6);
         }
 
         //
@@ -233,13 +233,13 @@ public unsafe partial class SpiceLib
         //
         if (locsym > 0)
         {
-            locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+            locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
             n = tabptr[locsym + 5];
 
             SHELLD(&tabptr[locsym + 5], &tabval[locval + 5]);
         }
 
-        CHKOUT(_text + 133664 /* "SYORDD" */, 6);
+        CHKOUT(__text + 133664 /* "SYORDD" */, 6);
         return;
     }
 }

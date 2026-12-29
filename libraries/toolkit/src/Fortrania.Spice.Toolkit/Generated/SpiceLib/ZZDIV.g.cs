@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDIV()
     {
-        byte* _state = _stateMemory.Allocate(32);
-        int* first = (int*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(32);
+        int* first = (int*)(__state + 24);
         first[0] = 1;
-        _state_ZZDIV = _state;
-        return _state;
+        _state_ZZDIV = __state;
+        return __state;
     }
 
     // $Procedure ZZDIV ( Safer division )
@@ -357,16 +357,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDIV;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDIV;
+        if (__state == null)
         {
-            _state = _load_ZZDIV();
+            __state = _load_ZZDIV();
         }
-        double* lognum = (double*)(_state + 0);
-        double* logden = (double*)(_state + 8);
-        double* expnt = (double*)(_state + 16);
-        int* first = (int*)(_state + 24);
+        double* lognum = (double*)(__state + 0);
+        double* logden = (double*)(__state + 8);
+        double* expnt = (double*)(__state + 16);
+        int* first = (int*)(__state + 24);
         double zzdiv = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double denom_value = *denom;
@@ -392,7 +392,7 @@ public unsafe partial class SpiceLib
         //
         // Participate in error tracing.
         //
-        CHKIN(_text + 163160 /* "ZZDIV" */, 5);
+        CHKIN(__text + 163160 /* "ZZDIV" */, 5);
 
         //
         // Calculate the bounds parameter on first entry.
@@ -417,10 +417,10 @@ public unsafe partial class SpiceLib
         if (denom_value == 0.0)
         {
             zzdiv = 0.0;
-            SETMSG(_text + 163168 /* "Numerical divide by zero event. Numerator value #1." */, 51);
-            ERRDP(_text + 24184 /* "#1" */, 2, numr);
-            SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-            CHKOUT(_text + 163160 /* "ZZDIV" */, 5);
+            SETMSG(__text + 163168 /* "Numerical divide by zero event. Numerator value #1." */, 51);
+            ERRDP(__text + 24184 /* "#1" */, 2, numr);
+            SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+            CHKOUT(__text + 163160 /* "ZZDIV" */, 5);
             *lognum = lognum_value;
             *logden = logden_value;
             *expnt = expnt_value;
@@ -435,7 +435,7 @@ public unsafe partial class SpiceLib
         if (*numr == 0.0)
         {
             zzdiv = 0.0;
-            CHKOUT(_text + 163160 /* "ZZDIV" */, 5);
+            CHKOUT(__text + 163160 /* "ZZDIV" */, 5);
             *lognum = lognum_value;
             *logden = logden_value;
             *expnt = expnt_value;
@@ -462,12 +462,12 @@ public unsafe partial class SpiceLib
         if ((lognum_value - logden_value) > expnt_value)
         {
             zzdiv = 0.0;
-            SETMSG(_text + 163224 /* "Numerical overflow event. Numerator value #1, denominator value #2." */, 67);
-            ERRDP(_text + 24184 /* "#1" */, 2, numr);
-            ERRDP(_text + 24192 /* "#2" */, 2, denom);
+            SETMSG(__text + 163224 /* "Numerical overflow event. Numerator value #1, denominator value #2." */, 67);
+            ERRDP(__text + 24184 /* "#1" */, 2, numr);
+            ERRDP(__text + 24192 /* "#2" */, 2, denom);
             denom_value = *denom;
-            SIGERR(_text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
-            CHKOUT(_text + 163160 /* "ZZDIV" */, 5);
+            SIGERR(__text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
+            CHKOUT(__text + 163160 /* "ZZDIV" */, 5);
             *lognum = lognum_value;
             *logden = logden_value;
             *expnt = expnt_value;
@@ -482,7 +482,7 @@ public unsafe partial class SpiceLib
         if ((lognum_value - logden_value) < -(expnt_value - 1.0))
         {
             zzdiv = 0.0;
-            CHKOUT(_text + 163160 /* "ZZDIV" */, 5);
+            CHKOUT(__text + 163160 /* "ZZDIV" */, 5);
             *lognum = lognum_value;
             *logden = logden_value;
             *expnt = expnt_value;
@@ -495,7 +495,7 @@ public unsafe partial class SpiceLib
         //
         zzdiv = *numr / denom_value;
 
-        CHKOUT(_text + 163160 /* "ZZDIV" */, 5);
+        CHKOUT(__text + 163160 /* "ZZDIV" */, 5);
 
         *lognum = lognum_value;
         *logden = logden_value;

@@ -244,16 +244,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _locals = _region.Start + 153016;
+        byte* __locals = _region.Start + 153016;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* prodm = (double*)_locals;
+        double* prodm = (double*)__locals;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Perform the matrix multiplication
@@ -269,7 +269,7 @@ public unsafe partial class SpiceLib
         //
         // Move the result into MOUT
         //
-        MOVED(prodm, Arg(&_i1, 9), mout);
+        MOVED(prodm, Arg(&__i1, 9), mout);
 
         return;
     }
@@ -278,14 +278,14 @@ public unsafe partial class SpiceLib
     private void _MTXM_scoped(double* m1, double* m2, double* mout)
     {
         // MTXM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MTXM_core(m1, m2, mout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

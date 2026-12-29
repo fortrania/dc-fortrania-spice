@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TCASE()
     {
-        byte* _state = _stateMemory.Allocate(2872);
-        _state_TCASE = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2872);
+        _state_TCASE = __state;
+        return __state;
     }
 
     // $Procedure      TCASE (Test Case)
@@ -180,29 +180,29 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TCASE;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TCASE;
+        if (__state == null)
         {
-            _state = _load_TCASE();
+            __state = _load_TCASE();
         }
-        byte* messge = _state + 0;
-        byte* ctrace = _state + 104;
-        byte* otrace = _state + 1304;
-        byte* good = _state + 2504;
-        byte* bad = _state + 2624;
-        byte* doing = _state + 2744;
-        int* ok = (int*)(_state + 2864);
-        int* dummy = (int*)(_state + 2868);
-        int _i1 = 0;
+        byte* messge = __state + 0;
+        byte* ctrace = __state + 104;
+        byte* otrace = __state + 1304;
+        byte* good = __state + 2504;
+        byte* bad = __state + 2624;
+        byte* doing = __state + 2744;
+        int* ok = (int*)(__state + 2864);
+        int* dummy = (int*)(__state + 2868);
+        int __i1 = 0;
 
         //
         // See if exceptions were examined in the last test case.
         //
-        if (ISOFF(_text + 5992 /* "CHCKXC" */, 6))
+        if (ISOFF(__text + 5992 /* "CHCKXC" */, 6))
         {
-            CHCKXC(Arg(&_i1, 0), _text + 248 /* " " */, 1, ok);
-            *dummy = SETOFF(_text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
+            CHCKXC(Arg(&__i1, 0), __text + 248 /* " " */, 1, ok);
+            *dummy = SETOFF(__text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
         }
 
         //
@@ -216,9 +216,9 @@ public unsafe partial class TestUtil
         // checked in checked out in the last test case.
         //
         _SpiceLib.QCKTRC(ctrace, 1200);
-        T_TRACE(_text + 22568 /* "GET" */, 3, otrace, 1200);
+        T_TRACE(__text + 22568 /* "GET" */, 3, otrace, 1200);
 
-        CHCKSC(_text + 22576 /* "Current Trace" */, 13, ctrace, 1200, _text + 112 /* "=" */, 1, otrace, 1200, ok);
+        CHCKSC(__text + 22576 /* "Current Trace" */, 13, ctrace, 1200, __text + 112 /* "=" */, 1, otrace, 1200, ok);
 
         TSTLIP();
         T_CASE(title, title_len);
@@ -232,12 +232,12 @@ public unsafe partial class TestUtil
             //
             TSTSTY(good, 120, bad, 120);
 
-            Assign(doing, 120, _text + 22592 /* "LEFT 1 RIGHT 78 HARDSPACE $ FLAG Performing$:" */, 45);
-            Assign(messge, 100, _text + 22640 /* "  " */, 2);
+            Assign(doing, 120, __text + 22592 /* "LEFT 1 RIGHT 78 HARDSPACE $ FLAG Performing$:" */, 45);
+            Assign(messge, 100, __text + 22640 /* "  " */, 2);
 
             TSTLGS(doing, 120, doing, 120);
             T_CNAME(messge, 100);
-            TSTLOG(messge, 100, Arg(&_i1, 0));
+            TSTLOG(messge, 100, Arg(&__i1, 0));
 
             //
             // Reset the logging style back to what it was.
@@ -245,9 +245,9 @@ public unsafe partial class TestUtil
             TSTLGS(good, 120, bad, 120);
         }
 
-        T_TRACE(_text + 22552 /* "SET" */, 3, ctrace, 1200);
+        T_TRACE(__text + 22552 /* "SET" */, 3, ctrace, 1200);
         _SpiceLib.RESET();
-        _SpiceLib.ERRDEV(_text + 22552 /* "SET" */, 3, _text + 22648 /* "NULL" */, 4);
+        _SpiceLib.ERRDEV(__text + 22552 /* "SET" */, 3, __text + 22648 /* "NULL" */, 4);
 
         return;
     }

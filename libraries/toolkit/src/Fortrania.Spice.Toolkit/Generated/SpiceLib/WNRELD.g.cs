@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int wnreld = 0;
         int acard = 0;
         int bcard = 0;
@@ -323,7 +323,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 148760 /* "WNRELD" */, 6);
+            CHKIN(__text + 148760 /* "WNRELD" */, 6);
             wnreld = 0;
         }
 
@@ -346,8 +346,8 @@ public unsafe partial class SpiceLib
         {
             equal = 1;
 
-            int _last1 = acard;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = acard;
+            for (i = 1; i <= __last1; i += 1)
             {
                 equal = equal != 0 && (a[i + 5] == b[i + 5]) ? 1 : 0;
             }
@@ -356,15 +356,15 @@ public unsafe partial class SpiceLib
         //
         // Simple equality and inequality are trivial at this point.
         //
-        if (IsEqual(op, op_len, _text + 1704 /* "=" */, 1))
+        if (IsEqual(op, op_len, __text + 1704 /* "=" */, 1))
         {
             wnreld = equal != 0 ? 1 : 0;
         }
-        else if (IsEqual(op, op_len, _text + 100992 /* "<>" */, 2))
+        else if (IsEqual(op, op_len, __text + 100992 /* "<>" */, 2))
         {
             wnreld = !(equal != 0) ? 1 : 0;
         }
-        else if (IsEqual(op, op_len, _text + 1728 /* "<=" */, 2) || IsEqual(op, op_len, _text + 1712 /* "<" */, 1))
+        else if (IsEqual(op, op_len, __text + 1728 /* "<=" */, 2) || IsEqual(op, op_len, __text + 1712 /* "<" */, 1))
         {
             //
             // Subsets are a little trickier. A is a subset of B if every
@@ -374,13 +374,13 @@ public unsafe partial class SpiceLib
 
             subset = 1;
 
-            int _last2 = acard;
-            for (i = 1; i <= _last2; i += 2)
+            int __last2 = acard;
+            for (i = 1; i <= __last2; i += 2)
             {
                 subset = subset != 0 && (WNINCD(&a[i + 5], &a[i + 1 + 5], b)) ? 1 : 0;
             }
 
-            if (IsEqual(op, op_len, _text + 1728 /* "<=" */, 2))
+            if (IsEqual(op, op_len, __text + 1728 /* "<=" */, 2))
             {
                 wnreld = subset != 0 ? 1 : 0;
             }
@@ -389,7 +389,7 @@ public unsafe partial class SpiceLib
                 wnreld = subset != 0 && (!(equal != 0)) ? 1 : 0;
             }
         }
-        else if (IsEqual(op, op_len, _text + 101000 /* ">=" */, 2) || IsEqual(op, op_len, _text + 1720 /* ">" */, 1))
+        else if (IsEqual(op, op_len, __text + 101000 /* ">=" */, 2) || IsEqual(op, op_len, __text + 1720 /* ">" */, 1))
         {
             //
             // A and B change places here...
@@ -397,13 +397,13 @@ public unsafe partial class SpiceLib
 
             subset = 1;
 
-            int _last3 = bcard;
-            for (i = 1; i <= _last3; i += 2)
+            int __last3 = bcard;
+            for (i = 1; i <= __last3; i += 2)
             {
                 subset = subset != 0 && (WNINCD(&b[i + 5], &b[i + 1 + 5], a)) ? 1 : 0;
             }
 
-            if (IsEqual(op, op_len, _text + 101000 /* ">=" */, 2))
+            if (IsEqual(op, op_len, __text + 101000 /* ">=" */, 2))
             {
                 wnreld = subset != 0 ? 1 : 0;
             }
@@ -418,14 +418,14 @@ public unsafe partial class SpiceLib
             // An unrecognized operator always fails.
             //
 
-            SETMSG(_text + 101024 /* "Relational operator, *, is not recognized." */, 42);
-            ERRCH(_text + 600 /* "*" */, 1, op, op_len);
-            SIGERR(_text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
-            CHKOUT(_text + 148760 /* "WNRELD" */, 6);
+            SETMSG(__text + 101024 /* "Relational operator, *, is not recognized." */, 42);
+            ERRCH(__text + 600 /* "*" */, 1, op, op_len);
+            SIGERR(__text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
+            CHKOUT(__text + 148760 /* "WNRELD" */, 6);
             return wnreld != 0;
         }
 
-        CHKOUT(_text + 148760 /* "WNRELD" */, 6);
+        CHKOUT(__text + 148760 /* "WNRELD" */, 6);
         return wnreld != 0;
     }
 }

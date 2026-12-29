@@ -229,16 +229,16 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        byte* dpnum = _locals;
-        byte* myerr = _locals + 32;
-        byte* basics = _locals + 112;
+        byte* dpnum = __locals;
+        byte* myerr = __locals + 32;
+        byte* basics = __locals + 112;
         int beg = 0;
         int bu = 0;
         int end = 0;
@@ -251,8 +251,8 @@ public unsafe partial class Support
         int measeq = 0;
         double x = 0;
         double convert = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // First thing, we left justify the command.
@@ -266,7 +266,7 @@ public unsafe partial class Support
         // Find the last word of the string.
         //
         start = string_len + 1;
-        FNDPTK(@string, string_len, _text + 48 /* " " */, 1, &start, &beg, &end);
+        FNDPTK(@string, string_len, __text + 48 /* " " */, 1, &start, &beg, &end);
 
         while (beg > 0)
         {
@@ -276,14 +276,14 @@ public unsafe partial class Support
             //
             if (measeq != 0)
             {
-                Assign(myerr, 80, _text + 48 /* " " */, 1);
+                Assign(myerr, 80, __text + 48 /* " " */, 1);
                 _SpiceLib.NPARSD(@string + beg - 1, end - beg + 1, &x, myerr, 80, &pointr);
 
                 //
                 // If no error occurred in the attempt to parse this number
                 // the measurement sequence continues.
                 //
-                if (IsEqual(myerr, 80, _text + 48 /* " " */, 1))
+                if (IsEqual(myerr, 80, __text + 48 /* " " */, 1))
                 {
                     //
                     // If we haven't already erased the current unit, do so
@@ -291,16 +291,16 @@ public unsafe partial class Support
                     //
                     if (!(erased != 0))
                     {
-                        Assign(@string + bu - 1, eu - bu + 1, _text + 48 /* " " */, 1);
+                        Assign(@string + bu - 1, eu - bu + 1, __text + 48 /* " " */, 1);
                         erased = 1;
                     }
 
-                    Assign(@string + beg - 1, end - beg + 1, _text + 48 /* " " */, 1);
+                    Assign(@string + beg - 1, end - beg + 1, __text + 48 /* " " */, 1);
                     x = x * convert;
 
-                    _SpiceLib.DPSTRF(&x, (int*)places, _text + 49344 /* "E" */, 1, dpnum, 32);
+                    _SpiceLib.DPSTRF(&x, (int*)places, __text + 49344 /* "E" */, 1, dpnum, 32);
                     _SpiceLib._SIGDGT_core(dpnum, 32, dpnum, 32);
-                    _SpiceLib.PREFIX(dpnum, 32, Arg(&_i1, 1), @string + beg - 1, string_len - beg + 1);
+                    _SpiceLib.PREFIX(dpnum, 32, Arg(&__i1, 1), @string + beg - 1, string_len - beg + 1);
                 }
                 else
                 {
@@ -317,13 +317,13 @@ public unsafe partial class Support
                     if (_UNITP_core(@string + beg - 1, end - beg + 1))
                     {
                         // WRITE (*,*) STRING(BEG:END)
-                        Assign(basics, 127, _text + 48 /* " " */, 1);
+                        Assign(basics, 127, __text + 48 /* " " */, 1);
                         TRANSU(@string + beg - 1, end - beg + 1, basics, 127);
                         f = Math.Max(1, _SpiceLib.FRSTNB(basics, 127));
                         l = Math.Max(1, _SpiceLib.LASTNB(basics, 127));
 
                         // WRITE (*,*) BASICS(F:L)
-                        CONVRT_2(Arg(&_d1, 1.0), @string + beg - 1, end - beg + 1, basics + f - 1, l - f + 1, &convert);
+                        CONVRT_2(Arg(&__d1, 1.0), @string + beg - 1, end - beg + 1, basics + f - 1, l - f + 1, &convert);
                         measeq = 1;
                     }
                     else
@@ -359,13 +359,13 @@ public unsafe partial class Support
                 if (_UNITP_core(@string + beg - 1, end - beg + 1))
                 {
                     // WRITE (*,*) STRING(BEG:END)
-                    Assign(basics, 127, _text + 48 /* " " */, 1);
+                    Assign(basics, 127, __text + 48 /* " " */, 1);
                     TRANSU(@string + beg - 1, end - beg + 1, basics, 127);
                     f = Math.Max(1, _SpiceLib.FRSTNB(basics, 127));
                     l = Math.Max(1, _SpiceLib.LASTNB(basics, 127));
 
                     // WRITE (*,*) BASICS(F:L)
-                    CONVRT_2(Arg(&_d1, 1.0), @string + beg - 1, end - beg + 1, basics + f - 1, l - f + 1, &convert);
+                    CONVRT_2(Arg(&__d1, 1.0), @string + beg - 1, end - beg + 1, basics + f - 1, l - f + 1, &convert);
                     measeq = 1;
                 }
                 else
@@ -389,7 +389,7 @@ public unsafe partial class Support
             // Find the word previous to the current one.
             //
             start = beg;
-            FNDPTK(@string, string_len, _text + 48 /* " " */, 1, &start, &beg, &end);
+            FNDPTK(@string, string_len, __text + 48 /* " " */, 1, &start, &beg, &end);
         }
 
         return;
@@ -399,14 +399,14 @@ public unsafe partial class Support
     private void _UTRANS_2_scoped(byte* @string, int string_len, double* places)
     {
         // UTRANS_2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _UTRANS_2_core(@string, string_len, places);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

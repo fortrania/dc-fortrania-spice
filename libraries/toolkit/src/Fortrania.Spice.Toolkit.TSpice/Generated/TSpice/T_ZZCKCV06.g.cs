@@ -249,31 +249,31 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         double begin = 0;
-        byte* _locals = _region.Start + 1280;
+        byte* __locals = _region.Start + 1280;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[56];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[56];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
+        double* dc = (double*)__locals;
         double et = 0;
         double finish = 0;
-        double* ivlbds = (double*)(_locals + 16);
+        double* ivlbds = (double*)(__locals + 16);
         double lstepc = 0;
         double rate = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 32);
+        int* ic = (int*)(__locals + 32);
         int nintvl = 0;
         int nrec = 0;
         int subtyp = 0;
         int winsiz = 0;
         int istdb = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double tol_value = *tol;
 
@@ -285,37 +285,37 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 637696 /* "T_ZZCKCV06" */, 10);
+        _SpiceLib.CHKIN(__text + 637696 /* "T_ZZCKCV06" */, 10);
 
         //
         // Check tolerance value.
         //
         if (tol_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 630280 /* "Tolerance must be non-negative; actual value was #." */, 51);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, tol);
+            _SpiceLib.SETMSG(__text + 630280 /* "Tolerance must be non-negative; actual value was #." */, 51);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, tol);
             tol_value = *tol;
-            _SpiceLib.SIGERR(_text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
+            _SpiceLib.SIGERR(__text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 637696 /* "T_ZZCKCV06" */, 10);
             return;
         }
 
         //
         // Set a logical flag indicating whether the time system is SCLK.
         //
-        istdb = _SpiceLib.EQSTR(timsys, timsys_len, _text + 96480 /* "TDB" */, 3) ? 1 : 0;
+        istdb = _SpiceLib.EQSTR(timsys, timsys_len, __text + 96480 /* "TDB" */, 3) ? 1 : 0;
 
         //
         // Check time system.
         //
         if (!(istdb != 0))
         {
-            if (!_SpiceLib.EQSTR(timsys, timsys_len, _text + 1584 /* "SCLK" */, 4))
+            if (!_SpiceLib.EQSTR(timsys, timsys_len, __text + 1584 /* "SCLK" */, 4))
             {
-                _SpiceLib.SETMSG(_text + 631264 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, timsys, timsys_len);
-                _SpiceLib.SIGERR(_text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
-                _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
+                _SpiceLib.SETMSG(__text + 631264 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, timsys, timsys_len);
+                _SpiceLib.SIGERR(__text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
+                _SpiceLib.CHKOUT(__text + 637696 /* "T_ZZCKCV06" */, 10);
                 return;
             }
         }
@@ -323,7 +323,7 @@ public unsafe partial class TSpiceMain
         //
         // Unpack the descriptor.
         //
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
         //
         // Fetch the mini-segment count from the segment.
@@ -339,8 +339,8 @@ public unsafe partial class TSpiceMain
         // Now loop over the mini-segments and find the contribution
         // from each one.
         //
-        int _last1 = nintvl;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nintvl;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Find the interval bounds for this mini-segment.
@@ -349,7 +349,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
+                _SpiceLib.CHKOUT(__text + 637696 /* "T_ZZCKCV06" */, 10);
                 return;
             }
 
@@ -394,7 +394,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
+                    _SpiceLib.CHKOUT(__text + 637696 /* "T_ZZCKCV06" */, 10);
                     return;
                 }
             }
@@ -408,13 +408,13 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
+                    _SpiceLib.CHKOUT(__text + 637696 /* "T_ZZCKCV06" */, 10);
                     return;
                 }
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
+        _SpiceLib.CHKOUT(__text + 637696 /* "T_ZZCKCV06" */, 10);
         return;
     }
 
@@ -422,14 +422,14 @@ public unsafe partial class TSpiceMain
     private void _T_ZZCKCV06_scoped(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
         // T_ZZCKCV06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ZZCKCV06_core(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

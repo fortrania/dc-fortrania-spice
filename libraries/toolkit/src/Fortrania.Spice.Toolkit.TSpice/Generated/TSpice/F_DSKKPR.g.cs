@@ -164,33 +164,33 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kersiz = 12;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2272];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3296;
+        byte* __large = _region.Start + 3296;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[1295000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[1295000];
+            __large = __largeOnStack;
         }
-        byte* dsk = _locals + 224;
-        byte* dsks = _large + 20000;
-        byte* filtyp = _locals + 479;
-        byte* fname = _locals + 483;
-        byte* frame = _locals + 738;
-        byte* kertxt = _locals + 770;
-        byte* meta = _locals + 1730;
-        byte* source = _locals + 1985;
-        double* dskdsc = (double*)_locals;
+        byte* dsk = __locals + 224;
+        byte* dsks = __large + 20000;
+        byte* filtyp = __locals + 479;
+        byte* fname = __locals + 483;
+        byte* frame = __locals + 738;
+        byte* kertxt = __locals + 770;
+        byte* meta = __locals + 1730;
+        byte* source = __locals + 1985;
+        double* dskdsc = (double*)__locals;
         int bodyid = 0;
-        int* dladsc = (int*)(_locals + 192);
+        int* dladsc = (int*)(__locals + 192);
         int handle = 0;
-        int* hans = (int*)_large;
+        int* hans = (int*)__large;
         int i = 0;
         int n = 0;
         int nsmall = 0;
@@ -199,9 +199,9 @@ public unsafe partial class TSpiceMain
         int unit = 0;
         int fnd = 0;
         int found = 0;
-        byte* _s1 = _locals + 2240;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals + 2240;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
@@ -214,7 +214,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 129088 /* "F_DSKKPR" */, 8);
+        _TestUtil.TOPEN(__text + 129088 /* "F_DSKKPR" */, 8);
 
         // ***********************************************************************
         //
@@ -225,148 +225,148 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129104 /* "Setup: create a DSK file." */, 25);
+        _TestUtil.TCASE(__text + 129104 /* "Setup: create a DSK file." */, 25);
 
         bodyid = 499;
         surfid = 1;
-        Assign(frame, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frame, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
-        Assign(dsk, 255, _text + 129136 /* "keeper_test_0.bds" */, 17);
+        Assign(dsk, 255, __text + 129136 /* "keeper_test_0.bds" */, 17);
 
         if (_SpiceLib.EXISTS(dsk, 255))
         {
             _SpiceLib.DELFIL(dsk, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
         _TestUtil._T_SMLDSK_core(&bodyid, &surfid, frame, 32, dsk, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129160 /* "FURNSH test: load a DSK file." */, 29);
+        _TestUtil.TCASE(__text + 129160 /* "FURNSH test: load a DSK file." */, 29);
 
         _SpiceLib.FURNSH(dsk, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129192 /* "KTOTAL test: count loaded DSK files." */, 36);
+        _TestUtil.TCASE(__text + 129192 /* "KTOTAL test: count loaded DSK files." */, 36);
 
-        _SpiceLib.KTOTAL(_text + 114856 /* "DSK" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 114856 /* "DSK" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129232 /* "TOTAL (dsk)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129232 /* "TOTAL (dsk)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129256 /* "TOTAL (all)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129256 /* "TOTAL (all)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129272 /* "UNLOAD test: unload the DSK file." */, 33);
+        _TestUtil.TCASE(__text + 129272 /* "UNLOAD test: unload the DSK file." */, 33);
 
         _SpiceLib.UNLOAD(dsk, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Check the number of loaded DSKs.
         //
-        _SpiceLib.KTOTAL(_text + 114856 /* "DSK" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 114856 /* "DSK" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129232 /* "TOTAL (dsk)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129232 /* "TOTAL (dsk)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129312 /* "KCLEAR test: load and then unload the DSK file." */, 47);
+        _TestUtil.TCASE(__text + 129312 /* "KCLEAR test: load and then unload the DSK file." */, 47);
 
         _SpiceLib.FURNSH(dsk, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         _SpiceLib.KCLEAR();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Check the number of loaded DSKs.
         //
-        _SpiceLib.KTOTAL(_text + 114856 /* "DSK" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 114856 /* "DSK" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129232 /* "TOTAL (dsk)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129232 /* "TOTAL (dsk)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129360 /* "FURNSH test: load DSKs via meta-kernel." */, 39);
+        _TestUtil.TCASE(__text + 129360 /* "FURNSH test: load DSKs via meta-kernel." */, 39);
 
-        Assign(kertxt, 80, _text + 116512 /* "KPL/MK" */, 6);
-        Assign(kertxt + 1 * 80, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(kertxt + 2 * 80, 80, _text + 129400 /* "KERNELS_TO_LOAD = ( " */, 20);
-        Assign(kertxt + 3 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kertxt + 4 * 80, 80, _text + 129424 /* "   'keeper_test_1.bds'" */, 22);
-        Assign(kertxt + 5 * 80, 80, _text + 129448 /* "   'keeper_test_2.bds'" */, 22);
-        Assign(kertxt + 6 * 80, 80, _text + 129472 /* "   'keeper_test_3.bds'" */, 22);
-        Assign(kertxt + 7 * 80, 80, _text + 129496 /* "   'keeper_test_4.bds'" */, 22);
-        Assign(kertxt + 8 * 80, 80, _text + 129520 /* "   'keeper_test_5.bds'" */, 22);
-        Assign(kertxt + 9 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kertxt + 10 * 80, 80, _text + 129544 /* " ) " */, 3);
-        Assign(kertxt + 11 * 80, 80, _TestUtil.BEGTXT(_s1, 32), 32);
+        Assign(kertxt, 80, __text + 116512 /* "KPL/MK" */, 6);
+        Assign(kertxt + 1 * 80, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(kertxt + 2 * 80, 80, __text + 129400 /* "KERNELS_TO_LOAD = ( " */, 20);
+        Assign(kertxt + 3 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(kertxt + 4 * 80, 80, __text + 129424 /* "   'keeper_test_1.bds'" */, 22);
+        Assign(kertxt + 5 * 80, 80, __text + 129448 /* "   'keeper_test_2.bds'" */, 22);
+        Assign(kertxt + 6 * 80, 80, __text + 129472 /* "   'keeper_test_3.bds'" */, 22);
+        Assign(kertxt + 7 * 80, 80, __text + 129496 /* "   'keeper_test_4.bds'" */, 22);
+        Assign(kertxt + 8 * 80, 80, __text + 129520 /* "   'keeper_test_5.bds'" */, 22);
+        Assign(kertxt + 9 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(kertxt + 10 * 80, 80, __text + 129544 /* " ) " */, 3);
+        Assign(kertxt + 11 * 80, 80, _TestUtil.BEGTXT(__s1, 32), 32);
 
         nsmall = 5;
 
-        int _last1 = nsmall;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nsmall;
+        for (i = 1; i <= __last1; i += 1)
         {
-            Assign(dsks + (i - 1) * 255, 255, _text + 129552 /* "keeper_test_#.bds" */, 17);
-            _SpiceLib.REPMI(dsks + (i - 1) * 255, 255, _text + 1000 /* "#" */, 1, &i, dsks + (i - 1) * 255, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(dsks + (i - 1) * 255, 255, __text + 129552 /* "keeper_test_#.bds" */, 17);
+            _SpiceLib.REPMI(dsks + (i - 1) * 255, 255, __text + 1000 /* "#" */, 1, &i, dsks + (i - 1) * 255, 255);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _TestUtil._T_SMLDSK_core(&bodyid, &i, frame, 32, dsks + (i - 1) * 255, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
         //
         // Create meta-kernel.
         //
-        Assign(meta, 255, _text + 129576 /* "keeper_meta.tm" */, 14);
+        Assign(meta, 255, __text + 129576 /* "keeper_meta.tm" */, 14);
 
         if (_SpiceLib.EXISTS(meta, 255))
         {
             _SpiceLib.DELFIL(meta, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
         _SpiceLib.TXTOPN(meta, 255, &unit);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         for (i = 1; i <= kersiz; i += 1)
         {
             _SpiceLib.WRITLN(kertxt + (i - 1) * 80, 80, &unit);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
@@ -376,63 +376,63 @@ public unsafe partial class TSpiceMain
         // Load meta-kernel.
         //
         _SpiceLib.FURNSH(meta, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129592 /* "KTOTAL test (MK): count loaded DSK files." */, 41);
+        _TestUtil.TCASE(__text + 129592 /* "KTOTAL test (MK): count loaded DSK files." */, 41);
 
-        _SpiceLib.KTOTAL(_text + 114856 /* "DSK" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 114856 /* "DSK" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129232 /* "TOTAL (dsk)" */, 11, &total, _text + 1192 /* "=" */, 1, &nsmall, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129232 /* "TOTAL (dsk)" */, 11, &total, __text + 1192 /* "=" */, 1, &nsmall, Arg(&__i1, 0), ok);
         ok_value = *ok;
 
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129256 /* "TOTAL (all)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, nsmall + 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129256 /* "TOTAL (all)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, nsmall + 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129640 /* "KINFO (MK): check info on loaded DSKs." */, 38);
+        _TestUtil.TCASE(__text + 129640 /* "KINFO (MK): check info on loaded DSKs." */, 38);
 
         //
         // Check info on meta-kernel.
         //
         _SpiceLib.KINFO(meta, 255, filtyp, 4, source, 255, &handle, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 4, _text + 1192 /* "=" */, 1, _text + 129688 /* "META" */, 4, ok);
+        _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 4, __text + 1192 /* "=" */, 1, __text + 129688 /* "META" */, 4, ok);
         ok_value = *ok;
 
         //
         // Check info on DSKs.
         //
-        int _last3 = nsmall;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nsmall;
+        for (i = 1; i <= __last3; i += 1)
         {
             _SpiceLib.KINFO(dsks + (i - 1) * 255, 255, filtyp, 4, source, 255, &handle, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             ok_value = *ok;
 
             if (ok_value != 0)
             {
-                _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 4, _text + 1192 /* "=" */, 1, _text + 114856 /* "DSK" */, 3, ok);
+                _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 4, __text + 1192 /* "=" */, 1, __text + 114856 /* "DSK" */, 3, ok);
                 ok_value = *ok;
-                _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 255, _text + 1192 /* "=" */, 1, meta, 255, ok);
+                _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 255, __text + 1192 /* "=" */, 1, meta, 255, ok);
                 ok_value = *ok;
 
                 //
@@ -443,16 +443,16 @@ public unsafe partial class TSpiceMain
                 // among the loaded DSKs.
                 //
                 _SpiceLib.DLABFS(&handle, dladsc, &fnd);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.DSKGD(&handle, dladsc, dskdsc);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 surfid = Nint(dskdsc[0]);
 
-                _TestUtil._CHCKSI_core(_text + 127856 /* "SURFID" */, 6, &surfid, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 127856 /* "SURFID" */, 6, &surfid, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
                 ok_value = *ok;
             }
         }
@@ -460,42 +460,42 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129704 /* "KDATA (MK): check info on loaded DSKs." */, 38);
+        _TestUtil.TCASE(__text + 129704 /* "KDATA (MK): check info on loaded DSKs." */, 38);
 
         //
         // Check info on meta-kernel.
         //
-        _SpiceLib.KDATA(Arg(&_i1, 1), _text + 129688 /* "META" */, 4, fname, 255, filtyp, 4, source, 255, &handle, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KDATA(Arg(&__i1, 1), __text + 129688 /* "META" */, 4, fname, 255, filtyp, 4, source, 255, &handle, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 103760 /* "FNAME" */, 5, fname, 255, _text + 1192 /* "=" */, 1, meta, 255, ok);
+        _TestUtil._CHCKSC_core(__text + 103760 /* "FNAME" */, 5, fname, 255, __text + 1192 /* "=" */, 1, meta, 255, ok);
         ok_value = *ok;
-        _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 4, _text + 1192 /* "=" */, 1, _text + 129688 /* "META" */, 4, ok);
+        _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 4, __text + 1192 /* "=" */, 1, __text + 129688 /* "META" */, 4, ok);
         ok_value = *ok;
 
         //
         // Check info on DSKs.
         //
-        int _last4 = nsmall;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = nsmall;
+        for (i = 1; i <= __last4; i += 1)
         {
-            _SpiceLib.KDATA(&i, _text + 114856 /* "DSK" */, 3, fname, 255, filtyp, 4, source, 255, &hans[i - 1], &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.KDATA(&i, __text + 114856 /* "DSK" */, 3, fname, 255, filtyp, 4, source, 255, &hans[i - 1], &found);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             ok_value = *ok;
 
             if (ok_value != 0)
             {
-                _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, fname, 255, _text + 1192 /* "=" */, 1, dsks + (i - 1) * 255, 255, ok);
+                _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, fname, 255, __text + 1192 /* "=" */, 1, dsks + (i - 1) * 255, 255, ok);
                 ok_value = *ok;
-                _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 4, _text + 1192 /* "=" */, 1, _text + 114856 /* "DSK" */, 3, ok);
+                _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 4, __text + 1192 /* "=" */, 1, __text + 114856 /* "DSK" */, 3, ok);
                 ok_value = *ok;
-                _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 255, _text + 1192 /* "=" */, 1, meta, 255, ok);
+                _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 255, __text + 1192 /* "=" */, 1, meta, 255, ok);
                 ok_value = *ok;
 
                 //
@@ -506,16 +506,16 @@ public unsafe partial class TSpiceMain
                 // among the loaded DSKs.
                 //
                 _SpiceLib.DLABFS(&hans[i - 1], dladsc, &fnd);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.DSKGD(&hans[i - 1], dladsc, dskdsc);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 surfid = Nint(dskdsc[0]);
 
-                _TestUtil._CHCKSI_core(_text + 127856 /* "SURFID" */, 6, &surfid, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 127856 /* "SURFID" */, 6, &surfid, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
                 ok_value = *ok;
             }
         }
@@ -523,26 +523,26 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129744 /* "UNLOAD: unload meta-kernel." */, 27);
+        _TestUtil.TCASE(__text + 129744 /* "UNLOAD: unload meta-kernel." */, 27);
 
         _SpiceLib.UNLOAD(meta, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.KTOTAL(_text + 114856 /* "DSK" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 114856 /* "DSK" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129232 /* "TOTAL (dsk)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129232 /* "TOTAL (dsk)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129776 /* "FURNSH: reload meta-kernel." */, 27);
+        _TestUtil.TCASE(__text + 129776 /* "FURNSH: reload meta-kernel." */, 27);
 
         _SpiceLib.FURNSH(meta, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -552,7 +552,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129808 /* "FURNSH test: load 5000 DSK files." */, 33);
+        _TestUtil.TCASE(__text + 129808 /* "FURNSH test: load 5000 DSK files." */, 33);
 
         n = 5000;
 
@@ -560,62 +560,62 @@ public unsafe partial class TSpiceMain
         // Create the DSKs that weren't there already from the
         // meta-kernel test cases.
         //
-        int _last5 = n;
-        for (i = nsmall + 1; i <= _last5; i += 1)
+        int __last5 = n;
+        for (i = nsmall + 1; i <= __last5; i += 1)
         {
-            Assign(dsks + (i - 1) * 255, 255, _text + 129552 /* "keeper_test_#.bds" */, 17);
-            _SpiceLib.REPMI(dsks + (i - 1) * 255, 255, _text + 1000 /* "#" */, 1, &i, dsks + (i - 1) * 255, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(dsks + (i - 1) * 255, 255, __text + 129552 /* "keeper_test_#.bds" */, 17);
+            _SpiceLib.REPMI(dsks + (i - 1) * 255, 255, __text + 1000 /* "#" */, 1, &i, dsks + (i - 1) * 255, 255);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _TestUtil._T_SMLDSK_core(&bodyid, &i, frame, 32, dsks + (i - 1) * 255, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
-        int _last6 = n;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = n;
+        for (i = 1; i <= __last6; i += 1)
         {
             _SpiceLib.FURNSH(dsks + (i - 1) * 255, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129848 /* "KTOTAL: check loaded DSK count." */, 31);
+        _TestUtil.TCASE(__text + 129848 /* "KTOTAL: check loaded DSK count." */, 31);
 
-        _SpiceLib.KTOTAL(_text + 114856 /* "DSK" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 114856 /* "DSK" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 129232 /* "TOTAL (dsk)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, nsmall + n), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 129232 /* "TOTAL (dsk)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, nsmall + n), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129880 /* "KINFO: check info on loaded DSKs." */, 33);
+        _TestUtil.TCASE(__text + 129880 /* "KINFO: check info on loaded DSKs." */, 33);
 
-        int _last7 = n;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = n;
+        for (i = 1; i <= __last7; i += 1)
         {
             _SpiceLib.KINFO(dsks + (i - 1) * 255, 255, filtyp, 4, source, 255, &handle, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             ok_value = *ok;
 
             if (ok_value != 0)
             {
-                _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 4, _text + 1192 /* "=" */, 1, _text + 114856 /* "DSK" */, 3, ok);
+                _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 4, __text + 1192 /* "=" */, 1, __text + 114856 /* "DSK" */, 3, ok);
                 ok_value = *ok;
 
                 if (i > nsmall)
                 {
-                    _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 255, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 255, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                 }
 
@@ -627,16 +627,16 @@ public unsafe partial class TSpiceMain
                 // among the loaded DSKs.
                 //
                 _SpiceLib.DLABFS(&handle, dladsc, &fnd);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.DSKGD(&handle, dladsc, dskdsc);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 surfid = Nint(dskdsc[0]);
 
-                _TestUtil._CHCKSI_core(_text + 127856 /* "SURFID" */, 6, &surfid, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 127856 /* "SURFID" */, 6, &surfid, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
                 ok_value = *ok;
             }
         }
@@ -644,13 +644,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129920 /* "KCLEAR: unload all 5000 DSKs." */, 29);
+        _TestUtil.TCASE(__text + 129920 /* "KCLEAR: unload all 5000 DSKs." */, 29);
 
         //
         // Unload all files.
         //
         _SpiceLib.KCLEAR();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -661,36 +661,36 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129952 /* "KDATA: check info on loaded DSKs." */, 33);
+        _TestUtil.TCASE(__text + 129952 /* "KDATA: check info on loaded DSKs." */, 33);
 
         //
         // Reload DSKs.
         //
-        int _last8 = n;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = n;
+        for (i = 1; i <= __last8; i += 1)
         {
             _SpiceLib.FURNSH(dsks + (i - 1) * 255, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
-        int _last9 = n;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = n;
+        for (i = 1; i <= __last9; i += 1)
         {
-            _SpiceLib.KDATA(&i, _text + 114856 /* "DSK" */, 3, fname, 255, filtyp, 4, source, 255, &hans[i - 1], &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.KDATA(&i, __text + 114856 /* "DSK" */, 3, fname, 255, filtyp, 4, source, 255, &hans[i - 1], &found);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             ok_value = *ok;
 
             if (ok_value != 0)
             {
-                _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, fname, 255, _text + 1192 /* "=" */, 1, dsks + (i - 1) * 255, 255, ok);
+                _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, fname, 255, __text + 1192 /* "=" */, 1, dsks + (i - 1) * 255, 255, ok);
                 ok_value = *ok;
-                _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 4, _text + 1192 /* "=" */, 1, _text + 114856 /* "DSK" */, 3, ok);
+                _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 4, __text + 1192 /* "=" */, 1, __text + 114856 /* "DSK" */, 3, ok);
                 ok_value = *ok;
-                _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 255, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 255, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 //
@@ -701,16 +701,16 @@ public unsafe partial class TSpiceMain
                 // among the loaded DSKs.
                 //
                 _SpiceLib.DLABFS(&hans[i - 1], dladsc, &fnd);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.DSKGD(&hans[i - 1], dladsc, dskdsc);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 surfid = Nint(dskdsc[0]);
 
-                _TestUtil._CHCKSI_core(_text + 127856 /* "SURFID" */, 6, &surfid, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 127856 /* "SURFID" */, 6, &surfid, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
                 ok_value = *ok;
             }
         }
@@ -718,17 +718,17 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 129992 /* "KCLEAR/KTOTAL: verify keeper clear operation." */, 45);
+        _TestUtil.TCASE(__text + 129992 /* "KCLEAR/KTOTAL: verify keeper clear operation." */, 45);
 
         _SpiceLib.KCLEAR();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, &total);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, &total);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSI_core(_text + 130040 /* "TOTAL (ALL)" */, 11, &total, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 130040 /* "TOTAL (ALL)" */, 11, &total, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
@@ -737,22 +737,22 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
 
         _SpiceLib.DELFIL(dsk, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        int _last10 = n;
-        for (i = 1; i <= _last10; i += 1)
+        int __last10 = n;
+        for (i = 1; i <= __last10; i += 1)
         {
             _SpiceLib.DELFIL(dsks + (i - 1) * 255, 255);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
         _SpiceLib.DELFIL(meta, 255);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -767,14 +767,14 @@ public unsafe partial class TSpiceMain
     private void _F_DSKKPR_scoped(int* ok)
     {
         // F_DSKKPR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DSKKPR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

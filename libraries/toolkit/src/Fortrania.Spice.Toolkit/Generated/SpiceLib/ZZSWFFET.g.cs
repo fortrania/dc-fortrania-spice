@@ -411,30 +411,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ixalgn = 6;
         const int maxbas = 15000;
-        byte* _locals = _region.Start + 149328;
+        byte* __locals = _region.Start + 149328;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[696];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[696];
+            __locals = __onStack;
         }
-        byte* basnam = _locals + 32;
-        byte* bastyp = _locals + 64;
-        byte* frname = _locals + 65;
-        byte* kvalgn = _locals + 97;
-        byte* kvclid = _locals + 129;
-        byte* kvcent = _locals + 161;
-        byte* kvclas = _locals + 193;
-        byte* kvid = _locals + 225;
-        byte* kvfnam = _locals + 257;
-        byte* kvnams = _locals + 289;
-        byte* kvstrt = _locals + 545;
-        byte* kvstop = _locals + 577;
-        byte* stptyp = _locals + 609;
-        byte* strtyp = _locals + 610;
-        byte* timstr = _locals + 611;
+        byte* basnam = __locals + 32;
+        byte* bastyp = __locals + 64;
+        byte* frname = __locals + 65;
+        byte* kvalgn = __locals + 97;
+        byte* kvclid = __locals + 129;
+        byte* kvcent = __locals + 161;
+        byte* kvclas = __locals + 193;
+        byte* kvid = __locals + 225;
+        byte* kvfnam = __locals + 257;
+        byte* kvnams = __locals + 289;
+        byte* kvstrt = __locals + 545;
+        byte* kvstop = __locals + 577;
+        byte* stptyp = __locals + 609;
+        byte* strtyp = __locals + 610;
+        byte* timstr = __locals + 611;
         int center = 0;
         int fid = 0;
         int frcent = 0;
@@ -450,12 +450,12 @@ public unsafe partial class SpiceLib
         int room = 0;
         int havtim = 0;
         int inffnd = 0;
-        int* kvfnd = (int*)_locals;
+        int* kvfnd = (int*)__locals;
         int @new = 0;
         int strxst = 0;
         int stpxst = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int free_value = *free;
         int framat_value = *framat;
@@ -470,7 +470,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 246216 /* "ZZSWFFET" */, 8);
+        _CHKIN_core(__text + 246216 /* "ZZSWFFET" */, 8);
 
         //
         // No result found yet.
@@ -484,17 +484,17 @@ public unsafe partial class SpiceLib
         // frame ID. We'll need the frame name before we can create the
         // name of the kernel variable for the frame ID.
         //
-        _REPMI_core(_text + 246232 /* TMCENT = "FRAME_#_CENTER" */, 14, _text + 992 /* "#" */, 1, framid, kvcent, 32);
-        _REPMI_core(_text + 246248 /* TMCLAS = "FRAME_#_CLASS" */, 13, _text + 992 /* "#" */, 1, framid, kvclas, 32);
-        _REPMI_core(_text + 246264 /* TMCLID = "FRAME_#_CLASS_ID" */, 16, _text + 992 /* "#" */, 1, framid, kvclid, 32);
-        _REPMI_core(_text + 60672 /* TMFNAM = "FRAME_#_NAME" */, 12, _text + 992 /* "#" */, 1, framid, kvfnam, 32);
+        _REPMI_core(__text + 246232 /* TMCENT = "FRAME_#_CENTER" */, 14, __text + 992 /* "#" */, 1, framid, kvcent, 32);
+        _REPMI_core(__text + 246248 /* TMCLAS = "FRAME_#_CLASS" */, 13, __text + 992 /* "#" */, 1, framid, kvclas, 32);
+        _REPMI_core(__text + 246264 /* TMCLID = "FRAME_#_CLASS_ID" */, 16, __text + 992 /* "#" */, 1, framid, kvclid, 32);
+        _REPMI_core(__text + 60672 /* TMFNAM = "FRAME_#_NAME" */, 12, __text + 992 /* "#" */, 1, framid, kvfnam, 32);
 
         //
         // Switch frame specification variables:
         //
-        _REPMI_core(_text + 246288 /* TMALGN = "FRAME_#_ALIGNED_WITH" */, 20, _text + 992 /* "#" */, 1, framid, kvalgn, 32);
-        _REPMI_core(_text + 246312 /* TMSTRT = "FRAME_#_START" */, 13, _text + 992 /* "#" */, 1, framid, kvstrt, 32);
-        _REPMI_core(_text + 246328 /* TMSTOP = "FRAME_#_STOP" */, 12, _text + 992 /* "#" */, 1, framid, kvstop, 32);
+        _REPMI_core(__text + 246288 /* TMALGN = "FRAME_#_ALIGNED_WITH" */, 20, __text + 992 /* "#" */, 1, framid, kvalgn, 32);
+        _REPMI_core(__text + 246312 /* TMSTRT = "FRAME_#_START" */, 13, __text + 992 /* "#" */, 1, framid, kvstrt, 32);
+        _REPMI_core(__text + 246328 /* TMSTOP = "FRAME_#_STOP" */, 12, __text + 992 /* "#" */, 1, framid, kvstop, 32);
 
         //
         // Below, we use logical flags to describe the status
@@ -504,9 +504,9 @@ public unsafe partial class SpiceLib
         //
         // Look up the basic variables.
         //
-        GIPOOL(kvclas, 32, Arg(&_i1, 1), Arg(&_i2, 1), &n, &frclas, &kvfnd[3]);
-        GIPOOL(kvclid, 32, Arg(&_i1, 1), Arg(&_i2, 1), &n, &frclid, &kvfnd[4]);
-        GCPOOL(kvfnam, 32, Arg(&_i1, 1), Arg(&_i2, 1), &n, frname, 32, &kvfnd[0]);
+        GIPOOL(kvclas, 32, Arg(&__i1, 1), Arg(&__i2, 1), &n, &frclas, &kvfnd[3]);
+        GIPOOL(kvclid, 32, Arg(&__i1, 1), Arg(&__i2, 1), &n, &frclid, &kvfnd[4]);
+        GCPOOL(kvfnam, 32, Arg(&__i1, 1), Arg(&__i2, 1), &n, frname, 32, &kvfnd[0]);
 
         if (FAILED())
         {
@@ -514,7 +514,7 @@ public unsafe partial class SpiceLib
             ZZSWFCLN(hdfram, frpool, basbeg, framat);
             framat_value = *framat;
 
-            _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+            _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
             *free = free_value;
             *framat = framat_value;
             return;
@@ -528,9 +528,9 @@ public unsafe partial class SpiceLib
             //
             // Use the frame name to fetch the switch frame ID variable.
             //
-            REPMC(_text + 246344 /* TMID = "FRAME_#" */, 7, _text + 992 /* "#" */, 1, frname, 32, kvid, 32);
+            REPMC(__text + 246344 /* TMID = "FRAME_#" */, 7, __text + 992 /* "#" */, 1, frname, 32, kvid, 32);
 
-            GIPOOL(kvid, 32, Arg(&_i1, 1), Arg(&_i2, 1), &n, &fid, &kvfnd[1]);
+            GIPOOL(kvid, 32, Arg(&__i1, 1), Arg(&__i2, 1), &n, &fid, &kvfnd[1]);
 
             if (FAILED())
             {
@@ -538,7 +538,7 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -554,11 +554,11 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                SETMSG(_text + 246352 /* "Input frame ID was #, but ID in frame specification from kernel pool was #. " */, 76);
-                _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &fid);
-                SIGERR(_text + 142672 /* "SPICE(BADFRAMESPEC)" */, 19);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SETMSG(__text + 246352 /* "Input frame ID was #, but ID in frame specification from kernel pool was #. " */, 76);
+                _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &fid);
+                SIGERR(__text + 142672 /* "SPICE(BADFRAMESPEC)" */, 19);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -585,7 +585,7 @@ public unsafe partial class SpiceLib
         //
         if (kvfnd[0] != 0)
         {
-            _ZZDYNBID_core(frname, 32, framid, _text + 60800 /* "CENTER" */, 6, &frcent);
+            _ZZDYNBID_core(frname, 32, framid, __text + 60800 /* "CENTER" */, 6, &frcent);
 
             if (FAILED())
             {
@@ -593,7 +593,7 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -621,7 +621,7 @@ public unsafe partial class SpiceLib
             ZZSWFCLN(hdfram, frpool, basbeg, framat);
             framat_value = *framat;
 
-            _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+            _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
             *free = free_value;
             *framat = framat_value;
             return;
@@ -653,11 +653,11 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                SETMSG(_text + 246432 /* "Kernel variable #, needed for specification of switch frame having frame ID #, was not found in the kernel pool. This can occur when a frame kernel providing the required switch frame specification has not been loaded, or if the specification is present but is incorrect." */, 271);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvnams + (i - 1) * 32, 32);
-                _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                SIGERR(_text + 246704 /* "SPICE(MISSINGFRAMEVAR)" */, 22);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SETMSG(__text + 246432 /* "Kernel variable #, needed for specification of switch frame having frame ID #, was not found in the kernel pool. This can occur when a frame kernel providing the required switch frame specification has not been loaded, or if the specification is present but is incorrect." */, 271);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvnams + (i - 1) * 32, 32);
+                _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                SIGERR(__text + 246704 /* "SPICE(MISSINGFRAMEVAR)" */, 22);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -683,7 +683,7 @@ public unsafe partial class SpiceLib
             ZZSWFCLN(hdfram, frpool, basbeg, framat);
             framat_value = *framat;
 
-            _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+            _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
             *free = free_value;
             *framat = framat_value;
             return;
@@ -716,13 +716,13 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                SETMSG(_text + 246728 /* "Kernel variables for the switch frame having frame ID # have mismatched sizes: number of base frames = #; number of start times = #; number of stop times = #." */, 158);
-                _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &nbases);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &nstart);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &nstop);
-                SIGERR(_text + 246888 /* "SPICE(COUNTMISMATCH)" */, 20);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SETMSG(__text + 246728 /* "Kernel variables for the switch frame having frame ID # have mismatched sizes: number of base frames = #; number of start times = #; number of stop times = #." */, 158);
+                _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &nbases);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &nstart);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &nstop);
+                SIGERR(__text + 246888 /* "SPICE(COUNTMISMATCH)" */, 20);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -742,33 +742,33 @@ public unsafe partial class SpiceLib
                 //
                 // Create long message template to be filled in.
                 //
-                SETMSG(_text + 246912 /* "Kernel variable #, which specifies base frame applicability # times, was not provided for the switch frame having frame ID #, while the kernel variable # specifying base frame applicability # times was provided. Switch frame applicability start and stop times are optional, but both must be provided if either is." */, 313);
+                SETMSG(__text + 246912 /* "Kernel variable #, which specifies base frame applicability # times, was not provided for the switch frame having frame ID #, while the kernel variable # specifying base frame applicability # times was provided. Switch frame applicability start and stop times are optional, but both must be provided if either is." */, 313);
 
                 if (strxst != 0)
                 {
                     //
                     // Stop times are missing.
                     //
-                    _ERRCH_core(_text + 992 /* "#" */, 1, kvstop, 32);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 247232 /* "stop" */, 4);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, kvstrt, 32);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 247240 /* "start" */, 5);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, kvstop, 32);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 247232 /* "stop" */, 4);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, kvstrt, 32);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 247240 /* "start" */, 5);
                 }
                 else
                 {
                     //
                     // Start times are missing.
                     //
-                    _ERRCH_core(_text + 992 /* "#" */, 1, kvstrt, 32);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 247240 /* "start" */, 5);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, kvstop, 32);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 247232 /* "stop" */, 4);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, kvstrt, 32);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 247240 /* "start" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, kvstop, 32);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, __text + 247232 /* "stop" */, 4);
                 }
 
-                SIGERR(_text + 247248 /* "SPICE(PARTIALFRAMESPEC)" */, 23);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SIGERR(__text + 247248 /* "SPICE(PARTIALFRAMESPEC)" */, 23);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -825,12 +825,12 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                SETMSG(_text + 247272 /* "The requested frame # has # associated base frames. The maximum number that can be supported is #." */, 98);
-                _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &nbases);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxbas));
-                SIGERR(_text + 247376 /* "SPICE(TOOMANYBASEFRAMES)" */, 24);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SETMSG(__text + 247272 /* "The requested frame # has # associated base frames. The maximum number that can be supported is #." */, 98);
+                _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &nbases);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxbas));
+                SIGERR(__text + 247376 /* "SPICE(TOOMANYBASEFRAMES)" */, 24);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -873,7 +873,7 @@ public unsafe partial class SpiceLib
             // The frames are specified by ID code. We can buffer the frame
             // ID codes immediately.
             //
-            GIPOOL(kvalgn, 32, Arg(&_i1, 1), &room, &bascnt[free_value - 1], &baslst[free_value - 1], &kvfnd[5]);
+            GIPOOL(kvalgn, 32, Arg(&__i1, 1), &room, &bascnt[free_value - 1], &baslst[free_value - 1], &kvfnd[5]);
 
             if (FAILED())
             {
@@ -881,7 +881,7 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -895,10 +895,10 @@ public unsafe partial class SpiceLib
             //
             kvfnd[5] = 0;
 
-            int _last2 = nbases;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nbases;
+            for (i = 1; i <= __last2; i += 1)
             {
-                GCPOOL(kvalgn, 32, &i, Arg(&_i1, 1), &n, basnam, 32, &kvfnd[5]);
+                GCPOOL(kvalgn, 32, &i, Arg(&__i1, 1), &n, basnam, 32, &kvfnd[5]);
 
                 if (FAILED())
                 {
@@ -910,7 +910,7 @@ public unsafe partial class SpiceLib
                     ZZSWFCLN(hdfram, frpool, basbeg, framat);
                     framat_value = *framat;
 
-                    _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                    _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                     *free = free_value;
                     *framat = framat_value;
                     return;
@@ -924,11 +924,11 @@ public unsafe partial class SpiceLib
                     ZZSWFCLN(hdfram, frpool, basbeg, framat);
                     framat_value = *framat;
 
-                    SETMSG(_text + 247408 /* "Base frame name # of switch frame # could not be translated to a frame ID code " */, 79);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, basnam, 32);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                    SIGERR(_text + 166256 /* "SPICE(FRAMENAMENOTFOUND)" */, 24);
-                    _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                    SETMSG(__text + 247408 /* "Base frame name # of switch frame # could not be translated to a frame ID code " */, 79);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, basnam, 32);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                    SIGERR(__text + 166256 /* "SPICE(FRAMENAMENOTFOUND)" */, 24);
+                    _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                     *free = free_value;
                     *framat = framat_value;
                     return;
@@ -944,11 +944,11 @@ public unsafe partial class SpiceLib
             ZZSWFCLN(hdfram, frpool, basbeg, framat);
             framat_value = *framat;
 
-            SETMSG(_text + 247488 /* "Base frame kernel variable # exists but DTPOOL returned data type # rather than one of the expected values: 'C' or 'N'." */, 119);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kvalgn, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, bastyp, 1);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+            SETMSG(__text + 247488 /* "Base frame kernel variable # exists but DTPOOL returned data type # rather than one of the expected values: 'C' or 'N'." */, 119);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kvalgn, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, bastyp, 1);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
             *free = free_value;
             *framat = framat_value;
             return;
@@ -957,8 +957,8 @@ public unsafe partial class SpiceLib
         //
         // Get attributes of each base frame.
         //
-        int _last3 = nbases;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nbases;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Store the frame class and frame class ID for this base frame.
@@ -973,7 +973,7 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -985,11 +985,11 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                SETMSG(_text + 247608 /* "No specification was found for base frame # of switch frame #." */, 62);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &baslst[j - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                SIGERR(_text + 206648 /* "SPICE(FRAMEINFONOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SETMSG(__text + 247608 /* "No specification was found for base frame # of switch frame #." */, 62);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &baslst[j - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                SIGERR(__text + 206648 /* "SPICE(FRAMEINFONOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -1013,7 +1013,7 @@ public unsafe partial class SpiceLib
                 // The start times are represented by double precision
                 // numbers.
                 //
-                GDPOOL(kvstrt, 32, Arg(&_i1, 1), &room, &nstart, &starts[free_value - 1], &kvfnd[6]);
+                GDPOOL(kvstrt, 32, Arg(&__i1, 1), &room, &nstart, &starts[free_value - 1], &kvfnd[6]);
             }
             else if (*strtyp == 'C')
             {
@@ -1025,10 +1025,10 @@ public unsafe partial class SpiceLib
                 //
                 kvfnd[6] = 0;
 
-                int _last4 = nbases;
-                for (i = 1; i <= _last4; i += 1)
+                int __last4 = nbases;
+                for (i = 1; i <= __last4; i += 1)
                 {
-                    GCPOOL(kvstrt, 32, &i, Arg(&_i1, 1), &n, timstr, 80, &kvfnd[6]);
+                    GCPOOL(kvstrt, 32, &i, Arg(&__i1, 1), &n, timstr, 80, &kvfnd[6]);
 
                     STR2ET(timstr, 80, &starts[free_value - 1 + i - 1]);
                 }
@@ -1042,11 +1042,11 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                SETMSG(_text + 247672 /* "Start time kernel variable # exists but DTPOOL returned data type # rather than one of the expected values: 'C' or 'N'." */, 119);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvstrt, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, strtyp, 1);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SETMSG(__text + 247672 /* "Start time kernel variable # exists but DTPOOL returned data type # rather than one of the expected values: 'C' or 'N'." */, 119);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvstrt, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, strtyp, 1);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -1058,7 +1058,7 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -1072,7 +1072,7 @@ public unsafe partial class SpiceLib
                 //
                 // The stop times are represented by double precision numbers.
                 //
-                GDPOOL(kvstop, 32, Arg(&_i1, 1), &room, &nstop, &stops[free_value - 1], &kvfnd[7]);
+                GDPOOL(kvstop, 32, Arg(&__i1, 1), &room, &nstop, &stops[free_value - 1], &kvfnd[7]);
             }
             else if (*stptyp == 'C')
             {
@@ -1084,10 +1084,10 @@ public unsafe partial class SpiceLib
                 //
                 kvfnd[7] = 0;
 
-                int _last5 = nstop;
-                for (i = 1; i <= _last5; i += 1)
+                int __last5 = nstop;
+                for (i = 1; i <= __last5; i += 1)
                 {
-                    GCPOOL(kvstop, 32, &i, Arg(&_i1, 1), &n, timstr, 80, &kvfnd[7]);
+                    GCPOOL(kvstop, 32, &i, Arg(&__i1, 1), &n, timstr, 80, &kvfnd[7]);
 
                     STR2ET(timstr, 80, &stops[free_value - 1 + i - 1]);
                 }
@@ -1101,11 +1101,11 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                SETMSG(_text + 247792 /* "Stop time kernel variable # exists but DTPOOL returned data type # rather than one of the expected values: 'C' or 'N'." */, 118);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvstop, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, stptyp, 1);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                SETMSG(__text + 247792 /* "Stop time kernel variable # exists but DTPOOL returned data type # rather than one of the expected values: 'C' or 'N'." */, 118);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvstop, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, stptyp, 1);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -1117,7 +1117,7 @@ public unsafe partial class SpiceLib
                 ZZSWFCLN(hdfram, frpool, basbeg, framat);
                 framat_value = *framat;
 
-                _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                 *free = free_value;
                 *framat = framat_value;
                 return;
@@ -1127,8 +1127,8 @@ public unsafe partial class SpiceLib
             // Singleton intervals and out-of-order intervals are not
             // allowed.
             //
-            int _last6 = nstart;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = nstart;
+            for (i = 1; i <= __last6; i += 1)
             {
                 j = free_value - 1 + i;
 
@@ -1138,17 +1138,17 @@ public unsafe partial class SpiceLib
                     ZZSWFCLN(hdfram, frpool, basbeg, framat);
                     framat_value = *framat;
 
-                    SETMSG(_text + 247912 /* "Interval time bounds are not strictly increasing at interval index # for switch frame #. Time bounds are #:# TDB (# TDB : # TDB)" */, 128);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, framid);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &starts[j - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &stops[j - 1]);
+                    SETMSG(__text + 247912 /* "Interval time bounds are not strictly increasing at interval index # for switch frame #. Time bounds are #:# TDB (# TDB : # TDB)" */, 128);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, framid);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &starts[j - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &stops[j - 1]);
                     ETCAL(&starts[j - 1], timstr, 80);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 80);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 80);
                     ETCAL(&stops[j - 1], timstr, 80);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 80);
-                    SIGERR(_text + 248048 /* "SPICE(BADTIMEBOUNDS)" */, 20);
-                    _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 80);
+                    SIGERR(__text + 248048 /* "SPICE(BADTIMEBOUNDS)" */, 20);
+                    _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
                     *free = free_value;
                     *framat = framat_value;
                     return;
@@ -1194,7 +1194,7 @@ public unsafe partial class SpiceLib
         //
         free_value = free_value + nbases;
 
-        _CHKOUT_core(_text + 246216 /* "ZZSWFFET" */, 8);
+        _CHKOUT_core(__text + 246216 /* "ZZSWFFET" */, 8);
         *free = free_value;
         *framat = framat_value;
         return;
@@ -1204,14 +1204,14 @@ public unsafe partial class SpiceLib
     private void _ZZSWFFET_scoped(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
     {
         // ZZSWFFET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSWFFET_core(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

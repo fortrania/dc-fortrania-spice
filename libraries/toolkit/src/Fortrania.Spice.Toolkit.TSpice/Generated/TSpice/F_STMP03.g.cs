@@ -153,15 +153,15 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-12;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        byte* title = _locals;
+        byte* title = __locals;
         double c0 = 0;
         double c1 = 0;
         double c2 = 0;
@@ -175,13 +175,13 @@ public unsafe partial class TSpiceMain
         double xc3 = 0;
         double z = 0;
         int i = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 372528 /* "F_STMP03" */, 8);
+        _TestUtil.TOPEN(__text + 372528 /* "F_STMP03" */, 8);
 
         // **********************************************************************
         //
@@ -192,7 +192,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 372544 /* "Argument too large." */, 19);
+        _TestUtil.TCASE(__text + 372544 /* "Argument too large." */, 19);
 
         //
         // LBOUND is an approximate lower bound on the input
@@ -204,7 +204,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.STMP03(&x, &c0, &c1, &c2, &c3);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         // **********************************************************************
         //
@@ -222,14 +222,14 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 372568 /* "X = #" */, 5);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 14), title, 240);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 240, __text + 372568 /* "X = #" */, 5);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 14), title, 240);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _TestUtil.TCASE(title, 240);
 
             _SpiceLib.STMP03(&x, &c0, &c1, &c2, &c3);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Generate expected results.
@@ -240,10 +240,10 @@ public unsafe partial class TSpiceMain
             xc2 = (1.0 - xc0) / x;
             xc3 = (1.0 - xc1) / x;
 
-            _TestUtil._CHCKSD_core(_text + 372576 /* "C0" */, 2, &c0, _text + 3440 /* "~/" */, 2, &xc0, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372584 /* "C1" */, 2, &c1, _text + 3440 /* "~/" */, 2, &xc1, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372592 /* "C2" */, 2, &c2, _text + 3440 /* "~/" */, 2, &xc2, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372600 /* "C3" */, 2, &c3, _text + 3440 /* "~/" */, 2, &xc3, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372576 /* "C0" */, 2, &c0, __text + 3440 /* "~/" */, 2, &xc0, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372584 /* "C1" */, 2, &c1, __text + 3440 /* "~/" */, 2, &xc1, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372592 /* "C2" */, 2, &c2, __text + 3440 /* "~/" */, 2, &xc2, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372600 /* "C3" */, 2, &c3, __text + 3440 /* "~/" */, 2, &xc3, Arg(&__d1, tight), ok);
 
             x = x * 1.5;
         }
@@ -258,14 +258,14 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 372568 /* "X = #" */, 5);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 14), title, 240);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 240, __text + 372568 /* "X = #" */, 5);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 14), title, 240);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _TestUtil.TCASE(title, 240);
 
             _SpiceLib.STMP03(&x, &c0, &c1, &c2, &c3);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Generate expected results.
@@ -274,16 +274,16 @@ public unsafe partial class TSpiceMain
             xc0 = Math.Cosh(z);
             xc1 = Math.Sinh(z) / z;
 
-            _TestUtil._CHCKSD_core(_text + 372576 /* "C0" */, 2, &c0, _text + 3440 /* "~/" */, 2, &xc0, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372584 /* "C1" */, 2, &c1, _text + 3440 /* "~/" */, 2, &xc1, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372576 /* "C0" */, 2, &c0, __text + 3440 /* "~/" */, 2, &xc0, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372584 /* "C1" */, 2, &c1, __text + 3440 /* "~/" */, 2, &xc1, Arg(&__d1, tight), ok);
 
             if (x < -0.01)
             {
                 xc2 = (1.0 - xc0) / x;
                 xc3 = (1.0 - xc1) / x;
 
-                _TestUtil._CHCKSD_core(_text + 372592 /* "C2" */, 2, &c2, _text + 3440 /* "~/" */, 2, &xc2, Arg(&_d1, tight), ok);
-                _TestUtil._CHCKSD_core(_text + 372600 /* "C3" */, 2, &c3, _text + 3440 /* "~/" */, 2, &xc3, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372592 /* "C2" */, 2, &c2, __text + 3440 /* "~/" */, 2, &xc2, Arg(&__d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372600 /* "C3" */, 2, &c3, __text + 3440 /* "~/" */, 2, &xc3, Arg(&__d1, tight), ok);
             }
             else
             {
@@ -300,7 +300,7 @@ public unsafe partial class TSpiceMain
 
                 xc3 = xc3 / 6;
 
-                _TestUtil._CHCKSD_core(_text + 372600 /* "C3" */, 2, &c3, _text + 3440 /* "~/" */, 2, &xc3, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372600 /* "C3" */, 2, &c3, __text + 3440 /* "~/" */, 2, &xc3, Arg(&__d1, tight), ok);
 
                 xc2 = 1.0 - (x / (17 * 18));
 
@@ -311,7 +311,7 @@ public unsafe partial class TSpiceMain
 
                 xc2 = xc2 / 2;
 
-                _TestUtil._CHCKSD_core(_text + 372592 /* "C2" */, 2, &c2, _text + 3440 /* "~/" */, 2, &xc2, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372592 /* "C2" */, 2, &c2, __text + 3440 /* "~/" */, 2, &xc2, Arg(&__d1, tight), ok);
             }
 
             x = x * 0.3;
@@ -329,14 +329,14 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 372568 /* "X = #" */, 5);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 14), title, 240);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 240, __text + 372568 /* "X = #" */, 5);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 14), title, 240);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _TestUtil.TCASE(title, 240);
 
             _SpiceLib.STMP03(&x, &c0, &c1, &c2, &c3);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Generate expected results.
@@ -348,10 +348,10 @@ public unsafe partial class TSpiceMain
             xc2 = (1.0 - xc0) / x;
             xc3 = (1.0 - xc1) / x;
 
-            _TestUtil._CHCKSD_core(_text + 372576 /* "C0" */, 2, &c0, _text + 3440 /* "~/" */, 2, &xc0, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372584 /* "C1" */, 2, &c1, _text + 3440 /* "~/" */, 2, &xc1, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372592 /* "C2" */, 2, &c2, _text + 3440 /* "~/" */, 2, &xc2, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372600 /* "C3" */, 2, &c3, _text + 3440 /* "~/" */, 2, &xc3, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372576 /* "C0" */, 2, &c0, __text + 3440 /* "~/" */, 2, &xc0, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372584 /* "C1" */, 2, &c1, __text + 3440 /* "~/" */, 2, &xc1, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372592 /* "C2" */, 2, &c2, __text + 3440 /* "~/" */, 2, &xc2, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372600 /* "C3" */, 2, &c3, __text + 3440 /* "~/" */, 2, &xc3, Arg(&__d1, tight), ok);
 
             x = x * 7;
         }
@@ -368,14 +368,14 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 372568 /* "X = #" */, 5);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 14), title, 240);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 240, __text + 372568 /* "X = #" */, 5);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 14), title, 240);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _TestUtil.TCASE(title, 240);
 
             _SpiceLib.STMP03(&x, &c0, &c1, &c2, &c3);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Generate expected results.
@@ -384,16 +384,16 @@ public unsafe partial class TSpiceMain
             xc0 = Math.Cos(z);
             xc1 = Math.Sin(z) / z;
 
-            _TestUtil._CHCKSD_core(_text + 372576 /* "C0" */, 2, &c0, _text + 3440 /* "~/" */, 2, &xc0, Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 372584 /* "C1" */, 2, &c1, _text + 3440 /* "~/" */, 2, &xc1, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372576 /* "C0" */, 2, &c0, __text + 3440 /* "~/" */, 2, &xc0, Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 372584 /* "C1" */, 2, &c1, __text + 3440 /* "~/" */, 2, &xc1, Arg(&__d1, tight), ok);
 
             if (x > 0.01)
             {
                 xc2 = (1.0 - xc0) / x;
                 xc3 = (1.0 - xc1) / x;
 
-                _TestUtil._CHCKSD_core(_text + 372592 /* "C2" */, 2, &c2, _text + 3440 /* "~/" */, 2, &xc2, Arg(&_d1, tight), ok);
-                _TestUtil._CHCKSD_core(_text + 372600 /* "C3" */, 2, &c3, _text + 3440 /* "~/" */, 2, &xc3, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372592 /* "C2" */, 2, &c2, __text + 3440 /* "~/" */, 2, &xc2, Arg(&__d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372600 /* "C3" */, 2, &c3, __text + 3440 /* "~/" */, 2, &xc3, Arg(&__d1, tight), ok);
             }
             else
             {
@@ -410,7 +410,7 @@ public unsafe partial class TSpiceMain
 
                 xc3 = xc3 / 6;
 
-                _TestUtil._CHCKSD_core(_text + 372600 /* "C3" */, 2, &c3, _text + 3440 /* "~/" */, 2, &xc3, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372600 /* "C3" */, 2, &c3, __text + 3440 /* "~/" */, 2, &xc3, Arg(&__d1, tight), ok);
 
                 xc2 = 1.0 - (x / (17 * 18));
 
@@ -421,7 +421,7 @@ public unsafe partial class TSpiceMain
 
                 xc2 = xc2 / 2;
 
-                _TestUtil._CHCKSD_core(_text + 372592 /* "C2" */, 2, &c2, _text + 3440 /* "~/" */, 2, &xc2, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 372592 /* "C2" */, 2, &c2, __text + 3440 /* "~/" */, 2, &xc2, Arg(&__d1, tight), ok);
             }
 
             x = x * 3;
@@ -435,14 +435,14 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 372568 /* "X = #" */, 5);
-        _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &x, Arg(&_i1, 14), title, 240);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        Assign(title, 240, __text + 372568 /* "X = #" */, 5);
+        _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &x, Arg(&__i1, 14), title, 240);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.TCASE(title, 240);
 
         _SpiceLib.STMP03(&x, &c0, &c1, &c2, &c3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected results.
@@ -452,10 +452,10 @@ public unsafe partial class TSpiceMain
         xc2 = 0.5;
         xc3 = 1.0 / 6;
 
-        _TestUtil._CHCKSD_core(_text + 372576 /* "C0" */, 2, &c0, _text + 3440 /* "~/" */, 2, &xc0, Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 372584 /* "C1" */, 2, &c1, _text + 3440 /* "~/" */, 2, &xc1, Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 372592 /* "C2" */, 2, &c2, _text + 3440 /* "~/" */, 2, &xc2, Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 372600 /* "C3" */, 2, &c3, _text + 3440 /* "~/" */, 2, &xc3, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 372576 /* "C0" */, 2, &c0, __text + 3440 /* "~/" */, 2, &xc0, Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 372584 /* "C1" */, 2, &c1, __text + 3440 /* "~/" */, 2, &xc1, Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 372592 /* "C2" */, 2, &c2, __text + 3440 /* "~/" */, 2, &xc2, Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 372600 /* "C3" */, 2, &c3, __text + 3440 /* "~/" */, 2, &xc3, Arg(&__d1, tight), ok);
 
         //
         // ---------------------------------------------------------
@@ -471,14 +471,14 @@ public unsafe partial class TSpiceMain
     private void _F_STMP03_scoped(int* ok)
     {
         // F_STMP03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_STMP03_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

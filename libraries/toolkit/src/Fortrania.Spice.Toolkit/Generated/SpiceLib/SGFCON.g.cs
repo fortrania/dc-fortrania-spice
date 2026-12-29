@@ -199,14 +199,14 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int conbas = 1;
         const int ncon = 2;
         int b = 0;
         int @base = 0;
         int e = 0;
         int myncon = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -216,18 +216,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 101088 /* "SGFCON" */, 6);
+        CHKIN(__text + 101088 /* "SGFCON" */, 6);
 
         //
         // Get the value for the base of the constants and the number of
         // constants in the generic segment.
         //
-        SGMETA(handle, descr, Arg(&_i1, conbas), &@base);
-        SGMETA(handle, descr, Arg(&_i1, ncon), &myncon);
+        SGMETA(handle, descr, Arg(&__i1, conbas), &@base);
+        SGMETA(handle, descr, Arg(&__i1, ncon), &myncon);
 
         if (FAILED())
         {
-            CHKOUT(_text + 101088 /* "SGFCON" */, 6);
+            CHKOUT(__text + 101088 /* "SGFCON" */, 6);
             return;
         }
 
@@ -236,22 +236,22 @@ public unsafe partial class SpiceLib
         //
         if ((*first < 1) || (*last > myncon))
         {
-            SETMSG(_text + 101096 /* "The range of constants requested extends beyond the available constant data.  Constants are available for indices 1 to #.  You have requested data from # to #. " */, 160);
-            ERRINT(_text + 992 /* "#" */, 1, &myncon);
-            ERRINT(_text + 992 /* "#" */, 1, first);
-            ERRINT(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 101264 /* "SPICE(REQUESTOUTOFBOUNDS)" */, 25);
-            CHKOUT(_text + 101088 /* "SGFCON" */, 6);
+            SETMSG(__text + 101096 /* "The range of constants requested extends beyond the available constant data.  Constants are available for indices 1 to #.  You have requested data from # to #. " */, 160);
+            ERRINT(__text + 992 /* "#" */, 1, &myncon);
+            ERRINT(__text + 992 /* "#" */, 1, first);
+            ERRINT(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 101264 /* "SPICE(REQUESTOUTOFBOUNDS)" */, 25);
+            CHKOUT(__text + 101088 /* "SGFCON" */, 6);
             return;
         }
 
         if (*last < *first)
         {
-            SETMSG(_text + 101296 /* "The last constant item requested, #, is before the first constant item requested, #." */, 84);
-            ERRINT(_text + 992 /* "#" */, 1, last);
-            ERRINT(_text + 992 /* "#" */, 1, first);
-            SIGERR(_text + 101384 /* "SPICE(REQUESTOUTOFORDER)" */, 24);
-            CHKOUT(_text + 101088 /* "SGFCON" */, 6);
+            SETMSG(__text + 101296 /* "The last constant item requested, #, is before the first constant item requested, #." */, 84);
+            ERRINT(__text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, first);
+            SIGERR(__text + 101384 /* "SPICE(REQUESTOUTOFORDER)" */, 24);
+            CHKOUT(__text + 101088 /* "SGFCON" */, 6);
             return;
         }
 
@@ -264,7 +264,7 @@ public unsafe partial class SpiceLib
 
         DAFGDA(handle, &b, &e, values);
 
-        CHKOUT(_text + 101088 /* "SGFCON" */, 6);
+        CHKOUT(__text + 101088 /* "SGFCON" */, 6);
         return;
     }
 }

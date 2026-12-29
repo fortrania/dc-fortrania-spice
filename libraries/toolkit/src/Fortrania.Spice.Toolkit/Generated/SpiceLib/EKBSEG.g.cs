@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EKBSEG()
     {
-        byte* _state = _stateMemory.Allocate(2080);
-        int* first = (int*)(_state + 2072);
+        byte* __state = _stateMemory.Allocate(2080);
+        int* first = (int*)(__state + 2072);
         first[0] = 1;
-        _state_EKBSEG = _state;
-        return _state;
+        _state_EKBSEG = __state;
+        return __state;
     }
 
     // $Procedure EKBSEG ( EK, start new segment )
@@ -523,30 +523,30 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxspec = 512;
         const int namlim = 32;
         const int mxclsg = 100;
         const int cnamsz = 32;
-        byte* _state = _state_EKBSEG;
-        if (_state == null)
+        byte* __state = _state_EKBSEG;
+        if (__state == null)
         {
-            _state = _load_EKBSEG();
+            __state = _load_EKBSEG();
         }
-        int* idspec = (int*)(_state + 0);
-        int* first = (int*)(_state + 2072);
-        byte* _large = _region.Start + 96;
+        int* idspec = (int*)(__state + 0);
+        int* first = (int*)(__state + 2072);
+        byte* __large = _region.Start + 96;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4400];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4400];
+            __large = __largeOnStack;
         }
-        int* cdscrs = (int*)_large;
+        int* cdscrs = (int*)__large;
         int i = 0;
         int idend = 0;
         int nchars = 0;
         int stype = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -560,7 +560,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49320 /* "EKBSEG" */, 6);
+            _CHKIN_core(__text + 49320 /* "EKBSEG" */, 6);
         }
 
         //
@@ -570,11 +570,11 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+            _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
             *first = first_value;
             return;
         }
@@ -584,7 +584,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, mxspec), idspec);
+            SSIZEI(Arg(&__i1, mxspec), idspec);
             _LXDFID_core(idspec);
             first_value = 0;
         }
@@ -593,11 +593,11 @@ public unsafe partial class SpiceLib
         // The table name must not be too long, and all of its characters
         // must be printable (it's ok for it to unprintable).
         //
-        CHCKID(_text + 49328 /* "EK table name" */, 13, Arg(&_i1, namlim), tabnam, tabnam_len);
+        CHCKID(__text + 49328 /* "EK table name" */, 13, Arg(&__i1, namlim), tabnam, tabnam_len);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+            _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
             *first = first_value;
             return;
         }
@@ -606,14 +606,14 @@ public unsafe partial class SpiceLib
         // Make sure the table name satisfies all of our restrictions on
         // allowed characters.
         //
-        LXIDNT(idspec, tabnam, tabnam_len, Arg(&_i1, 1), &idend, &nchars);
+        LXIDNT(idspec, tabnam, tabnam_len, Arg(&__i1, 1), &idend, &nchars);
 
         if ((nchars == 0) || (nchars < LASTNB(tabnam, tabnam_len)))
         {
-            SETMSG(_text + 49344 /* "Table name <#> violates syntax rules." */, 37);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tabnam, tabnam_len);
-            SIGERR(_text + 49384 /* "SPICE(INVALIDNAME)" */, 18);
-            _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+            SETMSG(__text + 49344 /* "Table name <#> violates syntax rules." */, 37);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tabnam, tabnam_len);
+            SIGERR(__text + 49384 /* "SPICE(INVALIDNAME)" */, 18);
+            _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
             *first = first_value;
             return;
         }
@@ -623,11 +623,11 @@ public unsafe partial class SpiceLib
         //
         if ((*ncols < 1) || (*ncols > mxclsg))
         {
-            SETMSG(_text + 49408 /* "Number of columns must be in range 1:#, was #." */, 46);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxclsg));
-            _ERRINT_core(_text + 992 /* "#" */, 1, ncols);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+            SETMSG(__text + 49408 /* "Number of columns must be in range 1:#, was #." */, 46);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxclsg));
+            _ERRINT_core(__text + 992 /* "#" */, 1, ncols);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
             *first = first_value;
             return;
         }
@@ -635,14 +635,14 @@ public unsafe partial class SpiceLib
         //
         // Check the column names for length and printability.
         //
-        int _last1 = *ncols;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ncols;
+        for (i = 1; i <= __last1; i += 1)
         {
-            CHCKID(_text + 49456 /* "EK column name" */, 14, Arg(&_i1, cnamsz), cnames + (i - 1) * cnames_len, cnames_len);
+            CHCKID(__text + 49456 /* "EK column name" */, 14, Arg(&__i1, cnamsz), cnames + (i - 1) * cnames_len, cnames_len);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+                _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
                 *first = first_value;
                 return;
             }
@@ -651,14 +651,14 @@ public unsafe partial class SpiceLib
             // Make sure each column name satisfies all of our restrictions on
             // allowed characters.
             //
-            LXIDNT(idspec, cnames + (i - 1) * cnames_len, cnames_len, Arg(&_i1, 1), &idend, &nchars);
+            LXIDNT(idspec, cnames + (i - 1) * cnames_len, cnames_len, Arg(&__i1, 1), &idend, &nchars);
 
             if ((nchars == 0) || (nchars < LASTNB(cnames + (i - 1) * cnames_len, cnames_len)))
             {
-                SETMSG(_text + 49472 /* "Column name <#> violates syntax rules." */, 38);
-                _ERRCH_core(_text + 992 /* "#" */, 1, cnames + (i - 1) * cnames_len, cnames_len);
-                SIGERR(_text + 49384 /* "SPICE(INVALIDNAME)" */, 18);
-                _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+                SETMSG(__text + 49472 /* "Column name <#> violates syntax rules." */, 38);
+                _ERRCH_core(__text + 992 /* "#" */, 1, cnames + (i - 1) * cnames_len, cnames_len);
+                SIGERR(__text + 49384 /* "SPICE(INVALIDNAME)" */, 18);
+                _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
                 *first = first_value;
                 return;
             }
@@ -667,8 +667,8 @@ public unsafe partial class SpiceLib
         //
         // Parse the column declarations before proceeding.
         //
-        int _last2 = *ncols;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = *ncols;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // Parse the declaration of the Ith column.  The descriptor is
@@ -678,7 +678,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+                _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
                 *first = first_value;
                 return;
             }
@@ -702,15 +702,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 49512 /* "Segment type # is not currently supported." */, 42);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &stype);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+            SETMSG(__text + 49512 /* "Segment type # is not currently supported." */, 42);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &stype);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
             *first = first_value;
             return;
         }
 
-        _CHKOUT_core(_text + 49320 /* "EKBSEG" */, 6);
+        _CHKOUT_core(__text + 49320 /* "EKBSEG" */, 6);
         *first = first_value;
         return;
     }
@@ -719,14 +719,14 @@ public unsafe partial class SpiceLib
     private void _EKBSEG_scoped(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno)
     {
         // EKBSEG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKBSEG_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, decls, decls_len, segno);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

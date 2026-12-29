@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASAC()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* first = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(8);
+        int* first = (int*)(__state + 4);
         first[0] = 1;
-        _state_DASAC = _state;
-        return _state;
+        _state_DASAC = __state;
+        return __state;
     }
 
     // $Procedure DASAC ( DAS add comments )
@@ -271,27 +271,27 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inteol = 0;
         const int maxpch = 126;
         const int minpch = 32;
         const int mxcrec = 1024;
-        byte* _state = _state_DASAC;
-        if (_state == null)
+        byte* __state = _state_DASAC;
+        if (__state == null)
         {
-            _state = _load_DASAC();
+            __state = _load_DASAC();
         }
-        byte* eolmrk = _state + 0;
-        int* first = (int*)(_state + 4);
-        byte* _locals = _region.Start + 5944;
+        byte* eolmrk = __state + 0;
+        int* first = (int*)(__state + 4);
+        byte* __locals = _region.Start + 5944;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1096];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1096];
+            __locals = __onStack;
         }
-        byte* crecrd = _locals;
-        byte* idword = _locals + 1024;
-        byte* ifname = _locals + 1032;
+        byte* crecrd = __locals;
+        byte* idword = __locals + 1024;
+        byte* ifname = __locals + 1032;
         int curpos = 0;
         int daslun = 0;
         int i = 0;
@@ -306,7 +306,7 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int rinuse = 0;
         int space = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -322,7 +322,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 26784 /* "DASAC" */, 5);
+            _CHKIN_core(__text + 26784 /* "DASAC" */, 5);
         }
 
         //
@@ -347,11 +347,11 @@ public unsafe partial class SpiceLib
         // Verify that the DAS file attached to HANDLE is opened with write
         // access.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+            _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
             *first = first_value;
             return;
         }
@@ -360,11 +360,11 @@ public unsafe partial class SpiceLib
         // Convert the DAS file handle to its corresponding Fortran logical
         // unit number for reading and writing comment records.
         //
-        _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &daslun);
+        _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &daslun);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+            _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
             *first = first_value;
             return;
         }
@@ -374,12 +374,12 @@ public unsafe partial class SpiceLib
         //
         if (n_value <= 0)
         {
-            SETMSG(_text + 26800 /* "The number of comment lines to be added to the binary DAS file # was not positive: #." */, 85);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &daslun);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 26800 /* "The number of comment lines to be added to the binary DAS file # was not positive: #." */, 85);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &daslun);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
             *first = first_value;
             return;
         }
@@ -393,8 +393,8 @@ public unsafe partial class SpiceLib
         //
         nchars = 0;
 
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Get the length of the significant portion of a comment line.
@@ -404,8 +404,8 @@ public unsafe partial class SpiceLib
             //
             // Scan the comment line for non printing characters.
             //
-            int _last2 = length;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = length;
+            for (j = 1; j <= __last2; j += 1)
             {
                 //
                 // Check to see that the characters in the buffer are all
@@ -415,10 +415,10 @@ public unsafe partial class SpiceLib
                 //
                 if (((int)(buffer + (i - 1) * buffer_len + j - 1)[0] > maxpch) || ((int)(buffer + (i - 1) * buffer_len + j - 1)[0] < minpch))
                 {
-                    SETMSG(_text + 19752 /* "A nonprinting character was encountered in the comment buffer. Value: #" */, 71);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, (int)(buffer + (i - 1) * buffer_len + j - 1)[0]));
-                    SIGERR(_text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
-                    _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+                    SETMSG(__text + 19752 /* "A nonprinting character was encountered in the comment buffer. Value: #" */, 71);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, (int)(buffer + (i - 1) * buffer_len + j - 1)[0]));
+                    SIGERR(__text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                    _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
                     *first = first_value;
                     return;
                 }
@@ -449,7 +449,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+            _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
             *first = first_value;
             return;
         }
@@ -500,7 +500,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+                _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
                 *first = first_value;
                 return;
             }
@@ -537,7 +537,7 @@ public unsafe partial class SpiceLib
             //
             recno = 1 + nresvr + 1;
             curpos = 1;
-            Assign(crecrd, 1024, _text + 488 /* " " */, 1);
+            Assign(crecrd, 1024, __text + 488 /* " " */, 1);
         }
         else
         {
@@ -554,11 +554,11 @@ public unsafe partial class SpiceLib
             recno = 1 + nresvr + rinuse;
             curpos = ncomc - mxcrec * (rinuse - 1) + 1;
 
-            DASIOC(_text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
+            DASIOC(__text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+                _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
                 *first = first_value;
                 return;
             }
@@ -569,8 +569,8 @@ public unsafe partial class SpiceLib
         // comment records, writing the comment records to the DAS file
         // as they become filled.
         //
-        int _last3 = n_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Get the length of the significant portion of a comment line.
@@ -580,8 +580,8 @@ public unsafe partial class SpiceLib
             //
             // Process the comment line.
             //
-            int _last4 = length;
-            for (j = 1; j <= _last4; j += 1)
+            int __last4 = length;
+            for (j = 1; j <= __last4; j += 1)
             {
                 //
                 // If we have filled the comment record while processing
@@ -591,18 +591,18 @@ public unsafe partial class SpiceLib
                 //
                 if (curpos > mxcrec)
                 {
-                    DASIOC(_text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
+                    DASIOC(__text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+                        _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
                         *first = first_value;
                         return;
                     }
 
                     recno = recno + 1;
                     curpos = 1;
-                    Assign(crecrd, 1024, _text + 488 /* " " */, 1);
+                    Assign(crecrd, 1024, __text + 488 /* " " */, 1);
                 }
 
                 *(crecrd + curpos - 1) = *(buffer + (i - 1) * buffer_len + j - 1);
@@ -619,18 +619,18 @@ public unsafe partial class SpiceLib
             //
             if (curpos > mxcrec)
             {
-                DASIOC(_text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
+                DASIOC(__text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+                    _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
                     *first = first_value;
                     return;
                 }
 
                 recno = recno + 1;
                 curpos = 1;
-                Assign(crecrd, 1024, _text + 488 /* " " */, 1);
+                Assign(crecrd, 1024, __text + 488 /* " " */, 1);
             }
 
             //
@@ -647,11 +647,11 @@ public unsafe partial class SpiceLib
         // record will always contain something, so we always need to write
         // it.
         //
-        DASIOC(_text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
+        DASIOC(__text + 6944 /* "WRITE" */, 5, &daslun, &recno, crecrd, 1024);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+            _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
             *first = first_value;
             return;
         }
@@ -669,7 +669,7 @@ public unsafe partial class SpiceLib
         // the calling routine to catch an error that may occur during
         // the call to DASWFR.
         //
-        _CHKOUT_core(_text + 26784 /* "DASAC" */, 5);
+        _CHKOUT_core(__text + 26784 /* "DASAC" */, 5);
         *first = first_value;
         return;
     }
@@ -678,14 +678,14 @@ public unsafe partial class SpiceLib
     private void _DASAC_scoped(int* handle, int* n, byte* buffer, int buffer_len)
     {
         // DASAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASAC_core(handle, n, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

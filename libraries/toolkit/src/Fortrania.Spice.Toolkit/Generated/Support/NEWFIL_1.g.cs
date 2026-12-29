@@ -231,16 +231,16 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[768];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[768];
+            __locals = __onStack;
         }
-        byte* fname = _locals;
-        byte* name = _locals + 255;
-        byte* @this = _locals + 510;
+        byte* fname = __locals;
+        byte* name = __locals + 255;
+        byte* @this = __locals + 510;
         int done = 0;
         int nomore = 0;
         if (_SpiceLib.RETURN())
@@ -249,10 +249,10 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 50816 /* "NEWFIL_1" */, 8);
+            _SpiceLib._CHKIN_core(__text + 50816 /* "NEWFIL_1" */, 8);
         }
 
-        Assign(fname, 255, _text + 48 /* " " */, 1);
+        Assign(fname, 255, __text + 48 /* " " */, 1);
 
         //
         // Get the first filename in the pattern space.
@@ -269,7 +269,7 @@ public unsafe partial class Support
         while (!(done != 0))
         {
             Assign(@this, 255, name, 255);
-            Assign(name, 255, _text + 48 /* " " */, 1);
+            Assign(name, 255, __text + 48 /* " " */, 1);
 
             NXTSTR(pattrn, pattrn_len, @this, 255, name, 255);
 
@@ -290,17 +290,17 @@ public unsafe partial class Support
 
         if (nomore != 0)
         {
-            Assign(file, file_len, _text + 48 /* " " */, 1);
-            _SpiceLib.SETMSG(_text + 50832 /* "It was not possible to create a file name using '#' as the pattern. All of the file names that can be generated from this pattern already exist." */, 144);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, pattrn, pattrn_len);
-            _SpiceLib.SIGERR(_text + 50984 /* "SPICE(CANNOTMAKEFILE)" */, 21);
-            _SpiceLib._CHKOUT_core(_text + 50816 /* "NEWFIL_1" */, 8);
+            Assign(file, file_len, __text + 48 /* " " */, 1);
+            _SpiceLib.SETMSG(__text + 50832 /* "It was not possible to create a file name using '#' as the pattern. All of the file names that can be generated from this pattern already exist." */, 144);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, pattrn, pattrn_len);
+            _SpiceLib.SIGERR(__text + 50984 /* "SPICE(CANNOTMAKEFILE)" */, 21);
+            _SpiceLib._CHKOUT_core(__text + 50816 /* "NEWFIL_1" */, 8);
             return;
         }
 
         Assign(file, file_len, name, 255);
 
-        _SpiceLib._CHKOUT_core(_text + 50816 /* "NEWFIL_1" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 50816 /* "NEWFIL_1" */, 8);
         return;
     }
 
@@ -308,14 +308,14 @@ public unsafe partial class Support
     private void _NEWFIL_1_scoped(byte* pattrn, int pattrn_len, byte* file, int file_len)
     {
         // NEWFIL_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NEWFIL_1_core(pattrn, pattrn_len, file, file_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_GENCSM()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* pass1 = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(8);
+        int* pass1 = (int*)(__state + 0);
         pass1[0] = 1;
-        _state_T_GENCSM = _state;
-        return _state;
+        _state_T_GENCSM = __state;
+        return __state;
     }
 
     // *****************************************************************
@@ -86,29 +86,29 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int c06tp0 = 0;
         const int c06tp2 = 2;
-        byte* _state = _state_T_GENCSM;
-        if (_state == null)
+        byte* __state = _state_T_GENCSM;
+        if (__state == null)
         {
-            _state = _load_T_GENCSM();
+            __state = _load_T_GENCSM();
         }
-        int* pass1 = (int*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        int* pass1 = (int*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[392];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[392];
+            __locals = __onStack;
         }
-        double* cmat = (double*)_locals;
+        double* cmat = (double*)__locals;
         double et = 0;
-        double* qn = (double*)(_locals + 72);
-        double* xform = (double*)(_locals + 104);
+        double* qn = (double*)(__locals + 72);
+        double* xform = (double*)(__locals + 104);
         int i = 0;
         int j = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int begrec_value = *begrec;
         double rate_value = *rate;
@@ -128,8 +128,8 @@ public unsafe partial class TSpiceMain
         //
         if (*pass1 != 0)
         {
-            _TestUtil.TSTPCK(_text + 4328 /* PCK0 = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.TSTPCK(__text + 4328 /* PCK0 = "test.tpc" */, 8, Arg(&__i1, 1), Arg(&__i2, 0));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             *pass1 = 0;
         }
@@ -140,8 +140,8 @@ public unsafe partial class TSpiceMain
         // Those rotations and corresponding angular velocities will be
         // transformed to the requested output frame.
         //
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             j = begrec_value - 1 + i;
 
@@ -158,14 +158,14 @@ public unsafe partial class TSpiceMain
             // Initial orientation is that of the earth relative
             // to J2000.
             //
-            _SpiceLib.SXFORM(frame, frame_len, _text + 4456 /* CKFRAM = "IAU_EARTH" */, 9, &et, xform);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SXFORM(frame, frame_len, __text + 4456 /* CKFRAM = "IAU_EARTH" */, 9, &et, xform);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.XF2RAV(xform, cmat, &avvs[i * 3 - 3]);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.M2Q(cmat, &quats[i * 4 - 4]);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Adjust data to achieve better consistency, if necessary.
@@ -174,14 +174,14 @@ public unsafe partial class TSpiceMain
             {
                 if ((subtyp_value == c06tp0) || (subtyp_value == c06tp2))
                 {
-                    _SpiceLib.VMINUG(&quats[i * 4 - 4], Arg(&_i1, 4), qn);
+                    _SpiceLib.VMINUG(&quats[i * 4 - 4], Arg(&__i1, 4), qn);
 
-                    if (_SpiceLib.VDISTG(&quats[i * 4 - 4], &quats[(i - 1) * 4 - 4], Arg(&_i1, 4)) > _SpiceLib.VDISTG(qn, &quats[(i - 1) * 4 - 4], Arg(&_i2, 4)))
+                    if (_SpiceLib.VDISTG(&quats[i * 4 - 4], &quats[(i - 1) * 4 - 4], Arg(&__i1, 4)) > _SpiceLib.VDISTG(qn, &quats[(i - 1) * 4 - 4], Arg(&__i2, 4)))
                     {
                         //
                         // Replace the original quaternion with its negative.
                         //
-                        _SpiceLib.MOVED(qn, Arg(&_i1, 4), &quats[i * 4 - 4]);
+                        _SpiceLib.MOVED(qn, Arg(&__i1, 4), &quats[i * 4 - 4]);
                     }
                 }
             }
@@ -195,14 +195,14 @@ public unsafe partial class TSpiceMain
     private void _T_GENCSM_scoped(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, int* subtyp, double* epochs, double* quats, double* avvs, int* ok)
     {
         // T_GENCSM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_GENCSM_core(segno, mnsgno, begrec, n, frame, frame_len, rate, subtyp, epochs, quats, avvs, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

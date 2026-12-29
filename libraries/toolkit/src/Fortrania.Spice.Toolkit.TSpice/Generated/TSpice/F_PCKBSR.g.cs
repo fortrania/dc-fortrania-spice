@@ -33,20 +33,20 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PCKBSR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(3297784);
-        byte* pcks = _state + 1275072;
-        int* nseg = (int*)(_state + 3297728);
-        Assign(pcks, 255, _text + 264992 /* "sfs1.bpc" */, 8);
-        Assign(pcks + 255, 255, _text + 265008 /* "sfs2.bpc" */, 8);
-        Assign(pcks + 510, 255, _text + 265024 /* "sfs3.bpc" */, 8);
-        Assign(pcks + 765, 255, _text + 265040 /* "sfs4.bpc" */, 8);
-        Assign(pcks + 1020, 255, _text + 265056 /* "sfs5.bpc" */, 8);
-        Assign(pcks + 1275, 255, _text + 265072 /* "sfs6.bpc" */, 8);
-        Assign(pcks + 1530, 255, _text + 265088 /* "sfs7.bpc" */, 8);
-        Assign(pcks + 1785, 255, _text + 265104 /* "sfs8.bpc" */, 8);
-        Assign(pcks + 2040, 255, _text + 265120 /* "sfs9.bpc" */, 8);
-        Assign(pcks + 2295, 255, _text + 265136 /* "sfs10.bpc" */, 9);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(3297784);
+        byte* pcks = __state + 1275072;
+        int* nseg = (int*)(__state + 3297728);
+        Assign(pcks, 255, __text + 264992 /* "sfs1.bpc" */, 8);
+        Assign(pcks + 255, 255, __text + 265008 /* "sfs2.bpc" */, 8);
+        Assign(pcks + 510, 255, __text + 265024 /* "sfs3.bpc" */, 8);
+        Assign(pcks + 765, 255, __text + 265040 /* "sfs4.bpc" */, 8);
+        Assign(pcks + 1020, 255, __text + 265056 /* "sfs5.bpc" */, 8);
+        Assign(pcks + 1275, 255, __text + 265072 /* "sfs6.bpc" */, 8);
+        Assign(pcks + 1530, 255, __text + 265088 /* "sfs7.bpc" */, 8);
+        Assign(pcks + 1785, 255, __text + 265104 /* "sfs8.bpc" */, 8);
+        Assign(pcks + 2040, 255, __text + 265120 /* "sfs9.bpc" */, 8);
+        Assign(pcks + 2295, 255, __text + 265136 /* "sfs10.bpc" */, 9);
         nseg[0] = 1;
         nseg[1] = 2500;
         nseg[2] = 2500;
@@ -57,8 +57,8 @@ public unsafe partial class TSpiceMain
         nseg[7] = 23;
         nseg[8] = 20000;
         nseg[9] = 19988;
-        _state_F_PCKBSR = _state;
-        return _state;
+        _state_F_PCKBSR = __state;
+        return __state;
     }
 
     // $Procedure F_PCKBSR ( Family of tests for PCKBSR )
@@ -216,7 +216,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int scale = 10000;
         const int dscsiz = 5;
         const int stsize = 5000;
@@ -224,35 +224,35 @@ public unsafe partial class TSpiceMain
         const int btsize = 20;
         const int nbody = 4;
         const int ftsize = 5000;
-        byte* _state = _state_F_PCKBSR;
-        if (_state == null)
+        byte* __state = _state_F_PCKBSR;
+        if (__state == null)
         {
-            _state = _load_F_PCKBSR();
+            __state = _load_F_PCKBSR();
         }
-        byte* segid = _state + 0;
-        byte* smsg = _state + 40;
-        byte* pckcpy = _state + 72;
-        byte* pcks = _state + 1275072;
-        byte* xsegid = _state + 1277624;
-        double* descr = (double*)(_state + 2077624);
-        double* t = (double*)(_state + 2077664);
-        double* tbegs = (double*)(_state + 2077672);
-        double* tends = (double*)(_state + 2237672);
-        double* xdescr = (double*)(_state + 2397672);
-        int* body = (int*)(_state + 3197672);
-        int* cpyhan = (int*)(_state + 3197676);
-        int* handle = (int*)(_state + 3217676);
-        int* hndles = (int*)(_state + 3217680);
-        int* i = (int*)(_state + 3217720);
-        int* ids = (int*)(_state + 3217724);
-        int* j = (int*)(_state + 3297724);
-        int* nseg = (int*)(_state + 3297728);
-        int* segno = (int*)(_state + 3297768);
-        int* pckno = (int*)(_state + 3297772);
-        int* found = (int*)(_state + 3297776);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* segid = __state + 0;
+        byte* smsg = __state + 40;
+        byte* pckcpy = __state + 72;
+        byte* pcks = __state + 1275072;
+        byte* xsegid = __state + 1277624;
+        double* descr = (double*)(__state + 2077624);
+        double* t = (double*)(__state + 2077664);
+        double* tbegs = (double*)(__state + 2077672);
+        double* tends = (double*)(__state + 2237672);
+        double* xdescr = (double*)(__state + 2397672);
+        int* body = (int*)(__state + 3197672);
+        int* cpyhan = (int*)(__state + 3197676);
+        int* handle = (int*)(__state + 3217676);
+        int* hndles = (int*)(__state + 3217680);
+        int* i = (int*)(__state + 3217720);
+        int* ids = (int*)(__state + 3217724);
+        int* j = (int*)(__state + 3297724);
+        int* nseg = (int*)(__state + 3297728);
+        int* segno = (int*)(__state + 3297768);
+        int* pckno = (int*)(__state + 3297772);
+        int* found = (int*)(__state + 3297776);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int body_value = *body;
 
@@ -260,11 +260,11 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *body = body_value;
-        _TestUtil.TOPEN(_text + 265152 /* "F_PCKBSR" */, 8);
+        _TestUtil.TOPEN(__text + 265152 /* "F_PCKBSR" */, 8);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 265168 /* "The first PCK file contains 1 segment for body 1. Make sure we can look up data from this file." */, 95);
+        _TestUtil.TCASE(__text + 265168 /* "The first PCK file contains 1 segment for body 1. Make sure we can look up data from this file." */, 95);
         body_value = *body;
 
         //
@@ -275,32 +275,32 @@ public unsafe partial class TSpiceMain
         tends[0] = scale + 1.0;
         *pckno = 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks, 255, &nseg[0], body, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks, 255, &nseg[0], body, tbegs, tends, xsegid, 40);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks, 255, &hndles[0]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -308,13 +308,13 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[0], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         body_value = *body;
 
         //
@@ -322,55 +322,55 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, Arg(&_i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, Arg(&__i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        body_value = *body;
-
-        *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 265264 /* "Try to look up data for a different body in PCK 1.  Also look up data for body 1 for a time which is not covered." */, 113);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
-        _SpiceLib.PCKSFS(Arg(&_i1, 2), Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
-
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TCASE(__text + 265264 /* "Try to look up data for a different body in PCK 1.  Also look up data for body 1 for a time which is not covered." */, 113);
         body_value = *body;
 
-        //
-        // In this case, the segment should not be found.
-        //
-        *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        body_value = *body;
-
-        _SpiceLib.PCKSFS(Arg(&_i1, 1), Arg(&_d1, tbegs[0] + 10), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(Arg(&__i1, 2), Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
         // In this case, the segment should not be found.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        body_value = *body;
+
+        _SpiceLib.PCKSFS(Arg(&__i1, 1), Arg(&__d1, tbegs[0] + 10), handle, descr, segid, 40, found);
+
+        *body = body_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        body_value = *body;
+
+        //
+        // In this case, the segment should not be found.
+        //
+        *body = body_value;
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 265384 /* "Create a second PCK containing data for body 1 and body 2.  Load this PCK, then look up a state covered by the new file." */, 120);
+        _TestUtil.TCASE(__text + 265384 /* "Create a second PCK containing data for body 1 and body 2.  Load this PCK, then look up a state covered by the new file." */, 120);
         body_value = *body;
 
         body_value = 1;
         *pckno = 2;
 
-        int _last1 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             if (*i <= nseg[*pckno - 1] / 2)
             {
@@ -384,33 +384,33 @@ public unsafe partial class TSpiceMain
             tbegs[*i - 1] = *pckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *segno = nseg[*pckno - 1];
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -418,13 +418,13 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -432,18 +432,18 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        body_value = *body;
-
-        *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 265512 /* "Look up data for body 2.  This should cause an OLD FILES search." */, 64);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.TCASE(__text + 265512 /* "Look up data for body 2.  This should cause an OLD FILES search." */, 64);
         body_value = *body;
 
         body_value = 2;
@@ -451,10 +451,10 @@ public unsafe partial class TSpiceMain
         *segno = 1;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -462,13 +462,13 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -476,58 +476,58 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        body_value = *body;
-
-        *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 265584 /* "Create a third PCK containing data for body 3. Load this PCK, then look up a state covered by the new file. This should cause the segment list for body 1 to get dumped." */, 168);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.TCASE(__text + 265584 /* "Create a third PCK containing data for body 3. Load this PCK, then look up a state covered by the new file. This should cause the segment list for body 1 to get dumped." */, 168);
         body_value = *body;
 
         body_value = 3;
         *pckno = 3;
 
-        int _last2 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             ids[*i - 1] = body_value;
 
             tbegs[*i - 1] = *pckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *segno = nseg[*pckno - 1];
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -535,13 +535,13 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -549,49 +549,49 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        body_value = *body;
-
-        *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 265760 /* "Create another PCK for body 1 and load it. The segment count in this file is such that all other body lists must be dumped to make room. Then make a request that is satisfied by PCK 1. The segment in PCK 1 cannot be added to the segment table." */, 243);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.TCASE(__text + 265760 /* "Create another PCK for body 1 and load it. The segment count in this file is such that all other body lists must be dumped to make room. Then make a request that is satisfied by PCK 1. The segment in PCK 1 cannot be added to the segment table." */, 243);
         body_value = *body;
 
         body_value = 1;
         *pckno = 4;
 
-        int _last3 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             ids[*i - 1] = body_value;
 
             tbegs[*i - 1] = *pckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *pckno = 1;
@@ -601,10 +601,10 @@ public unsafe partial class TSpiceMain
         tends[*segno - 1] = *pckno * scale + *segno;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -612,21 +612,21 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*segno - 1) * 40, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -634,18 +634,18 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        body_value = *body;
-
-        *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 266008 /* "Start a segment list for body 1 by making a request that is satisfied by PCK 1.  Then build a file (PCK 5) with too many segments for body 1 to be buffered.  Make a request that is satisfied by PCK 5. This tests the logic for searching the subset of a segment list that must be dumped due to lack of room." */, 305);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.TCASE(__text + 266008 /* "Start a segment list for body 1 by making a request that is satisfied by PCK 1.  Then build a file (PCK 5) with too many segments for body 1 to be buffered.  Make a request that is satisfied by PCK 5. This tests the logic for searching the subset of a segment list that must be dumped due to lack of room." */, 305);
         body_value = *body;
 
         //
@@ -657,23 +657,23 @@ public unsafe partial class TSpiceMain
         tends[0] = scale + 1.0;
         *pckno = 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -682,8 +682,8 @@ public unsafe partial class TSpiceMain
         body_value = 1;
         *pckno = 5;
 
-        int _last4 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             ids[*i - 1] = body_value;
 
@@ -728,33 +728,33 @@ public unsafe partial class TSpiceMain
                 tends[*i - 1] = tbegs[*i - 1] + 1;
             }
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *segno = 1;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -762,21 +762,21 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*segno - 1) * 40, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -784,18 +784,18 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        body_value = *body;
-
-        *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 266320 /* "Create an PCK containing data for BTSIZE new bodies. Look up data for each." */, 75);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.TCASE(__text + 266320 /* "Create an PCK containing data for BTSIZE new bodies. Look up data for each." */, 75);
         body_value = *body;
 
         //
@@ -808,66 +808,66 @@ public unsafe partial class TSpiceMain
 
         *pckno = 6;
 
-        int _last6 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last6; *i += 1)
         {
             ids[*i - 1] = btsize + *i;
 
             tbegs[*i - 1] = *pckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
-        int _last7 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last7; *i += 1)
         {
             body_value = ids[*i - 1];
             *segno = *i;
 
             *body = body_value;
-            _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+            _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             //
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             body_value = *body;
 
             //
@@ -875,19 +875,19 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *body = body_value;
-            T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+            T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
         }
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 266400 /* "The body table should be full now; the segment table should have room.  Cause a body list to be dumped to make room in the body table." */, 134);
+        _TestUtil.TCASE(__text + 266400 /* "The body table should be full now; the segment table should have room.  Cause a body list to be dumped to make room in the body table." */, 134);
         body_value = *body;
 
         //
@@ -902,24 +902,24 @@ public unsafe partial class TSpiceMain
         tbegs[*i - 1] = *pckno * scale + *i - 1;
         tends[*i - 1] = tbegs[*i - 1] + 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + 1 * 255, 255, &hndles[1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*i - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*i - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -927,13 +927,13 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         body_value = *body;
 
         //
@@ -941,14 +941,14 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*i - 1], &tends[*i - 1], &xdescr[0]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*i - 1], &tends[*i - 1], &xdescr[0]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         //
@@ -962,19 +962,19 @@ public unsafe partial class TSpiceMain
         tbegs[*i - 1] = *pckno * scale + *i - 1;
         tends[*i - 1] = tbegs[*i - 1] + 1;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*i - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*i - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -982,13 +982,13 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -996,29 +996,29 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, Arg(&_i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, Arg(&__i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        body_value = *body;
-
-        *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 266536 /* "Look up data from a representative subset of the segments in PCK 5." */, 67);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.TCASE(__text + 266536 /* "Look up data from a representative subset of the segments in PCK 5." */, 67);
         body_value = *body;
 
         *pckno = 5;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
-        int _last8 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last8; *i += 1)
         {
             ids[*i - 1] = body_value;
 
@@ -1063,12 +1063,12 @@ public unsafe partial class TSpiceMain
                 tends[*i - 1] = tbegs[*i - 1] + 1;
             }
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -1080,31 +1080,31 @@ public unsafe partial class TSpiceMain
             *segno = *i;
 
             *body = body_value;
-            _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+            _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             //
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             body_value = *body;
 
             //
@@ -1112,14 +1112,14 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *body = body_value;
-            T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+            T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             //
@@ -1153,7 +1153,7 @@ public unsafe partial class TSpiceMain
         // Try a search w/o buffering case where no segment is found.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 90592 /* "Search w/o buffering, no segment should be found." */, 49);
+        _TestUtil.TCASE(__text + 90592 /* "Search w/o buffering, no segment should be found." */, 49);
         body_value = *body;
         *pckno = 5;
         body_value = 1;
@@ -1163,24 +1163,24 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         //
         // Return on entry in RETURN mode, if the error status is set.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 266608 /* "Make sure PCKSFS returns on entry when RETURN()is .TRUE." */, 56);
+        _TestUtil.TCASE(__text + 266608 /* "Make sure PCKSFS returns on entry when RETURN()is .TRUE." */, 56);
         body_value = *body;
 
-        Assign(smsg, 25, _text + 90728 /* "Return on entry" */, 15);
+        Assign(smsg, 25, __text + 90728 /* "Return on entry" */, 15);
 
         _SpiceLib.SIGERR(smsg, 25);
 
-        _SpiceLib.PCKSFS(Arg(&_i1, 1), Arg(&_d1, 0.0), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(Arg(&__i1, 1), Arg(&__d1, 0.0), handle, descr, segid, 40, found);
 
         //
         // Depending on whether we're calling a version of PCKBSR that does
@@ -1189,13 +1189,13 @@ public unsafe partial class TSpiceMain
         if (_SpiceLib.RETURN())
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             body_value = *body;
         }
         else
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -1206,7 +1206,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKUOF(&hndles[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -1214,12 +1214,12 @@ public unsafe partial class TSpiceMain
         // Make sure an error is NOT signaled if no PCKs are loaded.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 266672 /* "Make sure an error is NOT signaled if no PCKs are loaded." */, 57);
+        _TestUtil.TCASE(__text + 266672 /* "Make sure an error is NOT signaled if no PCKs are loaded." */, 57);
         body_value = *body;
-        _SpiceLib.PCKSFS(Arg(&_i1, 1), Arg(&_d1, 0.0), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(Arg(&__i1, 1), Arg(&__d1, 0.0), handle, descr, segid, 40, found);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -1228,12 +1228,12 @@ public unsafe partial class TSpiceMain
         // it after looking up data for body BTSIZE+1.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 266736 /* "Test removal of cheap list when adding a new body; cheap list is 2nd." */, 69);
+        _TestUtil.TCASE(__text + 266736 /* "Test removal of cheap list when adding a new body; cheap list is 2nd." */, 69);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks, 255, &hndles[0]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -1244,58 +1244,58 @@ public unsafe partial class TSpiceMain
         *pckno = 6;
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
-        int _last10 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             ids[*i - 1] = btsize + *i;
 
             tbegs[*i - 1] = *pckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        int _last11 = nseg[*pckno - 1];
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = nseg[*pckno - 1];
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             body_value = ids[*i - 1];
             *segno = *i;
 
             *body = body_value;
-            _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+            _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             //
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             body_value = *body;
 
             //
@@ -1303,14 +1303,14 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *body = body_value;
-            T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+            T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             if (*i == 1)
@@ -1320,18 +1320,18 @@ public unsafe partial class TSpiceMain
                 //
                 _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
                 tbegs[0] = scale;
-                _SpiceLib.PCKSFS(Arg(&_i1, 1), Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+                _SpiceLib.PCKSFS(Arg(&__i1, 1), Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
             }
         }
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 266808 /* "Test ability to make room by deleting a body table entry with an empty list." */, 76);
+        _TestUtil.TCASE(__text + 266808 /* "Test ability to make room by deleting a body table entry with an empty list." */, 76);
         body_value = *body;
 
         //
@@ -1344,18 +1344,18 @@ public unsafe partial class TSpiceMain
         *pckno = 5;
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         body_value = 1;
         *t = scale * *pckno + (stsize + 1) - 1 + 0.5;
 
-        _SpiceLib.PCKSFS(Arg(&_i1, 1), t, handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(Arg(&__i1, 1), t, handle, descr, segid, 40, found);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
@@ -1364,8 +1364,8 @@ public unsafe partial class TSpiceMain
         //
         *pckno = 6;
 
-        int _last12 = nseg[*pckno - 1] - 1;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = nseg[*pckno - 1] - 1;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             ids[*i - 1] = btsize + *i;
 
@@ -1376,31 +1376,31 @@ public unsafe partial class TSpiceMain
             *segno = *i;
 
             *body = body_value;
-            _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+            _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             //
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             body_value = *body;
 
             //
@@ -1408,14 +1408,14 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *body = body_value;
-            T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+            T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
         }
 
@@ -1424,7 +1424,7 @@ public unsafe partial class TSpiceMain
         // segment's coverage interval.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 91104 /* "Search w/o buffering case, selected segment is in dumped list, coverage interval matches re-use interval, request time is in center of re-use interval." */, 151);
+        _TestUtil.TCASE(__text + 91104 /* "Search w/o buffering case, selected segment is in dumped list, coverage interval matches re-use interval, request time is in center of re-use interval." */, 151);
         body_value = *body;
 
         //
@@ -1439,7 +1439,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKUOF(&hndles[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -1448,7 +1448,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PCKLOF(pcks, 255, &hndles[0]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         body_value = 1;
@@ -1456,19 +1456,19 @@ public unsafe partial class TSpiceMain
         tends[0] = scale + 1.0;
         *pckno = 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -1478,7 +1478,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PCKLOF(pcks + 4 * 255, 255, &hndles[4]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *pckno = 5;
@@ -1494,30 +1494,30 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
         // In this case, segment 9 should match.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *segno = 9;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks + 4 * 255, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks + 4 * 255, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         body_value = *body;
 
         //
@@ -1525,14 +1525,14 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         //
@@ -1541,17 +1541,17 @@ public unsafe partial class TSpiceMain
         // a segment in PCK 1.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 266888 /* "Dump segment list from PCK 5; find segment for body 1 in PCK 1." */, 63);
+        _TestUtil.TCASE(__text + 266888 /* "Dump segment list from PCK 5; find segment for body 1 in PCK 1." */, 63);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks, 255, &hndles[0]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + 4 * 255, 255, &hndles[4]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         body_value = 1;
@@ -1563,39 +1563,39 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
         // Check handle, segment descriptor and ID.
         //
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[0], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, Arg(&_i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, Arg(&__i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
         body_value = *body;
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
-        body_value = *body;
-
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
-        *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 266952 /* "Dump segment list from PCK 5.  While searching list for segment for body 1, make lower bound of re-use interval match lower bound of segment descriptor." */, 152);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.TCASE(__text + 266952 /* "Dump segment list from PCK 5.  While searching list for segment for body 1, make lower bound of re-use interval match lower bound of segment descriptor." */, 152);
         body_value = *body;
 
         //
@@ -1603,7 +1603,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PCKLOF(pcks, 255, &hndles[0]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -1630,30 +1630,30 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
         // In this case, segment STSIZE should match.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *segno = stsize;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks + 4 * 255, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks + 4 * 255, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         body_value = *body;
 
         //
@@ -1665,14 +1665,14 @@ public unsafe partial class TSpiceMain
         tends[*i - 1 - 1] = tbegs[*i - 1 - 1] + 1.0;
 
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         //
@@ -1681,7 +1681,7 @@ public unsafe partial class TSpiceMain
         // masking possibilities that may occur.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 267112 /* "Check re-use for a 1-body segment list." */, 39);
+        _TestUtil.TCASE(__text + 267112 /* "Check re-use for a 1-body segment list." */, 39);
         body_value = *body;
 
         *pckno = 7;
@@ -1840,20 +1840,20 @@ public unsafe partial class TSpiceMain
         //
         *pckno = 8;
 
-        int _last14 = nseg[*pckno - 1];
-        for (*segno = 1; *segno <= _last14; *segno += 1)
+        int __last14 = nseg[*pckno - 1];
+        for (*segno = 1; *segno <= __last14; *segno += 1)
         {
-            T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+            T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
 
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         //
         // Create the segment descriptors and segment identifiers for
@@ -1861,16 +1861,16 @@ public unsafe partial class TSpiceMain
         //
         *pckno = 7;
 
-        int _last15 = nseg[*pckno - 1];
-        for (*segno = 1; *segno <= _last15; *segno += 1)
+        int __last15 = nseg[*pckno - 1];
+        for (*segno = 1; *segno <= __last15; *segno += 1)
         {
-            T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+            T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
 
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -1880,25 +1880,25 @@ public unsafe partial class TSpiceMain
         //
         // Unload the PCK files.  Again.
         //
-        int _last16 = *pckno - 1;
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = *pckno - 1;
+        for (*i = 1; *i <= __last16; *i += 1)
         {
             _SpiceLib.PCKUOF(&hndles[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -1918,25 +1918,25 @@ public unsafe partial class TSpiceMain
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
 
             //
             // Check handle, segment descriptor and ID.
             //
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
             body_value = *body;
         }
 
@@ -1947,10 +1947,10 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         *t = tends[0] + 1.0;
@@ -1960,10 +1960,10 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         *t = tbegs[0];
@@ -1973,10 +1973,10 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *t = tends[0];
@@ -1986,10 +1986,10 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
@@ -2003,7 +2003,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 91536 /* "Coverage is union of two disjoint intervals. Test re-use of each." */, 65);
+        _TestUtil.TCASE(__text + 91536 /* "Coverage is union of two disjoint intervals. Test re-use of each." */, 65);
         body_value = *body;
 
         body_value = ids[1];
@@ -2016,25 +2016,25 @@ public unsafe partial class TSpiceMain
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
 
             //
             // Check handle, segment descriptor and ID.
             //
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 1 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 1 * 40, 40, ok);
             body_value = *body;
         }
 
@@ -2047,25 +2047,25 @@ public unsafe partial class TSpiceMain
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
 
             //
             // Check handle, segment descriptor and ID.
             //
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[10], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[10], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
             body_value = *body;
         }
 
@@ -2079,25 +2079,25 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
         // Check handle, segment descriptor and ID.
         //
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[10], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[10], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
         body_value = *body;
 
         *t = tends[2];
@@ -2107,25 +2107,25 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
         // Check handle, segment descriptor and ID.
         //
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[10], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[10], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2142,7 +2142,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 91608 /* "Segments 4-6:  three-segment overlapping case #1." */, 49);
+        _TestUtil.TCASE(__text + 91608 /* "Segments 4-6:  three-segment overlapping case #1." */, 49);
         body_value = *body;
 
         body_value = ids[4];
@@ -2155,25 +2155,25 @@ public unsafe partial class TSpiceMain
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
 
             //
             // Check handle, segment descriptor and ID.
             //
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[20], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[20], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 4 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 4 * 40, 40, ok);
             body_value = *body;
         }
 
@@ -2187,25 +2187,25 @@ public unsafe partial class TSpiceMain
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
 
             //
             // Check handle, segment descriptor and ID.
             //
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[25], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[25], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 5 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 5 * 40, 40, ok);
             body_value = *body;
         }
 
@@ -2216,10 +2216,10 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *t = tbegs[5] - 0.25;
@@ -2229,10 +2229,10 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         //
@@ -2247,7 +2247,7 @@ public unsafe partial class TSpiceMain
         //         +++++++++++              9
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 91664 /* "Segments 7-9:  three-segment overlapping case #2." */, 49);
+        _TestUtil.TCASE(__text + 91664 /* "Segments 7-9:  three-segment overlapping case #2." */, 49);
         body_value = *body;
 
         //
@@ -2263,22 +2263,22 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        body_value = *body;
-
-        *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[30], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 6 * 40, 40, ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[30], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
+        body_value = *body;
+
+        *body = body_value;
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 6 * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2292,7 +2292,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 91720 /* "Three-segment overlapping case #2." */, 34);
+        _TestUtil.TCASE(__text + 91720 /* "Three-segment overlapping case #2." */, 34);
         body_value = *body;
 
         body_value = ids[9];
@@ -2305,25 +2305,25 @@ public unsafe partial class TSpiceMain
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
 
             //
             // Check handle, segment descriptor and ID.
             //
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[45], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[45], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
             body_value = *body;
         }
 
@@ -2334,10 +2334,10 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         *t = tbegs[9] + 0.25;
@@ -2349,25 +2349,25 @@ public unsafe partial class TSpiceMain
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
 
             //
             // Check handle, segment descriptor and ID.
             //
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[45], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[45], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
 
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
             body_value = *body;
         }
 
@@ -2378,23 +2378,23 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[45], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[45], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2408,7 +2408,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 267152 /* "ET > segment uppper bound.  Lower bound of re-use interval = upper bound of segment." */, 84);
+        _TestUtil.TCASE(__text + 267152 /* "ET > segment uppper bound.  Lower bound of re-use interval = upper bound of segment." */, 84);
         body_value = *body;
 
         body_value = ids[14];
@@ -2419,26 +2419,26 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
         // Check handle, segment descriptor and ID.
         //
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[70], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[70], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 14 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 14 * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2453,7 +2453,7 @@ public unsafe partial class TSpiceMain
         //
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 267240 /* "ET is in segment.  Lower bound of re-use interval = lower bound of segment." */, 75);
+        _TestUtil.TCASE(__text + 267240 /* "ET is in segment.  Lower bound of re-use interval = lower bound of segment." */, 75);
         body_value = *body;
 
         body_value = 6;
@@ -2478,26 +2478,26 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
         // Check handle, segment descriptor and ID.
         //
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[100], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[100], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 20 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 20 * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2506,7 +2506,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 91928 /* "Look up data from a singleton segment." */, 38);
+        _TestUtil.TCASE(__text + 91928 /* "Look up data from a singleton segment." */, 38);
         body_value = *body;
 
         *t = tbegs[12];
@@ -2517,23 +2517,23 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[60], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[60], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2541,25 +2541,25 @@ public unsafe partial class TSpiceMain
         // segments during a NEW BODY search.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 91968 /* "Look up data from a singleton segment, this time in a NEW SEGMENTS search." */, 74);
+        _TestUtil.TCASE(__text + 91968 /* "Look up data from a singleton segment, this time in a NEW SEGMENTS search." */, 74);
         body_value = *body;
 
         *pckno = 8;
 
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *segno = 13;
 
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *t = tbegs[12];
@@ -2570,27 +2570,27 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[60], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[60], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 267320 /* "Prepare for search w/o buffering tests: create an PCK with STSIZE segments for bodies 1-NBODY." */, 94);
+        _TestUtil.TCASE(__text + 267320 /* "Prepare for search w/o buffering tests: create an PCK with STSIZE segments for bodies 1-NBODY." */, 94);
         body_value = *body;
 
         //
@@ -2608,27 +2608,27 @@ public unsafe partial class TSpiceMain
                 tbegs[*j - 1] = *pckno * scale + *i - 1;
                 tends[*j - 1] = tbegs[*j - 1] + 1;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 267416 /* "File: # Segno: #  Body:  #" */, 26);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 267416 /* "File: # Segno: #  Body:  #" */, 26);
 
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
                 *body = body_value;
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, body, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, body, xsegid + (*j - 1) * 40, 40);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
             }
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 267320 /* "Prepare for search w/o buffering tests: create an PCK with STSIZE segments for bodies 1-NBODY." */, 94);
+        _TestUtil.TCASE(__text + 267320 /* "Prepare for search w/o buffering tests: create an PCK with STSIZE segments for bodies 1-NBODY." */, 94);
         body_value = *body;
 
         //
@@ -2647,27 +2647,27 @@ public unsafe partial class TSpiceMain
                 tbegs[*j - 1] = *pckno * scale + *i - 1;
                 tends[*j - 1] = tbegs[*j - 1] + 1;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 267416 /* "File: # Segno: #  Body:  #" */, 26);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 267416 /* "File: # Segno: #  Body:  #" */, 26);
 
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
                 *body = body_value;
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, body, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, body, xsegid + (*j - 1) * 40, 40);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
             }
         }
 
-        T_CRDAF(_text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 248376 /* "PCK" */, 3, pcks + (*pckno - 1) * 255, 255, &nseg[*pckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 267448 /* "Search w/o buffering, ET < segment begin, re-use interval right endpoint < segment begin." */, 89);
+        _TestUtil.TCASE(__text + 267448 /* "Search w/o buffering, ET < segment begin, re-use interval right endpoint < segment begin." */, 89);
         body_value = *body;
 
         //
@@ -2677,7 +2677,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKUOF(&hndles[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -2686,12 +2686,12 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PCKLOF(pcks + 6 * 255, 255, &hndles[6]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + 8 * 255, 255, &hndles[8]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -2705,15 +2705,15 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 267544 /* "Search w/o buffering, ET within segment, re-use interval, left endpoint > segment begin." */, 88);
+        _TestUtil.TCASE(__text + 267544 /* "Search w/o buffering, ET within segment, re-use interval, left endpoint > segment begin." */, 88);
         body_value = *body;
 
         //
@@ -2737,22 +2737,22 @@ public unsafe partial class TSpiceMain
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2760,19 +2760,19 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 267640 /* "Search w/o buffering, ET < segment begin, re-use interval right endpoint = segment begin." */, 89);
+        _TestUtil.TCASE(__text + 267640 /* "Search w/o buffering, ET < segment begin, re-use interval right endpoint = segment begin." */, 89);
         body_value = *body;
         body_value = 4;
         *segno = 7;
@@ -2797,26 +2797,26 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2824,22 +2824,22 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         //
         // Some cases where a partial list must be dumped:
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 267736 /* "Dump segment list from PCK 10.  While searching list for segment for body 4, make upper bound of re-use interval < upper bound of segment descriptor." */, 149);
+        _TestUtil.TCASE(__text + 267736 /* "Dump segment list from PCK 10.  While searching list for segment for body 4, make upper bound of re-use interval < upper bound of segment descriptor." */, 149);
         body_value = *body;
 
         //
@@ -2847,12 +2847,12 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PCKUOF(&hndles[8]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + 9 * 255, 255, &hndles[9]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -2881,26 +2881,26 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2908,19 +2908,19 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 267888 /* "Dump segment list from PCK 10.  While searching list for segment for body 4, make lower bound of re-use interval = upper bound of segment descriptor." */, 149);
+        _TestUtil.TCASE(__text + 267888 /* "Dump segment list from PCK 10.  While searching list for segment for body 4, make lower bound of re-use interval = upper bound of segment descriptor." */, 149);
         body_value = *body;
 
         *pckno = 7;
@@ -2933,15 +2933,15 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 268040 /* "Dump segment list from PCK 10.  While searching list for segment for body 5, make lower bound of re-use interval > lower bound of segment descriptor." */, 149);
+        _TestUtil.TCASE(__text + 268040 /* "Dump segment list from PCK 10.  While searching list for segment for body 5, make lower bound of re-use interval > lower bound of segment descriptor." */, 149);
         body_value = *body;
 
         *pckno = 7;
@@ -2965,28 +2965,28 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKSFS(body, t, handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         *segno = 18;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         body_value = *body;
 
         //
@@ -2994,19 +2994,19 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *body = body_value;
-        T_CRDESC(_text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
+        T_CRDESC(__text + 248376 /* "PCK" */, 3, segno, body, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5]);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 268192 /* "Create a situation where room is needed in the body table, and the second body list has expense greater than the first." */, 119);
+        _TestUtil.TCASE(__text + 268192 /* "Create a situation where room is needed in the body table, and the second body list has expense greater than the first." */, 119);
         body_value = *body;
 
         //
@@ -3015,7 +3015,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PCKUOF(&hndles[6]);
         _SpiceLib.PCKUOF(&hndles[9]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -3025,7 +3025,7 @@ public unsafe partial class TSpiceMain
         *pckno = 7;
         _SpiceLib.PCKLOF(pcks + (*pckno - 1) * 255, 255, &hndles[*pckno - 1]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         body_value = 2;
@@ -3039,10 +3039,10 @@ public unsafe partial class TSpiceMain
         *segno = 3;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -3050,15 +3050,15 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         _SpiceLib.PCKLOF(pcks + 9 * 255, 255, &hndles[9]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         body_value = 1;
@@ -3069,17 +3069,17 @@ public unsafe partial class TSpiceMain
         tends[*i - 1] = tbegs[*i - 1] + 1;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         //
@@ -3095,77 +3095,77 @@ public unsafe partial class TSpiceMain
         tbegs[*j - 1] = *pckno * scale + *i - 1;
         tends[*j - 1] = tbegs[*i - 1] + 1;
 
-        Assign(xsegid + (*j - 1) * 40, 40, _text + 267416 /* "File: # Segno: #  Body:  #" */, 26);
+        Assign(xsegid + (*j - 1) * 40, 40, __text + 267416 /* "File: # Segno: #  Body:  #" */, 26);
 
-        _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*i - 1) * 40, 40);
+        _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, pcks + (*pckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*i - 1) * 40, 40);
         *body = body_value;
-        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, body, xsegid + (*i - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, body, xsegid + (*i - 1) * 40, 40);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *segno = *j;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*j - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*j - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*pckno - 1], Arg(&__i1, 0), ok);
         body_value = *body;
 
         //
         // Return on entry in RETURN mode, if the error status is set.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 268312 /* "Make sure all PCKBSR entry points return on entry when RETURN() is .TRUE." */, 73);
+        _TestUtil.TCASE(__text + 268312 /* "Make sure all PCKBSR entry points return on entry when RETURN() is .TRUE." */, 73);
         body_value = *body;
 
         //
         // Depending on whether we're calling a version of PCKBSR that does
         // coverage checking, the error status may be reset.
 
-        Assign(smsg, 25, _text + 90728 /* "Return on entry" */, 15);
+        Assign(smsg, 25, __text + 90728 /* "Return on entry" */, 15);
 
         _SpiceLib.SIGERR(smsg, 25);
 
-        _SpiceLib.PCKBSR(_text + 1072 /* " " */, 1, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_d1, 0.0), descr, segid, 40, found);
+        _SpiceLib.PCKBSR(__text + 1072 /* " " */, 1, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__d1, 0.0), descr, segid, 40, found);
 
         if (_SpiceLib.RETURN())
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             body_value = *body;
         }
         else
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
         _SpiceLib.SIGERR(smsg, 25);
 
-        _SpiceLib.PCKLOF(_text + 1072 /* " " */, 1, handle);
+        _SpiceLib.PCKLOF(__text + 1072 /* " " */, 1, handle);
 
         if (_SpiceLib.RETURN())
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             body_value = *body;
         }
         else
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -3176,63 +3176,63 @@ public unsafe partial class TSpiceMain
         if (_SpiceLib.RETURN())
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             body_value = *body;
         }
         else
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
         _SpiceLib.SIGERR(smsg, 25);
 
-        _SpiceLib.PCKSFS(Arg(&_i1, 1), Arg(&_d1, 0.0), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(Arg(&__i1, 1), Arg(&__d1, 0.0), handle, descr, segid, 40, found);
 
         if (_SpiceLib.RETURN())
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             body_value = *body;
         }
         else
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 268392 /* "Make sure an error is signaled if PCKBSR is called directly and RETURN() is .FALSE." */, 83);
+        _TestUtil.TCASE(__text + 268392 /* "Make sure an error is signaled if PCKBSR is called directly and RETURN() is .FALSE." */, 83);
         body_value = *body;
 
-        _SpiceLib.PCKBSR(_text + 1072 /* " " */, 1, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_d1, 0.0), descr, segid, 40, found);
+        _SpiceLib.PCKBSR(__text + 1072 /* " " */, 1, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__d1, 0.0), descr, segid, 40, found);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
         body_value = *body;
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 93224 /* "Try DAFOPR error handling." */, 26);
+        _TestUtil.TCASE(__text + 93224 /* "Try DAFOPR error handling." */, 26);
         body_value = *body;
 
-        _SpiceLib.PCKLOF(_text + 93256 /* "ThisFileDoesNotExist" */, 20, handle);
+        _SpiceLib.PCKLOF(__text + 93256 /* "ThisFileDoesNotExist" */, 20, handle);
 
         if (_SpiceLib.RETURN())
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
             body_value = *body;
         }
         else
         {
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
         *body = body_value;
-        _TestUtil.TCASE(_text + 93304 /* "Test partial deletion of a segment list when a file is unloaded." */, 64);
+        _TestUtil.TCASE(__text + 93304 /* "Test partial deletion of a segment list when a file is unloaded." */, 64);
         body_value = *body;
 
         //
@@ -3242,7 +3242,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKUOF(&hndles[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -3250,7 +3250,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKLOF(pcks + (*i - 1) * 255, 255, &hndles[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -3261,13 +3261,13 @@ public unsafe partial class TSpiceMain
         tbegs[0] = scale + 0.0;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         body_value = 1;
@@ -3278,13 +3278,13 @@ public unsafe partial class TSpiceMain
         tbegs[*segno - 1] = *pckno * scale + *segno - 1;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
@@ -3299,13 +3299,13 @@ public unsafe partial class TSpiceMain
         tbegs[*segno - 1] = *pckno * scale + *segno - 1;
 
         *body = body_value;
-        _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
+        _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*segno - 1] + 0.5), handle, descr, segid, 40, found);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
         *body = body_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         body_value = *body;
 
         //
@@ -3315,7 +3315,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PCKLOF(pcks, 255, &hndles[0]);
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         body_value = *body;
 
         //
@@ -3323,28 +3323,28 @@ public unsafe partial class TSpiceMain
         // should get a file table overflow error.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 93376 /* "File table overflow error." */, 26);
+        _TestUtil.TCASE(__text + 93376 /* "File table overflow error." */, 26);
         body_value = *body;
 
         for (*i = 1; *i <= ftsize; *i += 1)
         {
-            Assign(pckcpy + (*i - 1) * 255, 255, _text + 268480 /* "copy#.bpc" */, 9);
-            _SpiceLib.REPMI(pckcpy + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, i, pckcpy + (*i - 1) * 255, 255);
+            Assign(pckcpy + (*i - 1) * 255, 255, __text + 268480 /* "copy#.bpc" */, 9);
+            _SpiceLib.REPMI(pckcpy + (*i - 1) * 255, 255, __text + 1000 /* "#" */, 1, i, pckcpy + (*i - 1) * 255, 255);
 
             body_value = 1;
             tbegs[0] = scale + 0.0;
             tends[0] = scale + 1.0;
             *pckno = 1;
 
-            Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pckcpy + (*i - 1) * 255, 255, xsegid, 40);
-            _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
+            Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pckcpy + (*i - 1) * 255, 255, xsegid, 40);
+            _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             *body = body_value;
-            T_CRDAF2(_text + 248376 /* "PCK" */, 3, pckcpy + (*i - 1) * 255, 255, pckcpy + (*i - 1) * 255, 255, &nseg[0], body, tbegs, tends, xsegid, 40);
+            T_CRDAF2(__text + 248376 /* "PCK" */, 3, pckcpy + (*i - 1) * 255, 255, pckcpy + (*i - 1) * 255, 255, &nseg[0], body, tbegs, tends, xsegid, 40);
             body_value = *body;
         }
 
@@ -3352,7 +3352,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKLOF(pckcpy + (*i - 1) * 255, 255, &cpyhan[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -3363,14 +3363,14 @@ public unsafe partial class TSpiceMain
         // the appropriate check would be
         //
         *body = body_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 119872 /* "SPICE(FTFULL)" */, 13, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 119872 /* "SPICE(FTFULL)" */, 13, ok);
         body_value = *body;
 
         //
         // Loading, unloading, and priority checks:
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 268496 /* "Load all copies of PCK 1, looking up the same state from each.  Unload the files in reverse order.  Repeat 3 times." */, 115);
+        _TestUtil.TCASE(__text + 268496 /* "Load all copies of PCK 1, looking up the same state from each.  Unload the files in reverse order.  Repeat 3 times." */, 115);
         body_value = *body;
 
         //
@@ -3380,7 +3380,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKUOF(&hndles[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -3388,7 +3388,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.PCKUOF(&cpyhan[*i - 1]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -3403,21 +3403,21 @@ public unsafe partial class TSpiceMain
 
                 _SpiceLib.PCKLOF(pckcpy + (*j - 1) * 255, 255, &cpyhan[*j - 1]);
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, pckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*j - 1) * 40, 40);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, pckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*j - 1) * 40, 40);
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
                 *body = body_value;
-                _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*j - 1] + 0.5), handle, descr, segid, 40, found);
+                _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*j - 1] + 0.5), handle, descr, segid, 40, found);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
                 //
@@ -3425,13 +3425,13 @@ public unsafe partial class TSpiceMain
                 // we get back the right handle and segment identifier.
                 //
                 *body = body_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&__i1, 0), ok);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
+                _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
                 body_value = *body;
 
                 //
@@ -3439,14 +3439,14 @@ public unsafe partial class TSpiceMain
                 // segment addresses.
                 //
                 *body = body_value;
-                T_CRDESC(_text + 248376 /* "PCK" */, 3, Arg(&_i1, 1), body, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5]);
+                T_CRDESC(__text + 248376 /* "PCK" */, 3, Arg(&__i1, 1), body, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5]);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
                 *body = body_value;
-                T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+                T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
                 body_value = *body;
             }
 
@@ -3457,24 +3457,24 @@ public unsafe partial class TSpiceMain
             {
                 _SpiceLib.PCKUOF(&cpyhan[*j + 1 - 1]);
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
                 tbegs[*j - 1] = scale + 0.0;
                 tends[*j - 1] = scale + 1.0;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, pckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*j - 1) * 40, 40);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, pckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*j - 1) * 40, 40);
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
                 *body = body_value;
-                _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[*j - 1] + 0.5), handle, descr, segid, 40, found);
+                _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[*j - 1] + 0.5), handle, descr, segid, 40, found);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
                 //
@@ -3482,13 +3482,13 @@ public unsafe partial class TSpiceMain
                 // we get back the right handle and segment identifier.
                 //
                 *body = body_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&__i1, 0), ok);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
+                _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
                 body_value = *body;
 
                 //
@@ -3496,14 +3496,14 @@ public unsafe partial class TSpiceMain
                 // segment addresses.
                 //
                 *body = body_value;
-                T_CRDESC(_text + 248376 /* "PCK" */, 3, Arg(&_i1, 1), body, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5]);
+                T_CRDESC(__text + 248376 /* "PCK" */, 3, Arg(&__i1, 1), body, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5]);
                 body_value = *body;
                 *body = body_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 body_value = *body;
 
                 *body = body_value;
-                T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+                T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
                 body_value = *body;
             }
         }
@@ -3512,7 +3512,7 @@ public unsafe partial class TSpiceMain
         // Make sure we don't accumulate DAF links by re-loading a file.
         //
         *body = body_value;
-        _TestUtil.TCASE(_text + 268616 /* "Load the first PCK file 2*FTSIZE times." */, 39);
+        _TestUtil.TCASE(__text + 268616 /* "Load the first PCK file 2*FTSIZE times." */, 39);
         body_value = *body;
 
         for (*i = 1; *i <= ftsize * 2; *i += 1)
@@ -3522,21 +3522,21 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.PCKLOF(pcks, 255, &hndles[0]);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
-            Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
-            _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
+            Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, pcks, 255, xsegid, 40);
+            _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             *body = body_value;
-            _SpiceLib.PCKSFS(body, Arg(&_d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
+            _SpiceLib.PCKSFS(body, Arg(&__d1, tbegs[0] + 0.5), handle, descr, segid, 40, found);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             //
@@ -3544,13 +3544,13 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *body = body_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[0], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[0], Arg(&__i1, 0), ok);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
             body_value = *body;
 
             //
@@ -3558,14 +3558,14 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *body = body_value;
-            T_CRDESC(_text + 248376 /* "PCK" */, 3, Arg(&_i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
+            T_CRDESC(__text + 248376 /* "PCK" */, 3, Arg(&__i1, 1), body, &tbegs[0], &tends[0], &xdescr[0]);
             body_value = *body;
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
 
             *body = body_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 2), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 2), Arg(&__d1, 0.0), ok);
             body_value = *body;
         }
 
@@ -3577,7 +3577,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.PCKUOF(&hndles[*i - 1]);
             _SpiceLib.DELFIL(pcks + (*i - 1) * 255, 255);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 
@@ -3586,7 +3586,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.PCKUOF(&cpyhan[*i - 1]);
             _SpiceLib.DELFIL(pckcpy + (*i - 1) * 255, 255);
             *body = body_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             body_value = *body;
         }
 

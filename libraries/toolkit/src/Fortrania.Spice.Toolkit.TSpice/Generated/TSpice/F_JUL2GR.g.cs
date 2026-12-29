@@ -76,7 +76,7 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int j = 0;
         int k = 0;
@@ -89,15 +89,15 @@ public unsafe partial class TSpiceMain
         int thisyr = 0;
         int thismo = 0;
         int thisdy = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 245168 /* "F_JUL2GR" */, 8);
+        _TestUtil.TOPEN(__text + 245168 /* "F_JUL2GR" */, 8);
 
-        _TestUtil.TCASE(_text + 245184 /* "The Julian Date corresponding to October 15, 1582 should be October 5, 1582 " */, 76);
+        _TestUtil.TCASE(__text + 245184 /* "The Julian Date corresponding to October 15, 1582 should be October 5, 1582 " */, 76);
 
         year = 1582;
         month = 10;
@@ -105,12 +105,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.GR2JUL(&year, &month, &day, &doy);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, Arg(&_i1, 1582), Arg(&_i2, 0), ok);
-        _TestUtil.CHCKSI(_text + 245272 /* "MONTH" */, 5, &month, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil.CHCKSI(_text + 245280 /* "DAY" */, 3, &day, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, Arg(&__i1, 1582), Arg(&__i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 245272 /* "MONTH" */, 5, &month, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 245280 /* "DAY" */, 3, &day, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 245288 /* "The Gregorian date corresponding to the Julian date October 5, 1582 should be October 15, 1582 " */, 95);
+        _TestUtil.TCASE(__text + 245288 /* "The Gregorian date corresponding to the Julian date October 5, 1582 should be October 15, 1582 " */, 95);
 
         year = 1582;
         month = 10;
@@ -118,12 +118,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.JUL2GR(&year, &month, &day, &doy);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, Arg(&_i1, 1582), Arg(&_i2, 0), ok);
-        _TestUtil.CHCKSI(_text + 245272 /* "MONTH" */, 5, &month, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil.CHCKSI(_text + 245280 /* "DAY" */, 3, &day, _text + 1192 /* "=" */, 1, Arg(&_i1, 15), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, Arg(&__i1, 1582), Arg(&__i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 245272 /* "MONTH" */, 5, &month, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 245280 /* "DAY" */, 3, &day, __text + 1192 /* "=" */, 1, Arg(&__i1, 15), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 245384 /* "September 3, 1752 Julian, should be September 14, 1752 Gregorian " */, 65);
+        _TestUtil.TCASE(__text + 245384 /* "September 3, 1752 Julian, should be September 14, 1752 Gregorian " */, 65);
 
         year = 1752;
         month = 9;
@@ -131,12 +131,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.JUL2GR(&year, &month, &day, &doy);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, Arg(&_i1, 1752), Arg(&_i2, 0), ok);
-        _TestUtil.CHCKSI(_text + 245272 /* "MONTH" */, 5, &month, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
-        _TestUtil.CHCKSI(_text + 245280 /* "DAY" */, 3, &day, _text + 1192 /* "=" */, 1, Arg(&_i1, 14), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, Arg(&__i1, 1752), Arg(&__i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 245272 /* "MONTH" */, 5, &month, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 245280 /* "DAY" */, 3, &day, __text + 1192 /* "=" */, 1, Arg(&__i1, 14), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 245456 /* "Make sure that on centuries, the number of days in the year is 366 for each Julian Year. " */, 89);
+        _TestUtil.TCASE(__text + 245456 /* "Make sure that on centuries, the number of days in the year is 366 for each Julian Year. " */, 89);
 
         for (i = 0; i <= 2000; i += 100)
         {
@@ -147,14 +147,14 @@ public unsafe partial class TSpiceMain
             _SpiceLib.JUL2GR(&year, &month, &day, &doy);
             _SpiceLib.GR2JUL(&year, &month, &day, &doy);
 
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
-            _TestUtil.CHCKSI(_text + 245272 /* "MONTH" */, 5, &month, _text + 1192 /* "=" */, 1, Arg(&_i1, 12), Arg(&_i2, 0), ok);
-            _TestUtil.CHCKSI(_text + 245280 /* "DAY" */, 3, &day, _text + 1192 /* "=" */, 1, Arg(&_i1, 31), Arg(&_i2, 0), ok);
-            _TestUtil.CHCKSI(_text + 245552 /* "DOY" */, 3, &doy, _text + 1192 /* "=" */, 1, Arg(&_i1, 366), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 245272 /* "MONTH" */, 5, &month, __text + 1192 /* "=" */, 1, Arg(&__i1, 12), Arg(&__i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 245280 /* "DAY" */, 3, &day, __text + 1192 /* "=" */, 1, Arg(&__i1, 31), Arg(&__i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 245552 /* "DOY" */, 3, &doy, __text + 1192 /* "=" */, 1, Arg(&__i1, 366), Arg(&__i2, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 245560 /* "Make sure that the number of days on centuries is 366 only on those centuries divisible by 400. " */, 96);
+        _TestUtil.TCASE(__text + 245560 /* "Make sure that the number of days on centuries is 366 only on those centuries divisible by 400. " */, 96);
 
         for (i = 0; i <= 2000; i += 100)
         {
@@ -167,14 +167,14 @@ public unsafe partial class TSpiceMain
             _SpiceLib.GR2JUL(&year, &month, &day, &doy);
             _SpiceLib.JUL2GR(&year, &month, &day, &doy);
 
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
-            _TestUtil.CHCKSI(_text + 245272 /* "MONTH" */, 5, &month, _text + 1192 /* "=" */, 1, Arg(&_i1, 12), Arg(&_i2, 0), ok);
-            _TestUtil.CHCKSI(_text + 245280 /* "DAY" */, 3, &day, _text + 1192 /* "=" */, 1, Arg(&_i1, 31), Arg(&_i2, 0), ok);
-            _TestUtil.CHCKSI(_text + 245552 /* "DOY" */, 3, &doy, _text + 1192 /* "=" */, 1, &days, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 245272 /* "MONTH" */, 5, &month, __text + 1192 /* "=" */, 1, Arg(&__i1, 12), Arg(&__i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 245280 /* "DAY" */, 3, &day, __text + 1192 /* "=" */, 1, Arg(&__i1, 31), Arg(&__i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 245552 /* "DOY" */, 3, &doy, __text + 1192 /* "=" */, 1, &days, Arg(&__i1, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 245664 /* "Perform a large set of cases from Julian to Gregorian and back. " */, 64);
+        _TestUtil.TCASE(__text + 245664 /* "Perform a large set of cases from Julian to Gregorian and back. " */, 64);
 
         for (i = 1904; i <= 1904; i += 1)
         {
@@ -219,15 +219,15 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.JUL2GR(&year, &month, &day, &doy);
                     _SpiceLib.GR2JUL(&year, &month, &day, &doy);
 
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &thisyr, Arg(&_i1, 0), ok);
-                    _TestUtil.CHCKSI(_text + 245272 /* "MONTH" */, 5, &month, _text + 1192 /* "=" */, 1, &thismo, Arg(&_i1, 0), ok);
-                    _TestUtil.CHCKSI(_text + 245280 /* "DAY" */, 3, &day, _text + 1192 /* "=" */, 1, &thisdy, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &thisyr, Arg(&__i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 245272 /* "MONTH" */, 5, &month, __text + 1192 /* "=" */, 1, &thismo, Arg(&__i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 245280 /* "DAY" */, 3, &day, __text + 1192 /* "=" */, 1, &thisdy, Arg(&__i1, 0), ok);
                 }
             }
         }
 
-        _TestUtil.TCASE(_text + 245736 /* "Perform a large set of cases from Gregorian to Julian and back. " */, 64);
+        _TestUtil.TCASE(__text + 245736 /* "Perform a large set of cases from Gregorian to Julian and back. " */, 64);
 
         for (i = 1604; i <= 1604; i += 1)
         {
@@ -272,10 +272,10 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.GR2JUL(&year, &month, &day, &doy);
                     _SpiceLib.JUL2GR(&year, &month, &day, &doy);
 
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil.CHCKSI(_text + 245264 /* "YEAR" */, 4, &year, _text + 1192 /* "=" */, 1, &thisyr, Arg(&_i1, 0), ok);
-                    _TestUtil.CHCKSI(_text + 245272 /* "MONTH" */, 5, &month, _text + 1192 /* "=" */, 1, &thismo, Arg(&_i1, 0), ok);
-                    _TestUtil.CHCKSI(_text + 245280 /* "DAY" */, 3, &day, _text + 1192 /* "=" */, 1, &thisdy, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKSI(__text + 245264 /* "YEAR" */, 4, &year, __text + 1192 /* "=" */, 1, &thisyr, Arg(&__i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 245272 /* "MONTH" */, 5, &month, __text + 1192 /* "=" */, 1, &thismo, Arg(&__i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 245280 /* "DAY" */, 3, &day, __text + 1192 /* "=" */, 1, &thisdy, Arg(&__i1, 0), ok);
                 }
             }
         }

@@ -33,9 +33,9 @@ public unsafe partial class MsopCKMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MKFCLK()
     {
-        byte* _state = _stateMemory.Allocate(2856);
-        _state_MKFCLK = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2856);
+        _state_MKFCLK = __state;
+        return __state;
     }
 
     // $Procedure      MKFCLK ( MaKe a Fake sCLK kernel )
@@ -180,20 +180,20 @@ public unsafe partial class MsopCKMain
         // version.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int txtsiz = 33;
-        byte* _state = _state_MKFCLK;
-        if (_state == null)
+        byte* __state = _state_MKFCLK;
+        if (__state == null)
         {
-            _state = _load_MKFCLK();
+            __state = _load_MKFCLK();
         }
-        byte* curtim = _state + 0;
-        byte* start = _state + 80;
-        byte* text = _state + 160;
-        double* tvec = (double*)(_state + 2800);
-        int* i = (int*)(_state + 2848);
-        int* unit = (int*)(_state + 2852);
-        int _i1 = 0;
+        byte* curtim = __state + 0;
+        byte* start = __state + 80;
+        byte* text = __state + 160;
+        double* tvec = (double*)(__state + 2800);
+        int* i = (int*)(__state + 2848);
+        int* unit = (int*)(__state + 2852);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int scid_value = *scid;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -209,90 +209,90 @@ public unsafe partial class MsopCKMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 96 /* "MKFCLK" */, 6);
+            _SpiceLib.CHKIN(__text + 96 /* "MKFCLK" */, 6);
         }
 
         //
         // SCLK template.
         //
-        Assign(text, 80, _text + 104 /* "KPL/SCLK" */, 8);
-        Assign(text + 1 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 2 * 80, 80, _text + 128 /* "Fake SCLK Kernel for Spacecraft with ID %" */, 41);
-        Assign(text + 3 * 80, 80, _text + 176 /* "--------------------------------------------------------" */, 56);
-        Assign(text + 4 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 5 * 80, 80, _text + 240 /* "   This SCLK kernel contains the data necessary for converting from" */, 67);
-        Assign(text + 6 * 80, 80, _text + 312 /* "   ephemeris time (ET) to ticks for a fake clock associated with the" */, 68);
-        Assign(text + 7 * 80, 80, _text + 384 /* "   spacecraft with ID code %. This fake clock runs at the same rate" */, 67);
-        Assign(text + 8 * 80, 80, _text + 456 /* "   as ET, starting at ET ! and going for 100" */, 44);
-        Assign(text + 9 * 80, 80, _text + 504 /* "   years. It has two fields -- seconds and milliseconds. The clock's " */, 69);
-        Assign(text + 10 * 80, 80, _text + 576 /* "   granularity is 1 millisecond." */, 32);
-        Assign(text + 11 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 12 * 80, 80, _text + 616 /* "   This file was created by ^" */, 29);
-        Assign(text + 13 * 80, 80, _text + 648 /* "   on $." */, 8);
-        Assign(text + 14 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 15 * 80, 80, _text + 664 /* "Kernel data" */, 11);
-        Assign(text + 16 * 80, 80, _text + 176 /* "--------------------------------------------------------" */, 56);
-        Assign(text + 17 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 18 * 80, 80, _text + 680 /* "   \\begindata" */, 13);
-        Assign(text + 19 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 20 * 80, 80, _text + 696 /* "      SCLK_KERNEL_ID = ( @$ )" */, 29);
-        Assign(text + 21 * 80, 80, _text + 728 /* "      SCLK_DATA_TYPE_#       = ( 1 )" */, 36);
-        Assign(text + 22 * 80, 80, _text + 768 /* "      SCLK01_TIME_SYSTEM_#   = ( 1 )" */, 36);
-        Assign(text + 23 * 80, 80, _text + 808 /* "      SCLK01_N_FIELDS_#      = ( 2 )" */, 36);
-        Assign(text + 24 * 80, 80, _text + 848 /* "      SCLK01_MODULI_#        = ( 3155760000 1000 )" */, 50);
-        Assign(text + 25 * 80, 80, _text + 904 /* "      SCLK01_OFFSETS_#       = ( 0 0 )" */, 38);
-        Assign(text + 26 * 80, 80, _text + 944 /* "      SCLK01_OUTPUT_DELIM_#  = ( 1 )" */, 36);
-        Assign(text + 27 * 80, 80, _text + 984 /* "      SCLK_PARTITION_START_# = ( 0.00000E+00 )" */, 46);
-        Assign(text + 28 * 80, 80, _text + 1032 /* "      SCLK_PARTITION_END_#   = ( 3.15576E+12 )" */, 46);
-        Assign(text + 29 * 80, 80, _text + 1080 /* "      SCLK01_COEFFICIENTS_#  = ( 0.0 @! 1.0 )" */, 45);
-        Assign(text + 30 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 31 * 80, 80, _text + 1128 /* "   \\begintext" */, 13);
-        Assign(text + 32 * 80, 80, _text + 120 /* " " */, 1);
+        Assign(text, 80, __text + 104 /* "KPL/SCLK" */, 8);
+        Assign(text + 1 * 80, 80, __text + 120 /* " " */, 1);
+        Assign(text + 2 * 80, 80, __text + 128 /* "Fake SCLK Kernel for Spacecraft with ID %" */, 41);
+        Assign(text + 3 * 80, 80, __text + 176 /* "--------------------------------------------------------" */, 56);
+        Assign(text + 4 * 80, 80, __text + 120 /* " " */, 1);
+        Assign(text + 5 * 80, 80, __text + 240 /* "   This SCLK kernel contains the data necessary for converting from" */, 67);
+        Assign(text + 6 * 80, 80, __text + 312 /* "   ephemeris time (ET) to ticks for a fake clock associated with the" */, 68);
+        Assign(text + 7 * 80, 80, __text + 384 /* "   spacecraft with ID code %. This fake clock runs at the same rate" */, 67);
+        Assign(text + 8 * 80, 80, __text + 456 /* "   as ET, starting at ET ! and going for 100" */, 44);
+        Assign(text + 9 * 80, 80, __text + 504 /* "   years. It has two fields -- seconds and milliseconds. The clock's " */, 69);
+        Assign(text + 10 * 80, 80, __text + 576 /* "   granularity is 1 millisecond." */, 32);
+        Assign(text + 11 * 80, 80, __text + 120 /* " " */, 1);
+        Assign(text + 12 * 80, 80, __text + 616 /* "   This file was created by ^" */, 29);
+        Assign(text + 13 * 80, 80, __text + 648 /* "   on $." */, 8);
+        Assign(text + 14 * 80, 80, __text + 120 /* " " */, 1);
+        Assign(text + 15 * 80, 80, __text + 664 /* "Kernel data" */, 11);
+        Assign(text + 16 * 80, 80, __text + 176 /* "--------------------------------------------------------" */, 56);
+        Assign(text + 17 * 80, 80, __text + 120 /* " " */, 1);
+        Assign(text + 18 * 80, 80, __text + 680 /* "   \\begindata" */, 13);
+        Assign(text + 19 * 80, 80, __text + 120 /* " " */, 1);
+        Assign(text + 20 * 80, 80, __text + 696 /* "      SCLK_KERNEL_ID = ( @$ )" */, 29);
+        Assign(text + 21 * 80, 80, __text + 728 /* "      SCLK_DATA_TYPE_#       = ( 1 )" */, 36);
+        Assign(text + 22 * 80, 80, __text + 768 /* "      SCLK01_TIME_SYSTEM_#   = ( 1 )" */, 36);
+        Assign(text + 23 * 80, 80, __text + 808 /* "      SCLK01_N_FIELDS_#      = ( 2 )" */, 36);
+        Assign(text + 24 * 80, 80, __text + 848 /* "      SCLK01_MODULI_#        = ( 3155760000 1000 )" */, 50);
+        Assign(text + 25 * 80, 80, __text + 904 /* "      SCLK01_OFFSETS_#       = ( 0 0 )" */, 38);
+        Assign(text + 26 * 80, 80, __text + 944 /* "      SCLK01_OUTPUT_DELIM_#  = ( 1 )" */, 36);
+        Assign(text + 27 * 80, 80, __text + 984 /* "      SCLK_PARTITION_START_# = ( 0.00000E+00 )" */, 46);
+        Assign(text + 28 * 80, 80, __text + 1032 /* "      SCLK_PARTITION_END_#   = ( 3.15576E+12 )" */, 46);
+        Assign(text + 29 * 80, 80, __text + 1080 /* "      SCLK01_COEFFICIENTS_#  = ( 0.0 @! 1.0 )" */, 45);
+        Assign(text + 30 * 80, 80, __text + 120 /* " " */, 1);
+        Assign(text + 31 * 80, 80, __text + 1128 /* "   \\begintext" */, 13);
+        Assign(text + 32 * 80, 80, __text + 120 /* " " */, 1);
 
         //
         // Convert reference ET to calendar format.
         //
         _SpiceLib.ETCAL(refet, start, 80);
-        _SpiceLib.CMPRSS(_text + 120 /* " " */, 1, Arg(&_i1, 1), start, 80, start, 80);
+        _SpiceLib.CMPRSS(__text + 120 /* " " */, 1, Arg(&__i1, 1), start, 80, start, 80);
         i_value = _SpiceLib.RTRIM(start, 80);
-        _SpiceLib.REPLCH(start, i_value, _text + 120 /* " " */, 1, _text + 1144 /* "-" */, 1, start, i_value);
+        _SpiceLib.REPLCH(start, i_value, __text + 120 /* " " */, 1, __text + 1144 /* "-" */, 1, start, i_value);
 
         //
         // Get CPU time and package it into a string.
         //
-        Assign(curtim, 80, _text + 1152 /* "YYYY-MM-DD/HR:MN:SC" */, 19);
+        Assign(curtim, 80, __text + 1152 /* "YYYY-MM-DD/HR:MN:SC" */, 19);
         _Support.CPUTIM(tvec);
-        _SpiceLib.DPFMT(&tvec[0], _text + 1176 /* "0YYY" */, 4, curtim, 4);
-        _SpiceLib.DPFMT(&tvec[1], _text + 1184 /* "0M" */, 2, curtim + 5, 2);
-        _SpiceLib.DPFMT(&tvec[2], _text + 1192 /* "0D" */, 2, curtim + 8, 2);
-        _SpiceLib.DPFMT(&tvec[3], _text + 1200 /* "0h" */, 2, curtim + 11, 2);
-        _SpiceLib.DPFMT(&tvec[4], _text + 1208 /* "0m" */, 2, curtim + 14, 2);
-        _SpiceLib.DPFMT(&tvec[5], _text + 1216 /* "0s" */, 2, curtim + 17, 2);
+        _SpiceLib.DPFMT(&tvec[0], __text + 1176 /* "0YYY" */, 4, curtim, 4);
+        _SpiceLib.DPFMT(&tvec[1], __text + 1184 /* "0M" */, 2, curtim + 5, 2);
+        _SpiceLib.DPFMT(&tvec[2], __text + 1192 /* "0D" */, 2, curtim + 8, 2);
+        _SpiceLib.DPFMT(&tvec[3], __text + 1200 /* "0h" */, 2, curtim + 11, 2);
+        _SpiceLib.DPFMT(&tvec[4], __text + 1208 /* "0m" */, 2, curtim + 14, 2);
+        _SpiceLib.DPFMT(&tvec[5], __text + 1216 /* "0s" */, 2, curtim + 17, 2);
 
         //
         // Replace markers in template with IDs, times, etc.
         //
         for (i_value = 1; i_value <= txtsiz; i_value += 1)
         {
-            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, _text + 1224 /* "#" */, 1, Arg(&_i1, -scid_value), text + (i_value - 1) * 80, 80);
-            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, _text + 1232 /* "%" */, 1, scid, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, __text + 1224 /* "#" */, 1, Arg(&__i1, -scid_value), text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, __text + 1232 /* "%" */, 1, scid, text + (i_value - 1) * 80, 80);
             scid_value = *scid;
-            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1240 /* "!" */, 1, start, 80, text + (i_value - 1) * 80, 80);
-            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1248 /* "$" */, 1, curtim, 80, text + (i_value - 1) * 80, 80);
-            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1256 /* "^" */, 1, madeby, madeby_len, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, __text + 1240 /* "!" */, 1, start, 80, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, __text + 1248 /* "$" */, 1, curtim, 80, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, __text + 1256 /* "^" */, 1, madeby, madeby_len, text + (i_value - 1) * 80, 80);
         }
 
         //
         // Open output SCLK file, write SCLK contents and close the file.
         //
         _SpiceLib.TXTOPN(sclk, sclk_len, unit);
-        _SpiceLib.WRITLA(Arg(&_i1, txtsiz), text, 80, unit);
+        _SpiceLib.WRITLA(Arg(&__i1, txtsiz), text, 80, unit);
         _io.Require(_io.Close(ProgramUnits.MKFCLK.Value, *unit));
 
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 96 /* "MKFCLK" */, 6);
+        _SpiceLib.CHKOUT(__text + 96 /* "MKFCLK" */, 6);
 
         *i = i_value;
         return;

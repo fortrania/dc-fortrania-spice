@@ -160,45 +160,45 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int txtsiz = 25;
         const int ncase = 100;
         const double angtol = 1E-13;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2624];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2624];
+            __locals = __onStack;
         }
-        byte* abcorr = _locals + 240;
-        byte* angtyp = _locals + 245;
-        byte* fixref = _locals + 270;
-        byte* illum = _locals + 302;
-        byte* method = _locals + 338;
-        byte* name = _locals + 418;
-        byte* obsrvr = _locals + 498;
-        byte* target = _locals + 534;
-        byte* time0 = _locals + 570;
-        byte* txt = _locals + 620;
+        byte* abcorr = __locals + 240;
+        byte* angtyp = __locals + 245;
+        byte* fixref = __locals + 270;
+        byte* illum = __locals + 302;
+        byte* method = __locals + 338;
+        byte* name = __locals + 418;
+        byte* obsrvr = __locals + 498;
+        byte* target = __locals + 534;
+        byte* time0 = __locals + 570;
+        byte* txt = __locals + 620;
         double angle = 0;
         double emissn = 0;
-        double* emista = (double*)_locals;
+        double* emista = (double*)__locals;
         double et = 0;
         double et0 = 0;
         double first = 0;
         double incdnc = 0;
-        double* incsta = (double*)(_locals + 16);
+        double* incsta = (double*)(__locals + 16);
         double lat = 0;
         double last = 0;
         double lon = 0;
         double lt = 0;
-        double* normal = (double*)(_locals + 32);
+        double* normal = (double*)(__locals + 32);
         double phase = 0;
-        double* phssta = (double*)(_locals + 56);
-        double* radii = (double*)(_locals + 72);
-        double* spoint = (double*)(_locals + 96);
-        double* srfvec = (double*)(_locals + 120);
-        double* states = (double*)(_locals + 144);
+        double* phssta = (double*)(__locals + 56);
+        double* radii = (double*)(__locals + 72);
+        double* spoint = (double*)(__locals + 96);
+        double* srfvec = (double*)(__locals + 120);
+        double* states = (double*)(__locals + 144);
         double step = 0;
         double trgepc = 0;
         int handle = 0;
@@ -209,10 +209,10 @@ public unsafe partial class TSpiceMain
         int found = 0;
         int isdec = 0;
         int xdec = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // ---- Case -------------------------------------------------------------
@@ -221,30 +221,30 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 520432 /* "F_ZZGFILU" */, 9);
+        _TestUtil.TOPEN(__text + 520432 /* "F_ZZGFILU" */, 9);
 
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
-        _TestUtil._TSTSPK_core(_text + 218232 /* SPK1 = "generic.bsp" */, 11, Arg(&_i1, 1), &han1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 218232 /* SPK1 = "generic.bsp" */, 11, Arg(&__i1, 1), &han1);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._NATPCK_core(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATPCK_core(__text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TSTPCK(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up a confinement window. Initialize this and
         // the result window.
         //
-        Assign(time0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(time0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(time0, 50, &et0);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -254,64 +254,64 @@ public unsafe partial class TSpiceMain
         // This isn't a test, but we'll call it that so we'll have
         // a meaningful label in any error messages that arise.
         //
-        _TestUtil.TCASE(_text + 219768 /* "Create OCTL kernels." */, 20);
+        _TestUtil.TCASE(__text + 219768 /* "Create OCTL kernels." */, 20);
 
         //
         // As mentioned, we go with a frame that's more convenient than
         // ITRF93:
         //
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         //
         // Prepare a frame kernel in a string array.
         //
-        Assign(txt, 80, _text + 219792 /* "FRAME_OCTL_TOPO            =  1398962" */, 37);
-        Assign(txt + 1 * 80, 80, _text + 219832 /* "FRAME_1398962_NAME         =  'OCTL_TOPO' " */, 42);
-        Assign(txt + 2 * 80, 80, _text + 219880 /* "FRAME_1398962_CLASS        =  4" */, 31);
-        Assign(txt + 3 * 80, 80, _text + 219912 /* "FRAME_1398962_CLASS_ID     =  1398962" */, 37);
-        Assign(txt + 4 * 80, 80, _text + 219952 /* "FRAME_1398962_CENTER       =  398962" */, 36);
+        Assign(txt, 80, __text + 219792 /* "FRAME_OCTL_TOPO            =  1398962" */, 37);
+        Assign(txt + 1 * 80, 80, __text + 219832 /* "FRAME_1398962_NAME         =  'OCTL_TOPO' " */, 42);
+        Assign(txt + 2 * 80, 80, __text + 219880 /* "FRAME_1398962_CLASS        =  4" */, 31);
+        Assign(txt + 3 * 80, 80, __text + 219912 /* "FRAME_1398962_CLASS_ID     =  1398962" */, 37);
+        Assign(txt + 4 * 80, 80, __text + 219952 /* "FRAME_1398962_CENTER       =  398962" */, 36);
 
-        Assign(txt + 5 * 80, 80, _text + 219992 /* "OBJECT_398962_FRAME        =  'OCTL_TOPO' " */, 42);
+        Assign(txt + 5 * 80, 80, __text + 219992 /* "OBJECT_398962_FRAME        =  'OCTL_TOPO' " */, 42);
 
-        Assign(txt + 6 * 80, 80, _text + 220040 /* "TKFRAME_1398962_RELATIVE   =  'IAU_EARTH' " */, 42);
-        Assign(txt + 7 * 80, 80, _text + 220088 /* "TKFRAME_1398962_SPEC       =  'ANGLES' " */, 39);
-        Assign(txt + 8 * 80, 80, _text + 220128 /* "TKFRAME_1398962_UNITS      =  'DEGREES' " */, 40);
-        Assign(txt + 9 * 80, 80, _text + 220176 /* "TKFRAME_1398962_AXES       =  ( 3, 2, 3 )" */, 41);
-        Assign(txt + 10 * 80, 80, _text + 220224 /* "TKFRAME_1398962_ANGLES     =  ( -242.3171620000000," */, 51);
-        Assign(txt + 11 * 80, 80, _text + 220280 /* "                                 -55.6182509000000," */, 51);
-        Assign(txt + 12 * 80, 80, _text + 220336 /* "                                 180.0000000000000  )" */, 53);
-        Assign(txt + 13 * 80, 80, _text + 220392 /* "NAIF_BODY_NAME            +=  'OCTL' " */, 37);
-        Assign(txt + 14 * 80, 80, _text + 220432 /* "NAIF_BODY_CODE            +=  398962" */, 36);
+        Assign(txt + 6 * 80, 80, __text + 220040 /* "TKFRAME_1398962_RELATIVE   =  'IAU_EARTH' " */, 42);
+        Assign(txt + 7 * 80, 80, __text + 220088 /* "TKFRAME_1398962_SPEC       =  'ANGLES' " */, 39);
+        Assign(txt + 8 * 80, 80, __text + 220128 /* "TKFRAME_1398962_UNITS      =  'DEGREES' " */, 40);
+        Assign(txt + 9 * 80, 80, __text + 220176 /* "TKFRAME_1398962_AXES       =  ( 3, 2, 3 )" */, 41);
+        Assign(txt + 10 * 80, 80, __text + 220224 /* "TKFRAME_1398962_ANGLES     =  ( -242.3171620000000," */, 51);
+        Assign(txt + 11 * 80, 80, __text + 220280 /* "                                 -55.6182509000000," */, 51);
+        Assign(txt + 12 * 80, 80, __text + 220336 /* "                                 180.0000000000000  )" */, 53);
+        Assign(txt + 13 * 80, 80, __text + 220392 /* "NAIF_BODY_NAME            +=  'OCTL' " */, 37);
+        Assign(txt + 14 * 80, 80, __text + 220432 /* "NAIF_BODY_CODE            +=  398962" */, 36);
 
         //
         // It will be convenient to have a version of this frame that
         // has the +Z axis pointed down instead of up.
         //
-        Assign(txt + 15 * 80, 80, _text + 220472 /* "FRAME_OCTL_FLIP            =  2398962" */, 37);
-        Assign(txt + 16 * 80, 80, _text + 220512 /* "FRAME_2398962_NAME         =  'OCTL_FLIP' " */, 42);
-        Assign(txt + 17 * 80, 80, _text + 220560 /* "FRAME_2398962_CLASS        =  4" */, 31);
-        Assign(txt + 18 * 80, 80, _text + 220592 /* "FRAME_2398962_CLASS_ID     =  2398962" */, 37);
-        Assign(txt + 19 * 80, 80, _text + 220632 /* "FRAME_2398962_CENTER       =  398962" */, 36);
+        Assign(txt + 15 * 80, 80, __text + 220472 /* "FRAME_OCTL_FLIP            =  2398962" */, 37);
+        Assign(txt + 16 * 80, 80, __text + 220512 /* "FRAME_2398962_NAME         =  'OCTL_FLIP' " */, 42);
+        Assign(txt + 17 * 80, 80, __text + 220560 /* "FRAME_2398962_CLASS        =  4" */, 31);
+        Assign(txt + 18 * 80, 80, __text + 220592 /* "FRAME_2398962_CLASS_ID     =  2398962" */, 37);
+        Assign(txt + 19 * 80, 80, __text + 220632 /* "FRAME_2398962_CENTER       =  398962" */, 36);
 
-        Assign(txt + 20 * 80, 80, _text + 220672 /* "TKFRAME_2398962_RELATIVE   =  'OCTL_TOPO' " */, 42);
-        Assign(txt + 21 * 80, 80, _text + 220720 /* "TKFRAME_2398962_SPEC       =  'ANGLES' " */, 39);
-        Assign(txt + 22 * 80, 80, _text + 220760 /* "TKFRAME_2398962_UNITS      =  'DEGREES' " */, 40);
-        Assign(txt + 23 * 80, 80, _text + 220808 /* "TKFRAME_2398962_AXES       =  ( 3, 2, 3 )" */, 41);
-        Assign(txt + 24 * 80, 80, _text + 220856 /* "TKFRAME_2398962_ANGLES     =  ( 0, 180.0, 0 ) " */, 46);
+        Assign(txt + 20 * 80, 80, __text + 220672 /* "TKFRAME_2398962_RELATIVE   =  'OCTL_TOPO' " */, 42);
+        Assign(txt + 21 * 80, 80, __text + 220720 /* "TKFRAME_2398962_SPEC       =  'ANGLES' " */, 39);
+        Assign(txt + 22 * 80, 80, __text + 220760 /* "TKFRAME_2398962_UNITS      =  'DEGREES' " */, 40);
+        Assign(txt + 23 * 80, 80, __text + 220808 /* "TKFRAME_2398962_AXES       =  ( 3, 2, 3 )" */, 41);
+        Assign(txt + 24 * 80, 80, __text + 220856 /* "TKFRAME_2398962_ANGLES     =  ( 0, 180.0, 0 ) " */, 46);
 
-        _SpiceLib.LMPOOL(txt, 80, Arg(&_i1, txtsiz));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(txt, 80, Arg(&__i1, txtsiz));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now create an SPK file containing a type 8 segment for OCTL.
         //
-        _SpiceLib.SPKOPN(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, _text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, __text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Initialize both states to zero.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 12), states);
+        _SpiceLib.CLEARD(Arg(&__i1, 12), states);
 
         //
         // The first position component:
@@ -341,24 +341,24 @@ public unsafe partial class TSpiceMain
         // Get the OCTL ID code from the kernel we just
         // loaded.
         //
-        _SpiceLib.BODN2C(_text + 220920 /* OCTL = "OCTL" */, 4, &octid, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.BODN2C(__text + 220920 /* OCTL = "OCTL" */, 4, &octid, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Write the segment.
         //
-        _SpiceLib.SPKW08(&handle, &octid, Arg(&_i1, 399), fixref, 32, &first, &last, _text + 220928 /* "octl" */, 4, Arg(&_i2, 1), Arg(&_i3, 2), states, &first, &step);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKW08(&handle, &octid, Arg(&__i1, 399), fixref, 32, &first, &last, __text + 220928 /* "octl" */, 4, Arg(&__i2, 1), Arg(&__i3, 2), states, &first, &step);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now load the OCTL SPK file.
         //
-        _SpiceLib.FURNSH(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // *********************************************************************
         // *
@@ -375,141 +375,141 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218480 /* "Unrecognized value of FIXREF." */, 29);
+        _TestUtil.TCASE(__text + 218480 /* "Unrecognized value of FIXREF." */, 29);
 
-        Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
-        Assign(angtyp, 25, _text + 218280 /* "INCIDENCE" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(illum, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 80, __text + 218264 /* "Ellipsoid" */, 9);
+        Assign(angtyp, 25, __text + 218280 /* "INCIDENCE" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(illum, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
         lon = 100.0 * _SpiceLib.RPD();
         lat = 30.0 * _SpiceLib.RPD();
 
-        _SpiceLib.SRFREC(Arg(&_i1, 399), &lon, &lat, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SRFREC(Arg(&__i1, 399), &lon, &lat, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, _text + 5376 /* "XYZ" */, 3, abcorr, 5, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, __text + 5376 /* "XYZ" */, 3, abcorr, 5, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 218512 /* "FIXREF is not centered on the target body." */, 42);
-
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, _text + 126888 /* "IAU_MARS" */, 8, abcorr, 5, obsrvr, 36, spoint);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218560 /* "Bad computation method." */, 23);
+        _TestUtil.TCASE(__text + 218512 /* "FIXREF is not centered on the target body." */, 42);
 
-        Assign(angtyp, 25, _text + 218584 /* "EMISSION" */, 8);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, __text + 126888 /* "IAU_MARS" */, 8, abcorr, 5, obsrvr, 36, spoint);
 
-        Assign(method, 80, _text + 114856 /* "DSK" */, 3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 218560 /* "Bad computation method." */, 23);
+
+        Assign(angtyp, 25, __text + 218584 /* "EMISSION" */, 8);
+
+        Assign(method, 80, __text + 114856 /* "DSK" */, 3);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
 
-        Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(method, 80, __text + 5024 /* "ELLIPSOID" */, 9);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218600 /* "Bad illumination angle type" */, 27);
+        _TestUtil.TCASE(__text + 218600 /* "Bad illumination angle type" */, 27);
 
-        Assign(angtyp, 25, _text + 5376 /* "XYZ" */, 3);
+        Assign(angtyp, 25, __text + 5376 /* "XYZ" */, 3);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218656 /* "Bad aberration correction values" */, 32);
+        _TestUtil.TCASE(__text + 218656 /* "Bad aberration correction values" */, 32);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 141688 /* "S" */, 1, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 141688 /* "S" */, 1, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 141696 /* "XS" */, 2, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 141696 /* "XS" */, 2, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 215920 /* "RLT" */, 3, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 215920 /* "RLT" */, 3, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 215928 /* "XRLT" */, 4, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 215928 /* "XRLT" */, 4, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 102152 /* "Z" */, 1, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 102152 /* "Z" */, 1, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 218696 /* "Transmission aberration correction values." */, 42);
-
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 141640 /* "XLT" */, 3, obsrvr, 36, spoint);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 141672 /* "XCN" */, 3, obsrvr, 36, spoint);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 141648 /* "XLT+S" */, 5, obsrvr, 36, spoint);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, _text + 141680 /* "XCN+S" */, 5, obsrvr, 36, spoint);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218768 /* "Unrecognized target, observer, or illumination source." */, 54);
+        _TestUtil.TCASE(__text + 218696 /* "Transmission aberration correction values." */, 42);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, _text + 102184 /* "X" */, 1, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 141640 /* "XLT" */, 3, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, _text + 102184 /* "X" */, 1, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 141672 /* "XCN" */, 3, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, _text + 102184 /* "X" */, 1, spoint);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 141648 /* "XLT+S" */, 5, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, __text + 141680 /* "XCN+S" */, 5, obsrvr, 36, spoint);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218824 /* "Target and observer are identical." */, 34);
+        _TestUtil.TCASE(__text + 218768 /* "Unrecognized target, observer, or illumination source." */, 54);
+
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, __text + 102184 /* "X" */, 1, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, __text + 102184 /* "X" */, 1, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, __text + 102184 /* "X" */, 1, spoint);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 218824 /* "Target and observer are identical." */, 34);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, target, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218864 /* "Target and illumination source are identical." */, 45);
+        _TestUtil.TCASE(__text + 218864 /* "Target and illumination source are identical." */, 45);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, target, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         // *********************************************************************
         // *
@@ -520,55 +520,55 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520448 /* "ZZGFILDC: No SPK data for observer" */, 34);
+        _TestUtil.TCASE(__text + 520448 /* "ZZGFILDC: No SPK data for observer" */, 34);
 
-        Assign(angtyp, 25, _text + 217528 /* "PHASE" */, 5);
+        Assign(angtyp, 25, __text + 217528 /* "PHASE" */, 5);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, _text + 179256 /* "GASPRA" */, 6, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, __text + 179256 /* "GASPRA" */, 6, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&_d1, 0.0), &isdec);
+        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&__d1, 0.0), &isdec);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 520488 /* "ZZGFILDC: No SPK data for target" */, 32);
-
-        Assign(fixref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
-
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, _text + 179256 /* "GASPRA" */, 6, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&_d1, 0.0), &isdec);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520528 /* "ZZGFILDC: No SPK data for illumination source" */, 45);
+        _TestUtil.TCASE(__text + 520488 /* "ZZGFILDC: No SPK data for target" */, 32);
 
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(fixref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, _text + 179256 /* "GASPRA" */, 6, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, __text + 179256 /* "GASPRA" */, 6, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&_d1, 0.0), &isdec);
+        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&__d1, 0.0), &isdec);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520576 /* "ZZGILDC: No PCK orientation data for target." */, 44);
+        _TestUtil.TCASE(__text + 520528 /* "ZZGFILDC: No SPK data for illumination source" */, 45);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, _text + 179304 /* "ITRF93" */, 6, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&_d1, 0.0), &isdec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, __text + 179256 /* "GASPRA" */, 6, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&__d1, 0.0), &isdec);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 520576 /* "ZZGILDC: No PCK orientation data for target." */, 44);
+
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, __text + 179304 /* "ITRF93" */, 6, abcorr, 5, obsrvr, 36, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, Arg(&__d1, 0.0), &isdec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         // *********************************************************************
         // *
@@ -579,55 +579,55 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520624 /* "ZZGFILGQ: No SPK data for observer" */, 34);
+        _TestUtil.TCASE(__text + 520624 /* "ZZGFILGQ: No SPK data for observer" */, 34);
 
-        Assign(angtyp, 25, _text + 217528 /* "PHASE" */, 5);
+        Assign(angtyp, 25, __text + 217528 /* "PHASE" */, 5);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, _text + 179256 /* "GASPRA" */, 6, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, __text + 179256 /* "GASPRA" */, 6, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZGFILGQ(Arg(&_d1, 0.0), &angle);
+        _SpiceLib.ZZGFILGQ(Arg(&__d1, 0.0), &angle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 520664 /* "ZZGFILGQ: No SPK data for target" */, 32);
-
-        Assign(fixref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
-
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, _text + 179256 /* "GASPRA" */, 6, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _SpiceLib.ZZGFILGQ(Arg(&_d1, 0.0), &angle);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520704 /* "ZZGFILGQ: No SPK data for illumination source" */, 45);
+        _TestUtil.TCASE(__text + 520664 /* "ZZGFILGQ: No SPK data for target" */, 32);
 
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(fixref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, _text + 179256 /* "GASPRA" */, 6, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, __text + 179256 /* "GASPRA" */, 6, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZGFILGQ(Arg(&_d1, 0.0), &angle);
+        _SpiceLib.ZZGFILGQ(Arg(&__d1, 0.0), &angle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520752 /* "ZZGILGQ: No PCK orientation data for target." */, 44);
+        _TestUtil.TCASE(__text + 520704 /* "ZZGFILGQ: No SPK data for illumination source" */, 45);
 
-        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, _text + 179304 /* "ITRF93" */, 6, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-        _SpiceLib.ZZGFILGQ(Arg(&_d1, 0.0), &angle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, __text + 179256 /* "GASPRA" */, 6, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ZZGFILGQ(Arg(&__d1, 0.0), &angle);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 520752 /* "ZZGILGQ: No PCK orientation data for target." */, 44);
+
+        _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, __text + 179304 /* "ITRF93" */, 6, abcorr, 5, obsrvr, 36, spoint);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ZZGFILGQ(Arg(&__d1, 0.0), &angle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         // *********************************************************************
         // *
@@ -638,35 +638,35 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520800 /* "ZZGFILDC: check slope of phase angle angles for a list of times." */, 64);
+        _TestUtil.TCASE(__text + 520800 /* "ZZGFILDC: check slope of phase angle angles for a list of times." */, 64);
 
-        Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(illum, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 80, __text + 218264 /* "Ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(illum, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
-        _SpiceLib.SPKPOS(_text + 220920 /* "OCTL" */, 4, Arg(&_d1, 0.0), fixref, 32, _text + 5248 /* "NONE" */, 4, target, 36, spoint, &lt);
+        _SpiceLib.SPKPOS(__text + 220920 /* "OCTL" */, 4, Arg(&__d1, 0.0), fixref, 32, __text + 5248 /* "NONE" */, 4, target, 36, spoint, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Phase angle:
         //
-        Assign(angtyp, 25, _text + 217528 /* "PHASE" */, 5);
+        Assign(angtyp, 25, __text + 217528 /* "PHASE" */, 5);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the normal vector required by ZZILUSTA:
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SURFNM(&radii[0], &radii[1], &radii[2], spoint, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         et0 = 0.0;
 
@@ -675,10 +675,10 @@ public unsafe partial class TSpiceMain
             et = et0 + (i - 1) * _SpiceLib.SPD();
 
             _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, &et, &isdec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.ZZILUSTA(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, normal, phssta, incsta, emista);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xdec = phssta[1] < 0.0 ? 1 : 0;
 
@@ -688,8 +688,8 @@ public unsafe partial class TSpiceMain
             //
             // WRITE (*,*) XDEC
 
-            Assign(name, 80, _text + 520872 /* "Phase angle decreasing #*" */, 25);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
+            Assign(name, 80, __text + 520872 /* "Phase angle decreasing #*" */, 25);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSL_core(name, 80, &isdec, &xdec, ok);
         }
@@ -697,24 +697,24 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520904 /* "ZZGFILDC: check slope of emission angle angles for a list of times." */, 67);
+        _TestUtil.TCASE(__text + 520904 /* "ZZGFILDC: check slope of emission angle angles for a list of times." */, 67);
 
         //
         // Emission angle:
         //
-        Assign(angtyp, 25, _text + 218584 /* "EMISSION" */, 8);
+        Assign(angtyp, 25, __text + 218584 /* "EMISSION" */, 8);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the normal vector required by ZZILUSTA:
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SURFNM(&radii[0], &radii[1], &radii[2], spoint, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         et0 = 0.0;
 
@@ -723,10 +723,10 @@ public unsafe partial class TSpiceMain
             et = et0 + (i - 1) * _SpiceLib.SPD();
 
             _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, &et, &isdec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.ZZILUSTA(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, normal, phssta, incsta, emista);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xdec = emista[1] < 0.0 ? 1 : 0;
 
@@ -736,8 +736,8 @@ public unsafe partial class TSpiceMain
             //
             // WRITE (*,*) XDEC
 
-            Assign(name, 80, _text + 520976 /* "Emission angle decreasing #*" */, 28);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
+            Assign(name, 80, __text + 520976 /* "Emission angle decreasing #*" */, 28);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSL_core(name, 80, &isdec, &xdec, ok);
         }
@@ -745,24 +745,24 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521008 /* "ZZGFILDC: check slope of incidence angle angles for a list of times." */, 68);
+        _TestUtil.TCASE(__text + 521008 /* "ZZGFILDC: check slope of incidence angle angles for a list of times." */, 68);
 
         //
         // Emission angle:
         //
-        Assign(angtyp, 25, _text + 218280 /* "INCIDENCE" */, 9);
+        Assign(angtyp, 25, __text + 218280 /* "INCIDENCE" */, 9);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the normal vector required by ZZILUSTA:
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SURFNM(&radii[0], &radii[1], &radii[2], spoint, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         et0 = 0.0;
 
@@ -771,10 +771,10 @@ public unsafe partial class TSpiceMain
             et = et0 + (i - 1) * _SpiceLib.SPD();
 
             _SpiceLib.ZZGFILDC((void*)(delegate*<object, void*, object, double*, double*, int*, void>)&_F_ZZGFILU_passes_UDDC, _SpiceLib, &et, &isdec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.ZZILUSTA(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, normal, phssta, incsta, emista);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xdec = incsta[1] < 0.0 ? 1 : 0;
 
@@ -784,8 +784,8 @@ public unsafe partial class TSpiceMain
             //
             // WRITE (*,*) XDEC
 
-            Assign(name, 80, _text + 521080 /* "Incidence angle decreasing #*" */, 29);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
+            Assign(name, 80, __text + 521080 /* "Incidence angle decreasing #*" */, 29);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSL_core(name, 80, &isdec, &xdec, ok);
         }
@@ -793,26 +793,26 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521112 /* "ZZGFILGQ: get illumination incidence angles for a list of times." */, 64);
+        _TestUtil.TCASE(__text + 521112 /* "ZZGFILGQ: get illumination incidence angles for a list of times." */, 64);
 
-        Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(illum, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 80, __text + 218264 /* "Ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(illum, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
-        _SpiceLib.SPKPOS(_text + 220920 /* "OCTL" */, 4, Arg(&_d1, 0.0), fixref, 32, _text + 5248 /* "NONE" */, 4, target, 36, spoint, &lt);
+        _SpiceLib.SPKPOS(__text + 220920 /* "OCTL" */, 4, Arg(&__d1, 0.0), fixref, 32, __text + 5248 /* "NONE" */, 4, target, 36, spoint, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Illumination incidence angle:
         //
-        Assign(angtyp, 25, _text + 218280 /* "INCIDENCE" */, 9);
+        Assign(angtyp, 25, __text + 218280 /* "INCIDENCE" */, 9);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         et0 = 0.0;
 
@@ -821,29 +821,29 @@ public unsafe partial class TSpiceMain
             et = et0 + (i - 1) * _SpiceLib.SPD();
 
             _SpiceLib.ZZGFILGQ(&et, &angle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.ILLUMG(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, &trgepc, srfvec, &phase, &incdnc, &emissn);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(name, 80, _text + 521184 /* "Illum incidence (*)" */, 19);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
+            Assign(name, 80, __text + 521184 /* "Illum incidence (*)" */, 19);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, &i, name, 80);
 
-            _TestUtil._CHCKSD_core(name, 80, &angle, _text + 3440 /* "~/" */, 2, &incdnc, Arg(&_d1, angtol), ok);
+            _TestUtil._CHCKSD_core(name, 80, &angle, __text + 3440 /* "~/" */, 2, &incdnc, Arg(&__d1, angtol), ok);
         }
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521208 /* "ZZGFILGQ: get emission angles for a list of times." */, 50);
+        _TestUtil.TCASE(__text + 521208 /* "ZZGFILGQ: get emission angles for a list of times." */, 50);
 
         //
         // Illumination incidence angle:
         //
-        Assign(angtyp, 25, _text + 218584 /* "EMISSION" */, 8);
+        Assign(angtyp, 25, __text + 218584 /* "EMISSION" */, 8);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         et0 = 0.0;
 
@@ -852,29 +852,29 @@ public unsafe partial class TSpiceMain
             et = et0 + (i - 1) * _SpiceLib.SPD();
 
             _SpiceLib.ZZGFILGQ(&et, &angle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.ILLUMG(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, &trgepc, srfvec, &phase, &incdnc, &emissn);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(name, 80, _text + 521264 /* "Emission angle #*" */, 17);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
+            Assign(name, 80, __text + 521264 /* "Emission angle #*" */, 17);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, &i, name, 80);
 
-            _TestUtil._CHCKSD_core(name, 80, &angle, _text + 3440 /* "~/" */, 2, &emissn, Arg(&_d1, angtol), ok);
+            _TestUtil._CHCKSD_core(name, 80, &angle, __text + 3440 /* "~/" */, 2, &emissn, Arg(&__d1, angtol), ok);
         }
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521288 /* "ZZGFILGQ: get phase angles for a list of times." */, 47);
+        _TestUtil.TCASE(__text + 521288 /* "ZZGFILGQ: get phase angles for a list of times." */, 47);
 
         //
         // Phase angle:
         //
-        Assign(angtyp, 25, _text + 217528 /* "PHASE" */, 5);
+        Assign(angtyp, 25, __text + 217528 /* "PHASE" */, 5);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, fixref, 32, abcorr, 5, obsrvr, 36, spoint);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         et0 = 0.0;
 
@@ -883,36 +883,36 @@ public unsafe partial class TSpiceMain
             et = et0 + (i - 1) * _SpiceLib.SPD();
 
             _SpiceLib.ZZGFILGQ(&et, &angle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.ILLUMG(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, &trgepc, srfvec, &phase, &incdnc, &emissn);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(name, 80, _text + 521336 /* "Phase angle #*" */, 14);
-            _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
+            Assign(name, 80, __text + 521336 /* "Phase angle #*" */, 14);
+            _SpiceLib.REPMI(name, 80, __text + 84000 /* "*" */, 1, &i, name, 80);
 
-            _TestUtil._CHCKSD_core(name, 80, &angle, _text + 3440 /* "~/" */, 2, &phase, Arg(&_d1, angtol), ok);
+            _TestUtil._CHCKSD_core(name, 80, &angle, __text + 3440 /* "~/" */, 2, &phase, Arg(&__d1, angtol), ok);
         }
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
+        _TestUtil.TCASE(__text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
 
         //
         // Clean up SPK files.
         //
         _SpiceLib.SPKUEF(&han1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 218232 /* SPK1 = "generic.bsp" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 218232 /* SPK1 = "generic.bsp" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.UNLOAD(__text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -923,14 +923,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFILU_scoped(int* ok)
     {
         // F_ZZGFILU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZGFILU_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BRIEF()
     {
-        byte* _state = _stateMemory.Allocate(26061880);
-        _state_BRIEF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(26061880);
+        _state_BRIEF = __state;
+        return __state;
     }
 
     private static bool _BRIEF_passes_IDMCH(object target, int* a1, int* a2)
@@ -510,7 +510,7 @@ public unsafe partial class BriefMain
         // of brief to run under cygwin.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int usesiz = 6;
         const int maxuse = 100;
         const int nutext = 21;
@@ -522,150 +522,150 @@ public unsafe partial class BriefMain
         const int nispk = 6;
         const int nipck = 5;
         const int matchs = 6;
-        byte* _state = _state_BRIEF;
-        if (_state == null)
+        byte* __state = _state_BRIEF;
+        if (__state == null)
         {
-            _state = _load_BRIEF();
+            __state = _load_BRIEF();
         }
-        byte* arch = _state + 0;
-        byte* kertyp = _state + 80;
-        byte* pass1 = _state + 160;
-        byte* pass2 = _state + 25160;
-        int* beg = (int*)(_state + 50160);
-        int* end = (int*)(_state + 50164);
-        int* start = (int*)(_state + 50168);
-        int* savbeg = (int*)(_state + 50172);
-        int* savend = (int*)(_state + 50176);
-        byte* fnonly = _state + 50184;
-        byte* fobnam = _state + 50192;
-        byte* ftdsp = _state + 50200;
-        byte* fcntr = _state + 50208;
-        byte* fhelp = _state + 50216;
-        byte* fvrsn = _state + 50224;
-        byte* fall = _state + 50232;
-        byte* fgroup = _state + 50240;
-        byte* fsort = _state + 50248;
-        byte* fsbbod = _state + 50256;
-        byte* fsbcen = _state + 50264;
-        byte* fsec = _state + 50272;
-        byte* fmin = _state + 50280;
-        byte* fhour = _state + 50288;
-        byte* fday = _state + 50296;
-        byte* fat = _state + 50304;
-        byte* ffrom = _state + 50312;
-        byte* fto = _state + 50320;
-        byte* fsfile = _state + 50328;
-        byte* ftutc = _state + 50336;
-        byte* ftdoy = _state + 50344;
-        byte* ftsec = _state + 50352;
-        int* all = (int*)(_state + 50360);
-        int* at = (int*)(_state + 50364);
-        int* cntr = (int*)(_state + 50368);
-        int* fromto = (int*)(_state + 50372);
-        int* havfil = (int*)(_state + 50376);
-        int* havfrm = (int*)(_state + 50380);
-        int* havto = (int*)(_state + 50384);
-        int* help = (int*)(_state + 50388);
-        int* nonly = (int*)(_state + 50392);
-        int* obnam = (int*)(_state + 50396);
-        int* round = (int*)(_state + 50400);
-        int* tdsp = (int*)(_state + 50404);
-        int* gdsp = (int*)(_state + 50408);
-        int* sdsp = (int*)(_state + 50412);
-        int* timat = (int*)(_state + 50416);
-        int* ulist = (int*)(_state + 50420);
-        int* vrsn = (int*)(_state + 50424);
-        int* sfile = (int*)(_state + 50428);
-        double* intval = (double*)(_state + 50432);
-        double* from = (double*)(_state + 50440);
-        double* to = (double*)(_state + 50448);
-        double* when = (double*)(_state + 50456);
-        int* objsiz = (int*)(_state + 50464);
-        int* num = (int*)(_state + 50468);
-        int* o = (int*)(_state + 50472);
-        int* t = (int*)(_state + 50476);
-        int* c = (int*)(_state + 50480);
-        byte* frmat = _state + 50488;
-        byte* fmtpic = _state + 51000;
-        int* bodlst = (int*)(_state + 51032);
-        int* body = (int*)(_state + 53856);
-        int* bod = (int*)(_state + 53880);
-        int* nbod = (int*)(_state + 53888);
-        int* @ref = (int*)(_state + 53892);
-        byte* tkv = _state + 53896;
-        byte* objnam = _state + 53960;
-        byte* objnm = _state + 54024;
-        byte* objnmg = _state + 54088;
-        int* obj = (int*)(_state + 54152);
-        int* objg = (int*)(_state + 54160);
-        int* objct = (int*)(_state + 54168);
-        int* objctg = (int*)(_state + 54180);
-        int* @object = (int*)(_state + 54192);
-        int* objlis = (int*)(_state + 54204);
-        byte* utext = _state + 1654232;
-        byte* htext = _state + 1655912;
-        byte* @string = _state + 1659912;
-        byte* line = _state + 1660168;
-        byte* srcfil = _state + 1660248;
-        byte* winsym = _state + 1660504;
-        int* winptr = (int*)(_state + 8060888);
-        double* winval = (double*)(_state + 8460912);
-        double* filwin = (double*)(_state + 24460960);
-        double* segwin = (double*)(_state + 25261008);
-        double* tmpwin = (double*)(_state + 25261072);
-        int* ic = (int*)(_state + 26061120);
-        int* handle = (int*)(_state + 26061144);
-        double* dc = (double*)(_state + 26061152);
-        double* segsum = (double*)(_state + 26061168);
-        int* id = (int*)(_state + 26061216);
-        int* cent = (int*)(_state + 26061220);
-        int* frame = (int*)(_state + 26061224);
-        int* @class = (int*)(_state + 26061228);
-        int* fcent = (int*)(_state + 26061232);
-        int* clssid = (int*)(_state + 26061236);
-        byte* error = _state + 26061240;
-        int* frst = (int*)(_state + 26061320);
-        int* last = (int*)(_state + 26061324);
-        int* b = (int*)(_state + 26061328);
-        int* e = (int*)(_state + 26061332);
-        int* gap = (int*)(_state + 26061336);
-        int* hi = (int*)(_state + 26061340);
-        int* i = (int*)(_state + 26061344);
-        int* j = (int*)(_state + 26061348);
-        int* jg = (int*)(_state + 26061352);
-        int* item = (int*)(_state + 26061356);
-        int* low = (int*)(_state + 26061360);
-        int* n = (int*)(_state + 26061364);
-        int* nobj = (int*)(_state + 26061368);
-        int* ptr = (int*)(_state + 26061372);
-        int* size = (int*)(_state + 26061376);
-        int* value = (int*)(_state + 26061380);
-        int* fnd = (int*)(_state + 26061384);
-        int* ok = (int*)(_state + 26061388);
-        int* keep = (int*)(_state + 26061392);
-        int* found = (int*)(_state + 26061396);
-        int* first = (int*)(_state + 26061400);
-        int* eof = (int*)(_state + 26061404);
-        byte* timtyp = _state + 26061408;
-        int* ndone = (int*)(_state + 26061440);
-        byte* tabchr = _state + 26061444;
-        int* gotspk = (int*)(_state + 26061448);
-        int* gotpck = (int*)(_state + 26061452);
-        int* scount = (int*)(_state + 26061456);
-        int* sindex = (int*)(_state + 26061460);
-        byte* filtyp = _state + 26061464;
-        byte* source = _state + 26061496;
-        byte* etstr1 = _state + 26061752;
-        byte* etstr2 = _state + 26061816;
-        byte* _large = _region.Start;
+        byte* arch = __state + 0;
+        byte* kertyp = __state + 80;
+        byte* pass1 = __state + 160;
+        byte* pass2 = __state + 25160;
+        int* beg = (int*)(__state + 50160);
+        int* end = (int*)(__state + 50164);
+        int* start = (int*)(__state + 50168);
+        int* savbeg = (int*)(__state + 50172);
+        int* savend = (int*)(__state + 50176);
+        byte* fnonly = __state + 50184;
+        byte* fobnam = __state + 50192;
+        byte* ftdsp = __state + 50200;
+        byte* fcntr = __state + 50208;
+        byte* fhelp = __state + 50216;
+        byte* fvrsn = __state + 50224;
+        byte* fall = __state + 50232;
+        byte* fgroup = __state + 50240;
+        byte* fsort = __state + 50248;
+        byte* fsbbod = __state + 50256;
+        byte* fsbcen = __state + 50264;
+        byte* fsec = __state + 50272;
+        byte* fmin = __state + 50280;
+        byte* fhour = __state + 50288;
+        byte* fday = __state + 50296;
+        byte* fat = __state + 50304;
+        byte* ffrom = __state + 50312;
+        byte* fto = __state + 50320;
+        byte* fsfile = __state + 50328;
+        byte* ftutc = __state + 50336;
+        byte* ftdoy = __state + 50344;
+        byte* ftsec = __state + 50352;
+        int* all = (int*)(__state + 50360);
+        int* at = (int*)(__state + 50364);
+        int* cntr = (int*)(__state + 50368);
+        int* fromto = (int*)(__state + 50372);
+        int* havfil = (int*)(__state + 50376);
+        int* havfrm = (int*)(__state + 50380);
+        int* havto = (int*)(__state + 50384);
+        int* help = (int*)(__state + 50388);
+        int* nonly = (int*)(__state + 50392);
+        int* obnam = (int*)(__state + 50396);
+        int* round = (int*)(__state + 50400);
+        int* tdsp = (int*)(__state + 50404);
+        int* gdsp = (int*)(__state + 50408);
+        int* sdsp = (int*)(__state + 50412);
+        int* timat = (int*)(__state + 50416);
+        int* ulist = (int*)(__state + 50420);
+        int* vrsn = (int*)(__state + 50424);
+        int* sfile = (int*)(__state + 50428);
+        double* intval = (double*)(__state + 50432);
+        double* from = (double*)(__state + 50440);
+        double* to = (double*)(__state + 50448);
+        double* when = (double*)(__state + 50456);
+        int* objsiz = (int*)(__state + 50464);
+        int* num = (int*)(__state + 50468);
+        int* o = (int*)(__state + 50472);
+        int* t = (int*)(__state + 50476);
+        int* c = (int*)(__state + 50480);
+        byte* frmat = __state + 50488;
+        byte* fmtpic = __state + 51000;
+        int* bodlst = (int*)(__state + 51032);
+        int* body = (int*)(__state + 53856);
+        int* bod = (int*)(__state + 53880);
+        int* nbod = (int*)(__state + 53888);
+        int* @ref = (int*)(__state + 53892);
+        byte* tkv = __state + 53896;
+        byte* objnam = __state + 53960;
+        byte* objnm = __state + 54024;
+        byte* objnmg = __state + 54088;
+        int* obj = (int*)(__state + 54152);
+        int* objg = (int*)(__state + 54160);
+        int* objct = (int*)(__state + 54168);
+        int* objctg = (int*)(__state + 54180);
+        int* @object = (int*)(__state + 54192);
+        int* objlis = (int*)(__state + 54204);
+        byte* utext = __state + 1654232;
+        byte* htext = __state + 1655912;
+        byte* @string = __state + 1659912;
+        byte* line = __state + 1660168;
+        byte* srcfil = __state + 1660248;
+        byte* winsym = __state + 1660504;
+        int* winptr = (int*)(__state + 8060888);
+        double* winval = (double*)(__state + 8460912);
+        double* filwin = (double*)(__state + 24460960);
+        double* segwin = (double*)(__state + 25261008);
+        double* tmpwin = (double*)(__state + 25261072);
+        int* ic = (int*)(__state + 26061120);
+        int* handle = (int*)(__state + 26061144);
+        double* dc = (double*)(__state + 26061152);
+        double* segsum = (double*)(__state + 26061168);
+        int* id = (int*)(__state + 26061216);
+        int* cent = (int*)(__state + 26061220);
+        int* frame = (int*)(__state + 26061224);
+        int* @class = (int*)(__state + 26061228);
+        int* fcent = (int*)(__state + 26061232);
+        int* clssid = (int*)(__state + 26061236);
+        byte* error = __state + 26061240;
+        int* frst = (int*)(__state + 26061320);
+        int* last = (int*)(__state + 26061324);
+        int* b = (int*)(__state + 26061328);
+        int* e = (int*)(__state + 26061332);
+        int* gap = (int*)(__state + 26061336);
+        int* hi = (int*)(__state + 26061340);
+        int* i = (int*)(__state + 26061344);
+        int* j = (int*)(__state + 26061348);
+        int* jg = (int*)(__state + 26061352);
+        int* item = (int*)(__state + 26061356);
+        int* low = (int*)(__state + 26061360);
+        int* n = (int*)(__state + 26061364);
+        int* nobj = (int*)(__state + 26061368);
+        int* ptr = (int*)(__state + 26061372);
+        int* size = (int*)(__state + 26061376);
+        int* value = (int*)(__state + 26061380);
+        int* fnd = (int*)(__state + 26061384);
+        int* ok = (int*)(__state + 26061388);
+        int* keep = (int*)(__state + 26061392);
+        int* found = (int*)(__state + 26061396);
+        int* first = (int*)(__state + 26061400);
+        int* eof = (int*)(__state + 26061404);
+        byte* timtyp = __state + 26061408;
+        int* ndone = (int*)(__state + 26061440);
+        byte* tabchr = __state + 26061444;
+        int* gotspk = (int*)(__state + 26061448);
+        int* gotpck = (int*)(__state + 26061452);
+        int* scount = (int*)(__state + 26061456);
+        int* sindex = (int*)(__state + 26061460);
+        byte* filtyp = __state + 26061464;
+        byte* source = __state + 26061496;
+        byte* etstr1 = __state + 26061752;
+        byte* etstr2 = __state + 26061816;
+        byte* __large = _region.Start;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[25024];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[25024];
+            __large = __largeOnStack;
         }
-        byte* _s1 = _large;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __large;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int end_value = *end;
         int start_value = *start;
@@ -713,8 +713,8 @@ public unsafe partial class BriefMain
         //
         // SPICELIB error handling.
         //
-        _SpiceLib.CHKIN(_text /* "BRIEF" */, 5);
-        _SpiceLib.ERRACT(_text + 8 /* "SET" */, 3, _text + 16 /* "ABORT" */, 5);
+        _SpiceLib.CHKIN(__text /* "BRIEF" */, 5);
+        _SpiceLib.ERRACT(__text + 8 /* "SET" */, 3, __text + 16 /* "ABORT" */, 5);
 
         //
         // "patterns" that can be used to display names of objects are:
@@ -741,128 +741,128 @@ public unsafe partial class BriefMain
         //
         //         n  c  o  t
         //
-        Assign(frmat, 32, _text + 24 /* "p1" */, 2);
-        Assign(frmat + 1 * 32, 32, _text + 32 /* "p2" */, 2);
-        Assign(frmat + 2 * 32, 32, _text + 40 /* "p1 w.r.t. p1" */, 12);
-        Assign(frmat + 3 * 32, 32, _text + 56 /* "p2 w.r.t. p2" */, 12);
-        Assign(frmat + 4 * 32, 32, _text + 24 /* "p1" */, 2);
-        Assign(frmat + 5 * 32, 32, _text + 32 /* "p2" */, 2);
-        Assign(frmat + 6 * 32, 32, _text + 40 /* "p1 w.r.t. p1" */, 12);
-        Assign(frmat + 7 * 32, 32, _text + 56 /* "p2 w.r.t. p2" */, 12);
+        Assign(frmat, 32, __text + 24 /* "p1" */, 2);
+        Assign(frmat + 1 * 32, 32, __text + 32 /* "p2" */, 2);
+        Assign(frmat + 2 * 32, 32, __text + 40 /* "p1 w.r.t. p1" */, 12);
+        Assign(frmat + 3 * 32, 32, __text + 56 /* "p2 w.r.t. p2" */, 12);
+        Assign(frmat + 4 * 32, 32, __text + 24 /* "p1" */, 2);
+        Assign(frmat + 5 * 32, 32, __text + 32 /* "p2" */, 2);
+        Assign(frmat + 6 * 32, 32, __text + 40 /* "p1 w.r.t. p1" */, 12);
+        Assign(frmat + 7 * 32, 32, __text + 56 /* "p2 w.r.t. p2" */, 12);
 
-        Assign(frmat + 8 * 32, 32, _text + 72 /* "p3" */, 2);
-        Assign(frmat + 9 * 32, 32, _text + 32 /* "p2" */, 2);
-        Assign(frmat + 10 * 32, 32, _text + 80 /* "p3 w.r.t. p3" */, 12);
-        Assign(frmat + 11 * 32, 32, _text + 56 /* "p2 w.r.t. p2" */, 12);
-        Assign(frmat + 12 * 32, 32, _text + 24 /* "p1" */, 2);
-        Assign(frmat + 13 * 32, 32, _text + 32 /* "p2" */, 2);
-        Assign(frmat + 14 * 32, 32, _text + 40 /* "p1 w.r.t. p1" */, 12);
-        Assign(frmat + 15 * 32, 32, _text + 56 /* "p2 w.r.t. p2" */, 12);
+        Assign(frmat + 8 * 32, 32, __text + 72 /* "p3" */, 2);
+        Assign(frmat + 9 * 32, 32, __text + 32 /* "p2" */, 2);
+        Assign(frmat + 10 * 32, 32, __text + 80 /* "p3 w.r.t. p3" */, 12);
+        Assign(frmat + 11 * 32, 32, __text + 56 /* "p2 w.r.t. p2" */, 12);
+        Assign(frmat + 12 * 32, 32, __text + 24 /* "p1" */, 2);
+        Assign(frmat + 13 * 32, 32, __text + 32 /* "p2" */, 2);
+        Assign(frmat + 14 * 32, 32, __text + 40 /* "p1 w.r.t. p1" */, 12);
+        Assign(frmat + 15 * 32, 32, __text + 56 /* "p2 w.r.t. p2" */, 12);
 
         //
         // Usage text.
         //
-        Assign(utext, 80, _text + 96 /* "   BRIEF is a command-line utility program that displays a summary for" */, 70);
-        Assign(utext + 1 * 80, 80, _text + 168 /* "   one or more binary SPK or binary PCK files. The program usage is:" */, 68);
-        Assign(utext + 2 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(utext + 3 * 80, 80, _text + 248 /* "      % brief [-options] file [file ...]" */, 40);
-        Assign(utext + 4 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(utext + 5 * 80, 80, _text + 296 /* "   The most useful options are shown below. For the complete set of" */, 67);
-        Assign(utext + 6 * 80, 80, _text + 368 /* "   options, run BRIEF with the -h option. The order of options is not" */, 69);
-        Assign(utext + 7 * 80, 80, _text + 440 /* "   significant. The case of option keys is significant: they must be" */, 68);
-        Assign(utext + 8 * 80, 80, _text + 512 /* "   lowercase as shown below." */, 28);
-        Assign(utext + 9 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(utext + 10 * 80, 80, _text + 544 /* "      -c           display centers of motion/relative-to frames" */, 63);
-        Assign(utext + 11 * 80, 80, _text + 608 /* "      -t           display summary in a tabular format" */, 54);
-        Assign(utext + 12 * 80, 80, _text + 664 /* "      -a           treat all files as a single file" */, 51);
-        Assign(utext + 13 * 80, 80, _text + 720 /* "      -utc         display times in UTC calendar date format (needs LSK)" */, 72);
-        Assign(utext + 14 * 80, 80, _text + 800 /* "      -utcdoy      display times in UTC day-of-year format (needs LSK)" */, 70);
-        Assign(utext + 15 * 80, 80, _text + 872 /* "      -etsec       display times as ET seconds past J2000" */, 57);
-        Assign(utext + 16 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(utext + 17 * 80, 80, _text + 936 /* "   An LSK file must be provided on the command line to display times in" */, 71);
-        Assign(utext + 18 * 80, 80, _text + 1008 /* "   UTC formats. FK file(s) must be provided on the command line to" */, 66);
-        Assign(utext + 19 * 80, 80, _text + 1080 /* "   display names of any frames that are not built into the Toolkit." */, 67);
-        Assign(utext + 20 * 80, 80, _text + 240 /* " " */, 1);
+        Assign(utext, 80, __text + 96 /* "   BRIEF is a command-line utility program that displays a summary for" */, 70);
+        Assign(utext + 1 * 80, 80, __text + 168 /* "   one or more binary SPK or binary PCK files. The program usage is:" */, 68);
+        Assign(utext + 2 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(utext + 3 * 80, 80, __text + 248 /* "      % brief [-options] file [file ...]" */, 40);
+        Assign(utext + 4 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(utext + 5 * 80, 80, __text + 296 /* "   The most useful options are shown below. For the complete set of" */, 67);
+        Assign(utext + 6 * 80, 80, __text + 368 /* "   options, run BRIEF with the -h option. The order of options is not" */, 69);
+        Assign(utext + 7 * 80, 80, __text + 440 /* "   significant. The case of option keys is significant: they must be" */, 68);
+        Assign(utext + 8 * 80, 80, __text + 512 /* "   lowercase as shown below." */, 28);
+        Assign(utext + 9 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(utext + 10 * 80, 80, __text + 544 /* "      -c           display centers of motion/relative-to frames" */, 63);
+        Assign(utext + 11 * 80, 80, __text + 608 /* "      -t           display summary in a tabular format" */, 54);
+        Assign(utext + 12 * 80, 80, __text + 664 /* "      -a           treat all files as a single file" */, 51);
+        Assign(utext + 13 * 80, 80, __text + 720 /* "      -utc         display times in UTC calendar date format (needs LSK)" */, 72);
+        Assign(utext + 14 * 80, 80, __text + 800 /* "      -utcdoy      display times in UTC day-of-year format (needs LSK)" */, 70);
+        Assign(utext + 15 * 80, 80, __text + 872 /* "      -etsec       display times as ET seconds past J2000" */, 57);
+        Assign(utext + 16 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(utext + 17 * 80, 80, __text + 936 /* "   An LSK file must be provided on the command line to display times in" */, 71);
+        Assign(utext + 18 * 80, 80, __text + 1008 /* "   UTC formats. FK file(s) must be provided on the command line to" */, 66);
+        Assign(utext + 19 * 80, 80, __text + 1080 /* "   display names of any frames that are not built into the Toolkit." */, 67);
+        Assign(utext + 20 * 80, 80, __text + 240 /* " " */, 1);
 
         //
         // Help text.
         //
-        Assign(htext, 80, _text + 96 /* "   BRIEF is a command-line utility program that displays a summary for" */, 70);
-        Assign(htext + 1 * 80, 80, _text + 168 /* "   one or more binary SPK or binary PCK files. The program usage is:" */, 68);
-        Assign(htext + 2 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 3 * 80, 80, _text + 248 /* "      % brief [-options] file [file ...]" */, 40);
-        Assign(htext + 4 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 5 * 80, 80, _text + 1152 /* "   File names and options can be specified in any order. Text kernels" */, 69);
-        Assign(htext + 6 * 80, 80, _text + 1224 /* "   needed for time conversions and/or body/frame ID-to-name conversions can" */, 75);
-        Assign(htext + 7 * 80, 80, _text + 1304 /* "   be specified in addition to the SPK or PCK file(s) to be summarized." */, 71);
-        Assign(htext + 8 * 80, 80, _text + 1376 /* "   SPK files and PCK files cannot be summarized at the same time." */, 65);
-        Assign(htext + 9 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 10 * 80, 80, _text + 1448 /* "   Options are shown below. The order of options is not significant." */, 68);
-        Assign(htext + 11 * 80, 80, _text + 1520 /* "   The case of option keys is significant: they must be lowercase as" */, 68);
-        Assign(htext + 12 * 80, 80, _text + 1592 /* "   shown below." */, 15);
-        Assign(htext + 13 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 14 * 80, 80, _text + 608 /* "      -t           display summary in a tabular format" */, 54);
-        Assign(htext + 15 * 80, 80, _text + 664 /* "      -a           treat all files as a single file" */, 51);
-        Assign(htext + 16 * 80, 80, _text + 544 /* "      -c           display centers of motion/relative-to frames" */, 63);
-        Assign(htext + 17 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 18 * 80, 80, _text + 720 /* "      -utc         display times in UTC calendar date format (needs LSK)" */, 72);
-        Assign(htext + 19 * 80, 80, _text + 800 /* "      -utcdoy      display times in UTC day-of-year format (needs LSK)" */, 70);
-        Assign(htext + 20 * 80, 80, _text + 872 /* "      -etsec       display times as ET seconds past J2000" */, 57);
-        Assign(htext + 21 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 22 * 80, 80, _text + 1608 /* "      -sec         display times \"rounded inward\" to second" */, 59);
-        Assign(htext + 23 * 80, 80, _text + 1672 /* "      -min         display times \"rounded inward\" to minute" */, 59);
-        Assign(htext + 24 * 80, 80, _text + 1736 /* "      -hour        display times \"rounded inward\" to hour" */, 57);
-        Assign(htext + 25 * 80, 80, _text + 1800 /* "      -day         display times \"rounded inward\" to day" */, 56);
-        Assign(htext + 26 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 27 * 80, 80, _text + 1864 /* "      -s           display summary sorted by start time for each body/frame" */, 75);
-        Assign(htext + 28 * 80, 80, _text + 1944 /* "      -g           display summary grouped by coverage" */, 54);
-        Assign(htext + 29 * 80, 80, _text + 2000 /* "      -n           display bodies/frames using only numeric id-codes" */, 68);
-        Assign(htext + 30 * 80, 80, _text + 2072 /* "      -o           display summary ordered by body/frame name" */, 61);
-        Assign(htext + 31 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 32 * 80, 80, _text + 2136 /* "      -[bod]       display summary for body [bod]" */, 49);
-        Assign(htext + 33 * 80, 80, _text + 2192 /* "      -sb[bod]     display summary for body [bod]" */, 49);
-        Assign(htext + 34 * 80, 80, _text + 2248 /* "      -sc[cen]     display summary for center of motion/relative-to frame [cen]" */, 79);
-        Assign(htext + 35 * 80, 80, _text + 2328 /* "      -at [time]   display summary if coverage contains epoch [time]" */, 68);
-        Assign(htext + 36 * 80, 80, _text + 2400 /* "      -from [beg]  display summary if coverage contains interval [beg]:[end]" */, 76);
-        Assign(htext + 37 * 80, 80, _text + 2480 /* "      -to [end]    display summary if coverage contains interval [beg]:[end]" */, 76);
-        Assign(htext + 38 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 39 * 80, 80, _text + 2560 /* "      -f [list]    summarize kernels listed in the [list] file" */, 62);
-        Assign(htext + 40 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 41 * 80, 80, _text + 2624 /* "      -h           display help" */, 31);
-        Assign(htext + 42 * 80, 80, _text + 2656 /* "      -v           display version" */, 34);
-        Assign(htext + 43 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 44 * 80, 80, _text + 936 /* "   An LSK file must be provided on the command line to display times in" */, 71);
-        Assign(htext + 45 * 80, 80, _text + 1008 /* "   UTC formats. FK file(s) must be provided on the command line to" */, 66);
-        Assign(htext + 46 * 80, 80, _text + 1080 /* "   display names of any frames that are not built into the Toolkit." */, 67);
-        Assign(htext + 47 * 80, 80, _text + 240 /* " " */, 1);
-        Assign(htext + 48 * 80, 80, _text + 2696 /* "   See the BRIEF User's Guide for more information." */, 51);
-        Assign(htext + 49 * 80, 80, _text + 240 /* " " */, 1);
+        Assign(htext, 80, __text + 96 /* "   BRIEF is a command-line utility program that displays a summary for" */, 70);
+        Assign(htext + 1 * 80, 80, __text + 168 /* "   one or more binary SPK or binary PCK files. The program usage is:" */, 68);
+        Assign(htext + 2 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 3 * 80, 80, __text + 248 /* "      % brief [-options] file [file ...]" */, 40);
+        Assign(htext + 4 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 5 * 80, 80, __text + 1152 /* "   File names and options can be specified in any order. Text kernels" */, 69);
+        Assign(htext + 6 * 80, 80, __text + 1224 /* "   needed for time conversions and/or body/frame ID-to-name conversions can" */, 75);
+        Assign(htext + 7 * 80, 80, __text + 1304 /* "   be specified in addition to the SPK or PCK file(s) to be summarized." */, 71);
+        Assign(htext + 8 * 80, 80, __text + 1376 /* "   SPK files and PCK files cannot be summarized at the same time." */, 65);
+        Assign(htext + 9 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 10 * 80, 80, __text + 1448 /* "   Options are shown below. The order of options is not significant." */, 68);
+        Assign(htext + 11 * 80, 80, __text + 1520 /* "   The case of option keys is significant: they must be lowercase as" */, 68);
+        Assign(htext + 12 * 80, 80, __text + 1592 /* "   shown below." */, 15);
+        Assign(htext + 13 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 14 * 80, 80, __text + 608 /* "      -t           display summary in a tabular format" */, 54);
+        Assign(htext + 15 * 80, 80, __text + 664 /* "      -a           treat all files as a single file" */, 51);
+        Assign(htext + 16 * 80, 80, __text + 544 /* "      -c           display centers of motion/relative-to frames" */, 63);
+        Assign(htext + 17 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 18 * 80, 80, __text + 720 /* "      -utc         display times in UTC calendar date format (needs LSK)" */, 72);
+        Assign(htext + 19 * 80, 80, __text + 800 /* "      -utcdoy      display times in UTC day-of-year format (needs LSK)" */, 70);
+        Assign(htext + 20 * 80, 80, __text + 872 /* "      -etsec       display times as ET seconds past J2000" */, 57);
+        Assign(htext + 21 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 22 * 80, 80, __text + 1608 /* "      -sec         display times \"rounded inward\" to second" */, 59);
+        Assign(htext + 23 * 80, 80, __text + 1672 /* "      -min         display times \"rounded inward\" to minute" */, 59);
+        Assign(htext + 24 * 80, 80, __text + 1736 /* "      -hour        display times \"rounded inward\" to hour" */, 57);
+        Assign(htext + 25 * 80, 80, __text + 1800 /* "      -day         display times \"rounded inward\" to day" */, 56);
+        Assign(htext + 26 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 27 * 80, 80, __text + 1864 /* "      -s           display summary sorted by start time for each body/frame" */, 75);
+        Assign(htext + 28 * 80, 80, __text + 1944 /* "      -g           display summary grouped by coverage" */, 54);
+        Assign(htext + 29 * 80, 80, __text + 2000 /* "      -n           display bodies/frames using only numeric id-codes" */, 68);
+        Assign(htext + 30 * 80, 80, __text + 2072 /* "      -o           display summary ordered by body/frame name" */, 61);
+        Assign(htext + 31 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 32 * 80, 80, __text + 2136 /* "      -[bod]       display summary for body [bod]" */, 49);
+        Assign(htext + 33 * 80, 80, __text + 2192 /* "      -sb[bod]     display summary for body [bod]" */, 49);
+        Assign(htext + 34 * 80, 80, __text + 2248 /* "      -sc[cen]     display summary for center of motion/relative-to frame [cen]" */, 79);
+        Assign(htext + 35 * 80, 80, __text + 2328 /* "      -at [time]   display summary if coverage contains epoch [time]" */, 68);
+        Assign(htext + 36 * 80, 80, __text + 2400 /* "      -from [beg]  display summary if coverage contains interval [beg]:[end]" */, 76);
+        Assign(htext + 37 * 80, 80, __text + 2480 /* "      -to [end]    display summary if coverage contains interval [beg]:[end]" */, 76);
+        Assign(htext + 38 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 39 * 80, 80, __text + 2560 /* "      -f [list]    summarize kernels listed in the [list] file" */, 62);
+        Assign(htext + 40 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 41 * 80, 80, __text + 2624 /* "      -h           display help" */, 31);
+        Assign(htext + 42 * 80, 80, __text + 2656 /* "      -v           display version" */, 34);
+        Assign(htext + 43 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 44 * 80, 80, __text + 936 /* "   An LSK file must be provided on the command line to display times in" */, 71);
+        Assign(htext + 45 * 80, 80, __text + 1008 /* "   UTC formats. FK file(s) must be provided on the command line to" */, 66);
+        Assign(htext + 46 * 80, 80, __text + 1080 /* "   display names of any frames that are not built into the Toolkit." */, 67);
+        Assign(htext + 47 * 80, 80, __text + 240 /* " " */, 1);
+        Assign(htext + 48 * 80, 80, __text + 2696 /* "   See the BRIEF User's Guide for more information." */, 51);
+        Assign(htext + 49 * 80, 80, __text + 240 /* " " */, 1);
 
         //
         // Command line keys.
         //
-        Assign(fnonly, 8, _text + 2752 /* "-n" */, 2);
-        Assign(fobnam, 8, _text + 2760 /* "-o" */, 2);
-        Assign(ftdsp, 8, _text + 2768 /* "-t" */, 2);
-        Assign(fcntr, 8, _text + 2776 /* "-c" */, 2);
-        Assign(fhelp, 8, _text + 2784 /* "-h" */, 2);
-        Assign(fvrsn, 8, _text + 2792 /* "-v" */, 2);
-        Assign(fall, 8, _text + 2800 /* "-a" */, 2);
-        Assign(fsbbod, 8, _text + 2808 /* "-sb" */, 3);
-        Assign(fsbcen, 8, _text + 2816 /* "-sc" */, 3);
-        Assign(fsec, 8, _text + 2824 /* "-sec" */, 4);
-        Assign(fmin, 8, _text + 2832 /* "-min" */, 4);
-        Assign(fhour, 8, _text + 2840 /* "-hour" */, 5);
-        Assign(fday, 8, _text + 2848 /* "-day" */, 4);
-        Assign(fat, 8, _text + 2856 /* "-at" */, 3);
-        Assign(ffrom, 8, _text + 2864 /* "-from" */, 5);
-        Assign(fto, 8, _text + 2872 /* "-to" */, 3);
-        Assign(fgroup, 8, _text + 2880 /* "-g" */, 2);
-        Assign(fsort, 8, _text + 2888 /* "-s" */, 2);
-        Assign(fsfile, 8, _text + 2896 /* "-f" */, 2);
-        Assign(ftutc, 8, _text + 2904 /* "-utc" */, 4);
-        Assign(ftdoy, 8, _text + 2912 /* "-utcdoy" */, 7);
-        Assign(ftsec, 8, _text + 2920 /* "-etsec" */, 6);
+        Assign(fnonly, 8, __text + 2752 /* "-n" */, 2);
+        Assign(fobnam, 8, __text + 2760 /* "-o" */, 2);
+        Assign(ftdsp, 8, __text + 2768 /* "-t" */, 2);
+        Assign(fcntr, 8, __text + 2776 /* "-c" */, 2);
+        Assign(fhelp, 8, __text + 2784 /* "-h" */, 2);
+        Assign(fvrsn, 8, __text + 2792 /* "-v" */, 2);
+        Assign(fall, 8, __text + 2800 /* "-a" */, 2);
+        Assign(fsbbod, 8, __text + 2808 /* "-sb" */, 3);
+        Assign(fsbcen, 8, __text + 2816 /* "-sc" */, 3);
+        Assign(fsec, 8, __text + 2824 /* "-sec" */, 4);
+        Assign(fmin, 8, __text + 2832 /* "-min" */, 4);
+        Assign(fhour, 8, __text + 2840 /* "-hour" */, 5);
+        Assign(fday, 8, __text + 2848 /* "-day" */, 4);
+        Assign(fat, 8, __text + 2856 /* "-at" */, 3);
+        Assign(ffrom, 8, __text + 2864 /* "-from" */, 5);
+        Assign(fto, 8, __text + 2872 /* "-to" */, 3);
+        Assign(fgroup, 8, __text + 2880 /* "-g" */, 2);
+        Assign(fsort, 8, __text + 2888 /* "-s" */, 2);
+        Assign(fsfile, 8, __text + 2896 /* "-f" */, 2);
+        Assign(ftutc, 8, __text + 2904 /* "-utc" */, 4);
+        Assign(ftdoy, 8, __text + 2912 /* "-utcdoy" */, 7);
+        Assign(ftsec, 8, __text + 2920 /* "-etsec" */, 6);
 
         //
         // Initial values.
@@ -889,7 +889,7 @@ public unsafe partial class BriefMain
         objsiz_value = 2;
         intval_value = 86400.0;
 
-        Assign(timtyp, 32, _text + 2928 /* "ETCAL" */, 5);
+        Assign(timtyp, 32, __text + 2928 /* "ETCAL" */, 5);
 
         ndone_value = 0;
 
@@ -898,28 +898,28 @@ public unsafe partial class BriefMain
         gotspk_value = 0;
         gotpck_value = 0;
 
-        Assign(srcfil, 255, _text + 240 /* " " */, 1);
+        Assign(srcfil, 255, __text + 240 /* " " */, 1);
 
-        Assign(pass2, 25000, _text + 240 /* " " */, 1);
-        Assign(pass1, 25000, _text + 240 /* " " */, 1);
+        Assign(pass2, 25000, __text + 240 /* " " */, 1);
+        Assign(pass1, 25000, __text + 240 /* " " */, 1);
 
         //
         // Initialize the list of objects that we will search for.
         //
-        OBJINL(Arg(&_i1, usesiz), Arg(&_i2, maxuse), bodlst);
+        OBJINL(Arg(&__i1, usesiz), Arg(&__i2, maxuse), bodlst);
 
         //
         // Construct and display program version.
         //
-        _SpiceLib.TKVRSN(_text + 2936 /* "TOOLKIT" */, 7, tkv, 64);
-        Assign(line, 80, _text + 2944 /* "BRIEF -- Version" */, 16);
-        _SpiceLib.SUFFIX(_text + 2968 /* VERSN = "4.1.0, September 17, 2021       " */, 32, Arg(&_i1, 1), line, 80);
-        _SpiceLib.SUFFIX(_text + 3008 /* "-- Toolkit Version" */, 18, Arg(&_i1, 1), line, 80);
-        _SpiceLib.SUFFIX(tkv, 64, Arg(&_i1, 1), line, 80);
+        _SpiceLib.TKVRSN(__text + 2936 /* "TOOLKIT" */, 7, tkv, 64);
+        Assign(line, 80, __text + 2944 /* "BRIEF -- Version" */, 16);
+        _SpiceLib.SUFFIX(__text + 2968 /* VERSN = "4.1.0, September 17, 2021       " */, 32, Arg(&__i1, 1), line, 80);
+        _SpiceLib.SUFFIX(__text + 3008 /* "-- Toolkit Version" */, 18, Arg(&__i1, 1), line, 80);
+        _SpiceLib.SUFFIX(tkv, 64, Arg(&__i1, 1), line, 80);
 
-        WRITIT(_text + 240 /* " " */, 1);
+        WRITIT(__text + 240 /* " " */, 1);
         WRITIT(line, 80);
-        WRITIT(_text + 240 /* " " */, 1);
+        WRITIT(__text + 240 /* " " */, 1);
 
         //
         // Get command line.
@@ -929,7 +929,7 @@ public unsafe partial class BriefMain
         //
         // If command line is blank, display usage and stop.
         //
-        if (IsEqual(pass1, 25000, _text + 240 /* " " */, 1))
+        if (IsEqual(pass1, 25000, __text + 240 /* " " */, 1))
         {
             for (i_value = 1; i_value <= nutext; i_value += 1)
             {
@@ -1011,7 +1011,7 @@ public unsafe partial class BriefMain
                     // obsolete type 1 text EK, load it into the POOL as
                     // ZZLDKER would.
                     //
-                    if (!IsEqual(arch, 80, _text + 3032 /* "XFR" */, 3) && !IsEqual(arch, 80, _text + 3040 /* "DEC" */, 3) && !IsEqual(arch, 80, _text + 3048 /* "TE1" */, 3) && !IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3) && !IsEqual(arch, 80, _text + 3064 /* "DAS" */, 3))
+                    if (!IsEqual(arch, 80, __text + 3032 /* "XFR" */, 3) && !IsEqual(arch, 80, __text + 3040 /* "DEC" */, 3) && !IsEqual(arch, 80, __text + 3048 /* "TE1" */, 3) && !IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3) && !IsEqual(arch, 80, __text + 3064 /* "DAS" */, 3))
                     {
                         _SpiceLib.FURNSH(pass1 + *beg - 1, end_value - *beg + 1);
                     }
@@ -1019,12 +1019,12 @@ public unsafe partial class BriefMain
                     //
                     // If it's a PCK or an SPK set corresponding flags.
                     //
-                    if (IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, _text + 3072 /* "SPK" */, 3))
+                    if (IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, __text + 3072 /* "SPK" */, 3))
                     {
                         gotspk_value = 1;
                     }
 
-                    if (IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, _text + 3080 /* "PCK" */, 3))
+                    if (IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, __text + 3080 /* "PCK" */, 3))
                     {
                         gotpck_value = 1;
                     }
@@ -1076,9 +1076,9 @@ public unsafe partial class BriefMain
             //
             if (!_SpiceLib.EXISTS(srcfil, 255))
             {
-                _SpiceLib.SETMSG(_text + 3088 /* "List file '#' provided with -f option  does not exist." */, 54);
-                _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, srcfil, 255);
-                _SpiceLib.SIGERR(_text + 3152 /* "SPICE(BADLISTFILENAME)" */, 22);
+                _SpiceLib.SETMSG(__text + 3088 /* "List file '#' provided with -f option  does not exist." */, 54);
+                _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, srcfil, 255);
+                _SpiceLib.SIGERR(__text + 3152 /* "SPICE(BADLISTFILENAME)" */, 22);
             }
 
             //
@@ -1086,13 +1086,13 @@ public unsafe partial class BriefMain
             // Complain and stop if so.
             //
             _SpiceLib.GETFAT(srcfil, 255, arch, 80, kertyp, 80);
-            if (!IsEqual(arch, 80, _text + 3176 /* "?" */, 1))
+            if (!IsEqual(arch, 80, __text + 3176 /* "?" */, 1))
             {
-                _SpiceLib.SETMSG(_text + 3184 /* "The file '#' provided with -f option is a kernel file of architecture '#' and type '#'. Only plain text files containing lists of kernels should be provided with this option." */, 174);
-                _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, srcfil, 255);
-                _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, arch, 80);
-                _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, kertyp, 80);
-                _SpiceLib.SIGERR(_text + 3360 /* "SPICE(NOTATEXTFILE)" */, 19);
+                _SpiceLib.SETMSG(__text + 3184 /* "The file '#' provided with -f option is a kernel file of architecture '#' and type '#'. Only plain text files containing lists of kernels should be provided with this option." */, 174);
+                _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, srcfil, 255);
+                _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, arch, 80);
+                _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, kertyp, 80);
+                _SpiceLib.SIGERR(__text + 3360 /* "SPICE(NOTATEXTFILE)" */, 19);
             }
 
             //
@@ -1106,7 +1106,7 @@ public unsafe partial class BriefMain
                 //
                 // Remove TABs with spaces on the current line.
                 //
-                _SpiceLib.REPLCH(pass2, 25000, tabchr, 1, _text + 240 /* " " */, 1, pass2, 25000);
+                _SpiceLib.REPLCH(pass2, 25000, tabchr, 1, __text + 240 /* " " */, 1, pass2, 25000);
 
                 //
                 // Scan line for words.
@@ -1136,7 +1136,7 @@ public unsafe partial class BriefMain
                         // obsolete type 1 text EK, load it into the POOL as
                         // ZZLDKER would.
                         //
-                        if (!IsEqual(arch, 80, _text + 3032 /* "XFR" */, 3) && !IsEqual(arch, 80, _text + 3040 /* "DEC" */, 3) && !IsEqual(arch, 80, _text + 3048 /* "TE1" */, 3) && !IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3) && !IsEqual(arch, 80, _text + 3064 /* "DAS" */, 3))
+                        if (!IsEqual(arch, 80, __text + 3032 /* "XFR" */, 3) && !IsEqual(arch, 80, __text + 3040 /* "DEC" */, 3) && !IsEqual(arch, 80, __text + 3048 /* "TE1" */, 3) && !IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3) && !IsEqual(arch, 80, __text + 3064 /* "DAS" */, 3))
                         {
                             _SpiceLib.FURNSH(pass2 + *beg - 1, end_value - *beg + 1);
                         }
@@ -1144,12 +1144,12 @@ public unsafe partial class BriefMain
                         //
                         // If it's a PCK or an SPK set corresponding flags.
                         //
-                        if (IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, _text + 3072 /* "SPK" */, 3))
+                        if (IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, __text + 3072 /* "SPK" */, 3))
                         {
                             gotspk_value = 1;
                         }
 
-                        if (IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, _text + 3080 /* "PCK" */, 3))
+                        if (IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3) && IsEqual(kertyp, 80, __text + 3080 /* "PCK" */, 3))
                         {
                             gotpck_value = 1;
                         }
@@ -1183,7 +1183,7 @@ public unsafe partial class BriefMain
         // Get the count of that SPKs were loaded via meta-kernels that were
         // provided on the command line and/or in the list file.
         //
-        _SpiceLib.KTOTAL(_text + 3072 /* "SPK" */, 3, scount);
+        _SpiceLib.KTOTAL(__text + 3072 /* "SPK" */, 3, scount);
         scount_value = *scount;
         sindex_value = 0;
 
@@ -1201,15 +1201,15 @@ public unsafe partial class BriefMain
         //
         if (gotspk_value != 0 && gotpck_value != 0)
         {
-            _SpiceLib.SETMSG(_text + 3384 /* "The program cannot summarize binary SPK and PCK files in the same run." */, 70);
-            _SpiceLib.SIGERR(_text + 3456 /* "SPICE(NOCANDOSPKSPCKS)" */, 22);
+            _SpiceLib.SETMSG(__text + 3384 /* "The program cannot summarize binary SPK and PCK files in the same run." */, 70);
+            _SpiceLib.SIGERR(__text + 3456 /* "SPICE(NOCANDOSPKSPCKS)" */, 22);
         }
 
         //
         // Scan command line again to process options and accumulate all
         // file names in separate string.
         //
-        Assign(pass2, 25000, _text + 240 /* " " */, 1);
+        Assign(pass2, 25000, __text + 240 /* " " */, 1);
         start_value = 1;
         *end = end_value;
         *start = start_value;
@@ -1225,7 +1225,7 @@ public unsafe partial class BriefMain
             //
             if (*(pass1 + *beg - 1) != '-')
             {
-                _SpiceLib.SUFFIX(pass1 + *beg - 1, end_value - *beg + 1, Arg(&_i1, 1), pass2, 25000);
+                _SpiceLib.SUFFIX(pass1 + *beg - 1, end_value - *beg + 1, Arg(&__i1, 1), pass2, 25000);
 
                 *havfil = 1;
             }
@@ -1256,8 +1256,8 @@ public unsafe partial class BriefMain
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 3480 /* "No file name was following the -f option." */, 41);
-                    _SpiceLib.SIGERR(_text + 3528 /* "SPICE(NOLISTFILENAME)" */, 21);
+                    _SpiceLib.SETMSG(__text + 3480 /* "No file name was following the -f option." */, 41);
+                    _SpiceLib.SIGERR(__text + 3528 /* "SPICE(NOLISTFILENAME)" */, 21);
                 }
             }
             else if (IsEqual(pass1 + *beg - 1, end_value - *beg + 1, ftutc, 8))
@@ -1265,21 +1265,21 @@ public unsafe partial class BriefMain
                 //
                 // Display time as calendar UTC.
                 //
-                Assign(timtyp, 32, _text + 3552 /* "UTCCAL" */, 6);
+                Assign(timtyp, 32, __text + 3552 /* "UTCCAL" */, 6);
             }
             else if (IsEqual(pass1 + *beg - 1, end_value - *beg + 1, ftdoy, 8))
             {
                 //
                 // Display times as DOY UTC.
                 //
-                Assign(timtyp, 32, _text + 3560 /* "UTCDOY" */, 6);
+                Assign(timtyp, 32, __text + 3560 /* "UTCDOY" */, 6);
             }
             else if (IsEqual(pass1 + *beg - 1, end_value - *beg + 1, ftsec, 8))
             {
                 //
                 // Display times as ET seconds.
                 //
-                Assign(timtyp, 32, _text + 3568 /* "ETSEC" */, 5);
+                Assign(timtyp, 32, __text + 3568 /* "ETSEC" */, 5);
             }
             else if (IsEqual(pass1 + *beg - 1, end_value - *beg + 1, fobnam, 8))
             {
@@ -1354,21 +1354,21 @@ public unsafe partial class BriefMain
                 if (*beg > 0)
                 {
                     _SpiceLib.TPARSE(pass1 + *beg - 1, end_value - *beg + 1, from, error, 80);
-                    if (IsEqual(error, 80, _text + 240 /* " " */, 1))
+                    if (IsEqual(error, 80, __text + 240 /* " " */, 1))
                     {
                         *havfrm = 1;
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 3576 /* "'From' time '#' provided with the -from option is not a valid time string." */, 74);
-                        _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass1 + *beg - 1, end_value - *beg + 1);
-                        _SpiceLib.SIGERR(_text + 3656 /* "SPICE(BADFROMTIME)" */, 18);
+                        _SpiceLib.SETMSG(__text + 3576 /* "'From' time '#' provided with the -from option is not a valid time string." */, 74);
+                        _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass1 + *beg - 1, end_value - *beg + 1);
+                        _SpiceLib.SIGERR(__text + 3656 /* "SPICE(BADFROMTIME)" */, 18);
                     }
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 3680 /* "No 'from' time was following the -from option." */, 46);
-                    _SpiceLib.SIGERR(_text + 3728 /* "SPICE(NOFROMTIME)" */, 17);
+                    _SpiceLib.SETMSG(__text + 3680 /* "No 'from' time was following the -from option." */, 46);
+                    _SpiceLib.SIGERR(__text + 3728 /* "SPICE(NOFROMTIME)" */, 17);
                 }
             }
             else if (IsEqual(pass1 + *beg - 1, end_value - *beg + 1, fto, 8))
@@ -1387,21 +1387,21 @@ public unsafe partial class BriefMain
                 if (*beg > 0)
                 {
                     _SpiceLib.TPARSE(pass1 + *beg - 1, end_value - *beg + 1, to, error, 80);
-                    if (IsEqual(error, 80, _text + 240 /* " " */, 1))
+                    if (IsEqual(error, 80, __text + 240 /* " " */, 1))
                     {
                         *havto = 1;
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 3752 /* "'To' time '#' provided with the -to option is not a valid time string." */, 70);
-                        _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass1 + *beg - 1, end_value - *beg + 1);
-                        _SpiceLib.SIGERR(_text + 3824 /* "SPICE(BADTOTIME)" */, 16);
+                        _SpiceLib.SETMSG(__text + 3752 /* "'To' time '#' provided with the -to option is not a valid time string." */, 70);
+                        _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass1 + *beg - 1, end_value - *beg + 1);
+                        _SpiceLib.SIGERR(__text + 3824 /* "SPICE(BADTOTIME)" */, 16);
                     }
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 3848 /* "No 'to' time was following the -to option." */, 42);
-                    _SpiceLib.SIGERR(_text + 3896 /* "SPICE(NOTOTIME)" */, 15);
+                    _SpiceLib.SETMSG(__text + 3848 /* "No 'to' time was following the -to option." */, 42);
+                    _SpiceLib.SIGERR(__text + 3896 /* "SPICE(NOTOTIME)" */, 15);
                 }
             }
             else if (IsEqual(pass1 + *beg - 1, end_value - *beg + 1, fat, 8))
@@ -1420,21 +1420,21 @@ public unsafe partial class BriefMain
                 if (*beg > 0)
                 {
                     _SpiceLib.TPARSE(pass1 + *beg - 1, end_value - *beg + 1, when, error, 80);
-                    if (IsEqual(error, 80, _text + 240 /* " " */, 1))
+                    if (IsEqual(error, 80, __text + 240 /* " " */, 1))
                     {
                         at_value = 1;
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 3912 /* "'At' time '#' provided with the -at option is not a valid time string." */, 70);
-                        _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass1 + *beg - 1, end_value - *beg + 1);
-                        _SpiceLib.SIGERR(_text + 3984 /* "SPICE(BADATTIME)" */, 16);
+                        _SpiceLib.SETMSG(__text + 3912 /* "'At' time '#' provided with the -at option is not a valid time string." */, 70);
+                        _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass1 + *beg - 1, end_value - *beg + 1);
+                        _SpiceLib.SIGERR(__text + 3984 /* "SPICE(BADATTIME)" */, 16);
                     }
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 4008 /* "No 'at' time was following the -at option." */, 42);
-                    _SpiceLib.SIGERR(_text + 4056 /* "SPICE(NOATTIME)" */, 15);
+                    _SpiceLib.SETMSG(__text + 4008 /* "No 'at' time was following the -at option." */, 42);
+                    _SpiceLib.SIGERR(__text + 4056 /* "SPICE(NOATTIME)" */, 15);
                 }
             }
             else if (IsEqual(pass1 + *beg - 1, end_value - *beg + 1, fsec, 8))
@@ -1474,7 +1474,7 @@ public unsafe partial class BriefMain
                 //
                 // '-' by itself is no an option.
                 //
-                WRITIT(_text + 4072 /* "'-' by itself is not a recognized option." */, 41);
+                WRITIT(__text + 4072 /* "'-' by itself is not a recognized option." */, 41);
                 *beg = 25000;
             }
             else
@@ -1524,7 +1524,7 @@ public unsafe partial class BriefMain
 
                     OBJADD(body, bodlst, bod);
                 }
-                else if (*(pass1 + *beg - 1) == '[' && *(pass1 + end_value - 1) == ']' && _SpiceLib.POS(pass1, end_value, _text + 4120 /* ":" */, 1, beg) > 0 && end_value - *beg >= 3)
+                else if (*(pass1 + *beg - 1) == '[' && *(pass1 + end_value - 1) == ']' && _SpiceLib.POS(pass1, end_value, __text + 4120 /* ":" */, 1, beg) > 0 && end_value - *beg >= 3)
                 {
                     //
                     // Here's the deal, the integer range should be specified
@@ -1589,7 +1589,7 @@ public unsafe partial class BriefMain
 
                     if (!(ok_value != 0))
                     {
-                        WRITIT(Concat(_s1, 25021).Add(_text + 4128 /* "'" */, 1).Add(pass1 + savbeg_value - 1, savend_value - savbeg_value + 1).Add(_text + 4136 /* "' is not recognized." */, 20).End(&_i1), _i1);
+                        WRITIT(Concat(__s1, 25021).Add(__text + 4128 /* "'" */, 1).Add(pass1 + savbeg_value - 1, savend_value - savbeg_value + 1).Add(__text + 4136 /* "' is not recognized." */, 20).End(&__i1), __i1);
                     }
                     else
                     {
@@ -1630,7 +1630,7 @@ public unsafe partial class BriefMain
                             // If not, replace underscores with blanks and try
                             // again.
                             //
-                            _SpiceLib.REPLCH(pass1 + *beg - 1, end_value - *beg + 1, _text + 4160 /* "_" */, 1, _text + 240 /* " " */, 1, pass1 + *beg - 1, end_value - *beg + 1);
+                            _SpiceLib.REPLCH(pass1 + *beg - 1, end_value - *beg + 1, __text + 4160 /* "_" */, 1, __text + 240 /* " " */, 1, pass1 + *beg - 1, end_value - *beg + 1);
                             *value = value_value;
                             *fnd = fnd_value;
                             _SpiceLib.BODN2C(pass1 + *beg - 1, end_value - *beg + 1, value, fnd);
@@ -1694,7 +1694,7 @@ public unsafe partial class BriefMain
                         }
                         else
                         {
-                            WRITIT(Concat(_s1, 25021).Add(_text + 4128 /* "'" */, 1).Add(pass1 + savbeg_value - 1, savend_value - savbeg_value + 1).Add(_text + 4136 /* "' is not recognized." */, 20).End(&_i1), _i1);
+                            WRITIT(Concat(__s1, 25021).Add(__text + 4128 /* "'" */, 1).Add(pass1 + savbeg_value - 1, savend_value - savbeg_value + 1).Add(__text + 4136 /* "' is not recognized." */, 20).End(&__i1), __i1);
                         }
                     }
                 }
@@ -1812,7 +1812,7 @@ public unsafe partial class BriefMain
         // Reset rounding flag if time should be output in any format
         // other than calendar ET (default).
         //
-        if (!IsEqual(timtyp, 32, _text + 2928 /* "ETCAL" */, 5))
+        if (!IsEqual(timtyp, 32, __text + 2928 /* "ETCAL" */, 5))
         {
             round_value = 0;
         }
@@ -1884,16 +1884,16 @@ public unsafe partial class BriefMain
         //
         // Initialize the cells.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxbod), winsym, 64);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxbod), winptr);
-        _SpiceLib.SSIZED(Arg(&_i1, winrm), winval);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxbod), winsym, 64);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxbod), winptr);
+        _SpiceLib.SSIZED(Arg(&__i1, winrm), winval);
 
-        _SpiceLib.SSIZED(Arg(&_i1, lrgwin), filwin);
-        _SpiceLib.SSIZED(Arg(&_i1, 2), segwin);
-        _SpiceLib.SSIZED(Arg(&_i1, lrgwin), tmpwin);
+        _SpiceLib.SSIZED(Arg(&__i1, lrgwin), filwin);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), segwin);
+        _SpiceLib.SSIZED(Arg(&__i1, lrgwin), tmpwin);
 
         *objsiz = objsiz_value;
-        OBJINL(objsiz, Arg(&_i1, maxbod), objlis);
+        OBJINL(objsiz, Arg(&__i1, maxbod), objlis);
         objsiz_value = *objsiz;
 
         //
@@ -1914,16 +1914,16 @@ public unsafe partial class BriefMain
         //
         if (*beg == 0 && sfile_value != 0)
         {
-            Assign(pass2, 25000, _text + 240 /* " " */, 1);
+            Assign(pass2, 25000, __text + 240 /* " " */, 1);
 
             _SpiceLib.RDNBL(srcfil, 255, pass2, 25000, eof);
             eof_value = *eof;
-            _SpiceLib.REPLCH(pass2, 25000, tabchr, 1, _text + 240 /* " " */, 1, pass2, 25000);
+            _SpiceLib.REPLCH(pass2, 25000, tabchr, 1, __text + 240 /* " " */, 1, pass2, 25000);
 
             if (!(eof_value != 0))
             {
                 *end = end_value;
-                _SpiceLib.FNDNWD(pass2, 25000, Arg(&_i1, 1), beg, end);
+                _SpiceLib.FNDNWD(pass2, 25000, Arg(&__i1, 1), beg, end);
                 end_value = *end;
             }
         }
@@ -1941,44 +1941,44 @@ public unsafe partial class BriefMain
             //
             // Is this a DAF file?
             //
-            if (!IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3))
+            if (!IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3))
             {
                 //
                 // Apparently not. Depending on the file architecture, either
                 // signal an error or do nothing (i.e. proceed to the next
                 // file).
                 //
-                if (IsEqual(arch, 80, _text + 3032 /* "XFR" */, 3) || IsEqual(arch, 80, _text + 3040 /* "DEC" */, 3))
+                if (IsEqual(arch, 80, __text + 3032 /* "XFR" */, 3) || IsEqual(arch, 80, __text + 3040 /* "DEC" */, 3))
                 {
                     //
                     // Signal an error, reporting that this is a transfer file.
                     //
-                    _SpiceLib.SETMSG(_text + 4168 /* "Kernel '#' is in transfer format. It must be converted to binary format to be summarized using BRIEF." */, 101);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
-                    _SpiceLib.SIGERR(_text + 4272 /* "SPICE(TRANSFERFORMAT)" */, 21);
+                    _SpiceLib.SETMSG(__text + 4168 /* "Kernel '#' is in transfer format. It must be converted to binary format to be summarized using BRIEF." */, 101);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
+                    _SpiceLib.SIGERR(__text + 4272 /* "SPICE(TRANSFERFORMAT)" */, 21);
                 }
-                else if (IsEqual(arch, 80, _text + 3064 /* "DAS" */, 3) && IsEqual(kertyp, 80, _text + 4296 /* "EK" */, 2))
+                else if (IsEqual(arch, 80, __text + 3064 /* "DAS" */, 3) && IsEqual(kertyp, 80, __text + 4296 /* "EK" */, 2))
                 {
                     //
                     // Signal an error, reporting that this is an EK file.
                     //
-                    _SpiceLib.SETMSG(_text + 4304 /* "Kernel '#' is a binary EK and, therefore, cannot be summarized using BRIEF. Use SPACIT or INSPEKT to summarize this file." */, 121);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, arch, 80);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, kertyp, 80);
-                    _SpiceLib.SIGERR(_text + 4432 /* "SPICE(EKFILE)" */, 13);
+                    _SpiceLib.SETMSG(__text + 4304 /* "Kernel '#' is a binary EK and, therefore, cannot be summarized using BRIEF. Use SPACIT or INSPEKT to summarize this file." */, 121);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, arch, 80);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, kertyp, 80);
+                    _SpiceLib.SIGERR(__text + 4432 /* "SPICE(EKFILE)" */, 13);
                 }
-                else if (IsEqual(arch, 80, _text + 3064 /* "DAS" */, 3) || IsEqual(arch, 80, _text + 3048 /* "TE1" */, 3))
+                else if (IsEqual(arch, 80, __text + 3064 /* "DAS" */, 3) || IsEqual(arch, 80, __text + 3048 /* "TE1" */, 3))
                 {
                     //
                     // Signal an error, reporting that this is a file with
                     // a wrong architecture.
                     //
-                    _SpiceLib.SETMSG(_text + 4448 /* "Kernel '#' is not a binary SPK or PCK file and, therefore, cannot be summarized using BRIEF. It is a '#/#' file." */, 112);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, arch, 80);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, kertyp, 80);
-                    _SpiceLib.SIGERR(_text + 4568 /* "SPICE(BADARCHITECTURE)" */, 22);
+                    _SpiceLib.SETMSG(__text + 4448 /* "Kernel '#' is not a binary SPK or PCK file and, therefore, cannot be summarized using BRIEF. It is a '#/#' file." */, 112);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, arch, 80);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, kertyp, 80);
+                    _SpiceLib.SIGERR(__text + 4568 /* "SPICE(BADARCHITECTURE)" */, 22);
                 }
                 else
                 {
@@ -1996,18 +1996,18 @@ public unsafe partial class BriefMain
                 // This file is a DAF file. Report an error for all DAFs that
                 // are not SPKs or PCKs.
                 //
-                if (IsEqual(kertyp, 80, _text + 4592 /* "CK" */, 2))
+                if (IsEqual(kertyp, 80, __text + 4592 /* "CK" */, 2))
                 {
-                    _SpiceLib.SETMSG(_text + 4600 /* "Kernel '#' is a CK and, therefore, cannot be summarized using BRIEF. Use CKBRIEF to summarize this file." */, 104);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
-                    _SpiceLib.SIGERR(_text + 4712 /* "SPICE(CKFILE)" */, 13);
+                    _SpiceLib.SETMSG(__text + 4600 /* "Kernel '#' is a CK and, therefore, cannot be summarized using BRIEF. Use CKBRIEF to summarize this file." */, 104);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
+                    _SpiceLib.SIGERR(__text + 4712 /* "SPICE(CKFILE)" */, 13);
                 }
-                else if (!IsEqual(kertyp, 80, _text + 3072 /* "SPK" */, 3) && !IsEqual(kertyp, 80, _text + 3080 /* "PCK" */, 3))
+                else if (!IsEqual(kertyp, 80, __text + 3072 /* "SPK" */, 3) && !IsEqual(kertyp, 80, __text + 3080 /* "PCK" */, 3))
                 {
-                    _SpiceLib.SETMSG(_text + 4728 /* "Kernel '#' is a DAF-based binary '#' file; kernel must be SPK or PCK in order for BRIEF to summarize it." */, 104);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
-                    _SpiceLib.ERRCH(_text + 3144 /* "#" */, 1, kertyp, 80);
-                    _SpiceLib.SIGERR(_text + 4840 /* "SPICE(BADKERNELTYPE)" */, 20);
+                    _SpiceLib.SETMSG(__text + 4728 /* "Kernel '#' is a DAF-based binary '#' file; kernel must be SPK or PCK in order for BRIEF to summarize it." */, 104);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, pass2 + *beg - 1, end_value - *beg + 1);
+                    _SpiceLib.ERRCH(__text + 3144 /* "#" */, 1, kertyp, 80);
+                    _SpiceLib.SIGERR(__text + 4840 /* "SPICE(BADKERNELTYPE)" */, 20);
                 }
             }
 
@@ -2015,7 +2015,7 @@ public unsafe partial class BriefMain
             // Collect summary info and display it only for binary SPKs and
             // PCKs.
             //
-            if (IsEqual(arch, 80, _text + 3056 /* "DAF" */, 3) && ((IsEqual(kertyp, 80, _text + 3072 /* "SPK" */, 3)) || (IsEqual(kertyp, 80, _text + 3080 /* "PCK" */, 3))))
+            if (IsEqual(arch, 80, __text + 3056 /* "DAF" */, 3) && ((IsEqual(kertyp, 80, __text + 3072 /* "SPK" */, 3)) || (IsEqual(kertyp, 80, __text + 3080 /* "PCK" */, 3))))
             {
                 //
                 // Open the next file. Start forward search and find next
@@ -2029,7 +2029,7 @@ public unsafe partial class BriefMain
 
                 while (fnd_value != 0)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), segwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), segwin);
 
                     //
                     // Unpack segment descriptor and set body, center, and
@@ -2038,16 +2038,16 @@ public unsafe partial class BriefMain
                     //
                     _SpiceLib.DAFGS(segsum);
 
-                    if (IsEqual(kertyp, 80, _text + 3072 /* "SPK" */, 3))
+                    if (IsEqual(kertyp, 80, __text + 3072 /* "SPK" */, 3))
                     {
-                        _SpiceLib.DAFUS(segsum, Arg(&_i1, nd), Arg(&_i2, nispk), dc, ic);
+                        _SpiceLib.DAFUS(segsum, Arg(&__i1, nd), Arg(&__i2, nispk), dc, ic);
                         id_value = ic[0];
                         cent_value = ic[1];
                         *frame = ic[2];
                     }
-                    else if (IsEqual(kertyp, 80, _text + 3080 /* "PCK" */, 3))
+                    else if (IsEqual(kertyp, 80, __text + 3080 /* "PCK" */, 3))
                     {
-                        _SpiceLib.DAFUS(segsum, Arg(&_i1, nd), Arg(&_i2, nipck), dc, ic);
+                        _SpiceLib.DAFUS(segsum, Arg(&__i1, nd), Arg(&__i2, nipck), dc, ic);
                         id_value = ic[0];
                         cent_value = ic[1];
                         *frame = 1;
@@ -2110,7 +2110,7 @@ public unsafe partial class BriefMain
                         *gotspk = gotspk_value;
                         *gotpck = gotpck_value;
                         *sindex = sindex_value;
-                        OBJSBF(&_BRIEF_passes_IDMCH, this, Arg(&_i1, 1), bodlst, bod, keep);
+                        OBJSBF(&_BRIEF_passes_IDMCH, this, Arg(&__i1, 1), bodlst, bod, keep);
                         end_value = *end;
                         start_value = *start;
                         savbeg_value = *savbeg;
@@ -2198,7 +2198,7 @@ public unsafe partial class BriefMain
                         // add it to the list of objects and increment the
                         // count of objects.
                         //
-                        _OBJFND_core(@object, Arg(&_i1, 1), objlis, obj, found);
+                        _OBJFND_core(@object, Arg(&__i1, 1), objlis, obj, found);
                         found_value = *found;
 
                         if (!(found_value != 0))
@@ -2350,8 +2350,8 @@ public unsafe partial class BriefMain
                                     //
                                     nbod_value = OBJACT(bodlst);
                                     *size = bodlst[3] - 1;
-                                    int _last3 = nbod_value;
-                                    for (i_value = 1; i_value <= _last3; i_value += 1)
+                                    int __last3 = nbod_value;
+                                    for (i_value = 1; i_value <= __last3; i_value += 1)
                                     {
                                         *i = i_value;
                                         OBJNTH(bodlst, i, bod, found);
@@ -2397,7 +2397,7 @@ public unsafe partial class BriefMain
                                             *gotspk = gotspk_value;
                                             *gotpck = gotpck_value;
                                             *sindex = sindex_value;
-                                            OBJCF1(&_BRIEF_passes_INC, this, bod, Arg(&_i1, matchs), bodlst);
+                                            OBJCF1(&_BRIEF_passes_INC, this, bod, Arg(&__i1, matchs), bodlst);
                                             end_value = *end;
                                             start_value = *start;
                                             savbeg_value = *savbeg;
@@ -2458,8 +2458,8 @@ public unsafe partial class BriefMain
                                 //
                                 nbod_value = OBJACT(bodlst);
                                 *size = bodlst[3] - 1;
-                                int _last4 = nbod_value;
-                                for (i_value = 1; i_value <= _last4; i_value += 1)
+                                int __last4 = nbod_value;
+                                for (i_value = 1; i_value <= __last4; i_value += 1)
                                 {
                                     *i = i_value;
                                     OBJNTH(bodlst, i, bod, found);
@@ -2505,7 +2505,7 @@ public unsafe partial class BriefMain
                                         *gotspk = gotspk_value;
                                         *gotpck = gotpck_value;
                                         *sindex = sindex_value;
-                                        OBJCF1(&_BRIEF_passes_INC, this, bod, Arg(&_i1, matchs), bodlst);
+                                        OBJCF1(&_BRIEF_passes_INC, this, bod, Arg(&__i1, matchs), bodlst);
                                         end_value = *end;
                                         start_value = *start;
                                         savbeg_value = *savbeg;
@@ -2595,9 +2595,9 @@ public unsafe partial class BriefMain
                     // That's the end of the filtering.  Now display
                     // what we've got.
                     //
-                    WRITIT(_text + 240 /* " " */, 1);
-                    WRITIT(Concat(_s1, 25013).Add(_text + 4864 /* "Summary for: " */, 13).Add(pass2 + *beg - 1, end_value - *beg + 1).End(&_i1), _i1);
-                    WRITIT(_text + 240 /* " " */, 1);
+                    WRITIT(__text + 240 /* " " */, 1);
+                    WRITIT(Concat(__s1, 25013).Add(__text + 4864 /* "Summary for: " */, 13).Add(pass2 + *beg - 1, end_value - *beg + 1).End(&__i1), __i1);
+                    WRITIT(__text + 240 /* " " */, 1);
 
                     if (ulist_value != 0)
                     {
@@ -2608,8 +2608,8 @@ public unsafe partial class BriefMain
                         nbod_value = OBJACT(bodlst);
                         first_value = 1;
 
-                        int _last5 = nbod_value;
-                        for (i_value = 1; i_value <= _last5; i_value += 1)
+                        int __last5 = nbod_value;
+                        for (i_value = 1; i_value <= __last5; i_value += 1)
                         {
                             *i = i_value;
                             *fnd = fnd_value;
@@ -2635,33 +2635,33 @@ public unsafe partial class BriefMain
                                     {
                                         if (item_value == 1)
                                         {
-                                            Concat(@string, 255).Add(_text + 4880 /* "  for body '" */, 12).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                            Concat(@string, 255).Add(__text + 4880 /* "  for body '" */, 12).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                         }
                                         else
                                         {
-                                            Concat(@string, 255).Add(_text + 4896 /* "  w.r.t. center '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                            Concat(@string, 255).Add(__text + 4896 /* "  w.r.t. center '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                         }
                                     }
                                     else if (gotpck_value != 0)
                                     {
                                         if (item_value == 1)
                                         {
-                                            Concat(@string, 255).Add(_text + 4920 /* "  for frame '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                            Concat(@string, 255).Add(__text + 4920 /* "  for frame '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                         }
                                         else
                                         {
-                                            Concat(@string, 255).Add(_text + 4936 /* "  w.r.t. frame '" */, 16).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                            Concat(@string, 255).Add(__text + 4936 /* "  w.r.t. frame '" */, 16).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                         }
                                     }
                                     else
                                     {
                                         if (item_value == 1)
                                         {
-                                            Concat(@string, 255).Add(_text + 4960 /* "  for ID '" */, 10).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                            Concat(@string, 255).Add(__text + 4960 /* "  for ID '" */, 10).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                         }
                                         else
                                         {
-                                            Concat(@string, 255).Add(_text + 4976 /* "  w.r.t. ID '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                            Concat(@string, 255).Add(__text + 4976 /* "  w.r.t. ID '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                         }
                                     }
                                 }
@@ -2671,33 +2671,33 @@ public unsafe partial class BriefMain
                                     {
                                         if (item_value == 1)
                                         {
-                                            Concat(@string, 255).Add(_text + 4992 /* "  for bodies in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                            Concat(@string, 255).Add(__text + 4992 /* "  for bodies in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                         }
                                         else
                                         {
-                                            Concat(@string, 255).Add(_text + 5032 /* "  w.r.t. centers in '" */, 21).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                            Concat(@string, 255).Add(__text + 5032 /* "  w.r.t. centers in '" */, 21).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                         }
                                     }
                                     else if (gotpck_value != 0)
                                     {
                                         if (item_value == 1)
                                         {
-                                            Concat(@string, 255).Add(_text + 5056 /* "  for frames in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                            Concat(@string, 255).Add(__text + 5056 /* "  for frames in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                         }
                                         else
                                         {
-                                            Concat(@string, 255).Add(_text + 5080 /* "  w.r.t. frames in '" */, 20).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                            Concat(@string, 255).Add(__text + 5080 /* "  w.r.t. frames in '" */, 20).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                         }
                                     }
                                     else
                                     {
                                         if (item_value == 1)
                                         {
-                                            Concat(@string, 255).Add(_text + 5104 /* "  for IDs in '" */, 14).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                            Concat(@string, 255).Add(__text + 5104 /* "  for IDs in '" */, 14).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                         }
                                         else
                                         {
-                                            Concat(@string, 255).Add(_text + 5120 /* "  w.r.t. IDs in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                            Concat(@string, 255).Add(__text + 5120 /* "  w.r.t. IDs in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                         }
                                     }
                                 }
@@ -2705,19 +2705,19 @@ public unsafe partial class BriefMain
                                 if (at_value != 0)
                                 {
                                     _SpiceLib.ETCAL(from, etstr1, 64);
-                                    _SpiceLib.SUFFIX(Concat(_s1, 79).Add(_text + 5144 /* " covering ET '" */, 14).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1, Arg(&_i2, 0), @string, 255);
+                                    _SpiceLib.SUFFIX(Concat(__s1, 79).Add(__text + 5144 /* " covering ET '" */, 14).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1, Arg(&__i2, 0), @string, 255);
                                 }
                                 else if (fromto_value != 0)
                                 {
                                     _SpiceLib.ETCAL(from, etstr1, 64);
                                     _SpiceLib.ETCAL(to, etstr2, 64);
-                                    _SpiceLib.SUFFIX(Concat(_s1, 157).Add(_text + 5160 /* " covering from ET '" */, 19).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1, Arg(&_i2, 0), @string, 255);
+                                    _SpiceLib.SUFFIX(Concat(__s1, 157).Add(__text + 5160 /* " covering from ET '" */, 19).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1, Arg(&__i2, 0), @string, 255);
                                 }
 
                                 if (first_value != 0)
                                 {
                                     first_value = 0;
-                                    WRITIT(_text + 5200 /* "There is no data: " */, 18);
+                                    WRITIT(__text + 5200 /* "There is no data: " */, 18);
                                 }
 
                                 WRITIT(@string, 255);
@@ -2726,7 +2726,7 @@ public unsafe partial class BriefMain
 
                         if (!(first_value != 0))
                         {
-                            WRITIT(_text + 240 /* " " */, 1);
+                            WRITIT(__text + 240 /* " " */, 1);
                         }
                     }
 
@@ -2744,20 +2744,20 @@ public unsafe partial class BriefMain
                     //
                     if (nobj_value == 0 && !(ulist_value != 0))
                     {
-                        WRITIT(_text + 5200 /* "There is no data: " */, 18);
+                        WRITIT(__text + 5200 /* "There is no data: " */, 18);
 
                         if (at_value != 0)
                         {
                             _SpiceLib.ETCAL(from, etstr1, 64);
-                            WRITIT(Concat(_s1, 80).Add(_text + 5224 /* "  covering ET '" */, 15).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1);
-                            WRITIT(_text + 240 /* " " */, 1);
+                            WRITIT(Concat(__s1, 80).Add(__text + 5224 /* "  covering ET '" */, 15).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1);
+                            WRITIT(__text + 240 /* " " */, 1);
                         }
                         else if (fromto_value != 0)
                         {
                             _SpiceLib.ETCAL(from, etstr1, 64);
                             _SpiceLib.ETCAL(to, etstr2, 64);
-                            WRITIT(Concat(_s1, 158).Add(_text + 5240 /* "  covering from ET '" */, 20).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1);
-                            WRITIT(_text + 240 /* " " */, 1);
+                            WRITIT(Concat(__s1, 158).Add(__text + 5240 /* "  covering from ET '" */, 20).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1);
+                            WRITIT(__text + 240 /* " " */, 1);
                         }
                     }
 
@@ -2769,8 +2769,8 @@ public unsafe partial class BriefMain
 
                     while (gap_value > 0)
                     {
-                        int _last6 = nobj_value;
-                        for (i_value = gap_value + 1; i_value <= _last6; i_value += 1)
+                        int __last6 = nobj_value;
+                        for (i_value = gap_value + 1; i_value <= __last6; i_value += 1)
                         {
                             j_value = i_value - gap_value;
 
@@ -2817,26 +2817,26 @@ public unsafe partial class BriefMain
                     //
                     DISPLY(fmtpic, 32, tdsp, gdsp, sdsp, obnam, objlis, winsym, 64, winptr, winval, timtyp, 32, kertyp, 80);
 
-                    _SpiceLib.SCARDC(Arg(&_i1, 0), winsym, 64);
-                    _SpiceLib.SCARDI(Arg(&_i1, 0), winptr);
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), winval);
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), filwin);
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), segwin);
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDC(Arg(&__i1, 0), winsym, 64);
+                    _SpiceLib.SCARDI(Arg(&__i1, 0), winptr);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), winval);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), filwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), segwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *objsiz = objsiz_value;
-                    OBJINL(objsiz, Arg(&_i1, maxbod), objlis);
+                    OBJINL(objsiz, Arg(&__i1, maxbod), objlis);
                     objsiz_value = *objsiz;
 
                     nbod_value = OBJACT(bodlst);
 
-                    int _last7 = nbod_value;
-                    for (i_value = 1; i_value <= _last7; i_value += 1)
+                    int __last7 = nbod_value;
+                    for (i_value = 1; i_value <= __last7; i_value += 1)
                     {
                         *i = i_value;
                         OBJNTH(bodlst, i, bod, found);
                         i_value = *i;
                         found_value = *found;
-                        OBJMOD(bod, Arg(&_i1, matchs), Arg(&_i2, 0), bodlst);
+                        OBJMOD(bod, Arg(&__i1, matchs), Arg(&__i2, 0), bodlst);
                     }
                 }
             }
@@ -2858,16 +2858,16 @@ public unsafe partial class BriefMain
             //
             if (*beg == 0 && sfile_value != 0)
             {
-                Assign(pass2, 25000, _text + 240 /* " " */, 1);
+                Assign(pass2, 25000, __text + 240 /* " " */, 1);
 
                 _SpiceLib.RDNBL(srcfil, 255, pass2, 25000, eof);
                 eof_value = *eof;
-                _SpiceLib.REPLCH(pass2, 25000, tabchr, 1, _text + 240 /* " " */, 1, pass2, 25000);
+                _SpiceLib.REPLCH(pass2, 25000, tabchr, 1, __text + 240 /* " " */, 1, pass2, 25000);
 
                 if (!(eof_value != 0))
                 {
                     *end = end_value;
-                    _SpiceLib.FNDNWD(pass2, 25000, Arg(&_i1, 1), beg, end);
+                    _SpiceLib.FNDNWD(pass2, 25000, Arg(&__i1, 1), beg, end);
                     end_value = *end;
                 }
                 else
@@ -2884,13 +2884,13 @@ public unsafe partial class BriefMain
             {
                 sindex_value = sindex_value + 1;
                 *sindex = sindex_value;
-                _SpiceLib.KDATA(sindex, _text + 3072 /* "SPK" */, 3, pass2, 25000, filtyp, 32, source, 255, handle, found);
+                _SpiceLib.KDATA(sindex, __text + 3072 /* "SPK" */, 3, pass2, 25000, filtyp, 32, source, 255, handle, found);
                 found_value = *found;
                 sindex_value = *sindex;
                 if (found_value != 0)
                 {
                     *end = end_value;
-                    _SpiceLib.FNDNWD(pass2, 25000, Arg(&_i1, 1), beg, end);
+                    _SpiceLib.FNDNWD(pass2, 25000, Arg(&__i1, 1), beg, end);
                     end_value = *end;
                     gotspk_value = 1;
                 }
@@ -2903,8 +2903,8 @@ public unsafe partial class BriefMain
         //
         if (ndone_value == 0)
         {
-            _SpiceLib.SETMSG(_text + 5264 /* "No binary SPK or PCK files to summarize were provided to the program. Note that BRIEF ignores binary PCK files provided in meta-kernels." */, 136);
-            _SpiceLib.SIGERR(_text + 5408 /* "SPICE(NOFILES)" */, 14);
+            _SpiceLib.SETMSG(__text + 5264 /* "No binary SPK or PCK files to summarize were provided to the program. Note that BRIEF ignores binary PCK files provided in meta-kernels." */, 136);
+            _SpiceLib.SIGERR(__text + 5408 /* "SPICE(NOFILES)" */, 14);
         }
 
         //
@@ -2912,24 +2912,24 @@ public unsafe partial class BriefMain
         //
         if (all_value != 0)
         {
-            WRITIT(_text + 240 /* " " */, 1);
-            WRITIT(_text + 5424 /* "Summary for all files." */, 22);
-            WRITIT(_text + 240 /* " " */, 1);
+            WRITIT(__text + 240 /* " " */, 1);
+            WRITIT(__text + 5424 /* "Summary for all files." */, 22);
+            WRITIT(__text + 240 /* " " */, 1);
 
             //
             // Reset KERTYP based on GOTSPK and GOTPCK.
             //
             if (gotspk_value != 0)
             {
-                Assign(kertyp, 80, _text + 3072 /* "SPK" */, 3);
+                Assign(kertyp, 80, __text + 3072 /* "SPK" */, 3);
             }
             else if (gotpck_value != 0)
             {
-                Assign(kertyp, 80, _text + 3080 /* "PCK" */, 3);
+                Assign(kertyp, 80, __text + 3080 /* "PCK" */, 3);
             }
             else
             {
-                Assign(kertyp, 80, _text + 5448 /* "UNK" */, 3);
+                Assign(kertyp, 80, __text + 5448 /* "UNK" */, 3);
             }
 
             //
@@ -2967,8 +2967,8 @@ public unsafe partial class BriefMain
                 first_value = 1;
                 nbod_value = OBJACT(bodlst);
 
-                int _last8 = nbod_value;
-                for (i_value = 1; i_value <= _last8; i_value += 1)
+                int __last8 = nbod_value;
+                for (i_value = 1; i_value <= __last8; i_value += 1)
                 {
                     *i = i_value;
                     *fnd = fnd_value;
@@ -2994,33 +2994,33 @@ public unsafe partial class BriefMain
                             {
                                 if (item_value == 1)
                                 {
-                                    Concat(@string, 255).Add(_text + 4880 /* "  for body '" */, 12).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                    Concat(@string, 255).Add(__text + 4880 /* "  for body '" */, 12).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                 }
                                 else
                                 {
-                                    Concat(@string, 255).Add(_text + 4896 /* "  w.r.t. center '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                    Concat(@string, 255).Add(__text + 4896 /* "  w.r.t. center '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                 }
                             }
                             else if (gotpck_value != 0)
                             {
                                 if (item_value == 1)
                                 {
-                                    Concat(@string, 255).Add(_text + 4920 /* "  for frame '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                    Concat(@string, 255).Add(__text + 4920 /* "  for frame '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                 }
                                 else
                                 {
-                                    Concat(@string, 255).Add(_text + 4936 /* "  w.r.t. frame '" */, 16).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                    Concat(@string, 255).Add(__text + 4936 /* "  w.r.t. frame '" */, 16).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                 }
                             }
                             else
                             {
                                 if (item_value == 1)
                                 {
-                                    Concat(@string, 255).Add(_text + 4960 /* "  for ID '" */, 10).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                    Concat(@string, 255).Add(__text + 4960 /* "  for ID '" */, 10).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                 }
                                 else
                                 {
-                                    Concat(@string, 255).Add(_text + 4976 /* "  w.r.t. ID '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 4128 /* "'" */, 1).Pad();
+                                    Concat(@string, 255).Add(__text + 4976 /* "  w.r.t. ID '" */, 13).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 4128 /* "'" */, 1).Pad();
                                 }
                             }
                         }
@@ -3030,33 +3030,33 @@ public unsafe partial class BriefMain
                             {
                                 if (item_value == 1)
                                 {
-                                    Concat(@string, 255).Add(_text + 4992 /* "  for bodies in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                    Concat(@string, 255).Add(__text + 4992 /* "  for bodies in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                 }
                                 else
                                 {
-                                    Concat(@string, 255).Add(_text + 5032 /* "  w.r.t. centers in '" */, 21).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                    Concat(@string, 255).Add(__text + 5032 /* "  w.r.t. centers in '" */, 21).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                 }
                             }
                             else if (gotpck_value != 0)
                             {
                                 if (item_value == 1)
                                 {
-                                    Concat(@string, 255).Add(_text + 5056 /* "  for frames in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                    Concat(@string, 255).Add(__text + 5056 /* "  for frames in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                 }
                                 else
                                 {
-                                    Concat(@string, 255).Add(_text + 5080 /* "  w.r.t. frames in '" */, 20).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                    Concat(@string, 255).Add(__text + 5080 /* "  w.r.t. frames in '" */, 20).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                 }
                             }
                             else
                             {
                                 if (item_value == 1)
                                 {
-                                    Concat(@string, 255).Add(_text + 5104 /* "  for IDs in '" */, 14).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                    Concat(@string, 255).Add(__text + 5104 /* "  for IDs in '" */, 14).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                 }
                                 else
                                 {
-                                    Concat(@string, 255).Add(_text + 5120 /* "  w.r.t. IDs in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(_text + 5016 /* "' ID range" */, 10).Pad();
+                                    Concat(@string, 255).Add(__text + 5120 /* "  w.r.t. IDs in '" */, 17).Add(pass1 + b_value - 1, e_value - b_value + 1).Add(__text + 5016 /* "' ID range" */, 10).Pad();
                                 }
                             }
                         }
@@ -3064,19 +3064,19 @@ public unsafe partial class BriefMain
                         if (at_value != 0)
                         {
                             _SpiceLib.ETCAL(from, etstr1, 64);
-                            _SpiceLib.SUFFIX(Concat(_s1, 79).Add(_text + 5144 /* " covering ET '" */, 14).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1, Arg(&_i2, 0), @string, 255);
+                            _SpiceLib.SUFFIX(Concat(__s1, 79).Add(__text + 5144 /* " covering ET '" */, 14).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1, Arg(&__i2, 0), @string, 255);
                         }
                         else if (fromto_value != 0)
                         {
                             _SpiceLib.ETCAL(from, etstr1, 64);
                             _SpiceLib.ETCAL(to, etstr2, 64);
-                            _SpiceLib.SUFFIX(Concat(_s1, 157).Add(_text + 5160 /* " covering from ET '" */, 19).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1, Arg(&_i2, 0), @string, 255);
+                            _SpiceLib.SUFFIX(Concat(__s1, 157).Add(__text + 5160 /* " covering from ET '" */, 19).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1, Arg(&__i2, 0), @string, 255);
                         }
 
                         if (first_value != 0)
                         {
                             first_value = 0;
-                            WRITIT(_text + 5200 /* "There is no data: " */, 18);
+                            WRITIT(__text + 5200 /* "There is no data: " */, 18);
                         }
 
                         WRITIT(@string, 255);
@@ -3085,7 +3085,7 @@ public unsafe partial class BriefMain
 
                 if (!(first_value != 0))
                 {
-                    WRITIT(_text + 240 /* " " */, 1);
+                    WRITIT(__text + 240 /* " " */, 1);
                 }
             }
 
@@ -3103,20 +3103,20 @@ public unsafe partial class BriefMain
             //
             if (nobj_value == 0 && !(ulist_value != 0))
             {
-                WRITIT(_text + 5200 /* "There is no data: " */, 18);
+                WRITIT(__text + 5200 /* "There is no data: " */, 18);
 
                 if (at_value != 0)
                 {
                     _SpiceLib.ETCAL(from, etstr1, 64);
-                    WRITIT(Concat(_s1, 80).Add(_text + 5224 /* "  covering ET '" */, 15).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1);
-                    WRITIT(_text + 240 /* " " */, 1);
+                    WRITIT(Concat(__s1, 80).Add(__text + 5224 /* "  covering ET '" */, 15).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1);
+                    WRITIT(__text + 240 /* " " */, 1);
                 }
                 else if (fromto_value != 0)
                 {
                     _SpiceLib.ETCAL(from, etstr1, 64);
                     _SpiceLib.ETCAL(to, etstr2, 64);
-                    WRITIT(Concat(_s1, 158).Add(_text + 5240 /* "  covering from ET '" */, 20).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(_text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(_text + 4128 /* "'" */, 1).End(&_i1), _i1);
-                    WRITIT(_text + 240 /* " " */, 1);
+                    WRITIT(Concat(__s1, 158).Add(__text + 5240 /* "  covering from ET '" */, 20).Add(etstr1, _SpiceLib.RTRIM(etstr1, 64)).Add(__text + 5184 /* "' to ET '" */, 9).Add(etstr2, _SpiceLib.RTRIM(etstr2, 64)).Add(__text + 4128 /* "'" */, 1).End(&__i1), __i1);
+                    WRITIT(__text + 240 /* " " */, 1);
                 }
             }
 
@@ -3128,8 +3128,8 @@ public unsafe partial class BriefMain
 
             while (gap_value > 0)
             {
-                int _last9 = nobj_value;
-                for (i_value = gap_value + 1; i_value <= _last9; i_value += 1)
+                int __last9 = nobj_value;
+                for (i_value = gap_value + 1; i_value <= __last9; i_value += 1)
                 {
                     j_value = i_value - gap_value;
 
@@ -3179,12 +3179,12 @@ public unsafe partial class BriefMain
         //
         // Check out.
         //
-        _SpiceLib.CHKOUT(_text /* "BRIEF" */, 5);
+        _SpiceLib.CHKOUT(__text /* "BRIEF" */, 5);
 
         //
         // Return with success status.
         //
-        _SpiceLib.BYEBYE(_text + 5456 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 5456 /* "SUCCESS" */, 7);
         *end = end_value;
         *start = start_value;
         *savbeg = savbeg_value;
@@ -3229,14 +3229,14 @@ public unsafe partial class BriefMain
     private void _BRIEF_scoped()
     {
         // BRIEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BRIEF_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

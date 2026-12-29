@@ -214,7 +214,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int gt = 3;
         const int chr = 1;
         const int eq = 1;
@@ -229,11 +229,11 @@ public unsafe partial class SpiceLib
         int tree = 0;
         int tsize = 0;
         int leq = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int recptr_value = *recptr;
 
@@ -256,12 +256,12 @@ public unsafe partial class SpiceLib
 
         if (tsize > nrec)
         {
-            CHKIN(_text + 180672 /* "ZZEKERC1" */, 8);
-            SETMSG(_text + 180688 /* "Index size = # but column contains # records." */, 45);
-            ERRINT(_text + 992 /* "#" */, 1, &tsize);
-            ERRINT(_text + 992 /* "#" */, 1, &nrec);
-            SIGERR(_text + 180736 /* "SPICE(SIZEMISMATCH)" */, 19);
-            CHKOUT(_text + 180672 /* "ZZEKERC1" */, 8);
+            CHKIN(__text + 180672 /* "ZZEKERC1" */, 8);
+            SETMSG(__text + 180688 /* "Index size = # but column contains # records." */, 45);
+            ERRINT(__text + 992 /* "#" */, 1, &tsize);
+            ERRINT(__text + 992 /* "#" */, 1, &nrec);
+            SIGERR(__text + 180736 /* "SPICE(SIZEMISMATCH)" */, 19);
+            CHKOUT(__text + 180672 /* "ZZEKERC1" */, 8);
             return;
         }
 
@@ -292,7 +292,7 @@ public unsafe partial class SpiceLib
         //
         // Compare the input value to the smallest value in the column.
         //
-        if (ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, coldsc, &begptr, Arg(&_i2, 1), Arg(&_i3, chr), ckey, ckey_len, Arg(&_d1, 0.0), Arg(&_i4, 0), @null))
+        if (ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, coldsc, &begptr, Arg(&__i2, 1), Arg(&__i3, chr), ckey, ckey_len, Arg(&__d1, 0.0), Arg(&__i4, 0), @null))
         {
             //
             // The smallest entry of the column is greater than
@@ -304,7 +304,7 @@ public unsafe partial class SpiceLib
 
             return;
         }
-        else if (ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, coldsc, &begptr, Arg(&_i2, 1), Arg(&_i3, chr), ckey, ckey_len, Arg(&_d1, 0.0), Arg(&_i4, 0), @null) && (recptr_value < begptr))
+        else if (ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, coldsc, &begptr, Arg(&__i2, 1), Arg(&__i3, chr), ckey, ckey_len, Arg(&__d1, 0.0), Arg(&__i4, 0), @null) && (recptr_value < begptr))
         {
             //
             // The smallest entry of the column is greater than the input
@@ -323,7 +323,7 @@ public unsafe partial class SpiceLib
         //
         // Compare the input value to the greatest value in the column.
         //
-        if (ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, coldsc, &endptr, Arg(&_i2, 1), Arg(&_i3, chr), ckey, ckey_len, Arg(&_d1, 0.0), Arg(&_i4, 0), @null))
+        if (ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, coldsc, &endptr, Arg(&__i2, 1), Arg(&__i3, chr), ckey, ckey_len, Arg(&__d1, 0.0), Arg(&__i4, 0), @null))
         {
             //
             // The last element of the column is less than the
@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
 
             return;
         }
-        else if (ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, coldsc, &endptr, Arg(&_i2, 1), Arg(&_i3, chr), ckey, ckey_len, Arg(&_d1, 0.0), Arg(&_i4, 0), @null) && (endptr <= recptr_value))
+        else if (ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, coldsc, &endptr, Arg(&__i2, 1), Arg(&__i3, chr), ckey, ckey_len, Arg(&__d1, 0.0), Arg(&__i4, 0), @null) && (endptr <= recptr_value))
         {
             //
             // The last element of the column is less than or equal to the
@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
             // Determine the order relation between CKEY and the column
             // entry at record MIDPTR.
             //
-            if (ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, coldsc, &midptr, Arg(&_i2, 1), Arg(&_i3, chr), ckey, ckey_len, Arg(&_d1, 0.0), Arg(&_i4, 0), @null))
+            if (ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, coldsc, &midptr, Arg(&__i2, 1), Arg(&__i3, chr), ckey, ckey_len, Arg(&__d1, 0.0), Arg(&__i4, 0), @null))
             {
                 //
                 // The column element at record MIDPTR is less than
@@ -378,7 +378,7 @@ public unsafe partial class SpiceLib
                 //
                 leq = 1;
             }
-            else if (ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, coldsc, &midptr, Arg(&_i2, 1), Arg(&_i3, chr), ckey, ckey_len, Arg(&_d1, 0.0), Arg(&_i4, 0), @null))
+            else if (ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, coldsc, &midptr, Arg(&__i2, 1), Arg(&__i3, chr), ckey, ckey_len, Arg(&__d1, 0.0), Arg(&__i4, 0), @null))
             {
                 //
                 // The column entry's value matches CKEY.  We must

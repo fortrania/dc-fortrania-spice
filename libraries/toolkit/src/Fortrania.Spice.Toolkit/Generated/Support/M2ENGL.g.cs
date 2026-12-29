@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2ENGL()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        _state_M2ENGL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(16);
+        _state_M2ENGL = __state;
+        return __state;
     }
 
     // $Procedure      M2ENGL ( Determine if a word contains all letters)
@@ -179,17 +179,17 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int wrdlen = 32;
-        byte* _state = _state_M2ENGL;
-        if (_state == null)
+        byte* __state = _state_M2ENGL;
+        if (__state == null)
         {
-            _state = _load_M2ENGL();
+            __state = _load_M2ENGL();
         }
-        int* i = (int*)(_state + 0);
-        int* length = (int*)(_state + 4);
-        int* start = (int*)(_state + 8);
-        int* end = (int*)(_state + 12);
+        int* i = (int*)(__state + 0);
+        int* length = (int*)(__state + 4);
+        int* start = (int*)(__state + 8);
+        int* end = (int*)(__state + 12);
         int m2engl = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
@@ -210,7 +210,7 @@ public unsafe partial class Support
 
         while (m2engl != 0 && (i_value <= end_value))
         {
-            m2engl = ((int)(_text + 5128 /* "A" */)[0] <= (int)(word + i_value - 1)[0] && (int)(_text + 37304 /* "Z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(_text + 38136 /* "a" */)[0] <= (int)(word + i_value - 1)[0] && (int)(_text + 38144 /* "z" */)[0] >= (int)(word + i_value - 1)[0]) ? 1 : 0;
+            m2engl = ((int)(__text + 5128 /* "A" */)[0] <= (int)(word + i_value - 1)[0] && (int)(__text + 37304 /* "Z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(__text + 38136 /* "a" */)[0] <= (int)(word + i_value - 1)[0] && (int)(__text + 38144 /* "z" */)[0] >= (int)(word + i_value - 1)[0]) ? 1 : 0;
 
             i_value = i_value + 1;
         }

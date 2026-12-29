@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TOSTDO()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* first = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(8);
+        int* first = (int*)(__state + 4);
         first[0] = 1;
-        _state_TOSTDO = _state;
-        return _state;
+        _state_TOSTDO = __state;
+        return __state;
     }
 
     // $Procedure TOSTDO ( To Standard Output)
@@ -161,19 +161,19 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TOSTDO;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TOSTDO;
+        if (__state == null)
         {
-            _state = _load_TOSTDO();
+            __state = _load_TOSTDO();
         }
-        int* stdout = (int*)(_state + 0);
-        int* first = (int*)(_state + 4);
+        int* stdout = (int*)(__state + 0);
+        int* first = (int*)(__state + 4);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         if (first_value != 0)
         {
-            STDIO(_text + 71128 /* "STDOUT" */, 6, stdout);
+            STDIO(__text + 71128 /* "STDOUT" */, 6, stdout);
             first_value = 0;
         }
 

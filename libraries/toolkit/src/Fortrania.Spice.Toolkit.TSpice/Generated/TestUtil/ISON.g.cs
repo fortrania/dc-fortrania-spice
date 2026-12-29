@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ISON()
     {
-        byte* _state = _stateMemory.Allocate(7208);
-        int* ovflow = (int*)(_state + 6400);
+        byte* __state = _stateMemory.Allocate(7208);
+        int* ovflow = (int*)(__state + 6400);
         ovflow[0] = 200;
-        _state_ISON = _state;
-        return _state;
+        _state_ISON = __state;
+        return __state;
     }
 
     // $Procedure   ISON ( Determine whether a system is on or off )
@@ -231,14 +231,14 @@ public unsafe partial class TestUtil
 
 
         const bool on = true;
-        byte* _state = _state_ISON;
-        if (_state == null)
+        byte* __state = _state_ISON;
+        if (__state == null)
         {
-            _state = _load_ISON();
+            __state = _load_ISON();
         }
-        byte* systms = _state + 0;
-        int* nsys = (int*)(_state + 6404);
-        int* state = (int*)(_state + 6408);
+        byte* systms = __state + 0;
+        int* nsys = (int*)(__state + 6404);
+        int* state = (int*)(__state + 6408);
         int ison = 0;
         int i = 0;
         i = _SpiceLib.ISRCHC(system, system_len, nsys, systms, 32);
@@ -258,14 +258,14 @@ public unsafe partial class TestUtil
     public bool ISOFF(byte* system, int system_len)
     {
         const bool off = false;
-        byte* _state = _state_ISON;
-        if (_state == null)
+        byte* __state = _state_ISON;
+        if (__state == null)
         {
-            _state = _load_ISON();
+            __state = _load_ISON();
         }
-        byte* systms = _state + 0;
-        int* nsys = (int*)(_state + 6404);
-        int* state = (int*)(_state + 6408);
+        byte* systms = __state + 0;
+        int* nsys = (int*)(__state + 6404);
+        int* state = (int*)(__state + 6408);
         int isoff = 0;
         int i = 0;
         i = _SpiceLib.ISRCHC(system, system_len, nsys, systms, 32);
@@ -286,15 +286,15 @@ public unsafe partial class TestUtil
     {
         const int maxsys = 200;
         const bool on = true;
-        byte* _state = _state_ISON;
-        if (_state == null)
+        byte* __state = _state_ISON;
+        if (__state == null)
         {
-            _state = _load_ISON();
+            __state = _load_ISON();
         }
-        byte* systms = _state + 0;
-        int* ovflow = (int*)(_state + 6400);
-        int* nsys = (int*)(_state + 6404);
-        int* state = (int*)(_state + 6408);
+        byte* systms = __state + 0;
+        int* ovflow = (int*)(__state + 6400);
+        int* nsys = (int*)(__state + 6404);
+        int* state = (int*)(__state + 6408);
         int seton = 0;
         int i = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -351,15 +351,15 @@ public unsafe partial class TestUtil
     {
         const int maxsys = 200;
         const bool off = false;
-        byte* _state = _state_ISON;
-        if (_state == null)
+        byte* __state = _state_ISON;
+        if (__state == null)
         {
-            _state = _load_ISON();
+            __state = _load_ISON();
         }
-        byte* systms = _state + 0;
-        int* ovflow = (int*)(_state + 6400);
-        int* nsys = (int*)(_state + 6404);
-        int* state = (int*)(_state + 6408);
+        byte* systms = __state + 0;
+        int* ovflow = (int*)(__state + 6400);
+        int* nsys = (int*)(__state + 6404);
+        int* state = (int*)(__state + 6408);
         int setoff = 0;
         int i = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */

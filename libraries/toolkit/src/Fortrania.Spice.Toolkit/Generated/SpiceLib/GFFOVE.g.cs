@@ -1508,15 +1508,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool cstep = false;
         const double step = 1.0;
         double finish = 0;
         double start = 0;
         int count = 0;
         int i = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bail_value = *bail;
 
@@ -1528,34 +1528,34 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 69992 /* "GFFOVE" */, 6);
+        CHKIN(__text + 69992 /* "GFFOVE" */, 6);
 
         //
         // Check the result window's size.
         //
         if (SIZED(result) < 2)
         {
-            SETMSG(_text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
-            CHKOUT(_text + 69992 /* "GFFOVE" */, 6);
+            SETMSG(__text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
+            CHKOUT(__text + 69992 /* "GFFOVE" */, 6);
             return;
         }
 
         //
         // Empty the RESULT window.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Check the convergence tolerance.
         //
         if (*tol <= 0.0)
         {
-            SETMSG(_text + 70056 /* "Tolerance must be positive but was #." */, 37);
-            ERRDP(_text + 992 /* "#" */, 1, tol);
-            SIGERR(_text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
-            CHKOUT(_text + 69992 /* "GFFOVE" */, 6);
+            SETMSG(__text + 70056 /* "Tolerance must be positive but was #." */, 37);
+            ERRDP(__text + 992 /* "#" */, 1, tol);
+            SIGERR(__text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
+            CHKOUT(__text + 69992 /* "GFFOVE" */, 6);
             return;
         }
 
@@ -1575,7 +1575,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 69992 /* "GFFOVE" */, 6);
+            CHKOUT(__text + 69992 /* "GFFOVE" */, 6);
             return;
         }
 
@@ -1584,7 +1584,7 @@ public unsafe partial class SpiceLib
         //
         if (*rpt != 0)
         {
-            udrepi(_context.SuspendCallScope(udrepi_target), cnfine, _text + 70120 /* "Target visibility search " */, 25, _text + 69392 /* "done." */, 5);
+            udrepi(_context.SuspendCallScope(udrepi_target), cnfine, __text + 70120 /* "Target visibility search " */, 25, __text + 69392 /* "done." */, 5);
             _context.ResumeCallScope();
         }
 
@@ -1593,8 +1593,8 @@ public unsafe partial class SpiceLib
         //
         count = WNCARD(cnfine);
 
-        int _last1 = count;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = count;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Retrieve the bounds for the Ith interval of the confinement
@@ -1603,12 +1603,12 @@ public unsafe partial class SpiceLib
             //
             WNFETD(cnfine, &i, &start, &finish);
 
-            ZZGFSOLV(&_GFFOVE_passes_ZZGFFVST, this, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&_i1, cstep ? 1 : 0), Arg(&_d1, step), &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, result);
+            ZZGFSOLV(&_GFFOVE_passes_ZZGFFVST, this, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&__i1, cstep ? 1 : 0), Arg(&__d1, step), &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, result);
             bail_value = *bail;
 
             if (FAILED())
             {
-                CHKOUT(_text + 69992 /* "GFFOVE" */, 6);
+                CHKOUT(__text + 69992 /* "GFFOVE" */, 6);
                 return;
             }
 
@@ -1623,7 +1623,7 @@ public unsafe partial class SpiceLib
                     // An interrupt has been issued. Return now regardless of
                     // whether the search has been completed.
                     //
-                    CHKOUT(_text + 69992 /* "GFFOVE" */, 6);
+                    CHKOUT(__text + 69992 /* "GFFOVE" */, 6);
                     return;
                 }
             }
@@ -1638,7 +1638,7 @@ public unsafe partial class SpiceLib
             _context.ResumeCallScope();
         }
 
-        CHKOUT(_text + 69992 /* "GFFOVE" */, 6);
+        CHKOUT(__text + 69992 /* "GFFOVE" */, 6);
         return;
     }
 }

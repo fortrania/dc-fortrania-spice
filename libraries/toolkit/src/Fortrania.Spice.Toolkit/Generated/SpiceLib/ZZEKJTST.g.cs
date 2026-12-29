@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKJTST()
     {
-        byte* _state = _stateMemory.Allocate(32200);
-        _state_ZZEKJTST = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(32200);
+        _state_ZZEKJTST = __state;
+        return __state;
     }
 
     // $Procedure  ZZEKJTST  ( Test join candidates )
@@ -213,10 +213,10 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 183120 /* "ZZEKJTST" */, 8);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 183120 /* "ZZEKJTST" */, 8);
+        byte* __text = _textBlock;
+        CHKIN(__text + 183120 /* "ZZEKJTST" */, 8);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 183120 /* "ZZEKJTST" */, 8);
 
         return;
     }
@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKJPRP  ( Prepare join condition test )
     public void ZZEKJPRP(int* segvec, int* jbase1, int* nt1, int* rb1, int* nr1, int* jbase2, int* nt2, int* rb2, int* nr2, int* njcnst, int* active, int* cpidx1, int* clidx1, int* elts1, int* ops, int* cpidx2, int* clidx2, int* elts2, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int empty = 4;
         const int sdscsz = 24;
         const int cdscsz = 11;
@@ -239,67 +239,67 @@ public unsafe partial class SpiceLib
         const int jsvbas = 4;
         const int jszidx = 1;
         const int eqasnd = 0;
-        byte* _state = _state_ZZEKJTST;
-        if (_state == null)
+        byte* __state = _state_ZZEKJTST;
+        if (__state == null)
         {
-            _state = _load_ZZEKJTST();
+            __state = _load_ZZEKJTST();
         }
-        int* @base = (int*)(_state + 4);
-        int* @case = (int*)(_state + 8);
-        int* cnstr = (int*)(_state + 12);
-        int* dtptr = (int*)(_state + 16);
-        int* i = (int*)(_state + 20);
-        int* j = (int*)(_state + 24);
-        int* jbase = (int*)(_state + 28);
-        int* k = (int*)(_state + 32);
-        int* lbase = (int*)(_state + 36);
-        int* lcol = (int*)(_state + 40);
-        int* lcur = (int*)(_state + 44);
-        int* ldscrs = (int*)(_state + 48);
-        int* lelt = (int*)(_state + 4448);
-        int* lhans = (int*)(_state + 4852);
-        int* locact = (int*)(_state + 5252);
-        int* lovbas = (int*)(_state + 5652);
-        int* lptr = (int*)(_state + 5656);
-        int* lsdsc = (int*)(_state + 6068);
-        int* lseg = (int*)(_state + 15668);
-        int* ltab = (int*)(_state + 15672);
-        int* minirv = (int*)(_state + 15676);
-        int* nr = (int*)(_state + 15688);
-        int* nt = (int*)(_state + 15692);
-        int* nt3 = (int*)(_state + 15696);
-        int* rb = (int*)(_state + 15700);
-        int* rbase = (int*)(_state + 15704);
-        int* rcol = (int*)(_state + 15708);
-        int* rdscrs = (int*)(_state + 15712);
-        int* relt = (int*)(_state + 20112);
-        int* rhans = (int*)(_state + 20516);
-        int* rovbas = (int*)(_state + 20916);
-        int* rptr = (int*)(_state + 20920);
-        int* rsdsc = (int*)(_state + 21332);
-        int* rseg = (int*)(_state + 30932);
-        int* rtab = (int*)(_state + 30936);
-        int* svbas1 = (int*)(_state + 30940);
-        int* svbas2 = (int*)(_state + 30944);
-        int* svcp1 = (int*)(_state + 30948);
-        int* svcp2 = (int*)(_state + 31348);
-        int* svops = (int*)(_state + 31748);
-        int* svncon = (int*)(_state + 32148);
-        int* svnr1 = (int*)(_state + 32152);
-        int* svnr2 = (int*)(_state + 32156);
-        int* svnt1 = (int*)(_state + 32160);
-        int* svnt2 = (int*)(_state + 32164);
-        int* svrb1 = (int*)(_state + 32168);
-        int* svrb2 = (int*)(_state + 32172);
-        int* tab = (int*)(_state + 32176);
-        int* top = (int*)(_state + 32180);
-        int* done = (int*)(_state + 32184);
-        int* fnd = (int*)(_state + 32188);
-        int* lsmall = (int*)(_state + 32192);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int* @base = (int*)(__state + 4);
+        int* @case = (int*)(__state + 8);
+        int* cnstr = (int*)(__state + 12);
+        int* dtptr = (int*)(__state + 16);
+        int* i = (int*)(__state + 20);
+        int* j = (int*)(__state + 24);
+        int* jbase = (int*)(__state + 28);
+        int* k = (int*)(__state + 32);
+        int* lbase = (int*)(__state + 36);
+        int* lcol = (int*)(__state + 40);
+        int* lcur = (int*)(__state + 44);
+        int* ldscrs = (int*)(__state + 48);
+        int* lelt = (int*)(__state + 4448);
+        int* lhans = (int*)(__state + 4852);
+        int* locact = (int*)(__state + 5252);
+        int* lovbas = (int*)(__state + 5652);
+        int* lptr = (int*)(__state + 5656);
+        int* lsdsc = (int*)(__state + 6068);
+        int* lseg = (int*)(__state + 15668);
+        int* ltab = (int*)(__state + 15672);
+        int* minirv = (int*)(__state + 15676);
+        int* nr = (int*)(__state + 15688);
+        int* nt = (int*)(__state + 15692);
+        int* nt3 = (int*)(__state + 15696);
+        int* rb = (int*)(__state + 15700);
+        int* rbase = (int*)(__state + 15704);
+        int* rcol = (int*)(__state + 15708);
+        int* rdscrs = (int*)(__state + 15712);
+        int* relt = (int*)(__state + 20112);
+        int* rhans = (int*)(__state + 20516);
+        int* rovbas = (int*)(__state + 20916);
+        int* rptr = (int*)(__state + 20920);
+        int* rsdsc = (int*)(__state + 21332);
+        int* rseg = (int*)(__state + 30932);
+        int* rtab = (int*)(__state + 30936);
+        int* svbas1 = (int*)(__state + 30940);
+        int* svbas2 = (int*)(__state + 30944);
+        int* svcp1 = (int*)(__state + 30948);
+        int* svcp2 = (int*)(__state + 31348);
+        int* svops = (int*)(__state + 31748);
+        int* svncon = (int*)(__state + 32148);
+        int* svnr1 = (int*)(__state + 32152);
+        int* svnr2 = (int*)(__state + 32156);
+        int* svnt1 = (int*)(__state + 32160);
+        int* svnt2 = (int*)(__state + 32164);
+        int* svrb1 = (int*)(__state + 32168);
+        int* svrb2 = (int*)(__state + 32172);
+        int* tab = (int*)(__state + 32176);
+        int* top = (int*)(__state + 32180);
+        int* done = (int*)(__state + 32184);
+        int* fnd = (int*)(__state + 32188);
+        int* lsmall = (int*)(__state + 32192);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int jbase1_value = *jbase1;
         int nt1_value = *nt1;
@@ -647,7 +647,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 183136 /* "ZZEKJPRP" */, 8);
+        CHKIN(__text + 183136 /* "ZZEKJPRP" */, 8);
 
         //
         // We don't validate the inputs; these must be checked by ZZEKJOIN,
@@ -660,7 +660,7 @@ public unsafe partial class SpiceLib
         {
             @case_value = empty;
 
-            CHKOUT(_text + 183136 /* "ZZEKJPRP" */, 8);
+            CHKOUT(__text + 183136 /* "ZZEKJPRP" */, 8);
             *@base = @base_value;
             *@case = @case_value;
             *cnstr = cnstr_value;
@@ -692,8 +692,8 @@ public unsafe partial class SpiceLib
         // Create handle, segment base, and column descriptor
         // arrays for both sides of each active relational constraint.
         //
-        int _last1 = njcnst_value;
-        for (j_value = 1; j_value <= _last1; j_value += 1)
+        int __last1 = njcnst_value;
+        for (j_value = 1; j_value <= __last1; j_value += 1)
         {
             if (active[j_value - 1] != 0)
             {
@@ -704,30 +704,30 @@ public unsafe partial class SpiceLib
                 lhans[j_value - 1] = sthan[lseg_value - 1];
                 rhans[j_value - 1] = sthan[rseg_value - 1];
 
-                MOVEI(&stsdsc[lseg_value * 24 - 24], Arg(&_i1, sdscsz), &lsdsc[j_value * 24 - 24]);
-                MOVEI(&stsdsc[rseg_value * 24 - 24], Arg(&_i1, sdscsz), &rsdsc[j_value * 24 - 24]);
+                MOVEI(&stsdsc[lseg_value * 24 - 24], Arg(&__i1, sdscsz), &lsdsc[j_value * 24 - 24]);
+                MOVEI(&stsdsc[rseg_value * 24 - 24], Arg(&__i1, sdscsz), &rsdsc[j_value * 24 - 24]);
 
                 dtptr_value = stdtpt[lseg_value - 1];
 
-                int _last2 = clidx1[j_value - 1];
-                for (k_value = 2; k_value <= _last2; k_value += 1)
+                int __last2 = clidx1[j_value - 1];
+                for (k_value = 2; k_value <= __last2; k_value += 1)
                 {
                     *dtptr = dtptr_value;
                     dtptr_value = LNKNXT(dtptr, dtpool);
                 }
 
-                MOVEI(&dtdscs[dtptr_value * 11 - 11], Arg(&_i1, cdscsz), &ldscrs[j_value * 11 - 11]);
+                MOVEI(&dtdscs[dtptr_value * 11 - 11], Arg(&__i1, cdscsz), &ldscrs[j_value * 11 - 11]);
 
                 dtptr_value = stdtpt[rseg_value - 1];
 
-                int _last3 = clidx2[j_value - 1];
-                for (k_value = 2; k_value <= _last3; k_value += 1)
+                int __last3 = clidx2[j_value - 1];
+                for (k_value = 2; k_value <= __last3; k_value += 1)
                 {
                     *dtptr = dtptr_value;
                     dtptr_value = LNKNXT(dtptr, dtpool);
                 }
 
-                MOVEI(&dtdscs[dtptr_value * 11 - 11], Arg(&_i1, cdscsz), &rdscrs[j_value * 11 - 11]);
+                MOVEI(&dtdscs[dtptr_value * 11 - 11], Arg(&__i1, cdscsz), &rdscrs[j_value * 11 - 11]);
             }
         }
 
@@ -866,20 +866,20 @@ public unsafe partial class SpiceLib
             *svrb1 = rb_value;
             *svnr1 = nr_value;
 
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 0));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 0));
             *nr = nr_value;
-            ZZEKSPSH(Arg(&_i1, 1), nr);
+            ZZEKSPSH(Arg(&__i1, 1), nr);
             nr_value = *nr;
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 1));
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 1));
-            ZZEKSPSH(Arg(&_i1, 1), &segvec[ltab_value - 1]);
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 7));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 1));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 1));
+            ZZEKSPSH(Arg(&__i1, 1), &segvec[ltab_value - 1]);
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 7));
             *nr = nr_value;
-            ZZEKSPSH(Arg(&_i1, 1), nr);
+            ZZEKSPSH(Arg(&__i1, 1), nr);
             nr_value = *nr;
 
-            int _last4 = nr_value;
-            for (i_value = 1; i_value <= _last4; i_value += 1)
+            int __last4 = nr_value;
+            for (i_value = 1; i_value <= __last4; i_value += 1)
             {
                 //
                 // Grab the row pointer in position TAB from the Ith row
@@ -888,7 +888,7 @@ public unsafe partial class SpiceLib
                 //
                 @base_value = jbase_value + rb_value + (i_value - 1) * (nt_value + 1);
 
-                ZZEKSRD(Arg(&_i1, @base_value + tab_value), Arg(&_i2, @base_value + tab_value), minirv);
+                ZZEKSRD(Arg(&__i1, @base_value + tab_value), Arg(&__i2, @base_value + tab_value), minirv);
 
                 //
                 // Fill in the segment vector pointer for the new very
@@ -899,13 +899,13 @@ public unsafe partial class SpiceLib
                 //
                 // Append to the join row set under construction.
                 //
-                ZZEKSPSH(Arg(&_i1, 2), minirv);
+                ZZEKSPSH(Arg(&__i1, 2), minirv);
             }
 
             ZZEKSTOP(top);
-            ZZEKSUPD(Arg(&_i1, *lbase + jszidx), Arg(&_i2, *lbase + jszidx), Arg(&_i3, *top - *lbase));
+            ZZEKSUPD(Arg(&__i1, *lbase + jszidx), Arg(&__i2, *lbase + jszidx), Arg(&__i3, *top - *lbase));
 
-            ZZEKJSRT(Arg(&_i1, 1), lbase, Arg(&_i2, 1), Arg(&_i3, 1), lcol, lelt, Arg(&_i4, eqasnd), sthan, stsdsc, stdtpt, dtpool, dtdscs, lovbas);
+            ZZEKJSRT(Arg(&__i1, 1), lbase, Arg(&__i2, 1), Arg(&__i3, 1), lcol, lelt, Arg(&__i4, eqasnd), sthan, stsdsc, stdtpt, dtpool, dtdscs, lovbas);
 
             //
             // Produce an order vector for the column on the right side of
@@ -951,20 +951,20 @@ public unsafe partial class SpiceLib
             *svrb2 = rb_value;
             *svnr2 = nr_value;
 
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 0));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 0));
             *nr = nr_value;
-            ZZEKSPSH(Arg(&_i1, 1), nr);
+            ZZEKSPSH(Arg(&__i1, 1), nr);
             nr_value = *nr;
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 1));
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 1));
-            ZZEKSPSH(Arg(&_i1, 1), &segvec[rtab_value - 1]);
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 7));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 1));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 1));
+            ZZEKSPSH(Arg(&__i1, 1), &segvec[rtab_value - 1]);
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 7));
             *nr = nr_value;
-            ZZEKSPSH(Arg(&_i1, 1), nr);
+            ZZEKSPSH(Arg(&__i1, 1), nr);
             nr_value = *nr;
 
-            int _last5 = nr_value;
-            for (i_value = 1; i_value <= _last5; i_value += 1)
+            int __last5 = nr_value;
+            for (i_value = 1; i_value <= __last5; i_value += 1)
             {
                 //
                 // Grab the row pointer in position TAB from the Ith row
@@ -973,7 +973,7 @@ public unsafe partial class SpiceLib
                 //
                 @base_value = jbase_value + rb_value + (i_value - 1) * (nt_value + 1);
 
-                ZZEKSRD(Arg(&_i1, @base_value + tab_value), Arg(&_i2, @base_value + tab_value), minirv);
+                ZZEKSRD(Arg(&__i1, @base_value + tab_value), Arg(&__i2, @base_value + tab_value), minirv);
 
                 //
                 // Fill in the segment vector pointer for the new very
@@ -984,20 +984,20 @@ public unsafe partial class SpiceLib
                 //
                 // Append to the join row set under construction.
                 //
-                ZZEKSPSH(Arg(&_i1, 2), minirv);
+                ZZEKSPSH(Arg(&__i1, 2), minirv);
             }
 
             ZZEKSTOP(top);
-            ZZEKSUPD(Arg(&_i1, *rbase + jszidx), Arg(&_i2, *rbase + jszidx), Arg(&_i3, *top - *rbase));
+            ZZEKSUPD(Arg(&__i1, *rbase + jszidx), Arg(&__i2, *rbase + jszidx), Arg(&__i3, *top - *rbase));
 
-            ZZEKJSRT(Arg(&_i1, 1), rbase, Arg(&_i2, 1), Arg(&_i3, 1), rcol, relt, Arg(&_i4, eqasnd), sthan, stsdsc, stdtpt, dtpool, dtdscs, rovbas);
+            ZZEKJSRT(Arg(&__i1, 1), rbase, Arg(&__i2, 1), Arg(&__i3, 1), rcol, relt, Arg(&__i4, eqasnd), sthan, stsdsc, stdtpt, dtpool, dtdscs, rovbas);
 
             //
             // Keep a local copy of the active constraint flags, deactivating
             // the distinguished one.
             //
-            int _last6 = njcnst_value;
-            for (i_value = 1; i_value <= _last6; i_value += 1)
+            int __last6 = njcnst_value;
+            for (i_value = 1; i_value <= __last6; i_value += 1)
             {
                 locact[i_value - 1] = active[i_value - 1] != 0 ? 1 : 0;
             }
@@ -1009,8 +1009,8 @@ public unsafe partial class SpiceLib
             //
             // This is the `no luck' case.  Save all of the constraints.
             //
-            int _last7 = njcnst_value;
-            for (i_value = 1; i_value <= _last7; i_value += 1)
+            int __last7 = njcnst_value;
+            for (i_value = 1; i_value <= __last7; i_value += 1)
             {
                 locact[i_value - 1] = active[i_value - 1] != 0 ? 1 : 0;
             }
@@ -1044,8 +1044,8 @@ public unsafe partial class SpiceLib
         //
         svncon_value = njcnst_value;
 
-        int _last8 = svncon_value;
-        for (i_value = 1; i_value <= _last8; i_value += 1)
+        int __last8 = svncon_value;
+        for (i_value = 1; i_value <= __last8; i_value += 1)
         {
             svcp1[i_value - 1] = cpidx1[i_value - 1];
             svops[i_value - 1] = ops[i_value - 1];
@@ -1062,7 +1062,7 @@ public unsafe partial class SpiceLib
         *rptr = 1;
         *done = 0;
 
-        CHKOUT(_text + 183136 /* "ZZEKJPRP" */, 8);
+        CHKOUT(__text + 183136 /* "ZZEKJPRP" */, 8);
         *@base = @base_value;
         *@case = @case_value;
         *cnstr = cnstr_value;
@@ -1092,59 +1092,59 @@ public unsafe partial class SpiceLib
         const int lt = 5;
         const int eq = 1;
         const int noneq = 2;
-        byte* _state = _state_ZZEKJTST;
-        if (_state == null)
+        byte* __state = _state_ZZEKJTST;
+        if (__state == null)
         {
-            _state = _load_ZZEKJTST();
+            __state = _load_ZZEKJTST();
         }
-        int* addrss = (int*)(_state + 0);
-        int* @case = (int*)(_state + 8);
-        int* cnstr = (int*)(_state + 12);
-        int* j = (int*)(_state + 24);
-        int* k = (int*)(_state + 32);
-        int* lbase = (int*)(_state + 36);
-        int* lcur = (int*)(_state + 44);
-        int* ldscrs = (int*)(_state + 48);
-        int* lelt = (int*)(_state + 4448);
-        int* lelts = (int*)(_state + 4452);
-        int* lhans = (int*)(_state + 4852);
-        int* locact = (int*)(_state + 5252);
-        int* lovbas = (int*)(_state + 5652);
-        int* lptr = (int*)(_state + 5656);
-        int* lrow = (int*)(_state + 5660);
-        int* lrows = (int*)(_state + 5664);
-        int* lrvidx = (int*)(_state + 6064);
-        int* lsdsc = (int*)(_state + 6068);
-        int* ltab = (int*)(_state + 15672);
-        int* offset = (int*)(_state + 15684);
-        int* rbase = (int*)(_state + 15704);
-        int* rdscrs = (int*)(_state + 15712);
-        int* relt = (int*)(_state + 20112);
-        int* relts = (int*)(_state + 20116);
-        int* rhans = (int*)(_state + 20516);
-        int* rovbas = (int*)(_state + 20916);
-        int* rptr = (int*)(_state + 20920);
-        int* rrow = (int*)(_state + 20924);
-        int* rrows = (int*)(_state + 20928);
-        int* rrvidx = (int*)(_state + 21328);
-        int* rsdsc = (int*)(_state + 21332);
-        int* rtab = (int*)(_state + 30936);
-        int* svbas1 = (int*)(_state + 30940);
-        int* svbas2 = (int*)(_state + 30944);
-        int* svcp1 = (int*)(_state + 30948);
-        int* svcp2 = (int*)(_state + 31348);
-        int* svops = (int*)(_state + 31748);
-        int* svncon = (int*)(_state + 32148);
-        int* svnr1 = (int*)(_state + 32152);
-        int* svnr2 = (int*)(_state + 32156);
-        int* svnt1 = (int*)(_state + 32160);
-        int* svnt2 = (int*)(_state + 32164);
-        int* svrb1 = (int*)(_state + 32168);
-        int* svrb2 = (int*)(_state + 32172);
-        int* done = (int*)(_state + 32184);
-        int* lsmall = (int*)(_state + 32192);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* addrss = (int*)(__state + 0);
+        int* @case = (int*)(__state + 8);
+        int* cnstr = (int*)(__state + 12);
+        int* j = (int*)(__state + 24);
+        int* k = (int*)(__state + 32);
+        int* lbase = (int*)(__state + 36);
+        int* lcur = (int*)(__state + 44);
+        int* ldscrs = (int*)(__state + 48);
+        int* lelt = (int*)(__state + 4448);
+        int* lelts = (int*)(__state + 4452);
+        int* lhans = (int*)(__state + 4852);
+        int* locact = (int*)(__state + 5252);
+        int* lovbas = (int*)(__state + 5652);
+        int* lptr = (int*)(__state + 5656);
+        int* lrow = (int*)(__state + 5660);
+        int* lrows = (int*)(__state + 5664);
+        int* lrvidx = (int*)(__state + 6064);
+        int* lsdsc = (int*)(__state + 6068);
+        int* ltab = (int*)(__state + 15672);
+        int* offset = (int*)(__state + 15684);
+        int* rbase = (int*)(__state + 15704);
+        int* rdscrs = (int*)(__state + 15712);
+        int* relt = (int*)(__state + 20112);
+        int* relts = (int*)(__state + 20116);
+        int* rhans = (int*)(__state + 20516);
+        int* rovbas = (int*)(__state + 20916);
+        int* rptr = (int*)(__state + 20920);
+        int* rrow = (int*)(__state + 20924);
+        int* rrows = (int*)(__state + 20928);
+        int* rrvidx = (int*)(__state + 21328);
+        int* rsdsc = (int*)(__state + 21332);
+        int* rtab = (int*)(__state + 30936);
+        int* svbas1 = (int*)(__state + 30940);
+        int* svbas2 = (int*)(__state + 30944);
+        int* svcp1 = (int*)(__state + 30948);
+        int* svcp2 = (int*)(__state + 31348);
+        int* svops = (int*)(__state + 31748);
+        int* svncon = (int*)(__state + 32148);
+        int* svnr1 = (int*)(__state + 32152);
+        int* svnr2 = (int*)(__state + 32156);
+        int* svnt1 = (int*)(__state + 32160);
+        int* svnt2 = (int*)(__state + 32164);
+        int* svrb1 = (int*)(__state + 32168);
+        int* svrb2 = (int*)(__state + 32172);
+        int* done = (int*)(__state + 32184);
+        int* lsmall = (int*)(__state + 32192);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1359,9 +1359,9 @@ public unsafe partial class SpiceLib
                 // numbers in the join columns for each order vector in our
                 // mini-join row sets that we created for sorting.
                 //
-                ZZEKSRD(Arg(&_i1, lovbas_value + lcur_value), Arg(&_i2, lovbas_value + lcur_value), lrvidx);
+                ZZEKSRD(Arg(&__i1, lovbas_value + lcur_value), Arg(&__i2, lovbas_value + lcur_value), lrvidx);
                 lrvidx_value = *lrvidx;
-                ZZEKSRD(Arg(&_i1, rovbas_value + rptr_value), Arg(&_i2, rovbas_value + rptr_value), rrvidx);
+                ZZEKSRD(Arg(&__i1, rovbas_value + rptr_value), Arg(&__i2, rovbas_value + rptr_value), rrvidx);
                 rrvidx_value = *rrvidx;
 
                 *addrss = lbase_value + 7 + 2 * (lrvidx_value - 1) + 1;
@@ -1374,7 +1374,7 @@ public unsafe partial class SpiceLib
                 // Compare column entries, and advance the pointers as
                 // required.
                 //
-                if (ZZEKRCMP(Arg(&_i1, lt), Arg(&_i2, 1), &lhans[cnstr_value - 1], &lsdsc[cnstr_value * 24 - 24], &ldscrs[cnstr_value * 11 - 11], lrow, lelt, &rhans[cnstr_value - 1], &rsdsc[cnstr_value * 24 - 24], &rdscrs[cnstr_value * 11 - 11], rrow, relt))
+                if (ZZEKRCMP(Arg(&__i1, lt), Arg(&__i2, 1), &lhans[cnstr_value - 1], &lsdsc[cnstr_value * 24 - 24], &ldscrs[cnstr_value * 11 - 11], lrow, lelt, &rhans[cnstr_value - 1], &rsdsc[cnstr_value * 24 - 24], &rdscrs[cnstr_value * 11 - 11], rrow, relt))
                 {
                     //
                     //
@@ -1391,7 +1391,7 @@ public unsafe partial class SpiceLib
                         done_value = 1;
                     }
                 }
-                else if (ZZEKRCMP(Arg(&_i1, eq), Arg(&_i2, 1), &lhans[cnstr_value - 1], &lsdsc[cnstr_value * 24 - 24], &ldscrs[cnstr_value * 11 - 11], lrow, lelt, &rhans[cnstr_value - 1], &rsdsc[cnstr_value * 24 - 24], &rdscrs[cnstr_value * 11 - 11], rrow, relt))
+                else if (ZZEKRCMP(Arg(&__i1, eq), Arg(&__i2, 1), &lhans[cnstr_value - 1], &lsdsc[cnstr_value * 24 - 24], &ldscrs[cnstr_value * 11 - 11], lrow, lelt, &rhans[cnstr_value - 1], &rsdsc[cnstr_value * 24 - 24], &rdscrs[cnstr_value * 11 - 11], rrow, relt))
                 {
                     //
                     //
@@ -1417,18 +1417,18 @@ public unsafe partial class SpiceLib
 
                     offset_value = svrb1_value + (lrvidx_value - 1) * (svnt1_value + 1);
 
-                    ZZEKSRD(Arg(&_i1, svbas1_value + offset_value + 1), Arg(&_i2, svbas1_value + offset_value + svnt1_value), &rowvec[j_value - 1]);
+                    ZZEKSRD(Arg(&__i1, svbas1_value + offset_value + 1), Arg(&__i2, svbas1_value + offset_value + svnt1_value), &rowvec[j_value - 1]);
 
                     offset_value = svrb2_value + (rrvidx_value - 1) * (svnt2_value + 1);
 
-                    ZZEKSRD(Arg(&_i1, svbas2_value + offset_value + 1), Arg(&_i2, svbas2_value + offset_value + svnt2_value), &rowvec[k_value - 1]);
+                    ZZEKSRD(Arg(&__i1, svbas2_value + offset_value + 1), Arg(&__i2, svbas2_value + offset_value + svnt2_value), &rowvec[k_value - 1]);
 
                     //
                     // Create row arrays for both sides of each active
                     // relational constraint.
                     //
-                    int _last1 = svncon_value;
-                    for (j_value = 1; j_value <= _last1; j_value += 1)
+                    int __last1 = svncon_value;
+                    for (j_value = 1; j_value <= __last1; j_value += 1)
                     {
                         if (locact[j_value - 1] != 0)
                         {
@@ -1515,9 +1515,9 @@ public unsafe partial class SpiceLib
                 // numbers in the join columns for each order vector in our
                 // mini-join row sets that we created for sorting.
                 //
-                ZZEKSRD(Arg(&_i1, lovbas_value + lptr_value), Arg(&_i2, lovbas_value + lptr_value), lrvidx);
+                ZZEKSRD(Arg(&__i1, lovbas_value + lptr_value), Arg(&__i2, lovbas_value + lptr_value), lrvidx);
                 lrvidx_value = *lrvidx;
-                ZZEKSRD(Arg(&_i1, rovbas_value + rptr_value), Arg(&_i2, rovbas_value + rptr_value), rrvidx);
+                ZZEKSRD(Arg(&__i1, rovbas_value + rptr_value), Arg(&__i2, rovbas_value + rptr_value), rrvidx);
                 rrvidx_value = *rrvidx;
 
                 *addrss = lbase_value + 7 + 2 * (lrvidx_value - 1) + 1;
@@ -1530,7 +1530,7 @@ public unsafe partial class SpiceLib
                 // Compare column entries, and advance the pointers as
                 // required.
                 //
-                if (ZZEKRCMP(&svops[cnstr_value - 1], Arg(&_i1, 1), &lhans[cnstr_value - 1], &lsdsc[cnstr_value * 24 - 24], &ldscrs[cnstr_value * 11 - 11], lrow, lelt, &rhans[cnstr_value - 1], &rsdsc[cnstr_value * 24 - 24], &rdscrs[cnstr_value * 11 - 11], rrow, relt))
+                if (ZZEKRCMP(&svops[cnstr_value - 1], Arg(&__i1, 1), &lhans[cnstr_value - 1], &lsdsc[cnstr_value * 24 - 24], &ldscrs[cnstr_value * 11 - 11], lrow, lelt, &rhans[cnstr_value - 1], &rsdsc[cnstr_value * 24 - 24], &rdscrs[cnstr_value * 11 - 11], rrow, relt))
                 {
                     //
                     //
@@ -1556,18 +1556,18 @@ public unsafe partial class SpiceLib
 
                     offset_value = svrb1_value + (lrvidx_value - 1) * (svnt1_value + 1);
 
-                    ZZEKSRD(Arg(&_i1, svbas1_value + offset_value + 1), Arg(&_i2, svbas1_value + offset_value + svnt1_value), &rowvec[j_value - 1]);
+                    ZZEKSRD(Arg(&__i1, svbas1_value + offset_value + 1), Arg(&__i2, svbas1_value + offset_value + svnt1_value), &rowvec[j_value - 1]);
 
                     offset_value = svrb2_value + (rrvidx_value - 1) * (svnt2_value + 1);
 
-                    ZZEKSRD(Arg(&_i1, svbas2_value + offset_value + 1), Arg(&_i2, svbas2_value + offset_value + svnt2_value), &rowvec[k_value - 1]);
+                    ZZEKSRD(Arg(&__i1, svbas2_value + offset_value + 1), Arg(&__i2, svbas2_value + offset_value + svnt2_value), &rowvec[k_value - 1]);
 
                     //
                     // Create row arrays for both sides of each active
                     // relational constraint.
                     //
-                    int _last2 = svncon_value;
-                    for (j_value = 1; j_value <= _last2; j_value += 1)
+                    int __last2 = svncon_value;
+                    for (j_value = 1; j_value <= __last2; j_value += 1)
                     {
                         if (locact[j_value - 1] != 0)
                         {
@@ -1692,18 +1692,18 @@ public unsafe partial class SpiceLib
                     //
                     offset_value = svrb1_value + (lptr_value - 1) * (svnt1_value + 1);
 
-                    ZZEKSRD(Arg(&_i1, svbas1_value + offset_value + 1), Arg(&_i2, svbas1_value + offset_value + svnt1_value), rowvec);
+                    ZZEKSRD(Arg(&__i1, svbas1_value + offset_value + 1), Arg(&__i2, svbas1_value + offset_value + svnt1_value), rowvec);
 
                     offset_value = svrb2_value + (rptr_value - 1) * (svnt2_value + 1);
 
-                    ZZEKSRD(Arg(&_i1, svbas2_value + offset_value + 1), Arg(&_i2, svbas2_value + offset_value + svnt2_value), &rowvec[svnt1_value + 1 - 1]);
+                    ZZEKSRD(Arg(&__i1, svbas2_value + offset_value + 1), Arg(&__i2, svbas2_value + offset_value + svnt2_value), &rowvec[svnt1_value + 1 - 1]);
 
                     //
                     // Create row arrays for both sides of each active
                     // relational constraint.
                     //
-                    int _last3 = svncon_value;
-                    for (j_value = 1; j_value <= _last3; j_value += 1)
+                    int __last3 = svncon_value;
+                    for (j_value = 1; j_value <= __last3; j_value += 1)
                     {
                         if (locact[j_value - 1] != 0)
                         {

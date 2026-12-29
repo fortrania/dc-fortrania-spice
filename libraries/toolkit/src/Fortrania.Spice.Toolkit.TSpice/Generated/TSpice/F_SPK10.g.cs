@@ -175,58 +175,58 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int afspc = 1;
         const double tight = 1E-14;
         const double med = 1E-10;
         const int nmix = 29;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4576];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4576];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 5600;
+        byte* __large = _region.Start + 5600;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8560];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[8560];
+            __large = __largeOnStack;
         }
-        byte* msg = _locals + 3676;
-        byte* ident = _locals + 4372;
-        byte* ele = _large + 2320;
-        byte* hi2ln = _locals + 4412;
-        byte* low2ln = _large + 6960;
+        byte* msg = __locals + 3676;
+        byte* ident = __locals + 4372;
+        byte* ele = __large + 2320;
+        byte* hi2ln = __locals + 4412;
+        byte* low2ln = __large + 6960;
         double arg = 0;
         double begin = 0;
-        double* geophs = (double*)_locals;
+        double* geophs = (double*)__locals;
         double dargdt = 0;
         double denom = 0;
-        double* descr = (double*)(_locals + 64);
+        double* descr = (double*)(__locals + 64);
         double dwdt = 0;
-        double* elems = (double*)_large;
+        double* elems = (double*)__large;
         double end = 0;
-        double* epoch = (double*)(_locals + 112);
+        double* epoch = (double*)(__locals + 112);
         double et = 0;
-        double* expst = (double*)(_locals + 344);
-        double* expsta = (double*)(_locals + 392);
+        double* expst = (double*)(__locals + 344);
+        double* expsta = (double*)(__locals + 392);
         double first = 0;
-        double* j2tm = (double*)(_locals + 1784);
+        double* j2tm = (double*)(__locals + 1784);
         double last = 0;
         double lt = 0;
         double numer = 0;
-        double* offset = (double*)(_locals + 2072);
-        double* part1 = (double*)(_locals + 2304);
-        double* part1x = (double*)(_locals + 2352);
-        double* part2 = (double*)(_locals + 2400);
-        double* part2x = (double*)(_locals + 2448);
-        double* record = (double*)(_locals + 2496);
-        double* state = (double*)(_locals + 2896);
-        double* tempv = (double*)(_locals + 2944);
-        double* tm2j = (double*)(_locals + 2968);
-        double* tmpsta = (double*)(_locals + 3256);
-        double* tol = (double*)(_locals + 3304);
-        double* vel = (double*)(_locals + 3536);
+        double* offset = (double*)(__locals + 2072);
+        double* part1 = (double*)(__locals + 2304);
+        double* part1x = (double*)(__locals + 2352);
+        double* part2 = (double*)(__locals + 2400);
+        double* part2x = (double*)(__locals + 2448);
+        double* record = (double*)(__locals + 2496);
+        double* state = (double*)(__locals + 2896);
+        double* tempv = (double*)(__locals + 2944);
+        double* tm2j = (double*)(__locals + 2968);
+        double* tmpsta = (double*)(__locals + 3256);
+        double* tol = (double*)(__locals + 3304);
+        double* vel = (double*)(__locals + 3536);
         double w = 0;
         int body = 0;
         int center = 0;
@@ -239,24 +239,24 @@ public unsafe partial class TSpiceMain
         int spk3 = 0;
         int type = 0;
         int n = 0;
-        int* err = (int*)(_locals + 3560);
+        int* err = (int*)(__locals + 3560);
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 333472 /* "F_SPK10" */, 7);
+        _TestUtil.TOPEN(__text + 333472 /* "F_SPK10" */, 7);
 
-        _TestUtil.TCASE(_text + 333480 /* "Preliminaries" */, 13);
+        _TestUtil.TCASE(__text + 333480 /* "Preliminaries" */, 13);
 
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -264,17 +264,17 @@ public unsafe partial class TSpiceMain
         // pair call.
         //
 
-        _TestUtil.TCASE(_text + 333496 /* "Make sure we can create an SPK type 10 segment from a single set of two-line elements. " */, 87);
+        _TestUtil.TCASE(__text + 333496 /* "Make sure we can create an SPK type 10 segment from a single set of two-line elements. " */, 87);
 
-        _TestUtil.KILFIL(_text + 333584 /* "type10.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 333584 /* "type10.bsp" */, 10);
 
         //
         // We'll use the two-line elements for Topex given in the
         // header to GETELM.
         //
 
-        Assign(low2ln, 80, _text + 333600 /* "1 22076U 92052A   97173.53461370 -.00000038  00000-0  10000-3 0   594" */, 69);
-        Assign(low2ln + 1 * 80, 80, _text + 333672 /* "2 22076  66.0378 163.4372 0008359 278.7732  81.2337 12.80930736227550" */, 69);
+        Assign(low2ln, 80, __text + 333600 /* "1 22076U 92052A   97173.53461370 -.00000038  00000-0  10000-3 0   594" */, 69);
+        Assign(low2ln + 1 * 80, 80, __text + 333672 /* "2 22076  66.0378 163.4372 0008359 278.7732  81.2337 12.80930736227550" */, 69);
 
         //
         // Set the geophysical constants used by SPACE COMMAND in
@@ -289,31 +289,31 @@ public unsafe partial class TSpiceMain
         geophs[6] = 6378.135;
         geophs[7] = 1.0;
 
-        _SpiceLib.GETELM(Arg(&_i1, 1950), low2ln, 80, epoch, elems);
+        _SpiceLib.GETELM(Arg(&__i1, 1950), low2ln, 80, epoch, elems);
 
         first = epoch[0] - 100.0 * _SpiceLib.SPD();
         last = epoch[0] + 100.0 * _SpiceLib.SPD();
 
         id = -122076;
 
-        _SpiceLib.SPKOPN(_text + 333584 /* "type10.bsp" */, 10, _text + 333744 /* "TEST_FILE" */, 9, Arg(&_i1, 1000), &handle);
+        _SpiceLib.SPKOPN(__text + 333584 /* "type10.bsp" */, 10, __text + 333744 /* "TEST_FILE" */, 9, Arg(&__i1, 1000), &handle);
 
-        _SpiceLib.SPKW10(&handle, &id, Arg(&_i1, 399), _text /* "J2000" */, 5, &first, &last, _text + 333760 /* "Test TOPEX" */, 10, geophs, Arg(&_i2, 1), elems, epoch);
+        _SpiceLib.SPKW10(&handle, &id, Arg(&__i1, 399), __text /* "J2000" */, 5, &first, &last, __text + 333760 /* "Test TOPEX" */, 10, geophs, Arg(&__i2, 1), elems, epoch);
         _SpiceLib.SPKCLS(&handle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 333776 /* "Make sure we can read read out of the file the data we just inserted. " */, 70);
+        _TestUtil.TCASE(__text + 333776 /* "Make sure we can read read out of the file the data we just inserted. " */, 70);
 
         et = epoch[0];
 
-        _SpiceLib.SPKLEF(_text + 333584 /* "type10.bsp" */, 10, &spk1);
+        _SpiceLib.SPKLEF(__text + 333584 /* "type10.bsp" */, 10, &spk1);
         _SpiceLib.SPKSFS(&id, &et, &handle, descr, ident, 40, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         //
@@ -324,49 +324,49 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUDS(descr, &body, &center, &frame, &type, &first, &last, (int*)&begin, (int*)&end);
 
         _SpiceLib.SPKR10(&handle, descr, &et, record);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKAD_core(_text + 333848 /* "GEOPHS" */, 6, geophs, _text + 1192 /* "=" */, 1, record, Arg(&_i1, 8), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 333848 /* "GEOPHS" */, 6, geophs, __text + 1192 /* "=" */, 1, record, Arg(&__i1, 8), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 333856 /* "ELEM1" */, 5, elems, _text + 1192 /* "=" */, 1, &record[8], Arg(&_i1, 10), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 333856 /* "ELEM1" */, 5, elems, __text + 1192 /* "=" */, 1, &record[8], Arg(&__i1, 10), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 333864 /* "ELEM2" */, 5, elems, _text + 1192 /* "=" */, 1, &record[22], Arg(&_i1, 10), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 333864 /* "ELEM2" */, 5, elems, __text + 1192 /* "=" */, 1, &record[22], Arg(&__i1, 10), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
 
         _SpiceLib.SPKUEF(&spk1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 333872 /* "Construct a longer file and make sure that we get the correct states from SPKEZ. " */, 81);
+        _TestUtil.TCASE(__text + 333872 /* "Construct a longer file and make sure that we get the correct states from SPKEZ. " */, 81);
 
-        _TestUtil.KILFIL(_text + 333960 /* "type10_2.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 333960 /* "type10_2.bsp" */, 12);
 
-        Assign(low2ln, 80, _text + 333976 /* "1 18123U 87 53  A 87324.61041692 -.00000023  00000-0 -75103-5 0 00675" */, 69);
-        Assign(low2ln + 1 * 80, 80, _text + 334048 /* "2 18123  98.8296 152.0074 0014950 168.7820 191.3688 14.12912554 21686" */, 69);
-        Assign(low2ln + 2 * 80, 80, _text + 334120 /* "1 18123U 87 53  A 87326.73487726  .00000045  00000-0  28709-4 0 00684" */, 69);
-        Assign(low2ln + 3 * 80, 80, _text + 334192 /* "2 18123  98.8335 154.1103 0015643 163.5445 196.6235 14.12912902 21988" */, 69);
-        Assign(low2ln + 4 * 80, 80, _text + 334264 /* "1 18123U 87 53  A 87331.40868801  .00000104  00000-0  60183-4 0 00690" */, 69);
-        Assign(low2ln + 5 * 80, 80, _text + 334336 /* "2 18123  98.8311 158.7160 0015481 149.9848 210.2220 14.12914624 22644" */, 69);
-        Assign(low2ln + 6 * 80, 80, _text + 334408 /* "1 18123U 87 53  A 87334.24129978  .00000086  00000-0  51111-4 0 00702" */, 69);
-        Assign(low2ln + 7 * 80, 80, _text + 334480 /* "2 18123  98.8296 161.5054 0015372 142.4159 217.8089 14.12914879 23045" */, 69);
-        Assign(low2ln + 8 * 80, 80, _text + 334552 /* "1 18123U 87 53  A 87336.93227900 -.00000107  00000-0 -52860-4 0 00713" */, 69);
-        Assign(low2ln + 9 * 80, 80, _text + 334624 /* "2 18123  98.8317 164.1627 0014570 135.9191 224.2321 14.12910572 23425" */, 69);
-        Assign(low2ln + 10 * 80, 80, _text + 334696 /* "1 18123U 87 53  A 87337.28635487  .00000173  00000-0  10226-3 0 00726" */, 69);
-        Assign(low2ln + 11 * 80, 80, _text + 334768 /* "2 18123  98.8284 164.5113 0015289 133.5979 226.6438 14.12916140 23475" */, 69);
-        Assign(low2ln + 12 * 80, 80, _text + 334840 /* "1 18123U 87 53  A 87339.05673569  .00000079  00000-0  47069-4 0 00738" */, 69);
-        Assign(low2ln + 13 * 80, 80, _text + 334912 /* "2 18123  98.8288 166.2585 0015281 127.9985 232.2567 14.12916010 24908" */, 69);
-        Assign(low2ln + 14 * 80, 80, _text + 334984 /* "1 18123U 87 53  A 87345.43010859  .00000022  00000-0  16481-4 0 00758" */, 69);
-        Assign(low2ln + 15 * 80, 80, _text + 335056 /* "2 18123  98.8241 172.5226 0015362 109.1515 251.1323 14.12915487 24626" */, 69);
-        Assign(low2ln + 16 * 80, 80, _text + 335128 /* "1 18123U 87 53  A 87349.04167543  .00000042  00000-0  27370-4 0 00764" */, 69);
-        Assign(low2ln + 17 * 80, 80, _text + 335200 /* "2 18123  98.8301 176.1010 0015565 100.0881 260.2047 14.12916361 25138" */, 69);
+        Assign(low2ln, 80, __text + 333976 /* "1 18123U 87 53  A 87324.61041692 -.00000023  00000-0 -75103-5 0 00675" */, 69);
+        Assign(low2ln + 1 * 80, 80, __text + 334048 /* "2 18123  98.8296 152.0074 0014950 168.7820 191.3688 14.12912554 21686" */, 69);
+        Assign(low2ln + 2 * 80, 80, __text + 334120 /* "1 18123U 87 53  A 87326.73487726  .00000045  00000-0  28709-4 0 00684" */, 69);
+        Assign(low2ln + 3 * 80, 80, __text + 334192 /* "2 18123  98.8335 154.1103 0015643 163.5445 196.6235 14.12912902 21988" */, 69);
+        Assign(low2ln + 4 * 80, 80, __text + 334264 /* "1 18123U 87 53  A 87331.40868801  .00000104  00000-0  60183-4 0 00690" */, 69);
+        Assign(low2ln + 5 * 80, 80, __text + 334336 /* "2 18123  98.8311 158.7160 0015481 149.9848 210.2220 14.12914624 22644" */, 69);
+        Assign(low2ln + 6 * 80, 80, __text + 334408 /* "1 18123U 87 53  A 87334.24129978  .00000086  00000-0  51111-4 0 00702" */, 69);
+        Assign(low2ln + 7 * 80, 80, __text + 334480 /* "2 18123  98.8296 161.5054 0015372 142.4159 217.8089 14.12914879 23045" */, 69);
+        Assign(low2ln + 8 * 80, 80, __text + 334552 /* "1 18123U 87 53  A 87336.93227900 -.00000107  00000-0 -52860-4 0 00713" */, 69);
+        Assign(low2ln + 9 * 80, 80, __text + 334624 /* "2 18123  98.8317 164.1627 0014570 135.9191 224.2321 14.12910572 23425" */, 69);
+        Assign(low2ln + 10 * 80, 80, __text + 334696 /* "1 18123U 87 53  A 87337.28635487  .00000173  00000-0  10226-3 0 00726" */, 69);
+        Assign(low2ln + 11 * 80, 80, __text + 334768 /* "2 18123  98.8284 164.5113 0015289 133.5979 226.6438 14.12916140 23475" */, 69);
+        Assign(low2ln + 12 * 80, 80, __text + 334840 /* "1 18123U 87 53  A 87339.05673569  .00000079  00000-0  47069-4 0 00738" */, 69);
+        Assign(low2ln + 13 * 80, 80, __text + 334912 /* "2 18123  98.8288 166.2585 0015281 127.9985 232.2567 14.12916010 24908" */, 69);
+        Assign(low2ln + 14 * 80, 80, __text + 334984 /* "1 18123U 87 53  A 87345.43010859  .00000022  00000-0  16481-4 0 00758" */, 69);
+        Assign(low2ln + 15 * 80, 80, __text + 335056 /* "2 18123  98.8241 172.5226 0015362 109.1515 251.1323 14.12915487 24626" */, 69);
+        Assign(low2ln + 16 * 80, 80, __text + 335128 /* "1 18123U 87 53  A 87349.04167543  .00000042  00000-0  27370-4 0 00764" */, 69);
+        Assign(low2ln + 17 * 80, 80, __text + 335200 /* "2 18123  98.8301 176.1010 0015565 100.0881 260.2047 14.12916361 25138" */, 69);
 
         //
         // Parse the element lines to arrays or orbit parameters.
         //
         for (i = 0; i <= 8; i += 1)
         {
-            _SpiceLib.GETELM(Arg(&_i1, 1950), low2ln + (i * 2 + 1 - 1) * 80, 80, &epoch[i + 1 - 1], &elems[i * 10 + 1 - 1]);
+            _SpiceLib.GETELM(Arg(&__i1, 1950), low2ln + (i * 2 + 1 - 1) * 80, 80, &epoch[i + 1 - 1], &elems[i * 10 + 1 - 1]);
         }
 
         first = epoch[0] - 0.5 * _SpiceLib.SPD();
@@ -377,11 +377,11 @@ public unsafe partial class TSpiceMain
         //
         id = -118123;
 
-        _SpiceLib.SPKOPN(_text + 333960 /* "type10_2.bsp" */, 12, _text + 333744 /* "TEST_FILE" */, 9, Arg(&_i1, 1000), &handle);
-        _SpiceLib.SPKW10(&handle, &id, Arg(&_i1, 399), _text /* "J2000" */, 5, &first, &last, _text + 335272 /* "DMSP F8" */, 7, geophs, Arg(&_i2, 9), elems, epoch);
+        _SpiceLib.SPKOPN(__text + 333960 /* "type10_2.bsp" */, 12, __text + 333744 /* "TEST_FILE" */, 9, Arg(&__i1, 1000), &handle);
+        _SpiceLib.SPKW10(&handle, &id, Arg(&__i1, 399), __text /* "J2000" */, 5, &first, &last, __text + 335272 /* "DMSP F8" */, 7, geophs, Arg(&__i2, 9), elems, epoch);
         _SpiceLib.SPKCLS(&handle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -398,32 +398,32 @@ public unsafe partial class TSpiceMain
 
         et = 0.6 * epoch[4] + 0.4 * epoch[5];
 
-        _SpiceLib.SPKLEF(_text + 333960 /* "type10_2.bsp" */, 12, &spk2);
+        _SpiceLib.SPKLEF(__text + 333960 /* "type10_2.bsp" */, 12, &spk2);
 
-        _SpiceLib.XXSGP4I(geophs, &elems[40], Arg(&_i1, afspc));
-        _SpiceLib.XXSGP4E(Arg(&_d1, (et - epoch[4]) / 60.0), part1);
+        _SpiceLib.XXSGP4I(geophs, &elems[40], Arg(&__i1, afspc));
+        _SpiceLib.XXSGP4E(Arg(&__d1, (et - epoch[4]) / 60.0), part1);
 
         //
         // Confirm EVSGP4.
         //
         _SpiceLib.EVSGP4(&et, geophs, &elems[40], part1x);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, part1x, _text + 1192 /* "=" */, 1, part1, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, part1x, __text + 1192 /* "=" */, 1, part1, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
 
-        _SpiceLib.XXSGP4I(geophs, &elems[50], Arg(&_i1, afspc));
-        _SpiceLib.XXSGP4E(Arg(&_d1, (et - epoch[5]) / 60.0), part2);
+        _SpiceLib.XXSGP4I(geophs, &elems[50], Arg(&__i1, afspc));
+        _SpiceLib.XXSGP4E(Arg(&__d1, (et - epoch[5]) / 60.0), part2);
 
         //
         // Confirm EVSGP4.
         //
         _SpiceLib.EVSGP4(&et, geophs, &elems[50], part2x);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, part2x, _text + 1192 /* "=" */, 1, part2, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, part2x, __text + 1192 /* "=" */, 1, part2, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
 
         numer = et - epoch[4];
@@ -434,8 +434,8 @@ public unsafe partial class TSpiceMain
         w = 0.5 + 0.5 * Math.Cos(arg);
         dwdt = -(0.5 * Math.Sin(arg) * dargdt);
 
-        _SpiceLib.VLCOMG(Arg(&_i1, 6), &w, part1, Arg(&_d1, 1.0 - w), part2, expst);
-        _SpiceLib.VLCOM(&dwdt, part1, Arg(&_d1, -dwdt), part2, vel);
+        _SpiceLib.VLCOMG(Arg(&__i1, 6), &w, part1, Arg(&__d1, 1.0 - w), part2, expst);
+        _SpiceLib.VLCOM(&dwdt, part1, Arg(&__d1, -dwdt), part2, vel);
         _SpiceLib.VADD(vel, &expst[3], tempv);
         _SpiceLib.VEQU(tempv, &expst[3]);
 
@@ -443,101 +443,101 @@ public unsafe partial class TSpiceMain
         // Calculate TEME to J2000.
         //
         _SpiceLib.ZZTEME(&et, j2tm, tm2j);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.MXVG(tm2j, expst, Arg(&_i1, 6), Arg(&_i2, 6), tmpsta);
-        _SpiceLib.MOVED(tmpsta, Arg(&_i1, 6), expst);
+        _SpiceLib.MXVG(tm2j, expst, Arg(&__i1, 6), Arg(&__i2, 6), tmpsta);
+        _SpiceLib.MOVED(tmpsta, Arg(&__i1, 6), expst);
 
-        _SpiceLib.SPKEZ(&id, &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i1, 399), state, &lt);
+        _SpiceLib.SPKEZ(&id, &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i1, 399), state, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 1192 /* "=" */, 1, expst, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 1192 /* "=" */, 1, expst, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 335288 /* "Using the previous file, make sure we get the correct state at one second after the beginning of the segment." */, 109);
+        _TestUtil.TCASE(__text + 335288 /* "Using the previous file, make sure we get the correct state at one second after the beginning of the segment." */, 109);
 
         et = first + 1.0;
 
-        _SpiceLib.XXSGP4I(geophs, &elems[0], Arg(&_i1, afspc));
-        _SpiceLib.XXSGP4E(Arg(&_d1, (et - epoch[0]) / 60.0), expst);
+        _SpiceLib.XXSGP4I(geophs, &elems[0], Arg(&__i1, afspc));
+        _SpiceLib.XXSGP4E(Arg(&__d1, (et - epoch[0]) / 60.0), expst);
 
         //
         // Confirm EVSGP4.
         //
         _SpiceLib.EVSGP4(&et, geophs, &elems[0], part1x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, part1x, _text + 1192 /* "=" */, 1, expst, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, part1x, __text + 1192 /* "=" */, 1, expst, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
 
         //
         // Calculate TEME to J2000.
         //
         _SpiceLib.ZZTEME(&et, j2tm, tm2j);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.MXVG(tm2j, expst, Arg(&_i1, 6), Arg(&_i2, 6), tmpsta);
-        _SpiceLib.MOVED(tmpsta, Arg(&_i1, 6), expst);
+        _SpiceLib.MXVG(tm2j, expst, Arg(&__i1, 6), Arg(&__i2, 6), tmpsta);
+        _SpiceLib.MOVED(tmpsta, Arg(&__i1, 6), expst);
 
-        _SpiceLib.SPKEZ(&id, &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i1, 399), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(&id, &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i1, 399), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3432 /* "~" */, 1, expst, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3432 /* "~" */, 1, expst, Arg(&__i1, 6), Arg(&__d1, tight), ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 335400 /* "Using the same file make sure we get the correct state at one second before the end of the segment. " */, 100);
+        _TestUtil.TCASE(__text + 335400 /* "Using the same file make sure we get the correct state at one second before the end of the segment. " */, 100);
 
         et = last - 1.0;
 
-        _SpiceLib.XXSGP4I(geophs, &elems[80], Arg(&_i1, afspc));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.XXSGP4I(geophs, &elems[80], Arg(&__i1, afspc));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.XXSGP4E(Arg(&_d1, (et - epoch[8]) / 60.0), expst);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.XXSGP4E(Arg(&__d1, (et - epoch[8]) / 60.0), expst);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Confirm EVSGP4.
         //
         _SpiceLib.EVSGP4(&et, geophs, &elems[80], part1x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, part1x, _text + 1192 /* "=" */, 1, expst, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, part1x, __text + 1192 /* "=" */, 1, expst, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
 
         //
         // Calculate TEME to J2000.
         //
         _SpiceLib.ZZTEME(&et, j2tm, tm2j);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.MXVG(tm2j, expst, Arg(&_i1, 6), Arg(&_i2, 6), tmpsta);
-        _SpiceLib.MOVED(tmpsta, Arg(&_i1, 6), expst);
+        _SpiceLib.MXVG(tm2j, expst, Arg(&__i1, 6), Arg(&__i2, 6), tmpsta);
+        _SpiceLib.MOVED(tmpsta, Arg(&__i1, 6), expst);
 
-        _SpiceLib.SPKEZ(&id, &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i1, 399), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(&id, &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i1, 399), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3432 /* "~" */, 1, expst, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3432 /* "~" */, 1, expst, Arg(&__i1, 6), Arg(&__d1, tight), ok);
         ok_value = *ok;
 
         _SpiceLib.SPKUEF(&spk2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 335504 /* "Make sure we can perform the same experiments using a deep space satellite. " */, 76);
+        _TestUtil.TCASE(__text + 335504 /* "Make sure we can perform the same experiments using a deep space satellite. " */, 76);
 
-        _TestUtil.KILFIL(_text + 335584 /* "type10_3.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 335584 /* "type10_3.bsp" */, 12);
 
-        Assign(hi2ln, 80, _text + 335600 /* "1 24846U 97031A   97179.08162378 -.00000182  00000-0  00000+0 0   129" */, 69);
-        Assign(hi2ln + 1 * 80, 80, _text + 335672 /* "2 24846   4.5222  86.7012 6052628 178.7924 183.5048  2.04105068    52" */, 69);
+        Assign(hi2ln, 80, __text + 335600 /* "1 24846U 97031A   97179.08162378 -.00000182  00000-0  00000+0 0   129" */, 69);
+        Assign(hi2ln + 1 * 80, 80, __text + 335672 /* "2 24846   4.5222  86.7012 6052628 178.7924 183.5048  2.04105068    52" */, 69);
 
-        _SpiceLib.GETELM(Arg(&_i1, 1950), hi2ln, 80, epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GETELM(Arg(&__i1, 1950), hi2ln, 80, epoch, elems);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         first = epoch[0] - 10.0 * _SpiceLib.SPD();
@@ -545,62 +545,62 @@ public unsafe partial class TSpiceMain
 
         id = -124846;
 
-        _SpiceLib.SPKOPN(_text + 335584 /* "type10_3.bsp" */, 12, _text + 333744 /* "TEST_FILE" */, 9, Arg(&_i1, 1000), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 335584 /* "type10_3.bsp" */, 12, __text + 333744 /* "TEST_FILE" */, 9, Arg(&__i1, 1000), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.SPKW10(&handle, &id, Arg(&_i1, 399), _text /* "J2000" */, 5, &first, &last, _text + 335744 /* "Test INTELSAT" */, 13, geophs, Arg(&_i2, 1), elems, epoch);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKW10(&handle, &id, Arg(&__i1, 399), __text /* "J2000" */, 5, &first, &last, __text + 335744 /* "Test INTELSAT" */, 13, geophs, Arg(&__i2, 1), elems, epoch);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         _SpiceLib.SPKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         et = epoch[0];
 
-        _SpiceLib.XXSGP4I(geophs, &elems[0], Arg(&_i1, afspc));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.XXSGP4I(geophs, &elems[0], Arg(&__i1, afspc));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.XXSGP4E(Arg(&_d1, (et - epoch[0]) / 60.0), expst);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.XXSGP4E(Arg(&__d1, (et - epoch[0]) / 60.0), expst);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Confirm EVSGP4.
         //
         _SpiceLib.EVSGP4(&et, geophs, &elems[0], part1x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, part1x, _text + 1192 /* "=" */, 1, expst, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, part1x, __text + 1192 /* "=" */, 1, expst, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
 
         //
         // Calculate TEME to J2000.
         //
         _SpiceLib.ZZTEME(&et, j2tm, tm2j);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.MXVG(tm2j, expst, Arg(&_i1, 6), Arg(&_i2, 6), tmpsta);
-        _SpiceLib.MOVED(tmpsta, Arg(&_i1, 6), expst);
+        _SpiceLib.MXVG(tm2j, expst, Arg(&__i1, 6), Arg(&__i2, 6), tmpsta);
+        _SpiceLib.MOVED(tmpsta, Arg(&__i1, 6), expst);
 
-        _SpiceLib.SPKLEF(_text + 335584 /* "type10_3.bsp" */, 12, &spk3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKLEF(__text + 335584 /* "type10_3.bsp" */, 12, &spk3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.SPKEZ(&id, &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i1, 399), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKEZ(&id, &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i1, 399), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3432 /* "~" */, 1, expst, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3432 /* "~" */, 1, expst, Arg(&__i1, 6), Arg(&__d1, tight), ok);
         ok_value = *ok;
 
         _SpiceLib.SPKUEF(&spk3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 335760 /* "TLE set mixing low and high orbit elements." */, 43);
+        _TestUtil.TCASE(__text + 335760 /* "TLE set mixing low and high orbit elements." */, 43);
 
         //
         // Test TLE evaluations using SPICE code, compare results
@@ -620,10 +620,10 @@ public unsafe partial class TSpiceMain
 
         n = 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 335808 /* "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 335880 /* "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 335808 /* "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 335880 /* "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 7022.465290574917;
@@ -637,10 +637,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 335952 /* "1 04632U 70093B   04031.91070959 -.00000084  00000-0  10000-3 0  9955" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 336024 /* "2 04632  11.4628 273.1101 1450506 207.6000 143.9350  1.20231981 44145" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 335952 /* "1 04632U 70093B   04031.91070959 -.00000084  00000-0  10000-3 0  9955" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 336024 /* "2 04632  11.4628 273.1101 1450506 207.6000 143.9350  1.20231981 44145" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 2334.114500153129;
@@ -654,10 +654,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 336096 /* "1 06251U 62025E   06176.82412014  .00008885  00000-0  12808-3 0  3985" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 336168 /* "2 06251  58.0579  54.0425 0030035 139.1568 221.1854 15.56387291  6774" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 336096 /* "1 06251U 62025E   06176.82412014  .00008885  00000-0  12808-3 0  3985" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 336168 /* "2 06251  58.0579  54.0425 0030035 139.1568 221.1854 15.56387291  6774" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 3988.310225809925;
@@ -671,10 +671,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 336240 /* "1 08195U 75081A   06176.33215444  .00000099  00000-0  11873-3 0   813" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 336312 /* "2 08195  64.1586 279.0717 6877146 264.7651  20.2257  2.00491383225656" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 336240 /* "1 08195U 75081A   06176.33215444  .00000099  00000-0  11873-3 0   813" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 336312 /* "2 08195  64.1586 279.0717 6877146 264.7651  20.2257  2.00491383225656" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 2349.894832798315;
@@ -688,10 +688,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 336384 /* "1 09880U 77021A   06176.56157475  .00000421  00000-0  10000-3 0  9814" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 336456 /* "2 09880  64.5968 349.3786 7069051 270.0229  16.3320  2.00813614112380" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 336384 /* "1 09880U 77021A   06176.56157475  .00000421  00000-0  10000-3 0  9814" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 336456 /* "2 09880  64.5968 349.3786 7069051 270.0229  16.3320  2.00813614112380" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 13020.067503971142;
@@ -705,10 +705,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 336528 /* "1 09998U 74033F   05148.79417928 -.00000112  00000-0  00000+0 0  4480" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 336600 /* "2 09998   9.4958 313.1750 0270971 327.5225  30.8097  1.16186785 45878" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 336528 /* "1 09998U 74033F   05148.79417928 -.00000112  00000-0  00000+0 0  4480" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 336600 /* "2 09998   9.4958 313.1750 0270971 327.5225  30.8097  1.16186785 45878" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 25532.9894650758;
@@ -722,10 +722,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 336672 /* "1 11801U          80230.29629788  .01431103  00000-0  14311-1      13" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 336744 /* "2 11801  46.7916 230.4354 7318036  47.4722  10.4117  2.28537848    13" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 336672 /* "1 11801U          80230.29629788  .01431103  00000-0  14311-1      13" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 336744 /* "2 11801  46.7916 230.4354 7318036  47.4722  10.4117  2.28537848    13" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 7473.371022692968;
@@ -739,10 +739,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 336816 /* "1 14128U 83058A   06176.02844893 -.00000158  00000-0  10000-3 0  9627" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 336888 /* "2 14128  11.4384  35.2134 0011562  26.4582 333.5652  0.98870114 46093" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 336816 /* "1 14128U 83058A   06176.02844893 -.00000158  00000-0  10000-3 0  9627" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 336888 /* "2 14128  11.4384  35.2134 0011562  26.4582 333.5652  0.98870114 46093" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 34747.5793166293;
@@ -756,10 +756,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 336960 /* "1 16925U 86065D   06151.67415771  .02550794 -30915-6  18784-3 0  4486" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 337032 /* "2 16925  62.0906 295.0239 5596327 245.1593  47.9690  4.88511875148616" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 336960 /* "1 16925U 86065D   06151.67415771  .02550794 -30915-6  18784-3 0  4486" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 337032 /* "2 16925  62.0906 295.0239 5596327 245.1593  47.9690  4.88511875148616" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 5559.116866702386;
@@ -773,10 +773,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 337104 /* "1 20413U 83020D   05363.79166667  .00000000  00000-0  00000+0 0  7041" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 337176 /* "2 20413  12.3514 187.4253 7864447 196.3027 356.5478  0.24690082  7978" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 337104 /* "1 20413U 83020D   05363.79166667  .00000000  00000-0  00000+0 0  7041" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 337176 /* "2 20413  12.3514 187.4253 7864447 196.3027 356.5478  0.24690082  7978" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 25123.292899943484;
@@ -790,10 +790,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 337248 /* "1 21897U 92011A   06176.02341244 -.00001273  00000-0 -13525-3 0  3044" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 337320 /* "2 21897  62.1749 198.0096 7421690 253.0462  20.1561  2.01269994104880" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 337248 /* "1 21897U 92011A   06176.02341244 -.00001273  00000-0 -13525-3 0  3044" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 337320 /* "2 21897  62.1749 198.0096 7421690 253.0462  20.1561  2.01269994104880" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = -14464.721347520543;
@@ -807,10 +807,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 337392 /* "1 22312U 93002D   06094.46235912  .99999999  81888-5  49949-3 0  3953" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 337464 /* "2 22312  62.1486  77.4698 0308723 267.9229  88.7392 15.95744531 98783" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 337392 /* "1 22312U 93002D   06094.46235912  .99999999  81888-5  49949-3 0  3953" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 337464 /* "2 22312  62.1486  77.4698 0308723 267.9229  88.7392 15.95744531 98783" */, 69);
         err[n - 1] = 1;
-        Assign(msg + (n - 1) * 24, 24, _text + 337536 /* "SPICE(BADMECCENTRICITY)" */, 23);
+        Assign(msg + (n - 1) * 24, 24, __text + 337536 /* "SPICE(BADMECCENTRICITY)" */, 23);
         offset[n - 1] = 490.0 * 60.0;
 
         expsta[n * 6 - 6] = 0.0;
@@ -824,10 +824,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 337560 /* "1 22674U 93035D   06176.55909107  .00002121  00000-0  29868-3 0  6569" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 337632 /* "2 22674  63.5035 354.4452 7541712 253.3264  18.7754  1.96679808 93877" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 337560 /* "1 22674U 93035D   06176.55909107  .00002121  00000-0  29868-3 0  6569" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 337632 /* "2 22674  63.5035 354.4452 7541712 253.3264  18.7754  1.96679808 93877" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 14712.220228426777;
@@ -841,10 +841,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 337704 /* "1 23177U 94040C   06175.45752052  .00000386  00000-0  76590-3 0    95" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 337776 /* "2 23177   7.0496 179.8238 7258491 296.0482   8.3061  2.25906668 97438" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 337704 /* "1 23177U 94040C   06175.45752052  .00000386  00000-0  76590-3 0    95" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 337776 /* "2 23177   7.0496 179.8238 7258491 296.0482   8.3061  2.25906668 97438" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = -8801.600464447109;
@@ -858,10 +858,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 337848 /* "1 23333U 94071A   94305.49999999 -.00172956  26967-3  10000-3 0    15" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 337920 /* "2 23333  28.7490   2.3720 9728298  30.4360   1.3500  0.07309491    70" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 337848 /* "1 23333U 94071A   94305.49999999 -.00172956  26967-3  10000-3 0    15" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 337920 /* "2 23333  28.7490   2.3720 9728298  30.4360   1.3500  0.07309491    70" */, 69);
         err[n - 1] = 1;
-        Assign(msg + (n - 1) * 24, 24, _text + 337992 /* "SPICE(ORBITDECAY)" */, 17);
+        Assign(msg + (n - 1) * 24, 24, __text + 337992 /* "SPICE(ORBITDECAY)" */, 17);
         offset[n - 1] = -(20.0 * 60.0);
 
         expsta[n * 6 - 6] = 0.0;
@@ -875,10 +875,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 338016 /* "1 23599U 95029B   06171.76535463  .00085586  12891-6  12956-2 0  2905" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 338088 /* "2 23599   6.9327   0.2849 5782022 274.4436  25.2425  4.47796565123555" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 338016 /* "1 23599U 95029B   06171.76535463  .00085586  12891-6  12956-2 0  2905" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 338088 /* "2 23599   6.9327   0.2849 5782022 274.4436  25.2425  4.47796565123555" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 9892.637940464172;
@@ -892,10 +892,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 338160 /* "1 24208U 96044A   06177.04061740 -.00000094  00000-0  10000-3 0  1600" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 338232 /* "2 24208   3.8536  80.0121 0026640 311.0977  48.3000  1.00778054 36119" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 338160 /* "1 24208U 96044A   06177.04061740 -.00000094  00000-0  10000-3 0  1600" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 338232 /* "2 24208   3.8536  80.0121 0026640 311.0977  48.3000  1.00778054 36119" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 7534.1098696537065;
@@ -909,10 +909,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 338304 /* "1 25954U 99060A   04039.68057285 -.00000108  00000-0  00000-0 0  6847" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 338376 /* "2 25954   0.0004 243.8136 0001765  15.5294  22.7134  1.00271289 15615" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 338304 /* "1 25954U 99060A   04039.68057285 -.00000108  00000-0  00000-0 0  6847" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 338376 /* "2 25954   0.0004 243.8136 0001765  15.5294  22.7134  1.00271289 15615" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 8827.156602095425;
@@ -926,10 +926,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 338448 /* "1 26900U 01039A   06106.74503247  .00000045  00000-0  10000-3 0  8290" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 338520 /* "2 26900   0.0164 266.5378 0003319  86.1794 182.2590  1.00273847 16981" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 338448 /* "1 26900U 01039A   06106.74503247  .00000045  00000-0  10000-3 0  8290" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 338520 /* "2 26900   0.0164 266.5378 0003319  86.1794 182.2590  1.00273847 16981" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = -42014.83794537469;
@@ -943,10 +943,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 338592 /* "1 26975U 78066F   06174.85818871  .00000620  00000-0  10000-3 0  6809" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 338664 /* "2 26975  68.4714 236.1303 5602877 123.7484 302.5767  2.05657553 67521" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 338592 /* "1 26975U 78066F   06174.85818871  .00000620  00000-0  10000-3 0  6809" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 338664 /* "2 26975  68.4714 236.1303 5602877 123.7484 302.5767  2.05657553 67521" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = -14506.923133367129;
@@ -960,10 +960,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 338736 /* "1 28057U 03049A   06177.78615833  .00000060  00000-0  35940-4 0  1836" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 338808 /* "2 28057  98.4283 247.6961 0000884  88.1964 271.9322 14.35478080140550" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 338736 /* "1 28057U 03049A   06177.78615833  .00000060  00000-0  35940-4 0  1836" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 338808 /* "2 28057  98.4283 247.6961 0000884  88.1964 271.9322 14.35478080140550" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = -2715.282374049035;
@@ -977,10 +977,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 338880 /* "1 28129U 03058A   06175.57071136 -.00000104  00000-0  10000-3 0   459" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 338952 /* "2 28129  54.7298 324.8098 0048506 266.2640  93.1663  2.00562768 18443" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 338880 /* "1 28129U 03058A   06175.57071136 -.00000104  00000-0  10000-3 0   459" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 338952 /* "2 28129  54.7298 324.8098 0048506 266.2640  93.1663  2.00562768 18443" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 21707.464117055755;
@@ -994,10 +994,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 339024 /* "1 28350U 04020A   06167.21788666  .16154492  76267-5  18678-3 0  8894" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 339096 /* "2 28350  64.9977 345.6130 0024870 260.7578  99.9590 16.47856722116490" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 339024 /* "1 28350U 04020A   06167.21788666  .16154492  76267-5  18678-3 0  8894" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 339096 /* "2 28350  64.9977 345.6130 0024870 260.7578  99.9590 16.47856722116490" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 6333.081229399808;
@@ -1011,10 +1011,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 339168 /* "1 28623U 05006B   06177.81079184  .00637644  69054-6  96390-3 0  6000" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 339240 /* "2 28623  28.5200 114.9834 6249053 170.2550 212.8965  3.79477162 12753" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 339168 /* "1 28623U 05006B   06177.81079184  .00637644  69054-6  96390-3 0  6000" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 339240 /* "2 28623  28.5200 114.9834 6249053 170.2550 212.8965  3.79477162 12753" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = -11665.709019766888;
@@ -1028,10 +1028,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 339312 /* "1 28626U 05008A   06176.46683397 -.00000205  00000-0  10000-3 0  2190" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 339384 /* "2 28626   0.0019 286.9433 0000335  13.7918  55.6504  1.00270176  4891" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 339312 /* "1 28626U 05008A   06176.46683397 -.00000205  00000-0  10000-3 0  2190" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 339384 /* "2 28626   0.0019 286.9433 0000335  13.7918  55.6504  1.00270176  4891" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 42080.71850961155;
@@ -1045,10 +1045,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 339456 /* "1 28872U 05037B   05333.02012661  .25992681  00000-0  24476-3 0  1534" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 339528 /* "2 28872  96.4736 157.9986 0303955 244.0492 110.6523 16.46015938 10708" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 339456 /* "1 28872U 05037B   05333.02012661  .25992681  00000-0  24476-3 0  1534" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 339528 /* "2 28872  96.4736 157.9986 0303955 244.0492 110.6523 16.46015938 10708" */, 69);
         err[n - 1] = 1;
-        Assign(msg + (n - 1) * 24, 24, _text + 339600 /* "SPICE(SUBORBITAL)" */, 17);
+        Assign(msg + (n - 1) * 24, 24, __text + 339600 /* "SPICE(SUBORBITAL)" */, 17);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 0.0;
@@ -1062,10 +1062,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 339624 /* "1 29141U 85108AA  06170.26783845  .99999999  00000-0  13519-0 0   718" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 339696 /* "2 29141  82.4288 273.4882 0015848 277.2124  83.9133 15.93343074  6828" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 339624 /* "1 29141U 85108AA  06170.26783845  .99999999  00000-0  13519-0 0   718" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 339696 /* "2 29141  82.4288 273.4882 0015848 277.2124  83.9133 15.93343074  6828" */, 69);
         err[n - 1] = 1;
-        Assign(msg + (n - 1) * 24, 24, _text + 339768 /* "SPICE(BADMSEMIMAJOR)" */, 20);
+        Assign(msg + (n - 1) * 24, 24, __text + 339768 /* "SPICE(BADMSEMIMAJOR)" */, 20);
         offset[n - 1] = -(1400.0 * 60.0);
 
         expsta[n * 6 - 6] = 0.0;
@@ -1079,10 +1079,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 339792 /* "1 29238U 06022G   06177.28732010  .00766286  10823-4  13334-2 0   101" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 339864 /* "2 29238  51.5595 213.7903 0202579  95.2503 267.9010 15.73823839  1061" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 339792 /* "1 29238U 06022G   06177.28732010  .00766286  10823-4  13334-2 0   101" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 339864 /* "2 29238  51.5595 213.7903 0202579  95.2503 267.9010 15.73823839  1061" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = -5566.59512653766;
@@ -1096,10 +1096,10 @@ public unsafe partial class TSpiceMain
 
         n = n + 1;
 
-        Assign(ele + (2 * n - 1 - 1) * 80, 80, _text + 339936 /* "1 88888U          80275.98708465  .00073094  13844-3  66816-4 0    87" */, 69);
-        Assign(ele + (2 * n - 1) * 80, 80, _text + 340008 /* "2 88888  72.8435 115.9689 0086731  52.6988 110.5714 16.05824518  1058" */, 69);
+        Assign(ele + (2 * n - 1 - 1) * 80, 80, __text + 339936 /* "1 88888U          80275.98708465  .00073094  13844-3  66816-4 0    87" */, 69);
+        Assign(ele + (2 * n - 1) * 80, 80, __text + 340008 /* "2 88888  72.8435 115.9689 0086731  52.6988 110.5714 16.05824518  1058" */, 69);
         err[n - 1] = 0;
-        Assign(msg + (n - 1) * 24, 24, _text + 1072 /* " " */, 1);
+        Assign(msg + (n - 1) * 24, 24, __text + 1072 /* " " */, 1);
         offset[n - 1] = 0.0;
 
         expsta[n * 6 - 6] = 2328.9697519299193;
@@ -1115,14 +1115,14 @@ public unsafe partial class TSpiceMain
         // Check the number of mixed element sets equals the expected
         // number of mix element sets.
         //
-        _TestUtil._CHCKSI_core(_text + 340080 /* "NMIX" */, 4, Arg(&_i1, nmix), _text + 1192 /* "=" */, 1, &n, Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 340080 /* "NMIX" */, 4, Arg(&__i1, nmix), __text + 1192 /* "=" */, 1, &n, Arg(&__i2, 0), ok);
         ok_value = *ok;
 
         //
         // Open a new SPK to contain the ELE array.
         //
-        _SpiceLib.SPKOPN(_text + 340088 /* "spk10mix.bsp" */, 12, _text + 333744 /* "TEST_FILE" */, 9, Arg(&_i1, 1000), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 340088 /* "spk10mix.bsp" */, 12, __text + 333744 /* "TEST_FILE" */, 9, Arg(&__i1, 1000), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -1131,24 +1131,24 @@ public unsafe partial class TSpiceMain
         //
         for (i = 0; i <= 28; i += 1)
         {
-            _SpiceLib.GETELM(Arg(&_i1, 1950), ele + (i * 2 + 1 - 1) * 80, 80, &epoch[i + 1 - 1], &elems[i * 10 + 1 - 1]);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GETELM(Arg(&__i1, 1950), ele + (i * 2 + 1 - 1) * 80, 80, &epoch[i + 1 - 1], &elems[i * 10 + 1 - 1]);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             first = epoch[i + 1 - 1] - _SpiceLib.SPD();
             last = epoch[i + 1 - 1] + _SpiceLib.SPD();
 
-            _SpiceLib.SPKW10(&handle, Arg(&_i1, -i - 10000), Arg(&_i2, 399), _text /* "J2000" */, 5, &first, &last, _text + 340104 /* "MIX" */, 3, geophs, Arg(&_i3, 1), &elems[i * 10 + 1 - 1], &epoch[i + 1 - 1]);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SPKW10(&handle, Arg(&__i1, -i - 10000), Arg(&__i2, 399), __text /* "J2000" */, 5, &first, &last, __text + 340104 /* "MIX" */, 3, geophs, Arg(&__i3, 1), &elems[i * 10 + 1 - 1], &epoch[i + 1 - 1]);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
         }
 
         _SpiceLib.SPKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.FURNSH(_text + 340088 /* "spk10mix.bsp" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 340088 /* "spk10mix.bsp" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -1164,7 +1164,7 @@ public unsafe partial class TSpiceMain
             {
                 _TestUtil.TCASE(ele + (2 * i + 1 - 1) * 80, 80);
 
-                _SpiceLib.SPKEZ(Arg(&_i1, -i - 10000), Arg(&_d1, epoch[i + 1 - 1] + offset[i + 1 - 1]), _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 399), state, &lt);
+                _SpiceLib.SPKEZ(Arg(&__i1, -i - 10000), Arg(&__d1, epoch[i + 1 - 1] + offset[i + 1 - 1]), __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, Arg(&__i2, 399), state, &lt);
                 _TestUtil._CHCKXC_core(&err[i + 1 - 1], msg + (i + 1 - 1) * 24, 24, ok);
                 ok_value = *ok;
 
@@ -1177,17 +1177,17 @@ public unsafe partial class TSpiceMain
                     //
                     // Calculate TEME to J2000.
                     //
-                    _SpiceLib.ZZTEME(Arg(&_d1, epoch[i + 1 - 1] + offset[i + 1 - 1]), j2tm, tm2j);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.ZZTEME(Arg(&__d1, epoch[i + 1 - 1] + offset[i + 1 - 1]), j2tm, tm2j);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
 
-                    _SpiceLib.MXVG(tm2j, &expsta[(i + 1) * 6 - 6], Arg(&_i1, 6), Arg(&_i2, 6), expst);
+                    _SpiceLib.MXVG(tm2j, &expsta[(i + 1) * 6 - 6], Arg(&__i1, 6), Arg(&__i2, 6), expst);
 
                     //
                     // Confirm SPK evaluation equals to the case-specific
                     // tolerance the output from the Vallado based routine.
                     //
-                    _TestUtil._CHCKAD_core(_text + 340112 /* "EXPST" */, 5, expst, _text + 3440 /* "~/" */, 2, state, Arg(&_i1, 6), &tol[i + 1 - 1], ok);
+                    _TestUtil._CHCKAD_core(__text + 340112 /* "EXPST" */, 5, expst, __text + 3440 /* "~/" */, 2, state, Arg(&__i1, 6), &tol[i + 1 - 1], ok);
                     ok_value = *ok;
                 }
             }
@@ -1198,10 +1198,10 @@ public unsafe partial class TSpiceMain
         //
 
         _SpiceLib.KCLEAR();
-        _TestUtil.KILFIL(_text + 333584 /* "type10.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 333960 /* "type10_2.bsp" */, 12);
-        _TestUtil.KILFIL(_text + 335584 /* "type10_3.bsp" */, 12);
-        _TestUtil.KILFIL(_text + 340088 /* "spk10mix.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 333584 /* "type10.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 333960 /* "type10_2.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 335584 /* "type10_3.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 340088 /* "spk10mix.bsp" */, 12);
 
         _TestUtil.T_SUCCESS(ok);
         ok_value = *ok;
@@ -1212,14 +1212,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPK10_scoped(int* ok)
     {
         // F_SPK10 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPK10_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

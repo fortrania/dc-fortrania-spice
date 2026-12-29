@@ -33,20 +33,20 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SUBPNT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1136);
-        int* first = (int*)(_state + 940);
-        int* near = (int*)(_state + 944);
-        byte* prvcor = _state + 0;
-        byte* prvmth = _state + 8;
-        int* shape = (int*)(_state + 536);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1136);
+        int* first = (int*)(__state + 940);
+        int* near = (int*)(__state + 944);
+        byte* prvcor = __state + 0;
+        byte* prvmth = __state + 8;
+        int* shape = (int*)(__state + 536);
         first[0] = 1;
         near[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        Assign(prvmth, 500, _text + 488 /* " " */, 1);
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        Assign(prvmth, 500, __text + 488 /* " " */, 1);
         shape[0] = -1;
-        _state_SUBPNT = _state;
-        return _state;
+        _state_SUBPNT = __state;
+        return __state;
     }
 
     // $Procedure SUBPNT ( Sub-observer point )
@@ -1701,73 +1701,73 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsrf = 100;
         const int ellshp = 1;
         const int dskshp = 2;
         const int maxitr = 5;
         const double cnvlim = 1E-17;
-        byte* _state = _state_SUBPNT;
-        if (_state == null)
+        byte* __state = _state_SUBPNT;
+        if (__state == null)
         {
-            _state = _load_SUBPNT();
+            __state = _load_SUBPNT();
         }
-        byte* prvcor = _state + 0;
-        byte* prvmth = _state + 8;
-        byte* subtyp = _state + 512;
-        int* nsurf = (int*)(_state + 532);
-        int* shape = (int*)(_state + 536);
-        int* srflst = (int*)(_state + 540);
-        int* first = (int*)(_state + 940);
-        int* near = (int*)(_state + 944);
-        int* pri = (int*)(_state + 948);
-        int* usecn = (int*)(_state + 952);
-        int* uselt = (int*)(_state + 956);
-        int* usestl = (int*)(_state + 960);
-        int* xmit = (int*)(_state + 964);
-        int* svctr1 = (int*)(_state + 968);
-        byte* svtarg = _state + 976;
-        int* svtcde = (int*)(_state + 1012);
-        int* svfnd1 = (int*)(_state + 1016);
-        int* svctr2 = (int*)(_state + 1020);
-        byte* svobsr = _state + 1032;
-        int* svobsc = (int*)(_state + 1068);
-        int* svfnd2 = (int*)(_state + 1072);
-        int* svctr3 = (int*)(_state + 1076);
-        byte* svfref = _state + 1088;
-        int* svrefc = (int*)(_state + 1120);
-        int* svctr4 = (int*)(_state + 1124);
-        byte* _locals = _region.Start + 6416;
+        byte* prvcor = __state + 0;
+        byte* prvmth = __state + 8;
+        byte* subtyp = __state + 512;
+        int* nsurf = (int*)(__state + 532);
+        int* shape = (int*)(__state + 536);
+        int* srflst = (int*)(__state + 540);
+        int* first = (int*)(__state + 940);
+        int* near = (int*)(__state + 944);
+        int* pri = (int*)(__state + 948);
+        int* usecn = (int*)(__state + 952);
+        int* uselt = (int*)(__state + 956);
+        int* usestl = (int*)(__state + 960);
+        int* xmit = (int*)(__state + 964);
+        int* svctr1 = (int*)(__state + 968);
+        byte* svtarg = __state + 976;
+        int* svtcde = (int*)(__state + 1012);
+        int* svfnd1 = (int*)(__state + 1016);
+        int* svctr2 = (int*)(__state + 1020);
+        byte* svobsr = __state + 1032;
+        int* svobsc = (int*)(__state + 1068);
+        int* svfnd2 = (int*)(__state + 1072);
+        int* svctr3 = (int*)(__state + 1076);
+        byte* svfref = __state + 1088;
+        int* svrefc = (int*)(__state + 1120);
+        int* svctr4 = (int*)(__state + 1124);
+        byte* __locals = _region.Start + 6416;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[544];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[544];
+            __locals = __onStack;
         }
-        byte* pntdef = _locals + 492;
-        byte* shpstr = _locals + 512;
-        byte* trmstr = _locals + 521;
+        byte* pntdef = __locals + 492;
+        byte* shpstr = __locals + 512;
+        byte* trmstr = __locals + 521;
         double alt = 0;
-        double* corpos = (double*)_locals;
-        double* corvj2 = (double*)(_locals + 24);
-        double* dvec = (double*)(_locals + 48);
+        double* corpos = (double*)__locals;
+        double* corvj2 = (double*)(__locals + 24);
+        double* dvec = (double*)(__locals + 48);
         double etdiff = 0;
-        double* j2pos = (double*)(_locals + 72);
+        double* j2pos = (double*)(__locals + 72);
         double lt = 0;
         double ltdiff = 0;
-        double* obspos = (double*)(_locals + 96);
+        double* obspos = (double*)(__locals + 96);
         double prevet = 0;
         double prevlt = 0;
-        double* radii = (double*)(_locals + 120);
+        double* radii = (double*)(__locals + 120);
         double range = 0;
         double s = 0;
-        double* ssbost = (double*)(_locals + 144);
-        double* ssbtst = (double*)(_locals + 192);
-        double* stloff = (double*)(_locals + 240);
-        double* subvec = (double*)(_locals + 264);
-        double* subvj2 = (double*)(_locals + 288);
-        double* tpos = (double*)(_locals + 312);
-        double* vtemp = (double*)(_locals + 336);
-        double* xform = (double*)(_locals + 360);
+        double* ssbost = (double*)(__locals + 144);
+        double* ssbtst = (double*)(__locals + 192);
+        double* stloff = (double*)(__locals + 240);
+        double* subvec = (double*)(__locals + 264);
+        double* subvj2 = (double*)(__locals + 288);
+        double* tpos = (double*)(__locals + 312);
+        double* vtemp = (double*)(__locals + 336);
+        double* xform = (double*)(__locals + 360);
         int fixcid = 0;
         int fixcls = 0;
         int fixctr = 0;
@@ -1776,11 +1776,11 @@ public unsafe partial class SpiceLib
         int nitr = 0;
         int obscde = 0;
         int trgcde = 0;
-        int* attblk = (int*)(_locals + 432);
+        int* attblk = (int*)(__locals + 432);
         int fnd = 0;
         int surfup = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double trgepc_value = *trgepc;
@@ -1803,7 +1803,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+        _CHKIN_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -1828,7 +1828,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -1873,10 +1873,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            SETMSG(__text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1889,10 +1889,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            SETMSG(__text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1907,10 +1907,10 @@ public unsafe partial class SpiceLib
         //
         if (obscde == trgcde)
         {
-            SETMSG(_text + 129216 /* "In computing the sub-observer point, the observing body and target body are the same. Both are #." */, 97);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            SETMSG(__text + 129216 /* "In computing the sub-observer point, the observing body and target body are the same. Both are #." */, 97);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1928,7 +1928,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1939,10 +1939,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1956,12 +1956,12 @@ public unsafe partial class SpiceLib
         //
         if (fixctr != trgcde)
         {
-            SETMSG(_text + 129320 /* "Reference frame # is not centered at the the target body #. The ID code of the frame center is #." */, 97);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &fixctr);
-            SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            SETMSG(__text + 129320 /* "Reference frame # is not centered at the the target body #. The ID code of the frame center is #." */, 97);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &fixctr);
+            SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1986,7 +1986,7 @@ public unsafe partial class SpiceLib
             // Make sure parsed values from METHOD can't be reused before
             // we've checked them.
             //
-            Assign(prvmth, 500, _text + 488 /* " " */, 1);
+            Assign(prvmth, 500, __text + 488 /* " " */, 1);
 
             //
             // Parse the method string. If the string is valid, the
@@ -1996,11 +1996,11 @@ public unsafe partial class SpiceLib
             // For DSK shapes, the surface list array and count will be set
             // if the method string contains a surface list.
             //
-            _ZZPRSMET_core(&trgcde, method, method_len, Arg(&_i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, pntdef, 20, trmstr, 20);
+            _ZZPRSMET_core(&trgcde, method, method_len, Arg(&__i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, pntdef, 20, trmstr, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2009,12 +2009,12 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            if (IsEqual(subtyp, 20, _text + 488 /* " " */, 1))
+            if (IsEqual(subtyp, 20, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 129424 /* "Sub-observer point type was invalid or was not found in the method string #." */, 76);
-                _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                SIGERR(_text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                SETMSG(__text + 129424 /* "Sub-observer point type was invalid or was not found in the method string #." */, 76);
+                _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                SIGERR(__text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2023,11 +2023,11 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            if (EQSTR(shpstr, 9, _text + 1320 /* "ELLIPSOID" */, 9))
+            if (EQSTR(shpstr, 9, __text + 1320 /* "ELLIPSOID" */, 9))
             {
                 shape_value = ellshp;
             }
-            else if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
+            else if (EQSTR(shpstr, 9, __text + 41848 /* "DSK" */, 3))
             {
                 shape_value = dskshp;
             }
@@ -2036,10 +2036,10 @@ public unsafe partial class SpiceLib
                 //
                 // This is a backstop check.
                 //
-                SETMSG(_text + 72672 /* "Returned shape value from method string was <#>." */, 48);
-                _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                SETMSG(__text + 72672 /* "Returned shape value from method string was <#>." */, 48);
+                _ERRCH_core(__text + 992 /* "#" */, 1, shpstr, 9);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2054,25 +2054,25 @@ public unsafe partial class SpiceLib
                 // Allow both "near point" and "nadir" expressions the
                 // ellipsoid case, since in these case, these are equivalent.
                 //
-                near_value = EQSTR(subtyp, 20, _text + 129504 /* "NEAR POINT" */, 10) || EQSTR(subtyp, 20, _text + 129520 /* "NADIR" */, 5) ? 1 : 0;
+                near_value = EQSTR(subtyp, 20, __text + 129504 /* "NEAR POINT" */, 10) || EQSTR(subtyp, 20, __text + 129520 /* "NADIR" */, 5) ? 1 : 0;
             }
             else
             {
                 //
                 // "near point" is not supported for DSKs.
                 //
-                near_value = EQSTR(subtyp, 20, _text + 129520 /* "NADIR" */, 5) ? 1 : 0;
+                near_value = EQSTR(subtyp, 20, __text + 129520 /* "NADIR" */, 5) ? 1 : 0;
             }
 
             if (!(near_value != 0))
             {
-                if (!EQSTR(subtyp, 20, _text + 129528 /* "INTERCEPT" */, 9))
+                if (!EQSTR(subtyp, 20, __text + 129528 /* "INTERCEPT" */, 9))
                 {
-                    SETMSG(_text + 129544 /* "Invalid sub-observer point type <#> was found in the method string #." */, 69);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                    SIGERR(_text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    SETMSG(__text + 129544 /* "Invalid sub-observer point type <#> was found in the method string #." */, 69);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, subtyp, 20);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                    SIGERR(__text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2113,10 +2113,10 @@ public unsafe partial class SpiceLib
         }
         else if (shape_value != ellshp)
         {
-            SETMSG(_text + 80800 /* "Computation method argument was <#>; this string must specify a supported shape model and computation type. See the description of METHOD in the header of SUBPNT for details." */, 174);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            SETMSG(__text + 80800 /* "Computation method argument was <#>; this string must specify a supported shape model and computation type. See the description of METHOD in the header of SUBPNT for details." */, 174);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2127,7 +2127,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2185,7 +2185,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2220,7 +2220,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2237,11 +2237,11 @@ public unsafe partial class SpiceLib
             // We've already ensured that observer and target are
             // distinct, so this should be a very unusual occurrence.
             //
-            SETMSG(_text + 129616 /* "Observer-target distance is zero. Observer is #; target is #." */, 61);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            SETMSG(__text + 129616 /* "Observer-target distance is zero. Observer is #; target is #." */, 61);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2264,7 +2264,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2301,7 +2301,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2312,11 +2312,11 @@ public unsafe partial class SpiceLib
 
                 if (!(fnd != 0))
                 {
-                    SETMSG(_text + 129680 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for bodies having shapes not well modeled by ellipsoids. Consider using the \"Intercept: DSK\" computation method." */, 230);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                    SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    SETMSG(__text + 129680 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for bodies having shapes not well modeled by ellipsoids. Consider using the \"Intercept: DSK\" computation method." */, 230);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                    SIGERR(__text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2349,7 +2349,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2363,9 +2363,9 @@ public unsafe partial class SpiceLib
                     //
                     // If there's no intercept, we have a numerical problem.
                     //
-                    SETMSG(_text + 129936 /* "No intercept of observer-target ray was found." */, 46);
-                    SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    SETMSG(__text + 129936 /* "No intercept of observer-target ray was found." */, 46);
+                    SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2397,7 +2397,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2408,11 +2408,11 @@ public unsafe partial class SpiceLib
 
                 if (!(fnd != 0))
                 {
-                    SETMSG(_text + 129984 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for a body having an irregular shape such that the origin of the body-fixed reference frame is outside of the body. A torus is an example of such a shape." */, 272);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                    SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    SETMSG(__text + 129984 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for a body having an irregular shape such that the origin of the body-fixed reference frame is outside of the body. A torus is an example of such a shape." */, 272);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                    SIGERR(__text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2433,7 +2433,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2461,7 +2461,7 @@ public unsafe partial class SpiceLib
             //
             VSUB(spoint, obspos, srfvec);
 
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2497,12 +2497,12 @@ public unsafe partial class SpiceLib
         // Get the J2000-relative state of the observer relative to
         // the solar system barycenter at ET.
         //
-        SPKSSB(&obscde, et, _text + 2944 /* "J2000" */, 5, ssbost);
+        SPKSSB(&obscde, et, __text + 2944 /* "J2000" */, 5, ssbost);
         et_value = *et;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+            _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2528,12 +2528,12 @@ public unsafe partial class SpiceLib
             // the solar system barycenter at the target epoch.
             //
             *trgepc = trgepc_value;
-            SPKSSB(&trgcde, trgepc, _text + 2944 /* "J2000" */, 5, ssbtst);
+            SPKSSB(&trgcde, trgepc, __text + 2944 /* "J2000" */, 5, ssbtst);
             trgepc_value = *trgepc;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2549,12 +2549,12 @@ public unsafe partial class SpiceLib
             //
             VSUB(ssbost, ssbtst, j2pos);
             *trgepc = trgepc_value;
-            PXFORM(_text + 2944 /* "J2000" */, 5, fixref, fixref_len, trgepc, xform);
+            PXFORM(__text + 2944 /* "J2000" */, 5, fixref, fixref_len, trgepc, xform);
             trgepc_value = *trgepc;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2627,7 +2627,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                    _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2665,7 +2665,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                        _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2676,11 +2676,11 @@ public unsafe partial class SpiceLib
 
                     if (!(fnd != 0))
                     {
-                        SETMSG(_text + 129680 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for bodies having shapes not well modeled by ellipsoids. Consider using the \"Intercept: DSK\" computation method." */, 230);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                        SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                        _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                        SETMSG(__text + 129680 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for bodies having shapes not well modeled by ellipsoids. Consider using the \"Intercept: DSK\" computation method." */, 230);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                        SIGERR(__text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
+                        _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2717,7 +2717,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                        _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2732,9 +2732,9 @@ public unsafe partial class SpiceLib
                         // If there's no intercept, we have a numerical
                         // problem.
                         //
-                        SETMSG(_text + 129936 /* "No intercept of observer-target ray was found." */, 46);
-                        SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                        _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                        SETMSG(__text + 129936 /* "No intercept of observer-target ray was found." */, 46);
+                        SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                        _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2764,7 +2764,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                        _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2775,11 +2775,11 @@ public unsafe partial class SpiceLib
 
                     if (!(fnd != 0))
                     {
-                        SETMSG(_text + 129984 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for a body having an irregular shape such that the origin of the body-fixed reference frame is outside of the body. A torus is an example of such a shape." */, 272);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                        SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                        _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                        SETMSG(__text + 129984 /* "No sub-observer point was found on the surface defined by DSK data.Observer is #; target is #. This problem can occur for a body having an irregular shape such that the origin of the body-fixed reference frame is outside of the body. A torus is an example of such a shape." */, 272);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                        SIGERR(__text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
+                        _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2800,7 +2800,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+                _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2830,8 +2830,8 @@ public unsafe partial class SpiceLib
             // the problem, because that variable can be optimized out of
             // existence.
             //
-            ltdiff = Math.Abs(TOUCHD(Arg(&_d1, lt - prevlt)));
-            etdiff = Math.Abs(TOUCHD(Arg(&_d1, trgepc_value - prevet)));
+            ltdiff = Math.Abs(TOUCHD(Arg(&__d1, lt - prevlt)));
+            etdiff = Math.Abs(TOUCHD(Arg(&__d1, trgepc_value - prevet)));
             prevlt = lt;
             prevet = trgepc_value;
             i = i + 1;
@@ -2843,7 +2843,7 @@ public unsafe partial class SpiceLib
         //
         VSUB(spoint, obspos, srfvec);
 
-        _CHKOUT_core(_text + 129208 /* RNAME = "SUBPNT" */, 6);
+        _CHKOUT_core(__text + 129208 /* RNAME = "SUBPNT" */, 6);
         *trgepc = trgepc_value;
         *shape = shape_value;
         *near = near_value;
@@ -2856,14 +2856,14 @@ public unsafe partial class SpiceLib
     private void _SUBPNT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec)
     {
         // SUBPNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SUBPNT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

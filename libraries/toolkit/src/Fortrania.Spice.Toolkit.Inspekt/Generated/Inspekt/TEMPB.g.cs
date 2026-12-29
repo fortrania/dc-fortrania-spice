@@ -153,14 +153,14 @@ public unsafe partial class InspektMain
         // LOGICAL               INIT
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 2944;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 2944;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* what = _locals;
+        byte* what = __locals;
 
         //
         // Saved variables
@@ -183,7 +183,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 15360 /* "TEMPB" */, 5);
+            _SpiceLib.CHKIN(__text + 15360 /* "TEMPB" */, 5);
         }
 
         //
@@ -202,14 +202,14 @@ public unsafe partial class InspektMain
         //
         _SpiceLib.UCASE(action, action_len, what, 4);
 
-        if (IsEqual(what, 4, _text + 6072 /* "NEW" */, 3))
+        if (IsEqual(what, 4, __text + 6072 /* "NEW" */, 3))
         {
             // CALL LBINIT ( PTRS, BUFFER )
             // CALL LBAPP  ( LINE, PTRS, BUFFER )
 
             _Support.PAGPUT(line, line_len);
         }
-        else if (IsEqual(what, 4, _text + 6192 /* "ADD" */, 3))
+        else if (IsEqual(what, 4, __text + 6192 /* "ADD" */, 3))
         {
             // CALL LBAPP ( LINE, PTRS, BUFFER )
 
@@ -217,10 +217,10 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.SIGERR(_text + 15368 /* "SUBTeX(BADTEMPACTION)" */, 21);
+            _SpiceLib.SIGERR(__text + 15368 /* "SUBTeX(BADTEMPACTION)" */, 21);
         }
 
-        _SpiceLib.CHKOUT(_text + 15360 /* "TEMPB" */, 5);
+        _SpiceLib.CHKOUT(__text + 15360 /* "TEMPB" */, 5);
         return;
     }
 
@@ -228,14 +228,14 @@ public unsafe partial class InspektMain
     private void _TEMPB_scoped(byte* action, int action_len, byte* line, int line_len)
     {
         // TEMPB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TEMPB_core(action, action_len, line, line_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

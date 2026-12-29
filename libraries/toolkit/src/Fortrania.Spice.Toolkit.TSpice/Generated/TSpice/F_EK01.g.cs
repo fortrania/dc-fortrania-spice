@@ -33,22 +33,22 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_EK01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(70728);
-        byte* chtyps = _state + 1024;
-        byte* tables = _state + 54336;
-        Assign(chtyps, 4, _text + 167648 /* "CHR" */, 3);
-        Assign(chtyps + 4, 4, _text + 167656 /* "DP" */, 2);
-        Assign(chtyps + 8, 4, _text + 167664 /* "INT" */, 3);
-        Assign(chtyps + 12, 4, _text + 167672 /* "TIME" */, 4);
-        Assign(tables, 64, _text + 167680 /* "SCALAR_1" */, 8);
-        Assign(tables + 64, 64, _text + 167696 /* "SCALAR_2" */, 8);
-        Assign(tables + 128, 64, _text + 167712 /* "SCALAR_3" */, 8);
-        Assign(tables + 192, 64, _text + 167728 /* "SCALAR_4" */, 8);
-        Assign(tables + 256, 64, _text + 167744 /* "VECTOR_1" */, 8);
-        Assign(tables + 320, 64, _text + 167760 /* "VECTOR_2" */, 8);
-        _state_F_EK01 = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(70728);
+        byte* chtyps = __state + 1024;
+        byte* tables = __state + 54336;
+        Assign(chtyps, 4, __text + 167648 /* "CHR" */, 3);
+        Assign(chtyps + 4, 4, __text + 167656 /* "DP" */, 2);
+        Assign(chtyps + 8, 4, __text + 167664 /* "INT" */, 3);
+        Assign(chtyps + 12, 4, __text + 167672 /* "TIME" */, 4);
+        Assign(tables, 64, __text + 167680 /* "SCALAR_1" */, 8);
+        Assign(tables + 64, 64, __text + 167696 /* "SCALAR_2" */, 8);
+        Assign(tables + 128, 64, __text + 167712 /* "SCALAR_3" */, 8);
+        Assign(tables + 192, 64, __text + 167728 /* "SCALAR_4" */, 8);
+        Assign(tables + 256, 64, __text + 167744 /* "VECTOR_1" */, 8);
+        Assign(tables + 320, 64, __text + 167760 /* "VECTOR_2" */, 8);
+        _state_F_EK01 = __state;
+        return __state;
     }
 
     // $Procedure F_EK01 ( EK test, subset 1 )
@@ -200,97 +200,97 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxrow = 20;
         const int chr = 1;
         const int maxval = 20;
         const int ntabs = 6;
         const int ftsize = 20;
         const int sclkid = -9;
-        byte* _state = _state_F_EK01;
-        if (_state == null)
+        byte* __state = _state_F_EK01;
+        if (__state == null)
         {
-            _state = _load_F_EK01();
+            __state = _load_F_EK01();
         }
-        byte* cdata = _state + 0;
-        byte* chtyps = _state + 1024;
-        byte* cnames = _state + 1040;
-        byte* cvals = _state + 4240;
-        byte* column = _state + 24720;
-        byte* decls = _state + 24752;
-        byte* dtype = _state + 44752;
-        byte* errmsg = _state + 44760;
-        byte* msg = _state + 46600;
-        byte* query = _state + 48440;
-        byte* shrtdc = _state + 50440;
-        byte* shrtnm = _state + 50640;
-        byte* sscnms = _state + 50672;
-        byte* sstnam = _state + 53872;
-        byte* sstyps = _state + 53936;
-        byte* tables = _state + 54336;
-        byte* tabnam = _state + 54720;
-        byte* tabs = _state + 54784;
-        byte* timstr = _state + 61184;
-        byte* xclass = _state + 61236;
-        byte* xmsg = _state + 61640;
-        byte* xtypes = _state + 63480;
-        double* ddata = (double*)(_state + 63880);
-        double* dvals = (double*)(_state + 64040);
-        double* et = (double*)(_state + 64200);
-        double* tdata = (double*)(_state + 64208);
-        double* tvals = (double*)(_state + 64368);
-        double* xet = (double*)(_state + 64528);
-        int* cclass = (int*)(_state + 64536);
-        int* colno = (int*)(_state + 64936);
-        int* dims = (int*)(_state + 64940);
-        int* dtypes = (int*)(_state + 65340);
-        int* eltidx = (int*)(_state + 65740);
-        int* entszs = (int*)(_state + 65744);
-        int* fileno = (int*)(_state + 65824);
-        int* handle = (int*)(_state + 65828);
-        int* ek1han = (int*)(_state + 65832);
-        int* ek2han = (int*)(_state + 65836);
-        int* i = (int*)(_state + 65840);
-        int* idata = (int*)(_state + 65844);
-        int* ivals = (int*)(_state + 65924);
-        int* n = (int*)(_state + 66004);
-        int* ncols = (int*)(_state + 66008);
-        int* nelts = (int*)(_state + 66012);
-        int* nmrows = (int*)(_state + 66016);
-        int* nrows = (int*)(_state + 66020);
-        int* nseg = (int*)(_state + 66024);
-        int* rowno = (int*)(_state + 66028);
-        int* rcptrs = (int*)(_state + 66032);
-        int* segno = (int*)(_state + 66112);
-        int* segtyp = (int*)(_state + 66116);
-        int* selidx = (int*)(_state + 66120);
-        int* ssdims = (int*)(_state + 66124);
-        int* sslens = (int*)(_state + 66524);
-        int* ssncol = (int*)(_state + 66924);
-        int* ssnrow = (int*)(_state + 66928);
-        int* stlens = (int*)(_state + 66932);
-        int* tabno = (int*)(_state + 67332);
-        int* unit = (int*)(_state + 67336);
-        int* xbegs = (int*)(_state + 67340);
-        int* xpbegs = (int*)(_state + 67740);
-        int* xends = (int*)(_state + 68140);
-        int* xpends = (int*)(_state + 68540);
-        int* xnelts = (int*)(_state + 68940);
-        int* xnrows = (int*)(_state + 68944);
-        int* wkindx = (int*)(_state + 68948);
-        int* error = (int*)(_state + 69028);
-        int* found = (int*)(_state + 69032);
-        int* indexd = (int*)(_state + 69036);
-        int* isnull = (int*)(_state + 69436);
-        int* nlflgs = (int*)(_state + 69440);
-        int* nullok = (int*)(_state + 69520);
-        int* ssidxd = (int*)(_state + 69920);
-        int* ssnlok = (int*)(_state + 70320);
-        int* xnull = (int*)(_state + 70720);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* cdata = __state + 0;
+        byte* chtyps = __state + 1024;
+        byte* cnames = __state + 1040;
+        byte* cvals = __state + 4240;
+        byte* column = __state + 24720;
+        byte* decls = __state + 24752;
+        byte* dtype = __state + 44752;
+        byte* errmsg = __state + 44760;
+        byte* msg = __state + 46600;
+        byte* query = __state + 48440;
+        byte* shrtdc = __state + 50440;
+        byte* shrtnm = __state + 50640;
+        byte* sscnms = __state + 50672;
+        byte* sstnam = __state + 53872;
+        byte* sstyps = __state + 53936;
+        byte* tables = __state + 54336;
+        byte* tabnam = __state + 54720;
+        byte* tabs = __state + 54784;
+        byte* timstr = __state + 61184;
+        byte* xclass = __state + 61236;
+        byte* xmsg = __state + 61640;
+        byte* xtypes = __state + 63480;
+        double* ddata = (double*)(__state + 63880);
+        double* dvals = (double*)(__state + 64040);
+        double* et = (double*)(__state + 64200);
+        double* tdata = (double*)(__state + 64208);
+        double* tvals = (double*)(__state + 64368);
+        double* xet = (double*)(__state + 64528);
+        int* cclass = (int*)(__state + 64536);
+        int* colno = (int*)(__state + 64936);
+        int* dims = (int*)(__state + 64940);
+        int* dtypes = (int*)(__state + 65340);
+        int* eltidx = (int*)(__state + 65740);
+        int* entszs = (int*)(__state + 65744);
+        int* fileno = (int*)(__state + 65824);
+        int* handle = (int*)(__state + 65828);
+        int* ek1han = (int*)(__state + 65832);
+        int* ek2han = (int*)(__state + 65836);
+        int* i = (int*)(__state + 65840);
+        int* idata = (int*)(__state + 65844);
+        int* ivals = (int*)(__state + 65924);
+        int* n = (int*)(__state + 66004);
+        int* ncols = (int*)(__state + 66008);
+        int* nelts = (int*)(__state + 66012);
+        int* nmrows = (int*)(__state + 66016);
+        int* nrows = (int*)(__state + 66020);
+        int* nseg = (int*)(__state + 66024);
+        int* rowno = (int*)(__state + 66028);
+        int* rcptrs = (int*)(__state + 66032);
+        int* segno = (int*)(__state + 66112);
+        int* segtyp = (int*)(__state + 66116);
+        int* selidx = (int*)(__state + 66120);
+        int* ssdims = (int*)(__state + 66124);
+        int* sslens = (int*)(__state + 66524);
+        int* ssncol = (int*)(__state + 66924);
+        int* ssnrow = (int*)(__state + 66928);
+        int* stlens = (int*)(__state + 66932);
+        int* tabno = (int*)(__state + 67332);
+        int* unit = (int*)(__state + 67336);
+        int* xbegs = (int*)(__state + 67340);
+        int* xpbegs = (int*)(__state + 67740);
+        int* xends = (int*)(__state + 68140);
+        int* xpends = (int*)(__state + 68540);
+        int* xnelts = (int*)(__state + 68940);
+        int* xnrows = (int*)(__state + 68944);
+        int* wkindx = (int*)(__state + 68948);
+        int* error = (int*)(__state + 69028);
+        int* found = (int*)(__state + 69032);
+        int* indexd = (int*)(__state + 69036);
+        int* isnull = (int*)(__state + 69436);
+        int* nlflgs = (int*)(__state + 69440);
+        int* nullok = (int*)(__state + 69520);
+        int* ssidxd = (int*)(__state + 69920);
+        int* ssnlok = (int*)(__state + 70320);
+        int* xnull = (int*)(__state + 70720);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int colno_value = *colno;
         int ncols_value = *ncols;
@@ -312,7 +312,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TOPEN(_text + 167776 /* "F_EK01" */, 6);
+        _TestUtil.TOPEN(__text + 167776 /* "F_EK01" */, 6);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -333,7 +333,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 167784 /* "Test the EK writing and fast load routines:  EKOPN, EKIFLD, EKACLC, EKACLD, EKACLI, EKFFLD, EKCLS.  Also test EKSSUM.  All of this is done by TSTEK, which is called here." */, 170);
+        _TestUtil.TCASE(__text + 167784 /* "Test the EK writing and fast load routines:  EKOPN, EKIFLD, EKACLC, EKACLD, EKACLI, EKFFLD, EKCLS.  Also test EKSSUM.  All of this is done by TSTEK, which is called here." */, 170);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -350,14 +350,14 @@ public unsafe partial class TSpiceMain
         //
         *fileno = 1;
 
-        _TestUtil.TSTEK(_text + 167960 /* EK1 = "test1.ek" */, 8, fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), ek1han);
+        _TestUtil.TSTEK(__text + 167960 /* EK1 = "test1.ek" */, 8, fileno, Arg(&__i1, maxrow), Arg(&__i2, 0), ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -378,7 +378,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 167976 /* "Test EKOPR, EKSSUM and EKNSEG.  Get segment summaries and make sure they're compatible with the schemas returned by TSTSCH." */, 123);
+        _TestUtil.TCASE(__text + 167976 /* "Test EKOPR, EKSSUM and EKNSEG.  Get segment summaries and make sure they're compatible with the schemas returned by TSTSCH." */, 123);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -394,14 +394,14 @@ public unsafe partial class TSpiceMain
         // Find out how many segments are in the EK.  By the specification
         // of TSTEK, there's one segment per table.
         //
-        _SpiceLib.EKOPR(_text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
+        _SpiceLib.EKOPR(__text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -420,7 +420,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -432,15 +432,15 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        int _last1 = *nseg;
-        for (segno_value = 1; segno_value <= _last1; segno_value += 1)
+        int __last1 = *nseg;
+        for (segno_value = 1; segno_value <= __last1; segno_value += 1)
         {
             //
             // Start a new test case.
             //
-            Assign(msg, 1840, _text + 168104 /* "Testing EKTNAM, EKCCNT, EKCII for segment #" */, 43);
+            Assign(msg, 1840, __text + 168104 /* "Testing EKTNAM, EKCCNT, EKCII for segment #" */, 43);
             *segno = segno_value;
-            _SpiceLib.REPMI(msg, 1840, _text + 1000 /* "#" */, 1, segno, msg, 1840);
+            _SpiceLib.REPMI(msg, 1840, __text + 1000 /* "#" */, 1, segno, msg, 1840);
             segno_value = *segno;
 
             //
@@ -478,7 +478,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -514,7 +514,7 @@ public unsafe partial class TSpiceMain
             Assign(tabnam, 64, tables + (segno_value - 1) * 64, 64);
 
             *ncols = ncols_value;
-            _TestUtil.TSTSCH(tabnam, 64, Arg(&_i1, maxrow), segtyp, nrows, ncols, cnames, 32, cclass, dtypes, stlens, dims, indexd, nullok, decls, 200);
+            _TestUtil.TSTSCH(tabnam, 64, Arg(&__i1, maxrow), segtyp, nrows, ncols, cnames, 32, cclass, dtypes, stlens, dims, indexd, nullok, decls, 200);
             ncols_value = *ncols;
 
             *colno = colno_value;
@@ -523,7 +523,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -544,7 +544,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSC(_text + 168152 /* "SSTNAM" */, 6, sstnam, 64, _text + 1192 /* "=" */, 1, tabnam, 64, ok);
+            _TestUtil.CHCKSC(__text + 168152 /* "SSTNAM" */, 6, sstnam, 64, __text + 1192 /* "=" */, 1, tabnam, 64, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -565,7 +565,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168160 /* "NROWS from EKSSUM" */, 17, ssnrow, _text + 1192 /* "=" */, 1, nrows, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168160 /* "NROWS from EKSSUM" */, 17, ssnrow, __text + 1192 /* "=" */, 1, nrows, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -583,7 +583,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168184 /* "NCOLS from EKSSUM" */, 17, ssncol, _text + 1192 /* "=" */, 1, ncols, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168184 /* "NCOLS from EKSSUM" */, 17, ssncol, __text + 1192 /* "=" */, 1, ncols, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -600,8 +600,8 @@ public unsafe partial class TSpiceMain
             // attributes.  The attribute block index parameters are defined
             // in the include file ekattdsc.inc.
             //
-            int _last2 = ncols_value;
-            for (*i = 1; *i <= _last2; *i += 1)
+            int __last2 = ncols_value;
+            for (*i = 1; *i <= __last2; *i += 1)
             {
                 //
                 // Check the column name.
@@ -612,7 +612,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSC(_text + 168208 /* "Column name" */, 11, sscnms + (*i - 1) * 32, 32, _text + 1192 /* "=" */, 1, cnames + (*i - 1) * 32, 32, ok);
+                _TestUtil.CHCKSC(__text + 168208 /* "Column name" */, 11, sscnms + (*i - 1) * 32, 32, __text + 1192 /* "=" */, 1, cnames + (*i - 1) * 32, 32, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -633,7 +633,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSC(_text + 168224 /* "Column data type" */, 16, sstyps + (*i - 1) * 4, 4, _text + 1192 /* "=" */, 1, chtyps + (dtypes[*i - 1] - 1) * 4, 4, ok);
+                _TestUtil.CHCKSC(__text + 168224 /* "Column data type" */, 16, sstyps + (*i - 1) * 4, 4, __text + 1192 /* "=" */, 1, chtyps + (dtypes[*i - 1] - 1) * 4, 4, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -656,7 +656,7 @@ public unsafe partial class TSpiceMain
                     *segno = segno_value;
                     *selidx = selidx_value;
                     *tabno = tabno_value;
-                    _TestUtil.CHCKSI(_text + 168248 /* "Column string length" */, 20, &sslens[*i - 1], _text + 1192 /* "=" */, 1, &stlens[*i - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 168248 /* "Column string length" */, 20, &sslens[*i - 1], __text + 1192 /* "=" */, 1, &stlens[*i - 1], Arg(&__i1, 0), ok);
                     colno_value = *colno;
                     ncols_value = *ncols;
                     nelts_value = *nelts;
@@ -678,7 +678,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSI(_text + 168272 /* "Column entry size" */, 17, &ssdims[*i - 1], _text + 1192 /* "=" */, 1, &dims[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 168272 /* "Column entry size" */, 17, &ssdims[*i - 1], __text + 1192 /* "=" */, 1, &dims[*i - 1], Arg(&__i1, 0), ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -699,7 +699,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSL(_text + 168296 /* "Column index flag" */, 17, &ssidxd[*i - 1], &indexd[*i - 1], ok);
+                _TestUtil.CHCKSL(__text + 168296 /* "Column index flag" */, 17, &ssidxd[*i - 1], &indexd[*i - 1], ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -720,7 +720,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSL(_text + 168320 /* "Column null ok flag" */, 19, &ssnlok[*i - 1], &nullok[*i - 1], ok);
+                _TestUtil.CHCKSL(__text + 168320 /* "Column null ok flag" */, 19, &ssnlok[*i - 1], &nullok[*i - 1], ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -752,7 +752,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -777,7 +777,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 168344 /* "Ah, the nitty gritty.  Test EKFIND, ENELT, and the fetching triplets EKGC, EKGD, EKGI." */, 86);
+        _TestUtil.TCASE(__text + 168344 /* "Ah, the nitty gritty.  Test EKFIND, ENELT, and the fetching triplets EKGC, EKGD, EKGI." */, 86);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -789,14 +789,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.EKLEF(_text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
+        _SpiceLib.EKLEF(__text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -811,7 +811,7 @@ public unsafe partial class TSpiceMain
         //
         // We start off with a simple case.
         //
-        Assign(query, 2000, _text + 168432 /* "select c_col_1, d_col_1, i_col_1, t_col_1 from scalar_2 order by row_no" */, 71);
+        Assign(query, 2000, __text + 168432 /* "select c_col_1, d_col_1, i_col_1, t_col_1 from scalar_2 order by row_no" */, 71);
 
         _SpiceLib.EKFIND(query, 2000, nmrows, error, errmsg, 1840);
         nmrows_value = *nmrows;
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -833,14 +833,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168504 /* "The error message was:  #" */, 25);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168504 /* "The error message was:  #" */, 25);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -858,7 +858,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 168536 /* "ERROR flag" */, 10, error, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 168536 /* "ERROR flag" */, 10, error, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -888,7 +888,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -906,7 +906,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSI(_text + 168552 /* "NMROWS" */, 6, nmrows, _text + 1192 /* "=" */, 1, ssnrow, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 168552 /* "NMROWS" */, 6, nmrows, __text + 1192 /* "=" */, 1, ssnrow, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -921,8 +921,8 @@ public unsafe partial class TSpiceMain
         //
         // Check the data.
         //
-        int _last3 = nmrows_value;
-        for (rowno_value = 1; rowno_value <= _last3; rowno_value += 1)
+        int __last3 = nmrows_value;
+        for (rowno_value = 1; rowno_value <= __last3; rowno_value += 1)
         {
             //
             // First, fetch and test the character data.
@@ -930,7 +930,7 @@ public unsafe partial class TSpiceMain
             selidx_value = 1;
             *eltidx = 1;
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168560 /* "table = SCALAR_2; selidx = 1; col = c_col_1; row = #; eltidx = 1." */, 65);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168560 /* "table = SCALAR_2; selidx = 1; col = c_col_1; row = #; eltidx = 1." */, 65);
 
             *rowno = rowno_value;
             _TestUtil.TSTMSI(rowno);
@@ -952,7 +952,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -970,7 +970,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -987,7 +987,7 @@ public unsafe partial class TSpiceMain
             //
             *rowno = rowno_value;
             *segno = segno_value;
-            _TestUtil.TSTENT(fileno, _text + 167696 /* "SCALAR_2" */, 8, segno, _text + 168632 /* "C_COL_1" */, 7, rowno, Arg(&_i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
+            _TestUtil.TSTENT(fileno, __text + 167696 /* "SCALAR_2" */, 8, segno, __text + 168632 /* "C_COL_1" */, 7, rowno, Arg(&__i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
             rowno_value = *rowno;
             segno_value = *segno;
 
@@ -997,7 +997,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1018,7 +1018,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
+            _TestUtil.CHCKSL(__text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1045,7 +1045,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1063,7 +1063,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168648 /* "NELTS" */, 5, nelts, _text + 1192 /* "=" */, 1, xnelts, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168648 /* "NELTS" */, 5, nelts, __text + 1192 /* "=" */, 1, xnelts, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1086,7 +1086,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSC(_text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, _text + 1192 /* "=" */, 1, cvals, 1024, ok);
+                _TestUtil.CHCKSC(__text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, __text + 1192 /* "=" */, 1, cvals, 1024, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -1105,7 +1105,7 @@ public unsafe partial class TSpiceMain
             selidx_value = 2;
             *eltidx = 1;
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168680 /* "table = SCALAR_2; selidx = 2; col = d_col_1; row = #; eltidx = 1." */, 65);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168680 /* "table = SCALAR_2; selidx = 2; col = d_col_1; row = #; eltidx = 1." */, 65);
 
             *rowno = rowno_value;
             _TestUtil.TSTMSI(rowno);
@@ -1127,7 +1127,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1145,7 +1145,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1162,7 +1162,7 @@ public unsafe partial class TSpiceMain
             //
             *rowno = rowno_value;
             *segno = segno_value;
-            _TestUtil.TSTENT(fileno, _text + 167696 /* "SCALAR_2" */, 8, segno, _text + 168752 /* "D_COL_1" */, 7, rowno, Arg(&_i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
+            _TestUtil.TSTENT(fileno, __text + 167696 /* "SCALAR_2" */, 8, segno, __text + 168752 /* "D_COL_1" */, 7, rowno, Arg(&__i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
             rowno_value = *rowno;
             segno_value = *segno;
 
@@ -1172,7 +1172,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1193,7 +1193,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
+            _TestUtil.CHCKSL(__text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1220,7 +1220,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1238,7 +1238,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168648 /* "NELTS" */, 5, nelts, _text + 1192 /* "=" */, 1, xnelts, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168648 /* "NELTS" */, 5, nelts, __text + 1192 /* "=" */, 1, xnelts, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1261,7 +1261,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSD(_text + 168760 /* "D.P. value from EKGD" */, 20, ddata, _text + 1192 /* "=" */, 1, dvals, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 168760 /* "D.P. value from EKGD" */, 20, ddata, __text + 1192 /* "=" */, 1, dvals, Arg(&__d1, 0.0), ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -1280,7 +1280,7 @@ public unsafe partial class TSpiceMain
             selidx_value = 3;
             *eltidx = 1;
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168784 /* "table = SCALAR_2; selidx = 3; col = i_col_1; row = #; eltidx = 1." */, 65);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168784 /* "table = SCALAR_2; selidx = 3; col = i_col_1; row = #; eltidx = 1." */, 65);
 
             *rowno = rowno_value;
             _TestUtil.TSTMSI(rowno);
@@ -1302,7 +1302,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1320,7 +1320,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1337,7 +1337,7 @@ public unsafe partial class TSpiceMain
             //
             *rowno = rowno_value;
             *segno = segno_value;
-            _TestUtil.TSTENT(fileno, _text + 167696 /* "SCALAR_2" */, 8, segno, _text + 168856 /* "I_COL_1" */, 7, rowno, Arg(&_i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
+            _TestUtil.TSTENT(fileno, __text + 167696 /* "SCALAR_2" */, 8, segno, __text + 168856 /* "I_COL_1" */, 7, rowno, Arg(&__i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
             rowno_value = *rowno;
             segno_value = *segno;
 
@@ -1347,7 +1347,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1368,7 +1368,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
+            _TestUtil.CHCKSL(__text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1395,7 +1395,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1413,7 +1413,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168648 /* "NELTS" */, 5, nelts, _text + 1192 /* "=" */, 1, xnelts, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168648 /* "NELTS" */, 5, nelts, __text + 1192 /* "=" */, 1, xnelts, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1436,7 +1436,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSI(_text + 168864 /* "Integer value from EKGI" */, 23, idata, _text + 1192 /* "=" */, 1, ivals, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 168864 /* "Integer value from EKGI" */, 23, idata, __text + 1192 /* "=" */, 1, ivals, Arg(&__i1, 0), ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -1455,7 +1455,7 @@ public unsafe partial class TSpiceMain
             selidx_value = 4;
             *eltidx = 1;
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168888 /* "table = SCALAR_2; selidx = 4; col = t_col_1; row = #; eltidx = 1." */, 65);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168888 /* "table = SCALAR_2; selidx = 4; col = t_col_1; row = #; eltidx = 1." */, 65);
 
             *rowno = rowno_value;
             _TestUtil.TSTMSI(rowno);
@@ -1477,7 +1477,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1495,7 +1495,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1512,7 +1512,7 @@ public unsafe partial class TSpiceMain
             //
             *rowno = rowno_value;
             *segno = segno_value;
-            _TestUtil.TSTENT(fileno, _text + 167696 /* "SCALAR_2" */, 8, segno, _text + 168960 /* "T_COL_1" */, 7, rowno, Arg(&_i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
+            _TestUtil.TSTENT(fileno, __text + 167696 /* "SCALAR_2" */, 8, segno, __text + 168960 /* "T_COL_1" */, 7, rowno, Arg(&__i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
             rowno_value = *rowno;
             segno_value = *segno;
 
@@ -1522,7 +1522,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1543,7 +1543,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
+            _TestUtil.CHCKSL(__text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1570,7 +1570,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1588,7 +1588,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168648 /* "NELTS" */, 5, nelts, _text + 1192 /* "=" */, 1, xnelts, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168648 /* "NELTS" */, 5, nelts, __text + 1192 /* "=" */, 1, xnelts, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1611,7 +1611,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSD(_text + 168968 /* "Time value from EKGD" */, 20, ddata, _text + 1192 /* "=" */, 1, tvals, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 168968 /* "Time value from EKGD" */, 20, ddata, __text + 1192 /* "=" */, 1, tvals, Arg(&__d1, 0.0), ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -1637,7 +1637,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 168992 /* "This time, we loop over all tables, and we  check all entries in each table." */, 76);
+        _TestUtil.TCASE(__text + 168992 /* "This time, we loop over all tables, and we  check all entries in each table." */, 76);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -1670,7 +1670,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1686,19 +1686,19 @@ public unsafe partial class TSpiceMain
             // Build the query string:  select all columns from the current
             // table.
             //
-            Assign(query, 2000, _text + 169072 /* "SELECT" */, 6);
-            _SpiceLib.SUFFIX(sscnms, 32, Arg(&_i1, 1), query, 2000);
+            Assign(query, 2000, __text + 169072 /* "SELECT" */, 6);
+            _SpiceLib.SUFFIX(sscnms, 32, Arg(&__i1, 1), query, 2000);
 
-            int _last5 = ssncol_value;
-            for (colno_value = 2; colno_value <= _last5; colno_value += 1)
+            int __last5 = ssncol_value;
+            for (colno_value = 2; colno_value <= __last5; colno_value += 1)
             {
-                _SpiceLib.SUFFIX(_text + 169080 /* "," */, 1, Arg(&_i1, 0), query, 2000);
-                _SpiceLib.SUFFIX(sscnms + (colno_value - 1) * 32, 32, Arg(&_i1, 1), query, 2000);
+                _SpiceLib.SUFFIX(__text + 169080 /* "," */, 1, Arg(&__i1, 0), query, 2000);
+                _SpiceLib.SUFFIX(sscnms + (colno_value - 1) * 32, 32, Arg(&__i1, 1), query, 2000);
             }
 
-            _SpiceLib.SUFFIX(_text + 169088 /* "FROM" */, 4, Arg(&_i1, 1), query, 2000);
-            _SpiceLib.SUFFIX(tables + (tabno_value - 1) * 64, 64, Arg(&_i1, 1), query, 2000);
-            _SpiceLib.SUFFIX(_text + 169096 /* "ORDER BY ROW_NO" */, 15, Arg(&_i1, 1), query, 2000);
+            _SpiceLib.SUFFIX(__text + 169088 /* "FROM" */, 4, Arg(&__i1, 1), query, 2000);
+            _SpiceLib.SUFFIX(tables + (tabno_value - 1) * 64, 64, Arg(&__i1, 1), query, 2000);
+            _SpiceLib.SUFFIX(__text + 169096 /* "ORDER BY ROW_NO" */, 15, Arg(&__i1, 1), query, 2000);
 
             //
             // Issue the query.
@@ -1711,7 +1711,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1726,7 +1726,7 @@ public unsafe partial class TSpiceMain
             //
             // Make sure there was no query resolution error.
             //
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168504 /* "The error message was:  #" */, 25);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168504 /* "The error message was:  #" */, 25);
             _TestUtil.TSTMSC(errmsg, 1840);
 
             *colno = colno_value;
@@ -1735,7 +1735,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSL(_text + 168536 /* "ERROR flag" */, 10, error, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(__text + 168536 /* "ERROR flag" */, 10, error, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1756,7 +1756,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168552 /* "NMROWS" */, 6, nmrows, _text + 1192 /* "=" */, 1, ssnrow, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168552 /* "NMROWS" */, 6, nmrows, __text + 1192 /* "=" */, 1, ssnrow, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -1773,11 +1773,11 @@ public unsafe partial class TSpiceMain
             //
             ncols_value = ssncol_value;
 
-            int _last6 = nmrows_value;
-            for (rowno_value = 1; rowno_value <= _last6; rowno_value += 1)
+            int __last6 = nmrows_value;
+            for (rowno_value = 1; rowno_value <= __last6; rowno_value += 1)
             {
-                int _last7 = ncols_value;
-                for (selidx_value = 1; selidx_value <= _last7; selidx_value += 1)
+                int __last7 = ncols_value;
+                for (selidx_value = 1; selidx_value <= __last7; selidx_value += 1)
                 {
                     //
                     // Get the name and data type of the current column;
@@ -1787,15 +1787,15 @@ public unsafe partial class TSpiceMain
 
                     Assign(dtype, 4, sstyps + (selidx_value - 1) * 4, 4);
 
-                    Assign(msg, 1840, _text + 169112 /* "#Table is #. Column is #. Row is #. Current select index is #." */, 62);
+                    Assign(msg, 1840, __text + 169112 /* "#Table is #. Column is #. Row is #. Current select index is #." */, 62);
 
-                    _SpiceLib.REPMC(msg, 1840, _text + 1000 /* "#" */, 1, tables + (tabno_value - 1) * 64, 64, msg, 1840);
-                    _SpiceLib.REPMC(msg, 1840, _text + 1000 /* "#" */, 1, column, 32, msg, 1840);
+                    _SpiceLib.REPMC(msg, 1840, __text + 1000 /* "#" */, 1, tables + (tabno_value - 1) * 64, 64, msg, 1840);
+                    _SpiceLib.REPMC(msg, 1840, __text + 1000 /* "#" */, 1, column, 32, msg, 1840);
                     *rowno = rowno_value;
-                    _SpiceLib.REPMI(msg, 1840, _text + 1000 /* "#" */, 1, rowno, msg, 1840);
+                    _SpiceLib.REPMI(msg, 1840, __text + 1000 /* "#" */, 1, rowno, msg, 1840);
                     rowno_value = *rowno;
                     *selidx = selidx_value;
-                    _SpiceLib.REPMI(msg, 1840, _text + 1000 /* "#" */, 1, selidx, msg, 1840);
+                    _SpiceLib.REPMI(msg, 1840, __text + 1000 /* "#" */, 1, selidx, msg, 1840);
                     selidx_value = *selidx;
 
                     //
@@ -1824,7 +1824,7 @@ public unsafe partial class TSpiceMain
                     //
                     *rowno = rowno_value;
                     *segno = segno_value;
-                    _TestUtil.TSTENT(fileno, tables + (tabno_value - 1) * 64, 64, segno, column, 32, rowno, Arg(&_i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
+                    _TestUtil.TSTENT(fileno, tables + (tabno_value - 1) * 64, 64, segno, column, 32, rowno, Arg(&__i1, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
                     rowno_value = *rowno;
                     segno_value = *segno;
 
@@ -1834,7 +1834,7 @@ public unsafe partial class TSpiceMain
                     *segno = segno_value;
                     *selidx = selidx_value;
                     *tabno = tabno_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     colno_value = *colno;
                     ncols_value = *ncols;
                     nelts_value = *nelts;
@@ -1861,7 +1861,7 @@ public unsafe partial class TSpiceMain
                     *segno = segno_value;
                     *selidx = selidx_value;
                     *tabno = tabno_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     colno_value = *colno;
                     ncols_value = *ncols;
                     nelts_value = *nelts;
@@ -1879,7 +1879,7 @@ public unsafe partial class TSpiceMain
                     *segno = segno_value;
                     *selidx = selidx_value;
                     *tabno = tabno_value;
-                    _TestUtil.CHCKSI(_text + 168648 /* "NELTS" */, 5, nelts, _text + 1192 /* "=" */, 1, xnelts, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 168648 /* "NELTS" */, 5, nelts, __text + 1192 /* "=" */, 1, xnelts, Arg(&__i1, 0), ok);
                     colno_value = *colno;
                     ncols_value = *ncols;
                     nelts_value = *nelts;
@@ -1894,10 +1894,10 @@ public unsafe partial class TSpiceMain
                     //
                     // Check the data.
                     //
-                    int _last8 = nelts_value;
-                    for (*eltidx = 1; *eltidx <= _last8; *eltidx += 1)
+                    int __last8 = nelts_value;
+                    for (*eltidx = 1; *eltidx <= __last8; *eltidx += 1)
                     {
-                        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 169176 /* "Table is #. Column is #. Row is #. Current element index is #." */, 62);
+                        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 169176 /* "Table is #. Column is #. Row is #. Current element index is #." */, 62);
                         _TestUtil.TSTMSC(tables + (tabno_value - 1) * 64, 64);
                         _TestUtil.TSTMSC(column, 32);
                         *rowno = rowno_value;
@@ -1905,7 +1905,7 @@ public unsafe partial class TSpiceMain
                         rowno_value = *rowno;
                         _TestUtil.TSTMSI(eltidx);
 
-                        if (IsEqual(dtype, 4, _text + 167648 /* "CHR" */, 3))
+                        if (IsEqual(dtype, 4, __text + 167648 /* "CHR" */, 3))
                         {
                             *rowno = rowno_value;
                             *selidx = selidx_value;
@@ -1923,7 +1923,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -1944,7 +1944,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169240 /* "FOUND flag" */, 10, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 169240 /* "FOUND flag" */, 10, found, Arg(&__i1, 1), ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -1965,7 +1965,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
+                            _TestUtil.CHCKSL(__text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -1988,7 +1988,7 @@ public unsafe partial class TSpiceMain
                                 *segno = segno_value;
                                 *selidx = selidx_value;
                                 *tabno = tabno_value;
-                                _TestUtil.CHCKSC(_text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, _text + 1192 /* "=" */, 1, cvals + (*eltidx - 1) * 1024, 1024, ok);
+                                _TestUtil.CHCKSC(__text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, __text + 1192 /* "=" */, 1, cvals + (*eltidx - 1) * 1024, 1024, ok);
                                 colno_value = *colno;
                                 ncols_value = *ncols;
                                 nelts_value = *nelts;
@@ -2001,7 +2001,7 @@ public unsafe partial class TSpiceMain
                                 isnull_value = *isnull;
                             }
                         }
-                        else if (IsEqual(dtype, 4, _text + 167656 /* "DP" */, 2))
+                        else if (IsEqual(dtype, 4, __text + 167656 /* "DP" */, 2))
                         {
                             *rowno = rowno_value;
                             *selidx = selidx_value;
@@ -2019,7 +2019,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2040,7 +2040,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169240 /* "FOUND flag" */, 10, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 169240 /* "FOUND flag" */, 10, found, Arg(&__i1, 1), ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2061,7 +2061,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
+                            _TestUtil.CHCKSL(__text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2084,7 +2084,7 @@ public unsafe partial class TSpiceMain
                                 *segno = segno_value;
                                 *selidx = selidx_value;
                                 *tabno = tabno_value;
-                                _TestUtil.CHCKSD(_text + 169272 /* "d.p. value from EKGD" */, 20, ddata, _text + 1192 /* "=" */, 1, &dvals[*eltidx - 1], Arg(&_d1, 0.0), ok);
+                                _TestUtil.CHCKSD(__text + 169272 /* "d.p. value from EKGD" */, 20, ddata, __text + 1192 /* "=" */, 1, &dvals[*eltidx - 1], Arg(&__d1, 0.0), ok);
                                 colno_value = *colno;
                                 ncols_value = *ncols;
                                 nelts_value = *nelts;
@@ -2097,7 +2097,7 @@ public unsafe partial class TSpiceMain
                                 isnull_value = *isnull;
                             }
                         }
-                        else if (IsEqual(dtype, 4, _text + 167664 /* "INT" */, 3))
+                        else if (IsEqual(dtype, 4, __text + 167664 /* "INT" */, 3))
                         {
                             *rowno = rowno_value;
                             *selidx = selidx_value;
@@ -2115,7 +2115,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2136,7 +2136,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169240 /* "FOUND flag" */, 10, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 169240 /* "FOUND flag" */, 10, found, Arg(&__i1, 1), ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2157,7 +2157,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
+                            _TestUtil.CHCKSL(__text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2180,7 +2180,7 @@ public unsafe partial class TSpiceMain
                                 *segno = segno_value;
                                 *selidx = selidx_value;
                                 *tabno = tabno_value;
-                                _TestUtil.CHCKSI(_text + 168864 /* "Integer value from EKGI" */, 23, idata, _text + 1192 /* "=" */, 1, &ivals[*eltidx - 1], Arg(&_i1, 0), ok);
+                                _TestUtil.CHCKSI(__text + 168864 /* "Integer value from EKGI" */, 23, idata, __text + 1192 /* "=" */, 1, &ivals[*eltidx - 1], Arg(&__i1, 0), ok);
                                 colno_value = *colno;
                                 ncols_value = *ncols;
                                 nelts_value = *nelts;
@@ -2215,7 +2215,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2236,7 +2236,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169240 /* "FOUND flag" */, 10, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 169240 /* "FOUND flag" */, 10, found, Arg(&__i1, 1), ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2257,7 +2257,7 @@ public unsafe partial class TSpiceMain
                             *segno = segno_value;
                             *selidx = selidx_value;
                             *tabno = tabno_value;
-                            _TestUtil.CHCKSL(_text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
+                            _TestUtil.CHCKSL(__text + 169256 /* "NULL flag" */, 9, isnull, xnull, ok);
                             colno_value = *colno;
                             ncols_value = *ncols;
                             nelts_value = *nelts;
@@ -2280,7 +2280,7 @@ public unsafe partial class TSpiceMain
                                 *segno = segno_value;
                                 *selidx = selidx_value;
                                 *tabno = tabno_value;
-                                _TestUtil.CHCKSD(_text + 168968 /* "Time value from EKGD" */, 20, ddata, _text + 1192 /* "=" */, 1, &tvals[*eltidx - 1], Arg(&_d1, 0.0), ok);
+                                _TestUtil.CHCKSD(__text + 168968 /* "Time value from EKGD" */, 20, ddata, __text + 1192 /* "=" */, 1, &tvals[*eltidx - 1], Arg(&__d1, 0.0), ok);
                                 colno_value = *colno;
                                 ncols_value = *ncols;
                                 nelts_value = *nelts;
@@ -2329,7 +2329,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 169296 /* "Open a scratch EK.  Write to it.  Make sure the data's there.  Close it.  Make sure it goes away." */, 97);
+        _TestUtil.TCASE(__text + 169296 /* "Open a scratch EK.  Write to it.  Make sure the data's there.  Close it.  Make sure it goes away." */, 97);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2348,7 +2348,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2360,11 +2360,11 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(shrtnm, 32, _text + 169400 /* "COL_1" */, 5);
-        Assign(shrtdc, 200, _text + 169408 /* "DATATYPE = INTEGER" */, 18);
+        Assign(shrtnm, 32, __text + 169400 /* "COL_1" */, 5);
+        Assign(shrtdc, 200, __text + 169408 /* "DATATYPE = INTEGER" */, 18);
 
         *segno = segno_value;
-        _SpiceLib.EKIFLD(handle, _text + 169432 /* "TABLE_1" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), shrtnm, 32, shrtdc, 200, segno, rcptrs);
+        _SpiceLib.EKIFLD(handle, __text + 169432 /* "TABLE_1" */, 7, Arg(&__i1, 1), Arg(&__i2, 1), shrtnm, 32, shrtdc, 200, segno, rcptrs);
         segno_value = *segno;
 
         nlflgs[0] = 0;
@@ -2377,7 +2377,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2393,7 +2393,7 @@ public unsafe partial class TSpiceMain
         // Add the column to the table.
         //
         *segno = segno_value;
-        _SpiceLib.EKACLI(handle, segno, _text + 169400 /* "COL_1" */, 5, ivals, Arg(&_i1, 1), nlflgs, rcptrs, wkindx);
+        _SpiceLib.EKACLI(handle, segno, __text + 169400 /* "COL_1" */, 5, ivals, Arg(&__i1, 1), nlflgs, rcptrs, wkindx);
         segno_value = *segno;
 
         *colno = colno_value;
@@ -2402,7 +2402,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2426,7 +2426,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2452,7 +2452,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2473,7 +2473,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 169440 /* "Table name" */, 10, sstnam, 64, _text + 1192 /* "=" */, 1, _text + 169432 /* "TABLE_1" */, 7, ok);
+        _TestUtil.CHCKSC(__text + 169440 /* "Table name" */, 10, sstnam, 64, __text + 1192 /* "=" */, 1, __text + 169432 /* "TABLE_1" */, 7, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2490,7 +2490,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 168208 /* "Column name" */, 11, sscnms, 32, _text + 1192 /* "=" */, 1, _text + 169400 /* "COL_1" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 168208 /* "Column name" */, 11, sscnms, 32, __text + 1192 /* "=" */, 1, __text + 169400 /* "COL_1" */, 5, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2512,7 +2512,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2535,7 +2535,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2556,7 +2556,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 169456 /* "Open an EK.  Write to it.  Make sure the data's there.  Close it.  Open it for appending. Write some more. Make sure the data's there." */, 134);
+        _TestUtil.TCASE(__text + 169456 /* "Open an EK.  Write to it.  Make sure the data's there.  Close it.  Open it for appending. Write some more. Make sure the data's there." */, 134);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2568,22 +2568,22 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 169592 /* "About to open EK file #." */, 24);
-        _TestUtil.TSTMSC(_text + 169624 /* EK2 = "test2.ek" */, 8);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 169592 /* "About to open EK file #." */, 24);
+        _TestUtil.TSTMSC(__text + 169624 /* EK2 = "test2.ek" */, 8);
 
-        if (_SpiceLib.EXISTS(_text + 169624 /* EK2 = "test2.ek" */, 8))
+        if (_SpiceLib.EXISTS(__text + 169624 /* EK2 = "test2.ek" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 169624 /* EK2 = "test2.ek" */, 8);
+            _SpiceLib.DELFIL(__text + 169624 /* EK2 = "test2.ek" */, 8);
         }
 
-        _SpiceLib.EKOPN(_text + 169624 /* EK2 = "test2.ek" */, 8, _text + 169624 /* EK2 = "test2.ek" */, 8, Arg(&_i1, 0), ek2han);
+        _SpiceLib.EKOPN(__text + 169624 /* EK2 = "test2.ek" */, 8, __text + 169624 /* EK2 = "test2.ek" */, 8, Arg(&__i1, 0), ek2han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2595,11 +2595,11 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(shrtnm, 32, _text + 169400 /* "COL_1" */, 5);
-        Assign(shrtdc, 200, _text + 169408 /* "DATATYPE = INTEGER" */, 18);
+        Assign(shrtnm, 32, __text + 169400 /* "COL_1" */, 5);
+        Assign(shrtdc, 200, __text + 169408 /* "DATATYPE = INTEGER" */, 18);
 
         *segno = segno_value;
-        _SpiceLib.EKIFLD(ek2han, _text + 169432 /* "TABLE_1" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), shrtnm, 32, shrtdc, 200, segno, rcptrs);
+        _SpiceLib.EKIFLD(ek2han, __text + 169432 /* "TABLE_1" */, 7, Arg(&__i1, 1), Arg(&__i2, 1), shrtnm, 32, shrtdc, 200, segno, rcptrs);
         segno_value = *segno;
 
         nlflgs[0] = 0;
@@ -2612,7 +2612,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2628,7 +2628,7 @@ public unsafe partial class TSpiceMain
         // Add the column to the table.
         //
         *segno = segno_value;
-        _SpiceLib.EKACLI(ek2han, segno, _text + 169400 /* "COL_1" */, 5, ivals, Arg(&_i1, 1), nlflgs, rcptrs, wkindx);
+        _SpiceLib.EKACLI(ek2han, segno, __text + 169400 /* "COL_1" */, 5, ivals, Arg(&__i1, 1), nlflgs, rcptrs, wkindx);
         segno_value = *segno;
 
         *colno = colno_value;
@@ -2637,7 +2637,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2661,7 +2661,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2687,7 +2687,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2708,7 +2708,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 169440 /* "Table name" */, 10, sstnam, 64, _text + 1192 /* "=" */, 1, _text + 169432 /* "TABLE_1" */, 7, ok);
+        _TestUtil.CHCKSC(__text + 169440 /* "Table name" */, 10, sstnam, 64, __text + 1192 /* "=" */, 1, __text + 169432 /* "TABLE_1" */, 7, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2725,7 +2725,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 168208 /* "Column name" */, 11, sscnms, 32, _text + 1192 /* "=" */, 1, _text + 169400 /* "COL_1" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 168208 /* "Column name" */, 11, sscnms, 32, __text + 1192 /* "=" */, 1, __text + 169400 /* "COL_1" */, 5, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2747,7 +2747,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2762,17 +2762,17 @@ public unsafe partial class TSpiceMain
         //
         // Now open the file for write access and add more data.
         //
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 169640 /* "About to open EK file # for appending." */, 38);
-        _TestUtil.TSTMSC(_text + 169624 /* EK2 = "test2.ek" */, 8);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 169640 /* "About to open EK file # for appending." */, 38);
+        _TestUtil.TSTMSC(__text + 169624 /* EK2 = "test2.ek" */, 8);
 
-        _SpiceLib.EKOPW(_text + 169624 /* EK2 = "test2.ek" */, 8, ek2han);
+        _SpiceLib.EKOPW(__text + 169624 /* EK2 = "test2.ek" */, 8, ek2han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2784,11 +2784,11 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(shrtnm, 32, _text + 169680 /* "COL_2" */, 5);
-        Assign(shrtdc, 200, _text + 169408 /* "DATATYPE = INTEGER" */, 18);
+        Assign(shrtnm, 32, __text + 169680 /* "COL_2" */, 5);
+        Assign(shrtdc, 200, __text + 169408 /* "DATATYPE = INTEGER" */, 18);
 
         *segno = segno_value;
-        _SpiceLib.EKIFLD(ek2han, _text + 169688 /* "TABLE_2" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), shrtnm, 32, shrtdc, 200, segno, rcptrs);
+        _SpiceLib.EKIFLD(ek2han, __text + 169688 /* "TABLE_2" */, 7, Arg(&__i1, 1), Arg(&__i2, 1), shrtnm, 32, shrtdc, 200, segno, rcptrs);
         segno_value = *segno;
 
         nlflgs[0] = 0;
@@ -2801,7 +2801,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2817,7 +2817,7 @@ public unsafe partial class TSpiceMain
         // Add the column to the table.
         //
         *segno = segno_value;
-        _SpiceLib.EKACLI(ek2han, segno, _text + 169680 /* "COL_2" */, 5, ivals, Arg(&_i1, 1), nlflgs, rcptrs, wkindx);
+        _SpiceLib.EKACLI(ek2han, segno, __text + 169680 /* "COL_2" */, 5, ivals, Arg(&__i1, 1), nlflgs, rcptrs, wkindx);
         segno_value = *segno;
 
         *colno = colno_value;
@@ -2826,7 +2826,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2850,7 +2850,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2872,7 +2872,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2887,14 +2887,14 @@ public unsafe partial class TSpiceMain
         //
         // Open the file for read access.
         //
-        _SpiceLib.EKOPR(_text + 169624 /* EK2 = "test2.ek" */, 8, ek2han);
+        _SpiceLib.EKOPR(__text + 169624 /* EK2 = "test2.ek" */, 8, ek2han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2920,7 +2920,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2941,7 +2941,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 169440 /* "Table name" */, 10, sstnam, 64, _text + 1192 /* "=" */, 1, _text + 169688 /* "TABLE_2" */, 7, ok);
+        _TestUtil.CHCKSC(__text + 169440 /* "Table name" */, 10, sstnam, 64, __text + 1192 /* "=" */, 1, __text + 169688 /* "TABLE_2" */, 7, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2958,7 +2958,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 168208 /* "Column name" */, 11, sscnms, 32, _text + 1192 /* "=" */, 1, _text + 169680 /* "COL_2" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 168208 /* "Column name" */, 11, sscnms, 32, __text + 1192 /* "=" */, 1, __text + 169680 /* "COL_2" */, 5, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -2980,7 +2980,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3002,7 +3002,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 169696 /* "Test EKPSEL.  Build a query with a complex SELECT clause; tear it apart with EKPSEL. Verify that EKPSEL identifies the columns' attributes correctly." */, 149);
+        _TestUtil.TCASE(__text + 169696 /* "Test EKPSEL.  Build a query with a complex SELECT clause; tear it apart with EKPSEL. Verify that EKPSEL identifies the columns' attributes correctly." */, 149);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3017,14 +3017,14 @@ public unsafe partial class TSpiceMain
         //
         // Get segment summary for the SCALAR_2 table.
         //
-        _SpiceLib.EKLEF(_text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
+        _SpiceLib.EKLEF(__text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3049,7 +3049,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3068,29 +3068,29 @@ public unsafe partial class TSpiceMain
         // table.  Save the beginning and end locations of the column name
         // tokens.
         //
-        Assign(query, 2000, _text + 169072 /* "SELECT" */, 6);
+        Assign(query, 2000, __text + 169072 /* "SELECT" */, 6);
 
         xpbegs[0] = _SpiceLib.LASTNB(query, 2000) + 2;
 
-        _SpiceLib.SUFFIX(sscnms, 32, Arg(&_i1, 1), query, 2000);
+        _SpiceLib.SUFFIX(sscnms, 32, Arg(&__i1, 1), query, 2000);
 
         xpends[0] = _SpiceLib.LASTNB(query, 2000);
 
-        int _last9 = ssncol_value;
-        for (colno_value = 2; colno_value <= _last9; colno_value += 1)
+        int __last9 = ssncol_value;
+        for (colno_value = 2; colno_value <= __last9; colno_value += 1)
         {
-            _SpiceLib.SUFFIX(_text + 169080 /* "," */, 1, Arg(&_i1, 0), query, 2000);
+            _SpiceLib.SUFFIX(__text + 169080 /* "," */, 1, Arg(&__i1, 0), query, 2000);
 
             xpbegs[colno_value - 1] = _SpiceLib.LASTNB(query, 2000) + 2;
 
-            _SpiceLib.SUFFIX(sscnms + (colno_value - 1) * 32, 32, Arg(&_i1, 1), query, 2000);
+            _SpiceLib.SUFFIX(sscnms + (colno_value - 1) * 32, 32, Arg(&__i1, 1), query, 2000);
 
             xpends[colno_value - 1] = _SpiceLib.LASTNB(query, 2000);
         }
 
-        _SpiceLib.SUFFIX(_text + 169088 /* "FROM" */, 4, Arg(&_i1, 1), query, 2000);
-        _SpiceLib.SUFFIX(tables + (segno_value - 1) * 64, 64, Arg(&_i1, 1), query, 2000);
-        _SpiceLib.SUFFIX(_text + 169096 /* "ORDER BY ROW_NO" */, 15, Arg(&_i1, 1), query, 2000);
+        _SpiceLib.SUFFIX(__text + 169088 /* "FROM" */, 4, Arg(&__i1, 1), query, 2000);
+        _SpiceLib.SUFFIX(tables + (segno_value - 1) * 64, 64, Arg(&__i1, 1), query, 2000);
+        _SpiceLib.SUFFIX(__text + 169096 /* "ORDER BY ROW_NO" */, 15, Arg(&__i1, 1), query, 2000);
 
         //
         // Analyze the query.
@@ -3103,7 +3103,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3124,7 +3124,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 168536 /* "ERROR flag" */, 10, error, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 168536 /* "ERROR flag" */, 10, error, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3145,7 +3145,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 169848 /* "ERROR message" */, 13, errmsg, 1840, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 169848 /* "ERROR message" */, 13, errmsg, 1840, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3166,7 +3166,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSI(_text + 169864 /* "number of SELECT expressions N" */, 30, n, _text + 1192 /* "=" */, 1, ncols, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 169864 /* "number of SELECT expressions N" */, 30, n, __text + 1192 /* "=" */, 1, ncols, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3187,7 +3187,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKAI(_text + 169896 /* "XBEGS" */, 5, xbegs, _text + 1192 /* "=" */, 1, xpbegs, n, ok);
+        _TestUtil.CHCKAI(__text + 169896 /* "XBEGS" */, 5, xbegs, __text + 1192 /* "=" */, 1, xpbegs, n, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3204,7 +3204,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKAI(_text + 169904 /* "XENDS" */, 5, xends, _text + 1192 /* "=" */, 1, xpends, n, ok);
+        _TestUtil.CHCKAI(__text + 169904 /* "XENDS" */, 5, xends, __text + 1192 /* "=" */, 1, xpends, n, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3224,8 +3224,8 @@ public unsafe partial class TSpiceMain
         //    - Data type
         //    - Expression class
         //
-        int _last10 = *n;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = *n;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             *colno = colno_value;
             *ncols = ncols_value;
@@ -3233,7 +3233,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSC(_text + 169912 /* "Column names" */, 12, cnames + (*i - 1) * 32, 32, _text + 1192 /* "=" */, 1, sscnms + (*i - 1) * 32, 32, ok);
+            _TestUtil.CHCKSC(__text + 169912 /* "Column names" */, 12, cnames + (*i - 1) * 32, 32, __text + 1192 /* "=" */, 1, sscnms + (*i - 1) * 32, 32, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -3250,25 +3250,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSC(_text + 169928 /* "Table names" */, 11, tabs + (*i - 1) * 64, 64, _text + 1192 /* "=" */, 1, sstnam, 64, ok);
-            colno_value = *colno;
-            ncols_value = *ncols;
-            nelts_value = *nelts;
-            nmrows_value = *nmrows;
-            rowno_value = *rowno;
-            segno_value = *segno;
-            selidx_value = *selidx;
-            ssncol_value = *ssncol;
-            tabno_value = *tabno;
-            isnull_value = *isnull;
-
-            *colno = colno_value;
-            *ncols = ncols_value;
-            *rowno = rowno_value;
-            *segno = segno_value;
-            *selidx = selidx_value;
-            *tabno = tabno_value;
-            _TestUtil.CHCKSC(_text + 169944 /* "Data types" */, 10, xtypes + (*i - 1) * 4, 4, _text + 1192 /* "=" */, 1, sstyps + (*i - 1) * 4, 4, ok);
+            _TestUtil.CHCKSC(__text + 169928 /* "Table names" */, 11, tabs + (*i - 1) * 64, 64, __text + 1192 /* "=" */, 1, sstnam, 64, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -3286,7 +3268,25 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSC(_text + 169960 /* "Expression class" */, 16, xclass + (*i - 1) * 4, 4, _text + 1192 /* "=" */, 1, _text + 169984 /* "COL" */, 3, ok);
+            _TestUtil.CHCKSC(__text + 169944 /* "Data types" */, 10, xtypes + (*i - 1) * 4, 4, __text + 1192 /* "=" */, 1, sstyps + (*i - 1) * 4, 4, ok);
+            colno_value = *colno;
+            ncols_value = *ncols;
+            nelts_value = *nelts;
+            nmrows_value = *nmrows;
+            rowno_value = *rowno;
+            segno_value = *segno;
+            selidx_value = *selidx;
+            ssncol_value = *ssncol;
+            tabno_value = *tabno;
+            isnull_value = *isnull;
+
+            *colno = colno_value;
+            *ncols = ncols_value;
+            *rowno = rowno_value;
+            *segno = segno_value;
+            *selidx = selidx_value;
+            *tabno = tabno_value;
+            _TestUtil.CHCKSC(__text + 169960 /* "Expression class" */, 16, xclass + (*i - 1) * 4, 4, __text + 1192 /* "=" */, 1, __text + 169984 /* "COL" */, 3, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -3309,7 +3309,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3330,7 +3330,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 169992 /* "Test sorting:  select rows from scalar_2, ordering by c_col_2 (ascending)." */, 74);
+        _TestUtil.TCASE(__text + 169992 /* "Test sorting:  select rows from scalar_2, ordering by c_col_2 (ascending)." */, 74);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3345,14 +3345,14 @@ public unsafe partial class TSpiceMain
         //
         // Use EK1.
         //
-        _SpiceLib.EKLEF(_text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
+        _SpiceLib.EKLEF(__text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3367,7 +3367,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the query.
         //
-        Assign(query, 2000, _text + 170072 /* "select c_col_2 from scalar_2 where (c_col_2 between \"SEG_2_C_COL_2_ROW_10_\" and \"SEG_2_C_COL_2_ROW_19\" ) or c_col_2 like \"X*\" order by c_col_2" */, 142);
+        Assign(query, 2000, __text + 170072 /* "select c_col_2 from scalar_2 where (c_col_2 between \"SEG_2_C_COL_2_ROW_10_\" and \"SEG_2_C_COL_2_ROW_19\" ) or c_col_2 like \"X*\" order by c_col_2" */, 142);
 
         //
         // Issue the query.
@@ -3380,7 +3380,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3395,7 +3395,7 @@ public unsafe partial class TSpiceMain
         //
         // Make sure there was no query resolution error.
         //
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168504 /* "The error message was:  #" */, 25);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168504 /* "The error message was:  #" */, 25);
         _TestUtil.TSTMSC(errmsg, 1840);
 
         *colno = colno_value;
@@ -3404,7 +3404,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 168536 /* "ERROR flag" */, 10, error, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 168536 /* "ERROR flag" */, 10, error, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3429,7 +3429,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168552 /* "NMROWS" */, 6, nmrows, _text + 1192 /* "=" */, 1, xnrows, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168552 /* "NMROWS" */, 6, nmrows, __text + 1192 /* "=" */, 1, xnrows, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -3444,8 +3444,8 @@ public unsafe partial class TSpiceMain
             //
             // Check the data.
             //
-            int _last11 = *xnrows;
-            for (rowno_value = 1; rowno_value <= _last11; rowno_value += 1)
+            int __last11 = *xnrows;
+            for (rowno_value = 1; rowno_value <= __last11; rowno_value += 1)
             {
                 //
                 // Look up the expected column entry. Skip  over null entries.
@@ -3456,7 +3456,7 @@ public unsafe partial class TSpiceMain
                 *eltidx = 1;
 
                 *segno = segno_value;
-                _TestUtil.TSTENT(fileno, _text + 167696 /* "SCALAR_2" */, 8, segno, _text + 170216 /* "C_COL_2" */, 7, Arg(&_i1, 10 + 2 * (rowno_value - 1)), Arg(&_i2, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
+                _TestUtil.TSTENT(fileno, __text + 167696 /* "SCALAR_2" */, 8, segno, __text + 170216 /* "C_COL_2" */, 7, Arg(&__i1, 10 + 2 * (rowno_value - 1)), Arg(&__i2, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
                 segno_value = *segno;
 
                 *colno = colno_value;
@@ -3465,7 +3465,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3496,7 +3496,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3517,7 +3517,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSL(_text + 169240 /* "FOUND flag" */, 10, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 169240 /* "FOUND flag" */, 10, found, Arg(&__i1, 1), ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3538,7 +3538,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSL(_text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
+                _TestUtil.CHCKSL(__text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3561,7 +3561,7 @@ public unsafe partial class TSpiceMain
                     *segno = segno_value;
                     *selidx = selidx_value;
                     *tabno = tabno_value;
-                    _TestUtil.CHCKSC(_text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, _text + 1192 /* "=" */, 1, cvals + (*eltidx - 1) * 1024, 1024, ok);
+                    _TestUtil.CHCKSC(__text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, __text + 1192 /* "=" */, 1, cvals + (*eltidx - 1) * 1024, 1024, ok);
                     colno_value = *colno;
                     ncols_value = *ncols;
                     nelts_value = *nelts;
@@ -3585,7 +3585,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 170224 /* "Test sorting:  select rows from scalar_2, ordering by c_col_2 (descending)." */, 75);
+        _TestUtil.TCASE(__text + 170224 /* "Test sorting:  select rows from scalar_2, ordering by c_col_2 (descending)." */, 75);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3602,7 +3602,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the query.
         //
-        Assign(query, 2000, _text + 170304 /* "select c_col_2 from scalar_2 where (c_col_2 between \"SEG_2_C_COL_2_ROW_10_\" and \"SEG_2_C_COL_2_ROW_19\" ) or c_col_2 like \"X*\" order by c_col_2 desc" */, 147);
+        Assign(query, 2000, __text + 170304 /* "select c_col_2 from scalar_2 where (c_col_2 between \"SEG_2_C_COL_2_ROW_10_\" and \"SEG_2_C_COL_2_ROW_19\" ) or c_col_2 like \"X*\" order by c_col_2 desc" */, 147);
 
         //
         // Issue the query.
@@ -3615,7 +3615,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3630,7 +3630,7 @@ public unsafe partial class TSpiceMain
         //
         // Make sure there was no query resolution error.
         //
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 168504 /* "The error message was:  #" */, 25);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 168504 /* "The error message was:  #" */, 25);
         _TestUtil.TSTMSC(errmsg, 1840);
 
         *colno = colno_value;
@@ -3639,7 +3639,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 168536 /* "ERROR flag" */, 10, error, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 168536 /* "ERROR flag" */, 10, error, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3664,7 +3664,7 @@ public unsafe partial class TSpiceMain
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKSI(_text + 168552 /* "NMROWS" */, 6, nmrows, _text + 1192 /* "=" */, 1, xnrows, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 168552 /* "NMROWS" */, 6, nmrows, __text + 1192 /* "=" */, 1, xnrows, Arg(&__i1, 0), ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -3679,8 +3679,8 @@ public unsafe partial class TSpiceMain
             //
             // Check the data.
             //
-            int _last12 = *xnrows;
-            for (rowno_value = 1; rowno_value <= _last12; rowno_value += 1)
+            int __last12 = *xnrows;
+            for (rowno_value = 1; rowno_value <= __last12; rowno_value += 1)
             {
                 //
                 // Look up the expected column entry. Skip  over null entries.
@@ -3691,7 +3691,7 @@ public unsafe partial class TSpiceMain
                 *eltidx = 1;
 
                 *segno = segno_value;
-                _TestUtil.TSTENT(fileno, _text + 167696 /* "SCALAR_2" */, 8, segno, _text + 170216 /* "C_COL_2" */, 7, Arg(&_i1, 18 - 2 * (rowno_value - 1)), Arg(&_i2, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
+                _TestUtil.TSTENT(fileno, __text + 167696 /* "SCALAR_2" */, 8, segno, __text + 170216 /* "C_COL_2" */, 7, Arg(&__i1, 18 - 2 * (rowno_value - 1)), Arg(&__i2, maxval), xnelts, cvals, 1024, dvals, ivals, tvals, xnull);
                 segno_value = *segno;
 
                 *colno = colno_value;
@@ -3700,7 +3700,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3731,7 +3731,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3752,7 +3752,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSL(_text + 169240 /* "FOUND flag" */, 10, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 169240 /* "FOUND flag" */, 10, found, Arg(&__i1, 1), ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3773,7 +3773,7 @@ public unsafe partial class TSpiceMain
                 *segno = segno_value;
                 *selidx = selidx_value;
                 *tabno = tabno_value;
-                _TestUtil.CHCKSL(_text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
+                _TestUtil.CHCKSL(__text + 168640 /* "ISNULL" */, 6, isnull, xnull, ok);
                 colno_value = *colno;
                 ncols_value = *ncols;
                 nelts_value = *nelts;
@@ -3796,7 +3796,7 @@ public unsafe partial class TSpiceMain
                     *segno = segno_value;
                     *selidx = selidx_value;
                     *tabno = tabno_value;
-                    _TestUtil.CHCKSC(_text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, _text + 1192 /* "=" */, 1, cvals + (*eltidx - 1) * 1024, 1024, ok);
+                    _TestUtil.CHCKSC(__text + 168656 /* "char value from EKGC" */, 20, cdata, 1024, __text + 1192 /* "=" */, 1, cvals + (*eltidx - 1) * 1024, 1024, ok);
                     colno_value = *colno;
                     ncols_value = *ncols;
                     nelts_value = *nelts;
@@ -3821,7 +3821,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3842,7 +3842,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 170456 /* "Test EKUEF; make sure we don't accumulate DAS links when we reload a file repeatedly." */, 85);
+        _TestUtil.TCASE(__text + 170456 /* "Test EKUEF; make sure we don't accumulate DAS links when we reload a file repeatedly." */, 85);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3856,14 +3856,14 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= 2 * ftsize; *i += 1)
         {
-            _SpiceLib.EKLEF(_text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
+            _SpiceLib.EKLEF(__text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
             *colno = colno_value;
             *ncols = ncols_value;
             *rowno = rowno_value;
             *segno = segno_value;
             *selidx = selidx_value;
             *tabno = tabno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             colno_value = *colno;
             ncols_value = *ncols;
             nelts_value = *nelts;
@@ -3883,7 +3883,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3895,14 +3895,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.DASFNH(_text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
+        _SpiceLib.DASFNH(__text + 167960 /* EK1 = "test1.ek" */, 8, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 170544 /* "SPICE(DASNOSUCHFILE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 170544 /* "SPICE(DASNOSUCHFILE)" */, 20, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3926,7 +3926,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 170568 /* "Test ZZEKTCNV; convert SCLK string." */, 35);
+        _TestUtil.TCASE(__text + 170568 /* "Test ZZEKTCNV; convert SCLK string." */, 35);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3948,7 +3948,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3964,14 +3964,14 @@ public unsafe partial class TSpiceMain
         // Create an SCLK kernel.  The routine we use for this purpose also
         // creates a C-kernel, which we don't need.
         //
-        _TestUtil.TSTCK3(_text + 170608 /* CK = "SCLKtest.bc" */, 11, _text + 170624 /* SCLK = "testsclk.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), handle);
+        _TestUtil.TSTCK3(__text + 170608 /* CK = "SCLKtest.bc" */, 11, __text + 170624 /* SCLK = "testsclk.tsc" */, 12, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 0), handle);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -3986,14 +3986,14 @@ public unsafe partial class TSpiceMain
         //
         // Associate the name and ID of the clock.
         //
-        _SpiceLib.BODDEF(_text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, Arg(&_i1, sclkid));
+        _SpiceLib.BODDEF(__text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, Arg(&__i1, sclkid));
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4009,14 +4009,14 @@ public unsafe partial class TSpiceMain
         // Convert an SCLK string to ET; make sure we get the same result
         // returned by SCS2E.
         //
-        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
+        _SpiceLib.SCS2E(Arg(&__i1, sclkid), __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4028,16 +4028,16 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
+        Assign(timstr, 50, __text + 170680 /* "# SCLK #" */, 8);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4060,7 +4060,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4081,7 +4081,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 170696 /* "ERROR" */, 5, error, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 170696 /* "ERROR" */, 5, error, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4102,7 +4102,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4123,7 +4123,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSD(_text + 170712 /* "ET" */, 2, et, _text + 1192 /* "=" */, 1, xet, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 170712 /* "ET" */, 2, et, __text + 1192 /* "=" */, 1, xet, Arg(&__d1, 0.0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4147,7 +4147,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 170720 /* "SCLK name doesn't contain the substring SCLK." */, 45);
+        _TestUtil.TCASE(__text + 170720 /* "SCLK name doesn't contain the substring SCLK." */, 45);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4159,14 +4159,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.BODDEF(_text + 170768 /* CLKNM2 = "TEST_SCLK_NAME_2" */, 16, Arg(&_i1, sclkid));
+        _SpiceLib.BODDEF(__text + 170768 /* CLKNM2 = "TEST_SCLK_NAME_2" */, 16, Arg(&__i1, sclkid));
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4178,14 +4178,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
+        _SpiceLib.SCS2E(Arg(&__i1, sclkid), __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4197,16 +4197,16 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
+        Assign(timstr, 50, __text + 170680 /* "# SCLK #" */, 8);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4229,7 +4229,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4250,7 +4250,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 170696 /* "ERROR" */, 5, error, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 170696 /* "ERROR" */, 5, error, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4271,7 +4271,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4292,7 +4292,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSD(_text + 170712 /* "ET" */, 2, et, _text + 1192 /* "=" */, 1, xet, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 170712 /* "ET" */, 2, et, __text + 1192 /* "=" */, 1, xet, Arg(&__d1, 0.0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4317,7 +4317,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 170792 /* "Error: SCLK does not map to ID code." */, 36);
+        _TestUtil.TCASE(__text + 170792 /* "Error: SCLK does not map to ID code." */, 36);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4329,16 +4329,16 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
+        Assign(timstr, 50, __text + 170680 /* "# SCLK #" */, 8);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4361,7 +4361,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4382,7 +4382,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 170696 /* "ERROR" */, 5, error, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 170696 /* "ERROR" */, 5, error, Arg(&__i1, 1), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4397,9 +4397,9 @@ public unsafe partial class TSpiceMain
         //
         // Check the error message.
         //
-        Assign(xmsg, 1840, _text + 170848 /* "Time conversion failed; SCLK type <#> was not recognized." */, 57);
+        Assign(xmsg, 1840, __text + 170848 /* "Time conversion failed; SCLK type <#> was not recognized." */, 57);
 
-        _SpiceLib.REPMC(xmsg, 1840, _text + 1000 /* "#" */, 1, _text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, xmsg, 1840);
+        _SpiceLib.REPMC(xmsg, 1840, __text + 1000 /* "#" */, 1, __text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, xmsg, 1840);
 
         *colno = colno_value;
         *ncols = ncols_value;
@@ -4407,7 +4407,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, _text + 1192 /* "=" */, 1, xmsg, 1840, ok);
+        _TestUtil.CHCKSC(__text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, __text + 1192 /* "=" */, 1, xmsg, 1840, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4431,7 +4431,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 170912 /* "Error: SCLK string lacks SCLK name." */, 35);
+        _TestUtil.TCASE(__text + 170912 /* "Error: SCLK string lacks SCLK name." */, 35);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4443,15 +4443,15 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 170952 /* " SCLK #" */, 7);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
+        Assign(timstr, 50, __text + 170952 /* " SCLK #" */, 7);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4474,7 +4474,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4495,7 +4495,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 170696 /* "ERROR" */, 5, error, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 170696 /* "ERROR" */, 5, error, Arg(&__i1, 1), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4510,9 +4510,9 @@ public unsafe partial class TSpiceMain
         //
         // Check the error message.
         //
-        Assign(xmsg, 1840, _text + 170960 /* "Time conversion failed; SCLK name was not supplied." */, 51);
+        Assign(xmsg, 1840, __text + 170960 /* "Time conversion failed; SCLK name was not supplied." */, 51);
 
-        _SpiceLib.REPMC(xmsg, 1840, _text + 1000 /* "#" */, 1, _text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, xmsg, 1840);
+        _SpiceLib.REPMC(xmsg, 1840, __text + 1000 /* "#" */, 1, __text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, xmsg, 1840);
 
         *colno = colno_value;
         *ncols = ncols_value;
@@ -4520,7 +4520,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, _text + 1192 /* "=" */, 1, xmsg, 1840, ok);
+        _TestUtil.CHCKSC(__text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, __text + 1192 /* "=" */, 1, xmsg, 1840, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4544,7 +4544,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 171016 /* "Error: SCLK kernel is not loaded." */, 33);
+        _TestUtil.TCASE(__text + 171016 /* "Error: SCLK kernel is not loaded." */, 33);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4556,14 +4556,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.ZZEKTCNV(_text + 171056 /* "GLL SCLK 1/1000:00:0:0" */, 22, et, error, errmsg, 1840);
+        _SpiceLib.ZZEKTCNV(__text + 171056 /* "GLL SCLK 1/1000:00:0:0" */, 22, et, error, errmsg, 1840);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4587,7 +4587,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 171080 /* "SCLK string has invalid syntax." */, 31);
+        _TestUtil.TCASE(__text + 171080 /* "SCLK string has invalid syntax." */, 31);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4599,16 +4599,16 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170768 /* CLKNM2 = "TEST_SCLK_NAME_2" */, 16, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 171112 /* BADCLK = "1/2/315662457.1839" */, 18, timstr, 50);
+        Assign(timstr, 50, __text + 170680 /* "# SCLK #" */, 8);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170768 /* CLKNM2 = "TEST_SCLK_NAME_2" */, 16, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 171112 /* BADCLK = "1/2/315662457.1839" */, 18, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4628,7 +4628,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4649,7 +4649,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 170696 /* "ERROR" */, 5, error, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 170696 /* "ERROR" */, 5, error, Arg(&__i1, 1), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4671,7 +4671,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4696,7 +4696,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 171136 /* "SCLK coefficients are not loaded." */, 33);
+        _TestUtil.TCASE(__text + 171136 /* "SCLK coefficients are not loaded." */, 33);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4708,14 +4708,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.DVPOOL(_text + 171176 /* "SCLK01_COEFFICIENTS_9" */, 21);
+        _SpiceLib.DVPOOL(__text + 171176 /* "SCLK01_COEFFICIENTS_9" */, 21);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4727,16 +4727,16 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
+        Assign(timstr, 50, __text + 170680 /* "# SCLK #" */, 8);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, __text + 1000 /* "#" */, 1, __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4759,7 +4759,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4780,7 +4780,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 171200 /* "Conversion using a normal UTC string." */, 37);
+        _TestUtil.TCASE(__text + 171200 /* "Conversion using a normal UTC string." */, 37);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4796,14 +4796,14 @@ public unsafe partial class TSpiceMain
         // Create an SCLK kernel.  The routine we use for this purpose also
         // creates a C-kernel, which we don't need.
         //
-        _TestUtil.TSTCK3(_text + 170608 /* CK = "SCLKtest.bc" */, 11, _text + 170624 /* SCLK = "testsclk.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), handle);
+        _TestUtil.TSTCK3(__text + 170608 /* CK = "SCLKtest.bc" */, 11, __text + 170624 /* SCLK = "testsclk.tsc" */, 12, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 0), handle);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4818,14 +4818,14 @@ public unsafe partial class TSpiceMain
         //
         // Associate the name and ID of the clock.
         //
-        _SpiceLib.BODDEF(_text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, Arg(&_i1, sclkid));
+        _SpiceLib.BODDEF(__text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, Arg(&__i1, sclkid));
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4837,14 +4837,14 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
+        _SpiceLib.SCS2E(Arg(&__i1, sclkid), __text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4856,7 +4856,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 171240 /* UTCSTR = "1990 JAN 01 12:00:00" */, 20);
+        Assign(timstr, 50, __text + 171240 /* UTCSTR = "1990 JAN 01 12:00:00" */, 20);
 
         //
         // Convert the UTC string to ET; make sure we get the same result
@@ -4869,7 +4869,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4892,7 +4892,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4913,7 +4913,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 170696 /* "ERROR" */, 5, error, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 170696 /* "ERROR" */, 5, error, Arg(&__i1, 0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4934,7 +4934,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4955,7 +4955,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSD(_text + 170712 /* "ET" */, 2, et, _text + 1192 /* "=" */, 1, xet, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 170712 /* "ET" */, 2, et, __text + 1192 /* "=" */, 1, xet, Arg(&__d1, 0.0), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4976,7 +4976,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 171264 /* "Conversion using an invalid UTC string." */, 39);
+        _TestUtil.TCASE(__text + 171264 /* "Conversion using an invalid UTC string." */, 39);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -4988,7 +4988,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 171304 /* BADUTC = "1990 JANN 01 12:00:00" */, 21);
+        Assign(timstr, 50, __text + 171304 /* BADUTC = "1990 JANN 01 12:00:00" */, 21);
 
         //
         // Convert the time string.
@@ -5000,7 +5000,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -5021,7 +5021,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSL(_text + 170696 /* "ERROR" */, 5, error, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 170696 /* "ERROR" */, 5, error, Arg(&__i1, 1), ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -5043,7 +5043,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKSC(_text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 170704 /* "ERRMSG" */, 6, errmsg, 1840, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -5067,7 +5067,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.TCASE(_text + 171328 /* "Unload EKs from query system." */, 29);
+        _TestUtil.TCASE(__text + 171328 /* "Unload EKs from query system." */, 29);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -5086,7 +5086,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -5105,7 +5105,7 @@ public unsafe partial class TSpiceMain
         *segno = segno_value;
         *selidx = selidx_value;
         *tabno = tabno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         colno_value = *colno;
         ncols_value = *ncols;
         nelts_value = *nelts;
@@ -5120,7 +5120,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the EK2 file.
         //
-        _SpiceLib.DELFIL(_text + 169624 /* EK2 = "test2.ek" */, 8);
+        _SpiceLib.DELFIL(__text + 169624 /* EK2 = "test2.ek" */, 8);
 
         //
         // Close out the test family.

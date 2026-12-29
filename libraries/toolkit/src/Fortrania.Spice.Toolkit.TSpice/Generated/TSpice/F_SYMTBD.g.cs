@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SYMTBD()
     {
-        byte* _state = _stateMemory.Allocate(250816);
-        _state_F_SYMTBD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(250816);
+        _state_F_SYMTBD = __state;
+        return __state;
     }
 
     // $Procedure F_SYMTBD ( Test SPICELIB d.p. symbol table routines )
@@ -172,41 +172,41 @@ public unsafe partial class TSpiceMain
         // To avoid memory problems under cygwin, save everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxtab = 100;
         const int maxval = 10000;
-        byte* _state = _state_F_SYMTBD;
-        if (_state == null)
+        byte* __state = _state_F_SYMTBD;
+        if (__state == null)
         {
-            _state = _load_F_SYMTBD();
+            __state = _load_F_SYMTBD();
         }
-        byte* name = _state + 0;
-        byte* newnam = _state + 48;
-        byte* synams = _state + 96;
-        byte* xnames = _state + 4872;
-        byte* title = _state + 9376;
-        double* dvals = (double*)(_state + 9880);
-        double* syvals = (double*)(_state + 89880);
-        double* val = (double*)(_state + 169928);
-        double* xval = (double*)(_state + 169936);
-        double* xvals = (double*)(_state + 169944);
-        int* i = (int*)(_state + 249944);
-        int* j = (int*)(_state + 249948);
-        int* k = (int*)(_state + 249952);
-        int* nvals = (int*)(_state + 249956);
-        int* size = (int*)(_state + 249960);
-        int* start = (int*)(_state + 249964);
-        int* syptrs = (int*)(_state + 249968);
-        int* tabsiz = (int*)(_state + 250392);
-        int* to = (int*)(_state + 250396);
-        int* ub = (int*)(_state + 250400);
-        int* xcard = (int*)(_state + 250404);
-        int* xptrs = (int*)(_state + 250408);
-        int* found = (int*)(_state + 250808);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* name = __state + 0;
+        byte* newnam = __state + 48;
+        byte* synams = __state + 96;
+        byte* xnames = __state + 4872;
+        byte* title = __state + 9376;
+        double* dvals = (double*)(__state + 9880);
+        double* syvals = (double*)(__state + 89880);
+        double* val = (double*)(__state + 169928);
+        double* xval = (double*)(__state + 169936);
+        double* xvals = (double*)(__state + 169944);
+        int* i = (int*)(__state + 249944);
+        int* j = (int*)(__state + 249948);
+        int* k = (int*)(__state + 249952);
+        int* nvals = (int*)(__state + 249956);
+        int* size = (int*)(__state + 249960);
+        int* start = (int*)(__state + 249964);
+        int* syptrs = (int*)(__state + 249968);
+        int* tabsiz = (int*)(__state + 250392);
+        int* to = (int*)(__state + 250396);
+        int* ub = (int*)(__state + 250400);
+        int* xcard = (int*)(__state + 250404);
+        int* xptrs = (int*)(__state + 250408);
+        int* found = (int*)(__state + 250808);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nvals_value = *nvals;
         int size_value = *size;
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TOPEN(_text + 390696 /* "F_SYMTBD" */, 8);
+        _TestUtil.TOPEN(__text + 390696 /* "F_SYMTBD" */, 8);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -249,7 +249,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 390712 /* "SYSETD test:  Populate a simple symbol table with scalar-valued symbols." */, 72);
+        _TestUtil.TCASE(__text + 390712 /* "SYSETD test:  Populate a simple symbol table with scalar-valued symbols." */, 72);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -259,36 +259,36 @@ public unsafe partial class TSpiceMain
         //
         // Initialize the symbol table.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxtab), synams, 45);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxtab), synams, 45);
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxtab), syptrs);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxtab), syptrs);
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxval), syvals);
+        _SpiceLib.SSIZED(Arg(&__i1, maxval), syvals);
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -300,7 +300,7 @@ public unsafe partial class TSpiceMain
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
             xptrs[*i - 1] = 1;
@@ -310,12 +310,12 @@ public unsafe partial class TSpiceMain
             // Associate the value -I with the Ith symbol.  Add this
             // symbol to the table.
             //
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)-*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)-*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -332,23 +332,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last2 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last2; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -364,7 +364,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -375,7 +375,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, Arg(&_i1, maxtab), ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, Arg(&__i1, maxtab), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -400,7 +400,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -414,7 +414,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 390792 /* "SYSETD test:  Populate a simple symbol table with scalar-valued symbols.  Insert symbols in reverse order." */, 106);
+        _TestUtil.TCASE(__text + 390792 /* "SYSETD test:  Populate a simple symbol table with scalar-valued symbols.  Insert symbols in reverse order." */, 106);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -424,9 +424,9 @@ public unsafe partial class TSpiceMain
         //
         // Clear out the symbol table.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         //
         // Use the symbol names and values from the previous test.
@@ -442,12 +442,12 @@ public unsafe partial class TSpiceMain
             // Associate the value -J with the Jth symbol.  Add this
             // symbol to the table.
             //
-            _SpiceLib.SYSETD(xnames + (*j - 1) * 45, 45, Arg(&_d1, (double)-*j), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(xnames + (*j - 1) * 45, 45, Arg(&__d1, (double)-*j), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -468,23 +468,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last4 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last4; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -500,7 +500,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -511,7 +511,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, Arg(&_i1, maxtab), ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, Arg(&__i1, maxtab), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -525,7 +525,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -536,7 +536,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -550,7 +550,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 390904 /* "SYPUTD test:  Populate a simple symbol table with scalar-valued symbols." */, 72);
+        _TestUtil.TCASE(__text + 390904 /* "SYPUTD test:  Populate a simple symbol table with scalar-valued symbols." */, 72);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -560,16 +560,16 @@ public unsafe partial class TSpiceMain
         //
         // This is essentially a reprise of the previous SYSETD test.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
             xptrs[*i - 1] = 1;
@@ -579,12 +579,12 @@ public unsafe partial class TSpiceMain
             // Associate the value -I with the Ith symbol.  Add this
             // symbol to the table.
             //
-            _SpiceLib.SYPUTD(name, 45, &xvals[*i - 1], Arg(&_i1, 1), synams, 45, syptrs, syvals);
+            _SpiceLib.SYPUTD(name, 45, &xvals[*i - 1], Arg(&__i1, 1), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -601,23 +601,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last6 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last6; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -633,7 +633,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -644,7 +644,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, Arg(&_i1, maxtab), ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, Arg(&__i1, maxtab), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -658,7 +658,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -669,7 +669,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -683,7 +683,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 390984 /* "SYFETD test:  Fetch names from symbol table with scalar-valued symbols." */, 71);
+        _TestUtil.TCASE(__text + 390984 /* "SYFETD test:  Fetch names from symbol table with scalar-valued symbols." */, 71);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -692,8 +692,8 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             _SpiceLib.SYFETD(i, synams, 45, syptrs, syvals, name, 45, found);
             found_value = *found;
@@ -701,7 +701,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -712,21 +712,21 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, name, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, name, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -738,16 +738,16 @@ public unsafe partial class TSpiceMain
         // Also look for a symbol we know isn't there.
         //
         *i = maxtab + 1;
-        Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-        _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+        Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+        _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
-        _SpiceLib.SYFETD(Arg(&_i1, maxtab + 1), synams, 45, syptrs, syvals, name, 45, found);
+        _SpiceLib.SYFETD(Arg(&__i1, maxtab + 1), synams, 45, syptrs, syvals, name, 45, found);
         found_value = *found;
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -758,7 +758,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -772,7 +772,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391056 /* "SYGETD test:  Fetch values from symbol table with scalar-valued symbols." */, 72);
+        _TestUtil.TCASE(__text + 391056 /* "SYGETD test:  Fetch values from symbol table with scalar-valued symbols." */, 72);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -781,8 +781,8 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, val, found);
@@ -792,7 +792,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -803,21 +803,21 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            Assign(title, 500, _text + 387904 /* "Value of symbol #" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387904 /* "Value of symbol #" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSD(title, 500, val, _text + 1192 /* "=" */, 1, &xvals[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(title, 500, val, __text + 1192 /* "=" */, 1, &xvals[*i - 1], Arg(&__d1, 0.0), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -828,7 +828,7 @@ public unsafe partial class TSpiceMain
         //
         // Also look for a symbol we know isn't there.
         //
-        Assign(name, 45, _text + 387928 /* "NOT_THERE" */, 9);
+        Assign(name, 45, __text + 387928 /* "NOT_THERE" */, 9);
 
         *nvals = nvals_value;
         _SpiceLib.SYGETD(name, 45, synams, 45, syptrs, syvals, nvals, val, found);
@@ -838,20 +838,20 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-        _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
+        Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+        _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -865,7 +865,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391136 /* "SYREND test:  Rename symbols in a simple symbol table with scalar-valued symbols." */, 81);
+        _TestUtil.TCASE(__text + 391136 /* "SYREND test:  Rename symbols in a simple symbol table with scalar-valued symbols." */, 81);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -877,7 +877,7 @@ public unsafe partial class TSpiceMain
             //
             // Get the name and value of the ith symbol.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(name, 45, synams, 45, syptrs, syvals, nvals, xval, found);
@@ -887,20 +887,20 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -911,7 +911,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -921,12 +921,12 @@ public unsafe partial class TSpiceMain
             //
             // Create the replacement name:
             //
-            _SpiceLib.REPLCH(name, 45, _text + 102184 /* "X" */, 1, _text + 145664 /* "Y" */, 1, newnam, 45);
+            _SpiceLib.REPLCH(name, 45, __text + 102184 /* "X" */, 1, __text + 145664 /* "Y" */, 1, newnam, 45);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -941,7 +941,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -959,20 +959,20 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -983,7 +983,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 0), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1004,20 +1004,20 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1028,7 +1028,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1042,7 +1042,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSD(_text + 388032 /* "VAL" */, 3, val, _text + 1192 /* "=" */, 1, xval, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 388032 /* "VAL" */, 3, val, __text + 1192 /* "=" */, 1, xval, Arg(&__d1, 0.0), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1057,7 +1057,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1072,7 +1072,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391224 /* "SYDELD test:  Delete symbols from symbol table with scalar-valued symbols." */, 74);
+        _TestUtil.TCASE(__text + 391224 /* "SYDELD test:  Delete symbols from symbol table with scalar-valued symbols." */, 74);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1081,15 +1081,15 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             _SpiceLib.SYDELD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1099,8 +1099,8 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the symbol is gone.
             //
-            Assign(title, 500, _text + 388120 /* "Was (deleted symbol) name # found?" */, 34);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 388120 /* "Was (deleted symbol) name # found?" */, 34);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, val, found);
@@ -1110,7 +1110,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1121,7 +1121,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 0), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1133,8 +1133,8 @@ public unsafe partial class TSpiceMain
             //
             for (*j = *i + 1; *j <= maxtab; *j += 1)
             {
-                Assign(title, 500, _text + 388160 /* "Was (remaining symbol) name # found?" */, 36);
-                _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+                Assign(title, 500, __text + 388160 /* "Was (remaining symbol) name # found?" */, 36);
+                _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
                 *nvals = nvals_value;
                 _SpiceLib.SYGETD(xnames + (*j - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, val, found);
@@ -1144,7 +1144,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1155,21 +1155,21 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
                 ub_value = *ub;
                 found_value = *found;
 
-                Assign(title, 500, _text + 388200 /* "Remaining symbol # value" */, 24);
-                _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+                Assign(title, 500, __text + 388200 /* "Remaining symbol # value" */, 24);
+                _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKSD(title, 500, val, _text + 1192 /* "=" */, 1, &xvals[*j - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(title, 500, val, __text + 1192 /* "=" */, 1, &xvals[*j - 1], Arg(&__d1, 0.0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1190,16 +1190,16 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391304 /* "SYPUTD test:  Create symbol table with array-valued symbols." */, 60);
+        _TestUtil.TCASE(__text + 391304 /* "SYPUTD test:  Create symbol table with array-valued symbols." */, 60);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         *to = 1;
 
@@ -1208,14 +1208,14 @@ public unsafe partial class TSpiceMain
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
             xptrs[*i - 1] = *i;
             *start = *to;
 
-            int _last13 = *i;
-            for (*j = 1; *j <= _last13; *j += 1)
+            int __last13 = *i;
+            for (*j = 1; *j <= __last13; *j += 1)
             {
                 xvals[*to - 1] = -(maxtab * *i) - *j;
                 *to = *to + 1;
@@ -1229,7 +1229,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1246,23 +1246,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last14 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last14; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1278,7 +1278,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1289,7 +1289,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, Arg(&_i1, maxtab), ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, Arg(&__i1, maxtab), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1305,7 +1305,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, xcard, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, xcard, Arg(&__i2, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1316,7 +1316,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1330,7 +1330,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391368 /* "SYPUTD test:  Populate a simple symbol table with scalar-valued symbols.  Insert symbols in reverse order." */, 106);
+        _TestUtil.TCASE(__text + 391368 /* "SYPUTD test:  Populate a simple symbol table with scalar-valued symbols.  Insert symbols in reverse order." */, 106);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1340,11 +1340,11 @@ public unsafe partial class TSpiceMain
         //
         // Clear out the symbol table.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxval), xvals);
+        _SpiceLib.CLEARD(Arg(&__i1, maxval), xvals);
 
         //
         // Use the symbol names and values from the previous test.
@@ -1364,7 +1364,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1387,23 +1387,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last16 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last16; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1419,7 +1419,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1430,7 +1430,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, Arg(&_i1, maxtab), ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, Arg(&__i1, maxtab), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1446,7 +1446,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, xcard, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, xcard, Arg(&__i2, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1457,7 +1457,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1471,7 +1471,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391480 /* "SYGETD test:  validate array-valued symbol table by fetching values associated with each symbol." */, 96);
+        _TestUtil.TCASE(__text + 391480 /* "SYGETD test:  validate array-valued symbol table by fetching values associated with each symbol." */, 96);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1482,8 +1482,8 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -1493,7 +1493,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1504,7 +1504,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1513,14 +1513,14 @@ public unsafe partial class TSpiceMain
 
             if (found_value != 0)
             {
-                Assign(title, 500, _text + 388512 /* "Values of symbol #" */, 18);
-                _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+                Assign(title, 500, __text + 388512 /* "Values of symbol #" */, 18);
+                _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&__d1, 0.0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1538,7 +1538,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391584 /* "SYNTHD test:  validate array-valued symbol table by fetching values associated with each symbol." */, 96);
+        _TestUtil.TCASE(__text + 391584 /* "SYNTHD test:  validate array-valued symbol table by fetching values associated with each symbol." */, 96);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1549,8 +1549,8 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
-            Assign(title, 500, _text + 387800 /* "Was name # found?" */, 17);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387800 /* "Was name # found?" */, 17);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -1560,7 +1560,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1571,7 +1571,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1588,27 +1588,27 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
                 ub_value = *ub;
                 found_value = *found;
 
-                int _last19 = size_value;
-                for (*j = 1; *j <= _last19; *j += 1)
+                int __last19 = size_value;
+                for (*j = 1; *j <= __last19; *j += 1)
                 {
                     //
                     // Fetch each value.
                     //
-                    Assign(title, 500, _text + 388640 /* "Value # of symbol #" */, 19);
-                    _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
-                    _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
+                    Assign(title, 500, __text + 388640 /* "Value # of symbol #" */, 19);
+                    _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
+                    _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
                     *nvals = nvals_value;
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -1621,7 +1621,7 @@ public unsafe partial class TSpiceMain
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -1632,7 +1632,7 @@ public unsafe partial class TSpiceMain
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -1643,7 +1643,7 @@ public unsafe partial class TSpiceMain
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKSD(title, 500, val, _text + 1192 /* "=" */, 1, &xvals[*start + *j - 1 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(title, 500, val, __text + 1192 /* "=" */, 1, &xvals[*start + *j - 1 - 1], Arg(&__d1, 0.0), ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -1656,14 +1656,14 @@ public unsafe partial class TSpiceMain
                 //
                 *j = size_value + 1;
 
-                Assign(title, 500, _text + 388640 /* "Value # of symbol #" */, 19);
-                _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, j, title, 500);
-                _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
+                Assign(title, 500, __text + 388640 /* "Value # of symbol #" */, 19);
+                _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, j, title, 500);
+                _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1676,7 +1676,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1687,7 +1687,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1705,16 +1705,16 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391688 /* "SYENQD test:  Create symbol table with array-valued symbols." */, 60);
+        _TestUtil.TCASE(__text + 391688 /* "SYENQD test:  Create symbol table with array-valued symbols." */, 60);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         *to = 1;
 
@@ -1723,13 +1723,13 @@ public unsafe partial class TSpiceMain
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
             xptrs[*i - 1] = *i;
 
-            int _last21 = *i;
-            for (*j = 1; *j <= _last21; *j += 1)
+            int __last21 = *i;
+            for (*j = 1; *j <= __last21; *j += 1)
             {
                 xvals[*to - 1] = -(maxtab * *i) - *j;
 
@@ -1738,7 +1738,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1758,23 +1758,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last22 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last22; *i += 1)
+        int __last22 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last22; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1790,7 +1790,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1801,7 +1801,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, Arg(&_i1, maxtab), ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, Arg(&__i1, maxtab), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1817,7 +1817,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, xcard, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, xcard, Arg(&__i2, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1828,7 +1828,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1842,16 +1842,16 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391752 /* "SYPSHD test:  Create symbol table with array-valued symbols." */, 60);
+        _TestUtil.TCASE(__text + 391752 /* "SYPSHD test:  Create symbol table with array-valued symbols." */, 60);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         *to = 0;
 
@@ -1860,7 +1860,7 @@ public unsafe partial class TSpiceMain
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
             xptrs[*i - 1] = *i;
@@ -1879,7 +1879,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -1901,23 +1901,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last25 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last25; *i += 1)
+        int __last25 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last25; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -1933,7 +1933,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, Arg(&_i2, maxtab), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, Arg(&__i2, maxtab), Arg(&__i3, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1944,7 +1944,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, Arg(&_i1, maxtab), ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, Arg(&__i1, maxtab), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1960,7 +1960,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, xcard, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, xcard, Arg(&__i2, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1971,7 +1971,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -1985,16 +1985,16 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391816 /* "SYDUPD test:  Create symbol table with array-valued symbols.  Then duplicate each symbol." */, 89);
+        _TestUtil.TCASE(__text + 391816 /* "SYDUPD test:  Create symbol table with array-valued symbols.  Then duplicate each symbol." */, 89);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         //
         // We'll set the cardinality upper bound UB to MAXTAB/2, so
@@ -2003,8 +2003,8 @@ public unsafe partial class TSpiceMain
         *to = 1;
         ub_value = maxtab / 2;
 
-        int _last26 = ub_value;
-        for (*i = 1; *i <= _last26; *i += 1)
+        int __last26 = ub_value;
+        for (*i = 1; *i <= __last26; *i += 1)
         {
             //
             // Create the symbol name.
@@ -2016,8 +2016,8 @@ public unsafe partial class TSpiceMain
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
             xptrs[*i - 1] = *i;
 
-            int _last27 = *i;
-            for (*j = 1; *j <= _last27; *j += 1)
+            int __last27 = *i;
+            for (*j = 1; *j <= __last27; *j += 1)
             {
                 xvals[*to - 1] = -(ub_value * *i) - *j;
 
@@ -2026,7 +2026,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2042,11 +2042,11 @@ public unsafe partial class TSpiceMain
         //
         *start = 1;
 
-        int _last28 = ub_value;
-        for (*i = 1; *i <= _last28; *i += 1)
+        int __last28 = ub_value;
+        for (*i = 1; *i <= __last28; *i += 1)
         {
-            Assign(title, 500, _text + 388888 /* "Was name # found? (0)" */, 21);
-            _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
+            Assign(title, 500, __text + 388888 /* "Was name # found? (0)" */, 21);
+            _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -2056,7 +2056,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2067,7 +2067,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2076,14 +2076,14 @@ public unsafe partial class TSpiceMain
 
             if (found_value != 0)
             {
-                Assign(title, 500, _text + 388912 /* "Values of symbol # (0)" */, 22);
-                _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
+                Assign(title, 500, __text + 388912 /* "Values of symbol # (0)" */, 22);
+                _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
 
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&__d1, 0.0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2098,8 +2098,8 @@ public unsafe partial class TSpiceMain
         // Look up each symbol; add to the symbol table a duplicate symbol
         // with a new name.
         //
-        int _last29 = ub_value;
-        for (*i = 1; *i <= _last29; *i += 1)
+        int __last29 = ub_value;
+        for (*i = 1; *i <= __last29; *i += 1)
         {
             //
             // Create the symbol name.
@@ -2109,14 +2109,14 @@ public unsafe partial class TSpiceMain
             ub_value = *ub;
 
             Assign(newnam, 45, name, 45);
-            Assign(newnam, 2, _text + 388936 /* "2_" */, 2);
+            Assign(newnam, 2, __text + 388936 /* "2_" */, 2);
 
             _SpiceLib.SYDUPD(name, 45, newnam, 45, synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2130,11 +2130,11 @@ public unsafe partial class TSpiceMain
         //
         *start = 1;
 
-        int _last30 = ub_value;
-        for (*i = 1; *i <= _last30; *i += 1)
+        int __last30 = ub_value;
+        for (*i = 1; *i <= __last30; *i += 1)
         {
-            Assign(title, 500, _text + 388944 /* "Was name # found? (1)" */, 21);
-            _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
+            Assign(title, 500, __text + 388944 /* "Was name # found? (1)" */, 21);
+            _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -2144,7 +2144,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2155,7 +2155,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2164,14 +2164,14 @@ public unsafe partial class TSpiceMain
 
             if (found_value != 0)
             {
-                Assign(title, 500, _text + 388968 /* "Values of symbol # (1)" */, 22);
-                _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
+                Assign(title, 500, __text + 388968 /* "Values of symbol # (1)" */, 22);
+                _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
 
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&__d1, 0.0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2187,14 +2187,14 @@ public unsafe partial class TSpiceMain
         //
         *start = 1;
 
-        int _last31 = ub_value;
-        for (*i = 1; *i <= _last31; *i += 1)
+        int __last31 = ub_value;
+        for (*i = 1; *i <= __last31; *i += 1)
         {
             Assign(newnam, 45, xnames + (*i - 1) * 45, 45);
-            Assign(newnam, 2, _text + 388936 /* "2_" */, 2);
+            Assign(newnam, 2, __text + 388936 /* "2_" */, 2);
 
-            Assign(title, 500, _text + 388992 /* "Was name # found? (2)" */, 21);
-            _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, newnam, 45, title, 500);
+            Assign(title, 500, __text + 388992 /* "Was name # found? (2)" */, 21);
+            _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, newnam, 45, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(newnam, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -2204,7 +2204,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2215,7 +2215,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2224,14 +2224,14 @@ public unsafe partial class TSpiceMain
 
             if (found_value != 0)
             {
-                Assign(title, 500, _text + 389016 /* "Values of symbol # (2)" */, 22);
-                _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, newnam, 45, title, 500);
+                Assign(title, 500, __text + 389016 /* "Values of symbol # (2)" */, 22);
+                _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, newnam, 45, title, 500);
 
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&__d1, 0.0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2249,16 +2249,16 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 391912 /* "SYDUPD test:  Create symbol table with array-valued symbols.  Duplicate these symbols.  Negate the values of the original symbols.  Then duplicate the duplicate the symbols, overwriting the original symbols." */, 207);
+        _TestUtil.TCASE(__text + 391912 /* "SYDUPD test:  Create symbol table with array-valued symbols.  Duplicate these symbols.  Negate the values of the original symbols.  Then duplicate the duplicate the symbols, overwriting the original symbols." */, 207);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         //
         // We'll set the cardinality upper bound UB to MAXTAB/2, so
@@ -2267,8 +2267,8 @@ public unsafe partial class TSpiceMain
         *to = 1;
         ub_value = maxtab / 2;
 
-        int _last32 = ub_value;
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = ub_value;
+        for (*i = 1; *i <= __last32; *i += 1)
         {
             //
             // Create the symbol name.
@@ -2280,8 +2280,8 @@ public unsafe partial class TSpiceMain
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
             xptrs[*i - 1] = *i;
 
-            int _last33 = *i;
-            for (*j = 1; *j <= _last33; *j += 1)
+            int __last33 = *i;
+            for (*j = 1; *j <= __last33; *j += 1)
             {
                 xvals[*to - 1] = -(ub_value * *i) - *j;
 
@@ -2290,7 +2290,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2305,8 +2305,8 @@ public unsafe partial class TSpiceMain
         // Look up each symbol; add to the symbol table a duplicate symbol
         // with a new name.
         //
-        int _last34 = ub_value;
-        for (*i = 1; *i <= _last34; *i += 1)
+        int __last34 = ub_value;
+        for (*i = 1; *i <= __last34; *i += 1)
         {
             //
             // Create the symbol name.
@@ -2316,14 +2316,14 @@ public unsafe partial class TSpiceMain
             ub_value = *ub;
 
             Assign(newnam, 45, name, 45);
-            Assign(newnam, 2, _text + 388936 /* "2_" */, 2);
+            Assign(newnam, 2, __text + 388936 /* "2_" */, 2);
 
             _SpiceLib.SYDUPD(name, 45, newnam, 45, synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2334,8 +2334,8 @@ public unsafe partial class TSpiceMain
         //
         // Negate the values of the symbols of the original symbols.
         //
-        int _last35 = ub_value;
-        for (*i = 1; *i <= _last35; *i += 1)
+        int __last35 = ub_value;
+        for (*i = 1; *i <= __last35; *i += 1)
         {
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -2345,15 +2345,15 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            int _last36 = nvals_value;
-            for (*j = 1; *j <= _last36; *j += 1)
+            int __last36 = nvals_value;
+            for (*j = 1; *j <= __last36; *j += 1)
             {
                 dvals[*j - 1] = -dvals[*j - 1];
             }
@@ -2365,7 +2365,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2376,8 +2376,8 @@ public unsafe partial class TSpiceMain
         //
         // Duplicate the duplicate symbols, overwriting the originals.
         //
-        int _last37 = ub_value;
-        for (*i = 1; *i <= _last37; *i += 1)
+        int __last37 = ub_value;
+        for (*i = 1; *i <= __last37; *i += 1)
         {
             //
             // Create the symbol name.
@@ -2387,14 +2387,14 @@ public unsafe partial class TSpiceMain
             ub_value = *ub;
 
             Assign(newnam, 45, name, 45);
-            Assign(newnam, 2, _text + 388936 /* "2_" */, 2);
+            Assign(newnam, 2, __text + 388936 /* "2_" */, 2);
 
             _SpiceLib.SYDUPD(newnam, 45, name, 45, synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2408,18 +2408,18 @@ public unsafe partial class TSpiceMain
         //
         *start = 1;
 
-        int _last38 = ub_value;
-        for (*i = 1; *i <= _last38; *i += 1)
+        int __last38 = ub_value;
+        for (*i = 1; *i <= __last38; *i += 1)
         {
             *ub = ub_value;
             T_ITHSYM(i, ub, name, 45);
             ub_value = *ub;
 
             Assign(newnam, 45, name, 45);
-            Assign(newnam, 2, _text + 388936 /* "2_" */, 2);
+            Assign(newnam, 2, __text + 388936 /* "2_" */, 2);
 
-            Assign(title, 500, _text + 388944 /* "Was name # found? (1)" */, 21);
-            _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, newnam, 45, title, 500);
+            Assign(title, 500, __text + 388944 /* "Was name # found? (1)" */, 21);
+            _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, newnam, 45, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -2429,7 +2429,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2440,7 +2440,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2449,14 +2449,14 @@ public unsafe partial class TSpiceMain
 
             if (found_value != 0)
             {
-                Assign(title, 500, _text + 388968 /* "Values of symbol # (1)" */, 22);
-                _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
+                Assign(title, 500, __text + 388968 /* "Values of symbol # (1)" */, 22);
+                _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, xnames + (*i - 1) * 45, 45, title, 500);
 
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&__d1, 0.0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2472,11 +2472,11 @@ public unsafe partial class TSpiceMain
         //
         *start = 1;
 
-        int _last39 = ub_value;
-        for (*i = 1; *i <= _last39; *i += 1)
+        int __last39 = ub_value;
+        for (*i = 1; *i <= __last39; *i += 1)
         {
-            Assign(title, 500, _text + 388992 /* "Was name # found? (2)" */, 21);
-            _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
+            Assign(title, 500, __text + 388992 /* "Was name # found? (2)" */, 21);
+            _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
 
             *nvals = nvals_value;
             _SpiceLib.SYGETD(xnames + (*i - 1) * 45, 45, synams, 45, syptrs, syvals, nvals, dvals, found);
@@ -2486,7 +2486,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2497,7 +2497,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2506,14 +2506,14 @@ public unsafe partial class TSpiceMain
 
             if (found_value != 0)
             {
-                Assign(title, 500, _text + 389016 /* "Values of symbol # (2)" */, 22);
-                _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, newnam, 45, title, 500);
+                Assign(title, 500, __text + 389016 /* "Values of symbol # (2)" */, 22);
+                _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, newnam, 45, title, 500);
 
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&__d1, 0.0), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2531,18 +2531,18 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392120 /* "SYORDD test:  Create symbol table with array-valued symbols; sort values associated with each symbol." */, 101);
+        _TestUtil.TCASE(__text + 392120 /* "SYORDD test:  Create symbol table with array-valued symbols; sort values associated with each symbol." */, 101);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxval), xvals);
+        _SpiceLib.CLEARD(Arg(&__i1, maxval), xvals);
 
         //
         // Create the symbol table to be sorted.
@@ -2552,12 +2552,12 @@ public unsafe partial class TSpiceMain
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
 
-            int _last41 = *i;
-            for (*j = 1; *j <= _last41; *j += 1)
+            int __last41 = *i;
+            for (*j = 1; *j <= __last41; *j += 1)
             {
                 *val = -(maxtab * *i) - *j;
 
@@ -2566,7 +2566,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2591,8 +2591,8 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
-            int _last44 = *i;
-            for (*j = 1; *j <= _last44; *j += 1)
+            int __last44 = *i;
+            for (*j = 1; *j <= __last44; *j += 1)
             {
                 //
                 // Fill in the values for the Ith symbol in the
@@ -2614,7 +2614,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxtab), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxtab), Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -2628,30 +2628,30 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392224 /* "SYDIMD test:  Find dimensions of symbols in symbol table with array-valued symbols." */, 83);
+        _TestUtil.TCASE(__text + 392224 /* "SYDIMD test:  Find dimensions of symbols in symbol table with array-valued symbols." */, 83);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxval), xvals);
+        _SpiceLib.CLEARD(Arg(&__i1, maxval), xvals);
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             Assign(xnames + (*i - 1) * 45, 45, name, 45);
 
-            int _last46 = *i;
-            for (*j = 1; *j <= _last46; *j += 1)
+            int __last46 = *i;
+            for (*j = 1; *j <= __last46; *j += 1)
             {
                 *val = -(maxtab * *i) - *j;
 
@@ -2660,7 +2660,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2676,21 +2676,21 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            Assign(title, 500, _text + 389440 /* "Dimension of symbol #" */, 21);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 389440 /* "Dimension of symbol #" */, 21);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
 
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSI(title, 500, nvals, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(title, 500, nvals, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2705,7 +2705,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392312 /* "SYPOPD test:  Pop values from symbol table with array-valued symbols." */, 69);
+        _TestUtil.TCASE(__text + 392312 /* "SYPOPD test:  Pop values from symbol table with array-valued symbols." */, 69);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -2715,22 +2715,22 @@ public unsafe partial class TSpiceMain
         //
         // Re-create the default array-valued symbol table.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         for (*i = 1; *i <= maxtab; *i += 1)
         {
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             //
             // Set the values of the Ith symbol.
             //
-            int _last49 = *i;
-            for (*j = 1; *j <= _last49; *j += 1)
+            int __last49 = *i;
+            for (*j = 1; *j <= __last49; *j += 1)
             {
                 dvals[*j - 1] = -(maxtab * *i) - *j;
             }
@@ -2743,7 +2743,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2761,12 +2761,12 @@ public unsafe partial class TSpiceMain
             //
             // Create the symbol name.
             //
-            T_ITHSYM(i, Arg(&_i1, maxtab), name, 45);
+            T_ITHSYM(i, Arg(&__i1, maxtab), name, 45);
 
             xptrs[*i - 1] = *i;
 
-            int _last51 = *i;
-            for (*j = 1; *j <= _last51; *j += 1)
+            int __last51 = *i;
+            for (*j = 1; *j <= __last51; *j += 1)
             {
                 //
                 // Set the expected value.
@@ -2779,21 +2779,21 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
                 ub_value = *ub;
                 found_value = *found;
 
-                Assign(title, 500, _text + 389536 /* "Was value # of symbol name # found?" */, 35);
-                _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, j, title, 500);
-                _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
+                Assign(title, 500, __text + 389536 /* "Was value # of symbol name # found?" */, 35);
+                _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, j, title, 500);
+                _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
                 *nvals = nvals_value;
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2804,7 +2804,7 @@ public unsafe partial class TSpiceMain
                 *size = size_value;
                 *tabsiz = tabsiz_value;
                 *ub = ub_value;
-                _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
                 nvals_value = *nvals;
                 size_value = *size;
                 tabsiz_value = *tabsiz;
@@ -2813,15 +2813,15 @@ public unsafe partial class TSpiceMain
 
                 if (found_value != 0)
                 {
-                    Assign(title, 500, _text + 389576 /* "Symbol #: popped value at index #" */, 33);
-                    _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
-                    _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, j, title, 500);
+                    Assign(title, 500, __text + 389576 /* "Symbol #: popped value at index #" */, 33);
+                    _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
+                    _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, j, title, 500);
 
                     *nvals = nvals_value;
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKSD(title, 500, val, _text + 1192 /* "=" */, 1, &xvals[*to - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(title, 500, val, __text + 1192 /* "=" */, 1, &xvals[*to - 1], Arg(&__d1, 0.0), ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -2841,20 +2841,20 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
             ub_value = *ub;
             found_value = *found;
 
-            Assign(title, 500, _text + 389616 /* "Was element popped from symbol #?" */, 33);
-            _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
+            Assign(title, 500, __text + 389616 /* "Was element popped from symbol #?" */, 33);
+            _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2865,7 +2865,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 0), ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2880,7 +2880,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392384 /* "SYTRND test:  Transpose values from symbol table with array-valued symbols." */, 75);
+        _TestUtil.TCASE(__text + 392384 /* "SYTRND test:  Transpose values from symbol table with array-valued symbols." */, 75);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -2895,16 +2895,16 @@ public unsafe partial class TSpiceMain
         //
         // Create the symbol table now.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
         tabsiz_value = 5;
 
         *to = 1;
 
-        int _last52 = tabsiz_value;
-        for (*i = 1; *i <= _last52; *i += 1)
+        int __last52 = tabsiz_value;
+        for (*i = 1; *i <= __last52; *i += 1)
         {
             //
             // Create the symbol name.
@@ -2918,8 +2918,8 @@ public unsafe partial class TSpiceMain
             //
             *start = *to;
 
-            int _last53 = *i;
-            for (*j = 1; *j <= _last53; *j += 1)
+            int __last53 = *i;
+            for (*j = 1; *j <= __last53; *j += 1)
             {
                 xvals[*to - 1] = -(tabsiz_value * *i) - *j;
                 *to = *to + 1;
@@ -2933,7 +2933,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -2946,8 +2946,8 @@ public unsafe partial class TSpiceMain
         //
         *start = 1;
 
-        int _last54 = tabsiz_value;
-        for (*i = 1; *i <= _last54; *i += 1)
+        int __last54 = tabsiz_value;
+        for (*i = 1; *i <= __last54; *i += 1)
         {
             size_value = *i;
 
@@ -2964,18 +2964,18 @@ public unsafe partial class TSpiceMain
             // Transpose elements J and K of the Ith symbol, for all
             // applicable J, K.
             //
-            int _last55 = size_value;
-            for (*j = 1; *j <= _last55; *j += 1)
+            int __last55 = size_value;
+            for (*j = 1; *j <= __last55; *j += 1)
             {
-                int _last56 = size_value;
-                for (*k = 1; *k <= _last56; *k += 1)
+                int __last56 = size_value;
+                for (*k = 1; *k <= __last56; *k += 1)
                 {
                     _SpiceLib.SYTRND(name, 45, j, k, synams, 45, syptrs, syvals);
                     *nvals = nvals_value;
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -2993,7 +2993,7 @@ public unsafe partial class TSpiceMain
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -3004,7 +3004,7 @@ public unsafe partial class TSpiceMain
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -3023,16 +3023,16 @@ public unsafe partial class TSpiceMain
                             _SpiceLib.SWAPD(&dvals[*j - 1], &dvals[*k - 1]);
                         }
 
-                        Assign(title, 500, _text + 389736 /* "Values of symbol #:  J = #; K = #" */, 33);
-                        _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
-                        _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, j, title, 500);
-                        _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, k, title, 500);
+                        Assign(title, 500, __text + 389736 /* "Values of symbol #:  J = #; K = #" */, 33);
+                        _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
+                        _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, j, title, 500);
+                        _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, k, title, 500);
 
                         *nvals = nvals_value;
                         *size = size_value;
                         *tabsiz = tabsiz_value;
                         *ub = ub_value;
-                        _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&_d1, 0.0), ok);
+                        _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start - 1], i, Arg(&__d1, 0.0), ok);
                         nvals_value = *nvals;
                         size_value = *size;
                         tabsiz_value = *tabsiz;
@@ -3048,7 +3048,7 @@ public unsafe partial class TSpiceMain
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -3070,7 +3070,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392464 /* "SYSELD test:  Extract slice of values from symbol table with array-valued symbols." */, 82);
+        _TestUtil.TCASE(__text + 392464 /* "SYSELD test:  Extract slice of values from symbol table with array-valued symbols." */, 82);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3088,18 +3088,18 @@ public unsafe partial class TSpiceMain
         //
         // Create the symbol table now.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, 0), synams, 45);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), syptrs);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), syvals);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), synams, 45);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), syptrs);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), syvals);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxval), xvals);
+        _SpiceLib.CLEARD(Arg(&__i1, maxval), xvals);
 
         tabsiz_value = 5;
 
         *to = 1;
 
-        int _last57 = tabsiz_value;
-        for (*i = 1; *i <= _last57; *i += 1)
+        int __last57 = tabsiz_value;
+        for (*i = 1; *i <= __last57; *i += 1)
         {
             //
             // Create the symbol name.
@@ -3113,8 +3113,8 @@ public unsafe partial class TSpiceMain
             //
             *start = *to;
 
-            int _last58 = *i;
-            for (*j = 1; *j <= _last58; *j += 1)
+            int __last58 = *i;
+            for (*j = 1; *j <= __last58; *j += 1)
             {
                 xvals[*to - 1] = -(tabsiz_value * *i) - *j;
                 *to = *to + 1;
@@ -3128,7 +3128,7 @@ public unsafe partial class TSpiceMain
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3141,8 +3141,8 @@ public unsafe partial class TSpiceMain
         //
         *start = 1;
 
-        int _last59 = tabsiz_value;
-        for (*i = 1; *i <= _last59; *i += 1)
+        int __last59 = tabsiz_value;
+        for (*i = 1; *i <= __last59; *i += 1)
         {
             size_value = *i;
 
@@ -3159,11 +3159,11 @@ public unsafe partial class TSpiceMain
             // Extrace the slice ranging from elements J to K of the Ith
             // symbol, for all applicable J, K.
             //
-            int _last60 = size_value;
-            for (*j = 1; *j <= _last60; *j += 1)
+            int __last60 = size_value;
+            for (*j = 1; *j <= __last60; *j += 1)
             {
-                int _last61 = size_value;
-                for (*k = 1; *k <= _last61; *k += 1)
+                int __last61 = size_value;
+                for (*k = 1; *k <= __last61; *k += 1)
                 {
                     //
                     // Fetch the slice from J to K.  We expect to find a
@@ -3175,7 +3175,7 @@ public unsafe partial class TSpiceMain
                     *size = size_value;
                     *tabsiz = tabsiz_value;
                     *ub = ub_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     nvals_value = *nvals;
                     size_value = *size;
                     tabsiz_value = *tabsiz;
@@ -3188,7 +3188,7 @@ public unsafe partial class TSpiceMain
                         *size = size_value;
                         *tabsiz = tabsiz_value;
                         *ub = ub_value;
-                        _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 1), ok);
                         nvals_value = *nvals;
                         size_value = *size;
                         tabsiz_value = *tabsiz;
@@ -3201,7 +3201,7 @@ public unsafe partial class TSpiceMain
                         *size = size_value;
                         *tabsiz = tabsiz_value;
                         *ub = ub_value;
-                        _TestUtil.CHCKSL(title, 500, found, Arg(&_i1, 0), ok);
+                        _TestUtil.CHCKSL(title, 500, found, Arg(&__i1, 0), ok);
                         nvals_value = *nvals;
                         size_value = *size;
                         tabsiz_value = *tabsiz;
@@ -3211,16 +3211,16 @@ public unsafe partial class TSpiceMain
 
                     if (found_value != 0)
                     {
-                        Assign(title, 500, _text + 389864 /* "Slice #(#:#)" */, 12);
-                        _SpiceLib.REPMC(title, 500, _text + 1000 /* "#" */, 1, name, 45, title, 500);
-                        _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, j, title, 500);
-                        _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, k, title, 500);
+                        Assign(title, 500, __text + 389864 /* "Slice #(#:#)" */, 12);
+                        _SpiceLib.REPMC(title, 500, __text + 1000 /* "#" */, 1, name, 45, title, 500);
+                        _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, j, title, 500);
+                        _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, k, title, 500);
 
                         *nvals = nvals_value;
                         *size = size_value;
                         *tabsiz = tabsiz_value;
                         *ub = ub_value;
-                        _TestUtil.CHCKAD(title, 500, dvals, _text + 1192 /* "=" */, 1, &xvals[*start + *j - 1 - 1], Arg(&_i1, *k - *j + 1), Arg(&_d1, 0.0), ok);
+                        _TestUtil.CHCKAD(title, 500, dvals, __text + 1192 /* "=" */, 1, &xvals[*start + *j - 1 - 1], Arg(&__i1, *k - *j + 1), Arg(&__d1, 0.0), ok);
                         nvals_value = *nvals;
                         size_value = *size;
                         tabsiz_value = *tabsiz;
@@ -3253,20 +3253,20 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392552 /* "SYDUPD:  symbol name not present" */, 32);
+        _TestUtil.TCASE(__text + 392552 /* "SYDUPD:  symbol name not present" */, 32);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SYDUPD(_text + 389920 /* "NOSYMBOL" */, 8, _text + 389936 /* "NOSYMBOL2" */, 9, synams, 45, syptrs, syvals);
+        _SpiceLib.SYDUPD(__text + 389920 /* "NOSYMBOL" */, 8, __text + 389936 /* "NOSYMBOL2" */, 9, synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 389952 /* "SPICE(NOSUCHSYMBOL)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 389952 /* "SPICE(NOSUCHSYMBOL)" */, 19, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3280,7 +3280,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392592 /* "SYDUPD:  name table overflow" */, 28);
+        _TestUtil.TCASE(__text + 392592 /* "SYDUPD:  name table overflow" */, 28);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3296,22 +3296,22 @@ public unsafe partial class TSpiceMain
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZEC(tabsiz, synams, 45);
         tabsiz_value = *tabsiz;
-        _SpiceLib.SSIZEI(Arg(&_i1, 2 * tabsiz_value), syptrs);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * tabsiz_value), syvals);
+        _SpiceLib.SSIZEI(Arg(&__i1, 2 * tabsiz_value), syptrs);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * tabsiz_value), syvals);
 
-        int _last62 = tabsiz_value;
-        for (*i = 1; *i <= _last62; *i += 1)
+        int __last62 = tabsiz_value;
+        for (*i = 1; *i <= __last62; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3319,13 +3319,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYDUPD(name, 45, _text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
+        _SpiceLib.SYDUPD(name, 45, __text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390016 /* "SPICE(NAMETABLEFULL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390016 /* "SPICE(NAMETABLEFULL)" */, 20, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3339,32 +3339,32 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392624 /* "SYDUPD:  pointer table overflow" */, 31);
+        _TestUtil.TCASE(__text + 392624 /* "SYDUPD:  pointer table overflow" */, 31);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, tabsiz_value + 1), synams, 45);
+        _SpiceLib.SSIZEC(Arg(&__i1, tabsiz_value + 1), synams, 45);
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZEI(tabsiz, syptrs);
         tabsiz_value = *tabsiz;
-        _SpiceLib.SSIZED(Arg(&_i1, tabsiz_value + 2), syvals);
+        _SpiceLib.SSIZED(Arg(&__i1, tabsiz_value + 2), syvals);
 
-        int _last63 = tabsiz_value;
-        for (*i = 1; *i <= _last63; *i += 1)
+        int __last63 = tabsiz_value;
+        for (*i = 1; *i <= __last63; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3372,13 +3372,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYDUPD(name, 45, _text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
+        _SpiceLib.SYDUPD(name, 45, __text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390072 /* "SPICE(POINTERTABLEFULL)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390072 /* "SPICE(POINTERTABLEFULL)" */, 23, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3392,32 +3392,32 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392656 /* "SYDUPD:  value table overflow" */, 29);
+        _TestUtil.TCASE(__text + 392656 /* "SYDUPD:  value table overflow" */, 29);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, tabsiz_value + 1), synams, 45);
-        _SpiceLib.SSIZEI(Arg(&_i1, tabsiz_value + 1), syptrs);
+        _SpiceLib.SSIZEC(Arg(&__i1, tabsiz_value + 1), synams, 45);
+        _SpiceLib.SSIZEI(Arg(&__i1, tabsiz_value + 1), syptrs);
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZED(tabsiz, syvals);
         tabsiz_value = *tabsiz;
 
-        int _last64 = tabsiz_value;
-        for (*i = 1; *i <= _last64; *i += 1)
+        int __last64 = tabsiz_value;
+        for (*i = 1; *i <= __last64; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3425,13 +3425,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYDUPD(name, 45, _text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
+        _SpiceLib.SYDUPD(name, 45, __text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3448,7 +3448,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392688 /* "SYENQD:  value table overflow" */, 29);
+        _TestUtil.TCASE(__text + 392688 /* "SYENQD:  value table overflow" */, 29);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3467,19 +3467,19 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SSIZED(tabsiz, syvals);
         tabsiz_value = *tabsiz;
 
-        int _last65 = tabsiz_value;
-        for (*i = 1; *i <= _last65; *i += 1)
+        int __last65 = tabsiz_value;
+        for (*i = 1; *i <= __last65; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3490,13 +3490,13 @@ public unsafe partial class TSpiceMain
         //
         // Enqueue a value onto the last symbol.
         //
-        _SpiceLib.SYENQD(name, 45, Arg(&_d1, (double)-1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYENQD(name, 45, Arg(&__d1, (double)-1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3527,7 +3527,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392720 /* "SYPSHD:  value table overflow" */, 29);
+        _TestUtil.TCASE(__text + 392720 /* "SYPSHD:  value table overflow" */, 29);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3546,19 +3546,19 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SSIZED(tabsiz, syvals);
         tabsiz_value = *tabsiz;
 
-        int _last66 = tabsiz_value;
-        for (*i = 1; *i <= _last66; *i += 1)
+        int __last66 = tabsiz_value;
+        for (*i = 1; *i <= __last66; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3569,13 +3569,13 @@ public unsafe partial class TSpiceMain
         //
         // Push a value onto the last symbol.
         //
-        _SpiceLib.SYPSHD(name, 45, Arg(&_d1, (double)-1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYPSHD(name, 45, Arg(&__d1, (double)-1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3592,7 +3592,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392752 /* "SYPUTD:  name table overflow" */, 28);
+        _TestUtil.TCASE(__text + 392752 /* "SYPUTD:  name table overflow" */, 28);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3608,22 +3608,22 @@ public unsafe partial class TSpiceMain
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZEC(tabsiz, synams, 45);
         tabsiz_value = *tabsiz;
-        _SpiceLib.SSIZEI(Arg(&_i1, 2 * tabsiz_value), syptrs);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * tabsiz_value), syvals);
+        _SpiceLib.SSIZEI(Arg(&__i1, 2 * tabsiz_value), syptrs);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * tabsiz_value), syvals);
 
-        int _last67 = tabsiz_value;
-        for (*i = 1; *i <= _last67; *i += 1)
+        int __last67 = tabsiz_value;
+        for (*i = 1; *i <= __last67; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3631,13 +3631,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYPUTD(_text + 390008 /* "NEWNAME" */, 7, Arg(&_d1, (double)*i), Arg(&_i1, 1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYPUTD(__text + 390008 /* "NEWNAME" */, 7, Arg(&__d1, (double)*i), Arg(&__i1, 1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390016 /* "SPICE(NAMETABLEFULL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390016 /* "SPICE(NAMETABLEFULL)" */, 20, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3651,32 +3651,32 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392784 /* "SYPUTD:  pointer table overflow" */, 31);
+        _TestUtil.TCASE(__text + 392784 /* "SYPUTD:  pointer table overflow" */, 31);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, tabsiz_value + 1), synams, 45);
+        _SpiceLib.SSIZEC(Arg(&__i1, tabsiz_value + 1), synams, 45);
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZEI(tabsiz, syptrs);
         tabsiz_value = *tabsiz;
-        _SpiceLib.SSIZED(Arg(&_i1, tabsiz_value + 2), syvals);
+        _SpiceLib.SSIZED(Arg(&__i1, tabsiz_value + 2), syvals);
 
-        int _last68 = tabsiz_value;
-        for (*i = 1; *i <= _last68; *i += 1)
+        int __last68 = tabsiz_value;
+        for (*i = 1; *i <= __last68; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3684,13 +3684,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYPUTD(_text + 390008 /* "NEWNAME" */, 7, Arg(&_d1, (double)*i), Arg(&_i1, 1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYPUTD(__text + 390008 /* "NEWNAME" */, 7, Arg(&__d1, (double)*i), Arg(&__i1, 1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390072 /* "SPICE(POINTERTABLEFULL)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390072 /* "SPICE(POINTERTABLEFULL)" */, 23, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3704,32 +3704,32 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392816 /* "SYPUTD:  value table overflow" */, 29);
+        _TestUtil.TCASE(__text + 392816 /* "SYPUTD:  value table overflow" */, 29);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, tabsiz_value + 1), synams, 45);
-        _SpiceLib.SSIZEI(Arg(&_i1, tabsiz_value + 1), syptrs);
+        _SpiceLib.SSIZEC(Arg(&__i1, tabsiz_value + 1), synams, 45);
+        _SpiceLib.SSIZEI(Arg(&__i1, tabsiz_value + 1), syptrs);
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZED(tabsiz, syvals);
         tabsiz_value = *tabsiz;
 
-        int _last69 = tabsiz_value;
-        for (*i = 1; *i <= _last69; *i += 1)
+        int __last69 = tabsiz_value;
+        for (*i = 1; *i <= __last69; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3737,13 +3737,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYPUTD(_text + 390008 /* "NEWNAME" */, 7, Arg(&_d1, (double)*i), Arg(&_i1, 1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYPUTD(__text + 390008 /* "NEWNAME" */, 7, Arg(&__d1, (double)*i), Arg(&__i1, 1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3757,30 +3757,30 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392848 /* "SYPUTD: invalid value count" */, 27);
+        _TestUtil.TCASE(__text + 392848 /* "SYPUTD: invalid value count" */, 27);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, tabsiz_value + 1), synams, 45);
-        _SpiceLib.SSIZEI(Arg(&_i1, tabsiz_value + 1), syptrs);
-        _SpiceLib.SSIZED(Arg(&_i1, tabsiz_value + 1), syvals);
+        _SpiceLib.SSIZEC(Arg(&__i1, tabsiz_value + 1), synams, 45);
+        _SpiceLib.SSIZEI(Arg(&__i1, tabsiz_value + 1), syptrs);
+        _SpiceLib.SSIZED(Arg(&__i1, tabsiz_value + 1), syvals);
 
-        int _last70 = tabsiz_value;
-        for (*i = 1; *i <= _last70; *i += 1)
+        int __last70 = tabsiz_value;
+        for (*i = 1; *i <= __last70; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3788,13 +3788,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYPUTD(_text + 390008 /* "NEWNAME" */, 7, Arg(&_d1, (double)*i), Arg(&_i1, -1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYPUTD(__text + 390008 /* "NEWNAME" */, 7, Arg(&__d1, (double)*i), Arg(&__i1, -1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3811,20 +3811,20 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392880 /* "SYREND:  rename non-existent symbol" */, 35);
+        _TestUtil.TCASE(__text + 392880 /* "SYREND:  rename non-existent symbol" */, 35);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SYREND(_text + 390384 /* "NONNAME" */, 7, _text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
+        _SpiceLib.SYREND(__text + 390384 /* "NONNAME" */, 7, __text + 390008 /* "NEWNAME" */, 7, synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 389952 /* "SPICE(NOSUCHSYMBOL)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 389952 /* "SPICE(NOSUCHSYMBOL)" */, 19, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3844,7 +3844,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392920 /* "SYSETD:  name table overflow" */, 28);
+        _TestUtil.TCASE(__text + 392920 /* "SYSETD:  name table overflow" */, 28);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3860,22 +3860,22 @@ public unsafe partial class TSpiceMain
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZEC(tabsiz, synams, 45);
         tabsiz_value = *tabsiz;
-        _SpiceLib.SSIZEI(Arg(&_i1, 2 * tabsiz_value), syptrs);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * tabsiz_value), syvals);
+        _SpiceLib.SSIZEI(Arg(&__i1, 2 * tabsiz_value), syptrs);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * tabsiz_value), syvals);
 
-        int _last71 = tabsiz_value;
-        for (*i = 1; *i <= _last71; *i += 1)
+        int __last71 = tabsiz_value;
+        for (*i = 1; *i <= __last71; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3883,13 +3883,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYSETD(_text + 390008 /* "NEWNAME" */, 7, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+        _SpiceLib.SYSETD(__text + 390008 /* "NEWNAME" */, 7, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390016 /* "SPICE(NAMETABLEFULL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390016 /* "SPICE(NAMETABLEFULL)" */, 20, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3903,32 +3903,32 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392952 /* "SYSETD:  pointer table overflow" */, 31);
+        _TestUtil.TCASE(__text + 392952 /* "SYSETD:  pointer table overflow" */, 31);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, tabsiz_value + 1), synams, 45);
+        _SpiceLib.SSIZEC(Arg(&__i1, tabsiz_value + 1), synams, 45);
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZEI(tabsiz, syptrs);
         tabsiz_value = *tabsiz;
-        _SpiceLib.SSIZED(Arg(&_i1, tabsiz_value + 2), syvals);
+        _SpiceLib.SSIZED(Arg(&__i1, tabsiz_value + 2), syvals);
 
-        int _last72 = tabsiz_value;
-        for (*i = 1; *i <= _last72; *i += 1)
+        int __last72 = tabsiz_value;
+        for (*i = 1; *i <= __last72; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3936,13 +3936,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYSETD(_text + 390008 /* "NEWNAME" */, 7, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+        _SpiceLib.SYSETD(__text + 390008 /* "NEWNAME" */, 7, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390072 /* "SPICE(POINTERTABLEFULL)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390072 /* "SPICE(POINTERTABLEFULL)" */, 23, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -3956,32 +3956,32 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 392984 /* "SYSETD:  value table overflow" */, 29);
+        _TestUtil.TCASE(__text + 392984 /* "SYSETD:  value table overflow" */, 29);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, tabsiz_value + 1), synams, 45);
-        _SpiceLib.SSIZEI(Arg(&_i1, tabsiz_value + 1), syptrs);
+        _SpiceLib.SSIZEC(Arg(&__i1, tabsiz_value + 1), synams, 45);
+        _SpiceLib.SSIZEI(Arg(&__i1, tabsiz_value + 1), syptrs);
         *tabsiz = tabsiz_value;
         _SpiceLib.SSIZED(tabsiz, syvals);
         tabsiz_value = *tabsiz;
 
-        int _last73 = tabsiz_value;
-        for (*i = 1; *i <= _last73; *i += 1)
+        int __last73 = tabsiz_value;
+        for (*i = 1; *i <= __last73; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -3989,13 +3989,13 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.SYSETD(_text + 390008 /* "NEWNAME" */, 7, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+        _SpiceLib.SYSETD(__text + 390008 /* "NEWNAME" */, 7, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 390128 /* "SPICE(VALUETABLEFULL)" */, 21, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4010,7 +4010,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 393016 /* "SYTRND:  first index < 1" */, 24);
+        _TestUtil.TCASE(__text + 393016 /* "SYTRND:  first index < 1" */, 24);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4027,19 +4027,19 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SSIZED(tabsiz, syvals);
         tabsiz_value = *tabsiz;
 
-        int _last74 = tabsiz_value;
-        for (*i = 1; *i <= _last74; *i += 1)
+        int __last74 = tabsiz_value;
+        for (*i = 1; *i <= __last74; *i += 1)
         {
             *tabsiz = tabsiz_value;
             T_ITHSYM(i, tabsiz, name, 45);
             tabsiz_value = *tabsiz;
 
-            _SpiceLib.SYSETD(name, 45, Arg(&_d1, (double)*i), synams, 45, syptrs, syvals);
+            _SpiceLib.SYSETD(name, 45, Arg(&__d1, (double)*i), synams, 45, syptrs, syvals);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -4051,13 +4051,13 @@ public unsafe partial class TSpiceMain
             xvals[*i - 1] = *i;
         }
 
-        _SpiceLib.SYTRND(name, 45, Arg(&_i1, -1), Arg(&_i2, 2), synams, 45, syptrs, syvals);
+        _SpiceLib.SYTRND(name, 45, Arg(&__i1, -1), Arg(&__i2, 2), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4071,47 +4071,20 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 393048 /* "SYTRND:  first index > second index" */, 35);
+        _TestUtil.TCASE(__text + 393048 /* "SYTRND:  first index > second index" */, 35);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SYTRND(name, 45, Arg(&_i1, 2), Arg(&_i2, 1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYTRND(name, 45, Arg(&__i1, 2), Arg(&__i2, 1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
-        nvals_value = *nvals;
-        size_value = *size;
-        tabsiz_value = *tabsiz;
-        ub_value = *ub;
-        found_value = *found;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *nvals = nvals_value;
-        *size = size_value;
-        *tabsiz = tabsiz_value;
-        *ub = ub_value;
-        _TestUtil.TCASE(_text + 393088 /* "SYTRND:  second index > symbol size" */, 35);
-        nvals_value = *nvals;
-        size_value = *size;
-        tabsiz_value = *tabsiz;
-        ub_value = *ub;
-        found_value = *found;
-
-        _SpiceLib.SYTRND(name, 45, Arg(&_i1, 1), Arg(&_i2, tabsiz_value + 1), synams, 45, syptrs, syvals);
-
-        *nvals = nvals_value;
-        *size = size_value;
-        *tabsiz = tabsiz_value;
-        *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4125,20 +4098,47 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.TCASE(_text + 393128 /* "SYTRND:  non-error case: attempt transposition of values of non-existent symbol." */, 80);
+        _TestUtil.TCASE(__text + 393088 /* "SYTRND:  second index > symbol size" */, 35);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        _SpiceLib.SYTRND(_text + 390688 /* "NONAME" */, 6, Arg(&_i1, 1), Arg(&_i2, 1), synams, 45, syptrs, syvals);
+        _SpiceLib.SYTRND(name, 45, Arg(&__i1, 1), Arg(&__i2, tabsiz_value + 1), synams, 45, syptrs, syvals);
 
         *nvals = nvals_value;
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        nvals_value = *nvals;
+        size_value = *size;
+        tabsiz_value = *tabsiz;
+        ub_value = *ub;
+        found_value = *found;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *nvals = nvals_value;
+        *size = size_value;
+        *tabsiz = tabsiz_value;
+        *ub = ub_value;
+        _TestUtil.TCASE(__text + 393128 /* "SYTRND:  non-error case: attempt transposition of values of non-existent symbol." */, 80);
+        nvals_value = *nvals;
+        size_value = *size;
+        tabsiz_value = *tabsiz;
+        ub_value = *ub;
+        found_value = *found;
+
+        _SpiceLib.SYTRND(__text + 390688 /* "NONAME" */, 6, Arg(&__i1, 1), Arg(&__i2, 1), synams, 45, syptrs, syvals);
+
+        *nvals = nvals_value;
+        *size = size_value;
+        *tabsiz = tabsiz_value;
+        *ub = ub_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4156,23 +4156,23 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&_i1, _SpiceLib.CARDC(synams, 45)), _text + 1192 /* "=" */, 1, tabsiz, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 387464 /* "Card(SYNAMS)" */, 12, Arg(&__i1, _SpiceLib.CARDC(synams, 45)), __text + 1192 /* "=" */, 1, tabsiz, Arg(&__i2, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
         ub_value = *ub;
         found_value = *found;
 
-        int _last75 = _SpiceLib.CARDC(synams, 45);
-        for (*i = 1; *i <= _last75; *i += 1)
+        int __last75 = _SpiceLib.CARDC(synams, 45);
+        for (*i = 1; *i <= __last75; *i += 1)
         {
-            Assign(title, 500, _text + 387480 /* "Name #" */, 6);
-            _SpiceLib.REPMI(title, 500, _text + 1000 /* "#" */, 1, i, title, 500);
+            Assign(title, 500, __text + 387480 /* "Name #" */, 6);
+            _SpiceLib.REPMI(title, 500, __text + 1000 /* "#" */, 1, i, title, 500);
             *nvals = nvals_value;
             *size = size_value;
             *tabsiz = tabsiz_value;
             *ub = ub_value;
-            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, _text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
+            _TestUtil.CHCKSC(title, 500, synams + (*i + 5) * 45, 45, __text + 1192 /* "=" */, 1, xnames + (*i - 1) * 45, 45, ok);
             nvals_value = *nvals;
             size_value = *size;
             tabsiz_value = *tabsiz;
@@ -4188,7 +4188,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&_i1, _SpiceLib.CARDI(syptrs)), _text + 1192 /* "=" */, 1, tabsiz, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 387488 /* "Card(SYPTRS)" */, 12, Arg(&__i1, _SpiceLib.CARDI(syptrs)), __text + 1192 /* "=" */, 1, tabsiz, Arg(&__i2, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4199,7 +4199,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAI(_text + 387504 /* "SYPTRS" */, 6, &syptrs[6], _text + 1192 /* "=" */, 1, xptrs, tabsiz, ok);
+        _TestUtil.CHCKAI(__text + 387504 /* "SYPTRS" */, 6, &syptrs[6], __text + 1192 /* "=" */, 1, xptrs, tabsiz, ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4213,7 +4213,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKSI(_text + 387512 /* "Card(SYVALS)" */, 12, Arg(&_i1, _SpiceLib.CARDD(syvals)), _text + 1192 /* "=" */, 1, tabsiz, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 387512 /* "Card(SYVALS)" */, 12, Arg(&__i1, _SpiceLib.CARDD(syvals)), __text + 1192 /* "=" */, 1, tabsiz, Arg(&__i2, 0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;
@@ -4224,7 +4224,7 @@ public unsafe partial class TSpiceMain
         *size = size_value;
         *tabsiz = tabsiz_value;
         *ub = ub_value;
-        _TestUtil.CHCKAD(_text + 387528 /* "SYVALS" */, 6, &syvals[6], _text + 1192 /* "=" */, 1, xvals, tabsiz, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 387528 /* "SYVALS" */, 6, &syvals[6], __text + 1192 /* "=" */, 1, xvals, tabsiz, Arg(&__d1, 0.0), ok);
         nvals_value = *nvals;
         size_value = *size;
         tabsiz_value = *tabsiz;

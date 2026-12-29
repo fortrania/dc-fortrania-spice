@@ -33,20 +33,20 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFDIST()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(3682400);
-        byte* corr = _state + 80;
-        Assign(corr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 80, 80, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 160, 80, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 240, 80, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 320, 80, _text + 215432 /* " cn + s" */, 7);
-        Assign(corr + 400, 80, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 480, 80, _text + 215440 /* "XLT + S" */, 7);
-        Assign(corr + 560, 80, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 640, 80, _text + 141680 /* "XCN+S" */, 5);
-        _state_F_GFDIST = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(3682400);
+        byte* corr = __state + 80;
+        Assign(corr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 80, 80, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 160, 80, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 240, 80, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 320, 80, __text + 215432 /* " cn + s" */, 7);
+        Assign(corr + 400, 80, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 480, 80, __text + 215440 /* "XLT + S" */, 7);
+        Assign(corr + 560, 80, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 640, 80, __text + 141680 /* "XCN+S" */, 5);
+        _state_F_GFDIST = __state;
+        return __state;
     }
 
     // $Procedure F_GFDIST ( GFDIST family tests )
@@ -181,7 +181,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 20000;
         const int nwdist = 5;
         const int ncorr = 9;
@@ -191,61 +191,61 @@ public unsafe partial class TSpiceMain
         const double tdelta = 30.0;
         const double vtight = 1E-12;
         const double timtol = 3E-06;
-        byte* _state = _state_F_GFDIST;
-        if (_state == null)
+        byte* __state = _state_F_GFDIST;
+        if (__state == null)
         {
-            _state = _load_F_GFDIST();
+            __state = _load_F_GFDIST();
         }
-        byte* abcorr = _state + 0;
-        byte* corr = _state + 80;
-        byte* obsrvr = _state + 800;
-        byte* target = _state + 840;
-        byte* title = _state + 880;
-        byte* time0 = _state + 960;
-        byte* time1 = _state + 1016;
-        double* absmax = (double*)(_state + 1072);
-        double* beg = (double*)(_state + 1080);
-        double* end = (double*)(_state + 1088);
-        double* absmin = (double*)(_state + 1096);
-        double* adjust = (double*)(_state + 1104);
-        double* span = (double*)(_state + 1112);
-        double* cnfin1 = (double*)(_state + 1120);
-        double* cnfin2 = (double*)(_state + 161168);
-        double* cnfine = (double*)(_state + 321216);
-        double* comp = (double*)(_state + 481264);
-        double* dist = (double*)(_state + 641312);
-        double* et0 = (double*)(_state + 641320);
-        double* et1 = (double*)(_state + 641328);
-        double* left = (double*)(_state + 641336);
-        double* lt = (double*)(_state + 641344);
-        double* maxdst = (double*)(_state + 641352);
-        double* mindst = (double*)(_state + 641360);
-        double* pos = (double*)(_state + 641368);
-        double* refval = (double*)(_state + 641392);
-        double* res2 = (double*)(_state + 641400);
-        double* result = (double*)(_state + 801448);
-        double* resgt = (double*)(_state + 961496);
-        double* reslt = (double*)(_state + 1121544);
-        double* right = (double*)(_state + 1281592);
-        double* stepsz = (double*)(_state + 1281600);
-        double* step = (double*)(_state + 1281608);
-        double* t = (double*)(_state + 1281616);
-        double* work = (double*)(_state + 1281624);
-        double* xleft = (double*)(_state + 3682344);
-        double* xright = (double*)(_state + 3682352);
-        double* xtime = (double*)(_state + 3682360);
-        int* handle = (int*)(_state + 3682368);
-        int* count = (int*)(_state + 3682372);
-        int* i = (int*)(_state + 3682376);
-        int* ixmax = (int*)(_state + 3682380);
-        int* ixmin = (int*)(_state + 3682384);
-        int* j = (int*)(_state + 3682388);
-        int* k = (int*)(_state + 3682392);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* abcorr = __state + 0;
+        byte* corr = __state + 80;
+        byte* obsrvr = __state + 800;
+        byte* target = __state + 840;
+        byte* title = __state + 880;
+        byte* time0 = __state + 960;
+        byte* time1 = __state + 1016;
+        double* absmax = (double*)(__state + 1072);
+        double* beg = (double*)(__state + 1080);
+        double* end = (double*)(__state + 1088);
+        double* absmin = (double*)(__state + 1096);
+        double* adjust = (double*)(__state + 1104);
+        double* span = (double*)(__state + 1112);
+        double* cnfin1 = (double*)(__state + 1120);
+        double* cnfin2 = (double*)(__state + 161168);
+        double* cnfine = (double*)(__state + 321216);
+        double* comp = (double*)(__state + 481264);
+        double* dist = (double*)(__state + 641312);
+        double* et0 = (double*)(__state + 641320);
+        double* et1 = (double*)(__state + 641328);
+        double* left = (double*)(__state + 641336);
+        double* lt = (double*)(__state + 641344);
+        double* maxdst = (double*)(__state + 641352);
+        double* mindst = (double*)(__state + 641360);
+        double* pos = (double*)(__state + 641368);
+        double* refval = (double*)(__state + 641392);
+        double* res2 = (double*)(__state + 641400);
+        double* result = (double*)(__state + 801448);
+        double* resgt = (double*)(__state + 961496);
+        double* reslt = (double*)(__state + 1121544);
+        double* right = (double*)(__state + 1281592);
+        double* stepsz = (double*)(__state + 1281600);
+        double* step = (double*)(__state + 1281608);
+        double* t = (double*)(__state + 1281616);
+        double* work = (double*)(__state + 1281624);
+        double* xleft = (double*)(__state + 3682344);
+        double* xright = (double*)(__state + 3682352);
+        double* xtime = (double*)(__state + 3682360);
+        int* handle = (int*)(__state + 3682368);
+        int* count = (int*)(__state + 3682372);
+        int* i = (int*)(__state + 3682376);
+        int* ixmax = (int*)(__state + 3682380);
+        int* ixmin = (int*)(__state + 3682384);
+        int* j = (int*)(__state + 3682388);
+        int* k = (int*)(__state + 3682392);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double span_value = *span;
         double left_value = *left;
@@ -273,7 +273,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TOPEN(_text + 215448 /* "F_GFDIST" */, 8);
+        _TestUtil.TOPEN(__text + 215448 /* "F_GFDIST" */, 8);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -297,7 +297,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -325,7 +325,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -341,7 +341,7 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 215464 /* SPK = "gfdist.bsp" */, 10, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 215464 /* SPK = "gfdist.bsp" */, 10, Arg(&__i1, 1), handle);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215480 /* "Invalid result window size" */, 26);
+        _TestUtil.TCASE(__text + 215480 /* "Invalid result window size" */, 26);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -402,14 +402,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 1), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 1), result);
 
         *step = 10.0;
         *adjust = 0.0;
 
         *refval = 0.0;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -422,7 +422,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -435,9 +435,9 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 0), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 0), result);
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -450,7 +450,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -477,7 +477,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215536 /* "Non-positive step size" */, 22);
+        _TestUtil.TCASE(__text + 215536 /* "Non-positive step size" */, 22);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -490,7 +490,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -502,7 +502,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -515,7 +515,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -527,7 +527,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
 
         *step = 0.0;
         *adjust = 0.0;
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -555,7 +555,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -569,7 +569,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
 
         *step = -1.0;
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -582,7 +582,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -609,7 +609,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215584 /* "Workspace too small" */, 19);
+        _TestUtil.TCASE(__text + 215584 /* "Workspace too small" */, 19);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -627,8 +627,8 @@ public unsafe partial class TSpiceMain
         left_value = 0.0;
         right_value = 60 * _SpiceLib.SPD();
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *left = left_value;
         *right = right_value;
         _SpiceLib.WNINSD(left, right, cnfine);
@@ -645,7 +645,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -661,7 +661,7 @@ public unsafe partial class TSpiceMain
         //
         // Size is zero.
         //
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, 0), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, 0), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -674,7 +674,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -690,7 +690,7 @@ public unsafe partial class TSpiceMain
         //
         // Size is positive but below limit.
         //
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, 1), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, 1), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -703,7 +703,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -720,7 +720,7 @@ public unsafe partial class TSpiceMain
         // Size is positive but is too small (error discovery at
         // search time).
         //
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, 2), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, 2), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -733,7 +733,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -749,7 +749,7 @@ public unsafe partial class TSpiceMain
         //
         // Window count is positive but below limit.
         //
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist - 1), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist - 1), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -762,7 +762,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -789,7 +789,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215632 /* "Result window too small" */, 23);
+        _TestUtil.TCASE(__text + 215632 /* "Result window too small" */, 23);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -807,8 +807,8 @@ public unsafe partial class TSpiceMain
         left_value = 0.0;
         right_value = 60 * _SpiceLib.SPD();
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2), result);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *left = left_value;
         *right = right_value;
         _SpiceLib.WNINSD(left, right, cnfine);
@@ -825,7 +825,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -838,7 +838,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -851,7 +851,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215656 /* "SPICE(OUTOFROOM)" */, 16, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215656 /* "SPICE(OUTOFROOM)" */, 16, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -878,7 +878,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215680 /* "Invalid operator" */, 16);
+        _TestUtil.TCASE(__text + 215680 /* "Invalid operator" */, 16);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -892,7 +892,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
 
         *step = 10.0;
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 75104 /* "!=" */, 2, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 75104 /* "!=" */, 2, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -905,7 +905,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -932,7 +932,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215728 /* "Negative adjustment value" */, 25);
+        _TestUtil.TCASE(__text + 215728 /* "Negative adjustment value" */, 25);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -948,7 +948,7 @@ public unsafe partial class TSpiceMain
         *step = 10.0;
         *adjust = -1.0;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -961,7 +961,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -988,7 +988,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215760 /* "Target and observer are identical" */, 33);
+        _TestUtil.TCASE(__text + 215760 /* "Target and observer are identical" */, 33);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1001,7 +1001,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 5056 /* "MOON" */, 4, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 5056 /* "MOON" */, 4, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -1014,7 +1014,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215800 /* "Unrecognized target or observer" */, 31);
+        _TestUtil.TCASE(__text + 215800 /* "Unrecognized target or observer" */, 31);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1056,7 +1056,7 @@ public unsafe partial class TSpiceMain
 
         *step = 1.0;
 
-        _SpiceLib.GFDIST(_text + 215832 /* "MOOON" */, 5, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 215832 /* "MOOON" */, 5, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -1069,7 +1069,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1082,7 +1082,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 215840 /* "ERTH" */, 4, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 5248 /* "NONE" */, 4, __text + 215840 /* "ERTH" */, 4, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -1095,96 +1095,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
-        span_value = *span;
-        left_value = *left;
-        maxdst_value = *maxdst;
-        mindst_value = *mindst;
-        right_value = *right;
-        stepsz_value = *stepsz;
-        i_value = *i;
-        ixmax_value = *ixmax;
-        ixmin_value = *ixmin;
-        j_value = *j;
-        k_value = *k;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *span = span_value;
-        *left = left_value;
-        *maxdst = maxdst_value;
-        *mindst = mindst_value;
-        *right = right_value;
-        *stepsz = stepsz_value;
-        *i = i_value;
-        *ixmax = ixmax_value;
-        *ixmin = ixmin_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.TCASE(_text + 215848 /* "Ephemeris data unavailable" */, 26);
-        span_value = *span;
-        left_value = *left;
-        maxdst_value = *maxdst;
-        mindst_value = *mindst;
-        right_value = *right;
-        stepsz_value = *stepsz;
-        i_value = *i;
-        ixmax_value = *ixmax;
-        ixmin_value = *ixmin;
-        j_value = *j;
-        k_value = *k;
-
-        left_value = 0.0;
-        right_value = 60 * _SpiceLib.SPD();
-
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        *left = left_value;
-        *right = right_value;
-        _SpiceLib.WNINSD(left, right, cnfine);
-        left_value = *left;
-        right_value = *right;
-        *span = span_value;
-        *left = left_value;
-        *maxdst = maxdst_value;
-        *mindst = mindst_value;
-        *right = right_value;
-        *stepsz = stepsz_value;
-        *i = i_value;
-        *ixmax = ixmax_value;
-        *ixmin = ixmin_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        span_value = *span;
-        left_value = *left;
-        maxdst_value = *maxdst;
-        mindst_value = *mindst;
-        right_value = *right;
-        stepsz_value = *stepsz;
-        i_value = *i;
-        ixmax_value = *ixmax;
-        ixmin_value = *ixmin;
-        j_value = *j;
-        k_value = *k;
-
-        *step = 7 * _SpiceLib.SPD();
-        *adjust = 0.0;
-
-        _SpiceLib.GFDIST(_text + 179256 /* "GASPRA" */, 6, _text + 5248 /* "NONE" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
-
-        *span = span_value;
-        *left = left_value;
-        *maxdst = maxdst_value;
-        *mindst = mindst_value;
-        *right = right_value;
-        *stepsz = stepsz_value;
-        *i = i_value;
-        *ixmax = ixmax_value;
-        *ixmin = ixmin_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1211,7 +1122,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 215880 /* "Bad aberration correction specifiers" */, 36);
+        _TestUtil.TCASE(__text + 215848 /* "Ephemeris data unavailable" */, 26);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1227,7 +1138,7 @@ public unsafe partial class TSpiceMain
         left_value = 0.0;
         right_value = 60 * _SpiceLib.SPD();
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *left = left_value;
         *right = right_value;
         _SpiceLib.WNINSD(left, right, cnfine);
@@ -1244,7 +1155,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1260,7 +1171,7 @@ public unsafe partial class TSpiceMain
         *step = 7 * _SpiceLib.SPD();
         *adjust = 0.0;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 141688 /* "S" */, 1, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 179256 /* "GASPRA" */, 6, __text + 5248 /* "NONE" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -1273,7 +1184,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1286,8 +1197,9 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 141696 /* "XS" */, 2, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
-
+        //
+        // ---- Case -------------------------------------------------------------
+        //
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -1299,7 +1211,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.TCASE(__text + 215880 /* "Bad aberration correction specifiers" */, 36);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1312,8 +1224,15 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 215920 /* "RLT" */, 3, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        left_value = 0.0;
+        right_value = 60 * _SpiceLib.SPD();
 
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        *left = left_value;
+        *right = right_value;
+        _SpiceLib.WNINSD(left, right, cnfine);
+        left_value = *left;
+        right_value = *right;
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -1325,7 +1244,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1338,7 +1257,10 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 215928 /* "XRLT" */, 4, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        *step = 7 * _SpiceLib.SPD();
+        *adjust = 0.0;
+
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 141688 /* "S" */, 1, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -1351,7 +1273,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1364,7 +1286,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, _text + 215936 /* "z" */, 1, _text + 5064 /* "EARTH" */, 5, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 141696 /* "XS" */, 2, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
         *span = span_value;
         *left = left_value;
@@ -1377,7 +1299,85 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        span_value = *span;
+        left_value = *left;
+        maxdst_value = *maxdst;
+        mindst_value = *mindst;
+        right_value = *right;
+        stepsz_value = *stepsz;
+        i_value = *i;
+        ixmax_value = *ixmax;
+        ixmin_value = *ixmin;
+        j_value = *j;
+        k_value = *k;
+
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 215920 /* "RLT" */, 3, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
+
+        *span = span_value;
+        *left = left_value;
+        *maxdst = maxdst_value;
+        *mindst = mindst_value;
+        *right = right_value;
+        *stepsz = stepsz_value;
+        *i = i_value;
+        *ixmax = ixmax_value;
+        *ixmin = ixmin_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        span_value = *span;
+        left_value = *left;
+        maxdst_value = *maxdst;
+        mindst_value = *mindst;
+        right_value = *right;
+        stepsz_value = *stepsz;
+        i_value = *i;
+        ixmax_value = *ixmax;
+        ixmin_value = *ixmin;
+        j_value = *j;
+        k_value = *k;
+
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 215928 /* "XRLT" */, 4, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
+
+        *span = span_value;
+        *left = left_value;
+        *maxdst = maxdst_value;
+        *mindst = mindst_value;
+        *right = right_value;
+        *stepsz = stepsz_value;
+        *i = i_value;
+        *ixmax = ixmax_value;
+        *ixmin = ixmin_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        span_value = *span;
+        left_value = *left;
+        maxdst_value = *maxdst;
+        mindst_value = *mindst;
+        right_value = *right;
+        stepsz_value = *stepsz;
+        i_value = *i;
+        ixmax_value = *ixmax;
+        ixmin_value = *ixmin;
+        j_value = *j;
+        k_value = *k;
+
+        _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, __text + 215936 /* "z" */, 1, __text + 5064 /* "EARTH" */, 5, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
+
+        *span = span_value;
+        *left = left_value;
+        *maxdst = maxdst_value;
+        *mindst = mindst_value;
+        *right = right_value;
+        *stepsz = stepsz_value;
+        *i = i_value;
+        *ixmax = ixmax_value;
+        *ixmin = ixmin_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1406,15 +1406,15 @@ public unsafe partial class TSpiceMain
         // the uncorrected distance is at least 404000 km. We'll call this
         // CNFIN1.
         //
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
 
-        Assign(title, 80, _text + 215944 /* "Find times when #-# distance > # km. ABCORR = #." */, 48);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-        _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, refval, Arg(&_i1, 6), title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+        Assign(title, 80, __text + 215944 /* "Find times when #-# distance > # km. ABCORR = #." */, 48);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+        _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, refval, Arg(&__i1, 6), title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
         *span = span_value;
         *left = left_value;
@@ -1440,8 +1440,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        Assign(time0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(time1, 50, _text + 216032 /* "2000 APR 1  00:00:00 TDB" */, 24);
+        Assign(time0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(time1, 50, __text + 216032 /* "2000 APR 1  00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(time0, 50, et0);
         *span = span_value;
@@ -1455,7 +1455,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1480,7 +1480,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1493,10 +1493,10 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfin1);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfin2);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfin1);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfin2);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -1508,7 +1508,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1536,7 +1536,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1553,7 +1553,7 @@ public unsafe partial class TSpiceMain
         *refval = 404000.0;
         *adjust = 0.0;
 
-        _SpiceLib.GFDIST(target, 36, _text + 5248 /* "NONE" */, 4, obsrvr, 36, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, cnfin1);
+        _SpiceLib.GFDIST(target, 36, __text + 5248 /* "NONE" */, 4, obsrvr, 36, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, cnfin1);
 
         *span = span_value;
         *left = left_value;
@@ -1566,7 +1566,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1590,7 +1590,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSI(_text + 216064 /* "CNFIN1 cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(cnfin1)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216064 /* "CNFIN1 cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(cnfin1)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1603,8 +1603,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        int _last1 = _SpiceLib.WNCARD(cnfin1);
-        for (j_value = 1; j_value <= _last1; j_value += 1)
+        int __last1 = _SpiceLib.WNCARD(cnfin1);
+        for (j_value = 1; j_value <= __last1; j_value += 1)
         {
             *left = left_value;
             *right = right_value;
@@ -1623,7 +1623,7 @@ public unsafe partial class TSpiceMain
         *refval = 375000.0;
         *adjust = 0.0;
 
-        _SpiceLib.GFDIST(target, 36, _text + 5248 /* "NONE" */, 4, obsrvr, 36, _text + 7688 /* "<" */, 1, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, cnfin2);
+        _SpiceLib.GFDIST(target, 36, __text + 5248 /* "NONE" */, 4, obsrvr, 36, __text + 7688 /* "<" */, 1, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, cnfin2);
 
         *span = span_value;
         *left = left_value;
@@ -1636,7 +1636,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1660,7 +1660,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSI(_text + 216088 /* "CNFIN2 cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(cnfin2)), _text + 1192 /* "=" */, 1, Arg(&_i2, 3), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216088 /* "CNFIN2 cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(cnfin2)), __text + 1192 /* "=" */, 1, Arg(&__i2, 3), Arg(&__i3, 0), ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1673,8 +1673,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        int _last2 = _SpiceLib.WNCARD(cnfin2);
-        for (j_value = 1; j_value <= _last2; j_value += 1)
+        int __last2 = _SpiceLib.WNCARD(cnfin2);
+        for (j_value = 1; j_value <= __last2; j_value += 1)
         {
             *left = left_value;
             *right = right_value;
@@ -1701,11 +1701,11 @@ public unsafe partial class TSpiceMain
             *refval = 404100.0;
             *adjust = 0.0;
 
-            Assign(title, 80, _text + 216112 /* "Find times when #-# distance = # km. ABCORR = #." */, 48);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, refval, Arg(&_i1, 6), title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            Assign(title, 80, __text + 216112 /* "Find times when #-# distance = # km. ABCORR = #." */, 48);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, refval, Arg(&__i1, 6), title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -1731,7 +1731,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             k_value = *k;
 
-            _SpiceLib.GFDIST(_text + 5056 /* "MOON" */, 4, abcorr, 80, _text + 5064 /* "EARTH" */, 5, _text + 1192 /* "=" */, 1, refval, adjust, step, cnfin1, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+            _SpiceLib.GFDIST(__text + 5056 /* "MOON" */, 4, abcorr, 80, __text + 5064 /* "EARTH" */, 5, __text + 1192 /* "=" */, 1, refval, adjust, step, cnfin1, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
             *span = span_value;
             *left = left_value;
@@ -1744,7 +1744,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -1772,7 +1772,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 7344 /* ">" */, 1, Arg(&_i2, 1), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 7344 /* ">" */, 1, Arg(&__i2, 1), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -1789,8 +1789,8 @@ public unsafe partial class TSpiceMain
             // Check distance at the endpoint of the
             // intervals of the result window.
             //
-            int _last4 = _SpiceLib.WNCARD(result);
-            for (j_value = 1; j_value <= _last4; j_value += 1)
+            int __last4 = _SpiceLib.WNCARD(result);
+            for (j_value = 1; j_value <= __last4; j_value += 1)
             {
                 *left = left_value;
                 *right = right_value;
@@ -1804,7 +1804,7 @@ public unsafe partial class TSpiceMain
                 // Check the distance at the interval's endpoints.
                 //
                 *left = left_value;
-                _SpiceLib.SPKPOS(target, 36, left, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, left, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 left_value = *left;
                 *span = span_value;
                 *left = left_value;
@@ -1817,7 +1817,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -1839,9 +1839,9 @@ public unsafe partial class TSpiceMain
                 //        RR = VDOT ( STATE(4), UHAT )
                 //        WRITE (*,*) 'Range rate = ', RR
 
-                Assign(title, 80, _text + 216192 /* "Interval # start: distance" */, 26);
+                Assign(title, 80, __text + 216192 /* "Interval # start: distance" */, 26);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
                 *span = span_value;
                 *left = left_value;
@@ -1854,7 +1854,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(title, 80, dist, _text + 3432 /* "~" */, 1, refval, Arg(&_d1, medium), ok);
+                _TestUtil.CHCKSD(title, 80, dist, __text + 3432 /* "~" */, 1, refval, Arg(&__d1, medium), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -1868,7 +1868,7 @@ public unsafe partial class TSpiceMain
                 k_value = *k;
 
                 *right = right_value;
-                _SpiceLib.SPKPOS(target, 36, right, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, right, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 right_value = *right;
                 *span = span_value;
                 *left = left_value;
@@ -1881,7 +1881,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -1896,9 +1896,9 @@ public unsafe partial class TSpiceMain
 
                 *dist = _SpiceLib.VNORM(pos);
 
-                Assign(title, 80, _text + 216224 /* "Interval # stop: distance" */, 25);
+                Assign(title, 80, __text + 216224 /* "Interval # stop: distance" */, 25);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
                 *span = span_value;
                 *left = left_value;
@@ -1911,7 +1911,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(title, 80, dist, _text + 3432 /* "~" */, 1, refval, Arg(&_d1, medium), ok);
+                _TestUtil.CHCKSD(title, 80, dist, __text + 3432 /* "~" */, 1, refval, Arg(&__d1, medium), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -1929,9 +1929,9 @@ public unsafe partial class TSpiceMain
         //
         // Check > and < constraints for each aberration correction.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), reslt);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), resgt);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), comp);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), reslt);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), resgt);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), comp);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -1943,7 +1943,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -1967,11 +1967,11 @@ public unsafe partial class TSpiceMain
             *refval = 404100.0;
             *adjust = 0.0;
 
-            Assign(title, 80, _text + 215944 /* "Find times when #-# distance > # km. ABCORR = #." */, 48);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, refval, Arg(&_i1, 6), title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            Assign(title, 80, __text + 215944 /* "Find times when #-# distance > # km. ABCORR = #." */, 48);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, refval, Arg(&__i1, 6), title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -2000,7 +2000,7 @@ public unsafe partial class TSpiceMain
             //
             // Search using the > operator.
             //
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 7344 /* ">" */, 1, refval, adjust, step, cnfin1, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, resgt);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 7344 /* ">" */, 1, refval, adjust, step, cnfin1, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, resgt);
 
             *span = span_value;
             *left = left_value;
@@ -2013,7 +2013,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2041,7 +2041,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 216256 /* "RESGT cardinality" */, 17, Arg(&_i1, _SpiceLib.WNCARD(resgt)), _text + 7344 /* ">" */, 1, Arg(&_i2, 2), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 216256 /* "RESGT cardinality" */, 17, Arg(&__i1, _SpiceLib.WNCARD(resgt)), __text + 7344 /* ">" */, 1, Arg(&__i2, 2), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2066,8 +2066,8 @@ public unsafe partial class TSpiceMain
             // Also check distance at NSAMP interior points of the
             // each interval of the RESGT result window.
             //
-            int _last6 = _SpiceLib.WNCARD(resgt);
-            for (j_value = 1; j_value <= _last6; j_value += 1)
+            int __last6 = _SpiceLib.WNCARD(resgt);
+            for (j_value = 1; j_value <= __last6; j_value += 1)
             {
                 //
                 // Check the distance at the interval's endpoints.
@@ -2084,7 +2084,7 @@ public unsafe partial class TSpiceMain
                 // .                  LEFT, RIGHT, RIGHT-LEFT
 
                 *left = left_value;
-                _SpiceLib.SPKPOS(target, 36, left, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, left, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 left_value = *left;
                 *span = span_value;
                 *left = left_value;
@@ -2097,7 +2097,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2112,9 +2112,9 @@ public unsafe partial class TSpiceMain
 
                 *dist = _SpiceLib.VNORM(pos);
 
-                Assign(title, 80, _text + 216280 /* "RESGT Interval # start: distance" */, 32);
+                Assign(title, 80, __text + 216280 /* "RESGT Interval # start: distance" */, 32);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
 
                 if (j_value == 1)
@@ -2130,7 +2130,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKSD(title, 80, dist, _text + 7344 /* ">" */, 1, Arg(&_d1, *refval - medium), Arg(&_d2, medium), ok);
+                    _TestUtil.CHCKSD(title, 80, dist, __text + 7344 /* ">" */, 1, Arg(&__d1, *refval - medium), Arg(&__d2, medium), ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2156,7 +2156,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKSD(title, 80, dist, _text + 3432 /* "~" */, 1, refval, Arg(&_d1, medium), ok);
+                    _TestUtil.CHCKSD(title, 80, dist, __text + 3432 /* "~" */, 1, refval, Arg(&__d1, medium), ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2171,7 +2171,7 @@ public unsafe partial class TSpiceMain
                 }
 
                 *right = right_value;
-                _SpiceLib.SPKPOS(target, 36, right, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, right, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 right_value = *right;
                 *span = span_value;
                 *left = left_value;
@@ -2184,7 +2184,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2199,9 +2199,9 @@ public unsafe partial class TSpiceMain
 
                 *dist = _SpiceLib.VNORM(pos);
 
-                Assign(title, 80, _text + 216320 /* "RESGT Interval # stop: distance" */, 31);
+                Assign(title, 80, __text + 216320 /* "RESGT Interval # stop: distance" */, 31);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
 
                 if (j_value == _SpiceLib.WNCARD(resgt))
@@ -2217,7 +2217,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKSD(title, 80, dist, _text + 7344 /* ">" */, 1, Arg(&_d1, *refval - medium), Arg(&_d2, medium), ok);
+                    _TestUtil.CHCKSD(title, 80, dist, __text + 7344 /* ">" */, 1, Arg(&__d1, *refval - medium), Arg(&__d2, medium), ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2243,7 +2243,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKSD(title, 80, dist, _text + 3432 /* "~" */, 1, refval, Arg(&_d1, medium), ok);
+                    _TestUtil.CHCKSD(title, 80, dist, __text + 3432 /* "~" */, 1, refval, Arg(&__d1, medium), ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2267,7 +2267,7 @@ public unsafe partial class TSpiceMain
                 {
                     *t = left_value + k_value * stepsz_value;
 
-                    _SpiceLib.SPKPOS(target, 36, t, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                    _SpiceLib.SPKPOS(target, 36, t, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                     *span = span_value;
                     *left = left_value;
                     *maxdst = maxdst_value;
@@ -2279,7 +2279,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2294,12 +2294,12 @@ public unsafe partial class TSpiceMain
 
                     *dist = _SpiceLib.VNORM(pos);
 
-                    Assign(title, 80, _text + 216352 /* "RESGT Interval # sample # distance" */, 34);
+                    Assign(title, 80, __text + 216352 /* "RESGT Interval # sample # distance" */, 34);
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                     j_value = *j;
                     *k = k_value;
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, k, title, 80);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, k, title, 80);
                     k_value = *k;
 
                     *span = span_value;
@@ -2313,7 +2313,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKSD(title, 80, dist, _text + 7344 /* ">" */, 1, Arg(&_d1, *refval - medium), Arg(&_d2, medium), ok);
+                    _TestUtil.CHCKSD(title, 80, dist, __text + 7344 /* ">" */, 1, Arg(&__d1, *refval - medium), Arg(&__d2, medium), ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2350,11 +2350,11 @@ public unsafe partial class TSpiceMain
             //         from the previous > test case.
             //
 
-            Assign(title, 80, _text + 216392 /* "Find times when #-# distance < # km. ABCORR = #." */, 48);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, refval, Arg(&_i1, 6), title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            Assign(title, 80, __text + 216392 /* "Find times when #-# distance < # km. ABCORR = #." */, 48);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, refval, Arg(&__i1, 6), title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -2396,7 +2396,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2412,7 +2412,7 @@ public unsafe partial class TSpiceMain
             //
             // Search using the < operator.
             //
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 7688 /* "<" */, 1, refval, adjust, step, cnfin1, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, reslt);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 7688 /* "<" */, 1, refval, adjust, step, cnfin1, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, reslt);
 
             *span = span_value;
             *left = left_value;
@@ -2425,7 +2425,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2453,7 +2453,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 216448 /* "RESLT cardinality" */, 17, Arg(&_i1, _SpiceLib.WNCARD(reslt)), _text + 7344 /* ">" */, 1, Arg(&_i2, 1), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 216448 /* "RESLT cardinality" */, 17, Arg(&__i1, _SpiceLib.WNCARD(reslt)), __text + 7344 /* ">" */, 1, Arg(&__i2, 1), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2470,8 +2470,8 @@ public unsafe partial class TSpiceMain
             // Test RESLT: we expect this window to be very close
             // to the same window as COMP.
             //
-            int _last8 = _SpiceLib.WNCARD(reslt);
-            for (j_value = 1; j_value <= _last8; j_value += 1)
+            int __last8 = _SpiceLib.WNCARD(reslt);
+            for (j_value = 1; j_value <= __last8; j_value += 1)
             {
                 //        WRITE (*,*) 'RESLT Interval: ', J, LEFT, RIGHT,
                 // .                  RIGHT-LEFT
@@ -2497,7 +2497,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2510,9 +2510,9 @@ public unsafe partial class TSpiceMain
                 j_value = *j;
                 k_value = *k;
 
-                Assign(title, 80, _text + 216472 /* "RESLT Interval # start time" */, 27);
+                Assign(title, 80, __text + 216472 /* "RESLT Interval # start time" */, 27);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
 
                 *span = span_value;
@@ -2526,7 +2526,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xleft, Arg(&_d1, 3E-06), ok);
+                _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xleft, Arg(&__d1, 3E-06), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2539,9 +2539,9 @@ public unsafe partial class TSpiceMain
                 j_value = *j;
                 k_value = *k;
 
-                Assign(title, 80, _text + 216504 /* "RESLT Interval # stop time" */, 26);
+                Assign(title, 80, __text + 216504 /* "RESLT Interval # stop time" */, 26);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
 
                 *span = span_value;
@@ -2555,7 +2555,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xright, Arg(&_d1, 3E-06), ok);
+                _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xright, Arg(&__d1, 3E-06), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2594,8 +2594,8 @@ public unsafe partial class TSpiceMain
             //
             // Switch observer and target.
             //
-            Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-            Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+            Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+            Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
             Assign(abcorr, 80, corr + (i_value - 1) * 80, 80);
 
@@ -2603,10 +2603,10 @@ public unsafe partial class TSpiceMain
             *refval = 404000.0;
             *adjust = 0.0;
 
-            Assign(title, 80, _text + 216536 /* "Find times when #-# distance is a local maximum. ABCORR = #." */, 60);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            Assign(title, 80, __text + 216536 /* "Find times when #-# distance is a local maximum. ABCORR = #." */, 60);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -2635,7 +2635,7 @@ public unsafe partial class TSpiceMain
             //
             // Search using the LOCMAX operator.
             //
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfin1, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 215048 /* "LOCMAX" */, 6, refval, adjust, step, cnfin1, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
             *span = span_value;
             *left = left_value;
@@ -2648,7 +2648,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2672,7 +2672,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 7344 /* ">" */, 1, Arg(&_i2, 2), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 7344 /* ">" */, 1, Arg(&__i2, 2), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2688,8 +2688,8 @@ public unsafe partial class TSpiceMain
             *absmax = 0.0;
             ixmax_value = 0;
 
-            int _last10 = _SpiceLib.WNCARD(result);
-            for (j_value = 1; j_value <= _last10; j_value += 1)
+            int __last10 = _SpiceLib.WNCARD(result);
+            for (j_value = 1; j_value <= __last10; j_value += 1)
             {
                 //
                 // Fetch the endpoints of the current
@@ -2713,7 +2713,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2726,9 +2726,9 @@ public unsafe partial class TSpiceMain
                 j_value = *j;
                 k_value = *k;
 
-                Assign(title, 80, _text + 216600 /* "Interval # left/right endpoint" */, 30);
+                Assign(title, 80, __text + 216600 /* "Interval # left/right endpoint" */, 30);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
 
                 *span = span_value;
@@ -2742,7 +2742,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, right, Arg(&_d1, 2 * cnvtol), ok);
+                _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, right, Arg(&__d1, 2 * cnvtol), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2761,7 +2761,7 @@ public unsafe partial class TSpiceMain
                 //
 
                 *left = left_value;
-                _SpiceLib.SPKPOS(target, 36, left, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, left, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 left_value = *left;
                 *span = span_value;
                 *left = left_value;
@@ -2774,7 +2774,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -2800,15 +2800,15 @@ public unsafe partial class TSpiceMain
                     if (k_value == 1)
                     {
                         *t = left_value - tdelta;
-                        Assign(title, 80, _text + 216632 /* "Interval # start-# sec: distance" */, 32);
+                        Assign(title, 80, __text + 216632 /* "Interval # start-# sec: distance" */, 32);
                     }
                     else
                     {
                         *t = left_value + tdelta;
-                        Assign(title, 80, _text + 216672 /* "Interval # start+# sec: distance" */, 32);
+                        Assign(title, 80, __text + 216672 /* "Interval # start+# sec: distance" */, 32);
                     }
 
-                    _SpiceLib.SPKPOS(target, 36, t, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                    _SpiceLib.SPKPOS(target, 36, t, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                     *span = span_value;
                     *left = left_value;
                     *maxdst = maxdst_value;
@@ -2820,7 +2820,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2836,9 +2836,9 @@ public unsafe partial class TSpiceMain
                     *dist = _SpiceLib.VNORM(pos);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                     j_value = *j;
-                    _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, Arg(&_d1, tdelta), Arg(&_i1, 6), title, 80);
+                    _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, Arg(&__d1, tdelta), Arg(&__i1, 6), title, 80);
                     *span = span_value;
                     *left = left_value;
                     *maxdst = maxdst_value;
@@ -2850,7 +2850,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2874,7 +2874,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKSD(title, 80, dist, _text + 7688 /* "<" */, 1, maxdst, Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(title, 80, dist, __text + 7688 /* "<" */, 1, maxdst, Arg(&__d1, 0.0), ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -2897,11 +2897,11 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 216712 /* "Find times when #-# distance is an absolute maximum. ABCORR = #." */, 64);
+            Assign(title, 80, __text + 216712 /* "Find times when #-# distance is an absolute maximum. ABCORR = #." */, 64);
 
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -2930,9 +2930,9 @@ public unsafe partial class TSpiceMain
             //
             // Now search for the absolute maximum distance.
             //
-            _SpiceLib.SSIZED(Arg(&_i1, maxwin), res2);
+            _SpiceLib.SSIZED(Arg(&__i1, maxwin), res2);
 
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfin1, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, res2);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfin1, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, res2);
 
             *span = span_value;
             *left = left_value;
@@ -2945,7 +2945,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2972,7 +2972,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 216784 /* "RES2 cardinality (0)" */, 20, Arg(&_i1, _SpiceLib.WNCARD(res2)), _text + 1192 /* "=" */, 1, Arg(&_i2, 1), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 216784 /* "RES2 cardinality (0)" */, 20, Arg(&__i1, _SpiceLib.WNCARD(res2)), __text + 1192 /* "=" */, 1, Arg(&__i2, 1), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -2991,7 +2991,7 @@ public unsafe partial class TSpiceMain
             //
             *left = left_value;
             *right = right_value;
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
             left_value = *left;
             right_value = *right;
             *span = span_value;
@@ -3005,7 +3005,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3018,7 +3018,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             k_value = *k;
 
-            Assign(title, 80, _text + 216808 /* "Interval 1 left/right endpoint" */, 30);
+            Assign(title, 80, __text + 216808 /* "Interval 1 left/right endpoint" */, 30);
 
             *span = span_value;
             *left = left_value;
@@ -3031,7 +3031,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, right, Arg(&_d1, 2 * cnvtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, right, Arg(&__d1, 2 * cnvtol), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3050,7 +3050,7 @@ public unsafe partial class TSpiceMain
             //
             *t = res2[6];
 
-            _SpiceLib.SPKPOS(target, 36, t, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+            _SpiceLib.SPKPOS(target, 36, t, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
             *span = span_value;
             *left = left_value;
             *maxdst = maxdst_value;
@@ -3062,7 +3062,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3088,7 +3088,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSD(_text + 216840 /* "Abs max distance" */, 16, dist, _text + 3440 /* "~/" */, 2, absmax, Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKSD(__text + 216840 /* "Abs max distance" */, 16, dist, __text + 3440 /* "~/" */, 2, absmax, Arg(&__d1, vtight), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3114,7 +3114,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSD(_text + 216864 /* "Abs max epoch" */, 13, t, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(__text + 216864 /* "Abs max epoch" */, 13, t, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3134,14 +3134,14 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 216880 /* "Find times when #-# distance is within # of an absolute maximum. ABCORR = #." */, 76);
+            Assign(title, 80, __text + 216880 /* "Find times when #-# distance is within # of an absolute maximum. ABCORR = #." */, 76);
 
             *adjust = 100.0;
 
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, adjust, Arg(&_i1, 6), title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, adjust, Arg(&__i1, 6), title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -3167,9 +3167,9 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             k_value = *k;
 
-            _SpiceLib.SCARDD(Arg(&_i1, 0), res2);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), res2);
 
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfin1, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, res2);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 215104 /* "ABSMAX" */, 6, refval, adjust, step, cnfin1, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, res2);
 
             *span = span_value;
             *left = left_value;
@@ -3182,7 +3182,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3209,7 +3209,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 216960 /* "RES2 cardinality (1)" */, 20, Arg(&_i1, _SpiceLib.WNCARD(res2)), _text + 7344 /* ">" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 216960 /* "RES2 cardinality (1)" */, 20, Arg(&__i1, _SpiceLib.WNCARD(res2)), __text + 7344 /* ">" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3226,8 +3226,8 @@ public unsafe partial class TSpiceMain
             // Check the distance the result window's endpoints
             // against that obtained from the absolute maximum search.
             //
-            int _last12 = _SpiceLib.WNCARD(res2);
-            for (j_value = 1; j_value <= _last12; j_value += 1)
+            int __last12 = _SpiceLib.WNCARD(res2);
+            for (j_value = 1; j_value <= __last12; j_value += 1)
             {
                 *left = left_value;
                 *right = right_value;
@@ -3247,7 +3247,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -3261,7 +3261,7 @@ public unsafe partial class TSpiceMain
                 k_value = *k;
 
                 *left = left_value;
-                _SpiceLib.SPKPOS(target, 36, left, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, left, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 left_value = *left;
                 *span = span_value;
                 *left = left_value;
@@ -3274,60 +3274,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                span_value = *span;
-                left_value = *left;
-                maxdst_value = *maxdst;
-                mindst_value = *mindst;
-                right_value = *right;
-                stepsz_value = *stepsz;
-                i_value = *i;
-                ixmax_value = *ixmax;
-                ixmin_value = *ixmin;
-                j_value = *j;
-                k_value = *k;
-
-                *dist = _SpiceLib.VNORM(pos);
-
-                *span = span_value;
-                *left = left_value;
-                *maxdst = maxdst_value;
-                *mindst = mindst_value;
-                *right = right_value;
-                *stepsz = stepsz_value;
-                *i = i_value;
-                *ixmax = ixmax_value;
-                *ixmin = ixmin_value;
-                *j = j_value;
-                *k = k_value;
-                _TestUtil.CHCKSD(_text + 216984 /* "Adjusted ABSMAX distance, left" */, 30, dist, _text + 3432 /* "~" */, 1, Arg(&_d1, *absmax - *adjust), Arg(&_d2, medium), ok);
-                span_value = *span;
-                left_value = *left;
-                maxdst_value = *maxdst;
-                mindst_value = *mindst;
-                right_value = *right;
-                stepsz_value = *stepsz;
-                i_value = *i;
-                ixmax_value = *ixmax;
-                ixmin_value = *ixmin;
-                j_value = *j;
-                k_value = *k;
-
-                *right = right_value;
-                _SpiceLib.SPKPOS(target, 36, right, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
-                right_value = *right;
-                *span = span_value;
-                *left = left_value;
-                *maxdst = maxdst_value;
-                *mindst = mindst_value;
-                *right = right_value;
-                *stepsz = stepsz_value;
-                *i = i_value;
-                *ixmax = ixmax_value;
-                *ixmin = ixmin_value;
-                *j = j_value;
-                *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -3353,7 +3300,60 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(_text + 217016 /* "Adjusted ABSMAX distance, right" */, 31, dist, _text + 3432 /* "~" */, 1, Arg(&_d1, *absmax - *adjust), Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(__text + 216984 /* "Adjusted ABSMAX distance, left" */, 30, dist, __text + 3432 /* "~" */, 1, Arg(&__d1, *absmax - *adjust), Arg(&__d2, medium), ok);
+                span_value = *span;
+                left_value = *left;
+                maxdst_value = *maxdst;
+                mindst_value = *mindst;
+                right_value = *right;
+                stepsz_value = *stepsz;
+                i_value = *i;
+                ixmax_value = *ixmax;
+                ixmin_value = *ixmin;
+                j_value = *j;
+                k_value = *k;
+
+                *right = right_value;
+                _SpiceLib.SPKPOS(target, 36, right, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                right_value = *right;
+                *span = span_value;
+                *left = left_value;
+                *maxdst = maxdst_value;
+                *mindst = mindst_value;
+                *right = right_value;
+                *stepsz = stepsz_value;
+                *i = i_value;
+                *ixmax = ixmax_value;
+                *ixmin = ixmin_value;
+                *j = j_value;
+                *k = k_value;
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                span_value = *span;
+                left_value = *left;
+                maxdst_value = *maxdst;
+                mindst_value = *mindst;
+                right_value = *right;
+                stepsz_value = *stepsz;
+                i_value = *i;
+                ixmax_value = *ixmax;
+                ixmin_value = *ixmin;
+                j_value = *j;
+                k_value = *k;
+
+                *dist = _SpiceLib.VNORM(pos);
+
+                *span = span_value;
+                *left = left_value;
+                *maxdst = maxdst_value;
+                *mindst = mindst_value;
+                *right = right_value;
+                *stepsz = stepsz_value;
+                *i = i_value;
+                *ixmax = ixmax_value;
+                *ixmin = ixmin_value;
+                *j = j_value;
+                *k = k_value;
+                _TestUtil.CHCKSD(__text + 217016 /* "Adjusted ABSMAX distance, right" */, 31, dist, __text + 3432 /* "~" */, 1, Arg(&__d1, *absmax - *adjust), Arg(&__d2, medium), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -3383,8 +3383,8 @@ public unsafe partial class TSpiceMain
             // ---- Case -------------------------------------------------------------
             //
 
-            Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-            Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+            Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+            Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
             Assign(abcorr, 80, corr + (i_value - 1) * 80, 80);
 
@@ -3392,10 +3392,10 @@ public unsafe partial class TSpiceMain
             *refval = 374000.0;
             *adjust = 0.0;
 
-            Assign(title, 80, _text + 217048 /* "Find times when #-# distance is a local minimum. ABCORR = #." */, 60);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            Assign(title, 80, __text + 217048 /* "Find times when #-# distance is a local minimum. ABCORR = #." */, 60);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -3424,7 +3424,7 @@ public unsafe partial class TSpiceMain
             //
             // Search using the LOCMIN operator.
             //
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 214872 /* "LOCMIN" */, 6, refval, adjust, step, cnfin2, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 214872 /* "LOCMIN" */, 6, refval, adjust, step, cnfin2, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
 
             *span = span_value;
             *left = left_value;
@@ -3437,7 +3437,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3461,7 +3461,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 7344 /* ">" */, 1, Arg(&_i2, 2), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 7344 /* ">" */, 1, Arg(&__i2, 2), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3477,8 +3477,8 @@ public unsafe partial class TSpiceMain
             *absmin = _SpiceLib.DPMAX();
             ixmin_value = 0;
 
-            int _last14 = _SpiceLib.WNCARD(result);
-            for (j_value = 1; j_value <= _last14; j_value += 1)
+            int __last14 = _SpiceLib.WNCARD(result);
+            for (j_value = 1; j_value <= __last14; j_value += 1)
             {
                 //
                 // Fetch the endpoints of the current
@@ -3502,7 +3502,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -3515,9 +3515,9 @@ public unsafe partial class TSpiceMain
                 j_value = *j;
                 k_value = *k;
 
-                Assign(title, 80, _text + 216600 /* "Interval # left/right endpoint" */, 30);
+                Assign(title, 80, __text + 216600 /* "Interval # left/right endpoint" */, 30);
                 *j = j_value;
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                 j_value = *j;
 
                 *span = span_value;
@@ -3531,7 +3531,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, right, Arg(&_d1, 2 * cnvtol), ok);
+                _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, right, Arg(&__d1, 2 * cnvtol), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -3550,7 +3550,7 @@ public unsafe partial class TSpiceMain
                 //
 
                 *left = left_value;
-                _SpiceLib.SPKPOS(target, 36, left, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, left, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 left_value = *left;
                 *span = span_value;
                 *left = left_value;
@@ -3563,7 +3563,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -3589,15 +3589,15 @@ public unsafe partial class TSpiceMain
                     if (k_value == 1)
                     {
                         *t = left_value - tdelta;
-                        Assign(title, 80, _text + 216632 /* "Interval # start-# sec: distance" */, 32);
+                        Assign(title, 80, __text + 216632 /* "Interval # start-# sec: distance" */, 32);
                     }
                     else
                     {
                         *t = left_value + tdelta;
-                        Assign(title, 80, _text + 216672 /* "Interval # start+# sec: distance" */, 32);
+                        Assign(title, 80, __text + 216672 /* "Interval # start+# sec: distance" */, 32);
                     }
 
-                    _SpiceLib.SPKPOS(target, 36, t, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                    _SpiceLib.SPKPOS(target, 36, t, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                     *span = span_value;
                     *left = left_value;
                     *maxdst = maxdst_value;
@@ -3609,7 +3609,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -3625,9 +3625,9 @@ public unsafe partial class TSpiceMain
                     *dist = _SpiceLib.VNORM(pos);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, j, title, 80);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, j, title, 80);
                     j_value = *j;
-                    _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, Arg(&_d1, tdelta), Arg(&_i1, 6), title, 80);
+                    _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, Arg(&__d1, tdelta), Arg(&__i1, 6), title, 80);
                     *span = span_value;
                     *left = left_value;
                     *maxdst = maxdst_value;
@@ -3639,7 +3639,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -3663,7 +3663,7 @@ public unsafe partial class TSpiceMain
                     *ixmin = ixmin_value;
                     *j = j_value;
                     *k = k_value;
-                    _TestUtil.CHCKSD(title, 80, dist, _text + 7344 /* ">" */, 1, mindst, Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(title, 80, dist, __text + 7344 /* ">" */, 1, mindst, Arg(&__d1, 0.0), ok);
                     span_value = *span;
                     left_value = *left;
                     maxdst_value = *maxdst;
@@ -3686,11 +3686,11 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 217112 /* "Find times when #-# distance is an absolute minimum. ABCORR = #." */, 64);
+            Assign(title, 80, __text + 217112 /* "Find times when #-# distance is an absolute minimum. ABCORR = #." */, 64);
 
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -3719,9 +3719,9 @@ public unsafe partial class TSpiceMain
             //
             // Now search for the absolute minimum distance.
             //
-            _SpiceLib.SSIZED(Arg(&_i1, maxwin), res2);
+            _SpiceLib.SSIZED(Arg(&__i1, maxwin), res2);
 
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfin2, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, res2);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfin2, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, res2);
 
             *span = span_value;
             *left = left_value;
@@ -3734,7 +3734,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3761,7 +3761,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 217184 /* "RES2 cardinality (2)" */, 20, Arg(&_i1, _SpiceLib.WNCARD(res2)), _text + 1192 /* "=" */, 1, Arg(&_i2, 1), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 217184 /* "RES2 cardinality (2)" */, 20, Arg(&__i1, _SpiceLib.WNCARD(res2)), __text + 1192 /* "=" */, 1, Arg(&__i2, 1), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3780,7 +3780,7 @@ public unsafe partial class TSpiceMain
             //
             *left = left_value;
             *right = right_value;
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
             left_value = *left;
             right_value = *right;
             *span = span_value;
@@ -3794,7 +3794,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3807,7 +3807,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             k_value = *k;
 
-            Assign(title, 80, _text + 216808 /* "Interval 1 left/right endpoint" */, 30);
+            Assign(title, 80, __text + 216808 /* "Interval 1 left/right endpoint" */, 30);
 
             *span = span_value;
             *left = left_value;
@@ -3820,7 +3820,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, right, Arg(&_d1, 2 * cnvtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, right, Arg(&__d1, 2 * cnvtol), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3839,7 +3839,7 @@ public unsafe partial class TSpiceMain
             //
             *t = res2[6];
 
-            _SpiceLib.SPKPOS(target, 36, t, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+            _SpiceLib.SPKPOS(target, 36, t, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
             *span = span_value;
             *left = left_value;
             *maxdst = maxdst_value;
@@ -3851,7 +3851,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3877,7 +3877,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSD(_text + 217208 /* "Abs min distance" */, 16, dist, _text + 3440 /* "~/" */, 2, absmin, Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKSD(__text + 217208 /* "Abs min distance" */, 16, dist, __text + 3440 /* "~/" */, 2, absmin, Arg(&__d1, vtight), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3903,7 +3903,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSD(_text + 217232 /* "Abs min epoch" */, 13, t, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(__text + 217232 /* "Abs min epoch" */, 13, t, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3923,14 +3923,14 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 217248 /* "Find times when #-# distance is within # of an absolute minimum. ABCORR = #." */, 76);
+            Assign(title, 80, __text + 217248 /* "Find times when #-# distance is within # of an absolute minimum. ABCORR = #." */, 76);
 
             *adjust = 100.0;
 
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-            _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, adjust, Arg(&_i1, 6), title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+            _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, adjust, Arg(&__i1, 6), title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
             *span = span_value;
             *left = left_value;
@@ -3956,9 +3956,9 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             k_value = *k;
 
-            _SpiceLib.SCARDD(Arg(&_i1, 0), res2);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), res2);
 
-            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfin2, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, res2);
+            _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfin2, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, res2);
 
             *span = span_value;
             *left = left_value;
@@ -3971,7 +3971,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -3998,7 +3998,7 @@ public unsafe partial class TSpiceMain
             *ixmin = ixmin_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 217328 /* "RES2 cardinality (3)" */, 20, Arg(&_i1, _SpiceLib.WNCARD(res2)), _text + 7344 /* ">" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 217328 /* "RES2 cardinality (3)" */, 20, Arg(&__i1, _SpiceLib.WNCARD(res2)), __text + 7344 /* ">" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
             span_value = *span;
             left_value = *left;
             maxdst_value = *maxdst;
@@ -4015,8 +4015,8 @@ public unsafe partial class TSpiceMain
             // Check the distance the result window's endpoints
             // against that obtained from the absolute minimum search.
             //
-            int _last16 = _SpiceLib.WNCARD(res2);
-            for (j_value = 1; j_value <= _last16; j_value += 1)
+            int __last16 = _SpiceLib.WNCARD(res2);
+            for (j_value = 1; j_value <= __last16; j_value += 1)
             {
                 *left = left_value;
                 *right = right_value;
@@ -4036,7 +4036,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -4050,7 +4050,7 @@ public unsafe partial class TSpiceMain
                 k_value = *k;
 
                 *left = left_value;
-                _SpiceLib.SPKPOS(target, 36, left, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                _SpiceLib.SPKPOS(target, 36, left, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
                 left_value = *left;
                 *span = span_value;
                 *left = left_value;
@@ -4063,60 +4063,7 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                span_value = *span;
-                left_value = *left;
-                maxdst_value = *maxdst;
-                mindst_value = *mindst;
-                right_value = *right;
-                stepsz_value = *stepsz;
-                i_value = *i;
-                ixmax_value = *ixmax;
-                ixmin_value = *ixmin;
-                j_value = *j;
-                k_value = *k;
-
-                *dist = _SpiceLib.VNORM(pos);
-
-                *span = span_value;
-                *left = left_value;
-                *maxdst = maxdst_value;
-                *mindst = mindst_value;
-                *right = right_value;
-                *stepsz = stepsz_value;
-                *i = i_value;
-                *ixmax = ixmax_value;
-                *ixmin = ixmin_value;
-                *j = j_value;
-                *k = k_value;
-                _TestUtil.CHCKSD(_text + 217352 /* "Adjusted ABSMIN distance, left" */, 30, dist, _text + 3432 /* "~" */, 1, Arg(&_d1, *absmin + *adjust), Arg(&_d2, medium), ok);
-                span_value = *span;
-                left_value = *left;
-                maxdst_value = *maxdst;
-                mindst_value = *mindst;
-                right_value = *right;
-                stepsz_value = *stepsz;
-                i_value = *i;
-                ixmax_value = *ixmax;
-                ixmin_value = *ixmin;
-                j_value = *j;
-                k_value = *k;
-
-                *right = right_value;
-                _SpiceLib.SPKPOS(target, 36, right, _text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
-                right_value = *right;
-                *span = span_value;
-                *left = left_value;
-                *maxdst = maxdst_value;
-                *mindst = mindst_value;
-                *right = right_value;
-                *stepsz = stepsz_value;
-                *i = i_value;
-                *ixmax = ixmax_value;
-                *ixmin = ixmin_value;
-                *j = j_value;
-                *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -4142,7 +4089,60 @@ public unsafe partial class TSpiceMain
                 *ixmin = ixmin_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKSD(_text + 217384 /* "Adjusted ABSMIN distance, right" */, 31, dist, _text + 3432 /* "~" */, 1, Arg(&_d1, *absmin + *adjust), Arg(&_d2, medium), ok);
+                _TestUtil.CHCKSD(__text + 217352 /* "Adjusted ABSMIN distance, left" */, 30, dist, __text + 3432 /* "~" */, 1, Arg(&__d1, *absmin + *adjust), Arg(&__d2, medium), ok);
+                span_value = *span;
+                left_value = *left;
+                maxdst_value = *maxdst;
+                mindst_value = *mindst;
+                right_value = *right;
+                stepsz_value = *stepsz;
+                i_value = *i;
+                ixmax_value = *ixmax;
+                ixmin_value = *ixmin;
+                j_value = *j;
+                k_value = *k;
+
+                *right = right_value;
+                _SpiceLib.SPKPOS(target, 36, right, __text /* "J2000" */, 5, abcorr, 80, obsrvr, 36, pos, lt);
+                right_value = *right;
+                *span = span_value;
+                *left = left_value;
+                *maxdst = maxdst_value;
+                *mindst = mindst_value;
+                *right = right_value;
+                *stepsz = stepsz_value;
+                *i = i_value;
+                *ixmax = ixmax_value;
+                *ixmin = ixmin_value;
+                *j = j_value;
+                *k = k_value;
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                span_value = *span;
+                left_value = *left;
+                maxdst_value = *maxdst;
+                mindst_value = *mindst;
+                right_value = *right;
+                stepsz_value = *stepsz;
+                i_value = *i;
+                ixmax_value = *ixmax;
+                ixmin_value = *ixmin;
+                j_value = *j;
+                k_value = *k;
+
+                *dist = _SpiceLib.VNORM(pos);
+
+                *span = span_value;
+                *left = left_value;
+                *maxdst = maxdst_value;
+                *mindst = mindst_value;
+                *right = right_value;
+                *stepsz = stepsz_value;
+                *i = i_value;
+                *ixmax = ixmax_value;
+                *ixmin = ixmin_value;
+                *j = j_value;
+                *k = k_value;
+                _TestUtil.CHCKSD(__text + 217384 /* "Adjusted ABSMIN distance, right" */, 31, dist, __text + 3432 /* "~" */, 1, Arg(&__d1, *absmin + *adjust), Arg(&__d2, medium), ok);
                 span_value = *span;
                 left_value = *left;
                 maxdst_value = *maxdst;
@@ -4165,7 +4165,7 @@ public unsafe partial class TSpiceMain
         //
         // Case
         //
-        Assign(title, 80, _text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
+        Assign(title, 80, __text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4190,15 +4190,15 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 80, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 80, __text + 5248 /* "NONE" */, 4);
         *step = _SpiceLib.SPD();
         *refval = 374000.0;
         *adjust = 0.0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         _SpiceLib.WNINSD(et0, et1, cnfine);
         *span = span_value;
         *left = left_value;
@@ -4211,7 +4211,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4224,7 +4224,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4236,7 +4236,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4262,7 +4262,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4275,7 +4275,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4287,7 +4287,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4300,7 +4300,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4312,7 +4312,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4329,7 +4329,7 @@ public unsafe partial class TSpiceMain
         // Reset tol.
         //
 
-        _SpiceLib.GFSTOL(Arg(&_d1, 0.0001));
+        _SpiceLib.GFSTOL(Arg(&__d1, 0.0001));
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4341,7 +4341,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4354,7 +4354,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, _text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwdist), work, result);
+        _SpiceLib.GFDIST(target, 36, abcorr, 80, obsrvr, 36, __text + 214992 /* "ABSMIN" */, 6, refval, adjust, step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwdist), work, result);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4366,7 +4366,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4392,7 +4392,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4407,7 +4407,7 @@ public unsafe partial class TSpiceMain
 
         *left = left_value;
         *right = right_value;
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
         left_value = *left;
         right_value = *right;
         *span = span_value;
@@ -4421,7 +4421,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4450,7 +4450,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSD(title, 80, beg, _text + 75104 /* "!=" */, 2, left, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(title, 80, beg, __text + 75104 /* "!=" */, 2, left, Arg(&__d1, 0.0), ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4466,7 +4466,7 @@ public unsafe partial class TSpiceMain
         //
         // Reset the convergence tolerance.
         //
-        _SpiceLib.GFSTOL(Arg(&_d1, cnvtol));
+        _SpiceLib.GFSTOL(Arg(&__d1, cnvtol));
 
         //
         // --- Case: ------------------------------------------------------
@@ -4482,7 +4482,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4507,7 +4507,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;
@@ -4520,7 +4520,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 215464 /* SPK = "gfdist.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 215464 /* SPK = "gfdist.bsp" */, 10);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4532,7 +4532,7 @@ public unsafe partial class TSpiceMain
         *ixmin = ixmin_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         span_value = *span;
         left_value = *left;
         maxdst_value = *maxdst;

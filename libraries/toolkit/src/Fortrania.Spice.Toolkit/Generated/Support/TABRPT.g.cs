@@ -33,14 +33,14 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TABRPT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(111528);
-        byte* key = _state + 111352;
-        byte* hrd = _state + 111384;
-        Assign(key, 32, _text + 56192 /* "abort" */, 5);
-        Assign(hrd, 60, _text + 48 /* " " */, 1);
-        _state_TABRPT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(111528);
+        byte* key = __state + 111352;
+        byte* hrd = __state + 111384;
+        Assign(key, 32, __text + 56192 /* "abort" */, 5);
+        Assign(hrd, 60, __text + 48 /* " " */, 1);
+        _state_TABRPT = __state;
+        return __state;
     }
 
     // $Procedure      TABRPT ( Table Format Report )
@@ -231,48 +231,48 @@ public unsafe partial class Support
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int pagesz = 520;
         const int thshld = 260;
         const int lngsiz = 1024;
         const int hlfhld = 130;
-        byte* _state = _state_TABRPT;
-        if (_state == null)
+        byte* __state = _state_TABRPT;
+        if (__state == null)
         {
-            _state = _load_TABRPT();
+            __state = _load_TABRPT();
         }
-        byte* style = _state + 0;
-        int* count = (int*)(_state + 4800);
-        int* row = (int*)(_state + 5040);
-        int* done = (int*)(_state + 5280);
-        byte* @long = _state + 5520;
-        byte* getstr = _state + 6544;
-        byte* buffer = _state + 7568;
-        byte* page = _state + 42680;
-        byte* value = _state + 111320;
-        byte* key = _state + 111352;
-        byte* hrd = _state + 111384;
-        int* did = (int*)(_state + 111444);
-        int* i = (int*)(_state + 111448);
-        int* id = (int*)(_state + 111452);
-        int* j = (int*)(_state + 111456);
-        int* l = (int*)(_state + 111460);
-        int* last = (int*)(_state + 111464);
-        int* left = (int*)(_state + 111468);
-        int* maxrow = (int*)(_state + 111472);
-        int* nrows = (int*)(_state + 111476);
-        int* putat = (int*)(_state + 111480);
-        int* r = (int*)(_state + 111484);
-        int* right = (int*)(_state + 111488);
-        int* room = (int*)(_state + 111492);
-        int* toship = (int*)(_state + 111496);
-        int* wdth = (int*)(_state + 111500);
-        int* dohrd = (int*)(_state + 111504);
-        int* filled = (int*)(_state + 111508);
-        int* finish = (int*)(_state + 111512);
-        int* full = (int*)(_state + 111516);
-        int* noroom = (int*)(_state + 111520);
-        int _i1 = 0;
+        byte* style = __state + 0;
+        int* count = (int*)(__state + 4800);
+        int* row = (int*)(__state + 5040);
+        int* done = (int*)(__state + 5280);
+        byte* @long = __state + 5520;
+        byte* getstr = __state + 6544;
+        byte* buffer = __state + 7568;
+        byte* page = __state + 42680;
+        byte* value = __state + 111320;
+        byte* key = __state + 111352;
+        byte* hrd = __state + 111384;
+        int* did = (int*)(__state + 111444);
+        int* i = (int*)(__state + 111448);
+        int* id = (int*)(__state + 111452);
+        int* j = (int*)(__state + 111456);
+        int* l = (int*)(__state + 111460);
+        int* last = (int*)(__state + 111464);
+        int* left = (int*)(__state + 111468);
+        int* maxrow = (int*)(__state + 111472);
+        int* nrows = (int*)(__state + 111476);
+        int* putat = (int*)(__state + 111480);
+        int* r = (int*)(__state + 111484);
+        int* right = (int*)(__state + 111488);
+        int* room = (int*)(__state + 111492);
+        int* toship = (int*)(__state + 111496);
+        int* wdth = (int*)(__state + 111500);
+        int* dohrd = (int*)(__state + 111504);
+        int* filled = (int*)(__state + 111508);
+        int* finish = (int*)(__state + 111512);
+        int* full = (int*)(__state + 111516);
+        int* noroom = (int*)(__state + 111520);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nitems_value = *nitems;
         int lmarge_value = *lmarge;
@@ -321,7 +321,7 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 56200 /* "TABRPT" */, 6);
+        _SpiceLib.CHKIN(__text + 56200 /* "TABRPT" */, 6);
 
         //
         // Initialize the cell that is used by NICEBT and make sure
@@ -329,21 +329,21 @@ public unsafe partial class Support
         //
         for (i_value = 1; i_value <= pagesz; i_value += 1)
         {
-            Assign(page + (i_value - 1) * 132, 132, _text + 48 /* " " */, 1);
+            Assign(page + (i_value - 1) * 132, 132, __text + 48 /* " " */, 1);
         }
 
         //
         // Initialize the local page and set the column parameters.
         //
 
-        int _last2 = nitems_value;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = nitems_value;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             done[i_value - 1] = 0;
             count[i_value - 1] = 0;
             row[i_value - 1] = 0;
-            _SpiceLib.REPMI(_text + 56208 /* "LEFT 1 RIGHT #" */, 14, _text + 112 /* "#" */, 1, &width[i_value - 1], style + (i_value - 1) * 80, 80);
-            _SpiceLib.SUFFIX(spcial + (i_value - 1) * spcial_len, spcial_len, Arg(&_i1, 1), style + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMI(__text + 56208 /* "LEFT 1 RIGHT #" */, 14, __text + 112 /* "#" */, 1, &width[i_value - 1], style + (i_value - 1) * 80, 80);
+            _SpiceLib.SUFFIX(spcial + (i_value - 1) * spcial_len, spcial_len, Arg(&__i1, 1), style + (i_value - 1) * 80, 80);
         }
 
         //
@@ -361,8 +361,8 @@ public unsafe partial class Support
             //
             left_value = lmarge_value;
 
-            int _last3 = nitems_value;
-            for (*id = 1; *id <= _last3; *id += 1)
+            int __last3 = nitems_value;
+            for (*id = 1; *id <= __last3; *id += 1)
             {
                 //
                 // We are going to format items for output one at a time.
@@ -393,7 +393,7 @@ public unsafe partial class Support
                     putat_value = 1;
                     full_value = 0;
                     room_value = Math.Min(lngsiz, width[*id - 1] * hlfhld);
-                    Assign(@long, 1024, _text + 48 /* " " */, 1);
+                    Assign(@long, 1024, __text + 48 /* " " */, 1);
 
                     while ((!(done[*id - 1] != 0)) && (!(full_value != 0)))
                     {
@@ -442,7 +442,7 @@ public unsafe partial class Support
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 56200 /* "TABRPT" */, 6);
+                            _SpiceLib.CHKOUT(__text + 56200 /* "TABRPT" */, 6);
                             *i = i_value;
                             *j = j_value;
                             *l = l_value;
@@ -508,7 +508,7 @@ public unsafe partial class Support
                             //
                             Assign(@long, 1024, getstr, 1024);
                             noroom_value = 1;
-                            Assign(@long + room_value - 7 - 1, room_value - (room_value - 7) + 1, _text + 56224 /* "........" */, 8);
+                            Assign(@long + room_value - 7 - 1, room_value - (room_value - 7) + 1, __text + 56224 /* "........" */, 8);
                             putat_value = room_value;
                         }
                         else
@@ -529,11 +529,11 @@ public unsafe partial class Support
                     //
                     // Format the string into the holding buffer.
                     //
-                    _SpiceLib.SSIZEC(Arg(&_i1, thshld), buffer, 132);
+                    _SpiceLib.SSIZEC(Arg(&__i1, thshld), buffer, 132);
                     NICEBT_1(@long, putat_value, style + (*id - 1) * 80, 80, buffer, 132);
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 56200 /* "TABRPT" */, 6);
+                        _SpiceLib.CHKOUT(__text + 56200 /* "TABRPT" */, 6);
                         *i = i_value;
                         *j = j_value;
                         *l = l_value;
@@ -559,8 +559,8 @@ public unsafe partial class Support
                     // Transfer the data from the holding buffer
                     // to the page layout buffer.
                     //
-                    int _last4 = nrows_value;
-                    for (j_value = 1; j_value <= _last4; j_value += 1)
+                    int __last4 = nrows_value;
+                    for (j_value = 1; j_value <= __last4; j_value += 1)
                     {
                         row[*id - 1] = row[*id - 1] + 1;
                         r_value = row[*id - 1];
@@ -579,7 +579,7 @@ public unsafe partial class Support
                         {
                             if (*(hrd + *id - 1) != ' ')
                             {
-                                _SpiceLib.REPLCH(page + (r_value - 1) * 132 + left_value - 1, right_value - left_value + 1, hrd + *id - 1, 1, _text + 48 /* " " */, 1, page + (r_value - 1) * 132 + left_value - 1, right_value - left_value + 1);
+                                _SpiceLib.REPLCH(page + (r_value - 1) * 132 + left_value - 1, right_value - left_value + 1, hrd + *id - 1, 1, __text + 48 /* " " */, 1, page + (r_value - 1) * 132 + left_value - 1, right_value - left_value + 1);
                             }
                         }
                     }
@@ -610,8 +610,8 @@ public unsafe partial class Support
             //
             maxrow_value = 0;
 
-            int _last5 = nitems_value;
-            for (i_value = 1; i_value <= _last5; i_value += 1)
+            int __last5 = nitems_value;
+            for (i_value = 1; i_value <= __last5; i_value += 1)
             {
                 maxrow_value = Math.Max(maxrow_value, row[i_value - 1]);
             }
@@ -621,8 +621,8 @@ public unsafe partial class Support
             //
             // Ship out the rows that are ready to go.
             //
-            int _last6 = toship_value;
-            for (r_value = 1; r_value <= _last6; r_value += 1)
+            int __last6 = toship_value;
+            for (r_value = 1; r_value <= __last6; r_value += 1)
             {
                 PAGPUT(page + (r_value - 1) * 132, 132);
 
@@ -633,7 +633,7 @@ public unsafe partial class Support
                 {
                     if (_SpiceLib.EQSTR(value, 32, key, 32))
                     {
-                        _SpiceLib.CHKOUT(_text + 56200 /* "TABRPT" */, 6);
+                        _SpiceLib.CHKOUT(__text + 56200 /* "TABRPT" */, 6);
                         *i = i_value;
                         *j = j_value;
                         *l = l_value;
@@ -668,15 +668,15 @@ public unsafe partial class Support
             //
             for (r_value = pagesz - toship_value + 1; r_value <= pagesz; r_value += 1)
             {
-                Assign(page + (r_value - 1) * 132, 132, _text + 48 /* " " */, 1);
+                Assign(page + (r_value - 1) * 132, 132, __text + 48 /* " " */, 1);
             }
 
             //
             // Finally adjust the positions where each column should begin
             // filling in more data.
             //
-            int _last9 = nitems_value;
-            for (j_value = 1; j_value <= _last9; j_value += 1)
+            int __last9 = nitems_value;
+            for (j_value = 1; j_value <= __last9; j_value += 1)
             {
                 row[j_value - 1] = Math.Max(row[j_value - 1] - toship_value, 0);
             }
@@ -687,8 +687,8 @@ public unsafe partial class Support
             //
             finish_value = 1;
 
-            int _last10 = nitems_value;
-            for (*id = 1; *id <= _last10; *id += 1)
+            int __last10 = nitems_value;
+            for (*id = 1; *id <= __last10; *id += 1)
             {
                 finish_value = finish_value != 0 && done[*id - 1] != 0 ? 1 : 0;
             }
@@ -699,17 +699,17 @@ public unsafe partial class Support
         //
         maxrow_value = 0;
 
-        int _last11 = nitems_value;
-        for (i_value = 1; i_value <= _last11; i_value += 1)
+        int __last11 = nitems_value;
+        for (i_value = 1; i_value <= __last11; i_value += 1)
         {
             maxrow_value = Math.Max(maxrow_value, row[i_value - 1]);
         }
 
-        int _last12 = maxrow_value;
-        for (r_value = 1; r_value <= _last12; r_value += 1)
+        int __last12 = maxrow_value;
+        for (r_value = 1; r_value <= __last12; r_value += 1)
         {
             PAGPUT(page + (r_value - 1) * 132, 132);
-            Assign(page + (r_value - 1) * 132, 132, _text + 48 /* " " */, 1);
+            Assign(page + (r_value - 1) * 132, 132, __text + 48 /* " " */, 1);
 
             PAGPMT(did, value, 32);
             did_value = *did;
@@ -718,7 +718,7 @@ public unsafe partial class Support
             {
                 if (_SpiceLib.EQSTR(value, 32, key, 32))
                 {
-                    _SpiceLib.CHKOUT(_text + 56200 /* "TABRPT" */, 6);
+                    _SpiceLib.CHKOUT(__text + 56200 /* "TABRPT" */, 6);
                     *i = i_value;
                     *j = j_value;
                     *l = l_value;
@@ -740,7 +740,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 56200 /* "TABRPT" */, 6);
+        _SpiceLib.CHKOUT(__text + 56200 /* "TABRPT" */, 6);
         *i = i_value;
         *j = j_value;
         *l = l_value;
@@ -763,12 +763,12 @@ public unsafe partial class Support
     // $Procedure      TABABT ( Tabular Report Abort Key )
     public void TABABT(byte* spcial, int spcial_len)
     {
-        byte* _state = _state_TABRPT;
-        if (_state == null)
+        byte* __state = _state_TABRPT;
+        if (__state == null)
         {
-            _state = _load_TABRPT();
+            __state = _load_TABRPT();
         }
-        byte* key = _state + 111352;
+        byte* key = __state + 111352;
 
         // $ Abstract
         //
@@ -900,15 +900,15 @@ public unsafe partial class Support
     // $Procedure      TABHRD ( Tabular Report Hard Space )
     public void TABHRD(int* nitems, byte* spcial, int spcial_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TABRPT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TABRPT;
+        if (__state == null)
         {
-            _state = _load_TABRPT();
+            __state = _load_TABRPT();
         }
-        byte* hrd = _state + 111384;
-        int* i = (int*)(_state + 111448);
-        int* dohrd = (int*)(_state + 111504);
+        byte* hrd = __state + 111384;
+        int* i = (int*)(__state + 111448);
+        int* dohrd = (int*)(__state + 111504);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int dohrd_value = *dohrd;
@@ -1025,11 +1025,11 @@ public unsafe partial class Support
         //
         // -&
 
-        Assign(hrd, 60, _text + 48 /* " " */, 1);
+        Assign(hrd, 60, __text + 48 /* " " */, 1);
         dohrd_value = 0;
 
-        int _last1 = *nitems;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nitems;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             Assign(hrd + i_value - 1, 1, spcial + (i_value - 1) * spcial_len, spcial_len);
             dohrd_value = dohrd_value != 0 || *(hrd + i_value - 1) != ' ' ? 1 : 0;

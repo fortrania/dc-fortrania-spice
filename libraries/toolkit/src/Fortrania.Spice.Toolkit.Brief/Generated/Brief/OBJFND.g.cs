@@ -77,13 +77,13 @@ public unsafe partial class BriefMain
         // SPICELIB Calls
         //
 
-        byte* _locals = _region.Start + 25024;
+        byte* __locals = _region.Start + 25024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        int* objtmp = (int*)_locals;
+        int* objtmp = (int*)__locals;
         int i = 0;
         int j = 0;
         int objsiz = 0;
@@ -135,14 +135,14 @@ public unsafe partial class BriefMain
     private void _OBJFND_scoped(int* @object, int* start, int* objlis, int* obj, int* found)
     {
         // OBJFND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _OBJFND_core(@object, start, objlis, obj, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

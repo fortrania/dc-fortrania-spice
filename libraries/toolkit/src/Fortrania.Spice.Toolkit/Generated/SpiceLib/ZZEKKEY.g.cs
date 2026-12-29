@@ -351,7 +351,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcon = 1000;
         const int ifalse = -1;
         const int chr = 1;
@@ -364,24 +364,24 @@ public unsafe partial class SpiceLib
         int b = 0;
         int best = 0;
         int col = 0;
-        byte* _locals = _region.Start + 131152;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4000];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4000];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 135152;
+        byte* __large = _region.Start + 135152;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4024];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4024];
+            __large = __largeOnStack;
         }
-        int* conmap = (int*)_locals;
+        int* conmap = (int*)__locals;
         int dtype = 0;
         int e = 0;
         int eltidx = 0;
         int i = 0;
-        int* idxset = (int*)_large;
+        int* idxset = (int*)__large;
         int j = 0;
         int lastle = 0;
         int lastlt = 0;
@@ -391,7 +391,7 @@ public unsafe partial class SpiceLib
         int elim = 0;
         int fnd = 0;
         int indexd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nrows_value = *nrows;
         int ncnstr_value = *ncnstr;
@@ -411,7 +411,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 183152 /* "ZZEKKEY" */, 7);
+            _CHKIN_core(__text + 183152 /* "ZZEKKEY" */, 7);
         }
 
         //
@@ -421,12 +421,12 @@ public unsafe partial class SpiceLib
 
         if ((ncnstr_value < 0) || (ncnstr_value > maxcon))
         {
-            SETMSG(_text + 183160 /* "The number of constraints was #; valid range is 0:#" */, 51);
-            _ERRINT_core(_text + 992 /* "#" */, 1, ncnstr);
+            SETMSG(__text + 183160 /* "The number of constraints was #; valid range is 0:#" */, 51);
+            _ERRINT_core(__text + 992 /* "#" */, 1, ncnstr);
             ncnstr_value = *ncnstr;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxcon));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 183152 /* "ZZEKKEY" */, 7);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxcon));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 183152 /* "ZZEKKEY" */, 7);
             *key = key_value;
             *begidx = begidx_value;
             *endidx = endidx_value;
@@ -438,10 +438,10 @@ public unsafe partial class SpiceLib
         // in active constraints.  Maintain a mapping from each column
         // to the index of some constraint that references that column.
         //
-        SSIZEI(Arg(&_i1, maxcon), idxset);
+        SSIZEI(Arg(&__i1, maxcon), idxset);
 
-        int _last1 = ncnstr_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncnstr_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (active[i - 1] != 0)
             {
@@ -454,8 +454,8 @@ public unsafe partial class SpiceLib
             }
         }
 
-        int _last2 = CARDI(idxset);
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = CARDI(idxset);
+        for (i = 1; i <= __last2; i += 1)
         {
             fnd = 0;
             j = 1;
@@ -480,7 +480,7 @@ public unsafe partial class SpiceLib
         //
         if (CARDI(idxset) == 0)
         {
-            _CHKOUT_core(_text + 183152 /* "ZZEKKEY" */, 7);
+            _CHKOUT_core(__text + 183152 /* "ZZEKKEY" */, 7);
             *key = key_value;
             *begidx = begidx_value;
             *endidx = endidx_value;
@@ -675,7 +675,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 183152 /* "ZZEKKEY" */, 7);
+                    _CHKOUT_core(__text + 183152 /* "ZZEKKEY" */, 7);
                     *key = key_value;
                     *begidx = begidx_value;
                     *endidx = endidx_value;
@@ -732,14 +732,14 @@ public unsafe partial class SpiceLib
         i = conmap[ORDI(key, idxset) - 1];
         key_value = *key;
 
-        MOVEI(&dsclst[i * 11 - 11], Arg(&_i1, cdscsz), keydsc);
+        MOVEI(&dsclst[i * 11 - 11], Arg(&__i1, cdscsz), keydsc);
 
         //
         // De-activate constraints on the key column that we've already
         // applied.
         //
-        int _last3 = ncnstr_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = ncnstr_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             if (active[i - 1] != 0 && (clidxs[i - 1] == key_value))
             {
@@ -759,7 +759,7 @@ public unsafe partial class SpiceLib
         //
         *found = 1;
 
-        _CHKOUT_core(_text + 183152 /* "ZZEKKEY" */, 7);
+        _CHKOUT_core(__text + 183152 /* "ZZEKKEY" */, 7);
         *key = key_value;
         *begidx = begidx_value;
         *endidx = endidx_value;
@@ -770,14 +770,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKKEY_scoped(int* handle, int* segdsc, int* nrows, int* ncnstr, int* clidxs, int* dsclst, int* ops, int* dtypes, byte* chrbuf, int chrbuf_len, int* cbegs, int* cends, double* dvals, int* ivals, int* active, int* key, int* keydsc, int* begidx, int* endidx, int* found)
     {
         // ZZEKKEY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKKEY_core(handle, segdsc, nrows, ncnstr, clidxs, dsclst, ops, dtypes, chrbuf, chrbuf_len, cbegs, cends, dvals, ivals, active, key, keydsc, begidx, endidx, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

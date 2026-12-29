@@ -182,7 +182,7 @@ public unsafe partial class TestUtil
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int cp1 = 0;
         int cp2 = 0;
         int cpout = 0;
@@ -190,13 +190,13 @@ public unsafe partial class TestUtil
         int cv2 = 0;
         int cvout = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 203616 /* "ZZPSUN" */, 6);
+        _SpiceLib.CHKIN(__text + 203616 /* "ZZPSUN" */, 6);
 
         //
         // Check room in output vertex array.
@@ -207,11 +207,11 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.SIZED(vout) < cvout)
         {
-            _SpiceLib.SETMSG(_text + 203624 /* "Output vertex array is too small to contain union of input vertex arrays. Output vertex array size is #; required space is # elements." */, 134);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZED(vout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cvout);
-            _SpiceLib.SIGERR(_text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
-            _SpiceLib.CHKOUT(_text + 203616 /* "ZZPSUN" */, 6);
+            _SpiceLib.SETMSG(__text + 203624 /* "Output vertex array is too small to contain union of input vertex arrays. Output vertex array size is #; required space is # elements." */, 134);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZED(vout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cvout);
+            _SpiceLib.SIGERR(__text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
+            _SpiceLib.CHKOUT(__text + 203616 /* "ZZPSUN" */, 6);
             return;
         }
 
@@ -224,11 +224,11 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.SIZEI(pout) < cpout)
         {
-            _SpiceLib.SETMSG(_text + 203760 /* "Output plate array is too small to contain union of input plate arrays. Output plate array size is #; required space is # elements." */, 131);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZEI(pout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cpout);
-            _SpiceLib.SIGERR(_text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
-            _SpiceLib.CHKOUT(_text + 203616 /* "ZZPSUN" */, 6);
+            _SpiceLib.SETMSG(__text + 203760 /* "Output plate array is too small to contain union of input plate arrays. Output plate array size is #; required space is # elements." */, 131);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZEI(pout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cpout);
+            _SpiceLib.SIGERR(__text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
+            _SpiceLib.CHKOUT(__text + 203616 /* "ZZPSUN" */, 6);
             return;
         }
 
@@ -246,7 +246,7 @@ public unsafe partial class TestUtil
         //
         _SpiceLib.MOVED(&v2[6], &cv2, &vout[cv1 + 1 + 5]);
 
-        _SpiceLib.SCARDD(Arg(&_i1, cv1 + cv2), vout);
+        _SpiceLib.SCARDD(Arg(&__i1, cv1 + cv2), vout);
 
         //
         // In the output plate set, the vertex indices of the
@@ -257,15 +257,15 @@ public unsafe partial class TestUtil
         // output plate set. We've already verified there's enough room in
         // the output set.
         //
-        int _last1 = cp2;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = cp2;
+        for (i = 1; i <= __last1; i += 1)
         {
             pout[cp1 + i + 5] = p2[i + 5] + (cv1 / 3);
         }
 
-        _SpiceLib.SCARDI(Arg(&_i1, cp1 + cp2), pout);
+        _SpiceLib.SCARDI(Arg(&__i1, cp1 + cp2), pout);
 
-        _SpiceLib.CHKOUT(_text + 203616 /* "ZZPSUN" */, 6);
+        _SpiceLib.CHKOUT(__text + 203616 /* "ZZPSUN" */, 6);
         return;
     }
 }

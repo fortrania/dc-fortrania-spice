@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZMOBLIQ()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* first = (int*)(_state + 32);
+        byte* __state = _stateMemory.Allocate(40);
+        int* first = (int*)(__state + 32);
         first[0] = 1;
-        _state_ZZMOBLIQ = _state;
-        return _state;
+        _state_ZZMOBLIQ = __state;
+        return __state;
     }
 
     // $Procedure   ZZMOBLIQ   ( Mean obliquity of date )
@@ -202,16 +202,16 @@ public unsafe partial class SpiceLib
         const double c1 = -46.815;
         const double c2 = -0.00059;
         const double c3 = 0.001813;
-        byte* _state = _state_ZZMOBLIQ;
-        if (_state == null)
+        byte* __state = _state_ZZMOBLIQ;
+        if (__state == null)
         {
-            _state = _load_ZZMOBLIQ();
+            __state = _load_ZZMOBLIQ();
         }
-        double* t = (double*)(_state + 0);
-        double* rad = (double*)(_state + 8);
-        double* year = (double*)(_state + 16);
-        double* persec = (double*)(_state + 24);
-        int* first = (int*)(_state + 32);
+        double* t = (double*)(__state + 0);
+        double* rad = (double*)(__state + 8);
+        double* year = (double*)(__state + 16);
+        double* persec = (double*)(__state + 24);
+        int* first = (int*)(__state + 32);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double t_value = *t;
         double rad_value = *rad;

@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZBODS2C()
     {
-        byte* _state = _stateMemory.Allocate(96);
-        double* bounds1 = (double*)(_state + 48);
-        double* bounds2 = (double*)(_state + 72);
-        double* bsight1 = (double*)(_state + 0);
-        double* bsight2 = (double*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(96);
+        double* bounds1 = (double*)(__state + 48);
+        double* bounds2 = (double*)(__state + 72);
+        double* bsight1 = (double*)(__state + 0);
+        double* bsight2 = (double*)(__state + 24);
         bounds1[0] = 1.0;
         bounds1[1] = 1.0;
         bounds1[2] = 1.0;
@@ -46,8 +46,8 @@ public unsafe partial class TSpiceMain
         bounds2[2] = -1.0;
         bsight1[2] = 1.0;
         bsight2[2] = -1.0;
-        _state_F_ZZBODS2C = _state;
-        return _state;
+        _state_F_ZZBODS2C = __state;
+        return __state;
     }
 
     // $Procedure F_ZZBODS2C ( Family of tests for ZZBODS2C and its callers )
@@ -197,122 +197,122 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ctrsiz = 2;
         const int npts = 8;
         const int room = 3;
-        byte* _state = _state_F_ZZBODS2C;
-        if (_state == null)
+        byte* __state = _state_F_ZZBODS2C;
+        if (__state == null)
         {
-            _state = _load_F_ZZBODS2C();
+            __state = _load_F_ZZBODS2C();
         }
-        double* bsight1 = (double*)(_state + 0);
-        double* bsight2 = (double*)(_state + 24);
-        double* bounds1 = (double*)(_state + 48);
-        double* bounds2 = (double*)(_state + 72);
-        byte* _locals = _region.Start + 1024;
+        double* bsight1 = (double*)(__state + 0);
+        double* bsight2 = (double*)(__state + 24);
+        double* bounds1 = (double*)(__state + 48);
+        double* bounds2 = (double*)(__state + 72);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[5024];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 6048;
+        byte* __large = _region.Start + 6048;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[768];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[768];
+            __large = __largeOnStack;
         }
-        int* usrctr = (int*)(_locals + 3880);
-        int* savctr = (int*)(_locals + 3888);
-        byte* targ = _locals + 3960;
+        int* usrctr = (int*)(__locals + 3880);
+        int* savctr = (int*)(__locals + 3888);
+        byte* targ = __locals + 3960;
         int targid = 0;
         int found = 0;
-        byte* svtarg = _locals + 3996;
+        byte* svtarg = __locals + 3996;
         int svtgid = 0;
         int svfnd = 0;
-        byte* buffer = _locals + 4032;
+        byte* buffer = __locals + 4032;
         int handle = 0;
         double et = 0;
-        byte* body1 = _locals + 4512;
-        byte* body2 = _locals + 4548;
-        byte* body3 = _locals + 4584;
+        byte* body1 = __locals + 4512;
+        byte* body2 = __locals + 4548;
+        byte* body3 = __locals + 4584;
         int i = 0;
         int ci = 0;
-        byte* title = _locals + 4620;
-        int* n = (int*)(_locals + 3896);
-        double* radii = (double*)_locals;
+        byte* title = __locals + 4620;
+        int* n = (int*)(__locals + 3896);
+        double* radii = (double*)__locals;
         double f = 0;
-        double* jacob1 = (double*)(_locals + 96);
-        double* jacob2 = (double*)(_locals + 384);
+        double* jacob1 = (double*)(__locals + 96);
+        double* jacob2 = (double*)(__locals + 384);
         int b1code = 0;
         int frcode = 0;
-        byte* fixref = _locals + 4700;
-        double* trgep1 = (double*)(_locals + 672);
-        double* obspo1 = (double*)(_locals + 704);
-        double* trmpt1 = (double*)_large;
-        double* spoint = (double*)(_locals + 800);
-        double* phase1 = (double*)(_locals + 824);
-        double* solar1 = (double*)(_locals + 856);
-        double* emiss1 = (double*)(_locals + 888);
-        double* trgep2 = (double*)(_locals + 920);
-        double* srfve2 = (double*)(_locals + 952);
-        double* phase2 = (double*)(_locals + 1048);
-        double* incdn2 = (double*)(_locals + 1080);
-        double* emiss2 = (double*)(_locals + 1112);
-        double* ls = (double*)(_locals + 1144);
-        double* recta1 = (double*)(_locals + 1176);
-        double* phase3 = (double*)(_locals + 1272);
-        double* rectan = (double*)(_locals + 1304);
-        double* lon = (double*)(_locals + 1328);
-        double* lat = (double*)(_locals + 1360);
-        double* alt = (double*)(_locals + 1392);
+        byte* fixref = __locals + 4700;
+        double* trgep1 = (double*)(__locals + 672);
+        double* obspo1 = (double*)(__locals + 704);
+        double* trmpt1 = (double*)__large;
+        double* spoint = (double*)(__locals + 800);
+        double* phase1 = (double*)(__locals + 824);
+        double* solar1 = (double*)(__locals + 856);
+        double* emiss1 = (double*)(__locals + 888);
+        double* trgep2 = (double*)(__locals + 920);
+        double* srfve2 = (double*)(__locals + 952);
+        double* phase2 = (double*)(__locals + 1048);
+        double* incdn2 = (double*)(__locals + 1080);
+        double* emiss2 = (double*)(__locals + 1112);
+        double* ls = (double*)(__locals + 1144);
+        double* recta1 = (double*)(__locals + 1176);
+        double* phase3 = (double*)(__locals + 1272);
+        double* rectan = (double*)(__locals + 1304);
+        double* lon = (double*)(__locals + 1328);
+        double* lat = (double*)(__locals + 1360);
+        double* alt = (double*)(__locals + 1392);
         int b3code = 0;
-        double* dvec = (double*)(_locals + 1424);
+        double* dvec = (double*)(__locals + 1424);
         double lt = 0;
-        double* spoin3 = (double*)(_locals + 1448);
-        double* trgep3 = (double*)(_locals + 1544);
-        double* srfve3 = (double*)(_locals + 1576);
-        int* found3 = (int*)(_locals + 3912);
-        double* obssta = (double*)(_locals + 1672);
-        double* state1 = (double*)(_locals + 1720);
-        double* lt1 = (double*)(_locals + 1912);
-        double* state2 = (double*)(_locals + 1944);
-        double* lt2 = (double*)(_locals + 2136);
-        double* state3 = (double*)(_locals + 2168);
-        double* lt3 = (double*)(_locals + 2360);
-        double* pos4 = (double*)(_locals + 2392);
-        double* lt4 = (double*)(_locals + 2488);
-        double* spoin4 = (double*)(_locals + 2520);
-        double* dist4 = (double*)(_locals + 2616);
-        double* trgep4 = (double*)(_locals + 2648);
-        double* obspo4 = (double*)(_locals + 2680);
-        int* found4 = (int*)(_locals + 3928);
-        double* spoin5 = (double*)(_locals + 2776);
-        double* trgep5 = (double*)(_locals + 2872);
-        double* srfve5 = (double*)(_locals + 2904);
-        double* spoin6 = (double*)(_locals + 3000);
-        double* alt6 = (double*)(_locals + 3096);
-        double* spoin7 = (double*)(_locals + 3128);
-        double* trgep7 = (double*)(_locals + 3224);
-        double* srfve7 = (double*)(_locals + 3256);
-        double* spoin8 = (double*)(_locals + 3352);
-        double* istate = (double*)(_locals + 3448);
-        double* ostate = (double*)(_locals + 3496);
-        int* nbnd = (int*)(_locals + 3944);
-        byte* fovshp = _locals + 4736;
-        byte* fovfrm = _locals + 4880;
-        double* fovbs = (double*)(_locals + 3688);
-        double* fovbnd = (double*)(_locals + 3784);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* spoin3 = (double*)(__locals + 1448);
+        double* trgep3 = (double*)(__locals + 1544);
+        double* srfve3 = (double*)(__locals + 1576);
+        int* found3 = (int*)(__locals + 3912);
+        double* obssta = (double*)(__locals + 1672);
+        double* state1 = (double*)(__locals + 1720);
+        double* lt1 = (double*)(__locals + 1912);
+        double* state2 = (double*)(__locals + 1944);
+        double* lt2 = (double*)(__locals + 2136);
+        double* state3 = (double*)(__locals + 2168);
+        double* lt3 = (double*)(__locals + 2360);
+        double* pos4 = (double*)(__locals + 2392);
+        double* lt4 = (double*)(__locals + 2488);
+        double* spoin4 = (double*)(__locals + 2520);
+        double* dist4 = (double*)(__locals + 2616);
+        double* trgep4 = (double*)(__locals + 2648);
+        double* obspo4 = (double*)(__locals + 2680);
+        int* found4 = (int*)(__locals + 3928);
+        double* spoin5 = (double*)(__locals + 2776);
+        double* trgep5 = (double*)(__locals + 2872);
+        double* srfve5 = (double*)(__locals + 2904);
+        double* spoin6 = (double*)(__locals + 3000);
+        double* alt6 = (double*)(__locals + 3096);
+        double* spoin7 = (double*)(__locals + 3128);
+        double* trgep7 = (double*)(__locals + 3224);
+        double* srfve7 = (double*)(__locals + 3256);
+        double* spoin8 = (double*)(__locals + 3352);
+        double* istate = (double*)(__locals + 3448);
+        double* ostate = (double*)(__locals + 3496);
+        int* nbnd = (int*)(__locals + 3944);
+        byte* fovshp = __locals + 4736;
+        byte* fovfrm = __locals + 4880;
+        double* fovbs = (double*)(__locals + 3688);
+        double* fovbnd = (double*)(__locals + 3784);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 485368 /* "F_ZZBODS2C" */, 10);
+        _TestUtil.TOPEN(__text + 485368 /* "F_ZZBODS2C" */, 10);
 
         //
         // Check ZZBODS2C update after counter set to user value.
@@ -320,42 +320,42 @@ public unsafe partial class TSpiceMain
         // Call ZZBODS2C twice, first to make sure that there is an
         // update, second that there is not update.
         //
-        _TestUtil.TCASE(_text + 485384 /* "ZZBODS2C update after initial counter setting." */, 46);
+        _TestUtil.TCASE(__text + 485384 /* "ZZBODS2C update after initial counter setting." */, 46);
 
         _SpiceLib.ZZCTRUIN(usrctr);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
-        Assign(targ, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(targ, 36, __text + 138264 /* "SUN" */, 3);
         targid = -1;
         found = 0;
-        Assign(svtarg, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(svtarg, 36, __text + 138264 /* "SUN" */, 3);
         svtgid = -1;
         svfnd = 1;
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 485432 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 485432 /* "USRCTR" */, 6, &usrctr[0], __text + 75104 /* "!=" */, 2, &savctr[0], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAI_core(__text + 485432 /* "USRCTR" */, 6, usrctr, __text + 1192 /* "=" */, 1, savctr, Arg(&__i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check ZZBODS2C update after BODDEF mapping update.
@@ -363,43 +363,43 @@ public unsafe partial class TSpiceMain
         // Call ZZBODS2C twice, first to make sure that there is an
         // update, second that there is not update.
         //
-        _TestUtil.TCASE(_text + 485480 /* "ZZBODS2C update after BODDEF." */, 29);
+        _TestUtil.TCASE(__text + 485480 /* "ZZBODS2C update after BODDEF." */, 29);
 
-        _SpiceLib.BODDEF(_text + 138264 /* "SUN" */, 3, Arg(&_i1, 20));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODDEF(__text + 138264 /* "SUN" */, 3, Arg(&__i1, 20));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
-        Assign(targ, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(targ, 36, __text + 138264 /* "SUN" */, 3);
         targid = -1;
         found = 0;
-        Assign(svtarg, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(svtarg, 36, __text + 138264 /* "SUN" */, 3);
         svtgid = 10;
         svfnd = 1;
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 485432 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 485432 /* "USRCTR" */, 6, &usrctr[0], __text + 75104 /* "!=" */, 2, &savctr[0], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAI_core(__text + 485432 /* "USRCTR" */, 6, usrctr, __text + 1192 /* "=" */, 1, savctr, Arg(&__i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check ZZBODS2C update after POOL mapping update.
@@ -407,46 +407,46 @@ public unsafe partial class TSpiceMain
         // Call ZZBODS2C twice, first to make sure that there is an
         // update, second that there is not update.
         //
-        _TestUtil.TCASE(_text + 485512 /* "ZZBODS2C update after POOL mapping change." */, 42);
+        _TestUtil.TCASE(__text + 485512 /* "ZZBODS2C update after POOL mapping change." */, 42);
 
-        Assign(buffer, 80, _text + 485560 /* "NAIF_BODY_CODE += 30" */, 20);
-        Assign(buffer + 1 * 80, 80, _text + 485584 /* "NAIF_BODY_NAME += 'SUN'" */, 23);
+        Assign(buffer, 80, __text + 485560 /* "NAIF_BODY_CODE += 30" */, 20);
+        Assign(buffer + 1 * 80, 80, __text + 485584 /* "NAIF_BODY_NAME += 'SUN'" */, 23);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
-        Assign(targ, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(targ, 36, __text + 138264 /* "SUN" */, 3);
         targid = -1;
         found = 0;
-        Assign(svtarg, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(svtarg, 36, __text + 138264 /* "SUN" */, 3);
         svtgid = 10;
         svfnd = 1;
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 485432 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 485432 /* "USRCTR" */, 6, &usrctr[0], __text + 75104 /* "!=" */, 2, &savctr[0], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAI_core(__text + 485432 /* "USRCTR" */, 6, usrctr, __text + 1192 /* "=" */, 1, savctr, Arg(&__i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check ZZBODS2C update for input saved flag set to .FALSE.
@@ -454,40 +454,40 @@ public unsafe partial class TSpiceMain
         // Call ZZBODS2C twice, first to make sure that there is an
         // update, second that there is not update.
         //
-        _TestUtil.TCASE(_text + 485608 /* "ZZBODS2C update after .FALSE. saved flag." */, 41);
+        _TestUtil.TCASE(__text + 485608 /* "ZZBODS2C update after .FALSE. saved flag." */, 41);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
-        Assign(targ, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(targ, 36, __text + 138264 /* "SUN" */, 3);
         targid = -1;
         found = 0;
-        Assign(svtarg, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(svtarg, 36, __text + 138264 /* "SUN" */, 3);
         svtgid = -1;
         svfnd = 0;
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAI_core(__text + 485432 /* "USRCTR" */, 6, usrctr, __text + 1192 /* "=" */, 1, savctr, Arg(&__i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 138264 /* "SUN" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAI_core(__text + 485432 /* "USRCTR" */, 6, usrctr, __text + 1192 /* "=" */, 1, savctr, Arg(&__i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 138264 /* "SUN" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check ZZBODS2C update for different input name.
@@ -495,55 +495,55 @@ public unsafe partial class TSpiceMain
         // Call ZZBODS2C twice, first to make sure that there is an
         // update, second that there is not update.
         //
-        _TestUtil.TCASE(_text + 485656 /* "ZZBODS2C update for different input name." */, 41);
+        _TestUtil.TCASE(__text + 485656 /* "ZZBODS2C update for different input name." */, 41);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
-        Assign(targ, 36, _text + 190104 /* "sun" */, 3);
+        Assign(targ, 36, __text + 190104 /* "sun" */, 3);
         targid = -1;
         found = 0;
-        Assign(svtarg, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(svtarg, 36, __text + 138264 /* "SUN" */, 3);
         svtgid = -1;
         svfnd = 1;
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 190104 /* "sun" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 190104 /* "sun" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAI_core(__text + 485432 /* "USRCTR" */, 6, usrctr, __text + 1192 /* "=" */, 1, savctr, Arg(&__i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 190104 /* "sun" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 190104 /* "sun" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
+        _SpiceLib.MOVEI(usrctr, Arg(&__i1, ctrsiz), savctr);
 
         _SpiceLib.ZZBODS2C(usrctr, svtarg, 36, &svtgid, &svfnd, targ, 36, &targid, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 485440 /* "SVTARG" */, 6, svtarg, 36, _text + 1192 /* "=" */, 1, _text + 190104 /* "sun" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485448 /* "SVTGID" */, 6, &svtgid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 485464 /* "TARG" */, 4, targ, 36, _text + 1192 /* "=" */, 1, _text + 190104 /* "sun" */, 3, ok);
-        _TestUtil._CHCKSI_core(_text + 485472 /* "TARGID" */, 6, &targid, _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAI_core(__text + 485432 /* "USRCTR" */, 6, usrctr, __text + 1192 /* "=" */, 1, savctr, Arg(&__i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(__text + 485440 /* "SVTARG" */, 6, svtarg, 36, __text + 1192 /* "=" */, 1, __text + 190104 /* "sun" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485448 /* "SVTGID" */, 6, &svtgid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 485456 /* "SVFND" */, 5, &svfnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 485464 /* "TARG" */, 4, targ, 36, __text + 1192 /* "=" */, 1, __text + 190104 /* "sun" */, 3, ok);
+        _TestUtil._CHCKSI_core(__text + 485472 /* "TARGID" */, 6, &targid, __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Clear POOL, reset BODTRN, and load some test data.
         //
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZBODRST();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.KILFIL(_text + 485704 /* "spkfun.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 485720 /* "spkfun.ker" */, 10);
+        _TestUtil.KILFIL(__text + 485704 /* "spkfun.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 485720 /* "spkfun.ker" */, 10);
 
-        _TestUtil._TSTSPK_core(_text + 485704 /* "spkfun.bsp" */, 10, Arg(&_i1, 1), &handle);
-        _TestUtil.TSTPCK(_text + 485720 /* "spkfun.ker" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTSPK_core(__text + 485704 /* "spkfun.bsp" */, 10, Arg(&__i1, 1), &handle);
+        _TestUtil.TSTPCK(__text + 485720 /* "spkfun.ker" */, 10, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Test all routines that call ZZBODS2C. Do it by computing two
@@ -564,81 +564,81 @@ public unsafe partial class TSpiceMain
         {
             if (i == 1)
             {
-                Assign(body1, 36, _text + 181760 /* "MERCURY" */, 7);
-                Assign(body2, 36, _text + 181768 /* "VENUS" */, 5);
-                Assign(body3, 36, _text + 5064 /* "EARTH" */, 5);
+                Assign(body1, 36, __text + 181760 /* "MERCURY" */, 7);
+                Assign(body2, 36, __text + 181768 /* "VENUS" */, 5);
+                Assign(body3, 36, __text + 5064 /* "EARTH" */, 5);
 
                 //
                 // Set up FOV keywords required by GETFVN test case
                 //
-                _SpiceLib.PCPOOL(_text + 485736 /* "INS199_FOV_FRAME" */, 16, Arg(&_i1, 1), _text + 296536 /* "IAU_MERCURY" */, 11);
-                _SpiceLib.PCPOOL(_text + 485760 /* "INS199_FOV_SHAPE" */, 16, Arg(&_i1, 1), _text + 193040 /* "CIRCLE" */, 6);
-                _SpiceLib.PDPOOL(_text + 485784 /* "INS199_BORESIGHT" */, 16, Arg(&_i1, 3), bsight1);
-                _SpiceLib.PDPOOL(_text + 485808 /* "INS199_FOV_BOUNDARY" */, 19, Arg(&_i1, 3), bounds1);
+                _SpiceLib.PCPOOL(__text + 485736 /* "INS199_FOV_FRAME" */, 16, Arg(&__i1, 1), __text + 296536 /* "IAU_MERCURY" */, 11);
+                _SpiceLib.PCPOOL(__text + 485760 /* "INS199_FOV_SHAPE" */, 16, Arg(&__i1, 1), __text + 193040 /* "CIRCLE" */, 6);
+                _SpiceLib.PDPOOL(__text + 485784 /* "INS199_BORESIGHT" */, 16, Arg(&__i1, 3), bsight1);
+                _SpiceLib.PDPOOL(__text + 485808 /* "INS199_FOV_BOUNDARY" */, 19, Arg(&__i1, 3), bounds1);
 
                 ci = 1;
 
-                Assign(title, 80, _text + 485832 /* "Check 1st bench data set against itself" */, 39);
+                Assign(title, 80, __text + 485832 /* "Check 1st bench data set against itself" */, 39);
             }
             else if (i == 2)
             {
-                Assign(body1, 36, _text + 5176 /* "MARS" */, 4);
-                Assign(body2, 36, _text + 11184 /* "JUPITER" */, 7);
-                Assign(body3, 36, _text + 181776 /* "SATURN" */, 6);
+                Assign(body1, 36, __text + 5176 /* "MARS" */, 4);
+                Assign(body2, 36, __text + 11184 /* "JUPITER" */, 7);
+                Assign(body3, 36, __text + 181776 /* "SATURN" */, 6);
 
                 //
                 // Set up FOV keywords required by GETFVN test case
                 //
-                _SpiceLib.PCPOOL(_text + 485872 /* "INS499_FOV_FRAME" */, 16, Arg(&_i1, 1), _text + 126888 /* "IAU_MARS" */, 8);
-                _SpiceLib.PCPOOL(_text + 485896 /* "INS499_FOV_SHAPE" */, 16, Arg(&_i1, 1), _text + 193040 /* "CIRCLE" */, 6);
-                _SpiceLib.PDPOOL(_text + 485920 /* "INS499_BORESIGHT" */, 16, Arg(&_i1, 3), bsight2);
-                _SpiceLib.PDPOOL(_text + 485944 /* "INS499_FOV_BOUNDARY" */, 19, Arg(&_i1, 3), bounds2);
+                _SpiceLib.PCPOOL(__text + 485872 /* "INS499_FOV_FRAME" */, 16, Arg(&__i1, 1), __text + 126888 /* "IAU_MARS" */, 8);
+                _SpiceLib.PCPOOL(__text + 485896 /* "INS499_FOV_SHAPE" */, 16, Arg(&__i1, 1), __text + 193040 /* "CIRCLE" */, 6);
+                _SpiceLib.PDPOOL(__text + 485920 /* "INS499_BORESIGHT" */, 16, Arg(&__i1, 3), bsight2);
+                _SpiceLib.PDPOOL(__text + 485944 /* "INS499_FOV_BOUNDARY" */, 19, Arg(&__i1, 3), bounds2);
 
                 ci = 2;
 
-                Assign(title, 80, _text + 485968 /* "Check 2nd bench data set against itself" */, 39);
+                Assign(title, 80, __text + 485968 /* "Check 2nd bench data set against itself" */, 39);
             }
             else if (i == 3)
             {
-                Assign(body1, 36, _text + 486008 /* "BODY1" */, 5);
-                Assign(body2, 36, _text + 486016 /* "BODY2" */, 5);
-                Assign(body3, 36, _text + 486024 /* "BODY3" */, 5);
+                Assign(body1, 36, __text + 486008 /* "BODY1" */, 5);
+                Assign(body2, 36, __text + 486016 /* "BODY2" */, 5);
+                Assign(body3, 36, __text + 486024 /* "BODY3" */, 5);
 
                 ci = 1;
 
-                Assign(buffer, 80, _text + 486032 /* "NAIF_BODY_CODE += 199" */, 21);
-                Assign(buffer + 1 * 80, 80, _text + 486056 /* "NAIF_BODY_NAME += 'BODY1'" */, 25);
+                Assign(buffer, 80, __text + 486032 /* "NAIF_BODY_CODE += 199" */, 21);
+                Assign(buffer + 1 * 80, 80, __text + 486056 /* "NAIF_BODY_NAME += 'BODY1'" */, 25);
 
-                Assign(buffer + 2 * 80, 80, _text + 486088 /* "NAIF_BODY_CODE += 299" */, 21);
-                Assign(buffer + 3 * 80, 80, _text + 486112 /* "NAIF_BODY_NAME += 'BODY2'" */, 25);
+                Assign(buffer + 2 * 80, 80, __text + 486088 /* "NAIF_BODY_CODE += 299" */, 21);
+                Assign(buffer + 3 * 80, 80, __text + 486112 /* "NAIF_BODY_NAME += 'BODY2'" */, 25);
 
-                Assign(buffer + 4 * 80, 80, _text + 486144 /* "NAIF_BODY_CODE += 399" */, 21);
-                Assign(buffer + 5 * 80, 80, _text + 486168 /* "NAIF_BODY_NAME += 'BODY3'" */, 25);
+                Assign(buffer + 4 * 80, 80, __text + 486144 /* "NAIF_BODY_CODE += 399" */, 21);
+                Assign(buffer + 5 * 80, 80, __text + 486168 /* "NAIF_BODY_NAME += 'BODY3'" */, 25);
 
-                _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 6));
+                _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 6));
 
-                Assign(title, 80, _text + 486200 /* "Check 1st mapped data set against 1st benchmark" */, 47);
+                Assign(title, 80, __text + 486200 /* "Check 1st mapped data set against 1st benchmark" */, 47);
             }
             else if (i == 4)
             {
-                Assign(body1, 36, _text + 486008 /* "BODY1" */, 5);
-                Assign(body2, 36, _text + 486016 /* "BODY2" */, 5);
-                Assign(body3, 36, _text + 486024 /* "BODY3" */, 5);
+                Assign(body1, 36, __text + 486008 /* "BODY1" */, 5);
+                Assign(body2, 36, __text + 486016 /* "BODY2" */, 5);
+                Assign(body3, 36, __text + 486024 /* "BODY3" */, 5);
 
                 ci = 2;
 
-                Assign(buffer, 80, _text + 486248 /* "NAIF_BODY_CODE += 499" */, 21);
-                Assign(buffer + 1 * 80, 80, _text + 486056 /* "NAIF_BODY_NAME += 'BODY1'" */, 25);
+                Assign(buffer, 80, __text + 486248 /* "NAIF_BODY_CODE += 499" */, 21);
+                Assign(buffer + 1 * 80, 80, __text + 486056 /* "NAIF_BODY_NAME += 'BODY1'" */, 25);
 
-                Assign(buffer + 2 * 80, 80, _text + 486272 /* "NAIF_BODY_CODE += 599" */, 21);
-                Assign(buffer + 3 * 80, 80, _text + 486112 /* "NAIF_BODY_NAME += 'BODY2'" */, 25);
+                Assign(buffer + 2 * 80, 80, __text + 486272 /* "NAIF_BODY_CODE += 599" */, 21);
+                Assign(buffer + 3 * 80, 80, __text + 486112 /* "NAIF_BODY_NAME += 'BODY2'" */, 25);
 
-                Assign(buffer + 4 * 80, 80, _text + 486296 /* "NAIF_BODY_CODE += 699" */, 21);
-                Assign(buffer + 5 * 80, 80, _text + 486168 /* "NAIF_BODY_NAME += 'BODY3'" */, 25);
+                Assign(buffer + 4 * 80, 80, __text + 486296 /* "NAIF_BODY_CODE += 699" */, 21);
+                Assign(buffer + 5 * 80, 80, __text + 486168 /* "NAIF_BODY_NAME += 'BODY3'" */, 25);
 
-                _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 6));
+                _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 6));
 
-                Assign(title, 80, _text + 486320 /* "Check 2nd mapped data set against 2nd benchmark" */, 47);
+                Assign(title, 80, __text + 486320 /* "Check 2nd mapped data set against 2nd benchmark" */, 47);
             }
 
             //
@@ -657,11 +657,11 @@ public unsafe partial class TSpiceMain
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.BODVRD(body1, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n[i - 1], &radii[i * 3 - 3]);
+            _SpiceLib.BODVRD(body1, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n[i - 1], &radii[i * 3 - 3]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 486368 /* "BODVRD N" */, 8, &n[i - 1], _text + 1192 /* "=" */, 1, &n[ci - 1], Arg(&_i1, 0), ok);
-            _TestUtil._CHCKAD_core(_text + 486384 /* "BODVRD RADII" */, 12, &radii[i * 3 - 3], _text + 1192 /* "=" */, 1, &radii[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 486368 /* "BODVRD N" */, 8, &n[i - 1], __text + 1192 /* "=" */, 1, &n[ci - 1], Arg(&__i1, 0), ok);
+            _TestUtil._CHCKAD_core(__text + 486384 /* "BODVRD RADII" */, 12, &radii[i * 3 - 3], __text + 1192 /* "=" */, 1, &radii[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -672,98 +672,98 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.DPGRDR(body1, 36, &radii[i * 3 - 3], &radii[i * 3 - 2], &radii[i * 3 - 1], &radii[i * 3 - 3], &f, &jacob1[i * 9 - 9]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486400 /* "DPGRDR JACOBI" */, 13, &jacob1[i * 9 - 9], _text + 1192 /* "=" */, 1, &jacob1[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486400 /* "DPGRDR JACOBI" */, 13, &jacob1[i * 9 - 9], __text + 1192 /* "=" */, 1, &jacob1[ci * 9 - 9], Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.DRDPGR(body1, 36, Arg(&_d1, 0.5), Arg(&_d2, 0.5), Arg(&_d3, 1.0), &radii[i * 3 - 3], &f, &jacob2[i * 9 - 9]);
+            _SpiceLib.DRDPGR(body1, 36, Arg(&__d1, 0.5), Arg(&__d2, 0.5), Arg(&__d3, 1.0), &radii[i * 3 - 3], &f, &jacob2[i * 9 - 9]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486416 /* "DRDPGR JACOBI" */, 13, &jacob2[i * 9 - 9], _text + 1192 /* "=" */, 1, &jacob2[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486416 /* "DRDPGR JACOBI" */, 13, &jacob2[i * 9 - 9], __text + 1192 /* "=" */, 1, &jacob2[ci * 9 - 9], Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _SpiceLib.BODN2C(body1, 36, &b1code, &found);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 486432 /* "BODN2C FOUND" */, 12, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 486432 /* "BODN2C FOUND" */, 12, &found, Arg(&__i1, 1), ok);
 
             _SpiceLib.CIDFRM(&b1code, &frcode, fixref, 36, &found);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 486448 /* "CIDFRM FOUND" */, 12, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 486448 /* "CIDFRM FOUND" */, 12, &found, Arg(&__i1, 1), ok);
 
             _T_CTRBEQF_core();
 
-            _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, body2, 36, body1, 36, &et, fixref, 36, _text + 5248 /* "NONE" */, 4, body3, 36, Arg(&_i1, npts), &trgep1[i - 1], &obspo1[i * 3 - 3], &trmpt1[i * 24 - 24]);
+            _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, body2, 36, body1, 36, &et, fixref, 36, __text + 5248 /* "NONE" */, 4, body3, 36, Arg(&__i1, npts), &trgep1[i - 1], &obspo1[i * 3 - 3], &trmpt1[i * 24 - 24]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486464 /* "EDTERM TRGEPC" */, 13, &trgep1[i - 1], _text + 1192 /* "=" */, 1, &trgep1[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486480 /* "EDTERM OBSPOS" */, 13, &obspo1[i * 3 - 3], _text + 1192 /* "=" */, 1, &obspo1[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486496 /* "EDTERM JACOBI" */, 13, &trmpt1[i * 24 - 24], _text + 1192 /* "=" */, 1, &trmpt1[ci * 24 - 24], Arg(&_i1, 3 * npts), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 486464 /* "EDTERM TRGEPC" */, 13, &trgep1[i - 1], __text + 1192 /* "=" */, 1, &trgep1[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 486480 /* "EDTERM OBSPOS" */, 13, &obspo1[i * 3 - 3], __text + 1192 /* "=" */, 1, &obspo1[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 486496 /* "EDTERM JACOBI" */, 13, &trmpt1[i * 24 - 24], __text + 1192 /* "=" */, 1, &trmpt1[ci * 24 - 24], Arg(&__i1, 3 * npts), Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
-            _SpiceLib.VPACK(&radii[i * 3 - 3], Arg(&_d1, 0.0), Arg(&_d2, 0.0), spoint);
+            _SpiceLib.VPACK(&radii[i * 3 - 3], Arg(&__d1, 0.0), Arg(&__d2, 0.0), spoint);
 
             _T_CTRBEQF_core();
 
-            _SpiceLib.ILLUM(body1, 36, &et, _text + 5248 /* "NONE" */, 4, body3, 36, spoint, &phase1[i - 1], &solar1[i - 1], &emiss1[i - 1]);
+            _SpiceLib.ILLUM(body1, 36, &et, __text + 5248 /* "NONE" */, 4, body3, 36, spoint, &phase1[i - 1], &solar1[i - 1], &emiss1[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486512 /* "ILLUM PHASE" */, 11, &phase1[i - 1], _text + 1192 /* "=" */, 1, &phase1[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486528 /* "ILLUM SOLAR" */, 11, &solar1[i - 1], _text + 1192 /* "=" */, 1, &solar1[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486544 /* "ILLUM EMISSN" */, 12, &emiss1[i - 1], _text + 1192 /* "=" */, 1, &emiss1[ci - 1], Arg(&_d1, 0.0), ok);
-
-            //
-            // -----------------------------------------------------------
-            //
-            _T_CTRBEQF_core();
-
-            _SpiceLib.ILLUMG(_text + 218264 /* "Ellipsoid" */, 9, body1, 36, body2, 36, &et, fixref, 36, _text + 5248 /* "NONE" */, 4, body3, 36, spoint, &trgep2[i - 1], &srfve2[i * 3 - 3], &phase2[i - 1], &incdn2[i - 1], &emiss2[i - 1]);
-
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486560 /* "ILLUMG TRGEPC" */, 13, &trgep2[i - 1], _text + 1192 /* "=" */, 1, &trgep2[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486576 /* "ILLUMG SRFVEC" */, 13, &srfve2[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve2[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486592 /* "ILLUMG PHASE" */, 12, &phase2[i - 1], _text + 1192 /* "=" */, 1, &phase2[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486608 /* "ILLUMG INCDNC" */, 13, &incdn2[i - 1], _text + 1192 /* "=" */, 1, &incdn2[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486624 /* "ILLUMG EMISSN" */, 13, &emiss2[i - 1], _text + 1192 /* "=" */, 1, &emiss2[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 486512 /* "ILLUM PHASE" */, 11, &phase1[i - 1], __text + 1192 /* "=" */, 1, &phase1[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486528 /* "ILLUM SOLAR" */, 11, &solar1[i - 1], __text + 1192 /* "=" */, 1, &solar1[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486544 /* "ILLUM EMISSN" */, 12, &emiss1[i - 1], __text + 1192 /* "=" */, 1, &emiss1[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            ls[i - 1] = _SpiceLib.LSPCN(body1, 36, &et, _text + 5248 /* "NONE" */, 4);
+            _SpiceLib.ILLUMG(__text + 218264 /* "Ellipsoid" */, 9, body1, 36, body2, 36, &et, fixref, 36, __text + 5248 /* "NONE" */, 4, body3, 36, spoint, &trgep2[i - 1], &srfve2[i * 3 - 3], &phase2[i - 1], &incdn2[i - 1], &emiss2[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486640 /* "LSPCN" */, 5, &ls[i - 1], _text + 1192 /* "=" */, 1, &ls[ci - 1], Arg(&_d1, 0.0), ok);
-
-            //
-            // -----------------------------------------------------------
-            //
-            _T_CTRBEQF_core();
-
-            _SpiceLib.PGRREC(body1, 36, Arg(&_d1, 0.5), Arg(&_d2, 0.5), Arg(&_d3, 1.0), &radii[i * 3 - 3], &f, &recta1[i * 3 - 3]);
-
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486648 /* "PGRREC RECTAN" */, 13, &recta1[i * 3 - 3], _text + 1192 /* "=" */, 1, &recta1[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 486560 /* "ILLUMG TRGEPC" */, 13, &trgep2[i - 1], __text + 1192 /* "=" */, 1, &trgep2[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 486576 /* "ILLUMG SRFVEC" */, 13, &srfve2[i * 3 - 3], __text + 1192 /* "=" */, 1, &srfve2[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486592 /* "ILLUMG PHASE" */, 12, &phase2[i - 1], __text + 1192 /* "=" */, 1, &phase2[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486608 /* "ILLUMG INCDNC" */, 13, &incdn2[i - 1], __text + 1192 /* "=" */, 1, &incdn2[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486624 /* "ILLUMG EMISSN" */, 13, &emiss2[i - 1], __text + 1192 /* "=" */, 1, &emiss2[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            phase3[i - 1] = _SpiceLib.PHASEQ(&et, body1, 36, body2, 36, body3, 36, _text + 5248 /* "NONE" */, 4);
+            ls[i - 1] = _SpiceLib.LSPCN(body1, 36, &et, __text + 5248 /* "NONE" */, 4);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486664 /* "PHASEQ" */, 6, &phase3[i - 1], _text + 1192 /* "=" */, 1, &phase3[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 486640 /* "LSPCN" */, 5, &ls[i - 1], __text + 1192 /* "=" */, 1, &ls[ci - 1], Arg(&__d1, 0.0), ok);
+
+            //
+            // -----------------------------------------------------------
+            //
+            _T_CTRBEQF_core();
+
+            _SpiceLib.PGRREC(body1, 36, Arg(&__d1, 0.5), Arg(&__d2, 0.5), Arg(&__d3, 1.0), &radii[i * 3 - 3], &f, &recta1[i * 3 - 3]);
+
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486648 /* "PGRREC RECTAN" */, 13, &recta1[i * 3 - 3], __text + 1192 /* "=" */, 1, &recta1[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+
+            //
+            // -----------------------------------------------------------
+            //
+            _T_CTRBEQF_core();
+
+            phase3[i - 1] = _SpiceLib.PHASEQ(&et, body1, 36, body2, 36, body3, 36, __text + 5248 /* "NONE" */, 4);
+
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 486664 /* "PHASEQ" */, 6, &phase3[i - 1], __text + 1192 /* "=" */, 1, &phase3[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -774,171 +774,171 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.RECPGR(body1, 36, rectan, &radii[i * 3 - 3], &f, &lon[i - 1], &lat[i - 1], &alt[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486672 /* "RECPGR LON" */, 10, &lon[i - 1], _text + 1192 /* "=" */, 1, &lon[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486688 /* "RECPGR LAT" */, 10, &lat[i - 1], _text + 1192 /* "=" */, 1, &lat[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486704 /* "RECPGR ALT" */, 10, &alt[i - 1], _text + 1192 /* "=" */, 1, &alt[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 486672 /* "RECPGR LON" */, 10, &lon[i - 1], __text + 1192 /* "=" */, 1, &lon[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486688 /* "RECPGR LAT" */, 10, &lat[i - 1], __text + 1192 /* "=" */, 1, &lat[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486704 /* "RECPGR ALT" */, 10, &alt[i - 1], __text + 1192 /* "=" */, 1, &alt[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _SpiceLib.BODN2C(body3, 36, &b3code, &found);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 486432 /* "BODN2C FOUND" */, 12, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 486432 /* "BODN2C FOUND" */, 12, &found, Arg(&__i1, 1), ok);
 
-            _SpiceLib.SPKEZP(&b1code, &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, &b3code, dvec, &lt);
+            _SpiceLib.SPKEZP(&b1code, &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, &b3code, dvec, &lt);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _T_CTRBEQF_core();
 
-            _SpiceLib.SINCPT(_text + 218264 /* "Ellipsoid" */, 9, body1, 36, &et, fixref, 36, _text + 5248 /* "NONE" */, 4, body3, 36, _text /* "J2000" */, 5, dvec, &spoin3[i * 3 - 3], &trgep3[i - 1], &srfve3[i * 3 - 3], &found3[i - 1]);
+            _SpiceLib.SINCPT(__text + 218264 /* "Ellipsoid" */, 9, body1, 36, &et, fixref, 36, __text + 5248 /* "NONE" */, 4, body3, 36, __text /* "J2000" */, 5, dvec, &spoin3[i * 3 - 3], &trgep3[i - 1], &srfve3[i * 3 - 3], &found3[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486720 /* "SINCPT SPOINT" */, 13, &spoin3[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin3[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486736 /* "SINCPT TRGEPC" */, 13, &trgep3[i - 1], _text + 1192 /* "=" */, 1, &trgep3[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486752 /* "SINCPT SRFVEC" */, 13, &srfve3[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve3[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSL_core(_text + 486768 /* "SINCPT FOUND" */, 12, &found3[i - 1], &found3[ci - 1], ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486720 /* "SINCPT SPOINT" */, 13, &spoin3[i * 3 - 3], __text + 1192 /* "=" */, 1, &spoin3[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486736 /* "SINCPT TRGEPC" */, 13, &trgep3[i - 1], __text + 1192 /* "=" */, 1, &trgep3[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 486752 /* "SINCPT SRFVEC" */, 13, &srfve3[i * 3 - 3], __text + 1192 /* "=" */, 1, &srfve3[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSL_core(__text + 486768 /* "SINCPT FOUND" */, 12, &found3[i - 1], &found3[ci - 1], ok);
 
             //
             // -----------------------------------------------------------
             //
-            _SpiceLib.CLEARD(Arg(&_i1, 6), obssta);
+            _SpiceLib.CLEARD(Arg(&__i1, 6), obssta);
 
             _T_CTRBEQF_core();
 
-            _SpiceLib.SPKCVO(body1, 36, &et, _text /* "J2000" */, 5, _text + 158384 /* "OBSERVER" */, 8, _text + 5248 /* "NONE" */, 4, obssta, &et, body3, 36, _text /* "J2000" */, 5, &state1[i * 6 - 6], &lt1[i - 1]);
+            _SpiceLib.SPKCVO(body1, 36, &et, __text /* "J2000" */, 5, __text + 158384 /* "OBSERVER" */, 8, __text + 5248 /* "NONE" */, 4, obssta, &et, body3, 36, __text /* "J2000" */, 5, &state1[i * 6 - 6], &lt1[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486784 /* "SPKCVO STATE" */, 12, &state1[i * 6 - 6], _text + 1192 /* "=" */, 1, &state1[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486800 /* "SPKCVO LT" */, 9, &lt1[i - 1], _text + 1192 /* "=" */, 1, &lt1[ci - 1], Arg(&_d1, 0.0), ok);
-
-            //
-            // -----------------------------------------------------------
-            //
-            _T_CTRBEQF_core();
-
-            _SpiceLib.SPKCVT(obssta, &et, body1, 36, fixref, 36, &et, _text /* "J2000" */, 5, _text + 158384 /* "OBSERVER" */, 8, _text + 5248 /* "NONE" */, 4, body3, 36, &state2[i * 6 - 6], &lt2[i - 1]);
-
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486816 /* "SPKCVT STATE" */, 12, &state2[i * 6 - 6], _text + 1192 /* "=" */, 1, &state2[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486832 /* "SPKCVT LT" */, 9, &lt2[i - 1], _text + 1192 /* "=" */, 1, &lt2[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486784 /* "SPKCVO STATE" */, 12, &state1[i * 6 - 6], __text + 1192 /* "=" */, 1, &state1[ci * 6 - 6], Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486800 /* "SPKCVO LT" */, 9, &lt1[i - 1], __text + 1192 /* "=" */, 1, &lt1[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.SPKEZR(body1, 36, &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, body3, 36, &state3[i * 6 - 6], &lt3[i - 1]);
+            _SpiceLib.SPKCVT(obssta, &et, body1, 36, fixref, 36, &et, __text /* "J2000" */, 5, __text + 158384 /* "OBSERVER" */, 8, __text + 5248 /* "NONE" */, 4, body3, 36, &state2[i * 6 - 6], &lt2[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486848 /* "SPKEZR STATE" */, 12, &state3[i * 6 - 6], _text + 1192 /* "=" */, 1, &state3[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486864 /* "SPKEZR LT" */, 9, &lt3[i - 1], _text + 1192 /* "=" */, 1, &lt3[ci - 1], Arg(&_d1, 0.0), ok);
-
-            //
-            // -----------------------------------------------------------
-            //
-            _T_CTRBEQF_core();
-
-            _SpiceLib.SPKPOS(body1, 36, &et, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, body3, 36, &pos4[i * 3 - 3], &lt4[i - 1]);
-
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486880 /* "SPKPOS POS" */, 10, &pos4[i * 3 - 3], _text + 1192 /* "=" */, 1, &pos4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486896 /* "SPKPOS LT" */, 9, &lt4[i - 1], _text + 1192 /* "=" */, 1, &lt4[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486816 /* "SPKCVT STATE" */, 12, &state2[i * 6 - 6], __text + 1192 /* "=" */, 1, &state2[ci * 6 - 6], Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486832 /* "SPKCVT LT" */, 9, &lt2[i - 1], __text + 1192 /* "=" */, 1, &lt2[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.SRFXPT(_text + 218264 /* "Ellipsoid" */, 9, body1, 36, &et, _text + 5248 /* "NONE" */, 4, body3, 36, _text /* "J2000" */, 5, dvec, &spoin4[i * 3 - 3], &dist4[i - 1], &trgep4[i - 1], &obspo4[i * 3 - 3], &found4[i - 1]);
+            _SpiceLib.SPKEZR(body1, 36, &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, body3, 36, &state3[i * 6 - 6], &lt3[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486912 /* "SRFXPT SPOINT" */, 13, &spoin4[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486928 /* "SRFXPT DIST" */, 11, &dist4[i - 1], _text + 1192 /* "=" */, 1, &dist4[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486944 /* "SRFXPT TRGEPC" */, 13, &trgep4[i - 1], _text + 1192 /* "=" */, 1, &trgep4[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486960 /* "SRFXPT OBSPOS" */, 13, &obspo4[i * 3 - 3], _text + 1192 /* "=" */, 1, &obspo4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSL_core(_text + 486976 /* "SRFXPT FOUND" */, 12, &found4[i - 1], &found4[ci - 1], ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486848 /* "SPKEZR STATE" */, 12, &state3[i * 6 - 6], __text + 1192 /* "=" */, 1, &state3[ci * 6 - 6], Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486864 /* "SPKEZR LT" */, 9, &lt3[i - 1], __text + 1192 /* "=" */, 1, &lt3[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.SUBPNT(_text + 231944 /* "Near point: ellipsoid" */, 21, body1, 36, &et, fixref, 36, _text + 5248 /* "NONE" */, 4, body3, 36, &spoin5[i * 3 - 3], &trgep5[i - 1], &srfve5[i * 3 - 3]);
+            _SpiceLib.SPKPOS(body1, 36, &et, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, body3, 36, &pos4[i * 3 - 3], &lt4[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486992 /* "SUBPNT SPOINT" */, 13, &spoin5[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin5[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 487008 /* "SUBPNT TRGEPC" */, 13, &trgep5[i - 1], _text + 1192 /* "=" */, 1, &trgep5[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 487024 /* "SUBPNT SRFVEC" */, 13, &srfve5[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve5[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-
-            //
-            // -----------------------------------------------------------
-            //
-            _T_CTRBEQF_core();
-
-            _SpiceLib.SUBPT(_text + 487040 /* "Near point" */, 10, body1, 36, &et, _text + 5248 /* "NONE" */, 4, body3, 36, &spoin6[i * 3 - 3], &alt6[i - 1]);
-
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 487056 /* "SUBPT SPOINT" */, 12, &spoin6[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin6[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 487072 /* "SUBPT ALT" */, 9, &alt6[i - 1], _text + 1192 /* "=" */, 1, &alt6[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486880 /* "SPKPOS POS" */, 10, &pos4[i * 3 - 3], __text + 1192 /* "=" */, 1, &pos4[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486896 /* "SPKPOS LT" */, 9, &lt4[i - 1], __text + 1192 /* "=" */, 1, &lt4[ci - 1], Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.SUBSLR(_text + 231944 /* "Near point: ellipsoid" */, 21, body1, 36, &et, fixref, 36, _text + 5248 /* "NONE" */, 4, body3, 36, &spoin7[i * 3 - 3], &trgep7[i - 1], &srfve7[i * 3 - 3]);
+            _SpiceLib.SRFXPT(__text + 218264 /* "Ellipsoid" */, 9, body1, 36, &et, __text + 5248 /* "NONE" */, 4, body3, 36, __text /* "J2000" */, 5, dvec, &spoin4[i * 3 - 3], &dist4[i - 1], &trgep4[i - 1], &obspo4[i * 3 - 3], &found4[i - 1]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 487088 /* "SUBSLR SPOINT" */, 13, &spoin7[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin7[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 487104 /* "SUBSLR TRGEPC" */, 13, &trgep7[i - 1], _text + 1192 /* "=" */, 1, &trgep7[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 487120 /* "SUBSLR SRFVEC" */, 13, &srfve7[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve7[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486912 /* "SRFXPT SPOINT" */, 13, &spoin4[i * 3 - 3], __text + 1192 /* "=" */, 1, &spoin4[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486928 /* "SRFXPT DIST" */, 11, &dist4[i - 1], __text + 1192 /* "=" */, 1, &dist4[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 486944 /* "SRFXPT TRGEPC" */, 13, &trgep4[i - 1], __text + 1192 /* "=" */, 1, &trgep4[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 486960 /* "SRFXPT OBSPOS" */, 13, &obspo4[i * 3 - 3], __text + 1192 /* "=" */, 1, &obspo4[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSL_core(__text + 486976 /* "SRFXPT FOUND" */, 12, &found4[i - 1], &found4[ci - 1], ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.SUBSOL(_text + 487040 /* "Near point" */, 10, body1, 36, &et, _text + 5248 /* "NONE" */, 4, body3, 36, &spoin8[i * 3 - 3]);
+            _SpiceLib.SUBPNT(__text + 231944 /* "Near point: ellipsoid" */, 21, body1, 36, &et, fixref, 36, __text + 5248 /* "NONE" */, 4, body3, 36, &spoin5[i * 3 - 3], &trgep5[i - 1], &srfve5[i * 3 - 3]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 487136 /* "SUBSOL SPOINT" */, 13, &spoin8[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin8[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 486992 /* "SUBPNT SPOINT" */, 13, &spoin5[i * 3 - 3], __text + 1192 /* "=" */, 1, &spoin5[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 487008 /* "SUBPNT TRGEPC" */, 13, &trgep5[i - 1], __text + 1192 /* "=" */, 1, &trgep5[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 487024 /* "SUBPNT SRFVEC" */, 13, &srfve5[i * 3 - 3], __text + 1192 /* "=" */, 1, &srfve5[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+
+            //
+            // -----------------------------------------------------------
+            //
+            _T_CTRBEQF_core();
+
+            _SpiceLib.SUBPT(__text + 487040 /* "Near point" */, 10, body1, 36, &et, __text + 5248 /* "NONE" */, 4, body3, 36, &spoin6[i * 3 - 3], &alt6[i - 1]);
+
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 487056 /* "SUBPT SPOINT" */, 12, &spoin6[i * 3 - 3], __text + 1192 /* "=" */, 1, &spoin6[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 487072 /* "SUBPT ALT" */, 9, &alt6[i - 1], __text + 1192 /* "=" */, 1, &alt6[ci - 1], Arg(&__d1, 0.0), ok);
+
+            //
+            // -----------------------------------------------------------
+            //
+            _T_CTRBEQF_core();
+
+            _SpiceLib.SUBSLR(__text + 231944 /* "Near point: ellipsoid" */, 21, body1, 36, &et, fixref, 36, __text + 5248 /* "NONE" */, 4, body3, 36, &spoin7[i * 3 - 3], &trgep7[i - 1], &srfve7[i * 3 - 3]);
+
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 487088 /* "SUBSLR SPOINT" */, 13, &spoin7[i * 3 - 3], __text + 1192 /* "=" */, 1, &spoin7[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 487104 /* "SUBSLR TRGEPC" */, 13, &trgep7[i - 1], __text + 1192 /* "=" */, 1, &trgep7[ci - 1], Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 487120 /* "SUBSLR SRFVEC" */, 13, &srfve7[i * 3 - 3], __text + 1192 /* "=" */, 1, &srfve7[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+
+            //
+            // -----------------------------------------------------------
+            //
+            _T_CTRBEQF_core();
+
+            _SpiceLib.SUBSOL(__text + 487040 /* "Near point" */, 10, body1, 36, &et, __text + 5248 /* "NONE" */, 4, body3, 36, &spoin8[i * 3 - 3]);
+
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 487136 /* "SUBSOL SPOINT" */, 13, &spoin8[i * 3 - 3], __text + 1192 /* "=" */, 1, &spoin8[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _SpiceLib.VPACK(&radii[i * 3 - 3], &radii[i * 3 - 2], &radii[i * 3 - 1], &istate[0]);
-            _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &istate[3]);
+            _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &istate[3]);
 
             _T_CTRBEQF_core();
 
-            _SpiceLib.XFMSTA(istate, _text + 217800 /* "RECTANGULAR" */, 11, _text + 174600 /* "PLANETOGRAPHIC" */, 14, body1, 36, &ostate[i * 6 - 6]);
+            _SpiceLib.XFMSTA(istate, __text + 217800 /* "RECTANGULAR" */, 11, __text + 174600 /* "PLANETOGRAPHIC" */, 14, body1, 36, &ostate[i * 6 - 6]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 487152 /* "XFMSTA OSTATE" */, 13, &ostate[i * 6 - 6], _text + 1192 /* "=" */, 1, &ostate[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 487152 /* "XFMSTA OSTATE" */, 13, &ostate[i * 6 - 6], __text + 1192 /* "=" */, 1, &ostate[ci * 6 - 6], Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
             //
             _T_CTRBEQF_core();
 
-            _SpiceLib.GETFVN(body1, 36, Arg(&_i1, room), fovshp + (i - 1) * 36, 36, fovfrm + (i - 1) * 36, 36, &fovbs[i * 3 - 3], &nbnd[i - 1], &fovbnd[i * 3 - 3]);
+            _SpiceLib.GETFVN(body1, 36, Arg(&__i1, room), fovshp + (i - 1) * 36, 36, fovfrm + (i - 1) * 36, 36, &fovbs[i * 3 - 3], &nbnd[i - 1], &fovbnd[i * 3 - 3]);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 487168 /* "GETFVN SHAPE" */, 12, fovshp + (i - 1) * 36, 36, _text + 1192 /* "=" */, 1, fovshp + (ci - 1) * 36, 36, ok);
-            _TestUtil._CHCKSC_core(_text + 487184 /* "GETFVN FRAME" */, 12, fovfrm + (i - 1) * 36, 36, _text + 1192 /* "=" */, 1, fovfrm + (ci - 1) * 36, 36, ok);
-            _TestUtil._CHCKSI_core(_text + 487200 /* "GETFVN N" */, 8, &nbnd[i - 1], _text + 1192 /* "=" */, 1, &nbnd[ci - 1], Arg(&_i1, 0), ok);
-            _TestUtil._CHCKAD_core(_text + 487216 /* "GETFVN BORESIGHT" */, 16, &fovbs[i * 3 - 3], _text + 1192 /* "=" */, 1, &fovbs[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 487240 /* "GETFVN BOUNDS" */, 13, &fovbnd[i * 3 - 3], _text + 1192 /* "=" */, 1, &fovbnd[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 487168 /* "GETFVN SHAPE" */, 12, fovshp + (i - 1) * 36, 36, __text + 1192 /* "=" */, 1, fovshp + (ci - 1) * 36, 36, ok);
+            _TestUtil._CHCKSC_core(__text + 487184 /* "GETFVN FRAME" */, 12, fovfrm + (i - 1) * 36, 36, __text + 1192 /* "=" */, 1, fovfrm + (ci - 1) * 36, 36, ok);
+            _TestUtil._CHCKSI_core(__text + 487200 /* "GETFVN N" */, 8, &nbnd[i - 1], __text + 1192 /* "=" */, 1, &nbnd[ci - 1], Arg(&__i1, 0), ok);
+            _TestUtil._CHCKAD_core(__text + 487216 /* "GETFVN BORESIGHT" */, 16, &fovbs[i * 3 - 3], __text + 1192 /* "=" */, 1, &fovbs[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 487240 /* "GETFVN BOUNDS" */, 13, &fovbnd[i * 3 - 3], __text + 1192 /* "=" */, 1, &fovbnd[ci * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         }
 
         //
         // Clean up.
         //
-        _TestUtil.KILFIL(_text + 485704 /* "spkfun.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 485720 /* "spkfun.ker" */, 10);
+        _TestUtil.KILFIL(__text + 485704 /* "spkfun.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 485720 /* "spkfun.ker" */, 10);
 
         //
         // This is good enough for now.
@@ -951,14 +951,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZBODS2C_scoped(int* ok)
     {
         // F_ZZBODS2C called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZBODS2C_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

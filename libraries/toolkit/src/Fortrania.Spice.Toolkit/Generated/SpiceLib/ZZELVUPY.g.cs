@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZELVUPY()
     {
-        byte* _state = _stateMemory.Allocate(240024);
-        _state_ZZELVUPY = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(240024);
+        _state_ZZELVUPY = __state;
+        return __state;
     }
 
     // $Procedure      ZZELVUPY ( Is ellipse in polygonal field of view? )
@@ -355,63 +355,63 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxfov = 10000;
-        byte* _state = _state_ZZELVUPY;
-        if (_state == null)
+        byte* __state = _state_ZZELVUPY;
+        if (__state == null)
         {
-            _state = _load_ZZELVUPY();
+            __state = _load_ZZELVUPY();
         }
-        double* origin = (double*)(_state + 0);
-        double* work = (double*)(_state + 24);
-        byte* _locals = _region.Start + 712;
+        double* origin = (double*)(__state + 0);
+        double* work = (double*)(__state + 24);
+        byte* __locals = _region.Start + 712;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2464];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2464];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals + 624;
+        byte* errmsg = __locals + 624;
         double a = 0;
-        double* apex = (double*)_locals;
+        double* apex = (double*)__locals;
         double asep = 0;
         double b = 0;
-        double* center = (double*)(_locals + 24);
+        double* center = (double*)(__locals + 24);
         double consep = 0;
-        double* cp = (double*)(_locals + 48);
-        double* ctrvec = (double*)(_locals + 72);
+        double* cp = (double*)(__locals + 48);
+        double* ctrvec = (double*)(__locals + 72);
         double d = 0;
         double easize = 0;
-        double* ebsctr = (double*)(_locals + 96);
-        double* edge1 = (double*)(_locals + 120);
-        double* edge2 = (double*)(_locals + 144);
-        double* ellscl = (double*)(_locals + 168);
-        double* eplane = (double*)(_locals + 240);
-        double* fovpln = (double*)(_locals + 272);
-        double* gv1 = (double*)(_locals + 304);
-        double* gv2 = (double*)(_locals + 328);
+        double* ebsctr = (double*)(__locals + 96);
+        double* edge1 = (double*)(__locals + 120);
+        double* edge2 = (double*)(__locals + 144);
+        double* ellscl = (double*)(__locals + 168);
+        double* eplane = (double*)(__locals + 240);
+        double* fovpln = (double*)(__locals + 272);
+        double* gv1 = (double*)(__locals + 304);
+        double* gv2 = (double*)(__locals + 328);
         double hafedg = 0;
         double hafsec = 0;
-        double* offset = (double*)(_locals + 352);
+        double* offset = (double*)(__locals + 352);
         double pasize = 0;
-        double* plane = (double*)(_locals + 376);
+        double* plane = (double*)(__locals + 376);
         double scale = 0;
-        double* smajor = (double*)(_locals + 408);
-        double* sminor = (double*)(_locals + 432);
-        double* vbsctr = (double*)(_locals + 456);
-        double* vtemp = (double*)(_locals + 480);
-        double* vxpt1 = (double*)(_locals + 504);
-        double* vxpt2 = (double*)(_locals + 528);
+        double* smajor = (double*)(__locals + 408);
+        double* sminor = (double*)(__locals + 432);
+        double* vbsctr = (double*)(__locals + 456);
+        double* vtemp = (double*)(__locals + 480);
+        double* vxpt1 = (double*)(__locals + 504);
+        double* vxpt2 = (double*)(__locals + 528);
         double x = 0;
-        double* xpt = (double*)(_locals + 552);
-        double* xpt1 = (double*)(_locals + 576);
-        double* xpt2 = (double*)(_locals + 600);
+        double* xpt = (double*)(__locals + 552);
+        double* xpt1 = (double*)(__locals + 576);
+        double* xpt2 = (double*)(__locals + 600);
         double y = 0;
         int i = 0;
         int j = 0;
         int nxpts = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
         if (RETURN())
@@ -420,7 +420,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 197880 /* "ZZELVUPY" */, 8);
+        _CHKIN_core(__text + 197880 /* "ZZELVUPY" */, 8);
 
         //
         // We start out by checking the inputs.
@@ -464,11 +464,11 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(smajor) || VZERO(sminor))
         {
-            SETMSG(_text + 197896 /* "Input ellipse has semi-major axis length # and semi-minor axis length #.  Both vectors are required to be non-zero." */, 115);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, VNORM(smajor)));
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, VNORM(sminor)));
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+            SETMSG(__text + 197896 /* "Input ellipse has semi-major axis length # and semi-minor axis length #.  Both vectors are required to be non-zero." */, 115);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, VNORM(smajor)));
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, VNORM(sminor)));
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
             *found = found_value;
             return;
         }
@@ -503,9 +503,9 @@ public unsafe partial class SpiceLib
 
         if (b == 0.0)
         {
-            SETMSG(_text + 198016 /* "Scaled ellipse's semi-minor axis length = 0." */, 44);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+            SETMSG(__text + 198016 /* "Scaled ellipse's semi-minor axis length = 0." */, 44);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
             *found = found_value;
             return;
         }
@@ -517,9 +517,9 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(axis))
         {
-            SETMSG(_text + 198064 /* "The pyramid's axis the zero vector." */, 35);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+            SETMSG(__text + 198064 /* "The pyramid's axis the zero vector." */, 35);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
             *found = found_value;
             return;
         }
@@ -529,10 +529,10 @@ public unsafe partial class SpiceLib
         //
         if (*n < 3)
         {
-            SETMSG(_text + 198104 /* "The number of boundary vectors was #; this number must be at least 3." */, 69);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+            SETMSG(__text + 198104 /* "The number of boundary vectors was #; this number must be at least 3." */, 69);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
             *found = found_value;
             return;
         }
@@ -542,11 +542,11 @@ public unsafe partial class SpiceLib
         //
         if (*n > maxfov)
         {
-            SETMSG(_text + 198176 /* "The number of boundary vectors was #; this number must not exceed #." */, 68);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxfov));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+            SETMSG(__text + 198176 /* "The number of boundary vectors was #; this number must not exceed #." */, 68);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxfov));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
             *found = found_value;
             return;
         }
@@ -569,8 +569,8 @@ public unsafe partial class SpiceLib
         //
         pasize = 0.0;
 
-        int _last2 = *n;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = *n;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // Each boundary vector must have angular separation from the
@@ -582,11 +582,11 @@ public unsafe partial class SpiceLib
 
             if (asep >= PI() / 2)
             {
-                SETMSG(_text + 198248 /* "The angular separation of boundary vector # from the axis is #. This number must less than pi/2." */, 96);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &asep);
-                SIGERR(_text + 198352 /* "SPICE(INVALIDFOV)" */, 17);
-                _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+                SETMSG(__text + 198248 /* "The angular separation of boundary vector # from the axis is #. This number must less than pi/2." */, 96);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &asep);
+                SIGERR(__text + 198352 /* "SPICE(INVALIDFOV)" */, 17);
+                _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
                 *found = found_value;
                 return;
             }
@@ -616,26 +616,26 @@ public unsafe partial class SpiceLib
                 //
                 if (VZERO(&bounds[j * 3 - 3]) || VZERO(&bounds[i * 3 - 3]))
                 {
-                    Assign(errmsg, 1840, _text + 198376 /* "The # boundary vector is the zero vector." */, 41);
+                    Assign(errmsg, 1840, __text + 198376 /* "The # boundary vector is the zero vector." */, 41);
 
                     if (VZERO(&bounds[i * 3 - 3]))
                     {
                         j = i;
                     }
 
-                    _REPMOT_core(errmsg, 1840, _text + 992 /* "#" */, 1, &j, _text + 104 /* "L" */, 1, errmsg, 1840);
+                    _REPMOT_core(errmsg, 1840, __text + 992 /* "#" */, 1, &j, __text + 104 /* "L" */, 1, errmsg, 1840);
                     SETMSG(errmsg, 1840);
-                    SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+                    SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
                 }
                 else
                 {
-                    SETMSG(_text + 198424 /* "The angular separation of boundary vector # from vector # is 0.This number must be positive." */, 92);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                    SIGERR(_text + 198352 /* "SPICE(INVALIDFOV)" */, 17);
+                    SETMSG(__text + 198424 /* "The angular separation of boundary vector # from vector # is 0.This number must be positive." */, 92);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                    SIGERR(__text + 198352 /* "SPICE(INVALIDFOV)" */, 17);
                 }
 
-                _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+                _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
                 *found = found_value;
                 return;
             }
@@ -680,7 +680,7 @@ public unsafe partial class SpiceLib
 
             if (consep > 0.0)
             {
-                _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+                _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
                 *found = found_value;
                 return;
             }
@@ -712,8 +712,8 @@ public unsafe partial class SpiceLib
             // Create the planar FOV boundary using the intersections
             // of the FOV boundary vectors with FOVPLN.
             //
-            int _last3 = *n;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = *n;
+            for (i = 1; i <= __last3; i += 1)
             {
                 _INRYPL_core(origin, &bounds[i * 3 - 3], fovpln, &nxpts, &work[i * 3 - 3]);
 
@@ -723,11 +723,11 @@ public unsafe partial class SpiceLib
                 //
                 if (nxpts != 1)
                 {
-                    SETMSG(_text + 198520 /* "NXPTS = # for boundary vector #/FOV plane intersection." */, 55);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &nxpts);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+                    SETMSG(__text + 198520 /* "NXPTS = # for boundary vector #/FOV plane intersection." */, 55);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &nxpts);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
                     *found = found_value;
                     return;
                 }
@@ -747,7 +747,7 @@ public unsafe partial class SpiceLib
                 //
                 found_value = 1;
 
-                _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+                _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
                 *found = found_value;
                 return;
             }
@@ -813,7 +813,7 @@ public unsafe partial class SpiceLib
                 //
                 found_value = 1;
 
-                _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+                _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
                 *found = found_value;
                 return;
             }
@@ -877,7 +877,7 @@ public unsafe partial class SpiceLib
                 // Let EBSCTR ("pyramid edge bisector") be a bisector of the
                 // sector bounded by EDGE1 and EDGE2.
                 //
-                VLCOM(Arg(&_d1, 0.5), edge1, Arg(&_d2, 0.5), edge2, ebsctr);
+                VLCOM(Arg(&__d1, 0.5), edge1, Arg(&__d2, 0.5), edge2, ebsctr);
 
                 //
                 // Let HAFEDG be half of the angular measure of this sector.
@@ -914,7 +914,7 @@ public unsafe partial class SpiceLib
                 // Let VBSCTR ("VXPT bisector") be a bisector of the sector
                 // bounded by VXPT1 and VXPT2.
                 //
-                VLCOM(Arg(&_d1, 0.5), vxpt1, Arg(&_d2, 0.5), vxpt2, vbsctr);
+                VLCOM(Arg(&__d1, 0.5), vxpt1, Arg(&__d2, 0.5), vxpt2, vbsctr);
 
                 //
                 // Let HAFSEC be half of the angular measure of the sector
@@ -972,7 +972,7 @@ public unsafe partial class SpiceLib
                     //
                     // We've found an intersection.  We're done.
                     //
-                    _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+                    _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
                     *found = found_value;
                     return;
                 }
@@ -990,7 +990,7 @@ public unsafe partial class SpiceLib
         // already been set to .FALSE.
         //
 
-        _CHKOUT_core(_text + 197880 /* "ZZELVUPY" */, 8);
+        _CHKOUT_core(__text + 197880 /* "ZZELVUPY" */, 8);
         *found = found_value;
         return;
     }
@@ -999,14 +999,14 @@ public unsafe partial class SpiceLib
     private void _ZZELVUPY_scoped(double* ellips, double* vertex, double* axis, int* n, double* bounds, int* found)
     {
         // ZZELVUPY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZELVUPY_core(ellips, vertex, axis, n, bounds, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

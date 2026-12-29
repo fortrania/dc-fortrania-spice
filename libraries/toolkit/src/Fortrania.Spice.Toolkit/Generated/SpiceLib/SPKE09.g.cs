@@ -258,18 +258,18 @@ public unsafe partial class SpiceLib
 
 
         const int statsz = 6;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1584];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1584];
+            __locals = __onStack;
         }
-        double* locrec = (double*)_locals;
+        double* locrec = (double*)__locals;
         int i = 0;
         int n = 0;
         int xstart = 0;
         int ystart = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Discovery check-in.
@@ -289,8 +289,8 @@ public unsafe partial class SpiceLib
         //
         n = Nint(record[0]);
 
-        XPOSEG(&record[1], Arg(&_i1, statsz), &n, locrec);
-        MOVED(locrec, Arg(&_i1, statsz * n), &record[1]);
+        XPOSEG(&record[1], Arg(&__i1, statsz), &n, locrec);
+        MOVED(locrec, Arg(&__i1, statsz * n), &record[1]);
 
         //
         // We interpolate each state component in turn.
@@ -311,14 +311,14 @@ public unsafe partial class SpiceLib
     private void _SPKE09_scoped(double* et, double* record, double* state)
     {
         // SPKE09 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKE09_core(et, record, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -352,17 +352,17 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int n = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* dfdx = (double*)_locals;
-        double* udval = (double*)(_locals + 8);
-        double _d1 = 0;
+        double* dfdx = (double*)__locals;
+        double* udval = (double*)(__locals + 8);
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;
         if (RETURN())
@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 146480 /* "UDDF" */, 4);
+        _CHKIN_core(__text + 146480 /* "UDDF" */, 4);
 
         //
         // Apply a three-point estimation of the derivative for
@@ -384,21 +384,21 @@ public unsafe partial class SpiceLib
         // Evaluate the scalar function at the interval boundaries.
         // Check for a FAILED event.
         //
-        udfunc(_context.SuspendCallScope(udfunc_target), Arg(&_d1, x_value - *dx), &udval[0]);
+        udfunc(_context.SuspendCallScope(udfunc_target), Arg(&__d1, x_value - *dx), &udval[0]);
         _context.ResumeCallScope();
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 146480 /* "UDDF" */, 4);
+            _CHKOUT_core(__text + 146480 /* "UDDF" */, 4);
             return;
         }
 
-        udfunc(_context.SuspendCallScope(udfunc_target), Arg(&_d1, x_value + *dx), &udval[1]);
+        udfunc(_context.SuspendCallScope(udfunc_target), Arg(&__d1, x_value + *dx), &udval[1]);
         _context.ResumeCallScope();
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 146480 /* "UDDF" */, 4);
+            _CHKOUT_core(__text + 146480 /* "UDDF" */, 4);
             return;
         }
 
@@ -409,13 +409,13 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 146480 /* "UDDF" */, 4);
+            _CHKOUT_core(__text + 146480 /* "UDDF" */, 4);
             return;
         }
 
         *deriv = dfdx[0];
 
-        _CHKOUT_core(_text + 146480 /* "UDDF" */, 4);
+        _CHKOUT_core(__text + 146480 /* "UDDF" */, 4);
         return;
     }
 
@@ -423,14 +423,14 @@ public unsafe partial class SpiceLib
     private void _UDDF_scoped(delegate*<object, double*, double*, void> udfunc, object udfunc_target, double* x, double* dx, double* deriv)
     {
         // UDDF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _UDDF_core(udfunc, udfunc_target, x, dx, deriv);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

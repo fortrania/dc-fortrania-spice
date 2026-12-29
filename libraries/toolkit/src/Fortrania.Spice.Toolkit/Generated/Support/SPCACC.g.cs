@@ -231,22 +231,22 @@ public unsafe partial class Support
         // number of reserved records which exist.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inteoc = 4;
         const int inteol = 0;
         const int castrt = 2;
         const int mxcrec = 1000;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1512];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* crecrd = _locals + 255;
-        byte* eocmrk = _locals + 1255;
-        byte* eolmrk = _locals + 1256;
-        byte* ifname = _locals + 1257;
+        byte* line = __locals;
+        byte* crecrd = __locals + 255;
+        byte* eocmrk = __locals + 1255;
+        byte* eolmrk = __locals + 1256;
+        byte* ifname = __locals + 1257;
         int i = 0;
         int j = 0;
         int length = 0;
@@ -264,7 +264,7 @@ public unsafe partial class Support
         int first = 0;
         int last = 0;
         int free = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Initial values
@@ -281,7 +281,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 54992 /* "SPCACC" */, 6);
+            _SpiceLib._CHKIN_core(__text + 54992 /* "SPCACC" */, 6);
         }
 
         //
@@ -301,10 +301,10 @@ public unsafe partial class Support
         //
         if (nlines <= 0)
         {
-            _SpiceLib.SETMSG(_text + 54832 /* "An invalid buffer length was found: #" */, 37);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &nlines);
-            _SpiceLib.SIGERR(_text + 54872 /* "SPICE(NONPOSBUFLENGTH)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 54992 /* "SPCACC" */, 6);
+            _SpiceLib.SETMSG(__text + 54832 /* "An invalid buffer length was found: #" */, 37);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &nlines);
+            _SpiceLib.SIGERR(__text + 54872 /* "SPICE(NONPOSBUFLENGTH)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 54992 /* "SPCACC" */, 6);
             return;
         }
 
@@ -359,15 +359,15 @@ public unsafe partial class Support
         {
             recno = castrt + i;
             _SpiceLib.DAFRCR(dafhdl, &recno, crecrd, 1000);
-            eocpos = _SpiceLib.CPOS(crecrd, 1000, eocmrk, 1, Arg(&_i1, 1));
+            eocpos = _SpiceLib.CPOS(crecrd, 1000, eocmrk, 1, Arg(&__i1, 1));
             i = i + 1;
         }
 
         if ((eocpos == 0) && (nrrecs > 1))
         {
-            _SpiceLib.SETMSG(_text + 54896 /* "End-of-transmission character missing in comment area of binary file." */, 69);
-            _SpiceLib.SIGERR(_text + 54968 /* "SPICE(MISSINGEOT)" */, 17);
-            _SpiceLib._CHKOUT_core(_text + 54992 /* "SPCACC" */, 6);
+            _SpiceLib.SETMSG(__text + 54896 /* "End-of-transmission character missing in comment area of binary file." */, 69);
+            _SpiceLib.SIGERR(__text + 54968 /* "SPICE(MISSINGEOT)" */, 17);
+            _SpiceLib._CHKOUT_core(__text + 54992 /* "SPCACC" */, 6);
             return;
         }
 
@@ -436,7 +436,7 @@ public unsafe partial class Support
         {
             recno = castrt;
             curpos = 0;
-            Assign(crecrd, 1000, _text + 48 /* " " */, 1);
+            Assign(crecrd, 1000, __text + 48 /* " " */, 1);
         }
         else
         {
@@ -447,7 +447,7 @@ public unsafe partial class Support
             // Find the end of comment marker again. This is really not
             // necessary, but it is here to localize all the info needed.
             //
-            eocpos = _SpiceLib.CPOS(crecrd, 1000, eocmrk, 1, Arg(&_i1, 1));
+            eocpos = _SpiceLib.CPOS(crecrd, 1000, eocmrk, 1, Arg(&__i1, 1));
 
             //
             // Set the current record position
@@ -482,7 +482,7 @@ public unsafe partial class Support
                     _SpiceLib.DAFWCR(dafhdl, &recno, crecrd, 1000);
                     recno = recno + 1;
                     curpos = 0;
-                    Assign(crecrd, 1000, _text + 48 /* " " */, 1);
+                    Assign(crecrd, 1000, __text + 48 /* " " */, 1);
                 }
             }
 
@@ -497,7 +497,7 @@ public unsafe partial class Support
                 _SpiceLib.DAFWCR(dafhdl, &recno, crecrd, 1000);
                 recno = recno + 1;
                 curpos = 0;
-                Assign(crecrd, 1000, _text + 48 /* " " */, 1);
+                Assign(crecrd, 1000, __text + 48 /* " " */, 1);
             }
             curpos = curpos + 1;
             *(crecrd + curpos - 1) = *eolmrk;
@@ -513,14 +513,14 @@ public unsafe partial class Support
             _SpiceLib.DAFWCR(dafhdl, &recno, crecrd, 1000);
             recno = recno + 1;
             curpos = 0;
-            Assign(crecrd, 1000, _text + 48 /* " " */, 1);
+            Assign(crecrd, 1000, __text + 48 /* " " */, 1);
         }
 
         curpos = curpos + 1;
         *(crecrd + curpos - 1) = *eocmrk;
         _SpiceLib.DAFWCR(dafhdl, &recno, crecrd, 1000);
 
-        _SpiceLib._CHKOUT_core(_text + 54992 /* "SPCACC" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 54992 /* "SPCACC" */, 6);
         return;
     }
 
@@ -528,14 +528,14 @@ public unsafe partial class Support
     private void _SPCACC_scoped(int* dafhdl, byte* buffer, int buffer_len)
     {
         // SPCACC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPCACC_core(dafhdl, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

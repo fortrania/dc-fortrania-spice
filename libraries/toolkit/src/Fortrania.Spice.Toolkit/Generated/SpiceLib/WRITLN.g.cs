@@ -366,7 +366,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
 
         //
@@ -374,9 +374,9 @@ public unsafe partial class SpiceLib
         // between a text file and the standard output unit, so no leading
         // vertical spacing character is required.
         //
-        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRITLN.Value, *unit, "(A)"u8);
-        _writer1.Write(line, RTRIM(line, line_len));
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRITLN.Value, *unit, "(A)"u8);
+        __writer1.Write(line, RTRIM(line, line_len));
+        iostat = __writer1.End();
 
         //
         // Check to see if we got a write error, and signal it if we did.
@@ -384,12 +384,12 @@ public unsafe partial class SpiceLib
         //
         if (iostat != 0)
         {
-            CHKIN(_text + 149224 /* "WRITLN" */, 6);
-            SETMSG(_text + 149232 /* "Error Writing to file: #. IOSTAT = #." */, 37);
-            ERRFNM(_text + 992 /* "#" */, 1, unit);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            CHKOUT(_text + 149224 /* "WRITLN" */, 6);
+            CHKIN(__text + 149224 /* "WRITLN" */, 6);
+            SETMSG(__text + 149232 /* "Error Writing to file: #. IOSTAT = #." */, 37);
+            ERRFNM(__text + 992 /* "#" */, 1, unit);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            CHKOUT(__text + 149224 /* "WRITLN" */, 6);
             return;
         }
 
@@ -400,14 +400,14 @@ public unsafe partial class SpiceLib
     private void _WRITLN_scoped(byte* line, int line_len, int* unit)
     {
         // WRITLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRITLN_core(line, line_len, unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

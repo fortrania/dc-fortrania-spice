@@ -152,26 +152,26 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int large = 1000;
         const int small = 10;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1264;
+        byte* __large = _region.Start + 1264;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[320000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[320000];
+            __large = __largeOnStack;
         }
-        byte* title = _locals;
-        byte* array0 = _large;
-        byte* array1 = _large + 80000;
-        byte* work = _large + 160000;
-        byte* xarray = _large + 240000;
+        byte* title = __locals;
+        byte* array0 = __large;
+        byte* array1 = __large + 80000;
+        byte* work = __large + 160000;
+        byte* xarray = __large + 240000;
         int i = 0;
         int locm = 0;
         int locn = 0;
@@ -179,10 +179,10 @@ public unsafe partial class TSpiceMain
         int n = 0;
         int size = 0;
         int start = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Saved values
@@ -195,17 +195,17 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 386584 /* "F_SWAPAC" */, 8);
+        _TestUtil.TOPEN(__text + 386584 /* "F_SWAPAC" */, 8);
 
         //
         // We'll do an exhaustive set of tests on a small array.
         //
-        _SpiceLib.CLEARC(Arg(&_i1, large), array0, 80);
+        _SpiceLib.CLEARC(Arg(&__i1, large), array0, 80);
 
         size = small;
 
-        int _last1 = size;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = size;
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.INTSTR(&i, array0 + (i - 1) * 80, 80);
         }
@@ -213,39 +213,39 @@ public unsafe partial class TSpiceMain
         //
         // LOCN is the start of the "upper" slice.
         //
-        int _last2 = size;
-        for (locn = 1; locn <= _last2; locn += 1)
+        int __last2 = size;
+        for (locn = 1; locn <= __last2; locn += 1)
         {
             //
             // N is the size of the upper slice.
             //
-            int _last3 = size - locn + 1;
-            for (n = 0; n <= _last3; n += 1)
+            int __last3 = size - locn + 1;
+            for (n = 0; n <= __last3; n += 1)
             {
                 //
                 // LOCM is the start of the "lower" slice.
                 //
                 start = locn + Math.Max(1, n);
 
-                int _last4 = size;
-                for (locm = start; locm <= _last4; locm += 1)
+                int __last4 = size;
+                for (locm = start; locm <= __last4; locm += 1)
                 {
                     //
                     // M is the size of the lower slice.
                     //
-                    int _last5 = size - locm + 1;
-                    for (m = 0; m <= _last5; m += 1)
+                    int __last5 = size - locm + 1;
+                    for (m = 0; m <= __last5; m += 1)
                     {
                         //
                         // --- Case: ------------------------------------------------------
                         //
-                        Assign(title, 240, _text + 386600 /* "Case: N = #; LOCN = #; M = #; LOCM = #." */, 39);
+                        Assign(title, 240, __text + 386600 /* "Case: N = #; LOCN = #; M = #; LOCM = #." */, 39);
 
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &n, title, 240);
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &locn, title, 240);
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &m, title, 240);
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &locm, title, 240);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &n, title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &locn, title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &m, title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &locm, title, 240);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         _TestUtil.TCASE(title, 240);
 
@@ -260,7 +260,7 @@ public unsafe partial class TSpiceMain
                         // and M.
                         //
                         _SpiceLib.SWAPAC(&n, &locn, &m, &locm, array1, 80);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Produce our expected array.
@@ -270,13 +270,13 @@ public unsafe partial class TSpiceMain
                         //
                         // Test our results.
                         //
-                        int _last6 = size;
-                        for (i = 1; i <= _last6; i += 1)
+                        int __last6 = size;
+                        for (i = 1; i <= __last6; i += 1)
                         {
-                            Assign(title, 240, _text + 386640 /* "swapped array element # (0)" */, 27);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+                            Assign(title, 240, __text + 386640 /* "swapped array element # (0)" */, 27);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
 
-                            _TestUtil._CHCKSC_core(title, 240, array1 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, xarray + (i - 1) * 80, 80, ok);
+                            _TestUtil._CHCKSC_core(title, 240, array1 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, xarray + (i - 1) * 80, 80, ok);
                         }
 
                         //
@@ -291,7 +291,7 @@ public unsafe partial class TSpiceMain
                         // and M.
                         //
                         _SpiceLib.SWAPAC(&m, &locm, &n, &locn, array1, 80);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Produce our expected array.
@@ -301,13 +301,13 @@ public unsafe partial class TSpiceMain
                         //
                         // Test our results.
                         //
-                        int _last7 = size;
-                        for (i = 1; i <= _last7; i += 1)
+                        int __last7 = size;
+                        for (i = 1; i <= __last7; i += 1)
                         {
-                            Assign(title, 240, _text + 386672 /* "swapped array element # (1)" */, 27);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+                            Assign(title, 240, __text + 386672 /* "swapped array element # (1)" */, 27);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
 
-                            _TestUtil._CHCKSC_core(title, 240, array1 + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, xarray + (i - 1) * 80, 80, ok);
+                            _TestUtil._CHCKSC_core(title, 240, array1 + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, xarray + (i - 1) * 80, 80, ok);
                         }
                     }
                 }
@@ -320,38 +320,38 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 386704 /* "SWAPAC: overlapping array slices." */, 33);
+        _TestUtil.TCASE(__text + 386704 /* "SWAPAC: overlapping array slices." */, 33);
 
-        _SpiceLib.SWAPAC(Arg(&_i1, 2), Arg(&_i2, 1), Arg(&_i3, 2), Arg(&_i4, 1), array1, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 386744 /* "SPICE(NOTDISTINCT)" */, 18, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 386768 /* "SWAPAC: non-positive value of LOCN, LOCM" */, 40);
-
-        _SpiceLib.SWAPAC(Arg(&_i1, 2), Arg(&_i2, 0), Arg(&_i3, 2), Arg(&_i4, 1), array1, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
-
-        _SpiceLib.SWAPAC(Arg(&_i1, 2), Arg(&_i2, -1), Arg(&_i3, 2), Arg(&_i4, 1), array1, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
-
-        _SpiceLib.SWAPAC(Arg(&_i1, 2), Arg(&_i2, 1), Arg(&_i3, 2), Arg(&_i4, -1), array1, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
-
-        _SpiceLib.SWAPAC(Arg(&_i1, 2), Arg(&_i2, 1), Arg(&_i3, 2), Arg(&_i4, 0), array1, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _SpiceLib.SWAPAC(Arg(&__i1, 2), Arg(&__i2, 1), Arg(&__i3, 2), Arg(&__i4, 1), array1, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 386744 /* "SPICE(NOTDISTINCT)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 386816 /* "SWAPAC: Negative value of N, M" */, 30);
+        _TestUtil.TCASE(__text + 386768 /* "SWAPAC: non-positive value of LOCN, LOCM" */, 40);
 
-        _SpiceLib.SWAPAC(Arg(&_i1, -2), Arg(&_i2, 0), Arg(&_i3, 2), Arg(&_i4, 1), array1, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
+        _SpiceLib.SWAPAC(Arg(&__i1, 2), Arg(&__i2, 0), Arg(&__i3, 2), Arg(&__i4, 1), array1, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
 
-        _SpiceLib.SWAPAC(Arg(&_i1, 2), Arg(&_i2, 0), Arg(&_i3, -2), Arg(&_i4, 1), array1, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
+        _SpiceLib.SWAPAC(Arg(&__i1, 2), Arg(&__i2, -1), Arg(&__i3, 2), Arg(&__i4, 1), array1, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+
+        _SpiceLib.SWAPAC(Arg(&__i1, 2), Arg(&__i2, 1), Arg(&__i3, 2), Arg(&__i4, -1), array1, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+
+        _SpiceLib.SWAPAC(Arg(&__i1, 2), Arg(&__i2, 1), Arg(&__i3, 2), Arg(&__i4, 0), array1, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 386816 /* "SWAPAC: Negative value of N, M" */, 30);
+
+        _SpiceLib.SWAPAC(Arg(&__i1, -2), Arg(&__i2, 0), Arg(&__i3, 2), Arg(&__i4, 1), array1, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
+
+        _SpiceLib.SWAPAC(Arg(&__i1, 2), Arg(&__i2, 0), Arg(&__i3, -2), Arg(&__i4, 1), array1, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
 
         //
         // Close out the test family.
@@ -364,14 +364,14 @@ public unsafe partial class TSpiceMain
     private void _F_SWAPAC_scoped(int* ok)
     {
         // F_SWAPAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SWAPAC_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

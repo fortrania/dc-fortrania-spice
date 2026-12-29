@@ -158,49 +158,49 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int isize = 25;
         const int dsize = 100;
         const int csize = 10;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3584];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3584];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4608;
+        byte* __large = _region.Start + 4608;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[1600];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[1600];
+            __large = __largeOnStack;
         }
-        byte* carray = _locals + 1100;
-        byte* c2arry = _locals + 1900;
-        byte* label = _locals + 2700;
-        byte* xcarry = _locals + 2780;
-        double* darray = (double*)_locals;
-        double* d2arry = (double*)_large;
-        double* xdarry = (double*)(_large + 800);
+        byte* carray = __locals + 1100;
+        byte* c2arry = __locals + 1900;
+        byte* label = __locals + 2700;
+        byte* xcarry = __locals + 2780;
+        double* darray = (double*)__locals;
+        double* d2arry = (double*)__large;
+        double* xdarry = (double*)(__large + 800);
         int i = 0;
-        int* iarray = (int*)(_locals + 800);
-        int* i2arry = (int*)(_locals + 900);
+        int* iarray = (int*)(__locals + 800);
+        int* i2arry = (int*)(__locals + 900);
         int j = 0;
         int q = 0;
         int r = 0;
-        int* xiarry = (int*)(_locals + 1000);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int* xiarry = (int*)(__locals + 1000);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 103160 /* "F_CYIP" */, 6);
+        _TestUtil.TOPEN(__text + 103160 /* "F_CYIP" */, 6);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103168 /* "Test CYAIIP:  cycle forward." */, 28);
+        _TestUtil.TCASE(__text + 103168 /* "Test CYAIIP:  cycle forward." */, 28);
 
         for (i = 1; i <= isize; i += 1)
         {
@@ -212,31 +212,31 @@ public unsafe partial class TSpiceMain
             //
             // Use CYCLAI to find the expected result.
             //
-            _SpiceLib.CYCLAI(iarray, Arg(&_i1, isize), _text + 103200 /* "F" */, 1, &i, xiarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAI(iarray, Arg(&__i1, isize), __text + 103200 /* "F" */, 1, &i, xiarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Also cycle the array in place.
             //
-            _SpiceLib.MOVEI(iarray, Arg(&_i1, isize), i2arry);
+            _SpiceLib.MOVEI(iarray, Arg(&__i1, isize), i2arry);
 
-            _SpiceLib.CYAIIP(Arg(&_i1, isize), _text + 103200 /* "F" */, 1, &i, i2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYAIIP(Arg(&__i1, isize), __text + 103200 /* "F" */, 1, &i, i2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
 
             //
             // Just to be careful, let's test CYCLAI itself.  Create
             // the expected result of cycling the array forward by I.
             //
-            _SpiceLib.CLEARI(Arg(&_i1, isize), i2arry);
+            _SpiceLib.CLEARI(Arg(&__i1, isize), i2arry);
 
             for (j = 1; j <= isize; j += 1)
             {
                 //
                 // Find the target location of the Jth element of IARRAY.
                 //
-                _SpiceLib.RMAINI(Arg(&_i1, j + i), Arg(&_i2, isize), &q, &r);
+                _SpiceLib.RMAINI(Arg(&__i1, j + i), Arg(&__i2, isize), &q, &r);
 
                 if (r == 0)
                 {
@@ -246,61 +246,61 @@ public unsafe partial class TSpiceMain
                 i2arry[r - 1] = iarray[j - 1];
             }
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
 
             //
             // Cycle backward by -I as well.
             //
-            _SpiceLib.CYCLAI(iarray, Arg(&_i1, isize), _text + 11960 /* "B" */, 1, Arg(&_i2, -i), xiarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAI(iarray, Arg(&__i1, isize), __text + 11960 /* "B" */, 1, Arg(&__i2, -i), xiarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
 
             //
             // Cycle in the opposite direction using a negative count.
             //
-            _SpiceLib.MOVEI(iarray, Arg(&_i1, isize), i2arry);
-            _SpiceLib.CYAIIP(Arg(&_i1, isize), _text + 11960 /* "B" */, 1, Arg(&_i2, -i), i2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.MOVEI(iarray, Arg(&__i1, isize), i2arry);
+            _SpiceLib.CYAIIP(Arg(&__i1, isize), __text + 11960 /* "B" */, 1, Arg(&__i2, -i), i2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103216 /* "Test CYAIIP:  cycle backward." */, 29);
+        _TestUtil.TCASE(__text + 103216 /* "Test CYAIIP:  cycle backward." */, 29);
 
         for (i = 1; i <= 2 * isize; i += 1)
         {
             //
             // Use CYCLAI to find the expected result.
             //
-            _SpiceLib.CYCLAI(iarray, Arg(&_i1, isize), _text + 11960 /* "B" */, 1, &i, xiarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAI(iarray, Arg(&__i1, isize), __text + 11960 /* "B" */, 1, &i, xiarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Also cycle the array in place.
             //
-            _SpiceLib.MOVEI(iarray, Arg(&_i1, isize), i2arry);
+            _SpiceLib.MOVEI(iarray, Arg(&__i1, isize), i2arry);
 
-            _SpiceLib.CYAIIP(Arg(&_i1, isize), _text + 11960 /* "B" */, 1, &i, i2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYAIIP(Arg(&__i1, isize), __text + 11960 /* "B" */, 1, &i, i2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
 
             //
             // Just to be careful, let's test CYCLAI itself.  Create
             // the expected result of cycling the array backward by I.
             //
-            _SpiceLib.CLEARI(Arg(&_i1, isize), i2arry);
+            _SpiceLib.CLEARI(Arg(&__i1, isize), i2arry);
 
             for (j = 1; j <= isize; j += 1)
             {
                 //
                 // Find the target location of the Jth element of IARRAY.
                 //
-                _SpiceLib.RMAINI(Arg(&_i1, j - i), Arg(&_i2, isize), &q, &r);
+                _SpiceLib.RMAINI(Arg(&__i1, j - i), Arg(&__i2, isize), &q, &r);
 
                 if (r == 0)
                 {
@@ -310,24 +310,24 @@ public unsafe partial class TSpiceMain
                 i2arry[r - 1] = iarray[j - 1];
             }
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
 
             //
             // Cycle forward by -I as well.
             //
-            _SpiceLib.CYCLAI(iarray, Arg(&_i1, isize), _text + 103200 /* "F" */, 1, Arg(&_i2, -i), xiarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAI(iarray, Arg(&__i1, isize), __text + 103200 /* "F" */, 1, Arg(&__i2, -i), xiarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
 
             //
             // Cycle in the opposite direction using a negative count.
             //
-            _SpiceLib.MOVEI(iarray, Arg(&_i1, isize), i2arry);
-            _SpiceLib.CYAIIP(Arg(&_i1, isize), _text + 103200 /* "F" */, 1, Arg(&_i2, -i), i2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.MOVEI(iarray, Arg(&__i1, isize), i2arry);
+            _SpiceLib.CYAIIP(Arg(&__i1, isize), __text + 103200 /* "F" */, 1, Arg(&__i2, -i), i2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, xiarry, Arg(&_i1, isize), ok);
+            _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, xiarry, Arg(&__i1, isize), ok);
         }
 
         //
@@ -340,37 +340,37 @@ public unsafe partial class TSpiceMain
         //
         //     Use a negative size.
         //
-        _TestUtil.TCASE(_text + 103248 /* "Error case:  non-positive array size" */, 36);
+        _TestUtil.TCASE(__text + 103248 /* "Error case:  non-positive array size" */, 36);
 
-        _SpiceLib.MOVEI(iarray, Arg(&_i1, isize), i2arry);
+        _SpiceLib.MOVEI(iarray, Arg(&__i1, isize), i2arry);
 
-        _SpiceLib.CYAIIP(Arg(&_i1, -isize), _text + 103200 /* "F" */, 1, Arg(&_i2, -5), i2arry);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CYAIIP(Arg(&__i1, -isize), __text + 103200 /* "F" */, 1, Arg(&__i2, -5), i2arry);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, iarray, Arg(&_i1, isize), ok);
+        _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, iarray, Arg(&__i1, isize), ok);
 
         //
         // Use size zero.
         //
-        _SpiceLib.MOVEI(iarray, Arg(&_i1, isize), i2arry);
+        _SpiceLib.MOVEI(iarray, Arg(&__i1, isize), i2arry);
 
-        _SpiceLib.CYAIIP(Arg(&_i1, 0), _text + 103200 /* "F" */, 1, Arg(&_i2, -5), i2arry);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CYAIIP(Arg(&__i1, 0), __text + 103200 /* "F" */, 1, Arg(&__i2, -5), i2arry);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAI_core(_text + 103208 /* "I2ARRY" */, 6, i2arry, _text + 1192 /* "=" */, 1, iarray, Arg(&_i1, isize), ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 103288 /* "Error case:  invalid direction." */, 31);
-
-        _SpiceLib.CYAIIP(Arg(&_i1, isize), _text + 102152 /* "Z" */, 1, Arg(&_i2, -5), i2arry);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103320 /* "SPICE(INVALIDDIRECTION)" */, 23, ok);
+        _TestUtil._CHCKAI_core(__text + 103208 /* "I2ARRY" */, 6, i2arry, __text + 1192 /* "=" */, 1, iarray, Arg(&__i1, isize), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103344 /* "Test CYADIP:  cycle forward." */, 28);
+        _TestUtil.TCASE(__text + 103288 /* "Error case:  invalid direction." */, 31);
+
+        _SpiceLib.CYAIIP(Arg(&__i1, isize), __text + 102152 /* "Z" */, 1, Arg(&__i2, -5), i2arry);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103320 /* "SPICE(INVALIDDIRECTION)" */, 23, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 103344 /* "Test CYADIP:  cycle forward." */, 28);
 
         for (i = 1; i <= dsize; i += 1)
         {
@@ -382,31 +382,31 @@ public unsafe partial class TSpiceMain
             //
             // Use CYCLAD to find the expected result.
             //
-            _SpiceLib.CYCLAD(darray, Arg(&_i1, dsize), _text + 103200 /* "F" */, 1, &i, xdarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAD(darray, Arg(&__i1, dsize), __text + 103200 /* "F" */, 1, &i, xdarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Also cycle the array in place.
             //
-            _SpiceLib.MOVED(darray, Arg(&_i1, dsize), d2arry);
+            _SpiceLib.MOVED(darray, Arg(&__i1, dsize), d2arry);
 
-            _SpiceLib.CYADIP(Arg(&_i1, dsize), _text + 103200 /* "F" */, 1, &i, d2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYADIP(Arg(&__i1, dsize), __text + 103200 /* "F" */, 1, &i, d2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
             //
             // Just to be careful, let's test CYCLAD itself.  Create
             // the expected result of cycling the array forward by I.
             //
-            _SpiceLib.CLEARD(Arg(&_i1, dsize), d2arry);
+            _SpiceLib.CLEARD(Arg(&__i1, dsize), d2arry);
 
             for (j = 1; j <= dsize; j += 1)
             {
                 //
                 // Find the target location of the Jth element of DARRAY.
                 //
-                _SpiceLib.RMAINI(Arg(&_i1, j + i), Arg(&_i2, dsize), &q, &r);
+                _SpiceLib.RMAINI(Arg(&__i1, j + i), Arg(&__i2, dsize), &q, &r);
 
                 if (r == 0)
                 {
@@ -416,61 +416,61 @@ public unsafe partial class TSpiceMain
                 d2arry[r - 1] = darray[j - 1];
             }
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
             //
             // Cycle backward by -I as well.
             //
-            _SpiceLib.CYCLAD(darray, Arg(&_i1, dsize), _text + 11960 /* "B" */, 1, Arg(&_i2, -i), xdarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAD(darray, Arg(&__i1, dsize), __text + 11960 /* "B" */, 1, Arg(&__i2, -i), xdarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
             //
             // Cycle in the opposite direction using a negative count.
             //
-            _SpiceLib.MOVED(darray, Arg(&_i1, dsize), d2arry);
-            _SpiceLib.CYADIP(Arg(&_i1, dsize), _text + 11960 /* "B" */, 1, Arg(&_i2, -i), d2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.MOVED(darray, Arg(&__i1, dsize), d2arry);
+            _SpiceLib.CYADIP(Arg(&__i1, dsize), __text + 11960 /* "B" */, 1, Arg(&__i2, -i), d2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103384 /* "Test CYADIP:  cycle backward." */, 29);
+        _TestUtil.TCASE(__text + 103384 /* "Test CYADIP:  cycle backward." */, 29);
 
         for (i = 1; i <= 2 * dsize; i += 1)
         {
             //
             // Use CYCLAD to find the expected result.
             //
-            _SpiceLib.CYCLAD(darray, Arg(&_i1, dsize), _text + 11960 /* "B" */, 1, &i, xdarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAD(darray, Arg(&__i1, dsize), __text + 11960 /* "B" */, 1, &i, xdarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Also cycle the array in place.
             //
-            _SpiceLib.MOVED(darray, Arg(&_i1, dsize), d2arry);
+            _SpiceLib.MOVED(darray, Arg(&__i1, dsize), d2arry);
 
-            _SpiceLib.CYADIP(Arg(&_i1, dsize), _text + 11960 /* "B" */, 1, &i, d2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYADIP(Arg(&__i1, dsize), __text + 11960 /* "B" */, 1, &i, d2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
             //
             // Just to be careful, let's test CYCLAD itself.  Create
             // the expected result of cycling the array backward by I.
             //
-            _SpiceLib.CLEARD(Arg(&_i1, dsize), d2arry);
+            _SpiceLib.CLEARD(Arg(&__i1, dsize), d2arry);
 
             for (j = 1; j <= dsize; j += 1)
             {
                 //
                 // Find the target location of the Jth element of DARRAY.
                 //
-                _SpiceLib.RMAINI(Arg(&_i1, j - i), Arg(&_i2, dsize), &q, &r);
+                _SpiceLib.RMAINI(Arg(&__i1, j - i), Arg(&__i2, dsize), &q, &r);
 
                 if (r == 0)
                 {
@@ -480,24 +480,24 @@ public unsafe partial class TSpiceMain
                 d2arry[r - 1] = darray[j - 1];
             }
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
             //
             // Cycle forward by -I as well.
             //
-            _SpiceLib.CYCLAD(darray, Arg(&_i1, dsize), _text + 103200 /* "F" */, 1, Arg(&_i2, -i), xdarry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAD(darray, Arg(&__i1, dsize), __text + 103200 /* "F" */, 1, Arg(&__i2, -i), xdarry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
             //
             // Cycle in the opposite direction using a negative count.
             //
-            _SpiceLib.MOVED(darray, Arg(&_i1, dsize), d2arry);
-            _SpiceLib.CYADIP(Arg(&_i1, dsize), _text + 103200 /* "F" */, 1, Arg(&_i2, -i), d2arry);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.MOVED(darray, Arg(&__i1, dsize), d2arry);
+            _SpiceLib.CYADIP(Arg(&__i1, dsize), __text + 103200 /* "F" */, 1, Arg(&__i2, -i), d2arry);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, xdarry, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, xdarry, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
         }
 
         //
@@ -510,37 +510,37 @@ public unsafe partial class TSpiceMain
         //
         //     Use a negative size.
         //
-        _TestUtil.TCASE(_text + 103248 /* "Error case:  non-positive array size" */, 36);
+        _TestUtil.TCASE(__text + 103248 /* "Error case:  non-positive array size" */, 36);
 
-        _SpiceLib.MOVED(darray, Arg(&_i1, dsize), d2arry);
+        _SpiceLib.MOVED(darray, Arg(&__i1, dsize), d2arry);
 
-        _SpiceLib.CYADIP(Arg(&_i1, -dsize), _text + 103200 /* "F" */, 1, Arg(&_i2, -5), d2arry);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CYADIP(Arg(&__i1, -dsize), __text + 103200 /* "F" */, 1, Arg(&__i2, -5), d2arry);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, darray, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, darray, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
         //
         // Use size zero.
         //
-        _SpiceLib.MOVED(darray, Arg(&_i1, dsize), d2arry);
+        _SpiceLib.MOVED(darray, Arg(&__i1, dsize), d2arry);
 
-        _SpiceLib.CYADIP(Arg(&_i1, 0), _text + 103200 /* "F" */, 1, Arg(&_i2, -5), d2arry);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CYADIP(Arg(&__i1, 0), __text + 103200 /* "F" */, 1, Arg(&__i2, -5), d2arry);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 103376 /* "D2ARRY" */, 6, d2arry, _text + 1192 /* "=" */, 1, darray, Arg(&_i1, dsize), Arg(&_d1, 0.0), ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 103288 /* "Error case:  invalid direction." */, 31);
-
-        _SpiceLib.CYADIP(Arg(&_i1, dsize), _text + 102152 /* "Z" */, 1, Arg(&_i2, -5), d2arry);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103320 /* "SPICE(INVALIDDIRECTION)" */, 23, ok);
+        _TestUtil._CHCKAD_core(__text + 103376 /* "D2ARRY" */, 6, d2arry, __text + 1192 /* "=" */, 1, darray, Arg(&__i1, dsize), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103416 /* "Test CYACIP:  cycle forward." */, 28);
+        _TestUtil.TCASE(__text + 103288 /* "Error case:  invalid direction." */, 31);
+
+        _SpiceLib.CYADIP(Arg(&__i1, dsize), __text + 102152 /* "Z" */, 1, Arg(&__i2, -5), d2arry);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103320 /* "SPICE(INVALIDDIRECTION)" */, 23, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 103416 /* "Test CYACIP:  cycle forward." */, 28);
 
         for (i = 1; i <= csize; i += 1)
         {
@@ -552,36 +552,36 @@ public unsafe partial class TSpiceMain
             //
             // Use CYCLAC to find the expected result.
             //
-            _SpiceLib.CYCLAC(carray, 80, Arg(&_i1, csize), _text + 103200 /* "F" */, 1, &i, xcarry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAC(carray, 80, Arg(&__i1, csize), __text + 103200 /* "F" */, 1, &i, xcarry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Also cycle the array in place.
             //
-            _SpiceLib.MOVEC(carray, 80, Arg(&_i1, csize), c2arry, 80);
+            _SpiceLib.MOVEC(carray, 80, Arg(&__i1, csize), c2arry, 80);
 
-            _SpiceLib.CYACIP(Arg(&_i1, csize), _text + 103200 /* "F" */, 1, &i, c2arry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYACIP(Arg(&__i1, csize), __text + 103200 /* "F" */, 1, &i, c2arry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
 
             //
             // Just to be careful, let's test CYCLAC itself.  Create
             // the expected result of cycling the array forward by I.
             //
-            _SpiceLib.CLEARC(Arg(&_i1, csize), c2arry, 80);
+            _SpiceLib.CLEARC(Arg(&__i1, csize), c2arry, 80);
 
             for (j = 1; j <= csize; j += 1)
             {
                 //
                 // Find the target location of the Jth element of CARRAY.
                 //
-                _SpiceLib.RMAINI(Arg(&_i1, j + i), Arg(&_i2, csize), &q, &r);
+                _SpiceLib.RMAINI(Arg(&__i1, j + i), Arg(&__i2, csize), &q, &r);
 
                 if (r == 0)
                 {
@@ -593,79 +593,79 @@ public unsafe partial class TSpiceMain
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
 
             //
             // Cycle backward by -I as well.
             //
-            _SpiceLib.CYCLAC(carray, 80, Arg(&_i1, csize), _text + 11960 /* "B" */, 1, Arg(&_i2, -i), xcarry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAC(carray, 80, Arg(&__i1, csize), __text + 11960 /* "B" */, 1, Arg(&__i2, -i), xcarry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
 
             //
             // Cycle in the opposite direction using a negative count.
             //
-            _SpiceLib.MOVEC(carray, 80, Arg(&_i1, csize), c2arry, 80);
-            _SpiceLib.CYACIP(Arg(&_i1, csize), _text + 11960 /* "B" */, 1, Arg(&_i2, -i), c2arry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.MOVEC(carray, 80, Arg(&__i1, csize), c2arry, 80);
+            _SpiceLib.CYACIP(Arg(&__i1, csize), __text + 11960 /* "B" */, 1, Arg(&__i2, -i), c2arry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103464 /* "Test CYACIP:  cycle backward." */, 29);
+        _TestUtil.TCASE(__text + 103464 /* "Test CYACIP:  cycle backward." */, 29);
 
         for (i = 1; i <= 2 * csize; i += 1)
         {
             //
             // Use CYCLAC to find the expected result.
             //
-            _SpiceLib.CYCLAC(carray, 80, Arg(&_i1, csize), _text + 11960 /* "B" */, 1, &i, xcarry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAC(carray, 80, Arg(&__i1, csize), __text + 11960 /* "B" */, 1, &i, xcarry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Also cycle the array in place.
             //
-            _SpiceLib.MOVEC(carray, 80, Arg(&_i1, csize), c2arry, 80);
+            _SpiceLib.MOVEC(carray, 80, Arg(&__i1, csize), c2arry, 80);
 
-            _SpiceLib.CYACIP(Arg(&_i1, csize), _text + 11960 /* "B" */, 1, &i, c2arry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYACIP(Arg(&__i1, csize), __text + 11960 /* "B" */, 1, &i, c2arry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(_text + 103496 /* "C2ARRY" */, 6, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(__text + 103496 /* "C2ARRY" */, 6, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
 
             //
             // Just to be careful, let's test CYCLAC itself.  Create
             // the expected result of cycling the array backward by I.
             //
-            _SpiceLib.CLEARC(Arg(&_i1, csize), c2arry, 80);
+            _SpiceLib.CLEARC(Arg(&__i1, csize), c2arry, 80);
 
             for (j = 1; j <= csize; j += 1)
             {
                 //
                 // Find the target location of the Jth element of CARRAY.
                 //
-                _SpiceLib.RMAINI(Arg(&_i1, j - i), Arg(&_i2, csize), &q, &r);
+                _SpiceLib.RMAINI(Arg(&__i1, j - i), Arg(&__i2, csize), &q, &r);
 
                 if (r == 0)
                 {
@@ -677,36 +677,36 @@ public unsafe partial class TSpiceMain
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
 
             //
             // Cycle forward by -I as well.
             //
-            _SpiceLib.CYCLAC(carray, 80, Arg(&_i1, csize), _text + 103200 /* "F" */, 1, Arg(&_i2, -i), xcarry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.CYCLAC(carray, 80, Arg(&__i1, csize), __text + 103200 /* "F" */, 1, Arg(&__i2, -i), xcarry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(label, 80, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
 
             //
             // Cycle in the opposite direction using a negative count.
             //
-            _SpiceLib.MOVEC(carray, 80, Arg(&_i1, csize), c2arry, 80);
-            _SpiceLib.CYACIP(Arg(&_i1, csize), _text + 103200 /* "F" */, 1, Arg(&_i2, -i), c2arry, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.MOVEC(carray, 80, Arg(&__i1, csize), c2arry, 80);
+            _SpiceLib.CYACIP(Arg(&__i1, csize), __text + 103200 /* "F" */, 1, Arg(&__i2, -i), c2arry, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (j = 1; j <= csize; j += 1)
             {
-                Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &j, label, 80);
-                _TestUtil._CHCKSC_core(_text + 103496 /* "C2ARRY" */, 6, c2arry + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
+                Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &j, label, 80);
+                _TestUtil._CHCKSC_core(__text + 103496 /* "C2ARRY" */, 6, c2arry + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcarry + (j - 1) * 80, 80, ok);
             }
         }
 
@@ -720,44 +720,44 @@ public unsafe partial class TSpiceMain
         //
         //     Use a negative size.
         //
-        _TestUtil.TCASE(_text + 103248 /* "Error case:  non-positive array size" */, 36);
+        _TestUtil.TCASE(__text + 103248 /* "Error case:  non-positive array size" */, 36);
 
-        _SpiceLib.MOVEC(carray, 80, Arg(&_i1, csize), c2arry, 80);
+        _SpiceLib.MOVEC(carray, 80, Arg(&__i1, csize), c2arry, 80);
 
-        _SpiceLib.CYACIP(Arg(&_i1, -csize), _text + 103200 /* "F" */, 1, Arg(&_i2, -5), c2arry, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CYACIP(Arg(&__i1, -csize), __text + 103200 /* "F" */, 1, Arg(&__i2, -5), c2arry, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (i = 1; i <= csize; i += 1)
         {
-            Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &i, label, 80);
+            Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &i, label, 80);
 
-            _TestUtil._CHCKSC_core(label, 80, c2arry + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, carray + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(label, 80, c2arry + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, carray + (i - 1) * 80, 80, ok);
         }
 
         //
         // Use size zero.
         //
-        _SpiceLib.MOVEC(carray, 80, Arg(&_i1, csize), c2arry, 80);
+        _SpiceLib.MOVEC(carray, 80, Arg(&__i1, csize), c2arry, 80);
 
-        _SpiceLib.CYACIP(Arg(&_i1, 0), _text + 103200 /* "F" */, 1, Arg(&_i2, -5), c2arry, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CYACIP(Arg(&__i1, 0), __text + 103200 /* "F" */, 1, Arg(&__i2, -5), c2arry, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (i = 1; i <= csize; i += 1)
         {
-            Assign(label, 80, _text + 103448 /* "C2ARRY(#)" */, 9);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, &i, label, 80);
+            Assign(label, 80, __text + 103448 /* "C2ARRY(#)" */, 9);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, &i, label, 80);
 
-            _TestUtil._CHCKSC_core(label, 80, c2arry + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, carray + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(label, 80, c2arry + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, carray + (i - 1) * 80, 80, ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103288 /* "Error case:  invalid direction." */, 31);
+        _TestUtil.TCASE(__text + 103288 /* "Error case:  invalid direction." */, 31);
 
-        _SpiceLib.CYACIP(Arg(&_i1, csize), _text + 102152 /* "Z" */, 1, Arg(&_i2, -5), c2arry, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103320 /* "SPICE(INVALIDDIRECTION)" */, 23, ok);
+        _SpiceLib.CYACIP(Arg(&__i1, csize), __text + 102152 /* "Z" */, 1, Arg(&__i2, -5), c2arry, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103320 /* "SPICE(INVALIDDIRECTION)" */, 23, ok);
 
         //
         // Close out the test family.
@@ -770,14 +770,14 @@ public unsafe partial class TSpiceMain
     private void _F_CYIP_scoped(int* ok)
     {
         // F_CYIP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CYIP_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

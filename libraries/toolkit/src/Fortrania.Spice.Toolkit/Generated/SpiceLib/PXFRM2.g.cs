@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PXFRM2()
     {
-        byte* _state = _stateMemory.Allocate(96);
-        int* first = (int*)(_state + 92);
+        byte* __state = _stateMemory.Allocate(96);
+        int* first = (int*)(__state + 92);
         first[0] = 1;
-        _state_PXFRM2 = _state;
-        return _state;
+        _state_PXFRM2 = __state;
+        return __state;
     }
 
     // $Procedure PXFRM2 ( Position Transform Matrix, Different Epochs )
@@ -667,31 +667,31 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int jcode = 1;
-        byte* _state = _state_PXFRM2;
-        if (_state == null)
+        byte* __state = _state_PXFRM2;
+        if (__state == null)
         {
-            _state = _load_PXFRM2();
+            __state = _load_PXFRM2();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svfrom = _state + 8;
-        int* svfcod = (int*)(_state + 40);
-        int* svctr2 = (int*)(_state + 44);
-        byte* svto = _state + 56;
-        int* svtcde = (int*)(_state + 88);
-        int* first = (int*)(_state + 92);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svfrom = __state + 8;
+        int* svfcod = (int*)(__state + 40);
+        int* svctr2 = (int*)(__state + 44);
+        byte* svto = __state + 56;
+        int* svtcde = (int*)(__state + 88);
+        int* first = (int*)(__state + 92);
         int fcode = 0;
         int tcode = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* jf = (double*)_locals;
-        double* tj = (double*)(_locals + 72);
-        int _i1 = 0;
+        double* jf = (double*)__locals;
+        double* tj = (double*)(__locals + 72);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -704,7 +704,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 95856 /* "PXFRM2" */, 6);
+        _CHKIN_core(__text + 95856 /* "PXFRM2" */, 6);
 
         //
         // Initialization.
@@ -744,34 +744,34 @@ public unsafe partial class SpiceLib
             //
             //                       [ROTATE] = [TF] = [TJ][JF]
             //
-            _REFCHG_core(&fcode, Arg(&_i1, jcode), etfrom, jf);
-            _REFCHG_core(Arg(&_i1, jcode), &tcode, etto, tj);
+            _REFCHG_core(&fcode, Arg(&__i1, jcode), etfrom, jf);
+            _REFCHG_core(Arg(&__i1, jcode), &tcode, etto, tj);
             _MXM_core(tj, jf, rotate);
         }
         else if ((fcode == 0) && (tcode == 0))
         {
-            SETMSG(_text + 95864 /* "Neither frame # nor # was recognized as a known reference frame. " */, 65);
-            _ERRCH_core(_text + 992 /* "#" */, 1, from, from_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, to, to_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            SETMSG(__text + 95864 /* "Neither frame # nor # was recognized as a known reference frame. " */, 65);
+            _ERRCH_core(__text + 992 /* "#" */, 1, from, from_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, to, to_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
         }
         else if (fcode == 0)
         {
-            SETMSG(_text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
-            _ERRCH_core(_text + 992 /* "#" */, 1, from, from_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            SETMSG(__text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
+            _ERRCH_core(__text + 992 /* "#" */, 1, from, from_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
         }
         else
         {
             //
             // TCODE is zero
             //
-            SETMSG(_text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
-            _ERRCH_core(_text + 992 /* "#" */, 1, to, to_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            SETMSG(__text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
+            _ERRCH_core(__text + 992 /* "#" */, 1, to, to_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
         }
 
-        _CHKOUT_core(_text + 95856 /* "PXFRM2" */, 6);
+        _CHKOUT_core(__text + 95856 /* "PXFRM2" */, 6);
         *first = first_value;
         return;
     }
@@ -780,14 +780,14 @@ public unsafe partial class SpiceLib
     private void _PXFRM2_scoped(byte* from, int from_len, byte* to, int to_len, double* etfrom, double* etto, double* rotate)
     {
         // PXFRM2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PXFRM2_core(from, from_len, to, to_len, etfrom, etto, rotate);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

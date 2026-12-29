@@ -211,22 +211,22 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int begin = 0;
         int end = 0;
-        byte* _locals = _region.Start + 240;
+        byte* __locals = _region.Start + 240;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* lchar = _locals;
+        byte* lchar = __locals;
         int zero = 0;
         int i = 0;
         int j = 0;
         int k = 0;
         int l = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Find the first and last non-blank characters in the string.
@@ -244,10 +244,10 @@ public unsafe partial class SpiceLib
 
             if (out_len > 1)
             {
-                Assign(@out + 1, out_len - 1, _text + 488 /* " " */, 1);
+                Assign(@out + 1, out_len - 1, __text + 488 /* " " */, 1);
             }
         }
-        else if (Index(@in, in_len, _text + 2680 /* "." */, 1) == 0)
+        else if (Index(@in, in_len, __text + 2680 /* "." */, 1) == 0)
         {
             //
             // If there is no decimal point, all zeros are significant.
@@ -274,7 +274,7 @@ public unsafe partial class SpiceLib
 
             if (l <= out_len)
             {
-                Assign(@out + l - 1, out_len - l + 1, _text + 488 /* " " */, 1);
+                Assign(@out + l - 1, out_len - l + 1, __text + 488 /* " " */, 1);
             }
         }
         else
@@ -284,35 +284,35 @@ public unsafe partial class SpiceLib
             // preceded by zero ('...0E', '...0D', '...0e', '...0d') or
             // by a space ('... E', '... D', '... e', '... d')?
             //
-            zero = Index(@in, in_len, _text + 107688 /* "0E" */, 2);
+            zero = Index(@in, in_len, __text + 107688 /* "0E" */, 2);
 
             if (zero == 0)
             {
-                zero = Index(@in, in_len, _text + 107696 /* "0D" */, 2);
+                zero = Index(@in, in_len, __text + 107696 /* "0D" */, 2);
             }
             if (zero == 0)
             {
-                zero = Index(@in, in_len, _text + 107704 /* "0e" */, 2);
+                zero = Index(@in, in_len, __text + 107704 /* "0e" */, 2);
             }
             if (zero == 0)
             {
-                zero = Index(@in, in_len, _text + 107712 /* "0d" */, 2);
+                zero = Index(@in, in_len, __text + 107712 /* "0d" */, 2);
             }
             if (zero == 0)
             {
-                zero = Index(@in, in_len, _text + 107720 /* " E" */, 2);
+                zero = Index(@in, in_len, __text + 107720 /* " E" */, 2);
             }
             if (zero == 0)
             {
-                zero = Index(@in, in_len, _text + 107728 /* " D" */, 2);
+                zero = Index(@in, in_len, __text + 107728 /* " D" */, 2);
             }
             if (zero == 0)
             {
-                zero = Index(@in, in_len, _text + 107736 /* " e" */, 2);
+                zero = Index(@in, in_len, __text + 107736 /* " e" */, 2);
             }
             if (zero == 0)
             {
-                zero = Index(@in, in_len, _text + 107744 /* " d" */, 2);
+                zero = Index(@in, in_len, __text + 107744 /* " d" */, 2);
             }
 
             //
@@ -368,10 +368,10 @@ public unsafe partial class SpiceLib
 
                 if (l <= out_len)
                 {
-                    Assign(@out + l - 1, out_len - l + 1, _text + 488 /* " " */, 1);
+                    Assign(@out + l - 1, out_len - l + 1, __text + 488 /* " " */, 1);
                 }
             }
-            else if (*(@in + end - 1) == '0' && CPOS(@in, in_len, _text + 2688 /* "EeDd" */, 4, Arg(&_i1, 1)) == 0)
+            else if (*(@in + end - 1) == '0' && CPOS(@in, in_len, __text + 2688 /* "EeDd" */, 4, Arg(&__i1, 1)) == 0)
             {
                 //
                 //
@@ -408,7 +408,7 @@ public unsafe partial class SpiceLib
 
                 if (l <= out_len)
                 {
-                    Assign(@out + l - 1, out_len - l + 1, _text + 488 /* " " */, 1);
+                    Assign(@out + l - 1, out_len - l + 1, __text + 488 /* " " */, 1);
                 }
             }
             else
@@ -433,7 +433,7 @@ public unsafe partial class SpiceLib
 
                 if (l <= out_len)
                 {
-                    Assign(@out + l - 1, out_len - l + 1, _text + 488 /* " " */, 1);
+                    Assign(@out + l - 1, out_len - l + 1, __text + 488 /* " " */, 1);
                 }
             }
         }
@@ -442,9 +442,9 @@ public unsafe partial class SpiceLib
         // Special case. The string '.0000....' reduces to '.' after the
         // zeros are removed.
         //
-        if (IsEqual(@out, out_len, _text + 2680 /* "." */, 1))
+        if (IsEqual(@out, out_len, __text + 2680 /* "." */, 1))
         {
-            Assign(@out, out_len, _text + 22080 /* "0" */, 1);
+            Assign(@out, out_len, __text + 22080 /* "0" */, 1);
         }
 
         return;
@@ -454,14 +454,14 @@ public unsafe partial class SpiceLib
     private void _SIGDGT_scoped(byte* @in, int in_len, byte* @out, int out_len)
     {
         // SIGDGT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SIGDGT_core(@in, in_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

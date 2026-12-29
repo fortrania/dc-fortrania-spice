@@ -79,41 +79,41 @@ public unsafe partial class Support
     // What SHOSYM does, reached from its entry and from the cores of the project that call it.
     internal void _SHOSYM_core(byte* templt, int templt_len)
     {
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2704];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2704];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2704;
+        byte* __large = _region.Start + 2704;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[2000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[2000];
+            __large = __largeOnStack;
         }
-        byte* myline = _locals + 72;
-        byte* line = _locals + 204;
-        byte* messge = _locals + 336;
-        byte* rest = _locals + 468;
-        byte* name = _locals + 600;
-        byte* frstwd = _locals + 632;
-        byte* def = _locals + 664;
-        byte* value = _large;
-        int* presrv = (int*)_locals;
+        byte* myline = __locals + 72;
+        byte* line = __locals + 204;
+        byte* messge = __locals + 336;
+        byte* rest = __locals + 468;
+        byte* name = __locals + 600;
+        byte* frstwd = __locals + 632;
+        byte* def = __locals + 664;
+        byte* value = __large;
+        int* presrv = (int*)__locals;
         int lmarge = 0;
-        int* space = (int*)(_locals + 12);
-        byte* spcial = _locals + 2664;
-        int* justr = (int*)(_locals + 24);
-        int* width = (int*)(_locals + 36);
-        int* size = (int*)(_locals + 48);
-        int* item = (int*)(_locals + 60);
+        int* space = (int*)(__locals + 12);
+        byte* spcial = __locals + 2664;
+        int* justr = (int*)(__locals + 24);
+        int* width = (int*)(__locals + 36);
+        int* size = (int*)(__locals + 48);
+        int* item = (int*)(__locals + 60);
         int ncol = 0;
         int i = 0;
         int n = 0;
         int r = 0;
         int pagewd = 0;
-        byte* margin = _locals + 2667;
+        byte* margin = __locals + 2667;
         int tran = 0;
         r = _SpiceLib.RTRIM(templt, templt_len);
 
@@ -122,10 +122,10 @@ public unsafe partial class Support
 
         NSPMRG(margin, 32);
 
-        if (IsEqual(name, 32, _text + 48 /* " " */, 1))
+        if (IsEqual(name, 32, __text + 48 /* " " */, 1))
         {
-            Assign(messge, 132, _text + 54472 /* "There are no symbols that match the template \"#\"." */, 49);
-            _SpiceLib.REPMC(messge, 132, _text + 112 /* "#" */, 1, templt, r, messge, 132);
+            Assign(messge, 132, __text + 54472 /* "There are no symbols that match the template \"#\"." */, 49);
+            _SpiceLib.REPMC(messge, 132, __text + 112 /* "#" */, 1, templt, r, messge, 132);
             _NICEPR_1_core(messge, 132, margin, 32, &_SHOSYM_passes_NSPWLN, this);
             return;
         }
@@ -134,7 +134,7 @@ public unsafe partial class Support
         // If still here there are some matching symbols.  Set up the
         // standard defaults.
         //
-        Assign(line, 132, _text + 54528 /* "========================================================================================================================================================================" */, 168);
+        Assign(line, 132, __text + 54528 /* "========================================================================================================================================================================" */, 168);
 
         presrv[0] = 1;
         presrv[1] = 1;
@@ -178,38 +178,38 @@ public unsafe partial class Support
         //
         // Adjust all of the columns
         //
-        int _last1 = ncol;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncol;
+        for (i = 1; i <= __last1; i += 1)
         {
             width[i - 1] = (width[i - 1] * pagewd) / 80;
         }
 
         pagewd = 0;
 
-        int _last2 = ncol;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = ncol;
+        for (i = 1; i <= __last2; i += 1)
         {
             pagewd = width[i - 1] + space[i - 1] + pagewd;
         }
 
         pagewd = pagewd - space[ncol - 1];
 
-        NSPWLN(_text + 48 /* " " */, 1);
-        NSPWLN(_text + 54704 /* "Symbols Matching Request: " */, 26);
-        NSPWLN(_text + 48 /* " " */, 1);
+        NSPWLN(__text + 48 /* " " */, 1);
+        NSPWLN(__text + 54704 /* "Symbols Matching Request: " */, 26);
+        NSPWLN(__text + 48 /* " " */, 1);
 
         PAGRST();
-        PAGSET(_text + 52648 /* "PAGEWIDTH" */, 9, &pagewd);
-        PAGSCN(_text + 52624 /* "BODY" */, 4);
+        PAGSET(__text + 52648 /* "PAGEWIDTH" */, 9, &pagewd);
+        PAGSCN(__text + 52624 /* "BODY" */, 4);
 
-        SETSYM(_text + 54736 /* "Symbol Name" */, 11, _text + 54752 /* "Definition" */, 10, _text + 54768 /* "Expanded Value" */, 14);
+        SETSYM(__text + 54736 /* "Symbol Name" */, 11, __text + 54752 /* "Definition" */, 10, __text + 54768 /* "Expanded Value" */, 14);
         TABRPT(&ncol, item, size, width, justr, presrv, spcial, 1, &lmarge, space, &_SHOSYM_passes_RETSYM, this);
 
         Assign(myline, 132, line, pagewd);
 
         NSPWLN(myline, 132);
 
-        while (!IsEqual(name, 32, _text + 48 /* " " */, 1))
+        while (!IsEqual(name, 32, __text + 48 /* " " */, 1))
         {
             //
             // Expand this symbol until there's nothing left to do.
@@ -222,7 +222,7 @@ public unsafe partial class Support
                 _SpiceLib.NEXTWD(def, 2000, frstwd, 32, rest, 132);
                 _SpiceLib.UCASE(frstwd, 32, frstwd, 32);
 
-                if (!IsEqual(frstwd, 32, _text + 54784 /* "DEFINE" */, 6) && !IsEqual(frstwd, 32, _text + 54792 /* "UNDEFINE" */, 8))
+                if (!IsEqual(frstwd, 32, __text + 54784 /* "DEFINE" */, 6) && !IsEqual(frstwd, 32, __text + 54792 /* "UNDEFINE" */, 8))
                 {
                     STRAN(value, 2000, value, 2000, &tran);
                 }
@@ -238,7 +238,7 @@ public unsafe partial class Support
             SYMGET(name, 32, def, 2000);
         }
 
-        NSPWLN(_text + 48 /* " " */, 1);
+        NSPWLN(__text + 48 /* " " */, 1);
         return;
     }
 
@@ -246,14 +246,14 @@ public unsafe partial class Support
     private void _SHOSYM_scoped(byte* templt, int templt_len)
     {
         // SHOSYM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SHOSYM_core(templt, templt_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

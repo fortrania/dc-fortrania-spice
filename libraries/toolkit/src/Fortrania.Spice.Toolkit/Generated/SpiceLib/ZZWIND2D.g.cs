@@ -276,22 +276,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzwind2d = 0;
         double atotal = 0;
-        byte* _locals = _region.Start + 712;
+        byte* __locals = _region.Start + 712;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* rnext = (double*)_locals;
-        double* rperp = (double*)(_locals + 16);
-        double* rvec = (double*)(_locals + 32);
+        double* rnext = (double*)__locals;
+        double* rperp = (double*)(__locals + 16);
+        double* rvec = (double*)(__locals + 32);
         double sep = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -305,18 +305,18 @@ public unsafe partial class SpiceLib
             return zzwind2d;
         }
 
-        _CHKIN_core(_text + 258048 /* "ZZWIND2D" */, 8);
+        _CHKIN_core(__text + 258048 /* "ZZWIND2D" */, 8);
 
         //
         // Check the number of sides of the polygon.
         //
         if (n_value < 3)
         {
-            SETMSG(_text + 257968 /* "Polygon must have at least 3 sides; N = #." */, 42);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 257968 /* "Polygon must have at least 3 sides; N = #." */, 42);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 258048 /* "ZZWIND2D" */, 8);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 258048 /* "ZZWIND2D" */, 8);
             return zzwind2d;
         }
 
@@ -325,10 +325,10 @@ public unsafe partial class SpiceLib
         //
         atotal = 0.0;
 
-        VSUBG(&vertcs[0], point, Arg(&_i1, 2), rvec);
+        VSUBG(&vertcs[0], point, Arg(&__i1, 2), rvec);
 
-        int _last1 = n_value + 1;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = n_value + 1;
+        for (i = 2; i <= __last1; i += 1)
         {
             if (i <= n_value)
             {
@@ -343,9 +343,9 @@ public unsafe partial class SpiceLib
             // Find the angular separation of RVEC and the next vector
             // RNEXT.
             //
-            VSUBG(&vertcs[j * 2 - 2], point, Arg(&_i1, 2), rnext);
+            VSUBG(&vertcs[j * 2 - 2], point, Arg(&__i1, 2), rnext);
 
-            sep = VSEPG(rnext, rvec, Arg(&_i1, 2));
+            sep = VSEPG(rnext, rvec, Arg(&__i1, 2));
 
             //
             // Create a normal vector to RVEC by rotating RVEC pi/2 radians
@@ -356,7 +356,7 @@ public unsafe partial class SpiceLib
             rperp[0] = -rvec[1];
             rperp[1] = rvec[0];
 
-            if (VDOTG(rnext, rperp, Arg(&_i1, 2)) >= 0.0)
+            if (VDOTG(rnext, rperp, Arg(&__i1, 2)) >= 0.0)
             {
                 //
                 // RNEXT is reached by counterclockwise rotation from
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
             //
             // Update RVEC.
             //
-            MOVED(rnext, Arg(&_i1, 2), rvec);
+            MOVED(rnext, Arg(&__i1, 2), rvec);
         }
 
         //
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
         //
         zzwind2d = Nint(atotal / TWOPI());
 
-        _CHKOUT_core(_text + 258048 /* "ZZWIND2D" */, 8);
+        _CHKOUT_core(__text + 258048 /* "ZZWIND2D" */, 8);
         return zzwind2d;
     }
 
@@ -390,14 +390,14 @@ public unsafe partial class SpiceLib
     private int _ZZWIND2D_scoped(int* n, double* vertcs, double* point)
     {
         // ZZWIND2D called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZWIND2D_core(n, vertcs, point);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -63,13 +63,13 @@ public unsafe partial class BriefMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @null = 0;
         int i = 0;
         int j = 0;
         int objsiz = 0;
         int ok = 0;
-        OBJCHK(_text + 7488 /* "OBJGET" */, 6, obj, objlis, &ok);
+        OBJCHK(__text + 7488 /* "OBJGET" */, 6, obj, objlis, &ok);
 
         if (!(ok != 0))
         {
@@ -78,18 +78,18 @@ public unsafe partial class BriefMain
 
         if (obj[1] == @null)
         {
-            _SpiceLib.CHKIN(_text + 7488 /* "OBJGET" */, 6);
-            _SpiceLib.SETMSG(_text + 7496 /* "You are attempting to get the values associated with an inactive object.  Only the values of active objects can be retrieved with OBJGET. The value of the pointer component of the object was #. " */, 194);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &obj[0]);
-            _SpiceLib.SIGERR(_text + 7696 /* "SPICE(INACTIVEOBJECT)" */, 21);
-            _SpiceLib.CHKOUT(_text + 7488 /* "OBJGET" */, 6);
+            _SpiceLib.CHKIN(__text + 7488 /* "OBJGET" */, 6);
+            _SpiceLib.SETMSG(__text + 7496 /* "You are attempting to get the values associated with an inactive object.  Only the values of active objects can be retrieved with OBJGET. The value of the pointer component of the object was #. " */, 194);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &obj[0]);
+            _SpiceLib.SIGERR(__text + 7696 /* "SPICE(INACTIVEOBJECT)" */, 21);
+            _SpiceLib.CHKOUT(__text + 7488 /* "OBJGET" */, 6);
         }
 
         objsiz = objlis[3] - 1;
         i = obj[0] + 1;
 
-        int _last1 = objsiz;
-        for (j = 1; j <= _last1; j += 1)
+        int __last1 = objsiz;
+        for (j = 1; j <= __last1; j += 1)
         {
             @object[j - 1] = objlis[i + 5];
             i = i + 1;

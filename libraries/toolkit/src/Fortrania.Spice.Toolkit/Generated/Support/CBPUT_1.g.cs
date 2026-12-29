@@ -168,7 +168,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int buflen = 0;
         int l = 0;
         int b = 0;
@@ -188,18 +188,18 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1672 /* "CBPUT_1" */, 7);
+            _SpiceLib.CHKIN(__text + 1672 /* "CBPUT_1" */, 7);
 
             if (begin_value < 1 || end_value > SIZECB_1(buffer, buffer_len) || begin_value > end_value)
             {
-                _SpiceLib.SETMSG(_text + 1544 /* "Tried to access locations #:#." */, 30);
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, begin);
+                _SpiceLib.SETMSG(__text + 1544 /* "Tried to access locations #:#." */, 30);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, begin);
                 begin_value = *begin;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, end);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, end);
                 end_value = *end;
 
-                _SpiceLib.SIGERR(_text + 1576 /* "SPICE(CBNOSUCHSTR)" */, 18);
-                _SpiceLib.CHKOUT(_text + 1672 /* "CBPUT_1" */, 7);
+                _SpiceLib.SIGERR(__text + 1576 /* "SPICE(CBNOSUCHSTR)" */, 18);
+                _SpiceLib.CHKOUT(__text + 1672 /* "CBPUT_1" */, 7);
                 return;
             }
         }
@@ -220,8 +220,8 @@ public unsafe partial class Support
         next = 1;
         last = string_len;
 
-        int _last1 = end_value;
-        for (i = begin_value; i <= _last1; i += 1)
+        int __last1 = end_value;
+        for (i = begin_value; i <= __last1; i += 1)
         {
             if (next <= last)
             {
@@ -244,7 +244,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 1672 /* "CBPUT_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 1672 /* "CBPUT_1" */, 7);
         return;
     }
 }

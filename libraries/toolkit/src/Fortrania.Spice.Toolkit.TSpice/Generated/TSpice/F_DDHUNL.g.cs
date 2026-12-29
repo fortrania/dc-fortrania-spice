@@ -152,48 +152,48 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int utsize = 23;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[920];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[920];
+            __locals = __onStack;
         }
-        byte* altarc = _locals + 92;
-        byte* arch = _locals + 112;
-        byte* fname = _locals + 132;
-        byte* fnmpat = _locals + 387;
-        byte* method = _locals + 642;
-        byte* tmpfnm = _locals + 662;
+        byte* altarc = __locals + 92;
+        byte* arch = __locals + 112;
+        byte* fname = __locals + 132;
+        byte* fnmpat = __locals + 387;
+        byte* method = __locals + 642;
+        byte* tmpfnm = __locals + 662;
         int altunt = 0;
         int handle = 0;
-        int* hanlst = (int*)_locals;
+        int* hanlst = (int*)__locals;
         int i = 0;
         int unit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 122048 /* "F_DDHUNL" */, 8);
+        _TestUtil.TOPEN(__text + 122048 /* "F_DDHUNL" */, 8);
 
         //
         // Set the filename pattern we will use.
         //
-        Assign(fnmpat, 255, _text + 114936 /* "test#.fil" */, 9);
+        Assign(fnmpat, 255, __text + 114936 /* "test#.fil" */, 9);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122064 /* "Zero Handle NO-OP Exception" */, 27);
+        _TestUtil.TCASE(__text + 122064 /* "Zero Handle NO-OP Exception" */, 27);
 
         //
         // Set the inputs and outputs.
         //
         handle = 0;
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
 
         //
         // Invoke the module.
@@ -203,19 +203,19 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122096 /* "Missing Handle NO-OP Exception" */, 30);
+        _TestUtil.TCASE(__text + 122096 /* "Missing Handle NO-OP Exception" */, 30);
 
         //
         // Setup the inputs and outputs.
         //
-        Assign(fname, 255, _text + 115048 /* "test.fil" */, 8);
-        Assign(method, 20, _text + 115064 /* "NEW" */, 3);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(fname, 255, __text + 115048 /* "test.fil" */, 8);
+        Assign(method, 20, __text + 115064 /* "NEW" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
         handle = 0;
 
         //
@@ -229,7 +229,7 @@ public unsafe partial class TSpiceMain
         // be used again.
         //
         _SpiceLib.ZZDDHOPN(fname, 255, method, 20, arch, 20, &handle);
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         //
@@ -241,19 +241,19 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122128 /* "Alternate Sign Handle NO-OP Exception" */, 37);
+        _TestUtil.TCASE(__text + 122128 /* "Alternate Sign Handle NO-OP Exception" */, 37);
 
         //
         // Setup the inputs and outputs.
         //
-        Assign(fname, 255, _text + 115048 /* "test.fil" */, 8);
-        Assign(method, 20, _text + 115064 /* "NEW" */, 3);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(fname, 255, __text + 115048 /* "test.fil" */, 8);
+        Assign(method, 20, __text + 115064 /* "NEW" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
         handle = 0;
 
         //
@@ -270,30 +270,30 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHUNL(Arg(&_i1, -handle), arch, 20);
+        _SpiceLib.ZZDDHUNL(Arg(&__i1, -handle), arch, 20);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close and delete the file.
         //
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122168 /* "Handle-Unit Not Locked NO-OP Exception" */, 38);
+        _TestUtil.TCASE(__text + 122168 /* "Handle-Unit Not Locked NO-OP Exception" */, 38);
 
         //
         // Setup the inputs and outputs.
         //
-        Assign(fname, 255, _text + 115048 /* "test.fil" */, 8);
-        Assign(method, 20, _text + 115064 /* "NEW" */, 3);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(fname, 255, __text + 115048 /* "test.fil" */, 8);
+        Assign(method, 20, __text + 115064 /* "NEW" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
         handle = 0;
 
         //
@@ -314,28 +314,28 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122208 /* "Architecture Mismatch Exception" */, 31);
+        _TestUtil.TCASE(__text + 122208 /* "Architecture Mismatch Exception" */, 31);
 
         //
         // Setup the inputs and outputs.
         //
-        Assign(fname, 255, _text + 115048 /* "test.fil" */, 8);
-        Assign(method, 20, _text + 115064 /* "NEW" */, 3);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(fname, 255, __text + 115048 /* "test.fil" */, 8);
+        Assign(method, 20, __text + 115064 /* "NEW" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
         handle = 0;
 
-        Assign(altarc, 20, _text + 103696 /* "DAS" */, 3);
+        Assign(altarc, 20, __text + 103696 /* "DAS" */, 3);
 
         //
         // Kill FNAME.
@@ -351,7 +351,7 @@ public unsafe partial class TSpiceMain
         // We have to lock the handle to its unit to reach the
         // the architecture exception.  (This may be a bad design.)
         //
-        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&_i1, 1), &unit);
+        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&__i1, 1), &unit);
 
         //
         // Invoke the module.
@@ -361,28 +361,28 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 115112 /* "SPICE(FILARCMISMATCH)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 115112 /* "SPICE(FILARCMISMATCH)" */, 21, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122240 /* "Bad Architecture Code Exception" */, 31);
+        _TestUtil.TCASE(__text + 122240 /* "Bad Architecture Code Exception" */, 31);
 
         //
         // Setup the inputs and outputs.
         //
-        Assign(fname, 255, _text + 115048 /* "test.fil" */, 8);
-        Assign(method, 20, _text + 115064 /* "NEW" */, 3);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(fname, 255, __text + 115048 /* "test.fil" */, 8);
+        Assign(method, 20, __text + 115064 /* "NEW" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
         handle = 0;
 
-        Assign(altarc, 20, _text + 115200 /* "UNK" */, 3);
+        Assign(altarc, 20, __text + 115200 /* "UNK" */, 3);
 
         //
         // Kill FNAME.
@@ -398,7 +398,7 @@ public unsafe partial class TSpiceMain
         // We have to lock the handle to its unit to reach the
         // the architecture exception.  (This may be a bad design.)
         //
-        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&_i1, 1), &unit);
+        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&__i1, 1), &unit);
 
         //
         // Invoke the module.
@@ -408,25 +408,25 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 115112 /* "SPICE(FILARCMISMATCH)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 115112 /* "SPICE(FILARCMISMATCH)" */, 21, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122272 /* "Nominal Execution" */, 17);
+        _TestUtil.TCASE(__text + 122272 /* "Nominal Execution" */, 17);
 
         //
         // Setup the inputs and outputs.
         //
-        Assign(fname, 255, _text + 115048 /* "test.fil" */, 8);
-        Assign(method, 20, _text + 115064 /* "NEW" */, 3);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(fname, 255, __text + 115048 /* "test.fil" */, 8);
+        Assign(method, 20, __text + 115064 /* "NEW" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
         handle = 0;
         unit = 0;
         altunt = 0;
@@ -444,7 +444,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= utsize; i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
             _TestUtil.KILFIL(tmpfnm, 255);
         }
 
@@ -456,12 +456,12 @@ public unsafe partial class TSpiceMain
         //
         // Lock HANDLE to it's UNIT and retrieve the unit.
         //
-        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&_i1, 1), &unit);
+        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&__i1, 1), &unit);
 
         //
         // Check to see that UNIT is not zero.
         //
-        _TestUtil._CHCKSI_core(_text + 103656 /* "UNIT" */, 4, &unit, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 103656 /* "UNIT" */, 4, &unit, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Unlock the unit.
@@ -471,31 +471,31 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now open the UTSIZE files and to cycle through the units.
         //
         for (i = 1; i <= utsize; i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
             _SpiceLib.ZZDDHOPN(tmpfnm, 255, method, 20, arch, 20, &hanlst[i - 1]);
         }
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now request the UNIT for HANDLE.
         //
-        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&_i1, 1), &altunt);
+        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&__i1, 1), &altunt);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Verify that ALTUNT is not UNIT.  What follows is a brief
@@ -521,35 +521,35 @@ public unsafe partial class TSpiceMain
         //
         // As convoluted as that is, it works.  Do the consistency check.
         //
-        _TestUtil._CHCKSI_core(_text + 122296 /* "ALTUNT" */, 6, &altunt, _text + 75104 /* "!=" */, 2, &unit, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 122296 /* "ALTUNT" */, 6, &altunt, __text + 75104 /* "!=" */, 2, &unit, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         for (i = 1; i <= utsize; i += 1)
         {
-            _SpiceLib.ZZDDHCLS(&hanlst[i - 1], arch, 20, Arg(&_i1, 0));
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
+            _SpiceLib.ZZDDHCLS(&hanlst[i - 1], arch, 20, Arg(&__i1, 0));
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
             _TestUtil.KILFIL(tmpfnm, 255);
         }
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 122304 /* "Nominal Scratch File Execution" */, 30);
+        _TestUtil.TCASE(__text + 122304 /* "Nominal Scratch File Execution" */, 30);
 
         //
         // Setup the inputs and outputs.
         //
-        Assign(method, 20, _text + 115064 /* "NEW" */, 3);
-        Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+        Assign(method, 20, __text + 115064 /* "NEW" */, 3);
+        Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
         handle = 0;
         unit = 0;
         altunt = 0;
@@ -562,25 +562,25 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= utsize; i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
             _TestUtil.KILFIL(tmpfnm, 255);
         }
 
         //
         // Open test.fil.
         //
-        _SpiceLib.ZZDDHOPN(_text + 1072 /* " " */, 1, _text + 117232 /* "SCRATCH" */, 7, arch, 20, &handle);
+        _SpiceLib.ZZDDHOPN(__text + 1072 /* " " */, 1, __text + 117232 /* "SCRATCH" */, 7, arch, 20, &handle);
 
         //
         // Retrieve the logical unit.  Scratch files are locked to their
         // units by the open routine.
         //
-        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&_i1, 0), &unit);
+        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&__i1, 0), &unit);
 
         //
         // Check to see that UNIT is not zero.
         //
-        _TestUtil._CHCKSI_core(_text + 103656 /* "UNIT" */, 4, &unit, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 103656 /* "UNIT" */, 4, &unit, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Attempt to unlock the unit.
@@ -590,31 +590,31 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now open the UTSIZE files and to cycle through the units.
         //
         for (i = 1; i <= utsize; i += 1)
         {
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
             _SpiceLib.ZZDDHOPN(tmpfnm, 255, method, 20, arch, 20, &hanlst[i - 1]);
         }
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now request the UNIT for HANDLE.
         //
-        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&_i1, 1), &altunt);
+        _SpiceLib.ZZDDHHLU(&handle, arch, 20, Arg(&__i1, 1), &altunt);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Since SCRATCH files must always be locked to their logical units,
@@ -624,18 +624,18 @@ public unsafe partial class TSpiceMain
         // in ZZDDHMAN and be reassigned a different unit.  Since this can
         // not happen, check to see if ALTUNT is UNIT (verifying the lock).
         //
-        _TestUtil._CHCKSI_core(_text + 122296 /* "ALTUNT" */, 6, &altunt, _text + 1192 /* "=" */, 1, &unit, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 122296 /* "ALTUNT" */, 6, &altunt, __text + 1192 /* "=" */, 1, &unit, Arg(&__i1, 0), ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, arch, 20, Arg(&__i1, 0));
         _TestUtil.KILFIL(fname, 255);
 
         for (i = 1; i <= utsize; i += 1)
         {
-            _SpiceLib.ZZDDHCLS(&hanlst[i - 1], arch, 20, Arg(&_i1, 0));
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
+            _SpiceLib.ZZDDHCLS(&hanlst[i - 1], arch, 20, Arg(&__i1, 0));
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, tmpfnm, 255);
             _TestUtil.KILFIL(tmpfnm, 255);
         }
 
@@ -650,14 +650,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHUNL_scoped(int* ok)
     {
         // F_DDHUNL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHUNL_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

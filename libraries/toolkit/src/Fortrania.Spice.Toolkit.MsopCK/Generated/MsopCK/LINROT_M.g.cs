@@ -325,21 +325,21 @@ public unsafe partial class MsopCKMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double ntol = 1E-08;
         const double dtol = 1E-08;
-        byte* _locals = _region.Start + 288;
+        byte* __locals = _region.Start + 288;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[168];
+            __locals = __onStack;
         }
-        double* axis = (double*)_locals;
+        double* axis = (double*)__locals;
         double angle = 0;
-        double* delta = (double*)(_locals + 24);
-        double* m = (double*)(_locals + 96);
-        double _d1 = 0;
-        double _d2 = 0;
+        double* delta = (double*)(__locals + 24);
+        double* m = (double*)(__locals + 96);
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -350,24 +350,24 @@ public unsafe partial class MsopCKMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text /* "LINROT_M" */, 8);
+            _SpiceLib.CHKIN(__text /* "LINROT_M" */, 8);
         }
 
         //
         // INIT and FINAL must both be rotation matrices.
         //
-        if (!_SpiceLib.ISROT(init, Arg(&_d1, ntol), Arg(&_d2, dtol)))
+        if (!_SpiceLib.ISROT(init, Arg(&__d1, ntol), Arg(&__d2, dtol)))
         {
-            _SpiceLib.SETMSG(_text + 16 /* "INIT is not a rotation." */, 23);
-            _SpiceLib.SIGERR(_text + 40 /* "SPICE(NOTAROTATION)" */, 19);
-            _SpiceLib.CHKOUT(_text /* "LINROT_M" */, 8);
+            _SpiceLib.SETMSG(__text + 16 /* "INIT is not a rotation." */, 23);
+            _SpiceLib.SIGERR(__text + 40 /* "SPICE(NOTAROTATION)" */, 19);
+            _SpiceLib.CHKOUT(__text /* "LINROT_M" */, 8);
             return;
         }
-        else if (!_SpiceLib.ISROT(final, Arg(&_d1, ntol), Arg(&_d2, dtol)))
+        else if (!_SpiceLib.ISROT(final, Arg(&__d1, ntol), Arg(&__d2, dtol)))
         {
-            _SpiceLib.SETMSG(_text + 64 /* "FINAL is not a rotation." */, 24);
-            _SpiceLib.SIGERR(_text + 40 /* "SPICE(NOTAROTATION)" */, 19);
-            _SpiceLib.CHKOUT(_text /* "LINROT_M" */, 8);
+            _SpiceLib.SETMSG(__text + 64 /* "FINAL is not a rotation." */, 24);
+            _SpiceLib.SIGERR(__text + 40 /* "SPICE(NOTAROTATION)" */, 19);
+            _SpiceLib.CHKOUT(__text /* "LINROT_M" */, 8);
             return;
         }
 
@@ -392,7 +392,7 @@ public unsafe partial class MsopCKMain
         //
         _SpiceLib.MTXM(final, init, m);
         _SpiceLib.RAXISA(m, axis, &angle);
-        _SpiceLib.AXISAR(axis, Arg(&_d1, angle * *frac), delta);
+        _SpiceLib.AXISAR(axis, Arg(&__d1, angle * *frac), delta);
 
         //
         // Since
@@ -413,7 +413,7 @@ public unsafe partial class MsopCKMain
         //
         _SpiceLib.VSCL(&angle, axis, scldav);
 
-        _SpiceLib.CHKOUT(_text /* "LINROT_M" */, 8);
+        _SpiceLib.CHKOUT(__text /* "LINROT_M" */, 8);
         return;
     }
 
@@ -421,14 +421,14 @@ public unsafe partial class MsopCKMain
     private void _LINROT_M_scoped(double* init, double* final, double* frac, double* r, double* scldav)
     {
         // LINROT_M called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LINROT_M_core(init, final, frac, r, scldav);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

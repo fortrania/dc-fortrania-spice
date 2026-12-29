@@ -172,9 +172,9 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard error handling.
@@ -185,13 +185,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 54360 /* "SBGET_1" */, 7);
+            _SpiceLib.CHKIN(__text + 54360 /* "SBGET_1" */, 7);
         }
 
         //
         // Is this string even in the list?
         //
-        *pos = _SpiceLib.BSRCHC(name, name_len, Arg(&_i1, _SpiceLib.CARDC(names, names_len)), names + 6 * names_len, names_len);
+        *pos = _SpiceLib.BSRCHC(name, name_len, Arg(&__i1, _SpiceLib.CARDC(names, names_len)), names + 6 * names_len, names_len);
 
         //
         // If so, get it.
@@ -201,7 +201,7 @@ public unsafe partial class Support
             LBGET_1(pos, ptrs, buffer, buffer_len, str, str_len, &found);
         }
 
-        _SpiceLib.CHKOUT(_text + 54360 /* "SBGET_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 54360 /* "SBGET_1" */, 7);
         return;
     }
 }

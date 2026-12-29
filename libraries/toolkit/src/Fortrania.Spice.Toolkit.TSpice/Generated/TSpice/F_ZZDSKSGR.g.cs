@@ -156,21 +156,21 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dskdsz = 24;
         const int pdtsys = 4;
         const int latsys = 1;
         const int recsys = 3;
         const double tight = 1E-13;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        double* bds = (double*)_locals;
-        double* corner = (double*)(_locals + 48);
-        double* dskdsc = (double*)(_locals + 72);
+        double* bds = (double*)__locals;
+        double* corner = (double*)(__locals + 48);
+        double* dskdsc = (double*)(__locals + 72);
         double f = 0;
         double r = 0;
         double re = 0;
@@ -180,12 +180,12 @@ public unsafe partial class TSpiceMain
         int i = 0;
         int j = 0;
         int k = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 503176 /* "F_ZZDSKSGR" */, 10);
+        _TestUtil.TOPEN(__text + 503176 /* "F_ZZDSKSGR" */, 10);
 
         //
         // ZZDSKSGR error cases:
@@ -194,23 +194,23 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503192 /* "Error case: unrecognized coordinate system code." */, 48);
+        _TestUtil.TCASE(__text + 503192 /* "Error case: unrecognized coordinate system code." */, 48);
 
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         dskdsc[5] = (double)-1;
 
         r = _SpiceLib.ZZDSKSGR(dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503248 /* "Error case: bad flattening coefficient." */, 39);
+        _TestUtil.TCASE(__text + 503248 /* "Error case: bad flattening coefficient." */, 39);
 
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         dskdsc[5] = (double)pdtsys;
 
@@ -220,15 +220,15 @@ public unsafe partial class TSpiceMain
         dskdsc[7] = f;
 
         r = _SpiceLib.ZZDSKSGR(dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503288 /* "Error case: negative equatorial radius." */, 39);
+        _TestUtil.TCASE(__text + 503288 /* "Error case: negative equatorial radius." */, 39);
 
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         dskdsc[5] = (double)pdtsys;
 
@@ -238,15 +238,15 @@ public unsafe partial class TSpiceMain
         dskdsc[7] = f;
 
         r = _SpiceLib.ZZDSKSGR(dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503328 /* "Error case: negative minimum radius." */, 36);
+        _TestUtil.TCASE(__text + 503328 /* "Error case: negative minimum radius." */, 36);
 
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         dskdsc[5] = (double)latsys;
 
@@ -254,7 +254,7 @@ public unsafe partial class TSpiceMain
         dskdsc[21] = 1.0;
 
         r = _SpiceLib.ZZDSKSGR(dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // ZZDSKSGR normal cases:
@@ -263,10 +263,10 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503368 /* "Find radius for rectangular boundary." */, 37);
+        _TestUtil.TCASE(__text + 503368 /* "Find radius for rectangular boundary." */, 37);
 
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         dskdsc[5] = (double)recsys;
 
@@ -285,7 +285,7 @@ public unsafe partial class TSpiceMain
         // done to have a different algorithm from that in the
         // SPICELIB routine.
         //
-        _SpiceLib.MOVED(&dskdsc[16], Arg(&_i1, 6), bds);
+        _SpiceLib.MOVED(&dskdsc[16], Arg(&__i1, 6), bds);
 
         xr = 0.0;
 
@@ -307,19 +307,19 @@ public unsafe partial class TSpiceMain
         }
 
         r = _SpiceLib.ZZDSKSGR(dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         tol = tight;
 
-        _TestUtil._CHCKSD_core(_text + 102304 /* "R" */, 1, &r, _text + 3440 /* "~/" */, 2, &xr, &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 102304 /* "R" */, 1, &r, __text + 3440 /* "~/" */, 2, &xr, &tol, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503408 /* "Find radius for latitudinal boundary." */, 37);
+        _TestUtil.TCASE(__text + 503408 /* "Find radius for latitudinal boundary." */, 37);
 
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         dskdsc[5] = (double)latsys;
 
@@ -333,19 +333,19 @@ public unsafe partial class TSpiceMain
         xr = dskdsc[21];
 
         r = _SpiceLib.ZZDSKSGR(dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         tol = 0.0;
 
-        _TestUtil._CHCKSD_core(_text + 102304 /* "R" */, 1, &r, _text + 3440 /* "~/" */, 2, &xr, &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 102304 /* "R" */, 1, &r, __text + 3440 /* "~/" */, 2, &xr, &tol, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503448 /* "Find radius for oblate planetodetic boundary." */, 45);
+        _TestUtil.TCASE(__text + 503448 /* "Find radius for oblate planetodetic boundary." */, 45);
 
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         dskdsc[5] = (double)pdtsys;
 
@@ -369,11 +369,11 @@ public unsafe partial class TSpiceMain
         xr = re + dskdsc[21];
 
         r = _SpiceLib.ZZDSKSGR(dskdsc);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         tol = tight;
 
-        _TestUtil._CHCKSD_core(_text + 102304 /* "R" */, 1, &r, _text + 3440 /* "~/" */, 2, &xr, &tol, ok);
+        _TestUtil._CHCKSD_core(__text + 102304 /* "R" */, 1, &r, __text + 3440 /* "~/" */, 2, &xr, &tol, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -383,14 +383,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZDSKSGR_scoped(int* ok)
     {
         // F_ZZDSKSGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZDSKSGR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

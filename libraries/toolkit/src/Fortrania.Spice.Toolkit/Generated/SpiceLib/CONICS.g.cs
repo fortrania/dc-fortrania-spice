@@ -298,7 +298,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double rp = 0;
         double ecc = 0;
         double inc = 0;
@@ -319,15 +319,15 @@ public unsafe partial class SpiceLib
         double sinw = 0;
         double snci = 0;
         double cnci = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* basisp = (double*)_locals;
-        double* basisq = (double*)(_locals + 24);
-        double* pstate = (double*)(_locals + 48);
+        double* basisp = (double*)__locals;
+        double* basisq = (double*)(__locals + 24);
+        double* pstate = (double*)(__locals + 48);
         double v = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
@@ -358,7 +358,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 17600 /* "CONICS" */, 6);
+            _CHKIN_core(__text + 17600 /* "CONICS" */, 6);
         }
 
         //
@@ -379,28 +379,28 @@ public unsafe partial class SpiceLib
 
         if (ecc < 0)
         {
-            SETMSG(_text + 17608 /* "The eccentricity supplied was negative. Only positive values are meaningful.  The value was #" */, 93);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ecc);
-            SIGERR(_text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
-            _CHKOUT_core(_text + 17600 /* "CONICS" */, 6);
+            SETMSG(__text + 17608 /* "The eccentricity supplied was negative. Only positive values are meaningful.  The value was #" */, 93);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ecc);
+            SIGERR(__text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
+            _CHKOUT_core(__text + 17600 /* "CONICS" */, 6);
             return;
         }
 
         if (rp <= 0)
         {
-            SETMSG(_text + 17728 /* "The value of periapse range supplied was non-positive.  Only positive values are allowed.  The value supplied was #. " */, 117);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &rp);
-            SIGERR(_text + 17848 /* "SPICE(BADPERIAPSEVALUE)" */, 23);
-            _CHKOUT_core(_text + 17600 /* "CONICS" */, 6);
+            SETMSG(__text + 17728 /* "The value of periapse range supplied was non-positive.  Only positive values are allowed.  The value supplied was #. " */, 117);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &rp);
+            SIGERR(__text + 17848 /* "SPICE(BADPERIAPSEVALUE)" */, 23);
+            _CHKOUT_core(__text + 17600 /* "CONICS" */, 6);
             return;
         }
 
         if (mu <= 0)
         {
-            SETMSG(_text + 17872 /* "The value of GM supplied was non-positive.  Only positive values are allowed.  The value supplied was #. " */, 105);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &mu);
-            SIGERR(_text + 17984 /* "SPICE(BADGM)" */, 12);
-            _CHKOUT_core(_text + 17600 /* "CONICS" */, 6);
+            SETMSG(__text + 17872 /* "The value of GM supplied was non-positive.  Only positive values are allowed.  The value supplied was #. " */, 105);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &mu);
+            SIGERR(__text + 17984 /* "SPICE(BADGM)" */, 12);
+            _CHKOUT_core(__text + 17600 /* "CONICS" */, 6);
             return;
         }
 
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
         //
         PROP2B(&mu, pstate, &dt, state);
 
-        _CHKOUT_core(_text + 17600 /* "CONICS" */, 6);
+        _CHKOUT_core(__text + 17600 /* "CONICS" */, 6);
         return;
     }
 
@@ -520,14 +520,14 @@ public unsafe partial class SpiceLib
     private void _CONICS_scoped(double* elts, double* et, double* state)
     {
         // CONICS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CONICS_core(elts, et, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

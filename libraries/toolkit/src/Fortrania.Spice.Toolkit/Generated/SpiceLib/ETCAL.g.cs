@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ETCAL()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(648);
-        int* first = (int*)(_state + 496);
-        int* extra = (int*)(_state + 504);
-        int* dpjan0 = (int*)(_state + 600);
-        int* dpbegl = (int*)(_state + 552);
-        byte* months = _state + 294;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(648);
+        int* first = (int*)(__state + 496);
+        int* extra = (int*)(__state + 504);
+        int* dpjan0 = (int*)(__state + 600);
+        int* dpbegl = (int*)(__state + 552);
+        byte* months = __state + 294;
         first[0] = 1;
         new Span<int>(extra + 2, 10).Fill(1);
         dpjan0[1] = 31;
@@ -64,20 +64,20 @@ public unsafe partial class SpiceLib
         dpbegl[9] = 274;
         dpbegl[10] = 305;
         dpbegl[11] = 335;
-        Assign(months, 3, _text + 55768 /* "JAN" */, 3);
-        Assign(months + 3, 3, _text + 55776 /* "FEB" */, 3);
-        Assign(months + 6, 3, _text + 55784 /* "MAR" */, 3);
-        Assign(months + 9, 3, _text + 55792 /* "APR" */, 3);
-        Assign(months + 12, 3, _text + 55800 /* "MAY" */, 3);
-        Assign(months + 15, 3, _text + 55808 /* "JUN" */, 3);
-        Assign(months + 18, 3, _text + 55816 /* "JUL" */, 3);
-        Assign(months + 21, 3, _text + 55824 /* "AUG" */, 3);
-        Assign(months + 24, 3, _text + 55832 /* "SEP" */, 3);
-        Assign(months + 27, 3, _text + 55840 /* "OCT" */, 3);
-        Assign(months + 30, 3, _text + 55848 /* "NOV" */, 3);
-        Assign(months + 33, 3, _text + 55856 /* "DEC" */, 3);
-        _state_ETCAL = _state;
-        return _state;
+        Assign(months, 3, __text + 55768 /* "JAN" */, 3);
+        Assign(months + 3, 3, __text + 55776 /* "FEB" */, 3);
+        Assign(months + 6, 3, __text + 55784 /* "MAR" */, 3);
+        Assign(months + 9, 3, __text + 55792 /* "APR" */, 3);
+        Assign(months + 12, 3, __text + 55800 /* "MAY" */, 3);
+        Assign(months + 15, 3, __text + 55808 /* "JUN" */, 3);
+        Assign(months + 18, 3, __text + 55816 /* "JUL" */, 3);
+        Assign(months + 21, 3, __text + 55824 /* "AUG" */, 3);
+        Assign(months + 24, 3, __text + 55832 /* "SEP" */, 3);
+        Assign(months + 27, 3, __text + 55840 /* "OCT" */, 3);
+        Assign(months + 30, 3, __text + 55848 /* "NOV" */, 3);
+        Assign(months + 33, 3, __text + 55856 /* "DEC" */, 3);
+        _state_ETCAL = __state;
+        return __state;
     }
 
     // $Procedure ETCAL ( Convert ET to Calendar format )
@@ -401,60 +401,60 @@ public unsafe partial class SpiceLib
         // The number of days since 1 Jan 1 A.D. is given by:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dp400y = 146097;
         const int dp100y = 36524;
         const int dp4y = 1461;
         const int dp1y = 365;
-        byte* _state = _state_ETCAL;
-        if (_state == null)
+        byte* __state = _state_ETCAL;
+        if (__state == null)
         {
-            _state = _load_ETCAL();
+            __state = _load_ETCAL();
         }
-        byte* era = _state + 0;
-        byte* ystr = _state + 16;
-        byte* dstr = _state + 32;
-        byte* hstr = _state + 48;
-        byte* mstr = _state + 64;
-        byte* sstr = _state + 80;
-        byte* messge = _state + 96;
-        byte* date = _state + 112;
-        byte* months = _state + 294;
-        double* dmnint = (double*)(_state + 336);
-        double* dmxint = (double*)(_state + 344);
-        double* dp2000 = (double*)(_state + 352);
-        double* frac = (double*)(_state + 360);
-        double* halfd = (double*)(_state + 368);
-        double* mydnom = (double*)(_state + 376);
-        double* mynum = (double*)(_state + 384);
-        double* q = (double*)(_state + 392);
-        double* remd = (double*)(_state + 400);
-        double* secs = (double*)(_state + 408);
-        double* secspd = (double*)(_state + 416);
-        int* bh = (int*)(_state + 424);
-        int* bm = (int*)(_state + 428);
-        int* day = (int*)(_state + 432);
-        int* daynum = (int*)(_state + 436);
-        int* dn2000 = (int*)(_state + 440);
-        int* dofyr = (int*)(_state + 444);
-        int* hours = (int*)(_state + 448);
-        int* iq = (int*)(_state + 452);
-        int* mins = (int*)(_state + 456);
-        int* month = (int*)(_state + 460);
-        int* offset = (int*)(_state + 464);
-        int* rem = (int*)(_state + 468);
-        int* tsecs = (int*)(_state + 472);
-        int* year = (int*)(_state + 476);
-        int* yr1 = (int*)(_state + 480);
-        int* yr100 = (int*)(_state + 484);
-        int* yr4 = (int*)(_state + 488);
-        int* yr400 = (int*)(_state + 492);
-        int* first = (int*)(_state + 496);
-        int* adjust = (int*)(_state + 500);
-        int* extra = (int*)(_state + 504);
-        int* dpbegl = (int*)(_state + 552);
-        int* dpjan0 = (int*)(_state + 600);
-        int _i1 = 0;
+        byte* era = __state + 0;
+        byte* ystr = __state + 16;
+        byte* dstr = __state + 32;
+        byte* hstr = __state + 48;
+        byte* mstr = __state + 64;
+        byte* sstr = __state + 80;
+        byte* messge = __state + 96;
+        byte* date = __state + 112;
+        byte* months = __state + 294;
+        double* dmnint = (double*)(__state + 336);
+        double* dmxint = (double*)(__state + 344);
+        double* dp2000 = (double*)(__state + 352);
+        double* frac = (double*)(__state + 360);
+        double* halfd = (double*)(__state + 368);
+        double* mydnom = (double*)(__state + 376);
+        double* mynum = (double*)(__state + 384);
+        double* q = (double*)(__state + 392);
+        double* remd = (double*)(__state + 400);
+        double* secs = (double*)(__state + 408);
+        double* secspd = (double*)(__state + 416);
+        int* bh = (int*)(__state + 424);
+        int* bm = (int*)(__state + 428);
+        int* day = (int*)(__state + 432);
+        int* daynum = (int*)(__state + 436);
+        int* dn2000 = (int*)(__state + 440);
+        int* dofyr = (int*)(__state + 444);
+        int* hours = (int*)(__state + 448);
+        int* iq = (int*)(__state + 452);
+        int* mins = (int*)(__state + 456);
+        int* month = (int*)(__state + 460);
+        int* offset = (int*)(__state + 464);
+        int* rem = (int*)(__state + 468);
+        int* tsecs = (int*)(__state + 472);
+        int* year = (int*)(__state + 476);
+        int* yr1 = (int*)(__state + 480);
+        int* yr100 = (int*)(__state + 484);
+        int* yr4 = (int*)(__state + 488);
+        int* yr400 = (int*)(__state + 492);
+        int* first = (int*)(__state + 496);
+        int* adjust = (int*)(__state + 500);
+        int* extra = (int*)(__state + 504);
+        int* dpbegl = (int*)(__state + 552);
+        int* dpjan0 = (int*)(__state + 600);
+        int __i1 = 0;
         static int ydays(int year) => 365 * (year - 1) + ((year - 1) / 4) - ((year - 1) / 100) + ((year - 1) / 400);
         static int ldays(int year) => ((year / 4) * 4) / year - ((year / 100) * 100) / year + ((year / 400) * 400) / year;
         static int doy(int year, int month, int day, int* dpjan0, int* extra) => dpjan0[month - 1] + extra[month - 1] * ldays(year) + day;
@@ -532,18 +532,18 @@ public unsafe partial class SpiceLib
         if (dp2000_value + dn2000_value < dmnint_value + 1)
         {
             dp2000_value = dmnint_value - dn2000_value + 1;
-            Assign(messge, 16, _text + 56352 /* "Epoch before " */, 13);
+            Assign(messge, 16, __text + 56352 /* "Epoch before " */, 13);
             secs_value = 0.0;
         }
         else if (dp2000_value + dn2000_value > dmxint_value - 1)
         {
             dp2000_value = dmxint_value - dn2000_value - 1;
-            Assign(messge, 16, _text + 56368 /* "Epoch after " */, 12);
+            Assign(messge, 16, __text + 56368 /* "Epoch after " */, 12);
             secs_value = 0.0;
         }
         else
         {
-            Assign(messge, 16, _text + 488 /* " " */, 1);
+            Assign(messge, 16, __text + 488 /* " " */, 1);
         }
 
         //
@@ -619,12 +619,12 @@ public unsafe partial class SpiceLib
         //
         if (ldays(*year) == 0)
         {
-            *month = LSTLTI(dofyr, Arg(&_i1, 12), dpjan0);
+            *month = LSTLTI(dofyr, Arg(&__i1, 12), dpjan0);
             *day = *dofyr - dpjan0[*month - 1];
         }
         else
         {
-            *month = LSTLTI(dofyr, Arg(&_i1, 12), dpbegl);
+            *month = LSTLTI(dofyr, Arg(&__i1, 12), dpbegl);
             *day = *dofyr - dpbegl[*month - 1];
         }
 
@@ -636,7 +636,7 @@ public unsafe partial class SpiceLib
         {
             *year = *year + offset_value * 400;
             *year = -*year + 1;
-            Assign(era, 16, _text + 56384 /* " B.C. " */, 6);
+            Assign(era, 16, __text + 56384 /* " B.C. " */, 6);
         }
         else
         {
@@ -647,11 +647,11 @@ public unsafe partial class SpiceLib
             //
             if (*year < 1000)
             {
-                Assign(era, 16, _text + 56392 /* " A.D. " */, 6);
+                Assign(era, 16, __text + 56392 /* " A.D. " */, 6);
             }
             else
             {
-                Assign(era, 16, _text + 488 /* " " */, 1);
+                Assign(era, 16, __text + 488 /* " " */, 1);
             }
         }
 
@@ -693,7 +693,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            Assign(dstr, 16, _text + 22080 /* "0" */, 1);
+            Assign(dstr, 16, __text + 22080 /* "0" */, 1);
             INTSTR(day, dstr + 1, 15);
         }
 
@@ -718,9 +718,9 @@ public unsafe partial class SpiceLib
             bm_value = 1;
         }
 
-        Assign(mstr, 16, _text + 39096 /* "00" */, 2);
-        Assign(hstr, 16, _text + 39096 /* "00" */, 2);
-        Assign(sstr, 16, _text + 488 /* " " */, 1);
+        Assign(mstr, 16, __text + 39096 /* "00" */, 2);
+        Assign(hstr, 16, __text + 39096 /* "00" */, 2);
+        Assign(sstr, 16, __text + 488 /* " " */, 1);
 
         //
         // Now construct the string components for hours, minutes and
@@ -735,7 +735,7 @@ public unsafe partial class SpiceLib
         INTSTR(mins, mstr + bm_value - 1, 16 - bm_value + 1);
         mins_value = *mins;
         *secs = secs_value;
-        DPSTRF(secs, Arg(&_i1, 6), _text + 96 /* "F" */, 1, sstr, 16);
+        DPSTRF(secs, Arg(&__i1, 6), __text + 96 /* "F" */, 1, sstr, 16);
         secs_value = *secs;
 
         //
@@ -759,9 +759,9 @@ public unsafe partial class SpiceLib
         // Now form the date string, squeeze out extra spaces and
         // left justify the whole thing.
         //
-        Concat(date, 180).Add(messge, 16).Add(ystr, 16).Add(era, 16).Add(months + (*month - 1) * 3, 3).Add(_text + 488 /* " " */, 1).Add(dstr, 3).Add(_text + 488 /* " " */, 1).Add(hstr, 2).Add(_text + 55760 /* ":" */, 1).Add(mstr, 2).Add(_text + 55760 /* ":" */, 1).Add(sstr, 6).Pad();
+        Concat(date, 180).Add(messge, 16).Add(ystr, 16).Add(era, 16).Add(months + (*month - 1) * 3, 3).Add(__text + 488 /* " " */, 1).Add(dstr, 3).Add(__text + 488 /* " " */, 1).Add(hstr, 2).Add(__text + 55760 /* ":" */, 1).Add(mstr, 2).Add(__text + 55760 /* ":" */, 1).Add(sstr, 6).Pad();
 
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), date, 180, date, 180);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), date, 180, date, 180);
         LJUST(date, 180, date, 180);
 
         Assign(calstr, calstr_len, date, 180);

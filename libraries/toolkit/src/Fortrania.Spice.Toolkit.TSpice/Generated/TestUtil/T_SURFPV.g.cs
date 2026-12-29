@@ -33,18 +33,18 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_SURFPV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(224);
-        byte* mssg = _state + 0;
-        Assign(mssg, 32, _text + 196736 /* "Axis A was nonpositive." */, 23);
-        Assign(mssg + 32, 32, _text + 196760 /* "Axis B was nonpositive." */, 23);
-        Assign(mssg + 64, 32, _text + 196784 /* "Axes A and B were nonpositive." */, 30);
-        Assign(mssg + 96, 32, _text + 196816 /* "Axis C was nonpositive." */, 23);
-        Assign(mssg + 128, 32, _text + 196840 /* "Axes A and C were nonpositive." */, 30);
-        Assign(mssg + 160, 32, _text + 196872 /* "Axes B and C were nonpositive." */, 30);
-        Assign(mssg + 192, 32, _text + 196904 /* "All three axes were nonpositive." */, 32);
-        _state_T_SURFPV = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(224);
+        byte* mssg = __state + 0;
+        Assign(mssg, 32, __text + 196736 /* "Axis A was nonpositive." */, 23);
+        Assign(mssg + 32, 32, __text + 196760 /* "Axis B was nonpositive." */, 23);
+        Assign(mssg + 64, 32, __text + 196784 /* "Axes A and B were nonpositive." */, 30);
+        Assign(mssg + 96, 32, __text + 196816 /* "Axis C was nonpositive." */, 23);
+        Assign(mssg + 128, 32, __text + 196840 /* "Axes A and C were nonpositive." */, 30);
+        Assign(mssg + 160, 32, __text + 196872 /* "Axes B and C were nonpositive." */, 30);
+        Assign(mssg + 192, 32, __text + 196904 /* "All three axes were nonpositive." */, 32);
+        _state_T_SURFPV = __state;
+        return __state;
     }
 
     // $Procedure T_SURFPV ( Surface intercept position and velocity )
@@ -269,54 +269,54 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 100.0;
-        byte* _state = _state_T_SURFPV;
-        if (_state == null)
+        byte* __state = _state_T_SURFPV;
+        if (__state == null)
         {
-            _state = _load_T_SURFPV();
+            __state = _load_T_SURFPV();
         }
-        byte* mssg = _state + 0;
+        byte* mssg = __state + 0;
         double bound = 0;
         double diff = 0;
         double ds = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[544];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[544];
+            __locals = __onStack;
         }
-        double* du = (double*)_locals;
-        double* dv = (double*)(_locals + 24);
-        double* dvpar = (double*)(_locals + 48);
-        double* dvperp = (double*)(_locals + 72);
+        double* du = (double*)__locals;
+        double* dv = (double*)(__locals + 24);
+        double* dvpar = (double*)(__locals + 48);
+        double* dvperp = (double*)(__locals + 72);
         double dvpmag = 0;
-        double* dx = (double*)(_locals + 96);
-        double* invmat = (double*)(_locals + 120);
+        double* dx = (double*)(__locals + 96);
+        double* invmat = (double*)(__locals + 120);
         double level = 0;
         double maxmag = 0;
         double minrad = 0;
         double mins = 0;
         double s = 0;
         double sbound = 0;
-        double* sclmat = (double*)(_locals + 192);
-        double* u = (double*)(_locals + 264);
-        double* uperpn = (double*)(_locals + 288);
-        double* ust = (double*)(_locals + 312);
-        double* v = (double*)(_locals + 360);
+        double* sclmat = (double*)(__locals + 192);
+        double* u = (double*)(__locals + 264);
+        double* uperpn = (double*)(__locals + 288);
+        double* ust = (double*)(__locals + 312);
+        double* v = (double*)(__locals + 360);
         double vdu = 0;
-        double* vpar = (double*)(_locals + 384);
-        double* vperpn = (double*)(_locals + 408);
+        double* vpar = (double*)(__locals + 384);
+        double* vperpn = (double*)(__locals + 408);
         double vpmag = 0;
-        double* x = (double*)(_locals + 432);
-        double* xsdir = (double*)(_locals + 456);
+        double* x = (double*)(__locals + 432);
+        double* xsdir = (double*)(__locals + 456);
         int bad = 0;
         int exter = 0;
-        byte* _s1 = _locals + 504;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* __s1 = __locals + 504;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -326,7 +326,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 196944 /* "T_SURFPV" */, 8);
+        _SpiceLib.CHKIN(__text + 196944 /* "T_SURFPV" */, 8);
 
         //
         // No result has been found.
@@ -338,9 +338,9 @@ public unsafe partial class TestUtil
         //
         if (_SpiceLib.VZERO(stdir))
         {
-            _SpiceLib.SETMSG(_text + 196960 /* "Ray's direction vector was zero." */, 32);
-            _SpiceLib.SIGERR(_text + 197000 /* "SPICE(ZEROVECTOR)" */, 17);
-            _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+            _SpiceLib.SETMSG(__text + 196960 /* "Ray's direction vector was zero." */, 32);
+            _SpiceLib.SIGERR(__text + 197000 /* "SPICE(ZEROVECTOR)" */, 17);
+            _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
             return;
         }
 
@@ -368,16 +368,16 @@ public unsafe partial class TestUtil
 
         if (bad > 0)
         {
-            _SpiceLib.SETMSG(Concat(_s1, 35).Add(mssg + (bad - 1) * 32, 32).Add(_text + 197024 /* " ? " */, 3).End(&_i1), _i1);
-            _SpiceLib.ERRCH(_text + 2904 /* "?" */, 1, _text + 197032 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, a);
+            _SpiceLib.SETMSG(Concat(__s1, 35).Add(mssg + (bad - 1) * 32, 32).Add(__text + 197024 /* " ? " */, 3).End(&__i1), __i1);
+            _SpiceLib.ERRCH(__text + 2904 /* "?" */, 1, __text + 197032 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, a);
             a_value = *a;
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, b);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, b);
             b_value = *b;
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, c);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, c);
             c_value = *c;
-            _SpiceLib.SIGERR(_text + 197088 /* "SPICE(BADAXISLENGTH)" */, 20);
-            _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+            _SpiceLib.SIGERR(__text + 197088 /* "SPICE(BADAXISLENGTH)" */, 20);
+            _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
             return;
         }
 
@@ -385,7 +385,7 @@ public unsafe partial class TestUtil
         // Form the transformation matrix that maps the ellipsoid
         // to the unit sphere.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 9), sclmat);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), sclmat);
 
         sclmat[0] = 1.0 / a_value;
         sclmat[4] = 1.0 / b_value;
@@ -411,13 +411,13 @@ public unsafe partial class TestUtil
 
         if (level == 1.0)
         {
-            _SpiceLib.SETMSG(_text + 197112 /* "Ray's scaled vertex (# # #) has level surface parameter #. Vertex must not be on the ellipsoid." */, 95);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &v[0]);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &v[1]);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &v[2]);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &level);
-            _SpiceLib.SIGERR(_text + 197208 /* "SPICE(INVALIDVERTEX)" */, 20);
-            _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+            _SpiceLib.SETMSG(__text + 197112 /* "Ray's scaled vertex (# # #) has level surface parameter #. Vertex must not be on the ellipsoid." */, 95);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &v[0]);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &v[1]);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &v[2]);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &level);
+            _SpiceLib.SIGERR(__text + 197208 /* "SPICE(INVALIDVERTEX)" */, 20);
+            _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
             return;
         }
 
@@ -507,7 +507,7 @@ public unsafe partial class TestUtil
                 // the ray points into the half-space that doesn't
                 // contain the sphere.
                 //
-                _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+                _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
                 return;
             }
         }
@@ -527,14 +527,14 @@ public unsafe partial class TestUtil
             //
             // There's no intercept, or the intercept is a tangency point.
             //
-            _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+            _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
             return;
         }
 
         //
         // Compute DVPERP and DVPMAG.
         //
-        _SpiceLib.VLCOM(Arg(&_d1, _SpiceLib.VDOT(dv, u) + _SpiceLib.VDOT(v, du)), u, &vdu, du, dvpar);
+        _SpiceLib.VLCOM(Arg(&__d1, _SpiceLib.VDOT(dv, u) + _SpiceLib.VDOT(v, du)), u, &vdu, du, dvpar);
 
         _SpiceLib.VSUB(dv, dvpar, dvperp);
 
@@ -572,7 +572,7 @@ public unsafe partial class TestUtil
         //
         if (diff <= 0.0)
         {
-            _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+            _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
             return;
         }
 
@@ -598,9 +598,9 @@ public unsafe partial class TestUtil
         //
         // Don't compute the derivative if s is too small.
         //
-        if (_SpiceLib.TOUCHD(Arg(&_d1, Math.Abs(s))) < _SpiceLib.TOUCHD(&mins))
+        if (_SpiceLib.TOUCHD(Arg(&__d1, Math.Abs(s))) < _SpiceLib.TOUCHD(&mins))
         {
-            _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+            _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
             return;
         }
 
@@ -608,7 +608,7 @@ public unsafe partial class TestUtil
         // If we got this far, X and dX/dt are computable. Start
         // by applying (5) to compute X.
         //
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), vperpn, Arg(&_d2, -s), u, x);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), vperpn, Arg(&__d2, -s), u, x);
 
         //
         // Next compute ds/dt using
@@ -622,7 +622,7 @@ public unsafe partial class TestUtil
         //
         //    dX/dt = d(VPERPN)/dt  -  ds/dt * U  -  s * dU/dt            (7)
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), dvperp, Arg(&_d2, -ds), u, Arg(&_d3, -s), du, dx);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), dvperp, Arg(&__d2, -ds), u, Arg(&__d3, -s), du, dx);
 
         //
         // Check that we can safely invert the scale transformation.
@@ -645,7 +645,7 @@ public unsafe partial class TestUtil
         //
         if ((_SpiceLib.VNORM(x) > sbound) || (_SpiceLib.VNORM(dx) > sbound))
         {
-            _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+            _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
             return;
         }
 
@@ -653,7 +653,7 @@ public unsafe partial class TestUtil
         // Transform the intercept state back to the original
         // vector space.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 9), invmat);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), invmat);
 
         invmat[0] = a_value;
         invmat[4] = b_value;
@@ -664,7 +664,7 @@ public unsafe partial class TestUtil
 
         *found = 1;
 
-        _SpiceLib.CHKOUT(_text + 196944 /* "T_SURFPV" */, 8);
+        _SpiceLib.CHKOUT(__text + 196944 /* "T_SURFPV" */, 8);
         return;
     }
 
@@ -672,14 +672,14 @@ public unsafe partial class TestUtil
     private void _T_SURFPV_scoped(double* stvrtx, double* stdir, double* a, double* b, double* c, double* stx, int* found)
     {
         // T_SURFPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SURFPV_core(stvrtx, stdir, a, b, c, stx, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

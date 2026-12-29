@@ -296,7 +296,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int mrknbf = 0;
         int mrknbl = 0;
         int mrkpsb = 0;
@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
         //
         // If MARKER is blank, no substitution is possible.
         //
-        if (IsEqual(marker, marker_len, _text + 488 /* " " */, 1))
+        if (IsEqual(marker, marker_len, __text + 488 /* " " */, 1))
         {
             Assign(@out, out_len, @in, in_len);
             return;
@@ -334,9 +334,9 @@ public unsafe partial class SpiceLib
         // blank, substitute a single blank. (This removes the marker.)
         // Otherwise substitute the non-blank portion.
         //
-        if (IsEqual(value, value_len, _text + 488 /* " " */, 1))
+        if (IsEqual(value, value_len, __text + 488 /* " " */, 1))
         {
-            ZZREPSUB(@in, in_len, &mrkpsb, &mrkpse, _text + 488 /* " " */, 1, @out, out_len);
+            ZZREPSUB(@in, in_len, &mrkpsb, &mrkpse, __text + 488 /* " " */, 1, @out, out_len);
         }
         else
         {

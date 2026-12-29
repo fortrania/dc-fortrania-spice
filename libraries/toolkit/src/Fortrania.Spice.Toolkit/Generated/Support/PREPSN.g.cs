@@ -199,14 +199,14 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 320;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 320;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2128];
+            __locals = __onStack;
         }
-        byte* @long = _locals;
+        byte* @long = __locals;
         int start = 0;
         int b = 0;
         int e = 0;
@@ -216,8 +216,8 @@ public unsafe partial class Support
         int begin = 0;
         int indent = 0;
         int crlast = 0;
-        byte* word = _locals + 2000;
-        byte* outdnt = _locals + 2063;
+        byte* word = __locals + 2000;
+        byte* outdnt = __locals + 2063;
 
         //
         // Set the initial states.
@@ -237,8 +237,8 @@ public unsafe partial class Support
         e = 1;
         end = 1;
         indnby = 0;
-        Assign(@long, 2000, _text + 48 /* " " */, 1);
-        Assign(outdnt, 63, _text + 48 /* " " */, 1);
+        Assign(@long, 2000, __text + 48 /* " " */, 1);
+        Assign(outdnt, 63, __text + 48 /* " " */, 1);
         begin = 0;
         indent = 0;
         crlast = 0;
@@ -264,11 +264,11 @@ public unsafe partial class Support
                     if (crlast != 0)
                     {
                         crlast = 0;
-                        Concat(word, 63).Add(_text + 48 /* " " */, 1).Add(@string + b - 1, e - b + 1).Pad();
+                        Concat(word, 63).Add(__text + 48 /* " " */, 1).Add(@string + b - 1, e - b + 1).Pad();
                     }
                     else
                     {
-                        Assign(word, 8, _text + 53424 /* "/cr(:1) " */, 8);
+                        Assign(word, 8, __text + 53424 /* "/cr(:1) " */, 8);
                         Assign(word + 8, 55, @string + b - 1, e - b + 1);
                     }
 
@@ -278,7 +278,7 @@ public unsafe partial class Support
                     //
                     indnby = e - b;
                 }
-                else if (IsEqual(@string + b - 1, e - b + 1, _text + 46592 /* "|" */, 1))
+                else if (IsEqual(@string + b - 1, e - b + 1, __text + 46592 /* "|" */, 1))
                 {
                     //
                     // Switch separators appear all by themselves a words.
@@ -299,15 +299,15 @@ public unsafe partial class Support
                             //
                             // Create the indent and outdent strings.
                             //
-                            Assign(word, 63, _text + 53440 /* "/cr(#:)|" */, 8);
-                            Assign(outdnt, 63, _text + 53456 /* "/cr(-#:)" */, 8);
-                            _SpiceLib._REPMI_core(word, 63, _text + 112 /* "#" */, 1, &indnby, word, 63);
-                            _SpiceLib._REPMI_core(outdnt, 63, _text + 112 /* "#" */, 1, &indnby, outdnt, 63);
+                            Assign(word, 63, __text + 53440 /* "/cr(#:)|" */, 8);
+                            Assign(outdnt, 63, __text + 53456 /* "/cr(-#:)" */, 8);
+                            _SpiceLib._REPMI_core(word, 63, __text + 112 /* "#" */, 1, &indnby, word, 63);
+                            _SpiceLib._REPMI_core(outdnt, 63, __text + 112 /* "#" */, 1, &indnby, outdnt, 63);
                         }
                         else
                         {
-                            Assign(word, 63, _text + 53472 /* "/cr|" */, 4);
-                            Assign(outdnt, 63, _text + 53480 /* "/cr(0:0)" */, 8);
+                            Assign(word, 63, __text + 53472 /* "/cr|" */, 4);
+                            Assign(outdnt, 63, __text + 53480 /* "/cr(0:0)" */, 8);
                         }
                     }
                     else
@@ -316,7 +316,7 @@ public unsafe partial class Support
                         // We are not at the beginning so there is no
                         // need to indent.
                         //
-                        Assign(word, 63, _text + 53472 /* "/cr|" */, 4);
+                        Assign(word, 63, __text + 53472 /* "/cr|" */, 4);
                     }
                 }
                 else if (*(@string + b - 1) == '}')
@@ -335,7 +335,7 @@ public unsafe partial class Support
                     }
                     else
                     {
-                        Concat(word, 63).Add(@string + b - 1, e - b + 1).Add(_text + 53480 /* "/cr(0:0)" */, 8).Pad();
+                        Concat(word, 63).Add(@string + b - 1, e - b + 1).Add(__text + 53480 /* "/cr(0:0)" */, 8).Pad();
                     }
 
                     //
@@ -374,14 +374,14 @@ public unsafe partial class Support
     private void _PREPSN_scoped(byte* @string, int string_len)
     {
         // PREPSN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PREPSN_core(@string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

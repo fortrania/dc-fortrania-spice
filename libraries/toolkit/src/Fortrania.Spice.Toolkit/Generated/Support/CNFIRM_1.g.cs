@@ -204,14 +204,14 @@ public unsafe partial class Support
         // Local Variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 320;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 320;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* respns = _locals;
+        byte* respns = __locals;
         int yesno = 0;
 
         //
@@ -232,12 +232,12 @@ public unsafe partial class Support
             _SpiceLib.LJUST(respns, 256, respns, 256);
             _SpiceLib.UCASE(respns, 256, respns, 256);
 
-            if ((IsEqual(respns, 256, _text + 3072 /* "Y" */, 1)) || (IsEqual(respns, 256, _text + 3080 /* "YES" */, 3)))
+            if ((IsEqual(respns, 256, __text + 3072 /* "Y" */, 1)) || (IsEqual(respns, 256, __text + 3080 /* "YES" */, 3)))
             {
                 *torf = 1;
                 yesno = 1;
             }
-            else if ((IsEqual(respns, 256, _text + 3088 /* "N" */, 1)) || (IsEqual(respns, 256, _text + 3096 /* "NO" */, 2)))
+            else if ((IsEqual(respns, 256, __text + 3088 /* "N" */, 1)) || (IsEqual(respns, 256, __text + 3096 /* "NO" */, 2)))
             {
                 *torf = 0;
                 yesno = 1;
@@ -251,14 +251,14 @@ public unsafe partial class Support
     private void _CNFIRM_1_scoped(byte* prmpt, int prmpt_len, int* torf)
     {
         // CNFIRM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CNFIRM_1_core(prmpt, prmpt_len, torf);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -234,7 +234,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int size = 0;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -252,7 +252,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 74512 /* "INSLAD" */, 6);
+            CHKIN(__text + 74512 /* "INSLAD" */, 6);
         }
 
         //
@@ -267,11 +267,11 @@ public unsafe partial class SpiceLib
 
         if ((loc_value < 1) || (loc_value > size + 1))
         {
-            SETMSG(_text + 74496 /* "Location was *." */, 15);
-            ERRINT(_text + 600 /* "*" */, 1, loc);
+            SETMSG(__text + 74496 /* "Location was *." */, 15);
+            ERRINT(__text + 600 /* "*" */, 1, loc);
             loc_value = *loc;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 74512 /* "INSLAD" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 74512 /* "INSLAD" */, 6);
             *na = na_value;
             return;
         }
@@ -285,8 +285,8 @@ public unsafe partial class SpiceLib
             //
             // Move the trailing elements back to make room for the new ones.
             //
-            int _last1 = loc_value;
-            for (i = size; i >= _last1; i -= 1)
+            int __last1 = loc_value;
+            for (i = size; i >= __last1; i -= 1)
             {
                 array[i + ne_value - 1] = array[i - 1];
             }
@@ -294,8 +294,8 @@ public unsafe partial class SpiceLib
             //
             // Now put the new elements in the vacated spaces.
             //
-            int _last2 = ne_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = ne_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 array[loc_value + i - 1 - 1] = elts[i - 1];
             }
@@ -306,7 +306,7 @@ public unsafe partial class SpiceLib
             na_value = size + ne_value;
         }
 
-        CHKOUT(_text + 74512 /* "INSLAD" */, 6);
+        CHKOUT(__text + 74512 /* "INSLAD" */, 6);
         *na = na_value;
         return;
     }

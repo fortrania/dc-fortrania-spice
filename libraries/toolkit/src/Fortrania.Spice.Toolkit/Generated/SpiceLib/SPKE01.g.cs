@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKE01()
     {
-        byte* _state = _stateMemory.Allocate(960);
-        double* fc = (double*)(_state + 552);
+        byte* __state = _stateMemory.Allocate(960);
+        double* fc = (double*)(__state + 552);
         fc[0] = 1.0;
-        _state_SPKE01 = _state;
-        return _state;
+        _state_SPKE01 = __state;
+        return __state;
     }
 
     // $Procedure SPKE01 ( S/P Kernel, evaluate, type 1 )
@@ -217,32 +217,32 @@ public unsafe partial class SpiceLib
         // Save everything between calls.
         //
 
-        byte* _state = _state_SPKE01;
-        if (_state == null)
+        byte* __state = _state_SPKE01;
+        if (__state == null)
         {
-            _state = _load_SPKE01();
+            __state = _load_SPKE01();
         }
-        double* tl = (double*)(_state + 0);
-        double* g = (double*)(_state + 8);
-        double* refpos = (double*)(_state + 128);
-        double* refvel = (double*)(_state + 152);
-        double* dt = (double*)(_state + 176);
-        int* kqmax1 = (int*)(_state + 536);
-        int* kq = (int*)(_state + 540);
-        double* fc = (double*)(_state + 552);
-        double* sum = (double*)(_state + 664);
-        double* delta = (double*)(_state + 672);
-        double* tp = (double*)(_state + 680);
-        double* wc = (double*)(_state + 688);
-        double* w = (double*)(_state + 792);
-        int* mq2 = (int*)(_state + 928);
-        int* ks1 = (int*)(_state + 932);
-        int* ks = (int*)(_state + 936);
-        int* kqq = (int*)(_state + 940);
-        int* i = (int*)(_state + 944);
-        int* j = (int*)(_state + 948);
-        int* jx = (int*)(_state + 952);
-        int _i1 = 0;
+        double* tl = (double*)(__state + 0);
+        double* g = (double*)(__state + 8);
+        double* refpos = (double*)(__state + 128);
+        double* refvel = (double*)(__state + 152);
+        double* dt = (double*)(__state + 176);
+        int* kqmax1 = (int*)(__state + 536);
+        int* kq = (int*)(__state + 540);
+        double* fc = (double*)(__state + 552);
+        double* sum = (double*)(__state + 664);
+        double* delta = (double*)(__state + 672);
+        double* tp = (double*)(__state + 680);
+        double* wc = (double*)(__state + 688);
+        double* w = (double*)(__state + 792);
+        int* mq2 = (int*)(__state + 928);
+        int* ks1 = (int*)(__state + 932);
+        int* ks = (int*)(__state + 936);
+        int* kqq = (int*)(__state + 940);
+        int* i = (int*)(__state + 944);
+        int* j = (int*)(__state + 948);
+        int* jx = (int*)(__state + 952);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int kqmax1_value = *kqmax1;
         double sum_value = *sum;
@@ -290,8 +290,8 @@ public unsafe partial class SpiceLib
         //
         // For our purposes, NTE is always 3.
         //
-        MOVED(&record[0], Arg(&_i1, 1), tl);
-        MOVED(&record[1], Arg(&_i1, 15), g);
+        MOVED(&record[0], Arg(&__i1, 1), tl);
+        MOVED(&record[1], Arg(&__i1, 15), g);
 
         //
         // Collect the reference position and velocity.
@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
         refpos[2] = record[20];
         refvel[2] = record[21];
 
-        MOVED(&record[22], Arg(&_i1, 45), dt);
+        MOVED(&record[22], Arg(&__i1, 45), dt);
 
         kqmax1_value = (int)record[67];
         kq[0] = (int)record[68];
@@ -332,8 +332,8 @@ public unsafe partial class SpiceLib
         // We then change it from DELTA  by the components of the stepsize
         // vector G.
         //
-        int _last1 = mq2_value;
-        for (j_value = 1; j_value <= _last1; j_value += 1)
+        int __last1 = mq2_value;
+        for (j_value = 1; j_value <= __last1; j_value += 1)
         {
             fc[j_value + 1 - 1] = tp_value / g[j_value - 1];
             wc[j_value - 1] = delta_value / g[j_value - 1];
@@ -343,8 +343,8 @@ public unsafe partial class SpiceLib
         //
         // Collect KQMAX1 reciprocals.
         //
-        int _last2 = kqmax1_value;
-        for (j_value = 1; j_value <= _last2; j_value += 1)
+        int __last2 = kqmax1_value;
+        for (j_value = 1; j_value <= __last2; j_value += 1)
         {
             w[j_value - 1] = 1.0 / (double)j_value;
         }
@@ -362,8 +362,8 @@ public unsafe partial class SpiceLib
         {
             jx_value = jx_value + 1;
 
-            int _last3 = jx_value;
-            for (j_value = 1; j_value <= _last3; j_value += 1)
+            int __last3 = jx_value;
+            for (j_value = 1; j_value <= __last3; j_value += 1)
             {
                 w[j_value + ks_value - 1] = fc[j_value + 1 - 1] * w[j_value + ks1_value - 1] - wc[j_value - 1] * w[j_value + ks_value - 1];
             }
@@ -394,8 +394,8 @@ public unsafe partial class SpiceLib
         // going to be used in the velocity interpolation.
         // (Note, at this point, KS = 1, KS1 = 0.)
         //
-        int _last6 = jx_value;
-        for (j_value = 1; j_value <= _last6; j_value += 1)
+        int __last6 = jx_value;
+        for (j_value = 1; j_value <= __last6; j_value += 1)
         {
             w[j_value + ks_value - 1] = fc[j_value + 1 - 1] * w[j_value + ks1_value - 1] - wc[j_value - 1] * w[j_value + ks_value - 1];
         }

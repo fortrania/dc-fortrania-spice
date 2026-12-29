@@ -33,32 +33,32 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2TRAN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(744);
-        byte* quick = _state + 16;
-        int* temps = (int*)(_state + 668);
-        int* checks = (int*)(_state + 92);
-        int* pntrs = (int*)(_state + 168);
-        byte* full = _state + 248;
-        Assign(quick, 4, _text + 48280 /* "@alp" */, 4);
-        Assign(quick + 4, 4, _text + 48288 /* "@bod" */, 4);
-        Assign(quick + 8, 4, _text + 48296 /* "@cal" */, 4);
-        Assign(quick + 12, 4, _text + 44080 /* "@day" */, 4);
-        Assign(quick + 16, 4, _text + 44368 /* "@end" */, 4);
-        Assign(quick + 20, 4, _text + 48304 /* "@eng" */, 4);
-        Assign(quick + 24, 4, _text + 48312 /* "@epo" */, 4);
-        Assign(quick + 28, 4, _text + 43912 /* "@int" */, 4);
-        Assign(quick + 32, 4, _text + 48320 /* "@mon" */, 4);
-        Assign(quick + 36, 4, _text + 48328 /* "@nam" */, 4);
-        Assign(quick + 40, 4, _text + 48336 /* "@num" */, 4);
-        Assign(quick + 44, 4, _text + 48344 /* "@the" */, 4);
-        Assign(quick + 48, 4, _text + 48352 /* "@tim" */, 4);
-        Assign(quick + 52, 4, _text + 48360 /* "@uni" */, 4);
-        Assign(quick + 56, 4, _text + 48368 /* "@wor" */, 4);
-        Assign(quick + 60, 4, _text + 48376 /* "@yea" */, 4);
-        Assign(quick + 64, 4, _text + 48384 /* "{" */, 1);
-        Assign(quick + 68, 4, _text + 46592 /* "|" */, 1);
-        Assign(quick + 72, 4, _text + 46504 /* "}" */, 1);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(744);
+        byte* quick = __state + 16;
+        int* temps = (int*)(__state + 668);
+        int* checks = (int*)(__state + 92);
+        int* pntrs = (int*)(__state + 168);
+        byte* full = __state + 248;
+        Assign(quick, 4, __text + 48280 /* "@alp" */, 4);
+        Assign(quick + 4, 4, __text + 48288 /* "@bod" */, 4);
+        Assign(quick + 8, 4, __text + 48296 /* "@cal" */, 4);
+        Assign(quick + 12, 4, __text + 44080 /* "@day" */, 4);
+        Assign(quick + 16, 4, __text + 44368 /* "@end" */, 4);
+        Assign(quick + 20, 4, __text + 48304 /* "@eng" */, 4);
+        Assign(quick + 24, 4, __text + 48312 /* "@epo" */, 4);
+        Assign(quick + 28, 4, __text + 43912 /* "@int" */, 4);
+        Assign(quick + 32, 4, __text + 48320 /* "@mon" */, 4);
+        Assign(quick + 36, 4, __text + 48328 /* "@nam" */, 4);
+        Assign(quick + 40, 4, __text + 48336 /* "@num" */, 4);
+        Assign(quick + 44, 4, __text + 48344 /* "@the" */, 4);
+        Assign(quick + 48, 4, __text + 48352 /* "@tim" */, 4);
+        Assign(quick + 52, 4, __text + 48360 /* "@uni" */, 4);
+        Assign(quick + 56, 4, __text + 48368 /* "@wor" */, 4);
+        Assign(quick + 60, 4, __text + 48376 /* "@yea" */, 4);
+        Assign(quick + 64, 4, __text + 48384 /* "{" */, 1);
+        Assign(quick + 68, 4, __text + 46592 /* "|" */, 1);
+        Assign(quick + 72, 4, __text + 46504 /* "}" */, 1);
         temps[0] = 6;
         temps[1] = 5;
         temps[5] = 8;
@@ -97,34 +97,34 @@ public unsafe partial class Support
         pntrs[13] = 22;
         pntrs[14] = 24;
         new Span<int>(pntrs + 15, 4).Fill(26);
-        Assign(full, 16, _text + 44064 /* "@alpha" */, 6);
-        Assign(full + 16, 16, _text + 48392 /* "@alpha(%*)" */, 10);
-        Assign(full + 32, 16, _text + 44072 /* "@body" */, 5);
-        Assign(full + 48, 16, _text + 49160 /* "@body(%*)" */, 9);
-        Assign(full + 64, 16, _text + 44184 /* "@calendar" */, 9);
-        Assign(full + 80, 16, _text + 44080 /* "@day" */, 4);
-        Assign(full + 96, 16, _text + 44368 /* "@end" */, 4);
-        Assign(full + 112, 16, _text + 44088 /* "@english" */, 8);
-        Assign(full + 128, 16, _text + 48408 /* "@english(%*)" */, 12);
-        Assign(full + 144, 16, _text + 44104 /* "@epoch" */, 6);
-        Assign(full + 160, 16, _text + 43912 /* "@int" */, 4);
-        Assign(full + 176, 16, _text + 48424 /* "@int(*:*)" */, 9);
-        Assign(full + 192, 16, _text + 44112 /* "@month" */, 6);
-        Assign(full + 208, 16, _text + 48440 /* "@month(%*)" */, 10);
-        Assign(full + 224, 16, _text + 44120 /* "@name" */, 5);
-        Assign(full + 240, 16, _text + 48456 /* "@name(%*)" */, 9);
-        Assign(full + 256, 16, _text + 44008 /* "@number" */, 7);
-        Assign(full + 272, 16, _text + 48472 /* "@number(*:*)" */, 12);
-        Assign(full + 288, 16, _text + 46512 /* "@then" */, 5);
-        Assign(full + 304, 16, _text + 48488 /* "@then(%*)" */, 9);
-        Assign(full + 320, 16, _text + 44128 /* "@time" */, 5);
-        Assign(full + 336, 16, _text + 44016 /* "@unit" */, 5);
-        Assign(full + 352, 16, _text + 48504 /* "@unit(%*)" */, 9);
-        Assign(full + 368, 16, _text + 44144 /* "@word" */, 5);
-        Assign(full + 384, 16, _text + 48520 /* "@word(%*)" */, 9);
-        Assign(full + 400, 16, _text + 44136 /* "@year" */, 5);
-        _state_M2TRAN = _state;
-        return _state;
+        Assign(full, 16, __text + 44064 /* "@alpha" */, 6);
+        Assign(full + 16, 16, __text + 48392 /* "@alpha(%*)" */, 10);
+        Assign(full + 32, 16, __text + 44072 /* "@body" */, 5);
+        Assign(full + 48, 16, __text + 49160 /* "@body(%*)" */, 9);
+        Assign(full + 64, 16, __text + 44184 /* "@calendar" */, 9);
+        Assign(full + 80, 16, __text + 44080 /* "@day" */, 4);
+        Assign(full + 96, 16, __text + 44368 /* "@end" */, 4);
+        Assign(full + 112, 16, __text + 44088 /* "@english" */, 8);
+        Assign(full + 128, 16, __text + 48408 /* "@english(%*)" */, 12);
+        Assign(full + 144, 16, __text + 44104 /* "@epoch" */, 6);
+        Assign(full + 160, 16, __text + 43912 /* "@int" */, 4);
+        Assign(full + 176, 16, __text + 48424 /* "@int(*:*)" */, 9);
+        Assign(full + 192, 16, __text + 44112 /* "@month" */, 6);
+        Assign(full + 208, 16, __text + 48440 /* "@month(%*)" */, 10);
+        Assign(full + 224, 16, __text + 44120 /* "@name" */, 5);
+        Assign(full + 240, 16, __text + 48456 /* "@name(%*)" */, 9);
+        Assign(full + 256, 16, __text + 44008 /* "@number" */, 7);
+        Assign(full + 272, 16, __text + 48472 /* "@number(*:*)" */, 12);
+        Assign(full + 288, 16, __text + 46512 /* "@then" */, 5);
+        Assign(full + 304, 16, __text + 48488 /* "@then(%*)" */, 9);
+        Assign(full + 320, 16, __text + 44128 /* "@time" */, 5);
+        Assign(full + 336, 16, __text + 44016 /* "@unit" */, 5);
+        Assign(full + 352, 16, __text + 48504 /* "@unit(%*)" */, 9);
+        Assign(full + 368, 16, __text + 44144 /* "@word" */, 5);
+        Assign(full + 384, 16, __text + 48520 /* "@word(%*)" */, 9);
+        Assign(full + 400, 16, __text + 44136 /* "@year" */, 5);
+        _state_M2TRAN = __state;
+        return __state;
     }
 
     // $Procedure      M2TRAN ( See if a word has a restriction template )
@@ -338,24 +338,24 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nquick = 19;
-        byte* _state = _state_M2TRAN;
-        if (_state == null)
+        byte* __state = _state_M2TRAN;
+        if (__state == null)
         {
-            _state = _load_M2TRAN();
+            __state = _load_M2TRAN();
         }
-        int* i = (int*)(_state + 0);
-        int* j = (int*)(_state + 4);
-        int* k = (int*)(_state + 8);
-        byte* cword = _state + 12;
-        byte* quick = _state + 16;
-        int* checks = (int*)(_state + 92);
-        int* pntrs = (int*)(_state + 168);
-        byte* full = _state + 248;
-        int* match = (int*)(_state + 664);
-        int* temps = (int*)(_state + 668);
-        int _i1 = 0;
+        int* i = (int*)(__state + 0);
+        int* j = (int*)(__state + 4);
+        int* k = (int*)(__state + 8);
+        byte* cword = __state + 12;
+        byte* quick = __state + 16;
+        int* checks = (int*)(__state + 92);
+        int* pntrs = (int*)(__state + 168);
+        byte* full = __state + 248;
+        int* match = (int*)(__state + 664);
+        int* temps = (int*)(__state + 668);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int beg_value = *beg;
         int end_value = *end;
@@ -371,7 +371,7 @@ public unsafe partial class Support
         // to see if this is a key word.
         //
         Assign(cword, 4, @string + beg_value - 1, end_value - beg_value + 1);
-        i_value = _SpiceLib.BSRCHC(cword, 4, Arg(&_i1, nquick), quick, 4);
+        i_value = _SpiceLib.BSRCHC(cword, 4, Arg(&__i1, nquick), quick, 4);
 
         if (i_value == 0)
         {
@@ -405,7 +405,7 @@ public unsafe partial class Support
 
             while ((j_value <= checks[i_value - 1]) && !(match_value != 0))
             {
-                match_value = _SpiceLib.MATCHW(@string + beg_value - 1, end_value - beg_value + 1, full + (k_value - 1) * 16, 16, _text + 1744 /* "*" */, 1, _text + 48552 /* "%" */, 1) ? 1 : 0;
+                match_value = _SpiceLib.MATCHW(@string + beg_value - 1, end_value - beg_value + 1, full + (k_value - 1) * 16, 16, __text + 1744 /* "*" */, 1, __text + 48552 /* "%" */, 1) ? 1 : 0;
                 key_value = !(match_value != 0) ? 1 : 0;
 
                 k_value = k_value + 1;

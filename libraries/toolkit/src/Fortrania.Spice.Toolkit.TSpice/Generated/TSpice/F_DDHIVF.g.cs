@@ -148,30 +148,30 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int vaxdfl = 4;
         const int vaxgfl = 3;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* nsum = _locals;
+        byte* nsum = __locals;
         int bff = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 118496 /* "F_DDHIVF" */, 8);
+        _TestUtil.TOPEN(__text + 118496 /* "F_DDHIVF" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118512 /* "VAX D-Floating Value '1.0D0'" */, 28);
+        _TestUtil.TCASE(__text + 118512 /* "VAX D-Floating Value '1.0D0'" */, 28);
 
         //
         // Prepare the inputs and output default values.
@@ -201,18 +201,18 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118544 /* "VAX D-Floating Value '3.0D0'" */, 28);
+        _TestUtil.TCASE(__text + 118544 /* "VAX D-Floating Value '3.0D0'" */, 28);
 
         //
         // Prepare the inputs and output default values.
@@ -242,18 +242,18 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118576 /* "VAX G-Floating Value '3.0D0'" */, 28);
+        _TestUtil.TCASE(__text + 118576 /* "VAX G-Floating Value '3.0D0'" */, 28);
 
         //
         // Prepare the inputs and output default values.
@@ -283,18 +283,18 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxgfl), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxgfl), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118608 /* "Bogus fall through pattern." */, 27);
+        _TestUtil.TCASE(__text + 118608 /* "Bogus fall through pattern." */, 27);
 
         //
         // Prepare the inputs and output default values.
@@ -324,13 +324,13 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // Close out the test family.
@@ -343,14 +343,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHIVF_scoped(int* ok)
     {
         // F_DDHIVF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHIVF_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -222,10 +222,10 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double left_value = *left;
         double right_value = *right;
@@ -237,7 +237,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 148296 /* "WNCOMD" */, 6);
+        CHKIN(__text + 148296 /* "WNCOMD" */, 6);
 
         //
         // Get the cardinality of the input window.
@@ -247,7 +247,7 @@ public unsafe partial class SpiceLib
         //
         // Empty out the result window before proceeding.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Check to see if the input interval is valid. If it is not, signal
@@ -255,9 +255,9 @@ public unsafe partial class SpiceLib
         //
         if (left_value > right_value)
         {
-            SETMSG(_text + 148304 /* "WNCOMD: Left endpoint may not exceed right endpoint." */, 52);
-            SIGERR(_text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
-            CHKOUT(_text + 148296 /* "WNCOMD" */, 6);
+            SETMSG(__text + 148304 /* "WNCOMD: Left endpoint may not exceed right endpoint." */, 52);
+            SIGERR(__text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
+            CHKOUT(__text + 148296 /* "WNCOMD" */, 6);
             return;
         }
 
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
             left_value = *left;
             right_value = *right;
 
-            CHKOUT(_text + 148296 /* "WNCOMD" */, 6);
+            CHKOUT(__text + 148296 /* "WNCOMD" */, 6);
             return;
         }
 
@@ -334,7 +334,7 @@ public unsafe partial class SpiceLib
             right_value = *right;
         }
 
-        CHKOUT(_text + 148296 /* "WNCOMD" */, 6);
+        CHKOUT(__text + 148296 /* "WNCOMD" */, 6);
 
         return;
     }

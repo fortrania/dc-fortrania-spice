@@ -33,23 +33,23 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CURTIM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(136);
-        byte* month = _state + 6;
-        Assign(month, 3, _text + 4880 /* "JAN" */, 3);
-        Assign(month + 3, 3, _text + 4888 /* "FEB" */, 3);
-        Assign(month + 6, 3, _text + 4896 /* "MAR" */, 3);
-        Assign(month + 9, 3, _text + 4904 /* "APR" */, 3);
-        Assign(month + 12, 3, _text + 4912 /* "MAY" */, 3);
-        Assign(month + 15, 3, _text + 4920 /* "JUN" */, 3);
-        Assign(month + 18, 3, _text + 4928 /* "JUL" */, 3);
-        Assign(month + 21, 3, _text + 4936 /* "AUG" */, 3);
-        Assign(month + 24, 3, _text + 4944 /* "SEP" */, 3);
-        Assign(month + 27, 3, _text + 4952 /* "OCT" */, 3);
-        Assign(month + 30, 3, _text + 4960 /* "NOV" */, 3);
-        Assign(month + 33, 3, _text + 3496 /* "DEC" */, 3);
-        _state_CURTIM = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(136);
+        byte* month = __state + 6;
+        Assign(month, 3, __text + 4880 /* "JAN" */, 3);
+        Assign(month + 3, 3, __text + 4888 /* "FEB" */, 3);
+        Assign(month + 6, 3, __text + 4896 /* "MAR" */, 3);
+        Assign(month + 9, 3, __text + 4904 /* "APR" */, 3);
+        Assign(month + 12, 3, __text + 4912 /* "MAY" */, 3);
+        Assign(month + 15, 3, __text + 4920 /* "JUN" */, 3);
+        Assign(month + 18, 3, __text + 4928 /* "JUL" */, 3);
+        Assign(month + 21, 3, __text + 4936 /* "AUG" */, 3);
+        Assign(month + 24, 3, __text + 4944 /* "SEP" */, 3);
+        Assign(month + 27, 3, __text + 4952 /* "OCT" */, 3);
+        Assign(month + 30, 3, __text + 4960 /* "NOV" */, 3);
+        Assign(month + 33, 3, __text + 3496 /* "DEC" */, 3);
+        _state_CURTIM = __state;
+        return __state;
     }
 
     // $Procedure CURTIM (Current Time)
@@ -172,21 +172,21 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_CURTIM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_CURTIM;
+        if (__state == null)
         {
-            _state = _load_CURTIM();
+            __state = _load_CURTIM();
         }
-        byte* year = _state + 0;
-        byte* month = _state + 6;
-        byte* day = _state + 42;
-        byte* hour = _state + 44;
-        byte* min = _state + 46;
-        byte* sec = _state + 48;
-        double* tvec = (double*)(_state + 56);
-        int* ivec = (int*)(_state + 104);
-        int* i = (int*)(_state + 128);
+        byte* year = __state + 0;
+        byte* month = __state + 6;
+        byte* day = __state + 42;
+        byte* hour = __state + 44;
+        byte* min = __state + 46;
+        byte* sec = __state + 48;
+        double* tvec = (double*)(__state + 56);
+        int* ivec = (int*)(__state + 104);
+        int* i = (int*)(__state + 128);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         _SpiceLib.ZZCPUTIM(tvec);
@@ -207,12 +207,12 @@ public unsafe partial class Support
         _SpiceLib.RJUST(min, 2, min, 2);
         _SpiceLib.RJUST(sec, 2, sec, 2);
 
-        _SpiceLib.REPLCH(day, 2, _text + 48 /* " " */, 1, _text + 4968 /* "0" */, 1, day, 2);
-        _SpiceLib.REPLCH(hour, 2, _text + 48 /* " " */, 1, _text + 4968 /* "0" */, 1, hour, 2);
-        _SpiceLib.REPLCH(min, 2, _text + 48 /* " " */, 1, _text + 4968 /* "0" */, 1, min, 2);
-        _SpiceLib.REPLCH(sec, 2, _text + 48 /* " " */, 1, _text + 4968 /* "0" */, 1, sec, 2);
+        _SpiceLib.REPLCH(day, 2, __text + 48 /* " " */, 1, __text + 4968 /* "0" */, 1, day, 2);
+        _SpiceLib.REPLCH(hour, 2, __text + 48 /* " " */, 1, __text + 4968 /* "0" */, 1, hour, 2);
+        _SpiceLib.REPLCH(min, 2, __text + 48 /* " " */, 1, __text + 4968 /* "0" */, 1, min, 2);
+        _SpiceLib.REPLCH(sec, 2, __text + 48 /* " " */, 1, __text + 4968 /* "0" */, 1, sec, 2);
 
-        Concat(time, time_len).Add(year, 4).Add(_text + 4976 /* "-" */, 1).Add(month + (ivec[1] - 1) * 3, 3).Add(_text + 4976 /* "-" */, 1).Add(day, 2).Add(_text + 48 /* " " */, 1).Add(hour, 2).Add(_text + 4984 /* ":" */, 1).Add(min, 2).Add(_text + 4984 /* ":" */, 1).Add(sec, 2).Pad();
+        Concat(time, time_len).Add(year, 4).Add(__text + 4976 /* "-" */, 1).Add(month + (ivec[1] - 1) * 3, 3).Add(__text + 4976 /* "-" */, 1).Add(day, 2).Add(__text + 48 /* " " */, 1).Add(hour, 2).Add(__text + 4984 /* ":" */, 1).Add(min, 2).Add(__text + 4984 /* ":" */, 1).Add(sec, 2).Pad();
 
         *i = i_value;
         return;

@@ -255,14 +255,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 18792;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 18792;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* sqshnm = _locals;
+        byte* sqshnm = __locals;
         int head = 0;
         int i = 0;
         int itemat = 0;
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         int idnew = 0;
         int lfound = 0;
         int namnew = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // This routine uses discovery check-in.
@@ -282,12 +282,12 @@ public unsafe partial class SpiceLib
         //
         if (*maxval < *nvals)
         {
-            _CHKIN_core(_text + 244976 /* "ZZSRFINI" */, 8);
-            SETMSG(_text + 153888 /* "There is an inconsistency between the number of input bodies and the size of the output hashes. The number of input bodies was #. The size of the output hashes was #." */, 166);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nvals);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxval);
-            SIGERR(_text + 124424 /* "SPICE(BUG1)" */, 11);
-            _CHKOUT_core(_text + 244976 /* "ZZSRFINI" */, 8);
+            _CHKIN_core(__text + 244976 /* "ZZSRFINI" */, 8);
+            SETMSG(__text + 153888 /* "There is an inconsistency between the number of input bodies and the size of the output hashes. The number of input bodies was #. The size of the output hashes was #." */, 166);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nvals);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxval);
+            SIGERR(__text + 124424 /* "SPICE(BUG1)" */, 11);
+            _CHKOUT_core(__text + 244976 /* "ZZSRFINI" */, 8);
             return;
         }
 
@@ -325,7 +325,7 @@ public unsafe partial class SpiceLib
             // all blanks compressed out. (A normalized name may have single
             // blanks separating words comprising the name.)
             //
-            CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), nornam + (i - 1) * nornam_len, nornam_len, sqshnm, 36);
+            CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), nornam + (i - 1) * nornam_len, nornam_len, sqshnm, 36);
 
             lookat = ZZHASH2(sqshnm, 36, &snmpol[5]);
 
@@ -384,12 +384,12 @@ public unsafe partial class SpiceLib
 
                 if (full != 0)
                 {
-                    _CHKIN_core(_text + 244976 /* "ZZSRFINI" */, 8);
-                    SETMSG(_text + 244992 /* "Could not add name # body ID # to the hash." */, 43);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, nornam + (i - 1) * nornam_len, nornam_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &bodies[i - 1]);
-                    SIGERR(_text + 125000 /* "SPICE(BUG2)" */, 11);
-                    _CHKOUT_core(_text + 244976 /* "ZZSRFINI" */, 8);
+                    _CHKIN_core(__text + 244976 /* "ZZSRFINI" */, 8);
+                    SETMSG(__text + 244992 /* "Could not add name # body ID # to the hash." */, 43);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, nornam + (i - 1) * nornam_len, nornam_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &bodies[i - 1]);
+                    SIGERR(__text + 125000 /* "SPICE(BUG2)" */, 11);
+                    _CHKOUT_core(__text + 244976 /* "ZZSRFINI" */, 8);
                     return;
                 }
                 else
@@ -499,12 +499,12 @@ public unsafe partial class SpiceLib
 
                     if (full != 0)
                     {
-                        _CHKIN_core(_text + 244976 /* "ZZSRFINI" */, 8);
-                        SETMSG(_text + 245040 /* "Could not add surface ID # body ID # to the hash." */, 49);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &codes[i - 1]);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &bodies[i - 1]);
-                        SIGERR(_text + 151368 /* "SPICE(BUG3)" */, 11);
-                        _CHKOUT_core(_text + 244976 /* "ZZSRFINI" */, 8);
+                        _CHKIN_core(__text + 244976 /* "ZZSRFINI" */, 8);
+                        SETMSG(__text + 245040 /* "Could not add surface ID # body ID # to the hash." */, 49);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &codes[i - 1]);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &bodies[i - 1]);
+                        SIGERR(__text + 151368 /* "SPICE(BUG3)" */, 11);
+                        _CHKOUT_core(__text + 244976 /* "ZZSRFINI" */, 8);
                         return;
                     }
                     else
@@ -559,14 +559,14 @@ public unsafe partial class SpiceLib
     private void _ZZSRFINI_scoped(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
         // ZZSRFINI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSRFINI_core(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

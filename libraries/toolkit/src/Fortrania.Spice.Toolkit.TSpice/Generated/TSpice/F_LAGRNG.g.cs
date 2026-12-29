@@ -179,34 +179,34 @@ public unsafe partial class TSpiceMain
         // Statement function for (a particular) polynomial derivative:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
         double eval = 0;
         double first = 0;
         double p = 0;
         double dp = 0;
         double step = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[480];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[480];
+            __locals = __onStack;
         }
-        double* work = (double*)_locals;
+        double* work = (double*)__locals;
         double x = 0;
-        double* xvals = (double*)(_locals + 240);
-        double* yvals = (double*)(_locals + 360);
+        double* xvals = (double*)(__locals + 240);
+        double* yvals = (double*)(__locals + 360);
         int i = 0;
         int n = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         static double df(double x) => 3.0 * (x * x) + 4.0 * x - 4.0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 249800 /* "F_LAGRNG" */, 8);
+        _TestUtil.TOPEN(__text + 249800 /* "F_LAGRNG" */, 8);
 
         //
         // *****************************************************************
@@ -232,13 +232,13 @@ public unsafe partial class TSpiceMain
         //               3      2
         //       f(x) = x  + 2*x  - 4*x - 7
         //
-        _TestUtil.TCASE(_text + 249816 /* "LGRESP normal case #1: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at input x=2." */, 75);
+        _TestUtil.TCASE(__text + 249816 /* "LGRESP normal case #1: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at input x=2." */, 75);
 
         x = 2.0;
         eval = _SpiceLib.LGRESP(&n, &first, &step, yvals, work, &x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
@@ -248,23 +248,23 @@ public unsafe partial class TSpiceMain
         //               3      2
         //       f(x) = x  + 2*x  - 4*x - 7
         //
-        _TestUtil.TCASE(_text + 249904 /* "LGRESP normal case #2: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at FIRST + N * STEP values." */, 89);
+        _TestUtil.TCASE(__text + 249904 /* "LGRESP normal case #2: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at FIRST + N * STEP values." */, 89);
 
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             x = first + (i - 1) * step;
 
             eval = _SpiceLib.LGRESP(&n, &first, &step, yvals, work, &x);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3440 /* "~/" */, 2, &yvals[i - 1], Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3440 /* "~/" */, 2, &yvals[i - 1], Arg(&__d1, tight), ok);
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250000 /* "LGRESP normal case #3: linear polynomial." */, 41);
+        _TestUtil.TCASE(__text + 250000 /* "LGRESP normal case #3: linear polynomial." */, 41);
 
         n = 2;
 
@@ -274,15 +274,15 @@ public unsafe partial class TSpiceMain
         yvals[0] = -2.0;
         yvals[1] = -7.0;
 
-        eval = _SpiceLib.LGRESP(&n, &first, &step, yvals, work, Arg(&_d1, 2.0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        eval = _SpiceLib.LGRESP(&n, &first, &step, yvals, work, Arg(&__d1, 2.0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 250048 /* "Y(2)" */, 4, &eval, _text + 3440 /* "~/" */, 2, Arg(&_d1, -17.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 250048 /* "Y(2)" */, 4, &eval, __text + 3440 /* "~/" */, 2, Arg(&__d1, -17.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250056 /* "LGRESP normal case #4: constant polynomial." */, 43);
+        _TestUtil.TCASE(__text + 250056 /* "LGRESP normal case #4: constant polynomial." */, 43);
 
         n = 1;
 
@@ -291,10 +291,10 @@ public unsafe partial class TSpiceMain
 
         yvals[0] = -2.0;
 
-        eval = _SpiceLib.LGRESP(&n, &first, &step, yvals, work, Arg(&_d1, 2.0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        eval = _SpiceLib.LGRESP(&n, &first, &step, yvals, work, Arg(&__d1, 2.0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 250048 /* "Y(2)" */, 4, &eval, _text + 3440 /* "~/" */, 2, Arg(&_d1, -2.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 250048 /* "Y(2)" */, 4, &eval, __text + 3440 /* "~/" */, 2, Arg(&__d1, -2.0), Arg(&__d2, tight), ok);
 
         //
         // *****************************************************************
@@ -330,40 +330,40 @@ public unsafe partial class TSpiceMain
         //        '         2
         //       f (x) = 3*x  + 4*x - 4
         //
-        _TestUtil.TCASE(_text + 250104 /* "LGRIND normal case #1: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at input x values." */, 80);
+        _TestUtil.TCASE(__text + 250104 /* "LGRIND normal case #1: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at input x values." */, 80);
 
-        int _last2 = n;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n;
+        for (i = 1; i <= __last2; i += 1)
         {
             x = xvals[i - 1];
 
             _SpiceLib.LGRIND(&n, xvals, yvals, work, &x, &p, &dp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSD_core(_text + 250192 /* "y(xvals(i))" */, 11, &p, _text + 3440 /* "~/" */, 2, &yvals[i - 1], Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 250208 /* "y'(xvals(i))" */, 12, &dp, _text + 3432 /* "~" */, 1, Arg(&_d1, df(x)), Arg(&_d2, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 250192 /* "y(xvals(i))" */, 11, &p, __text + 3440 /* "~/" */, 2, &yvals[i - 1], Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 250208 /* "y'(xvals(i))" */, 12, &dp, __text + 3432 /* "~" */, 1, Arg(&__d1, df(x)), Arg(&__d2, tight), ok);
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250224 /* "LGRIND normal case #2: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at x = 2." */, 71);
+        _TestUtil.TCASE(__text + 250224 /* "LGRIND normal case #2: f(x) = x^3 + 2*x^2 -4*x - 7.  Evaluate at x = 2." */, 71);
 
-        _SpiceLib.LGRIND(&n, xvals, yvals, work, Arg(&_d1, 2.0), &p, &dp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LGRIND(&n, xvals, yvals, work, Arg(&__d1, 2.0), &p, &dp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The returned value of P should be 1.D0.
         //
         // The returned value of DP should be 1.6D1.
         //
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &p, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234336 /* "y'(2)" */, 5, &dp, _text + 3432 /* "~" */, 1, Arg(&_d1, 16.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &p, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234336 /* "y'(2)" */, 5, &dp, __text + 3432 /* "~" */, 1, Arg(&__d1, 16.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250296 /* "LGRIND normal case #3: linear polynomial." */, 41);
+        _TestUtil.TCASE(__text + 250296 /* "LGRIND normal case #3: linear polynomial." */, 41);
 
         n = 2;
 
@@ -373,16 +373,16 @@ public unsafe partial class TSpiceMain
         yvals[0] = -2;
         yvals[1] = -7;
 
-        _SpiceLib.LGRIND(&n, xvals, yvals, work, Arg(&_d1, 2.0), &p, &dp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LGRIND(&n, xvals, yvals, work, Arg(&__d1, 2.0), &p, &dp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &p, _text + 3440 /* "~/" */, 2, Arg(&_d1, -17.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234336 /* "y'(2)" */, 5, &dp, _text + 3432 /* "~" */, 1, Arg(&_d1, -5.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &p, __text + 3440 /* "~/" */, 2, Arg(&__d1, -17.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234336 /* "y'(2)" */, 5, &dp, __text + 3432 /* "~" */, 1, Arg(&__d1, -5.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250344 /* "LGRIND normal case #4: constant polynomial." */, 43);
+        _TestUtil.TCASE(__text + 250344 /* "LGRIND normal case #4: constant polynomial." */, 43);
 
         n = 1;
 
@@ -390,11 +390,11 @@ public unsafe partial class TSpiceMain
 
         yvals[0] = -2;
 
-        _SpiceLib.LGRIND(&n, xvals, yvals, work, Arg(&_d1, 2.0), &p, &dp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LGRIND(&n, xvals, yvals, work, Arg(&__d1, 2.0), &p, &dp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &p, _text + 3440 /* "~/" */, 2, Arg(&_d1, -2.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234336 /* "y'(2)" */, 5, &dp, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &p, __text + 3440 /* "~/" */, 2, Arg(&__d1, -2.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234336 /* "y'(2)" */, 5, &dp, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // *****************************************************************
@@ -411,7 +411,7 @@ public unsafe partial class TSpiceMain
         //               3      2
         //       f(x) = x  + 2*x  - 4*x - 7
         //
-        _TestUtil.TCASE(_text + 250392 /* "LGRINT normal case #1: f(x) = x^3 + 2*x^2 -4*x - 7. Evaluate at input x values." */, 79);
+        _TestUtil.TCASE(__text + 250392 /* "LGRINT normal case #1: f(x) = x^3 + 2*x^2 -4*x - 7. Evaluate at input x values." */, 79);
 
         n = 4;
 
@@ -425,34 +425,34 @@ public unsafe partial class TSpiceMain
         yvals[2] = -8;
         yvals[3] = 26;
 
-        int _last3 = n;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n;
+        for (i = 1; i <= __last3; i += 1)
         {
             x = xvals[i - 1];
 
             eval = _SpiceLib.LGRINT(&n, xvals, yvals, work, &x);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSD_core(_text + 250192 /* "y(xvals(i))" */, 11, &eval, _text + 3440 /* "~/" */, 2, &yvals[i - 1], Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 250192 /* "y(xvals(i))" */, 11, &eval, __text + 3440 /* "~/" */, 2, &yvals[i - 1], Arg(&__d1, tight), ok);
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250472 /* "LGRINT normal case #2: f(x) = x^3 + 2*x^2 -4*x - 7. Evaluate at x = 2." */, 70);
+        _TestUtil.TCASE(__text + 250472 /* "LGRINT normal case #2: f(x) = x^3 + 2*x^2 -4*x - 7. Evaluate at x = 2." */, 70);
 
-        eval = _SpiceLib.LGRINT(&n, xvals, yvals, work, Arg(&_d1, 2.0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        eval = _SpiceLib.LGRINT(&n, xvals, yvals, work, Arg(&__d1, 2.0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The returned value of P should be 1.D0.
         //
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &eval, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &eval, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250544 /* "LGRINT normal case #3: linear polynomial." */, 41);
+        _TestUtil.TCASE(__text + 250544 /* "LGRINT normal case #3: linear polynomial." */, 41);
 
         n = 2;
 
@@ -462,15 +462,15 @@ public unsafe partial class TSpiceMain
         yvals[0] = -2;
         yvals[1] = -7;
 
-        eval = _SpiceLib.LGRINT(&n, xvals, yvals, work, Arg(&_d1, 2.0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        eval = _SpiceLib.LGRINT(&n, xvals, yvals, work, Arg(&__d1, 2.0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &eval, _text + 3440 /* "~/" */, 2, Arg(&_d1, -17.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &eval, __text + 3440 /* "~/" */, 2, Arg(&__d1, -17.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250592 /* "LGRINT normal case #4: constant polynomial." */, 43);
+        _TestUtil.TCASE(__text + 250592 /* "LGRINT normal case #4: constant polynomial." */, 43);
 
         n = 1;
 
@@ -478,10 +478,10 @@ public unsafe partial class TSpiceMain
 
         yvals[0] = -2;
 
-        eval = _SpiceLib.LGRINT(&n, xvals, yvals, work, Arg(&_d1, 2.0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        eval = _SpiceLib.LGRINT(&n, xvals, yvals, work, Arg(&__d1, 2.0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &eval, _text + 3440 /* "~/" */, 2, Arg(&_d1, -2.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &eval, __text + 3440 /* "~/" */, 2, Arg(&__d1, -2.0), Arg(&__d2, tight), ok);
 
         // *****************************************************************
         //
@@ -494,20 +494,20 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250640 /* "LGRESP error case:  array size non-positive." */, 44);
+        _TestUtil.TCASE(__text + 250640 /* "LGRESP error case:  array size non-positive." */, 44);
 
-        eval = _SpiceLib.LGRESP(Arg(&_i1, 0), &first, &step, yvals, work, &x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        eval = _SpiceLib.LGRESP(Arg(&__i1, 0), &first, &step, yvals, work, &x);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250688 /* "LGRESP error case:  step zero." */, 30);
+        _TestUtil.TCASE(__text + 250688 /* "LGRESP error case:  step zero." */, 30);
 
-        eval = _SpiceLib.LGRESP(&n, &first, Arg(&_d1, 0.0), yvals, work, &x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 235712 /* "SPICE(INVALIDSTEPSIZE)" */, 22, ok);
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        eval = _SpiceLib.LGRESP(&n, &first, Arg(&__d1, 0.0), yvals, work, &x);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 235712 /* "SPICE(INVALIDSTEPSIZE)" */, 22, ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // LGRIND error cases.
@@ -515,20 +515,20 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250720 /* "LGRIND error case:  equal abscissa values." */, 42);
+        _TestUtil.TCASE(__text + 250720 /* "LGRIND error case:  equal abscissa values." */, 42);
 
         xvals[1] = -1.0;
 
-        _SpiceLib.LGRIND(Arg(&_i1, 4), xvals, yvals, work, Arg(&_d1, 3.0), &p, &dp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _SpiceLib.LGRIND(Arg(&__i1, 4), xvals, yvals, work, Arg(&__d1, 3.0), &p, &dp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250768 /* "LGRIND error case:  array size non-positive." */, 44);
+        _TestUtil.TCASE(__text + 250768 /* "LGRIND error case:  array size non-positive." */, 44);
 
-        _SpiceLib.LGRIND(Arg(&_i1, 0), xvals, yvals, work, Arg(&_d1, 3.0), &p, &dp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _SpiceLib.LGRIND(Arg(&__i1, 0), xvals, yvals, work, Arg(&__d1, 3.0), &p, &dp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
 
         //
         // LGRINT error cases.
@@ -536,22 +536,22 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250816 /* "LGRINT error case:  equal abscissa values." */, 42);
+        _TestUtil.TCASE(__text + 250816 /* "LGRINT error case:  equal abscissa values." */, 42);
 
         xvals[1] = -1.0;
 
-        eval = _SpiceLib.LGRINT(Arg(&_i1, 4), xvals, yvals, work, &x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        eval = _SpiceLib.LGRINT(Arg(&__i1, 4), xvals, yvals, work, &x);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 250864 /* "LGRINT error case:  array size non-positive." */, 44);
+        _TestUtil.TCASE(__text + 250864 /* "LGRINT error case:  array size non-positive." */, 44);
 
-        eval = _SpiceLib.LGRINT(Arg(&_i1, 0), xvals, yvals, work, &x);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        eval = _SpiceLib.LGRINT(Arg(&__i1, 0), xvals, yvals, work, &x);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -561,14 +561,14 @@ public unsafe partial class TSpiceMain
     private void _F_LAGRNG_scoped(int* ok)
     {
         // F_LAGRNG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_LAGRNG_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -471,14 +471,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* segdsc = (int*)_locals;
+        int* segdsc = (int*)__locals;
         int stype = 0;
 
         //
@@ -490,7 +490,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49728 /* "EKFFLD" */, 6);
+            _CHKIN_core(__text + 49728 /* "EKFFLD" */, 6);
         }
 
         //
@@ -517,14 +517,14 @@ public unsafe partial class SpiceLib
             // Currently, no actions are taken to complete a type 2 segment.
             //
 
-            SETMSG(_text + 49512 /* "Segment type # is not currently supported." */, 42);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &stype);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 49728 /* "EKFFLD" */, 6);
+            SETMSG(__text + 49512 /* "Segment type # is not currently supported." */, 42);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &stype);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 49728 /* "EKFFLD" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 49728 /* "EKFFLD" */, 6);
+        _CHKOUT_core(__text + 49728 /* "EKFFLD" */, 6);
         return;
     }
 
@@ -532,14 +532,14 @@ public unsafe partial class SpiceLib
     private void _EKFFLD_scoped(int* handle, int* segno, int* rcptrs)
     {
         // EKFFLD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKFFLD_core(handle, segno, rcptrs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

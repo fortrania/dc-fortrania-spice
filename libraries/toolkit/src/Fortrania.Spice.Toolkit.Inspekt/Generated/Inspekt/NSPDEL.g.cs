@@ -162,25 +162,25 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[176];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 176;
+        byte* __large = _region.Start + 176;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[16000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[16000];
+            __large = __largeOnStack;
         }
-        byte* fmt = _locals;
-        byte* name = _locals + 80;
-        byte* title = _large;
-        byte* delim = _locals + 160;
-        byte* quote = _locals + 164;
-        byte* del = _locals + 168;
+        byte* fmt = __locals;
+        byte* name = __locals + 80;
+        byte* title = __large;
+        byte* delim = __locals + 160;
+        byte* quote = __locals + 164;
+        byte* del = __locals + 168;
         int k = 0;
         int put = 0;
         int i = 0;
@@ -189,7 +189,7 @@ public unsafe partial class InspektMain
         int skip = 0;
         int merge = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int from_value = *from;
@@ -200,28 +200,28 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 6840 /* RNAME = "NSPDEL" */, 6);
+        _SpiceLib.CHKIN(__text + 6840 /* RNAME = "NSPDEL" */, 6);
 
         //
         // Look up the delimiter to use as well as the character to use to
         // quote strings.
         //
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6848 /* "DELIMITER" */, 9, &k, delim, 4);
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6864 /* "QUOTE" */, 5, &k, quote, 4);
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 816 /* "FORMAT" */, 6, &k, fmt, 80);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6848 /* "DELIMITER" */, 9, &k, delim, 4);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6864 /* "QUOTE" */, 5, &k, quote, 4);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 816 /* "FORMAT" */, 6, &k, fmt, 80);
 
         //
         // Determine whether or not to put each componenent in
         // a separate row.
-        merge = _SpiceLib.POS(fmt, 80, _text + 6872 /* "PRESERVED" */, 9, Arg(&_i1, 0)) == 0 ? 1 : 0;
+        merge = _SpiceLib.POS(fmt, 80, __text + 6872 /* "PRESERVED" */, 9, Arg(&__i1, 0)) == 0 ? 1 : 0;
 
-        if (IsEqual(delim, 4, _text + 6888 /* "TAB" */, 3))
+        if (IsEqual(delim, 4, __text + 6888 /* "TAB" */, 3))
         {
             Assign(del, 4, ToCharacter(9), 1);
         }
-        else if (IsEqual(delim, 4, _text + 6896 /* "SPACE" */, 5))
+        else if (IsEqual(delim, 4, __text + 6896 /* "SPACE" */, 5))
         {
-            Assign(del, 4, _text + 16 /* " " */, 1);
+            Assign(del, 4, __text + 16 /* " " */, 1);
         }
         else
         {
@@ -231,16 +231,16 @@ public unsafe partial class InspektMain
         //
         // Write out the line with the column headings.
         //
-        Assign(title, 16000, _text + 16 /* " " */, 1);
+        Assign(title, 16000, __text + 16 /* " " */, 1);
         put = 1;
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             CLGQAL(&idlist[i], name, 80);
             SETCHR(quote, 4, &put, title, 16000);
 
-            int _last2 = _SpiceLib.LASTNB(name, 80);
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = _SpiceLib.LASTNB(name, 80);
+            for (j = 1; j <= __last2; j += 1)
             {
                 SETCHR(name + j - 1, 1, &put, title, 16000);
                 if (IsEqual(name + j - 1, 1, quote, 4))
@@ -262,8 +262,8 @@ public unsafe partial class InspektMain
         // Advance to the first row of the current scope of the query.
         //
 
-        int _last3 = from_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = from_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             CLADV(&found);
         }
@@ -297,7 +297,7 @@ public unsafe partial class InspektMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 6840 /* RNAME = "NSPDEL" */, 6);
+        _SpiceLib.CHKOUT(__text + 6840 /* RNAME = "NSPDEL" */, 6);
         return;
     }
 
@@ -305,14 +305,14 @@ public unsafe partial class InspektMain
     private void _NSPDEL_scoped(int* idlist, int* n, int* from, int* to, int* every)
     {
         // NSPDEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPDEL_core(idlist, n, from, to, every);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

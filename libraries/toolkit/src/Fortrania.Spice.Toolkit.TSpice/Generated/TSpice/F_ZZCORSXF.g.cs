@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZCORSXF()
     {
-        byte* _state = _stateMemory.Allocate(976);
-        _state_F_ZZCORSXF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(976);
+        _state_F_ZZCORSXF = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZCORSXF ( Test ZZCORSXF )
@@ -159,25 +159,25 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-12;
-        byte* _state = _state_F_ZZCORSXF;
-        if (_state == null)
+        byte* __state = _state_F_ZZCORSXF;
+        if (__state == null)
         {
-            _state = _load_F_ZZCORSXF();
+            __state = _load_F_ZZCORSXF();
         }
-        byte* title = _state + 0;
-        double* corxfm = (double*)(_state + 80);
-        double* dlt = (double*)(_state + 368);
-        double* ltsign = (double*)(_state + 376);
-        double* xform = (double*)(_state + 384);
-        double* xcorxf = (double*)(_state + 672);
-        int* i = (int*)(_state + 960);
-        int* j = (int*)(_state + 964);
-        int* k = (int*)(_state + 968);
-        int* xmit = (int*)(_state + 972);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* title = __state + 0;
+        double* corxfm = (double*)(__state + 80);
+        double* dlt = (double*)(__state + 368);
+        double* ltsign = (double*)(__state + 376);
+        double* xform = (double*)(__state + 384);
+        double* xcorxf = (double*)(__state + 672);
+        int* i = (int*)(__state + 960);
+        int* j = (int*)(__state + 964);
+        int* k = (int*)(__state + 968);
+        int* xmit = (int*)(__state + 972);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double dlt_value = *dlt;
         double ltsign_value = *ltsign;
@@ -193,7 +193,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TOPEN(_text + 490920 /* "F_ZZCORSXF" */, 10);
+        _TestUtil.TOPEN(__text + 490920 /* "F_ZZCORSXF" */, 10);
         dlt_value = *dlt;
         ltsign_value = *ltsign;
         i_value = *i;
@@ -219,13 +219,13 @@ public unsafe partial class TSpiceMain
             {
                 *xmit = 1;
                 ltsign_value = 1.0;
-                Assign(title, 80, _text + 490936 /* "Initial matrix filled with index values. XMIT = .TRUE." */, 54);
+                Assign(title, 80, __text + 490936 /* "Initial matrix filled with index values. XMIT = .TRUE." */, 54);
             }
             else
             {
                 *xmit = 0;
                 ltsign_value = -1.0;
-                Assign(title, 80, _text + 490992 /* "Initial matrix filled with index values. XMIT = .FALSE." */, 55);
+                Assign(title, 80, __text + 490992 /* "Initial matrix filled with index values. XMIT = .FALSE." */, 55);
             }
 
             *dlt = dlt_value;
@@ -257,7 +257,7 @@ public unsafe partial class TSpiceMain
             //
             // Form the expected, transformed matrix.
             //
-            _SpiceLib.MOVED(xform, Arg(&_i1, 36), xcorxf);
+            _SpiceLib.MOVED(xform, Arg(&__i1, 36), xcorxf);
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -275,7 +275,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dlt_value = *dlt;
             ltsign_value = *ltsign;
             i_value = *i;
@@ -287,7 +287,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 491048 /* "CORXFM" */, 6, corxfm, _text + 3432 /* "~" */, 1, xcorxf, Arg(&_i1, 36), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 491048 /* "CORXFM" */, 6, corxfm, __text + 3432 /* "~" */, 1, xcorxf, Arg(&__i1, 36), Arg(&__d1, vtight), ok);
             dlt_value = *dlt;
             ltsign_value = *ltsign;
             i_value = *i;

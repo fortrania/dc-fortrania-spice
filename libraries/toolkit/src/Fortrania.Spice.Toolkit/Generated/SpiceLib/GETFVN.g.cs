@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETFVN()
     {
-        byte* _state = _stateMemory.Allocate(56);
-        int* first = (int*)(_state + 52);
+        byte* __state = _stateMemory.Allocate(56);
+        int* first = (int*)(__state + 52);
         first[0] = 1;
-        _state_GETFVN = _state;
-        return _state;
+        _state_GETFVN = __state;
+        return __state;
     }
 
     // $Procedure GETFVN (Get instrument FOV parameters, by instrument name)
@@ -726,17 +726,17 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_GETFVN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GETFVN;
+        if (__state == null)
         {
-            _state = _load_GETFVN();
+            __state = _load_GETFVN();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svinst = _state + 8;
-        int* svinid = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* first = (int*)(_state + 52);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svinst = __state + 8;
+        int* svinid = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* first = (int*)(__state + 52);
         double instid = 0;
         int found = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -751,7 +751,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 68136 /* "GETFVN" */, 6);
+        CHKIN(__text + 68136 /* "GETFVN" */, 6);
 
         //
         // Initialization.
@@ -773,17 +773,17 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 68144 /* "'#' is not a recognized name for an instrument. The cause of this problem may be that you have not loaded a required frame kernel or instrument kernel." */, 151);
-            ERRCH(_text + 992 /* "#" */, 1, inst, inst_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            CHKOUT(_text + 68136 /* "GETFVN" */, 6);
+            SETMSG(__text + 68144 /* "'#' is not a recognized name for an instrument. The cause of this problem may be that you have not loaded a required frame kernel or instrument kernel." */, 151);
+            ERRCH(__text + 992 /* "#" */, 1, inst, inst_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            CHKOUT(__text + 68136 /* "GETFVN" */, 6);
             *first = first_value;
             return;
         }
 
         GETFOV((int*)&instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
 
-        CHKOUT(_text + 68136 /* "GETFVN" */, 6);
+        CHKOUT(__text + 68136 /* "GETFVN" */, 6);
         *first = first_value;
         return;
     }

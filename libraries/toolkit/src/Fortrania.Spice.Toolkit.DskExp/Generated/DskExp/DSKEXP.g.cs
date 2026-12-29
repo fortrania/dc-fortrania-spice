@@ -33,19 +33,19 @@ public unsafe partial class DskExpMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKEXP()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(768003816);
-        byte* keys = _state + 2312;
-        Assign(keys, 40, _text /* "-dsk" */, 4);
-        Assign(keys + 40, 40, _text + 8 /* "-text" */, 5);
-        Assign(keys + 80, 40, _text + 16 /* "-format" */, 7);
-        Assign(keys + 120, 40, _text + 24 /* "-prec" */, 5);
-        Assign(keys + 160, 40, _text + 32 /* "-usage" */, 6);
-        Assign(keys + 200, 40, _text + 40 /* "-u" */, 2);
-        Assign(keys + 240, 40, _text + 48 /* "-help" */, 5);
-        Assign(keys + 280, 40, _text + 56 /* "-h" */, 2);
-        _state_DSKEXP = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(768003816);
+        byte* keys = __state + 2312;
+        Assign(keys, 40, __text /* "-dsk" */, 4);
+        Assign(keys + 40, 40, __text + 8 /* "-text" */, 5);
+        Assign(keys + 80, 40, __text + 16 /* "-format" */, 7);
+        Assign(keys + 120, 40, __text + 24 /* "-prec" */, 5);
+        Assign(keys + 160, 40, __text + 32 /* "-usage" */, 6);
+        Assign(keys + 200, 40, __text + 40 /* "-u" */, 2);
+        Assign(keys + 240, 40, __text + 48 /* "-help" */, 5);
+        Assign(keys + 280, 40, __text + 56 /* "-h" */, 2);
+        _state_DSKEXP = __state;
+        return __state;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -229,56 +229,56 @@ public unsafe partial class DskExpMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nkeys = 8;
         const int pltvtx = 1;
         const int vtxfac = 3;
         const int rosver = 4;
         const int dladsz = 8;
-        byte* _state = _state_DSKEXP;
-        if (_state == null)
+        byte* __state = _state_DSKEXP;
+        if (__state == null)
         {
-            _state = _load_DSKEXP();
+            __state = _load_DSKEXP();
         }
-        byte* cmd = _state + 0;
-        byte* dpfm = _state + 2000;
-        byte* dsk = _state + 2056;
-        byte* keys = _state + 2312;
-        byte* numfmt = _state + 2632;
-        byte* numstr = _state + 2688;
-        byte* outfil = _state + 2744;
-        byte* outstr = _state + 3000;
-        byte* stprec = _state + 3080;
-        byte* txtfil = _state + 3136;
-        byte* txtfmt = _state + 3392;
-        double* dskdsc = (double*)(_state + 3448);
-        double* verts = (double*)(_state + 3640);
-        int* dladsc = (int*)(_state + 384003688);
-        int* dtype = (int*)(_state + 384003720);
-        int* fmtcde = (int*)(_state + 384003724);
-        int* handle = (int*)(_state + 384003728);
-        int* i = (int*)(_state + 384003732);
-        int* j = (int*)(_state + 384003736);
-        int* n = (int*)(_state + 384003740);
-        int* ndig = (int*)(_state + 384003744);
-        int* nfil = (int*)(_state + 384003748);
-        int* nseg = (int*)(_state + 384003752);
-        int* nv = (int*)(_state + 384003756);
-        int* np = (int*)(_state + 384003760);
-        int* nxtdsc = (int*)(_state + 384003764);
-        int* plates = (int*)(_state + 384003796);
-        int* prec = (int*)(_state + 768003796);
-        int* segno = (int*)(_state + 768003800);
-        int* unit = (int*)(_state + 768003804);
-        int* found = (int*)(_state + 768003808);
-        byte* _locals = _region.Start;
+        byte* cmd = __state + 0;
+        byte* dpfm = __state + 2000;
+        byte* dsk = __state + 2056;
+        byte* keys = __state + 2312;
+        byte* numfmt = __state + 2632;
+        byte* numstr = __state + 2688;
+        byte* outfil = __state + 2744;
+        byte* outstr = __state + 3000;
+        byte* stprec = __state + 3080;
+        byte* txtfil = __state + 3136;
+        byte* txtfmt = __state + 3392;
+        double* dskdsc = (double*)(__state + 3448);
+        double* verts = (double*)(__state + 3640);
+        int* dladsc = (int*)(__state + 384003688);
+        int* dtype = (int*)(__state + 384003720);
+        int* fmtcde = (int*)(__state + 384003724);
+        int* handle = (int*)(__state + 384003728);
+        int* i = (int*)(__state + 384003732);
+        int* j = (int*)(__state + 384003736);
+        int* n = (int*)(__state + 384003740);
+        int* ndig = (int*)(__state + 384003744);
+        int* nfil = (int*)(__state + 384003748);
+        int* nseg = (int*)(__state + 384003752);
+        int* nv = (int*)(__state + 384003756);
+        int* np = (int*)(__state + 384003760);
+        int* nxtdsc = (int*)(__state + 384003764);
+        int* plates = (int*)(__state + 384003796);
+        int* prec = (int*)(__state + 768003796);
+        int* segno = (int*)(__state + 768003800);
+        int* unit = (int*)(__state + 768003804);
+        int* found = (int*)(__state + 768003808);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[288];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[288];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int dtype_value = *dtype;
         int fmtcde_value = *fmtcde;
@@ -292,7 +292,7 @@ public unsafe partial class DskExpMain
         int segno_value = *segno;
         int unit_value = *unit;
         int found_value = *found;
-        _SpiceLib.CHKIN(_text + 64 /* "DSKEXP" */, 6);
+        _SpiceLib.CHKIN(__text + 64 /* "DSKEXP" */, 6);
 
         _Support.GETCML(cmd, 2000);
 
@@ -301,47 +301,47 @@ public unsafe partial class DskExpMain
         //
         for (i_value = 5; i_value <= 8; i_value += 1)
         {
-            _SpiceLib.KXTRCT(keys + (i_value - 1) * 40, 40, keys, 40, Arg(&_i1, nkeys), cmd, 2000, found, outstr, 80);
+            _SpiceLib.KXTRCT(keys + (i_value - 1) * 40, 40, keys, 40, Arg(&__i1, nkeys), cmd, 2000, found, outstr, 80);
             found_value = *found;
 
             if (found_value != 0)
             {
                 _USAGE_core();
-                _SpiceLib.BYEBYE(_text + 72 /* "FAILURE" */, 7);
+                _SpiceLib.BYEBYE(__text + 72 /* "FAILURE" */, 7);
             }
         }
 
         //
         // Look for normal command parameters.
         //
-        _SpiceLib.KXTRCT(keys, 40, keys, 40, Arg(&_i1, nkeys), cmd, 2000, found, dsk, 255);
+        _SpiceLib.KXTRCT(keys, 40, keys, 40, Arg(&__i1, nkeys), cmd, 2000, found, dsk, 255);
         found_value = *found;
 
         if (!(found_value != 0))
         {
             _USAGE_core();
-            _SpiceLib.BYEBYE(_text + 72 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 72 /* "FAILURE" */, 7);
         }
 
-        _SpiceLib.KXTRCT(keys + 1 * 40, 40, keys, 40, Arg(&_i1, nkeys), cmd, 2000, found, txtfil, 255);
+        _SpiceLib.KXTRCT(keys + 1 * 40, 40, keys, 40, Arg(&__i1, nkeys), cmd, 2000, found, txtfil, 255);
         found_value = *found;
 
         if (!(found_value != 0))
         {
             _USAGE_core();
-            _SpiceLib.BYEBYE(_text + 72 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 72 /* "FAILURE" */, 7);
         }
 
-        _SpiceLib.KXTRCT(keys + 2 * 40, 40, keys, 40, Arg(&_i1, nkeys), cmd, 2000, found, txtfmt, 50);
+        _SpiceLib.KXTRCT(keys + 2 * 40, 40, keys, 40, Arg(&__i1, nkeys), cmd, 2000, found, txtfmt, 50);
         found_value = *found;
 
         if (!(found_value != 0))
         {
             _USAGE_core();
-            _SpiceLib.BYEBYE(_text + 72 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 72 /* "FAILURE" */, 7);
         }
 
-        _SpiceLib.KXTRCT(keys + 3 * 40, 40, keys, 40, Arg(&_i1, nkeys), cmd, 2000, found, stprec, 50);
+        _SpiceLib.KXTRCT(keys + 3 * 40, 40, keys, 40, Arg(&__i1, nkeys), cmd, 2000, found, stprec, 50);
         found_value = *found;
 
         if (found_value != 0)
@@ -351,45 +351,45 @@ public unsafe partial class DskExpMain
 
             if ((prec_value < 1) || (prec_value > 17))
             {
-                _SpiceLib.SETMSG(_text + 80 /* "Precision must be in the range 1:17." */, 36);
-                _SpiceLib.SIGERR(_text + 120 /* "SPICE(BADPRECVALUE)" */, 19);
+                _SpiceLib.SETMSG(__text + 80 /* "Precision must be in the range 1:17." */, 36);
+                _SpiceLib.SIGERR(__text + 120 /* "SPICE(BADPRECVALUE)" */, 19);
             }
 
-            Assign(dpfm, 50, _text + 144 /* "(1PE#.#)" */, 8);
-            _SpiceLib.REPMI(dpfm, 50, _text + 160 /* "#" */, 1, Arg(&_i1, prec_value + 9), dpfm, 50);
-            _SpiceLib.REPMI(dpfm, 50, _text + 160 /* "#" */, 1, Arg(&_i1, prec_value - 1), dpfm, 50);
+            Assign(dpfm, 50, __text + 144 /* "(1PE#.#)" */, 8);
+            _SpiceLib.REPMI(dpfm, 50, __text + 160 /* "#" */, 1, Arg(&__i1, prec_value + 9), dpfm, 50);
+            _SpiceLib.REPMI(dpfm, 50, __text + 160 /* "#" */, 1, Arg(&__i1, prec_value - 1), dpfm, 50);
         }
         else
         {
-            Assign(dpfm, 50, _text + 168 /* "(1PE25.16)" */, 10);
+            Assign(dpfm, 50, __text + 168 /* "(1PE25.16)" */, 10);
         }
 
-        _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-        _SpiceLib.TOSTDO(Concat(_s1, 273).Add(_text + 192 /* "Input DSK:        " */, 18).Add(dsk, 255).End(&_i1), _i1);
-        _SpiceLib.TOSTDO(Concat(_s1, 273).Add(_text + 216 /* "Output text file: " */, 18).Add(txtfil, 255).End(&_i1), _i1);
-        _SpiceLib.TOSTDO(Concat(_s1, 68).Add(_text + 240 /* "Output format:    " */, 18).Add(txtfmt, 50).End(&_i1), _i1);
-        _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+        _SpiceLib.TOSTDO(Concat(__s1, 273).Add(__text + 192 /* "Input DSK:        " */, 18).Add(dsk, 255).End(&__i1), __i1);
+        _SpiceLib.TOSTDO(Concat(__s1, 273).Add(__text + 216 /* "Output text file: " */, 18).Add(txtfil, 255).End(&__i1), __i1);
+        _SpiceLib.TOSTDO(Concat(__s1, 68).Add(__text + 240 /* "Output format:    " */, 18).Add(txtfmt, 50).End(&__i1), __i1);
+        _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
         //
         // Identify output format code.
         //
-        if (_SpiceLib.EQSTR(txtfmt, 50, _text + 264 /* "1" */, 1) || _SpiceLib.EQSTR(txtfmt, 50, _text + 272 /* "plate-vertex" */, 12))
+        if (_SpiceLib.EQSTR(txtfmt, 50, __text + 264 /* "1" */, 1) || _SpiceLib.EQSTR(txtfmt, 50, __text + 272 /* "plate-vertex" */, 12))
         {
             fmtcde_value = pltvtx;
         }
-        else if (_SpiceLib.EQSTR(txtfmt, 50, _text + 288 /* "3" */, 1) || _SpiceLib.EQSTR(txtfmt, 50, _text + 296 /* "vertex-facet" */, 12) || _SpiceLib.EQSTR(txtfmt, 50, _text + 312 /* "obj" */, 3))
+        else if (_SpiceLib.EQSTR(txtfmt, 50, __text + 288 /* "3" */, 1) || _SpiceLib.EQSTR(txtfmt, 50, __text + 296 /* "vertex-facet" */, 12) || _SpiceLib.EQSTR(txtfmt, 50, __text + 312 /* "obj" */, 3))
         {
             fmtcde_value = vtxfac;
         }
-        else if (_SpiceLib.EQSTR(txtfmt, 50, _text + 320 /* "4" */, 1) || _SpiceLib.EQSTR(txtfmt, 50, _text + 328 /* "ver" */, 3))
+        else if (_SpiceLib.EQSTR(txtfmt, 50, __text + 320 /* "4" */, 1) || _SpiceLib.EQSTR(txtfmt, 50, __text + 328 /* "ver" */, 3))
         {
             fmtcde_value = rosver;
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 336 /* "Output format <#> is not recognized." */, 36);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, txtfmt, 50);
-            _SpiceLib.SIGERR(_text + 376 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.SETMSG(__text + 336 /* "Output format <#> is not recognized." */, 36);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, txtfmt, 50);
+            _SpiceLib.SIGERR(__text + 376 /* "SPICE(NOTSUPPORTED)" */, 19);
         }
 
         //
@@ -406,9 +406,9 @@ public unsafe partial class DskExpMain
 
         if (!(found_value != 0))
         {
-            _SpiceLib.SETMSG(_text + 400 /* "No segments were found in DSK file #." */, 37);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, dsk, 255);
-            _SpiceLib.SIGERR(_text + 440 /* "SPICE(NODSKSEGMENT)" */, 19);
+            _SpiceLib.SETMSG(__text + 400 /* "No segments were found in DSK file #." */, 37);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, dsk, 255);
+            _SpiceLib.SIGERR(__text + 440 /* "SPICE(NODSKSEGMENT)" */, 19);
         }
 
         //
@@ -416,7 +416,7 @@ public unsafe partial class DskExpMain
         //
         while (found_value != 0)
         {
-            _SpiceLib.MOVEI(nxtdsc, Arg(&_i1, dladsz), dladsc);
+            _SpiceLib.MOVEI(nxtdsc, Arg(&__i1, dladsz), dladsc);
 
             segno_value = segno_value + 1;
 
@@ -429,15 +429,15 @@ public unsafe partial class DskExpMain
             //
             if (dtype_value != 2)
             {
-                _SpiceLib.SETMSG(_text + 464 /* "Segment # in DSK file # has data type #." */, 40);
+                _SpiceLib.SETMSG(__text + 464 /* "Segment # in DSK file # has data type #." */, 40);
                 *segno = segno_value;
-                _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, segno);
+                _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, segno);
                 segno_value = *segno;
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, dsk, 255);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, dsk, 255);
                 *dtype = dtype_value;
-                _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, dtype);
+                _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, dtype);
                 dtype_value = *dtype;
-                _SpiceLib.SIGERR(_text + 376 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.SIGERR(__text + 376 /* "SPICE(NOTSUPPORTED)" */, 19);
             }
 
             //
@@ -457,11 +457,11 @@ public unsafe partial class DskExpMain
         {
             *ndig = Nint(Math.Log10((double)nseg_value)) + 1;
 
-            Assign(numfmt, 50, _text + 512 /* "(I@.@)" */, 6);
+            Assign(numfmt, 50, __text + 512 /* "(I@.@)" */, 6);
 
             for (i_value = 1; i_value <= 2; i_value += 1)
             {
-                _SpiceLib.REPMI(numfmt, 50, _text + 520 /* "@" */, 1, ndig, numfmt, 50);
+                _SpiceLib.REPMI(numfmt, 50, __text + 520 /* "@" */, 1, ndig, numfmt, 50);
             }
         }
 
@@ -477,13 +477,13 @@ public unsafe partial class DskExpMain
         {
             segno_value = segno_value + 1;
 
-            _SpiceLib.MOVEI(nxtdsc, Arg(&_i1, dladsz), dladsc);
+            _SpiceLib.MOVEI(nxtdsc, Arg(&__i1, dladsz), dladsc);
 
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
-            Assign(outstr, 80, _text + 528 /* "Processing segment #" */, 20);
+            Assign(outstr, 80, __text + 528 /* "Processing segment #" */, 20);
             *segno = segno_value;
-            _SpiceLib.REPMI(outstr, 80, _text + 160 /* "#" */, 1, segno, outstr, 80);
+            _SpiceLib.REPMI(outstr, 80, __text + 160 /* "#" */, 1, segno, outstr, 80);
             segno_value = *segno;
             _SpiceLib.TOSTDO(outstr, 80);
 
@@ -502,12 +502,12 @@ public unsafe partial class DskExpMain
                 {
                     Assign(outfil, 255, txtfil, 255);
 
-                    var _writer1 = _io.BeginFormattedWrite(numstr, 50, 1, new(numfmt, 50));
-                    _writer1.Write(nfil_value);
-                    _io.Require(_writer1.End());
+                    var __writer1 = _io.BeginFormattedWrite(numstr, 50, 1, new(numfmt, 50));
+                    __writer1.Write(nfil_value);
+                    _io.Require(__writer1.End());
 
-                    _SpiceLib.SUFFIX(_text + 552 /* "_" */, 1, Arg(&_i1, 0), outfil, 255);
-                    _SpiceLib.SUFFIX(numstr, 50, Arg(&_i1, 0), outfil, 255);
+                    _SpiceLib.SUFFIX(__text + 552 /* "_" */, 1, Arg(&__i1, 0), outfil, 255);
+                    _SpiceLib.SUFFIX(numstr, 50, Arg(&__i1, 0), outfil, 255);
                 }
                 else
                 {
@@ -517,73 +517,73 @@ public unsafe partial class DskExpMain
                 _SpiceLib.TXTOPN(outfil, 255, unit);
                 unit_value = *unit;
 
-                _SpiceLib.TOSTDO(_text + 560 /* "  Segment is type 2" */, 19);
+                _SpiceLib.TOSTDO(__text + 560 /* "  Segment is type 2" */, 19);
 
                 _SpiceLib.DSKZ02(handle, dladsc, nv, np);
                 nv_value = *nv;
                 np_value = *np;
 
-                Assign(outstr, 80, _text + 584 /* "   Number of vertices: #" */, 24);
-                _SpiceLib.REPMI(outstr, 80, _text + 160 /* "#" */, 1, nv, outstr, 80);
+                Assign(outstr, 80, __text + 584 /* "   Number of vertices: #" */, 24);
+                _SpiceLib.REPMI(outstr, 80, __text + 160 /* "#" */, 1, nv, outstr, 80);
                 nv_value = *nv;
                 _SpiceLib.TOSTDO(outstr, 80);
 
-                Assign(outstr, 80, _text + 616 /* "   Number of plates:   #" */, 24);
-                _SpiceLib.REPMI(outstr, 80, _text + 160 /* "#" */, 1, np, outstr, 80);
+                Assign(outstr, 80, __text + 616 /* "   Number of plates:   #" */, 24);
+                _SpiceLib.REPMI(outstr, 80, __text + 160 /* "#" */, 1, np, outstr, 80);
                 np_value = *np;
                 _SpiceLib.TOSTDO(outstr, 80);
 
-                _SpiceLib.TOSTDO(_text + 648 /* "   Reading vertices..." */, 22);
+                _SpiceLib.TOSTDO(__text + 648 /* "   Reading vertices..." */, 22);
 
-                _SpiceLib.DSKV02(handle, dladsc, Arg(&_i1, 1), nv, n, verts);
+                _SpiceLib.DSKV02(handle, dladsc, Arg(&__i1, 1), nv, n, verts);
                 nv_value = *nv;
 
-                _SpiceLib.TOSTDO(_text + 672 /* "    Reading plates..." */, 21);
+                _SpiceLib.TOSTDO(__text + 672 /* "    Reading plates..." */, 21);
 
-                _SpiceLib.DSKP02(handle, dladsc, Arg(&_i1, 1), np, n, plates);
+                _SpiceLib.DSKP02(handle, dladsc, Arg(&__i1, 1), np, n, plates);
                 np_value = *np;
 
-                _SpiceLib.TOSTDO(Concat(_s1, 279).Add(_text + 696 /* "    Writing output file " */, 24).Add(outfil, 255).End(&_i1), _i1);
+                _SpiceLib.TOSTDO(Concat(__s1, 279).Add(__text + 696 /* "    Writing output file " */, 24).Add(outfil, 255).End(&__i1), __i1);
 
                 //
                 // Format code 1: plate-vertex table.
                 //
                 if (fmtcde_value == pltvtx)
                 {
-                    _SpiceLib.TOSTDO(_text + 728 /* "    Writing vertices..." */, 23);
+                    _SpiceLib.TOSTDO(__text + 728 /* "    Writing vertices..." */, 23);
 
-                    var _writer2 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
-                    _writer2.Write(nv_value);
-                    _io.Require(_writer2.End());
+                    var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
+                    __writer2.Write(nv_value);
+                    _io.Require(__writer2.End());
 
-                    int _last3 = nv_value;
-                    for (i_value = 1; i_value <= _last3; i_value += 1)
+                    int __last3 = nv_value;
+                    for (i_value = 1; i_value <= __last3; i_value += 1)
                     {
-                        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 60).Add(_text + 752 /* "(1X,I11,3" */, 9).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
-                        _writer3.Write(i_value);
+                        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(__s1, 60).Add(__text + 752 /* "(1X,I11,3" */, 9).Add(dpfm, 50).Add(__text + 768 /* ")" */, 1).End(&__i1), __i1));
+                        __writer3.Write(i_value);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _writer3.Write(verts[j_value + i_value * 3 - 4]);
+                            __writer3.Write(verts[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_writer3.End());
+                        _io.Require(__writer3.End());
                     }
 
-                    _SpiceLib.TOSTDO(_text + 776 /* "    Writing plates..." */, 21);
+                    _SpiceLib.TOSTDO(__text + 776 /* "    Writing plates..." */, 21);
 
-                    var _writer4 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
-                    _writer4.Write(np_value);
-                    _io.Require(_writer4.End());
+                    var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
+                    __writer4.Write(np_value);
+                    _io.Require(__writer4.End());
 
-                    int _last5 = np_value;
-                    for (i_value = 1; i_value <= _last5; i_value += 1)
+                    int __last5 = np_value;
+                    for (i_value = 1; i_value <= __last5; i_value += 1)
                     {
-                        var _writer5 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,4I10)"u8);
-                        _writer5.Write(i_value);
+                        var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,4I10)"u8);
+                        __writer5.Write(i_value);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _writer5.Write(plates[j_value + i_value * 3 - 4]);
+                            __writer5.Write(plates[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_writer5.End());
+                        _io.Require(__writer5.End());
                     }
                 }
                 else if (fmtcde_value == vtxfac)
@@ -593,32 +593,32 @@ public unsafe partial class DskExpMain
                     // "obj" format.
                     //
 
-                    _SpiceLib.TOSTDO(_text + 728 /* "    Writing vertices..." */, 23);
+                    _SpiceLib.TOSTDO(__text + 728 /* "    Writing vertices..." */, 23);
 
-                    int _last7 = nv_value;
-                    for (i_value = 1; i_value <= _last7; i_value += 1)
+                    int __last7 = nv_value;
+                    for (i_value = 1; i_value <= __last7; i_value += 1)
                     {
-                        var _writer6 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 59).Add(_text + 800 /* "(1X,A3,3" */, 8).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
-                        _writer6.Write(_text + 816 /* " v " */, 3);
+                        var __writer6 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(__s1, 59).Add(__text + 800 /* "(1X,A3,3" */, 8).Add(dpfm, 50).Add(__text + 768 /* ")" */, 1).End(&__i1), __i1));
+                        __writer6.Write(__text + 816 /* " v " */, 3);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _writer6.Write(verts[j_value + i_value * 3 - 4]);
+                            __writer6.Write(verts[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_writer6.End());
+                        _io.Require(__writer6.End());
                     }
 
-                    _SpiceLib.TOSTDO(_text + 776 /* "    Writing plates..." */, 21);
+                    _SpiceLib.TOSTDO(__text + 776 /* "    Writing plates..." */, 21);
 
-                    int _last9 = np_value;
-                    for (i_value = 1; i_value <= _last9; i_value += 1)
+                    int __last9 = np_value;
+                    for (i_value = 1; i_value <= __last9; i_value += 1)
                     {
-                        var _writer7 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A3,3I10)"u8);
-                        _writer7.Write(_text + 824 /* " f " */, 3);
+                        var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A3,3I10)"u8);
+                        __writer7.Write(__text + 824 /* " f " */, 3);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _writer7.Write(plates[j_value + i_value * 3 - 4]);
+                            __writer7.Write(plates[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_writer7.End());
+                        _io.Require(__writer7.End());
                     }
                 }
                 else if (fmtcde_value == rosver)
@@ -627,52 +627,52 @@ public unsafe partial class DskExpMain
                     // Format code 4: Rosetta "ver" format.
                     //
 
-                    var _writer8 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,2I10)"u8);
-                    _writer8.Write(nv_value);
-                    _writer8.Write(np_value);
-                    _io.Require(_writer8.End());
+                    var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,2I10)"u8);
+                    __writer8.Write(nv_value);
+                    __writer8.Write(np_value);
+                    _io.Require(__writer8.End());
 
-                    _SpiceLib.TOSTDO(_text + 728 /* "    Writing vertices..." */, 23);
+                    _SpiceLib.TOSTDO(__text + 728 /* "    Writing vertices..." */, 23);
 
-                    int _last11 = nv_value;
-                    for (i_value = 1; i_value <= _last11; i_value += 1)
+                    int __last11 = nv_value;
+                    for (i_value = 1; i_value <= __last11; i_value += 1)
                     {
-                        var _writer9 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 57).Add(_text + 832 /* "(1X, 3" */, 6).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
+                        var __writer9 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(__s1, 57).Add(__text + 832 /* "(1X, 3" */, 6).Add(dpfm, 50).Add(__text + 768 /* ")" */, 1).End(&__i1), __i1));
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _writer9.Write(verts[j_value + i_value * 3 - 4]);
+                            __writer9.Write(verts[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_writer9.End());
+                        _io.Require(__writer9.End());
                     }
 
-                    _SpiceLib.TOSTDO(_text + 776 /* "    Writing plates..." */, 21);
+                    _SpiceLib.TOSTDO(__text + 776 /* "    Writing plates..." */, 21);
 
-                    int _last13 = np_value;
-                    for (i_value = 1; i_value <= _last13; i_value += 1)
+                    int __last13 = np_value;
+                    for (i_value = 1; i_value <= __last13; i_value += 1)
                     {
-                        var _writer10 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A1)"u8);
-                        _writer10.Write(_text + 288 /* "3" */, 1);
-                        _io.Require(_writer10.End());
+                        var __writer10 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A1)"u8);
+                        __writer10.Write(__text + 288 /* "3" */, 1);
+                        _io.Require(__writer10.End());
 
-                        var _writer11 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A2,3I10)"u8);
-                        _writer11.Write(_text + 840 /* "  " */, 2);
+                        var __writer11 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A2,3I10)"u8);
+                        __writer11.Write(__text + 840 /* "  " */, 2);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _writer11.Write(plates[j_value + i_value * 3 - 4]);
+                            __writer11.Write(plates[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_writer11.End());
+                        _io.Require(__writer11.End());
                     }
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 336 /* "Output format <#> is not recognized." */, 36);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, txtfmt, 50);
-                    _SpiceLib.SIGERR(_text + 376 /* "SPICE(NOTSUPPORTED)" */, 19);
+                    _SpiceLib.SETMSG(__text + 336 /* "Output format <#> is not recognized." */, 36);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, txtfmt, 50);
+                    _SpiceLib.SIGERR(__text + 376 /* "SPICE(NOTSUPPORTED)" */, 19);
                 }
 
                 _io.Require(_io.Close(ProgramUnits.DSKEXP.Value, unit_value));
 
-                _SpiceLib.TOSTDO(Concat(_s1, 288).Add(_text + 848 /* "    Finished writing output file " */, 33).Add(outfil, 255).End(&_i1), _i1);
+                _SpiceLib.TOSTDO(Concat(__s1, 288).Add(__text + 848 /* "    Finished writing output file " */, 33).Add(outfil, 255).End(&__i1), __i1);
             }
 
             //
@@ -682,9 +682,9 @@ public unsafe partial class DskExpMain
             found_value = *found;
         }
 
-        _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 64 /* "DSKEXP" */, 6);
+        _SpiceLib.CHKOUT(__text + 64 /* "DSKEXP" */, 6);
         *dtype = dtype_value;
         *fmtcde = fmtcde_value;
         *i = i_value;
@@ -698,14 +698,14 @@ public unsafe partial class DskExpMain
     private void _DSKEXP_scoped()
     {
         // DSKEXP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DSKEXP_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

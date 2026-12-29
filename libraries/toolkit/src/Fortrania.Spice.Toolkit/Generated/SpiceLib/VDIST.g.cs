@@ -221,13 +221,13 @@ public unsafe partial class SpiceLib
         //
 
         double vdist = 0;
-        byte* _locals = _region.Start + 139792;
+        byte* __locals = _region.Start + 139792;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* diff = (double*)_locals;
+        double* diff = (double*)__locals;
 
         //
         // No surprises.
@@ -243,14 +243,14 @@ public unsafe partial class SpiceLib
     private double _VDIST_scoped(double* v1, double* v2)
     {
         // VDIST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _VDIST_core(v1, v2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

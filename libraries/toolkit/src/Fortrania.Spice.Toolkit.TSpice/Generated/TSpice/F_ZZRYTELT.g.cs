@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRYTELT()
     {
-        byte* _state = _stateMemory.Allocate(568);
-        _state_F_ZZRYTELT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(568);
+        _state_F_ZZRYTELT = __state;
+        return __state;
     }
 
     // $Procedure F_ZZRYTELT ( ZZRYTELT tests )
@@ -152,7 +152,7 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dskdsz = 24;
         const int recsys = 3;
         const double vtight = 1E-14;
@@ -160,42 +160,42 @@ public unsafe partial class TSpiceMain
         const double tight = 1E-12;
         const int nsypar = 10;
         const int pdtsys = 4;
-        byte* _state = _state_F_ZZRYTELT;
-        if (_state == null)
+        byte* __state = _state_F_ZZRYTELT;
+        if (__state == null)
         {
-            _state = _load_F_ZZRYTELT();
+            __state = _load_F_ZZRYTELT();
         }
-        double* a = (double*)(_state + 0);
-        double* alt = (double*)(_state + 8);
-        double* amax = (double*)(_state + 16);
-        double* amin = (double*)(_state + 24);
-        double* b = (double*)(_state + 32);
-        double* bmax = (double*)(_state + 40);
-        double* bmin = (double*)(_state + 48);
-        double* bounds = (double*)(_state + 56);
-        double* corpar = (double*)(_state + 104);
-        double* delta = (double*)(_state + 184);
-        double* dskdsc = (double*)(_state + 192);
-        double* f = (double*)(_state + 384);
-        double* h = (double*)(_state + 392);
-        double* l = (double*)(_state + 400);
-        double* lat = (double*)(_state + 408);
-        double* lon = (double*)(_state + 416);
-        double* margin = (double*)(_state + 424);
-        double* raydir = (double*)(_state + 432);
-        double* re = (double*)(_state + 456);
-        double* tol = (double*)(_state + 464);
-        double* vertex = (double*)(_state + 472);
-        double* w = (double*)(_state + 496);
-        double* xpt = (double*)(_state + 504);
-        double* xxpt = (double*)(_state + 528);
-        int* nxpts = (int*)(_state + 552);
-        int* xnxpts = (int*)(_state + 556);
-        int* found = (int*)(_state + 560);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* a = (double*)(__state + 0);
+        double* alt = (double*)(__state + 8);
+        double* amax = (double*)(__state + 16);
+        double* amin = (double*)(__state + 24);
+        double* b = (double*)(__state + 32);
+        double* bmax = (double*)(__state + 40);
+        double* bmin = (double*)(__state + 48);
+        double* bounds = (double*)(__state + 56);
+        double* corpar = (double*)(__state + 104);
+        double* delta = (double*)(__state + 184);
+        double* dskdsc = (double*)(__state + 192);
+        double* f = (double*)(__state + 384);
+        double* h = (double*)(__state + 392);
+        double* l = (double*)(__state + 400);
+        double* lat = (double*)(__state + 408);
+        double* lon = (double*)(__state + 416);
+        double* margin = (double*)(__state + 424);
+        double* raydir = (double*)(__state + 432);
+        double* re = (double*)(__state + 456);
+        double* tol = (double*)(__state + 464);
+        double* vertex = (double*)(__state + 472);
+        double* w = (double*)(__state + 496);
+        double* xpt = (double*)(__state + 504);
+        double* xxpt = (double*)(__state + 528);
+        int* nxpts = (int*)(__state + 552);
+        int* xnxpts = (int*)(__state + 556);
+        int* found = (int*)(__state + 560);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Initial values
@@ -204,7 +204,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 562152 /* "F_ZZRYTELT" */, 10);
+        _TestUtil.TOPEN(__text + 562152 /* "F_ZZRYTELT" */, 10);
 
         // ***********************************************************************
         //
@@ -223,12 +223,12 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562168 /* "Rectangular coordinate hit case. Zero MARGIN." */, 45);
+        _TestUtil.TCASE(__text + 562168 /* "Rectangular coordinate hit case. Zero MARGIN." */, 45);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         *l = 40.0;
         *w = 20.0;
@@ -241,38 +241,38 @@ public unsafe partial class TSpiceMain
         bounds[4] = -(*h / 2);
         bounds[5] = *h / 2;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = recsys;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 2 * *h), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 2 * *h), vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an intercept.
         //
         *xnxpts = 1;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // Create the expected intercept point.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, *h / 2), xxpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, *h / 2), xxpt);
 
         *tol = vtight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562216 /* "Rectangular coordinate miss case. Zero MARGIN." */, 46);
+        _TestUtil.TCASE(__text + 562216 /* "Rectangular coordinate miss case. Zero MARGIN." */, 46);
 
         //
         // Use the descriptor from the previous case.
@@ -283,26 +283,26 @@ public unsafe partial class TSpiceMain
         //
         *delta = 1E-12;
 
-        _SpiceLib.VPACK(Arg(&_d1, (*l / 2) + *delta), Arg(&_d2, 0.0), Arg(&_d3, 2 * *h), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, (*l / 2) + *delta), Arg(&__d2, 0.0), Arg(&__d3, 2 * *h), vertex);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect not to find an intercept.
         //
         *xnxpts = 0;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562264 /* "Rectangular coordinate hit case. Positive MARGIN." */, 49);
+        _TestUtil.TCASE(__text + 562264 /* "Rectangular coordinate hit case. Positive MARGIN." */, 49);
 
         //
         // Use the descriptor from the previous case.
@@ -313,35 +313,35 @@ public unsafe partial class TSpiceMain
         //
         *delta = 1E-12;
 
-        _SpiceLib.VPACK(Arg(&_d1, (*l / 2) + *delta), Arg(&_d2, 0.0), Arg(&_d3, 2 * *h), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, (*l / 2) + *delta), Arg(&__d2, 0.0), Arg(&__d3, 2 * *h), vertex);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         *margin = 2 * *delta;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an intercept.
         //
         *xnxpts = 1;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // Create the expected intercept point.
         //
-        _SpiceLib.VPACK(&vertex[0], Arg(&_d1, 0.0), Arg(&_d2, (*h / 2) + (*h * *margin)), xxpt);
+        _SpiceLib.VPACK(&vertex[0], Arg(&__d1, 0.0), Arg(&__d2, (*h / 2) + (*h * *margin)), xxpt);
 
         *tol = vtight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562320 /* "Rectangular coordinate miss case. Positive MARGIN." */, 50);
+        _TestUtil.TCASE(__text + 562320 /* "Rectangular coordinate miss case. Positive MARGIN." */, 50);
 
         //
         // Use the descriptor from the previous case.
@@ -352,21 +352,21 @@ public unsafe partial class TSpiceMain
         //
         *delta = 1E-12;
 
-        _SpiceLib.VPACK(Arg(&_d1, (*l / 2) + *delta * *l), Arg(&_d2, 0.0), Arg(&_d3, 2 * *h), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, (*l / 2) + *delta * *l), Arg(&__d2, 0.0), Arg(&__d3, 2 * *h), vertex);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         *margin = *delta / 2;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We don't expect an intercept.
         //
         *xnxpts = 0;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         // ***********************************************************************
         //
@@ -379,12 +379,12 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562376 /* "Latitudinal coordinate hit case. Zero MARGIN." */, 45);
+        _TestUtil.TCASE(__text + 562376 /* "Latitudinal coordinate hit case. Zero MARGIN." */, 45);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         bounds[0] = -(_SpiceLib.PI() / 3);
         bounds[1] = -(_SpiceLib.PI() / 6);
@@ -393,43 +393,43 @@ public unsafe partial class TSpiceMain
         bounds[4] = 1000.0;
         bounds[5] = 2000.0;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = latsys;
 
-        _SpiceLib.LATREC(Arg(&_d1, 1000000.0), Arg(&_d2, -(_SpiceLib.PI() / 4)), Arg(&_d3, _SpiceLib.PI() / 4), vertex);
+        _SpiceLib.LATREC(Arg(&__d1, 1000000.0), Arg(&__d2, -(_SpiceLib.PI() / 4)), Arg(&__d3, _SpiceLib.PI() / 4), vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an intercept.
         //
         *xnxpts = 1;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // Create the expected intercept point.
         //
-        _SpiceLib.LATREC(&bounds[5], Arg(&_d1, -(_SpiceLib.PI() / 4)), Arg(&_d2, _SpiceLib.PI() / 4), xxpt);
+        _SpiceLib.LATREC(&bounds[5], Arg(&__d1, -(_SpiceLib.PI() / 4)), Arg(&__d2, _SpiceLib.PI() / 4), xxpt);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562424 /* "Latitudinal coordinate miss case. Zero MARGIN." */, 46);
+        _TestUtil.TCASE(__text + 562424 /* "Latitudinal coordinate miss case. Zero MARGIN." */, 46);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         bounds[0] = -(_SpiceLib.PI() / 3);
         bounds[1] = -(_SpiceLib.PI() / 6);
@@ -438,36 +438,36 @@ public unsafe partial class TSpiceMain
         bounds[4] = 1000.0;
         bounds[5] = 2000.0;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = latsys;
 
-        _SpiceLib.LATREC(Arg(&_d1, 1000000.0), Arg(&_d2, 0.0), Arg(&_d3, _SpiceLib.PI() / 4), vertex);
+        _SpiceLib.LATREC(Arg(&__d1, 1000000.0), Arg(&__d2, 0.0), Arg(&__d3, _SpiceLib.PI() / 4), vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We don't expect an intercept.
         //
         *xnxpts = 0;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562472 /* "Latitudinal coordinate hit case. Positive MARGIN." */, 49);
+        _TestUtil.TCASE(__text + 562472 /* "Latitudinal coordinate hit case. Positive MARGIN." */, 49);
 
         *margin = 1E-12;
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         bounds[0] = -(_SpiceLib.PI() / 3);
         bounds[1] = -(_SpiceLib.PI() / 6);
@@ -476,47 +476,47 @@ public unsafe partial class TSpiceMain
         bounds[4] = 1000.0;
         bounds[5] = 2000.0;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = latsys;
 
         *delta = *margin / 2;
 
-        _SpiceLib.LATREC(Arg(&_d1, 1000000.0), Arg(&_d2, -(_SpiceLib.PI() / 4)), Arg(&_d3, (_SpiceLib.PI() / 4) + *delta), vertex);
+        _SpiceLib.LATREC(Arg(&__d1, 1000000.0), Arg(&__d2, -(_SpiceLib.PI() / 4)), Arg(&__d3, (_SpiceLib.PI() / 4) + *delta), vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an intercept.
         //
         *xnxpts = 1;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // Create the expected intercept point.
         //
-        _SpiceLib.LATREC(&bounds[5], Arg(&_d1, -(_SpiceLib.PI() / 4)), Arg(&_d2, _SpiceLib.PI() / 4), xxpt);
+        _SpiceLib.LATREC(&bounds[5], Arg(&__d1, -(_SpiceLib.PI() / 4)), Arg(&__d2, _SpiceLib.PI() / 4), xxpt);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562528 /* "Latitudinal coordinate miss case. Positive MARGIN." */, 50);
+        _TestUtil.TCASE(__text + 562528 /* "Latitudinal coordinate miss case. Positive MARGIN." */, 50);
 
         *margin = 1E-12;
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         bounds[0] = -(_SpiceLib.PI() / 3);
         bounds[1] = -(_SpiceLib.PI() / 6);
@@ -525,26 +525,26 @@ public unsafe partial class TSpiceMain
         bounds[4] = 1000.0;
         bounds[5] = 2000.0;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = latsys;
 
         *delta = *margin * 2;
 
-        _SpiceLib.LATREC(Arg(&_d1, 1000000.0), Arg(&_d2, -(_SpiceLib.PI() / 4)), Arg(&_d3, bounds[3] + *delta), vertex);
+        _SpiceLib.LATREC(Arg(&__d1, 1000000.0), Arg(&__d2, -(_SpiceLib.PI() / 4)), Arg(&__d3, bounds[3] + *delta), vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We don't expect an intercept.
         //
         *xnxpts = 0;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         // ***********************************************************************
         //
@@ -557,13 +557,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562584 /* "Planetodetic coordinate hit case. Zero MARGIN." */, 46);
+        _TestUtil.TCASE(__text + 562584 /* "Planetodetic coordinate hit case. Zero MARGIN." */, 46);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *re = 2000.0;
         *f = 0.2;
@@ -578,7 +578,7 @@ public unsafe partial class TSpiceMain
         bounds[4] = -10.0;
         bounds[5] = 10.0;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = pdtsys;
         dskdsc[6] = *re;
@@ -589,21 +589,21 @@ public unsafe partial class TSpiceMain
         *alt = 10000.0;
 
         _SpiceLib.GEOREC(lon, lat, alt, re, f, vertex);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), Arg(&_d2, *lon + _SpiceLib.PI()), Arg(&_d3, -*lat), raydir);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), Arg(&__d2, *lon + _SpiceLib.PI()), Arg(&__d3, -*lat), raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an intercept.
         //
         *xnxpts = 1;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // Create the expected intercept point. We must first get
@@ -613,53 +613,53 @@ public unsafe partial class TSpiceMain
         *b = *re * (1.0 - *f);
 
         _SpiceLib.ZZELLBDS(a, b, &bounds[5], &bounds[4], amax, bmax, amin, bmin);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SURFPT(vertex, raydir, amax, amax, bmax, xxpt, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 562632 /* "SURFPT FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 562632 /* "SURFPT FOUND" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562648 /* "Planetodetic coordinate miss case. Zero MARGIN." */, 47);
+        _TestUtil.TCASE(__text + 562648 /* "Planetodetic coordinate miss case. Zero MARGIN." */, 47);
 
         *lon = -(_SpiceLib.PI() / 4);
         *lat = 0.0;
         *alt = 1000000.0;
 
         _SpiceLib.GEOREC(lon, lat, alt, re, f, vertex);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), Arg(&_d2, *lon + _SpiceLib.PI()), Arg(&_d3, -*lat), raydir);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), Arg(&__d2, *lon + _SpiceLib.PI()), Arg(&__d3, -*lat), raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We don't expect an intercept.
         //
         *xnxpts = 0;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562696 /* "Planetodetic coordinate hit case. Positive MARGIN." */, 50);
+        _TestUtil.TCASE(__text + 562696 /* "Planetodetic coordinate hit case. Positive MARGIN." */, 50);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *re = 2000.0;
         *f = 0.2;
@@ -674,7 +674,7 @@ public unsafe partial class TSpiceMain
         bounds[4] = -10.0;
         bounds[5] = 10.0;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = pdtsys;
         dskdsc[6] = *re;
@@ -689,21 +689,21 @@ public unsafe partial class TSpiceMain
         *alt = 1000000.0;
 
         _SpiceLib.GEOREC(lon, lat, alt, re, f, vertex);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), Arg(&_d2, *lon + _SpiceLib.PI()), Arg(&_d3, -*lat), raydir);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), Arg(&__d2, *lon + _SpiceLib.PI()), Arg(&__d3, -*lat), raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an intercept.
         //
         *xnxpts = 1;
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
 
         //
         // Create the expected intercept point. We must first get
@@ -713,27 +713,27 @@ public unsafe partial class TSpiceMain
         *b = *re * (1.0 - *f);
 
         _SpiceLib.ZZELLBDS(a, b, &bounds[5], &bounds[4], amax, bmax, amin, bmin);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SURFPT(vertex, raydir, amax, amax, bmax, xxpt, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 562632 /* "SURFPT FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 562632 /* "SURFPT FOUND" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562752 /* "Planetodetic coordinate miss case. Positive MARGIN." */, 51);
+        _TestUtil.TCASE(__text + 562752 /* "Planetodetic coordinate miss case. Positive MARGIN." */, 51);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *re = 2000.0;
         *f = 0.2;
@@ -748,7 +748,7 @@ public unsafe partial class TSpiceMain
         bounds[4] = -10.0;
         bounds[5] = 10.0;
 
-        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), &dskdsc[16]);
+        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), &dskdsc[16]);
 
         dskdsc[5] = pdtsys;
         dskdsc[6] = *re;
@@ -763,14 +763,14 @@ public unsafe partial class TSpiceMain
         *alt = 1000000.0;
 
         _SpiceLib.GEOREC(lon, lat, alt, re, f, vertex);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), Arg(&_d2, *lon + _SpiceLib.PI()), Arg(&_d3, -*lat), raydir);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), Arg(&__d2, *lon + _SpiceLib.PI()), Arg(&__d3, -*lat), raydir);
 
         *margin = 0.0;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We don't expect an intercept.
@@ -786,12 +786,12 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 132640 /* "Bad coordinate system." */, 22);
+        _TestUtil.TCASE(__text + 132640 /* "Bad coordinate system." */, 22);
 
         dskdsc[5] = -1;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 562808 /* "SPICE(BADCOORDSYS)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 562808 /* "SPICE(BADCOORDSYS)" */, 18, ok);
 
         //
         // Close out the test family.

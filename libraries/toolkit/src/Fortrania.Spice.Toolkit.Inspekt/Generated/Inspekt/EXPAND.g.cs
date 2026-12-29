@@ -170,16 +170,16 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 8;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[272];
+            __locals = __onStack;
         }
-        byte* cseq = _locals;
-        byte* file = _locals + 12;
-        byte* text = _locals + 140;
+        byte* cseq = __locals;
+        byte* file = __locals + 12;
+        byte* text = __locals + 140;
         int line = 0;
         int loc = 0;
         int size = 0;
@@ -188,8 +188,8 @@ public unsafe partial class InspektMain
         int @new = 0;
         int more = 0;
         int eof = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling
@@ -200,7 +200,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 2896 /* "EXPAND" */, 6);
+            _SpiceLib.CHKIN(__text + 2896 /* "EXPAND" */, 6);
         }
 
         //
@@ -229,14 +229,14 @@ public unsafe partial class InspektMain
             while (line < _SpiceLib.CARDC(buffer, buffer_len))
             {
                 line = line + 1;
-                _SpiceLib.NTHWD(buffer + (line + 5) * buffer_len, buffer_len, Arg(&_i1, 1), cseq, 12, &loc);
+                _SpiceLib.NTHWD(buffer + (line + 5) * buffer_len, buffer_len, Arg(&__i1, 1), cseq, 12, &loc);
 
-                if (IsEqual(cseq, 12, _text + 2904 /* "@input" */, 6))
+                if (IsEqual(cseq, 12, __text + 2904 /* "@input" */, 6))
                 {
                     //
                     // We have a bite. Get the name of the file.
                     //
-                    _SpiceLib.NTHWD(buffer + (line + 5) * buffer_len, buffer_len, Arg(&_i1, 2), file, 128, &loc);
+                    _SpiceLib.NTHWD(buffer + (line + 5) * buffer_len, buffer_len, Arg(&__i1, 2), file, 128, &loc);
 
                     //
                     // Put lines read from the file at the end of the buffer.
@@ -257,8 +257,8 @@ public unsafe partial class InspektMain
                         }
                         else
                         {
-                            _SpiceLib.SIGERR(_text + 2912 /* "SUBTeX(CANNOTEXPAND)" */, 20);
-                            _SpiceLib.CHKOUT(_text + 2896 /* "EXPAND" */, 6);
+                            _SpiceLib.SIGERR(__text + 2912 /* "SUBTeX(CANNOTEXPAND)" */, 20);
+                            _SpiceLib.CHKOUT(__text + 2896 /* "EXPAND" */, 6);
                             return;
                         }
 
@@ -273,10 +273,10 @@ public unsafe partial class InspektMain
                     // buffer.)
                     //
                     @new = end - card;
-                    _SpiceLib.SWAPAC(Arg(&_i1, 1), &line, &@new, Arg(&_i2, card + 1), buffer + 6 * buffer_len, buffer_len);
+                    _SpiceLib.SWAPAC(Arg(&__i1, 1), &line, &@new, Arg(&__i2, card + 1), buffer + 6 * buffer_len, buffer_len);
 
                     line = line + @new - 1;
-                    _SpiceLib.SCARDC(Arg(&_i1, card + @new - 1), buffer, buffer_len);
+                    _SpiceLib.SCARDC(Arg(&__i1, card + @new - 1), buffer, buffer_len);
 
                     //
                     // Because the expanded file may contain its own
@@ -288,7 +288,7 @@ public unsafe partial class InspektMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 2896 /* "EXPAND" */, 6);
+        _SpiceLib.CHKOUT(__text + 2896 /* "EXPAND" */, 6);
         return;
     }
 
@@ -296,14 +296,14 @@ public unsafe partial class InspektMain
     private void _EXPAND_scoped(byte* buffer, int buffer_len)
     {
         // EXPAND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EXPAND_core(buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

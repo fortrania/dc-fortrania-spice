@@ -33,107 +33,107 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GFEVNT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(8776);
-        byte* dref = _state + 560;
-        int* first = (int*)(_state + 8768);
-        byte* qnames = _state + 640;
-        byte* cnames = _state + 0;
-        byte* qpars = _state + 1280;
-        Assign(dref, 80, _text + 488 /* " " */, 1);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(8776);
+        byte* dref = __state + 560;
+        int* first = (int*)(__state + 8768);
+        byte* qnames = __state + 640;
+        byte* cnames = __state + 0;
+        byte* qpars = __state + 1280;
+        Assign(dref, 80, __text + 488 /* " " */, 1);
         first[0] = 1;
-        Assign(qnames, 80, _text + 68696 /* "ANGULAR SEPARATION" */, 18);
-        Assign(qnames + 80, 80, _text + 18184 /* "DISTANCE" */, 8);
-        Assign(qnames + 160, 80, _text + 68720 /* "COORDINATE" */, 10);
-        Assign(qnames + 240, 80, _text + 68736 /* "RANGE RATE" */, 10);
-        Assign(qnames + 320, 80, _text + 68752 /* "PHASE ANGLE" */, 11);
-        Assign(qnames + 400, 80, _text + 68768 /* "ILLUMINATION ANGLE" */, 18);
-        for (var _k = 6; _k < 8; _k++)
+        Assign(qnames, 80, __text + 68696 /* "ANGULAR SEPARATION" */, 18);
+        Assign(qnames + 80, 80, __text + 18184 /* "DISTANCE" */, 8);
+        Assign(qnames + 160, 80, __text + 68720 /* "COORDINATE" */, 10);
+        Assign(qnames + 240, 80, __text + 68736 /* "RANGE RATE" */, 10);
+        Assign(qnames + 320, 80, __text + 68752 /* "PHASE ANGLE" */, 11);
+        Assign(qnames + 400, 80, __text + 68768 /* "ILLUMINATION ANGLE" */, 18);
+        for (var __k = 6; __k < 8; __k++)
         {
-            Assign(qnames + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qnames + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        Assign(cnames, 80, _text + 1720 /* ">" */, 1);
-        Assign(cnames + 80, 80, _text + 1704 /* "=" */, 1);
-        Assign(cnames + 160, 80, _text + 1712 /* "<" */, 1);
-        Assign(cnames + 240, 80, _text + 68792 /* "ABSMAX" */, 6);
-        Assign(cnames + 320, 80, _text + 68800 /* "ABSMIN" */, 6);
-        Assign(cnames + 400, 80, _text + 68808 /* "LOCMAX" */, 6);
-        Assign(cnames + 480, 80, _text + 68816 /* "LOCMIN" */, 6);
-        Assign(qpars, 80, _text + 68824 /* "TARGET1" */, 7);
-        Assign(qpars + 80, 80, _text + 68832 /* "FRAME1" */, 6);
-        Assign(qpars + 160, 80, _text + 68840 /* "SHAPE1" */, 6);
-        Assign(qpars + 240, 80, _text + 68848 /* "TARGET2" */, 7);
-        Assign(qpars + 320, 80, _text + 68856 /* "FRAME2" */, 6);
-        Assign(qpars + 400, 80, _text + 68864 /* "SHAPE2" */, 6);
-        Assign(qpars + 480, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 560, 80, _text + 68688 /* "ABCORR" */, 6);
-        for (var _k = 8; _k < 10; _k++)
+        Assign(cnames, 80, __text + 1720 /* ">" */, 1);
+        Assign(cnames + 80, 80, __text + 1704 /* "=" */, 1);
+        Assign(cnames + 160, 80, __text + 1712 /* "<" */, 1);
+        Assign(cnames + 240, 80, __text + 68792 /* "ABSMAX" */, 6);
+        Assign(cnames + 320, 80, __text + 68800 /* "ABSMIN" */, 6);
+        Assign(cnames + 400, 80, __text + 68808 /* "LOCMAX" */, 6);
+        Assign(cnames + 480, 80, __text + 68816 /* "LOCMIN" */, 6);
+        Assign(qpars, 80, __text + 68824 /* "TARGET1" */, 7);
+        Assign(qpars + 80, 80, __text + 68832 /* "FRAME1" */, 6);
+        Assign(qpars + 160, 80, __text + 68840 /* "SHAPE1" */, 6);
+        Assign(qpars + 240, 80, __text + 68848 /* "TARGET2" */, 7);
+        Assign(qpars + 320, 80, __text + 68856 /* "FRAME2" */, 6);
+        Assign(qpars + 400, 80, __text + 68864 /* "SHAPE2" */, 6);
+        Assign(qpars + 480, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 560, 80, __text + 68688 /* "ABCORR" */, 6);
+        for (var __k = 8; __k < 10; __k++)
         {
-            Assign(qpars + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qpars + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        Assign(qpars + 800, 80, _text + 68680 /* "TARGET" */, 6);
-        Assign(qpars + 880, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 960, 80, _text + 68688 /* "ABCORR" */, 6);
-        for (var _k = 13; _k < 20; _k++)
+        Assign(qpars + 800, 80, __text + 68680 /* "TARGET" */, 6);
+        Assign(qpars + 880, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 960, 80, __text + 68688 /* "ABCORR" */, 6);
+        for (var __k = 13; __k < 20; __k++)
         {
-            Assign(qpars + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qpars + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        Assign(qpars + 1600, 80, _text + 68680 /* "TARGET" */, 6);
-        Assign(qpars + 1680, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 1760, 80, _text + 68688 /* "ABCORR" */, 6);
-        Assign(qpars + 1840, 80, _text + 68872 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpars + 1920, 80, _text + 68720 /* "COORDINATE" */, 10);
-        Assign(qpars + 2000, 80, _text + 68896 /* "REFERENCE FRAME" */, 15);
-        Assign(qpars + 2080, 80, _text + 68912 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpars + 2160, 80, _text + 68936 /* "METHOD" */, 6);
-        Assign(qpars + 2240, 80, _text + 68944 /* "DVEC" */, 4);
-        Assign(qpars + 2320, 80, _text + 68952 /* "DREF" */, 4);
-        Assign(qpars + 2400, 80, _text + 68680 /* "TARGET" */, 6);
-        Assign(qpars + 2480, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 2560, 80, _text + 68688 /* "ABCORR" */, 6);
-        for (var _k = 33; _k < 40; _k++)
+        Assign(qpars + 1600, 80, __text + 68680 /* "TARGET" */, 6);
+        Assign(qpars + 1680, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 1760, 80, __text + 68688 /* "ABCORR" */, 6);
+        Assign(qpars + 1840, 80, __text + 68872 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpars + 1920, 80, __text + 68720 /* "COORDINATE" */, 10);
+        Assign(qpars + 2000, 80, __text + 68896 /* "REFERENCE FRAME" */, 15);
+        Assign(qpars + 2080, 80, __text + 68912 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpars + 2160, 80, __text + 68936 /* "METHOD" */, 6);
+        Assign(qpars + 2240, 80, __text + 68944 /* "DVEC" */, 4);
+        Assign(qpars + 2320, 80, __text + 68952 /* "DREF" */, 4);
+        Assign(qpars + 2400, 80, __text + 68680 /* "TARGET" */, 6);
+        Assign(qpars + 2480, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 2560, 80, __text + 68688 /* "ABCORR" */, 6);
+        for (var __k = 33; __k < 40; __k++)
         {
-            Assign(qpars + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qpars + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        Assign(qpars + 4800, 80, _text + 68824 /* "TARGET1" */, 7);
-        Assign(qpars + 4880, 80, _text + 68848 /* "TARGET2" */, 7);
-        Assign(qpars + 4960, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 5040, 80, _text + 68688 /* "ABCORR" */, 6);
-        Assign(qpars + 5120, 80, _text + 68896 /* "REFERENCE FRAME" */, 15);
-        for (var _k = 65; _k < 70; _k++)
+        Assign(qpars + 4800, 80, __text + 68824 /* "TARGET1" */, 7);
+        Assign(qpars + 4880, 80, __text + 68848 /* "TARGET2" */, 7);
+        Assign(qpars + 4960, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 5040, 80, __text + 68688 /* "ABCORR" */, 6);
+        Assign(qpars + 5120, 80, __text + 68896 /* "REFERENCE FRAME" */, 15);
+        for (var __k = 65; __k < 70; __k++)
         {
-            Assign(qpars + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qpars + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        Assign(qpars + 3200, 80, _text + 68680 /* "TARGET" */, 6);
-        Assign(qpars + 3280, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 3360, 80, _text + 68960 /* "ILLUM" */, 5);
-        Assign(qpars + 3440, 80, _text + 68688 /* "ABCORR" */, 6);
-        for (var _k = 44; _k < 50; _k++)
+        Assign(qpars + 3200, 80, __text + 68680 /* "TARGET" */, 6);
+        Assign(qpars + 3280, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 3360, 80, __text + 68960 /* "ILLUM" */, 5);
+        Assign(qpars + 3440, 80, __text + 68688 /* "ABCORR" */, 6);
+        for (var __k = 44; __k < 50; __k++)
         {
-            Assign(qpars + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qpars + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        Assign(qpars + 5600, 80, _text + 68680 /* "TARGET" */, 6);
-        Assign(qpars + 5680, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 5760, 80, _text + 68688 /* "ABCORR" */, 6);
-        Assign(qpars + 5840, 80, _text + 68896 /* "REFERENCE FRAME" */, 15);
-        for (var _k = 74; _k < 80; _k++)
+        Assign(qpars + 5600, 80, __text + 68680 /* "TARGET" */, 6);
+        Assign(qpars + 5680, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 5760, 80, __text + 68688 /* "ABCORR" */, 6);
+        Assign(qpars + 5840, 80, __text + 68896 /* "REFERENCE FRAME" */, 15);
+        for (var __k = 74; __k < 80; __k++)
         {
-            Assign(qpars + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qpars + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        Assign(qpars + 4000, 80, _text + 68680 /* "TARGET" */, 6);
-        Assign(qpars + 4080, 80, _text + 68960 /* "ILLUM" */, 5);
-        Assign(qpars + 4160, 80, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(qpars + 4240, 80, _text + 68688 /* "ABCORR" */, 6);
-        Assign(qpars + 4320, 80, _text + 68896 /* "REFERENCE FRAME" */, 15);
-        Assign(qpars + 4400, 80, _text + 68968 /* "ANGTYP" */, 6);
-        Assign(qpars + 4480, 80, _text + 68936 /* "METHOD" */, 6);
-        Assign(qpars + 4560, 80, _text + 68976 /* "SPOINT" */, 6);
-        for (var _k = 58; _k < 60; _k++)
+        Assign(qpars + 4000, 80, __text + 68680 /* "TARGET" */, 6);
+        Assign(qpars + 4080, 80, __text + 68960 /* "ILLUM" */, 5);
+        Assign(qpars + 4160, 80, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpars + 4240, 80, __text + 68688 /* "ABCORR" */, 6);
+        Assign(qpars + 4320, 80, __text + 68896 /* "REFERENCE FRAME" */, 15);
+        Assign(qpars + 4400, 80, __text + 68968 /* "ANGTYP" */, 6);
+        Assign(qpars + 4480, 80, __text + 68936 /* "METHOD" */, 6);
+        Assign(qpars + 4560, 80, __text + 68976 /* "SPOINT" */, 6);
+        for (var __k = 58; __k < 60; __k++)
         {
-            Assign(qpars + _k * 80, 80, _text + 488 /* " " */, 1);
+            Assign(qpars + __k * 80, 80, __text + 488 /* " " */, 1);
         }
-        _state_GFEVNT = _state;
-        return _state;
+        _state_GFEVNT = __state;
+        return __state;
     }
 
     private static void _GFEVNT_passes_ZZGFSPDC(object target, void* a1, object a1_target, double* a2, int* a3)
@@ -1849,7 +1849,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nq = 8;
         const int maxpar = 10;
         const int nc = 7;
@@ -1861,42 +1861,42 @@ public unsafe partial class SpiceLib
         const int phase = 5;
         const int apdiam = 8;
         const int iluang = 6;
-        byte* _state = _state_GFEVNT;
-        if (_state == null)
+        byte* __state = _state_GFEVNT;
+        if (__state == null)
         {
-            _state = _load_GFEVNT();
+            __state = _load_GFEVNT();
         }
-        byte* cnames = _state + 0;
-        byte* dref = _state + 560;
-        byte* qnames = _state + 640;
-        byte* qpars = _state + 1280;
-        byte* srcpre = _state + 7680;
-        byte* srcsuf = _state + 8560;
-        int* first = (int*)(_state + 8768);
-        byte* _locals = _region.Start + 1760;
+        byte* cnames = __state + 0;
+        byte* dref = __state + 560;
+        byte* qnames = __state + 640;
+        byte* qpars = __state + 1280;
+        byte* srcpre = __state + 7680;
+        byte* srcsuf = __state + 8560;
+        int* first = (int*)(__state + 8768);
+        byte* __locals = _region.Start + 1760;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3128];
+            __locals = __onStack;
         }
-        byte* abcorr = _locals + 48;
-        byte* angtyp = _locals + 128;
-        byte* cornam = _locals + 208;
-        byte* corsys = _locals + 288;
-        byte* cpars = _locals + 368;
-        byte* frame = _locals + 1168;
-        byte* illum = _locals + 1328;
-        byte* method = _locals + 1408;
-        byte* obsrvr = _locals + 1488;
-        byte* of = _locals + 1568;
-        byte* pnames = _locals + 1728;
-        byte* quant = _locals + 2528;
-        byte* @ref = _locals + 2608;
-        byte* shape = _locals + 2688;
-        byte* target = _locals + 2848;
-        byte* vecdef = _locals + 2928;
-        byte* uop = _locals + 3008;
-        byte* rptpre = _locals + 3014;
+        byte* abcorr = __locals + 48;
+        byte* angtyp = __locals + 128;
+        byte* cornam = __locals + 208;
+        byte* corsys = __locals + 288;
+        byte* cpars = __locals + 368;
+        byte* frame = __locals + 1168;
+        byte* illum = __locals + 1328;
+        byte* method = __locals + 1408;
+        byte* obsrvr = __locals + 1488;
+        byte* of = __locals + 1568;
+        byte* pnames = __locals + 1728;
+        byte* quant = __locals + 2528;
+        byte* @ref = __locals + 2608;
+        byte* shape = __locals + 2688;
+        byte* target = __locals + 2848;
+        byte* vecdef = __locals + 2928;
+        byte* uop = __locals + 3008;
+        byte* rptpre = __locals + 3014;
         double dt = 0;
         int i = 0;
         int loc = 0;
@@ -1904,9 +1904,9 @@ public unsafe partial class SpiceLib
         int qtnum = 0;
         int localx = 0;
         int noadjx = 0;
-        double* dvec = (double*)_locals;
-        double* spoint = (double*)(_locals + 24);
-        int _i1 = 0;
+        double* dvec = (double*)__locals;
+        double* spoint = (double*)(__locals + 24);
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1916,7 +1916,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 68984 /* "GFEVNT" */, 6);
+        _CHKIN_core(__text + 68984 /* "GFEVNT" */, 6);
 
         if (*first != 0)
         {
@@ -1927,47 +1927,47 @@ public unsafe partial class SpiceLib
             //
             *first = 0;
 
-            Assign(srcpre, 55, _text + 68992 /* "Angular separation pass 1 of #" */, 30);
-            Assign(srcpre + 1 * 55, 55, _text + 69024 /* "Angular separation pass 2 of #" */, 30);
+            Assign(srcpre, 55, __text + 68992 /* "Angular separation pass 1 of #" */, 30);
+            Assign(srcpre + 1 * 55, 55, __text + 69024 /* "Angular separation pass 2 of #" */, 30);
 
-            Assign(srcpre + 2 * 55, 55, _text + 69056 /* "Distance pass 1 of # " */, 21);
-            Assign(srcpre + 3 * 55, 55, _text + 69080 /* "Distance pass 2 of # " */, 21);
+            Assign(srcpre + 2 * 55, 55, __text + 69056 /* "Distance pass 1 of # " */, 21);
+            Assign(srcpre + 3 * 55, 55, __text + 69080 /* "Distance pass 2 of # " */, 21);
 
-            Assign(srcpre + 12 * 55, 55, _text + 69104 /* "Angular Rate pass 1 of #" */, 24);
-            Assign(srcpre + 13 * 55, 55, _text + 69136 /* "Angular Rate pass 2 of #" */, 24);
+            Assign(srcpre + 12 * 55, 55, __text + 69104 /* "Angular Rate pass 1 of #" */, 24);
+            Assign(srcpre + 13 * 55, 55, __text + 69136 /* "Angular Rate pass 2 of #" */, 24);
 
-            Assign(srcpre + 6 * 55, 55, _text + 69168 /* "Range Rate pass 1 of #" */, 22);
-            Assign(srcpre + 7 * 55, 55, _text + 69192 /* "Range Rate pass 2 of #" */, 22);
+            Assign(srcpre + 6 * 55, 55, __text + 69168 /* "Range Rate pass 1 of #" */, 22);
+            Assign(srcpre + 7 * 55, 55, __text + 69192 /* "Range Rate pass 2 of #" */, 22);
 
-            Assign(srcpre + 8 * 55, 55, _text + 69216 /* "Phase angle search pass 1 of #" */, 30);
-            Assign(srcpre + 9 * 55, 55, _text + 69248 /* "Phase angle search pass 2 of #" */, 30);
+            Assign(srcpre + 8 * 55, 55, __text + 69216 /* "Phase angle search pass 1 of #" */, 30);
+            Assign(srcpre + 9 * 55, 55, __text + 69248 /* "Phase angle search pass 2 of #" */, 30);
 
-            Assign(srcpre + 14 * 55, 55, _text + 69280 /* "Diameter pass 1 of #" */, 20);
-            Assign(srcpre + 15 * 55, 55, _text + 69304 /* "Diameter pass 2 of #" */, 20);
+            Assign(srcpre + 14 * 55, 55, __text + 69280 /* "Diameter pass 1 of #" */, 20);
+            Assign(srcpre + 15 * 55, 55, __text + 69304 /* "Diameter pass 2 of #" */, 20);
 
-            Assign(srcpre + 10 * 55, 55, _text + 69328 /* "Illumination angle pass 1 of #" */, 30);
-            Assign(srcpre + 11 * 55, 55, _text + 69360 /* "Illumination angle pass 2 of #" */, 30);
+            Assign(srcpre + 10 * 55, 55, __text + 69328 /* "Illumination angle pass 1 of #" */, 30);
+            Assign(srcpre + 11 * 55, 55, __text + 69360 /* "Illumination angle pass 2 of #" */, 30);
 
-            Assign(srcsuf, 13, _text + 69392 /* "done." */, 5);
-            Assign(srcsuf + 1 * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(srcsuf, 13, __text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 1 * 13, 13, __text + 69392 /* "done." */, 5);
 
-            Assign(srcsuf + 2 * 13, 13, _text + 69392 /* "done." */, 5);
-            Assign(srcsuf + 3 * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 2 * 13, 13, __text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 3 * 13, 13, __text + 69392 /* "done." */, 5);
 
-            Assign(srcsuf + 12 * 13, 13, _text + 69392 /* "done." */, 5);
-            Assign(srcsuf + 13 * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 12 * 13, 13, __text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 13 * 13, 13, __text + 69392 /* "done." */, 5);
 
-            Assign(srcsuf + 6 * 13, 13, _text + 69392 /* "done." */, 5);
-            Assign(srcsuf + 7 * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 6 * 13, 13, __text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 7 * 13, 13, __text + 69392 /* "done." */, 5);
 
-            Assign(srcsuf + 8 * 13, 13, _text + 69392 /* "done." */, 5);
-            Assign(srcsuf + 9 * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 8 * 13, 13, __text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 9 * 13, 13, __text + 69392 /* "done." */, 5);
 
-            Assign(srcsuf + 14 * 13, 13, _text + 69392 /* "done." */, 5);
-            Assign(srcsuf + 15 * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 14 * 13, 13, __text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 15 * 13, 13, __text + 69392 /* "done." */, 5);
 
-            Assign(srcsuf + 10 * 13, 13, _text + 69392 /* "done." */, 5);
-            Assign(srcsuf + 11 * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 10 * 13, 13, __text + 69392 /* "done." */, 5);
+            Assign(srcsuf + 11 * 13, 13, __text + 69392 /* "done." */, 5);
         }
 
         //
@@ -1977,14 +1977,14 @@ public unsafe partial class SpiceLib
         LJUST(gquant, gquant_len, quant, 80);
         UCASE(quant, 80, quant, 80);
 
-        qtnum = ISRCHC(quant, 80, Arg(&_i1, nq), qnames, 80);
+        qtnum = ISRCHC(quant, 80, Arg(&__i1, nq), qnames, 80);
 
         if (qtnum == 0)
         {
-            SETMSG(_text + 69400 /* "The geometric quantity, # is not recognized. Supported quantities are: DISTANCE, PHASE ANGLE, COORDINATE, RANGE RATE, ANGULAR SEPARATION,ILLUMINATION ANGLE." */, 156);
-            _ERRCH_core(_text + 992 /* "#" */, 1, gquant, gquant_len);
-            SIGERR(_text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
-            _CHKOUT_core(_text + 68984 /* "GFEVNT" */, 6);
+            SETMSG(__text + 69400 /* "The geometric quantity, # is not recognized. Supported quantities are: DISTANCE, PHASE ANGLE, COORDINATE, RANGE RATE, ANGULAR SEPARATION,ILLUMINATION ANGLE." */, 156);
+            _ERRCH_core(__text + 992 /* "#" */, 1, gquant, gquant_len);
+            SIGERR(__text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
+            _CHKOUT_core(__text + 68984 /* "GFEVNT" */, 6);
             return;
         }
 
@@ -1993,19 +1993,19 @@ public unsafe partial class SpiceLib
         //
         if ((*qnpars < 0) || (*qnpars > maxpar))
         {
-            SETMSG(_text + 69584 /* "Number of quantity definition parameters = #;  must be in range 0:#." */, 68);
-            _ERRINT_core(_text + 992 /* "#" */, 1, qnpars);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxpar));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 68984 /* "GFEVNT" */, 6);
+            SETMSG(__text + 69584 /* "Number of quantity definition parameters = #;  must be in range 0:#." */, 68);
+            _ERRINT_core(__text + 992 /* "#" */, 1, qnpars);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxpar));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 68984 /* "GFEVNT" */, 6);
             return;
         }
 
         //
         // Make left-justified, upper case copies of parameter names.
         //
-        int _last1 = *qnpars;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *qnpars;
+        for (i = 1; i <= __last1; i += 1)
         {
             LJUST(qpnams + (i - 1) * qpnams_len, qpnams_len, pnames + (i - 1) * 80, 80);
             UCASE(pnames + (i - 1) * 80, 80, pnames + (i - 1) * 80, 80);
@@ -2020,7 +2020,7 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= maxpar; i += 1)
         {
-            if (!IsEqual(qpars + (i + qtnum * 10 - 11) * 80, 80, _text + 488 /* " " */, 1))
+            if (!IsEqual(qpars + (i + qtnum * 10 - 11) * 80, 80, __text + 488 /* " " */, 1))
             {
                 //
                 // The Ith parameter must be supplied by the caller.
@@ -2029,11 +2029,11 @@ public unsafe partial class SpiceLib
 
                 if (loc == 0)
                 {
-                    SETMSG(_text + 69656 /* "The parameter # is required in order to compute events pertaining to the quantity #; this parameter was not supplied." */, 117);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, qpars + (i + qtnum * 10 - 11) * 80, 80);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, qnames + (qtnum - 1) * 80, 80);
-                    SIGERR(_text + 69776 /* "SPICE(MISSINGVALUE)" */, 19);
-                    _CHKOUT_core(_text + 68984 /* "GFEVNT" */, 6);
+                    SETMSG(__text + 69656 /* "The parameter # is required in order to compute events pertaining to the quantity #; this parameter was not supplied." */, 117);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, qpars + (i + qtnum * 10 - 11) * 80, 80);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, qnames + (qtnum - 1) * 80, 80);
+                    SIGERR(__text + 69776 /* "SPICE(MISSINGVALUE)" */, 19);
+                    _CHKOUT_core(__text + 68984 /* "GFEVNT" */, 6);
                     return;
                 }
             }
@@ -2068,7 +2068,7 @@ public unsafe partial class SpiceLib
         //
         // -TARGET-
         //
-        loc = ISRCHC(_text + 68680 /* "TARGET" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68680 /* "TARGET" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2078,7 +2078,7 @@ public unsafe partial class SpiceLib
         //
         // -OBSERVER-
         //
-        loc = ISRCHC(_text + 1408 /* "OBSERVER" */, 8, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 1408 /* "OBSERVER" */, 8, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2088,7 +2088,7 @@ public unsafe partial class SpiceLib
         //
         // -ILLUM-
         //
-        loc = ISRCHC(_text + 68960 /* "ILLUM" */, 5, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68960 /* "ILLUM" */, 5, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2098,7 +2098,7 @@ public unsafe partial class SpiceLib
         //
         // -TARGET1-
         //
-        loc = ISRCHC(_text + 68824 /* "TARGET1" */, 7, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68824 /* "TARGET1" */, 7, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2108,7 +2108,7 @@ public unsafe partial class SpiceLib
         //
         // -TARGET2-
         //
-        loc = ISRCHC(_text + 68848 /* "TARGET2" */, 7, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68848 /* "TARGET2" */, 7, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2118,7 +2118,7 @@ public unsafe partial class SpiceLib
         //
         // -FRAME1-
         //
-        loc = ISRCHC(_text + 68832 /* "FRAME1" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68832 /* "FRAME1" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2128,7 +2128,7 @@ public unsafe partial class SpiceLib
         //
         // -FRAME2-
         //
-        loc = ISRCHC(_text + 68856 /* "FRAME2" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68856 /* "FRAME2" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2138,7 +2138,7 @@ public unsafe partial class SpiceLib
         //
         // -SHAPE1-
         //
-        loc = ISRCHC(_text + 68840 /* "SHAPE1" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68840 /* "SHAPE1" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2148,7 +2148,7 @@ public unsafe partial class SpiceLib
         //
         // -SHAPE2-
         //
-        loc = ISRCHC(_text + 68864 /* "SHAPE2" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68864 /* "SHAPE2" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2158,7 +2158,7 @@ public unsafe partial class SpiceLib
         //
         // -ABCORR-
         //
-        loc = ISRCHC(_text + 68688 /* "ABCORR" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68688 /* "ABCORR" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2168,7 +2168,7 @@ public unsafe partial class SpiceLib
         //
         // -REFERENCE FRAME-
         //
-        loc = ISRCHC(_text + 68896 /* "REFERENCE FRAME" */, 15, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68896 /* "REFERENCE FRAME" */, 15, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2178,7 +2178,7 @@ public unsafe partial class SpiceLib
         //
         // -COORDINATE SYSTEM-
         //
-        loc = ISRCHC(_text + 68872 /* "COORDINATE SYSTEM" */, 17, qnpars, qpnams, qpnams_len);
+        loc = ISRCHC(__text + 68872 /* "COORDINATE SYSTEM" */, 17, qnpars, qpnams, qpnams_len);
 
         if (loc > 0)
         {
@@ -2188,7 +2188,7 @@ public unsafe partial class SpiceLib
         //
         // -COORDINATE-
         //
-        loc = ISRCHC(_text + 68720 /* "COORDINATE" */, 10, qnpars, qpnams, qpnams_len);
+        loc = ISRCHC(__text + 68720 /* "COORDINATE" */, 10, qnpars, qpnams, qpnams_len);
 
         if (loc > 0)
         {
@@ -2198,7 +2198,7 @@ public unsafe partial class SpiceLib
         //
         // -VECTOR DEFINITION-
         //
-        loc = ISRCHC(_text + 68912 /* "VECTOR DEFINITION" */, 17, qnpars, qpnams, qpnams_len);
+        loc = ISRCHC(__text + 68912 /* "VECTOR DEFINITION" */, 17, qnpars, qpnams, qpnams_len);
 
         if (loc > 0)
         {
@@ -2208,7 +2208,7 @@ public unsafe partial class SpiceLib
         //
         // -DVEC-
         //
-        loc = ISRCHC(_text + 68944 /* "DVEC" */, 4, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68944 /* "DVEC" */, 4, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2218,7 +2218,7 @@ public unsafe partial class SpiceLib
         //
         // -METHOD-
         //
-        loc = ISRCHC(_text + 68936 /* "METHOD" */, 6, qnpars, qpnams, qpnams_len);
+        loc = ISRCHC(__text + 68936 /* "METHOD" */, 6, qnpars, qpnams, qpnams_len);
 
         if (loc > 0)
         {
@@ -2228,7 +2228,7 @@ public unsafe partial class SpiceLib
         //
         // -DREF-
         //
-        loc = ISRCHC(_text + 68952 /* "DREF" */, 4, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68952 /* "DREF" */, 4, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2238,7 +2238,7 @@ public unsafe partial class SpiceLib
         //
         // -ANGTYP-
         //
-        loc = ISRCHC(_text + 68968 /* "ANGTYP" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68968 /* "ANGTYP" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2248,7 +2248,7 @@ public unsafe partial class SpiceLib
         //
         // -SPOINT-
         //
-        loc = ISRCHC(_text + 68976 /* "SPOINT" */, 6, qnpars, pnames, 80);
+        loc = ISRCHC(__text + 68976 /* "SPOINT" */, 6, qnpars, pnames, 80);
 
         if (loc > 0)
         {
@@ -2263,14 +2263,14 @@ public unsafe partial class SpiceLib
         LJUST(op, op_len, uop, 6);
         UCASE(uop, 6, uop, 6);
 
-        loc = ISRCHC(uop, 6, Arg(&_i1, nc), cnames, 80);
+        loc = ISRCHC(uop, 6, Arg(&__i1, nc), cnames, 80);
 
         if (loc == 0)
         {
-            SETMSG(_text + 69800 /* "The comparison operator, # is not recognized.  Supported operators are: >, =, <, ABSMAX, ABSMIN, LOCMAX, LOCMIN. " */, 113);
-            _ERRCH_core(_text + 992 /* "#" */, 1, op, op_len);
-            SIGERR(_text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
-            _CHKOUT_core(_text + 68984 /* "GFEVNT" */, 6);
+            SETMSG(__text + 69800 /* "The comparison operator, # is not recognized.  Supported operators are: >, =, <, ABSMAX, ABSMIN, LOCMAX, LOCMIN. " */, 113);
+            _ERRCH_core(__text + 992 /* "#" */, 1, op, op_len);
+            SIGERR(__text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
+            _CHKOUT_core(__text + 68984 /* "GFEVNT" */, 6);
             return;
         }
 
@@ -2285,9 +2285,9 @@ public unsafe partial class SpiceLib
             // operator and the flag NOADJX to indicate an absolute extremum
             // operator with zero adjustment.
             //
-            localx = (IsEqual(uop, 6, _text + 68816 /* "LOCMIN" */, 6)) || (IsEqual(uop, 6, _text + 68808 /* "LOCMAX" */, 6)) ? 1 : 0;
+            localx = (IsEqual(uop, 6, __text + 68816 /* "LOCMIN" */, 6)) || (IsEqual(uop, 6, __text + 68808 /* "LOCMAX" */, 6)) ? 1 : 0;
 
-            noadjx = (*adjust == 0.0) && ((IsEqual(uop, 6, _text + 68800 /* "ABSMIN" */, 6)) || (IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6))) ? 1 : 0;
+            noadjx = (*adjust == 0.0) && ((IsEqual(uop, 6, __text + 68800 /* "ABSMIN" */, 6)) || (IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6))) ? 1 : 0;
 
             if (localx != 0 || noadjx != 0)
             {
@@ -2306,10 +2306,10 @@ public unsafe partial class SpiceLib
             //
             // Note that we've already performed error checks on QTNUM.
             //
-            int _last3 = npass;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = npass;
+            for (i = 1; i <= __last3; i += 1)
             {
-                _REPMI_core(srcpre + (i + qtnum * 2 - 3) * 55, 55, _text + 992 /* "#" */, 1, &npass, rptpre + (i - 1) * 55, 55);
+                _REPMI_core(srcpre + (i + qtnum * 2 - 3) * 55, 55, __text + 992 /* "#" */, 1, &npass, rptpre + (i - 1) * 55, 55);
             }
         }
 
@@ -2402,14 +2402,14 @@ public unsafe partial class SpiceLib
             // never execute since we already checked the input quantity
             // name string.
             //
-            SETMSG(_text + 69920 /* "Unknown event '#'. This error indicates a bug. Please contact NAIF." */, 67);
-            _ERRCH_core(_text + 992 /* "#" */, 1, gquant, gquant_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 68984 /* "GFEVNT" */, 6);
+            SETMSG(__text + 69920 /* "Unknown event '#'. This error indicates a bug. Please contact NAIF." */, 67);
+            _ERRCH_core(__text + 992 /* "#" */, 1, gquant, gquant_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 68984 /* "GFEVNT" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 68984 /* "GFEVNT" */, 6);
+        _CHKOUT_core(__text + 68984 /* "GFEVNT" */, 6);
 
         return;
     }
@@ -2418,14 +2418,14 @@ public unsafe partial class SpiceLib
     private void _GFEVNT_scoped(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
     {
         // GFEVNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFEVNT_core(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

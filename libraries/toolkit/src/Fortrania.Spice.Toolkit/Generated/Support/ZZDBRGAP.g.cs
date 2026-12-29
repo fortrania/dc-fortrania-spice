@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDBRGAP()
     {
-        byte* _state = _stateMemory.Allocate(18400128);
-        _state_ZZDBRGAP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(18400128);
+        _state_ZZDBRGAP = __state;
+        return __state;
     }
 
     // $Procedure ZZDBRGAP ( DSKBRIEF, compute gaps in coverage )
@@ -236,46 +236,46 @@ public unsafe partial class Support
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxc = 100000;
         const int latsys = 1;
         const int pdtsys = 4;
         const int maxgrd = 1000000;
-        byte* _state = _state_ZZDBRGAP;
-        if (_state == null)
+        byte* __state = _state_ZZDBRGAP;
+        if (__state == null)
         {
-            _state = _load_ZZDBRGAP();
+            __state = _load_ZZDBRGAP();
         }
-        double* maxlon = (double*)(_state + 0);
-        double* minlon = (double*)(_state + 8);
-        double* outxbd = (double*)(_state + 16);
-        double* outybd = (double*)(_state + 1600016);
-        int* civorx = (int*)(_state + 3200016);
-        int* civory = (int*)(_state + 4000016);
-        int* cmporx = (int*)(_state + 4800016);
-        int* cmpory = (int*)(_state + 5600016);
-        int* h = (int*)(_state + 6400016);
-        int* i = (int*)(_state + 6400020);
-        int* j = (int*)(_state + 6400024);
-        int* k = (int*)(_state + 6400028);
-        int* maxpxx = (int*)(_state + 6400032);
-        int* maxpxy = (int*)(_state + 7200032);
-        int* minpxx = (int*)(_state + 8000032);
-        int* minpxy = (int*)(_state + 8800032);
-        int* mrkset = (int*)(_state + 9600032);
-        int* ncols = (int*)(_state + 10400056);
-        int* nr = (int*)(_state + 10400060);
-        int* nrows = (int*)(_state + 10400064);
-        int* ordx = (int*)(_state + 10400068);
-        int* ordy = (int*)(_state + 11200068);
-        int* srcs = (int*)(_state + 12000068);
-        int* tmpset = (int*)(_state + 12800068);
-        int* vset = (int*)(_state + 13600092);
-        int* coverd = (int*)(_state + 14400116);
-        int* gapval = (int*)(_state + 14400120);
-        int* grid = (int*)(_state + 14400124);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* maxlon = (double*)(__state + 0);
+        double* minlon = (double*)(__state + 8);
+        double* outxbd = (double*)(__state + 16);
+        double* outybd = (double*)(__state + 1600016);
+        int* civorx = (int*)(__state + 3200016);
+        int* civory = (int*)(__state + 4000016);
+        int* cmporx = (int*)(__state + 4800016);
+        int* cmpory = (int*)(__state + 5600016);
+        int* h = (int*)(__state + 6400016);
+        int* i = (int*)(__state + 6400020);
+        int* j = (int*)(__state + 6400024);
+        int* k = (int*)(__state + 6400028);
+        int* maxpxx = (int*)(__state + 6400032);
+        int* maxpxy = (int*)(__state + 7200032);
+        int* minpxx = (int*)(__state + 8000032);
+        int* minpxy = (int*)(__state + 8800032);
+        int* mrkset = (int*)(__state + 9600032);
+        int* ncols = (int*)(__state + 10400056);
+        int* nr = (int*)(__state + 10400060);
+        int* nrows = (int*)(__state + 10400064);
+        int* ordx = (int*)(__state + 10400068);
+        int* ordy = (int*)(__state + 11200068);
+        int* srcs = (int*)(__state + 12000068);
+        int* tmpset = (int*)(__state + 12800068);
+        int* vset = (int*)(__state + 13600092);
+        int* coverd = (int*)(__state + 14400116);
+        int* gapval = (int*)(__state + 14400120);
+        int* grid = (int*)(__state + 14400124);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int corsys_value = *corsys;
         int nrec_value = *nrec;
@@ -293,14 +293,14 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 60064 /* "ZZDBRGAP" */, 8);
+        _SpiceLib.CHKIN(__text + 60064 /* "ZZDBRGAP" */, 8);
 
         //
         // Initialize the workspace sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxc), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxc), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxc), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxc), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxc), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxc), vset);
 
         if ((corsys_value == latsys) || (corsys_value == pdtsys))
         {
@@ -317,8 +317,8 @@ public unsafe partial class Support
             // of X bounds. In this array, each rectangle has the Y bounds of
             // the source box from which it was created.
             //
-            int _last1 = *nr;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = *nr;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 outybd[i_value * 2 - 2] = bds2[srcs[i_value - 1] * 2 - 2];
                 outybd[i_value * 2 - 1] = bds2[srcs[i_value - 1] * 2 - 1];
@@ -329,8 +329,8 @@ public unsafe partial class Support
             //
             // Just transfer the input X and Y bounds.
             //
-            _SpiceLib.MOVED(bds1, Arg(&_i1, 2 * nrec_value), outxbd);
-            _SpiceLib.MOVED(bds2, Arg(&_i1, 2 * nrec_value), outybd);
+            _SpiceLib.MOVED(bds1, Arg(&__i1, 2 * nrec_value), outxbd);
+            _SpiceLib.MOVED(bds2, Arg(&__i1, 2 * nrec_value), outybd);
 
             *nr = nrec_value;
         }
@@ -342,7 +342,7 @@ public unsafe partial class Support
         *coverd = 1;
         *gapval = 0;
 
-        RC2GRD(nr, outxbd, outybd, Arg(&_i1, maxgrd), Arg(&_i2, maxc), coverd, ordx, ordy, civorx, civory, cmporx, cmpory, nrows, ncols, grid);
+        RC2GRD(nr, outxbd, outybd, Arg(&__i1, maxgrd), Arg(&__i2, maxc), coverd, ordx, ordy, civorx, civory, cmporx, cmpory, nrows, ncols, grid);
 
         //
         // Map the gaps in the pixel grid to a set of rectangles in pixel
@@ -351,8 +351,8 @@ public unsafe partial class Support
         i_value = *nrows * *ncols;
         k_value = 0;
 
-        int _last2 = i_value;
-        for (j_value = 1; j_value <= _last2; j_value += 1)
+        int __last2 = i_value;
+        for (j_value = 1; j_value <= __last2; j_value += 1)
         {
             if (grid[j_value - 1] != 0)
             {
@@ -364,7 +364,7 @@ public unsafe partial class Support
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 60064 /* "ZZDBRGAP" */, 8);
+            _SpiceLib.CHKOUT(__text + 60064 /* "ZZDBRGAP" */, 8);
             *h = h_value;
             *i = i_value;
             *j = j_value;
@@ -376,8 +376,8 @@ public unsafe partial class Support
         // Map the gap rectangles, which are expressed in pixel coordinates,
         // to a set of rectangles in the input coordinate system.
         //
-        int _last3 = *ncomp;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = *ncomp;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             //
             // If the range of a pixel coordinate is
@@ -425,7 +425,7 @@ public unsafe partial class Support
             cbds2[i_value * 2 - 1] = outybd[h_value + k_value * 2 - 3];
         }
 
-        _SpiceLib.CHKOUT(_text + 60064 /* "ZZDBRGAP" */, 8);
+        _SpiceLib.CHKOUT(__text + 60064 /* "ZZDBRGAP" */, 8);
         *h = h_value;
         *i = i_value;
         *j = j_value;

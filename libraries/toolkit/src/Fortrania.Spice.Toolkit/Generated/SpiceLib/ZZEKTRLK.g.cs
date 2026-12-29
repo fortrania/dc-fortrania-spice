@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKTRLK()
     {
-        byte* _state = _stateMemory.Allocate(1136);
-        int* first = (int*)(_state + 1112);
+        byte* __state = _stateMemory.Allocate(1136);
+        int* first = (int*)(__state + 1112);
         first[0] = 1;
-        _state_ZZEKTRLK = _state;
-        return _state;
+        _state_ZZEKTRLK = __state;
+        return __state;
     }
 
     // $Procedure      ZZEKTRLK ( EK tree, locate key )
@@ -222,44 +222,44 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int trdatr = 172;
         const int trdatc = 128;
         const int trkeyr = 5;
         const int trkidr = 88;
         const int trkeyc = 1;
         const int trkidc = 64;
-        byte* _state = _state_ZZEKTRLK;
-        if (_state == null)
+        byte* __state = _state_ZZEKTRLK;
+        if (__state == null)
         {
-            _state = _load_ZZEKTRLK();
+            __state = _load_ZZEKTRLK();
         }
-        byte* access = _state + 0;
-        int* child = (int*)(_state + 16);
-        int* datbas = (int*)(_state + 20);
-        int* depth = (int*)(_state + 24);
-        int* minus = (int*)(_state + 28);
-        int* newkey = (int*)(_state + 32);
-        int* oldhan = (int*)(_state + 36);
-        int* oldidx = (int*)(_state + 40);
-        int* oldlvl = (int*)(_state + 44);
-        int* oldmax = (int*)(_state + 48);
-        int* oldnod = (int*)(_state + 52);
-        int* oldnof = (int*)(_state + 56);
-        int* oldtre = (int*)(_state + 60);
-        int* oldkey = (int*)(_state + 64);
-        int* oldval = (int*)(_state + 68);
-        int* page = (int*)(_state + 72);
-        int* plus = (int*)(_state + 1096);
-        int* prev = (int*)(_state + 1100);
-        int* prvkey = (int*)(_state + 1104);
-        int* totkey = (int*)(_state + 1108);
-        int* first = (int*)(_state + 1112);
-        int* found = (int*)(_state + 1116);
-        int* leaf = (int*)(_state + 1120);
-        int* samkey = (int*)(_state + 1124);
-        int* samtre = (int*)(_state + 1128);
-        int* rdonly = (int*)(_state + 1132);
+        byte* access = __state + 0;
+        int* child = (int*)(__state + 16);
+        int* datbas = (int*)(__state + 20);
+        int* depth = (int*)(__state + 24);
+        int* minus = (int*)(__state + 28);
+        int* newkey = (int*)(__state + 32);
+        int* oldhan = (int*)(__state + 36);
+        int* oldidx = (int*)(__state + 40);
+        int* oldlvl = (int*)(__state + 44);
+        int* oldmax = (int*)(__state + 48);
+        int* oldnod = (int*)(__state + 52);
+        int* oldnof = (int*)(__state + 56);
+        int* oldtre = (int*)(__state + 60);
+        int* oldkey = (int*)(__state + 64);
+        int* oldval = (int*)(__state + 68);
+        int* page = (int*)(__state + 72);
+        int* plus = (int*)(__state + 1096);
+        int* prev = (int*)(__state + 1100);
+        int* prvkey = (int*)(__state + 1104);
+        int* totkey = (int*)(__state + 1108);
+        int* first = (int*)(__state + 1112);
+        int* found = (int*)(__state + 1116);
+        int* leaf = (int*)(__state + 1120);
+        int* samkey = (int*)(__state + 1124);
+        int* samtre = (int*)(__state + 1128);
+        int* rdonly = (int*)(__state + 1132);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int tree_value = *tree;
@@ -309,7 +309,7 @@ public unsafe partial class SpiceLib
             DASHAM(handle, access, 15);
             handle_value = *handle;
 
-            rdonly_value = IsEqual(access, 15, _text + 6952 /* "READ" */, 4) ? 1 : 0;
+            rdonly_value = IsEqual(access, 15, __text + 6952 /* "READ" */, 4) ? 1 : 0;
             samkey_value = 0;
             samtre_value = 0;
             leaf_value = 0;
@@ -328,7 +328,7 @@ public unsafe partial class SpiceLib
                 DASHAM(handle, access, 15);
                 handle_value = *handle;
 
-                rdonly_value = IsEqual(access, 15, _text + 6952 /* "READ" */, 4) ? 1 : 0;
+                rdonly_value = IsEqual(access, 15, __text + 6952 /* "READ" */, 4) ? 1 : 0;
                 samtre_value = 0;
                 samkey_value = 0;
             }
@@ -473,17 +473,17 @@ public unsafe partial class SpiceLib
 
         if ((key_value < 1) || (key_value > *totkey))
         {
-            CHKIN(_text + 195520 /* "ZZEKTRLK" */, 8);
-            SETMSG(_text + 195536 /* "Key = #; valid range = 1:#. Tree = #, file = #" */, 46);
-            ERRINT(_text + 992 /* "#" */, 1, key);
+            CHKIN(__text + 195520 /* "ZZEKTRLK" */, 8);
+            SETMSG(__text + 195536 /* "Key = #; valid range = 1:#. Tree = #, file = #" */, 46);
+            ERRINT(__text + 992 /* "#" */, 1, key);
             key_value = *key;
-            ERRINT(_text + 992 /* "#" */, 1, totkey);
-            ERRINT(_text + 992 /* "#" */, 1, tree);
+            ERRINT(__text + 992 /* "#" */, 1, totkey);
+            ERRINT(__text + 992 /* "#" */, 1, tree);
             tree_value = *tree;
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 195520 /* "ZZEKTRLK" */, 8);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 195520 /* "ZZEKTRLK" */, 8);
             *idx = idx_value;
             *node = node_value;
             *noffst = noffst_value;
@@ -610,17 +610,17 @@ public unsafe partial class SpiceLib
 
             if (level_value > depth_value)
             {
-                CHKIN(_text + 195520 /* "ZZEKTRLK" */, 8);
-                SETMSG(_text + 195584 /* "Runaway node pointer chain.  Key = #; valid range = 1:#. Tree = #, file = #" */, 75);
-                ERRINT(_text + 992 /* "#" */, 1, key);
+                CHKIN(__text + 195520 /* "ZZEKTRLK" */, 8);
+                SETMSG(__text + 195584 /* "Runaway node pointer chain.  Key = #; valid range = 1:#. Tree = #, file = #" */, 75);
+                ERRINT(__text + 992 /* "#" */, 1, key);
                 key_value = *key;
-                ERRINT(_text + 992 /* "#" */, 1, totkey);
-                ERRINT(_text + 992 /* "#" */, 1, tree);
+                ERRINT(__text + 992 /* "#" */, 1, totkey);
+                ERRINT(__text + 992 /* "#" */, 1, tree);
                 tree_value = *tree;
-                ERRHAN(_text + 992 /* "#" */, 1, handle);
+                ERRHAN(__text + 992 /* "#" */, 1, handle);
                 handle_value = *handle;
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                CHKOUT(_text + 195520 /* "ZZEKTRLK" */, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                CHKOUT(__text + 195520 /* "ZZEKTRLK" */, 8);
                 *idx = idx_value;
                 *node = node_value;
                 *noffst = noffst_value;
@@ -710,17 +710,17 @@ public unsafe partial class SpiceLib
         //
         if (!(found_value != 0))
         {
-            CHKIN(_text + 195520 /* "ZZEKTRLK" */, 8);
-            SETMSG(_text + 195664 /* "Key #; valid range = 1:#. Tree = #, file = #.  Key was not found.  This probably indicates a corrupted file or a bug in the EK code." */, 132);
-            ERRINT(_text + 992 /* "#" */, 1, key);
+            CHKIN(__text + 195520 /* "ZZEKTRLK" */, 8);
+            SETMSG(__text + 195664 /* "Key #; valid range = 1:#. Tree = #, file = #.  Key was not found.  This probably indicates a corrupted file or a bug in the EK code." */, 132);
+            ERRINT(__text + 992 /* "#" */, 1, key);
             key_value = *key;
-            ERRINT(_text + 992 /* "#" */, 1, totkey);
-            ERRINT(_text + 992 /* "#" */, 1, tree);
+            ERRINT(__text + 992 /* "#" */, 1, totkey);
+            ERRINT(__text + 992 /* "#" */, 1, tree);
             tree_value = *tree;
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 195520 /* "ZZEKTRLK" */, 8);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 195520 /* "ZZEKTRLK" */, 8);
             *idx = idx_value;
             *node = node_value;
             *noffst = noffst_value;

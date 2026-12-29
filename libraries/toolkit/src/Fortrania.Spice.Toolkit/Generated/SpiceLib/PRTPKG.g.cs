@@ -33,19 +33,19 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRTPKG()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* svshrt = (int*)(_state + 0);
-        int* svexpl = (int*)(_state + 4);
-        int* svlong = (int*)(_state + 8);
-        int* svtrac = (int*)(_state + 12);
-        int* svdflt = (int*)(_state + 16);
+        byte* __state = _stateMemory.Allocate(24);
+        int* svshrt = (int*)(__state + 0);
+        int* svexpl = (int*)(__state + 4);
+        int* svlong = (int*)(__state + 8);
+        int* svtrac = (int*)(__state + 12);
+        int* svdflt = (int*)(__state + 16);
         svshrt[0] = 1;
         svexpl[0] = 1;
         svlong[0] = 1;
         svtrac[0] = 1;
         svdflt[0] = 1;
-        _state_PRTPKG = _state;
-        return _state;
+        _state_PRTPKG = __state;
+        return __state;
     }
 
     // $Procedure PRTPKG ( Declare Arguments for Error Message Routines )
@@ -393,15 +393,15 @@ public unsafe partial class SpiceLib
         // Initial values:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int prtpkg = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* device = _locals;
+        byte* device = __locals;
 
         //
         // Executable Code:
@@ -409,9 +409,9 @@ public unsafe partial class SpiceLib
 
         GETDEV(device, 255);
 
-        WRLINE(device, 255, _text + 95424 /* "PRTPKG:  You have called an entry point which has no run-time function; this may indicate a program bug.  Please check the PRTPKG documentation.  " */, 146);
+        WRLINE(device, 255, __text + 95424 /* "PRTPKG:  You have called an entry point which has no run-time function; this may indicate a program bug.  Please check the PRTPKG documentation.  " */, 146);
 
-        WRLINE(device, 255, _text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        WRLINE(device, 255, __text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
         prtpkg = 0;
 
@@ -422,30 +422,30 @@ public unsafe partial class SpiceLib
     private bool _PRTPKG_scoped(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
     {
         // PRTPKG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PRTPKG_core(@short, @long, expl, trace, dfault, type, type_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure SETPRT ( Store Error Message Types to be Output )
     public bool SETPRT(int* @short, int* expl, int* @long, int* trace, int* dfault)
     {
-        byte* _state = _state_PRTPKG;
-        if (_state == null)
+        byte* __state = _state_PRTPKG;
+        if (__state == null)
         {
-            _state = _load_PRTPKG();
+            __state = _load_PRTPKG();
         }
-        int* svshrt = (int*)(_state + 0);
-        int* svexpl = (int*)(_state + 4);
-        int* svlong = (int*)(_state + 8);
-        int* svtrac = (int*)(_state + 12);
-        int* svdflt = (int*)(_state + 16);
+        int* svshrt = (int*)(__state + 0);
+        int* svexpl = (int*)(__state + 4);
+        int* svlong = (int*)(__state + 8);
+        int* svtrac = (int*)(__state + 12);
+        int* svdflt = (int*)(__state + 16);
         int setprt = 0;
 
         // $ Abstract
@@ -720,29 +720,29 @@ public unsafe partial class SpiceLib
     // What MSGSEL does, reached from its entry and from the cores of the project that call it.
     internal bool _MSGSEL_core(byte* type, int type_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PRTPKG;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PRTPKG;
+        if (__state == null)
         {
-            _state = _load_PRTPKG();
+            __state = _load_PRTPKG();
         }
-        int* svshrt = (int*)(_state + 0);
-        int* svexpl = (int*)(_state + 4);
-        int* svlong = (int*)(_state + 8);
-        int* svtrac = (int*)(_state + 12);
-        int* svdflt = (int*)(_state + 16);
+        int* svshrt = (int*)(__state + 0);
+        int* svexpl = (int*)(__state + 4);
+        int* svlong = (int*)(__state + 8);
+        int* svtrac = (int*)(__state + 12);
+        int* svdflt = (int*)(__state + 16);
         int msgsel = 0;
-        byte* _locals = _region.Start + 379216;
+        byte* __locals = _region.Start + 379216;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[376];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[376];
+            __locals = __onStack;
         }
-        byte* device = _locals;
-        byte* ltype = _locals + 255;
-        byte* loctyp = _locals + 265;
-        byte* _s1 = _locals + 275;
-        int _i1 = 0;
+        byte* device = __locals;
+        byte* ltype = __locals + 255;
+        byte* loctyp = __locals + 265;
+        byte* __s1 = __locals + 275;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -928,23 +928,23 @@ public unsafe partial class SpiceLib
         LJUST(type, type_len, ltype, 10);
         UCASE(ltype, 10, ltype, 10);
 
-        if (IsEqual(ltype, 10, _text + 54696 /* "SHORT" */, 5))
+        if (IsEqual(ltype, 10, __text + 54696 /* "SHORT" */, 5))
         {
             msgsel = *svshrt != 0 ? 1 : 0;
         }
-        else if (IsEqual(ltype, 10, _text + 54712 /* "EXPLAIN" */, 7))
+        else if (IsEqual(ltype, 10, __text + 54712 /* "EXPLAIN" */, 7))
         {
             msgsel = *svexpl != 0 ? 1 : 0;
         }
-        else if (IsEqual(ltype, 10, _text + 54704 /* "LONG" */, 4))
+        else if (IsEqual(ltype, 10, __text + 54704 /* "LONG" */, 4))
         {
             msgsel = *svlong != 0 ? 1 : 0;
         }
-        else if (IsEqual(ltype, 10, _text + 54720 /* "TRACEBACK" */, 9))
+        else if (IsEqual(ltype, 10, __text + 54720 /* "TRACEBACK" */, 9))
         {
             msgsel = *svtrac != 0 ? 1 : 0;
         }
-        else if (IsEqual(ltype, 10, _text + 6120 /* "DEFAULT" */, 7))
+        else if (IsEqual(ltype, 10, __text + 6120 /* "DEFAULT" */, 7))
         {
             msgsel = *svdflt != 0 ? 1 : 0;
         }
@@ -958,9 +958,9 @@ public unsafe partial class SpiceLib
 
             GETDEV(device, 255);
 
-            WRLINE(device, 255, _text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21);
+            WRLINE(device, 255, __text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21);
 
-            WRLINE(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, __text + 488 /* " " */, 1);
 
             Assign(loctyp, 10, type, type_len);
 
@@ -970,7 +970,7 @@ public unsafe partial class SpiceLib
             // the "word" 'specifiedwas'.
             //
 
-            WRLINE(device, 255, Concat(_s1, 96).Add(_text + 95576 /* "MSGSEL:  An invalid error message type was supplied as input; the type specifiedwas:  " */, 86).Add(loctyp, 10).End(&_i1), _i1);
+            WRLINE(device, 255, Concat(__s1, 96).Add(__text + 95576 /* "MSGSEL:  An invalid error message type was supplied as input; the type specifiedwas:  " */, 86).Add(loctyp, 10).End(&__i1), __i1);
         }
         return msgsel != 0;
     }
@@ -979,14 +979,14 @@ public unsafe partial class SpiceLib
     private bool _MSGSEL_scoped(byte* type, int type_len)
     {
         // MSGSEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _MSGSEL_core(type, type_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

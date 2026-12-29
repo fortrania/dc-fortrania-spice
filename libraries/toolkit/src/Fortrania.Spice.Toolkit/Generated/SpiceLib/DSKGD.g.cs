@@ -633,18 +633,18 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dskdsz = 24;
         int dpbase = 0;
         int dpsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 39880 /* "DSKGD" */, 5);
+        CHKIN(__text + 39880 /* "DSKGD" */, 5);
 
         //
         // Fetch the base address and size of the DP component of the
@@ -659,19 +659,19 @@ public unsafe partial class SpiceLib
         //
         if (dpsize < dskdsz)
         {
-            SETMSG(_text + 39888 /* "Size of d.p. component of segment is #; cannot extract descriptor.  This is a file format error which may be indicative of a corrupted file." */, 140);
-            ERRINT(_text + 992 /* "#" */, 1, &dpsize);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            CHKOUT(_text + 39880 /* "DSKGD" */, 5);
+            SETMSG(__text + 39888 /* "Size of d.p. component of segment is #; cannot extract descriptor.  This is a file format error which may be indicative of a corrupted file." */, 140);
+            ERRINT(__text + 992 /* "#" */, 1, &dpsize);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            CHKOUT(__text + 39880 /* "DSKGD" */, 5);
             return;
         }
 
         //
         // Extract the descriptor.
         //
-        DASRDD(handle, Arg(&_i1, dpbase + 1), Arg(&_i2, dpbase + dskdsz), dskdsc);
+        DASRDD(handle, Arg(&__i1, dpbase + 1), Arg(&__i2, dpbase + dskdsz), dskdsc);
 
-        CHKOUT(_text + 39880 /* "DSKGD" */, 5);
+        CHKOUT(__text + 39880 /* "DSKGD" */, 5);
         return;
     }
 }

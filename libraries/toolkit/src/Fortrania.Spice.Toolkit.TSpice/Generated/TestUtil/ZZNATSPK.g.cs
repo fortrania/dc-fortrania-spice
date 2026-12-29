@@ -33,15 +33,15 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZNATSPK()
     {
-        byte* _state = _stateMemory.Allocate(72);
-        double* xvec = (double*)(_state + 0);
-        double* yvec = (double*)(_state + 24);
-        double* zvec = (double*)(_state + 48);
+        byte* __state = _stateMemory.Allocate(72);
+        double* xvec = (double*)(__state + 0);
+        double* yvec = (double*)(__state + 24);
+        double* zvec = (double*)(__state + 48);
         xvec[0] = 1.0;
         yvec[1] = 1.0;
         zvec[2] = 1.0;
-        _state_ZZNATSPK = _state;
-        return _state;
+        _state_ZZNATSPK = __state;
+        return __state;
     }
 
     // $Procedure ZZNATSPK ( Create an SPK file for Nat's solar system )
@@ -402,7 +402,7 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int n3 = 8;
         const double baselt = 1.0;
         const int n4 = 86400;
@@ -412,21 +412,21 @@ public unsafe partial class TestUtil
         const int idc = 10;
         const int idb = 2000;
         const int idg = 1001;
-        byte* _state = _state_ZZNATSPK;
-        if (_state == null)
+        byte* __state = _state_ZZNATSPK;
+        if (__state == null)
         {
-            _state = _load_ZZNATSPK();
+            __state = _load_ZZNATSPK();
         }
-        double* xvec = (double*)(_state + 0);
-        double* yvec = (double*)(_state + 24);
-        double* zvec = (double*)(_state + 48);
-        byte* _locals = _region.Start;
+        double* xvec = (double*)(__state + 0);
+        double* yvec = (double*)(__state + 24);
+        double* zvec = (double*)(__state + 48);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        byte* segid = _locals + 288;
+        byte* segid = __locals + 288;
         double aprog = 0;
         double arada = 0;
         double aradb = 0;
@@ -439,31 +439,31 @@ public unsafe partial class TestUtil
         double omegab = 0;
         double omegag = 0;
         double ralpha = 0;
-        double* sunst = (double*)_locals;
+        double* sunst = (double*)__locals;
         double rbeta = 0;
         double rgamma = 0;
         double speeda = 0;
         double speedb = 0;
         double speedg = 0;
-        double* statea = (double*)(_locals + 96);
-        double* stateb = (double*)(_locals + 144);
-        double* stateg = (double*)(_locals + 192);
+        double* statea = (double*)(__locals + 96);
+        double* stateb = (double*)(__locals + 144);
+        double* stateg = (double*)(__locals + 192);
         double tau = 0;
-        double* tstate = (double*)(_locals + 240);
+        double* tstate = (double*)(__locals + 240);
         int myhand = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        double _d1 = 0;
-        _SpiceLib.CHKIN(_text + 202512 /* "ZZNATSPK" */, 8);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        double __d1 = 0;
+        _SpiceLib.CHKIN(__text + 202512 /* "ZZNATSPK" */, 8);
 
         //
         // Wipe out any existing file with the target name.  Then open
         // a new SPC file for writing.
         //
         KILFIL(file, file_len);
-        _SpiceLib.SPCOPN(file, file_len, _text + 22432 /* "TestUtilitySPK" */, 14, &myhand);
+        _SpiceLib.SPCOPN(file, file_len, __text + 22432 /* "TestUtilitySPK" */, 14, &myhand);
 
         //
         // Now just construct the state information needed to create
@@ -559,20 +559,20 @@ public unsafe partial class TestUtil
         // objects ALPHA and BETA appear to be tangent at the current
         // epoch, as seen from the origin.
         //
-        _SpiceLib.VROTV(stateb, zvec, Arg(&_d1, -(arada + aradb)), tstate);
-        _SpiceLib.VROTV(&stateb[3], zvec, Arg(&_d1, -(arada + aradb)), &tstate[3]);
-        _SpiceLib.MOVED(tstate, Arg(&_i1, 6), stateb);
+        _SpiceLib.VROTV(stateb, zvec, Arg(&__d1, -(arada + aradb)), tstate);
+        _SpiceLib.VROTV(&stateb[3], zvec, Arg(&__d1, -(arada + aradb)), &tstate[3]);
+        _SpiceLib.MOVED(tstate, Arg(&__i1, 6), stateb);
 
         first = -(100.0 * _SpiceLib.JYEAR());
         last = 100.0 * _SpiceLib.JYEAR();
 
-        Assign(segid, 40, _text + 22448 /* "Outer object alpha" */, 18);
+        Assign(segid, 40, __text + 22448 /* "Outer object alpha" */, 18);
 
-        _SpiceLib.SPKW05(&myhand, Arg(&_i1, ida), Arg(&_i2, idc), _text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), statea, Arg(&_d1, 0.0));
+        _SpiceLib.SPKW05(&myhand, Arg(&__i1, ida), Arg(&__i2, idc), __text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&__i3, 1), statea, Arg(&__d1, 0.0));
 
-        Assign(segid, 40, _text + 22480 /* "Inner object beta" */, 17);
+        Assign(segid, 40, __text + 22480 /* "Inner object beta" */, 17);
 
-        _SpiceLib.SPKW05(&myhand, Arg(&_i1, idb), Arg(&_i2, idc), _text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), stateb, Arg(&_d1, 0.0));
+        _SpiceLib.SPKW05(&myhand, Arg(&__i1, idb), Arg(&__i2, idc), __text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&__i3, 1), stateb, Arg(&__d1, 0.0));
 
         //
         // Create a segment for GAMMA. This object orbits
@@ -589,28 +589,28 @@ public unsafe partial class TestUtil
 
         speedg = rgamma * omegag;
 
-        _SpiceLib.VSCL(Arg(&_d1, -rgamma), yvec, stateg);
+        _SpiceLib.VSCL(Arg(&__d1, -rgamma), yvec, stateg);
         _SpiceLib.VSCL(&speedg, zvec, &stateg[3]);
 
-        Assign(segid, 40, _text + 22504 /* "Alpha's moon Gamma" */, 18);
+        Assign(segid, 40, __text + 22504 /* "Alpha's moon Gamma" */, 18);
 
-        _SpiceLib.SPKW05(&myhand, Arg(&_i1, idg), Arg(&_i2, ida), _text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), stateg, Arg(&_d1, 0.0));
+        _SpiceLib.SPKW05(&myhand, Arg(&__i1, idg), Arg(&__i2, ida), __text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&__i3, 1), stateg, Arg(&__d1, 0.0));
 
         //
         // Create a type 8 segment for the Sun.
         //
-        Assign(segid, 40, _text + 22528 /* "Motionless Sun at SSB" */, 21);
+        Assign(segid, 40, __text + 22528 /* "Motionless Sun at SSB" */, 21);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 12), sunst);
+        _SpiceLib.CLEARD(Arg(&__i1, 12), sunst);
 
-        _SpiceLib.SPKW08(&myhand, Arg(&_i1, 10), Arg(&_i2, 0), _text + 22472 /* "J2000" */, 5, &first, &last, segid, 40, Arg(&_i3, 1), Arg(&_i4, 2), sunst, &first, Arg(&_d1, last - first));
+        _SpiceLib.SPKW08(&myhand, Arg(&__i1, 10), Arg(&__i2, 0), __text + 22472 /* "J2000" */, 5, &first, &last, segid, 40, Arg(&__i3, 1), Arg(&__i4, 2), sunst, &first, Arg(&__d1, last - first));
 
         //
         // Close the SPK file.
         //
         _SpiceLib.DAFCLS(&myhand);
 
-        _SpiceLib.CHKOUT(_text + 202512 /* "ZZNATSPK" */, 8);
+        _SpiceLib.CHKOUT(__text + 202512 /* "ZZNATSPK" */, 8);
         return;
     }
 
@@ -618,14 +618,14 @@ public unsafe partial class TestUtil
     private void _ZZNATSPK_scoped(byte* file, int file_len)
     {
         // ZZNATSPK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZNATSPK_core(file, file_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

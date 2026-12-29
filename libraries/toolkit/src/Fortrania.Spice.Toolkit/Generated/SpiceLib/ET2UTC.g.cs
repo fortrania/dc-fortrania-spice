@@ -33,23 +33,23 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ET2UTC()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(456);
-        byte* mthnam = _state + 417;
-        Assign(mthnam, 3, _text + 55768 /* "JAN" */, 3);
-        Assign(mthnam + 3, 3, _text + 55776 /* "FEB" */, 3);
-        Assign(mthnam + 6, 3, _text + 55784 /* "MAR" */, 3);
-        Assign(mthnam + 9, 3, _text + 55792 /* "APR" */, 3);
-        Assign(mthnam + 12, 3, _text + 55800 /* "MAY" */, 3);
-        Assign(mthnam + 15, 3, _text + 55808 /* "JUN" */, 3);
-        Assign(mthnam + 18, 3, _text + 55816 /* "JUL" */, 3);
-        Assign(mthnam + 21, 3, _text + 55824 /* "AUG" */, 3);
-        Assign(mthnam + 24, 3, _text + 55832 /* "SEP" */, 3);
-        Assign(mthnam + 27, 3, _text + 55840 /* "OCT" */, 3);
-        Assign(mthnam + 30, 3, _text + 55848 /* "NOV" */, 3);
-        Assign(mthnam + 33, 3, _text + 55856 /* "DEC" */, 3);
-        _state_ET2UTC = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(456);
+        byte* mthnam = __state + 417;
+        Assign(mthnam, 3, __text + 55768 /* "JAN" */, 3);
+        Assign(mthnam + 3, 3, __text + 55776 /* "FEB" */, 3);
+        Assign(mthnam + 6, 3, __text + 55784 /* "MAR" */, 3);
+        Assign(mthnam + 9, 3, __text + 55792 /* "APR" */, 3);
+        Assign(mthnam + 12, 3, __text + 55800 /* "MAY" */, 3);
+        Assign(mthnam + 15, 3, __text + 55808 /* "JUN" */, 3);
+        Assign(mthnam + 18, 3, __text + 55816 /* "JUL" */, 3);
+        Assign(mthnam + 21, 3, __text + 55824 /* "AUG" */, 3);
+        Assign(mthnam + 24, 3, __text + 55832 /* "SEP" */, 3);
+        Assign(mthnam + 27, 3, __text + 55840 /* "OCT" */, 3);
+        Assign(mthnam + 30, 3, __text + 55848 /* "NOV" */, 3);
+        Assign(mthnam + 33, 3, __text + 55856 /* "DEC" */, 3);
+        _state_ET2UTC = __state;
+        return __state;
     }
 
     // $Procedure ET2UTC ( Ephemeris Time to UTC )
@@ -484,41 +484,41 @@ public unsafe partial class SpiceLib
         // display a non-negative integer that is less than 10000
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ET2UTC;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ET2UTC;
+        if (__state == null)
         {
-            _state = _load_ET2UTC();
+            __state = _load_ET2UTC();
         }
-        byte* fmt = _state + 0;
-        byte* endstr = _state + 8;
-        byte* str = _state + 88;
-        byte* fract = _state + 168;
-        double* tai = (double*)(_state + 248);
-        double* frcsec = (double*)(_state + 256);
-        double* scale = (double*)(_state + 264);
-        double* tvec = (double*)(_state + 272);
-        double* whlsec = (double*)(_state + 336);
-        int* day = (int*)(_state + 344);
-        int* hour = (int*)(_state + 348);
-        int* minute = (int*)(_state + 352);
-        int* month = (int*)(_state + 356);
-        int* second = (int*)(_state + 360);
-        int* year = (int*)(_state + 364);
-        int* myprec = (int*)(_state + 368);
-        int* bday = (int*)(_state + 372);
-        int* bhr = (int*)(_state + 376);
-        int* bmn = (int*)(_state + 380);
-        int* bmonth = (int*)(_state + 384);
-        int* bsc = (int*)(_state + 388);
-        int* eday = (int*)(_state + 392);
-        int* ehr = (int*)(_state + 396);
-        int* emn = (int*)(_state + 400);
-        int* emonth = (int*)(_state + 404);
-        int* esc = (int*)(_state + 408);
-        int* i = (int*)(_state + 412);
-        byte* mthnam = _state + 417;
-        int _i1 = 0;
+        byte* fmt = __state + 0;
+        byte* endstr = __state + 8;
+        byte* str = __state + 88;
+        byte* fract = __state + 168;
+        double* tai = (double*)(__state + 248);
+        double* frcsec = (double*)(__state + 256);
+        double* scale = (double*)(__state + 264);
+        double* tvec = (double*)(__state + 272);
+        double* whlsec = (double*)(__state + 336);
+        int* day = (int*)(__state + 344);
+        int* hour = (int*)(__state + 348);
+        int* minute = (int*)(__state + 352);
+        int* month = (int*)(__state + 356);
+        int* second = (int*)(__state + 360);
+        int* year = (int*)(__state + 364);
+        int* myprec = (int*)(__state + 368);
+        int* bday = (int*)(__state + 372);
+        int* bhr = (int*)(__state + 376);
+        int* bmn = (int*)(__state + 380);
+        int* bmonth = (int*)(__state + 384);
+        int* bsc = (int*)(__state + 388);
+        int* eday = (int*)(__state + 392);
+        int* ehr = (int*)(__state + 396);
+        int* emn = (int*)(__state + 400);
+        int* emonth = (int*)(__state + 404);
+        int* esc = (int*)(__state + 408);
+        int* i = (int*)(__state + 412);
+        byte* mthnam = __state + 417;
+        int __i1 = 0;
         static int ndigit(int day) => Math.Min(1, day / 1000) + Math.Min(1, day / 100) + Math.Min(1, day / 10) + 1;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double tai_value = *tai;
@@ -572,7 +572,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 55864 /* "ET2UTC" */, 6);
+        CHKIN(__text + 55864 /* "ET2UTC" */, 6);
 
         //
         // Convert FORMAT to uppercase for ease of comparison. Make sure it's
@@ -580,13 +580,13 @@ public unsafe partial class SpiceLib
         //
         UCASE(format, format_len, fmt, 4);
 
-        if (!IsEqual(fmt, 4, _text + 53456 /* "J" */, 1) && !IsEqual(fmt, 4, _text + 2280 /* "C" */, 1) && !IsEqual(fmt, 4, _text + 53376 /* "D" */, 1) && !IsEqual(fmt, 4, _text + 55872 /* "ISOD" */, 4) && !IsEqual(fmt, 4, _text + 55880 /* "ISOC" */, 4))
+        if (!IsEqual(fmt, 4, __text + 53456 /* "J" */, 1) && !IsEqual(fmt, 4, __text + 2280 /* "C" */, 1) && !IsEqual(fmt, 4, __text + 53376 /* "D" */, 1) && !IsEqual(fmt, 4, __text + 55872 /* "ISOD" */, 4) && !IsEqual(fmt, 4, __text + 55880 /* "ISOC" */, 4))
         {
-            SETMSG(_text + 55888 /* "ET2UTC: Format specification for output time string is not recognized. Valid specifications are: 'C', 'D', 'J', 'ISOC', or 'ISOD'. The supplied format was '#'. " */, 160);
+            SETMSG(__text + 55888 /* "ET2UTC: Format specification for output time string is not recognized. Valid specifications are: 'C', 'D', 'J', 'ISOC', or 'ISOD'. The supplied format was '#'. " */, 160);
 
-            ERRCH(_text + 992 /* "#" */, 1, format, format_len);
-            SIGERR(_text + 56056 /* "SPICE(INVALIDTIMEFORMAT)" */, 24);
-            CHKOUT(_text + 55864 /* "ET2UTC" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, format, format_len);
+            SIGERR(__text + 56056 /* "SPICE(INVALIDTIMEFORMAT)" */, 24);
+            CHKOUT(__text + 55864 /* "ET2UTC" */, 6);
             *tai = tai_value;
             *frcsec = frcsec_value;
             *scale = scale_value;
@@ -620,15 +620,15 @@ public unsafe partial class SpiceLib
         // If the output is Julian Date, we're ready to go. Remember that
         // the day part of Julian Date already has seven digits built in.
         //
-        if (IsEqual(fmt, 4, _text + 53456 /* "J" */, 1))
+        if (IsEqual(fmt, 4, __text + 53456 /* "J" */, 1))
         {
             tvec[0] = *et;
 
-            TTRANS(_text + 8264 /* "TDB" */, 3, _text + 56088 /* "JDUTC" */, 5, tvec);
+            TTRANS(__text + 8264 /* "TDB" */, 3, __text + 56088 /* "JDUTC" */, 5, tvec);
 
             if (FAILED())
             {
-                CHKOUT(_text + 55864 /* "ET2UTC" */, 6);
+                CHKOUT(__text + 55864 /* "ET2UTC" */, 6);
                 *tai = tai_value;
                 *frcsec = frcsec_value;
                 *scale = scale_value;
@@ -653,12 +653,12 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            DPSTRF(&tvec[0], Arg(&_i1, myprec_value + 7), _text + 96 /* "F" */, 1, str, 80);
-            PREFIX(_text + 56096 /* "JD" */, 2, Arg(&_i1, 0), str, 80);
+            DPSTRF(&tvec[0], Arg(&__i1, myprec_value + 7), __text + 96 /* "F" */, 1, str, 80);
+            PREFIX(__text + 56096 /* "JD" */, 2, Arg(&__i1, 0), str, 80);
 
             Assign(utcstr, utcstr_len, str, 80);
 
-            CHKOUT(_text + 55864 /* "ET2UTC" */, 6);
+            CHKOUT(__text + 55864 /* "ET2UTC" */, 6);
             *tai = tai_value;
             *frcsec = frcsec_value;
             *scale = scale_value;
@@ -689,7 +689,7 @@ public unsafe partial class SpiceLib
         // do is convert from ET to TAI.
         //
 
-        tai_value = UNITIM(et, _text + 8264 /* "TDB" */, 3, _text + 56104 /* "TAI" */, 3);
+        tai_value = UNITIM(et, __text + 8264 /* "TDB" */, 3, __text + 56104 /* "TAI" */, 3);
 
         //
         // We're going to break up TAI into an integer and a
@@ -761,13 +761,13 @@ public unsafe partial class SpiceLib
         //
         tvec[0] = whlsec_value;
 
-        if (IsEqual(fmt, 4, _text + 2280 /* "C" */, 1) || IsEqual(fmt, 4, _text + 55880 /* "ISOC" */, 4))
+        if (IsEqual(fmt, 4, __text + 2280 /* "C" */, 1) || IsEqual(fmt, 4, __text + 55880 /* "ISOC" */, 4))
         {
-            TTRANS(_text + 56104 /* "TAI" */, 3, _text + 56112 /* "YMD" */, 3, tvec);
+            TTRANS(__text + 56104 /* "TAI" */, 3, __text + 56112 /* "YMD" */, 3, tvec);
 
             if (FAILED())
             {
-                CHKOUT(_text + 55864 /* "ET2UTC" */, 6);
+                CHKOUT(__text + 55864 /* "ET2UTC" */, 6);
                 *tai = tai_value;
                 *frcsec = frcsec_value;
                 *scale = scale_value;
@@ -806,9 +806,9 @@ public unsafe partial class SpiceLib
             // string has a fixed size.  We set up that portion of the
             // string now.  First fill in the month...
             //
-            if (IsEqual(fmt, 4, _text + 2280 /* "C" */, 1))
+            if (IsEqual(fmt, 4, __text + 2280 /* "C" */, 1))
             {
-                Assign(endstr, 80, _text + 56120 /* " MMM 00 00:00:00" */, 16);
+                Assign(endstr, 80, __text + 56120 /* " MMM 00 00:00:00" */, 16);
                 Assign(endstr + 1, 3, mthnam + (month_value - 1) * 3, 3);
 
                 //
@@ -824,7 +824,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                Assign(endstr, 80, _text + 56144 /* "-0M-00T00:00:00" */, 15);
+                Assign(endstr, 80, __text + 56144 /* "-0M-00T00:00:00" */, 15);
                 eday_value = 6;
                 bday_value = eday_value - ndigit(*day) + 1;
 
@@ -846,11 +846,11 @@ public unsafe partial class SpiceLib
             // format.
             //
 
-            TTRANS(_text + 56104 /* "TAI" */, 3, _text + 56160 /* "YD" */, 2, tvec);
+            TTRANS(__text + 56104 /* "TAI" */, 3, __text + 56160 /* "YD" */, 2, tvec);
 
             if (FAILED())
             {
-                CHKOUT(_text + 55864 /* "ET2UTC" */, 6);
+                CHKOUT(__text + 55864 /* "ET2UTC" */, 6);
                 *tai = tai_value;
                 *frcsec = frcsec_value;
                 *scale = scale_value;
@@ -889,9 +889,9 @@ public unsafe partial class SpiceLib
             // minutes and seconds appear in the same location in both
             // day of year and calendar format of strings.
             //
-            if (IsEqual(fmt, 4, _text + 53376 /* "D" */, 1))
+            if (IsEqual(fmt, 4, __text + 53376 /* "D" */, 1))
             {
-                Assign(endstr, 80, _text + 56168 /* "-000 // 00:00:00" */, 16);
+                Assign(endstr, 80, __text + 56168 /* "-000 // 00:00:00" */, 16);
                 eday_value = 4;
                 bday_value = eday_value - ndigit(*day) + 1;
 
@@ -902,7 +902,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                Assign(endstr, 80, _text + 56192 /* "-000T00:00:00" */, 13);
+                Assign(endstr, 80, __text + 56192 /* "-000T00:00:00" */, 13);
                 eday_value = 4;
                 bday_value = eday_value - ndigit(*day) + 1;
 
@@ -951,10 +951,10 @@ public unsafe partial class SpiceLib
             frcsec_value = frcsec_value + 1.0;
 
             *frcsec = frcsec_value;
-            DPSTRF(frcsec, Arg(&_i1, myprec_value + 1), _text + 96 /* "F" */, 1, fract, 80);
+            DPSTRF(frcsec, Arg(&__i1, myprec_value + 1), __text + 96 /* "F" */, 1, fract, 80);
             frcsec_value = *frcsec;
 
-            i_value = Index(fract, 80, _text + 2680 /* "." */, 1);
+            i_value = Index(fract, 80, __text + 2680 /* "." */, 1);
             Assign(endstr + esc_value + 1 - 1, 80 - (esc_value + 1) + 1, fract + i_value - 1, i_value + myprec_value - i_value + 1);
         }
 
@@ -979,34 +979,34 @@ public unsafe partial class SpiceLib
             INTSTR(year, str, 80);
             year_value = *year;
 
-            if (IsEqual(fmt, 4, _text + 2280 /* "C" */, 1) || IsEqual(fmt, 4, _text + 53376 /* "D" */, 1))
+            if (IsEqual(fmt, 4, __text + 2280 /* "C" */, 1) || IsEqual(fmt, 4, __text + 53376 /* "D" */, 1))
             {
-                SUFFIX(_text + 56208 /* "A.D." */, 4, Arg(&_i1, 1), str, 80);
+                SUFFIX(__text + 56208 /* "A.D." */, 4, Arg(&__i1, 1), str, 80);
                 *endstr = (byte)' ';
             }
         }
         else if (year_value <= 0)
         {
-            if (IsEqual(fmt, 4, _text + 2280 /* "C" */, 1) || IsEqual(fmt, 4, _text + 53376 /* "D" */, 1))
+            if (IsEqual(fmt, 4, __text + 2280 /* "C" */, 1) || IsEqual(fmt, 4, __text + 53376 /* "D" */, 1))
             {
                 year_value = -year_value + 1;
 
                 *year = year_value;
                 INTSTR(year, str, 80);
                 year_value = *year;
-                SUFFIX(_text + 56216 /* "B.C." */, 4, Arg(&_i1, 1), str, 80);
+                SUFFIX(__text + 56216 /* "B.C." */, 4, Arg(&__i1, 1), str, 80);
 
                 *endstr = (byte)' ';
             }
             else
             {
                 year_value = -year_value + 1;
-                SETMSG(_text + 56224 /* "The year of the ET epoch supplied is # B.C.  Years in this era are not supported in ISO format. " */, 96);
+                SETMSG(__text + 56224 /* "The year of the ET epoch supplied is # B.C.  Years in this era are not supported in ISO format. " */, 96);
                 *year = year_value;
-                ERRINT(_text + 992 /* "#" */, 1, year);
+                ERRINT(__text + 992 /* "#" */, 1, year);
                 year_value = *year;
-                SIGERR(_text + 56328 /* "SPICE(YEAROUTOFRANGE)" */, 21);
-                CHKOUT(_text + 55864 /* "ET2UTC" */, 6);
+                SIGERR(__text + 56328 /* "SPICE(YEAROUTOFRANGE)" */, 21);
+                CHKOUT(__text + 55864 /* "ET2UTC" */, 6);
                 *tai = tai_value;
                 *frcsec = frcsec_value;
                 *scale = scale_value;
@@ -1036,11 +1036,11 @@ public unsafe partial class SpiceLib
         // Finally append the ENDSTR to STR to get the fully formatted
         // string.
         //
-        SUFFIX(endstr, 80, Arg(&_i1, 0), str, 80);
+        SUFFIX(endstr, 80, Arg(&__i1, 0), str, 80);
 
         Assign(utcstr, utcstr_len, str, 80);
 
-        CHKOUT(_text + 55864 /* "ET2UTC" */, 6);
+        CHKOUT(__text + 55864 /* "ET2UTC" */, 6);
         *tai = tai_value;
         *frcsec = frcsec_value;
         *scale = scale_value;

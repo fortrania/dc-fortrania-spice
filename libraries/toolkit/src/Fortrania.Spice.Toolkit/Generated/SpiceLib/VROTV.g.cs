@@ -221,18 +221,18 @@ public unsafe partial class SpiceLib
 
         double c = 0;
         double s = 0;
-        byte* _locals = _region.Start + 153040;
+        byte* __locals = _region.Start + 153040;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        double* rplane = (double*)_locals;
-        double* p = (double*)(_locals + 24);
-        double* v1 = (double*)(_locals + 48);
-        double* v2 = (double*)(_locals + 72);
-        double* x = (double*)(_locals + 96);
-        int _i1 = 0;
+        double* rplane = (double*)__locals;
+        double* p = (double*)(__locals + 24);
+        double* v1 = (double*)(__locals + 48);
+        double* v2 = (double*)(__locals + 72);
+        double* x = (double*)(__locals + 96);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double theta_value = *theta;
 
@@ -242,7 +242,7 @@ public unsafe partial class SpiceLib
         //
         if (VNORM(axis) == 0.0)
         {
-            MOVED(v, Arg(&_i1, 3), r);
+            MOVED(v, Arg(&__i1, 3), r);
             return;
         }
 
@@ -290,14 +290,14 @@ public unsafe partial class SpiceLib
     private void _VROTV_scoped(double* v, double* axis, double* theta, double* r)
     {
         // VROTV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VROTV_core(v, axis, theta, r);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

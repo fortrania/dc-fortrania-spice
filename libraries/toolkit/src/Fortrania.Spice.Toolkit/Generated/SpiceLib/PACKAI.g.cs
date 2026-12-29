@@ -237,7 +237,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nout_value = *nout;
@@ -252,7 +252,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 87520 /* "PACKAI" */, 6);
+            CHKIN(__text + 87520 /* "PACKAI" */, 6);
         }
 
         //
@@ -263,16 +263,16 @@ public unsafe partial class SpiceLib
         //
         // Check to see if PACK contains valid array indices.
         //
-        int _last1 = nout_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nout_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (pack[i - 1] < 1)
             {
-                SETMSG(_text + 87472 /* "Element number * contains index *." */, 34);
-                ERRINT(_text + 600 /* "*" */, 1, &i);
-                ERRINT(_text + 600 /* "*" */, 1, &pack[i - 1]);
-                SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                CHKOUT(_text + 87520 /* "PACKAI" */, 6);
+                SETMSG(__text + 87472 /* "Element number * contains index *." */, 34);
+                ERRINT(__text + 600 /* "*" */, 1, &i);
+                ERRINT(__text + 600 /* "*" */, 1, &pack[i - 1]);
+                SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                CHKOUT(__text + 87520 /* "PACKAI" */, 6);
                 *nout = nout_value;
                 return;
             }
@@ -281,13 +281,13 @@ public unsafe partial class SpiceLib
         //
         // Transfer them. Just like it says in the header.
         //
-        int _last2 = nout_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nout_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             @out[i - 1] = @in[pack[i - 1] - 1];
         }
 
-        CHKOUT(_text + 87520 /* "PACKAI" */, 6);
+        CHKOUT(__text + 87520 /* "PACKAI" */, 6);
         *nout = nout_value;
         return;
     }

@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2CLSS()
     {
-        byte* _state = _stateMemory.Allocate(2304);
-        int* first = (int*)(_state + 2296);
+        byte* __state = _stateMemory.Allocate(2304);
+        int* first = (int*)(__state + 2296);
         first[0] = 1;
-        _state_M2CLSS = _state;
-        return _state;
+        _state_M2CLSS = __state;
+        return __state;
     }
 
     // $Procedure      M2CLSS (Meta 2 --- meta 2 word classification )
@@ -189,35 +189,35 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2CLSS;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2CLSS;
+        if (__state == null)
         {
-            _state = _load_M2CLSS();
+            __state = _load_M2CLSS();
         }
-        byte* alpha = _state + 0;
-        byte* body = _state + 160;
-        byte* day = _state + 320;
-        byte* dp = _state + 480;
-        byte* englsh = _state + 640;
-        byte* epoch = _state + 800;
-        byte* gword = _state + 960;
-        byte* @int = _state + 1120;
-        byte* month = _state + 1280;
-        byte* name = _state + 1440;
-        byte* other = _state + 1600;
-        byte* time = _state + 1760;
-        byte* units = _state + 1920;
-        byte* year = _state + 2080;
-        int* b = (int*)(_state + 2240);
-        int* c = (int*)(_state + 2244);
-        int* e = (int*)(_state + 2248);
-        int* number = (int*)(_state + 2252);
-        byte* @base = _state + 2256;
-        int* key = (int*)(_state + 2288);
-        int* rtemp = (int*)(_state + 2292);
-        int* first = (int*)(_state + 2296);
-        int _i1 = 0;
+        byte* alpha = __state + 0;
+        byte* body = __state + 160;
+        byte* day = __state + 320;
+        byte* dp = __state + 480;
+        byte* englsh = __state + 640;
+        byte* epoch = __state + 800;
+        byte* gword = __state + 960;
+        byte* @int = __state + 1120;
+        byte* month = __state + 1280;
+        byte* name = __state + 1440;
+        byte* other = __state + 1600;
+        byte* time = __state + 1760;
+        byte* units = __state + 1920;
+        byte* year = __state + 2080;
+        int* b = (int*)(__state + 2240);
+        int* c = (int*)(__state + 2244);
+        int* e = (int*)(__state + 2248);
+        int* number = (int*)(__state + 2252);
+        byte* @base = __state + 2256;
+        int* key = (int*)(__state + 2288);
+        int* rtemp = (int*)(__state + 2292);
+        int* first = (int*)(__state + 2296);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int c_value = *c;
@@ -228,47 +228,47 @@ public unsafe partial class Support
         if (first_value != 0)
         {
             first_value = 0;
-            Assign(alpha, 80, _text + 43256 /* "word beginning with a letter" */, 28);
-            Assign(alpha + 1 * 80, 80, _text + 43288 /* "words beginning with a letter" */, 29);
+            Assign(alpha, 80, __text + 43256 /* "word beginning with a letter" */, 28);
+            Assign(alpha + 1 * 80, 80, __text + 43288 /* "words beginning with a letter" */, 29);
 
-            Assign(body, 80, _text + 43320 /* "body name or id-code" */, 20);
-            Assign(body + 1 * 80, 80, _text + 43344 /* "body names or id-codes" */, 22);
+            Assign(body, 80, __text + 43320 /* "body name or id-code" */, 20);
+            Assign(body + 1 * 80, 80, __text + 43344 /* "body names or id-codes" */, 22);
 
-            Assign(day, 80, _text + 43368 /* "day of the year" */, 15);
-            Assign(day + 1 * 80, 80, _text + 43384 /* "days of the year" */, 16);
+            Assign(day, 80, __text + 43368 /* "day of the year" */, 15);
+            Assign(day + 1 * 80, 80, __text + 43384 /* "days of the year" */, 16);
 
-            Assign(englsh, 80, _text + 43408 /* "word containing only letters" */, 28);
-            Assign(englsh + 1 * 80, 80, _text + 43440 /* "words containing only letters" */, 29);
+            Assign(englsh, 80, __text + 43408 /* "word containing only letters" */, 28);
+            Assign(englsh + 1 * 80, 80, __text + 43440 /* "words containing only letters" */, 29);
 
-            Assign(epoch, 80, _text + 43472 /* "epoch" */, 5);
-            Assign(epoch + 1 * 80, 80, _text + 43480 /* "epochs" */, 6);
+            Assign(epoch, 80, __text + 43472 /* "epoch" */, 5);
+            Assign(epoch + 1 * 80, 80, __text + 43480 /* "epochs" */, 6);
 
-            Assign(month, 80, _text + 43488 /* "month of the year" */, 17);
-            Assign(month + 1 * 80, 80, _text + 43512 /* "months of the year" */, 18);
+            Assign(month, 80, __text + 43488 /* "month of the year" */, 17);
+            Assign(month + 1 * 80, 80, __text + 43512 /* "months of the year" */, 18);
 
-            Assign(name, 80, _text + 43536 /* "word of letters and digits starting with a letter" */, 49);
-            Assign(name + 1 * 80, 80, _text + 43592 /* "words of letters and digits each starting with a letter " */, 56);
+            Assign(name, 80, __text + 43536 /* "word of letters and digits starting with a letter" */, 49);
+            Assign(name + 1 * 80, 80, __text + 43592 /* "words of letters and digits each starting with a letter " */, 56);
 
-            Assign(time, 80, _text + 43656 /* "time of day" */, 11);
-            Assign(time + 1 * 80, 80, _text + 43672 /* "times of the day" */, 16);
+            Assign(time, 80, __text + 43656 /* "time of day" */, 11);
+            Assign(time + 1 * 80, 80, __text + 43672 /* "times of the day" */, 16);
 
-            Assign(year, 80, _text + 43696 /* "calendar year (1000 to 3000) " */, 29);
-            Assign(year + 1 * 80, 80, _text + 43728 /* "calendar years (1000 to 3000) " */, 30);
+            Assign(year, 80, __text + 43696 /* "calendar year (1000 to 3000) " */, 29);
+            Assign(year + 1 * 80, 80, __text + 43728 /* "calendar years (1000 to 3000) " */, 30);
 
-            Assign(gword, 80, _text + 43760 /* "generic word" */, 12);
-            Assign(gword + 1 * 80, 80, _text + 43776 /* "generic words" */, 13);
+            Assign(gword, 80, __text + 43760 /* "generic word" */, 12);
+            Assign(gword + 1 * 80, 80, __text + 43776 /* "generic words" */, 13);
 
-            Concat(other, 80).Add(_text + 43792 /* "word of class " */, 14).Add(word, word_len).Pad();
-            Concat(other + 1 * 80, 80).Add(_text + 43808 /* "words of class " */, 15).Add(word, word_len).Pad();
+            Concat(other, 80).Add(__text + 43792 /* "word of class " */, 14).Add(word, word_len).Pad();
+            Concat(other + 1 * 80, 80).Add(__text + 43808 /* "words of class " */, 15).Add(word, word_len).Pad();
 
-            Assign(@int, 80, _text + 43824 /* "integer" */, 7);
-            Assign(@int + 1 * 80, 80, _text + 43832 /* "integers" */, 8);
+            Assign(@int, 80, __text + 43824 /* "integer" */, 7);
+            Assign(@int + 1 * 80, 80, __text + 43832 /* "integers" */, 8);
 
-            Assign(dp, 80, _text + 43848 /* "number" */, 6);
-            Assign(dp + 1 * 80, 80, _text + 43856 /* "numbers" */, 7);
+            Assign(dp, 80, __text + 43848 /* "number" */, 6);
+            Assign(dp + 1 * 80, 80, __text + 43856 /* "numbers" */, 7);
 
-            Assign(units, 80, _text + 43864 /* "unit specification" */, 18);
-            Assign(units + 1 * 80, 80, _text + 43888 /* "unit specifications" */, 19);
+            Assign(units, 80, __text + 43864 /* "unit specification" */, 18);
+            Assign(units + 1 * 80, 80, __text + 43888 /* "unit specifications" */, 19);
         }
 
         if (*num == 1)
@@ -290,31 +290,31 @@ public unsafe partial class Support
         e_value = *e;
         rtemp_value = *rtemp;
 
-        if (IsEqual(@base, 32, _text + 43912 /* "@int" */, 4))
+        if (IsEqual(@base, 32, __text + 43912 /* "@int" */, 4))
         {
             Assign(phrase, phrase_len, @int + (number_value - 1) * 80, 80);
 
             if (rtemp_value != 0)
             {
                 *b = b_value;
-                c_value = _SpiceLib.POS(word, word_len, _text + 4984 /* ":" */, 1, b);
+                c_value = _SpiceLib.POS(word, word_len, __text + 4984 /* ":" */, 1, b);
                 b_value = *b;
 
                 if (c_value == b_value + 1)
                 {
-                    _SpiceLib.SUFFIX(_text + 43920 /* "less than or equal to #" */, 23, Arg(&_i1, 1), phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + b_value + 2 - 1, e_value - 1 - (b_value + 2) + 1, phrase, phrase_len);
+                    _SpiceLib.SUFFIX(__text + 43920 /* "less than or equal to #" */, 23, Arg(&__i1, 1), phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + b_value + 2 - 1, e_value - 1 - (b_value + 2) + 1, phrase, phrase_len);
                 }
                 else if (c_value == e_value - 1)
                 {
-                    _SpiceLib.SUFFIX(_text + 43944 /* "greater than or equal to #" */, 26, Arg(&_i1, 1), phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + b_value + 1 - 1, e_value - 2 - (b_value + 1) + 1, phrase, phrase_len);
+                    _SpiceLib.SUFFIX(__text + 43944 /* "greater than or equal to #" */, 26, Arg(&__i1, 1), phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + b_value + 1 - 1, e_value - 2 - (b_value + 1) + 1, phrase, phrase_len);
                 }
                 else
                 {
-                    _SpiceLib.SUFFIX(_text + 43976 /* "between # and # (inclusive)" */, 27, Arg(&_i1, 1), phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + b_value + 1 - 1, c_value - 1 - (b_value + 1) + 1, phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + c_value + 1 - 1, e_value - 1 - (c_value + 1) + 1, phrase, phrase_len);
+                    _SpiceLib.SUFFIX(__text + 43976 /* "between # and # (inclusive)" */, 27, Arg(&__i1, 1), phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + b_value + 1 - 1, c_value - 1 - (b_value + 1) + 1, phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + c_value + 1 - 1, e_value - 1 - (c_value + 1) + 1, phrase, phrase_len);
                 }
             }
 
@@ -326,29 +326,29 @@ public unsafe partial class Support
             return;
         }
 
-        if (IsEqual(@base, 32, _text + 44008 /* "@number" */, 7))
+        if (IsEqual(@base, 32, __text + 44008 /* "@number" */, 7))
         {
             Assign(phrase, phrase_len, dp + (number_value - 1) * 80, 80);
 
             if (rtemp_value != 0)
             {
-                c_value = _SpiceLib.POS(word, word_len, _text + 4984 /* ":" */, 1, Arg(&_i1, b_value + 1));
+                c_value = _SpiceLib.POS(word, word_len, __text + 4984 /* ":" */, 1, Arg(&__i1, b_value + 1));
 
                 if (c_value == b_value + 1)
                 {
-                    _SpiceLib.SUFFIX(_text + 43920 /* "less than or equal to #" */, 23, Arg(&_i1, 1), phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + b_value + 2 - 1, e_value - 1 - (b_value + 2) + 1, phrase, phrase_len);
+                    _SpiceLib.SUFFIX(__text + 43920 /* "less than or equal to #" */, 23, Arg(&__i1, 1), phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + b_value + 2 - 1, e_value - 1 - (b_value + 2) + 1, phrase, phrase_len);
                 }
                 else if (c_value == e_value - 1)
                 {
-                    _SpiceLib.SUFFIX(_text + 43944 /* "greater than or equal to #" */, 26, Arg(&_i1, 1), phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + b_value + 1 - 1, e_value - 2 - (b_value + 1) + 1, phrase, phrase_len);
+                    _SpiceLib.SUFFIX(__text + 43944 /* "greater than or equal to #" */, 26, Arg(&__i1, 1), phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + b_value + 1 - 1, e_value - 2 - (b_value + 1) + 1, phrase, phrase_len);
                 }
                 else
                 {
-                    _SpiceLib.SUFFIX(_text + 43976 /* "between # and # (inclusive)" */, 27, Arg(&_i1, 1), phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + b_value + 1 - 1, c_value - 1 - (b_value + 1) + 1, phrase, phrase_len);
-                    _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + c_value + 1 - 1, e_value - 1 - (c_value + 1) + 1, phrase, phrase_len);
+                    _SpiceLib.SUFFIX(__text + 43976 /* "between # and # (inclusive)" */, 27, Arg(&__i1, 1), phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + b_value + 1 - 1, c_value - 1 - (b_value + 1) + 1, phrase, phrase_len);
+                    _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + c_value + 1 - 1, e_value - 1 - (c_value + 1) + 1, phrase, phrase_len);
                 }
             }
 
@@ -360,14 +360,14 @@ public unsafe partial class Support
             return;
         }
 
-        if (IsEqual(@base, 32, _text + 44016 /* "@unit" */, 5))
+        if (IsEqual(@base, 32, __text + 44016 /* "@unit" */, 5))
         {
             Assign(phrase, phrase_len, units + (number_value - 1) * 80, 80);
 
             if (rtemp_value != 0)
             {
-                _SpiceLib.SUFFIX(_text + 44024 /* "with dimensions compatible with #" */, 33, Arg(&_i1, 1), phrase, phrase_len);
-                _SpiceLib.REPMC(phrase, phrase_len, _text + 112 /* "#" */, 1, word + b_value + 1 - 1, e_value - 1 - (b_value + 1) + 1, phrase, phrase_len);
+                _SpiceLib.SUFFIX(__text + 44024 /* "with dimensions compatible with #" */, 33, Arg(&__i1, 1), phrase, phrase_len);
+                _SpiceLib.REPMC(phrase, phrase_len, __text + 112 /* "#" */, 1, word + b_value + 1 - 1, e_value - 1 - (b_value + 1) + 1, phrase, phrase_len);
             }
 
             *b = b_value;
@@ -378,43 +378,43 @@ public unsafe partial class Support
             return;
         }
 
-        if (IsEqual(@base, 32, _text + 44064 /* "@alpha" */, 6))
+        if (IsEqual(@base, 32, __text + 44064 /* "@alpha" */, 6))
         {
             Assign(phrase, phrase_len, alpha + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44072 /* "@body" */, 5))
+        else if (IsEqual(@base, 32, __text + 44072 /* "@body" */, 5))
         {
             Assign(phrase, phrase_len, body + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44080 /* "@day" */, 4))
+        else if (IsEqual(@base, 32, __text + 44080 /* "@day" */, 4))
         {
             Assign(phrase, phrase_len, day + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44088 /* "@english" */, 8))
+        else if (IsEqual(@base, 32, __text + 44088 /* "@english" */, 8))
         {
             Assign(phrase, phrase_len, englsh + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44104 /* "@epoch" */, 6))
+        else if (IsEqual(@base, 32, __text + 44104 /* "@epoch" */, 6))
         {
             Assign(phrase, phrase_len, epoch + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44112 /* "@month" */, 6))
+        else if (IsEqual(@base, 32, __text + 44112 /* "@month" */, 6))
         {
             Assign(phrase, phrase_len, month + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44120 /* "@name" */, 5))
+        else if (IsEqual(@base, 32, __text + 44120 /* "@name" */, 5))
         {
             Assign(phrase, phrase_len, name + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44128 /* "@time" */, 5))
+        else if (IsEqual(@base, 32, __text + 44128 /* "@time" */, 5))
         {
             Assign(phrase, phrase_len, time + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44136 /* "@year" */, 5))
+        else if (IsEqual(@base, 32, __text + 44136 /* "@year" */, 5))
         {
             Assign(phrase, phrase_len, year + (number_value - 1) * 80, 80);
         }
-        else if (IsEqual(@base, 32, _text + 44144 /* "@word" */, 5))
+        else if (IsEqual(@base, 32, __text + 44144 /* "@word" */, 5))
         {
             Assign(phrase, phrase_len, gword + (number_value - 1) * 80, 80);
         }
@@ -425,9 +425,9 @@ public unsafe partial class Support
 
         if (rtemp_value != 0)
         {
-            _SpiceLib.SUFFIX(_text + 44152 /* "that matches the pattern '" */, 26, Arg(&_i1, 1), phrase, phrase_len);
-            _SpiceLib.SUFFIX(word + b_value + 1 - 1, e_value - 1 - (b_value + 1) + 1, Arg(&_i1, 0), phrase, phrase_len);
-            _SpiceLib.SUFFIX(_text + 880 /* "'" */, 1, Arg(&_i1, 0), phrase, phrase_len);
+            _SpiceLib.SUFFIX(__text + 44152 /* "that matches the pattern '" */, 26, Arg(&__i1, 1), phrase, phrase_len);
+            _SpiceLib.SUFFIX(word + b_value + 1 - 1, e_value - 1 - (b_value + 1) + 1, Arg(&__i1, 0), phrase, phrase_len);
+            _SpiceLib.SUFFIX(__text + 880 /* "'" */, 1, Arg(&__i1, 0), phrase, phrase_len);
         }
 
         *b = b_value;

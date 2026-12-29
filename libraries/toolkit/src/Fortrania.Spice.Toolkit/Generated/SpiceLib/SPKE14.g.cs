@@ -195,7 +195,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int cofloc = 0;
         int degree = 0;
         int i = 0;
@@ -210,7 +210,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 111936 /* "SPKE14" */, 6);
+            CHKIN(__text + 111936 /* "SPKE14" */, 6);
         }
 
         //
@@ -250,7 +250,7 @@ public unsafe partial class SpiceLib
             CHBVAL(&record[cofloc - 1], &degree, &record[1], et, &state[i - 1]);
         }
 
-        CHKOUT(_text + 111936 /* "SPKE14" */, 6);
+        CHKOUT(__text + 111936 /* "SPKE14" */, 6);
         return;
     }
 }

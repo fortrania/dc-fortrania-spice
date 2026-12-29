@@ -188,10 +188,10 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int n = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -201,26 +201,26 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 214280 /* "ZZGFTREB" */, 8);
+        CHKIN(__text + 214280 /* "ZZGFTREB" */, 8);
 
         //
         // Look up BODY radii in the kernel pool.
         //
-        BODVCD(body, _text + 78800 /* "RADII" */, 5, Arg(&_i1, 3), &n, axes);
+        BODVCD(body, __text + 78800 /* "RADII" */, 5, Arg(&__i1, 3), &n, axes);
 
         if (FAILED())
         {
-            CHKOUT(_text + 214280 /* "ZZGFTREB" */, 8);
+            CHKOUT(__text + 214280 /* "ZZGFTREB" */, 8);
             return;
         }
 
         if (n != 3)
         {
-            SETMSG(_text + 214296 /* "Only # axes were found  for ID #. Three axes expected." */, 54);
-            ERRINT(_text + 992 /* "#" */, 1, &n);
-            ERRINT(_text + 992 /* "#" */, 1, body);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 214280 /* "ZZGFTREB" */, 8);
+            SETMSG(__text + 214296 /* "Only # axes were found  for ID #. Three axes expected." */, 54);
+            ERRINT(__text + 992 /* "#" */, 1, &n);
+            ERRINT(__text + 992 /* "#" */, 1, body);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 214280 /* "ZZGFTREB" */, 8);
             return;
         }
         else
@@ -229,20 +229,20 @@ public unsafe partial class SpiceLib
             {
                 if (axes[i - 1] <= 0.0)
                 {
-                    SETMSG(_text + 214352 /* "Degenerate case. The # axis of body # is negative or zero.  Please check the text PCK file. You should fix the # component of the kernel pool variable  BODY#_RADII. " */, 165);
+                    SETMSG(__text + 214352 /* "Degenerate case. The # axis of body # is negative or zero.  Please check the text PCK file. You should fix the # component of the kernel pool variable  BODY#_RADII. " */, 165);
 
-                    ERRINT(_text + 992 /* "#" */, 1, &i);
-                    ERRINT(_text + 992 /* "#" */, 1, body);
-                    ERRINT(_text + 992 /* "#" */, 1, &i);
-                    ERRINT(_text + 992 /* "#" */, 1, body);
-                    SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-                    CHKOUT(_text + 214280 /* "ZZGFTREB" */, 8);
+                    ERRINT(__text + 992 /* "#" */, 1, &i);
+                    ERRINT(__text + 992 /* "#" */, 1, body);
+                    ERRINT(__text + 992 /* "#" */, 1, &i);
+                    ERRINT(__text + 992 /* "#" */, 1, body);
+                    SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+                    CHKOUT(__text + 214280 /* "ZZGFTREB" */, 8);
                     return;
                 }
             }
         }
 
-        CHKOUT(_text + 214280 /* "ZZGFTREB" */, 8);
+        CHKOUT(__text + 214280 /* "ZZGFTREB" */, 8);
         return;
     }
 }

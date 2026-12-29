@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZFTPCHK()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* first = (int*)(_state + 32);
+        byte* __state = _stateMemory.Allocate(40);
+        int* first = (int*)(__state + 32);
         first[0] = 1;
-        _state_ZZFTPCHK = _state;
-        return _state;
+        _state_ZZFTPCHK = __state;
+        return __state;
     }
 
     // $Procedure ZZFTPCHK ( Private --- Check for FTP Errors )
@@ -297,28 +297,28 @@ public unsafe partial class SpiceLib
         // Data Statements
         //
 
-        byte* _state = _state_ZZFTPCHK;
-        if (_state == null)
+        byte* __state = _state_ZZFTPCHK;
+        if (__state == null)
         {
-            _state = _load_ZZFTPCHK();
+            __state = _load_ZZFTPCHK();
         }
-        byte* lftbkt = _state + 0;
-        byte* memstr = _state + 8;
-        byte* rgtbkt = _state + 24;
-        int* first = (int*)(_state + 32);
-        byte* _locals = _region.Start + 133040;
+        byte* lftbkt = __state + 0;
+        byte* memstr = __state + 8;
+        byte* rgtbkt = __state + 24;
+        int* first = (int*)(__state + 32);
+        byte* __locals = _region.Start + 133040;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[56];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[56];
+            __locals = __onStack;
         }
-        byte* delim = _locals;
-        byte* filstr = _locals + 1;
+        byte* delim = __locals;
+        byte* filstr = __locals + 1;
         int fsmidx = 0;
         int length = 0;
         int msfidx = 0;
         int isther = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
             // First determine if the data from the file is a subset of
             // what is stored in memory.
             //
-            fsmidx = POS(memstr, 16, filstr, RTRIM(filstr, 48), Arg(&_i1, 1));
+            fsmidx = POS(memstr, 16, filstr, RTRIM(filstr, 48), Arg(&__i1, 1));
 
             //
             // In the event that FSMIDX is non-zero, we know that FILSTR
@@ -402,7 +402,7 @@ public unsafe partial class SpiceLib
                 // is a substring of what's in FILSTR.
                 //
 
-                msfidx = POS(filstr, 48, memstr, RTRIM(memstr, 16), Arg(&_i1, 1));
+                msfidx = POS(filstr, 48, memstr, RTRIM(memstr, 16), Arg(&__i1, 1));
 
                 //
                 // If this comes back as zero, then we definitely have
@@ -420,14 +420,14 @@ public unsafe partial class SpiceLib
     private void _ZZFTPCHK_scoped(byte* @string, int string_len, int* ftperr)
     {
         // ZZFTPCHK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZFTPCHK_core(@string, string_len, ftperr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

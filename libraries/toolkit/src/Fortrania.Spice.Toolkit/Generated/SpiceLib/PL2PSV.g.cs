@@ -298,13 +298,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start + 17280;
+        byte* __locals = _region.Start + 17280;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* normal = (double*)_locals;
+        double* normal = (double*)__locals;
 
         //
         // Note for programmers: validity of the input plane is not
@@ -332,14 +332,14 @@ public unsafe partial class SpiceLib
     private void _PL2PSV_scoped(double* plane, double* point, double* span1, double* span2)
     {
         // PL2PSV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PL2PSV_core(plane, point, span1, span2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

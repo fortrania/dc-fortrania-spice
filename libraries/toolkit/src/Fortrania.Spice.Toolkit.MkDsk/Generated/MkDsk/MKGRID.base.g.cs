@@ -27,15 +27,15 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MKGRID_base()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(64);
-        byte* sysnms = _state + 0;
-        Assign(sysnms, 15, _text + 696 /* "Latitudinal" */, 11);
-        Assign(sysnms + 15, 15, _text + 712 /* "Cylindrical" */, 11);
-        Assign(sysnms + 30, 15, _text + 728 /* "Rectangular" */, 11);
-        Assign(sysnms + 45, 15, _text + 744 /* "Planetodetic" */, 12);
-        _state_MKGRID_base = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(64);
+        byte* sysnms = __state + 0;
+        Assign(sysnms, 15, __text + 696 /* "Latitudinal" */, 11);
+        Assign(sysnms + 15, 15, __text + 712 /* "Cylindrical" */, 11);
+        Assign(sysnms + 30, 15, __text + 728 /* "Rectangular" */, 11);
+        Assign(sysnms + 45, 15, __text + 744 /* "Planetodetic" */, 12);
+        _state_MKGRID_base = __state;
+        return __state;
     }
 
     // $Procedure MKGRID ( MKDSK: create plate set from height grid )
@@ -306,18 +306,18 @@ public unsafe partial class MkDskMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int grid5 = 5;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
         const double angmrg = 1E-12;
-        byte* _state = _state_MKGRID_base;
-        if (_state == null)
+        byte* __state = _state_MKGRID_base;
+        if (__state == null)
         {
-            _state = _load_MKGRID_base();
+            __state = _load_MKGRID_base();
         }
-        byte* sysnms = _state + 0;
+        byte* sysnms = __state + 0;
         double botlat = 0;
         double colstp = 0;
         double lftcor = 0;
@@ -349,10 +349,10 @@ public unsafe partial class MkDskMain
         int spole = 0;
         int topdwn = 0;
         int wrap = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int corsys_value = *corsys;
         int nv_value = *nv;
@@ -364,7 +364,7 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 760 /* "MKGRID" */, 6);
+        _SpiceLib.CHKIN(__text + 760 /* "MKGRID" */, 6);
 
         //
         // Initial values of the polar row flags. These flags indicate
@@ -387,7 +387,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -400,11 +400,11 @@ public unsafe partial class MkDskMain
             //
             if ((corsys_value != latsys) && (corsys_value != pdtsys) && (corsys_value != recsys))
             {
-                _SpiceLib.SETMSG(_text + 496 /* "Coordinate system code # is not recognized." */, 43);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, corsys);
+                _SpiceLib.SETMSG(__text + 496 /* "Coordinate system code # is not recognized." */, 43);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, corsys);
                 corsys_value = *corsys;
-                _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -412,10 +412,10 @@ public unsafe partial class MkDskMain
 
             if (ncols < 2)
             {
-                _SpiceLib.SETMSG(_text + 768 /* "Number of columns was #; must have at least two columns to create a grid." */, 73);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &ncols);
-                _SpiceLib.SIGERR(_text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.SETMSG(__text + 768 /* "Number of columns was #; must have at least two columns to create a grid." */, 73);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &ncols);
+                _SpiceLib.SIGERR(__text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -423,10 +423,10 @@ public unsafe partial class MkDskMain
 
             if (colstp <= 0.0)
             {
-                _SpiceLib.SETMSG(_text + 872 /* "Column step must be strictly positive but was #." */, 48);
-                _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &colstp);
-                _SpiceLib.SIGERR(_text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.SETMSG(__text + 872 /* "Column step must be strictly positive but was #." */, 48);
+                _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &colstp);
+                _SpiceLib.SIGERR(__text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -434,10 +434,10 @@ public unsafe partial class MkDskMain
 
             if (rowstp <= 0.0)
             {
-                _SpiceLib.SETMSG(_text + 952 /* "Row step must be strictly positive but was #." */, 45);
-                _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &rowstp);
-                _SpiceLib.SIGERR(_text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.SETMSG(__text + 952 /* "Row step must be strictly positive but was #." */, 45);
+                _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &rowstp);
+                _SpiceLib.SIGERR(__text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -445,10 +445,10 @@ public unsafe partial class MkDskMain
 
             if (hscale <= 0.0)
             {
-                _SpiceLib.SETMSG(_text + 1000 /* "Height scale must be strictly positive but was #." */, 49);
-                _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &hscale);
-                _SpiceLib.SIGERR(_text + 1056 /* "SPICE(INVALIDSCALE)" */, 19);
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.SETMSG(__text + 1000 /* "Height scale must be strictly positive but was #." */, 49);
+                _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &hscale);
+                _SpiceLib.SIGERR(__text + 1056 /* "SPICE(INVALIDSCALE)" */, 19);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -469,10 +469,10 @@ public unsafe partial class MkDskMain
             {
                 if (nrows < 2)
                 {
-                    _SpiceLib.SETMSG(_text + 1080 /* "Number of rows was #; must have at least two rows to create a grid using the rectangular coordinate system." */, 107);
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &nrows);
-                    _SpiceLib.SIGERR(_text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                    _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                    _SpiceLib.SETMSG(__text + 1080 /* "Number of rows was #; must have at least two rows to create a grid using the rectangular coordinate system." */, 107);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &nrows);
+                    _SpiceLib.SIGERR(__text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                    _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     return;
@@ -484,9 +484,9 @@ public unsafe partial class MkDskMain
                 //
                 if (wrap != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 1192 /* "Longitude wrap is not applicable to the rectangular coordinate system." */, 70);
-                    _SpiceLib.SIGERR(_text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                    _SpiceLib.SETMSG(__text + 1192 /* "Longitude wrap is not applicable to the rectangular coordinate system." */, 70);
+                    _SpiceLib.SIGERR(__text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     return;
@@ -494,9 +494,9 @@ public unsafe partial class MkDskMain
 
                 if (mkncap != 0 || mkscap != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 1288 /* "Polar cap creation is not applicable to the rectangular coordinate system." */, 74);
-                    _SpiceLib.SIGERR(_text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                    _SpiceLib.SETMSG(__text + 1288 /* "Polar cap creation is not applicable to the rectangular coordinate system." */, 74);
+                    _SpiceLib.SIGERR(__text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     return;
@@ -518,15 +518,15 @@ public unsafe partial class MkDskMain
                 // from that row and make a polar cap using that vertex and
                 // the next row to the south.
                 //
-                _SpiceLib.CONVRT(&topcor, aunits, aunits_len, _text + 1368 /* "RADIANS" */, 7, &toplat);
+                _SpiceLib.CONVRT(&topcor, aunits, aunits_len, __text + 1368 /* "RADIANS" */, 7, &toplat);
 
                 if (toplat > (_SpiceLib.HALFPI() + angmrg))
                 {
-                    _SpiceLib.SETMSG(_text + 1376 /* "Northernmost vertex row latitude is # degrees (# radians)." */, 58);
-                    _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, Arg(&_d1, toplat * _SpiceLib.DPR()));
-                    _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &toplat);
-                    _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                    _SpiceLib.SETMSG(__text + 1376 /* "Northernmost vertex row latitude is # degrees (# radians)." */, 58);
+                    _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, Arg(&__d1, toplat * _SpiceLib.DPR()));
+                    _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &toplat);
+                    _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     return;
@@ -555,15 +555,15 @@ public unsafe partial class MkDskMain
                 //
                 // Convert the latitude of the bottom row to radians.
                 //
-                _SpiceLib.CONVRT(Arg(&_d1, topcor - (nrows - 1) * rowstp), aunits, aunits_len, _text + 1368 /* "RADIANS" */, 7, &botlat);
+                _SpiceLib.CONVRT(Arg(&__d1, topcor - (nrows - 1) * rowstp), aunits, aunits_len, __text + 1368 /* "RADIANS" */, 7, &botlat);
 
                 if (botlat < (-_SpiceLib.HALFPI() - angmrg))
                 {
-                    _SpiceLib.SETMSG(_text + 1440 /* "Southernmost vertex row latitude is # degrees (# radians)." */, 58);
-                    _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, Arg(&_d1, botlat * _SpiceLib.DPR()));
-                    _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &botlat);
-                    _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                    _SpiceLib.SETMSG(__text + 1440 /* "Southernmost vertex row latitude is # degrees (# radians)." */, 58);
+                    _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, Arg(&__d1, botlat * _SpiceLib.DPR()));
+                    _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &botlat);
+                    _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     return;
@@ -615,13 +615,13 @@ public unsafe partial class MkDskMain
 
                     if (nrows < reqrow)
                     {
-                        _SpiceLib.SETMSG(_text + 1504 /* "Number of vertex grid rows was #; required number of rows was #. Number of polar rows was #. There must be at least 1 non-polar row to create a grid having at least one polar cap. Coordinate system was #." */, 204);
-                        _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &nrows);
-                        _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &reqrow);
-                        _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &npolar);
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, sysnms + (corsys_value - 1) * 15, 15);
-                        _SpiceLib.SIGERR(_text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                        _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                        _SpiceLib.SETMSG(__text + 1504 /* "Number of vertex grid rows was #; required number of rows was #. Number of polar rows was #. There must be at least 1 non-polar row to create a grid having at least one polar cap. Coordinate system was #." */, 204);
+                        _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &nrows);
+                        _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &reqrow);
+                        _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &npolar);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, sysnms + (corsys_value - 1) * 15, 15);
+                        _SpiceLib.SIGERR(__text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                        _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                         *nv = nv_value;
                         *np = np_value;
                         return;
@@ -634,11 +634,11 @@ public unsafe partial class MkDskMain
                     //
                     if (nrows < 2)
                     {
-                        _SpiceLib.SETMSG(_text + 1712 /* "Number of rows was #; must have at least two rows to create a grid using the # coordinate system when no polar caps are created." */, 128);
-                        _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &nrows);
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, sysnms + (corsys_value - 1) * 15, 15);
-                        _SpiceLib.SIGERR(_text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                        _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                        _SpiceLib.SETMSG(__text + 1712 /* "Number of rows was #; must have at least two rows to create a grid using the # coordinate system when no polar caps are created." */, 128);
+                        _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &nrows);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, sysnms + (corsys_value - 1) * 15, 15);
+                        _SpiceLib.SIGERR(__text + 848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                        _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                         *nv = nv_value;
                         *np = np_value;
                         return;
@@ -657,10 +657,10 @@ public unsafe partial class MkDskMain
             {
                 if (refval < 0.0)
                 {
-                    _SpiceLib.SETMSG(_text + 1848 /* "For latitudinal coordinates, the height reference value must be non-negative. It was #." */, 87);
-                    _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &refval);
-                    _SpiceLib.SIGERR(_text + 1936 /* "SPICE(INVALIDREFVAL)" */, 20);
-                    _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                    _SpiceLib.SETMSG(__text + 1848 /* "For latitudinal coordinates, the height reference value must be non-negative. It was #." */, 87);
+                    _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &refval);
+                    _SpiceLib.SIGERR(__text + 1936 /* "SPICE(INVALIDREFVAL)" */, 20);
+                    _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     return;
@@ -712,11 +712,11 @@ public unsafe partial class MkDskMain
 
             if (reqnv > *maxnv)
             {
-                _SpiceLib.SETMSG(_text + 1960 /* "The number of vertices that must be created is #. The maximum allowed number is #." */, 82);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &reqnv);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, maxnv);
-                _SpiceLib.SIGERR(_text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.SETMSG(__text + 1960 /* "The number of vertices that must be created is #. The maximum allowed number is #." */, 82);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &reqnv);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, maxnv);
+                _SpiceLib.SIGERR(__text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -730,11 +730,11 @@ public unsafe partial class MkDskMain
             //
             if (reqnp > *maxnp)
             {
-                _SpiceLib.SETMSG(_text + 2072 /* "The number of plates that must be created is #. The maximum allowed number is #." */, 80);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &reqnp);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, maxnp);
-                _SpiceLib.SIGERR(_text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.SETMSG(__text + 2072 /* "The number of plates that must be created is #. The maximum allowed number is #." */, 80);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &reqnp);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, maxnp);
+                _SpiceLib.SIGERR(__text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -773,7 +773,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -800,7 +800,7 @@ public unsafe partial class MkDskMain
                 //
                 polidx = 1;
 
-                _Support.ZZCAPPLT(&ncols, Arg(&_i1, 1), &wrap, &pltbas, &polidx, &nnorth, plates);
+                _Support.ZZCAPPLT(&ncols, Arg(&__i1, 1), &wrap, &pltbas, &polidx, &nnorth, plates);
 
                 np_value = nnorth;
 
@@ -813,15 +813,15 @@ public unsafe partial class MkDskMain
                 //
                 sum = 0.0;
 
-                int _last1 = ncols;
-                for (i = 1; i <= _last1; i += 1)
+                int __last1 = ncols;
+                for (i = 1; i <= __last1; i += 1)
                 {
                     j = b - 1 + i;
 
                     sum = sum + _SpiceLib.VNORM(&verts[j * 3 - 3]);
                 }
 
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, sum / ncols), &verts[0]);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, sum / ncols), &verts[0]);
 
                 if (npole != 0)
                 {
@@ -838,8 +838,8 @@ public unsafe partial class MkDskMain
                     nrows = nrows - 1;
                     nv_value = nv_value - ncols;
 
-                    int _last2 = nv_value;
-                    for (i = 2; i <= _last2; i += 1)
+                    int __last2 = nv_value;
+                    for (i = 2; i <= __last2; i += 1)
                     {
                         _SpiceLib.VEQU(&verts[(i + ncols) * 3 - 3], &verts[i * 3 - 3]);
                     }
@@ -877,7 +877,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+                    _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     return;
@@ -890,8 +890,8 @@ public unsafe partial class MkDskMain
                     //
                     // Adjust the vertex indices in the plate set.
                     //
-                    int _last3 = np_value;
-                    for (i = nnorth + 1; i <= _last3; i += 1)
+                    int __last3 = np_value;
+                    for (i = nnorth + 1; i <= __last3; i += 1)
                     {
                         for (j = 1; j <= 3; j += 1)
                         {
@@ -910,7 +910,7 @@ public unsafe partial class MkDskMain
                 polidx = nv_value + 1;
                 pltbas = b - 1 + ((nrows - 1) * ncols);
 
-                _Support.ZZCAPPLT(&ncols, Arg(&_i1, 0), &wrap, &pltbas, &polidx, &nsouth, &plates[(np_value + 1) * 3 - 3]);
+                _Support.ZZCAPPLT(&ncols, Arg(&__i1, 0), &wrap, &pltbas, &polidx, &nsouth, &plates[(np_value + 1) * 3 - 3]);
 
                 np_value = np_value + nsouth;
 
@@ -923,8 +923,8 @@ public unsafe partial class MkDskMain
                 //
                 sum = 0.0;
 
-                int _last5 = ncols;
-                for (i = 1; i <= _last5; i += 1)
+                int __last5 = ncols;
+                for (i = 1; i <= __last5; i += 1)
                 {
                     //
                     // Pick vertices from the row just above the pole.
@@ -942,7 +942,7 @@ public unsafe partial class MkDskMain
                     sum = sum + _SpiceLib.VNORM(&verts[j * 3 - 3]);
                 }
 
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -(sum / ncols)), &verts[polidx * 3 - 3]);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -(sum / ncols)), &verts[polidx * 3 - 3]);
 
                 nv_value = nv_value + 1;
             }
@@ -952,17 +952,17 @@ public unsafe partial class MkDskMain
             //
             // This error should be caught in RDFFPL. Check here for safety.
             //
-            _SpiceLib.SETMSG(_text + 2184 /* "Input data format type is #; only type # is supported." */, 54);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, plttyp);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, grid5));
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+            _SpiceLib.SETMSG(__text + 2184 /* "Input data format type is #; only type # is supported." */, 54);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, plttyp);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, grid5));
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
             *nv = nv_value;
             *np = np_value;
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 760 /* "MKGRID" */, 6);
+        _SpiceLib.CHKOUT(__text + 760 /* "MKGRID" */, 6);
         *nv = nv_value;
         *np = np_value;
         return;

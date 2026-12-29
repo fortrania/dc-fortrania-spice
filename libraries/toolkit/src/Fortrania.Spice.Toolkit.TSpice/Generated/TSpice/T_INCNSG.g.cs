@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_INCNSG()
     {
-        byte* _state = _stateMemory.Allocate(72);
-        double* y = (double*)(_state + 24);
-        double* z = (double*)(_state + 48);
+        byte* __state = _stateMemory.Allocate(72);
+        double* y = (double*)(__state + 24);
+        double* z = (double*)(__state + 48);
         y[1] = 1.0;
         z[2] = 1.0;
-        _state_T_INCNSG = _state;
-        return _state;
+        _state_T_INCNSG = __state;
+        return __state;
     }
 
     // $Procedure   T_INCNSG ( Test intersection of cone and line segment )
@@ -348,47 +348,47 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_T_INCNSG;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_INCNSG;
+        if (__state == null)
         {
-            _state = _load_T_INCNSG();
+            __state = _load_T_INCNSG();
         }
-        double* origin = (double*)(_state + 0);
-        double* y = (double*)(_state + 24);
-        double* z = (double*)(_state + 48);
+        double* origin = (double*)(__state + 0);
+        double* y = (double*)(__state + 24);
+        double* z = (double*)(__state + 48);
         double axmag = 0;
         double colat = 0;
         double cosang = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[464];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[464];
+            __locals = __onStack;
         }
-        double* dir = (double*)_locals;
+        double* dir = (double*)__locals;
         double dmag = 0;
         double dp1 = 0;
         double dp2 = 0;
         double locang = 0;
         double maxlat = 0;
-        double* maxp = (double*)(_locals + 24);
+        double* maxp = (double*)(__locals + 24);
         double minlat = 0;
-        double* minp = (double*)(_locals + 48);
-        double* nrmpln = (double*)(_locals + 72);
-        double* off1 = (double*)(_locals + 104);
-        double* off2 = (double*)(_locals + 128);
-        double* plnx = (double*)(_locals + 152);
-        double* uaxis = (double*)(_locals + 176);
-        double* udir = (double*)(_locals + 200);
-        double* uoff1 = (double*)(_locals + 224);
-        double* uoff2 = (double*)(_locals + 248);
-        double* vtemp = (double*)(_locals + 272);
-        double* vtemp2 = (double*)(_locals + 296);
-        double* x = (double*)(_locals + 320);
-        double* xoff1 = (double*)(_locals + 344);
-        double* xoff2 = (double*)(_locals + 368);
-        double* xform = (double*)(_locals + 392);
+        double* minp = (double*)(__locals + 48);
+        double* nrmpln = (double*)(__locals + 72);
+        double* off1 = (double*)(__locals + 104);
+        double* off2 = (double*)(__locals + 128);
+        double* plnx = (double*)(__locals + 152);
+        double* uaxis = (double*)(__locals + 176);
+        double* udir = (double*)(__locals + 200);
+        double* uoff1 = (double*)(__locals + 224);
+        double* uoff2 = (double*)(__locals + 248);
+        double* vtemp = (double*)(__locals + 272);
+        double* vtemp2 = (double*)(__locals + 296);
+        double* x = (double*)(__locals + 320);
+        double* xoff1 = (double*)(__locals + 344);
+        double* xoff2 = (double*)(__locals + 368);
+        double* xform = (double*)(__locals + 392);
         int i = 0;
         int nplnx = 0;
         int in1 = 0;
@@ -424,10 +424,10 @@ public unsafe partial class TSpiceMain
 
         if (axmag == 0.0)
         {
-            _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
-            _SpiceLib.SETMSG(_text + 633008 /* "The cone's axis vector must be non-zero but sadly, it failed to meet this criterion." */, 84);
-            _SpiceLib.SIGERR(_text + 167424 /* "SPICE(ZEROVECTOR)" */, 17);
-            _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.CHKIN(__text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.SETMSG(__text + 633008 /* "The cone's axis vector must be non-zero but sadly, it failed to meet this criterion." */, 84);
+            _SpiceLib.SIGERR(__text + 167424 /* "SPICE(ZEROVECTOR)" */, 17);
+            _SpiceLib.CHKOUT(__text + 632992 /* "T_INCNSG" */, 8);
             *nxpts = nxpts_value;
             return;
         }
@@ -437,12 +437,12 @@ public unsafe partial class TSpiceMain
         //
         if (angle_value < 0.0)
         {
-            _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
-            _SpiceLib.SETMSG(_text + 633096 /* "The cone's angular radius must be  non-negative but was # (radians)." */, 68);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, angle);
+            _SpiceLib.CHKIN(__text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.SETMSG(__text + 633096 /* "The cone's angular radius must be  non-negative but was # (radians)." */, 68);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, angle);
             angle_value = *angle;
-            _SpiceLib.SIGERR(_text + 237632 /* "SPICE(INVALIDANGLE)" */, 19);
-            _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.SIGERR(__text + 237632 /* "SPICE(INVALIDANGLE)" */, 19);
+            _SpiceLib.CHKOUT(__text + 632992 /* "T_INCNSG" */, 8);
             *nxpts = nxpts_value;
             return;
         }
@@ -457,13 +457,13 @@ public unsafe partial class TSpiceMain
 
         if (dmag == 0.0)
         {
-            _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
-            _SpiceLib.SETMSG(_text + 633168 /* "The distance between the segment's endpoints was zero. First endpoint: (# # #)." */, 79);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &endpt1[0]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &endpt1[1]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &endpt1[2]);
-            _SpiceLib.SIGERR(_text + 237688 /* "SPICE(ENDPOINTSMATCH)" */, 21);
-            _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.CHKIN(__text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.SETMSG(__text + 633168 /* "The distance between the segment's endpoints was zero. First endpoint: (# # #)." */, 79);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &endpt1[0]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &endpt1[1]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &endpt1[2]);
+            _SpiceLib.SIGERR(__text + 237688 /* "SPICE(ENDPOINTSMATCH)" */, 21);
+            _SpiceLib.CHKOUT(__text + 632992 /* "T_INCNSG" */, 8);
             *nxpts = nxpts_value;
             return;
         }
@@ -623,7 +623,7 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
+                _SpiceLib.CHKIN(__text + 632992 /* "T_INCNSG" */, 8);
 
                 //
                 // Both endpoints are outside the cone. We could have zero to
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
+                    _SpiceLib.CHKOUT(__text + 632992 /* "T_INCNSG" */, 8);
                     *nxpts = nxpts_value;
                     return;
                 }
@@ -736,7 +736,7 @@ public unsafe partial class TSpiceMain
                     //
                 }
 
-                _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
+                _SpiceLib.CHKOUT(__text + 632992 /* "T_INCNSG" */, 8);
             }
 
             //
@@ -761,14 +761,14 @@ public unsafe partial class TSpiceMain
     private void _T_INCNSG_scoped(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
         // T_INCNSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_INCNSG_core(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

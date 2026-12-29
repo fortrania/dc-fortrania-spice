@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_OSCELT()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        double* zvec = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        double* zvec = (double*)(__state + 0);
         zvec[2] = 1.0;
-        _state_OSCELT = _state;
-        return _state;
+        _state_OSCELT = __state;
+        return __state;
     }
 
     // $Procedure OSCELT ( Determine conic elements from state )
@@ -663,45 +663,45 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double close = 1E-10;
-        byte* _state = _state_OSCELT;
-        if (_state == null)
+        byte* __state = _state_OSCELT;
+        if (__state == null)
         {
-            _state = _load_OSCELT();
+            __state = _load_OSCELT();
         }
-        double* zvec = (double*)(_state + 0);
+        double* zvec = (double*)(__state + 0);
         double argp = 0;
         double cosea = 0;
         double coshf = 0;
-        byte* _locals = _region.Start + 192;
+        byte* __locals = _region.Start + 192;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* e = (double*)_locals;
+        double* e = (double*)__locals;
         double ea = 0;
         double ecc = 0;
-        double* h = (double*)(_locals + 24);
+        double* h = (double*)(__locals + 24);
         double inc = 0;
         double lnode = 0;
         double m0 = 0;
-        double* n = (double*)(_locals + 48);
+        double* n = (double*)(__locals + 48);
         double nu = 0;
         double p = 0;
-        double* perix = (double*)(_locals + 72);
-        double* periy = (double*)(_locals + 96);
-        double* r = (double*)(_locals + 120);
+        double* perix = (double*)(__locals + 72);
+        double* periy = (double*)(__locals + 96);
+        double* r = (double*)(__locals + 120);
         double rmag = 0;
         double rp = 0;
         double sinea = 0;
-        double* v = (double*)(_locals + 144);
+        double* v = (double*)(__locals + 144);
         double vmag = 0;
-        double* xprod = (double*)(_locals + 168);
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* xprod = (double*)(__locals + 168);
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double mu_value = *mu;
 
@@ -714,16 +714,16 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 86616 /* "OSCELT" */, 6);
+            _CHKIN_core(__text + 86616 /* "OSCELT" */, 6);
         }
 
         if (mu_value <= 0.0)
         {
-            SETMSG(_text + 86624 /* "MU = #; non-positive gravitational parameter" */, 44);
-            _ERRDP_core(_text + 992 /* "#" */, 1, mu);
+            SETMSG(__text + 86624 /* "MU = #; non-positive gravitational parameter" */, 44);
+            _ERRDP_core(__text + 992 /* "#" */, 1, mu);
             mu_value = *mu;
-            SIGERR(_text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
-            _CHKOUT_core(_text + 86616 /* "OSCELT" */, 6);
+            SIGERR(__text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
+            _CHKOUT_core(__text + 86616 /* "OSCELT" */, 6);
             return;
         }
 
@@ -764,17 +764,17 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(r))
         {
-            SETMSG(_text + 86696 /* "Zero vector for input position vector." */, 38);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 86616 /* "OSCELT" */, 6);
+            SETMSG(__text + 86696 /* "Zero vector for input position vector." */, 38);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 86616 /* "OSCELT" */, 6);
             return;
         }
 
         if (VZERO(v))
         {
-            SETMSG(_text + 86736 /* "Zero vector for input velocity vector." */, 38);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 86616 /* "OSCELT" */, 6);
+            SETMSG(__text + 86736 /* "Zero vector for input velocity vector." */, 38);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 86616 /* "OSCELT" */, 6);
             return;
         }
 
@@ -789,16 +789,16 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(h))
         {
-            SETMSG(_text + 86776 /* "Input position and velocity are too close to parallel; the specific angular momentum vector is zero." */, 100);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 86616 /* "OSCELT" */, 6);
+            SETMSG(__text + 86776 /* "Input position and velocity are too close to parallel; the specific angular momentum vector is zero." */, 100);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 86616 /* "OSCELT" */, 6);
             return;
         }
 
-        VPACK(Arg(&_d1, -h[1]), &h[0], Arg(&_d2, 0.0), n);
+        VPACK(Arg(&__d1, -h[1]), &h[0], Arg(&__d2, 0.0), n);
 
-        VLCOM(Arg(&_d1, vmag * vmag - mu_value / rmag), r, Arg(&_d2, -VDOT(r, v)), v, e);
-        VSCLIP(Arg(&_d1, 1.0 / mu_value), e);
+        VLCOM(Arg(&__d1, vmag * vmag - mu_value / rmag), r, Arg(&__d2, -VDOT(r, v)), v, e);
+        VSCLIP(Arg(&__d1, 1.0 / mu_value), e);
 
         //
         // We begin by determining the size and shape of the orbit.
@@ -812,7 +812,7 @@ public unsafe partial class SpiceLib
         // specific angular momentum of the orbiting object.
         //
 
-        ecc = EXACT(Arg(&_d1, VNORM(e)), Arg(&_d2, 1.0), Arg(&_d3, close));
+        ecc = EXACT(Arg(&__d1, VNORM(e)), Arg(&__d2, 1.0), Arg(&__d3, close));
 
         p = VDOT(h, h) / mu_value;
         rp = p / (1.0 + ecc);
@@ -833,12 +833,12 @@ public unsafe partial class SpiceLib
         if (Math.Abs(inc - 0.0) < close)
         {
             inc = 0.0;
-            VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), n);
+            VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), n);
         }
         else if (Math.Abs(inc - PI()) < close)
         {
             inc = PI();
-            VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), n);
+            VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), n);
         }
 
         //
@@ -989,7 +989,7 @@ public unsafe partial class SpiceLib
         {
             coshf = (ecc + Math.Cos(nu)) / (1.0 + ecc * Math.Cos(nu));
 
-            ea = DACOSH(Arg(&_d1, Math.Max(1.0, coshf)));
+            ea = DACOSH(Arg(&__d1, Math.Max(1.0, coshf)));
 
             m0 = Math.CopySign(ecc * Math.Sinh(ea) - ea, nu);
         }
@@ -1011,7 +1011,7 @@ public unsafe partial class SpiceLib
         elts[6] = *et;
         elts[7] = mu_value;
 
-        _CHKOUT_core(_text + 86616 /* "OSCELT" */, 6);
+        _CHKOUT_core(__text + 86616 /* "OSCELT" */, 6);
         return;
     }
 
@@ -1019,14 +1019,14 @@ public unsafe partial class SpiceLib
     private void _OSCELT_scoped(double* state, double* et, double* mu, double* elts)
     {
         // OSCELT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _OSCELT_core(state, et, mu, elts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

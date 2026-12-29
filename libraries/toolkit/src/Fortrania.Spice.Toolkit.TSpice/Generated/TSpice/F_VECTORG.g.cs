@@ -179,30 +179,30 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int n = 99;
         const int seed0 = 19810518;
         const double tiny = 1E-99;
         const double tight = 1E-12;
         int vzero = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3960];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3960];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4984;
+        byte* __large = _region.Start + 4984;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[792];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[792];
+            __large = __largeOnStack;
         }
-        double* v_zero = (double*)_locals;
-        double* v_indx = (double*)(_locals + 792);
-        double* v_ran = (double*)(_locals + 1584);
-        double* v_out = (double*)(_locals + 2376);
-        double* v_expt = (double*)(_locals + 3168);
-        double* v_tmp = (double*)_large;
+        double* v_zero = (double*)__locals;
+        double* v_indx = (double*)(__locals + 792);
+        double* v_ran = (double*)(__locals + 1584);
+        double* v_out = (double*)(__locals + 2376);
+        double* v_expt = (double*)(__locals + 3168);
+        double* v_tmp = (double*)__large;
         double vecmag = 0;
         double eval = 0;
         double expt = 0;
@@ -210,16 +210,16 @@ public unsafe partial class TSpiceMain
         double dummy = 0;
         int i = 0;
         int seed = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 462128 /* "F_VECTORG" */, 9);
+        _TestUtil.TOPEN(__text + 462128 /* "F_VECTORG" */, 9);
 
         //
         // Form vectors to be used for more than one test case.
@@ -247,111 +247,111 @@ public unsafe partial class TSpiceMain
 
         for (i = 1; i <= n; i += 1)
         {
-            v_ran[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            v_ran[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
         }
 
         //
         // Cases to test VZEROG
         //
-        _TestUtil.TCASE(_text + 462144 /* "Test VZEROG with a zero vector" */, 30);
+        _TestUtil.TCASE(__text + 462144 /* "Test VZEROG with a zero vector" */, 30);
 
-        vzero = _SpiceLib.VZEROG(v_zero, Arg(&_i1, n)) ? 1 : 0;
+        vzero = _SpiceLib.VZEROG(v_zero, Arg(&__i1, n)) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 462176 /* "VZERO" */, 5, &vzero, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 462176 /* "VZERO" */, 5, &vzero, Arg(&__i1, 1), ok);
 
-        _TestUtil.TCASE(_text + 462184 /* "Test VZEROG with an index vector" */, 32);
+        _TestUtil.TCASE(__text + 462184 /* "Test VZEROG with an index vector" */, 32);
 
-        vzero = _SpiceLib.VZEROG(v_indx, Arg(&_i1, n)) ? 1 : 0;
+        vzero = _SpiceLib.VZEROG(v_indx, Arg(&__i1, n)) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 462176 /* "VZERO" */, 5, &vzero, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 462176 /* "VZERO" */, 5, &vzero, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 462224 /* "Test VZEROG with a zero dimension" */, 33);
+        _TestUtil.TCASE(__text + 462224 /* "Test VZEROG with a zero dimension" */, 33);
 
-        vzero = _SpiceLib.VZEROG(v_zero, Arg(&_i1, 0)) ? 1 : 0;
+        vzero = _SpiceLib.VZEROG(v_zero, Arg(&__i1, 0)) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 462176 /* "VZERO" */, 5, &vzero, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 462176 /* "VZERO" */, 5, &vzero, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 462264 /* "Test VZEROG with a negative dimension" */, 37);
+        _TestUtil.TCASE(__text + 462264 /* "Test VZEROG with a negative dimension" */, 37);
 
-        vzero = _SpiceLib.VZEROG(v_zero, Arg(&_i1, -n)) ? 1 : 0;
+        vzero = _SpiceLib.VZEROG(v_zero, Arg(&__i1, -n)) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 462176 /* "VZERO" */, 5, &vzero, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 462176 /* "VZERO" */, 5, &vzero, Arg(&__i1, 0), ok);
 
         //
         // Cases to test VEQUG
         //
-        _TestUtil.TCASE(_text + 462304 /* "Test VEQUG with a zero vector" */, 29);
+        _TestUtil.TCASE(__text + 462304 /* "Test VEQUG with a zero vector" */, 29);
 
-        _SpiceLib.VEQUG(v_zero, Arg(&_i1, n), v_out);
+        _SpiceLib.VEQUG(v_zero, Arg(&__i1, n), v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462336 /* "Test VEQUG with an index vector" */, 31);
+        _TestUtil.TCASE(__text + 462336 /* "Test VEQUG with an index vector" */, 31);
 
-        _SpiceLib.VEQUG(v_indx, Arg(&_i1, n), v_out);
+        _SpiceLib.VEQUG(v_indx, Arg(&__i1, n), v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_indx, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_indx, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462368 /* "Test VEQUG with a random vector" */, 31);
+        _TestUtil.TCASE(__text + 462368 /* "Test VEQUG with a random vector" */, 31);
 
-        _SpiceLib.VEQUG(v_ran, Arg(&_i1, n), v_out);
+        _SpiceLib.VEQUG(v_ran, Arg(&__i1, n), v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VADDG
         //
-        _TestUtil.TCASE(_text + 462400 /* "Test VADDG by adding a zero vector and a random vector" */, 54);
+        _TestUtil.TCASE(__text + 462400 /* "Test VADDG by adding a zero vector and a random vector" */, 54);
 
-        _SpiceLib.VADDG(v_zero, v_ran, Arg(&_i1, n), v_out);
+        _SpiceLib.VADDG(v_zero, v_ran, Arg(&__i1, n), v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462456 /* "Test VADDG by adding an index vector and a random vector" */, 56);
+        _TestUtil.TCASE(__text + 462456 /* "Test VADDG by adding an index vector and a random vector" */, 56);
 
-        _SpiceLib.VADDG(v_indx, v_ran, Arg(&_i1, n), v_out);
+        _SpiceLib.VADDG(v_indx, v_ran, Arg(&__i1, n), v_out);
 
         for (i = 1; i <= n; i += 1)
         {
             v_expt[i - 1] = v_indx[i - 1] + v_ran[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VSUBG
         //
-        _TestUtil.TCASE(_text + 462520 /* "Test VSUBG by subtracting a zero vector from a random vector" */, 60);
+        _TestUtil.TCASE(__text + 462520 /* "Test VSUBG by subtracting a zero vector from a random vector" */, 60);
 
-        _SpiceLib.VSUBG(v_ran, v_zero, Arg(&_i1, n), v_out);
+        _SpiceLib.VSUBG(v_ran, v_zero, Arg(&__i1, n), v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462584 /* "Test VADDG by subtracting an index vector from a random vector" */, 62);
+        _TestUtil.TCASE(__text + 462584 /* "Test VADDG by subtracting an index vector from a random vector" */, 62);
 
-        _SpiceLib.VSUBG(v_ran, v_indx, Arg(&_i1, n), v_out);
+        _SpiceLib.VSUBG(v_ran, v_indx, Arg(&__i1, n), v_out);
 
         for (i = 1; i <= n; i += 1)
         {
             v_expt[i - 1] = v_ran[i - 1] - v_indx[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VDOTG
         //
-        _TestUtil.TCASE(_text + 462648 /* "Test VDOTG with a zero vector and a random vector" */, 49);
+        _TestUtil.TCASE(__text + 462648 /* "Test VDOTG with a zero vector and a random vector" */, 49);
 
-        eval = _SpiceLib.VDOTG(v_zero, v_ran, Arg(&_i1, n));
+        eval = _SpiceLib.VDOTG(v_zero, v_ran, Arg(&__i1, n));
 
         expt = 0.0;
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462704 /* "Test VDOTG with an index vector and a random vector" */, 51);
+        _TestUtil.TCASE(__text + 462704 /* "Test VDOTG with an index vector and a random vector" */, 51);
 
-        eval = _SpiceLib.VDOTG(v_indx, v_ran, Arg(&_i1, n));
+        eval = _SpiceLib.VDOTG(v_indx, v_ran, Arg(&__i1, n));
 
         expt = 0.0;
 
@@ -360,22 +360,22 @@ public unsafe partial class TSpiceMain
             expt = expt + v_indx[i - 1] * v_ran[i - 1];
         }
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tiny), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tiny), ok);
 
         //
         // Cases to test VNORMG
         //
-        _TestUtil.TCASE(_text + 462760 /* "Test VNORMG with a zero vector" */, 30);
+        _TestUtil.TCASE(__text + 462760 /* "Test VNORMG with a zero vector" */, 30);
 
-        eval = _SpiceLib.VNORMG(v_zero, Arg(&_i1, n));
+        eval = _SpiceLib.VNORMG(v_zero, Arg(&__i1, n));
 
         expt = 0.0;
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462792 /* "Test VNORMG with an index vector" */, 32);
+        _TestUtil.TCASE(__text + 462792 /* "Test VNORMG with an index vector" */, 32);
 
-        eval = _SpiceLib.VNORMG(v_indx, Arg(&_i1, n));
+        eval = _SpiceLib.VNORMG(v_indx, Arg(&__i1, n));
 
         dummy = 0.0;
 
@@ -386,200 +386,200 @@ public unsafe partial class TSpiceMain
 
         expt = Math.Sqrt(dummy);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3440 /* "~/" */, 2, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3440 /* "~/" */, 2, &expt, Arg(&__d1, tight), ok);
 
         //
         // Cases to test UNORMG
         //
-        _TestUtil.TCASE(_text + 462832 /* "Test UNORMG with a zero vector" */, 30);
+        _TestUtil.TCASE(__text + 462832 /* "Test UNORMG with a zero vector" */, 30);
 
-        _SpiceLib.UNORMG(v_zero, Arg(&_i1, n), v_out, &vecmag);
+        _SpiceLib.UNORMG(v_zero, Arg(&__i1, n), v_out, &vecmag);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil._CHCKSD_core(_text + 462864 /* "VECMAG" */, 6, &vecmag, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 462864 /* "VECMAG" */, 6, &vecmag, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462872 /* "Test UNORMG with a random vector" */, 32);
+        _TestUtil.TCASE(__text + 462872 /* "Test UNORMG with a random vector" */, 32);
 
-        _SpiceLib.UNORMG(v_ran, Arg(&_i1, n), v_out, &vecmag);
+        _SpiceLib.UNORMG(v_ran, Arg(&__i1, n), v_out, &vecmag);
 
-        expt = _SpiceLib.VNORMG(v_ran, Arg(&_i1, n));
+        expt = _SpiceLib.VNORMG(v_ran, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 462864 /* "VECMAG" */, 6, &vecmag, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 462864 /* "VECMAG" */, 6, &vecmag, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, 0.0), ok);
 
         expt = 1.0;
 
-        dummy = _SpiceLib.VNORMG(v_out, Arg(&_i1, n));
+        dummy = _SpiceLib.VNORMG(v_out, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 280208 /* "DUMMY" */, 5, &dummy, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 280208 /* "DUMMY" */, 5, &dummy, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tight), ok);
 
-        _SpiceLib.VSCLG(&vecmag, v_out, Arg(&_i1, n), v_tmp);
+        _SpiceLib.VSCLG(&vecmag, v_out, Arg(&__i1, n), v_tmp);
 
-        _TestUtil._CHCKAD_core(_text + 462912 /* "V_TMP" */, 5, v_tmp, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 462912 /* "V_TMP" */, 5, v_tmp, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test VHATG
         //
-        _TestUtil.TCASE(_text + 462920 /* "Test VHATG with a zero vector" */, 29);
+        _TestUtil.TCASE(__text + 462920 /* "Test VHATG with a zero vector" */, 29);
 
-        _SpiceLib.VHATG(v_zero, Arg(&_i1, n), v_out);
+        _SpiceLib.VHATG(v_zero, Arg(&__i1, n), v_out);
 
         //
         // VHATG returns a zero vector for a zero vector input.
         //
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462952 /* "Test VHATG with a random vector" */, 31);
+        _TestUtil.TCASE(__text + 462952 /* "Test VHATG with a random vector" */, 31);
 
-        _SpiceLib.VHATG(v_ran, Arg(&_i1, n), v_out);
+        _SpiceLib.VHATG(v_ran, Arg(&__i1, n), v_out);
 
-        eval = _SpiceLib.VNORMG(v_out, Arg(&_i1, n));
+        eval = _SpiceLib.VNORMG(v_out, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         //
         // Cases to test VSCLG
         //
-        _TestUtil.TCASE(_text + 462984 /* "Test VSCLG by scaling an index vector" */, 37);
+        _TestUtil.TCASE(__text + 462984 /* "Test VSCLG by scaling an index vector" */, 37);
 
-        scale = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        scale = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-        _SpiceLib.VSCLG(&scale, v_indx, Arg(&_i1, n), v_out);
+        _SpiceLib.VSCLG(&scale, v_indx, Arg(&__i1, n), v_out);
 
         for (i = 1; i <= n; i += 1)
         {
             v_expt[i - 1] = scale * v_indx[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 463024 /* "Test VSCLG by scaling back to the index vector" */, 46);
+        _TestUtil.TCASE(__text + 463024 /* "Test VSCLG by scaling back to the index vector" */, 46);
 
         scale = 1.0 / scale;
 
-        _SpiceLib.VSCLG(&scale, v_out, Arg(&_i1, n), v_tmp);
+        _SpiceLib.VSCLG(&scale, v_out, Arg(&__i1, n), v_tmp);
 
-        _TestUtil._CHCKAD_core(_text + 462912 /* "V_TMP" */, 5, v_tmp, _text + 3432 /* "~" */, 1, v_indx, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 462912 /* "V_TMP" */, 5, v_tmp, __text + 3432 /* "~" */, 1, v_indx, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test VDISTG
         //
-        _TestUtil.TCASE(_text + 463072 /* "Test VDISTG using the same vector" */, 33);
+        _TestUtil.TCASE(__text + 463072 /* "Test VDISTG using the same vector" */, 33);
 
-        eval = _SpiceLib.VDISTG(v_indx, v_indx, Arg(&_i1, n));
+        eval = _SpiceLib.VDISTG(v_indx, v_indx, Arg(&__i1, n));
 
         //
         // Distance between same vectors should be zero.
         //
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 463112 /* "Test VDISTG using an index vector and a random vector" */, 53);
+        _TestUtil.TCASE(__text + 463112 /* "Test VDISTG using an index vector and a random vector" */, 53);
 
-        eval = _SpiceLib.VDISTG(v_indx, v_ran, Arg(&_i1, n));
+        eval = _SpiceLib.VDISTG(v_indx, v_ran, Arg(&__i1, n));
 
-        _SpiceLib.VSUBG(v_indx, v_ran, Arg(&_i1, n), v_tmp);
+        _SpiceLib.VSUBG(v_indx, v_ran, Arg(&__i1, n), v_tmp);
 
-        expt = _SpiceLib.VNORMG(v_tmp, Arg(&_i1, n));
+        expt = _SpiceLib.VNORMG(v_tmp, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tight), ok);
 
         //
         // Cases to test VRELG
         //
-        _TestUtil.TCASE(_text + 463168 /* "Test VRELG using two zero vectors" */, 33);
+        _TestUtil.TCASE(__text + 463168 /* "Test VRELG using two zero vectors" */, 33);
 
-        eval = _SpiceLib.VRELG(v_zero, v_zero, Arg(&_i1, n));
+        eval = _SpiceLib.VRELG(v_zero, v_zero, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 463208 /* "Test VRELG using an index vector and a random vector" */, 52);
+        _TestUtil.TCASE(__text + 463208 /* "Test VRELG using an index vector and a random vector" */, 52);
 
-        eval = _SpiceLib.VRELG(v_indx, v_ran, Arg(&_i1, n));
+        eval = _SpiceLib.VRELG(v_indx, v_ran, Arg(&__i1, n));
 
-        expt = _SpiceLib.VDISTG(v_indx, v_ran, Arg(&_i1, n)) / Math.Max(_SpiceLib.VNORMG(v_indx, Arg(&_i2, n)), _SpiceLib.VNORMG(v_ran, Arg(&_i3, n)));
+        expt = _SpiceLib.VDISTG(v_indx, v_ran, Arg(&__i1, n)) / Math.Max(_SpiceLib.VNORMG(v_indx, Arg(&__i2, n)), _SpiceLib.VNORMG(v_ran, Arg(&__i3, n)));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VSEPG
         //
-        _TestUtil.TCASE(_text + 463264 /* "Test VSEPG for the angle between a zero vector and a random vector" */, 66);
+        _TestUtil.TCASE(__text + 463264 /* "Test VSEPG for the angle between a zero vector and a random vector" */, 66);
 
-        eval = _SpiceLib.VSEPG(v_zero, v_ran, Arg(&_i1, n));
+        eval = _SpiceLib.VSEPG(v_zero, v_ran, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 463336 /* "Test VSEPG for the angle between a random vector and a zero vector" */, 66);
+        _TestUtil.TCASE(__text + 463336 /* "Test VSEPG for the angle between a random vector and a zero vector" */, 66);
 
-        eval = _SpiceLib.VSEPG(v_ran, v_zero, Arg(&_i1, n));
+        eval = _SpiceLib.VSEPG(v_ran, v_zero, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 463408 /* "Test VSEPG for the angle between two same vectors" */, 49);
+        _TestUtil.TCASE(__text + 463408 /* "Test VSEPG for the angle between two same vectors" */, 49);
 
-        eval = _SpiceLib.VSEPG(v_indx, v_indx, Arg(&_i1, n));
+        eval = _SpiceLib.VSEPG(v_indx, v_indx, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 463464 /* "Test VSEPG for the angle between a random vector and an index vector" */, 68);
+        _TestUtil.TCASE(__text + 463464 /* "Test VSEPG for the angle between a random vector and an index vector" */, 68);
 
-        eval = _SpiceLib.VSEPG(v_indx, v_ran, Arg(&_i1, n));
+        eval = _SpiceLib.VSEPG(v_indx, v_ran, Arg(&__i1, n));
 
-        expt = Math.Acos(_SpiceLib.VDOTG(v_indx, v_ran, Arg(&_i1, n)) / (_SpiceLib.VNORMG(v_indx, Arg(&_i2, n)) * _SpiceLib.VNORMG(v_ran, Arg(&_i3, n))));
+        expt = Math.Acos(_SpiceLib.VDOTG(v_indx, v_ran, Arg(&__i1, n)) / (_SpiceLib.VNORMG(v_indx, Arg(&__i2, n)) * _SpiceLib.VNORMG(v_ran, Arg(&__i3, n))));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tight), ok);
 
         //
         // Cases to test VLCOMG
         //
-        _TestUtil.TCASE(_text + 463536 /* "Test VLCOMG using an index vector and a random vector" */, 53);
+        _TestUtil.TCASE(__text + 463536 /* "Test VLCOMG using an index vector and a random vector" */, 53);
 
-        scale = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-        dummy = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        scale = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+        dummy = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-        _SpiceLib.VLCOMG(Arg(&_i1, n), &scale, v_indx, &dummy, v_ran, v_out);
+        _SpiceLib.VLCOMG(Arg(&__i1, n), &scale, v_indx, &dummy, v_ran, v_out);
 
         for (i = 1; i <= n; i += 1)
         {
             v_expt[i - 1] = scale * v_indx[i - 1] + dummy * v_ran[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 463592 /* "Test VLCOMG using an zero vector and a random vector" */, 52);
+        _TestUtil.TCASE(__text + 463592 /* "Test VLCOMG using an zero vector and a random vector" */, 52);
 
-        scale = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        scale = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-        _SpiceLib.VLCOMG(Arg(&_i1, n), &scale, v_zero, Arg(&_d1, 1.0), v_ran, v_out);
+        _SpiceLib.VLCOMG(Arg(&__i1, n), &scale, v_zero, Arg(&__d1, 1.0), v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VPROJG
         //
-        _TestUtil.TCASE(_text + 463648 /* "Test VPROJG by projecting a random vector to a zero vector" */, 58);
+        _TestUtil.TCASE(__text + 463648 /* "Test VPROJG by projecting a random vector to a zero vector" */, 58);
 
-        _SpiceLib.VPROJG(v_ran, v_zero, Arg(&_i1, n), v_out);
+        _SpiceLib.VPROJG(v_ran, v_zero, Arg(&__i1, n), v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 463712 /* "Test VPROJG by projecting a random vector to an index vector" */, 60);
+        _TestUtil.TCASE(__text + 463712 /* "Test VPROJG by projecting a random vector to an index vector" */, 60);
 
-        _SpiceLib.VPROJG(v_ran, v_indx, Arg(&_i1, n), v_out);
+        _SpiceLib.VPROJG(v_ran, v_indx, Arg(&__i1, n), v_out);
 
         //
         // Compute V_TMP to be the unit vector along V_INDX.
         //
-        _SpiceLib.VHATG(v_indx, Arg(&_i1, n), v_tmp);
+        _SpiceLib.VHATG(v_indx, Arg(&__i1, n), v_tmp);
 
         //
         // Check ( V_RAN DOT V_TMP ) .EQ. ( V_OUT DOT V_TMP ).
         //
-        dummy = _SpiceLib.VDOTG(v_ran, v_tmp, Arg(&_i1, n));
+        dummy = _SpiceLib.VDOTG(v_ran, v_tmp, Arg(&__i1, n));
 
-        eval = _SpiceLib.VDOTG(v_out, v_tmp, Arg(&_i1, n));
+        eval = _SpiceLib.VDOTG(v_out, v_tmp, Arg(&__i1, n));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &dummy, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &dummy, Arg(&__d1, tight), ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -590,14 +590,14 @@ public unsafe partial class TSpiceMain
     private void _F_VECTORG_scoped(int* ok)
     {
         // F_VECTORG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_VECTORG_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

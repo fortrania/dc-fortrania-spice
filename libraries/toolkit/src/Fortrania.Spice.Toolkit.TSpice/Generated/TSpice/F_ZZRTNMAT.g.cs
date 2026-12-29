@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRTNMAT()
     {
-        byte* _state = _stateMemory.Allocate(312);
-        double* z = (double*)(_state + 280);
+        byte* __state = _stateMemory.Allocate(312);
+        double* z = (double*)(__state + 280);
         z[2] = 1.0;
-        _state_F_ZZRTNMAT = _state;
-        return _state;
+        _state_F_ZZRTNMAT = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZRTNMAT ( Test ZZRTNMAT )
@@ -171,30 +171,30 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlatsm = 5;
         const int nlonsm = 8;
         const double epslat = 0.1;
         const double tight = 1E-14;
-        byte* _state = _state_F_ZZRTNMAT;
-        if (_state == null)
+        byte* __state = _state_F_ZZRTNMAT;
+        if (__state == null)
         {
-            _state = _load_F_ZZRTNMAT();
+            __state = _load_F_ZZRTNMAT();
         }
-        byte* title = _state + 0;
-        double* deltla = (double*)(_state + 80);
-        double* deltlo = (double*)(_state + 88);
-        double* m = (double*)(_state + 96);
-        double* lat = (double*)(_state + 168);
-        double* lon = (double*)(_state + 176);
-        double* v = (double*)(_state + 184);
-        double* xm = (double*)(_state + 208);
-        double* z = (double*)(_state + 280);
-        int* nlat = (int*)(_state + 304);
-        int* nlon = (int*)(_state + 308);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* title = __state + 0;
+        double* deltla = (double*)(__state + 80);
+        double* deltlo = (double*)(__state + 88);
+        double* m = (double*)(__state + 96);
+        double* lat = (double*)(__state + 168);
+        double* lon = (double*)(__state + 176);
+        double* v = (double*)(__state + 184);
+        double* xm = (double*)(__state + 208);
+        double* z = (double*)(__state + 280);
+        int* nlat = (int*)(__state + 304);
+        int* nlon = (int*)(__state + 308);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double deltla_value = *deltla;
         double deltlo_value = *deltlo;
@@ -212,7 +212,7 @@ public unsafe partial class TSpiceMain
         *lon = lon_value;
         *nlat = nlat_value;
         *nlon = nlon_value;
-        _TestUtil.TOPEN(_text + 561976 /* "F_ZZRTNMAT" */, 10);
+        _TestUtil.TOPEN(__text + 561976 /* "F_ZZRTNMAT" */, 10);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         lat_value = *lat;
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         *lon = lon_value;
         *nlat = nlat_value;
         *nlon = nlon_value;
-        _TestUtil.TCASE(_text + 561992 /* "Input position is on the Z axis" */, 31);
+        _TestUtil.TCASE(__text + 561992 /* "Input position is on the Z axis" */, 31);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         lat_value = *lat;
@@ -250,7 +250,7 @@ public unsafe partial class TSpiceMain
         *lon = lon_value;
         *nlat = nlat_value;
         *nlon = nlon_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         lat_value = *lat;
@@ -300,17 +300,17 @@ public unsafe partial class TSpiceMain
                 //
                 *lat = lat_value;
                 *lon = lon_value;
-                _SpiceLib.LATREC(Arg(&_d1, 1.0), lon, lat, v);
+                _SpiceLib.LATREC(Arg(&__d1, 1.0), lon, lat, v);
                 lat_value = *lat;
                 lon_value = *lon;
 
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 562024 /* "lat #(deg); lon #(deg); " */, 24);
+                Assign(title, 80, __text + 562024 /* "lat #(deg); lon #(deg); " */, 24);
 
-                _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPR() * lat_value), Arg(&_i1, 3), title, 80);
-                _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPR() * lon_value), Arg(&_i1, 3), title, 80);
+                _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, Arg(&__d1, _SpiceLib.DPR() * lat_value), Arg(&__i1, 3), title, 80);
+                _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, Arg(&__d1, _SpiceLib.DPR() * lon_value), Arg(&__i1, 3), title, 80);
 
                 *deltla = deltla_value;
                 *deltlo = deltlo_value;
@@ -329,14 +329,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Construct the expected matrix.
                 //
-                _SpiceLib.TWOVEC(v, Arg(&_i1, 1), z, Arg(&_i2, 3), xm);
+                _SpiceLib.TWOVEC(v, Arg(&__i1, 1), z, Arg(&__i2, 3), xm);
                 *deltla = deltla_value;
                 *deltlo = deltlo_value;
                 *lat = lat_value;
                 *lon = lon_value;
                 *nlat = nlat_value;
                 *nlon = nlon_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 deltla_value = *deltla;
                 deltlo_value = *deltlo;
                 lat_value = *lat;
@@ -354,7 +354,7 @@ public unsafe partial class TSpiceMain
                 *lon = lon_value;
                 *nlat = nlat_value;
                 *nlon = nlon_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 deltla_value = *deltla;
                 deltlo_value = *deltlo;
                 lat_value = *lat;
@@ -368,7 +368,7 @@ public unsafe partial class TSpiceMain
                 *lon = lon_value;
                 *nlat = nlat_value;
                 *nlon = nlon_value;
-                _TestUtil.CHCKAD(_text + 102104 /* "M" */, 1, m, _text + 3584 /* "~~/" */, 3, xm, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(__text + 102104 /* "M" */, 1, m, __text + 3584 /* "~~/" */, 3, xm, Arg(&__i1, 9), Arg(&__d1, tight), ok);
                 deltla_value = *deltla;
                 deltlo_value = *deltlo;
                 lat_value = *lat;

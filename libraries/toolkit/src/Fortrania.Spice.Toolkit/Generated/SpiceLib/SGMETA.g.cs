@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SGMETA()
     {
-        byte* _state = _stateMemory.Allocate(88);
-        int* lstbeg = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(88);
+        int* lstbeg = (int*)(__state + 4);
         lstbeg[0] = -1;
-        _state_SGMETA = _state;
-        return _state;
+        _state_SGMETA = __state;
+        return __state;
     }
 
     // $Procedure SGMETA ( Generic segments: Fetch meta data value )
@@ -314,30 +314,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nmeta = 17;
         const int mnmeta = 15;
         const int mxmeta = 17;
-        byte* _state = _state_SGMETA;
-        if (_state == null)
+        byte* __state = _state_SGMETA;
+        if (__state == null)
         {
-            _state = _load_SGMETA();
+            __state = _load_SGMETA();
         }
-        int* ioffst = (int*)(_state + 0);
-        int* lstbeg = (int*)(_state + 4);
-        int* lsthan = (int*)(_state + 8);
-        int* meta = (int*)(_state + 12);
-        int* metasz = (int*)(_state + 80);
-        int* nieven = (int*)(_state + 84);
-        byte* _locals = _region.Start + 153472;
+        int* ioffst = (int*)(__state + 0);
+        int* lstbeg = (int*)(__state + 4);
+        int* lsthan = (int*)(__state + 8);
+        int* meta = (int*)(__state + 12);
+        int* metasz = (int*)(__state + 80);
+        int* nieven = (int*)(__state + 84);
+        byte* __locals = _region.Start + 153472;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[152];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[152];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals + 136;
-        double* dtemp = (double*)(_e1 + 0);
-        int* itemp = (int*)(_e1 + 0);
+        byte* __e1 = __locals + 136;
+        double* dtemp = (double*)(__e1 + 0);
+        int* itemp = (int*)(__e1 + 0);
         int ametas = 0;
         int begin = 0;
         int begmta = 0;
@@ -349,8 +349,8 @@ public unsafe partial class SpiceLib
         int ni = 0;
         int niovr2 = 0;
         double dmtasz = 0;
-        double* xmeta = (double*)_locals;
-        int _i1 = 0;
+        double* xmeta = (double*)__locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int mnemon_value = *mnemon;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -388,13 +388,13 @@ public unsafe partial class SpiceLib
             //
             if (nieven_value != 0)
             {
-                MOVED(&descr[ioffst_value - 1], Arg(&_i1, 1), dtemp);
+                MOVED(&descr[ioffst_value - 1], Arg(&__i1, 1), dtemp);
                 begin = itemp[0];
                 end = itemp[1];
             }
             else
             {
-                MOVED(&descr[ioffst_value - 1], Arg(&_i1, 2), dtemp);
+                MOVED(&descr[ioffst_value - 1], Arg(&__i1, 2), dtemp);
                 begin = itemp[1];
                 end = itemp[2];
             }
@@ -413,13 +413,13 @@ public unsafe partial class SpiceLib
                 //
                 if ((mnemon_value <= 0) || ((mnemon_value > metasz_value) && (mnemon_value != nmeta)))
                 {
-                    _CHKIN_core(_text + 102808 /* "SGMETA" */, 6);
+                    _CHKIN_core(__text + 102808 /* "SGMETA" */, 6);
                     *value = -1;
-                    SETMSG(_text + 102816 /* "The item requested, #, is not one of the recognized meta data items associated with this generic segment." */, 105);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, mnemon);
+                    SETMSG(__text + 102816 /* "The item requested, #, is not one of the recognized meta data items associated with this generic segment." */, 105);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, mnemon);
                     mnemon_value = *mnemon;
-                    SIGERR(_text + 102928 /* "SPICE(UNKNOWNMETAITEM)" */, 22);
-                    _CHKOUT_core(_text + 102808 /* "SGMETA" */, 6);
+                    SIGERR(__text + 102928 /* "SPICE(UNKNOWNMETAITEM)" */, 22);
+                    _CHKOUT_core(__text + 102808 /* "SGMETA" */, 6);
                     *ioffst = ioffst_value;
                     *lstbeg = lstbeg_value;
                     *lsthan = lsthan_value;
@@ -449,7 +449,7 @@ public unsafe partial class SpiceLib
         // we need to fetch them.  First check in.
         //
 
-        _CHKIN_core(_text + 102808 /* "SGMETA" */, 6);
+        _CHKIN_core(__text + 102808 /* "SGMETA" */, 6);
 
         if (*handle != lsthan_value)
         {
@@ -457,7 +457,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 102808 /* "SGMETA" */, 6);
+                _CHKOUT_core(__text + 102808 /* "SGMETA" */, 6);
                 *ioffst = ioffst_value;
                 *lstbeg = lstbeg_value;
                 *lsthan = lsthan_value;
@@ -479,13 +479,13 @@ public unsafe partial class SpiceLib
             //
             if (nieven_value != 0)
             {
-                MOVED(&descr[ioffst_value - 1], Arg(&_i1, 1), dtemp);
+                MOVED(&descr[ioffst_value - 1], Arg(&__i1, 1), dtemp);
                 begin = itemp[0];
                 end = itemp[1];
             }
             else
             {
-                MOVED(&descr[ioffst_value - 1], Arg(&_i1, 2), dtemp);
+                MOVED(&descr[ioffst_value - 1], Arg(&__i1, 2), dtemp);
                 begin = itemp[1];
                 end = itemp[2];
             }
@@ -506,7 +506,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 102808 /* "SGMETA" */, 6);
+            _CHKOUT_core(__text + 102808 /* "SGMETA" */, 6);
             *ioffst = ioffst_value;
             *lstbeg = lstbeg_value;
             *lsthan = lsthan_value;
@@ -530,13 +530,13 @@ public unsafe partial class SpiceLib
         if (metasz_value < mnmeta)
         {
             *value = -1;
-            SETMSG(_text + 102952 /* "This segment reports that it has # meta data items. Every generic segment must have at least #." */, 95);
+            SETMSG(__text + 102952 /* "This segment reports that it has # meta data items. Every generic segment must have at least #." */, 95);
             *metasz = metasz_value;
-            _ERRINT_core(_text + 992 /* "#" */, 1, metasz);
+            _ERRINT_core(__text + 992 /* "#" */, 1, metasz);
             metasz_value = *metasz;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mnmeta));
-            SIGERR(_text + 103048 /* "SPICE(INVALIDMETADATA)" */, 22);
-            _CHKOUT_core(_text + 102808 /* "SGMETA" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mnmeta));
+            SIGERR(__text + 103048 /* "SPICE(INVALIDMETADATA)" */, 22);
+            _CHKOUT_core(__text + 102808 /* "SGMETA" */, 6);
             *ioffst = ioffst_value;
             *lstbeg = lstbeg_value;
             *lsthan = lsthan_value;
@@ -587,7 +587,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 102808 /* "SGMETA" */, 6);
+            _CHKOUT_core(__text + 102808 /* "SGMETA" */, 6);
             *ioffst = ioffst_value;
             *lstbeg = lstbeg_value;
             *lsthan = lsthan_value;
@@ -599,8 +599,8 @@ public unsafe partial class SpiceLib
         //
         // Convert all of the meta data values into integers.
         //
-        int _last1 = metasz_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = metasz_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             meta[i - 1] = Nint(xmeta[i - 1]);
         }
@@ -639,11 +639,11 @@ public unsafe partial class SpiceLib
         if ((mnemon_value <= 0) || ((mnemon_value > metasz_value) && (mnemon_value != nmeta)))
         {
             *value = -1;
-            SETMSG(_text + 102816 /* "The item requested, #, is not one of the recognized meta data items associated with this generic segment." */, 105);
-            _ERRINT_core(_text + 992 /* "#" */, 1, mnemon);
+            SETMSG(__text + 102816 /* "The item requested, #, is not one of the recognized meta data items associated with this generic segment." */, 105);
+            _ERRINT_core(__text + 992 /* "#" */, 1, mnemon);
             mnemon_value = *mnemon;
-            SIGERR(_text + 102928 /* "SPICE(UNKNOWNMETAITEM)" */, 22);
-            _CHKOUT_core(_text + 102808 /* "SGMETA" */, 6);
+            SIGERR(__text + 102928 /* "SPICE(UNKNOWNMETAITEM)" */, 22);
+            _CHKOUT_core(__text + 102808 /* "SGMETA" */, 6);
             *ioffst = ioffst_value;
             *lstbeg = lstbeg_value;
             *lsthan = lsthan_value;
@@ -658,7 +658,7 @@ public unsafe partial class SpiceLib
         //
         *value = meta[mnemon_value - 1];
 
-        _CHKOUT_core(_text + 102808 /* "SGMETA" */, 6);
+        _CHKOUT_core(__text + 102808 /* "SGMETA" */, 6);
         *ioffst = ioffst_value;
         *lstbeg = lstbeg_value;
         *lsthan = lsthan_value;
@@ -671,14 +671,14 @@ public unsafe partial class SpiceLib
     private void _SGMETA_scoped(int* handle, double* descr, int* mnemon, int* value)
     {
         // SGMETA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGMETA_core(handle, descr, mnemon, value);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

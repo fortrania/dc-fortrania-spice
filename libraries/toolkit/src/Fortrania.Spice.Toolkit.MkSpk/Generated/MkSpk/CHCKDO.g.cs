@@ -203,17 +203,17 @@ public unsafe partial class MkSpkMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int l = 0;
         int found = 0;
-        byte* _locals = _region.Start + 696;
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* errlin = _locals;
-        int _i1 = 0;
+        byte* errlin = __locals;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -224,18 +224,18 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text /* "CHCKDO" */, 6);
+            _SpiceLib.CHKIN(__text /* "CHCKDO" */, 6);
         }
 
         //
         // Check if EPOCH is present among specified input parameters.
         //
-        if (_SpiceLib.ISRCHI(Arg(&_i1, 1), nparam, param) == 0)
+        if (_SpiceLib.ISRCHI(Arg(&__i1, 1), nparam, param) == 0)
         {
-            _SpiceLib.SETMSG(_text + 8 /* "Set of input data parameters specified in the setup file keyword '#' must contain token '#' designating epoch position in the input data records." */, 145);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, doval, doval_len);
-            _SpiceLib.SIGERR(_text + 184 /* "SPICE(MISSINGEPOCHTOKEN)" */, 24);
+            _SpiceLib.SETMSG(__text + 8 /* "Set of input data parameters specified in the setup file keyword '#' must contain token '#' designating epoch position in the input data records." */, 145);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 168 /* KDATOR = "DATA_ORDER" */, 10);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, doval, doval_len);
+            _SpiceLib.SIGERR(__text + 184 /* "SPICE(MISSINGEPOCHTOKEN)" */, 24);
         }
 
         //
@@ -244,22 +244,22 @@ public unsafe partial class MkSpkMain
         //
         found = 1;
 
-        Assign(errlin, 512, _text + 216 /* "The following token(s) designating input parameter(s) required when input data type is '#' is(are) missing in the value of the setup file keyword '#':" */, 150);
+        Assign(errlin, 512, __text + 216 /* "The following token(s) designating input parameter(s) required when input data type is '#' is(are) missing in the value of the setup file keyword '#':" */, 150);
 
-        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, indtvl_len), _text + 368 /* INELTP = "ELEMENTS" */, 8))
+        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, indtvl_len), __text + 368 /* INELTP = "ELEMENTS" */, 8))
         {
             //
             // Input type is ELEMENTS. Check whether eccentricity,
             // inclination, argument of periapsis and longitude of ascending
             // node are present in the input data.
             //
-            _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, _text + 368 /* INELTP = "ELEMENTS" */, 8, errlin, 512);
-            _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
+            _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, __text + 368 /* INELTP = "ELEMENTS" */, 8, errlin, 512);
+            _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, __text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
 
-            if (_SpiceLib.ISRCHI(Arg(&_i1, 9), nparam, param) == 0)
+            if (_SpiceLib.ISRCHI(Arg(&__i1, 9), nparam, param) == 0)
             {
-                _SpiceLib.INSSUB(errlin, 512, _text + 384 /* " '#'," */, 5, Arg(&_i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
-                _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, doval + 8 * doval_len, doval_len, errlin, 512);
+                _SpiceLib.INSSUB(errlin, 512, __text + 384 /* " '#'," */, 5, Arg(&__i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
+                _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, doval + 8 * doval_len, doval_len, errlin, 512);
                 found = 0;
             }
 
@@ -267,46 +267,46 @@ public unsafe partial class MkSpkMain
             {
                 if (_SpiceLib.ISRCHI(&l, nparam, param) == 0)
                 {
-                    _SpiceLib.INSSUB(errlin, 512, _text + 384 /* " '#'," */, 5, Arg(&_i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
-                    _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
+                    _SpiceLib.INSSUB(errlin, 512, __text + 384 /* " '#'," */, 5, Arg(&__i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
+                    _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
                     found = 0;
                 }
             }
         }
-        else if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, indtvl_len), _text + 392 /* INSTTP = "STATES" */, 6))
+        else if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, indtvl_len), __text + 392 /* INSTTP = "STATES" */, 6))
         {
             //
             // Input type is STATES. Check whether all state vector
             // components are present in the input data.
             //
-            _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, _text + 392 /* INSTTP = "STATES" */, 6, errlin, 512);
-            _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
+            _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, __text + 392 /* INSTTP = "STATES" */, 6, errlin, 512);
+            _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, __text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
 
             for (l = 2; l <= 7; l += 1)
             {
                 if (_SpiceLib.ISRCHI(&l, nparam, param) == 0)
                 {
-                    _SpiceLib.INSSUB(errlin, 512, _text + 384 /* " '#'," */, 5, Arg(&_i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
-                    _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
+                    _SpiceLib.INSSUB(errlin, 512, __text + 384 /* " '#'," */, 5, Arg(&__i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
+                    _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
                     found = 0;
                 }
             }
         }
-        else if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, indtvl_len), _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11))
+        else if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, indtvl_len), __text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11))
         {
             //
             // Input type is EQ_ELEMENTS. Check whether all equinoctial
             // elements are present in the input data.
             //
-            _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11, errlin, 512);
-            _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
+            _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, __text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11, errlin, 512);
+            _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, __text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
 
             for (l = 21; l <= 29; l += 1)
             {
                 if (_SpiceLib.ISRCHI(&l, nparam, param) == 0)
                 {
-                    _SpiceLib.INSSUB(errlin, 512, _text + 384 /* " '#'," */, 5, Arg(&_i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
-                    _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
+                    _SpiceLib.INSSUB(errlin, 512, __text + 384 /* " '#'," */, 5, Arg(&__i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
+                    _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
                     found = 0;
                 }
             }
@@ -319,7 +319,7 @@ public unsafe partial class MkSpkMain
         {
             *(errlin + _SpiceLib.RTRIM(errlin, 512) - 1) = (byte)'.';
             _SpiceLib.SETMSG(errlin, 512);
-            _SpiceLib.SIGERR(_text + 416 /* "SPICE(MISSINGDATAORDERTK)" */, 25);
+            _SpiceLib.SIGERR(__text + 416 /* "SPICE(MISSINGDATAORDERTK)" */, 25);
         }
 
         //
@@ -334,16 +334,16 @@ public unsafe partial class MkSpkMain
             // Output type is 17. Verify if dM/dt, dNOD/dt, dPER/dt
             // exist in input data.
             //
-            Assign(errlin, 512, _text + 448 /* "The following token(s) designating input parameter(s) required when output SPK type is 17 is(are) missing in the value of the setup file keyword '#':" */, 149);
+            Assign(errlin, 512, __text + 448 /* "The following token(s) designating input parameter(s) required when output SPK type is 17 is(are) missing in the value of the setup file keyword '#':" */, 149);
 
-            _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
+            _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, __text + 168 /* KDATOR = "DATA_ORDER" */, 10, errlin, 512);
 
             for (l = 27; l <= 29; l += 1)
             {
                 if (_SpiceLib.ISRCHI(&l, nparam, param) == 0)
                 {
-                    _SpiceLib.INSSUB(errlin, 512, _text + 384 /* " '#'," */, 5, Arg(&_i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
-                    _SpiceLib.REPMC(errlin, 512, _text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
+                    _SpiceLib.INSSUB(errlin, 512, __text + 384 /* " '#'," */, 5, Arg(&__i1, _SpiceLib.RTRIM(errlin, 512) + 1), errlin, 512);
+                    _SpiceLib.REPMC(errlin, 512, __text + 160 /* "#" */, 1, doval + (l - 1) * doval_len, doval_len, errlin, 512);
                     found = 0;
                 }
             }
@@ -356,10 +356,10 @@ public unsafe partial class MkSpkMain
         {
             *(errlin + _SpiceLib.RTRIM(errlin, 512) - 1) = (byte)'.';
             _SpiceLib.SETMSG(errlin, 512);
-            _SpiceLib.SIGERR(_text + 416 /* "SPICE(MISSINGDATAORDERTK)" */, 25);
+            _SpiceLib.SIGERR(__text + 416 /* "SPICE(MISSINGDATAORDERTK)" */, 25);
         }
 
-        _SpiceLib.CHKOUT(_text /* "CHCKDO" */, 6);
+        _SpiceLib.CHKOUT(__text /* "CHCKDO" */, 6);
 
         return;
     }
@@ -368,14 +368,14 @@ public unsafe partial class MkSpkMain
     private void _CHCKDO_scoped(byte* indtvl, int indtvl_len, int* outtvl, int* param, int* nparam, byte* doval, int doval_len)
     {
         // CHCKDO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKDO_core(indtvl, indtvl_len, outtvl, param, nparam, doval, doval_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

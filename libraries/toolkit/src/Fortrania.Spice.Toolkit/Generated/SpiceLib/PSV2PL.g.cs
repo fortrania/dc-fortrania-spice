@@ -246,14 +246,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 17280;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 17280;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* tmpvec = (double*)_locals;
+        double* tmpvec = (double*)__locals;
 
         //
         // This routine checks in only if an error is discovered.
@@ -271,10 +271,10 @@ public unsafe partial class SpiceLib
 
         if (VZERO(&plane[0]))
         {
-            _CHKIN_core(_text + 95664 /* "PSV2PL" */, 6);
-            SETMSG(_text + 95672 /* "Spanning vectors are parallel." */, 30);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 95664 /* "PSV2PL" */, 6);
+            _CHKIN_core(__text + 95664 /* "PSV2PL" */, 6);
+            SETMSG(__text + 95672 /* "Spanning vectors are parallel." */, 30);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 95664 /* "PSV2PL" */, 6);
             return;
         }
 
@@ -303,14 +303,14 @@ public unsafe partial class SpiceLib
     private void _PSV2PL_scoped(double* point, double* span1, double* span2, double* plane)
     {
         // PSV2PL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PSV2PL_core(point, span1, span2, plane);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

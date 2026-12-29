@@ -220,7 +220,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int free = 0;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -235,12 +235,12 @@ public unsafe partial class SpiceLib
         //
         if (size_value < 1)
         {
-            CHKIN(_text + 83296 /* "LNKINI" */, 6);
-            SETMSG(_text + 83304 /* "A linked list cannot have # nodes." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, size);
+            CHKIN(__text + 83296 /* "LNKINI" */, 6);
+            SETMSG(__text + 83304 /* "A linked list cannot have # nodes." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, size);
             size_value = *size;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 83296 /* "LNKINI" */, 6);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 83296 /* "LNKINI" */, 6);
             return;
         }
 
@@ -270,8 +270,8 @@ public unsafe partial class SpiceLib
         // pointer is zero.  All of the backward pointers contain the value
         // FREE.
         //
-        int _last1 = size_value - 1;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = size_value - 1;
+        for (i = 1; i <= __last1; i += 1)
         {
             pool[i * 2 + 10] = i + 1;
             pool[i * 2 + 11] = free;

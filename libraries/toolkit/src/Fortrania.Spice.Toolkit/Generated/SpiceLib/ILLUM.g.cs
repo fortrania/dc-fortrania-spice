@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ILLUM()
     {
-        byte* _state = _stateMemory.Allocate(112);
-        int* first = (int*)(_state + 108);
+        byte* __state = _stateMemory.Allocate(112);
+        int* first = (int*)(__state + 108);
         first[0] = 1;
-        _state_ILLUM = _state;
-        return _state;
+        _state_ILLUM = __state;
+        return __state;
     }
 
     // $Procedure ILLUM ( Illumination angles )
@@ -719,45 +719,45 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sun = 10;
-        byte* _state = _state_ILLUM;
-        if (_state == null)
+        byte* __state = _state_ILLUM;
+        if (__state == null)
         {
-            _state = _load_ILLUM();
+            __state = _load_ILLUM();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svtarg = _state + 8;
-        int* svtcde = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* svctr2 = (int*)(_state + 52);
-        byte* svobsr = _state + 64;
-        int* svobsc = (int*)(_state + 100);
-        int* svfnd2 = (int*)(_state + 104);
-        int* first = (int*)(_state + 108);
-        byte* _locals = _region.Start;
+        int* svctr1 = (int*)(__state + 0);
+        byte* svtarg = __state + 8;
+        int* svtcde = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* svctr2 = (int*)(__state + 52);
+        byte* svobsr = __state + 64;
+        int* svobsc = (int*)(__state + 100);
+        int* svfnd2 = (int*)(__state + 104);
+        int* first = (int*)(__state + 108);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* frname = _locals + 240;
+        byte* frname = __locals + 240;
         double lt = 0;
         double lts = 0;
-        double* normal = (double*)_locals;
-        double* obsvec = (double*)(_locals + 24);
-        double* offobs = (double*)(_locals + 48);
-        double* offsun = (double*)(_locals + 72);
-        double* radii = (double*)(_locals + 96);
-        double* sstate = (double*)(_locals + 120);
-        double* sunvec = (double*)(_locals + 168);
+        double* normal = (double*)__locals;
+        double* obsvec = (double*)(__locals + 24);
+        double* offobs = (double*)(__locals + 48);
+        double* offsun = (double*)(__locals + 72);
+        double* radii = (double*)(__locals + 96);
+        double* sstate = (double*)(__locals + 120);
+        double* sunvec = (double*)(__locals + 168);
         double tepoch = 0;
-        double* tstate = (double*)(_locals + 192);
+        double* tstate = (double*)(__locals + 192);
         int frcode = 0;
         int obscde = 0;
         int trgcde = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -771,7 +771,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 68960 /* "ILLUM" */, 5);
+            _CHKIN_core(__text + 68960 /* "ILLUM" */, 5);
         }
 
         //
@@ -795,10 +795,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 68960 /* "ILLUM" */, 5);
+            SETMSG(__text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 68960 /* "ILLUM" */, 5);
             *first = first_value;
             return;
         }
@@ -807,10 +807,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 68960 /* "ILLUM" */, 5);
+            SETMSG(__text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 68960 /* "ILLUM" */, 5);
             *first = first_value;
             return;
         }
@@ -820,11 +820,11 @@ public unsafe partial class SpiceLib
         //
         if (trgcde == obscde)
         {
-            SETMSG(_text + 72424 /* "Target is #; observer is #." */, 27);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 68960 /* "ILLUM" */, 5);
+            SETMSG(__text + 72424 /* "Target is #; observer is #." */, 27);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 68960 /* "ILLUM" */, 5);
             *first = first_value;
             return;
         }
@@ -838,10 +838,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 72488 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 68960 /* "ILLUM" */, 5);
+            SETMSG(__text + 72488 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 68960 /* "ILLUM" */, 5);
             *first = first_value;
             return;
         }
@@ -856,7 +856,7 @@ public unsafe partial class SpiceLib
         //
         // Determine the epoch to be used in computing the target-Sun vector.
         //
-        if (EQSTR(abcorr, abcorr_len, _text + 54808 /* "NONE" */, 4))
+        if (EQSTR(abcorr, abcorr_len, __text + 54808 /* "NONE" */, 4))
         {
             tepoch = *et;
         }
@@ -869,7 +869,7 @@ public unsafe partial class SpiceLib
         // Find the body-fixed state of the Sun as seen from the target at
         // TEPOCH.
         //
-        SPKEZ(Arg(&_i1, sun), &tepoch, frname, 80, abcorr, abcorr_len, &trgcde, sstate, &lts);
+        SPKEZ(Arg(&__i1, sun), &tepoch, frname, 80, abcorr, abcorr_len, &trgcde, sstate, &lts);
 
         //
         // Grab the position portions of the states (the first three
@@ -899,7 +899,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 68960 /* "ILLUM" */, 5);
+            _CHKOUT_core(__text + 68960 /* "ILLUM" */, 5);
             *first = first_value;
             return;
         }
@@ -914,7 +914,7 @@ public unsafe partial class SpiceLib
         *solar = _VSEP_core(normal, offsun);
         *emissn = _VSEP_core(normal, offobs);
 
-        _CHKOUT_core(_text + 68960 /* "ILLUM" */, 5);
+        _CHKOUT_core(__text + 68960 /* "ILLUM" */, 5);
         *first = first_value;
         return;
     }
@@ -923,14 +923,14 @@ public unsafe partial class SpiceLib
     private void _ILLUM_scoped(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
     {
         // ILLUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ILLUM_core(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -245,7 +245,7 @@ public unsafe partial class DskBriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int head = 0;
         int i = 0;
         int j = 0;
@@ -264,25 +264,25 @@ public unsafe partial class DskBriefMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 3504 /* "GRPSEG" */, 6);
+        _SpiceLib.CHKIN(__text + 3504 /* "GRPSEG" */, 6);
 
         if (*n < 1)
         {
-            _SpiceLib.SETMSG(_text + 3512 /* "Number of segments is #; must be at least 1." */, 44);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, n);
-            _SpiceLib.SIGERR(_text + 3560 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+            _SpiceLib.SETMSG(__text + 3512 /* "Number of segments is #; must be at least 1." */, 44);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, n);
+            _SpiceLib.SIGERR(__text + 3560 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
             *ng = ng_value;
             return;
         }
 
         if (*mxpool < *n)
         {
-            _SpiceLib.SETMSG(_text + 3584 /* "Pool size is #; must be at least #." */, 35);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, mxpool);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, n);
-            _SpiceLib.SIGERR(_text + 1488 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+            _SpiceLib.SETMSG(__text + 3584 /* "Pool size is #; must be at least #." */, 35);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, mxpool);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, n);
+            _SpiceLib.SIGERR(__text + 1488 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
             *ng = ng_value;
             return;
         }
@@ -295,11 +295,11 @@ public unsafe partial class DskBriefMain
             // the group count can't exceed N. We simply catch clearly
             // invalid values here.
             //
-            _SpiceLib.SETMSG(_text + 3624 /* "Group array size is #; must be at least 1." */, 42);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, mxgrp);
+            _SpiceLib.SETMSG(__text + 3624 /* "Group array size is #; must be at least 1." */, 42);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, mxgrp);
             mxgrp_value = *mxgrp;
-            _SpiceLib.SIGERR(_text + 3672 /* "SPICE(INVALIDSIZE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+            _SpiceLib.SIGERR(__text + 3672 /* "SPICE(INVALIDSIZE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
             *ng = ng_value;
             return;
         }
@@ -312,15 +312,15 @@ public unsafe partial class DskBriefMain
         //
         // Initialize the time match flags.
         //
-        int _last1 = mxgrp_value;
+        int __last1 = mxgrp_value;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (_last1 >= LongRun)
+        if (__last1 >= LongRun)
         {
-            i = FillElements(segtm, _last1, 1);
+            i = FillElements(segtm, __last1, 1);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 segtm[i - 1] = 1;
             }
@@ -341,8 +341,8 @@ public unsafe partial class DskBriefMain
         // group. Otherwise, the segment becomes the first member of
         // a new group.
         //
-        int _last2 = *n;
-        for (i = 2; i <= _last2; i += 1)
+        int __last2 = *n;
+        for (i = 2; i <= __last2; i += 1)
         {
             //
             // Compare the Ith segment to the first segment
@@ -391,7 +391,7 @@ public unsafe partial class DskBriefMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+                    _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
                     *ng = ng_value;
                     return;
                 }
@@ -409,7 +409,7 @@ public unsafe partial class DskBriefMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+                    _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
                     *ng = ng_value;
                     return;
                 }
@@ -426,11 +426,11 @@ public unsafe partial class DskBriefMain
                 //
                 if (ng_value == mxgrp_value)
                 {
-                    _SpiceLib.SETMSG(_text + 3696 /* "Size of group array is #; cannot add new element." */, 49);
-                    _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, mxgrp);
+                    _SpiceLib.SETMSG(__text + 3696 /* "Size of group array is #; cannot add new element." */, 49);
+                    _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, mxgrp);
                     mxgrp_value = *mxgrp;
-                    _SpiceLib.SIGERR(_text + 1488 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-                    _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+                    _SpiceLib.SIGERR(__text + 1488 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                    _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
                     *ng = ng_value;
                     return;
                 }
@@ -439,7 +439,7 @@ public unsafe partial class DskBriefMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+                    _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
                     *ng = ng_value;
                     return;
                 }
@@ -455,7 +455,7 @@ public unsafe partial class DskBriefMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 3504 /* "GRPSEG" */, 6);
+        _SpiceLib.CHKOUT(__text + 3504 /* "GRPSEG" */, 6);
         *ng = ng_value;
         return;
     }

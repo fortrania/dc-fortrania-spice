@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPK14()
     {
-        byte* _state = _stateMemory.Allocate(1536768);
-        double* dscepc = (double*)(_state + 1536360);
-        double* chbr14 = (double*)(_state + 80976);
+        byte* __state = _stateMemory.Allocate(1536768);
+        double* dscepc = (double*)(__state + 1536360);
+        double* chbr14 = (double*)(__state + 80976);
         dscepc[0] = 100.0;
         dscepc[1] = 200.0;
         dscepc[2] = 300.0;
@@ -121,8 +121,8 @@ public unsafe partial class TSpiceMain
         chbr14[77] = 4.0601;
         chbr14[78] = 4.0602;
         chbr14[79] = 4.0603;
-        _state_F_SPK14 = _state;
-        return _state;
+        _state_F_SPK14 = __state;
+        return __state;
     }
 
     // $Procedure F_SPK14 ( SPK type 14 tests )
@@ -270,7 +270,7 @@ public unsafe partial class TSpiceMain
         //    n
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nchbrc = 4;
         const int chbdeg = 2;
         const double tight = 1E-11;
@@ -278,43 +278,43 @@ public unsafe partial class TSpiceMain
         const int ni = 6;
         const int nepoch = 5;
         const int bign = 10101;
-        byte* _state = _state_F_SPK14;
-        if (_state == null)
+        byte* __state = _state_F_SPK14;
+        if (__state == null)
         {
-            _state = _load_F_SPK14();
+            __state = _load_F_SPK14();
         }
-        byte* segid = _state + 0;
-        byte* segid2 = _state + 64;
-        byte* xref = _state + 128;
-        double* beplst = (double*)(_state + 160);
-        double* chbr14 = (double*)(_state + 80976);
-        double* chbcfb = (double*)(_state + 81616);
-        double* chbcff = (double*)(_state + 1536160);
-        double* dc = (double*)(_state + 1536304);
-        double* descr = (double*)(_state + 1536320);
-        double* dscepc = (double*)(_state + 1536360);
-        double* et = (double*)(_state + 1536400);
-        double* intlen = (double*)(_state + 1536408);
-        double* lt = (double*)(_state + 1536416);
-        double* midpt = (double*)(_state + 1536424);
-        double* packet = (double*)(_state + 1536432);
-        double* radius = (double*)(_state + 1536592);
-        double* state = (double*)(_state + 1536600);
-        double* theta = (double*)(_state + 1536648);
-        double* xstate = (double*)(_state + 1536656);
-        int* handle = (int*)(_state + 1536704);
-        int* i = (int*)(_state + 1536708);
-        int* ic = (int*)(_state + 1536712);
-        int* j = (int*)(_state + 1536736);
-        int* k = (int*)(_state + 1536740);
-        int* newh = (int*)(_state + 1536748);
-        int* paksiz = (int*)(_state + 1536752);
-        int* xbody = (int*)(_state + 1536756);
-        int* xcentr = (int*)(_state + 1536760);
-        int* found = (int*)(_state + 1536764);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* segid = __state + 0;
+        byte* segid2 = __state + 64;
+        byte* xref = __state + 128;
+        double* beplst = (double*)(__state + 160);
+        double* chbr14 = (double*)(__state + 80976);
+        double* chbcfb = (double*)(__state + 81616);
+        double* chbcff = (double*)(__state + 1536160);
+        double* dc = (double*)(__state + 1536304);
+        double* descr = (double*)(__state + 1536320);
+        double* dscepc = (double*)(__state + 1536360);
+        double* et = (double*)(__state + 1536400);
+        double* intlen = (double*)(__state + 1536408);
+        double* lt = (double*)(__state + 1536416);
+        double* midpt = (double*)(__state + 1536424);
+        double* packet = (double*)(__state + 1536432);
+        double* radius = (double*)(__state + 1536592);
+        double* state = (double*)(__state + 1536600);
+        double* theta = (double*)(__state + 1536648);
+        double* xstate = (double*)(__state + 1536656);
+        int* handle = (int*)(__state + 1536704);
+        int* i = (int*)(__state + 1536708);
+        int* ic = (int*)(__state + 1536712);
+        int* j = (int*)(__state + 1536736);
+        int* k = (int*)(__state + 1536740);
+        int* newh = (int*)(__state + 1536748);
+        int* paksiz = (int*)(__state + 1536752);
+        int* xbody = (int*)(__state + 1536756);
+        int* xcentr = (int*)(__state + 1536760);
+        int* found = (int*)(__state + 1536764);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         static double t(int n, double theta) => Math.Cos(n * Math.Acos(Math.Min(1.0, Math.Max(-1.0, theta))));
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double et_value = *et;
@@ -333,7 +333,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TOPEN(_text + 341984 /* "F_SPK14" */, 7);
+        _TestUtil.TOPEN(__text + 341984 /* "F_SPK14" */, 7);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -350,7 +350,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 100784 /* "Setup" */, 5);
+        _TestUtil.TCASE(__text + 100784 /* "Setup" */, 5);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -368,7 +368,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 329008 /* "Bad coefficient set count." */, 26);
+        _TestUtil.TCASE(__text + 329008 /* "Bad coefficient set count." */, 26);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -397,16 +397,16 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        if (_SpiceLib.EXISTS(_text + 341992 /* BSP14E = "test14err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 341992 /* BSP14E = "test14err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 341992 /* BSP14E = "test14err.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 341992 /* BSP14E = "test14err.bsp" */, 13);
             *et = et_value;
             *intlen = intlen_value;
             *midpt = midpt_value;
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -415,14 +415,14 @@ public unsafe partial class TSpiceMain
             k_value = *k;
         }
 
-        _SpiceLib.SPKOPN(_text + 341992 /* BSP14E = "test14err.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
+        _SpiceLib.SPKOPN(__text + 341992 /* BSP14E = "test14err.bsp" */, 13, __text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&__i1, 4), handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -432,10 +432,10 @@ public unsafe partial class TSpiceMain
 
         *xbody = 301;
         *xcentr = 3;
-        Assign(xref, 32, _text /* "J2000" */, 5);
-        Assign(segid, 60, _text + 342040 /* "SPK Type 14 test segment" */, 24);
+        Assign(xref, 32, __text /* "J2000" */, 5);
+        Assign(segid, 60, __text + 342040 /* "SPK Type 14 test segment" */, 24);
 
-        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &dscepc[0], &dscepc[4], Arg(&_i1, -1));
+        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &dscepc[0], &dscepc[4], Arg(&__i1, -1));
 
         *et = et_value;
         *intlen = intlen_value;
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 342072 /* "SPICE(INVALIDARGUMENT)" */, 22, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -460,7 +460,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 329168 /* "Invalid reference frame." */, 24);
+        _TestUtil.TCASE(__text + 329168 /* "Invalid reference frame." */, 24);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -468,7 +468,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, _text + 82304 /* "SPUD" */, 4, &dscepc[0], &dscepc[4], Arg(&_i1, nchbrc));
+        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, __text + 82304 /* "SPUD" */, 4, &dscepc[0], &dscepc[4], Arg(&__i1, nchbrc));
 
         *et = et_value;
         *intlen = intlen_value;
@@ -476,7 +476,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -493,7 +493,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 329200 /* "Descriptor times out of order." */, 30);
+        _TestUtil.TCASE(__text + 329200 /* "Descriptor times out of order." */, 30);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -501,7 +501,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &dscepc[4], &dscepc[0], Arg(&_i1, nchbrc));
+        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &dscepc[4], &dscepc[0], Arg(&__i1, nchbrc));
 
         *et = et_value;
         *intlen = intlen_value;
@@ -509,7 +509,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -528,7 +528,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -545,7 +545,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 342096 /* "Test SPK14a, SPK14b, SPK14c: write small segment." */, 49);
+        _TestUtil.TCASE(__text + 342096 /* "Test SPK14a, SPK14b, SPK14c: write small segment." */, 49);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -555,29 +555,29 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 342152 /* "SPK type 14 test segment" */, 24);
+        Assign(segid, 60, __text + 342152 /* "SPK type 14 test segment" */, 24);
 
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 342184 /* BSP14 = "test14.bsp" */, 10))
+        if (_SpiceLib.EXISTS(__text + 342184 /* BSP14 = "test14.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 342184 /* BSP14 = "test14.bsp" */, 10);
+            _SpiceLib.DELFIL(__text + 342184 /* BSP14 = "test14.bsp" */, 10);
         }
 
-        _SpiceLib.SPKOPN(_text + 342184 /* BSP14 = "test14.bsp" */, 10, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
+        _SpiceLib.SPKOPN(__text + 342184 /* BSP14 = "test14.bsp" */, 10, __text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&__i1, 4), handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -591,7 +591,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin the segment.
         //
-        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &dscepc[0], &dscepc[4], Arg(&_i1, chbdeg));
+        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &dscepc[0], &dscepc[4], Arg(&__i1, chbdeg));
 
         *et = et_value;
         *intlen = intlen_value;
@@ -599,7 +599,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -610,14 +610,14 @@ public unsafe partial class TSpiceMain
         //
         // Add data.
         //
-        _SpiceLib.SPK14A(handle, Arg(&_i1, nchbrc), chbr14, dscepc);
+        _SpiceLib.SPK14A(handle, Arg(&__i1, nchbrc), chbr14, dscepc);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -635,7 +635,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -653,7 +653,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -670,7 +670,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 342200 /* "Test SPKR014, SPKE014: read small segment." */, 42);
+        _TestUtil.TCASE(__text + 342200 /* "Test SPKR014, SPKE014: read small segment." */, 42);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -681,14 +681,14 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 342184 /* BSP14 = "test14.bsp" */, 10, handle);
+        _SpiceLib.SPKLEF(__text + 342184 /* BSP14 = "test14.bsp" */, 10, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -720,7 +720,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -757,7 +757,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 342248 /* "type 14 position" */, 16, state, _text + 3432 /* "~" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 342248 /* "type 14 position" */, 16, state, __text + 3432 /* "~" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -771,7 +771,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 342272 /* "type 14 velocity" */, 16, &state[3], _text + 3432 /* "~" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 342272 /* "type 14 velocity" */, 16, &state[3], __text + 3432 /* "~" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -790,7 +790,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -807,7 +807,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 342296 /* "Test SPKS14: write new file having a segment created by subsetting small segment from BSP14." */, 92);
+        _TestUtil.TCASE(__text + 342296 /* "Test SPKS14: write new file having a segment created by subsetting small segment from BSP14." */, 92);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -817,29 +817,29 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 342392 /* "SPK type 14 test subset segment" */, 31);
+        Assign(segid, 60, __text + 342392 /* "SPK type 14 test subset segment" */, 31);
 
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 342424 /* BSP14S = "test14sub.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 342424 /* BSP14S = "test14sub.bsp" */, 13);
         }
 
-        _SpiceLib.SPKOPN(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 0), newh);
+        _SpiceLib.SPKOPN(__text + 342424 /* BSP14S = "test14sub.bsp" */, 13, __text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&__i1, 0), newh);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -850,14 +850,14 @@ public unsafe partial class TSpiceMain
         //
         // Open SPK14 and extract segment descriptor and ID of first segment.
         //
-        _SpiceLib.DAFOPR(_text + 342184 /* BSP14 = "test14.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(__text + 342184 /* BSP14 = "test14.bsp" */, 10, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -872,7 +872,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -887,7 +887,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -902,7 +902,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -917,7 +917,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -938,7 +938,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -956,7 +956,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -974,7 +974,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -991,7 +991,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 342440 /* "Test SPKS14: check descriptor bounds on subsetted file." */, 55);
+        _TestUtil.TCASE(__text + 342440 /* "Test SPKS14: check descriptor bounds on subsetted file." */, 55);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1003,14 +1003,14 @@ public unsafe partial class TSpiceMain
         // Open SPK14S and extract segment descriptor and ID of first
         // segment.
         //
-        _SpiceLib.DAFOPR(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 342424 /* BSP14S = "test14sub.bsp" */, 13, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1025,7 +1025,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1040,7 +1040,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1055,7 +1055,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1063,14 +1063,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1089,7 +1089,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSD(_text + 329736 /* "Segment start" */, 13, &dc[0], _text + 1192 /* "=" */, 1, &dscepc[1], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 329736 /* "Segment start" */, 13, &dc[0], __text + 1192 /* "=" */, 1, &dscepc[1], Arg(&__d1, 0.0), ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1102,7 +1102,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSD(_text + 329752 /* "Segment end" */, 11, &dc[1], _text + 1192 /* "=" */, 1, &dscepc[*i - 1], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 329752 /* "Segment end" */, 11, &dc[1], __text + 1192 /* "=" */, 1, &dscepc[*i - 1], Arg(&__d1, 0.0), ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1117,7 +1117,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1134,7 +1134,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 342496 /* "Test SPKS14: read states from subsetted file." */, 45);
+        _TestUtil.TCASE(__text + 342496 /* "Test SPKS14: read states from subsetted file." */, 45);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1145,14 +1145,14 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13, handle);
+        _SpiceLib.SPKLEF(__text + 342424 /* BSP14S = "test14sub.bsp" */, 13, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1162,7 +1162,7 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
         intlen_value = dscepc[1] - dscepc[0];
 
         //
@@ -1187,7 +1187,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -1224,7 +1224,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 342248 /* "type 14 position" */, 16, state, _text + 3432 /* "~" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 342248 /* "type 14 position" */, 16, state, __text + 3432 /* "~" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -1238,7 +1238,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 342272 /* "type 14 velocity" */, 16, &state[3], _text + 3432 /* "~" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 342272 /* "type 14 velocity" */, 16, &state[3], __text + 3432 /* "~" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -1257,7 +1257,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1274,7 +1274,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 342544 /* "SPKR14/SPKE14 test:  create a large segment with multiple directories." */, 70);
+        _TestUtil.TCASE(__text + 342544 /* "SPKR14/SPKE14 test:  create a large segment with multiple directories." */, 70);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1313,29 +1313,29 @@ public unsafe partial class TSpiceMain
 
         *xbody = 14;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 342616 /* "SPK type 14 big test segment" */, 28);
+        Assign(segid, 60, __text + 342616 /* "SPK type 14 big test segment" */, 28);
 
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 342648 /* BSP14B = "test14big.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 342648 /* BSP14B = "test14big.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 342648 /* BSP14B = "test14big.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 342648 /* BSP14B = "test14big.bsp" */, 13);
         }
 
-        _SpiceLib.SPKOPN(_text + 342648 /* BSP14B = "test14big.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 342648 /* BSP14B = "test14big.bsp" */, 13, __text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&__i1, 0), handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1345,7 +1345,7 @@ public unsafe partial class TSpiceMain
 
         // Begin the segment.
         //
-        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &beplst[0], &beplst[10101], Arg(&_i1, chbdeg));
+        _SpiceLib.SPK14B(handle, segid, 60, xbody, xcentr, xref, 32, &beplst[0], &beplst[10101], Arg(&__i1, chbdeg));
 
         *et = et_value;
         *intlen = intlen_value;
@@ -1353,7 +1353,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1374,16 +1374,16 @@ public unsafe partial class TSpiceMain
             packet[0] = midpt_value;
             packet[1] = radius_value;
 
-            _SpiceLib.MOVED(&chbcfb[*i * 18 - 18], Arg(&_i1, 6 * (chbdeg + 1)), &packet[2]);
+            _SpiceLib.MOVED(&chbcfb[*i * 18 - 18], Arg(&__i1, 6 * (chbdeg + 1)), &packet[2]);
 
-            _SpiceLib.SPK14A(handle, Arg(&_i1, 1), packet, &beplst[*i - 1]);
+            _SpiceLib.SPK14A(handle, Arg(&__i1, 1), packet, &beplst[*i - 1]);
             *et = et_value;
             *intlen = intlen_value;
             *midpt = midpt_value;
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -1402,7 +1402,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1420,7 +1420,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1437,7 +1437,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 342664 /* "Test SPKR14, SPKE14: read states from large file." */, 49);
+        _TestUtil.TCASE(__text + 342664 /* "Test SPKR14, SPKE14: read states from large file." */, 49);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1448,14 +1448,14 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 342648 /* BSP14B = "test14big.bsp" */, 13, handle);
+        _SpiceLib.SPKLEF(__text + 342648 /* BSP14B = "test14big.bsp" */, 13, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1465,7 +1465,7 @@ public unsafe partial class TSpiceMain
 
         *xbody = 14;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
         intlen_value = beplst[1] - beplst[0];
 
         //
@@ -1490,7 +1490,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -1527,7 +1527,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 342248 /* "type 14 position" */, 16, state, _text + 3432 /* "~" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 342248 /* "type 14 position" */, 16, state, __text + 3432 /* "~" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -1541,7 +1541,7 @@ public unsafe partial class TSpiceMain
             *radius = radius_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 342272 /* "type 14 velocity" */, 16, &state[3], _text + 3432 /* "~" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 342272 /* "type 14 velocity" */, 16, &state[3], __text + 3432 /* "~" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             intlen_value = *intlen;
             midpt_value = *midpt;
@@ -1560,7 +1560,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1577,7 +1577,7 @@ public unsafe partial class TSpiceMain
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 329984 /* "Deleting SPK files at clean-up time." */, 36);
+        _TestUtil.TCASE(__text + 329984 /* "Deleting SPK files at clean-up time." */, 36);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1588,14 +1588,14 @@ public unsafe partial class TSpiceMain
         //
         // Clean up the SPK files.
         //
-        _SpiceLib.DELFIL(_text + 342184 /* BSP14 = "test14.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 342184 /* BSP14 = "test14.bsp" */, 10);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1603,14 +1603,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 341992 /* BSP14E = "test14err.bsp" */, 13);
+        _SpiceLib.DELFIL(__text + 341992 /* BSP14E = "test14err.bsp" */, 13);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1618,14 +1618,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13);
+        _SpiceLib.DELFIL(__text + 342424 /* BSP14S = "test14sub.bsp" */, 13);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;
@@ -1633,14 +1633,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 342648 /* BSP14B = "test14big.bsp" */, 13);
+        _SpiceLib.DELFIL(__text + 342648 /* BSP14B = "test14big.bsp" */, 13);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
         *radius = radius_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         intlen_value = *intlen;
         midpt_value = *midpt;

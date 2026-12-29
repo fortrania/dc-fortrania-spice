@@ -292,7 +292,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dskdsz = 24;
         const int dladsz = 8;
         int avail = 0;
@@ -300,7 +300,7 @@ public unsafe partial class SpiceLib
         int j = 0;
         int nbtdel = 0;
         int nstdel = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int needed_value = *needed;
         int btnbod_value = *btnbod;
@@ -312,19 +312,19 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 165160 /* "ZZDSKSBR" */, 8);
+        CHKIN(__text + 165160 /* "ZZDSKSBR" */, 8);
 
         if (needed_value > *stsize)
         {
             //
             // There's not enough room in the entire segment table.
             //
-            SETMSG(_text + 165176 /* "Size of segment table is #; number of entries requested is #. The segment table is supposed to be declared with sufficient size to accommodate all loaded DSK segments." */, 167);
-            ERRINT(_text + 992 /* "#" */, 1, stsize);
-            ERRINT(_text + 992 /* "#" */, 1, needed);
+            SETMSG(__text + 165176 /* "Size of segment table is #; number of entries requested is #. The segment table is supposed to be declared with sufficient size to accommodate all loaded DSK segments." */, 167);
+            ERRINT(__text + 992 /* "#" */, 1, stsize);
+            ERRINT(__text + 992 /* "#" */, 1, needed);
             needed_value = *needed;
-            SIGERR(_text + 165344 /* "SPICE(SEGTABLETOOSMALL)" */, 23);
-            CHKOUT(_text + 165160 /* "ZZDSKSBR" */, 8);
+            SIGERR(__text + 165344 /* "SPICE(SEGTABLETOOSMALL)" */, 23);
+            CHKOUT(__text + 165160 /* "ZZDSKSBR" */, 8);
             *btnbod = btnbod_value;
             *stfree = stfree_value;
             return;
@@ -335,10 +335,10 @@ public unsafe partial class SpiceLib
         //
         if (*maxbod < 1)
         {
-            SETMSG(_text + 165368 /* "Body table size must be at least 1 but is #." */, 44);
-            ERRINT(_text + 992 /* "#" */, 1, maxbod);
-            SIGERR(_text + 165416 /* "SPICE(INVALIDTABLESIZE)" */, 23);
-            CHKOUT(_text + 165160 /* "ZZDSKSBR" */, 8);
+            SETMSG(__text + 165368 /* "Body table size must be at least 1 but is #." */, 44);
+            ERRINT(__text + 992 /* "#" */, 1, maxbod);
+            SIGERR(__text + 165416 /* "SPICE(INVALIDTABLESIZE)" */, 23);
+            CHKOUT(__text + 165160 /* "ZZDSKSBR" */, 8);
             *btnbod = btnbod_value;
             *stfree = stfree_value;
             return;
@@ -379,12 +379,12 @@ public unsafe partial class SpiceLib
             //
             if (avail < needed_value)
             {
-                SETMSG(_text + 165440 /* "The requested number of segment entries is #; the size STSIZE of the input segment  table is #. This error should have been trapped before this point." */, 150);
-                ERRINT(_text + 992 /* "#" */, 1, needed);
+                SETMSG(__text + 165440 /* "The requested number of segment entries is #; the size STSIZE of the input segment  table is #. This error should have been trapped before this point." */, 150);
+                ERRINT(__text + 992 /* "#" */, 1, needed);
                 needed_value = *needed;
-                ERRINT(_text + 992 /* "#" */, 1, stsize);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                CHKOUT(_text + 165160 /* "ZZDSKSBR" */, 8);
+                ERRINT(__text + 992 /* "#" */, 1, stsize);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                CHKOUT(__text + 165160 /* "ZZDSKSBR" */, 8);
                 *btnbod = btnbod_value;
                 *stfree = stfree_value;
                 return;
@@ -405,8 +405,8 @@ public unsafe partial class SpiceLib
                 //
                 // Shift the body table and update the body table pointers.
                 //
-                int _last1 = btnbod_value;
-                for (i = nbtdel + 1; i <= _last1; i += 1)
+                int __last1 = btnbod_value;
+                for (i = nbtdel + 1; i <= __last1; i += 1)
                 {
                     j = i - nbtdel;
                     btbody[j - 1] = btbody[i - 1];
@@ -423,16 +423,16 @@ public unsafe partial class SpiceLib
                 // Shift the segment table entries forward by NSTDEL to make
                 // room at the rear of the table.
                 //
-                int _last2 = stfree_value - 1;
-                for (i = nstdel + 1; i <= _last2; i += 1)
+                int __last2 = stfree_value - 1;
+                for (i = nstdel + 1; i <= __last2; i += 1)
                 {
                     j = i - nstdel;
                     sthan[j - 1] = sthan[i - 1];
 
-                    MOVED(&stdscr[i * 24 - 24], Arg(&_i1, dskdsz), &stdscr[j * 24 - 24]);
-                    MOVEI(&stdlad[i * 8 - 8], Arg(&_i1, dladsz), &stdlad[j * 8 - 8]);
-                    MOVED(&stoff[i * 3 - 3], Arg(&_i1, 3), &stoff[j * 3 - 3]);
-                    MOVED(&stctr[i * 3 - 3], Arg(&_i1, 3), &stctr[j * 3 - 3]);
+                    MOVED(&stdscr[i * 24 - 24], Arg(&__i1, dskdsz), &stdscr[j * 24 - 24]);
+                    MOVEI(&stdlad[i * 8 - 8], Arg(&__i1, dladsz), &stdlad[j * 8 - 8]);
+                    MOVED(&stoff[i * 3 - 3], Arg(&__i1, 3), &stoff[j * 3 - 3]);
+                    MOVED(&stctr[i * 3 - 3], Arg(&__i1, 3), &stctr[j * 3 - 3]);
 
                     strad[j - 1] = strad[i - 1];
                 }
@@ -441,7 +441,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 165160 /* "ZZDSKSBR" */, 8);
+        CHKOUT(__text + 165160 /* "ZZDSKSBR" */, 8);
         *btnbod = btnbod_value;
         *stfree = stfree_value;
         return;

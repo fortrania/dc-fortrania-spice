@@ -166,25 +166,25 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 98;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 16;
+        byte* __large = _region.Start + 16;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[7840];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[7840];
+            __large = __largeOnStack;
         }
-        byte* sclkbf = _large;
+        byte* sclkbf = __large;
         int i = 0;
         int unit = 0;
         int r = 0;
-        byte* _s1 = _locals;
+        byte* __s1 = __locals;
 
         //
         // The first order of business is to wipe out any existing
@@ -197,104 +197,104 @@ public unsafe partial class TestUtil
         // our test SCLK file.
         //
 
-        Assign(sclkbf, 80, _text + 23288 /* "TEST SPICE SCLK Kernel " */, 23);
-        Assign(sclkbf + 1 * 80, 80, _text + 23312 /* "------------------------------------------- ------------- " */, 58);
-        Assign(sclkbf + 2 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 3 * 80, 80, _text + 23376 /* "This file contains the data necessary for converting from " */, 58);
-        Assign(sclkbf + 4 * 80, 80, _text + 23440 /* "ET to ticks for the fictional spacecraft -9999.  It is produced " */, 64);
-        Assign(sclkbf + 5 * 80, 80, _text + 204264 /* "by the Test Utility routine ZZTSTSCLK. " */, 39);
-        Assign(sclkbf + 6 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 7 * 80, 80, _text + 23552 /* "This SCLK kernel is intended to be used with the test CK file " */, 62);
-        Assign(sclkbf + 8 * 80, 80, _text + 23616 /* "produced by that same routine.  The internal file name of the " */, 62);
-        Assign(sclkbf + 9 * 80, 80, _text + 23680 /* "test C-Kernel is ZZ-TEST-CK-ZZ.  It contains a single type 03 " */, 62);
-        Assign(sclkbf + 10 * 80, 80, _text + 23744 /* "segment. " */, 9);
-        Assign(sclkbf + 11 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 12 * 80, 80, _text + 23760 /* "This fictional clock begins a 1 JAN 1980 00:00:00 ET and continues " */, 67);
-        Assign(sclkbf + 13 * 80, 80, _text + 23832 /* "for 1 billion seconds.  (i.e. until 2011 SEP 9, 01:46:40.000 ET ). " */, 67);
-        Assign(sclkbf + 14 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 15 * 80, 80, _text + 23904 /* "This is intended for test purposes only and can be easily rebuilt " */, 66);
-        Assign(sclkbf + 16 * 80, 80, _text + 204304 /* "by calling the routine ZZTSTSCLK. " */, 34);
-        Assign(sclkbf + 17 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 18 * 80, 80, _text + 24008 /* "If you have any questions about this file that these comments don't " */, 68);
-        Assign(sclkbf + 19 * 80, 80, _text + 24080 /* "answer, contact Bill Taber at NAIF. " */, 36);
-        Assign(sclkbf + 20 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 21 * 80, 80, _text + 24120 /* "(818) 354-4279 " */, 15);
-        Assign(sclkbf + 22 * 80, 80, _text + 24136 /* "btaber@spice.jpl.nasa.gov " */, 26);
-        Assign(sclkbf + 23 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 24 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 25 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 26 * 80, 80, _text + 24168 /* "Implementation notes " */, 21);
-        Assign(sclkbf + 27 * 80, 80, _text + 24192 /* "-------------------------------------------------------- " */, 57);
-        Assign(sclkbf + 28 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 29 * 80, 80, _text + 24256 /* "This SCLK file is constructed so that the valid SCLK strings " */, 61);
-        Assign(sclkbf + 30 * 80, 80, _text + 24320 /* "are simply the number of TDB seconds that have passed " */, 54);
-        Assign(sclkbf + 31 * 80, 80, _text + 24376 /* "since the Ephemeris epoch 1 Jan 1980 00:00:00 " */, 46);
-        Assign(sclkbf + 32 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 33 * 80, 80, _text + 24424 /* "So that 1/ 288929292.82017  simply represents the epoch that occurs " */, 68);
-        Assign(sclkbf + 34 * 80, 80, _text + 24496 /* "288929292.82017 TDB seconds past the ET epoch 1 Jan 1980. " */, 58);
-        Assign(sclkbf + 35 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 36 * 80, 80, _text + 24560 /* "For all time, the clock runs at the same rate as TDB. There is only " */, 68);
-        Assign(sclkbf + 37 * 80, 80, _text + 24632 /* "one partition for this clock. " */, 30);
-        Assign(sclkbf + 38 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 39 * 80, 80, _text + 24664 /* "You must load this file into the kernel pool before using any of the " */, 69);
-        Assign(sclkbf + 40 * 80, 80, _text + 24736 /* "SPICELIB SCLK routines. The code fragment " */, 42);
-        Assign(sclkbf + 41 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 42 * 80, 80, _text + 204344 /* "CALL FURNSH ( < name of this file > ) " */, 38);
-        Assign(sclkbf + 43 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 44 * 80, 80, _text + 24824 /* "performs this task. To convert between ET and UTC, you will also need " */, 70);
-        Assign(sclkbf + 45 * 80, 80, _text + 204384 /* "to load a leapseconds kernel. The additional call to FURNSH, " */, 61);
-        Assign(sclkbf + 46 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 47 * 80, 80, _text + 204448 /* "CALL FURNSH ( < name of your leapsecond file > ) " */, 49);
-        Assign(sclkbf + 48 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 49 * 80, 80, _text + 25016 /* "will accomplish this. Note that you must supply the actual names of " */, 68);
-        Assign(sclkbf + 50 * 80, 80, _text + 204504 /* "the files used on your system as arguments to FURNSH. Because the file " */, 71);
-        Assign(sclkbf + 51 * 80, 80, _text + 25160 /* "names are system dependent, we do not list them here. " */, 54);
-        Assign(sclkbf + 52 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 53 * 80, 80, _text + 25216 /* "For more information, consult your SPICELIB required reading files. " */, 68);
-        Assign(sclkbf + 54 * 80, 80, _text + 25288 /* "The following areas are covered: " */, 33);
-        Assign(sclkbf + 55 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 56 * 80, 80, _text + 25328 /* "SCLK system                     SCLK required reading " */, 54);
-        Assign(sclkbf + 57 * 80, 80, _text + 25384 /* "Time systems and conversion     TIME required reading " */, 54);
-        Assign(sclkbf + 58 * 80, 80, _text + 25440 /* "Kernel pool                     KERNEL required reading " */, 56);
-        Assign(sclkbf + 59 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 60 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 61 * 80, 80, _text + 25504 /* "Kernel data " */, 12);
-        Assign(sclkbf + 62 * 80, 80, _text + 24192 /* "-------------------------------------------------------- " */, 57);
-        Assign(sclkbf + 63 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 64 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 65 * 80, 80, BEGDAT(_s1, 16), 16);
-        Assign(sclkbf + 66 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 67 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 68 * 80, 80, _text + 25520 /* "SCLK_KERNEL_ID                = ( @28-OCT-1994        ) " */, 56);
-        Assign(sclkbf + 69 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 70 * 80, 80, _text + 25584 /* "SCLK_DATA_TYPE_9              = ( 1 ) " */, 38);
-        Assign(sclkbf + 71 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 72 * 80, 80, _text + 25624 /* "SCLK01_TIME_SYSTEM_9          = ( 1 ) " */, 38);
-        Assign(sclkbf + 73 * 80, 80, _text + 25664 /* "SCLK01_N_FIELDS_9             = ( 2 ) " */, 38);
-        Assign(sclkbf + 74 * 80, 80, _text + 25704 /* "SCLK01_MODULI_9               = ( 1000000000     10000 ) " */, 57);
-        Assign(sclkbf + 75 * 80, 80, _text + 25768 /* "SCLK01_OFFSETS_9              = ( 0         0 ) " */, 48);
-        Assign(sclkbf + 76 * 80, 80, _text + 25824 /* "SCLK01_OUTPUT_DELIM_9         = ( 1 ) " */, 38);
-        Assign(sclkbf + 77 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 78 * 80, 80, _text + 25864 /* "SCLK_PARTITION_START_9        = ( 0.0000000000000E+00 ) " */, 56);
-        Assign(sclkbf + 79 * 80, 80, _text + 25928 /* "SCLK_PARTITION_END_9          = ( 1.00000000E+14      ) " */, 56);
-        Assign(sclkbf + 80 * 80, 80, _text + 25992 /* "SCLK01_COEFFICIENTS_9         = ( 0.00000000E+00 " */, 49);
-        Assign(sclkbf + 81 * 80, 80, _text + 26048 /* "@01-JAN-1980-00:00:00.000 " */, 26);
-        Assign(sclkbf + 82 * 80, 80, _text + 26080 /* "1  ) " */, 5);
-        Assign(sclkbf + 83 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 84 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 85 * 80, 80, _text + 26088 /* "DELTET/DELTA_T_A       =   32.184 " */, 34);
-        Assign(sclkbf + 86 * 80, 80, _text + 26128 /* "DELTET/K               =    1.657D-3 " */, 37);
-        Assign(sclkbf + 87 * 80, 80, _text + 26168 /* "DELTET/EB              =    1.671D-2 " */, 37);
-        Assign(sclkbf + 88 * 80, 80, _text + 26208 /* "DELTET/M               = (  6.239996D0 1.99096871D-7 ) " */, 55);
-        Assign(sclkbf + 89 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 90 * 80, 80, _text + 26264 /* "CK_-9999_SCLK          =   -9 " */, 30);
-        Assign(sclkbf + 91 * 80, 80, _text + 26296 /* "CK_-9999_SPK           =   -9 " */, 30);
-        Assign(sclkbf + 92 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 93 * 80, 80, _text + 26328 /* "CK_-10000_SCLK         =   -9 " */, 30);
-        Assign(sclkbf + 94 * 80, 80, _text + 26360 /* "CK_-10000_SPK          =   -9 " */, 30);
-        Assign(sclkbf + 95 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(sclkbf + 96 * 80, 80, _text + 26392 /* "CK_-10001_SCLK         =   -9 " */, 30);
-        Assign(sclkbf + 97 * 80, 80, _text + 26424 /* "CK_-10001_SPK          =   -9 " */, 30);
+        Assign(sclkbf, 80, __text + 23288 /* "TEST SPICE SCLK Kernel " */, 23);
+        Assign(sclkbf + 1 * 80, 80, __text + 23312 /* "------------------------------------------- ------------- " */, 58);
+        Assign(sclkbf + 2 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 3 * 80, 80, __text + 23376 /* "This file contains the data necessary for converting from " */, 58);
+        Assign(sclkbf + 4 * 80, 80, __text + 23440 /* "ET to ticks for the fictional spacecraft -9999.  It is produced " */, 64);
+        Assign(sclkbf + 5 * 80, 80, __text + 204264 /* "by the Test Utility routine ZZTSTSCLK. " */, 39);
+        Assign(sclkbf + 6 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 7 * 80, 80, __text + 23552 /* "This SCLK kernel is intended to be used with the test CK file " */, 62);
+        Assign(sclkbf + 8 * 80, 80, __text + 23616 /* "produced by that same routine.  The internal file name of the " */, 62);
+        Assign(sclkbf + 9 * 80, 80, __text + 23680 /* "test C-Kernel is ZZ-TEST-CK-ZZ.  It contains a single type 03 " */, 62);
+        Assign(sclkbf + 10 * 80, 80, __text + 23744 /* "segment. " */, 9);
+        Assign(sclkbf + 11 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 12 * 80, 80, __text + 23760 /* "This fictional clock begins a 1 JAN 1980 00:00:00 ET and continues " */, 67);
+        Assign(sclkbf + 13 * 80, 80, __text + 23832 /* "for 1 billion seconds.  (i.e. until 2011 SEP 9, 01:46:40.000 ET ). " */, 67);
+        Assign(sclkbf + 14 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 15 * 80, 80, __text + 23904 /* "This is intended for test purposes only and can be easily rebuilt " */, 66);
+        Assign(sclkbf + 16 * 80, 80, __text + 204304 /* "by calling the routine ZZTSTSCLK. " */, 34);
+        Assign(sclkbf + 17 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 18 * 80, 80, __text + 24008 /* "If you have any questions about this file that these comments don't " */, 68);
+        Assign(sclkbf + 19 * 80, 80, __text + 24080 /* "answer, contact Bill Taber at NAIF. " */, 36);
+        Assign(sclkbf + 20 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 21 * 80, 80, __text + 24120 /* "(818) 354-4279 " */, 15);
+        Assign(sclkbf + 22 * 80, 80, __text + 24136 /* "btaber@spice.jpl.nasa.gov " */, 26);
+        Assign(sclkbf + 23 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 24 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 25 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 26 * 80, 80, __text + 24168 /* "Implementation notes " */, 21);
+        Assign(sclkbf + 27 * 80, 80, __text + 24192 /* "-------------------------------------------------------- " */, 57);
+        Assign(sclkbf + 28 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 29 * 80, 80, __text + 24256 /* "This SCLK file is constructed so that the valid SCLK strings " */, 61);
+        Assign(sclkbf + 30 * 80, 80, __text + 24320 /* "are simply the number of TDB seconds that have passed " */, 54);
+        Assign(sclkbf + 31 * 80, 80, __text + 24376 /* "since the Ephemeris epoch 1 Jan 1980 00:00:00 " */, 46);
+        Assign(sclkbf + 32 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 33 * 80, 80, __text + 24424 /* "So that 1/ 288929292.82017  simply represents the epoch that occurs " */, 68);
+        Assign(sclkbf + 34 * 80, 80, __text + 24496 /* "288929292.82017 TDB seconds past the ET epoch 1 Jan 1980. " */, 58);
+        Assign(sclkbf + 35 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 36 * 80, 80, __text + 24560 /* "For all time, the clock runs at the same rate as TDB. There is only " */, 68);
+        Assign(sclkbf + 37 * 80, 80, __text + 24632 /* "one partition for this clock. " */, 30);
+        Assign(sclkbf + 38 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 39 * 80, 80, __text + 24664 /* "You must load this file into the kernel pool before using any of the " */, 69);
+        Assign(sclkbf + 40 * 80, 80, __text + 24736 /* "SPICELIB SCLK routines. The code fragment " */, 42);
+        Assign(sclkbf + 41 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 42 * 80, 80, __text + 204344 /* "CALL FURNSH ( < name of this file > ) " */, 38);
+        Assign(sclkbf + 43 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 44 * 80, 80, __text + 24824 /* "performs this task. To convert between ET and UTC, you will also need " */, 70);
+        Assign(sclkbf + 45 * 80, 80, __text + 204384 /* "to load a leapseconds kernel. The additional call to FURNSH, " */, 61);
+        Assign(sclkbf + 46 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 47 * 80, 80, __text + 204448 /* "CALL FURNSH ( < name of your leapsecond file > ) " */, 49);
+        Assign(sclkbf + 48 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 49 * 80, 80, __text + 25016 /* "will accomplish this. Note that you must supply the actual names of " */, 68);
+        Assign(sclkbf + 50 * 80, 80, __text + 204504 /* "the files used on your system as arguments to FURNSH. Because the file " */, 71);
+        Assign(sclkbf + 51 * 80, 80, __text + 25160 /* "names are system dependent, we do not list them here. " */, 54);
+        Assign(sclkbf + 52 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 53 * 80, 80, __text + 25216 /* "For more information, consult your SPICELIB required reading files. " */, 68);
+        Assign(sclkbf + 54 * 80, 80, __text + 25288 /* "The following areas are covered: " */, 33);
+        Assign(sclkbf + 55 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 56 * 80, 80, __text + 25328 /* "SCLK system                     SCLK required reading " */, 54);
+        Assign(sclkbf + 57 * 80, 80, __text + 25384 /* "Time systems and conversion     TIME required reading " */, 54);
+        Assign(sclkbf + 58 * 80, 80, __text + 25440 /* "Kernel pool                     KERNEL required reading " */, 56);
+        Assign(sclkbf + 59 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 60 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 61 * 80, 80, __text + 25504 /* "Kernel data " */, 12);
+        Assign(sclkbf + 62 * 80, 80, __text + 24192 /* "-------------------------------------------------------- " */, 57);
+        Assign(sclkbf + 63 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 64 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 65 * 80, 80, BEGDAT(__s1, 16), 16);
+        Assign(sclkbf + 66 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 67 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 68 * 80, 80, __text + 25520 /* "SCLK_KERNEL_ID                = ( @28-OCT-1994        ) " */, 56);
+        Assign(sclkbf + 69 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 70 * 80, 80, __text + 25584 /* "SCLK_DATA_TYPE_9              = ( 1 ) " */, 38);
+        Assign(sclkbf + 71 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 72 * 80, 80, __text + 25624 /* "SCLK01_TIME_SYSTEM_9          = ( 1 ) " */, 38);
+        Assign(sclkbf + 73 * 80, 80, __text + 25664 /* "SCLK01_N_FIELDS_9             = ( 2 ) " */, 38);
+        Assign(sclkbf + 74 * 80, 80, __text + 25704 /* "SCLK01_MODULI_9               = ( 1000000000     10000 ) " */, 57);
+        Assign(sclkbf + 75 * 80, 80, __text + 25768 /* "SCLK01_OFFSETS_9              = ( 0         0 ) " */, 48);
+        Assign(sclkbf + 76 * 80, 80, __text + 25824 /* "SCLK01_OUTPUT_DELIM_9         = ( 1 ) " */, 38);
+        Assign(sclkbf + 77 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 78 * 80, 80, __text + 25864 /* "SCLK_PARTITION_START_9        = ( 0.0000000000000E+00 ) " */, 56);
+        Assign(sclkbf + 79 * 80, 80, __text + 25928 /* "SCLK_PARTITION_END_9          = ( 1.00000000E+14      ) " */, 56);
+        Assign(sclkbf + 80 * 80, 80, __text + 25992 /* "SCLK01_COEFFICIENTS_9         = ( 0.00000000E+00 " */, 49);
+        Assign(sclkbf + 81 * 80, 80, __text + 26048 /* "@01-JAN-1980-00:00:00.000 " */, 26);
+        Assign(sclkbf + 82 * 80, 80, __text + 26080 /* "1  ) " */, 5);
+        Assign(sclkbf + 83 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 84 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 85 * 80, 80, __text + 26088 /* "DELTET/DELTA_T_A       =   32.184 " */, 34);
+        Assign(sclkbf + 86 * 80, 80, __text + 26128 /* "DELTET/K               =    1.657D-3 " */, 37);
+        Assign(sclkbf + 87 * 80, 80, __text + 26168 /* "DELTET/EB              =    1.671D-2 " */, 37);
+        Assign(sclkbf + 88 * 80, 80, __text + 26208 /* "DELTET/M               = (  6.239996D0 1.99096871D-7 ) " */, 55);
+        Assign(sclkbf + 89 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 90 * 80, 80, __text + 26264 /* "CK_-9999_SCLK          =   -9 " */, 30);
+        Assign(sclkbf + 91 * 80, 80, __text + 26296 /* "CK_-9999_SPK           =   -9 " */, 30);
+        Assign(sclkbf + 92 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 93 * 80, 80, __text + 26328 /* "CK_-10000_SCLK         =   -9 " */, 30);
+        Assign(sclkbf + 94 * 80, 80, __text + 26360 /* "CK_-10000_SPK          =   -9 " */, 30);
+        Assign(sclkbf + 95 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(sclkbf + 96 * 80, 80, __text + 26392 /* "CK_-10001_SCLK         =   -9 " */, 30);
+        Assign(sclkbf + 97 * 80, 80, __text + 26424 /* "CK_-10001_SPK          =   -9 " */, 30);
 
         //
         // Create the SCLK kernel.
@@ -304,9 +304,9 @@ public unsafe partial class TestUtil
         for (i = 1; i <= nlines; i += 1)
         {
             r = _SpiceLib.RTRIM(sclkbf + (i - 1) * 80, 80);
-            var _writer1 = _io.BeginListWrite(ProgramUnits.ZZTSTSCLK.Value, unit);
-            _writer1.Write(sclkbf + (i - 1) * 80, r);
-            _io.Require(_writer1.End());
+            var __writer1 = _io.BeginListWrite(ProgramUnits.ZZTSTSCLK.Value, unit);
+            __writer1.Write(sclkbf + (i - 1) * 80, r);
+            _io.Require(__writer1.End());
         }
 
         _io.Require(_io.Close(ProgramUnits.ZZTSTSCLK.Value, unit));
@@ -318,14 +318,14 @@ public unsafe partial class TestUtil
     private void _ZZTSTSCLK_scoped(byte* sclknm, int sclknm_len)
     {
         // ZZTSTSCLK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZTSTSCLK_core(sclknm, sclknm_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

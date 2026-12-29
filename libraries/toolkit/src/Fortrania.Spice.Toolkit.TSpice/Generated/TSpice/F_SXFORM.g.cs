@@ -102,35 +102,35 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 56;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2760];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2760];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3784;
+        byte* __large = _region.Start + 3784;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4480];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4480];
+            __large = __largeOnStack;
         }
-        byte* lines = _large;
-        byte* name = _locals + 1896;
-        byte* namei = _locals + 2664;
-        byte* namej = _locals + 2696;
-        double* eform = (double*)_locals;
+        byte* lines = __large;
+        byte* name = __locals + 1896;
+        byte* namei = __locals + 2664;
+        byte* namej = __locals + 2696;
+        double* eform = (double*)__locals;
         double et = 0;
-        double* rot = (double*)(_locals + 288);
-        double* tsipm = (double*)(_locals + 360);
-        double* temp = (double*)(_locals + 648);
-        double* temp1 = (double*)(_locals + 936);
-        double* tspmi = (double*)(_locals + 1224);
-        double* xform = (double*)(_locals + 1512);
+        double* rot = (double*)(__locals + 288);
+        double* tsipm = (double*)(__locals + 360);
+        double* temp = (double*)(__locals + 648);
+        double* temp1 = (double*)(__locals + 936);
+        double* tspmi = (double*)(__locals + 1224);
+        double* xform = (double*)(__locals + 1512);
         int handle = 0;
         int i = 0;
-        int* idcode = (int*)(_locals + 1800);
+        int* idcode = (int*)(__locals + 1800);
         int idi = 0;
         int idj = 0;
         int j = 0;
@@ -138,72 +138,72 @@ public unsafe partial class TSpiceMain
         int l = 0;
         int phnx = 0;
         int topo = 0;
-        byte* _s1 = _locals + 2728;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        Assign(lines, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 1 * 80, 80, _text + 295720 /* "This is a test kernel for the fictional instrument TST_PHEONIX" */, 62);
-        Assign(lines + 2 * 80, 80, _text + 184520 /* "on board the fictional spacecraft PHEONIX. A C-kernel for" */, 57);
-        Assign(lines + 3 * 80, 80, _text + 184584 /* "the platform on which TST_PHEONIX is mounted can be generated" */, 61);
-        Assign(lines + 4 * 80, 80, _text + 184648 /* "by calling the test utility TSTCK3." */, 35);
-        Assign(lines + 5 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 6 * 80, 80, _text + 184688 /* "This kernel describes only the orientation attributes of the" */, 60);
-        Assign(lines + 7 * 80, 80, _text + 184752 /* "TST_PHOENIX instrument." */, 23);
-        Assign(lines + 8 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 9 * 80, 80, _text + 184776 /* "This kernel is intended only for test purposes.  It is primarily" */, 64);
-        Assign(lines + 10 * 80, 80, _text + 295784 /* "useful for testing the TK-frames data fetching routines" */, 55);
-        Assign(lines + 11 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 12 * 80, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(lines + 13 * 80, 80, _text + 295840 /* "TKFRAME_-111111_SPEC              = 'MATRIX'" */, 44);
-        Assign(lines + 14 * 80, 80, _text + 295888 /* "TKFRAME_-111111_RELATIVE =  'PHOENIX'" */, 37);
-        Assign(lines + 15 * 80, 80, _text + 295928 /* "TKFRAME_-111111_MATRIX   = ( 0.48" */, 33);
-        Assign(lines + 16 * 80, 80, _text + 295968 /* "0.60" */, 4);
-        Assign(lines + 17 * 80, 80, _text + 295976 /* "0.64" */, 4);
-        Assign(lines + 18 * 80, 80, _text + 295984 /* "-0.8" */, 4);
-        Assign(lines + 19 * 80, 80, _text + 295992 /* "0.0" */, 3);
-        Assign(lines + 20 * 80, 80, _text + 296000 /* "0.6" */, 3);
-        Assign(lines + 21 * 80, 80, _text + 296008 /* "0.36" */, 4);
-        Assign(lines + 22 * 80, 80, _text + 296016 /* "-0.80" */, 5);
-        Assign(lines + 23 * 80, 80, _text + 296024 /* "0.48 )" */, 6);
-        Assign(lines + 24 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 25 * 80, 80, _text + 296032 /* "TKFRAME_-399999_SPEC              = 'ANGLES'" */, 44);
-        Assign(lines + 26 * 80, 80, _text + 296080 /* "TKFRAME_-399999_RELATIVE          = 'IAU_EARTH'" */, 47);
-        Assign(lines + 27 * 80, 80, _text + 296128 /* "TKFRAME_-399999_AXES              = ( 3, 2, 3 )" */, 47);
-        Assign(lines + 28 * 80, 80, _text + 296176 /* "TKFRAME_-399999_ANGLES            = ( 90, 56.1829, -118.0 )" */, 59);
-        Assign(lines + 29 * 80, 80, _text + 296240 /* "TKFRAME_-399999_UNITS             = 'DEGREES'" */, 45);
-        Assign(lines + 30 * 80, 80, _TestUtil.BEGTXT(_s1, 32), 32);
-        Assign(lines + 31 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 32 * 80, 80, _text + 184888 /* "Next we need to supply the various bits of frame identification for" */, 67);
-        Assign(lines + 33 * 80, 80, _text + 184960 /* "this instrument." */, 16);
-        Assign(lines + 34 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 35 * 80, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(lines + 36 * 80, 80, _text + 184984 /* "FRAME_-399999_CLASS    =  4" */, 27);
-        Assign(lines + 37 * 80, 80, _text + 185016 /* "FRAME_-399999_CENTER   =  399" */, 29);
-        Assign(lines + 38 * 80, 80, _text + 185048 /* "FRAME_-399999_CLASS_ID = -399999" */, 32);
-        Assign(lines + 39 * 80, 80, _text + 185088 /* "FRAME_-399999_NAME     = 'TOPOCENTRIC'" */, 38);
-        Assign(lines + 40 * 80, 80, _text + 185128 /* "FRAME_TOPOCENTRIC      = -399999" */, 32);
-        Assign(lines + 41 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 42 * 80, 80, _text + 185168 /* "FRAME_-111111_CLASS    =  4" */, 27);
-        Assign(lines + 43 * 80, 80, _text + 185200 /* "FRAME_-111111_CENTER   = -9" */, 27);
-        Assign(lines + 44 * 80, 80, _text + 185232 /* "FRAME_-111111_CLASS_ID = -111111" */, 32);
-        Assign(lines + 45 * 80, 80, _text + 185272 /* "FRAME_-111111_NAME     = 'TST-PHOENIX'" */, 38);
-        Assign(lines + 46 * 80, 80, _text + 185312 /* "FRAME_TST-PHOENIX      = -111111" */, 32);
-        Assign(lines + 47 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 48 * 80, 80, _text + 185352 /* "FRAME_-9999_CLASS      =  3" */, 27);
-        Assign(lines + 49 * 80, 80, _text + 185384 /* "FRAME_-9999_CENTER     = -9" */, 27);
-        Assign(lines + 50 * 80, 80, _text + 185416 /* "FRAME_-9999_CLASS_ID   = -9999" */, 30);
-        Assign(lines + 51 * 80, 80, _text + 185448 /* "FRAME_-9999_NAME       = 'PHOENIX'" */, 34);
-        Assign(lines + 52 * 80, 80, _text + 185488 /* "FRAME_PHOENIX          = -9999" */, 30);
-        Assign(lines + 53 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 54 * 80, 80, _text + 185520 /* "CK_-9999_SCLK          =  -9" */, 28);
-        Assign(lines + 55 * 80, 80, _text + 185552 /* "CK_-9999_SPK           =  -9" */, 28);
+        byte* __s1 = __locals + 2728;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        Assign(lines, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 1 * 80, 80, __text + 295720 /* "This is a test kernel for the fictional instrument TST_PHEONIX" */, 62);
+        Assign(lines + 2 * 80, 80, __text + 184520 /* "on board the fictional spacecraft PHEONIX. A C-kernel for" */, 57);
+        Assign(lines + 3 * 80, 80, __text + 184584 /* "the platform on which TST_PHEONIX is mounted can be generated" */, 61);
+        Assign(lines + 4 * 80, 80, __text + 184648 /* "by calling the test utility TSTCK3." */, 35);
+        Assign(lines + 5 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 6 * 80, 80, __text + 184688 /* "This kernel describes only the orientation attributes of the" */, 60);
+        Assign(lines + 7 * 80, 80, __text + 184752 /* "TST_PHOENIX instrument." */, 23);
+        Assign(lines + 8 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 9 * 80, 80, __text + 184776 /* "This kernel is intended only for test purposes.  It is primarily" */, 64);
+        Assign(lines + 10 * 80, 80, __text + 295784 /* "useful for testing the TK-frames data fetching routines" */, 55);
+        Assign(lines + 11 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 12 * 80, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(lines + 13 * 80, 80, __text + 295840 /* "TKFRAME_-111111_SPEC              = 'MATRIX'" */, 44);
+        Assign(lines + 14 * 80, 80, __text + 295888 /* "TKFRAME_-111111_RELATIVE =  'PHOENIX'" */, 37);
+        Assign(lines + 15 * 80, 80, __text + 295928 /* "TKFRAME_-111111_MATRIX   = ( 0.48" */, 33);
+        Assign(lines + 16 * 80, 80, __text + 295968 /* "0.60" */, 4);
+        Assign(lines + 17 * 80, 80, __text + 295976 /* "0.64" */, 4);
+        Assign(lines + 18 * 80, 80, __text + 295984 /* "-0.8" */, 4);
+        Assign(lines + 19 * 80, 80, __text + 295992 /* "0.0" */, 3);
+        Assign(lines + 20 * 80, 80, __text + 296000 /* "0.6" */, 3);
+        Assign(lines + 21 * 80, 80, __text + 296008 /* "0.36" */, 4);
+        Assign(lines + 22 * 80, 80, __text + 296016 /* "-0.80" */, 5);
+        Assign(lines + 23 * 80, 80, __text + 296024 /* "0.48 )" */, 6);
+        Assign(lines + 24 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 25 * 80, 80, __text + 296032 /* "TKFRAME_-399999_SPEC              = 'ANGLES'" */, 44);
+        Assign(lines + 26 * 80, 80, __text + 296080 /* "TKFRAME_-399999_RELATIVE          = 'IAU_EARTH'" */, 47);
+        Assign(lines + 27 * 80, 80, __text + 296128 /* "TKFRAME_-399999_AXES              = ( 3, 2, 3 )" */, 47);
+        Assign(lines + 28 * 80, 80, __text + 296176 /* "TKFRAME_-399999_ANGLES            = ( 90, 56.1829, -118.0 )" */, 59);
+        Assign(lines + 29 * 80, 80, __text + 296240 /* "TKFRAME_-399999_UNITS             = 'DEGREES'" */, 45);
+        Assign(lines + 30 * 80, 80, _TestUtil.BEGTXT(__s1, 32), 32);
+        Assign(lines + 31 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 32 * 80, 80, __text + 184888 /* "Next we need to supply the various bits of frame identification for" */, 67);
+        Assign(lines + 33 * 80, 80, __text + 184960 /* "this instrument." */, 16);
+        Assign(lines + 34 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 35 * 80, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(lines + 36 * 80, 80, __text + 184984 /* "FRAME_-399999_CLASS    =  4" */, 27);
+        Assign(lines + 37 * 80, 80, __text + 185016 /* "FRAME_-399999_CENTER   =  399" */, 29);
+        Assign(lines + 38 * 80, 80, __text + 185048 /* "FRAME_-399999_CLASS_ID = -399999" */, 32);
+        Assign(lines + 39 * 80, 80, __text + 185088 /* "FRAME_-399999_NAME     = 'TOPOCENTRIC'" */, 38);
+        Assign(lines + 40 * 80, 80, __text + 185128 /* "FRAME_TOPOCENTRIC      = -399999" */, 32);
+        Assign(lines + 41 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 42 * 80, 80, __text + 185168 /* "FRAME_-111111_CLASS    =  4" */, 27);
+        Assign(lines + 43 * 80, 80, __text + 185200 /* "FRAME_-111111_CENTER   = -9" */, 27);
+        Assign(lines + 44 * 80, 80, __text + 185232 /* "FRAME_-111111_CLASS_ID = -111111" */, 32);
+        Assign(lines + 45 * 80, 80, __text + 185272 /* "FRAME_-111111_NAME     = 'TST-PHOENIX'" */, 38);
+        Assign(lines + 46 * 80, 80, __text + 185312 /* "FRAME_TST-PHOENIX      = -111111" */, 32);
+        Assign(lines + 47 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 48 * 80, 80, __text + 185352 /* "FRAME_-9999_CLASS      =  3" */, 27);
+        Assign(lines + 49 * 80, 80, __text + 185384 /* "FRAME_-9999_CENTER     = -9" */, 27);
+        Assign(lines + 50 * 80, 80, __text + 185416 /* "FRAME_-9999_CLASS_ID   = -9999" */, 30);
+        Assign(lines + 51 * 80, 80, __text + 185448 /* "FRAME_-9999_NAME       = 'PHOENIX'" */, 34);
+        Assign(lines + 52 * 80, 80, __text + 185488 /* "FRAME_PHOENIX          = -9999" */, 30);
+        Assign(lines + 53 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 54 * 80, 80, __text + 185520 /* "CK_-9999_SCLK          =  -9" */, 28);
+        Assign(lines + 55 * 80, 80, __text + 185552 /* "CK_-9999_SPK           =  -9" */, 28);
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 387168 /* "F_SXFORM" */, 8);
+        _TestUtil.TOPEN(__text + 387168 /* "F_SXFORM" */, 8);
 
         //
         // Create the C-kernels and PCK files needed for the
@@ -211,24 +211,24 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.CLPOOL();
 
-        _TestUtil.KILFIL(_text + 98520 /* "phoenix.bc" */, 10);
-        _TestUtil.KILFIL(_text + 186600 /* "phoenix.tsc" */, 11);
-        _TestUtil.KILFIL(_text + 296304 /* "phoenix.ik" */, 10);
-        _TestUtil.KILFIL(_text + 296320 /* "test_pck.ker" */, 12);
+        _TestUtil.KILFIL(__text + 98520 /* "phoenix.bc" */, 10);
+        _TestUtil.KILFIL(__text + 186600 /* "phoenix.tsc" */, 11);
+        _TestUtil.KILFIL(__text + 296304 /* "phoenix.ik" */, 10);
+        _TestUtil.KILFIL(__text + 296320 /* "test_pck.ker" */, 12);
 
-        _TestUtil.TSTCK3(_text + 98520 /* "phoenix.bc" */, 10, _text + 186600 /* "phoenix.tsc" */, 11, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &handle);
-        _TestUtil.TSTPCK(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.CKLPF(_text + 98520 /* "phoenix.bc" */, 10, &handle);
-        _TestUtil.TSTTXT(_text + 296304 /* "phoenix.ik" */, 10, lines, 80, Arg(&_i1, nlines), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.TSTCK3(__text + 98520 /* "phoenix.bc" */, 10, __text + 186600 /* "phoenix.tsc" */, 11, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 0), &handle);
+        _TestUtil.TSTPCK(__text + 296320 /* "test_pck.ker" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _SpiceLib.CKLPF(__text + 98520 /* "phoenix.bc" */, 10, &handle);
+        _TestUtil.TSTTXT(__text + 296304 /* "phoenix.ik" */, 10, lines, 80, Arg(&__i1, nlines), Arg(&__i2, 1), Arg(&__i3, 0));
 
-        _TestUtil.TCASE(_text + 387184 /* "Examine the exception produced by SXFORM" */, 40);
+        _TestUtil.TCASE(__text + 387184 /* "Examine the exception produced by SXFORM" */, 40);
 
         et = -100000000.0;
 
-        _SpiceLib.SXFORM(_text + 82304 /* "SPUD" */, 4, _text + 296384 /* "SPAM" */, 4, &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
+        _SpiceLib.SXFORM(__text + 82304 /* "SPUD" */, 4, __text + 296384 /* "SPAM" */, 4, &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 296392 /* "Make sure that a sample of inertial frame transformations behave as expected. " */, 78);
+        _TestUtil.TCASE(__text + 296392 /* "Make sure that a sample of inertial frame transformations behave as expected. " */, 78);
 
         for (i = 1; i <= 18; i += 1)
         {
@@ -236,13 +236,13 @@ public unsafe partial class TSpiceMain
             {
                 idi = i;
                 idj = j;
-                Assign(namei, 32, _text + 1072 /* " " */, 1);
-                Assign(namej, 32, _text + 1072 /* " " */, 1);
+                Assign(namei, 32, __text + 1072 /* " " */, 1);
+                Assign(namej, 32, __text + 1072 /* " " */, 1);
 
                 _SpiceLib.IRFNAM(&idi, namei, 32);
                 _SpiceLib.IRFNAM(&idj, namej, 32);
 
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 296472 /* "Frames: #, # " */, 13);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 296472 /* "Frames: #, # " */, 13);
                 _TestUtil.TSTMSC(namei, 32);
                 _TestUtil.TSTMSC(namej, 32);
 
@@ -261,39 +261,39 @@ public unsafe partial class TSpiceMain
                     }
                 }
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, eform, Arg(&_i1, 36), Arg(&_d1, 1E-14), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, eform, Arg(&__i1, 36), Arg(&__d1, 1E-14), ok);
             }
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 296488 /* "Make sure that the PCK frames are recognized " */, 45);
+        _TestUtil.TCASE(__text + 296488 /* "Make sure that the PCK frames are recognized " */, 45);
 
-        Assign(name, 32, _text + 296536 /* "IAU_MERCURY" */, 11);
-        Assign(name + 1 * 32, 32, _text + 296552 /* "IAU_VENUS" */, 9);
-        Assign(name + 2 * 32, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(name + 3 * 32, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(name + 4 * 32, 32, _text + 136560 /* "IAU_JUPITER" */, 11);
-        Assign(name + 5 * 32, 32, _text + 5632 /* "IAU_SATURN" */, 10);
-        Assign(name + 6 * 32, 32, _text + 296568 /* "IAU_URANUS" */, 10);
-        Assign(name + 7 * 32, 32, _text + 296584 /* "IAU_NEPTUNE" */, 11);
-        Assign(name + 8 * 32, 32, _text + 296600 /* "IAU_PLUTO" */, 9);
-        Assign(name + 9 * 32, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(name + 10 * 32, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
-        Assign(name + 11 * 32, 32, _text + 296616 /* "IAU_DEIMOS" */, 10);
-        Assign(name + 12 * 32, 32, _text + 296632 /* "IAU_IO" */, 6);
-        Assign(name + 13 * 32, 32, _text + 296640 /* "IAU_EUROPA" */, 10);
-        Assign(name + 14 * 32, 32, _text + 296656 /* "IAU_GANYMEDE" */, 12);
-        Assign(name + 15 * 32, 32, _text + 296672 /* "IAU_CALLISTO" */, 12);
-        Assign(name + 16 * 32, 32, _text + 296688 /* "IAU_ARIEL" */, 9);
-        Assign(name + 17 * 32, 32, _text + 296704 /* "IAU_OBERON" */, 10);
-        Assign(name + 18 * 32, 32, _text + 296720 /* "IAU_MIRANDA" */, 11);
-        Assign(name + 19 * 32, 32, _text + 296736 /* "IAU_UMBRIEL" */, 11);
-        Assign(name + 20 * 32, 32, _text + 296752 /* "IAU_TITANIA" */, 11);
-        Assign(name + 21 * 32, 32, _text + 296768 /* "IAU_TITAN" */, 9);
-        Assign(name + 22 * 32, 32, _text + 296784 /* "IAU_TRITON" */, 10);
-        Assign(name + 23 * 32, 32, _text + 296800 /* "IAU_CHARON" */, 10);
+        Assign(name, 32, __text + 296536 /* "IAU_MERCURY" */, 11);
+        Assign(name + 1 * 32, 32, __text + 296552 /* "IAU_VENUS" */, 9);
+        Assign(name + 2 * 32, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(name + 3 * 32, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(name + 4 * 32, 32, __text + 136560 /* "IAU_JUPITER" */, 11);
+        Assign(name + 5 * 32, 32, __text + 5632 /* "IAU_SATURN" */, 10);
+        Assign(name + 6 * 32, 32, __text + 296568 /* "IAU_URANUS" */, 10);
+        Assign(name + 7 * 32, 32, __text + 296584 /* "IAU_NEPTUNE" */, 11);
+        Assign(name + 8 * 32, 32, __text + 296600 /* "IAU_PLUTO" */, 9);
+        Assign(name + 9 * 32, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(name + 10 * 32, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(name + 11 * 32, 32, __text + 296616 /* "IAU_DEIMOS" */, 10);
+        Assign(name + 12 * 32, 32, __text + 296632 /* "IAU_IO" */, 6);
+        Assign(name + 13 * 32, 32, __text + 296640 /* "IAU_EUROPA" */, 10);
+        Assign(name + 14 * 32, 32, __text + 296656 /* "IAU_GANYMEDE" */, 12);
+        Assign(name + 15 * 32, 32, __text + 296672 /* "IAU_CALLISTO" */, 12);
+        Assign(name + 16 * 32, 32, __text + 296688 /* "IAU_ARIEL" */, 9);
+        Assign(name + 17 * 32, 32, __text + 296704 /* "IAU_OBERON" */, 10);
+        Assign(name + 18 * 32, 32, __text + 296720 /* "IAU_MIRANDA" */, 11);
+        Assign(name + 19 * 32, 32, __text + 296736 /* "IAU_UMBRIEL" */, 11);
+        Assign(name + 20 * 32, 32, __text + 296752 /* "IAU_TITANIA" */, 11);
+        Assign(name + 21 * 32, 32, __text + 296768 /* "IAU_TITAN" */, 9);
+        Assign(name + 22 * 32, 32, __text + 296784 /* "IAU_TRITON" */, 10);
+        Assign(name + 23 * 32, 32, __text + 296800 /* "IAU_CHARON" */, 10);
 
         idcode[0] = 199;
         idcode[1] = 299;
@@ -322,78 +322,78 @@ public unsafe partial class TSpiceMain
 
         for (i = 1; i <= 24; i += 1)
         {
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 296816 /* "Body: # " */, 8);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 296816 /* "Body: # " */, 8);
             _TestUtil.TSTMSC(name + (i - 1) * 32, 32);
 
-            _SpiceLib.SXFORM(_text /* "J2000" */, 5, name + (i - 1) * 32, 32, &et, xform);
-            _SpiceLib.TISBOD(_text /* "J2000" */, 5, &idcode[i - 1], &et, tsipm);
+            _SpiceLib.SXFORM(__text /* "J2000" */, 5, name + (i - 1) * 32, 32, &et, xform);
+            _SpiceLib.TISBOD(__text /* "J2000" */, 5, &idcode[i - 1], &et, tsipm);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, tsipm, Arg(&_i1, 36), Arg(&_d1, 1E-14), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, tsipm, Arg(&__i1, 36), Arg(&__d1, 1E-14), ok);
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 296832 /* "Make sure the transformation from bodyfixed to J2000 works. " */, 60);
+        _TestUtil.TCASE(__text + 296832 /* "Make sure the transformation from bodyfixed to J2000 works. " */, 60);
 
         for (i = 1; i <= 24; i += 1)
         {
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 296816 /* "Body: # " */, 8);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 296816 /* "Body: # " */, 8);
             _TestUtil.TSTMSC(name + (i - 1) * 32, 32);
 
-            _SpiceLib.SXFORM(name + (i - 1) * 32, 32, _text /* "J2000" */, 5, &et, xform);
-            _SpiceLib.TISBOD(_text /* "J2000" */, 5, &idcode[i - 1], &et, temp);
+            _SpiceLib.SXFORM(name + (i - 1) * 32, 32, __text /* "J2000" */, 5, &et, xform);
+            _SpiceLib.TISBOD(__text /* "J2000" */, 5, &idcode[i - 1], &et, temp);
             _SpiceLib.INVSTM(temp, tsipm);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, tsipm, Arg(&_i1, 36), Arg(&_d1, 1E-14), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, tsipm, Arg(&__i1, 36), Arg(&__d1, 1E-14), ok);
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 296896 /* "Make sure that we can tranform from one bodyfixed frame to another. " */, 68);
+        _TestUtil.TCASE(__text + 296896 /* "Make sure that we can tranform from one bodyfixed frame to another. " */, 68);
 
         for (i = 1; i <= 24; i += 1)
         {
             for (j = 1; j <= 24; j += 1)
             {
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 296968 /* "Body  # to Body #" */, 17);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 296968 /* "Body  # to Body #" */, 17);
                 _TestUtil.TSTMSC(name + (i - 1) * 32, 32);
                 _TestUtil.TSTMSC(name + (j - 1) * 32, 32);
 
-                _SpiceLib.TISBOD(_text /* "J2000" */, 5, &idcode[i - 1], &et, temp1);
+                _SpiceLib.TISBOD(__text /* "J2000" */, 5, &idcode[i - 1], &et, temp1);
                 _SpiceLib.INVSTM(temp1, tspmi);
 
-                _SpiceLib.TISBOD(_text /* "J2000" */, 5, &idcode[j - 1], &et, tsipm);
+                _SpiceLib.TISBOD(__text /* "J2000" */, 5, &idcode[j - 1], &et, tsipm);
 
-                _SpiceLib.MXMG(tsipm, tspmi, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), eform);
+                _SpiceLib.MXMG(tsipm, tspmi, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), eform);
 
                 _SpiceLib.SXFORM(name + (i - 1) * 32, 32, name + (j - 1) * 32, 32, &et, xform);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, eform, Arg(&_i1, 36), Arg(&_d1, 1E-14), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, eform, Arg(&__i1, 36), Arg(&__d1, 1E-14), ok);
             }
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 296992 /* "Make sure a long tranformation chain is properly computed. " */, 59);
+        _TestUtil.TCASE(__text + 296992 /* "Make sure a long tranformation chain is properly computed. " */, 59);
 
-        _SpiceLib.NAMFRM(_text + 297056 /* "TOPOCENTRIC" */, 11, &topo);
-        _SpiceLib.NAMFRM(_text + 297072 /* "TST-PHOENIX" */, 11, &phnx);
+        _SpiceLib.NAMFRM(__text + 297056 /* "TOPOCENTRIC" */, 11, &topo);
+        _SpiceLib.NAMFRM(__text + 297072 /* "TST-PHOENIX" */, 11, &phnx);
 
-        _SpiceLib.SXFORM(_text + 297056 /* "TOPOCENTRIC" */, 11, _text + 297072 /* "TST-PHOENIX" */, 11, &et, xform);
+        _SpiceLib.SXFORM(__text + 297056 /* "TOPOCENTRIC" */, 11, __text + 297072 /* "TST-PHOENIX" */, 11, &et, xform);
         _SpiceLib.FRMCHG(&topo, &phnx, &et, eform);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 1192 /* "=" */, 1, eform, Arg(&_i1, 36), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 1192 /* "=" */, 1, eform, Arg(&__i1, 36), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
         _SpiceLib.CKUPF(&handle);
 
         _SpiceLib.CLPOOL();
-        _TestUtil.KILFIL(_text + 98520 /* "phoenix.bc" */, 10);
+        _TestUtil.KILFIL(__text + 98520 /* "phoenix.bc" */, 10);
         _TestUtil.T_SUCCESS(ok);
         return;
     }
@@ -402,14 +402,14 @@ public unsafe partial class TSpiceMain
     private void _F_SXFORM_scoped(int* ok)
     {
         // F_SXFORM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SXFORM_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

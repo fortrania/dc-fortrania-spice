@@ -197,20 +197,20 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* keywrd = _locals;
-        byte* lstkey = _locals + 32;
+        byte* keywrd = __locals;
+        byte* lstkey = __locals + 32;
         int b = 0;
         int e = 0;
         int i = 0;
         int put = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Initialize the symbol table size attributes.
@@ -223,8 +223,8 @@ public unsafe partial class Support
         // Just in case, left justify everything in the values cell
         // and set all of the pointer values to 0.
         //
-        int _last1 = *nsyn;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nsyn;
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.LJUST(synval + (i + 5) * synval_len, synval_len, synval + (i + 5) * synval_len, synval_len);
             synptr[i + 5] = 0;
@@ -241,9 +241,9 @@ public unsafe partial class Support
         // there is one.
         //
         put = 0;
-        Assign(synval + 5 * synval_len, synval_len, _text + 48 /* " " */, 1);
-        int _last2 = *nsyn;
-        for (i = 1; i <= _last2; i += 1)
+        Assign(synval + 5 * synval_len, synval_len, __text + 48 /* " " */, 1);
+        int __last2 = *nsyn;
+        for (i = 1; i <= __last2; i += 1)
         {
             if (!IsEqual(synval + (i + 5) * synval_len, synval_len, synval + (i - 1 + 5) * synval_len, synval_len))
             {
@@ -259,18 +259,18 @@ public unsafe partial class Support
         // Now we will construct the symbol table to go with this collection
         // of syntax definitions.
         //
-        Assign(lstkey, 32, _text + 48 /* " " */, 1);
+        Assign(lstkey, 32, __text + 48 /* " " */, 1);
         put = 0;
 
-        int _last3 = _SpiceLib.CARDC(synval, synval_len);
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = _SpiceLib.CARDC(synval, synval_len);
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Get the first word, and trim off any attached label.  Note that
             // since this is supposed to be a keyword, there are no range
             // templates or qualifiers attached.
             //
-            _SpiceLib.FNDNWD(synval + (i + 5) * synval_len, synval_len, Arg(&_i1, 1), &b, &e);
+            _SpiceLib.FNDNWD(synval + (i + 5) * synval_len, synval_len, Arg(&__i1, 1), &b, &e);
             M2TRIM(synval + (i + 5) * synval_len + b - 1, e - b + 1, keywrd, 32);
             _SpiceLib.UCASE(keywrd, 32, keywrd, 32);
 
@@ -302,7 +302,7 @@ public unsafe partial class Support
         //
         for (i = -5; i <= -2; i += 1)
         {
-            Assign(synval + (i + 5) * synval_len, synval_len, _text + 48 /* " " */, 1);
+            Assign(synval + (i + 5) * synval_len, synval_len, __text + 48 /* " " */, 1);
         }
 
         return;
@@ -312,14 +312,14 @@ public unsafe partial class Support
     private void _M2INTS_scoped(int* nsyn, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len)
     {
         // M2INTS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2INTS_core(nsyn, synkey, synkey_len, synptr, synval, synval_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

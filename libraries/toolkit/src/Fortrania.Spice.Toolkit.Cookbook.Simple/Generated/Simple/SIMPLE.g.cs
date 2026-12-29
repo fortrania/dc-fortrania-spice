@@ -206,55 +206,55 @@ public unsafe partial class SimpleMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxpts = 10;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[880];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[880];
+            __locals = __onStack;
         }
-        byte* ephem = _locals + 256;
-        byte* kernel = _locals + 384;
-        byte* line = _locals + 512;
-        byte* obsrvr = _locals + 592;
-        byte* tarbod = _locals + 656;
-        byte* utcbeg = _locals + 784;
-        byte* utcend = _locals + 814;
-        byte* utctim = _locals + 844;
-        byte* contin = _locals + 874;
+        byte* ephem = __locals + 256;
+        byte* kernel = __locals + 384;
+        byte* line = __locals + 512;
+        byte* obsrvr = __locals + 592;
+        byte* tarbod = __locals + 656;
+        byte* utcbeg = __locals + 784;
+        byte* utcend = __locals + 814;
+        byte* utctim = __locals + 844;
+        byte* contin = __locals + 874;
         int i = 0;
         double etbeg = 0;
         double etend = 0;
         double delta = 0;
         double et = 0;
         double lt = 0;
-        double* state = (double*)_locals;
-        double* x = (double*)(_locals + 96);
-        double* y = (double*)(_locals + 176);
-        int _i1 = 0;
+        double* state = (double*)__locals;
+        double* x = (double*)(__locals + 96);
+        double* y = (double*)(__locals + 176);
+        int __i1 = 0;
 
         //
         // Introduction.
         //
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 8 /* "                    Welcome to SIMPLE" */, 37);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 48 /* "This program calculates the angular separation of two" */, 53);
-        _SpiceLib.TOSTDO(_text + 104 /* "target bodies as seen from an observing body." */, 45);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 152 /* "The angular separations are calculated for each of 10" */, 53);
-        _SpiceLib.TOSTDO(_text + 208 /* "equally spaced times in a given time interval. A table" */, 54);
-        _SpiceLib.TOSTDO(_text + 264 /* "of the results is presented." */, 28);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 8 /* "                    Welcome to SIMPLE" */, 37);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 48 /* "This program calculates the angular separation of two" */, 53);
+        _SpiceLib.TOSTDO(__text + 104 /* "target bodies as seen from an observing body." */, 45);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 152 /* "The angular separations are calculated for each of 10" */, 53);
+        _SpiceLib.TOSTDO(__text + 208 /* "equally spaced times in a given time interval. A table" */, 54);
+        _SpiceLib.TOSTDO(__text + 264 /* "of the results is presented." */, 28);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         //
         // Prompt for the leapseconds kernel file. This file is necessary
         // if the time conversion routines are to work.
         //
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 296 /* "Enter the name of a leapseconds kernel file: " */, 45, kernel, 128);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 296 /* "Enter the name of a leapseconds kernel file: " */, 45, kernel, 128);
 
         //
         // Load the leapseconds information into the SPICELIB kernel pool
@@ -265,8 +265,8 @@ public unsafe partial class SimpleMain
         //
         // Get the name of the input SPK ephemeris file.
         //
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 344 /* "Enter the name of a binary SPK ephemeris file: " */, 47, ephem, 128);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 344 /* "Enter the name of a binary SPK ephemeris file: " */, 47, ephem, 128);
 
         //
         // Load the SPK ephemeris file.
@@ -284,28 +284,28 @@ public unsafe partial class SimpleMain
             // Get the NAIF IDs for the two target bodies and the observing
             // body.
             //
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 392 /* "Enter the name of the observing body: " */, 38, obsrvr, 64);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 392 /* "Enter the name of the observing body: " */, 38, obsrvr, 64);
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 432 /* "Enter the name of the first target body: " */, 41, tarbod, 64);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 432 /* "Enter the name of the first target body: " */, 41, tarbod, 64);
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 480 /* "Enter the name of the second target body: " */, 42, tarbod + 1 * 64, 64);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 480 /* "Enter the name of the second target body: " */, 42, tarbod + 1 * 64, 64);
 
             //
             // Get the beginning and ending UTC times for the time interval
             // of interest.
             //
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 528 /* "Enter the beginning UTC time: " */, 30, utcbeg, 30);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 528 /* "Enter the beginning UTC time: " */, 30, utcbeg, 30);
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 560 /* "Enter the ending UTC time: " */, 27, utcend, 30);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 560 /* "Enter the ending UTC time: " */, 27, utcend, 30);
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 592 /* "Working ... Please wait." */, 24);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 592 /* "Working ... Please wait." */, 24);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
             //
             // Convert the UTC times to ephemeris seconds past J2000 (ET),
@@ -313,8 +313,8 @@ public unsafe partial class SimpleMain
             //
             _SpiceLib.STR2ET(utcbeg, 30, &etbeg);
             _SpiceLib.STR2ET(utcend, 30, &etend);
-            _SpiceLib.ET2UTC(&etbeg, _text + 624 /* "C" */, 1, Arg(&_i1, 0), utcbeg, 30);
-            _SpiceLib.ET2UTC(&etend, _text + 624 /* "C" */, 1, Arg(&_i1, 0), utcend, 30);
+            _SpiceLib.ET2UTC(&etbeg, __text + 624 /* "C" */, 1, Arg(&__i1, 0), utcbeg, 30);
+            _SpiceLib.ET2UTC(&etend, __text + 624 /* "C" */, 1, Arg(&__i1, 0), utcend, 30);
 
             //
             // Calculate the difference between evaluation times.
@@ -329,8 +329,8 @@ public unsafe partial class SimpleMain
 
             for (i = 1; i <= maxpts; i += 1)
             {
-                _SpiceLib.SPKEZR(tarbod, 64, &et, _text + 632 /* "J2000" */, 5, _text + 640 /* "LT+S" */, 4, obsrvr, 64, &state[0], &lt);
-                _SpiceLib.SPKEZR(tarbod + 1 * 64, 64, &et, _text + 632 /* "J2000" */, 5, _text + 640 /* "LT+S" */, 4, obsrvr, 64, &state[6], &lt);
+                _SpiceLib.SPKEZR(tarbod, 64, &et, __text + 632 /* "J2000" */, 5, __text + 640 /* "LT+S" */, 4, obsrvr, 64, &state[0], &lt);
+                _SpiceLib.SPKEZR(tarbod + 1 * 64, 64, &et, __text + 632 /* "J2000" */, 5, __text + 640 /* "LT+S" */, 4, obsrvr, 64, &state[6], &lt);
 
                 //
                 // Save the time and the separation between the target bodies
@@ -351,42 +351,42 @@ public unsafe partial class SimpleMain
             // time and angular separation data to a file, and then plot
             // them for added effect.
             //
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            Assign(line, 80, _text + 648 /* "The angular separation between bodies # and #," */, 46);
-            _SpiceLib.REPMC(line, 80, _text + 696 /* "#" */, 1, tarbod, 64, line, 80);
-            _SpiceLib.REPMC(line, 80, _text + 696 /* "#" */, 1, tarbod + 1 * 64, 64, line, 80);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            Assign(line, 80, __text + 648 /* "The angular separation between bodies # and #," */, 46);
+            _SpiceLib.REPMC(line, 80, __text + 696 /* "#" */, 1, tarbod, 64, line, 80);
+            _SpiceLib.REPMC(line, 80, __text + 696 /* "#" */, 1, tarbod + 1 * 64, 64, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            Assign(line, 80, _text + 704 /* "as seen from body #." */, 20);
-            _SpiceLib.REPMC(line, 80, _text + 696 /* "#" */, 1, obsrvr, 64, line, 80);
+            Assign(line, 80, __text + 704 /* "as seen from body #." */, 20);
+            _SpiceLib.REPMC(line, 80, __text + 696 /* "#" */, 1, obsrvr, 64, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            Assign(line, 80, _text + 728 /* "From: #" */, 7);
-            _SpiceLib.REPMC(line, 80, _text + 696 /* "#" */, 1, utcbeg, 30, line, 80);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            Assign(line, 80, __text + 728 /* "From: #" */, 7);
+            _SpiceLib.REPMC(line, 80, __text + 696 /* "#" */, 1, utcbeg, 30, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            Assign(line, 80, _text + 736 /* "To  : #" */, 7);
-            _SpiceLib.REPMC(line, 80, _text + 696 /* "#" */, 1, utcend, 30, line, 80);
+            Assign(line, 80, __text + 736 /* "To  : #" */, 7);
+            _SpiceLib.REPMC(line, 80, __text + 696 /* "#" */, 1, utcend, 30, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 744 /* "       UTC Time                 Separation" */, 42);
-            _SpiceLib.TOSTDO(_text + 792 /* "----------------------------------------------" */, 46);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 744 /* "       UTC Time                 Separation" */, 42);
+            _SpiceLib.TOSTDO(__text + 792 /* "----------------------------------------------" */, 46);
 
             for (i = 1; i <= maxpts; i += 1)
             {
-                _SpiceLib.ET2UTC(&x[i - 1], _text + 624 /* "C" */, 1, Arg(&_i1, 0), utctim, 30);
-                var _writer1 = _io.BeginFormattedWrite(ProgramUnits.SIMPLE.Value, 6, "(2X,A20,5X,F15.8,' deg')"u8 /* TBLFMT */);
-                _writer1.Write(utctim, 20);
-                _writer1.Write(y[i - 1]);
-                _io.Require(_writer1.End());
+                _SpiceLib.ET2UTC(&x[i - 1], __text + 624 /* "C" */, 1, Arg(&__i1, 0), utctim, 30);
+                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.SIMPLE.Value, 6, "(2X,A20,5X,F15.8,' deg')"u8 /* TBLFMT */);
+                __writer1.Write(utctim, 20);
+                __writer1.Write(y[i - 1]);
+                _io.Require(__writer1.End());
             }
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 840 /* "Continue? (Enter Y or N): " */, 26, contin, 1);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 840 /* "Continue? (Enter Y or N): " */, 26, contin, 1);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
             //
             // Check to see if a 'small' Y was entered 'y', and if so change
@@ -402,21 +402,21 @@ public unsafe partial class SimpleMain
             }
         }
 
-        _SpiceLib.BYEBYE(_text + 872 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 872 /* "SUCCESS" */, 7);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SIMPLE_scoped()
     {
         // SIMPLE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SIMPLE_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

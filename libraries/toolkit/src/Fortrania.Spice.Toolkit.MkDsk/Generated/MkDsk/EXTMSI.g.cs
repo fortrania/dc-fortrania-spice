@@ -146,7 +146,7 @@ public unsafe partial class MkDskMain
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Local variables.
@@ -161,14 +161,14 @@ public unsafe partial class MkDskMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 384 /* "EXTMSI" */, 6);
+            _SpiceLib.CHKIN(__text + 384 /* "EXTMSI" */, 6);
         }
 
         _SpiceLib.SETMSG(messge, messge_len);
         _SpiceLib.ERRINT(marker, marker_len, icode);
-        _SpiceLib.SIGERR(_text + 392 /* "SPICE(ERROREXIT)" */, 16);
+        _SpiceLib.SIGERR(__text + 392 /* "SPICE(ERROREXIT)" */, 16);
 
-        _SpiceLib.CHKOUT(_text + 384 /* "EXTMSI" */, 6);
+        _SpiceLib.CHKOUT(__text + 384 /* "EXTMSI" */, 6);
 
         return;
     }

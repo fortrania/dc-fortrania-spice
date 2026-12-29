@@ -151,12 +151,12 @@ public unsafe partial class SpiceLib
         const int zzput = -2;
         const int gf_ref = 2;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Store the REFVAL value for use in ZZGFUDLT.
         //
-        ZZHOLDD(Arg(&_i1, zzput), Arg(&_i2, gf_ref), &ok, refval);
+        ZZHOLDD(Arg(&__i1, zzput), Arg(&__i2, gf_ref), &ok, refval);
     }
 }

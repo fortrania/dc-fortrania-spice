@@ -314,18 +314,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double c = 0;
         double lt = 0;
         double myet = 0;
-        byte* _locals = _region.Start + 128;
+        byte* __locals = _region.Start + 128;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* sobs = (double*)_locals;
-        double* starg = (double*)(_locals + 48);
+        double* sobs = (double*)__locals;
+        double* starg = (double*)(__locals + 48);
         int bcentr = 0;
         int r = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -336,18 +336,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 83808 /* "LTIME" */, 5);
+        _CHKIN_core(__text + 83808 /* "LTIME" */, 5);
 
         //
         // First perform the obvious error check.
         //
-        if (!IsEqual(dir, 2, _text + 83816 /* "->" */, 2) && !IsEqual(dir, 2, _text + 83824 /* "<-" */, 2))
+        if (!IsEqual(dir, 2, __text + 83816 /* "->" */, 2) && !IsEqual(dir, 2, __text + 83824 /* "<-" */, 2))
         {
-            SETMSG(_text + 83832 /* "The direction specifier for the signal was '#'  it must be either '->' or '<-'. " */, 80);
+            SETMSG(__text + 83832 /* "The direction specifier for the signal was '#'  it must be either '->' or '<-'. " */, 80);
             r = RTRIM(dir, 2);
-            _ERRCH_core(_text + 992 /* "#" */, 1, dir, r);
-            SIGERR(_text + 83920 /* "SPICE(BADDIRECTION)" */, 19);
-            _CHKOUT_core(_text + 83808 /* "LTIME" */, 5);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dir, r);
+            SIGERR(__text + 83920 /* "SPICE(BADDIRECTION)" */, 19);
+            _CHKOUT_core(__text + 83808 /* "LTIME" */, 5);
             *elapsd = elapsd_value;
             return;
         }
@@ -364,8 +364,8 @@ public unsafe partial class SpiceLib
         // First get the barycenter relative states of the observer
         // and target.
         //
-        _SPKGEO_core(obs, &myet, _text + 2944 /* "J2000" */, 5, &bcentr, sobs, &lt);
-        _SPKGEO_core(targ, &myet, _text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
+        _SPKGEO_core(obs, &myet, __text + 2944 /* "J2000" */, 5, &bcentr, sobs, &lt);
+        _SPKGEO_core(targ, &myet, __text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
 
         elapsd_value = _VDIST_core(sobs, starg) / c;
 
@@ -380,21 +380,21 @@ public unsafe partial class SpiceLib
         // known objects in the solar system.  The ephemeris
         // is certain to be much worse than this.
         //
-        if (IsEqual(dir, 2, _text + 83816 /* "->" */, 2))
+        if (IsEqual(dir, 2, __text + 83816 /* "->" */, 2))
         {
             *ettarg = myet + elapsd_value;
 
-            _SPKGEO_core(targ, ettarg, _text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
+            _SPKGEO_core(targ, ettarg, __text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
 
             elapsd_value = _VDIST_core(sobs, starg) / c;
             *ettarg = myet + elapsd_value;
 
-            _SPKGEO_core(targ, ettarg, _text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
+            _SPKGEO_core(targ, ettarg, __text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
 
             elapsd_value = _VDIST_core(sobs, starg) / c;
             *ettarg = myet + elapsd_value;
 
-            _SPKGEO_core(targ, ettarg, _text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
+            _SPKGEO_core(targ, ettarg, __text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
 
             elapsd_value = _VDIST_core(sobs, starg) / c;
             *ettarg = myet + elapsd_value;
@@ -403,17 +403,17 @@ public unsafe partial class SpiceLib
         {
             *ettarg = myet - elapsd_value;
 
-            _SPKGEO_core(targ, ettarg, _text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
+            _SPKGEO_core(targ, ettarg, __text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
 
             elapsd_value = _VDIST_core(sobs, starg) / c;
             *ettarg = myet - elapsd_value;
 
-            _SPKGEO_core(targ, ettarg, _text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
+            _SPKGEO_core(targ, ettarg, __text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
 
             elapsd_value = _VDIST_core(sobs, starg) / c;
             *ettarg = myet - elapsd_value;
 
-            _SPKGEO_core(targ, ettarg, _text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
+            _SPKGEO_core(targ, ettarg, __text + 2944 /* "J2000" */, 5, &bcentr, starg, &lt);
 
             elapsd_value = _VDIST_core(sobs, starg) / c;
             *ettarg = myet - elapsd_value;
@@ -425,7 +425,7 @@ public unsafe partial class SpiceLib
             elapsd_value = 0.0;
         }
 
-        _CHKOUT_core(_text + 83808 /* "LTIME" */, 5);
+        _CHKOUT_core(__text + 83808 /* "LTIME" */, 5);
         *elapsd = elapsd_value;
         return;
     }
@@ -434,14 +434,14 @@ public unsafe partial class SpiceLib
     private void _LTIME_scoped(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
     {
         // LTIME called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LTIME_core(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

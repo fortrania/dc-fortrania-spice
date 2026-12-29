@@ -234,14 +234,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 143456;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
+        double* dc = (double*)__locals;
         double dscale = 0;
         double init = 0;
         double initfr = 0;
@@ -249,14 +249,14 @@ public unsafe partial class SpiceLib
         double intlen = 0;
         double intrvl = 0;
         double mid = 0;
-        double* pos = (double*)(_locals + 16);
+        double* pos = (double*)(__locals + 16);
         double radius = 0;
         double recbeg = 0;
         double tscale = 0;
         int begin = 0;
         int end = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 40);
+        int* ic = (int*)(__locals + 40);
         int loc = 0;
         int nrec = 0;
         int nterms = 0;
@@ -264,8 +264,8 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int recsiz = 0;
         int size = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -275,12 +275,12 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 119576 /* "SPKR20" */, 6);
+        _CHKIN_core(__text + 119576 /* "SPKR20" */, 6);
 
         //
         // Unpack the segment descriptor.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         begin = ic[4];
         end = ic[5];
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
         // For convenience, we'll fetch the segment's distance and time
         // scales in the same call.
         //
-        DAFGDA(handle, Arg(&_i1, end - 6), &end, record);
+        DAFGDA(handle, Arg(&__i1, end - 6), &end, record);
 
         dscale = record[0];
         tscale = record[1];
@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
         record[0] = (double)(recsiz + 2);
         record[1] = mid;
         record[2] = radius;
-        DAFGDA(handle, &recadr, Arg(&_i1, recadr + recsiz - 1), &record[3]);
+        DAFGDA(handle, &recadr, Arg(&__i1, recadr + recsiz - 1), &record[3]);
 
         //
         // We're going to re-arrange the record: the position components
@@ -383,7 +383,7 @@ public unsafe partial class SpiceLib
             //
             loc = 3 + i * nterms - (i - 1);
 
-            REMLAD(Arg(&_i1, 1), &loc, record, &size);
+            REMLAD(Arg(&__i1, 1), &loc, record, &size);
 
             //
             // Note that SIZE is an in-out argument; on output it indicates
@@ -403,18 +403,18 @@ public unsafe partial class SpiceLib
         // elements, the target index is the same as if we had copied the
         // record directly to the output array.
         //
-        MOVED(pos, Arg(&_i1, 3), &record[recsiz + 1 - 1]);
+        MOVED(pos, Arg(&__i1, 3), &record[recsiz + 1 - 1]);
 
         //
         // Convert the velocity Chebyshev coefficients to units of km/s.
         //
-        int _last3 = recsiz;
-        for (i = 4; i <= _last3; i += 1)
+        int __last3 = recsiz;
+        for (i = 4; i <= __last3; i += 1)
         {
             record[i - 1] = record[i - 1] * (dscale / tscale);
         }
 
-        _CHKOUT_core(_text + 119576 /* "SPKR20" */, 6);
+        _CHKOUT_core(__text + 119576 /* "SPKR20" */, 6);
         return;
     }
 
@@ -422,14 +422,14 @@ public unsafe partial class SpiceLib
     private void _SPKR20_scoped(int* handle, double* descr, double* et, double* record)
     {
         // SPKR20 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKR20_core(handle, descr, et, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

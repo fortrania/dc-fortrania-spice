@@ -178,14 +178,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 150024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 150024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* error = _locals;
+        byte* error = __locals;
         int need = 0;
         int length = 0;
         int signat = 0;
@@ -195,8 +195,8 @@ public unsafe partial class SpiceLib
         int ptr = 0;
         double sign = 0;
         double x = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int start_value = *start;
 
@@ -225,11 +225,11 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        if ((int)(@string + signat - 1)[0] == (int)(_text + 38176 /* "+" */)[0])
+        if ((int)(@string + signat - 1)[0] == (int)(__text + 38176 /* "+" */)[0])
         {
             sign = 1.0;
         }
-        else if ((int)(@string + signat - 1)[0] == (int)(_text + 38184 /* "-" */)[0])
+        else if ((int)(@string + signat - 1)[0] == (int)(__text + 38184 /* "-" */)[0])
         {
             sign = -1.0;
         }
@@ -268,7 +268,7 @@ public unsafe partial class SpiceLib
         //
         *succes = 1;
 
-        if (SAMCH(@string, string_len, Arg(&_i1, unsto + 1), _text + 55760 /* ":" */, 1, Arg(&_i2, 1)))
+        if (SAMCH(@string, string_len, Arg(&__i1, unsto + 1), __text + 55760 /* ":" */, 1, Arg(&__i2, 1)))
         {
             unsat = unsto + 2;
         }
@@ -299,14 +299,14 @@ public unsafe partial class SpiceLib
     private void _ZZUTCPM_scoped(byte* @string, int string_len, int* start, double* hoff, double* moff, int* last, int* succes)
     {
         // ZZUTCPM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZUTCPM_core(@string, string_len, start, hoff, moff, last, succes);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

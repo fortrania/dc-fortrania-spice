@@ -211,14 +211,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 6880;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 6880;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* locinc = _locals;
+        byte* locinc = __locals;
         int begp1 = 0;
         int begp2 = 0;
         int begp3 = 0;
@@ -234,7 +234,7 @@ public unsafe partial class SpiceLib
         int left = 0;
         int open = 0;
         int right = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -244,7 +244,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 214768 /* "ZZGFWSTS" */, 8);
+        _CHKIN_core(__text + 214768 /* "ZZGFWSTS" */, 8);
 
         //
         // Store the maximum number of endpoints that can be loaded into
@@ -271,19 +271,19 @@ public unsafe partial class SpiceLib
         begp3 = -1;
         endp3 = 0;
 
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), inclsn, inclsn_len, locinc, 2);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), inclsn, inclsn_len, locinc, 2);
 
-        open = IsEqual(locinc, 2, _text + 211328 /* "()" */, 2) ? 1 : 0;
-        left = IsEqual(locinc, 2, _text + 214784 /* "[)" */, 2) ? 1 : 0;
-        right = IsEqual(locinc, 2, _text + 214792 /* "(]" */, 2) ? 1 : 0;
-        closed = IsEqual(locinc, 2, _text + 214800 /* "[]" */, 2) ? 1 : 0;
+        open = IsEqual(locinc, 2, __text + 211328 /* "()" */, 2) ? 1 : 0;
+        left = IsEqual(locinc, 2, __text + 214784 /* "[)" */, 2) ? 1 : 0;
+        right = IsEqual(locinc, 2, __text + 214792 /* "(]" */, 2) ? 1 : 0;
+        closed = IsEqual(locinc, 2, __text + 214800 /* "[]" */, 2) ? 1 : 0;
 
         if (!(open != 0 || left != 0 || right != 0 || closed != 0))
         {
-            SETMSG(_text + 214808 /* "The value of the inclusion flag must be one of the following: '[]', '[)', '(]', or '()'.  However the value supplied was '#'. " */, 126);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inclsn, inclsn_len);
-            SIGERR(_text + 214936 /* "SPICE(UNKNOWNINCLUSION)" */, 23);
-            _CHKOUT_core(_text + 214768 /* "ZZGFWSTS" */, 8);
+            SETMSG(__text + 214808 /* "The value of the inclusion flag must be one of the following: '[]', '[)', '(]', or '()'.  However the value supplied was '#'. " */, 126);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inclsn, inclsn_len);
+            SIGERR(__text + 214936 /* "SPICE(UNKNOWNINCLUSION)" */, 23);
+            _CHKOUT_core(__text + 214768 /* "ZZGFWSTS" */, 8);
             return;
         }
 
@@ -394,16 +394,16 @@ public unsafe partial class SpiceLib
 
         if (ovflow > 0)
         {
-            SETMSG(_text + 214960 /* "The output window does not have sufficient memory to contain the result of sifting the two given windows. The output window requires space for # more values than what has been provided. " */, 186);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ovflow);
-            SIGERR(_text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
+            SETMSG(__text + 214960 /* "The output window does not have sufficient memory to contain the result of sifting the two given windows. The output window requires space for # more values than what has been provided. " */, 186);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ovflow);
+            SIGERR(__text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
         }
         else
         {
             SCARDD(&endp3, wndw3);
         }
 
-        _CHKOUT_core(_text + 214768 /* "ZZGFWSTS" */, 8);
+        _CHKOUT_core(__text + 214768 /* "ZZGFWSTS" */, 8);
         return;
     }
 
@@ -411,14 +411,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFWSTS_scoped(double* wndw1, double* wndw2, byte* inclsn, int inclsn_len, double* wndw3)
     {
         // ZZGFWSTS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFWSTS_core(wndw1, wndw2, inclsn, inclsn_len, wndw3);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

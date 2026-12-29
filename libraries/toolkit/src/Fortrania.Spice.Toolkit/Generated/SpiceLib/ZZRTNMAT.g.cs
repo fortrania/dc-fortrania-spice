@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZRTNMAT()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        double* z = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        double* z = (double*)(__state + 0);
         z[2] = 1.0;
-        _state_ZZRTNMAT = _state;
-        return _state;
+        _state_ZZRTNMAT = __state;
+        return __state;
     }
 
     // $Procedure ZZRTNMAT ( RTN transformation matrix )
@@ -236,26 +236,26 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZRTNMAT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZRTNMAT;
+        if (__state == null)
         {
-            _state = _load_ZZRTNMAT();
+            __state = _load_ZZRTNMAT();
         }
-        double* z = (double*)(_state + 0);
-        byte* _locals = _region.Start + 288;
+        double* z = (double*)(__state + 0);
+        byte* __locals = _region.Start + 288;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* east = (double*)_locals;
+        double* east = (double*)__locals;
         double lon = 0;
-        double* north = (double*)(_locals + 24);
-        double* rad = (double*)(_locals + 48);
-        double* vlon = (double*)(_locals + 72);
+        double* north = (double*)(__locals + 24);
+        double* rad = (double*)(__locals + 48);
+        double* vlon = (double*)(__locals + 72);
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in. Just test the RETURN status.
@@ -267,15 +267,15 @@ public unsafe partial class SpiceLib
 
         if ((v[0] == 0.0) && (v[1] == 0.0))
         {
-            CLEARD(Arg(&_i1, 9), m);
+            CLEARD(Arg(&__i1, 9), m);
 
-            _CHKIN_core(_text + 235808 /* "ZZRTNMAT" */, 8);
-            SETMSG(_text + 235824 /* "Input vector (# # #) lies on Z-axis; tangential and normal directions are undefined." */, 84);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &v[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &v[1]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &v[2]);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 235808 /* "ZZRTNMAT" */, 8);
+            _CHKIN_core(__text + 235808 /* "ZZRTNMAT" */, 8);
+            SETMSG(__text + 235824 /* "Input vector (# # #) lies on Z-axis; tangential and normal directions are undefined." */, 84);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &v[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &v[1]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &v[2]);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 235808 /* "ZZRTNMAT" */, 8);
             return;
         }
         else
@@ -322,14 +322,14 @@ public unsafe partial class SpiceLib
     private void _ZZRTNMAT_scoped(double* v, double* m)
     {
         // ZZRTNMAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRTNMAT_core(v, m);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

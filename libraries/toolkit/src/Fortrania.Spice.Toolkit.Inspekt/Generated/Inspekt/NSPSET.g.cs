@@ -33,35 +33,35 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPSET()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(9624);
-        int* first = (int*)(_state + 9616);
-        byte* synval = _state + 2688;
-        byte* fmt = _state + 7488;
-        byte* form = _state + 8128;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(9624);
+        int* first = (int*)(__state + 9616);
+        byte* synval = __state + 2688;
+        byte* fmt = __state + 7488;
+        byte* form = __state + 8128;
         first[0] = 1;
-        for (var _k = 0; _k < 6; _k++)
+        for (var __k = 0; __k < 6; __k++)
         {
-            Assign(synval + _k * 150, 150, _text + 16 /* " " */, 1);
+            Assign(synval + __k * 150, 150, __text + 16 /* " " */, 1);
         }
-        Assign(fmt, 80, _text + 9400 /* "dict" */, 4);
-        Assign(form, 80, _text + 6912 /* "FLAGGED" */, 7);
-        Assign(fmt + 80, 80, _text + 9408 /* "flag" */, 4);
-        Assign(form + 80, 80, _text + 8704 /* "FLAGGED PRESERVED" */, 17);
-        Assign(fmt + 160, 80, _text + 9416 /* "verbat" */, 6);
-        Assign(form + 160, 80, _text + 8728 /* "VERBATIM" */, 8);
-        Assign(fmt + 240, 80, _text + 9424 /* "spaced" */, 6);
-        Assign(form + 240, 80, _text + 9432 /* "SPACED TABULAR " */, 15);
-        Assign(fmt + 320, 80, _text + 9448 /* "marked" */, 6);
-        Assign(form + 320, 80, _text + 9456 /* "MARKED TABULAR " */, 15);
-        Assign(fmt + 400, 80, _text + 9472 /* "plain" */, 5);
-        Assign(form + 400, 80, _text + 9480 /* "TABULAR" */, 7);
-        Assign(fmt + 480, 80, _text + 9488 /* "delimited" */, 9);
-        Assign(form + 480, 80, _text + 8664 /* "DELIMITED" */, 9);
-        Assign(fmt + 560, 80, _text + 9488 /* "delimited" */, 9);
-        Assign(form + 560, 80, _text + 8664 /* "DELIMITED" */, 9);
-        _state_NSPSET = _state;
-        return _state;
+        Assign(fmt, 80, __text + 9400 /* "dict" */, 4);
+        Assign(form, 80, __text + 6912 /* "FLAGGED" */, 7);
+        Assign(fmt + 80, 80, __text + 9408 /* "flag" */, 4);
+        Assign(form + 80, 80, __text + 8704 /* "FLAGGED PRESERVED" */, 17);
+        Assign(fmt + 160, 80, __text + 9416 /* "verbat" */, 6);
+        Assign(form + 160, 80, __text + 8728 /* "VERBATIM" */, 8);
+        Assign(fmt + 240, 80, __text + 9424 /* "spaced" */, 6);
+        Assign(form + 240, 80, __text + 9432 /* "SPACED TABULAR " */, 15);
+        Assign(fmt + 320, 80, __text + 9448 /* "marked" */, 6);
+        Assign(form + 320, 80, __text + 9456 /* "MARKED TABULAR " */, 15);
+        Assign(fmt + 400, 80, __text + 9472 /* "plain" */, 5);
+        Assign(form + 400, 80, __text + 9480 /* "TABULAR" */, 7);
+        Assign(fmt + 480, 80, __text + 9488 /* "delimited" */, 9);
+        Assign(form + 480, 80, __text + 8664 /* "DELIMITED" */, 9);
+        Assign(fmt + 560, 80, __text + 9488 /* "delimited" */, 9);
+        Assign(form + 560, 80, __text + 8664 /* "DELIMITED" */, 9);
+        _state_NSPSET = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -195,7 +195,7 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nupper = 26;
         const int nsyn = 26;
         const int @int = 2;
@@ -204,40 +204,40 @@ public unsafe partial class InspektMain
         const int off = 0;
         const int ask = 1;
         const int on = 2;
-        byte* _state = _state_NSPSET;
-        if (_state == null)
+        byte* __state = _state_NSPSET;
+        if (__state == null)
         {
-            _state = _load_NSPSET();
+            __state = _load_NSPSET();
         }
-        byte* synkey = _state + 0;
-        int* synptr = (int*)(_state + 2560);
-        byte* synval = _state + 2688;
-        byte* fmt = _state + 7488;
-        byte* form = _state + 8128;
-        byte* bs = _state + 8768;
-        byte* attr = _state + 8776;
-        byte* colnam = _state + 8856;
-        byte* litnam = _state + 8936;
-        byte* item = _state + 9016;
-        byte* name = _state + 9096;
-        byte* temp = _state + 9176;
-        byte* quote = _state + 9256;
-        byte* delim = _state + 9336;
-        byte* svalue = _state + 9416;
-        byte* margin = _state + 9496;
-        int* atype = (int*)(_state + 9576);
-        int* i = (int*)(_state + 9580);
-        int* id = (int*)(_state + 9584);
-        int* ivalue = (int*)(_state + 9588);
-        int* w = (int*)(_state + 9592);
-        int* n = (int*)(_state + 9596);
-        int* numfnd = (int*)(_state + 9600);
-        int* p = (int*)(_state + 9604);
-        int* useid = (int*)(_state + 9608);
-        int* colcom = (int*)(_state + 9612);
-        int* first = (int*)(_state + 9616);
-        int* found = (int*)(_state + 9620);
-        int _i1 = 0;
+        byte* synkey = __state + 0;
+        int* synptr = (int*)(__state + 2560);
+        byte* synval = __state + 2688;
+        byte* fmt = __state + 7488;
+        byte* form = __state + 8128;
+        byte* bs = __state + 8768;
+        byte* attr = __state + 8776;
+        byte* colnam = __state + 8856;
+        byte* litnam = __state + 8936;
+        byte* item = __state + 9016;
+        byte* name = __state + 9096;
+        byte* temp = __state + 9176;
+        byte* quote = __state + 9256;
+        byte* delim = __state + 9336;
+        byte* svalue = __state + 9416;
+        byte* margin = __state + 9496;
+        int* atype = (int*)(__state + 9576);
+        int* i = (int*)(__state + 9580);
+        int* id = (int*)(__state + 9584);
+        int* ivalue = (int*)(__state + 9588);
+        int* w = (int*)(__state + 9592);
+        int* n = (int*)(__state + 9596);
+        int* numfnd = (int*)(__state + 9600);
+        int* p = (int*)(__state + 9604);
+        int* useid = (int*)(__state + 9608);
+        int* colcom = (int*)(__state + 9612);
+        int* first = (int*)(__state + 9616);
+        int* found = (int*)(__state + 9620);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int atype_value = *atype;
         int i_value = *i;
@@ -265,7 +265,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 9504 /* RNAME = "NSPSET" */, 6);
+        _SpiceLib.CHKIN(__text + 9504 /* RNAME = "NSPSET" */, 6);
 
         //
         // On the first pass establish the syntax that this routine
@@ -278,90 +278,90 @@ public unsafe partial class InspektMain
             //
             // The syntax definitions follow.
             //
-            Assign(synval + 6 * 150, 150, _text + 9512 /* "FORMAT[fmt] FLAGGED[dict] " */, 26);
+            Assign(synval + 6 * 150, 150, __text + 9512 /* "FORMAT[fmt] FLAGGED[dict] " */, 26);
 
-            Assign(synval + 7 * 150, 150, _text + 9544 /* "FORMAT[fmt] FLAGGED PRESERVED[flag] " */, 36);
+            Assign(synval + 7 * 150, 150, __text + 9544 /* "FORMAT[fmt] FLAGGED PRESERVED[flag] " */, 36);
 
-            Assign(synval + 8 * 150, 150, _text + 9584 /* "FORMAT[fmt] VERBATIM[verbat]" */, 28);
+            Assign(synval + 8 * 150, 150, __text + 9584 /* "FORMAT[fmt] VERBATIM[verbat]" */, 28);
 
-            Assign(synval + 9 * 150, 150, _text + 9616 /* "FORMAT[fmt] SPACED[spaced] TABULAR (0:1){ PRESERVED[preserved] } " */, 65);
+            Assign(synval + 9 * 150, 150, __text + 9616 /* "FORMAT[fmt] SPACED[spaced] TABULAR (0:1){ PRESERVED[preserved] } " */, 65);
 
-            Assign(synval + 10 * 150, 150, _text + 9688 /* "FORMAT[fmt] MARKED[marked] TABULAR (0:1){ PRESERVED[preserved] } " */, 65);
+            Assign(synval + 10 * 150, 150, __text + 9688 /* "FORMAT[fmt] MARKED[marked] TABULAR (0:1){ PRESERVED[preserved] } " */, 65);
 
-            Assign(synval + 11 * 150, 150, _text + 9760 /* "FORMAT[fmt] TABULAR[plain] (0:1){ PRESERVED[preserved] } " */, 57);
+            Assign(synval + 11 * 150, 150, __text + 9760 /* "FORMAT[fmt] TABULAR[plain] (0:1){ PRESERVED[preserved] } " */, 57);
 
-            Assign(synval + 12 * 150, 150, _text + 9824 /* "FORMAT[fmt] DELIMITED[delimited] (0:3){ DELIMITER #word(%)[delimiter]     | QUOTE #word(%)[quote]      | PRESERVED[preserved] } " */, 128);
+            Assign(synval + 12 * 150, 150, __text + 9824 /* "FORMAT[fmt] DELIMITED[delimited] (0:3){ DELIMITER #word(%)[delimiter]     | QUOTE #word(%)[quote]      | PRESERVED[preserved] } " */, 128);
 
-            Assign(synval + 13 * 150, 150, _text + 9960 /* "FORMAT[fmt] DELIMITED[delimited] (0:3){ DELIMITER SPACE[delimiter]      | QUOTE #word(%)[quote]      | PRESERVED[preserved] } " */, 126);
+            Assign(synval + 13 * 150, 150, __text + 9960 /* "FORMAT[fmt] DELIMITED[delimited] (0:3){ DELIMITER SPACE[delimiter]      | QUOTE #word(%)[quote]      | PRESERVED[preserved] } " */, 126);
 
             //
             // The syntax below allows the user to change the leadoff
             // character that is used for the MARKED TABULAR reports.
             //
-            Assign(synval + 14 * 150, 150, _text + 10088 /* "FORMAT MARK #word(%)[fmtmark] " */, 30);
+            Assign(synval + 14 * 150, 150, __text + 10088 /* "FORMAT MARK #word(%)[fmtmark] " */, 30);
 
             //
             // Below is the syntax for column attributes that the use
             // can control in reports.
             //
-            Assign(synval + 15 * 150, 150, _text + 10120 /* "COLUMN #word[colnam] WIDTH #int(8:)[columnwdth] " */, 48);
+            Assign(synval + 15 * 150, 150, __text + 10120 /* "COLUMN #word[colnam] WIDTH #int(8:)[columnwdth] " */, 48);
 
-            Assign(synval + 16 * 150, 150, _text + 10176 /* "COLUMN #word[colnam] JUSTIFICATION (1:1){ LEFT[left]      | RIGHT[right] } " */, 75);
+            Assign(synval + 16 * 150, 150, __text + 10176 /* "COLUMN #word[colnam] JUSTIFICATION (1:1){ LEFT[left]      | RIGHT[right] } " */, 75);
 
-            Assign(synval + 17 * 150, 150, _text + 10256 /* "COLUMN #word[colnam] HEADING (1:)#word[alias]" */, 45);
+            Assign(synval + 17 * 150, 150, __text + 10256 /* "COLUMN #word[colnam] HEADING (1:)#word[alias]" */, 45);
 
-            Assign(synval + 18 * 150, 150, _text + 10304 /* "COLUMN #word[colnam] FORMAT (1:)#word[colfmt]" */, 45);
+            Assign(synval + 18 * 150, 150, __text + 10304 /* "COLUMN #word[colnam] FORMAT (1:)#word[colfmt]" */, 45);
 
             //
             // The TIME column is always present and has special formatting
             // requirements.  Users may set these using the command below.
             //
-            Assign(synval + 19 * 150, 150, _text + 10352 /* "DEFAULT TIME FORMAT (1:)#word[timefmt] " */, 39);
+            Assign(synval + 19 * 150, 150, __text + 10352 /* "DEFAULT TIME FORMAT (1:)#word[timefmt] " */, 39);
 
             //
             // The next set of command syntax definitions give the user
             // control over the dimensions of the output.
             //
 
-            Assign(synval + 20 * 150, 150, _text + 10392 /* "PAGE HEIGHT #int(20:)[pageht] " */, 30);
+            Assign(synval + 20 * 150, 150, __text + 10392 /* "PAGE HEIGHT #int(20:)[pageht] " */, 30);
 
-            Assign(synval + 21 * 150, 150, _text + 10424 /* "PAGE WIDTH #int(40:132)[pagewdth] " */, 34);
+            Assign(synval + 21 * 150, 150, __text + 10424 /* "PAGE WIDTH #int(40:132)[pagewdth] " */, 34);
 
-            Assign(synval + 22 * 150, 150, _text + 10464 /* "PAGE (1:1){ TITLE NONE[notitle] | TITLE (1:)#word[pagetitle] }" */, 62);
+            Assign(synval + 22 * 150, 150, __text + 10464 /* "PAGE (1:1){ TITLE NONE[notitle] | TITLE (1:)#word[pagetitle] }" */, 62);
 
             //
             // The next set of syntax definitions allow the user control
             // over titles and their positions within reports.
             //
-            Assign(synval + 23 * 150, 150, _text + 10528 /* "TITLE FREQUENCY[titlefreq] (1:1){ 0[zero] | 1ST[first] | FIRST[first] | ALL[all] | EVERY #int(1:)[every] } " */, 107);
+            Assign(synval + 23 * 150, 150, __text + 10528 /* "TITLE FREQUENCY[titlefreq] (1:1){ 0[zero] | 1ST[first] | FIRST[first] | ALL[all] | EVERY #int(1:)[every] } " */, 107);
 
-            Assign(synval + 24 * 150, 150, _text + 10640 /* "TITLE JUSTIFICATION[titlejustify] (1:1){ LEFT[left] | RIGHT[right] | CENTER[center] } " */, 86);
+            Assign(synval + 24 * 150, 150, __text + 10640 /* "TITLE JUSTIFICATION[titlejustify] (1:1){ LEFT[left] | RIGHT[right] | CENTER[center] } " */, 86);
 
             //
             // The user may use the syntax given below to control the
             // frequency with which headers are printed with tabular
             // format reports.
             //
-            Assign(synval + 25 * 150, 150, _text + 10728 /* "HEADER FREQUENCY[headerfreq] (1:1){ 0[zero] | 1ST[first] | FIRST[first] | ALL[all] | EVERY #int(1:)[every] } " */, 109);
+            Assign(synval + 25 * 150, 150, __text + 10728 /* "HEADER FREQUENCY[headerfreq] (1:1){ 0[zero] | 1ST[first] | FIRST[first] | ALL[all] | EVERY #int(1:)[every] } " */, 109);
 
-            Assign(synval + 26 * 150, 150, _text + 10840 /* "DELUGE WARNING #int(1:)[limit]" */, 30);
+            Assign(synval + 26 * 150, 150, __text + 10840 /* "DELUGE WARNING #int(1:)[limit]" */, 30);
 
-            Assign(synval + 27 * 150, 150, _text + 10872 /* "AUTOADJUST[auto] (1:1){ OFF[off]  | ASK[ask]  | ON[on] } " */, 57);
+            Assign(synval + 27 * 150, 150, __text + 10872 /* "AUTOADJUST[auto] (1:1){ OFF[off]  | ASK[ask]  | ON[on] } " */, 57);
 
-            Assign(synval + 28 * 150, 150, _text + 10936 /* "HELP[help] (1:1){ WAIT[wait]      | NO WAIT[nowait]       | NOWAIT[nowait]  } " */, 78);
+            Assign(synval + 28 * 150, 150, __text + 10936 /* "HELP[help] (1:1){ WAIT[wait]      | NO WAIT[nowait]       | NOWAIT[nowait]  } " */, 78);
 
-            Assign(synval + 29 * 150, 150, _text + 11016 /* "DEFAULT INTEGER FORMAT #word[intfmt] " */, 37);
+            Assign(synval + 29 * 150, 150, __text + 11016 /* "DEFAULT INTEGER FORMAT #word[intfmt] " */, 37);
 
-            Assign(synval + 30 * 150, 150, _text + 11056 /* "DEFAULT FLOATING FORMAT #word[dpfmt] " */, 37);
+            Assign(synval + 30 * 150, 150, __text + 11056 /* "DEFAULT FLOATING FORMAT #word[dpfmt] " */, 37);
 
             *bs = (byte)'@';
 
             for (i_value = 1; i_value <= nupper; i_value += 1)
             {
-                _SpiceLib.REPLCH(synval + (i_value + 5) * 150, 150, _text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 150, 150);
+                _SpiceLib.REPLCH(synval + (i_value + 5) * 150, 150, __text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 150, 150);
             }
 
-            _Support.M2INTS(Arg(&_i1, nsyn), synkey, 80, synptr, synval, 150);
+            _Support.M2INTS(Arg(&__i1, nsyn), synkey, 80, synptr, synval, 150);
         }
 
         //
@@ -372,8 +372,8 @@ public unsafe partial class InspektMain
 
         if (_Support.HAVE(error, error_len))
         {
-            _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-            _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
+            _SpiceLib.PREFIX(__text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
+            _SpiceLib.CHKOUT(__text + 9504 /* RNAME = "NSPSET" */, 6);
             *atype = atype_value;
             *i = i_value;
             *id = id_value;
@@ -400,20 +400,20 @@ public unsafe partial class InspektMain
         // are ITEM to hold the name of the control item and SVALUE or
         // IVALUE to contain the value of the control item.
         //
-        colcom_value = _Support.M2XIST(_text + 11104 /* "colnam" */, 6) ? 1 : 0;
+        colcom_value = _Support.M2XIST(__text + 11104 /* "colnam" */, 6) ? 1 : 0;
 
         if (colcom_value != 0)
         {
-            _Support.M2GETC(_text + 11104 /* "colnam" */, 6, commnd, commnd_len, found, litnam, 80);
+            _Support.M2GETC(__text + 11104 /* "colnam" */, 6, commnd, commnd_len, found, litnam, 80);
             found_value = *found;
             _SpiceLib.UCASE(litnam, 80, colnam, 80);
 
-            NAMXPN(colnam, 80, _text + 6472 /* "COLUMN" */, 6, error, error_len);
+            NAMXPN(colnam, 80, __text + 6472 /* "COLUMN" */, 6, error, error_len);
 
             if (_Support.HAVE(error, error_len))
             {
-                _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
+                _SpiceLib.PREFIX(__text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
+                _SpiceLib.CHKOUT(__text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -425,46 +425,46 @@ public unsafe partial class InspektMain
                 return;
             }
 
-            if (_Support.M2XIST(_text + 11112 /* "columnwdth" */, 10))
+            if (_Support.M2XIST(__text + 11112 /* "columnwdth" */, 10))
             {
-                Assign(attr, 80, _text + 936 /* "WIDTH" */, 5);
+                Assign(attr, 80, __text + 936 /* "WIDTH" */, 5);
                 atype_value = @int;
-                _Support.M2GETI(_text + 11112 /* "columnwdth" */, 10, commnd, commnd_len, found, ivalue);
+                _Support.M2GETI(__text + 11112 /* "columnwdth" */, 10, commnd, commnd_len, found, ivalue);
                 found_value = *found;
             }
-            else if (_Support.M2XIST(_text + 11128 /* "left" */, 4))
+            else if (_Support.M2XIST(__text + 11128 /* "left" */, 4))
             {
-                Assign(attr, 80, _text + 912 /* "JUSTIFICATION" */, 13);
+                Assign(attr, 80, __text + 912 /* "JUSTIFICATION" */, 13);
                 atype_value = @string;
-                Assign(svalue, 80, _text + 1376 /* "LEFT" */, 4);
+                Assign(svalue, 80, __text + 1376 /* "LEFT" */, 4);
             }
-            else if (_Support.M2XIST(_text + 11136 /* "right" */, 5))
+            else if (_Support.M2XIST(__text + 11136 /* "right" */, 5))
             {
-                Assign(attr, 80, _text + 912 /* "JUSTIFICATION" */, 13);
+                Assign(attr, 80, __text + 912 /* "JUSTIFICATION" */, 13);
                 atype_value = @string;
-                Assign(svalue, 80, _text + 1368 /* "RIGHT" */, 5);
+                Assign(svalue, 80, __text + 1368 /* "RIGHT" */, 5);
             }
-            else if (_Support.M2XIST(_text + 11144 /* "alias" */, 5))
+            else if (_Support.M2XIST(__text + 11144 /* "alias" */, 5))
             {
-                Assign(attr, 80, _text + 896 /* "ALIAS" */, 5);
+                Assign(attr, 80, __text + 896 /* "ALIAS" */, 5);
                 atype_value = @string;
-                _Support.M2GETA(_text + 11144 /* "alias" */, 5, commnd, commnd_len, found, svalue, 80);
+                _Support.M2GETA(__text + 11144 /* "alias" */, 5, commnd, commnd_len, found, svalue, 80);
                 found_value = *found;
             }
-            else if (_Support.M2XIST(_text + 11152 /* "colfmt" */, 6))
+            else if (_Support.M2XIST(__text + 11152 /* "colfmt" */, 6))
             {
-                Assign(attr, 80, _text + 816 /* "FORMAT" */, 6);
+                Assign(attr, 80, __text + 816 /* "FORMAT" */, 6);
                 atype_value = @string;
-                _Support.M2GETA(_text + 11152 /* "colfmt" */, 6, commnd, commnd_len, found, svalue, 80);
+                _Support.M2GETA(__text + 11152 /* "colfmt" */, 6, commnd, commnd_len, found, svalue, 80);
                 found_value = *found;
             }
         }
-        else if (_Support.M2XIST(_text + 4528 /* "help" */, 4))
+        else if (_Support.M2XIST(__text + 4528 /* "help" */, 4))
         {
-            Assign(item, 80, _text + 3784 /* "HELPPROMPT" */, 10);
+            Assign(item, 80, __text + 3784 /* "HELPPROMPT" */, 10);
             atype_value = @int;
 
-            if (_Support.M2XIST(_text + 11160 /* "wait" */, 4))
+            if (_Support.M2XIST(__text + 11160 /* "wait" */, 4))
             {
                 *ivalue = 1;
             }
@@ -473,9 +473,9 @@ public unsafe partial class InspektMain
                 *ivalue = 0;
             }
         }
-        else if (_Support.M2XIST(_text + 11168 /* "fmt" */, 3))
+        else if (_Support.M2XIST(__text + 11168 /* "fmt" */, 3))
         {
-            Assign(item, 80, _text + 816 /* "FORMAT" */, 6);
+            Assign(item, 80, __text + 816 /* "FORMAT" */, 6);
             atype_value = @string;
             i_value = 1;
 
@@ -486,43 +486,43 @@ public unsafe partial class InspektMain
 
             Assign(svalue, 80, form + (i_value - 1) * 80, 80);
 
-            if (_Support.M2XIST(_text + 11176 /* "preserved" */, 9))
+            if (_Support.M2XIST(__text + 11176 /* "preserved" */, 9))
             {
-                _SpiceLib.SUFFIX(_text + 6872 /* "PRESERVED" */, 9, Arg(&_i1, 1), svalue, 80);
+                _SpiceLib.SUFFIX(__text + 6872 /* "PRESERVED" */, 9, Arg(&__i1, 1), svalue, 80);
             }
 
-            if (_Support.M2XIST(_text + 9488 /* "delimited" */, 9))
+            if (_Support.M2XIST(__text + 9488 /* "delimited" */, 9))
             {
-                Assign(delim, 80, _text + 6888 /* "TAB" */, 3);
-                Assign(quote, 80, _text + 2432 /* "\"" */, 1);
+                Assign(delim, 80, __text + 6888 /* "TAB" */, 3);
+                Assign(quote, 80, __text + 2432 /* "\"" */, 1);
 
-                _Support.M2GETC(_text + 11192 /* "delimiter" */, 9, commnd, commnd_len, found, delim, 80);
+                _Support.M2GETC(__text + 11192 /* "delimiter" */, 9, commnd, commnd_len, found, delim, 80);
                 found_value = *found;
-                _Support.M2GETC(_text + 11208 /* "quote" */, 5, commnd, commnd_len, found, quote, 80);
+                _Support.M2GETC(__text + 11208 /* "quote" */, 5, commnd, commnd_len, found, quote, 80);
                 found_value = *found;
 
-                if (_SpiceLib.EQSTR(_text + 6896 /* "SPACE" */, 5, delim, 80))
+                if (_SpiceLib.EQSTR(__text + 6896 /* "SPACE" */, 5, delim, 80))
                 {
-                    Assign(delim, 80, _text + 6896 /* "SPACE" */, 5);
+                    Assign(delim, 80, __text + 6896 /* "SPACE" */, 5);
                 }
 
-                _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 6864 /* "QUOTE" */, 5, Arg(&_i1, 1), quote, 80);
-                _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 6848 /* "DELIMITER" */, 9, Arg(&_i1, 1), delim, 80);
+                _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 6864 /* "QUOTE" */, 5, Arg(&__i1, 1), quote, 80);
+                _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 6848 /* "DELIMITER" */, 9, Arg(&__i1, 1), delim, 80);
             }
         }
-        else if (_Support.M2XIST(_text + 11216 /* "fmtmark" */, 7))
+        else if (_Support.M2XIST(__text + 11216 /* "fmtmark" */, 7))
         {
-            Assign(item, 80, _text + 9240 /* "FMTMARK" */, 7);
+            Assign(item, 80, __text + 9240 /* "FMTMARK" */, 7);
             atype_value = @string;
-            _Support.M2GETC(_text + 11216 /* "fmtmark" */, 7, commnd, commnd_len, found, svalue, 80);
+            _Support.M2GETC(__text + 11216 /* "fmtmark" */, 7, commnd, commnd_len, found, svalue, 80);
             found_value = *found;
         }
-        else if (_Support.M2XIST(_text + 11224 /* "timefmt" */, 7))
+        else if (_Support.M2XIST(__text + 11224 /* "timefmt" */, 7))
         {
-            Assign(item, 80, _text + 832 /* "TIMEFMT" */, 7);
+            Assign(item, 80, __text + 832 /* "TIMEFMT" */, 7);
             atype_value = @string;
 
-            _Support.M2GETA(_text + 11224 /* "timefmt" */, 7, commnd, commnd_len, found, svalue, 80);
+            _Support.M2GETA(__text + 11224 /* "timefmt" */, 7, commnd, commnd_len, found, svalue, 80);
             found_value = *found;
 
             //
@@ -534,8 +534,8 @@ public unsafe partial class InspektMain
 
             if (_Support.HAVE(error, error_len))
             {
-                _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
+                _SpiceLib.PREFIX(__text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
+                _SpiceLib.CHKOUT(__text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -547,155 +547,155 @@ public unsafe partial class InspektMain
                 return;
             }
         }
-        else if (_Support.M2XIST(_text + 11232 /* "intfmt" */, 6))
+        else if (_Support.M2XIST(__text + 11232 /* "intfmt" */, 6))
         {
-            Assign(item, 80, _text + 840 /* "INTFMT" */, 6);
+            Assign(item, 80, __text + 840 /* "INTFMT" */, 6);
             atype_value = @string;
 
-            _Support.M2GETA(_text + 11232 /* "intfmt" */, 6, commnd, commnd_len, found, svalue, 80);
+            _Support.M2GETA(__text + 11232 /* "intfmt" */, 6, commnd, commnd_len, found, svalue, 80);
             found_value = *found;
 
             _SpiceLib.UCASE(svalue, 80, temp, 80);
 
-            if (IsEqual(temp, 80, _text + 824 /* "DEFAULT" */, 7))
+            if (IsEqual(temp, 80, __text + 824 /* "DEFAULT" */, 7))
             {
                 Assign(svalue, 80, temp, 80);
             }
         }
-        else if (_Support.M2XIST(_text + 11240 /* "dpfmt" */, 5))
+        else if (_Support.M2XIST(__text + 11240 /* "dpfmt" */, 5))
         {
-            Assign(item, 80, _text + 848 /* "DPFMT" */, 5);
+            Assign(item, 80, __text + 848 /* "DPFMT" */, 5);
             atype_value = @string;
 
-            _Support.M2GETA(_text + 11240 /* "dpfmt" */, 5, commnd, commnd_len, found, svalue, 80);
+            _Support.M2GETA(__text + 11240 /* "dpfmt" */, 5, commnd, commnd_len, found, svalue, 80);
             found_value = *found;
 
             _SpiceLib.UCASE(svalue, 80, temp, 80);
 
-            if (IsEqual(temp, 80, _text + 824 /* "DEFAULT" */, 7))
+            if (IsEqual(temp, 80, __text + 824 /* "DEFAULT" */, 7))
             {
                 Assign(svalue, 80, temp, 80);
             }
         }
-        else if (_Support.M2XIST(_text + 11248 /* "pageht" */, 6))
+        else if (_Support.M2XIST(__text + 11248 /* "pageht" */, 6))
         {
-            Assign(item, 80, _text + 3768 /* "PAGEHEIGHT" */, 10);
+            Assign(item, 80, __text + 3768 /* "PAGEHEIGHT" */, 10);
             atype_value = @int;
-            _Support.M2GETI(_text + 11248 /* "pageht" */, 6, commnd, commnd_len, found, ivalue);
+            _Support.M2GETI(__text + 11248 /* "pageht" */, 6, commnd, commnd_len, found, ivalue);
             found_value = *found;
         }
-        else if (_Support.M2XIST(_text + 11256 /* "pagewdth" */, 8))
+        else if (_Support.M2XIST(__text + 11256 /* "pagewdth" */, 8))
         {
-            Assign(item, 80, _text + 3752 /* "PAGEWIDTH" */, 9);
+            Assign(item, 80, __text + 3752 /* "PAGEWIDTH" */, 9);
             atype_value = @int;
-            _Support.M2GETI(_text + 11256 /* "pagewdth" */, 8, commnd, commnd_len, found, ivalue);
+            _Support.M2GETI(__text + 11256 /* "pagewdth" */, 8, commnd, commnd_len, found, ivalue);
             found_value = *found;
 
             //
             // We need to notify the command loop "page margins" routine
             // that the pagewidth has been modified.
             //
-            _Support.NSPSLR(Arg(&_i1, 1), ivalue);
+            _Support.NSPSLR(Arg(&__i1, 1), ivalue);
         }
-        else if (_Support.M2XIST(_text + 11272 /* "pagetitle" */, 9))
+        else if (_Support.M2XIST(__text + 11272 /* "pagetitle" */, 9))
         {
-            Assign(item, 80, _text + 6920 /* "PAGETITLE" */, 9);
+            Assign(item, 80, __text + 6920 /* "PAGETITLE" */, 9);
             atype_value = @string;
-            _Support.M2GETA(_text + 11272 /* "pagetitle" */, 9, commnd, commnd_len, found, svalue, 80);
+            _Support.M2GETA(__text + 11272 /* "pagetitle" */, 9, commnd, commnd_len, found, svalue, 80);
             found_value = *found;
         }
-        else if (_Support.M2XIST(_text + 11288 /* "notitle" */, 7))
+        else if (_Support.M2XIST(__text + 11288 /* "notitle" */, 7))
         {
-            Assign(item, 80, _text + 6920 /* "PAGETITLE" */, 9);
+            Assign(item, 80, __text + 6920 /* "PAGETITLE" */, 9);
             atype_value = @string;
-            Assign(svalue, 80, _text + 16 /* " " */, 1);
+            Assign(svalue, 80, __text + 16 /* " " */, 1);
         }
-        else if (_Support.M2XIST(_text + 11296 /* "titlefreq" */, 9))
+        else if (_Support.M2XIST(__text + 11296 /* "titlefreq" */, 9))
         {
-            Assign(item, 80, _text + 3896 /* "TITLEFREQUENCY" */, 14);
+            Assign(item, 80, __text + 3896 /* "TITLEFREQUENCY" */, 14);
             atype_value = @int;
 
-            if (_Support.M2XIST(_text + 11312 /* "zero" */, 4))
+            if (_Support.M2XIST(__text + 11312 /* "zero" */, 4))
             {
                 *ivalue = -1;
             }
-            else if (_Support.M2XIST(_text + 8288 /* "first" */, 5))
+            else if (_Support.M2XIST(__text + 8288 /* "first" */, 5))
             {
                 *ivalue = 0;
             }
-            else if (_Support.M2XIST(_text + 11320 /* "all" */, 3))
+            else if (_Support.M2XIST(__text + 11320 /* "all" */, 3))
             {
                 *ivalue = 1;
             }
-            else if (_Support.M2XIST(_text + 8320 /* "every" */, 5))
+            else if (_Support.M2XIST(__text + 8320 /* "every" */, 5))
             {
-                _Support.M2GETI(_text + 8320 /* "every" */, 5, commnd, commnd_len, found, ivalue);
+                _Support.M2GETI(__text + 8320 /* "every" */, 5, commnd, commnd_len, found, ivalue);
                 found_value = *found;
             }
         }
-        else if (_Support.M2XIST(_text + 11328 /* "limit" */, 5))
+        else if (_Support.M2XIST(__text + 11328 /* "limit" */, 5))
         {
-            Assign(item, 80, _text + 8352 /* "REPORTLIMIT" */, 11);
+            Assign(item, 80, __text + 8352 /* "REPORTLIMIT" */, 11);
             atype_value = @int;
 
-            _Support.M2GETI(_text + 11328 /* "limit" */, 5, commnd, commnd_len, found, ivalue);
+            _Support.M2GETI(__text + 11328 /* "limit" */, 5, commnd, commnd_len, found, ivalue);
             found_value = *found;
         }
-        else if (_Support.M2XIST(_text + 11336 /* "titlejustify" */, 12))
+        else if (_Support.M2XIST(__text + 11336 /* "titlejustify" */, 12))
         {
-            Assign(item, 80, _text + 6936 /* "TITLEJUSTIFICATION" */, 18);
+            Assign(item, 80, __text + 6936 /* "TITLEJUSTIFICATION" */, 18);
             atype_value = @string;
 
-            if (_Support.M2XIST(_text + 11128 /* "left" */, 4))
+            if (_Support.M2XIST(__text + 11128 /* "left" */, 4))
             {
-                Assign(svalue, 80, _text + 1376 /* "LEFT" */, 4);
+                Assign(svalue, 80, __text + 1376 /* "LEFT" */, 4);
             }
-            else if (_Support.M2XIST(_text + 11136 /* "right" */, 5))
+            else if (_Support.M2XIST(__text + 11136 /* "right" */, 5))
             {
-                Assign(svalue, 80, _text + 1368 /* "RIGHT" */, 5);
+                Assign(svalue, 80, __text + 1368 /* "RIGHT" */, 5);
             }
-            else if (_Support.M2XIST(_text + 8344 /* "center" */, 6))
+            else if (_Support.M2XIST(__text + 8344 /* "center" */, 6))
             {
-                Assign(svalue, 80, _text + 6960 /* "CENTER" */, 6);
+                Assign(svalue, 80, __text + 6960 /* "CENTER" */, 6);
             }
         }
-        else if (_Support.M2XIST(_text + 11352 /* "headerfreq" */, 10))
+        else if (_Support.M2XIST(__text + 11352 /* "headerfreq" */, 10))
         {
-            Assign(item, 80, _text + 5408 /* "HEADERFREQUENCY" */, 15);
+            Assign(item, 80, __text + 5408 /* "HEADERFREQUENCY" */, 15);
             atype_value = @int;
 
-            if (_Support.M2XIST(_text + 11312 /* "zero" */, 4))
+            if (_Support.M2XIST(__text + 11312 /* "zero" */, 4))
             {
                 *ivalue = -1;
             }
-            else if (_Support.M2XIST(_text + 8288 /* "first" */, 5))
+            else if (_Support.M2XIST(__text + 8288 /* "first" */, 5))
             {
                 *ivalue = 0;
             }
-            else if (_Support.M2XIST(_text + 11320 /* "all" */, 3))
+            else if (_Support.M2XIST(__text + 11320 /* "all" */, 3))
             {
                 *ivalue = 1;
             }
             else
             {
-                _Support.M2GETI(_text + 8320 /* "every" */, 5, commnd, commnd_len, found, ivalue);
+                _Support.M2GETI(__text + 8320 /* "every" */, 5, commnd, commnd_len, found, ivalue);
                 found_value = *found;
             }
         }
-        else if (_Support.M2XIST(_text + 11368 /* "auto" */, 4))
+        else if (_Support.M2XIST(__text + 11368 /* "auto" */, 4))
         {
-            Assign(item, 80, _text + 9224 /* "AUTOADJUST" */, 10);
+            Assign(item, 80, __text + 9224 /* "AUTOADJUST" */, 10);
             atype_value = @int;
 
-            if (_Support.M2XIST(_text + 11376 /* "off" */, 3))
+            if (_Support.M2XIST(__text + 11376 /* "off" */, 3))
             {
                 *ivalue = off;
             }
-            else if (_Support.M2XIST(_text + 11384 /* "ask" */, 3))
+            else if (_Support.M2XIST(__text + 11384 /* "ask" */, 3))
             {
                 *ivalue = ask;
             }
-            else if (_Support.M2XIST(_text + 11392 /* "on" */, 2))
+            else if (_Support.M2XIST(__text + 11392 /* "on" */, 2))
             {
                 *ivalue = on;
             }
@@ -734,8 +734,8 @@ public unsafe partial class InspektMain
 
                 CLNUM(n);
 
-                int _last2 = *n;
-                for (i_value = 1; i_value <= _last2; i_value += 1)
+                int __last2 = *n;
+                for (i_value = 1; i_value <= __last2; i_value += 1)
                 {
                     *i = i_value;
                     *id = id_value;
@@ -747,9 +747,9 @@ public unsafe partial class InspektMain
                     if (found_value != 0)
                     {
                         *id = id_value;
-                        CLGAC(id, _text + 928 /* "COLNAM" */, 6, name, 80);
+                        CLGAC(id, __text + 928 /* "COLNAM" */, 6, name, 80);
                         id_value = *id;
-                        p_value = Math.Max(1, Index(name, 80, _text + 1360 /* "." */, 1));
+                        p_value = Math.Max(1, Index(name, 80, __text + 1360 /* "." */, 1));
 
                         if (IsEqual(name + p_value - 1, 80 - p_value + 1, colnam, 80))
                         {
@@ -762,9 +762,9 @@ public unsafe partial class InspektMain
 
             if (numfnd_value == 0)
             {
-                Assign(error, error_len, _text + 11400 /* "There is currently no column having the name '#'.  To obtain a list of the columns that are available you can use the either ofthe commands: SHOW SUMMARY or SHOW KERNELS" */, 169);
-                _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, litnam, 80, error, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
+                Assign(error, error_len, __text + 11400 /* "There is currently no column having the name '#'.  To obtain a list of the columns that are available you can use the either ofthe commands: SHOW SUMMARY or SHOW KERNELS" */, 169);
+                _SpiceLib.REPMC(error, error_len, __text + 704 /* "#" */, 1, litnam, 80, error, error_len);
+                _SpiceLib.CHKOUT(__text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -777,10 +777,10 @@ public unsafe partial class InspektMain
             }
             else if (numfnd_value > 1)
             {
-                Assign(error, error_len, _text + 11576 /* "The column requested, '#', appears in more than one table. To specify the table and column of interest supply both the table and column names separated by a period as in 'TABLE.COLUMN'. " */, 186);
+                Assign(error, error_len, __text + 11576 /* "The column requested, '#', appears in more than one table. To specify the table and column of interest supply both the table and column names separated by a period as in 'TABLE.COLUMN'. " */, 186);
 
-                _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, litnam, 80, error, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
+                _SpiceLib.REPMC(error, error_len, __text + 704 /* "#" */, 1, litnam, 80, error, error_len);
+                _SpiceLib.CHKOUT(__text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -813,11 +813,11 @@ public unsafe partial class InspektMain
         {
             if (atype_value == @int)
             {
-                _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, item, 80, Arg(&_i1, 1), ivalue);
+                _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, item, 80, Arg(&__i1, 1), ivalue);
             }
             else
             {
-                _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, item, 80, Arg(&_i1, 1), svalue, 80);
+                _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, item, 80, Arg(&__i1, 1), svalue, 80);
             }
         }
 
@@ -828,7 +828,7 @@ public unsafe partial class InspektMain
         // other hand doesn't know about Inspekt and thus needs to be
         // told directly what the margins are.
         //
-        if (_Support.M2XIST(_text + 11256 /* "pagewdth" */, 8))
+        if (_Support.M2XIST(__text + 11256 /* "pagewdth" */, 8))
         {
             _Support.NSPMRG(margin, 80);
             _Support.M2MARG(margin, 80);
@@ -839,8 +839,8 @@ public unsafe partial class InspektMain
         //
         if (_Support.HAVE(error, error_len))
         {
-            _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-            _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
+            _SpiceLib.PREFIX(__text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
+            _SpiceLib.CHKOUT(__text + 9504 /* RNAME = "NSPSET" */, 6);
             *atype = atype_value;
             *i = i_value;
             *id = id_value;
@@ -852,7 +852,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
+        _SpiceLib.CHKOUT(__text + 9504 /* RNAME = "NSPSET" */, 6);
         *atype = atype_value;
         *i = i_value;
         *id = id_value;

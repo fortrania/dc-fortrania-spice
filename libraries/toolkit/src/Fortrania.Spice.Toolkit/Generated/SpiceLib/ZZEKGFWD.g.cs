@@ -161,8 +161,8 @@ public unsafe partial class SpiceLib
         const int ifpidx = 255;
         double dpptr = 0;
         int @base = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Use discovery check-in.
@@ -181,14 +181,14 @@ public unsafe partial class SpiceLib
             //
             // Get the encoded pointer.
             //
-            ZZEKGEI(handle, Arg(&_i1, @base + cfpidx), fward);
+            ZZEKGEI(handle, Arg(&__i1, @base + cfpidx), fward);
         }
         else if (*type == dp)
         {
             //
             // Convert the d.p. pointer to integer type.
             //
-            DASRDD(handle, Arg(&_i1, @base + dfpidx), Arg(&_i2, @base + dfpidx), &dpptr);
+            DASRDD(handle, Arg(&__i1, @base + dfpidx), Arg(&__i2, @base + dfpidx), &dpptr);
 
             *fward = Nint(dpptr);
         }
@@ -198,7 +198,7 @@ public unsafe partial class SpiceLib
             // The remaining possibility is that TYPE is INT.  If we had had
             // an unrecognized type, ZZEKPGBS would have complained.
             //
-            DASRDI(handle, Arg(&_i1, @base + ifpidx), Arg(&_i2, @base + ifpidx), fward);
+            DASRDI(handle, Arg(&__i1, @base + ifpidx), Arg(&__i2, @base + ifpidx), fward);
         }
 
         return;

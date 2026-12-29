@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKPAGE()
     {
-        byte* _state = _stateMemory.Allocate(3152);
-        _state_ZZEKPAGE = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(3152);
+        _state_ZZEKPAGE = __state;
+        return __state;
     }
 
     // $Procedure  ZZEKPAGE ( Private: Manage EK DAS paging system )
@@ -194,15 +194,15 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        byte* __text = _textBlock;
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
         return;
     }
 
     // $Procedure  ZZEKPGIN ( Private: Initialize DAS for paged access )
     public void ZZEKPGIN(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int pgsizd = 128;
         const int pgsizi = 256;
         const int pgbasi = 256;
@@ -217,21 +217,21 @@ public unsafe partial class SpiceLib
         const int epbasd = 8;
         const int pgbasd = 0;
         const int epbasi = 13;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        byte* cfill = _state + 0;
-        double* dfill = (double*)(_state + 1032);
-        int* ifill = (int*)(_state + 2088);
-        int* lastc = (int*)(_state + 3116);
-        int* lastd = (int*)(_state + 3120);
-        int* lasti = (int*)(_state + 3124);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* cfill = __state + 0;
+        double* dfill = (double*)(__state + 1032);
+        int* ifill = (int*)(__state + 2088);
+        int* lastc = (int*)(__state + 3116);
+        int* lastd = (int*)(__state + 3120);
+        int* lasti = (int*)(__state + 3124);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         // $ Abstract
         //
@@ -355,16 +355,16 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        CHKIN(_text + 184704 /* "ZZEKPGIN" */, 8);
+        CHKIN(__text + 184704 /* "ZZEKPGIN" */, 8);
 
         //
         // The file must be open for write access.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            CHKOUT(_text + 184704 /* "ZZEKPGIN" */, 8);
+            CHKOUT(__text + 184704 /* "ZZEKPGIN" */, 8);
             return;
         }
 
@@ -376,56 +376,56 @@ public unsafe partial class SpiceLib
 
         if ((*lastc > 0) || (*lastd > 0) || (*lasti > 0))
         {
-            SETMSG(_text + 184720 /* "File # contains data; LASTC = #; LASTD = #; LASTI = #." */, 54);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            ERRINT(_text + 992 /* "#" */, 1, lastc);
-            ERRINT(_text + 992 /* "#" */, 1, lastd);
-            ERRINT(_text + 992 /* "#" */, 1, lasti);
-            SIGERR(_text + 184776 /* "SPICE(DASNOTEMPTY)" */, 18);
-            CHKOUT(_text + 184704 /* "ZZEKPGIN" */, 8);
+            SETMSG(__text + 184720 /* "File # contains data; LASTC = #; LASTD = #; LASTI = #." */, 54);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, lastc);
+            ERRINT(__text + 992 /* "#" */, 1, lastd);
+            ERRINT(__text + 992 /* "#" */, 1, lasti);
+            SIGERR(__text + 184776 /* "SPICE(DASNOTEMPTY)" */, 18);
+            CHKOUT(__text + 184704 /* "ZZEKPGIN" */, 8);
             return;
         }
 
         //
         // Initialize our fill buffers.
         //
-        FILLC(_text + 488 /* " " */, 1, Arg(&_i1, 1), cfill, 1024);
-        FILLD(Arg(&_d1, 0.0), Arg(&_i1, pgsizd), dfill);
-        FILLI(Arg(&_i1, 0), Arg(&_i2, pgsizi), ifill);
+        FILLC(__text + 488 /* " " */, 1, Arg(&__i1, 1), cfill, 1024);
+        FILLD(Arg(&__d1, 0.0), Arg(&__i1, pgsizd), dfill);
+        FILLI(Arg(&__i1, 0), Arg(&__i2, pgsizi), ifill);
 
         //
         // Initialize enough integer addresses to hold the metadata area.
         //
-        DASADI(handle, Arg(&_i1, pgbasi), ifill);
+        DASADI(handle, Arg(&__i1, pgbasi), ifill);
 
         //
         // Set the architecture code.
         //
-        DASUDI(handle, Arg(&_i1, eparch), Arg(&_i2, eparch), Arg(&_i3, archid));
+        DASUDI(handle, Arg(&__i1, eparch), Arg(&__i2, eparch), Arg(&__i3, archid));
 
         //
         // Set the page sizes and base addresses.
         //
-        DASUDI(handle, Arg(&_i1, eppszc), Arg(&_i2, eppszc), Arg(&_i3, pgsizc));
-        DASUDI(handle, Arg(&_i1, eppszd), Arg(&_i2, eppszd), Arg(&_i3, pgsizd));
-        DASUDI(handle, Arg(&_i1, eppszi), Arg(&_i2, eppszi), Arg(&_i3, pgsizi));
+        DASUDI(handle, Arg(&__i1, eppszc), Arg(&__i2, eppszc), Arg(&__i3, pgsizc));
+        DASUDI(handle, Arg(&__i1, eppszd), Arg(&__i2, eppszd), Arg(&__i3, pgsizd));
+        DASUDI(handle, Arg(&__i1, eppszi), Arg(&__i2, eppszi), Arg(&__i3, pgsizi));
 
-        DASUDI(handle, Arg(&_i1, epbasc), Arg(&_i2, epbasc), Arg(&_i3, pgbasc));
-        DASUDI(handle, Arg(&_i1, epbasd), Arg(&_i2, epbasd), Arg(&_i3, pgbasd));
-        DASUDI(handle, Arg(&_i1, epbasi), Arg(&_i2, epbasi), Arg(&_i3, pgbasi));
+        DASUDI(handle, Arg(&__i1, epbasc), Arg(&__i2, epbasc), Arg(&__i3, pgbasc));
+        DASUDI(handle, Arg(&__i1, epbasd), Arg(&__i2, epbasd), Arg(&__i3, pgbasd));
+        DASUDI(handle, Arg(&__i1, epbasi), Arg(&__i2, epbasi), Arg(&__i3, pgbasi));
 
         //
         // Since the integer fill value is zero, and since zero is
         // interpreted as null pointer, all pointers are initialized.
         //
-        CHKOUT(_text + 184704 /* "ZZEKPGIN" */, 8);
+        CHKOUT(__text + 184704 /* "ZZEKPGIN" */, 8);
         return;
     }
 
     // $Procedure  ZZEKPGAN ( Private: EK, allocate new page )
     public void ZZEKPGAN(int* handle, int* type, int* p, int* @base)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int pgsizc = 1024;
         const int epnpc = 4;
@@ -436,20 +436,20 @@ public unsafe partial class SpiceLib
         const int pgsizi = 256;
         const int epnpi = 14;
         const int pgbasi = 256;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        byte* cfill = _state + 0;
-        double* dfill = (double*)(_state + 1032);
-        int* ifill = (int*)(_state + 2088);
-        int* npc = (int*)(_state + 3140);
-        int* npd = (int*)(_state + 3144);
-        int* npi = (int*)(_state + 3148);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* cfill = __state + 0;
+        double* dfill = (double*)(__state + 1032);
+        int* ifill = (int*)(__state + 2088);
+        int* npc = (int*)(__state + 3140);
+        int* npd = (int*)(__state + 3144);
+        int* npi = (int*)(__state + 3148);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int type_value = *type;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -590,16 +590,16 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        CHKIN(_text + 184800 /* "ZZEKPGAN" */, 8);
+        CHKIN(__text + 184800 /* "ZZEKPGAN" */, 8);
 
         //
         // Validate the file.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            CHKOUT(_text + 184800 /* "ZZEKPGAN" */, 8);
+            CHKOUT(__text + 184800 /* "ZZEKPGAN" */, 8);
             return;
         }
 
@@ -608,14 +608,14 @@ public unsafe partial class SpiceLib
             //
             // The new page follows the last character address.
             //
-            DASADC(handle, Arg(&_i1, pgsizc), Arg(&_i2, 1), Arg(&_i3, pgsizc), cfill, 1024);
+            DASADC(handle, Arg(&__i1, pgsizc), Arg(&__i2, 1), Arg(&__i3, pgsizc), cfill, 1024);
 
             //
             // Update the character page count.
             //
-            DASRDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), npc);
+            DASRDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), npc);
             npc_value = *npc;
-            DASUDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), Arg(&_i3, npc_value + 1));
+            DASUDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), Arg(&__i3, npc_value + 1));
 
             //
             // Set the page number and base address.
@@ -625,44 +625,44 @@ public unsafe partial class SpiceLib
         }
         else if (type_value == dp)
         {
-            DASADD(handle, Arg(&_i1, pgsizd), dfill);
+            DASADD(handle, Arg(&__i1, pgsizd), dfill);
 
-            DASRDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), npd);
+            DASRDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), npd);
             npd_value = *npd;
-            DASUDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), Arg(&_i3, npd_value + 1));
+            DASUDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), Arg(&__i3, npd_value + 1));
 
             *p = npd_value + 1;
             *@base = npd_value * pgsizd;
         }
         else if (type_value == @int)
         {
-            DASADI(handle, Arg(&_i1, pgsizi), ifill);
+            DASADI(handle, Arg(&__i1, pgsizi), ifill);
 
-            DASRDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), npi);
+            DASRDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), npi);
             npi_value = *npi;
-            DASUDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), Arg(&_i3, npi_value + 1));
+            DASUDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), Arg(&__i3, npi_value + 1));
 
             *p = npi_value + 1;
             *@base = npi_value * pgsizi + pgbasi;
         }
         else
         {
-            SETMSG(_text + 180584 /* "The data type code # was not recognized." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, type);
+            SETMSG(__text + 180584 /* "The data type code # was not recognized." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, type);
             type_value = *type;
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 184800 /* "ZZEKPGAN" */, 8);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 184800 /* "ZZEKPGAN" */, 8);
             return;
         }
 
-        CHKOUT(_text + 184800 /* "ZZEKPGAN" */, 8);
+        CHKOUT(__text + 184800 /* "ZZEKPGAN" */, 8);
         return;
     }
 
     // $Procedure  ZZEKPGAL ( Private: EK, allocate page )
     public void ZZEKPGAL(int* handle, int* type, int* p, int* @base)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int epfpc = 6;
         const int pgsizc = 1024;
@@ -679,30 +679,30 @@ public unsafe partial class SpiceLib
         const int pgbasi = 256;
         const int epnfpi = 15;
         const int epnpi = 14;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        byte* cfill = _state + 0;
-        byte* encpag = _state + 1025;
-        double* dfill = (double*)(_state + 1032);
-        double* dpptr = (double*)(_state + 2056);
-        int* addr = (int*)(_state + 2064);
-        int* forwrd = (int*)(_state + 2072);
-        int* freec = (int*)(_state + 2076);
-        int* freed = (int*)(_state + 2080);
-        int* freei = (int*)(_state + 2084);
-        int* ifill = (int*)(_state + 2088);
-        int* nfreec = (int*)(_state + 3128);
-        int* nfreed = (int*)(_state + 3132);
-        int* nfreei = (int*)(_state + 3136);
-        int* npc = (int*)(_state + 3140);
-        int* npd = (int*)(_state + 3144);
-        int* npi = (int*)(_state + 3148);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* cfill = __state + 0;
+        byte* encpag = __state + 1025;
+        double* dfill = (double*)(__state + 1032);
+        double* dpptr = (double*)(__state + 2056);
+        int* addr = (int*)(__state + 2064);
+        int* forwrd = (int*)(__state + 2072);
+        int* freec = (int*)(__state + 2076);
+        int* freed = (int*)(__state + 2080);
+        int* freei = (int*)(__state + 2084);
+        int* ifill = (int*)(__state + 2088);
+        int* nfreec = (int*)(__state + 3128);
+        int* nfreed = (int*)(__state + 3132);
+        int* nfreei = (int*)(__state + 3136);
+        int* npc = (int*)(__state + 3140);
+        int* npd = (int*)(__state + 3144);
+        int* npi = (int*)(__state + 3148);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int type_value = *type;
         int p_value = *p;
@@ -841,16 +841,16 @@ public unsafe partial class SpiceLib
         // -    Beta Version 1.0.0, 18-OCT-1995 (NJB)
         //
         // -&
-        CHKIN(_text + 184816 /* "ZZEKPGAL" */, 8);
+        CHKIN(__text + 184816 /* "ZZEKPGAL" */, 8);
 
         //
         // Validate the file.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            CHKOUT(_text + 184816 /* "ZZEKPGAL" */, 8);
+            CHKOUT(__text + 184816 /* "ZZEKPGAL" */, 8);
             *p = p_value;
             *freec = freec_value;
             *freed = freed_value;
@@ -864,7 +864,7 @@ public unsafe partial class SpiceLib
             // that list.
             //
             *freec = freec_value;
-            DASRDI(handle, Arg(&_i1, epfpc), Arg(&_i2, epfpc), freec);
+            DASRDI(handle, Arg(&__i1, epfpc), Arg(&__i2, epfpc), freec);
             freec_value = *freec;
 
             if (freec_value > 0)
@@ -880,7 +880,7 @@ public unsafe partial class SpiceLib
                 //
                 *addr = (freec_value - 1) * pgsizc + 1;
 
-                DASRDC(handle, addr, Arg(&_i1, *addr + 4), Arg(&_i2, 1), Arg(&_i3, 5), encpag, 5);
+                DASRDC(handle, addr, Arg(&__i1, *addr + 4), Arg(&__i2, 1), Arg(&__i3, 5), encpag, 5);
                 PRTDEC(encpag, 5, forwrd);
 
                 freec_value = *forwrd;
@@ -889,10 +889,10 @@ public unsafe partial class SpiceLib
                 // Decrement the free page count, and write the free pointer
                 // back to the file.
                 //
-                DASRDI(handle, Arg(&_i1, epnfpc), Arg(&_i2, epnfpc), nfreec);
-                DASUDI(handle, Arg(&_i1, epnfpc), Arg(&_i2, epnfpc), Arg(&_i3, *nfreec - 1));
+                DASRDI(handle, Arg(&__i1, epnfpc), Arg(&__i2, epnfpc), nfreec);
+                DASUDI(handle, Arg(&__i1, epnfpc), Arg(&__i2, epnfpc), Arg(&__i3, *nfreec - 1));
                 *freec = freec_value;
-                DASUDI(handle, Arg(&_i1, epfpc), Arg(&_i2, epfpc), freec);
+                DASUDI(handle, Arg(&__i1, epfpc), Arg(&__i2, epfpc), freec);
                 freec_value = *freec;
 
                 //
@@ -905,14 +905,14 @@ public unsafe partial class SpiceLib
                 //
                 // The new page follows the last character address.
                 //
-                DASADC(handle, Arg(&_i1, pgsizc), Arg(&_i2, 1), Arg(&_i3, pgsizc), cfill, 1024);
+                DASADC(handle, Arg(&__i1, pgsizc), Arg(&__i2, 1), Arg(&__i3, pgsizc), cfill, 1024);
 
                 //
                 // Update the character page count.
                 //
-                DASRDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), npc);
+                DASRDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), npc);
                 npc_value = *npc;
-                DASUDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), Arg(&_i3, npc_value + 1));
+                DASUDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), Arg(&__i3, npc_value + 1));
 
                 //
                 // Set the page number and base address.
@@ -928,7 +928,7 @@ public unsafe partial class SpiceLib
             // that list.
             //
             *freed = freed_value;
-            DASRDI(handle, Arg(&_i1, epfpd), Arg(&_i2, epfpd), freed);
+            DASRDI(handle, Arg(&__i1, epfpd), Arg(&__i2, epfpd), freed);
             freed_value = *freed;
 
             if (freed_value > 0)
@@ -951,10 +951,10 @@ public unsafe partial class SpiceLib
                 // Decrement the free page count, and write the free pointer
                 // back to the file.
                 //
-                DASRDI(handle, Arg(&_i1, epnfpd), Arg(&_i2, epnfpd), nfreed);
-                DASUDI(handle, Arg(&_i1, epnfpd), Arg(&_i2, epnfpd), Arg(&_i3, *nfreed - 1));
+                DASRDI(handle, Arg(&__i1, epnfpd), Arg(&__i2, epnfpd), nfreed);
+                DASUDI(handle, Arg(&__i1, epnfpd), Arg(&__i2, epnfpd), Arg(&__i3, *nfreed - 1));
                 *freed = freed_value;
-                DASUDI(handle, Arg(&_i1, epfpd), Arg(&_i2, epfpd), freed);
+                DASUDI(handle, Arg(&__i1, epfpd), Arg(&__i2, epfpd), freed);
                 freed_value = *freed;
 
                 //
@@ -967,14 +967,14 @@ public unsafe partial class SpiceLib
                 //
                 // The new page follows the last d.p. address.
                 //
-                DASADD(handle, Arg(&_i1, pgsizd), dfill);
+                DASADD(handle, Arg(&__i1, pgsizd), dfill);
 
                 //
                 // Update the d.p. page count.
                 //
-                DASRDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), npd);
+                DASRDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), npd);
                 npd_value = *npd;
-                DASUDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), Arg(&_i3, npd_value + 1));
+                DASUDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), Arg(&__i3, npd_value + 1));
 
                 //
                 // Set the page number and base address.
@@ -989,7 +989,7 @@ public unsafe partial class SpiceLib
             // If the integer free list is non-empty, take a page from
             // that list.
             //
-            DASRDI(handle, Arg(&_i1, epfpi), Arg(&_i2, epfpi), freei);
+            DASRDI(handle, Arg(&__i1, epfpi), Arg(&__i2, epfpi), freei);
 
             if (*freei > 0)
             {
@@ -1010,9 +1010,9 @@ public unsafe partial class SpiceLib
                 // Decrement the free page count, and write the free pointer
                 // back to the file.
                 //
-                DASRDI(handle, Arg(&_i1, epnfpi), Arg(&_i2, epnfpi), nfreei);
-                DASUDI(handle, Arg(&_i1, epnfpi), Arg(&_i2, epnfpi), Arg(&_i3, *nfreei - 1));
-                DASUDI(handle, Arg(&_i1, epfpi), Arg(&_i2, epfpi), freei);
+                DASRDI(handle, Arg(&__i1, epnfpi), Arg(&__i2, epnfpi), nfreei);
+                DASUDI(handle, Arg(&__i1, epnfpi), Arg(&__i2, epnfpi), Arg(&__i3, *nfreei - 1));
+                DASUDI(handle, Arg(&__i1, epfpi), Arg(&__i2, epfpi), freei);
 
                 //
                 // Set base address.
@@ -1021,11 +1021,11 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                DASADI(handle, Arg(&_i1, pgsizi), ifill);
+                DASADI(handle, Arg(&__i1, pgsizi), ifill);
 
-                DASRDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), npi);
+                DASRDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), npi);
                 npi_value = *npi;
-                DASUDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), Arg(&_i3, npi_value + 1));
+                DASUDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), Arg(&__i3, npi_value + 1));
 
                 p_value = npi_value + 1;
                 *@base = npi_value * pgsizi + pgbasi;
@@ -1033,18 +1033,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 180584 /* "The data type code # was not recognized." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, type);
+            SETMSG(__text + 180584 /* "The data type code # was not recognized." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, type);
             type_value = *type;
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 184816 /* "ZZEKPGAL" */, 8);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 184816 /* "ZZEKPGAL" */, 8);
             *p = p_value;
             *freec = freec_value;
             *freed = freed_value;
             return;
         }
 
-        CHKOUT(_text + 184816 /* "ZZEKPGAL" */, 8);
+        CHKOUT(__text + 184816 /* "ZZEKPGAL" */, 8);
         *p = p_value;
         *freec = freec_value;
         *freed = freed_value;
@@ -1054,7 +1054,7 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGFR ( Private: EK, free page )
     public void ZZEKPGFR(int* handle, int* type, int* p)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int epnpc = 4;
         const int epfpc = 6;
@@ -1071,26 +1071,26 @@ public unsafe partial class SpiceLib
         const int epnfpi = 15;
         const int pgsizi = 256;
         const int pgbasi = 256;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        byte* encpag = _state + 1025;
-        int* addr = (int*)(_state + 2064);
-        int* freec = (int*)(_state + 2076);
-        int* freed = (int*)(_state + 2080);
-        int* freei = (int*)(_state + 2084);
-        int* nfreec = (int*)(_state + 3128);
-        int* nfreed = (int*)(_state + 3132);
-        int* nfreei = (int*)(_state + 3136);
-        int* npc = (int*)(_state + 3140);
-        int* npd = (int*)(_state + 3144);
-        int* npi = (int*)(_state + 3148);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* encpag = __state + 1025;
+        int* addr = (int*)(__state + 2064);
+        int* freec = (int*)(__state + 2076);
+        int* freed = (int*)(__state + 2080);
+        int* freei = (int*)(__state + 2084);
+        int* nfreec = (int*)(__state + 3128);
+        int* nfreed = (int*)(__state + 3132);
+        int* nfreei = (int*)(__state + 3136);
+        int* npc = (int*)(__state + 3140);
+        int* npd = (int*)(__state + 3144);
+        int* npi = (int*)(__state + 3148);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int type_value = *type;
         int p_value = *p;
@@ -1221,16 +1221,16 @@ public unsafe partial class SpiceLib
         // -    Beta Version 1.0.0, 18-OCT-1995 (NJB)
         //
         // -&
-        CHKIN(_text + 184832 /* "ZZEKPGFR" */, 8);
+        CHKIN(__text + 184832 /* "ZZEKPGFR" */, 8);
 
         //
         // Check the file.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            CHKOUT(_text + 184832 /* "ZZEKPGFR" */, 8);
+            CHKOUT(__text + 184832 /* "ZZEKPGFR" */, 8);
             return;
         }
 
@@ -1240,24 +1240,24 @@ public unsafe partial class SpiceLib
             // Validate the page number.  Find out how many pages are
             // out there.
             //
-            DASRDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), npc);
+            DASRDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), npc);
 
             if ((p_value < 1) || (p_value > *npc))
             {
-                SETMSG(_text + 184848 /* "Attempt to free non-existent CHR page. Page number = #; valid range is 1:#" */, 74);
-                ERRINT(_text + 992 /* "#" */, 1, p);
+                SETMSG(__text + 184848 /* "Attempt to free non-existent CHR page. Page number = #; valid range is 1:#" */, 74);
+                ERRINT(__text + 992 /* "#" */, 1, p);
                 p_value = *p;
-                ERRINT(_text + 992 /* "#" */, 1, npc);
-                SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                CHKOUT(_text + 184832 /* "ZZEKPGFR" */, 8);
+                ERRINT(__text + 992 /* "#" */, 1, npc);
+                SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                CHKOUT(__text + 184832 /* "ZZEKPGFR" */, 8);
                 return;
             }
 
             //
             // Get the current character free pointer and free page count.
             //
-            DASRDI(handle, Arg(&_i1, epfpc), Arg(&_i2, epfpc), freec);
-            DASRDI(handle, Arg(&_i1, epnfpc), Arg(&_i2, epnfpc), nfreec);
+            DASRDI(handle, Arg(&__i1, epfpc), Arg(&__i2, epfpc), freec);
+            DASRDI(handle, Arg(&__i1, epnfpc), Arg(&__i2, epnfpc), nfreec);
 
             //
             // Insert into the freed page a pointer to the head of the
@@ -1266,14 +1266,14 @@ public unsafe partial class SpiceLib
             PRTENC(freec, encpag, 5);
             *addr = (p_value - 1) * pgsizc + 1;
 
-            DASUDC(handle, addr, Arg(&_i1, *addr + 4), Arg(&_i2, 1), Arg(&_i3, 5), encpag, 5);
+            DASUDC(handle, addr, Arg(&__i1, *addr + 4), Arg(&__i2, 1), Arg(&__i3, 5), encpag, 5);
 
             //
             // Update the current character free pointer and free page count.
             //
-            DASUDI(handle, Arg(&_i1, epfpc), Arg(&_i2, epfpc), p);
+            DASUDI(handle, Arg(&__i1, epfpc), Arg(&__i2, epfpc), p);
             p_value = *p;
-            DASUDI(handle, Arg(&_i1, epnfpc), Arg(&_i2, epnfpc), Arg(&_i3, *nfreec + 1));
+            DASUDI(handle, Arg(&__i1, epnfpc), Arg(&__i2, epnfpc), Arg(&__i3, *nfreec + 1));
         }
         else if (type_value == dp)
         {
@@ -1281,24 +1281,24 @@ public unsafe partial class SpiceLib
             // Validate the page number.  Find out how many pages are
             // out there.
             //
-            DASRDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), npd);
+            DASRDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), npd);
 
             if ((p_value < 1) || (p_value > *npd))
             {
-                SETMSG(_text + 184928 /* "Attempt to free non-existent DP page. Page number = #; valid range is 1:#" */, 73);
-                ERRINT(_text + 992 /* "#" */, 1, p);
+                SETMSG(__text + 184928 /* "Attempt to free non-existent DP page. Page number = #; valid range is 1:#" */, 73);
+                ERRINT(__text + 992 /* "#" */, 1, p);
                 p_value = *p;
-                ERRINT(_text + 992 /* "#" */, 1, npd);
-                SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                CHKOUT(_text + 184832 /* "ZZEKPGFR" */, 8);
+                ERRINT(__text + 992 /* "#" */, 1, npd);
+                SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                CHKOUT(__text + 184832 /* "ZZEKPGFR" */, 8);
                 return;
             }
 
             //
             // Get the current d.p. free pointer and free page count.
             //
-            DASRDI(handle, Arg(&_i1, epfpd), Arg(&_i2, epfpd), freed);
-            DASRDI(handle, Arg(&_i1, epnfpd), Arg(&_i2, epnfpd), nfreed);
+            DASRDI(handle, Arg(&__i1, epfpd), Arg(&__i2, epfpd), freed);
+            DASRDI(handle, Arg(&__i1, epnfpd), Arg(&__i2, epnfpd), nfreed);
 
             //
             // Insert into the freed page a pointer to the head of the
@@ -1306,14 +1306,14 @@ public unsafe partial class SpiceLib
             //
             *addr = (p_value - 1) * pgsizd + 1;
 
-            DASUDD(handle, addr, addr, Arg(&_d1, (double)*freed));
+            DASUDD(handle, addr, addr, Arg(&__d1, (double)*freed));
 
             //
             // Update the current d.p. free pointer and free page count.
             //
-            DASUDI(handle, Arg(&_i1, epfpd), Arg(&_i2, epfpd), p);
+            DASUDI(handle, Arg(&__i1, epfpd), Arg(&__i2, epfpd), p);
             p_value = *p;
-            DASUDI(handle, Arg(&_i1, epnfpd), Arg(&_i2, epnfpd), Arg(&_i3, *nfreed + 1));
+            DASUDI(handle, Arg(&__i1, epnfpd), Arg(&__i2, epnfpd), Arg(&__i3, *nfreed + 1));
         }
         else if (type_value == @int)
         {
@@ -1321,24 +1321,24 @@ public unsafe partial class SpiceLib
             // Validate the page number.  Find out how many pages are
             // out there.
             //
-            DASRDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), npi);
+            DASRDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), npi);
 
             if ((p_value < 1) || (p_value > *npi))
             {
-                SETMSG(_text + 185008 /* "Attempt to free non-existent INT page. Page number = #; valid range is 1:#" */, 74);
-                ERRINT(_text + 992 /* "#" */, 1, p);
+                SETMSG(__text + 185008 /* "Attempt to free non-existent INT page. Page number = #; valid range is 1:#" */, 74);
+                ERRINT(__text + 992 /* "#" */, 1, p);
                 p_value = *p;
-                ERRINT(_text + 992 /* "#" */, 1, npi);
-                SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                CHKOUT(_text + 184832 /* "ZZEKPGFR" */, 8);
+                ERRINT(__text + 992 /* "#" */, 1, npi);
+                SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                CHKOUT(__text + 184832 /* "ZZEKPGFR" */, 8);
                 return;
             }
 
             //
             // Get the current integer free pointer and free page count.
             //
-            DASRDI(handle, Arg(&_i1, epfpi), Arg(&_i2, epfpi), freei);
-            DASRDI(handle, Arg(&_i1, epnfpi), Arg(&_i2, epnfpi), nfreei);
+            DASRDI(handle, Arg(&__i1, epfpi), Arg(&__i2, epfpi), freei);
+            DASRDI(handle, Arg(&__i1, epnfpi), Arg(&__i2, epnfpi), nfreei);
 
             //
             // Insert into the freed page a pointer to the head of the
@@ -1351,41 +1351,41 @@ public unsafe partial class SpiceLib
             //
             // Update the current integer free pointer and free page count.
             //
-            DASUDI(handle, Arg(&_i1, epfpi), Arg(&_i2, epfpi), p);
+            DASUDI(handle, Arg(&__i1, epfpi), Arg(&__i2, epfpi), p);
             p_value = *p;
-            DASUDI(handle, Arg(&_i1, epnfpi), Arg(&_i2, epnfpi), Arg(&_i3, *nfreei + 1));
+            DASUDI(handle, Arg(&__i1, epnfpi), Arg(&__i2, epnfpi), Arg(&__i3, *nfreei + 1));
         }
         else
         {
-            SETMSG(_text + 180584 /* "The data type code # was not recognized." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, type);
+            SETMSG(__text + 180584 /* "The data type code # was not recognized." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, type);
             type_value = *type;
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 184832 /* "ZZEKPGFR" */, 8);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 184832 /* "ZZEKPGFR" */, 8);
             return;
         }
 
-        CHKOUT(_text + 184832 /* "ZZEKPGFR" */, 8);
+        CHKOUT(__text + 184832 /* "ZZEKPGFR" */, 8);
         return;
     }
 
     // $Procedure  ZZEKPGRC ( Private: EK, read character page )
     public void ZZEKPGRC(int* handle, int* p, byte* pagec, int pagec_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int epnpc = 4;
         const int pgsizc = 1024;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        int* addr = (int*)(_state + 2064);
-        int* e = (int*)(_state + 2068);
-        int* l = (int*)(_state + 3112);
-        int* npc = (int*)(_state + 3140);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* addr = (int*)(__state + 2064);
+        int* e = (int*)(__state + 2068);
+        int* l = (int*)(__state + 3112);
+        int* npc = (int*)(__state + 3140);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int p_value = *p;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1518,17 +1518,17 @@ public unsafe partial class SpiceLib
         //
         // Find out how many character pages are in use.
         //
-        DASRDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), npc);
+        DASRDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), npc);
 
         if ((p_value < 1) || (p_value > *npc))
         {
-            CHKIN(_text + 185088 /* "ZZEKPGRC" */, 8);
-            SETMSG(_text + 185104 /* "CHR page = #; valid range is [1:#]" */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, p);
+            CHKIN(__text + 185088 /* "ZZEKPGRC" */, 8);
+            SETMSG(__text + 185104 /* "CHR page = #; valid range is [1:#]" */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, p);
             p_value = *p;
-            ERRINT(_text + 992 /* "#" */, 1, npc);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 185088 /* "ZZEKPGRC" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, npc);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 185088 /* "ZZEKPGRC" */, 8);
             *e = e_value;
             *l = l_value;
             return;
@@ -1540,12 +1540,12 @@ public unsafe partial class SpiceLib
         *addr = (p_value - 1) * pgsizc + 1;
 
         *e = e_value;
-        DASRDC(handle, addr, Arg(&_i1, *addr + pgsizc - 1), Arg(&_i2, 1), e, pagec, pagec_len);
+        DASRDC(handle, addr, Arg(&__i1, *addr + pgsizc - 1), Arg(&__i2, 1), e, pagec, pagec_len);
         e_value = *e;
 
         if (l_value > e_value)
         {
-            Assign(pagec + e_value + 1 - 1, pagec_len - (e_value + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(pagec + e_value + 1 - 1, pagec_len - (e_value + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         *e = e_value;
@@ -1556,18 +1556,18 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGRD ( Private: EK, read d.p. page )
     public void ZZEKPGRD(int* handle, int* p, double* paged)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int epnpd = 9;
         const int pgsizd = 128;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        int* addr = (int*)(_state + 2064);
-        int* npd = (int*)(_state + 3144);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* addr = (int*)(__state + 2064);
+        int* npd = (int*)(__state + 3144);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int p_value = *p;
 
@@ -1692,23 +1692,23 @@ public unsafe partial class SpiceLib
         //
         // Find out how many d.p. pages are in use.
         //
-        DASRDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), npd);
+        DASRDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), npd);
 
         if ((p_value < 1) || (p_value > *npd))
         {
-            CHKIN(_text + 185144 /* "ZZEKPGRD" */, 8);
-            SETMSG(_text + 185160 /* "DP page = #; valid range is [1:#]" */, 33);
-            ERRINT(_text + 992 /* "#" */, 1, p);
+            CHKIN(__text + 185144 /* "ZZEKPGRD" */, 8);
+            SETMSG(__text + 185160 /* "DP page = #; valid range is [1:#]" */, 33);
+            ERRINT(__text + 992 /* "#" */, 1, p);
             p_value = *p;
-            ERRINT(_text + 992 /* "#" */, 1, npd);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 185144 /* "ZZEKPGRD" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, npd);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 185144 /* "ZZEKPGRD" */, 8);
             return;
         }
 
         *addr = (p_value - 1) * pgsizd + 1;
 
-        DASRDD(handle, addr, Arg(&_i1, *addr + pgsizd - 1), paged);
+        DASRDD(handle, addr, Arg(&__i1, *addr + pgsizd - 1), paged);
 
         return;
     }
@@ -1716,19 +1716,19 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGRI ( Private: EK, read integer page )
     public void ZZEKPGRI(int* handle, int* p, int* pagei)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int epnpi = 14;
         const int pgbasi = 256;
         const int pgsizi = 256;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        int* addr = (int*)(_state + 2064);
-        int* npi = (int*)(_state + 3148);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* addr = (int*)(__state + 2064);
+        int* npi = (int*)(__state + 3148);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int p_value = *p;
 
@@ -1853,23 +1853,23 @@ public unsafe partial class SpiceLib
         //
         // Find out how many integer pages are in use.
         //
-        DASRDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), npi);
+        DASRDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), npi);
 
         if ((p_value < 1) || (p_value > *npi))
         {
-            CHKIN(_text + 185200 /* "ZZEKPGRI" */, 8);
-            SETMSG(_text + 185216 /* "INT page = #; valid range is [1:#]" */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, p);
+            CHKIN(__text + 185200 /* "ZZEKPGRI" */, 8);
+            SETMSG(__text + 185216 /* "INT page = #; valid range is [1:#]" */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, p);
             p_value = *p;
-            ERRINT(_text + 992 /* "#" */, 1, npi);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 185200 /* "ZZEKPGRI" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, npi);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 185200 /* "ZZEKPGRI" */, 8);
             return;
         }
 
         *addr = pgbasi + (p_value - 1) * pgsizi + 1;
 
-        DASRDI(handle, addr, Arg(&_i1, *addr + pgsizi - 1), pagei);
+        DASRDI(handle, addr, Arg(&__i1, *addr + pgsizi - 1), pagei);
 
         return;
     }
@@ -1877,20 +1877,20 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGWC ( Private: EK, write character page )
     public void ZZEKPGWC(int* handle, int* p, byte* pagec, int pagec_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int epnpc = 4;
         const int pgsizc = 1024;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        int* addr = (int*)(_state + 2064);
-        int* l = (int*)(_state + 3112);
-        int* npc = (int*)(_state + 3140);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int* addr = (int*)(__state + 2064);
+        int* l = (int*)(__state + 3112);
+        int* npc = (int*)(__state + 3140);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int p_value = *p;
 
@@ -2023,7 +2023,7 @@ public unsafe partial class SpiceLib
         //
         // Validate the file.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
@@ -2033,17 +2033,17 @@ public unsafe partial class SpiceLib
         //
         // Find out how many character pages are in use.
         //
-        DASRDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), npc);
+        DASRDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), npc);
 
         if ((p_value < 1) || (p_value > *npc))
         {
-            CHKIN(_text + 185256 /* "ZZEKPGWC" */, 8);
-            SETMSG(_text + 185104 /* "CHR page = #; valid range is [1:#]" */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, p);
+            CHKIN(__text + 185256 /* "ZZEKPGWC" */, 8);
+            SETMSG(__text + 185104 /* "CHR page = #; valid range is [1:#]" */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, p);
             p_value = *p;
-            ERRINT(_text + 992 /* "#" */, 1, npc);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 185256 /* "ZZEKPGWC" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, npc);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 185256 /* "ZZEKPGWC" */, 8);
             return;
         }
 
@@ -2051,18 +2051,18 @@ public unsafe partial class SpiceLib
 
         if (*l < pgsizc)
         {
-            CHKIN(_text + 185256 /* "ZZEKPGWC" */, 8);
-            SETMSG(_text + 185272 /* "Input CHR page size = #; valid size is [#:]" */, 43);
-            ERRINT(_text + 992 /* "#" */, 1, l);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, pgsizc));
-            SIGERR(_text + 152728 /* "SPICE(STRINGTOOSHORT)" */, 21);
-            CHKOUT(_text + 185256 /* "ZZEKPGWC" */, 8);
+            CHKIN(__text + 185256 /* "ZZEKPGWC" */, 8);
+            SETMSG(__text + 185272 /* "Input CHR page size = #; valid size is [#:]" */, 43);
+            ERRINT(__text + 992 /* "#" */, 1, l);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, pgsizc));
+            SIGERR(__text + 152728 /* "SPICE(STRINGTOOSHORT)" */, 21);
+            CHKOUT(__text + 185256 /* "ZZEKPGWC" */, 8);
             return;
         }
 
         *addr = (p_value - 1) * pgsizc + 1;
 
-        DASUDC(handle, addr, Arg(&_i1, *addr + pgsizc - 1), Arg(&_i2, 1), Arg(&_i3, pgsizc), pagec, pagec_len);
+        DASUDC(handle, addr, Arg(&__i1, *addr + pgsizc - 1), Arg(&__i2, 1), Arg(&__i3, pgsizc), pagec, pagec_len);
 
         return;
     }
@@ -2070,18 +2070,18 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGWD ( Private: EK, write d.p. page )
     public void ZZEKPGWD(int* handle, int* p, double* paged)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int epnpd = 9;
         const int pgsizd = 128;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        int* addr = (int*)(_state + 2064);
-        int* npd = (int*)(_state + 3144);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* addr = (int*)(__state + 2064);
+        int* npd = (int*)(__state + 3144);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int p_value = *p;
 
@@ -2212,7 +2212,7 @@ public unsafe partial class SpiceLib
         //
         // Validate the file.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
@@ -2222,23 +2222,23 @@ public unsafe partial class SpiceLib
         //
         // Find out how many d.p. pages are in use.
         //
-        DASRDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), npd);
+        DASRDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), npd);
 
         if ((p_value < 1) || (p_value > *npd))
         {
-            CHKIN(_text + 185320 /* "ZZEKPGWD" */, 8);
-            SETMSG(_text + 185160 /* "DP page = #; valid range is [1:#]" */, 33);
-            ERRINT(_text + 992 /* "#" */, 1, p);
+            CHKIN(__text + 185320 /* "ZZEKPGWD" */, 8);
+            SETMSG(__text + 185160 /* "DP page = #; valid range is [1:#]" */, 33);
+            ERRINT(__text + 992 /* "#" */, 1, p);
             p_value = *p;
-            ERRINT(_text + 992 /* "#" */, 1, npd);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 185320 /* "ZZEKPGWD" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, npd);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 185320 /* "ZZEKPGWD" */, 8);
             return;
         }
 
         *addr = (p_value - 1) * pgsizd + 1;
 
-        DASUDD(handle, addr, Arg(&_i1, *addr + pgsizd - 1), paged);
+        DASUDD(handle, addr, Arg(&__i1, *addr + pgsizd - 1), paged);
 
         return;
     }
@@ -2246,19 +2246,19 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGWI ( Private: EK, write integer page )
     public void ZZEKPGWI(int* handle, int* p, int* pagei)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int epnpi = 14;
         const int pgbasi = 256;
         const int pgsizi = 256;
-        byte* _state = _state_ZZEKPAGE;
-        if (_state == null)
+        byte* __state = _state_ZZEKPAGE;
+        if (__state == null)
         {
-            _state = _load_ZZEKPAGE();
+            __state = _load_ZZEKPAGE();
         }
-        int* addr = (int*)(_state + 2064);
-        int* npi = (int*)(_state + 3148);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* addr = (int*)(__state + 2064);
+        int* npi = (int*)(__state + 3148);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int p_value = *p;
 
@@ -2388,7 +2388,7 @@ public unsafe partial class SpiceLib
         //
         // Validate the file.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
@@ -2398,23 +2398,23 @@ public unsafe partial class SpiceLib
         //
         // Find out how many integer pages are in use.
         //
-        DASRDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), npi);
+        DASRDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), npi);
 
         if ((p_value < 1) || (p_value > *npi))
         {
-            CHKIN(_text + 185336 /* "ZZEKPGWI" */, 8);
-            SETMSG(_text + 185216 /* "INT page = #; valid range is [1:#]" */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, p);
+            CHKIN(__text + 185336 /* "ZZEKPGWI" */, 8);
+            SETMSG(__text + 185216 /* "INT page = #; valid range is [1:#]" */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, p);
             p_value = *p;
-            ERRINT(_text + 992 /* "#" */, 1, npi);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 185336 /* "ZZEKPGWI" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, npi);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 185336 /* "ZZEKPGWI" */, 8);
             return;
         }
 
         *addr = pgbasi + (p_value - 1) * pgsizi + 1;
 
-        DASUDI(handle, addr, Arg(&_i1, *addr + pgsizi - 1), pagei);
+        DASUDI(handle, addr, Arg(&__i1, *addr + pgsizi - 1), pagei);
 
         return;
     }
@@ -2422,7 +2422,7 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGBS ( Private: EK, map page to base address )
     public void ZZEKPGBS(int* type, int* p, int* @base)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int pgsizc = 1024;
         const int dp = 2;
@@ -2563,12 +2563,12 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 185352 /* "ZZEKPGBS" */, 8);
-            SETMSG(_text + 180584 /* "The data type code # was not recognized." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, type);
+            CHKIN(__text + 185352 /* "ZZEKPGBS" */, 8);
+            SETMSG(__text + 180584 /* "The data type code # was not recognized." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, type);
             type_value = *type;
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 185352 /* "ZZEKPGBS" */, 8);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 185352 /* "ZZEKPGBS" */, 8);
             return;
         }
 
@@ -2578,7 +2578,7 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGPG ( Private: EK, map address to page )
     public void ZZEKPGPG(int* type, int* addrss, int* p, int* @base)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int pgsizc = 1024;
         const int dp = 2;
@@ -2735,12 +2735,12 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 185368 /* "ZZEKPGPG" */, 8);
-            SETMSG(_text + 180584 /* "The data type code # was not recognized." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, type);
+            CHKIN(__text + 185368 /* "ZZEKPGPG" */, 8);
+            SETMSG(__text + 180584 /* "The data type code # was not recognized." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, type);
             type_value = *type;
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 185368 /* "ZZEKPGPG" */, 8);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 185368 /* "ZZEKPGPG" */, 8);
             *p = p_value;
             return;
         }
@@ -2752,15 +2752,15 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKPGST ( Private: EK, return paging statistics )
     public void ZZEKPGST(int* handle, byte* stat, int stat_len, int* value)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int epnpc = 4;
         const int epnpd = 9;
         const int epnpi = 14;
         const int epnfpc = 5;
         const int epnfpd = 10;
         const int epnfpi = 15;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -2893,42 +2893,42 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        CHKIN(_text + 185384 /* "ZZEKPGST" */, 8);
+        CHKIN(__text + 185384 /* "ZZEKPGST" */, 8);
 
-        if (EQSTR(stat, stat_len, _text + 185400 /* "N_C_ALLOC" */, 9))
+        if (EQSTR(stat, stat_len, __text + 185400 /* "N_C_ALLOC" */, 9))
         {
-            DASRDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), value);
+            DASRDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), value);
         }
-        else if (EQSTR(stat, stat_len, _text + 185416 /* "N_D_ALLOC" */, 9))
+        else if (EQSTR(stat, stat_len, __text + 185416 /* "N_D_ALLOC" */, 9))
         {
-            DASRDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), value);
+            DASRDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), value);
         }
-        else if (EQSTR(stat, stat_len, _text + 185432 /* "N_I_ALLOC" */, 9))
+        else if (EQSTR(stat, stat_len, __text + 185432 /* "N_I_ALLOC" */, 9))
         {
-            DASRDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), value);
+            DASRDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), value);
         }
-        else if (EQSTR(stat, stat_len, _text + 185448 /* "N_C_FREE" */, 8))
+        else if (EQSTR(stat, stat_len, __text + 185448 /* "N_C_FREE" */, 8))
         {
-            DASRDI(handle, Arg(&_i1, epnfpc), Arg(&_i2, epnfpc), value);
+            DASRDI(handle, Arg(&__i1, epnfpc), Arg(&__i2, epnfpc), value);
         }
-        else if (EQSTR(stat, stat_len, _text + 185464 /* "N_D_FREE" */, 8))
+        else if (EQSTR(stat, stat_len, __text + 185464 /* "N_D_FREE" */, 8))
         {
-            DASRDI(handle, Arg(&_i1, epnfpd), Arg(&_i2, epnfpd), value);
+            DASRDI(handle, Arg(&__i1, epnfpd), Arg(&__i2, epnfpd), value);
         }
-        else if (EQSTR(stat, stat_len, _text + 185480 /* "N_I_FREE" */, 8))
+        else if (EQSTR(stat, stat_len, __text + 185480 /* "N_I_FREE" */, 8))
         {
-            DASRDI(handle, Arg(&_i1, epnfpi), Arg(&_i2, epnfpi), value);
+            DASRDI(handle, Arg(&__i1, epnfpi), Arg(&__i2, epnfpi), value);
         }
         else
         {
-            SETMSG(_text + 185496 /* "Statistic # is not supported." */, 29);
-            ERRCH(_text + 992 /* "#" */, 1, stat, stat_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 185384 /* "ZZEKPGST" */, 8);
+            SETMSG(__text + 185496 /* "Statistic # is not supported." */, 29);
+            ERRCH(__text + 992 /* "#" */, 1, stat, stat_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 185384 /* "ZZEKPGST" */, 8);
             return;
         }
 
-        CHKOUT(_text + 185384 /* "ZZEKPGST" */, 8);
+        CHKOUT(__text + 185384 /* "ZZEKPGST" */, 8);
         return;
     }
 }

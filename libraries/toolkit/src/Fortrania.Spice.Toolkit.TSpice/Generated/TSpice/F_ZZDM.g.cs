@@ -135,7 +135,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double a = 0;
         double b = 0;
         double denom = 0;
@@ -148,14 +148,14 @@ public unsafe partial class TSpiceMain
         int i = 0;
         int seed = 0;
         int cont = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 494024 /* "F_ZZDM" */, 6);
+        _TestUtil.TOPEN(__text + 494024 /* "F_ZZDM" */, 6);
 
         //
         // Initialize the random number seed.
@@ -170,7 +170,7 @@ public unsafe partial class TSpiceMain
         //
         // Case 1
         //
-        _TestUtil.TCASE(_text + 494032 /* "Safe division check." */, 20);
+        _TestUtil.TCASE(__text + 494032 /* "Safe division check." */, 20);
 
         //
         // Standard, safe evaluation.
@@ -179,14 +179,14 @@ public unsafe partial class TSpiceMain
         denom = 10.0;
 
         div = _SpiceLib.ZZDIV(&numr, &denom);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 494056 /* "ZZDIV 1/10" */, 10, &div, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.1), Arg(&_d2, 1E-12), ok);
+        _TestUtil.CHCKSD(__text + 494056 /* "ZZDIV 1/10" */, 10, &div, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.1), Arg(&__d2, 1E-12), ok);
 
         //
         // Case 2
         //
-        _TestUtil.TCASE(_text + 494072 /* "Underflow division check." */, 25);
+        _TestUtil.TCASE(__text + 494072 /* "Underflow division check." */, 25);
 
         //
         // A numeric underflow event as defined in ZZDIV. No error,
@@ -196,14 +196,14 @@ public unsafe partial class TSpiceMain
         denom = 1E+200;
 
         div = _SpiceLib.ZZDIV(&numr, &denom);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 494104 /* "ZZDIV 1D-400" */, 12, &div, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 494104 /* "ZZDIV 1D-400" */, 12, &div, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
         //
         // Case 3
         //
-        _TestUtil.TCASE(_text + 494120 /* "Overflow division check." */, 24);
+        _TestUtil.TCASE(__text + 494120 /* "Overflow division check." */, 24);
 
         //
         // A numeric overflow event as defined in ZZDIV.
@@ -212,14 +212,14 @@ public unsafe partial class TSpiceMain
         denom = 1.0;
 
         div = _SpiceLib.ZZDIV(&numr, &denom);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
 
-        _TestUtil.CHCKSD(_text + 494152 /* "ZZDIV DPMAX/1" */, 13, &div, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 494152 /* "ZZDIV DPMAX/1" */, 13, &div, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
         //
         // Case 4
         //
-        _TestUtil.TCASE(_text + 494168 /* "1/0 division check." */, 19);
+        _TestUtil.TCASE(__text + 494168 /* "1/0 division check." */, 19);
 
         //
         // A divide by zero event.
@@ -228,14 +228,14 @@ public unsafe partial class TSpiceMain
         denom = 0.0;
 
         div = _SpiceLib.ZZDIV(&numr, &denom);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
 
-        _TestUtil.CHCKSD(_text + 494192 /* "ZZDIV 1/0" */, 9, &div, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 494192 /* "ZZDIV 1/0" */, 9, &div, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
         //
         // Case 5
         //
-        _TestUtil.TCASE(_text + 494208 /* "0/0 division check." */, 19);
+        _TestUtil.TCASE(__text + 494208 /* "0/0 division check." */, 19);
 
         //
         // A 0/0 event. ZZDIV treats this as a divide by zero
@@ -245,14 +245,14 @@ public unsafe partial class TSpiceMain
         denom = 0.0;
 
         div = _SpiceLib.ZZDIV(&numr, &denom);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
 
-        _TestUtil.CHCKSD(_text + 494232 /* "ZZDIV 0/0" */, 9, &div, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 494232 /* "ZZDIV 0/0" */, 9, &div, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
         //
         // Case 6
         //
-        _TestUtil.TCASE(_text + 494248 /* "Safe multiplication check." */, 26);
+        _TestUtil.TCASE(__text + 494248 /* "Safe multiplication check." */, 26);
 
         //
         // Standard, safe evaluation.
@@ -261,74 +261,74 @@ public unsafe partial class TSpiceMain
         b = 10.0;
 
         mult = _SpiceLib.ZZMULT(&a, &b);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 494280 /* "ZZMULT 2*10" */, 11, &mult, _text + 3432 /* "~" */, 1, Arg(&_d1, 20.0), Arg(&_d2, 1E-12), ok);
+        _TestUtil.CHCKSD(__text + 494280 /* "ZZMULT 2*10" */, 11, &mult, __text + 3432 /* "~" */, 1, Arg(&__d1, 20.0), Arg(&__d2, 1E-12), ok);
 
         //
         // Case 7
         //
-        _TestUtil.TCASE(_text + 494296 /* "A numeric overflow event (1)." */, 29);
+        _TestUtil.TCASE(__text + 494296 /* "A numeric overflow event (1)." */, 29);
 
         a = 1.0;
         b = _SpiceLib.DPMAX();
 
         mult = _SpiceLib.ZZMULT(&a, &b);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
 
-        _TestUtil.CHCKSD(_text + 494328 /* "ZZMULT overflow (1)" */, 19, &mult, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-12), ok);
+        _TestUtil.CHCKSD(__text + 494328 /* "ZZMULT overflow (1)" */, 19, &mult, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-12), ok);
 
         //
         // Case 8
         //
-        _TestUtil.TCASE(_text + 494352 /* "A numeric overflow event (2)." */, 29);
+        _TestUtil.TCASE(__text + 494352 /* "A numeric overflow event (2)." */, 29);
 
         a = 1E+208;
         b = 1E+307;
 
         mult = _SpiceLib.ZZMULT(&a, &b);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
 
-        _TestUtil.CHCKSD(_text + 494384 /* "ZZMULT overflow (2)" */, 19, &mult, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-12), ok);
+        _TestUtil.CHCKSD(__text + 494384 /* "ZZMULT overflow (2)" */, 19, &mult, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-12), ok);
 
         //
         // Case 9
         //
-        _TestUtil.TCASE(_text + 494408 /* "Zero multiplication check (1)." */, 30);
+        _TestUtil.TCASE(__text + 494408 /* "Zero multiplication check (1)." */, 30);
 
         a = 0.0;
         b = 10.0;
 
         mult = _SpiceLib.ZZMULT(&a, &b);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 494440 /* "ZZMULT zero (1)" */, 15, &mult, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-12), ok);
+        _TestUtil.CHCKSD(__text + 494440 /* "ZZMULT zero (1)" */, 15, &mult, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-12), ok);
 
         //
         // Case 10
         //
-        _TestUtil.TCASE(_text + 494456 /* "Zero multiplication check (2)." */, 30);
+        _TestUtil.TCASE(__text + 494456 /* "Zero multiplication check (2)." */, 30);
 
         a = 10.0;
         b = 0.0;
 
         mult = _SpiceLib.ZZMULT(&a, &b);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 494488 /* "ZZMULT zero (2)" */, 15, &mult, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-12), ok);
+        _TestUtil.CHCKSD(__text + 494488 /* "ZZMULT zero (2)" */, 15, &mult, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-12), ok);
 
         //
         // Case 11
         //
-        _TestUtil.TCASE(_text + 494504 /* "Zero multiplication check (3)." */, 30);
+        _TestUtil.TCASE(__text + 494504 /* "Zero multiplication check (3)." */, 30);
 
         a = 0.0;
         b = 0.0;
 
         mult = _SpiceLib.ZZMULT(&a, &b);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 494536 /* "ZZMULT zero (3)" */, 15, &mult, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-12), ok);
+        _TestUtil.CHCKSD(__text + 494536 /* "ZZMULT zero (3)" */, 15, &mult, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-12), ok);
 
         //
         // Note, the use of 5000 iterations is an arbitrary choice.
@@ -337,12 +337,12 @@ public unsafe partial class TSpiceMain
         //
         // Case 12
         //
-        _TestUtil.TCASE(_text + 494552 /* "Random multiplication check." */, 28);
+        _TestUtil.TCASE(__text + 494552 /* "Random multiplication check." */, 28);
 
         for (i = 1; i <= 5000; i += 1)
         {
-            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -expnt), &expnt, &seed));
-            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -expnt), &expnt, &seed));
+            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -expnt), &expnt, &seed));
+            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -expnt), &expnt, &seed));
 
             cont = 0;
             logval = Math.Log10(Math.Abs(a)) + Math.Log10(Math.Abs(b));
@@ -356,23 +356,23 @@ public unsafe partial class TSpiceMain
             if (cont != 0)
             {
                 mult = _SpiceLib.ZZMULT(&a, &b);
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 multx = a * b;
 
-                _TestUtil.CHCKSD(_text + 494584 /* "Random multiplication" */, 21, &mult, _text + 1192 /* "=" */, 1, &multx, Arg(&_d1, 1E-12), ok);
+                _TestUtil.CHCKSD(__text + 494584 /* "Random multiplication" */, 21, &mult, __text + 1192 /* "=" */, 1, &multx, Arg(&__d1, 1E-12), ok);
             }
         }
 
         //
         // Case 13
         //
-        _TestUtil.TCASE(_text + 494608 /* "Random division check." */, 22);
+        _TestUtil.TCASE(__text + 494608 /* "Random division check." */, 22);
 
         for (i = 1; i <= 5000; i += 1)
         {
-            numr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -expnt), &expnt, &seed));
-            denom = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -expnt), &expnt, &seed));
+            numr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -expnt), &expnt, &seed));
+            denom = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -expnt), &expnt, &seed));
 
             cont = 0;
             logval = Math.Log10(Math.Abs(numr)) - Math.Log10(Math.Abs(denom));
@@ -386,11 +386,11 @@ public unsafe partial class TSpiceMain
             if (cont != 0)
             {
                 div = _SpiceLib.ZZDIV(&numr, &denom);
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 multx = numr / denom;
 
-                _TestUtil.CHCKSD(_text + 494632 /* "Random division" */, 15, &div, _text + 1192 /* "=" */, 1, &multx, Arg(&_d1, 1E-12), ok);
+                _TestUtil.CHCKSD(__text + 494632 /* "Random division" */, 15, &div, __text + 1192 /* "=" */, 1, &multx, Arg(&__d1, 1E-12), ok);
             }
         }
 

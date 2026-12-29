@@ -517,7 +517,7 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double ntol = 0.1;
         const double dtol = 0.1;
         double c = 0;
@@ -526,29 +526,29 @@ public unsafe partial class SpiceLib
         double l2 = 0;
         double mtrace = 0;
         double polish = 0;
-        byte* _locals = _region.Start + 153048;
+        byte* __locals = _region.Start + 153048;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* s = (double*)_locals;
+        double* s = (double*)__locals;
         double s114 = 0;
         double s224 = 0;
         double s334 = 0;
         double trace = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // If R is not a rotation matrix, we can't proceed.
         //
-        if (!_ISROT_core(r, Arg(&_d1, ntol), Arg(&_d2, dtol)))
+        if (!_ISROT_core(r, Arg(&__d1, ntol), Arg(&__d2, dtol)))
         {
-            _CHKIN_core(_text + 84584 /* "M2Q" */, 3);
-            SETMSG(_text + 84592 /* "Input matrix was not a rotation." */, 32);
-            SIGERR(_text + 84560 /* "SPICE(NOTAROTATION)" */, 19);
-            _CHKOUT_core(_text + 84584 /* "M2Q" */, 3);
+            _CHKIN_core(__text + 84584 /* "M2Q" */, 3);
+            SETMSG(__text + 84592 /* "Input matrix was not a rotation." */, 32);
+            SIGERR(__text + 84560 /* "SPICE(NOTAROTATION)" */, 19);
+            _CHKOUT_core(__text + 84584 /* "M2Q" */, 3);
             return;
         }
 
@@ -710,14 +710,14 @@ public unsafe partial class SpiceLib
     private void _M2Q_scoped(double* r, double* q)
     {
         // M2Q called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2Q_core(r, q);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_IOVCMP()
     {
-        byte* _state = _stateMemory.Allocate(4800);
-        _state_F_IOVCMP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(4800);
+        _state_F_IOVCMP = __state;
+        return __state;
     }
 
     // $Procedure F_IOVCMP ( IOVCMP tests )
@@ -156,30 +156,30 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_IOVCMP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_IOVCMP;
+        if (__state == null)
         {
-            _state = _load_F_IOVCMP();
+            __state = _load_F_IOVCMP();
         }
-        byte* title = _state + 0;
-        double* darray = (double*)(_state + 320);
-        double* darry2 = (double*)(_state + 1120);
-        double* darry3 = (double*)(_state + 1920);
-        double* dset = (double*)(_state + 2720);
-        double* dval = (double*)(_state + 3568);
-        int* i = (int*)(_state + 3576);
-        int* iorder = (int*)(_state + 3580);
-        int* invord = (int*)(_state + 3980);
-        int* j = (int*)(_state + 4380);
-        int* k = (int*)(_state + 4384);
-        int* ndim = (int*)(_state + 4388);
-        int* to = (int*)(_state + 4392);
-        int* rngmax = (int*)(_state + 4396);
-        int* xorder = (int*)(_state + 4400);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* title = __state + 0;
+        double* darray = (double*)(__state + 320);
+        double* darry2 = (double*)(__state + 1120);
+        double* darry3 = (double*)(__state + 1920);
+        double* dset = (double*)(__state + 2720);
+        double* dval = (double*)(__state + 3568);
+        int* i = (int*)(__state + 3576);
+        int* iorder = (int*)(__state + 3580);
+        int* invord = (int*)(__state + 3980);
+        int* j = (int*)(__state + 4380);
+        int* k = (int*)(__state + 4384);
+        int* ndim = (int*)(__state + 4388);
+        int* to = (int*)(__state + 4392);
+        int* rngmax = (int*)(__state + 4396);
+        int* xorder = (int*)(__state + 4400);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int j_value = *j;
         int k_value = *k;
@@ -197,7 +197,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.TOPEN(_text + 244800 /* "F_IOVCMP" */, 8);
+        _TestUtil.TOPEN(__text + 244800 /* "F_IOVCMP" */, 8);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -212,7 +212,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 244816 /* "Trivial case: ordered input set." */, 32);
+        Assign(title, 320, __text + 244816 /* "Trivial case: ordered input set." */, 32);
 
         *j = j_value;
         *k = k_value;
@@ -226,8 +226,8 @@ public unsafe partial class TSpiceMain
 
         ndim_value = 100;
 
-        int _last1 = ndim_value;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = ndim_value;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             darray[*i - 1] = (double)*i;
         }
@@ -239,7 +239,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -249,8 +249,8 @@ public unsafe partial class TSpiceMain
         // The order vector and its inverse should both be
         // the identity permutation.
         //
-        int _last2 = ndim_value;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = ndim_value;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             xorder[*i - 1] = *i;
         }
@@ -259,7 +259,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKAI(_text + 244856 /* "IORDER" */, 6, iorder, _text + 1192 /* "=" */, 1, xorder, ndim, ok);
+        _TestUtil.CHCKAI(__text + 244856 /* "IORDER" */, 6, iorder, __text + 1192 /* "=" */, 1, xorder, ndim, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKAI(_text + 244864 /* "INVORD" */, 6, invord, _text + 1192 /* "=" */, 1, xorder, ndim, ok);
+        _TestUtil.CHCKAI(__text + 244864 /* "INVORD" */, 6, invord, __text + 1192 /* "=" */, 1, xorder, ndim, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -282,7 +282,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKSI(_text + 244872 /* "RNGMAX" */, 6, rngmax, _text + 1192 /* "=" */, 1, ndim, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 244872 /* "RNGMAX" */, 6, rngmax, __text + 1192 /* "=" */, 1, ndim, Arg(&__i1, 0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 244880 /* "Reverse-ordered input set." */, 26);
+        Assign(title, 320, __text + 244880 /* "Reverse-ordered input set." */, 26);
 
         *j = j_value;
         *k = k_value;
@@ -304,8 +304,8 @@ public unsafe partial class TSpiceMain
         ndim_value = *ndim;
         to_value = *to;
 
-        int _last3 = ndim_value;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = ndim_value;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             darray[*i - 1] = -(double)*i;
         }
@@ -317,7 +317,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -327,8 +327,8 @@ public unsafe partial class TSpiceMain
         // The order vector and its inverse should both be
         // the reverse permutation.
         //
-        int _last4 = ndim_value;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = ndim_value;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             xorder[*i - 1] = ndim_value + 1 - *i;
         }
@@ -337,7 +337,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKAI(_text + 244856 /* "IORDER" */, 6, iorder, _text + 1192 /* "=" */, 1, xorder, ndim, ok);
+        _TestUtil.CHCKAI(__text + 244856 /* "IORDER" */, 6, iorder, __text + 1192 /* "=" */, 1, xorder, ndim, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -346,7 +346,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKAI(_text + 244864 /* "INVORD" */, 6, invord, _text + 1192 /* "=" */, 1, xorder, ndim, ok);
+        _TestUtil.CHCKAI(__text + 244864 /* "INVORD" */, 6, invord, __text + 1192 /* "=" */, 1, xorder, ndim, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -360,7 +360,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKSI(_text + 244872 /* "RNGMAX" */, 6, rngmax, _text + 1192 /* "=" */, 1, ndim, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 244872 /* "RNGMAX" */, 6, rngmax, __text + 1192 /* "=" */, 1, ndim, Arg(&__i1, 0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 244912 /* "Ordered input set with paired, duplicate elements." */, 50);
+        Assign(title, 320, __text + 244912 /* "Ordered input set with paired, duplicate elements." */, 50);
 
         *j = j_value;
         *k = k_value;
@@ -383,8 +383,8 @@ public unsafe partial class TSpiceMain
 
         ndim_value = 100;
 
-        int _last5 = ndim_value;
-        for (*i = 1; *i <= _last5; *i += 2)
+        int __last5 = ndim_value;
+        for (*i = 1; *i <= __last5; *i += 2)
         {
             darray[*i - 1] = (double)*i;
             darray[*i + 1 - 1] = darray[*i - 1];
@@ -397,7 +397,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -419,7 +419,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -438,7 +438,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -451,7 +451,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 244968 /* "DARRY2/IORDER" */, 13, darry2, _text + 1192 /* "=" */, 1, darry3, ndim, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 244968 /* "DARRY2/IORDER" */, 13, darry2, __text + 1192 /* "=" */, 1, darry3, ndim, Arg(&__d1, 0.0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -473,7 +473,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -484,8 +484,8 @@ public unsafe partial class TSpiceMain
         // DARRAY to the index of an element in DSET containing the
         // same value as that located at the original index.
         //
-        int _last6 = ndim_value;
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = ndim_value;
+        for (*i = 1; *i <= __last6; *i += 1)
         {
             *dval = dset[invord[*i - 1] + 5];
 
@@ -493,7 +493,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *ndim = ndim_value;
             *to = to_value;
-            _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, &darray[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, &darray[*i - 1], Arg(&__d1, 0.0), ok);
             j_value = *j;
             k_value = *k;
             ndim_value = *ndim;
@@ -508,7 +508,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKSI(_text + 244872 /* "RNGMAX" */, 6, rngmax, _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.CARDD(dset)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 244872 /* "RNGMAX" */, 6, rngmax, __text + 1192 /* "=" */, 1, Arg(&__i1, _SpiceLib.CARDD(dset)), Arg(&__i2, 0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -517,7 +517,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 244984 /* "Ordered input set with varying numbers of duplicate elements." */, 61);
+        Assign(title, 320, __text + 244984 /* "Ordered input set with varying numbers of duplicate elements." */, 61);
 
         *j = j_value;
         *k = k_value;
@@ -544,8 +544,8 @@ public unsafe partial class TSpiceMain
             //
             // Fill in array elements TO : TO+J-1.
             //
-            int _last7 = j_value;
-            for (k_value = 1; k_value <= _last7; k_value += 1)
+            int __last7 = j_value;
+            for (k_value = 1; k_value <= __last7; k_value += 1)
             {
                 darray[to_value + k_value - 1 - 1] = (double)*i;
             }
@@ -561,7 +561,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -583,7 +583,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -602,7 +602,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -615,7 +615,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 244968 /* "DARRY2/IORDER" */, 13, darry2, _text + 1192 /* "=" */, 1, darry3, ndim, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 244968 /* "DARRY2/IORDER" */, 13, darry2, __text + 1192 /* "=" */, 1, darry3, ndim, Arg(&__d1, 0.0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -637,7 +637,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -648,8 +648,8 @@ public unsafe partial class TSpiceMain
         // DARRAY to the index of an element in DSET containing the
         // same value as that located at the original index.
         //
-        int _last8 = ndim_value;
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = ndim_value;
+        for (*i = 1; *i <= __last8; *i += 1)
         {
             *dval = dset[invord[*i - 1] + 5];
 
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *ndim = ndim_value;
             *to = to_value;
-            _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, &darray[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, &darray[*i - 1], Arg(&__d1, 0.0), ok);
             j_value = *j;
             k_value = *k;
             ndim_value = *ndim;
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKSI(_text + 244872 /* "RNGMAX" */, 6, rngmax, _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.CARDD(dset)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 244872 /* "RNGMAX" */, 6, rngmax, __text + 1192 /* "=" */, 1, Arg(&__i1, _SpiceLib.CARDD(dset)), Arg(&__i2, 0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -681,7 +681,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 245048 /* "Ordered input set with varying numbers of duplicate elements. Negate the input set values from the previous case." */, 113);
+        Assign(title, 320, __text + 245048 /* "Ordered input set with varying numbers of duplicate elements. Negate the input set values from the previous case." */, 113);
 
         *j = j_value;
         *k = k_value;
@@ -708,8 +708,8 @@ public unsafe partial class TSpiceMain
             //
             // Fill in array elements TO : TO+J-1.
             //
-            int _last9 = j_value;
-            for (k_value = 1; k_value <= _last9; k_value += 1)
+            int __last9 = j_value;
+            for (k_value = 1; k_value <= __last9; k_value += 1)
             {
                 darray[to_value + k_value - 1 - 1] = -(double)*i;
             }
@@ -725,7 +725,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -747,7 +747,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -766,7 +766,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -779,7 +779,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 244968 /* "DARRY2/IORDER" */, 13, darry2, _text + 1192 /* "=" */, 1, darry3, ndim, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 244968 /* "DARRY2/IORDER" */, 13, darry2, __text + 1192 /* "=" */, 1, darry3, ndim, Arg(&__d1, 0.0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -801,7 +801,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;
@@ -812,8 +812,8 @@ public unsafe partial class TSpiceMain
         // DARRAY to the index of an element in DSET containing the
         // same value as that located at the original index.
         //
-        int _last10 = ndim_value;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = ndim_value;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             *dval = dset[invord[*i - 1] + 5];
 
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *ndim = ndim_value;
             *to = to_value;
-            _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, &darray[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, &darray[*i - 1], Arg(&__d1, 0.0), ok);
             j_value = *j;
             k_value = *k;
             ndim_value = *ndim;
@@ -836,7 +836,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *ndim = ndim_value;
         *to = to_value;
-        _TestUtil.CHCKSI(_text + 244872 /* "RNGMAX" */, 6, rngmax, _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.CARDD(dset)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 244872 /* "RNGMAX" */, 6, rngmax, __text + 1192 /* "=" */, 1, Arg(&__i1, _SpiceLib.CARDD(dset)), Arg(&__i2, 0), ok);
         j_value = *j;
         k_value = *k;
         ndim_value = *ndim;

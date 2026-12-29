@@ -201,15 +201,15 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* farch = _locals;
-        byte* ftype = _locals + 3;
+        byte* farch = __locals;
+        byte* ftype = __locals + 3;
         int handle = 0;
         int txtlun = 0;
         int iostat = 0;
@@ -224,14 +224,14 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 3104 /* "CONVBT" */, 6);
+            _SpiceLib._CHKIN_core(__text + 3104 /* "CONVBT" */, 6);
         }
 
         //
         // Initialize the file architecture and the file type.
         //
-        Assign(farch, 3, _text + 48 /* " " */, 1);
-        Assign(ftype, 4, _text + 48 /* " " */, 1);
+        Assign(farch, 3, __text + 48 /* " " */, 1);
+        Assign(ftype, 4, __text + 48 /* " " */, 1);
 
         //
         // Get the architecture and type of the binary file.
@@ -245,7 +245,7 @@ public unsafe partial class Support
             // return. An appropriate error message should have been set.
             // So, all we need to do here is return to the caller.
             //
-            _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+            _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
             return;
         }
 
@@ -265,22 +265,22 @@ public unsafe partial class Support
             // An appropriate error message should have been set by TXTOPN.
             // So, all we need to do here is return to the caller.
             //
-            _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+            _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
             return;
         }
 
         //
         // Process the files based on their binary architectures
         //
-        if (IsEqual(farch, 3, _text + 3112 /* "DAF" */, 3))
+        if (IsEqual(farch, 3, __text + 3112 /* "DAF" */, 3))
         {
             //
             // If the file is a NAIF SPK, CK, or PCK binary file, it may have
             // a comment area. So set the COMNTS flag appropriately.
             //
-            comnts = IsEqual(ftype, 4, _text + 3120 /* SPKTYP = "SPK" */, 3) ? 1 : 0;
-            comnts = comnts != 0 || (IsEqual(ftype, 4, _text + 3128 /* CKTYP = "CK" */, 2)) ? 1 : 0;
-            comnts = comnts != 0 || (IsEqual(ftype, 4, _text + 3136 /* PCKTYP = "PCK" */, 3)) ? 1 : 0;
+            comnts = IsEqual(ftype, 4, __text + 3120 /* SPKTYP = "SPK" */, 3) ? 1 : 0;
+            comnts = comnts != 0 || (IsEqual(ftype, 4, __text + 3128 /* CKTYP = "CK" */, 2)) ? 1 : 0;
+            comnts = comnts != 0 || (IsEqual(ftype, 4, __text + 3136 /* PCKTYP = "PCK" */, 3)) ? 1 : 0;
 
             //
             // First, convert the data portion of the binary file to text.
@@ -298,7 +298,7 @@ public unsafe partial class Support
                 // the text file when we close it.
                 //
                 _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
-                _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
                 return;
             }
 
@@ -324,16 +324,16 @@ public unsafe partial class Support
                     // we close it.
                     //
                     _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
-                    _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+                    _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
                     return;
                 }
 
                 //
                 // Write the begin comments marker to the text file.
                 //
-                var _writer1 = _io.BeginListWrite(ProgramUnits.CONVBT.Value, txtlun);
-                _writer1.Write(_text + 3144 /* BCMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25);
-                iostat = _writer1.End();
+                var __writer1 = _io.BeginListWrite(ProgramUnits.CONVBT.Value, txtlun);
+                __writer1.Write(__text + 3144 /* BCMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25);
+                iostat = __writer1.End();
 
                 if (iostat != 0)
                 {
@@ -344,11 +344,11 @@ public unsafe partial class Support
                     //
                     _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
                     _SpiceLib.DAFCLS(&handle);
-                    _SpiceLib.SETMSG(_text + 3176 /* "Error writing the begin comments marker to the text file: #. IOSTAT = #." */, 72);
-                    _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, txtfil, txtfil_len);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 3256 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+                    _SpiceLib.SETMSG(__text + 3176 /* "Error writing the begin comments marker to the text file: #. IOSTAT = #." */, 72);
+                    _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, txtfil, txtfil_len);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+                    _SpiceLib.SIGERR(__text + 3256 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
                     return;
                 }
 
@@ -367,16 +367,16 @@ public unsafe partial class Support
                     // text file is deleted when it is closed.
                     //
                     _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
-                    _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+                    _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
                     return;
                 }
 
                 //
                 // Write the end comments marker.
                 //
-                var _writer2 = _io.BeginListWrite(ProgramUnits.CONVBT.Value, txtlun);
-                _writer2.Write(_text + 3280 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23);
-                iostat = _writer2.End();
+                var __writer2 = _io.BeginListWrite(ProgramUnits.CONVBT.Value, txtlun);
+                __writer2.Write(__text + 3280 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23);
+                iostat = __writer2.End();
 
                 if (iostat != 0)
                 {
@@ -387,11 +387,11 @@ public unsafe partial class Support
                     //
                     _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
                     _SpiceLib.DAFCLS(&handle);
-                    _SpiceLib.SETMSG(_text + 3304 /* "Error writing the end comments marker to the text file: #. IOSTAT = #." */, 70);
-                    _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, txtfil, txtfil_len);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 3256 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+                    _SpiceLib.SETMSG(__text + 3304 /* "Error writing the end comments marker to the text file: #. IOSTAT = #." */, 70);
+                    _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, txtfil, txtfil_len);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+                    _SpiceLib.SIGERR(__text + 3256 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
                     return;
                 }
 
@@ -402,7 +402,7 @@ public unsafe partial class Support
                 _SpiceLib.DAFCLS(&handle);
             }
         }
-        else if (IsEqual(farch, 3, _text + 3376 /* "DAS" */, 3))
+        else if (IsEqual(farch, 3, __text + 3376 /* "DAS" */, 3))
         {
             //
             // DAS files are easy. Everything is integrated into the files
@@ -424,34 +424,34 @@ public unsafe partial class Support
                 // when we close it.
                 //
                 _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
-                _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
                 return;
             }
         }
-        else if (IsEqual(farch, 3, _text + 3384 /* "XFR" */, 3))
+        else if (IsEqual(farch, 3, __text + 3384 /* "XFR" */, 3))
         {
             //
             // This is an error case, most likely caused by reading a transfer
             // file by accident. So signal an appropriate error.
             //
             _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
-            _SpiceLib.SETMSG(_text + 3392 /* "The file '#' appears to be a transfer file and not a binary kernel file." */, 72);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, binfil, binfil_len);
-            _SpiceLib.SIGERR(_text + 3472 /* "SPICE(NOTABINARYKERNEL)" */, 23);
-            _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+            _SpiceLib.SETMSG(__text + 3392 /* "The file '#' appears to be a transfer file and not a binary kernel file." */, 72);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, binfil, binfil_len);
+            _SpiceLib.SIGERR(__text + 3472 /* "SPICE(NOTABINARYKERNEL)" */, 23);
+            _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
             return;
         }
-        else if (IsEqual(farch, 3, _text + 3496 /* "DEC" */, 3))
+        else if (IsEqual(farch, 3, __text + 3496 /* "DEC" */, 3))
         {
             //
             // This is an error case, most likely caused by reading a transfer
             // file by accident. So signal an appropriate error.
             //
             _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
-            _SpiceLib.SETMSG(_text + 3504 /* "The file '#' appears to be a decimal transfer file and not a binary kernel file." */, 80);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, binfil, binfil_len);
-            _SpiceLib.SIGERR(_text + 3472 /* "SPICE(NOTABINARYKERNEL)" */, 23);
-            _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+            _SpiceLib.SETMSG(__text + 3504 /* "The file '#' appears to be a decimal transfer file and not a binary kernel file." */, 80);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, binfil, binfil_len);
+            _SpiceLib.SIGERR(__text + 3472 /* "SPICE(NOTABINARYKERNEL)" */, 23);
+            _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
             return;
         }
         else
@@ -463,10 +463,10 @@ public unsafe partial class Support
             // error.
             //
             _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun, status: "DELETE"u8));
-            _SpiceLib.SETMSG(_text + 3592 /* "The architecture and type of the file '#' were not recognized." */, 62);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, binfil, binfil_len);
-            _SpiceLib.SIGERR(_text + 3656 /* "SPICE(BADFILEFORMAT)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+            _SpiceLib.SETMSG(__text + 3592 /* "The architecture and type of the file '#' were not recognized." */, 62);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, binfil, binfil_len);
+            _SpiceLib.SIGERR(__text + 3656 /* "SPICE(BADFILEFORMAT)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
             return;
         }
 
@@ -475,7 +475,7 @@ public unsafe partial class Support
         //
         _io.Require(_io.Close(ProgramUnits.CONVBT.Value, txtlun));
 
-        _SpiceLib._CHKOUT_core(_text + 3104 /* "CONVBT" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 3104 /* "CONVBT" */, 6);
         return;
     }
 
@@ -483,14 +483,14 @@ public unsafe partial class Support
     private void _CONVBT_scoped(byte* binfil, int binfil_len, byte* txtfil, int txtfil_len)
     {
         // CONVBT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _CONVBT_core(binfil, binfil_len, txtfil, txtfil_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

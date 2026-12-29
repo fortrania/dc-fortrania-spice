@@ -83,27 +83,27 @@ public unsafe partial class TSpiceMain
 
 
         const int ndc = 2;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* xdc = (double*)(_locals + 16);
+        double* dc = (double*)__locals;
+        double* xdc = (double*)(__locals + 16);
         int nic = 0;
-        int* ic = (int*)(_locals + 32);
-        int* xic = (int*)(_locals + 56);
-        int _i1 = 0;
+        int* ic = (int*)(__locals + 32);
+        int* xic = (int*)(__locals + 56);
+        int __i1 = 0;
         nic = (*size - 2) * 2;
 
-        _SpiceLib.DAFUS(array, Arg(&_i1, ndc), &nic, dc, ic);
-        _SpiceLib.DAFUS(exp, Arg(&_i1, ndc), &nic, xdc, xic);
+        _SpiceLib.DAFUS(array, Arg(&__i1, ndc), &nic, dc, ic);
+        _SpiceLib.DAFUS(exp, Arg(&__i1, ndc), &nic, xdc, xic);
 
         //
         // Check the d.p. components.
         //
-        _TestUtil._CHCKAD_core(name, name_len, dc, comp, comp_len, xdc, Arg(&_i1, ndc), tol, ok);
+        _TestUtil._CHCKAD_core(name, name_len, dc, comp, comp_len, xdc, Arg(&__i1, ndc), tol, ok);
 
         if (!(*ok != 0))
         {
@@ -122,14 +122,14 @@ public unsafe partial class TSpiceMain
     private void _T_CHDS_scoped(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
         // T_CHDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CHDS_core(name, name_len, array, comp, comp_len, exp, size, tol, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

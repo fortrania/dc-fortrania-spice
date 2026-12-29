@@ -271,7 +271,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int positn = 0;
         int berase = 0;
         int eerase = 0;
@@ -281,7 +281,7 @@ public unsafe partial class SpiceLib
         int b = 0;
         int e = 0;
         int delims = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Locate the keyword within the string.
@@ -294,7 +294,7 @@ public unsafe partial class SpiceLib
         if (positn == 0)
         {
             *found = 0;
-            Assign(substr, substr_len, _text + 488 /* " " */, 1);
+            Assign(substr, substr_len, __text + 488 /* " " */, 1);
             return;
         }
         else
@@ -331,8 +331,8 @@ public unsafe partial class SpiceLib
         //
         if ((e == 0) || (delims != 0))
         {
-            SHIFTL(wordsq + berase - 1, wordsq_len - berase + 1, Arg(&_i1, eerase - berase + 1), _text + 488 /* " " */, 1, wordsq + berase - 1, wordsq_len - berase + 1);
-            Assign(substr, substr_len, _text + 488 /* " " */, 1);
+            SHIFTL(wordsq + berase - 1, wordsq_len - berase + 1, Arg(&__i1, eerase - berase + 1), __text + 488 /* " " */, 1, wordsq + berase - 1, wordsq_len - berase + 1);
+            Assign(substr, substr_len, __text + 488 /* " " */, 1);
             return;
         }
 
@@ -368,7 +368,7 @@ public unsafe partial class SpiceLib
         //
         Assign(substr, substr_len, wordsq + begstr - 1, endstr - begstr + 1);
 
-        SHIFTL(wordsq + berase - 1, wordsq_len - berase + 1, Arg(&_i1, eerase - berase + 1), _text + 488 /* " " */, 1, wordsq + berase - 1, wordsq_len - berase + 1);
+        SHIFTL(wordsq + berase - 1, wordsq_len - berase + 1, Arg(&__i1, eerase - berase + 1), __text + 488 /* " " */, 1, wordsq + berase - 1, wordsq_len - berase + 1);
 
         return;
     }

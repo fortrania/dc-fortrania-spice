@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZTPATS()
     {
-        byte* _state = _stateMemory.Allocate(14792);
-        int* first = (int*)(_state + 14784);
+        byte* __state = _stateMemory.Allocate(14792);
+        int* first = (int*)(__state + 14784);
         first[0] = 1;
-        _state_ZZTPATS = _state;
-        return _state;
+        _state_ZZTPATS = __state;
+        return __state;
     }
 
     // $Procedure ZZTPATS (Private, Time --- Time Patterns)
@@ -217,25 +217,25 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int count = 231;
-        byte* _state = _state_ZZTPATS;
-        if (_state == null)
+        byte* __state = _state_ZZTPATS;
+        if (__state == null)
         {
-            _state = _load_ZZTPATS();
+            __state = _load_ZZTPATS();
         }
-        byte* myknwn = _state + 0;
-        byte* mymnng = _state + 7392;
-        int* first = (int*)(_state + 14784);
+        byte* myknwn = __state + 0;
+        byte* mymnng = __state + 7392;
+        int* first = (int*)(__state + 14784);
         int zztpats = 0;
         int i = 0;
-        byte* _locals = _region.Start + 150024;
+        byte* __locals = _region.Start + 150024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[928];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[928];
+            __locals = __onStack;
         }
-        int* ordvec = (int*)_locals;
+        int* ordvec = (int*)__locals;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int room_value = *room;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -244,709 +244,709 @@ public unsafe partial class SpiceLib
         {
             first_value = 0;
 
-            Assign(myknwn, 32, _text + 252856 /* "Y-i-it" */, 6);
-            Assign(mymnng, 32, _text + 252864 /* "Y*m*D*" */, 6);
+            Assign(myknwn, 32, __text + 252856 /* "Y-i-it" */, 6);
+            Assign(mymnng, 32, __text + 252864 /* "Y*m*D*" */, 6);
 
-            Assign(myknwn + 1 * 32, 32, _text + 252872 /* "Y-i-iti:i" */, 9);
-            Assign(mymnng + 1 * 32, 32, _text + 252888 /* "Y*m*D*H*M" */, 9);
+            Assign(myknwn + 1 * 32, 32, __text + 252872 /* "Y-i-iti:i" */, 9);
+            Assign(mymnng + 1 * 32, 32, __text + 252888 /* "Y*m*D*H*M" */, 9);
 
-            Assign(myknwn + 2 * 32, 32, _text + 252904 /* "Y-i-iti:i:i" */, 11);
-            Assign(mymnng + 2 * 32, 32, _text + 252920 /* "Y*m*D*H*M*S" */, 11);
+            Assign(myknwn + 2 * 32, 32, __text + 252904 /* "Y-i-iti:i:i" */, 11);
+            Assign(mymnng + 2 * 32, 32, __text + 252920 /* "Y*m*D*H*M*S" */, 11);
 
-            Assign(myknwn + 3 * 32, 32, _text + 252936 /* "Y-i-iti:i:n" */, 11);
-            Assign(mymnng + 3 * 32, 32, _text + 252920 /* "Y*m*D*H*M*S" */, 11);
+            Assign(myknwn + 3 * 32, 32, __text + 252936 /* "Y-i-iti:i:n" */, 11);
+            Assign(mymnng + 3 * 32, 32, __text + 252920 /* "Y*m*D*H*M*S" */, 11);
 
-            Assign(myknwn + 4 * 32, 32, _text + 252952 /* "Y-i-iti:n" */, 9);
-            Assign(mymnng + 4 * 32, 32, _text + 252888 /* "Y*m*D*H*M" */, 9);
+            Assign(myknwn + 4 * 32, 32, __text + 252952 /* "Y-i-iti:n" */, 9);
+            Assign(mymnng + 4 * 32, 32, __text + 252888 /* "Y*m*D*H*M" */, 9);
 
-            Assign(myknwn + 5 * 32, 32, _text + 252968 /* "Y-i/" */, 4);
-            Assign(mymnng + 5 * 32, 32, _text + 252976 /* "Y*y*" */, 4);
+            Assign(myknwn + 5 * 32, 32, __text + 252968 /* "Y-i/" */, 4);
+            Assign(mymnng + 5 * 32, 32, __text + 252976 /* "Y*y*" */, 4);
 
-            Assign(myknwn + 6 * 32, 32, _text + 252984 /* "Y-i/i:i" */, 7);
-            Assign(mymnng + 6 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 6 * 32, 32, __text + 252984 /* "Y-i/i:i" */, 7);
+            Assign(mymnng + 6 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 7 * 32, 32, _text + 253000 /* "Y-i/i:i:i" */, 9);
-            Assign(mymnng + 7 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 7 * 32, 32, __text + 253000 /* "Y-i/i:i:i" */, 9);
+            Assign(mymnng + 7 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 8 * 32, 32, _text + 253032 /* "Y-i/i:i:n" */, 9);
-            Assign(mymnng + 8 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 8 * 32, 32, __text + 253032 /* "Y-i/i:i:n" */, 9);
+            Assign(mymnng + 8 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 9 * 32, 32, _text + 253048 /* "Y-i/i:n" */, 7);
-            Assign(mymnng + 9 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 9 * 32, 32, __text + 253048 /* "Y-i/i:n" */, 7);
+            Assign(mymnng + 9 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 10 * 32, 32, _text + 253056 /* "Y-id" */, 4);
-            Assign(mymnng + 10 * 32, 32, _text + 252976 /* "Y*y*" */, 4);
+            Assign(myknwn + 10 * 32, 32, __text + 253056 /* "Y-id" */, 4);
+            Assign(mymnng + 10 * 32, 32, __text + 252976 /* "Y*y*" */, 4);
 
-            Assign(myknwn + 11 * 32, 32, _text + 253064 /* "Y-idi:i" */, 7);
-            Assign(mymnng + 11 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 11 * 32, 32, __text + 253064 /* "Y-idi:i" */, 7);
+            Assign(mymnng + 11 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 12 * 32, 32, _text + 253072 /* "Y-idi:i:i" */, 9);
-            Assign(mymnng + 12 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 12 * 32, 32, __text + 253072 /* "Y-idi:i:i" */, 9);
+            Assign(mymnng + 12 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 13 * 32, 32, _text + 253088 /* "Y-idi:i:n" */, 9);
-            Assign(mymnng + 13 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 13 * 32, 32, __text + 253088 /* "Y-idi:i:n" */, 9);
+            Assign(mymnng + 13 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 14 * 32, 32, _text + 253104 /* "Y-idi:n" */, 7);
-            Assign(mymnng + 14 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 14 * 32, 32, __text + 253104 /* "Y-idi:n" */, 7);
+            Assign(mymnng + 14 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 15 * 32, 32, _text + 253112 /* "Y-it" */, 4);
-            Assign(mymnng + 15 * 32, 32, _text + 252976 /* "Y*y*" */, 4);
+            Assign(myknwn + 15 * 32, 32, __text + 253112 /* "Y-it" */, 4);
+            Assign(mymnng + 15 * 32, 32, __text + 252976 /* "Y*y*" */, 4);
 
-            Assign(myknwn + 16 * 32, 32, _text + 253120 /* "Y-iti:i" */, 7);
-            Assign(mymnng + 16 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 16 * 32, 32, __text + 253120 /* "Y-iti:i" */, 7);
+            Assign(mymnng + 16 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 17 * 32, 32, _text + 253128 /* "Y-iti:i:i" */, 9);
-            Assign(mymnng + 17 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 17 * 32, 32, __text + 253128 /* "Y-iti:i:i" */, 9);
+            Assign(mymnng + 17 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 18 * 32, 32, _text + 253144 /* "Y-iti:i:n" */, 9);
-            Assign(mymnng + 18 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 18 * 32, 32, __text + 253144 /* "Y-iti:i:n" */, 9);
+            Assign(mymnng + 18 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 19 * 32, 32, _text + 253160 /* "Y-iti:n" */, 7);
-            Assign(mymnng + 19 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 19 * 32, 32, __text + 253160 /* "Y-iti:n" */, 7);
+            Assign(mymnng + 19 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 20 * 32, 32, _text + 144720 /* "Yid" */, 3);
-            Assign(mymnng + 20 * 32, 32, _text + 144728 /* "Yy*" */, 3);
+            Assign(myknwn + 20 * 32, 32, __text + 144720 /* "Yid" */, 3);
+            Assign(mymnng + 20 * 32, 32, __text + 144728 /* "Yy*" */, 3);
 
-            Assign(myknwn + 21 * 32, 32, _text + 253168 /* "Yidi:i" */, 6);
-            Assign(mymnng + 21 * 32, 32, _text + 253176 /* "Yy*H*M" */, 6);
+            Assign(myknwn + 21 * 32, 32, __text + 253168 /* "Yidi:i" */, 6);
+            Assign(mymnng + 21 * 32, 32, __text + 253176 /* "Yy*H*M" */, 6);
 
-            Assign(myknwn + 22 * 32, 32, _text + 253184 /* "Yidi:i:i" */, 8);
-            Assign(mymnng + 22 * 32, 32, _text + 253200 /* "Yy*H*M*S" */, 8);
+            Assign(myknwn + 22 * 32, 32, __text + 253184 /* "Yidi:i:i" */, 8);
+            Assign(mymnng + 22 * 32, 32, __text + 253200 /* "Yy*H*M*S" */, 8);
 
-            Assign(myknwn + 23 * 32, 32, _text + 253216 /* "Yidi:i:n" */, 8);
-            Assign(mymnng + 23 * 32, 32, _text + 253200 /* "Yy*H*M*S" */, 8);
+            Assign(myknwn + 23 * 32, 32, __text + 253216 /* "Yidi:i:n" */, 8);
+            Assign(mymnng + 23 * 32, 32, __text + 253200 /* "Yy*H*M*S" */, 8);
 
-            Assign(myknwn + 24 * 32, 32, _text + 253232 /* "Yidi:n" */, 6);
-            Assign(mymnng + 24 * 32, 32, _text + 253176 /* "Yy*H*M" */, 6);
+            Assign(myknwn + 24 * 32, 32, __text + 253232 /* "Yidi:n" */, 6);
+            Assign(mymnng + 24 * 32, 32, __text + 253176 /* "Yy*H*M" */, 6);
 
-            Assign(myknwn + 25 * 32, 32, _text + 253240 /* "Yii" */, 3);
-            Assign(mymnng + 25 * 32, 32, _text + 144648 /* "YmD" */, 3);
+            Assign(myknwn + 25 * 32, 32, __text + 253240 /* "Yii" */, 3);
+            Assign(mymnng + 25 * 32, 32, __text + 144648 /* "YmD" */, 3);
 
-            Assign(myknwn + 26 * 32, 32, _text + 253248 /* "Yiii" */, 4);
-            Assign(mymnng + 26 * 32, 32, _text + 253256 /* "YmDH" */, 4);
+            Assign(myknwn + 26 * 32, 32, __text + 253248 /* "Yiii" */, 4);
+            Assign(mymnng + 26 * 32, 32, __text + 253256 /* "YmDH" */, 4);
 
-            Assign(myknwn + 27 * 32, 32, _text + 253264 /* "Yiii:i" */, 6);
-            Assign(mymnng + 27 * 32, 32, _text + 253272 /* "YmDH*M" */, 6);
+            Assign(myknwn + 27 * 32, 32, __text + 253264 /* "Yiii:i" */, 6);
+            Assign(mymnng + 27 * 32, 32, __text + 253272 /* "YmDH*M" */, 6);
 
-            Assign(myknwn + 28 * 32, 32, _text + 253280 /* "Yiii:i:i" */, 8);
-            Assign(mymnng + 28 * 32, 32, _text + 253296 /* "YmDH*M*S" */, 8);
+            Assign(myknwn + 28 * 32, 32, __text + 253280 /* "Yiii:i:i" */, 8);
+            Assign(mymnng + 28 * 32, 32, __text + 253296 /* "YmDH*M*S" */, 8);
 
-            Assign(myknwn + 29 * 32, 32, _text + 253312 /* "Yiii:i:n" */, 8);
-            Assign(mymnng + 29 * 32, 32, _text + 253296 /* "YmDH*M*S" */, 8);
+            Assign(myknwn + 29 * 32, 32, __text + 253312 /* "Yiii:i:n" */, 8);
+            Assign(mymnng + 29 * 32, 32, __text + 253296 /* "YmDH*M*S" */, 8);
 
-            Assign(myknwn + 30 * 32, 32, _text + 253328 /* "Yiii:n" */, 6);
-            Assign(mymnng + 30 * 32, 32, _text + 253272 /* "YmDH*M" */, 6);
+            Assign(myknwn + 30 * 32, 32, __text + 253328 /* "Yiii:n" */, 6);
+            Assign(mymnng + 30 * 32, 32, __text + 253272 /* "YmDH*M" */, 6);
 
-            Assign(myknwn + 31 * 32, 32, _text + 253336 /* "Yiiii" */, 5);
-            Assign(mymnng + 31 * 32, 32, _text + 253344 /* "YmDHM" */, 5);
+            Assign(myknwn + 31 * 32, 32, __text + 253336 /* "Yiiii" */, 5);
+            Assign(mymnng + 31 * 32, 32, __text + 253344 /* "YmDHM" */, 5);
 
-            Assign(myknwn + 32 * 32, 32, _text + 253352 /* "Yiiiii" */, 6);
-            Assign(mymnng + 32 * 32, 32, _text + 253360 /* "YmDHMS" */, 6);
+            Assign(myknwn + 32 * 32, 32, __text + 253352 /* "Yiiiii" */, 6);
+            Assign(mymnng + 32 * 32, 32, __text + 253360 /* "YmDHMS" */, 6);
 
-            Assign(myknwn + 33 * 32, 32, _text + 253368 /* "Yiiiin" */, 6);
-            Assign(mymnng + 33 * 32, 32, _text + 253360 /* "YmDHMS" */, 6);
+            Assign(myknwn + 33 * 32, 32, __text + 253368 /* "Yiiiin" */, 6);
+            Assign(mymnng + 33 * 32, 32, __text + 253360 /* "YmDHMS" */, 6);
 
-            Assign(myknwn + 34 * 32, 32, _text + 253376 /* "Yiiin" */, 5);
-            Assign(mymnng + 34 * 32, 32, _text + 253344 /* "YmDHM" */, 5);
+            Assign(myknwn + 34 * 32, 32, __text + 253376 /* "Yiiin" */, 5);
+            Assign(mymnng + 34 * 32, 32, __text + 253344 /* "YmDHM" */, 5);
 
-            Assign(myknwn + 35 * 32, 32, _text + 253384 /* "Yiin" */, 4);
-            Assign(mymnng + 35 * 32, 32, _text + 253256 /* "YmDH" */, 4);
+            Assign(myknwn + 35 * 32, 32, __text + 253384 /* "Yiin" */, 4);
+            Assign(mymnng + 35 * 32, 32, __text + 253256 /* "YmDH" */, 4);
 
-            Assign(myknwn + 36 * 32, 32, _text + 253392 /* "Yim" */, 3);
-            Assign(mymnng + 36 * 32, 32, _text + 253400 /* "YDm" */, 3);
+            Assign(myknwn + 36 * 32, 32, __text + 253392 /* "Yim" */, 3);
+            Assign(mymnng + 36 * 32, 32, __text + 253400 /* "YDm" */, 3);
 
-            Assign(myknwn + 37 * 32, 32, _text + 253408 /* "Yimi" */, 4);
-            Assign(mymnng + 37 * 32, 32, _text + 253416 /* "YDmH" */, 4);
+            Assign(myknwn + 37 * 32, 32, __text + 253408 /* "Yimi" */, 4);
+            Assign(mymnng + 37 * 32, 32, __text + 253416 /* "YDmH" */, 4);
 
-            Assign(myknwn + 38 * 32, 32, _text + 253424 /* "Yimi:i" */, 6);
-            Assign(mymnng + 38 * 32, 32, _text + 253432 /* "YDmH*M" */, 6);
+            Assign(myknwn + 38 * 32, 32, __text + 253424 /* "Yimi:i" */, 6);
+            Assign(mymnng + 38 * 32, 32, __text + 253432 /* "YDmH*M" */, 6);
 
-            Assign(myknwn + 39 * 32, 32, _text + 253440 /* "Yimi:i:i" */, 8);
-            Assign(mymnng + 39 * 32, 32, _text + 253456 /* "YDmH*M*S" */, 8);
+            Assign(myknwn + 39 * 32, 32, __text + 253440 /* "Yimi:i:i" */, 8);
+            Assign(mymnng + 39 * 32, 32, __text + 253456 /* "YDmH*M*S" */, 8);
 
-            Assign(myknwn + 40 * 32, 32, _text + 253472 /* "Yimi:i:n" */, 8);
-            Assign(mymnng + 40 * 32, 32, _text + 253456 /* "YDmH*M*S" */, 8);
+            Assign(myknwn + 40 * 32, 32, __text + 253472 /* "Yimi:i:n" */, 8);
+            Assign(mymnng + 40 * 32, 32, __text + 253456 /* "YDmH*M*S" */, 8);
 
-            Assign(myknwn + 41 * 32, 32, _text + 253488 /* "Yimi:n" */, 6);
-            Assign(mymnng + 41 * 32, 32, _text + 253432 /* "YDmH*M" */, 6);
+            Assign(myknwn + 41 * 32, 32, __text + 253488 /* "Yimi:n" */, 6);
+            Assign(mymnng + 41 * 32, 32, __text + 253432 /* "YDmH*M" */, 6);
 
-            Assign(myknwn + 42 * 32, 32, _text + 253496 /* "Yimn" */, 4);
-            Assign(mymnng + 42 * 32, 32, _text + 253416 /* "YDmH" */, 4);
+            Assign(myknwn + 42 * 32, 32, __text + 253496 /* "Yimn" */, 4);
+            Assign(mymnng + 42 * 32, 32, __text + 253416 /* "YDmH" */, 4);
 
-            Assign(myknwn + 43 * 32, 32, _text + 253504 /* "Yin" */, 3);
-            Assign(mymnng + 43 * 32, 32, _text + 144648 /* "YmD" */, 3);
+            Assign(myknwn + 43 * 32, 32, __text + 253504 /* "Yin" */, 3);
+            Assign(mymnng + 43 * 32, 32, __text + 144648 /* "YmD" */, 3);
 
-            Assign(myknwn + 44 * 32, 32, _text + 144640 /* "Ymi" */, 3);
-            Assign(mymnng + 44 * 32, 32, _text + 144648 /* "YmD" */, 3);
+            Assign(myknwn + 44 * 32, 32, __text + 144640 /* "Ymi" */, 3);
+            Assign(mymnng + 44 * 32, 32, __text + 144648 /* "YmD" */, 3);
 
-            Assign(myknwn + 45 * 32, 32, _text + 253512 /* "Ymii" */, 4);
-            Assign(mymnng + 45 * 32, 32, _text + 253256 /* "YmDH" */, 4);
+            Assign(myknwn + 45 * 32, 32, __text + 253512 /* "Ymii" */, 4);
+            Assign(mymnng + 45 * 32, 32, __text + 253256 /* "YmDH" */, 4);
 
-            Assign(myknwn + 46 * 32, 32, _text + 253520 /* "Ymii:i" */, 6);
-            Assign(mymnng + 46 * 32, 32, _text + 253272 /* "YmDH*M" */, 6);
+            Assign(myknwn + 46 * 32, 32, __text + 253520 /* "Ymii:i" */, 6);
+            Assign(mymnng + 46 * 32, 32, __text + 253272 /* "YmDH*M" */, 6);
 
-            Assign(myknwn + 47 * 32, 32, _text + 253528 /* "Ymii:i:i" */, 8);
-            Assign(mymnng + 47 * 32, 32, _text + 253296 /* "YmDH*M*S" */, 8);
+            Assign(myknwn + 47 * 32, 32, __text + 253528 /* "Ymii:i:i" */, 8);
+            Assign(mymnng + 47 * 32, 32, __text + 253296 /* "YmDH*M*S" */, 8);
 
-            Assign(myknwn + 48 * 32, 32, _text + 253544 /* "Ymii:i:n" */, 8);
-            Assign(mymnng + 48 * 32, 32, _text + 253296 /* "YmDH*M*S" */, 8);
+            Assign(myknwn + 48 * 32, 32, __text + 253544 /* "Ymii:i:n" */, 8);
+            Assign(mymnng + 48 * 32, 32, __text + 253296 /* "YmDH*M*S" */, 8);
 
-            Assign(myknwn + 49 * 32, 32, _text + 253560 /* "Ymii:n" */, 6);
-            Assign(mymnng + 49 * 32, 32, _text + 253272 /* "YmDH*M" */, 6);
+            Assign(myknwn + 49 * 32, 32, __text + 253560 /* "Ymii:n" */, 6);
+            Assign(mymnng + 49 * 32, 32, __text + 253272 /* "YmDH*M" */, 6);
 
-            Assign(myknwn + 50 * 32, 32, _text + 253568 /* "Ymin" */, 4);
-            Assign(mymnng + 50 * 32, 32, _text + 253256 /* "YmDH" */, 4);
+            Assign(myknwn + 50 * 32, 32, __text + 253568 /* "Ymin" */, 4);
+            Assign(mymnng + 50 * 32, 32, __text + 253256 /* "YmDH" */, 4);
 
-            Assign(myknwn + 51 * 32, 32, _text + 253576 /* "Ymn" */, 3);
-            Assign(mymnng + 51 * 32, 32, _text + 144648 /* "YmD" */, 3);
+            Assign(myknwn + 51 * 32, 32, __text + 253576 /* "Ymn" */, 3);
+            Assign(mymnng + 51 * 32, 32, __text + 144648 /* "YmD" */, 3);
 
-            Assign(myknwn + 52 * 32, 32, _text + 253584 /* "Ynm" */, 3);
-            Assign(mymnng + 52 * 32, 32, _text + 253400 /* "YDm" */, 3);
+            Assign(myknwn + 52 * 32, 32, __text + 253584 /* "Ynm" */, 3);
+            Assign(mymnng + 52 * 32, 32, __text + 253400 /* "YDm" */, 3);
 
-            Assign(myknwn + 53 * 32, 32, _text + 253592 /* "i-Y/" */, 4);
-            Assign(mymnng + 53 * 32, 32, _text + 253600 /* "y*Y*" */, 4);
+            Assign(myknwn + 53 * 32, 32, __text + 253592 /* "i-Y/" */, 4);
+            Assign(mymnng + 53 * 32, 32, __text + 253600 /* "y*Y*" */, 4);
 
-            Assign(myknwn + 54 * 32, 32, _text + 253608 /* "i-Y/i:i" */, 7);
-            Assign(mymnng + 54 * 32, 32, _text + 253616 /* "y*Y*H*M" */, 7);
+            Assign(myknwn + 54 * 32, 32, __text + 253608 /* "i-Y/i:i" */, 7);
+            Assign(mymnng + 54 * 32, 32, __text + 253616 /* "y*Y*H*M" */, 7);
 
-            Assign(myknwn + 55 * 32, 32, _text + 253624 /* "i-Y/i:i:i" */, 9);
-            Assign(mymnng + 55 * 32, 32, _text + 253640 /* "y*Y*H*M*S" */, 9);
+            Assign(myknwn + 55 * 32, 32, __text + 253624 /* "i-Y/i:i:i" */, 9);
+            Assign(mymnng + 55 * 32, 32, __text + 253640 /* "y*Y*H*M*S" */, 9);
 
-            Assign(myknwn + 56 * 32, 32, _text + 253656 /* "i-Y/i:i:n" */, 9);
-            Assign(mymnng + 56 * 32, 32, _text + 253640 /* "y*Y*H*M*S" */, 9);
+            Assign(myknwn + 56 * 32, 32, __text + 253656 /* "i-Y/i:i:n" */, 9);
+            Assign(mymnng + 56 * 32, 32, __text + 253640 /* "y*Y*H*M*S" */, 9);
 
-            Assign(myknwn + 57 * 32, 32, _text + 253672 /* "i-Y/i:n" */, 7);
-            Assign(mymnng + 57 * 32, 32, _text + 253616 /* "y*Y*H*M" */, 7);
+            Assign(myknwn + 57 * 32, 32, __text + 253672 /* "i-Y/i:n" */, 7);
+            Assign(mymnng + 57 * 32, 32, __text + 253616 /* "y*Y*H*M" */, 7);
 
-            Assign(myknwn + 58 * 32, 32, _text + 253680 /* "i-Yd" */, 4);
-            Assign(mymnng + 58 * 32, 32, _text + 253600 /* "y*Y*" */, 4);
+            Assign(myknwn + 58 * 32, 32, __text + 253680 /* "i-Yd" */, 4);
+            Assign(mymnng + 58 * 32, 32, __text + 253600 /* "y*Y*" */, 4);
 
-            Assign(myknwn + 59 * 32, 32, _text + 253688 /* "i-Ydi:i" */, 7);
-            Assign(mymnng + 59 * 32, 32, _text + 253616 /* "y*Y*H*M" */, 7);
+            Assign(myknwn + 59 * 32, 32, __text + 253688 /* "i-Ydi:i" */, 7);
+            Assign(mymnng + 59 * 32, 32, __text + 253616 /* "y*Y*H*M" */, 7);
 
-            Assign(myknwn + 60 * 32, 32, _text + 253696 /* "i-Ydi:i:i" */, 9);
-            Assign(mymnng + 60 * 32, 32, _text + 253640 /* "y*Y*H*M*S" */, 9);
+            Assign(myknwn + 60 * 32, 32, __text + 253696 /* "i-Ydi:i:i" */, 9);
+            Assign(mymnng + 60 * 32, 32, __text + 253640 /* "y*Y*H*M*S" */, 9);
 
-            Assign(myknwn + 61 * 32, 32, _text + 253712 /* "i-Ydi:i:n" */, 9);
-            Assign(mymnng + 61 * 32, 32, _text + 253640 /* "y*Y*H*M*S" */, 9);
+            Assign(myknwn + 61 * 32, 32, __text + 253712 /* "i-Ydi:i:n" */, 9);
+            Assign(mymnng + 61 * 32, 32, __text + 253640 /* "y*Y*H*M*S" */, 9);
 
-            Assign(myknwn + 62 * 32, 32, _text + 253728 /* "i-Ydi:n" */, 7);
-            Assign(mymnng + 62 * 32, 32, _text + 253616 /* "y*Y*H*M" */, 7);
+            Assign(myknwn + 62 * 32, 32, __text + 253728 /* "i-Ydi:n" */, 7);
+            Assign(mymnng + 62 * 32, 32, __text + 253616 /* "y*Y*H*M" */, 7);
 
-            Assign(myknwn + 63 * 32, 32, _text + 253736 /* "i-i-it" */, 6);
-            Assign(mymnng + 63 * 32, 32, _text + 252864 /* "Y*m*D*" */, 6);
+            Assign(myknwn + 63 * 32, 32, __text + 253736 /* "i-i-it" */, 6);
+            Assign(mymnng + 63 * 32, 32, __text + 252864 /* "Y*m*D*" */, 6);
 
-            Assign(myknwn + 64 * 32, 32, _text + 253744 /* "i-i-iti:i" */, 9);
-            Assign(mymnng + 64 * 32, 32, _text + 252888 /* "Y*m*D*H*M" */, 9);
+            Assign(myknwn + 64 * 32, 32, __text + 253744 /* "i-i-iti:i" */, 9);
+            Assign(mymnng + 64 * 32, 32, __text + 252888 /* "Y*m*D*H*M" */, 9);
 
-            Assign(myknwn + 65 * 32, 32, _text + 253760 /* "i-i-iti:i:i" */, 11);
-            Assign(mymnng + 65 * 32, 32, _text + 252920 /* "Y*m*D*H*M*S" */, 11);
+            Assign(myknwn + 65 * 32, 32, __text + 253760 /* "i-i-iti:i:i" */, 11);
+            Assign(mymnng + 65 * 32, 32, __text + 252920 /* "Y*m*D*H*M*S" */, 11);
 
-            Assign(myknwn + 66 * 32, 32, _text + 253776 /* "i-i-iti:i:n" */, 11);
-            Assign(mymnng + 66 * 32, 32, _text + 252920 /* "Y*m*D*H*M*S" */, 11);
+            Assign(myknwn + 66 * 32, 32, __text + 253776 /* "i-i-iti:i:n" */, 11);
+            Assign(mymnng + 66 * 32, 32, __text + 252920 /* "Y*m*D*H*M*S" */, 11);
 
-            Assign(myknwn + 67 * 32, 32, _text + 253792 /* "i-i-iti:n" */, 9);
-            Assign(mymnng + 67 * 32, 32, _text + 252888 /* "Y*m*D*H*M" */, 9);
+            Assign(myknwn + 67 * 32, 32, __text + 253792 /* "i-i-iti:n" */, 9);
+            Assign(mymnng + 67 * 32, 32, __text + 252888 /* "Y*m*D*H*M" */, 9);
 
-            Assign(myknwn + 68 * 32, 32, _text + 253808 /* "i-i/i:i" */, 7);
-            Assign(mymnng + 68 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 68 * 32, 32, __text + 253808 /* "i-i/i:i" */, 7);
+            Assign(mymnng + 68 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 69 * 32, 32, _text + 253816 /* "i-i/i:i:i" */, 9);
-            Assign(mymnng + 69 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 69 * 32, 32, __text + 253816 /* "i-i/i:i:i" */, 9);
+            Assign(mymnng + 69 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 70 * 32, 32, _text + 253832 /* "i-i/i:i:n" */, 9);
-            Assign(mymnng + 70 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 70 * 32, 32, __text + 253832 /* "i-i/i:i:n" */, 9);
+            Assign(mymnng + 70 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 71 * 32, 32, _text + 253848 /* "i-i/i:n" */, 7);
-            Assign(mymnng + 71 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 71 * 32, 32, __text + 253848 /* "i-i/i:n" */, 7);
+            Assign(mymnng + 71 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 72 * 32, 32, _text + 253856 /* "i-idi:i" */, 7);
-            Assign(mymnng + 72 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 72 * 32, 32, __text + 253856 /* "i-idi:i" */, 7);
+            Assign(mymnng + 72 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 73 * 32, 32, _text + 253864 /* "i-idi:i:i" */, 9);
-            Assign(mymnng + 73 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 73 * 32, 32, __text + 253864 /* "i-idi:i:i" */, 9);
+            Assign(mymnng + 73 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 74 * 32, 32, _text + 253880 /* "i-idi:i:n" */, 9);
-            Assign(mymnng + 74 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 74 * 32, 32, __text + 253880 /* "i-idi:i:n" */, 9);
+            Assign(mymnng + 74 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 75 * 32, 32, _text + 253896 /* "i-idi:n" */, 7);
-            Assign(mymnng + 75 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 75 * 32, 32, __text + 253896 /* "i-idi:n" */, 7);
+            Assign(mymnng + 75 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 76 * 32, 32, _text + 253904 /* "i-it" */, 4);
-            Assign(mymnng + 76 * 32, 32, _text + 252976 /* "Y*y*" */, 4);
+            Assign(myknwn + 76 * 32, 32, __text + 253904 /* "i-it" */, 4);
+            Assign(mymnng + 76 * 32, 32, __text + 252976 /* "Y*y*" */, 4);
 
-            Assign(myknwn + 77 * 32, 32, _text + 253912 /* "i-iti:i" */, 7);
-            Assign(mymnng + 77 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 77 * 32, 32, __text + 253912 /* "i-iti:i" */, 7);
+            Assign(mymnng + 77 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 78 * 32, 32, _text + 253920 /* "i-iti:i:i" */, 9);
-            Assign(mymnng + 78 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 78 * 32, 32, __text + 253920 /* "i-iti:i:i" */, 9);
+            Assign(mymnng + 78 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 79 * 32, 32, _text + 253936 /* "i-iti:i:n" */, 9);
-            Assign(mymnng + 79 * 32, 32, _text + 253016 /* "Y*y*H*M*S" */, 9);
+            Assign(myknwn + 79 * 32, 32, __text + 253936 /* "i-iti:i:n" */, 9);
+            Assign(mymnng + 79 * 32, 32, __text + 253016 /* "Y*y*H*M*S" */, 9);
 
-            Assign(myknwn + 80 * 32, 32, _text + 253952 /* "i-iti:n" */, 7);
-            Assign(mymnng + 80 * 32, 32, _text + 252992 /* "Y*y*H*M" */, 7);
+            Assign(myknwn + 80 * 32, 32, __text + 253952 /* "i-iti:n" */, 7);
+            Assign(mymnng + 80 * 32, 32, __text + 252992 /* "Y*y*H*M" */, 7);
 
-            Assign(myknwn + 81 * 32, 32, _text + 253960 /* "i:i:iimY" */, 8);
-            Assign(mymnng + 81 * 32, 32, _text + 253976 /* "H*M*SDmY" */, 8);
+            Assign(myknwn + 81 * 32, 32, __text + 253960 /* "i:i:iimY" */, 8);
+            Assign(mymnng + 81 * 32, 32, __text + 253976 /* "H*M*SDmY" */, 8);
 
-            Assign(myknwn + 82 * 32, 32, _text + 253992 /* "i:i:imiY" */, 8);
-            Assign(mymnng + 82 * 32, 32, _text + 254008 /* "H*M*SmDY" */, 8);
+            Assign(myknwn + 82 * 32, 32, __text + 253992 /* "i:i:imiY" */, 8);
+            Assign(mymnng + 82 * 32, 32, __text + 254008 /* "H*M*SmDY" */, 8);
 
-            Assign(myknwn + 83 * 32, 32, _text + 254024 /* "i:i:nimY" */, 8);
-            Assign(mymnng + 83 * 32, 32, _text + 253976 /* "H*M*SDmY" */, 8);
+            Assign(myknwn + 83 * 32, 32, __text + 254024 /* "i:i:nimY" */, 8);
+            Assign(mymnng + 83 * 32, 32, __text + 253976 /* "H*M*SDmY" */, 8);
 
-            Assign(myknwn + 84 * 32, 32, _text + 254040 /* "i:i:nmiY" */, 8);
-            Assign(mymnng + 84 * 32, 32, _text + 254008 /* "H*M*SmDY" */, 8);
+            Assign(myknwn + 84 * 32, 32, __text + 254040 /* "i:i:nmiY" */, 8);
+            Assign(mymnng + 84 * 32, 32, __text + 254008 /* "H*M*SmDY" */, 8);
 
-            Assign(myknwn + 85 * 32, 32, _text + 254056 /* "i:iimY" */, 6);
-            Assign(mymnng + 85 * 32, 32, _text + 254064 /* "H*MDmY" */, 6);
+            Assign(myknwn + 85 * 32, 32, __text + 254056 /* "i:iimY" */, 6);
+            Assign(mymnng + 85 * 32, 32, __text + 254064 /* "H*MDmY" */, 6);
 
-            Assign(myknwn + 86 * 32, 32, _text + 254072 /* "i:imiY" */, 6);
-            Assign(mymnng + 86 * 32, 32, _text + 254080 /* "H*MmDY" */, 6);
+            Assign(myknwn + 86 * 32, 32, __text + 254072 /* "i:imiY" */, 6);
+            Assign(mymnng + 86 * 32, 32, __text + 254080 /* "H*MmDY" */, 6);
 
-            Assign(myknwn + 87 * 32, 32, _text + 254088 /* "i:nimY" */, 6);
-            Assign(mymnng + 87 * 32, 32, _text + 254064 /* "H*MDmY" */, 6);
+            Assign(myknwn + 87 * 32, 32, __text + 254088 /* "i:nimY" */, 6);
+            Assign(mymnng + 87 * 32, 32, __text + 254064 /* "H*MDmY" */, 6);
 
-            Assign(myknwn + 88 * 32, 32, _text + 254096 /* "i:nmiY" */, 6);
-            Assign(mymnng + 88 * 32, 32, _text + 254080 /* "H*MmDY" */, 6);
+            Assign(myknwn + 88 * 32, 32, __text + 254096 /* "i:nmiY" */, 6);
+            Assign(mymnng + 88 * 32, 32, __text + 254080 /* "H*MmDY" */, 6);
 
-            Assign(myknwn + 89 * 32, 32, _text + 144736 /* "iYd" */, 3);
-            Assign(mymnng + 89 * 32, 32, _text + 144744 /* "yY*" */, 3);
+            Assign(myknwn + 89 * 32, 32, __text + 144736 /* "iYd" */, 3);
+            Assign(mymnng + 89 * 32, 32, __text + 144744 /* "yY*" */, 3);
 
-            Assign(myknwn + 90 * 32, 32, _text + 254104 /* "iYdi:i" */, 6);
-            Assign(mymnng + 90 * 32, 32, _text + 254112 /* "yY*H*M" */, 6);
+            Assign(myknwn + 90 * 32, 32, __text + 254104 /* "iYdi:i" */, 6);
+            Assign(mymnng + 90 * 32, 32, __text + 254112 /* "yY*H*M" */, 6);
 
-            Assign(myknwn + 91 * 32, 32, _text + 254120 /* "iYdi:i:i" */, 8);
-            Assign(mymnng + 91 * 32, 32, _text + 254136 /* "yY*H*M*S" */, 8);
+            Assign(myknwn + 91 * 32, 32, __text + 254120 /* "iYdi:i:i" */, 8);
+            Assign(mymnng + 91 * 32, 32, __text + 254136 /* "yY*H*M*S" */, 8);
 
-            Assign(myknwn + 92 * 32, 32, _text + 254152 /* "iYdi:i:n" */, 8);
-            Assign(mymnng + 92 * 32, 32, _text + 254136 /* "yY*H*M*S" */, 8);
+            Assign(myknwn + 92 * 32, 32, __text + 254152 /* "iYdi:i:n" */, 8);
+            Assign(mymnng + 92 * 32, 32, __text + 254136 /* "yY*H*M*S" */, 8);
 
-            Assign(myknwn + 93 * 32, 32, _text + 254168 /* "iYdi:n" */, 6);
-            Assign(mymnng + 93 * 32, 32, _text + 254112 /* "yY*H*M" */, 6);
+            Assign(myknwn + 93 * 32, 32, __text + 254168 /* "iYdi:n" */, 6);
+            Assign(mymnng + 93 * 32, 32, __text + 254112 /* "yY*H*M" */, 6);
 
-            Assign(myknwn + 94 * 32, 32, _text + 254176 /* "iiY" */, 3);
-            Assign(mymnng + 94 * 32, 32, _text + 144576 /* "mDY" */, 3);
+            Assign(myknwn + 94 * 32, 32, __text + 254176 /* "iiY" */, 3);
+            Assign(mymnng + 94 * 32, 32, __text + 144576 /* "mDY" */, 3);
 
-            Assign(myknwn + 95 * 32, 32, _text + 254184 /* "iiYi" */, 4);
-            Assign(mymnng + 95 * 32, 32, _text + 254192 /* "mDYH" */, 4);
+            Assign(myknwn + 95 * 32, 32, __text + 254184 /* "iiYi" */, 4);
+            Assign(mymnng + 95 * 32, 32, __text + 254192 /* "mDYH" */, 4);
 
-            Assign(myknwn + 96 * 32, 32, _text + 254200 /* "iiYi:i" */, 6);
-            Assign(mymnng + 96 * 32, 32, _text + 254208 /* "mDYH*M" */, 6);
+            Assign(myknwn + 96 * 32, 32, __text + 254200 /* "iiYi:i" */, 6);
+            Assign(mymnng + 96 * 32, 32, __text + 254208 /* "mDYH*M" */, 6);
 
-            Assign(myknwn + 97 * 32, 32, _text + 254216 /* "iiYi:i:i" */, 8);
-            Assign(mymnng + 97 * 32, 32, _text + 254232 /* "mDYH*M*S" */, 8);
+            Assign(myknwn + 97 * 32, 32, __text + 254216 /* "iiYi:i:i" */, 8);
+            Assign(mymnng + 97 * 32, 32, __text + 254232 /* "mDYH*M*S" */, 8);
 
-            Assign(myknwn + 98 * 32, 32, _text + 254248 /* "iiYi:i:n" */, 8);
-            Assign(mymnng + 98 * 32, 32, _text + 254232 /* "mDYH*M*S" */, 8);
+            Assign(myknwn + 98 * 32, 32, __text + 254248 /* "iiYi:i:n" */, 8);
+            Assign(mymnng + 98 * 32, 32, __text + 254232 /* "mDYH*M*S" */, 8);
 
-            Assign(myknwn + 99 * 32, 32, _text + 254264 /* "iiYi:n" */, 6);
-            Assign(mymnng + 99 * 32, 32, _text + 254208 /* "mDYH*M" */, 6);
+            Assign(myknwn + 99 * 32, 32, __text + 254264 /* "iiYi:n" */, 6);
+            Assign(mymnng + 99 * 32, 32, __text + 254208 /* "mDYH*M" */, 6);
 
-            Assign(myknwn + 100 * 32, 32, _text + 254272 /* "iiYn" */, 4);
-            Assign(mymnng + 100 * 32, 32, _text + 254192 /* "mDYH" */, 4);
+            Assign(myknwn + 100 * 32, 32, __text + 254272 /* "iiYn" */, 4);
+            Assign(mymnng + 100 * 32, 32, __text + 254192 /* "mDYH" */, 4);
 
-            Assign(myknwn + 101 * 32, 32, _text + 254280 /* "iid" */, 3);
-            Assign(mymnng + 101 * 32, 32, _text + 144728 /* "Yy*" */, 3);
+            Assign(myknwn + 101 * 32, 32, __text + 254280 /* "iid" */, 3);
+            Assign(mymnng + 101 * 32, 32, __text + 144728 /* "Yy*" */, 3);
 
-            Assign(myknwn + 102 * 32, 32, _text + 254288 /* "iidi:i" */, 6);
-            Assign(mymnng + 102 * 32, 32, _text + 253176 /* "Yy*H*M" */, 6);
+            Assign(myknwn + 102 * 32, 32, __text + 254288 /* "iidi:i" */, 6);
+            Assign(mymnng + 102 * 32, 32, __text + 253176 /* "Yy*H*M" */, 6);
 
-            Assign(myknwn + 103 * 32, 32, _text + 254296 /* "iidi:i:i" */, 8);
-            Assign(mymnng + 103 * 32, 32, _text + 253200 /* "Yy*H*M*S" */, 8);
+            Assign(myknwn + 103 * 32, 32, __text + 254296 /* "iidi:i:i" */, 8);
+            Assign(mymnng + 103 * 32, 32, __text + 253200 /* "Yy*H*M*S" */, 8);
 
-            Assign(myknwn + 104 * 32, 32, _text + 254312 /* "iidi:i:n" */, 8);
-            Assign(mymnng + 104 * 32, 32, _text + 253200 /* "Yy*H*M*S" */, 8);
+            Assign(myknwn + 104 * 32, 32, __text + 254312 /* "iidi:i:n" */, 8);
+            Assign(mymnng + 104 * 32, 32, __text + 253200 /* "Yy*H*M*S" */, 8);
 
-            Assign(myknwn + 105 * 32, 32, _text + 254328 /* "iidi:n" */, 6);
-            Assign(mymnng + 105 * 32, 32, _text + 253176 /* "Yy*H*M" */, 6);
+            Assign(myknwn + 105 * 32, 32, __text + 254328 /* "iidi:n" */, 6);
+            Assign(mymnng + 105 * 32, 32, __text + 253176 /* "Yy*H*M" */, 6);
 
-            Assign(myknwn + 106 * 32, 32, _text + 254336 /* "iim" */, 3);
-            Assign(mymnng + 106 * 32, 32, _text + 253400 /* "YDm" */, 3);
+            Assign(myknwn + 106 * 32, 32, __text + 254336 /* "iim" */, 3);
+            Assign(mymnng + 106 * 32, 32, __text + 253400 /* "YDm" */, 3);
 
-            Assign(myknwn + 107 * 32, 32, _text + 254344 /* "iimi" */, 4);
-            Assign(mymnng + 107 * 32, 32, _text + 253416 /* "YDmH" */, 4);
+            Assign(myknwn + 107 * 32, 32, __text + 254344 /* "iimi" */, 4);
+            Assign(mymnng + 107 * 32, 32, __text + 253416 /* "YDmH" */, 4);
 
-            Assign(myknwn + 108 * 32, 32, _text + 254352 /* "iimi:i" */, 6);
-            Assign(mymnng + 108 * 32, 32, _text + 253432 /* "YDmH*M" */, 6);
+            Assign(myknwn + 108 * 32, 32, __text + 254352 /* "iimi:i" */, 6);
+            Assign(mymnng + 108 * 32, 32, __text + 253432 /* "YDmH*M" */, 6);
 
-            Assign(myknwn + 109 * 32, 32, _text + 254360 /* "iimi:i:i" */, 8);
-            Assign(mymnng + 109 * 32, 32, _text + 253456 /* "YDmH*M*S" */, 8);
+            Assign(myknwn + 109 * 32, 32, __text + 254360 /* "iimi:i:i" */, 8);
+            Assign(mymnng + 109 * 32, 32, __text + 253456 /* "YDmH*M*S" */, 8);
 
-            Assign(myknwn + 110 * 32, 32, _text + 254376 /* "iimi:i:n" */, 8);
-            Assign(mymnng + 110 * 32, 32, _text + 253456 /* "YDmH*M*S" */, 8);
+            Assign(myknwn + 110 * 32, 32, __text + 254376 /* "iimi:i:n" */, 8);
+            Assign(mymnng + 110 * 32, 32, __text + 253456 /* "YDmH*M*S" */, 8);
 
-            Assign(myknwn + 111 * 32, 32, _text + 254392 /* "iimi:n" */, 6);
-            Assign(mymnng + 111 * 32, 32, _text + 253432 /* "YDmH*M" */, 6);
+            Assign(myknwn + 111 * 32, 32, __text + 254392 /* "iimi:n" */, 6);
+            Assign(mymnng + 111 * 32, 32, __text + 253432 /* "YDmH*M" */, 6);
 
-            Assign(myknwn + 112 * 32, 32, _text + 254400 /* "iimii" */, 5);
-            Assign(mymnng + 112 * 32, 32, _text + 254408 /* "YDmHM" */, 5);
+            Assign(myknwn + 112 * 32, 32, __text + 254400 /* "iimii" */, 5);
+            Assign(mymnng + 112 * 32, 32, __text + 254408 /* "YDmHM" */, 5);
 
-            Assign(myknwn + 113 * 32, 32, _text + 254416 /* "iimiii" */, 6);
-            Assign(mymnng + 113 * 32, 32, _text + 254424 /* "YDmHMS" */, 6);
+            Assign(myknwn + 113 * 32, 32, __text + 254416 /* "iimiii" */, 6);
+            Assign(mymnng + 113 * 32, 32, __text + 254424 /* "YDmHMS" */, 6);
 
-            Assign(myknwn + 114 * 32, 32, _text + 254432 /* "iimiin" */, 6);
-            Assign(mymnng + 114 * 32, 32, _text + 254424 /* "YDmHMS" */, 6);
+            Assign(myknwn + 114 * 32, 32, __text + 254432 /* "iimiin" */, 6);
+            Assign(mymnng + 114 * 32, 32, __text + 254424 /* "YDmHMS" */, 6);
 
-            Assign(myknwn + 115 * 32, 32, _text + 254440 /* "iimin" */, 5);
-            Assign(mymnng + 115 * 32, 32, _text + 254408 /* "YDmHM" */, 5);
+            Assign(myknwn + 115 * 32, 32, __text + 254440 /* "iimin" */, 5);
+            Assign(mymnng + 115 * 32, 32, __text + 254408 /* "YDmHM" */, 5);
 
-            Assign(myknwn + 116 * 32, 32, _text + 254448 /* "iimn" */, 4);
-            Assign(mymnng + 116 * 32, 32, _text + 253416 /* "YDmH" */, 4);
+            Assign(myknwn + 116 * 32, 32, __text + 254448 /* "iimn" */, 4);
+            Assign(mymnng + 116 * 32, 32, __text + 253416 /* "YDmH" */, 4);
 
-            Assign(myknwn + 117 * 32, 32, _text + 144688 /* "imY" */, 3);
-            Assign(mymnng + 117 * 32, 32, _text + 144696 /* "DmY" */, 3);
+            Assign(myknwn + 117 * 32, 32, __text + 144688 /* "imY" */, 3);
+            Assign(mymnng + 117 * 32, 32, __text + 144696 /* "DmY" */, 3);
 
-            Assign(myknwn + 118 * 32, 32, _text + 254456 /* "imYi" */, 4);
-            Assign(mymnng + 118 * 32, 32, _text + 254464 /* "DmYH" */, 4);
+            Assign(myknwn + 118 * 32, 32, __text + 254456 /* "imYi" */, 4);
+            Assign(mymnng + 118 * 32, 32, __text + 254464 /* "DmYH" */, 4);
 
-            Assign(myknwn + 119 * 32, 32, _text + 254472 /* "imYi:i" */, 6);
-            Assign(mymnng + 119 * 32, 32, _text + 254480 /* "DmYH*M" */, 6);
+            Assign(myknwn + 119 * 32, 32, __text + 254472 /* "imYi:i" */, 6);
+            Assign(mymnng + 119 * 32, 32, __text + 254480 /* "DmYH*M" */, 6);
 
-            Assign(myknwn + 120 * 32, 32, _text + 254488 /* "imYi:i:i" */, 8);
-            Assign(mymnng + 120 * 32, 32, _text + 254504 /* "DmYH*M*S" */, 8);
+            Assign(myknwn + 120 * 32, 32, __text + 254488 /* "imYi:i:i" */, 8);
+            Assign(mymnng + 120 * 32, 32, __text + 254504 /* "DmYH*M*S" */, 8);
 
-            Assign(myknwn + 121 * 32, 32, _text + 254520 /* "imYi:i:n" */, 8);
-            Assign(mymnng + 121 * 32, 32, _text + 254504 /* "DmYH*M*S" */, 8);
+            Assign(myknwn + 121 * 32, 32, __text + 254520 /* "imYi:i:n" */, 8);
+            Assign(mymnng + 121 * 32, 32, __text + 254504 /* "DmYH*M*S" */, 8);
 
-            Assign(myknwn + 122 * 32, 32, _text + 254536 /* "imYi:n" */, 6);
-            Assign(mymnng + 122 * 32, 32, _text + 254480 /* "DmYH*M" */, 6);
+            Assign(myknwn + 122 * 32, 32, __text + 254536 /* "imYi:n" */, 6);
+            Assign(mymnng + 122 * 32, 32, __text + 254480 /* "DmYH*M" */, 6);
 
-            Assign(myknwn + 123 * 32, 32, _text + 254544 /* "imYn" */, 4);
-            Assign(mymnng + 123 * 32, 32, _text + 254464 /* "DmYH" */, 4);
+            Assign(myknwn + 123 * 32, 32, __text + 254544 /* "imYn" */, 4);
+            Assign(mymnng + 123 * 32, 32, __text + 254464 /* "DmYH" */, 4);
 
-            Assign(myknwn + 124 * 32, 32, _text + 254552 /* "imi" */, 3);
-            Assign(mymnng + 124 * 32, 32, _text + 144648 /* "YmD" */, 3);
+            Assign(myknwn + 124 * 32, 32, __text + 254552 /* "imi" */, 3);
+            Assign(mymnng + 124 * 32, 32, __text + 144648 /* "YmD" */, 3);
 
-            Assign(myknwn + 125 * 32, 32, _text + 254560 /* "imi:i:iY" */, 8);
-            Assign(mymnng + 125 * 32, 32, _text + 254576 /* "DmH*M*SY" */, 8);
+            Assign(myknwn + 125 * 32, 32, __text + 254560 /* "imi:i:iY" */, 8);
+            Assign(mymnng + 125 * 32, 32, __text + 254576 /* "DmH*M*SY" */, 8);
 
-            Assign(myknwn + 126 * 32, 32, _text + 254592 /* "imi:i:nY" */, 8);
-            Assign(mymnng + 126 * 32, 32, _text + 254576 /* "DmH*M*SY" */, 8);
+            Assign(myknwn + 126 * 32, 32, __text + 254592 /* "imi:i:nY" */, 8);
+            Assign(mymnng + 126 * 32, 32, __text + 254576 /* "DmH*M*SY" */, 8);
 
-            Assign(myknwn + 127 * 32, 32, _text + 254608 /* "imi:iY" */, 6);
-            Assign(mymnng + 127 * 32, 32, _text + 254616 /* "DmH*MY" */, 6);
+            Assign(myknwn + 127 * 32, 32, __text + 254608 /* "imi:iY" */, 6);
+            Assign(mymnng + 127 * 32, 32, __text + 254616 /* "DmH*MY" */, 6);
 
-            Assign(myknwn + 128 * 32, 32, _text + 254624 /* "imi:nY" */, 6);
-            Assign(mymnng + 128 * 32, 32, _text + 254616 /* "DmH*MY" */, 6);
+            Assign(myknwn + 128 * 32, 32, __text + 254624 /* "imi:nY" */, 6);
+            Assign(mymnng + 128 * 32, 32, __text + 254616 /* "DmH*MY" */, 6);
 
-            Assign(myknwn + 129 * 32, 32, _text + 254632 /* "imii" */, 4);
-            Assign(mymnng + 129 * 32, 32, _text + 253256 /* "YmDH" */, 4);
+            Assign(myknwn + 129 * 32, 32, __text + 254632 /* "imii" */, 4);
+            Assign(mymnng + 129 * 32, 32, __text + 253256 /* "YmDH" */, 4);
 
-            Assign(myknwn + 130 * 32, 32, _text + 254640 /* "imii:i" */, 6);
-            Assign(mymnng + 130 * 32, 32, _text + 253272 /* "YmDH*M" */, 6);
+            Assign(myknwn + 130 * 32, 32, __text + 254640 /* "imii:i" */, 6);
+            Assign(mymnng + 130 * 32, 32, __text + 253272 /* "YmDH*M" */, 6);
 
-            Assign(myknwn + 131 * 32, 32, _text + 254648 /* "imii:i:i" */, 8);
-            Assign(mymnng + 131 * 32, 32, _text + 253296 /* "YmDH*M*S" */, 8);
+            Assign(myknwn + 131 * 32, 32, __text + 254648 /* "imii:i:i" */, 8);
+            Assign(mymnng + 131 * 32, 32, __text + 253296 /* "YmDH*M*S" */, 8);
 
-            Assign(myknwn + 132 * 32, 32, _text + 254664 /* "imii:i:n" */, 8);
-            Assign(mymnng + 132 * 32, 32, _text + 253296 /* "YmDH*M*S" */, 8);
+            Assign(myknwn + 132 * 32, 32, __text + 254664 /* "imii:i:n" */, 8);
+            Assign(mymnng + 132 * 32, 32, __text + 253296 /* "YmDH*M*S" */, 8);
 
-            Assign(myknwn + 133 * 32, 32, _text + 254680 /* "imii:n" */, 6);
-            Assign(mymnng + 133 * 32, 32, _text + 253272 /* "YmDH*M" */, 6);
+            Assign(myknwn + 133 * 32, 32, __text + 254680 /* "imii:n" */, 6);
+            Assign(mymnng + 133 * 32, 32, __text + 253272 /* "YmDH*M" */, 6);
 
-            Assign(myknwn + 134 * 32, 32, _text + 254688 /* "imiii" */, 5);
-            Assign(mymnng + 134 * 32, 32, _text + 253344 /* "YmDHM" */, 5);
+            Assign(myknwn + 134 * 32, 32, __text + 254688 /* "imiii" */, 5);
+            Assign(mymnng + 134 * 32, 32, __text + 253344 /* "YmDHM" */, 5);
 
-            Assign(myknwn + 135 * 32, 32, _text + 254696 /* "imiiii" */, 6);
-            Assign(mymnng + 135 * 32, 32, _text + 253360 /* "YmDHMS" */, 6);
+            Assign(myknwn + 135 * 32, 32, __text + 254696 /* "imiiii" */, 6);
+            Assign(mymnng + 135 * 32, 32, __text + 253360 /* "YmDHMS" */, 6);
 
-            Assign(myknwn + 136 * 32, 32, _text + 254704 /* "imiiin" */, 6);
-            Assign(mymnng + 136 * 32, 32, _text + 253360 /* "YmDHMS" */, 6);
+            Assign(myknwn + 136 * 32, 32, __text + 254704 /* "imiiin" */, 6);
+            Assign(mymnng + 136 * 32, 32, __text + 253360 /* "YmDHMS" */, 6);
 
-            Assign(myknwn + 137 * 32, 32, _text + 254712 /* "imiin" */, 5);
-            Assign(mymnng + 137 * 32, 32, _text + 253344 /* "YmDHM" */, 5);
+            Assign(myknwn + 137 * 32, 32, __text + 254712 /* "imiin" */, 5);
+            Assign(mymnng + 137 * 32, 32, __text + 253344 /* "YmDHM" */, 5);
 
-            Assign(myknwn + 138 * 32, 32, _text + 254720 /* "imin" */, 4);
-            Assign(mymnng + 138 * 32, 32, _text + 253256 /* "YmDH" */, 4);
+            Assign(myknwn + 138 * 32, 32, __text + 254720 /* "imin" */, 4);
+            Assign(mymnng + 138 * 32, 32, __text + 253256 /* "YmDH" */, 4);
 
-            Assign(myknwn + 139 * 32, 32, _text + 254728 /* "imn" */, 3);
-            Assign(mymnng + 139 * 32, 32, _text + 144648 /* "YmD" */, 3);
+            Assign(myknwn + 139 * 32, 32, __text + 254728 /* "imn" */, 3);
+            Assign(mymnng + 139 * 32, 32, __text + 144648 /* "YmD" */, 3);
 
-            Assign(myknwn + 140 * 32, 32, _text + 254736 /* "inY" */, 3);
-            Assign(mymnng + 140 * 32, 32, _text + 144576 /* "mDY" */, 3);
+            Assign(myknwn + 140 * 32, 32, __text + 254736 /* "inY" */, 3);
+            Assign(mymnng + 140 * 32, 32, __text + 144576 /* "mDY" */, 3);
 
-            Assign(myknwn + 141 * 32, 32, _text + 254744 /* "inm" */, 3);
-            Assign(mymnng + 141 * 32, 32, _text + 253400 /* "YDm" */, 3);
+            Assign(myknwn + 141 * 32, 32, __text + 254744 /* "inm" */, 3);
+            Assign(mymnng + 141 * 32, 32, __text + 253400 /* "YDm" */, 3);
 
-            Assign(myknwn + 142 * 32, 32, _text + 254752 /* "miY" */, 3);
-            Assign(mymnng + 142 * 32, 32, _text + 144576 /* "mDY" */, 3);
+            Assign(myknwn + 142 * 32, 32, __text + 254752 /* "miY" */, 3);
+            Assign(mymnng + 142 * 32, 32, __text + 144576 /* "mDY" */, 3);
 
-            Assign(myknwn + 143 * 32, 32, _text + 254760 /* "miYi" */, 4);
-            Assign(mymnng + 143 * 32, 32, _text + 254192 /* "mDYH" */, 4);
+            Assign(myknwn + 143 * 32, 32, __text + 254760 /* "miYi" */, 4);
+            Assign(mymnng + 143 * 32, 32, __text + 254192 /* "mDYH" */, 4);
 
-            Assign(myknwn + 144 * 32, 32, _text + 254768 /* "miYi:i" */, 6);
-            Assign(mymnng + 144 * 32, 32, _text + 254208 /* "mDYH*M" */, 6);
+            Assign(myknwn + 144 * 32, 32, __text + 254768 /* "miYi:i" */, 6);
+            Assign(mymnng + 144 * 32, 32, __text + 254208 /* "mDYH*M" */, 6);
 
-            Assign(myknwn + 145 * 32, 32, _text + 254776 /* "miYi:i:i" */, 8);
-            Assign(mymnng + 145 * 32, 32, _text + 254232 /* "mDYH*M*S" */, 8);
+            Assign(myknwn + 145 * 32, 32, __text + 254776 /* "miYi:i:i" */, 8);
+            Assign(mymnng + 145 * 32, 32, __text + 254232 /* "mDYH*M*S" */, 8);
 
-            Assign(myknwn + 146 * 32, 32, _text + 254792 /* "miYi:i:n" */, 8);
-            Assign(mymnng + 146 * 32, 32, _text + 254232 /* "mDYH*M*S" */, 8);
+            Assign(myknwn + 146 * 32, 32, __text + 254792 /* "miYi:i:n" */, 8);
+            Assign(mymnng + 146 * 32, 32, __text + 254232 /* "mDYH*M*S" */, 8);
 
-            Assign(myknwn + 147 * 32, 32, _text + 254808 /* "miYi:n" */, 6);
-            Assign(mymnng + 147 * 32, 32, _text + 254208 /* "mDYH*M" */, 6);
+            Assign(myknwn + 147 * 32, 32, __text + 254808 /* "miYi:n" */, 6);
+            Assign(mymnng + 147 * 32, 32, __text + 254208 /* "mDYH*M" */, 6);
 
-            Assign(myknwn + 148 * 32, 32, _text + 254816 /* "miYn" */, 4);
-            Assign(mymnng + 148 * 32, 32, _text + 254192 /* "mDYH" */, 4);
+            Assign(myknwn + 148 * 32, 32, __text + 254816 /* "miYn" */, 4);
+            Assign(mymnng + 148 * 32, 32, __text + 254192 /* "mDYH" */, 4);
 
-            Assign(myknwn + 149 * 32, 32, _text + 254824 /* "mii" */, 3);
-            Assign(mymnng + 149 * 32, 32, _text + 144576 /* "mDY" */, 3);
+            Assign(myknwn + 149 * 32, 32, __text + 254824 /* "mii" */, 3);
+            Assign(mymnng + 149 * 32, 32, __text + 144576 /* "mDY" */, 3);
 
-            Assign(myknwn + 150 * 32, 32, _text + 254832 /* "mii:i:iY" */, 8);
-            Assign(mymnng + 150 * 32, 32, _text + 254848 /* "mDH*M*SY" */, 8);
+            Assign(myknwn + 150 * 32, 32, __text + 254832 /* "mii:i:iY" */, 8);
+            Assign(mymnng + 150 * 32, 32, __text + 254848 /* "mDH*M*SY" */, 8);
 
-            Assign(myknwn + 151 * 32, 32, _text + 254864 /* "mii:i:nY" */, 8);
-            Assign(mymnng + 151 * 32, 32, _text + 254848 /* "mDH*M*SY" */, 8);
+            Assign(myknwn + 151 * 32, 32, __text + 254864 /* "mii:i:nY" */, 8);
+            Assign(mymnng + 151 * 32, 32, __text + 254848 /* "mDH*M*SY" */, 8);
 
-            Assign(myknwn + 152 * 32, 32, _text + 254880 /* "mii:iY" */, 6);
-            Assign(mymnng + 152 * 32, 32, _text + 254888 /* "mDH*MY" */, 6);
+            Assign(myknwn + 152 * 32, 32, __text + 254880 /* "mii:iY" */, 6);
+            Assign(mymnng + 152 * 32, 32, __text + 254888 /* "mDH*MY" */, 6);
 
-            Assign(myknwn + 153 * 32, 32, _text + 254896 /* "mii:nY" */, 6);
-            Assign(mymnng + 153 * 32, 32, _text + 254888 /* "mDH*MY" */, 6);
+            Assign(myknwn + 153 * 32, 32, __text + 254896 /* "mii:nY" */, 6);
+            Assign(mymnng + 153 * 32, 32, __text + 254888 /* "mDH*MY" */, 6);
 
-            Assign(myknwn + 154 * 32, 32, _text + 254904 /* "miii" */, 4);
-            Assign(mymnng + 154 * 32, 32, _text + 254192 /* "mDYH" */, 4);
+            Assign(myknwn + 154 * 32, 32, __text + 254904 /* "miii" */, 4);
+            Assign(mymnng + 154 * 32, 32, __text + 254192 /* "mDYH" */, 4);
 
-            Assign(myknwn + 155 * 32, 32, _text + 254912 /* "miii:i" */, 6);
-            Assign(mymnng + 155 * 32, 32, _text + 254208 /* "mDYH*M" */, 6);
+            Assign(myknwn + 155 * 32, 32, __text + 254912 /* "miii:i" */, 6);
+            Assign(mymnng + 155 * 32, 32, __text + 254208 /* "mDYH*M" */, 6);
 
-            Assign(myknwn + 156 * 32, 32, _text + 254920 /* "miii:i:i" */, 8);
-            Assign(mymnng + 156 * 32, 32, _text + 254232 /* "mDYH*M*S" */, 8);
+            Assign(myknwn + 156 * 32, 32, __text + 254920 /* "miii:i:i" */, 8);
+            Assign(mymnng + 156 * 32, 32, __text + 254232 /* "mDYH*M*S" */, 8);
 
-            Assign(myknwn + 157 * 32, 32, _text + 254936 /* "miii:i:n" */, 8);
-            Assign(mymnng + 157 * 32, 32, _text + 254232 /* "mDYH*M*S" */, 8);
+            Assign(myknwn + 157 * 32, 32, __text + 254936 /* "miii:i:n" */, 8);
+            Assign(mymnng + 157 * 32, 32, __text + 254232 /* "mDYH*M*S" */, 8);
 
-            Assign(myknwn + 158 * 32, 32, _text + 254952 /* "miii:n" */, 6);
-            Assign(mymnng + 158 * 32, 32, _text + 254208 /* "mDYH*M" */, 6);
+            Assign(myknwn + 158 * 32, 32, __text + 254952 /* "miii:n" */, 6);
+            Assign(mymnng + 158 * 32, 32, __text + 254208 /* "mDYH*M" */, 6);
 
-            Assign(myknwn + 159 * 32, 32, _text + 254960 /* "miiii" */, 5);
-            Assign(mymnng + 159 * 32, 32, _text + 254968 /* "mDYHM" */, 5);
+            Assign(myknwn + 159 * 32, 32, __text + 254960 /* "miiii" */, 5);
+            Assign(mymnng + 159 * 32, 32, __text + 254968 /* "mDYHM" */, 5);
 
-            Assign(myknwn + 160 * 32, 32, _text + 254976 /* "miiiii" */, 6);
-            Assign(mymnng + 160 * 32, 32, _text + 254984 /* "mDYHMS" */, 6);
+            Assign(myknwn + 160 * 32, 32, __text + 254976 /* "miiiii" */, 6);
+            Assign(mymnng + 160 * 32, 32, __text + 254984 /* "mDYHMS" */, 6);
 
-            Assign(myknwn + 161 * 32, 32, _text + 254992 /* "miiiin" */, 6);
-            Assign(mymnng + 161 * 32, 32, _text + 254984 /* "mDYHMS" */, 6);
+            Assign(myknwn + 161 * 32, 32, __text + 254992 /* "miiiin" */, 6);
+            Assign(mymnng + 161 * 32, 32, __text + 254984 /* "mDYHMS" */, 6);
 
-            Assign(myknwn + 162 * 32, 32, _text + 255000 /* "miiin" */, 5);
-            Assign(mymnng + 162 * 32, 32, _text + 254968 /* "mDYHM" */, 5);
+            Assign(myknwn + 162 * 32, 32, __text + 255000 /* "miiin" */, 5);
+            Assign(mymnng + 162 * 32, 32, __text + 254968 /* "mDYHM" */, 5);
 
-            Assign(myknwn + 163 * 32, 32, _text + 255008 /* "miin" */, 4);
-            Assign(mymnng + 163 * 32, 32, _text + 254192 /* "mDYH" */, 4);
+            Assign(myknwn + 163 * 32, 32, __text + 255008 /* "miin" */, 4);
+            Assign(mymnng + 163 * 32, 32, __text + 254192 /* "mDYH" */, 4);
 
-            Assign(myknwn + 164 * 32, 32, _text + 255016 /* "mnY" */, 3);
-            Assign(mymnng + 164 * 32, 32, _text + 144576 /* "mDY" */, 3);
+            Assign(myknwn + 164 * 32, 32, __text + 255016 /* "mnY" */, 3);
+            Assign(mymnng + 164 * 32, 32, __text + 144576 /* "mDY" */, 3);
 
-            Assign(myknwn + 165 * 32, 32, _text + 255024 /* "mni" */, 3);
-            Assign(mymnng + 165 * 32, 32, _text + 144576 /* "mDY" */, 3);
+            Assign(myknwn + 165 * 32, 32, __text + 255024 /* "mni" */, 3);
+            Assign(mymnng + 165 * 32, 32, __text + 144576 /* "mDY" */, 3);
 
-            Assign(myknwn + 166 * 32, 32, _text + 255032 /* "nmY" */, 3);
-            Assign(mymnng + 166 * 32, 32, _text + 144696 /* "DmY" */, 3);
+            Assign(myknwn + 166 * 32, 32, __text + 255032 /* "nmY" */, 3);
+            Assign(mymnng + 166 * 32, 32, __text + 144696 /* "DmY" */, 3);
 
-            Assign(myknwn + 167 * 32, 32, _text + 255040 /* "i/i/i" */, 5);
-            Assign(mymnng + 167 * 32, 32, _text + 255048 /* "m*D*Y" */, 5);
+            Assign(myknwn + 167 * 32, 32, __text + 255040 /* "i/i/i" */, 5);
+            Assign(mymnng + 167 * 32, 32, __text + 255048 /* "m*D*Y" */, 5);
 
-            Assign(myknwn + 168 * 32, 32, _text + 255056 /* "i/i/ii:i" */, 8);
-            Assign(mymnng + 168 * 32, 32, _text + 255072 /* "m*D*YH*M" */, 8);
+            Assign(myknwn + 168 * 32, 32, __text + 255056 /* "i/i/ii:i" */, 8);
+            Assign(mymnng + 168 * 32, 32, __text + 255072 /* "m*D*YH*M" */, 8);
 
-            Assign(myknwn + 169 * 32, 32, _text + 255088 /* "i/i/ii:n" */, 8);
-            Assign(mymnng + 169 * 32, 32, _text + 255072 /* "m*D*YH*M" */, 8);
+            Assign(myknwn + 169 * 32, 32, __text + 255088 /* "i/i/ii:n" */, 8);
+            Assign(mymnng + 169 * 32, 32, __text + 255072 /* "m*D*YH*M" */, 8);
 
-            Assign(myknwn + 170 * 32, 32, _text + 255104 /* "i/i/ii:i:n" */, 10);
-            Assign(mymnng + 170 * 32, 32, _text + 255120 /* "m*D*YH*M*S" */, 10);
+            Assign(myknwn + 170 * 32, 32, __text + 255104 /* "i/i/ii:i:n" */, 10);
+            Assign(mymnng + 170 * 32, 32, __text + 255120 /* "m*D*YH*M*S" */, 10);
 
-            Assign(myknwn + 171 * 32, 32, _text + 255136 /* "i/i/ii:i:i" */, 10);
-            Assign(mymnng + 171 * 32, 32, _text + 255120 /* "m*D*YH*M*S" */, 10);
+            Assign(myknwn + 171 * 32, 32, __text + 255136 /* "i/i/ii:i:i" */, 10);
+            Assign(mymnng + 171 * 32, 32, __text + 255120 /* "m*D*YH*M*S" */, 10);
 
-            Assign(myknwn + 172 * 32, 32, _text + 255152 /* "i/i/Y" */, 5);
-            Assign(mymnng + 172 * 32, 32, _text + 255048 /* "m*D*Y" */, 5);
+            Assign(myknwn + 172 * 32, 32, __text + 255152 /* "i/i/Y" */, 5);
+            Assign(mymnng + 172 * 32, 32, __text + 255048 /* "m*D*Y" */, 5);
 
-            Assign(myknwn + 173 * 32, 32, _text + 255160 /* "i/i/Yi:i" */, 8);
-            Assign(mymnng + 173 * 32, 32, _text + 255072 /* "m*D*YH*M" */, 8);
+            Assign(myknwn + 173 * 32, 32, __text + 255160 /* "i/i/Yi:i" */, 8);
+            Assign(mymnng + 173 * 32, 32, __text + 255072 /* "m*D*YH*M" */, 8);
 
-            Assign(myknwn + 174 * 32, 32, _text + 255088 /* "i/i/ii:n" */, 8);
-            Assign(mymnng + 174 * 32, 32, _text + 255072 /* "m*D*YH*M" */, 8);
+            Assign(myknwn + 174 * 32, 32, __text + 255088 /* "i/i/ii:n" */, 8);
+            Assign(mymnng + 174 * 32, 32, __text + 255072 /* "m*D*YH*M" */, 8);
 
-            Assign(myknwn + 175 * 32, 32, _text + 255176 /* "i/i/Yi:i:n" */, 10);
-            Assign(mymnng + 175 * 32, 32, _text + 255120 /* "m*D*YH*M*S" */, 10);
+            Assign(myknwn + 175 * 32, 32, __text + 255176 /* "i/i/Yi:i:n" */, 10);
+            Assign(mymnng + 175 * 32, 32, __text + 255120 /* "m*D*YH*M*S" */, 10);
 
-            Assign(myknwn + 176 * 32, 32, _text + 255192 /* "i/i/Yi:i:i" */, 10);
-            Assign(mymnng + 176 * 32, 32, _text + 255120 /* "m*D*YH*M*S" */, 10);
+            Assign(myknwn + 176 * 32, 32, __text + 255192 /* "i/i/Yi:i:i" */, 10);
+            Assign(mymnng + 176 * 32, 32, __text + 255120 /* "m*D*YH*M*S" */, 10);
 
-            Assign(myknwn + 177 * 32, 32, _text + 255208 /* "Y-i-iti" */, 7);
-            Assign(mymnng + 177 * 32, 32, _text + 255216 /* "Y*m*D*H" */, 7);
+            Assign(myknwn + 177 * 32, 32, __text + 255208 /* "Y-i-iti" */, 7);
+            Assign(mymnng + 177 * 32, 32, __text + 255216 /* "Y*m*D*H" */, 7);
 
-            Assign(myknwn + 178 * 32, 32, _text + 255224 /* "Y-iti" */, 5);
-            Assign(mymnng + 178 * 32, 32, _text + 255232 /* "Y*y*H" */, 5);
+            Assign(myknwn + 178 * 32, 32, __text + 255224 /* "Y-iti" */, 5);
+            Assign(mymnng + 178 * 32, 32, __text + 255232 /* "Y*y*H" */, 5);
 
-            Assign(myknwn + 179 * 32, 32, _text + 255240 /* "Y-i-itn" */, 7);
-            Assign(mymnng + 179 * 32, 32, _text + 255216 /* "Y*m*D*H" */, 7);
+            Assign(myknwn + 179 * 32, 32, __text + 255240 /* "Y-i-itn" */, 7);
+            Assign(mymnng + 179 * 32, 32, __text + 255216 /* "Y*m*D*H" */, 7);
 
-            Assign(myknwn + 180 * 32, 32, _text + 255248 /* "Y-itn" */, 5);
-            Assign(mymnng + 180 * 32, 32, _text + 255232 /* "Y*y*H" */, 5);
+            Assign(myknwn + 180 * 32, 32, __text + 255248 /* "Y-itn" */, 5);
+            Assign(mymnng + 180 * 32, 32, __text + 255232 /* "Y*y*H" */, 5);
 
-            Assign(myknwn + 181 * 32, 32, _text + 255256 /* "i-i-iti" */, 7);
-            Assign(mymnng + 181 * 32, 32, _text + 255216 /* "Y*m*D*H" */, 7);
+            Assign(myknwn + 181 * 32, 32, __text + 255256 /* "i-i-iti" */, 7);
+            Assign(mymnng + 181 * 32, 32, __text + 255216 /* "Y*m*D*H" */, 7);
 
-            Assign(myknwn + 182 * 32, 32, _text + 255264 /* "i-i-itn" */, 7);
-            Assign(mymnng + 182 * 32, 32, _text + 255216 /* "Y*m*D*H" */, 7);
+            Assign(myknwn + 182 * 32, 32, __text + 255264 /* "i-i-itn" */, 7);
+            Assign(mymnng + 182 * 32, 32, __text + 255216 /* "Y*m*D*H" */, 7);
 
-            Assign(myknwn + 183 * 32, 32, _text + 255272 /* "i-iti" */, 5);
-            Assign(mymnng + 183 * 32, 32, _text + 255232 /* "Y*y*H" */, 5);
+            Assign(myknwn + 183 * 32, 32, __text + 255272 /* "i-iti" */, 5);
+            Assign(mymnng + 183 * 32, 32, __text + 255232 /* "Y*y*H" */, 5);
 
-            Assign(myknwn + 184 * 32, 32, _text + 255280 /* "i-itn" */, 5);
-            Assign(mymnng + 184 * 32, 32, _text + 255232 /* "Y*y*H" */, 5);
+            Assign(myknwn + 184 * 32, 32, __text + 255280 /* "i-itn" */, 5);
+            Assign(mymnng + 184 * 32, 32, __text + 255232 /* "Y*y*H" */, 5);
 
-            Assign(myknwn + 185 * 32, 32, _text + 255288 /* "i:ii/i/i" */, 8);
-            Assign(mymnng + 185 * 32, 32, _text + 255304 /* "H*Mm*D*Y" */, 8);
+            Assign(myknwn + 185 * 32, 32, __text + 255288 /* "i:ii/i/i" */, 8);
+            Assign(mymnng + 185 * 32, 32, __text + 255304 /* "H*Mm*D*Y" */, 8);
 
-            Assign(myknwn + 186 * 32, 32, _text + 255320 /* "i:ni/i/i" */, 8);
-            Assign(mymnng + 186 * 32, 32, _text + 255304 /* "H*Mm*D*Y" */, 8);
+            Assign(myknwn + 186 * 32, 32, __text + 255320 /* "i:ni/i/i" */, 8);
+            Assign(mymnng + 186 * 32, 32, __text + 255304 /* "H*Mm*D*Y" */, 8);
 
-            Assign(myknwn + 187 * 32, 32, _text + 255336 /* "i:i:ii/i/i" */, 10);
-            Assign(mymnng + 187 * 32, 32, _text + 255352 /* "H*M*Sm*D*Y" */, 10);
+            Assign(myknwn + 187 * 32, 32, __text + 255336 /* "i:i:ii/i/i" */, 10);
+            Assign(mymnng + 187 * 32, 32, __text + 255352 /* "H*M*Sm*D*Y" */, 10);
 
-            Assign(myknwn + 188 * 32, 32, _text + 255368 /* "i:i:ni/i/i" */, 10);
-            Assign(mymnng + 188 * 32, 32, _text + 255352 /* "H*M*Sm*D*Y" */, 10);
+            Assign(myknwn + 188 * 32, 32, __text + 255368 /* "i:i:ni/i/i" */, 10);
+            Assign(mymnng + 188 * 32, 32, __text + 255352 /* "H*M*Sm*D*Y" */, 10);
 
-            Assign(myknwn + 189 * 32, 32, _text + 255384 /* "i:ii/i/Y" */, 8);
-            Assign(mymnng + 189 * 32, 32, _text + 255304 /* "H*Mm*D*Y" */, 8);
+            Assign(myknwn + 189 * 32, 32, __text + 255384 /* "i:ii/i/Y" */, 8);
+            Assign(mymnng + 189 * 32, 32, __text + 255304 /* "H*Mm*D*Y" */, 8);
 
-            Assign(myknwn + 190 * 32, 32, _text + 255400 /* "i:ni/i/Y" */, 8);
-            Assign(mymnng + 190 * 32, 32, _text + 255304 /* "H*Mm*D*Y" */, 8);
+            Assign(myknwn + 190 * 32, 32, __text + 255400 /* "i:ni/i/Y" */, 8);
+            Assign(mymnng + 190 * 32, 32, __text + 255304 /* "H*Mm*D*Y" */, 8);
 
-            Assign(myknwn + 191 * 32, 32, _text + 255416 /* "i:i:ii/i/Y" */, 10);
-            Assign(mymnng + 191 * 32, 32, _text + 255352 /* "H*M*Sm*D*Y" */, 10);
+            Assign(myknwn + 191 * 32, 32, __text + 255416 /* "i:i:ii/i/Y" */, 10);
+            Assign(mymnng + 191 * 32, 32, __text + 255352 /* "H*M*Sm*D*Y" */, 10);
 
-            Assign(myknwn + 192 * 32, 32, _text + 255432 /* "i:i:ni/i/Y" */, 10);
-            Assign(mymnng + 192 * 32, 32, _text + 255352 /* "H*M*Sm*D*Y" */, 10);
+            Assign(myknwn + 192 * 32, 32, __text + 255432 /* "i:i:ni/i/Y" */, 10);
+            Assign(mymnng + 192 * 32, 32, __text + 255352 /* "H*M*Sm*D*Y" */, 10);
 
-            Assign(myknwn + 193 * 32, 32, _text + 255448 /* "i:ii-i-Y" */, 8);
-            Assign(mymnng + 193 * 32, 32, _text + 255304 /* "H*Mm*D*Y" */, 8);
+            Assign(myknwn + 193 * 32, 32, __text + 255448 /* "i:ii-i-Y" */, 8);
+            Assign(mymnng + 193 * 32, 32, __text + 255304 /* "H*Mm*D*Y" */, 8);
 
-            Assign(myknwn + 194 * 32, 32, _text + 255464 /* "i:ni-i-Y" */, 8);
-            Assign(mymnng + 194 * 32, 32, _text + 255304 /* "H*Mm*D*Y" */, 8);
+            Assign(myknwn + 194 * 32, 32, __text + 255464 /* "i:ni-i-Y" */, 8);
+            Assign(mymnng + 194 * 32, 32, __text + 255304 /* "H*Mm*D*Y" */, 8);
 
-            Assign(myknwn + 195 * 32, 32, _text + 255480 /* "i:i:ii-i-Y" */, 10);
-            Assign(mymnng + 195 * 32, 32, _text + 255352 /* "H*M*Sm*D*Y" */, 10);
+            Assign(myknwn + 195 * 32, 32, __text + 255480 /* "i:i:ii-i-Y" */, 10);
+            Assign(mymnng + 195 * 32, 32, __text + 255352 /* "H*M*Sm*D*Y" */, 10);
 
-            Assign(myknwn + 196 * 32, 32, _text + 255496 /* "i:i:ni-i-Y" */, 10);
-            Assign(mymnng + 196 * 32, 32, _text + 255352 /* "H*M*Sm*D*Y" */, 10);
+            Assign(myknwn + 196 * 32, 32, __text + 255496 /* "i:i:ni-i-Y" */, 10);
+            Assign(mymnng + 196 * 32, 32, __text + 255352 /* "H*M*Sm*D*Y" */, 10);
 
-            Assign(myknwn + 197 * 32, 32, _text + 255512 /* "i/i/Y/i:n" */, 9);
-            Assign(mymnng + 197 * 32, 32, _text + 255528 /* "m*D*Y*H*M" */, 9);
+            Assign(myknwn + 197 * 32, 32, __text + 255512 /* "i/i/Y/i:n" */, 9);
+            Assign(mymnng + 197 * 32, 32, __text + 255528 /* "m*D*Y*H*M" */, 9);
 
-            Assign(myknwn + 198 * 32, 32, _text + 255544 /* "i-i-Y" */, 5);
-            Assign(mymnng + 198 * 32, 32, _text + 255048 /* "m*D*Y" */, 5);
+            Assign(myknwn + 198 * 32, 32, __text + 255544 /* "i-i-Y" */, 5);
+            Assign(mymnng + 198 * 32, 32, __text + 255048 /* "m*D*Y" */, 5);
 
-            Assign(myknwn + 199 * 32, 32, _text + 255552 /* "i-i-Yi:n" */, 8);
-            Assign(mymnng + 199 * 32, 32, _text + 255072 /* "m*D*YH*M" */, 8);
+            Assign(myknwn + 199 * 32, 32, __text + 255552 /* "i-i-Yi:n" */, 8);
+            Assign(mymnng + 199 * 32, 32, __text + 255072 /* "m*D*YH*M" */, 8);
 
-            Assign(myknwn + 200 * 32, 32, _text + 255568 /* "i-i-Yi:i:n" */, 10);
-            Assign(mymnng + 200 * 32, 32, _text + 255120 /* "m*D*YH*M*S" */, 10);
+            Assign(myknwn + 200 * 32, 32, __text + 255568 /* "i-i-Yi:i:n" */, 10);
+            Assign(mymnng + 200 * 32, 32, __text + 255120 /* "m*D*YH*M*S" */, 10);
 
-            Assign(myknwn + 201 * 32, 32, _text + 255584 /* "i-i-Yi:i:i" */, 10);
-            Assign(mymnng + 201 * 32, 32, _text + 255120 /* "m*D*YH*M*S" */, 10);
+            Assign(myknwn + 201 * 32, 32, __text + 255584 /* "i-i-Yi:i:i" */, 10);
+            Assign(mymnng + 201 * 32, 32, __text + 255120 /* "m*D*YH*M*S" */, 10);
 
-            Assign(myknwn + 202 * 32, 32, _text + 255600 /* "i-i-Yi:i" */, 8);
-            Assign(mymnng + 202 * 32, 32, _text + 255072 /* "m*D*YH*M" */, 8);
+            Assign(myknwn + 202 * 32, 32, __text + 255600 /* "i-i-Yi:i" */, 8);
+            Assign(mymnng + 202 * 32, 32, __text + 255072 /* "m*D*YH*M" */, 8);
 
             //
             // ISO patterns allowing the 'Z' suffix, only a suffix.
             //
-            Assign(myknwn + 203 * 32, 32, _text + 255616 /* "Y-i-itx" */, 7);
-            Assign(mymnng + 203 * 32, 32, _text + 255624 /* "Y*m*D**" */, 7);
+            Assign(myknwn + 203 * 32, 32, __text + 255616 /* "Y-i-itx" */, 7);
+            Assign(mymnng + 203 * 32, 32, __text + 255624 /* "Y*m*D**" */, 7);
 
-            Assign(myknwn + 204 * 32, 32, _text + 255632 /* "Y-i-iti:ix" */, 10);
-            Assign(mymnng + 204 * 32, 32, _text + 255648 /* "Y*m*D*H*M*" */, 10);
+            Assign(myknwn + 204 * 32, 32, __text + 255632 /* "Y-i-iti:ix" */, 10);
+            Assign(mymnng + 204 * 32, 32, __text + 255648 /* "Y*m*D*H*M*" */, 10);
 
-            Assign(myknwn + 205 * 32, 32, _text + 255664 /* "Y-i-iti:i:ix" */, 12);
-            Assign(mymnng + 205 * 32, 32, _text + 255680 /* "Y*m*D*H*M*S*" */, 12);
+            Assign(myknwn + 205 * 32, 32, __text + 255664 /* "Y-i-iti:i:ix" */, 12);
+            Assign(mymnng + 205 * 32, 32, __text + 255680 /* "Y*m*D*H*M*S*" */, 12);
 
-            Assign(myknwn + 206 * 32, 32, _text + 255696 /* "Y-i-iti:i:nx" */, 12);
-            Assign(mymnng + 206 * 32, 32, _text + 255680 /* "Y*m*D*H*M*S*" */, 12);
+            Assign(myknwn + 206 * 32, 32, __text + 255696 /* "Y-i-iti:i:nx" */, 12);
+            Assign(mymnng + 206 * 32, 32, __text + 255680 /* "Y*m*D*H*M*S*" */, 12);
 
-            Assign(myknwn + 207 * 32, 32, _text + 255712 /* "Y-i-iti:nx" */, 10);
-            Assign(mymnng + 207 * 32, 32, _text + 255648 /* "Y*m*D*H*M*" */, 10);
+            Assign(myknwn + 207 * 32, 32, __text + 255712 /* "Y-i-iti:nx" */, 10);
+            Assign(mymnng + 207 * 32, 32, __text + 255648 /* "Y*m*D*H*M*" */, 10);
 
-            Assign(myknwn + 208 * 32, 32, _text + 255728 /* "Y-itx" */, 5);
-            Assign(mymnng + 208 * 32, 32, _text + 255736 /* "Y*y**" */, 5);
+            Assign(myknwn + 208 * 32, 32, __text + 255728 /* "Y-itx" */, 5);
+            Assign(mymnng + 208 * 32, 32, __text + 255736 /* "Y*y**" */, 5);
 
-            Assign(myknwn + 209 * 32, 32, _text + 255744 /* "Y-iti:ix" */, 8);
-            Assign(mymnng + 209 * 32, 32, _text + 255760 /* "Y*y*H*M*" */, 8);
+            Assign(myknwn + 209 * 32, 32, __text + 255744 /* "Y-iti:ix" */, 8);
+            Assign(mymnng + 209 * 32, 32, __text + 255760 /* "Y*y*H*M*" */, 8);
 
-            Assign(myknwn + 210 * 32, 32, _text + 255776 /* "Y-iti:i:ix" */, 10);
-            Assign(mymnng + 210 * 32, 32, _text + 255792 /* "Y*y*H*M*S*" */, 10);
+            Assign(myknwn + 210 * 32, 32, __text + 255776 /* "Y-iti:i:ix" */, 10);
+            Assign(mymnng + 210 * 32, 32, __text + 255792 /* "Y*y*H*M*S*" */, 10);
 
-            Assign(myknwn + 211 * 32, 32, _text + 255808 /* "Y-iti:i:nx" */, 10);
-            Assign(mymnng + 211 * 32, 32, _text + 255792 /* "Y*y*H*M*S*" */, 10);
+            Assign(myknwn + 211 * 32, 32, __text + 255808 /* "Y-iti:i:nx" */, 10);
+            Assign(mymnng + 211 * 32, 32, __text + 255792 /* "Y*y*H*M*S*" */, 10);
 
-            Assign(myknwn + 212 * 32, 32, _text + 255824 /* "Y-iti:nx" */, 8);
-            Assign(mymnng + 212 * 32, 32, _text + 255760 /* "Y*y*H*M*" */, 8);
+            Assign(myknwn + 212 * 32, 32, __text + 255824 /* "Y-iti:nx" */, 8);
+            Assign(mymnng + 212 * 32, 32, __text + 255760 /* "Y*y*H*M*" */, 8);
 
-            Assign(myknwn + 213 * 32, 32, _text + 255840 /* "i-i-itx" */, 7);
-            Assign(mymnng + 213 * 32, 32, _text + 255624 /* "Y*m*D**" */, 7);
+            Assign(myknwn + 213 * 32, 32, __text + 255840 /* "i-i-itx" */, 7);
+            Assign(mymnng + 213 * 32, 32, __text + 255624 /* "Y*m*D**" */, 7);
 
-            Assign(myknwn + 214 * 32, 32, _text + 255848 /* "i-i-iti:ix" */, 10);
-            Assign(mymnng + 214 * 32, 32, _text + 255648 /* "Y*m*D*H*M*" */, 10);
+            Assign(myknwn + 214 * 32, 32, __text + 255848 /* "i-i-iti:ix" */, 10);
+            Assign(mymnng + 214 * 32, 32, __text + 255648 /* "Y*m*D*H*M*" */, 10);
 
-            Assign(myknwn + 215 * 32, 32, _text + 255864 /* "i-i-iti:i:ix" */, 12);
-            Assign(mymnng + 215 * 32, 32, _text + 255680 /* "Y*m*D*H*M*S*" */, 12);
+            Assign(myknwn + 215 * 32, 32, __text + 255864 /* "i-i-iti:i:ix" */, 12);
+            Assign(mymnng + 215 * 32, 32, __text + 255680 /* "Y*m*D*H*M*S*" */, 12);
 
-            Assign(myknwn + 216 * 32, 32, _text + 255880 /* "i-i-iti:i:nx" */, 12);
-            Assign(mymnng + 216 * 32, 32, _text + 255680 /* "Y*m*D*H*M*S*" */, 12);
+            Assign(myknwn + 216 * 32, 32, __text + 255880 /* "i-i-iti:i:nx" */, 12);
+            Assign(mymnng + 216 * 32, 32, __text + 255680 /* "Y*m*D*H*M*S*" */, 12);
 
-            Assign(myknwn + 217 * 32, 32, _text + 255896 /* "i-i-iti:nx" */, 10);
-            Assign(mymnng + 217 * 32, 32, _text + 255648 /* "Y*m*D*H*M*" */, 10);
+            Assign(myknwn + 217 * 32, 32, __text + 255896 /* "i-i-iti:nx" */, 10);
+            Assign(mymnng + 217 * 32, 32, __text + 255648 /* "Y*m*D*H*M*" */, 10);
 
-            Assign(myknwn + 218 * 32, 32, _text + 255912 /* "i-itx" */, 5);
-            Assign(mymnng + 218 * 32, 32, _text + 255736 /* "Y*y**" */, 5);
+            Assign(myknwn + 218 * 32, 32, __text + 255912 /* "i-itx" */, 5);
+            Assign(mymnng + 218 * 32, 32, __text + 255736 /* "Y*y**" */, 5);
 
-            Assign(myknwn + 219 * 32, 32, _text + 255920 /* "i-iti:ix" */, 8);
-            Assign(mymnng + 219 * 32, 32, _text + 255760 /* "Y*y*H*M*" */, 8);
+            Assign(myknwn + 219 * 32, 32, __text + 255920 /* "i-iti:ix" */, 8);
+            Assign(mymnng + 219 * 32, 32, __text + 255760 /* "Y*y*H*M*" */, 8);
 
-            Assign(myknwn + 220 * 32, 32, _text + 255936 /* "i-iti:i:ix" */, 10);
-            Assign(mymnng + 220 * 32, 32, _text + 255792 /* "Y*y*H*M*S*" */, 10);
+            Assign(myknwn + 220 * 32, 32, __text + 255936 /* "i-iti:i:ix" */, 10);
+            Assign(mymnng + 220 * 32, 32, __text + 255792 /* "Y*y*H*M*S*" */, 10);
 
-            Assign(myknwn + 221 * 32, 32, _text + 255952 /* "i-iti:i:nx" */, 10);
-            Assign(mymnng + 221 * 32, 32, _text + 255792 /* "Y*y*H*M*S*" */, 10);
+            Assign(myknwn + 221 * 32, 32, __text + 255952 /* "i-iti:i:nx" */, 10);
+            Assign(mymnng + 221 * 32, 32, __text + 255792 /* "Y*y*H*M*S*" */, 10);
 
-            Assign(myknwn + 222 * 32, 32, _text + 255968 /* "i-iti:nx" */, 8);
-            Assign(mymnng + 222 * 32, 32, _text + 255760 /* "Y*y*H*M*" */, 8);
+            Assign(myknwn + 222 * 32, 32, __text + 255968 /* "i-iti:nx" */, 8);
+            Assign(mymnng + 222 * 32, 32, __text + 255760 /* "Y*y*H*M*" */, 8);
 
-            Assign(myknwn + 223 * 32, 32, _text + 255984 /* "Y-i-itix" */, 8);
-            Assign(mymnng + 223 * 32, 32, _text + 256000 /* "Y*m*D*H*" */, 8);
+            Assign(myknwn + 223 * 32, 32, __text + 255984 /* "Y-i-itix" */, 8);
+            Assign(mymnng + 223 * 32, 32, __text + 256000 /* "Y*m*D*H*" */, 8);
 
-            Assign(myknwn + 224 * 32, 32, _text + 256016 /* "Y-itix" */, 6);
-            Assign(mymnng + 224 * 32, 32, _text + 256024 /* "Y*y*H*" */, 6);
+            Assign(myknwn + 224 * 32, 32, __text + 256016 /* "Y-itix" */, 6);
+            Assign(mymnng + 224 * 32, 32, __text + 256024 /* "Y*y*H*" */, 6);
 
-            Assign(myknwn + 225 * 32, 32, _text + 256032 /* "Y-i-itnx" */, 8);
-            Assign(mymnng + 225 * 32, 32, _text + 256000 /* "Y*m*D*H*" */, 8);
+            Assign(myknwn + 225 * 32, 32, __text + 256032 /* "Y-i-itnx" */, 8);
+            Assign(mymnng + 225 * 32, 32, __text + 256000 /* "Y*m*D*H*" */, 8);
 
-            Assign(myknwn + 226 * 32, 32, _text + 256048 /* "Y-itnx" */, 6);
-            Assign(mymnng + 226 * 32, 32, _text + 256024 /* "Y*y*H*" */, 6);
+            Assign(myknwn + 226 * 32, 32, __text + 256048 /* "Y-itnx" */, 6);
+            Assign(mymnng + 226 * 32, 32, __text + 256024 /* "Y*y*H*" */, 6);
 
-            Assign(myknwn + 227 * 32, 32, _text + 256056 /* "i-i-itix" */, 8);
-            Assign(mymnng + 227 * 32, 32, _text + 256000 /* "Y*m*D*H*" */, 8);
+            Assign(myknwn + 227 * 32, 32, __text + 256056 /* "i-i-itix" */, 8);
+            Assign(mymnng + 227 * 32, 32, __text + 256000 /* "Y*m*D*H*" */, 8);
 
-            Assign(myknwn + 228 * 32, 32, _text + 256072 /* "i-i-itnx" */, 8);
-            Assign(mymnng + 228 * 32, 32, _text + 256000 /* "Y*m*D*H*" */, 8);
+            Assign(myknwn + 228 * 32, 32, __text + 256072 /* "i-i-itnx" */, 8);
+            Assign(mymnng + 228 * 32, 32, __text + 256000 /* "Y*m*D*H*" */, 8);
 
-            Assign(myknwn + 229 * 32, 32, _text + 256088 /* "i-itix" */, 6);
-            Assign(mymnng + 229 * 32, 32, _text + 256024 /* "Y*y*H*" */, 6);
+            Assign(myknwn + 229 * 32, 32, __text + 256088 /* "i-itix" */, 6);
+            Assign(mymnng + 229 * 32, 32, __text + 256024 /* "Y*y*H*" */, 6);
 
-            Assign(myknwn + 230 * 32, 32, _text + 256096 /* "i-itnx" */, 6);
-            Assign(mymnng + 230 * 32, 32, _text + 256024 /* "Y*y*H*" */, 6);
+            Assign(myknwn + 230 * 32, 32, __text + 256096 /* "i-itnx" */, 6);
+            Assign(mymnng + 230 * 32, 32, __text + 256024 /* "Y*y*H*" */, 6);
         }
 
         //
         // Copy as many patterns and meanings as the input arrays allow.
         //
         *nknown = Math.Min(count, room_value);
-        int _last1 = *nknown;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nknown;
+        for (i = 1; i <= __last1; i += 1)
         {
             Assign(known + (i - 1) * known_len, known_len, myknwn + (i - 1) * 32, 32);
             Assign(meanng + (i - 1) * meanng_len, meanng_len, mymnng + (i - 1) * 32, 32);
@@ -980,14 +980,14 @@ public unsafe partial class SpiceLib
     private bool _ZZTPATS_scoped(int* room, int* nknown, byte* known, int known_len, byte* meanng, int meanng_len)
     {
         // ZZTPATS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZTPATS_core(room, nknown, known, known_len, meanng, meanng_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

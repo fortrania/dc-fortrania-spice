@@ -33,12 +33,12 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_RELX()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(80);
-        byte* svfnam = _state + 0;
-        Assign(svfnam, 80, _text + 1072 /* " " */, 1);
-        _state_T_RELX = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(80);
+        byte* svfnam = __state + 0;
+        Assign(svfnam, 80, __text + 1072 /* " " */, 1);
+        _state_T_RELX = __state;
+        return __state;
     }
 
     // $Procedure  T_RELX (Test utilities)
@@ -156,10 +156,10 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 634096 /* "T_RELX" */, 6);
-        _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 634096 /* "T_RELX" */, 6);
+        byte* __text = _textBlock;
+        _SpiceLib.CHKIN(__text + 634096 /* "T_RELX" */, 6);
+        _SpiceLib.SIGERR(__text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 634096 /* "T_RELX" */, 6);
         return;
     }
 
@@ -168,37 +168,37 @@ public unsafe partial class TSpiceMain
     //
     public void T_GET(double* et, double* value)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_RELX;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_RELX;
+        if (__state == null)
         {
-            _state = _load_T_RELX();
+            __state = _load_T_RELX();
         }
-        byte* svfnam = _state + 0;
+        byte* svfnam = __state + 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
-        _SpiceLib.CHKIN(_text + 634104 /* "T_GET" */, 5);
+        _SpiceLib.CHKIN(__text + 634104 /* "T_GET" */, 5);
 
-        if (IsEqual(svfnam, 80, _text + 102184 /* "X" */, 1))
+        if (IsEqual(svfnam, 80, __text + 102184 /* "X" */, 1))
         {
             *value = et_value;
         }
-        else if (IsEqual(svfnam, 80, _text + 524336 /* "SIN(X)" */, 6))
+        else if (IsEqual(svfnam, 80, __text + 524336 /* "SIN(X)" */, 6))
         {
             *value = Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525096 /* "(X**2)*SIN(X)" */, 13))
+        else if (IsEqual(svfnam, 80, __text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
             *value = (et_value * et_value) * Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525016 /* "D((X**2)*SIN(X))" */, 16))
+        else if (IsEqual(svfnam, 80, __text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // This is the derivative of (X**2)*SIN(X).
             //
             *value = 2 * et_value * Math.Sin(et_value) + (et_value * et_value) * Math.Cos(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
+        else if (IsEqual(svfnam, 80, __text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
             //
             // This is the 2nd derivative of (X**2)*SIN(X).
@@ -208,12 +208,12 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 634112 /* "Bad function; function name is #." */, 33);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, svfnam, 80);
-            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
+            _SpiceLib.SETMSG(__text + 634112 /* "Bad function; function name is #." */, 33);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, svfnam, 80);
+            _SpiceLib.SIGERR(__text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
         }
 
-        _SpiceLib.CHKOUT(_text + 634104 /* "T_GET" */, 5);
+        _SpiceLib.CHKOUT(__text + 634104 /* "T_GET" */, 5);
         return;
     }
 
@@ -223,44 +223,44 @@ public unsafe partial class TSpiceMain
     //
     public void T_LT(void* udfunc, object udfunc_target, double* et, int* lssthn)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int zzget = -1;
         const int gf_ref = 2;
-        byte* _state = _state_T_RELX;
-        if (_state == null)
+        byte* __state = _state_T_RELX;
+        if (__state == null)
         {
-            _state = _load_T_RELX();
+            __state = _load_T_RELX();
         }
-        byte* svfnam = _state + 0;
+        byte* svfnam = __state + 0;
         double fval = 0;
         double svref = 0;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         *lssthn = 0;
 
-        if (IsEqual(svfnam, 80, _text + 102184 /* "X" */, 1))
+        if (IsEqual(svfnam, 80, __text + 102184 /* "X" */, 1))
         {
             fval = et_value;
         }
-        else if (IsEqual(svfnam, 80, _text + 524336 /* "SIN(X)" */, 6))
+        else if (IsEqual(svfnam, 80, __text + 524336 /* "SIN(X)" */, 6))
         {
             fval = Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525096 /* "(X**2)*SIN(X)" */, 13))
+        else if (IsEqual(svfnam, 80, __text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
             fval = (et_value * et_value) * Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525016 /* "D((X**2)*SIN(X))" */, 16))
+        else if (IsEqual(svfnam, 80, __text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // This is the derivative of (X**2)*SIN(X)
             //
             fval = 2 * et_value * Math.Sin(et_value) + (et_value * et_value) * Math.Cos(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
+        else if (IsEqual(svfnam, 80, __text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
             //
             // This is the 2nd derivative of (X**2)*SIN(X)
@@ -269,20 +269,20 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 634112 /* "Bad function; function name is #." */, 33);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, svfnam, 80);
-            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
+            _SpiceLib.SETMSG(__text + 634112 /* "Bad function; function name is #." */, 33);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, svfnam, 80);
+            _SpiceLib.SIGERR(__text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
         }
 
         //
         // Retrieve the reference value.
         //
-        _SpiceLib.ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_ref), &ok, &svref);
+        _SpiceLib.ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_ref), &ok, &svref);
 
         if (!(ok != 0))
         {
-            _SpiceLib.SETMSG(_text + 634152 /* "ZZHOLDD GET failed. This indicates a logic error in the GF code due either to a failure to store the GF reference value or a post store reset of ZZHOLDD." */, 153);
-            _SpiceLib.SIGERR(_text + 634312 /* "SPICE(ZZHOLDDGETFAILED)" */, 23);
+            _SpiceLib.SETMSG(__text + 634152 /* "ZZHOLDD GET failed. This indicates a logic error in the GF code due either to a failure to store the GF reference value or a post store reset of ZZHOLDD." */, 153);
+            _SpiceLib.SIGERR(__text + 634312 /* "SPICE(ZZHOLDDGETFAILED)" */, 23);
             return;
         }
 
@@ -297,31 +297,31 @@ public unsafe partial class TSpiceMain
     //
     public void T_DEC(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_RELX;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_RELX;
+        if (__state == null)
         {
-            _state = _load_T_RELX();
+            __state = _load_T_RELX();
         }
-        byte* svfnam = _state + 0;
+        byte* svfnam = __state + 0;
         double dfval = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         *decres = 0;
 
-        if (IsEqual(svfnam, 80, _text + 102184 /* "X" */, 1))
+        if (IsEqual(svfnam, 80, __text + 102184 /* "X" */, 1))
         {
             dfval = 1.0;
         }
-        else if (IsEqual(svfnam, 80, _text + 524336 /* "SIN(X)" */, 6))
+        else if (IsEqual(svfnam, 80, __text + 524336 /* "SIN(X)" */, 6))
         {
             dfval = Math.Cos(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525096 /* "(X**2)*SIN(X)" */, 13))
+        else if (IsEqual(svfnam, 80, __text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
             dfval = (2 * et_value * Math.Sin(et_value)) + ((et_value * et_value) * Math.Cos(et_value));
         }
-        else if (IsEqual(svfnam, 80, _text + 525016 /* "D((X**2)*SIN(X))" */, 16))
+        else if (IsEqual(svfnam, 80, __text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // The function is the derivative of (X**2)*SIN(X).
@@ -334,9 +334,9 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 634112 /* "Bad function; function name is #." */, 33);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, svfnam, 80);
-            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
+            _SpiceLib.SETMSG(__text + 634112 /* "Bad function; function name is #." */, 33);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, svfnam, 80);
+            _SpiceLib.SIGERR(__text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
         }
 
         *decres = dfval < 0.0 ? 1 : 0;
@@ -349,12 +349,12 @@ public unsafe partial class TSpiceMain
     //
     public void T_SET(byte* f, int f_len)
     {
-        byte* _state = _state_T_RELX;
-        if (_state == null)
+        byte* __state = _state_T_RELX;
+        if (__state == null)
         {
-            _state = _load_T_RELX();
+            __state = _load_T_RELX();
         }
-        byte* svfnam = _state + 0;
+        byte* svfnam = __state + 0;
         _SpiceLib.LJUST(f, f_len, svfnam, 80);
         _SpiceLib.UCASE(svfnam, 80, svfnam, 80);
 

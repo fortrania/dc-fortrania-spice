@@ -33,8 +33,8 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DP2HX()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        byte* digits = _state + 0;
+        byte* __state = _stateMemory.Allocate(16);
+        byte* digits = __state + 0;
         *digits = (byte)'0';
         *(digits + 1) = (byte)'1';
         *(digits + 2) = (byte)'2';
@@ -51,8 +51,8 @@ public unsafe partial class SpiceLib
         *(digits + 13) = (byte)'D';
         *(digits + 14) = (byte)'E';
         *(digits + 15) = (byte)'F';
-        _state_DP2HX = _state;
-        return _state;
+        _state_DP2HX = __state;
+        return __state;
     }
 
     // $Procedure DP2HX ( D.p. number to hexadecimal string )
@@ -407,7 +407,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double factr1 = 4294967296.0;
         const int expin1 = 8;
         const double factr2 = 65536.0;
@@ -417,20 +417,20 @@ public unsafe partial class SpiceLib
         const double invfc1 = 2.3283064365386963E-10;
         const double invfc2 = 1.52587890625E-05;
         const double invbas = 0.0625;
-        byte* _state = _state_DP2HX;
-        if (_state == null)
+        byte* __state = _state_DP2HX;
+        if (__state == null)
         {
-            _state = _load_DP2HX();
+            __state = _load_DP2HX();
         }
-        byte* digits = _state + 0;
-        byte* _locals = _region.Start + 22056;
+        byte* digits = __state + 0;
+        byte* __locals = _region.Start + 22056;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* expstr = _locals;
-        byte* tmpstr = _locals + 255;
+        byte* expstr = __locals;
+        byte* tmpstr = __locals + 255;
         double remndr = 0;
         double tmpnum = 0;
         int explen = 0;
@@ -676,7 +676,7 @@ public unsafe partial class SpiceLib
             // position.
             //
             _INT2HX_core(&intexp, expstr, 255, &explen);
-            Concat(tmpstr + positn + 1 - 1, 255 - (positn + 1) + 1).Add(_text + 38024 /* "^" */, 1).Add(expstr, explen).Pad();
+            Concat(tmpstr + positn + 1 - 1, 255 - (positn + 1) + 1).Add(__text + 38024 /* "^" */, 1).Add(expstr, explen).Pad();
             positn = positn + explen + 1;
         }
         else if (postiv != 0)
@@ -715,7 +715,7 @@ public unsafe partial class SpiceLib
             // position.
             //
             _INT2HX_core(&intexp, expstr, 255, &explen);
-            Concat(tmpstr + positn + 1 - 1, 255 - (positn + 1) + 1).Add(_text + 38024 /* "^" */, 1).Add(expstr, explen).Pad();
+            Concat(tmpstr + positn + 1 - 1, 255 - (positn + 1) + 1).Add(__text + 38024 /* "^" */, 1).Add(expstr, explen).Pad();
             positn = positn + explen + 1;
         }
         else
@@ -724,7 +724,7 @@ public unsafe partial class SpiceLib
             // Treat zero as a special case, because it's easier.
             //
             positn = 3;
-            Assign(tmpstr, 3, _text + 38032 /* "0^0" */, 3);
+            Assign(tmpstr, 3, __text + 38032 /* "0^0" */, 3);
         }
 
         //
@@ -749,14 +749,14 @@ public unsafe partial class SpiceLib
     private void _DP2HX_scoped(double* number, byte* hxstr, int hxstr_len, int* hxssiz)
     {
         // DP2HX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DP2HX_core(number, hxstr, hxstr_len, hxssiz);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

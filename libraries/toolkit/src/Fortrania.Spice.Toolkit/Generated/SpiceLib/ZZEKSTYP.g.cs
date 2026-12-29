@@ -158,7 +158,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzekstyp = 0;
         int i = 0;
         int @fixed = 0;
@@ -174,7 +174,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 193688 /* "ZZEKSTYP" */, 8);
+            CHKIN(__text + 193688 /* "ZZEKSTYP" */, 8);
         }
 
         //
@@ -184,8 +184,8 @@ public unsafe partial class SpiceLib
         @fixed = 0;
         var = 0;
 
-        int _last1 = *ncols;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ncols;
+        for (i = 1; i <= __last1; i += 1)
         {
             if ((cdscrs[i * 11 - 11] >= 1) && (cdscrs[i * 11 - 11] <= 6))
             {
@@ -209,13 +209,13 @@ public unsafe partial class SpiceLib
         {
             zzekstyp = 0;
 
-            SETMSG(_text + 193704 /* "Column set contains a mixture of variable and fixed-count columns.  Segments must contain all variable or all fixed count columns." */, 130);
-            SIGERR(_text + 51312 /* "SPICE(BADATTRIBUTES)" */, 20);
-            CHKOUT(_text + 193688 /* "ZZEKSTYP" */, 8);
+            SETMSG(__text + 193704 /* "Column set contains a mixture of variable and fixed-count columns.  Segments must contain all variable or all fixed count columns." */, 130);
+            SIGERR(__text + 51312 /* "SPICE(BADATTRIBUTES)" */, 20);
+            CHKOUT(__text + 193688 /* "ZZEKSTYP" */, 8);
             return zzekstyp;
         }
 
-        CHKOUT(_text + 193688 /* "ZZEKSTYP" */, 8);
+        CHKOUT(__text + 193688 /* "ZZEKSTYP" */, 8);
         return zzekstyp;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFRPRT()
     {
-        byte* _state = _stateMemory.Allocate(3592);
-        _state_F_GFRPRT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(3592);
+        _state_F_GFRPRT = __state;
+        return __state;
     }
 
     // $Procedure      F_GFRPRT ( Test GFRPRT entry points )
@@ -158,42 +158,42 @@ public unsafe partial class TSpiceMain
         // Saved everything
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 400;
         const double vtight = 1E-12;
-        byte* _state = _state_F_GFRPRT;
-        if (_state == null)
+        byte* __state = _state_F_GFRPRT;
+        if (__state == null)
         {
-            _state = _load_F_GFRPRT();
+            __state = _load_F_GFRPRT();
         }
-        byte* begmsg = _state + 0;
-        byte* endmsg = _state + 56;
-        byte* qname = _state + 72;
-        byte* xbegms = _state + 152;
-        byte* xendms = _state + 208;
-        double* delta = (double*)(_state + 224);
-        double* finish = (double*)(_state + 232);
-        double* freq = (double*)(_state + 240);
-        double* incr = (double*)(_state + 248);
-        double* span = (double*)(_state + 256);
-        double* start = (double*)(_state + 264);
-        double* t = (double*)(_state + 272);
-        double* total = (double*)(_state + 280);
-        double* xfreq = (double*)(_state + 288);
-        double* window = (double*)(_state + 296);
-        double* xincr = (double*)(_state + 3544);
-        double* xtotal = (double*)(_state + 3552);
-        int* i = (int*)(_state + 3560);
-        int* j = (int*)(_state + 3564);
-        int* nsamp = (int*)(_state + 3568);
-        int* tcheck = (int*)(_state + 3572);
-        int* unit = (int*)(_state + 3576);
-        int* xcheck = (int*)(_state + 3580);
-        int* xunit = (int*)(_state + 3584);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* begmsg = __state + 0;
+        byte* endmsg = __state + 56;
+        byte* qname = __state + 72;
+        byte* xbegms = __state + 152;
+        byte* xendms = __state + 208;
+        double* delta = (double*)(__state + 224);
+        double* finish = (double*)(__state + 232);
+        double* freq = (double*)(__state + 240);
+        double* incr = (double*)(__state + 248);
+        double* span = (double*)(__state + 256);
+        double* start = (double*)(__state + 264);
+        double* t = (double*)(__state + 272);
+        double* total = (double*)(__state + 280);
+        double* xfreq = (double*)(__state + 288);
+        double* window = (double*)(__state + 296);
+        double* xincr = (double*)(__state + 3544);
+        double* xtotal = (double*)(__state + 3552);
+        int* i = (int*)(__state + 3560);
+        int* j = (int*)(__state + 3564);
+        int* nsamp = (int*)(__state + 3568);
+        int* tcheck = (int*)(__state + 3572);
+        int* unit = (int*)(__state + 3576);
+        int* xcheck = (int*)(__state + 3580);
+        int* xunit = (int*)(__state + 3584);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double finish_value = *finish;
@@ -215,7 +215,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TOPEN(_text + 227816 /* "F_GFRPRT" */, 8);
+        _TestUtil.TOPEN(__text + 227816 /* "F_GFRPRT" */, 8);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -238,7 +238,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 227832 /* "Test GFREPI: Make sure correct parameters are passed to ZZGFTSWK." */, 65);
+        _TestUtil.TCASE(__text + 227832 /* "Test GFREPI: Make sure correct parameters are passed to ZZGFTSWK." */, 65);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -250,15 +250,15 @@ public unsafe partial class TSpiceMain
         //
         // Open a text file to capture the progress report.
         //
-        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *delta = delta_value;
             *span = span_value;
             *i = i_value;
             *j = j_value;
             *nsamp = nsamp_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             finish_value = *finish;
             span_value = *span;
@@ -268,13 +268,13 @@ public unsafe partial class TSpiceMain
             nsamp_value = *nsamp;
         }
 
-        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         *delta = delta_value;
         *span = span_value;
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -289,7 +289,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -301,13 +301,13 @@ public unsafe partial class TSpiceMain
         //
         // Create a confinement window.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), window);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), window);
         *delta = delta_value;
         *span = span_value;
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -318,13 +318,13 @@ public unsafe partial class TSpiceMain
 
         for (i_value = 1; i_value <= maxwin - 1; i_value += 2)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, (double)i_value), Arg(&_d2, (double)(i_value + 1)), window);
+            _SpiceLib.WNINSD(Arg(&__d1, (double)i_value), Arg(&__d2, (double)(i_value + 1)), window);
             *delta = delta_value;
             *span = span_value;
             *i = i_value;
             *j = j_value;
             *nsamp = nsamp_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             finish_value = *finish;
             span_value = *span;
@@ -339,7 +339,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -350,8 +350,8 @@ public unsafe partial class TSpiceMain
 
         *xtotal = maxwin / 2.0;
 
-        Assign(xbegms, 55, _text + 227920 /* "@--------------------Message prefix-------------------@" */, 55);
-        Assign(xendms, 13, _text + 227976 /* "@**suffix***@" */, 13);
+        Assign(xbegms, 55, __text + 227920 /* "@--------------------Message prefix-------------------@" */, 55);
+        Assign(xendms, 13, __text + 227976 /* "@**suffix***@" */, 13);
 
         //
         // Call the progress report initializer.
@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -380,7 +380,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -404,7 +404,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSI(_text + 103656 /* "UNIT" */, 4, unit, _text + 1192 /* "=" */, 1, xunit, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 103656 /* "UNIT" */, 4, unit, __text + 1192 /* "=" */, 1, xunit, Arg(&__i1, 0), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -417,7 +417,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSD(_text + 117008 /* "TOTAL" */, 5, total, _text + 3432 /* "~" */, 1, xtotal, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 117008 /* "TOTAL" */, 5, total, __text + 3432 /* "~" */, 1, xtotal, Arg(&__d1, vtight), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -430,7 +430,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSD(_text + 227992 /* "FREQ" */, 4, freq, _text + 1192 /* "=" */, 1, xfreq, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 227992 /* "FREQ" */, 4, freq, __text + 1192 /* "=" */, 1, xfreq, Arg(&__d1, 0.0), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSI(_text + 228000 /* "TCHECK" */, 6, tcheck, _text + 1192 /* "=" */, 1, xcheck, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 228000 /* "TCHECK" */, 6, tcheck, __text + 1192 /* "=" */, 1, xcheck, Arg(&__i1, 0), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSC(_text + 228008 /* "BEGMSG" */, 6, begmsg, 55, _text + 1192 /* "=" */, 1, xbegms, 55, ok);
+        _TestUtil.CHCKSC(__text + 228008 /* "BEGMSG" */, 6, begmsg, 55, __text + 1192 /* "=" */, 1, xbegms, 55, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -469,7 +469,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSC(_text + 228016 /* "ENDMSG" */, 6, endmsg, 13, _text + 1192 /* "=" */, 1, xendms, 13, ok);
+        _TestUtil.CHCKSC(__text + 228016 /* "ENDMSG" */, 6, endmsg, 13, __text + 1192 /* "=" */, 1, xendms, 13, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -486,7 +486,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228024 /* "Test GFREPU: Make sure correct work increments are passed to ZZGFWKIN." */, 70);
+        _TestUtil.TCASE(__text + 228024 /* "Test GFREPU: Make sure correct work increments are passed to ZZGFWKIN." */, 70);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -495,8 +495,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        int _last2 = _SpiceLib.WNCARD(window);
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = _SpiceLib.WNCARD(window);
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             *i = i_value;
             _SpiceLib.WNFETD(window, i, start, finish);
@@ -513,8 +513,8 @@ public unsafe partial class TSpiceMain
 
             delta_value = span_value / (nsamp_value - 1);
 
-            int _last3 = nsamp_value;
-            for (j_value = 1; j_value <= _last3; j_value += 1)
+            int __last3 = nsamp_value;
+            for (j_value = 1; j_value <= __last3; j_value += 1)
             {
                 *t = start_value + (j_value - 1) * delta_value;
 
@@ -526,7 +526,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nsamp = nsamp_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 finish_value = *finish;
                 span_value = *span;
@@ -541,7 +541,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nsamp = nsamp_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 finish_value = *finish;
                 span_value = *span;
@@ -563,20 +563,20 @@ public unsafe partial class TSpiceMain
                     *xincr = delta_value;
                 }
 
-                Assign(qname, 80, _text + 228096 /* "INCR I=1*; J=*" */, 14);
+                Assign(qname, 80, __text + 228096 /* "INCR I=1*; J=*" */, 14);
 
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, j, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, j, qname, 80);
                 j_value = *j;
                 *delta = delta_value;
                 *span = span_value;
                 *i = i_value;
                 *j = j_value;
                 *nsamp = nsamp_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 finish_value = *finish;
                 span_value = *span;
@@ -590,7 +590,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nsamp = nsamp_value;
-                _TestUtil.CHCKSD(qname, 80, incr, _text + 3432 /* "~" */, 1, xincr, Arg(&_d1, vtight), ok);
+                _TestUtil.CHCKSD(qname, 80, incr, __text + 3432 /* "~" */, 1, xincr, Arg(&__d1, vtight), ok);
                 delta_value = *delta;
                 finish_value = *finish;
                 span_value = *span;
@@ -609,7 +609,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228112 /* "Test GFREPF: Make sure correct parameters are passed to ZZGFWKAD and ZZGFWKIN." */, 78);
+        _TestUtil.TCASE(__text + 228112 /* "Test GFREPF: Make sure correct parameters are passed to ZZGFWKAD and ZZGFWKIN." */, 78);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -624,7 +624,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -641,7 +641,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -666,7 +666,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSI(_text + 103656 /* "UNIT" */, 4, unit, _text + 1192 /* "=" */, 1, xunit, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 103656 /* "UNIT" */, 4, unit, __text + 1192 /* "=" */, 1, xunit, Arg(&__i1, 0), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -679,7 +679,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSD(_text + 117008 /* "TOTAL" */, 5, total, _text + 3432 /* "~" */, 1, xtotal, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 117008 /* "TOTAL" */, 5, total, __text + 3432 /* "~" */, 1, xtotal, Arg(&__d1, vtight), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -692,7 +692,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSD(_text + 227992 /* "FREQ" */, 4, freq, _text + 1192 /* "=" */, 1, xfreq, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 227992 /* "FREQ" */, 4, freq, __text + 1192 /* "=" */, 1, xfreq, Arg(&__d1, 0.0), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSI(_text + 228000 /* "TCHECK" */, 6, tcheck, _text + 1192 /* "=" */, 1, xcheck, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 228000 /* "TCHECK" */, 6, tcheck, __text + 1192 /* "=" */, 1, xcheck, Arg(&__i1, 0), ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -718,7 +718,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSC(_text + 228008 /* "BEGMSG" */, 6, begmsg, 55, _text + 1192 /* "=" */, 1, xbegms, 55, ok);
+        _TestUtil.CHCKSC(__text + 228008 /* "BEGMSG" */, 6, begmsg, 55, __text + 1192 /* "=" */, 1, xbegms, 55, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -731,7 +731,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKSC(_text + 228016 /* "ENDMSG" */, 6, endmsg, 13, _text + 1192 /* "=" */, 1, xendms, 13, ok);
+        _TestUtil.CHCKSC(__text + 228016 /* "ENDMSG" */, 6, endmsg, 13, __text + 1192 /* "=" */, 1, xendms, 13, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -748,7 +748,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228192 /* "Clean up: delete log file." */, 26);
+        _TestUtil.TCASE(__text + 228192 /* "Clean up: delete log file." */, 26);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -757,17 +757,17 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
             _io.Require(_io.Close(ProgramUnits.F_GFRPRT.Value, *xunit));
 
-            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *delta = delta_value;
             *span = span_value;
             *i = i_value;
             *j = j_value;
             *nsamp = nsamp_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             finish_value = *finish;
             span_value = *span;
@@ -791,7 +791,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228224 /* "Call to umbrella routine" */, 24);
+        _TestUtil.TCASE(__text + 228224 /* "Call to umbrella routine" */, 24);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -800,47 +800,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        _SpiceLib.GFRPRT(window, _text + 1072 /* " " */, 1, _text + 1072 /* " " */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.5));
+        _SpiceLib.GFRPRT(window, __text + 1072 /* " " */, 1, __text + 1072 /* " " */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.5));
 
         *delta = delta_value;
         *span = span_value;
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
-        delta_value = *delta;
-        finish_value = *finish;
-        span_value = *span;
-        start_value = *start;
-        i_value = *i;
-        j_value = *j;
-        nsamp_value = *nsamp;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *delta = delta_value;
-        *span = span_value;
-        *i = i_value;
-        *j = j_value;
-        *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228256 /* "GFREPI: report message prefix is too long" */, 41);
-        delta_value = *delta;
-        finish_value = *finish;
-        span_value = *span;
-        start_value = *start;
-        i_value = *i;
-        j_value = *j;
-        nsamp_value = *nsamp;
-
-        _SpiceLib.GFREPI(window, _text + 228304 /* "@------------------------------------------------------------------------------------------#" */, 92, _text + 1072 /* " " */, 1);
-
-        *delta = delta_value;
-        *span = span_value;
-        *i = i_value;
-        *j = j_value;
-        *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 228400 /* "SPICE(MESSAGETOOLONG)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -857,7 +824,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228424 /* "GFREPI: report message suffix is too long" */, 41);
+        _TestUtil.TCASE(__text + 228256 /* "GFREPI: report message prefix is too long" */, 41);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -866,47 +833,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        _SpiceLib.GFREPI(window, _text + 1072 /* " " */, 1, _text + 228304 /* "@------------------------------------------------------------------------------------------#" */, 92);
+        _SpiceLib.GFREPI(window, __text + 228304 /* "@------------------------------------------------------------------------------------------#" */, 92, __text + 1072 /* " " */, 1);
 
         *delta = delta_value;
         *span = span_value;
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 228400 /* "SPICE(MESSAGETOOLONG)" */, 21, ok);
-        delta_value = *delta;
-        finish_value = *finish;
-        span_value = *span;
-        start_value = *start;
-        i_value = *i;
-        j_value = *j;
-        nsamp_value = *nsamp;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *delta = delta_value;
-        *span = span_value;
-        *i = i_value;
-        *j = j_value;
-        *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228472 /* "GFREPI: report message prefix contains non-printing characters." */, 63);
-        delta_value = *delta;
-        finish_value = *finish;
-        span_value = *span;
-        start_value = *start;
-        i_value = *i;
-        j_value = *j;
-        nsamp_value = *nsamp;
-
-        _SpiceLib.GFREPI(window, _text + 228536 /* "@-------#\u0004" */, 10, _text + 1072 /* " " */, 1);
-
-        *delta = delta_value;
-        *span = span_value;
-        *i = i_value;
-        *j = j_value;
-        *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 228400 /* "SPICE(MESSAGETOOLONG)" */, 21, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -923,7 +857,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228552 /* "GFREPI: report message suffix contains non-printing characters." */, 63);
+        _TestUtil.TCASE(__text + 228424 /* "GFREPI: report message suffix is too long" */, 41);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -932,47 +866,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        _SpiceLib.GFREPI(window, _text + 1072 /* " " */, 1, _text + 228616 /* "#-------!\u0005" */, 10);
+        _SpiceLib.GFREPI(window, __text + 1072 /* " " */, 1, __text + 228304 /* "@------------------------------------------------------------------------------------------#" */, 92);
 
         *delta = delta_value;
         *span = span_value;
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
-        delta_value = *delta;
-        finish_value = *finish;
-        span_value = *span;
-        start_value = *start;
-        i_value = *i;
-        j_value = *j;
-        nsamp_value = *nsamp;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *delta = delta_value;
-        *span = span_value;
-        *i = i_value;
-        *j = j_value;
-        *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228632 /* "GFREPU: interval bounds out of order." */, 37);
-        delta_value = *delta;
-        finish_value = *finish;
-        span_value = *span;
-        start_value = *start;
-        i_value = *i;
-        j_value = *j;
-        nsamp_value = *nsamp;
-
-        _SpiceLib.GFREPU(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0));
-
-        *delta = delta_value;
-        *span = span_value;
-        *i = i_value;
-        *j = j_value;
-        *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 228672 /* "SPICE(BADENDPOINTS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 228400 /* "SPICE(MESSAGETOOLONG)" */, 21, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -989,7 +890,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.TCASE(_text + 228696 /* "GFREPU: input time outside of interval." */, 39);
+        _TestUtil.TCASE(__text + 228472 /* "GFREPI: report message prefix contains non-printing characters." */, 63);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;
@@ -998,14 +899,113 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        _SpiceLib.GFREPU(Arg(&_d1, 1.0), Arg(&_d2, 1.5), Arg(&_d3, 2.0));
+        _SpiceLib.GFREPI(window, __text + 228536 /* "@-------#\u0004" */, 10, __text + 1072 /* " " */, 1);
 
         *delta = delta_value;
         *span = span_value;
         *i = i_value;
         *j = j_value;
         *nsamp = nsamp_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        delta_value = *delta;
+        finish_value = *finish;
+        span_value = *span;
+        start_value = *start;
+        i_value = *i;
+        j_value = *j;
+        nsamp_value = *nsamp;
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        *delta = delta_value;
+        *span = span_value;
+        *i = i_value;
+        *j = j_value;
+        *nsamp = nsamp_value;
+        _TestUtil.TCASE(__text + 228552 /* "GFREPI: report message suffix contains non-printing characters." */, 63);
+        delta_value = *delta;
+        finish_value = *finish;
+        span_value = *span;
+        start_value = *start;
+        i_value = *i;
+        j_value = *j;
+        nsamp_value = *nsamp;
+
+        _SpiceLib.GFREPI(window, __text + 1072 /* " " */, 1, __text + 228616 /* "#-------!\u0005" */, 10);
+
+        *delta = delta_value;
+        *span = span_value;
+        *i = i_value;
+        *j = j_value;
+        *nsamp = nsamp_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        delta_value = *delta;
+        finish_value = *finish;
+        span_value = *span;
+        start_value = *start;
+        i_value = *i;
+        j_value = *j;
+        nsamp_value = *nsamp;
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        *delta = delta_value;
+        *span = span_value;
+        *i = i_value;
+        *j = j_value;
+        *nsamp = nsamp_value;
+        _TestUtil.TCASE(__text + 228632 /* "GFREPU: interval bounds out of order." */, 37);
+        delta_value = *delta;
+        finish_value = *finish;
+        span_value = *span;
+        start_value = *start;
+        i_value = *i;
+        j_value = *j;
+        nsamp_value = *nsamp;
+
+        _SpiceLib.GFREPU(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0));
+
+        *delta = delta_value;
+        *span = span_value;
+        *i = i_value;
+        *j = j_value;
+        *nsamp = nsamp_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 228672 /* "SPICE(BADENDPOINTS)" */, 19, ok);
+        delta_value = *delta;
+        finish_value = *finish;
+        span_value = *span;
+        start_value = *start;
+        i_value = *i;
+        j_value = *j;
+        nsamp_value = *nsamp;
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        *delta = delta_value;
+        *span = span_value;
+        *i = i_value;
+        *j = j_value;
+        *nsamp = nsamp_value;
+        _TestUtil.TCASE(__text + 228696 /* "GFREPU: input time outside of interval." */, 39);
+        delta_value = *delta;
+        finish_value = *finish;
+        span_value = *span;
+        start_value = *start;
+        i_value = *i;
+        j_value = *j;
+        nsamp_value = *nsamp;
+
+        _SpiceLib.GFREPU(Arg(&__d1, 1.0), Arg(&__d2, 1.5), Arg(&__d3, 2.0));
+
+        *delta = delta_value;
+        *span = span_value;
+        *i = i_value;
+        *j = j_value;
+        *nsamp = nsamp_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         delta_value = *delta;
         finish_value = *finish;
         span_value = *span;

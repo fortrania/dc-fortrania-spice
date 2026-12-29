@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKR10()
     {
-        byte* _state = _stateMemory.Allocate(56);
-        _state_SPKR10 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(56);
+        _state_SPKR10 = __state;
+        return __state;
     }
 
     // $Procedure SPKR10 ( SPK, read record from SPK type 10 segment )
@@ -220,32 +220,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nconst = 8;
         const int nref = 7;
         const int nelems = 10;
         const int enset2 = 32;
         const int enset1 = 18;
         const int nangs = 4;
-        byte* _state = _state_SPKR10;
-        if (_state == null)
+        byte* __state = _state_SPKR10;
+        if (__state == null)
         {
-            _state = _load_SPKR10();
+            __state = _load_SPKR10();
         }
-        double* value = (double*)(_state + 0);
-        int* ends = (int*)(_state + 8);
-        int* from = (int*)(_state + 16);
-        int* indx = (int*)(_state + 20);
-        int* nepoch = (int*)(_state + 24);
-        int* to = (int*)(_state + 28);
-        int* putelm = (int*)(_state + 32);
-        int* getelm = (int*)(_state + 36);
-        int* i = (int*)(_state + 40);
-        int* set1 = (int*)(_state + 44);
-        int* set2 = (int*)(_state + 48);
-        int* found = (int*)(_state + 52);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* value = (double*)(__state + 0);
+        int* ends = (int*)(__state + 8);
+        int* from = (int*)(__state + 16);
+        int* indx = (int*)(__state + 20);
+        int* nepoch = (int*)(__state + 24);
+        int* to = (int*)(__state + 28);
+        int* putelm = (int*)(__state + 32);
+        int* getelm = (int*)(__state + 36);
+        int* i = (int*)(__state + 40);
+        int* set1 = (int*)(__state + 44);
+        int* set2 = (int*)(__state + 48);
+        int* found = (int*)(__state + 52);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int from_value = *from;
         int indx_value = *indx;
@@ -271,13 +271,13 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 117792 /* "SPKR10" */, 6);
+        CHKIN(__text + 117792 /* "SPKR10" */, 6);
 
         //
         // Fetch the constants and store them in the first part of
         // the output RECORD.
         //
-        SGFCON(handle, descr, Arg(&_i1, 1), Arg(&_i2, nconst), &record[0]);
+        SGFCON(handle, descr, Arg(&__i1, 1), Arg(&__i2, nconst), &record[0]);
 
         //
         // Locate the time in the file closest to the input ET.
@@ -296,7 +296,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SGMETA(handle, descr, Arg(&_i1, nref), nepoch);
+            SGMETA(handle, descr, Arg(&__i1, nref), nepoch);
             from_value = indx_value;
             to_value = Math.Min(indx_value + 1, *nepoch);
         }
@@ -351,10 +351,10 @@ public unsafe partial class SpiceLib
         //
         if (from_value == to_value)
         {
-            MOVED(&record[8], Arg(&_i1, nelems + nangs), &record[22]);
+            MOVED(&record[8], Arg(&__i1, nelems + nangs), &record[22]);
         }
 
-        CHKOUT(_text + 117792 /* "SPKR10" */, 6);
+        CHKOUT(__text + 117792 /* "SPKR10" */, 6);
         *from = from_value;
         *to = to_value;
         *putelm = putelm_value;

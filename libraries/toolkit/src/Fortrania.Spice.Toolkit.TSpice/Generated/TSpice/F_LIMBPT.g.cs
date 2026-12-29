@@ -33,40 +33,40 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_LIMBPT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2578872);
-        byte* abcs = _state + 0;
-        byte* corlcs = _state + 112;
-        byte* refs = _state + 4880;
-        byte* obsnms = _state + 4816;
-        byte* trgnms = _state + 5168;
-        byte* methds = _state + 1280;
-        Assign(abcs, 10, _text + 179936 /* "None" */, 4);
-        Assign(abcs + 10, 10, _text + 236128 /* "Cn" */, 2);
-        Assign(abcs + 20, 10, _text + 235808 /* "Cn+s" */, 4);
-        Assign(abcs + 30, 10, _text + 235784 /* "Lt" */, 2);
-        Assign(abcs + 40, 10, _text + 235792 /* "Lt+s" */, 4);
-        Assign(abcs + 50, 10, _text + 141672 /* "XCN" */, 3);
-        Assign(abcs + 60, 10, _text + 251384 /* "xcn+S" */, 5);
-        Assign(abcs + 70, 10, _text + 251392 /* "lT" */, 2);
-        Assign(abcs + 80, 10, _text + 141632 /* "LT+S" */, 4);
-        Assign(corlcs, 32, _text + 251400 /* "ELLIPSOID LIMB" */, 14);
-        Assign(corlcs + 32, 32, _text + 180464 /* "CENTER" */, 6);
-        Assign(refs, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(refs + 32, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
-        Assign(obsnms, 32, _text + 6032 /* "Earth" */, 5);
-        Assign(obsnms + 32, 32, _text + 235912 /* "MARS_ORBITER" */, 12);
-        Assign(trgnms, 32, _text + 136856 /* "Mars" */, 4);
-        Assign(trgnms + 32, 32, _text + 136864 /* "PHOBOS" */, 6);
-        Assign(methds, 500, _text + 251416 /* "ELLIPSOID / tangent" */, 19);
-        Assign(methds + 500, 500, _text + 251440 /* "tangent/ellipsoid" */, 17);
-        Assign(methds + 1000, 500, _text + 251464 /* "tangent/dsk/unprioritized/surfaces=\"high-res\"" */, 45);
-        Assign(methds + 1500, 500, _text + 251512 /* "tangent/dsk/unprioritized/surfaces=\"LOW-RES\"" */, 44);
-        Assign(methds + 2000, 500, _text + 251560 /* "guided/ellipsoid" */, 16);
-        Assign(methds + 2500, 500, _text + 251584 /* "dsk/ guided /unprioritized/surfaces=\"high-res\"" */, 46);
-        Assign(methds + 3000, 500, _text + 251632 /* "dsk/ guided /unprioritized/surfaces=\"LOW-RES\"" */, 45);
-        _state_F_LIMBPT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2578872);
+        byte* abcs = __state + 0;
+        byte* corlcs = __state + 112;
+        byte* refs = __state + 4880;
+        byte* obsnms = __state + 4816;
+        byte* trgnms = __state + 5168;
+        byte* methds = __state + 1280;
+        Assign(abcs, 10, __text + 179936 /* "None" */, 4);
+        Assign(abcs + 10, 10, __text + 236128 /* "Cn" */, 2);
+        Assign(abcs + 20, 10, __text + 235808 /* "Cn+s" */, 4);
+        Assign(abcs + 30, 10, __text + 235784 /* "Lt" */, 2);
+        Assign(abcs + 40, 10, __text + 235792 /* "Lt+s" */, 4);
+        Assign(abcs + 50, 10, __text + 141672 /* "XCN" */, 3);
+        Assign(abcs + 60, 10, __text + 251384 /* "xcn+S" */, 5);
+        Assign(abcs + 70, 10, __text + 251392 /* "lT" */, 2);
+        Assign(abcs + 80, 10, __text + 141632 /* "LT+S" */, 4);
+        Assign(corlcs, 32, __text + 251400 /* "ELLIPSOID LIMB" */, 14);
+        Assign(corlcs + 32, 32, __text + 180464 /* "CENTER" */, 6);
+        Assign(refs, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(refs + 32, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(obsnms, 32, __text + 6032 /* "Earth" */, 5);
+        Assign(obsnms + 32, 32, __text + 235912 /* "MARS_ORBITER" */, 12);
+        Assign(trgnms, 32, __text + 136856 /* "Mars" */, 4);
+        Assign(trgnms + 32, 32, __text + 136864 /* "PHOBOS" */, 6);
+        Assign(methds, 500, __text + 251416 /* "ELLIPSOID / tangent" */, 19);
+        Assign(methds + 500, 500, __text + 251440 /* "tangent/ellipsoid" */, 17);
+        Assign(methds + 1000, 500, __text + 251464 /* "tangent/dsk/unprioritized/surfaces=\"high-res\"" */, 45);
+        Assign(methds + 1500, 500, __text + 251512 /* "tangent/dsk/unprioritized/surfaces=\"LOW-RES\"" */, 44);
+        Assign(methds + 2000, 500, __text + 251560 /* "guided/ellipsoid" */, 16);
+        Assign(methds + 2500, 500, __text + 251584 /* "dsk/ guided /unprioritized/surfaces=\"high-res\"" */, 46);
+        Assign(methds + 3000, 500, __text + 251632 /* "dsk/ guided /unprioritized/surfaces=\"LOW-RES\"" */, 45);
+        _state_F_LIMBPT = __state;
+        return __state;
     }
 
     // $Procedure      F_LIMBPT ( LIMBPT family tests )
@@ -208,7 +208,7 @@ public unsafe partial class TSpiceMain
         // by parsing method string.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int scid = -499;
         const int nmap = 4;
         const int nobs = 2;
@@ -227,124 +227,124 @@ public unsafe partial class TSpiceMain
         const int ncross = 400;
         const int ntimes = 5;
         const double tight = 1E-12;
-        byte* _state = _state_F_LIMBPT;
-        if (_state == null)
+        byte* __state = _state_F_LIMBPT;
+        if (__state == null)
         {
-            _state = _load_F_LIMBPT();
+            __state = _load_F_LIMBPT();
         }
-        byte* abcs = _state + 0;
-        byte* abcorr = _state + 96;
-        byte* corlcs = _state + 112;
-        byte* corloc = _state + 176;
-        byte* fixref = _state + 208;
-        byte* label = _state + 240;
-        byte* methd2 = _state + 272;
-        byte* method = _state + 776;
-        byte* methds = _state + 1280;
-        byte* obsrvr = _state + 4784;
-        byte* obsnms = _state + 4816;
-        byte* refs = _state + 4880;
-        byte* spkloc = _state + 4944;
-        byte* srfnms = _state + 4976;
-        byte* target = _state + 5104;
-        byte* trgfrm = _state + 5136;
-        byte* trgnms = _state + 5168;
-        byte* title = _state + 5232;
-        byte* utc = _state + 5552;
-        double* alt = (double*)(_state + 5608);
-        double* axis = (double*)(_state + 5616);
-        double* badrad = (double*)(_state + 5640);
-        double* center = (double*)(_state + 5664);
-        double* cutnml = (double*)(_state + 5688);
-        double* d = (double*)(_state + 5712);
-        double* dist = (double*)(_state + 5720);
-        double* elts = (double*)(_state + 5728);
-        double* epochs = (double*)(_state + 5792);
-        double* epnts = (double*)(_state + 13792);
-        double* et = (double*)(_state + 493792);
-        double* et0 = (double*)(_state + 493800);
-        double* etngts = (double*)(_state + 493808);
-        double* htol = (double*)(_state + 973808);
-        double* istate = (double*)(_state + 973816);
-        double* itanvc = (double*)(_state + 973864);
-        double* limb = (double*)(_state + 973888);
-        double* lplane = (double*)(_state + 973960);
-        double* lpoint = (double*)(_state + 973992);
-        double* lproj = (double*)(_state + 974016);
-        double* lptepc = (double*)(_state + 974040);
-        double* lt = (double*)(_state + 974048);
-        double* normal = (double*)(_state + 974056);
-        double* plnvec = (double*)(_state + 974080);
-        double* pmcoef = (double*)(_state + 974104);
-        double* pnear = (double*)(_state + 974128);
-        double* points = (double*)(_state + 974152);
-        double* r = (double*)(_state + 1454152);
-        double* radii = (double*)(_state + 1454160);
-        double* raydir = (double*)(_state + 1454184);
-        double* rcross = (double*)(_state + 1454208);
-        double* refvec = (double*)(_state + 1454216);
-        double* rolstp = (double*)(_state + 1454240);
-        double* schstp = (double*)(_state + 1454248);
-        double* smajor = (double*)(_state + 1454256);
-        double* sminor = (double*)(_state + 1454280);
-        double* soltol = (double*)(_state + 1454304);
-        double* state = (double*)(_state + 1454312);
-        double* state0 = (double*)(_state + 1454360);
-        double* tangts = (double*)(_state + 1454408);
-        double* tanvec = (double*)(_state + 1934408);
-        double* tdelta = (double*)(_state + 1934432);
-        double* theta = (double*)(_state + 1934440);
-        double* tol = (double*)(_state + 1934448);
-        double* trglt = (double*)(_state + 1934456);
-        double* trgpos = (double*)(_state + 1934464);
-        double* utan = (double*)(_state + 1934488);
-        double* vertex = (double*)(_state + 1934512);
-        double* xepoch = (double*)(_state + 1934536);
-        double* xform = (double*)(_state + 2094536);
-        double* xisrfv = (double*)(_state + 2094608);
-        double* xpoint = (double*)(_state + 2094632);
-        double* xpt = (double*)(_state + 2574632);
-        double* xsrfvc = (double*)(_state + 2574656);
-        double* xte = (double*)(_state + 2574680);
-        int* abcidx = (int*)(_state + 2574688);
-        int* bodyid = (int*)(_state + 2574692);
-        int* handle = (int*)(_state + 2574696);
-        int* i = (int*)(_state + 2574708);
-        int* j = (int*)(_state + 2574712);
-        int* k = (int*)(_state + 2574716);
-        int* locidx = (int*)(_state + 2574720);
-        int* maxn = (int*)(_state + 2574724);
-        int* mix = (int*)(_state + 2574728);
-        int* n = (int*)(_state + 2574732);
-        int* ncuts = (int*)(_state + 2574736);
-        int* nlat = (int*)(_state + 2574740);
-        int* nlon = (int*)(_state + 2574744);
-        int* npts = (int*)(_state + 2574748);
-        int* nsurf = (int*)(_state + 2578748);
-        int* obscde = (int*)(_state + 2578752);
-        int* obsidx = (int*)(_state + 2578756);
-        int* refidx = (int*)(_state + 2578760);
-        int* srfbod = (int*)(_state + 2578764);
-        int* srfids = (int*)(_state + 2578780);
-        int* surfid = (int*)(_state + 2578796);
-        int* timidx = (int*)(_state + 2578800);
-        int* trgcde = (int*)(_state + 2578804);
-        int* trgidx = (int*)(_state + 2578808);
-        int* ub = (int*)(_state + 2578812);
-        int* attblk = (int*)(_state + 2578816);
-        int* found = (int*)(_state + 2578840);
-        int* isdsk = (int*)(_state + 2578844);
-        int* isell = (int*)(_state + 2578848);
-        int* ishi = (int*)(_state + 2578852);
-        int* istan = (int*)(_state + 2578856);
-        int* usecn = (int*)(_state + 2578860);
-        int* uselt = (int*)(_state + 2578864);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcs = __state + 0;
+        byte* abcorr = __state + 96;
+        byte* corlcs = __state + 112;
+        byte* corloc = __state + 176;
+        byte* fixref = __state + 208;
+        byte* label = __state + 240;
+        byte* methd2 = __state + 272;
+        byte* method = __state + 776;
+        byte* methds = __state + 1280;
+        byte* obsrvr = __state + 4784;
+        byte* obsnms = __state + 4816;
+        byte* refs = __state + 4880;
+        byte* spkloc = __state + 4944;
+        byte* srfnms = __state + 4976;
+        byte* target = __state + 5104;
+        byte* trgfrm = __state + 5136;
+        byte* trgnms = __state + 5168;
+        byte* title = __state + 5232;
+        byte* utc = __state + 5552;
+        double* alt = (double*)(__state + 5608);
+        double* axis = (double*)(__state + 5616);
+        double* badrad = (double*)(__state + 5640);
+        double* center = (double*)(__state + 5664);
+        double* cutnml = (double*)(__state + 5688);
+        double* d = (double*)(__state + 5712);
+        double* dist = (double*)(__state + 5720);
+        double* elts = (double*)(__state + 5728);
+        double* epochs = (double*)(__state + 5792);
+        double* epnts = (double*)(__state + 13792);
+        double* et = (double*)(__state + 493792);
+        double* et0 = (double*)(__state + 493800);
+        double* etngts = (double*)(__state + 493808);
+        double* htol = (double*)(__state + 973808);
+        double* istate = (double*)(__state + 973816);
+        double* itanvc = (double*)(__state + 973864);
+        double* limb = (double*)(__state + 973888);
+        double* lplane = (double*)(__state + 973960);
+        double* lpoint = (double*)(__state + 973992);
+        double* lproj = (double*)(__state + 974016);
+        double* lptepc = (double*)(__state + 974040);
+        double* lt = (double*)(__state + 974048);
+        double* normal = (double*)(__state + 974056);
+        double* plnvec = (double*)(__state + 974080);
+        double* pmcoef = (double*)(__state + 974104);
+        double* pnear = (double*)(__state + 974128);
+        double* points = (double*)(__state + 974152);
+        double* r = (double*)(__state + 1454152);
+        double* radii = (double*)(__state + 1454160);
+        double* raydir = (double*)(__state + 1454184);
+        double* rcross = (double*)(__state + 1454208);
+        double* refvec = (double*)(__state + 1454216);
+        double* rolstp = (double*)(__state + 1454240);
+        double* schstp = (double*)(__state + 1454248);
+        double* smajor = (double*)(__state + 1454256);
+        double* sminor = (double*)(__state + 1454280);
+        double* soltol = (double*)(__state + 1454304);
+        double* state = (double*)(__state + 1454312);
+        double* state0 = (double*)(__state + 1454360);
+        double* tangts = (double*)(__state + 1454408);
+        double* tanvec = (double*)(__state + 1934408);
+        double* tdelta = (double*)(__state + 1934432);
+        double* theta = (double*)(__state + 1934440);
+        double* tol = (double*)(__state + 1934448);
+        double* trglt = (double*)(__state + 1934456);
+        double* trgpos = (double*)(__state + 1934464);
+        double* utan = (double*)(__state + 1934488);
+        double* vertex = (double*)(__state + 1934512);
+        double* xepoch = (double*)(__state + 1934536);
+        double* xform = (double*)(__state + 2094536);
+        double* xisrfv = (double*)(__state + 2094608);
+        double* xpoint = (double*)(__state + 2094632);
+        double* xpt = (double*)(__state + 2574632);
+        double* xsrfvc = (double*)(__state + 2574656);
+        double* xte = (double*)(__state + 2574680);
+        int* abcidx = (int*)(__state + 2574688);
+        int* bodyid = (int*)(__state + 2574692);
+        int* handle = (int*)(__state + 2574696);
+        int* i = (int*)(__state + 2574708);
+        int* j = (int*)(__state + 2574712);
+        int* k = (int*)(__state + 2574716);
+        int* locidx = (int*)(__state + 2574720);
+        int* maxn = (int*)(__state + 2574724);
+        int* mix = (int*)(__state + 2574728);
+        int* n = (int*)(__state + 2574732);
+        int* ncuts = (int*)(__state + 2574736);
+        int* nlat = (int*)(__state + 2574740);
+        int* nlon = (int*)(__state + 2574744);
+        int* npts = (int*)(__state + 2574748);
+        int* nsurf = (int*)(__state + 2578748);
+        int* obscde = (int*)(__state + 2578752);
+        int* obsidx = (int*)(__state + 2578756);
+        int* refidx = (int*)(__state + 2578760);
+        int* srfbod = (int*)(__state + 2578764);
+        int* srfids = (int*)(__state + 2578780);
+        int* surfid = (int*)(__state + 2578796);
+        int* timidx = (int*)(__state + 2578800);
+        int* trgcde = (int*)(__state + 2578804);
+        int* trgidx = (int*)(__state + 2578808);
+        int* ub = (int*)(__state + 2578812);
+        int* attblk = (int*)(__state + 2578816);
+        int* found = (int*)(__state + 2578840);
+        int* isdsk = (int*)(__state + 2578844);
+        int* isell = (int*)(__state + 2578848);
+        int* ishi = (int*)(__state + 2578852);
+        int* istan = (int*)(__state + 2578856);
+        int* usecn = (int*)(__state + 2578860);
+        int* uselt = (int*)(__state + 2578864);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -397,7 +397,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TOPEN(_text + 251680 /* "F_LIMBPT" */, 8);
+        _TestUtil.TOPEN(__text + 251680 /* "F_LIMBPT" */, 8);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -447,7 +447,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 235944 /* "Setup:  create SPK, PCK file." */, 29);
+        _TestUtil.TCASE(__text + 235944 /* "Setup:  create SPK, PCK file." */, 29);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -472,9 +472,9 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        if (_SpiceLib.EXISTS(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14))
+        if (_SpiceLib.EXISTS(__text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14);
+            _SpiceLib.DELFIL(__text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14);
             *dist = dist_value;
             *et0 = et0_value;
             *htol = htol_value;
@@ -497,7 +497,7 @@ public unsafe partial class TSpiceMain
             *istan = istan_value;
             *usecn = usecn_value;
             *uselt = uselt_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dist_value = *dist;
             et0_value = *et0;
@@ -524,7 +524,7 @@ public unsafe partial class TSpiceMain
             uselt_value = *uselt;
         }
 
-        _TestUtil.TSTSPK(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14, Arg(&_i1, 1), &handle[0]);
+        _TestUtil.TSTSPK(__text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14, Arg(&__i1, 1), &handle[0]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -547,7 +547,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -576,9 +576,9 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK file, and load it. Do not delete it.
         //
-        if (_SpiceLib.EXISTS(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13))
+        if (_SpiceLib.EXISTS(__text + 11768 /* PCK0 = "test_0008.tpc" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
+            _SpiceLib.DELFIL(__text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
             *dist = dist_value;
             *et0 = et0_value;
             *htol = htol_value;
@@ -601,7 +601,7 @@ public unsafe partial class TSpiceMain
             *istan = istan_value;
             *usecn = usecn_value;
             *uselt = uselt_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dist_value = *dist;
             et0_value = *et0;
@@ -628,7 +628,7 @@ public unsafe partial class TSpiceMain
             uselt_value = *uselt;
         }
 
-        _TestUtil.T_PCK08(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(__text + 11768 /* PCK0 = "test_0008.tpc" */, 13, Arg(&__i1, 1), Arg(&__i2, 1));
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -651,7 +651,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -680,7 +680,7 @@ public unsafe partial class TSpiceMain
         //
         // Optionally scale Mars rotation.
         //
-        _SpiceLib.BODVRD(_text + 5176 /* "MARS" */, 4, _text + 251712 /* "PM" */, 2, Arg(&_i1, 3), n, pmcoef);
+        _SpiceLib.BODVRD(__text + 5176 /* "MARS" */, 4, __text + 251712 /* "PM" */, 2, Arg(&__i1, 3), n, pmcoef);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -703,7 +703,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -734,7 +734,7 @@ public unsafe partial class TSpiceMain
         //
         pmcoef[1] = pmcoef[1] * 1;
 
-        _SpiceLib.PDPOOL(_text + 251720 /* "BODY499_PM" */, 10, Arg(&_i1, 3), pmcoef);
+        _SpiceLib.PDPOOL(__text + 251720 /* "BODY499_PM" */, 10, Arg(&__i1, 3), pmcoef);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -757,7 +757,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -809,7 +809,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -838,7 +838,7 @@ public unsafe partial class TSpiceMain
         //
         // Set initial time.
         //
-        Assign(utc, 50, _text + 137168 /* "2004 FEB 17" */, 11);
+        Assign(utc, 50, __text + 137168 /* "2004 FEB 17" */, 11);
         *et0 = et0_value;
         _SpiceLib.STR2ET(utc, 50, et0);
         et0_value = *et0;
@@ -864,7 +864,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -895,9 +895,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a Mars orbiter SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11))
+        if (_SpiceLib.EXISTS(__text + 235992 /* SPK2 = "orbiter.bsp" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
+            _SpiceLib.DELFIL(__text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
             *dist = dist_value;
             *et0 = et0_value;
             *htol = htol_value;
@@ -920,7 +920,7 @@ public unsafe partial class TSpiceMain
             *istan = istan_value;
             *usecn = usecn_value;
             *uselt = uselt_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dist_value = *dist;
             et0_value = *et0;
@@ -947,7 +947,7 @@ public unsafe partial class TSpiceMain
             uselt_value = *uselt;
         }
 
-        _SpiceLib.SPKOPN(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, _text + 235992 /* SPK2 = "orbiter.bsp" */, 11, Arg(&_i1, 0), &handle[1]);
+        _SpiceLib.SPKOPN(__text + 235992 /* SPK2 = "orbiter.bsp" */, 11, __text + 235992 /* SPK2 = "orbiter.bsp" */, 11, Arg(&__i1, 0), &handle[1]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -970,7 +970,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1067,7 +1067,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKW05(&handle[1], Arg(&_i1, scid), Arg(&_i2, 499), _text + 408 /* "MARSIAU" */, 7, Arg(&_d1, -(10 * _SpiceLib.JYEAR())), Arg(&_d2, 10 * _SpiceLib.JYEAR()), _text + 236008 /* "Mars orbiter" */, 12, &elts[7], Arg(&_i3, 1), state0, et);
+        _SpiceLib.SPKW05(&handle[1], Arg(&__i1, scid), Arg(&__i2, 499), __text + 408 /* "MARSIAU" */, 7, Arg(&__d1, -(10 * _SpiceLib.JYEAR())), Arg(&__d2, 10 * _SpiceLib.JYEAR()), __text + 236008 /* "Mars orbiter" */, 12, &elts[7], Arg(&__i3, 1), state0, et);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1090,7 +1090,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1139,7 +1139,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1168,7 +1168,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the new SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
+        _SpiceLib.SPKLEF(__text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1191,7 +1191,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1220,7 +1220,7 @@ public unsafe partial class TSpiceMain
         //
         // Add the orbiter's name/ID mapping to the kernel pool.
         //
-        _SpiceLib.PCPOOL(_text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&_i1, 1), obsnms + 1 * 32, 32);
+        _SpiceLib.PCPOOL(__text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&__i1, 1), obsnms + 1 * 32, 32);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1243,7 +1243,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1268,7 +1268,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.PIPOOL(_text + 236040 /* "NAIF_BODY_CODE" */, 14, Arg(&_i1, 1), Arg(&_i2, scid));
+        _SpiceLib.PIPOOL(__text + 236040 /* "NAIF_BODY_CODE" */, 14, Arg(&__i1, 1), Arg(&__i2, scid));
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1291,7 +1291,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1321,7 +1321,7 @@ public unsafe partial class TSpiceMain
         // Add an incomplete frame definition to the kernel pool;
         // we'll need this later.
         //
-        _SpiceLib.PIPOOL(_text + 137184 /* "FRAME_BAD_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, -666));
+        _SpiceLib.PIPOOL(__text + 137184 /* "FRAME_BAD_NAME" */, 14, Arg(&__i1, 1), Arg(&__i2, -666));
 
         //
         // --- Case: ------------------------------------------------------
@@ -1348,7 +1348,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 137640 /* "Setup: create DSK files." */, 24);
+        _TestUtil.TCASE(__text + 137640 /* "Setup: create DSK files." */, 24);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -1376,21 +1376,21 @@ public unsafe partial class TSpiceMain
         //
         // For Mars, surface 1 is the "main" surface.
         //
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
         *trgcde = 499;
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
         *bodyid = *trgcde;
         *surfid = 1;
         *nlon = 220;
         *nlat = 110;
 
-        if (_SpiceLib.EXISTS(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1413,7 +1413,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1442,7 +1442,7 @@ public unsafe partial class TSpiceMain
         //
         // Load main Mars DSK.
         //
-        _SpiceLib.FURNSH(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1465,7 +1465,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1499,15 +1499,15 @@ public unsafe partial class TSpiceMain
         *nlon = 190;
         *nlat = 95;
 
-        if (_SpiceLib.EXISTS(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         }
 
         //
         // Create and load the second DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1530,7 +1530,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1556,7 +1556,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1579,7 +1579,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1610,20 +1610,20 @@ public unsafe partial class TSpiceMain
         //
         *bodyid = 401;
         *surfid = 1;
-        Assign(fixref, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(fixref, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
 
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         }
 
         //
         // Create and load the first Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1646,7 +1646,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1672,7 +1672,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1695,7 +1695,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1726,20 +1726,20 @@ public unsafe partial class TSpiceMain
         //
         *bodyid = 401;
         *surfid = 2;
-        Assign(fixref, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(fixref, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
 
         *nlon = 80;
         *nlat = 40;
 
-        if (_SpiceLib.EXISTS(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         }
 
         //
         // Create and load the second Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1762,7 +1762,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1788,7 +1788,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1811,7 +1811,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1842,21 +1842,21 @@ public unsafe partial class TSpiceMain
         //
         srfbod[0] = 499;
         srfids[0] = 1;
-        Assign(srfnms, 32, _text + 137832 /* "high-res" */, 8);
+        Assign(srfnms, 32, __text + 137832 /* "high-res" */, 8);
 
         srfbod[1] = 499;
         srfids[1] = 2;
-        Assign(srfnms + 1 * 32, 32, _text + 137848 /* "low-res" */, 7);
+        Assign(srfnms + 1 * 32, 32, __text + 137848 /* "low-res" */, 7);
 
         srfbod[2] = 401;
         srfids[2] = 1;
-        Assign(srfnms + 2 * 32, 32, _text + 137832 /* "high-res" */, 8);
+        Assign(srfnms + 2 * 32, 32, __text + 137832 /* "high-res" */, 8);
 
         srfbod[3] = 401;
         srfids[3] = 2;
-        Assign(srfnms + 3 * 32, 32, _text + 137848 /* "low-res" */, 7);
+        Assign(srfnms + 3 * 32, 32, __text + 137848 /* "low-res" */, 7);
 
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nmap), srfnms, 32);
+        _SpiceLib.PCPOOL(__text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, nmap), srfnms, 32);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1879,7 +1879,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1905,7 +1905,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, nmap), srfids);
+        _SpiceLib.PIPOOL(__text + 137888 /* "NAIF_SURFACE_CODE" */, 17, Arg(&__i1, nmap), srfids);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1928,7 +1928,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -1954,7 +1954,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, nmap), srfbod);
+        _SpiceLib.PIPOOL(__text + 137912 /* "NAIF_SURFACE_BODY" */, 17, Arg(&__i1, nmap), srfbod);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1977,7 +1977,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -2046,7 +2046,7 @@ public unsafe partial class TSpiceMain
             *istan = istan_value;
             *usecn = usecn_value;
             *uselt = uselt_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dist_value = *dist;
             et0_value = *et0;
@@ -2105,7 +2105,7 @@ public unsafe partial class TSpiceMain
                 *istan = istan_value;
                 *usecn = usecn_value;
                 *uselt = uselt_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dist_value = *dist;
                 et0_value = *et0;
@@ -2134,7 +2134,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Get target radii.
                 //
-                _SpiceLib.BODVAR(trgcde, _text + 11824 /* "RADII" */, 5, n, radii);
+                _SpiceLib.BODVAR(trgcde, __text + 11824 /* "RADII" */, 5, n, radii);
                 *dist = dist_value;
                 *et0 = et0_value;
                 *htol = htol_value;
@@ -2157,7 +2157,7 @@ public unsafe partial class TSpiceMain
                 *istan = istan_value;
                 *usecn = usecn_value;
                 *uselt = uselt_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dist_value = *dist;
                 et0_value = *et0;
@@ -2220,7 +2220,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -2267,7 +2267,7 @@ public unsafe partial class TSpiceMain
                             // The "center" locus is required  in order
                             // to use the "guided" methods.
                             //
-                            if (_SpiceLib.EQSTR(corloc, 32, _text + 180464 /* "CENTER" */, 6))
+                            if (_SpiceLib.EQSTR(corloc, 32, __text + 180464 /* "CENTER" */, 6))
                             {
                                 ub_value = nmeth;
                             }
@@ -2280,30 +2280,30 @@ public unsafe partial class TSpiceMain
                                 ub_value = ntangt;
                             }
 
-                            int _last6 = ub_value;
-                            for (mix_value = 1; mix_value <= _last6; mix_value += 1)
+                            int __last6 = ub_value;
+                            for (mix_value = 1; mix_value <= __last6; mix_value += 1)
                             {
                                 Assign(method, 500, methds + (mix_value - 1) * 500, 500);
 
-                                isell_value = _SpiceLib.MATCHI(method, 500, _text + 251800 /* "*ELLIPSOID*" */, 11, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+                                isell_value = _SpiceLib.MATCHI(method, 500, __text + 251800 /* "*ELLIPSOID*" */, 11, __text + 84000 /* "*" */, 1, __text + 8008 /* "?" */, 1) ? 1 : 0;
 
                                 isdsk_value = !(isell_value != 0) ? 1 : 0;
 
-                                istan_value = _SpiceLib.MATCHI(method, 500, _text + 251816 /* "*TANGENT*" */, 9, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+                                istan_value = _SpiceLib.MATCHI(method, 500, __text + 251816 /* "*TANGENT*" */, 9, __text + 84000 /* "*" */, 1, __text + 8008 /* "?" */, 1) ? 1 : 0;
 
-                                ishi_value = _SpiceLib.MATCHI(method, 500, _text + 251832 /* "*HIGH*" */, 6, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+                                ishi_value = _SpiceLib.MATCHI(method, 500, __text + 251832 /* "*HIGH*" */, 6, __text + 84000 /* "*" */, 1, __text + 8008 /* "?" */, 1) ? 1 : 0;
 
                                 //
                                 // --- Case: ------------------------------------------------------
                                 //
 
-                                Assign(title, 320, _text + 251840 /* "Observer = #; Target = #; ABCORR = #; TRGFRM = #; METHOD = #; CORLOC = #." */, 73);
-                                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, obsrvr, 32, title, 320);
-                                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, target, 32, title, 320);
-                                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, abcorr, 10, title, 320);
-                                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
-                                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, method, 500, title, 320);
-                                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, corloc, 32, title, 320);
+                                Assign(title, 320, __text + 251840 /* "Observer = #; Target = #; ABCORR = #; TRGFRM = #; METHOD = #; CORLOC = #." */, 73);
+                                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, obsrvr, 32, title, 320);
+                                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, target, 32, title, 320);
+                                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, abcorr, 10, title, 320);
+                                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
+                                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, method, 500, title, 320);
+                                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, corloc, 32, title, 320);
 
                                 *dist = dist_value;
                                 *et0 = et0_value;
@@ -2359,7 +2359,7 @@ public unsafe partial class TSpiceMain
                                 ncuts_value = 4;
 
                                 rolstp_value = _SpiceLib.TWOPI() / ncuts_value;
-                                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), refvec);
+                                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), refvec);
 
                                 //
                                 // We expect a single limb point in each half
@@ -2396,7 +2396,7 @@ public unsafe partial class TSpiceMain
                                 *istan = istan_value;
                                 *usecn = usecn_value;
                                 *uselt = uselt_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 ok_value = *ok;
                                 dist_value = *dist;
                                 et0_value = *et0;
@@ -2434,13 +2434,13 @@ public unsafe partial class TSpiceMain
                                 // limb, make a preliminary call to obtain the
                                 // expected epochs.
                                 //
-                                if (isdsk_value != 0 && _SpiceLib.EQSTR(corloc, 32, _text + 251400 /* "ELLIPSOID LIMB" */, 14))
+                                if (isdsk_value != 0 && _SpiceLib.EQSTR(corloc, 32, __text + 251400 /* "ELLIPSOID LIMB" */, 14))
                                 {
                                     //
                                     // Create a version of the method string with
                                     // an ellipsoid shape specification.
                                     //
-                                    Assign(methd2, 500, _text + 251920 /* "ELLIPSOID/TANGENT" */, 17);
+                                    Assign(methd2, 500, __text + 251920 /* "ELLIPSOID/TANGENT" */, 17);
 
                                     //
                                     // Get the expected epochs for the call below
@@ -2484,7 +2484,7 @@ public unsafe partial class TSpiceMain
                                 *istan = istan_value;
                                 *usecn = usecn_value;
                                 *uselt = uselt_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 ok_value = *ok;
                                 dist_value = *dist;
                                 et0_value = *et0;
@@ -2515,16 +2515,16 @@ public unsafe partial class TSpiceMain
                                 //
                                 k_value = 1;
 
-                                int _last7 = ncuts_value;
-                                for (*i = 1; *i <= _last7; *i += 1)
+                                int __last7 = ncuts_value;
+                                for (*i = 1; *i <= __last7; *i += 1)
                                 {
                                     //
                                     // For convex shapes that include the origin,
                                     // there should be just one limb point per
                                     // cutting half-plane.
                                     //
-                                    Assign(label, 32, _text + 251944 /* "NPTS(#)" */, 7);
-                                    _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
+                                    Assign(label, 32, __text + 251944 /* "NPTS(#)" */, 7);
+                                    _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
                                     *dist = dist_value;
                                     *et0 = et0_value;
                                     *htol = htol_value;
@@ -2547,7 +2547,7 @@ public unsafe partial class TSpiceMain
                                     *istan = istan_value;
                                     *usecn = usecn_value;
                                     *uselt = uselt_value;
-                                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                     ok_value = *ok;
                                     dist_value = *dist;
                                     et0_value = *et0;
@@ -2595,7 +2595,7 @@ public unsafe partial class TSpiceMain
                                     *istan = istan_value;
                                     *usecn = usecn_value;
                                     *uselt = uselt_value;
-                                    _TestUtil.CHCKSI(label, 32, &npts[*i - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                                    _TestUtil.CHCKSI(label, 32, &npts[*i - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                                     ok_value = *ok;
                                     dist_value = *dist;
                                     et0_value = *et0;
@@ -2621,8 +2621,8 @@ public unsafe partial class TSpiceMain
                                     usecn_value = *usecn;
                                     uselt_value = *uselt;
 
-                                    int _last8 = npts[*i - 1];
-                                    for (*j = 1; *j <= _last8; *j += 1)
+                                    int __last8 = npts[*i - 1];
+                                    for (*j = 1; *j <= __last8; *j += 1)
                                     {
                                         //
                                         // We'll treat the Jth limb point as an
@@ -2637,7 +2637,7 @@ public unsafe partial class TSpiceMain
                                         // Get an inertially referenced version
                                         // of the tangent vector.
                                         //
-                                        _SpiceLib.PXFORM(_text /* "J2000" */, 5, trgfrm, 32, lptepc, xform);
+                                        _SpiceLib.PXFORM(__text /* "J2000" */, 5, trgfrm, 32, lptepc, xform);
                                         *dist = dist_value;
                                         *et0 = et0_value;
                                         *htol = htol_value;
@@ -2660,7 +2660,7 @@ public unsafe partial class TSpiceMain
                                         *istan = istan_value;
                                         *usecn = usecn_value;
                                         *uselt = uselt_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         ok_value = *ok;
                                         dist_value = *dist;
                                         et0_value = *et0;
@@ -2693,7 +2693,7 @@ public unsafe partial class TSpiceMain
                                         // with the aberration correction locus used
                                         // with the limb point.
                                         //
-                                        if (IsEqual(corloc, 32, _text + 180464 /* "CENTER" */, 6))
+                                        if (IsEqual(corloc, 32, __text + 180464 /* "CENTER" */, 6))
                                         {
                                             //
                                             // In this case we're using aberration
@@ -2725,7 +2725,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -2765,7 +2765,7 @@ public unsafe partial class TSpiceMain
                                             // Get an inertially referenced version
                                             // of the expected tangent vector.
                                             //
-                                            _SpiceLib.PXFORM(_text /* "J2000" */, 5, trgfrm, 32, lptepc, xform);
+                                            _SpiceLib.PXFORM(__text /* "J2000" */, 5, trgfrm, 32, lptepc, xform);
                                             *dist = dist_value;
                                             *et0 = et0_value;
                                             *htol = htol_value;
@@ -2788,7 +2788,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -2821,7 +2821,7 @@ public unsafe partial class TSpiceMain
                                             //
                                             // This is the 'ellipsoid limb' case.
                                             //
-                                            Assign(spkloc, 32, _text + 158376 /* "TARGET" */, 6);
+                                            Assign(spkloc, 32, __text + 158376 /* "TARGET" */, 6);
 
                                             _SpiceLib.SPKCPT(lpoint, target, 32, trgfrm, 32, et, trgfrm, 32, spkloc, 32, abcorr, 10, obsrvr, 32, state, lt);
                                             *dist = dist_value;
@@ -2846,7 +2846,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -2874,7 +2874,7 @@ public unsafe partial class TSpiceMain
 
                                             _SpiceLib.VEQU(state, xsrfvc);
 
-                                            _SpiceLib.SPKCPT(lpoint, target, 32, trgfrm, 32, et, _text /* "J2000" */, 5, spkloc, 32, abcorr, 10, obsrvr, 32, istate, lt);
+                                            _SpiceLib.SPKCPT(lpoint, target, 32, trgfrm, 32, et, __text /* "J2000" */, 5, spkloc, 32, abcorr, 10, obsrvr, 32, istate, lt);
                                             *dist = dist_value;
                                             *et0 = et0_value;
                                             *htol = htol_value;
@@ -2897,7 +2897,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -2945,7 +2945,7 @@ public unsafe partial class TSpiceMain
                                             *tol = *tol * 100.0;
                                         }
 
-                                        if (isdsk_value != 0 && (IsEqual(corloc, 32, _text + 251400 /* "ELLIPSOID LIMB" */, 14)))
+                                        if (isdsk_value != 0 && (IsEqual(corloc, 32, __text + 251400 /* "ELLIPSOID LIMB" */, 14)))
                                         {
                                             //
                                             // Set the expected epoch using that
@@ -2983,7 +2983,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3010,9 +3010,9 @@ public unsafe partial class TSpiceMain
                                             uselt_value = *uselt;
                                         }
 
-                                        Assign(label, 32, _text + 251952 /* "LPTEPC PLANE #, PT #" */, 20);
-                                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                        Assign(label, 32, __text + 251952 /* "LPTEPC PLANE #, PT #" */, 20);
+                                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                         *dist = dist_value;
                                         *et0 = et0_value;
@@ -3036,7 +3036,7 @@ public unsafe partial class TSpiceMain
                                         *istan = istan_value;
                                         *usecn = usecn_value;
                                         *uselt = uselt_value;
-                                        _TestUtil.CHCKSD(label, 32, lptepc, _text + 3440 /* "~/" */, 2, xte, tol, ok);
+                                        _TestUtil.CHCKSD(label, 32, lptepc, __text + 3440 /* "~/" */, 2, xte, tol, ok);
                                         ok_value = *ok;
                                         dist_value = *dist;
                                         et0_value = *et0;
@@ -3089,11 +3089,11 @@ public unsafe partial class TSpiceMain
                                             *tol = *tol * 1000.0;
                                         }
 
-                                        Assign(label, 32, _text + 251976 /* "TANVEC PLANE #, PT #" */, 20);
-                                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                        Assign(label, 32, __text + 251976 /* "TANVEC PLANE #, PT #" */, 20);
+                                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
-                                        if (_SpiceLib.EQSTR(obsrvr, 32, _text + 235912 /* "MARS_ORBITER" */, 12))
+                                        if (_SpiceLib.EQSTR(obsrvr, 32, __text + 235912 /* "MARS_ORBITER" */, 12))
                                         {
                                             //
                                             // Check the absolute distance error for
@@ -3121,7 +3121,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKAD(label, 32, tanvec, _text + 252000 /* "~~" */, 2, xsrfvc, Arg(&_i1, 3), Arg(&_d1, 0.005), ok);
+                                            _TestUtil.CHCKAD(label, 32, tanvec, __text + 252000 /* "~~" */, 2, xsrfvc, Arg(&__i1, 3), Arg(&__d1, 0.005), ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3153,9 +3153,9 @@ public unsafe partial class TSpiceMain
                                             // Compare the inertially referenced
                                             // tangent vectors.
                                             //
-                                            Assign(label, 32, _text + 252008 /* "ITANVC PLANE #, PT #" */, 20);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                            Assign(label, 32, __text + 252008 /* "ITANVC PLANE #, PT #" */, 20);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                             //
                                             // Use a tighter tolerance for the
@@ -3183,7 +3183,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKAD(label, 32, itanvc, _text + 3584 /* "~~/" */, 3, xisrfv, Arg(&_i1, 3), Arg(&_d1, *tol / 10), ok);
+                                            _TestUtil.CHCKAD(label, 32, itanvc, __text + 3584 /* "~~/" */, 3, xisrfv, Arg(&__i1, 3), Arg(&__d1, *tol / 10), ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3235,7 +3235,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKAD(label, 32, tanvec, _text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&_i1, 3), tol, ok);
+                                            _TestUtil.CHCKAD(label, 32, tanvec, __text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&__i1, 3), tol, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3269,9 +3269,9 @@ public unsafe partial class TSpiceMain
                                             // display the absolute magnitude of
                                             // the error.
                                             //
-                                            Assign(label, 32, _text + 251976 /* "TANVEC PLANE #, PT #" */, 20);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                            Assign(label, 32, __text + 251976 /* "TANVEC PLANE #, PT #" */, 20);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                             *dist = dist_value;
                                             *et0 = et0_value;
@@ -3295,7 +3295,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKAD(label, 32, tanvec, _text + 252000 /* "~~" */, 2, xsrfvc, Arg(&_i1, 3), Arg(&_d1, 1E-06), ok);
+                                            _TestUtil.CHCKAD(label, 32, tanvec, __text + 252000 /* "~~" */, 2, xsrfvc, Arg(&__i1, 3), Arg(&__d1, 1E-06), ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3321,9 +3321,9 @@ public unsafe partial class TSpiceMain
                                             usecn_value = *usecn;
                                             uselt_value = *uselt;
 
-                                            Assign(label, 32, _text + 252008 /* "ITANVC PLANE #, PT #" */, 20);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                            Assign(label, 32, __text + 252008 /* "ITANVC PLANE #, PT #" */, 20);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                             *dist = dist_value;
                                             *et0 = et0_value;
@@ -3347,7 +3347,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKAD(label, 32, itanvc, _text + 252000 /* "~~" */, 2, xisrfv, Arg(&_i1, 3), Arg(&_d1, 1E-06), ok);
+                                            _TestUtil.CHCKAD(label, 32, itanvc, __text + 252000 /* "~~" */, 2, xisrfv, Arg(&__i1, 3), Arg(&__d1, 1E-06), ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3403,7 +3403,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKAD(label, 32, tanvec, _text + 252000 /* "~~" */, 2, xsrfvc, Arg(&_i1, 3), Arg(&_d1, 1E-06), ok);
+                                            _TestUtil.CHCKAD(label, 32, tanvec, __text + 252000 /* "~~" */, 2, xsrfvc, Arg(&__i1, 3), Arg(&__d1, 1E-06), ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3494,7 +3494,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3526,9 +3526,9 @@ public unsafe partial class TSpiceMain
                                             //
                                             *tol = 1E-09;
 
-                                            Assign(label, 32, _text + 252032 /* "LIMBPT ALT, PLANE #, PT #" */, 25);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                            Assign(label, 32, __text + 252032 /* "LIMBPT ALT, PLANE #, PT #" */, 25);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                             *dist = dist_value;
                                             *et0 = et0_value;
@@ -3552,7 +3552,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKSD(label, 32, alt, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                                            _TestUtil.CHCKSD(label, 32, alt, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3589,7 +3589,7 @@ public unsafe partial class TSpiceMain
                                             // intercept. This intercept should be
                                             // close to the original limb point.
 
-                                            _SpiceLib.VSCL(Arg(&_d1, 10.0), lpoint, vertex);
+                                            _SpiceLib.VSCL(Arg(&__d1, 10.0), lpoint, vertex);
                                             _SpiceLib.VMINUS(vertex, raydir);
 
                                             *nsurf = 1;
@@ -3603,7 +3603,7 @@ public unsafe partial class TSpiceMain
                                                 *surfid = 2;
                                             }
 
-                                            _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&_i2, 1), vertex, raydir, xpt, found);
+                                            _SpiceLib.DSKXV(Arg(&__i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&__i2, 1), vertex, raydir, xpt, found);
                                             *dist = dist_value;
                                             *et0 = et0_value;
                                             *htol = htol_value;
@@ -3626,7 +3626,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3674,7 +3674,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKSL(_text + 139256 /* "DSKXV FOUND" */, 11, found, Arg(&_i1, 1), ok);
+                                            _TestUtil.CHCKSL(__text + 139256 /* "DSKXV FOUND" */, 11, found, Arg(&__i1, 1), ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3709,9 +3709,9 @@ public unsafe partial class TSpiceMain
 
                                             dist_value = _SpiceLib.VDIST(xpt, lpoint);
 
-                                            Assign(label, 32, _text + 252064 /* "LIMBPT DIST, PLANE #, PT #" */, 26);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                            Assign(label, 32, __text + 252064 /* "LIMBPT DIST, PLANE #, PT #" */, 26);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                             *dist = dist_value;
                                             *et0 = et0_value;
@@ -3735,7 +3735,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKSD(label, 32, dist, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                                            _TestUtil.CHCKSD(label, 32, dist, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3775,7 +3775,7 @@ public unsafe partial class TSpiceMain
 
                                         _SpiceLib.VSUB(lpoint, tanvec, axis);
 
-                                        _SpiceLib.VROTV(refvec, axis, Arg(&_d1, (*i - 1) * rolstp_value), plnvec);
+                                        _SpiceLib.VROTV(refvec, axis, Arg(&__d1, (*i - 1) * rolstp_value), plnvec);
 
                                         *dist = dist_value;
                                         *et0 = et0_value;
@@ -3799,7 +3799,7 @@ public unsafe partial class TSpiceMain
                                         *istan = istan_value;
                                         *usecn = usecn_value;
                                         *uselt = uselt_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         ok_value = *ok;
                                         dist_value = *dist;
                                         et0_value = *et0;
@@ -3861,7 +3861,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3893,9 +3893,9 @@ public unsafe partial class TSpiceMain
 
                                             *tol = vtight;
 
-                                            Assign(label, 32, _text + 252096 /* "<LIMBPT, TANGNT>, PLANE #, PT #" */, 31);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                            _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                            Assign(label, 32, __text + 252096 /* "<LIMBPT, TANGNT>, PLANE #, PT #" */, 31);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                            _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                             *dist = dist_value;
                                             *et0 = et0_value;
@@ -3919,7 +3919,7 @@ public unsafe partial class TSpiceMain
                                             *istan = istan_value;
                                             *usecn = usecn_value;
                                             *uselt = uselt_value;
-                                            _TestUtil.CHCKSD(label, 32, d, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                                            _TestUtil.CHCKSD(label, 32, d, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                                             ok_value = *ok;
                                             dist_value = *dist;
                                             et0_value = *et0;
@@ -3990,7 +3990,7 @@ public unsafe partial class TSpiceMain
                                                     *surfid = 2;
                                                 }
 
-                                                _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&_i2, 1), axis, raydir, xpt, found);
+                                                _SpiceLib.DSKXV(Arg(&__i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&__i2, 1), axis, raydir, xpt, found);
                                                 *dist = dist_value;
                                                 *et0 = et0_value;
                                                 *htol = htol_value;
@@ -4013,7 +4013,7 @@ public unsafe partial class TSpiceMain
                                                 *istan = istan_value;
                                                 *usecn = usecn_value;
                                                 *uselt = uselt_value;
-                                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                                 ok_value = *ok;
                                                 dist_value = *dist;
                                                 et0_value = *et0;
@@ -4039,9 +4039,9 @@ public unsafe partial class TSpiceMain
                                                 usecn_value = *usecn;
                                                 uselt_value = *uselt;
 
-                                                Assign(label, 32, _text + 252128 /* "Ray hit PLANE #, PT #" */, 21);
-                                                _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                                _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                                Assign(label, 32, __text + 252128 /* "Ray hit PLANE #, PT #" */, 21);
+                                                _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                                _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                                 *dist = dist_value;
                                                 *et0 = et0_value;
@@ -4065,7 +4065,7 @@ public unsafe partial class TSpiceMain
                                                 *istan = istan_value;
                                                 *usecn = usecn_value;
                                                 *uselt = uselt_value;
-                                                _TestUtil.CHCKSL(label, 32, found, Arg(&_i1, 0), ok);
+                                                _TestUtil.CHCKSL(label, 32, found, Arg(&__i1, 0), ok);
                                                 ok_value = *ok;
                                                 dist_value = *dist;
                                                 et0_value = *et0;
@@ -4130,7 +4130,7 @@ public unsafe partial class TSpiceMain
                                                 *istan = istan_value;
                                                 *usecn = usecn_value;
                                                 *uselt = uselt_value;
-                                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                                 ok_value = *ok;
                                                 dist_value = *dist;
                                                 et0_value = *et0;
@@ -4179,7 +4179,7 @@ public unsafe partial class TSpiceMain
                                                 *istan = istan_value;
                                                 *usecn = usecn_value;
                                                 *uselt = uselt_value;
-                                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                                 ok_value = *ok;
                                                 dist_value = *dist;
                                                 et0_value = *et0;
@@ -4222,9 +4222,9 @@ public unsafe partial class TSpiceMain
                                                 //
                                                 *tol = 1E-09;
 
-                                                Assign(label, 32, _text + 252152 /* "LIMBPT ERROR, PLANE #, PT #" */, 27);
-                                                _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                                _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                                Assign(label, 32, __text + 252152 /* "LIMBPT ERROR, PLANE #, PT #" */, 27);
+                                                _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                                _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                                 *dist = dist_value;
                                                 *et0 = et0_value;
@@ -4248,7 +4248,7 @@ public unsafe partial class TSpiceMain
                                                 *istan = istan_value;
                                                 *usecn = usecn_value;
                                                 *uselt = uselt_value;
-                                                _TestUtil.CHCKSD(label, 32, alt, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                                                _TestUtil.CHCKSD(label, 32, alt, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                                                 ok_value = *ok;
                                                 dist_value = *dist;
                                                 et0_value = *et0;
@@ -4291,9 +4291,9 @@ public unsafe partial class TSpiceMain
 
                                         *tol = 1E-06;
 
-                                        Assign(label, 32, _text + 252184 /* "<LIMBPT, CUTNML>, PLANE #, PT #" */, 31);
-                                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                                        Assign(label, 32, __text + 252184 /* "<LIMBPT, CUTNML>, PLANE #, PT #" */, 31);
+                                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                                         *dist = dist_value;
                                         *et0 = et0_value;
@@ -4317,7 +4317,7 @@ public unsafe partial class TSpiceMain
                                         *istan = istan_value;
                                         *usecn = usecn_value;
                                         *uselt = uselt_value;
-                                        _TestUtil.CHCKSD(label, 32, d, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                                        _TestUtil.CHCKSD(label, 32, d, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                                         ok_value = *ok;
                                         dist_value = *dist;
                                         et0_value = *et0;
@@ -4415,7 +4415,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 252216 /* "Torus test setup" */, 16);
+        _TestUtil.TCASE(__text + 252216 /* "Torus test setup" */, 16);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -4443,7 +4443,7 @@ public unsafe partial class TSpiceMain
         //
         // Create and load Nat's SPK and PCK.
         //
-        _TestUtil.NATSPK(_text + 178720 /* SPK3 = "nat.bsp" */, 7, Arg(&_i1, 1), &handle[2]);
+        _TestUtil.NATSPK(__text + 178720 /* SPK3 = "nat.bsp" */, 7, Arg(&__i1, 1), &handle[2]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -4466,7 +4466,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -4492,24 +4492,24 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _TestUtil.NATPCK(_text + 178712 /* PCK1 = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 178712 /* PCK1 = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 1));
 
         //
         // Create DSK containing two nested tori.
         //
-        if (_SpiceLib.EXISTS(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         }
 
         *surfid = 3;
-        Assign(trgfrm, 32, _text + 219656 /* "ALPHA_VIEW_XY" */, 13);
+        Assign(trgfrm, 32, __text + 219656 /* "ALPHA_VIEW_XY" */, 13);
 
         *r = 70000.0;
         *rcross = 10000.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), normal);
 
         *dist = dist_value;
         *et0 = et0_value;
@@ -4533,7 +4533,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, trgfrm, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _TestUtil.T_TORUS(Arg(&__i1, alpha), surfid, trgfrm, 32, Arg(&__i2, npolyv), Arg(&__i3, ncross), r, rcross, center, normal, __text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -4579,7 +4579,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -4607,8 +4607,8 @@ public unsafe partial class TSpiceMain
 
         *r = 40000.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), normal);
 
         *dist = dist_value;
         *et0 = et0_value;
@@ -4632,7 +4632,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, trgfrm, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _TestUtil.T_TORUS(Arg(&__i1, alpha), surfid, trgfrm, 32, Arg(&__i2, npolyv), Arg(&__i3, ncross), r, rcross, center, normal, __text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -4657,7 +4657,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -4680,7 +4680,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -4709,10 +4709,10 @@ public unsafe partial class TSpiceMain
         //
         // Prepare LIMBPT call.
         //
-        Assign(obsrvr, 32, _text + 138264 /* "SUN" */, 3);
-        Assign(target, 32, _text + 219176 /* "ALPHA" */, 5);
-        Assign(corloc, 32, _text + 180464 /* "CENTER" */, 6);
-        Assign(method, 500, _text + 252256 /* "DSK/TANGENT/UNPRIORITIZED" */, 25);
+        Assign(obsrvr, 32, __text + 138264 /* "SUN" */, 3);
+        Assign(target, 32, __text + 219176 /* "ALPHA" */, 5);
+        Assign(corloc, 32, __text + 180464 /* "CENTER" */, 6);
+        Assign(method, 500, __text + 252256 /* "DSK/TANGENT/UNPRIORITIZED" */, 25);
         et0_value = 0;
         tdelta_value = 100000.0;
 
@@ -4734,14 +4734,14 @@ public unsafe partial class TSpiceMain
                 //
                 Assign(abcorr, 10, abcs + (abcidx_value - 1) * 10, 10);
 
-                Assign(title, 320, _text + 252288 /* "Observer = #; Target = #; ABCORR = #; TRGFRM = #; METHOD = #; CORLOC = #; ET = #." */, 81);
-                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, obsrvr, 32, title, 320);
-                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, target, 32, title, 320);
-                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, abcorr, 10, title, 320);
-                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
-                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, method, 500, title, 320);
-                _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, corloc, 32, title, 320);
-                _SpiceLib.REPMD(title, 320, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), title, 320);
+                Assign(title, 320, __text + 252288 /* "Observer = #; Target = #; ABCORR = #; TRGFRM = #; METHOD = #; CORLOC = #; ET = #." */, 81);
+                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, obsrvr, 32, title, 320);
+                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, target, 32, title, 320);
+                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, abcorr, 10, title, 320);
+                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
+                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, method, 500, title, 320);
+                _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, corloc, 32, title, 320);
+                _SpiceLib.REPMD(title, 320, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), title, 320);
                 *dist = dist_value;
                 *et0 = et0_value;
                 *htol = htol_value;
@@ -4795,7 +4795,7 @@ public unsafe partial class TSpiceMain
                 //
                 ncuts_value = 1;
                 rolstp_value = _SpiceLib.TWOPI() / ncuts_value;
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), refvec);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), refvec);
 
                 //
                 // We expect a multiple limb points in each half
@@ -4832,7 +4832,7 @@ public unsafe partial class TSpiceMain
                 *istan = istan_value;
                 *usecn = usecn_value;
                 *uselt = uselt_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dist_value = *dist;
                 et0_value = *et0;
@@ -4894,7 +4894,7 @@ public unsafe partial class TSpiceMain
                 *istan = istan_value;
                 *usecn = usecn_value;
                 *uselt = uselt_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dist_value = *dist;
                 et0_value = *et0;
@@ -4925,15 +4925,15 @@ public unsafe partial class TSpiceMain
                 //
                 k_value = 1;
 
-                int _last11 = ncuts_value;
-                for (*i = 1; *i <= _last11; *i += 1)
+                int __last11 = ncuts_value;
+                for (*i = 1; *i <= __last11; *i += 1)
                 {
                     //
                     // There should be 4 limb points in each cutting
                     // half-plane.
                     //
-                    Assign(label, 32, _text + 252376 /* "NPTS HALF-PLANE #," */, 18);
-                    _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
+                    Assign(label, 32, __text + 252376 /* "NPTS HALF-PLANE #," */, 18);
+                    _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
 
                     *dist = dist_value;
                     *et0 = et0_value;
@@ -4957,7 +4957,7 @@ public unsafe partial class TSpiceMain
                     *istan = istan_value;
                     *usecn = usecn_value;
                     *uselt = uselt_value;
-                    _TestUtil.CHCKSI(label, 32, &npts[*i - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(label, 32, &npts[*i - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
                     ok_value = *ok;
                     dist_value = *dist;
                     et0_value = *et0;
@@ -4983,8 +4983,8 @@ public unsafe partial class TSpiceMain
                     usecn_value = *usecn;
                     uselt_value = *uselt;
 
-                    int _last12 = npts[*i - 1];
-                    for (*j = 1; *j <= _last12; *j += 1)
+                    int __last12 = npts[*i - 1];
+                    for (*j = 1; *j <= __last12; *j += 1)
                     {
                         //
                         // We'll treat the Jth limb point as an
@@ -4995,7 +4995,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.VEQU(&tangts[k_value * 3 - 3], tanvec);
                         *lptepc = epochs[*i - 1];
 
-                        Assign(spkloc, 32, _text + 158376 /* "TARGET" */, 6);
+                        Assign(spkloc, 32, __text + 158376 /* "TARGET" */, 6);
 
                         _SpiceLib.SPKCPT(lpoint, target, 32, trgfrm, 32, et, trgfrm, 32, spkloc, 32, abcorr, 10, obsrvr, 32, state, lt);
                         *dist = dist_value;
@@ -5020,7 +5020,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5079,7 +5079,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5105,9 +5105,9 @@ public unsafe partial class TSpiceMain
                         usecn_value = *usecn;
                         uselt_value = *uselt;
 
-                        Assign(label, 32, _text + 251952 /* "LPTEPC PLANE #, PT #" */, 20);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                        Assign(label, 32, __text + 251952 /* "LPTEPC PLANE #, PT #" */, 20);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                         *dist = dist_value;
                         *et0 = et0_value;
@@ -5131,7 +5131,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKSD(label, 32, lptepc, _text + 3440 /* "~/" */, 2, xte, tol, ok);
+                        _TestUtil.CHCKSD(label, 32, lptepc, __text + 3440 /* "~/" */, 2, xte, tol, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5162,7 +5162,7 @@ public unsafe partial class TSpiceMain
                         // of LPOINT relative to the observer should
                         // be equal to TANVEC.
                         //
-                        if (IsEqual(abcorr, 10, _text + 5248 /* "NONE" */, 4))
+                        if (IsEqual(abcorr, 10, __text + 5248 /* "NONE" */, 4))
                         {
                             *tol = vtight;
                         }
@@ -5176,9 +5176,9 @@ public unsafe partial class TSpiceMain
                             *tol = tight;
                         }
 
-                        Assign(label, 32, _text + 251976 /* "TANVEC PLANE #, PT #" */, 20);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                        Assign(label, 32, __text + 251976 /* "TANVEC PLANE #, PT #" */, 20);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                         //
                         // Check the absolute distance error for
@@ -5206,7 +5206,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKAD(label, 32, tanvec, _text + 252000 /* "~~" */, 2, xsrfvc, Arg(&_i1, 3), Arg(&_d1, 5E-06), ok);
+                        _TestUtil.CHCKAD(label, 32, tanvec, __text + 252000 /* "~~" */, 2, xsrfvc, Arg(&__i1, 3), Arg(&__d1, 5E-06), ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5257,7 +5257,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKAD(label, 32, tanvec, _text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(label, 32, tanvec, __text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&__i1, 3), tol, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5312,7 +5312,7 @@ public unsafe partial class TSpiceMain
                             *istan = istan_value;
                             *usecn = usecn_value;
                             *uselt = uselt_value;
-                            _TestUtil.CHCKAD(label, 32, tanvec, _text + 252000 /* "~~" */, 2, xsrfvc, Arg(&_i1, 3), Arg(&_d1, 1E-06), ok);
+                            _TestUtil.CHCKAD(label, 32, tanvec, __text + 252000 /* "~~" */, 2, xsrfvc, Arg(&__i1, 3), Arg(&__d1, 1E-06), ok);
                             ok_value = *ok;
                             dist_value = *dist;
                             et0_value = *et0;
@@ -5356,14 +5356,14 @@ public unsafe partial class TSpiceMain
                         // the surface point. The ray's direction will be the
                         // negative of the normal.
 
-                        _SpiceLib.SRFNRM(_text + 138400 /* "DSK/UNPRIORITIZED" */, 17, target, 32, et, trgfrm, 32, Arg(&_i1, 1), lpoint, normal);
+                        _SpiceLib.SRFNRM(__text + 138400 /* "DSK/UNPRIORITIZED" */, 17, target, 32, et, trgfrm, 32, Arg(&__i1, 1), lpoint, normal);
 
-                        _SpiceLib.VLCOM(Arg(&_d1, 1.0), lpoint, Arg(&_d2, 0.1), normal, vertex);
+                        _SpiceLib.VLCOM(Arg(&__d1, 1.0), lpoint, Arg(&__d2, 0.1), normal, vertex);
                         _SpiceLib.VMINUS(normal, raydir);
 
                         *nsurf = 1;
 
-                        _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&_i2, 1), vertex, raydir, xpt, found);
+                        _SpiceLib.DSKXV(Arg(&__i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&__i2, 1), vertex, raydir, xpt, found);
                         *dist = dist_value;
                         *et0 = et0_value;
                         *htol = htol_value;
@@ -5386,7 +5386,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5434,7 +5434,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKSL(_text + 139256 /* "DSKXV FOUND" */, 11, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(__text + 139256 /* "DSKXV FOUND" */, 11, found, Arg(&__i1, 1), ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5469,9 +5469,9 @@ public unsafe partial class TSpiceMain
 
                         dist_value = _SpiceLib.VDIST(xpt, lpoint);
 
-                        Assign(label, 32, _text + 252064 /* "LIMBPT DIST, PLANE #, PT #" */, 26);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                        Assign(label, 32, __text + 252064 /* "LIMBPT DIST, PLANE #, PT #" */, 26);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                         *dist = dist_value;
                         *et0 = et0_value;
@@ -5495,7 +5495,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKSD(label, 32, dist, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                        _TestUtil.CHCKSD(label, 32, dist, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5534,7 +5534,7 @@ public unsafe partial class TSpiceMain
                         //
                         _SpiceLib.VSUB(lpoint, tanvec, axis);
 
-                        _SpiceLib.VROTV(refvec, axis, Arg(&_d1, (*i - 1) * rolstp_value), plnvec);
+                        _SpiceLib.VROTV(refvec, axis, Arg(&__d1, (*i - 1) * rolstp_value), plnvec);
 
                         *dist = dist_value;
                         *et0 = et0_value;
@@ -5558,7 +5558,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5619,7 +5619,7 @@ public unsafe partial class TSpiceMain
 
                         *nsurf = 1;
 
-                        _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&_i2, 1), axis, raydir, xpt, found);
+                        _SpiceLib.DSKXV(Arg(&__i1, 0), target, 32, nsurf, surfid, et, trgfrm, 32, Arg(&__i2, 1), axis, raydir, xpt, found);
                         *dist = dist_value;
                         *et0 = et0_value;
                         *htol = htol_value;
@@ -5642,7 +5642,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5668,9 +5668,9 @@ public unsafe partial class TSpiceMain
                         usecn_value = *usecn;
                         uselt_value = *uselt;
 
-                        Assign(label, 32, _text + 252128 /* "Ray hit PLANE #, PT #" */, 21);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                        Assign(label, 32, __text + 252128 /* "Ray hit PLANE #, PT #" */, 21);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                         *dist = dist_value;
                         *et0 = et0_value;
@@ -5694,7 +5694,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKSL(label, 32, found, Arg(&_i1, 0), ok);
+                        _TestUtil.CHCKSL(label, 32, found, Arg(&__i1, 0), ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5734,9 +5734,9 @@ public unsafe partial class TSpiceMain
 
                         *tol = 1E-06;
 
-                        Assign(label, 32, _text + 252184 /* "<LIMBPT, CUTNML>, PLANE #, PT #" */, 31);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, i, label, 32);
-                        _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
+                        Assign(label, 32, __text + 252184 /* "<LIMBPT, CUTNML>, PLANE #, PT #" */, 31);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, i, label, 32);
+                        _SpiceLib.REPMI(label, 32, __text + 1000 /* "#" */, 1, j, label, 32);
 
                         *dist = dist_value;
                         *et0 = et0_value;
@@ -5760,7 +5760,7 @@ public unsafe partial class TSpiceMain
                         *istan = istan_value;
                         *usecn = usecn_value;
                         *uselt = uselt_value;
-                        _TestUtil.CHCKSD(label, 32, d, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                        _TestUtil.CHCKSD(label, 32, d, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                         ok_value = *ok;
                         dist_value = *dist;
                         et0_value = *et0;
@@ -5811,7 +5811,7 @@ public unsafe partial class TSpiceMain
         // Unload the torus DSK. Leaving it loaded would interfere
         // with some of the following tests.
         //
-        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -5834,7 +5834,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -5922,7 +5922,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 138144 /* "Target name changed to JUPITER for ID code 499." */, 47);
+        _TestUtil.TCASE(__text + 138144 /* "Target name changed to JUPITER for ID code 499." */, 47);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -5952,13 +5952,13 @@ public unsafe partial class TSpiceMain
         //
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(obsrvr, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(abcorr, 10, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(obsrvr, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(abcorr, 10, __text + 5248 /* "NONE" */, 4);
         ncuts_value = 1;
-        Assign(method, 500, _text + 252400 /* "DSK/UNPRIORITIZED/GUIDED" */, 24);
-        Assign(corloc, 32, _text + 180464 /* "CENTER" */, 6);
+        Assign(method, 500, __text + 252400 /* "DSK/UNPRIORITIZED/GUIDED" */, 24);
+        Assign(corloc, 32, __text + 180464 /* "CENTER" */, 6);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -5989,7 +5989,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6015,7 +6015,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.BODDEF(_text + 11184 /* "JUPITER" */, 7, Arg(&_i1, 499));
+        _SpiceLib.BODDEF(__text + 11184 /* "JUPITER" */, 7, Arg(&__i1, 499));
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -6038,263 +6038,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        ncuts_value = *ncuts;
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        //
-        // We expect an exact match here.
-        //
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 1192 /* "=" */, 1, xpoint, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        // Restore original mapping.
-        //
-        _SpiceLib.BODDEF(_text + 11184 /* "JUPITER" */, 7, Arg(&_i1, 599));
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 236600 /* "Observer name changed to SUN for ID code 399." */, 45);
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        _SpiceLib.BODDEF(_text + 138264 /* "SUN" */, 3, Arg(&_i1, 399));
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6349,7 +6093,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6400,7 +6144,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 1192 /* "=" */, 1, xpoint, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 1192 /* "=" */, 1, xpoint, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6426,10 +6170,9 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        //
         // Restore original mapping.
         //
-        _SpiceLib.BODDEF(_text + 138264 /* "SUN" */, 3, Arg(&_i1, 10));
+        _SpiceLib.BODDEF(__text + 11184 /* "JUPITER" */, 7, Arg(&__i1, 599));
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -6452,7 +6195,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6503,7 +6246,264 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 236712 /* "Mars high-res surface name changed to AAAbbb." */, 45);
+        _TestUtil.TCASE(__text + 236600 /* "Observer name changed to SUN for ID code 399." */, 45);
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        _SpiceLib.BODDEF(__text + 138264 /* "SUN" */, 3, Arg(&__i1, 399));
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *ncuts = ncuts_value;
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        ncuts_value = *ncuts;
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        //
+        // We expect an exact match here.
+        //
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 1192 /* "=" */, 1, xpoint, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        //
+        // Restore original mapping.
+        //
+        _SpiceLib.BODDEF(__text + 138264 /* "SUN" */, 3, Arg(&__i1, 10));
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.TCASE(__text + 236712 /* "Mars high-res surface name changed to AAAbbb." */, 45);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -6533,12 +6533,12 @@ public unsafe partial class TSpiceMain
         //
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(obsrvr, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(abcorr, 10, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(obsrvr, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(abcorr, 10, __text + 5248 /* "NONE" */, 4);
 
-        Assign(method, 500, _text + 252440 /* "DSK/UNPRIORITIZED/GUIDED/surfaces = 1" */, 37);
+        Assign(method, 500, __text + 252440 /* "DSK/UNPRIORITIZED/GUIDED/surfaces = 1" */, 37);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -6569,7 +6569,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6595,9 +6595,9 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(srfnms, 32, _text + 236792 /* "AAAbbb" */, 6);
+        Assign(srfnms, 32, __text + 236792 /* "AAAbbb" */, 6);
 
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nmap), srfnms, 32);
+        _SpiceLib.PCPOOL(__text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, nmap), srfnms, 32);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -6620,7 +6620,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6646,7 +6646,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(method, 500, _text + 252480 /* "guided/dsk/unprioritized/surfaces = AAAbbb" */, 42);
+        Assign(method, 500, __text + 252480 /* "guided/dsk/unprioritized/surfaces = AAAbbb" */, 42);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -6677,7 +6677,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6728,7 +6728,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 1192 /* "=" */, 1, xpoint, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 1192 /* "=" */, 1, xpoint, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6757,9 +6757,9 @@ public unsafe partial class TSpiceMain
         //
         // Restore original mapping.
         //
-        Assign(srfnms, 32, _text + 137832 /* "high-res" */, 8);
+        Assign(srfnms, 32, __text + 137832 /* "high-res" */, 8);
 
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nmap), srfnms, 32);
+        _SpiceLib.PCPOOL(__text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, nmap), srfnms, 32);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -6782,7 +6782,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6833,7 +6833,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 138192 /* "Unload Mars high-res DSK." */, 25);
+        _TestUtil.TCASE(__text + 138192 /* "Unload Mars high-res DSK." */, 25);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -6863,12 +6863,12 @@ public unsafe partial class TSpiceMain
         //
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(obsrvr, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(abcorr, 10, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(obsrvr, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(abcorr, 10, __text + 5248 /* "NONE" */, 4);
 
-        Assign(method, 500, _text + 252528 /* "guided/dsk/unprioritized/surfaces = low-res" */, 43);
+        Assign(method, 500, __text + 252528 /* "guided/dsk/unprioritized/surfaces = low-res" */, 43);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -6899,7 +6899,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6929,7 +6929,7 @@ public unsafe partial class TSpiceMain
         // Unload the high-res DSK; set METHOD to remove
         // surface specification.
         //
-        _SpiceLib.UNLOAD(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -6952,7 +6952,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -6978,7 +6978,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(method, 500, _text + 252576 /* "guided/dsk/unprioritized" */, 24);
+        Assign(method, 500, __text + 252576 /* "guided/dsk/unprioritized" */, 24);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7009,7 +7009,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7060,7 +7060,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 1192 /* "=" */, 1, xpoint, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 1192 /* "=" */, 1, xpoint, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7111,7 +7111,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 138272 /* "Unload Mars low-res DSK; reload Mars high-res DSK." */, 50);
+        _TestUtil.TCASE(__text + 138272 /* "Unload Mars low-res DSK; reload Mars high-res DSK." */, 50);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -7139,7 +7139,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore DSK, unload low-res DSK, and repeat computation.
         //
-        _SpiceLib.FURNSH(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -7162,7 +7162,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7188,7 +7188,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -7211,7 +7211,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7237,7 +7237,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(method, 500, _text + 252576 /* "guided/dsk/unprioritized" */, 24);
+        Assign(method, 500, __text + 252576 /* "guided/dsk/unprioritized" */, 24);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7268,7 +7268,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7298,7 +7298,7 @@ public unsafe partial class TSpiceMain
         // Make sure the result matches that obtained with the
         // high-res DSK specified.
         //
-        Assign(method, 500, _text + 252608 /* "guided/dsk/unprioritized/ SURFACES = \"HIGH-RES\" " */, 48);
+        Assign(method, 500, __text + 252608 /* "guided/dsk/unprioritized/ SURFACES = \"HIGH-RES\" " */, 48);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7329,7 +7329,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7380,7 +7380,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 1192 /* "=" */, 1, xpoint, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 1192 /* "=" */, 1, xpoint, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7437,7 +7437,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 189992 /* "Invalid method." */, 15);
+        _TestUtil.TCASE(__text + 189992 /* "Invalid method." */, 15);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -7464,12 +7464,12 @@ public unsafe partial class TSpiceMain
 
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(obsrvr, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(abcorr, 10, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(obsrvr, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(abcorr, 10, __text + 5248 /* "NONE" */, 4);
 
-        Assign(method, 500, _text + 252664 /* "ELLIPSOID TANGENT" */, 17);
+        Assign(method, 500, __text + 252664 /* "ELLIPSOID TANGENT" */, 17);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7500,7 +7500,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7526,7 +7526,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(method, 500, _text + 252688 /* "DSK/GUIDED" */, 10);
+        Assign(method, 500, __text + 252688 /* "DSK/GUIDED" */, 10);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7557,7 +7557,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7583,7 +7583,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(method, 500, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
+        Assign(method, 500, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7614,7 +7614,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 252704 /* "SPICE(INVALIDLIMBTYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 252704 /* "SPICE(INVALIDLIMBTYPE)" */, 22, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7640,7 +7640,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(method, 500, _text + 252728 /* "UNPRIORITIZED /DSK/guided/INTERCEPT" */, 35);
+        Assign(method, 500, __text + 252728 /* "UNPRIORITIZED /DSK/guided/INTERCEPT" */, 35);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7671,7 +7671,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7697,7 +7697,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(method, 500, _text + 252768 /* "UNPRIORITIZED/umbral /DSK/guided/" */, 33);
+        Assign(method, 500, __text + 252768 /* "UNPRIORITIZED/umbral /DSK/guided/" */, 33);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -7728,7 +7728,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7759,7 +7759,7 @@ public unsafe partial class TSpiceMain
         // type because it requires the search step and
         // tolerance.
         //
-        Assign(method, 500, _text + 252808 /* "TANGENT/DSK/UNPRIORITIZED" */, 25);
+        Assign(method, 500, __text + 252808 /* "TANGENT/DSK/UNPRIORITIZED" */, 25);
 
         //
         // --- Case: ------------------------------------------------------
@@ -7786,7 +7786,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 138504 /* "Invalid target name." */, 20);
+        _TestUtil.TCASE(__text + 138504 /* "Invalid target name." */, 20);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -7814,7 +7814,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, _text + 252840 /* "marr" */, 4, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, __text + 252840 /* "marr" */, 4, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -7840,7 +7840,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7891,7 +7891,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 190048 /* "Invalid observer name." */, 22);
+        _TestUtil.TCASE(__text + 190048 /* "Invalid observer name." */, 22);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -7919,7 +7919,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, _text + 190088 /* "sn" */, 2, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, __text + 190088 /* "sn" */, 2, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -7946,7 +7946,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -7997,7 +7997,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 190112 /* "Observer is target." */, 19);
+        _TestUtil.TCASE(__text + 190112 /* "Observer is target." */, 19);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8051,7 +8051,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8102,7 +8102,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 236920 /* "Invalid reference frame center" */, 30);
+        _TestUtil.TCASE(__text + 236920 /* "Invalid reference frame center" */, 30);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8130,7 +8130,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, _text + 6640 /* "IAU_MOON" */, 8, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, __text + 6640 /* "IAU_MOON" */, 8, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -8156,7 +8156,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8207,7 +8207,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 252848 /* "Reference frame not found" */, 25);
+        _TestUtil.TCASE(__text + 252848 /* "Reference frame not found" */, 25);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8235,7 +8235,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, _text + 252880 /* "IAU_M" */, 5, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, __text + 252880 /* "IAU_M" */, 5, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -8261,7 +8261,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8312,7 +8312,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 236952 /* "Invalid aberration correction" */, 29);
+        _TestUtil.TCASE(__text + 236952 /* "Invalid aberration correction" */, 29);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8340,7 +8340,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, _text + 1360 /* "L" */, 1, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, __text + 1360 /* "L" */, 1, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -8366,7 +8366,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8398,7 +8398,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, _text + 1360 /* "L" */, 1, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, __text + 1360 /* "L" */, 1, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -8424,7 +8424,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8475,7 +8475,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 236992 /* "Relativistic aberration correction" */, 34);
+        _TestUtil.TCASE(__text + 236992 /* "Relativistic aberration correction" */, 34);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8502,7 +8502,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, _text + 237032 /* "RL" */, 2, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, __text + 237032 /* "RL" */, 2, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -8528,7 +8528,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8579,7 +8579,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 237040 /* "Stellar aberration correction w/o light time" */, 44);
+        _TestUtil.TCASE(__text + 237040 /* "Stellar aberration correction w/o light time" */, 44);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8607,7 +8607,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, _text + 141688 /* "S" */, 1, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, __text + 141688 /* "S" */, 1, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -8633,7 +8633,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8684,7 +8684,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 252888 /* "Invalid aberration correction locus" */, 35);
+        _TestUtil.TCASE(__text + 252888 /* "Invalid aberration correction locus" */, 35);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8712,7 +8712,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, _text + 252928 /* "dsk" */, 3, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, __text + 252928 /* "dsk" */, 3, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -8738,7 +8738,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 252936 /* "SPICE(INVALIDLOCUS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 252936 /* "SPICE(INVALIDLOCUS)" */, 19, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8789,7 +8789,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 252960 /* "Invalid reference vector." */, 25);
+        _TestUtil.TCASE(__text + 252960 /* "Invalid reference vector." */, 25);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8814,7 +8814,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 6), state);
+        _SpiceLib.CLEARD(Arg(&__i1, 6), state);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -8845,7 +8845,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8896,7 +8896,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 252992 /* "Invalid cut count." */, 18);
+        _TestUtil.TCASE(__text + 252992 /* "Invalid cut count." */, 18);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -8923,7 +8923,7 @@ public unsafe partial class TSpiceMain
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, Arg(&_i1, 0), schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, Arg(&__i1, 0), schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         *dist = dist_value;
@@ -8948,7 +8948,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -8976,7 +8976,7 @@ public unsafe partial class TSpiceMain
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, Arg(&_i1, -1), schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, Arg(&__i1, -1), schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         *dist = dist_value;
@@ -9001,7 +9001,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9029,7 +9029,7 @@ public unsafe partial class TSpiceMain
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, Arg(&_i1, *maxn + 1), schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, Arg(&__i1, *maxn + 1), schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         *dist = dist_value;
@@ -9054,167 +9054,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 253016 /* "Invalid maximum point count." */, 28);
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, Arg(&_i1, 0), npts, points, epochs, tangts);
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        ncuts_value = *ncuts;
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, Arg(&_i1, -1), npts, points, epochs, tangts);
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        ncuts_value = *ncuts;
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9265,7 +9105,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 253048 /* "Invalid search tolerance." */, 25);
+        _TestUtil.TCASE(__text + 253016 /* "Invalid maximum point count." */, 28);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -9291,9 +9131,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
 
         *rolstp = rolstp_value;
+        *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, Arg(&_d1, -1.0), maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, Arg(&__i1, 0), npts, points, epochs, tangts);
         rolstp_value = *rolstp;
+        soltol_value = *soltol;
         ncuts_value = *ncuts;
         *dist = dist_value;
         *et0 = et0_value;
@@ -9317,7 +9159,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9346,7 +9188,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(_text + 253080 /* "ellipsoid/tangent" */, 17, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&_d1, -1.0), soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, Arg(&__i1, -1), npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -9372,222 +9214,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 253104 /* "Invalid search step." */, 20);
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&_d1, -1.0), soltol, maxn, npts, points, epochs, tangts);
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        ncuts_value = *ncuts;
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253128 /* "SPICE(INVALIDSEARCHSTEP)" */, 24, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&_d1, 0.0), soltol, maxn, npts, points, epochs, tangts);
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        ncuts_value = *ncuts;
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253128 /* "SPICE(INVALIDSEARCHSTEP)" */, 24, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(_text + 253080 /* "ellipsoid/tangent" */, 17, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&_d1, -1.0), soltol, maxn, npts, points, epochs, tangts);
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        ncuts_value = *ncuts;
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9638,7 +9265,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 253160 /* "Invalid roll step." */, 18);
+        _TestUtil.TCASE(__text + 253048 /* "Invalid search tolerance." */, 25);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -9663,9 +9290,11 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        *soltol = soltol_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, Arg(&_d1, 0.0), Arg(&_i1, 2), schstp, soltol, maxn, npts, points, epochs, tangts);
-        soltol_value = *soltol;
+        *rolstp = rolstp_value;
+        *ncuts = ncuts_value;
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, Arg(&__d1, -1.0), maxn, npts, points, epochs, tangts);
+        rolstp_value = *rolstp;
+        ncuts_value = *ncuts;
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -9688,7 +9317,62 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253184 /* "SPICE(INVALIDROLLSTEP)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *ncuts = ncuts_value;
+        _SpiceLib.LIMBPT(__text + 253080 /* "ellipsoid/tangent" */, 17, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&__d1, -1.0), soltol, maxn, npts, points, epochs, tangts);
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        ncuts_value = *ncuts;
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9739,7 +9423,323 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 237088 /* "No loaded SPK files" */, 19);
+        _TestUtil.TCASE(__text + 253104 /* "Invalid search step." */, 20);
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *ncuts = ncuts_value;
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&__d1, -1.0), soltol, maxn, npts, points, epochs, tangts);
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        ncuts_value = *ncuts;
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253128 /* "SPICE(INVALIDSEARCHSTEP)" */, 24, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *ncuts = ncuts_value;
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&__d1, 0.0), soltol, maxn, npts, points, epochs, tangts);
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        ncuts_value = *ncuts;
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253128 /* "SPICE(INVALIDSEARCHSTEP)" */, 24, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *ncuts = ncuts_value;
+        _SpiceLib.LIMBPT(__text + 253080 /* "ellipsoid/tangent" */, 17, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, Arg(&__d1, -1.0), soltol, maxn, npts, points, epochs, tangts);
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        ncuts_value = *ncuts;
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.TCASE(__text + 253160 /* "Invalid roll step." */, 18);
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        *soltol = soltol_value;
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, obsrvr, 32, refvec, Arg(&__d1, 0.0), Arg(&__i1, 2), schstp, soltol, maxn, npts, points, epochs, tangts);
+        soltol_value = *soltol;
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253184 /* "SPICE(INVALIDROLLSTEP)" */, 22, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.TCASE(__text + 237088 /* "No loaded SPK files" */, 19);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -9787,7 +9787,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9836,7 +9836,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9885,7 +9885,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9940,7 +9940,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 90912 /* "SPICE(NOLOADEDFILES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 90912 /* "SPICE(NOLOADEDFILES)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -9966,7 +9966,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14, &handle[0]);
+        _SpiceLib.SPKLEF(__text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14, &handle[0]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -9989,7 +9989,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10015,7 +10015,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
+        _SpiceLib.SPKLEF(__text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10038,7 +10038,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10064,7 +10064,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 178720 /* SPK3 = "nat.bsp" */, 7, &handle[2]);
+        _SpiceLib.SPKLEF(__text + 178720 /* SPK3 = "nat.bsp" */, 7, &handle[2]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10087,112 +10087,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 237112 /* "No ephemeris data for observer" */, 30);
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, _text + 179256 /* "GASPRA" */, 6, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        ncuts_value = *ncuts;
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10243,7 +10138,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 237152 /* "No ephemeris data for target" */, 28);
+        _TestUtil.TCASE(__text + 237112 /* "No ephemeris data for observer" */, 30);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -10268,7 +10163,13 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *ncuts = ncuts_value;
+        _SpiceLib.LIMBPT(method, 500, target, 32, et, fixref, 32, abcorr, 10, corloc, 32, __text + 179256 /* "GASPRA" */, 6, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        ncuts_value = *ncuts;
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10291,7 +10192,106 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.TCASE(__text + 237152 /* "No ephemeris data for target" */, 28);
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        _SpiceLib.FURNSH(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10340,7 +10340,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10369,7 +10369,7 @@ public unsafe partial class TSpiceMain
         *rolstp = rolstp_value;
         *soltol = soltol_value;
         *ncuts = ncuts_value;
-        _SpiceLib.LIMBPT(method, 500, _text + 219176 /* "ALPHA" */, 5, et, _text + 223632 /* "ALPHAFIXED" */, 10, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
+        _SpiceLib.LIMBPT(method, 500, __text + 219176 /* "ALPHA" */, 5, et, __text + 223632 /* "ALPHAFIXED" */, 10, abcorr, 10, corloc, 32, obsrvr, 32, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         rolstp_value = *rolstp;
         soltol_value = *soltol;
         ncuts_value = *ncuts;
@@ -10395,7 +10395,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10421,7 +10421,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10444,7 +10444,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10495,7 +10495,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 138768 /* "No orientation data for target" */, 30);
+        _TestUtil.TCASE(__text + 138768 /* "No orientation data for target" */, 30);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -10523,7 +10523,7 @@ public unsafe partial class TSpiceMain
         //
         // Fetch target radii.
         //
-        _SpiceLib.BODVCD(Arg(&_i1, 499), _text + 11824 /* "RADII" */, 5, Arg(&_i2, 3), n, radii);
+        _SpiceLib.BODVCD(Arg(&__i1, 499), __text + 11824 /* "RADII" */, 5, Arg(&__i2, 3), n, radii);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10546,7 +10546,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10598,7 +10598,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10628,7 +10628,7 @@ public unsafe partial class TSpiceMain
         // Restore target radii so we can get to the error
         // condition we're looking for.
         //
-        _SpiceLib.PDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 3), badrad);
+        _SpiceLib.PDPOOL(__text + 137704 /* "BODY499_RADII" */, 13, Arg(&__i1, 3), badrad);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10651,7 +10651,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10706,7 +10706,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10755,7 +10755,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10781,7 +10781,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
+        _SpiceLib.FURNSH(__text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10804,7 +10804,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10855,7 +10855,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 237184 /* "No radius data for target" */, 25);
+        _TestUtil.TCASE(__text + 237184 /* "No radius data for target" */, 25);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -10883,9 +10883,9 @@ public unsafe partial class TSpiceMain
         //
         // We need a method that uses an ellipsoid for this one.
         //
-        Assign(method, 500, _text + 253208 /* "DSK / UNPRIORITIZED / GUIDED" */, 28);
+        Assign(method, 500, __text + 253208 /* "DSK / UNPRIORITIZED / GUIDED" */, 28);
 
-        _SpiceLib.DVPOOL(_text + 137704 /* "BODY499_RADII" */, 13);
+        _SpiceLib.DVPOOL(__text + 137704 /* "BODY499_RADII" */, 13);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10908,7 +10908,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10963,7 +10963,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -10989,7 +10989,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
+        _SpiceLib.FURNSH(__text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11012,7 +11012,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11063,7 +11063,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 237216 /* "Bad radius data for target" */, 26);
+        _TestUtil.TCASE(__text + 237216 /* "Bad radius data for target" */, 26);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -11091,7 +11091,7 @@ public unsafe partial class TSpiceMain
         //
         // Fetch original radii.
         //
-        _SpiceLib.BODVCD(Arg(&_i1, 499), _text + 11824 /* "RADII" */, 5, Arg(&_i2, 3), n, radii);
+        _SpiceLib.BODVCD(Arg(&__i1, 499), __text + 11824 /* "RADII" */, 5, Arg(&__i2, 3), n, radii);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11114,7 +11114,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11143,9 +11143,9 @@ public unsafe partial class TSpiceMain
         //
         // Overwrite good radii with bad in the kernel pool.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), badrad);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), badrad);
 
-        _SpiceLib.PDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 3), badrad);
+        _SpiceLib.PDPOOL(__text + 137704 /* "BODY499_RADII" */, 13, Arg(&__i1, 3), badrad);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11168,7 +11168,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11223,7 +11223,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11252,7 +11252,7 @@ public unsafe partial class TSpiceMain
         //
         // Replace original radii.
         //
-        _SpiceLib.PDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 3), radii);
+        _SpiceLib.PDPOOL(__text + 137704 /* "BODY499_RADII" */, 13, Arg(&__i1, 3), radii);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11275,7 +11275,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11326,7 +11326,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 253272 /* "Bad radius count for target" */, 27);
+        _TestUtil.TCASE(__text + 253272 /* "Bad radius count for target" */, 27);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -11354,7 +11354,7 @@ public unsafe partial class TSpiceMain
         //
         // Fetch original radii.
         //
-        _SpiceLib.BODVCD(Arg(&_i1, 499), _text + 11824 /* "RADII" */, 5, Arg(&_i2, 3), n, radii);
+        _SpiceLib.BODVCD(Arg(&__i1, 499), __text + 11824 /* "RADII" */, 5, Arg(&__i2, 3), n, radii);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11377,7 +11377,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11407,7 +11407,7 @@ public unsafe partial class TSpiceMain
         // Overwrite good radii with short array
         // in the kernel pool.
         //
-        _SpiceLib.PDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 2), radii);
+        _SpiceLib.PDPOOL(__text + 137704 /* "BODY499_RADII" */, 13, Arg(&__i1, 2), radii);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11430,7 +11430,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11485,7 +11485,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253304 /* "SPICE(BADRADIUSCOUNT)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253304 /* "SPICE(BADRADIUSCOUNT)" */, 21, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11514,7 +11514,7 @@ public unsafe partial class TSpiceMain
         //
         // Replace original radii.
         //
-        _SpiceLib.PDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 3), radii);
+        _SpiceLib.PDPOOL(__text + 137704 /* "BODY499_RADII" */, 13, Arg(&__i1, 3), radii);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11537,7 +11537,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11588,7 +11588,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 253328 /* "Not enough room in output arrays." */, 33);
+        _TestUtil.TCASE(__text + 253328 /* "Not enough room in output arrays." */, 33);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -11621,16 +11621,16 @@ public unsafe partial class TSpiceMain
         //
         // Prepare LIMBPT call.
         //
-        Assign(obsrvr, 32, _text + 138264 /* "SUN" */, 3);
-        Assign(target, 32, _text + 219176 /* "ALPHA" */, 5);
-        Assign(fixref, 32, _text + 223632 /* "ALPHAFIXED" */, 10);
-        Assign(corloc, 32, _text + 180464 /* "CENTER" */, 6);
-        Assign(method, 500, _text + 252256 /* "DSK/TANGENT/UNPRIORITIZED" */, 25);
+        Assign(obsrvr, 32, __text + 138264 /* "SUN" */, 3);
+        Assign(target, 32, __text + 219176 /* "ALPHA" */, 5);
+        Assign(fixref, 32, __text + 223632 /* "ALPHAFIXED" */, 10);
+        Assign(corloc, 32, __text + 180464 /* "CENTER" */, 6);
+        Assign(method, 500, __text + 252256 /* "DSK/TANGENT/UNPRIORITIZED" */, 25);
         *et = 0.0;
         ncuts_value = 2;
         *maxn = 2;
 
-        _SpiceLib.FURNSH(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11653,7 +11653,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11679,7 +11679,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 178712 /* PCK1 = "nat.tpc" */, 7);
+        _SpiceLib.FURNSH(__text + 178712 /* PCK1 = "nat.tpc" */, 7);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11702,7 +11702,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11728,7 +11728,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 178720 /* SPK3 = "nat.bsp" */, 7, &handle[2]);
+        _SpiceLib.SPKLEF(__text + 178720 /* SPK3 = "nat.bsp" */, 7, &handle[2]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11751,7 +11751,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11806,7 +11806,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215656 /* "SPICE(OUTOFROOM)" */, 16, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215656 /* "SPICE(OUTOFROOM)" */, 16, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11832,7 +11832,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11855,7 +11855,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11904,7 +11904,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -11955,7 +11955,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 253368 /* "GUIDED limb definition w/ ELLIPSOID LIMB correction locus." */, 58);
+        _TestUtil.TCASE(__text + 253368 /* "GUIDED limb definition w/ ELLIPSOID LIMB correction locus." */, 58);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -11980,13 +11980,13 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(obsrvr, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(abcorr, 10, _text + 5248 /* "NONE" */, 4);
-        Assign(corloc, 32, _text + 251400 /* "ELLIPSOID LIMB" */, 14);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(obsrvr, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(abcorr, 10, __text + 5248 /* "NONE" */, 4);
+        Assign(corloc, 32, __text + 251400 /* "ELLIPSOID LIMB" */, 14);
 
-        Assign(method, 500, _text + 253432 /* "GUIDED/DSK/UNPRIORITIZED" */, 24);
+        Assign(method, 500, __text + 253432 /* "GUIDED/DSK/UNPRIORITIZED" */, 24);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -12017,7 +12017,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 253464 /* "SPICE(BADLIMBLOCUSMIX)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 253464 /* "SPICE(BADLIMBLOCUSMIX)" */, 22, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12069,7 +12069,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.TCASE(_text + 139064 /* "No loaded DSKs." */, 15);
+        _TestUtil.TCASE(__text + 139064 /* "No loaded DSKs." */, 15);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -12094,7 +12094,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12117,7 +12117,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12142,7 +12142,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.UNLOAD(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12165,7 +12165,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12190,7 +12190,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.UNLOAD(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12213,7 +12213,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12238,7 +12238,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.UNLOAD(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12261,7 +12261,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12289,12 +12289,12 @@ public unsafe partial class TSpiceMain
 
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(obsrvr, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(abcorr, 10, _text + 5248 /* "NONE" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(obsrvr, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(abcorr, 10, __text + 5248 /* "NONE" */, 4);
 
-        Assign(method, 500, _text + 252576 /* "guided/dsk/unprioritized" */, 24);
+        Assign(method, 500, __text + 252576 /* "guided/dsk/unprioritized" */, 24);
 
         *rolstp = rolstp_value;
         *soltol = soltol_value;
@@ -12325,7 +12325,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139080 /* "SPICE(NOLOADEDDSKFILES)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139080 /* "SPICE(NOLOADEDDSKFILES)" */, 23, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12360,7 +12360,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
+        _SpiceLib.DELFIL(__text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12383,7 +12383,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12409,7 +12409,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.DELFIL(_text + 178712 /* PCK1 = "nat.tpc" */, 7);
+        _SpiceLib.DELFIL(__text + 178712 /* PCK1 = "nat.tpc" */, 7);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12432,7 +12432,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12481,7 +12481,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12506,7 +12506,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14);
+        _SpiceLib.DELFIL(__text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12529,7 +12529,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12578,7 +12578,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12603,7 +12603,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
+        _SpiceLib.DELFIL(__text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12626,7 +12626,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12675,7 +12675,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12700,7 +12700,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 178720 /* SPK3 = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* SPK3 = "nat.bsp" */, 7);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12723,104 +12723,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        _SpiceLib.UNLOAD(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12846,7 +12749,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12869,7 +12772,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -12894,7 +12797,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.DELFIL(__text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12917,104 +12820,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        _SpiceLib.UNLOAD(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -13040,7 +12846,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -13063,7 +12869,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -13088,7 +12894,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        _SpiceLib.DELFIL(__text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -13111,7 +12917,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -13137,7 +12943,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -13160,7 +12966,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;
@@ -13185,7 +12991,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.DELFIL(__text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -13208,7 +13014,201 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        _SpiceLib.UNLOAD(__text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+        _SpiceLib.DELFIL(__text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        _SpiceLib.UNLOAD(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+        _SpiceLib.DELFIL(__text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dist_value = *dist;
         et0_value = *et0;

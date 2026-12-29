@@ -521,21 +521,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int dtype = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* dpdata = (double*)(_locals + 16);
-        int* ic = (int*)(_locals + 24);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* dc = (double*)__locals;
+        double* dpdata = (double*)(__locals + 16);
+        int* ic = (int*)(__locals + 24);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -545,7 +545,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 10120 /* "CKNM06" */, 6);
+        _CHKIN_core(__text + 10120 /* "CKNM06" */, 6);
 
         //
         // The number of discrete pointing instances contained in a data
@@ -568,17 +568,17 @@ public unsafe partial class SpiceLib
         //    IC(6)  Final address of segment data
         //
         //
-        _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
         //
         // If this segment is not of data type 6, then signal an error.
         //
         if (ic[2] != dtype)
         {
-            SETMSG(_text + 9656 /* "Data type of the segment should be 6: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ic[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 10120 /* "CKNM06" */, 6);
+            SETMSG(__text + 9656 /* "Data type of the segment should be 6: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ic[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 10120 /* "CKNM06" */, 6);
             return;
         }
 
@@ -589,13 +589,13 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 10120 /* "CKNM06" */, 6);
+            _CHKOUT_core(__text + 10120 /* "CKNM06" */, 6);
             return;
         }
 
         *nmini = Nint(dpdata[0]);
 
-        _CHKOUT_core(_text + 10120 /* "CKNM06" */, 6);
+        _CHKOUT_core(__text + 10120 /* "CKNM06" */, 6);
         return;
     }
 
@@ -603,14 +603,14 @@ public unsafe partial class SpiceLib
     private void _CKNM06_scoped(int* handle, double* descr, int* nmini)
     {
         // CKNM06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKNM06_core(handle, descr, nmini);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

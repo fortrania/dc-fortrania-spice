@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKRB2()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_DSKRB2 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_DSKRB2 = __state;
+        return __state;
     }
 
     // $Procedure DSKRB2 ( DSK, determine range bounds for plate set )
@@ -585,36 +585,36 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int recsys = 3;
         const int pdtsys = 4;
         const double third = 0.3333333333333333;
-        byte* _state = _state_DSKRB2;
-        if (_state == null)
+        byte* __state = _state_DSKRB2;
+        if (__state == null)
         {
-            _state = _load_DSKRB2();
+            __state = _load_DSKRB2();
         }
-        double* origin = (double*)(_state + 0);
+        double* origin = (double*)(__state + 0);
         double alt = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double dist = 0;
         double f = 0;
         double lat = 0;
         double lon = 0;
         double maxd = 0;
-        double* pnear = (double*)(_locals + 24);
+        double* pnear = (double*)(__locals + 24);
         double re = 0;
         int i = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nv_value = *nv;
         int np_value = *np;
@@ -628,7 +628,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 42408 /* "DSKRB2" */, 6);
+        _CHKIN_core(__text + 42408 /* "DSKRB2" */, 6);
 
         if (corsys_value == latsys)
         {
@@ -640,8 +640,8 @@ public unsafe partial class SpiceLib
             //
             mxcor3_value = 0.0;
 
-            int _last1 = nv_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = nv_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 mxcor3_value = Math.Max(VNORM(&vrtces[i * 3 - 3]), mxcor3_value);
             }
@@ -651,8 +651,8 @@ public unsafe partial class SpiceLib
             //
             mncor3_value = DPMAX();
 
-            int _last2 = np_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = np_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 _PLTNP_core(origin, &vrtces[plates[i * 3 - 3] * 3 - 3], &vrtces[plates[i * 3 - 2] * 3 - 3], &vrtces[plates[i * 3 - 1] * 3 - 3], pnear, &dist);
 
@@ -668,8 +668,8 @@ public unsafe partial class SpiceLib
             mncor3_value = DPMAX();
             mxcor3_value = DPMIN();
 
-            int _last3 = nv_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = nv_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 mncor3_value = Math.Min(mncor3_value, vrtces[i * 3 - 1]);
                 mxcor3_value = Math.Max(mxcor3_value, vrtces[i * 3 - 1]);
@@ -690,14 +690,14 @@ public unsafe partial class SpiceLib
             //
             // The maximum altitude is attained at a plate vertex.
             //
-            int _last4 = nv_value;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = nv_value;
+            for (i = 1; i <= __last4; i += 1)
             {
                 _RECGEO_core(&vrtces[i * 3 - 3], &re, &f, &lon, &lat, &alt);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 42408 /* "DSKRB2" */, 6);
+                    _CHKOUT_core(__text + 42408 /* "DSKRB2" */, 6);
                     *mncor3 = mncor3_value;
                     *mxcor3 = mxcor3_value;
                     return;
@@ -717,10 +717,10 @@ public unsafe partial class SpiceLib
             //
             // taken over all plates.
             //
-            int _last5 = np_value;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = np_value;
+            for (i = 1; i <= __last5; i += 1)
             {
-                VLCOM3(Arg(&_d1, third), &vrtces[plates[i * 3 - 3] * 3 - 3], Arg(&_d2, third), &vrtces[plates[i * 3 - 2] * 3 - 3], Arg(&_d3, third), &vrtces[plates[i * 3 - 1] * 3 - 3], center);
+                VLCOM3(Arg(&__d1, third), &vrtces[plates[i * 3 - 3] * 3 - 3], Arg(&__d2, third), &vrtces[plates[i * 3 - 2] * 3 - 3], Arg(&__d3, third), &vrtces[plates[i * 3 - 1] * 3 - 3], center);
 
                 maxd = Math.Max(Math.Max(_VDIST_core(&vrtces[plates[i * 3 - 3] * 3 - 3], center), _VDIST_core(&vrtces[plates[i * 3 - 2] * 3 - 3], center)), _VDIST_core(&vrtces[plates[i * 3 - 1] * 3 - 3], center));
 
@@ -728,7 +728,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 42408 /* "DSKRB2" */, 6);
+                    _CHKOUT_core(__text + 42408 /* "DSKRB2" */, 6);
                     *mncor3 = mncor3_value;
                     *mxcor3 = mxcor3_value;
                     return;
@@ -739,17 +739,17 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 42416 /* "Coordinate system # is not supported." */, 37);
-            _ERRINT_core(_text + 992 /* "#" */, 1, corsys);
+            SETMSG(__text + 42416 /* "Coordinate system # is not supported." */, 37);
+            _ERRINT_core(__text + 992 /* "#" */, 1, corsys);
             corsys_value = *corsys;
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 42408 /* "DSKRB2" */, 6);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 42408 /* "DSKRB2" */, 6);
             *mncor3 = mncor3_value;
             *mxcor3 = mxcor3_value;
             return;
         }
 
-        _CHKOUT_core(_text + 42408 /* "DSKRB2" */, 6);
+        _CHKOUT_core(__text + 42408 /* "DSKRB2" */, 6);
         *mncor3 = mncor3_value;
         *mxcor3 = mxcor3_value;
         return;
@@ -759,14 +759,14 @@ public unsafe partial class SpiceLib
     private void _DSKRB2_scoped(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
     {
         // DSKRB2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKRB2_core(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

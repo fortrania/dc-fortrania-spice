@@ -200,7 +200,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxkeyr = 82;
         const int mxkidr = 83;
         const int mxkidc = 63;
@@ -237,28 +237,28 @@ public unsafe partial class SpiceLib
         int node = 0;
         int npred = 0;
         int nsmall = 0;
-        byte* _locals = _region.Start + 5256;
+        byte* __locals = _region.Start + 5256;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1264];
+            __locals = __onStack;
         }
-        int* page = (int*)_locals;
+        int* page = (int*)__locals;
         int q = 0;
         int reqsiz = 0;
         int s = 0;
-        int* stlsiz = (int*)(_locals + 1024);
-        int* stnbig = (int*)(_locals + 1064);
-        int* stnext = (int*)(_locals + 1104);
-        int* stnkey = (int*)(_locals + 1144);
-        int* stnode = (int*)(_locals + 1184);
-        int* stnbas = (int*)(_locals + 1224);
+        int* stlsiz = (int*)(__locals + 1024);
+        int* stnbig = (int*)(__locals + 1064);
+        int* stnext = (int*)(__locals + 1104);
+        int* stnkey = (int*)(__locals + 1144);
+        int* stnode = (int*)(__locals + 1184);
+        int* stnbas = (int*)(__locals + 1224);
         int subd = 0;
         int subsiz = 0;
         int totnod = 0;
         int tsize = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int size_value = *size;
 
@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 194232 /* "ZZEKTR1S" */, 8);
+        _CHKIN_core(__text + 194232 /* "ZZEKTR1S" */, 8);
 
         //
         // Make sure the input tree is empty.
@@ -279,12 +279,12 @@ public unsafe partial class SpiceLib
 
         if (tsize > 0)
         {
-            SETMSG(_text + 194248 /* "Tree has size #; should be empty.EK = #; TREE = #." */, 50);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &tsize);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, tree);
-            SIGERR(_text + 194304 /* "SPICE(NONEMPTYTREE)" */, 19);
-            _CHKOUT_core(_text + 194232 /* "ZZEKTR1S" */, 8);
+            SETMSG(__text + 194248 /* "Tree has size #; should be empty.EK = #; TREE = #." */, 50);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &tsize);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, tree);
+            SIGERR(__text + 194304 /* "SPICE(NONEMPTYTREE)" */, 19);
+            _CHKOUT_core(__text + 194232 /* "ZZEKTR1S" */, 8);
             return;
         }
 
@@ -361,13 +361,13 @@ public unsafe partial class SpiceLib
         //
         if (d > trmxdp)
         {
-            SETMSG(_text + 194328 /* "Tree has depth #; max supported depth is #.EK = #; TREE = #." */, 60);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &d);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, trmxdp));
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, tree);
-            SIGERR(_text + 194392 /* "SPICE(COUNTTOOLARGE)" */, 20);
-            _CHKOUT_core(_text + 194232 /* "ZZEKTR1S" */, 8);
+            SETMSG(__text + 194328 /* "Tree has depth #; max supported depth is #.EK = #; TREE = #." */, 60);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &d);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, trmxdp));
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, tree);
+            SIGERR(__text + 194392 /* "SPICE(COUNTTOOLARGE)" */, 20);
+            _CHKOUT_core(__text + 194232 /* "ZZEKTR1S" */, 8);
             return;
         }
 
@@ -450,8 +450,8 @@ public unsafe partial class SpiceLib
 
                         nnodes = 0;
 
-                        int _last1 = subd;
-                        for (i = 1; i <= _last1; i += 1)
+                        int __last1 = subd;
+                        for (i = 1; i <= __last1; i += 1)
                         {
                             nnodes = mxkidc * nnodes + 1;
                         }
@@ -523,8 +523,8 @@ public unsafe partial class SpiceLib
                     // We'll allocate nodes for the immediate children.
                     // There is one key `between' each child pointer.
                     //
-                    int _last2 = nkeys;
-                    for (i = 1; i <= _last2; i += 1)
+                    int __last2 = nkeys;
+                    for (i = 1; i <= __last2; i += 1)
                     {
                         //
                         // The Ith key may be found by considering the number
@@ -565,14 +565,14 @@ public unsafe partial class SpiceLib
 
                     totnod = 1;
 
-                    int _last3 = nkids;
-                    for (i = 1; i <= _last3; i += 1)
+                    int __last3 = nkids;
+                    for (i = 1; i <= __last3; i += 1)
                     {
                         //
                         // Allocate a node for the Ith child.  Store pointers
                         // to these nodes.
                         //
-                        ZZEKPGAL(handle, Arg(&_i1, @int), &child, &@base);
+                        ZZEKPGAL(handle, Arg(&__i1, @int), &child, &@base);
                         page[trkidr + i - 1] = child;
                         totnod = totnod + 1;
                     }
@@ -598,7 +598,7 @@ public unsafe partial class SpiceLib
                     //
                     // The current node is a non-leaf child node.
                     //
-                    CLEARI(Arg(&_i1, pgsizi), page);
+                    CLEARI(Arg(&__i1, pgsizi), page);
 
                     //
                     // The tree headed by this node has depth D-LEVEL+1 and
@@ -624,8 +624,8 @@ public unsafe partial class SpiceLib
 
                     nnodes = 0;
 
-                    int _last4 = subd;
-                    for (i = 1; i <= _last4; i += 1)
+                    int __last4 = subd;
+                    for (i = 1; i <= __last4; i += 1)
                     {
                         nnodes = mxkidc * nnodes + 1;
                     }
@@ -706,8 +706,8 @@ public unsafe partial class SpiceLib
                     //
                     nkeys = nkids - 1;
 
-                    int _last5 = nkeys;
-                    for (i = 1; i <= _last5; i += 1)
+                    int __last5 = nkeys;
+                    for (i = 1; i <= __last5; i += 1)
                     {
                         //
                         // The Ith key may be found by considering the number
@@ -736,14 +736,14 @@ public unsafe partial class SpiceLib
                         page[trdatc + i - 1] = values[key - 1];
                     }
 
-                    int _last6 = nkids;
-                    for (i = 1; i <= _last6; i += 1)
+                    int __last6 = nkids;
+                    for (i = 1; i <= __last6; i += 1)
                     {
                         //
                         // Allocate a node for the Ith child.  Store pointers
                         // to these nodes.
                         //
-                        ZZEKPGAL(handle, Arg(&_i1, @int), &child, &@base);
+                        ZZEKPGAL(handle, Arg(&__i1, @int), &child, &@base);
 
                         page[trkidc + i - 1] = child;
                         totnod = totnod + 1;
@@ -799,8 +799,8 @@ public unsafe partial class SpiceLib
                     //
                     nkeys = subsiz;
 
-                    int _last7 = nkeys;
-                    for (i = 1; i <= _last7; i += 1)
+                    int __last7 = nkeys;
+                    for (i = 1; i <= __last7; i += 1)
                     {
                         key = basidx + i;
                         page[trkeyc + i - 1] = i;
@@ -943,9 +943,9 @@ public unsafe partial class SpiceLib
         //
         @base = ZZEKTRBS(tree);
 
-        DASUDI(handle, Arg(&_i1, @base + trnnod), Arg(&_i2, @base + trnnod), &totnod);
+        DASUDI(handle, Arg(&__i1, @base + trnnod), Arg(&__i2, @base + trnnod), &totnod);
 
-        _CHKOUT_core(_text + 194232 /* "ZZEKTR1S" */, 8);
+        _CHKOUT_core(__text + 194232 /* "ZZEKTR1S" */, 8);
         return;
     }
 
@@ -953,14 +953,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTR1S_scoped(int* handle, int* tree, int* size, int* values)
     {
         // ZZEKTR1S called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTR1S_core(handle, tree, size, values);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

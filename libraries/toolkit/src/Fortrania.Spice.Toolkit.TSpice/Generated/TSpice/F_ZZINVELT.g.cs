@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZINVELT()
     {
-        byte* _state = _stateMemory.Allocate(184);
-        _state_F_ZZINVELT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(184);
+        _state_F_ZZINVELT = __state;
+        return __state;
     }
 
     // $Procedure F_ZZINVELT ( ZZINVELT tests )
@@ -152,29 +152,29 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recsys = 3;
         const int nsypar = 10;
         const int latsys = 1;
         const int pdtsys = 4;
-        byte* _state = _state_F_ZZINVELT;
-        if (_state == null)
+        byte* __state = _state_F_ZZINVELT;
+        if (__state == null)
         {
-            _state = _load_F_ZZINVELT();
+            __state = _load_F_ZZINVELT();
         }
-        double* bounds = (double*)(_state + 0);
-        double* corpar = (double*)(_state + 48);
-        double* l = (double*)(_state + 128);
-        double* margin = (double*)(_state + 136);
-        double* p = (double*)(_state + 144);
-        int* corsys = (int*)(_state + 168);
-        int* exclud = (int*)(_state + 172);
-        int* inside = (int*)(_state + 176);
-        int* xin = (int*)(_state + 180);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* bounds = (double*)(__state + 0);
+        double* corpar = (double*)(__state + 48);
+        double* l = (double*)(__state + 128);
+        double* margin = (double*)(__state + 136);
+        double* p = (double*)(__state + 144);
+        int* corsys = (int*)(__state + 168);
+        int* exclud = (int*)(__state + 172);
+        int* inside = (int*)(__state + 176);
+        int* xin = (int*)(__state + 180);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Initial values
@@ -183,7 +183,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 535728 /* "F_ZZINVELT" */, 10);
+        _TestUtil.TOPEN(__text + 535728 /* "F_ZZINVELT" */, 10);
 
         // ***********************************************************************
         //
@@ -194,11 +194,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535744 /* "RECSYS: interior case. Exclude none. Zero MARGIN." */, 49);
+        _TestUtil.TCASE(__text + 535744 /* "RECSYS: interior case. Exclude none. Zero MARGIN." */, 49);
 
         *corsys = recsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 0;
         *margin = 0.0;
@@ -212,23 +212,23 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 7.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 7.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535800 /* "RECSYS: interior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(__text + 535800 /* "RECSYS: interior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = recsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 0;
         *margin = 0.01;
@@ -244,23 +244,23 @@ public unsafe partial class TSpiceMain
 
         *l = bounds[5] - bounds[4];
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 8.0 + 0.5 * *margin * *l), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 8.0 + 0.5 * *margin * *l), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535856 /* "RECSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(__text + 535856 /* "RECSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = recsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 0;
         *margin = 0.01;
@@ -276,23 +276,23 @@ public unsafe partial class TSpiceMain
 
         *l = bounds[5] - bounds[4];
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 8.0 + 1.5 * *margin * *l), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 8.0 + 1.5 * *margin * *l), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 0;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535912 /* "RECSYS: interior case. Exclude Z. MARGIN > 0." */, 45);
+        _TestUtil.TCASE(__text + 535912 /* "RECSYS: interior case. Exclude Z. MARGIN > 0." */, 45);
 
         *corsys = recsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 3;
         *margin = 0.01;
@@ -308,23 +308,23 @@ public unsafe partial class TSpiceMain
 
         *l = bounds[5] - bounds[4];
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 8.0 + 1.5 * *margin * *l), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 8.0 + 1.5 * *margin * *l), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535960 /* "LATSYS: interior case. Exclude none. Zero MARGIN." */, 49);
+        _TestUtil.TCASE(__text + 535960 /* "LATSYS: interior case. Exclude none. Zero MARGIN." */, 49);
 
         *corsys = latsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 0;
         *margin = 0.0;
@@ -338,23 +338,23 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 7.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 7.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536016 /* "LATSYS: interior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(__text + 536016 /* "LATSYS: interior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = latsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 0;
         *margin = 0.01;
@@ -368,23 +368,23 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 8.0 + 0.5 * *margin * 8.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 8.0 + 0.5 * *margin * 8.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536072 /* "LATSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(__text + 536072 /* "LATSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = latsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 0;
         *margin = 0.01;
@@ -398,23 +398,23 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 8.0 + 1.5 * *margin * 8.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 8.0 + 1.5 * *margin * 8.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 0;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536128 /* "LATSYS: interior case. Exclude radius. MARGIN > 0." */, 50);
+        _TestUtil.TCASE(__text + 536128 /* "LATSYS: interior case. Exclude radius. MARGIN > 0." */, 50);
 
         *corsys = latsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 3;
         *margin = 0.01;
@@ -428,23 +428,23 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 8.0 + 1.5 * *margin * 8.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 8.0 + 1.5 * *margin * 8.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536184 /* "PDTSYS: interior case. Exclude none. Zero MARGIN." */, 49);
+        _TestUtil.TCASE(__text + 536184 /* "PDTSYS: interior case. Exclude none. Zero MARGIN." */, 49);
 
         *corsys = pdtsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         corpar[0] = 8.0;
         corpar[1] = 0.5;
@@ -461,56 +461,20 @@ public unsafe partial class TSpiceMain
         bounds[4] = -1.0;
         bounds[5] = 1.0;
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.5), &corpar[0], &corpar[1], p);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.5), &corpar[0], &corpar[1], p);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536240 /* "PDTSYS: interior case. Exclude none. MARGIN > 0." */, 48);
-
-        corpar[0] = 8.0;
-        corpar[1] = 0.5;
-
-        *exclud = 0;
-        *margin = 0.01;
-
-        bounds[0] = -(_SpiceLib.PI() / 3);
-        bounds[1] = _SpiceLib.PI() / 3;
-
-        bounds[2] = -(_SpiceLib.PI() / 4);
-        bounds[3] = _SpiceLib.PI() / 4;
-
-        bounds[4] = -1.0;
-        bounds[5] = 1.0;
-
-        *l = bounds[5] - bounds[4];
-
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0 + 0.5 * *l * *margin), &corpar[0], &corpar[1], p);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        *xin = 1;
-
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 536296 /* "PDTSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
-
-        *corsys = pdtsys;
-
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _TestUtil.TCASE(__text + 536240 /* "PDTSYS: interior case. Exclude none. MARGIN > 0." */, 48);
 
         corpar[0] = 8.0;
         corpar[1] = 0.5;
@@ -529,24 +493,60 @@ public unsafe partial class TSpiceMain
 
         *l = bounds[5] - bounds[4];
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0 + 1.5 * *l * *margin), &corpar[0], &corpar[1], p);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0 + 0.5 * *l * *margin), &corpar[0], &corpar[1], p);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        *xin = 0;
+        *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536352 /* "PDTSYS: interior case. Exclude altitude. MARGIN > 0." */, 52);
+        _TestUtil.TCASE(__text + 536296 /* "PDTSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = pdtsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
+
+        corpar[0] = 8.0;
+        corpar[1] = 0.5;
+
+        *exclud = 0;
+        *margin = 0.01;
+
+        bounds[0] = -(_SpiceLib.PI() / 3);
+        bounds[1] = _SpiceLib.PI() / 3;
+
+        bounds[2] = -(_SpiceLib.PI() / 4);
+        bounds[3] = _SpiceLib.PI() / 4;
+
+        bounds[4] = -1.0;
+        bounds[5] = 1.0;
+
+        *l = bounds[5] - bounds[4];
+
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0 + 1.5 * *l * *margin), &corpar[0], &corpar[1], p);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        *xin = 0;
+
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 536352 /* "PDTSYS: interior case. Exclude altitude. MARGIN > 0." */, 52);
+
+        *corsys = pdtsys;
+
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         corpar[0] = 8.0;
         corpar[1] = 0.5;
@@ -563,14 +563,14 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 8.0 + 1.5 * *margin * 8.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 8.0 + 1.5 * *margin * 8.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         // ***********************************************************************
         //
@@ -581,11 +581,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535624 /* "Error: Negative margin." */, 23);
+        _TestUtil.TCASE(__text + 535624 /* "Error: Negative margin." */, 23);
 
         *corsys = pdtsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         corpar[0] = 8.0;
         corpar[1] = 0.5;
@@ -602,49 +602,49 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 8.0 + 1.5 * *margin * 8.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 8.0 + 1.5 * *margin * 8.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536408 /* "Error: Invalid coordinate system code." */, 38);
+        _TestUtil.TCASE(__text + 536408 /* "Error: Invalid coordinate system code." */, 38);
 
         *margin = 0.0;
 
-        _SpiceLib.ZZINVELT(p, Arg(&_i1, -1), corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _SpiceLib.ZZINVELT(p, Arg(&__i1, -1), corpar, bounds, margin, exclud, inside);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
-        _SpiceLib.ZZINVELT(p, Arg(&_i1, 5), corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _SpiceLib.ZZINVELT(p, Arg(&__i1, 5), corpar, bounds, margin, exclud, inside);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535648 /* "Error: Invalid exclude index." */, 29);
+        _TestUtil.TCASE(__text + 535648 /* "Error: Invalid exclude index." */, 29);
 
         *margin = 0.0;
 
         *exclud = -1;
 
-        _SpiceLib.ZZINVELT(p, Arg(&_i1, pdtsys), corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.ZZINVELT(p, Arg(&__i1, pdtsys), corpar, bounds, margin, exclud, inside);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *exclud = 4;
 
-        _SpiceLib.ZZINVELT(p, Arg(&_i1, pdtsys), corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.ZZINVELT(p, Arg(&__i1, pdtsys), corpar, bounds, margin, exclud, inside);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
+        _TestUtil.TCASE(__text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
 
         *corsys = recsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *exclud = 0;
         *margin = 0.0;
@@ -658,19 +658,19 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 7.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 7.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536448 /* "Error: invalid planetodetic coordinate parameters." */, 50);
+        _TestUtil.TCASE(__text + 536448 /* "Error: invalid planetodetic coordinate parameters." */, 50);
 
         *corsys = pdtsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         corpar[0] = -8.0;
         corpar[1] = 0.5;
@@ -687,16 +687,16 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 8.0 + 1.5 * *margin * 8.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 8.0 + 1.5 * *margin * 8.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         corpar[0] = 8.0;
         corpar[1] = 1.1;
 
         _SpiceLib.ZZINVELT(p, corsys, corpar, bounds, margin, exclud, inside);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // Close out the test family.

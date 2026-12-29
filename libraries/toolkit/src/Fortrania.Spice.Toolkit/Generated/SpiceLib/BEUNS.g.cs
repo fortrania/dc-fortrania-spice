@@ -202,7 +202,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int beuns = 0;
         int i = 0;
         int l = 0;
@@ -234,7 +234,7 @@ public unsafe partial class SpiceLib
 
         while (ok != 0 && (i <= l))
         {
-            if (Index(_text + 2696 /* "0123456789" */, 10, @string + i - 1, 1) > 0)
+            if (Index(__text + 2696 /* "0123456789" */, 10, @string + i - 1, 1) > 0)
             {
                 i = i + 1;
             }
@@ -257,7 +257,7 @@ public unsafe partial class SpiceLib
             //
             // ... otherwise, it's an unsigned integer if the remainder is blank.
             //
-            beuns = IsEqual(@string + i - 1, string_len - i + 1, _text + 488 /* " " */, 1) ? 1 : 0;
+            beuns = IsEqual(@string + i - 1, string_len - i + 1, __text + 488 /* " " */, 1) ? 1 : 0;
         }
 
         return beuns != 0;

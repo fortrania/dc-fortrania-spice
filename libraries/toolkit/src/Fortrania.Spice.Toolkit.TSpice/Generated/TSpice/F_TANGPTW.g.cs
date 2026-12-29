@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_TANGPTW()
     {
-        byte* _state = _stateMemory.Allocate(1584);
-        double* zvec = (double*)(_state + 1544);
+        byte* __state = _stateMemory.Allocate(1584);
+        double* zvec = (double*)(__state + 1544);
         zvec[2] = 1.0;
-        _state_F_TANGPTW = _state;
-        return _state;
+        _state_F_TANGPTW = __state;
+        return __state;
     }
 
     // $Procedure F_TANGPTW ( Test tangent point routine, wrapper tests )
@@ -165,101 +165,101 @@ public unsafe partial class TSpiceMain
         // Elevation units are radians.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-13;
         const double tight = 1E-11;
-        byte* _state = _state_F_TANGPTW;
-        if (_state == null)
+        byte* __state = _state_F_TANGPTW;
+        if (__state == null)
         {
-            _state = _load_F_TANGPTW();
+            __state = _load_F_TANGPTW();
         }
-        byte* abcorr = _state + 0;
-        byte* corloc = _state + 8;
-        byte* dref = _state + 32;
-        byte* fixref = _state + 64;
-        byte* method = _state + 96;
-        byte* obsrvr = _state + 600;
-        byte* target = _state + 640;
-        double* alt = (double*)(_state + 680);
-        double* dvec = (double*)(_state + 688);
-        double* et = (double*)(_state + 712);
-        double* fixdir = (double*)(_state + 720);
-        double* fixobs = (double*)(_state + 744);
-        double* fixstl = (double*)(_state + 768);
-        double* fixtan = (double*)(_state + 792);
-        double* fixtrg = (double*)(_state + 816);
-        double* h = (double*)(_state + 840);
-        double* j2obs = (double*)(_state + 848);
-        double* lt = (double*)(_state + 872);
-        double* lttmp = (double*)(_state + 880);
-        double* normal = (double*)(_state + 888);
-        double* radii = (double*)(_state + 912);
-        double* range = (double*)(_state + 936);
-        double* sep = (double*)(_state + 944);
-        double* srfpt = (double*)(_state + 952);
-        double* srftan = (double*)(_state + 976);
-        double* srfsta = (double*)(_state + 1000);
-        double* srfvec = (double*)(_state + 1048);
-        double* ssbobs = (double*)(_state + 1072);
-        double* ssbtrg = (double*)(_state + 1120);
-        double* stloff = (double*)(_state + 1168);
-        double* tanpt = (double*)(_state + 1192);
-        double* tansta = (double*)(_state + 1216);
-        double* tanst1 = (double*)(_state + 1264);
-        double* tanvec = (double*)(_state + 1312);
-        double* tmppos = (double*)(_state + 1336);
-        double* tol = (double*)(_state + 1360);
-        double* trgepc = (double*)(_state + 1368);
-        double* trgsta = (double*)(_state + 1376);
-        double* xalt = (double*)(_state + 1424);
-        double* xepoch = (double*)(_state + 1432);
-        double* xform = (double*)(_state + 1440);
-        double* xrange = (double*)(_state + 1512);
-        double* xsrfvc = (double*)(_state + 1520);
-        double* zvec = (double*)(_state + 1544);
-        int* handle = (int*)(_state + 1568);
-        int* nrad = (int*)(_state + 1572);
-        int* obscde = (int*)(_state + 1576);
-        int* trgcde = (int*)(_state + 1580);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* corloc = __state + 8;
+        byte* dref = __state + 32;
+        byte* fixref = __state + 64;
+        byte* method = __state + 96;
+        byte* obsrvr = __state + 600;
+        byte* target = __state + 640;
+        double* alt = (double*)(__state + 680);
+        double* dvec = (double*)(__state + 688);
+        double* et = (double*)(__state + 712);
+        double* fixdir = (double*)(__state + 720);
+        double* fixobs = (double*)(__state + 744);
+        double* fixstl = (double*)(__state + 768);
+        double* fixtan = (double*)(__state + 792);
+        double* fixtrg = (double*)(__state + 816);
+        double* h = (double*)(__state + 840);
+        double* j2obs = (double*)(__state + 848);
+        double* lt = (double*)(__state + 872);
+        double* lttmp = (double*)(__state + 880);
+        double* normal = (double*)(__state + 888);
+        double* radii = (double*)(__state + 912);
+        double* range = (double*)(__state + 936);
+        double* sep = (double*)(__state + 944);
+        double* srfpt = (double*)(__state + 952);
+        double* srftan = (double*)(__state + 976);
+        double* srfsta = (double*)(__state + 1000);
+        double* srfvec = (double*)(__state + 1048);
+        double* ssbobs = (double*)(__state + 1072);
+        double* ssbtrg = (double*)(__state + 1120);
+        double* stloff = (double*)(__state + 1168);
+        double* tanpt = (double*)(__state + 1192);
+        double* tansta = (double*)(__state + 1216);
+        double* tanst1 = (double*)(__state + 1264);
+        double* tanvec = (double*)(__state + 1312);
+        double* tmppos = (double*)(__state + 1336);
+        double* tol = (double*)(__state + 1360);
+        double* trgepc = (double*)(__state + 1368);
+        double* trgsta = (double*)(__state + 1376);
+        double* xalt = (double*)(__state + 1424);
+        double* xepoch = (double*)(__state + 1432);
+        double* xform = (double*)(__state + 1440);
+        double* xrange = (double*)(__state + 1512);
+        double* xsrfvc = (double*)(__state + 1520);
+        double* zvec = (double*)(__state + 1544);
+        int* handle = (int*)(__state + 1568);
+        int* nrad = (int*)(__state + 1572);
+        int* obscde = (int*)(__state + 1576);
+        int* trgcde = (int*)(__state + 1580);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 399224 /* "F_TANGPTW" */, 9);
+        _TestUtil.TOPEN(__text + 399224 /* "F_TANGPTW" */, 9);
 
         //
         // --- Case: -----------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 100784 /* "Setup" */, 5);
+        _TestUtil.TCASE(__text + 100784 /* "Setup" */, 5);
 
         //
         // Create default test PCK.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.TSTPCK(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&__i1, 1), Arg(&__i2, 1));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create test SPK.
         //
-        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.TSTSPK(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTSPK(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&__i1, 1), handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // *********************************************************************
         //
@@ -270,10 +270,10 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 399240 /* "Simple case 1: Earth observes Moon, abcorr = NONE. Ray points toward a point 100 km above the Moon's north pole. Use tangent point locus." */, 137);
+        _TestUtil.TCASE(__text + 399240 /* "Simple case 1: Earth observes Moon, abcorr = NONE. Ray points toward a point 100 km above the Moon's north pole. Use tangent point locus." */, 137);
 
-        Assign(method, 500, _text + 218264 /* "Ellipsoid" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 218264 /* "Ellipsoid" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
 
         //
         // Don't use ET = 0.D0 for testing expected results; that time
@@ -281,38 +281,38 @@ public unsafe partial class TSpiceMain
         //
         *et = 31557600.0;
 
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
 
         //
         // Get radii of Moon.
         //
-        _SpiceLib.BODVRD(_text + 5056 /* "MOON" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), nrad, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 5056 /* "MOON" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), nrad, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create target point FIXTRG in the body-fixed frame.
         //
         *h = 100.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), zvec);
-        _SpiceLib.VSCL(Arg(&_d1, radii[2] + *h), zvec, fixtrg);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), zvec);
+        _SpiceLib.VSCL(Arg(&__d1, radii[2] + *h), zvec, fixtrg);
 
         //
         // Compute the state of the target point relative to the observer
         // in the target body-fixed frame, evaluated at the target epoch.
         // Return the state expressed in the J2000 frame.
         //
-        _SpiceLib.SPKCPT(fixtrg, _text + 5056 /* "MOON" */, 4, fixref, 32, et, dref, 32, _text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, trgsta, lt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKCPT(fixtrg, __text + 5056 /* "MOON" */, 4, fixref, 32, et, dref, 32, __text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, trgsta, lt);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(trgsta, dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Convert the ray direction from the J2000 frame to the body-fixed
@@ -325,8 +325,8 @@ public unsafe partial class TSpiceMain
         // Compute the vector from the observer to the tangent point in
         // the body-fixed frame at the target epoch.
         //
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), srfvec, Arg(&_d2, -1.0), srfpt, Arg(&_d3, 1.0), tanpt, fixtan);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), srfvec, Arg(&__d2, -1.0), srfpt, Arg(&__d3, 1.0), tanpt, fixtan);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check angular separation of ray direction and direction
@@ -336,13 +336,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         //
         // Check the position of the tangent point above the surface point.
         //
         _SpiceLib.SURFNM(&radii[0], &radii[1], &radii[2], srfpt, normal);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VSUB(tanpt, srfpt, srftan);
 
@@ -355,14 +355,14 @@ public unsafe partial class TSpiceMain
         //
         *tol = 1E-11;
 
-        _TestUtil.CHCKSD(_text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         //
         // Verify the zenith direction is normal to the ray direction.
         //
         *sep = _SpiceLib.VSEP(normal, fixdir);
 
-        _TestUtil.CHCKSD(_text + 397464 /* "RAY ZENITH SEP" */, 14, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.HALFPI()), tol, ok);
+        _TestUtil.CHCKSD(__text + 397464 /* "RAY ZENITH SEP" */, 14, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.HALFPI()), tol, ok);
 
         //
         // Check the altitude of the tangent point ALT.
@@ -375,15 +375,15 @@ public unsafe partial class TSpiceMain
         //
         *tol = tight * *range;
 
-        _TestUtil.CHCKSD(_text + 257888 /* "ALT" */, 3, alt, _text + 3432 /* "~" */, 1, xalt, tol, ok);
+        _TestUtil.CHCKSD(__text + 257888 /* "ALT" */, 3, alt, __text + 3432 /* "~" */, 1, xalt, tol, ok);
 
         //
         // Get the position of the observer relative to the target center,
         // expressed in the target body-fixed frame. This call works only
         // for the geometric case.
         //
-        _SpiceLib.SPKPOS(obsrvr, 36, et, fixref, 32, _text + 5248 /* "NONE" */, 4, target, 36, fixobs, lt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(obsrvr, 36, et, fixref, 32, __text + 5248 /* "NONE" */, 4, target, 36, fixobs, lt);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check SRFVEC.
@@ -392,7 +392,7 @@ public unsafe partial class TSpiceMain
 
         *tol = 1E-13;
 
-        _TestUtil.CHCKAD(_text + 236272 /* "SRFVEC" */, 6, srfvec, _text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 236272 /* "SRFVEC" */, 6, srfvec, __text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&__i1, 3), tol, ok);
 
         //
         // Check range to the tangent point.
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
 
         *tol = 1E-13;
 
-        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 3440 /* "~/" */, 2, xrange, tol, ok);
+        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 3440 /* "~/" */, 2, xrange, tol, ok);
 
         //
         // Check the target epoch. In this case, it should match ET.
@@ -410,15 +410,15 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 236264 /* "TRGEPC" */, 6, trgepc, _text + 3432 /* "~" */, 1, xepoch, tol, ok);
+        _TestUtil.CHCKSD(__text + 236264 /* "TRGEPC" */, 6, trgepc, __text + 3432 /* "~" */, 1, xepoch, tol, ok);
 
         //
         // --- Case: ----------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 399384 /* "Simple case 2: Phobos observes Mars, abcorr = CN+S. Ray points toward a point 350 km above Mars's north pole. Use tangent point locus." */, 134);
+        _TestUtil.TCASE(__text + 399384 /* "Simple case 2: Phobos observes Mars, abcorr = CN+S. Ray points toward a point 350 km above Mars's north pole. Use tangent point locus." */, 134);
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 136856 /* "Mars" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 136856 /* "Mars" */, 4);
 
         //
         // Don't use ET = 0.D0 for testing expected results; that could hide
@@ -426,38 +426,38 @@ public unsafe partial class TSpiceMain
         //
         *et = 31557600.0;
 
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 368768 /* "Phobos" */, 6);
-        Assign(dref, 32, _text /* "J2000" */, 5);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 368768 /* "Phobos" */, 6);
+        Assign(dref, 32, __text /* "J2000" */, 5);
 
         //
         // Get radii of Mars.
         //
-        _SpiceLib.BODVRD(_text + 5176 /* "MARS" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), nrad, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 5176 /* "MARS" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), nrad, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create target point FIXTRG in the body-fixed frame.
         //
         *h = 350.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), zvec);
-        _SpiceLib.VSCL(Arg(&_d1, radii[2] + *h), zvec, fixtrg);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), zvec);
+        _SpiceLib.VSCL(Arg(&__d1, radii[2] + *h), zvec, fixtrg);
 
         //
         // Compute the state of the target point relative to the observer
         // in the target body-fixed frame, evaluated at the target epoch.
         // Return the state expressed in the J2000 frame.
         //
-        _SpiceLib.SPKCPT(fixtrg, _text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, _text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, trgsta, lt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKCPT(fixtrg, __text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, __text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, trgsta, lt);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(trgsta, dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Convert the ray direction from the J2000 frame to the body-fixed
@@ -470,8 +470,8 @@ public unsafe partial class TSpiceMain
         // Compute the vector from the observer to the tangent point in
         // the body-fixed frame at the target epoch.
         //
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), srfvec, Arg(&_d2, -1.0), srfpt, Arg(&_d3, 1.0), tanpt, fixtan);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), srfvec, Arg(&__d2, -1.0), srfpt, Arg(&__d3, 1.0), tanpt, fixtan);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check angular separation of ray direction and direction
@@ -481,13 +481,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         //
         // Check the position of the tangent point above the surface point.
         //
         _SpiceLib.SURFNM(&radii[0], &radii[1], &radii[2], srfpt, normal);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VSUB(tanpt, srfpt, srftan);
 
@@ -495,7 +495,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         //
         // Verify the zenith direction is normal to the ray direction.
@@ -504,7 +504,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 397464 /* "RAY ZENITH SEP" */, 14, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.HALFPI()), tol, ok);
+        _TestUtil.CHCKSD(__text + 397464 /* "RAY ZENITH SEP" */, 14, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.HALFPI()), tol, ok);
 
         //
         // Check ALT.
@@ -517,7 +517,7 @@ public unsafe partial class TSpiceMain
         //
         *tol = tight * *range;
 
-        _TestUtil.CHCKSD(_text + 257888 /* "ALT" */, 3, alt, _text + 3432 /* "~" */, 1, xalt, tol, ok);
+        _TestUtil.CHCKSD(__text + 257888 /* "ALT" */, 3, alt, __text + 3432 /* "~" */, 1, xalt, tol, ok);
 
         //
         // Prepare to perform a consistency check on SRFVEC. We'll
@@ -543,7 +543,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SPKSSB(obscde, et, dref, 32, ssbobs);
         _SpiceLib.SPKSSB(trgcde, trgepc, dref, 32, ssbtrg);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VSUB(ssbobs, ssbtrg, j2obs);
         _SpiceLib.MXV(xform, j2obs, fixobs);
@@ -558,15 +558,15 @@ public unsafe partial class TSpiceMain
         // Find the aberration-corrected position of the tangent point
         // relative to the observer, expressed in the J2000 frame.
         //
-        _SpiceLib.SPKCPT(tanpt, _text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, _text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, tansta, lt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKCPT(tanpt, __text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, __text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, tansta, lt);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the light time corrected position of the tangent point
         // relative to the observer, expressed in the J2000 frame.
         //
-        _SpiceLib.SPKCPT(tanpt, _text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, _text + 158376 /* "TARGET" */, 6, _text + 141656 /* "CN" */, 2, obsrvr, 36, tanst1, lttmp);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKCPT(tanpt, __text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, __text + 158376 /* "TARGET" */, 6, __text + 141656 /* "CN" */, 2, obsrvr, 36, tanst1, lttmp);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the stellar aberration offset of the tangent point,
@@ -589,7 +589,7 @@ public unsafe partial class TSpiceMain
         //
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 236272 /* "SRFVEC" */, 6, srfvec, _text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 236272 /* "SRFVEC" */, 6, srfvec, __text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&__i1, 3), tol, ok);
 
         //
         // Check range to the tangent point using the tangent point state.
@@ -598,7 +598,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 3440 /* "~/" */, 2, xrange, tol, ok);
+        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 3440 /* "~/" */, 2, xrange, tol, ok);
 
         //
         // Check the target epoch using the tangent point state.
@@ -609,7 +609,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 236264 /* "TRGEPC" */, 6, trgepc, _text + 3432 /* "~" */, 1, xepoch, tol, ok);
+        _TestUtil.CHCKSD(__text + 236264 /* "TRGEPC" */, 6, trgepc, __text + 3432 /* "~" */, 1, xepoch, tol, ok);
 
         //
         // Compute the angular separation of the observer-tangent point
@@ -621,15 +621,15 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 397952 /* "TANSTA-DVEC SEP" */, 15, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397952 /* "TANSTA-DVEC SEP" */, 15, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         //
         // --- Case: -----------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 399520 /* "Simple case 3: Phobos observes Mars, abcorr = XCN+S. Ray points toward a point 350 km above Mars's north pole. Use surface point locus." */, 135);
+        _TestUtil.TCASE(__text + 399520 /* "Simple case 3: Phobos observes Mars, abcorr = XCN+S. Ray points toward a point 350 km above Mars's north pole. Use surface point locus." */, 135);
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 136856 /* "Mars" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 136856 /* "Mars" */, 4);
 
         //
         // Don't use ET = 0.D0 for testing expected results; that could hide
@@ -637,38 +637,38 @@ public unsafe partial class TSpiceMain
         //
         *et = 31557600.0;
 
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(abcorr, 5, _text + 141680 /* "XCN+S" */, 5);
-        Assign(corloc, 20, _text + 397624 /* "SURFACE POINT" */, 13);
-        Assign(obsrvr, 36, _text + 368768 /* "Phobos" */, 6);
-        Assign(dref, 32, _text /* "J2000" */, 5);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(abcorr, 5, __text + 141680 /* "XCN+S" */, 5);
+        Assign(corloc, 20, __text + 397624 /* "SURFACE POINT" */, 13);
+        Assign(obsrvr, 36, __text + 368768 /* "Phobos" */, 6);
+        Assign(dref, 32, __text /* "J2000" */, 5);
 
         //
         // Get radii of Mars.
         //
-        _SpiceLib.BODVRD(_text + 5176 /* "MARS" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), nrad, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 5176 /* "MARS" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), nrad, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create target point FIXTRG in the body-fixed frame.
         //
         *h = 350.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), zvec);
-        _SpiceLib.VSCL(Arg(&_d1, radii[2] + *h), zvec, fixtrg);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), zvec);
+        _SpiceLib.VSCL(Arg(&__d1, radii[2] + *h), zvec, fixtrg);
 
         //
         // Compute the state of the target point relative to the observer
         // in the target body-fixed frame, evaluated at the target epoch.
         // Return the state expressed in the J2000 frame.
         //
-        _SpiceLib.SPKCPT(fixtrg, _text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, _text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, trgsta, lt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKCPT(fixtrg, __text + 5176 /* "MARS" */, 4, fixref, 32, et, dref, 32, __text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, trgsta, lt);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(trgsta, dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Convert the ray direction from the J2000 frame to the body-fixed
@@ -681,8 +681,8 @@ public unsafe partial class TSpiceMain
         // Compute the vector from the observer to the tangent point in
         // the body-fixed frame at the target epoch.
         //
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), srfvec, Arg(&_d2, -1.0), srfpt, Arg(&_d3, 1.0), tanpt, fixtan);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), srfvec, Arg(&__d2, -1.0), srfpt, Arg(&__d3, 1.0), tanpt, fixtan);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check angular separation of ray direction and direction
@@ -692,13 +692,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         //
         // Check the position of the tangent point above the surface point.
         //
         _SpiceLib.SURFNM(&radii[0], &radii[1], &radii[2], srfpt, normal);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VSUB(tanpt, srfpt, srftan);
 
@@ -706,7 +706,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         //
         // Verify the zenith direction is normal to the ray direction.
@@ -715,7 +715,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 397464 /* "RAY ZENITH SEP" */, 14, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.HALFPI()), tol, ok);
+        _TestUtil.CHCKSD(__text + 397464 /* "RAY ZENITH SEP" */, 14, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.HALFPI()), tol, ok);
 
         //
         // Check ALT.
@@ -724,7 +724,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight * *range;
 
-        _TestUtil.CHCKSD(_text + 257888 /* "ALT" */, 3, alt, _text + 3432 /* "~" */, 1, xalt, tol, ok);
+        _TestUtil.CHCKSD(__text + 257888 /* "ALT" */, 3, alt, __text + 3432 /* "~" */, 1, xalt, tol, ok);
 
         //
         // Check SRFVEC. In order to compute an expected vector, we can
@@ -734,8 +734,8 @@ public unsafe partial class TSpiceMain
         // relative to the observer, expressed in the target body-fixed
         // frame.
         //
-        _SpiceLib.SPKCPT(srfpt, _text + 5176 /* "MARS" */, 4, fixref, 32, et, fixref, 32, _text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, srfsta, lt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKCPT(srfpt, __text + 5176 /* "MARS" */, 4, fixref, 32, et, fixref, 32, __text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, srfsta, lt);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(srfsta, xsrfvc);
 
@@ -745,7 +745,7 @@ public unsafe partial class TSpiceMain
         //
         *tol = 2E-12;
 
-        _TestUtil.CHCKAD(_text + 236272 /* "SRFVEC" */, 6, srfvec, _text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 236272 /* "SRFVEC" */, 6, srfvec, __text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&__i1, 3), tol, ok);
 
         //
         // Compute the position of the observer relative to the target
@@ -760,7 +760,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 3440 /* "~/" */, 2, xrange, tol, ok);
+        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 3440 /* "~/" */, 2, xrange, tol, ok);
 
         //
         // Check the target epoch.
@@ -769,7 +769,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 236264 /* "TRGEPC" */, 6, trgepc, _text + 3432 /* "~" */, 1, xepoch, tol, ok);
+        _TestUtil.CHCKSD(__text + 236264 /* "TRGEPC" */, 6, trgepc, __text + 3432 /* "~" */, 1, xepoch, tol, ok);
 
         //
         // Compute the angular separation of the observer-tangent point
@@ -782,7 +782,7 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 397952 /* "TANSTA-DVEC SEP" */, 15, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(__text + 397952 /* "TANSTA-DVEC SEP" */, 15, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
 
         // *********************************************************************
         //
@@ -793,33 +793,33 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -----------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 399656 /* "Invalid aberration correction locus." */, 36);
+        _TestUtil.TCASE(__text + 399656 /* "Invalid aberration correction locus." */, 36);
 
-        Assign(corloc, 20, _text + 5376 /* "XYZ" */, 3);
+        Assign(corloc, 20, __text + 5376 /* "XYZ" */, 3);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case: -----------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
 
         _SpiceLib.KCLEAR();
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(handle);
-            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //

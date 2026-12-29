@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_BGODAS()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        int* next = (int*)(_state + 0);
-        int* pass1 = (int*)(_state + 40);
-        int* prev = (int*)(_state + 16);
-        int* recsiz = (int*)(_state + 28);
+        byte* __state = _stateMemory.Allocate(48);
+        int* next = (int*)(__state + 0);
+        int* pass1 = (int*)(__state + 40);
+        int* prev = (int*)(__state + 16);
+        int* recsiz = (int*)(__state + 28);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
@@ -48,8 +48,8 @@ public unsafe partial class TSpiceMain
         recsiz[0] = 1024;
         recsiz[1] = 128;
         recsiz[2] = 256;
-        _state_T_BGODAS = _state;
-        return _state;
+        _state_T_BGODAS = __state;
+        return __state;
     }
 
     // $Procedure T_BGODAS ( BINGO: Process DAS files to alternate BFFs )
@@ -221,7 +221,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwc = 1024;
         const int nwi = 256;
         const int rngloc = 3;
@@ -230,52 +230,52 @@ public unsafe partial class TSpiceMain
         const int dp = 2;
         const int nwd = 128;
         const int @int = 3;
-        byte* _state = _state_T_BGODAS;
-        if (_state == null)
+        byte* __state = _state_T_BGODAS;
+        if (__state == null)
         {
-            _state = _load_T_BGODAS();
+            __state = _load_T_BGODAS();
         }
-        int* next = (int*)(_state + 0);
-        int* natbff = (int*)(_state + 12);
-        int* prev = (int*)(_state + 16);
-        int* recsiz = (int*)(_state + 28);
-        int* pass1 = (int*)(_state + 40);
-        byte* _locals = _region.Start + 28864;
+        int* next = (int*)(__state + 0);
+        int* natbff = (int*)(__state + 12);
+        int* prev = (int*)(__state + 16);
+        int* recsiz = (int*)(__state + 28);
+        int* pass1 = (int*)(__state + 40);
+        byte* __locals = _region.Start + 28864;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4232];
+            __locals = __onStack;
         }
-        byte* datac = _locals + 3132;
-        byte* ftype = _locals + 4156;
-        byte* idword = _locals + 4160;
-        byte* ifname = _locals + 4168;
-        double* datad = (double*)_locals;
+        byte* datac = __locals + 3132;
+        byte* ftype = __locals + 4156;
+        byte* idword = __locals + 4160;
+        byte* ifname = __locals + 4168;
+        double* datad = (double*)__locals;
         int cltype = 0;
         int clsize = 0;
-        int* datai = (int*)(_locals + 1024);
+        int* datai = (int*)(__locals + 1024);
         int dirloc = 0;
-        int* dirrec = (int*)(_locals + 2048);
+        int* dirrec = (int*)(__locals + 2048);
         int free = 0;
-        int* hiaddr = (int*)(_locals + 3072);
+        int* hiaddr = (int*)(__locals + 3072);
         int i = 0;
         int ihan = 0;
         int j = 0;
-        int* lastla = (int*)(_locals + 3084);
-        int* lastrc = (int*)(_locals + 3096);
-        int* lastwd = (int*)(_locals + 3108);
+        int* lastla = (int*)(__locals + 3084);
+        int* lastrc = (int*)(__locals + 3096);
+        int* lastwd = (int*)(__locals + 3108);
         int loc = 0;
         int fwdptr = 0;
         int ohan = 0;
-        int* mxaddr = (int*)(_locals + 3120);
+        int* mxaddr = (int*)(__locals + 3120);
         int ncc = 0;
         int ncr = 0;
         int nrc = 0;
         int nrr = 0;
         int recno = 0;
         int unit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int obff_value = *obff;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -287,7 +287,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 628040 /* "T_BGODAS" */, 8);
+        _SpiceLib.CHKIN(__text + 628040 /* "T_BGODAS" */, 8);
 
         if (pass1_value != 0)
         {
@@ -299,7 +299,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+                _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
                 *pass1 = pass1_value;
                 return;
             }
@@ -314,7 +314,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+            _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
             *pass1 = pass1_value;
             return;
         }
@@ -338,18 +338,18 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+            _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
             *pass1 = pass1_value;
             return;
         }
 
         _SpiceLib.DASONW(oname, oname_len, ftype, 4, ifname, 60, &ncr, &ohan);
 
-        _SpiceLib.ZZDDHHLU(&ohan, _text + 103696 /* "DAS" */, 3, Arg(&_i1, 1), &unit);
+        _SpiceLib.ZZDDHHLU(&ohan, __text + 103696 /* "DAS" */, 3, Arg(&__i1, 1), &unit);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+            _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
             *pass1 = pass1_value;
             return;
         }
@@ -370,26 +370,26 @@ public unsafe partial class TSpiceMain
             // This is a non-native write. We always add the FTP
             // string to the output file record.
             //
-            T_DASWFR(&unit, obff, idword, 8, ifname, 60, &nrr, &nrc, &ncr, &ncc, Arg(&_i1, 1));
+            T_DASWFR(&unit, obff, idword, 8, ifname, 60, &nrr, &nrc, &ncr, &ncc, Arg(&__i1, 1));
             obff_value = *obff;
         }
 
         //
         // Transfer any reserved records and the comment area.
         //
-        int _last1 = nrr;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nrr;
+        for (i = 1; i <= __last1; i += 1)
         {
             recno = i + 1;
-            _SpiceLib.DASRRC(&ihan, &recno, Arg(&_i1, 1), Arg(&_i2, nwc), datac, 1024);
+            _SpiceLib.DASRRC(&ihan, &recno, Arg(&__i1, 1), Arg(&__i2, nwc), datac, 1024);
             _SpiceLib.DASWRC(&ohan, &recno, datac, 1024);
         }
 
-        int _last2 = ncr;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = ncr;
+        for (i = 1; i <= __last2; i += 1)
         {
             recno = i + nrr + 1;
-            _SpiceLib.DASRRC(&ihan, &recno, Arg(&_i1, 1), Arg(&_i2, nwc), datac, 1024);
+            _SpiceLib.DASRRC(&ihan, &recno, Arg(&__i1, 1), Arg(&__i2, nwc), datac, 1024);
             _SpiceLib.DASWRC(&ohan, &recno, datac, 1024);
         }
 
@@ -404,11 +404,11 @@ public unsafe partial class TSpiceMain
             // Read the current directory record; extract the forward pointer,
             // data address ranges, and first cluster descriptor.
             //
-            _SpiceLib.DASRRI(&ihan, &dirloc, Arg(&_i1, 1), Arg(&_i2, nwi), dirrec);
+            _SpiceLib.DASRRI(&ihan, &dirloc, Arg(&__i1, 1), Arg(&__i2, nwi), dirrec);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+                _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
                 *pass1 = pass1_value;
                 return;
             }
@@ -456,14 +456,14 @@ public unsafe partial class TSpiceMain
                 //
                 // This is the non-native output case.
                 //
-                _T_XLTFWI_core(dirrec, Arg(&_i1, nwi), obff, datac, 1024);
+                _T_XLTFWI_core(dirrec, Arg(&__i1, nwi), obff, datac, 1024);
                 obff_value = *obff;
-                _SpiceLib.DASIOC(_text + 103928 /* "WRITE" */, 5, &unit, &dirloc, datac, 1024);
+                _SpiceLib.DASIOC(__text + 103928 /* "WRITE" */, 5, &unit, &dirloc, datac, 1024);
             }
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+                _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
                 *pass1 = pass1_value;
                 return;
             }
@@ -477,20 +477,20 @@ public unsafe partial class TSpiceMain
 
             while ((hiaddr[0] < mxaddr[0]) || (hiaddr[1] < mxaddr[1]) || (hiaddr[2] < mxaddr[2]))
             {
-                int _last4 = clsize;
-                for (i = 1; i <= _last4; i += 1)
+                int __last4 = clsize;
+                for (i = 1; i <= __last4; i += 1)
                 {
                     if (cltype == chr)
                     {
                         //
                         // Character records are written as is.
                         //
-                        _SpiceLib.DASRRC(&ihan, &recno, Arg(&_i1, 1), Arg(&_i2, nwc), datac, 1024);
+                        _SpiceLib.DASRRC(&ihan, &recno, Arg(&__i1, 1), Arg(&__i2, nwc), datac, 1024);
                         _SpiceLib.DASWRC(&ohan, &recno, datac, 1024);
                     }
                     else if (cltype == dp)
                     {
-                        _SpiceLib.DASRRD(&ihan, &recno, Arg(&_i1, 1), Arg(&_i2, nwd), datad);
+                        _SpiceLib.DASRRD(&ihan, &recno, Arg(&__i1, 1), Arg(&__i2, nwd), datad);
 
                         if (obff_value == natbff_value)
                         {
@@ -507,14 +507,14 @@ public unsafe partial class TSpiceMain
                             // format. The result is stored in a character
                             // string.
                             //
-                            _T_XLTFWD_core(datad, Arg(&_i1, nwd), obff, datac, 1024);
+                            _T_XLTFWD_core(datad, Arg(&__i1, nwd), obff, datac, 1024);
                             obff_value = *obff;
-                            _SpiceLib.DASIOC(_text + 103928 /* "WRITE" */, 5, &unit, &recno, datac, 1024);
+                            _SpiceLib.DASIOC(__text + 103928 /* "WRITE" */, 5, &unit, &recno, datac, 1024);
                         }
                     }
                     else if (cltype == @int)
                     {
-                        _SpiceLib.DASRRI(&ihan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), datai);
+                        _SpiceLib.DASRRI(&ihan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), datai);
 
                         if (obff_value == natbff_value)
                         {
@@ -522,9 +522,9 @@ public unsafe partial class TSpiceMain
                         }
                         else
                         {
-                            _T_XLTFWI_core(datai, Arg(&_i1, nwi), obff, datac, 1024);
+                            _T_XLTFWI_core(datai, Arg(&__i1, nwi), obff, datac, 1024);
                             obff_value = *obff;
-                            _SpiceLib.DASIOC(_text + 103928 /* "WRITE" */, 5, &unit, &recno, datac, 1024);
+                            _SpiceLib.DASIOC(__text + 103928 /* "WRITE" */, 5, &unit, &recno, datac, 1024);
                         }
                     }
                     else
@@ -533,12 +533,12 @@ public unsafe partial class TSpiceMain
                         // We found a "new" data type code. The input file is
                         // probably corrupted.
                         //
-                        _SpiceLib.SETMSG(_text + 628056 /* "In DAS file #; directory record having record number # contains cluster type of #. The valid range is 1-3." */, 106);
-                        _SpiceLib.ERRHAN(_text + 1000 /* "#" */, 1, &ihan);
-                        _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &dirloc);
-                        _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &cltype);
-                        _SpiceLib.SIGERR(_text + 628168 /* "SPICE(DASBADDIRECTORY)" */, 22);
-                        _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+                        _SpiceLib.SETMSG(__text + 628056 /* "In DAS file #; directory record having record number # contains cluster type of #. The valid range is 1-3." */, 106);
+                        _SpiceLib.ERRHAN(__text + 1000 /* "#" */, 1, &ihan);
+                        _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &dirloc);
+                        _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &cltype);
+                        _SpiceLib.SIGERR(__text + 628168 /* "SPICE(DASBADDIRECTORY)" */, 22);
+                        _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
                         *pass1 = pass1_value;
                         return;
                     }
@@ -606,14 +606,14 @@ public unsafe partial class TSpiceMain
         //
         // We're done with the output DAS logical unit. Unlock it.
         //
-        _SpiceLib.ZZDDHUNL(&ohan, _text + 103696 /* "DAS" */, 3);
+        _SpiceLib.ZZDDHUNL(&ohan, __text + 103696 /* "DAS" */, 3);
 
         //
         // We're done with the input file.
         //
         _SpiceLib.DASCLS(&ihan);
 
-        _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
+        _SpiceLib.CHKOUT(__text + 628040 /* "T_BGODAS" */, 8);
         *pass1 = pass1_value;
         return;
     }
@@ -622,14 +622,14 @@ public unsafe partial class TSpiceMain
     private void _T_BGODAS_scoped(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
         // T_BGODAS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_BGODAS_core(iname, iname_len, oname, oname_len, obff);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

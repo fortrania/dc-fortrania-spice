@@ -194,14 +194,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int nptr = 0;
         int nval = 0;
         int locsym = 0;
         int locval = 0;
         int dimval = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -212,7 +212,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 132264 /* "SYDELC" */, 6);
+            CHKIN(__text + 132264 /* "SYDELC" */, 6);
         }
 
         //
@@ -233,20 +233,20 @@ public unsafe partial class SpiceLib
         //
         if (locsym > 0)
         {
-            locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+            locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
             dimval = tabptr[locsym + 5];
 
-            REMLAC(Arg(&_i1, 1), &locsym, tabsym + 6 * tabsym_len, tabsym_len, &nsym);
+            REMLAC(Arg(&__i1, 1), &locsym, tabsym + 6 * tabsym_len, tabsym_len, &nsym);
             SCARDC(&nsym, tabsym, tabsym_len);
 
-            REMLAI(Arg(&_i1, 1), &locsym, &tabptr[6], &nptr);
+            REMLAI(Arg(&__i1, 1), &locsym, &tabptr[6], &nptr);
             SCARDI(&nptr, tabptr);
 
             REMLAC(&dimval, &locval, tabval + 6 * tabval_len, tabval_len, &nval);
             SCARDC(&nval, tabval, tabval_len);
         }
 
-        CHKOUT(_text + 132264 /* "SYDELC" */, 6);
+        CHKOUT(__text + 132264 /* "SYDELC" */, 6);
         return;
     }
 }

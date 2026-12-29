@@ -332,7 +332,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxtrm = 25;
         const int mindsz = 71;
         const int sidlen = 40;
@@ -340,13 +340,13 @@ public unsafe partial class SpiceLib
         const int lprint = 126;
         const int dtype = 21;
         const int dirsiz = 100;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        double* descr = (double*)_locals;
+        double* descr = (double*)__locals;
         double prvepc = 0;
         int chrcod = 0;
         int i = 0;
@@ -356,8 +356,8 @@ public unsafe partial class SpiceLib
         int maxdim = 0;
         int maxdsz = 0;
         int refcod = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int dlsize_value = *dlsize;
@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 125232 /* "SPKW21" */, 6);
+        _CHKIN_core(__text + 125232 /* "SPKW21" */, 6);
 
         //
         // Make sure the difference line size is within limits.
@@ -379,23 +379,23 @@ public unsafe partial class SpiceLib
 
         if (dlsize_value > maxdsz)
         {
-            SETMSG(_text + 125240 /* "The input difference line size is #, while the maximum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 167);
-            _ERRINT_core(_text + 992 /* "#" */, 1, dlsize);
+            SETMSG(__text + 125240 /* "The input difference line size is #, while the maximum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 167);
+            _ERRINT_core(__text + 992 /* "#" */, 1, dlsize);
             dlsize_value = *dlsize;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &maxdsz);
-            SIGERR(_text + 113680 /* "SPICE(DIFFLINETOOLARGE)" */, 23);
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &maxdsz);
+            SIGERR(__text + 113680 /* "SPICE(DIFFLINETOOLARGE)" */, 23);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
         if (dlsize_value < mindsz)
         {
-            SETMSG(_text + 125408 /* "The input difference line size is #, while the minimum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 167);
-            _ERRINT_core(_text + 992 /* "#" */, 1, dlsize);
+            SETMSG(__text + 125408 /* "The input difference line size is #, while the minimum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 167);
+            _ERRINT_core(__text + 992 /* "#" */, 1, dlsize);
             dlsize_value = *dlsize;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mindsz));
-            SIGERR(_text + 125576 /* "SPICE(DIFFLINETOOSMALL)" */, 23);
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mindsz));
+            SIGERR(__text + 125576 /* "SPICE(DIFFLINETOOSMALL)" */, 23);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
@@ -406,10 +406,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
@@ -418,9 +418,9 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
@@ -428,16 +428,16 @@ public unsafe partial class SpiceLib
         // Now check that all the characters in the segment identifier
         // can be printed.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             chrcod = (int)(segid + i - 1)[0];
 
             if ((chrcod < fprint) || (chrcod > lprint))
             {
-                SETMSG(_text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+                SETMSG(__text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
                 return;
             }
         }
@@ -447,11 +447,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 1)
         {
-            SETMSG(_text + 120840 /* "The difference line count was #; the count must be at least one." */, 64);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 120840 /* "The difference line count was #; the count must be at least one." */, 64);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
@@ -461,11 +461,11 @@ public unsafe partial class SpiceLib
         //
         if (*first > *last)
         {
-            SETMSG(_text + 90160 /* "The segment start time: # is greater than the segment end time: #" */, 65);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            SETMSG(__text + 90160 /* "The segment start time: # is greater than the segment end time: #" */, 65);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
@@ -474,17 +474,17 @@ public unsafe partial class SpiceLib
         //
         prvepc = epochs[0];
 
-        int _last2 = n_value;
-        for (i = 2; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 2; i <= __last2; i += 1)
         {
             if (epochs[i - 1] <= prvepc)
             {
-                SETMSG(_text + 120984 /* "EPOCH # having index # is not greater than its predecessor #." */, 61);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[i - 1 - 1]);
-                SIGERR(_text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
-                _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+                SETMSG(__text + 120984 /* "EPOCH # having index # is not greater than its predecessor #." */, 61);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[i - 1 - 1]);
+                SIGERR(__text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
+                _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
                 return;
             }
 
@@ -498,11 +498,11 @@ public unsafe partial class SpiceLib
         //
         if (epochs[n_value - 1] < *last)
         {
-            SETMSG(_text + 125600 /* "Segment has coverage gap: segment end time # follows last epoch #." */, 66);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[n_value - 1]);
-            SIGERR(_text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            SETMSG(__text + 125600 /* "Segment has coverage gap: segment end time # follows last epoch #." */, 66);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[n_value - 1]);
+            SIGERR(__text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
@@ -512,8 +512,8 @@ public unsafe partial class SpiceLib
         maxdim = (dlsize_value - 11) / 4;
         kqmloc = (4 * maxdim) + 8;
 
-        int _last3 = n_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Check only the first KQMAX1-2 elements of the step size
@@ -521,16 +521,16 @@ public unsafe partial class SpiceLib
             //
             kqmax1 = Nint(dlines[kqmloc + (i - 1) * (dlsize_value) - 1]);
 
-            int _last4 = kqmax1 - 1;
-            for (j = 2; j <= _last4; j += 1)
+            int __last4 = kqmax1 - 1;
+            for (j = 2; j <= __last4; j += 1)
             {
                 if (dlines[j + (i - 1) * (dlsize_value) - 1] == 0.0)
                 {
-                    SETMSG(_text + 125672 /* "Step size was zero at step size vector index # within difference line #." */, 72);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, j - 1));
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    SIGERR(_text + 113768 /* "SPICE(ZEROSTEP)" */, 15);
-                    _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+                    SETMSG(__text + 125672 /* "Step size was zero at step size vector index # within difference line #." */, 72);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, j - 1));
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    SIGERR(__text + 113768 /* "SPICE(ZEROSTEP)" */, 15);
+                    _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
                     return;
                 }
             }
@@ -541,7 +541,7 @@ public unsafe partial class SpiceLib
         //
         // Create the segment descriptor.
         //
-        _SPKPDS_core(body, center, frame, frame_len, Arg(&_i1, dtype), first, last, descr);
+        _SPKPDS_core(body, center, frame, frame_len, Arg(&__i1, dtype), first, last, descr);
 
         //
         // Begin a new segment.
@@ -550,7 +550,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+            _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
             return;
         }
 
@@ -586,18 +586,18 @@ public unsafe partial class SpiceLib
         //    +-----------------------+
         //
 
-        DAFADA(dlines, Arg(&_i1, n_value * dlsize_value));
+        DAFADA(dlines, Arg(&__i1, n_value * dlsize_value));
         DAFADA(epochs, n);
         n_value = *n;
 
-        int _last5 = n_value / dirsiz;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = n_value / dirsiz;
+        for (i = 1; i <= __last5; i += 1)
         {
-            DAFADA(&epochs[dirsiz * i - 1], Arg(&_i1, 1));
+            DAFADA(&epochs[dirsiz * i - 1], Arg(&__i1, 1));
         }
 
-        DAFADA(Arg(&_d1, (double)maxdim), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)n_value), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)maxdim), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)n_value), Arg(&__i1, 1));
 
         //
         // As long as nothing went wrong, end the segment.
@@ -607,7 +607,7 @@ public unsafe partial class SpiceLib
             DAFENA();
         }
 
-        _CHKOUT_core(_text + 125232 /* "SPKW21" */, 6);
+        _CHKOUT_core(__text + 125232 /* "SPKW21" */, 6);
         return;
     }
 
@@ -615,14 +615,14 @@ public unsafe partial class SpiceLib
     private void _SPKW21_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* n, int* dlsize, double* dlines, double* epochs)
     {
         // SPKW21 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW21_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, n, dlsize, dlines, epochs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

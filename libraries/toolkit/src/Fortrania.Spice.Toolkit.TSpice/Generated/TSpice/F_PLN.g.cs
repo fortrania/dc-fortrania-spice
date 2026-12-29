@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PLN()
     {
-        byte* _state = _stateMemory.Allocate(320);
-        double* normal = (double*)(_state + 80);
-        double* @const = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(320);
+        double* normal = (double*)(__state + 80);
+        double* @const = (double*)(__state + 0);
         normal[0] = 1.0;
         normal[4] = 1.0;
         normal[8] = 1.0;
@@ -69,8 +69,8 @@ public unsafe partial class TSpiceMain
         @const[7] = 1E-10;
         @const[8] = 1E-20;
         @const[9] = -1.0;
-        _state_F_PLN = _state;
-        return _state;
+        _state_F_PLN = __state;
+        return __state;
     }
 
     // $Procedure F_PLN ( SPICE plane constructor/decomposition tests )
@@ -215,69 +215,69 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numcas = 10;
         const double limit = 1E-12;
-        byte* _state = _state_F_PLN;
-        if (_state == null)
+        byte* __state = _state_F_PLN;
+        if (__state == null)
         {
-            _state = _load_F_PLN();
+            __state = _load_F_PLN();
         }
-        double* @const = (double*)(_state + 0);
-        double* normal = (double*)(_state + 80);
-        byte* _locals = _region.Start + 1024;
+        double* @const = (double*)(__state + 0);
+        double* normal = (double*)(__state + 80);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[416];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[416];
+            __locals = __onStack;
         }
-        byte* title = _locals + 176;
+        byte* title = __locals + 176;
         double con = 0;
         double dist = 0;
-        double* nhat = (double*)_locals;
+        double* nhat = (double*)__locals;
         double nmag = 0;
-        double* norm = (double*)(_locals + 24);
-        double* plane = (double*)(_locals + 48);
-        double* point = (double*)(_locals + 80);
-        double* point2 = (double*)(_locals + 104);
+        double* norm = (double*)(__locals + 24);
+        double* plane = (double*)(__locals + 48);
+        double* point = (double*)(__locals + 80);
+        double* point2 = (double*)(__locals + 104);
         double sclcon = 0;
         double sep = 0;
-        double* v1 = (double*)(_locals + 128);
-        double* v2 = (double*)(_locals + 152);
+        double* v1 = (double*)(__locals + 128);
+        double* v2 = (double*)(__locals + 152);
         int @case = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 271592 /* "F_PLN" */, 5);
+        _TestUtil.TOPEN(__text + 271592 /* "F_PLN" */, 5);
 
         for (@case = 1; @case <= numcas; @case += 1)
         {
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 271600 /* "Pass a plane around and see if it comes back unchanged; case #." */, 63);
+            Assign(title, 240, __text + 271600 /* "Pass a plane around and see if it comes back unchanged; case #." */, 63);
 
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &@case, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &@case, title, 240);
             _TestUtil.TCASE(title, 240);
 
             _SpiceLib.NVC2PL(&normal[@case * 3 - 3], &@const[@case - 1], plane);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // The stored constant must be non-negative.
             //
             _SpiceLib.PL2NVC(plane, norm, &con);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSD_core(_text + 271664 /* "CON" */, 3, &con, _text + 104224 /* ">=" */, 2, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 271664 /* "CON" */, 3, &con, __text + 104224 /* ">=" */, 2, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
             _SpiceLib.PL2PSV(plane, point, v1, v2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // The returned point should be the closest one to the origin.
@@ -291,12 +291,12 @@ public unsafe partial class TSpiceMain
             // we'll blow away the accuracy of POINT.
             //
             _SpiceLib.UNORM(&normal[@case * 3 - 3], nhat, &nmag);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             sclcon = @const[@case - 1] / nmag;
 
-            _SpiceLib.VLCOM3(Arg(&_d1, 1000.0 * sclcon), v1, Arg(&_d2, 1000.0 * sclcon), v2, Arg(&_d3, 1.0), point, point2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VLCOM3(Arg(&__d1, 1000.0 * sclcon), v1, Arg(&__d2, 1000.0 * sclcon), v2, Arg(&__d3, 1.0), point, point2);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.VEQU(point2, point);
 
@@ -305,25 +305,25 @@ public unsafe partial class TSpiceMain
             //
             if (dist != 0.0)
             {
-                _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 3440 /* "~/" */, 2, Arg(&_d1, Math.Abs(sclcon)), Arg(&_d2, limit), ok);
+                _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 3440 /* "~/" */, 2, Arg(&__d1, Math.Abs(sclcon)), Arg(&__d2, limit), ok);
             }
 
             //
             // Ok, keep going.
             //
             _SpiceLib.PSV2PL(point, v1, v2, plane);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // The stored constant must be non-negative.
             //
             _SpiceLib.PL2NVC(plane, norm, &con);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSD_core(_text + 271664 /* "CON" */, 3, &con, _text + 104224 /* ">=" */, 2, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 271664 /* "CON" */, 3, &con, __text + 104224 /* ">=" */, 2, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
             _SpiceLib.PL2NVP(plane, norm, point);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // The returned point should be the closest one to the origin.
@@ -333,24 +333,24 @@ public unsafe partial class TSpiceMain
 
             if (dist != 0.0)
             {
-                _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 3440 /* "~/" */, 2, Arg(&_d1, Math.Abs(sclcon)), Arg(&_d2, limit), ok);
+                _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 3440 /* "~/" */, 2, Arg(&__d1, Math.Abs(sclcon)), Arg(&__d2, limit), ok);
             }
 
             _SpiceLib.NVP2PL(norm, point, plane);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.PL2NVC(plane, norm, &con);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // CON must be non-negative.
             //
-            _TestUtil._CHCKSD_core(_text + 271664 /* "CON" */, 3, &con, _text + 104224 /* ">=" */, 2, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 271664 /* "CON" */, 3, &con, __text + 104224 /* ">=" */, 2, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
             //
             // The unit normal must be pretty close in length to 1.
             //
-            _TestUtil._CHCKSD_core(_text + 271672 /* "||NORMAL||" */, 10, Arg(&_d1, _SpiceLib.VNORM(normal)), _text + 3432 /* "~" */, 1, Arg(&_d2, 1.0), Arg(&_d3, limit), ok);
+            _TestUtil._CHCKSD_core(__text + 271672 /* "||NORMAL||" */, 10, Arg(&__d1, _SpiceLib.VNORM(normal)), __text + 3432 /* "~" */, 1, Arg(&__d2, 1.0), Arg(&__d3, limit), ok);
 
             //
             // Check out the relative error in the plane constant and the
@@ -359,13 +359,13 @@ public unsafe partial class TSpiceMain
             sep = _SpiceLib.VSEP(norm, nhat);
             if (@const[@case - 1] >= 0.0)
             {
-                _TestUtil._CHCKSD_core(_text + 271664 /* "CON" */, 3, &con, _text + 3440 /* "~/" */, 2, &sclcon, Arg(&_d1, limit), ok);
-                _TestUtil._CHCKSD_core(_text + 271688 /* "SEP" */, 3, &sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, limit), ok);
+                _TestUtil._CHCKSD_core(__text + 271664 /* "CON" */, 3, &con, __text + 3440 /* "~/" */, 2, &sclcon, Arg(&__d1, limit), ok);
+                _TestUtil._CHCKSD_core(__text + 271688 /* "SEP" */, 3, &sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, limit), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(_text + 271696 /* "-CON" */, 4, Arg(&_d1, -con), _text + 3440 /* "~/" */, 2, &sclcon, Arg(&_d2, limit), ok);
-                _TestUtil._CHCKSD_core(_text + 271688 /* "SEP" */, 3, &sep, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, limit), ok);
+                _TestUtil._CHCKSD_core(__text + 271696 /* "-CON" */, 4, Arg(&__d1, -con), __text + 3440 /* "~/" */, 2, &sclcon, Arg(&__d2, limit), ok);
+                _TestUtil._CHCKSD_core(__text + 271688 /* "SEP" */, 3, &sep, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, limit), ok);
             }
         }
 
@@ -375,30 +375,30 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 271704 /* "NVC2PL:  pass in zero normal vector" */, 35);
+        _TestUtil.TCASE(__text + 271704 /* "NVC2PL:  pass in zero normal vector" */, 35);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), norm);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), norm);
 
-        _SpiceLib.NVC2PL(norm, Arg(&_d1, 0.0), plane);
+        _SpiceLib.NVC2PL(norm, Arg(&__d1, 0.0), plane);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 271744 /* "NVP2PL:  pass in zero normal vector" */, 35);
+        _TestUtil.TCASE(__text + 271744 /* "NVP2PL:  pass in zero normal vector" */, 35);
 
         _SpiceLib.NVP2PL(norm, point, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 271784 /* "PSV2PL error case:  dependent spanning vectors." */, 47);
+        _TestUtil.TCASE(__text + 271784 /* "PSV2PL error case:  dependent spanning vectors." */, 47);
 
         _SpiceLib.PSV2PL(point, v1, v1, plane);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
 
         //
         // Close out the test family.
@@ -411,14 +411,14 @@ public unsafe partial class TSpiceMain
     private void _F_PLN_scoped(int* ok)
     {
         // F_PLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_PLN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

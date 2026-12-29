@@ -177,17 +177,17 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int loc = 0;
         int number = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 56184 /* "SYPTRI" */, 6);
+            _SpiceLib.CHKIN(__text + 56184 /* "SYPTRI" */, 6);
         }
 
         //
@@ -210,15 +210,15 @@ public unsafe partial class Support
             *found = 0;
             *ptr = 0;
             *n = 0;
-            _SpiceLib.CHKOUT(_text + 56184 /* "SYPTRI" */, 6);
+            _SpiceLib.CHKOUT(__text + 56184 /* "SYPTRI" */, 6);
             return;
         }
 
-        *ptr = _SpiceLib.SUMAI(&symptr[6], Arg(&_i1, loc - 1)) + 1;
+        *ptr = _SpiceLib.SUMAI(&symptr[6], Arg(&__i1, loc - 1)) + 1;
         *n = symptr[loc + 5];
         *found = 1;
 
-        _SpiceLib.CHKOUT(_text + 56184 /* "SYPTRI" */, 6);
+        _SpiceLib.CHKOUT(__text + 56184 /* "SYPTRI" */, 6);
 
         return;
     }

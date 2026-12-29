@@ -585,28 +585,28 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int spktyp = 10;
         const int nconst = 8;
         const int pktsiz = 14;
         const int expcls = 4;
         const int nelems = 10;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* descr = (double*)_locals;
-        double* packet = (double*)(_locals + 48);
-        double* dnut = (double*)(_locals + 160);
+        double* descr = (double*)__locals;
+        double* packet = (double*)(__locals + 48);
+        double* dnut = (double*)(__locals + 160);
         int @base = 0;
         int i = 0;
         int npkts = 0;
         int nepoch = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -618,17 +618,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 122296 /* "SPKW10" */, 6);
+        _CHKIN_core(__text + 122296 /* "SPKW10" */, 6);
 
         //
         // First we need to create a descriptor for the segment
         // we are about to write.
         //
-        _SPKPDS_core(body, center, frame, frame_len, Arg(&_i1, spktyp), first, last, descr);
+        _SPKPDS_core(body, center, frame, frame_len, Arg(&__i1, spktyp), first, last, descr);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 122296 /* "SPKW10" */, 6);
+            _CHKOUT_core(__text + 122296 /* "SPKW10" */, 6);
             return;
         }
 
@@ -639,17 +639,17 @@ public unsafe partial class SpiceLib
         npkts = n_value;
         nepoch = n_value;
 
-        _SGBWFS_core(handle, descr, segid, segid_len, Arg(&_i1, nconst), consts, Arg(&_i2, pktsiz), Arg(&_i3, expcls));
+        _SGBWFS_core(handle, descr, segid, segid_len, Arg(&__i1, nconst), consts, Arg(&__i2, pktsiz), Arg(&__i3, expcls));
 
-        int _last1 = nepoch;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nepoch;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Move the elements into the next packet.
             //
             @base = (i - 1) * nelems;
 
-            MOVED(&elems[@base + 1 - 1], Arg(&_i1, 10), packet);
+            MOVED(&elems[@base + 1 - 1], Arg(&__i1, 10), packet);
 
             //
             // For each epoch, we need to get the nutation in obliquity,
@@ -665,12 +665,12 @@ public unsafe partial class SpiceLib
             //
             // Now write the packet into the generic segment.
             //
-            SGWFPK(handle, Arg(&_i1, 1), packet, Arg(&_i2, 1), &epochs[i - 1]);
+            SGWFPK(handle, Arg(&__i1, 1), packet, Arg(&__i2, 1), &epochs[i - 1]);
         }
 
         _SGWES_core(handle);
 
-        _CHKOUT_core(_text + 122296 /* "SPKW10" */, 6);
+        _CHKOUT_core(__text + 122296 /* "SPKW10" */, 6);
 
         return;
     }
@@ -679,14 +679,14 @@ public unsafe partial class SpiceLib
     private void _SPKW10_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* consts, int* n, double* elems, double* epochs)
     {
         // SPKW10 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW10_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, consts, n, elems, epochs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

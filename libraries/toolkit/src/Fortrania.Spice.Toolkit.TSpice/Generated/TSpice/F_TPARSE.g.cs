@@ -162,25 +162,25 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2104];
+            __locals = __onStack;
         }
-        byte* tstrng = _locals + 184;
-        byte* error = _locals + 2024;
-        double* expdet = (double*)_locals;
+        byte* tstrng = __locals + 184;
+        byte* error = __locals + 2024;
+        double* expdet = (double*)__locals;
         double sp2000 = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 453680 /* "F_TPARSE" */, 8);
+        _TestUtil.TOPEN(__text + 453680 /* "F_TPARSE" */, 8);
 
         //
         // *****************************************************************
@@ -192,90 +192,90 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 453696 /* "Check to make a standard list of strings map to the expected ET's " */, 66);
+        _TestUtil.TCASE(__text + 453696 /* "Check to make a standard list of strings map to the expected ET's " */, 66);
 
-        _SpiceLib.TPARCH(_text + 378088 /* "NO" */, 2);
+        _SpiceLib.TPARCH(__text + 378088 /* "NO" */, 2);
 
-        Assign(tstrng, 80, _text + 453768 /* "1/9/1986 3:12:59.2" */, 18);
+        Assign(tstrng, 80, __text + 453768 /* "1/9/1986 3:12:59.2" */, 18);
         expdet[0] = -441103620.8;
 
-        Assign(tstrng + 1 * 80, 80, _text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
+        Assign(tstrng + 1 * 80, 80, __text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
         expdet[1] = -441103620.8;
 
-        Assign(tstrng + 2 * 80, 80, _text + 373712 /* "1 9 1986 3:12:59.2" */, 18);
+        Assign(tstrng + 2 * 80, 80, __text + 373712 /* "1 9 1986 3:12:59.2" */, 18);
         expdet[2] = -441103620.8;
 
-        Assign(tstrng + 3 * 80, 80, _text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
+        Assign(tstrng + 3 * 80, 80, __text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
         expdet[3] = -441103620.8;
 
-        Assign(tstrng + 4 * 80, 80, _text + 373736 /* "2 jan 1991 3:00:12.2" */, 20);
+        Assign(tstrng + 4 * 80, 80, __text + 373736 /* "2 jan 1991 3:00:12.2" */, 20);
         expdet[4] = -283942787.8;
 
-        Assign(tstrng + 5 * 80, 80, _text + 373760 /* "2 JAN 1991 03:00:12.2" */, 21);
+        Assign(tstrng + 5 * 80, 80, __text + 373760 /* "2 JAN 1991 03:00:12.2" */, 21);
         expdet[5] = -283942787.8;
 
-        Assign(tstrng + 6 * 80, 80, _text + 373784 /* "1991 MAR 10 12:00:00" */, 20);
+        Assign(tstrng + 6 * 80, 80, __text + 373784 /* "1991 MAR 10 12:00:00" */, 20);
         expdet[6] = -278121600.0;
 
-        Assign(tstrng + 7 * 80, 80, _text + 373808 /* "10 MAR 1991 12:00:00" */, 20);
+        Assign(tstrng + 7 * 80, 80, __text + 373808 /* "10 MAR 1991 12:00:00" */, 20);
         expdet[7] = -278121600.0;
 
-        Assign(tstrng + 8 * 80, 80, _text + 453792 /* "29 February 1975 3:00" */, 21);
+        Assign(tstrng + 8 * 80, 80, __text + 453792 /* "29 February 1975 3:00" */, 21);
         expdet[8] = -783853200.0;
 
-        Assign(tstrng + 9 * 80, 80, _text + 373856 /* "1 MAR 1975 03:00:00" */, 19);
+        Assign(tstrng + 9 * 80, 80, __text + 373856 /* "1 MAR 1975 03:00:00" */, 19);
         expdet[9] = -783853200.0;
 
-        Assign(tstrng + 10 * 80, 80, _text + 373880 /* "2010 October 29 3:58" */, 20);
+        Assign(tstrng + 10 * 80, 80, __text + 373880 /* "2010 October 29 3:58" */, 20);
         expdet[10] = 341596680.0;
 
-        Assign(tstrng + 11 * 80, 80, _text + 373904 /* "29 OCT 2010 03:58:00" */, 20);
+        Assign(tstrng + 11 * 80, 80, __text + 373904 /* "29 OCT 2010 03:58:00" */, 20);
         expdet[11] = 341596680.0;
 
-        Assign(tstrng + 12 * 80, 80, _text + 453816 /* "dec 31 86 12" */, 12);
+        Assign(tstrng + 12 * 80, 80, __text + 453816 /* "dec 31 86 12" */, 12);
         expdet[12] = -410313600.0;
 
-        Assign(tstrng + 13 * 80, 80, _text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
+        Assign(tstrng + 13 * 80, 80, __text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
         expdet[13] = -410313600.0;
 
-        Assign(tstrng + 14 * 80, 80, _text + 373968 /* "86-365 // 12:00" */, 15);
+        Assign(tstrng + 14 * 80, 80, __text + 373968 /* "86-365 // 12:00" */, 15);
         expdet[14] = -410313600.0;
 
-        Assign(tstrng + 15 * 80, 80, _text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
+        Assign(tstrng + 15 * 80, 80, __text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
         expdet[15] = -410313600.0;
 
-        Assign(tstrng + 16 * 80, 80, _text + 374056 /* "JD 2451545." */, 11);
+        Assign(tstrng + 16 * 80, 80, __text + 374056 /* "JD 2451545." */, 11);
         expdet[16] = 0.0;
 
-        Assign(tstrng + 17 * 80, 80, _text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
+        Assign(tstrng + 17 * 80, 80, __text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
         expdet[17] = 0.0;
 
-        Assign(tstrng + 18 * 80, 80, _text + 374096 /* "jd 2451545." */, 11);
+        Assign(tstrng + 18 * 80, 80, __text + 374096 /* "jd 2451545." */, 11);
         expdet[18] = 0.0;
 
-        Assign(tstrng + 19 * 80, 80, _text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
+        Assign(tstrng + 19 * 80, 80, __text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
         expdet[19] = 0.0;
 
-        Assign(tstrng + 20 * 80, 80, _text + 374112 /* "JD2451545." */, 10);
+        Assign(tstrng + 20 * 80, 80, __text + 374112 /* "JD2451545." */, 10);
         expdet[20] = 0.0;
 
-        Assign(tstrng + 21 * 80, 80, _text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
+        Assign(tstrng + 21 * 80, 80, __text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
         expdet[21] = 0.0;
 
-        Assign(tstrng + 22 * 80, 80, _text + 453832 /* "321 B.C. MAR 15 12:00:00" */, 24);
+        Assign(tstrng + 22 * 80, 80, __text + 453832 /* "321 B.C. MAR 15 12:00:00" */, 24);
         expdet[22] = -(86400.0 * (847362.0 - 74.0));
 
-        Assign(error, 80, _text + 1072 /* " " */, 1);
+        Assign(error, 80, __text + 1072 /* " " */, 1);
 
         for (i = 1; i <= 23; i += 1)
         {
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 375000 /* "Test subcase #." */, 15);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 375000 /* "Test subcase #." */, 15);
             _TestUtil.TSTMSI(&i);
 
             _SpiceLib.TPARSE(tstrng + (i - 1) * 80, 80, &sp2000, error, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 80, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 453864 /* "SP2000" */, 6, &sp2000, _text + 1192 /* "=" */, 1, &expdet[i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 80, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 453864 /* "SP2000" */, 6, &sp2000, __text + 1192 /* "=" */, 1, &expdet[i - 1], Arg(&__d1, 0.0), ok);
         }
 
         _TestUtil.T_SUCCESS(ok);
@@ -286,14 +286,14 @@ public unsafe partial class TSpiceMain
     private void _F_TPARSE_scoped(int* ok)
     {
         // F_TPARSE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TPARSE_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

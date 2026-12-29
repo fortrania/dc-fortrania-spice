@@ -153,57 +153,57 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[840];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[840];
+            __locals = __onStack;
         }
-        byte* buffer = _locals + 8;
-        byte* name = _locals + 808;
+        byte* buffer = __locals + 8;
+        byte* name = __locals + 808;
         int code = 0;
-        int* usrctr = (int*)_locals;
+        int* usrctr = (int*)__locals;
         int found = 0;
         int update = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 473432 /* "F_ZZBDTN" */, 8);
+        _TestUtil.TOPEN(__text + 473432 /* "F_ZZBDTN" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473448 /* "ZZBODTRN - SPICE(BOGUSENTRY) exception" */, 38);
+        _TestUtil.TCASE(__text + 473448 /* "ZZBODTRN - SPICE(BOGUSENTRY) exception" */, 38);
 
         _SpiceLib.ZZBODTRN(name, 32, &code, &found, usrctr, &update);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473488 /* "ZZBODRST - Coverage Test" */, 24);
+        _TestUtil.TCASE(__text + 473488 /* "ZZBODRST - Coverage Test" */, 24);
 
         //
         // Install a new mapping.
         //
-        _SpiceLib.ZZBODDEF(_text + 8544 /* "NAME" */, 4, Arg(&_i1, 1000));
+        _SpiceLib.ZZBODDEF(__text + 8544 /* "NAME" */, 4, Arg(&__i1, 1000));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check that the mapping is installed.
         //
-        _SpiceLib.ZZBODN2C(_text + 8544 /* "NAME" */, 4, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 8544 /* "NAME" */, 4, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000), Arg(&__i2, 0), ok);
 
         //
         // Reset the body name-code system.
@@ -214,22 +214,22 @@ public unsafe partial class TSpiceMain
         //
         // Now verify that NAME<->1000 is not currently assigned.
         //
-        _SpiceLib.ZZBODN2C(_text + 8544 /* "NAME" */, 4, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 8544 /* "NAME" */, 4, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 1000), _text + 8544 /* "NAME" */, 4, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 1000), __text + 8544 /* "NAME" */, 4, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473520 /* "ZZBODTRN - Check watchers are properly set" */, 42);
+        _TestUtil.TCASE(__text + 473520 /* "ZZBODTRN - Check watchers are properly set" */, 42);
 
         //
         // Make certain that the initialization block is executed
@@ -238,23 +238,23 @@ public unsafe partial class TSpiceMain
         // functions properly in a test family, since once INIT is
         // set the code will not execute again.
         //
-        _SpiceLib.ZZBODN2C(_text + 5064 /* "EARTH" */, 5, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 5064 /* "EARTH" */, 5, &code, &found);
 
-        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473592 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY'" */, 37);
+        Assign(buffer, 200, __text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, __text + 473592 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY'" */, 37);
 
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 2));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check to see that the watchers are activated.
         //
-        _SpiceLib.CVPOOL(_text + 473632 /* "ZZBODTRN" */, 8, &update);
+        _SpiceLib.CVPOOL(__text + 473632 /* "ZZBODTRN" */, 8, &update);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 473648 /* "UPDATE" */, 6, &update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 473648 /* "UPDATE" */, 6, &update, Arg(&__i1, 1), ok);
 
         //
         // Clean up.
@@ -265,15 +265,15 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473656 /* "ZZBODN2C - Coverage Test - UPDATE" */, 33);
+        _TestUtil.TCASE(__text + 473656 /* "ZZBODN2C - Coverage Test - UPDATE" */, 33);
 
         //
         // Cause CVPOOL to set UPDATE to .TRUE.
         //
-        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473696 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_2'" */, 39);
+        Assign(buffer, 200, __text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, __text + 473696 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_2'" */, 39);
 
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 2));
 
         code = 0;
         found = 1;
@@ -281,38 +281,38 @@ public unsafe partial class TSpiceMain
         //
         // Now invoke the module with an unknown name.
         //
-        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Verify that ZZBODTRN_TEST_BODY_2 is available now. EXTKER
         // success path.
         //
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 2));
 
-        _SpiceLib.ZZBODN2C(_text + 473752 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473752 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 3000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 3000), Arg(&__i2, 0), ok);
 
         //
         // Check a built-in assignment, EXTKER failure path.  Make LJUST
         // UCASE, and COMPRSS perform non-trivial operations.
         //
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 2));
 
-        _SpiceLib.ZZBODN2C(_text + 473776 /* "    earth    barycenter" */, 23, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473776 /* "    earth    barycenter" */, 23, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
         //
         // Set UPDATE and force EXTKER to be .FALSE., look for unknown name.
@@ -322,12 +322,12 @@ public unsafe partial class TSpiceMain
         code = 0;
         found = 1;
 
-        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Check to see that ZZBODTRN_TEST_BODY_2 is no longer available.
@@ -337,83 +337,83 @@ public unsafe partial class TSpiceMain
         code = 0;
         found = 1;
 
-        _SpiceLib.ZZBODN2C(_text + 473752 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473752 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Lastly look up a built-in name's code.
         //
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.ZZBODN2C(_text + 5064 /* "EARTH" */, 5, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 5064 /* "EARTH" */, 5, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 399), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 399), Arg(&__i2, 0), ok);
 
         _SpiceLib.ZZBODRST();
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473800 /* "ZZBODN2C - Coverage Test - no UPDATE" */, 36);
+        _TestUtil.TCASE(__text + 473800 /* "ZZBODN2C - Coverage Test - no UPDATE" */, 36);
 
         //
         // Force EXTKER to be set.
         //
-        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473840 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_3'" */, 39);
+        Assign(buffer, 200, __text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, __text + 473840 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_3'" */, 39);
 
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 2));
 
         //
         // Make sure no watchers set UPDATE.
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke ZZBODN2C with the name defined in the kernel pool.
         //
-        _SpiceLib.ZZBODN2C(_text + 473880 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473880 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 3000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 3000), Arg(&__i2, 0), ok);
 
         //
         // Now invoke ZZBODN2C with a built-in name.
         //
-        _SpiceLib.ZZBODN2C(_text + 5064 /* "EARTH" */, 5, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 5064 /* "EARTH" */, 5, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 399), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 399), Arg(&__i2, 0), ok);
 
         //
         // Lastly invoke it with an unknown name.
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Clear the pool and remove EXTKER's .TRUE. status.
@@ -422,323 +422,323 @@ public unsafe partial class TSpiceMain
 
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now check the previously defined name in the kernel pool.
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473880 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473880 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Check a built-in code.
         //
-        _SpiceLib.ZZBODN2C(_text + 5064 /* "EARTH" */, 5, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 5064 /* "EARTH" */, 5, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 399), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 399), Arg(&__i2, 0), ok);
 
         //
         // Lastly invoke it with an undefined name.
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         _SpiceLib.ZZBODRST();
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473904 /* "ZZBODC2N - Coverage Test - UPDATE" */, 33);
+        _TestUtil.TCASE(__text + 473904 /* "ZZBODC2N - Coverage Test - UPDATE" */, 33);
 
         //
         // Cause CVPOOL to set UPDATE to .TRUE.
         //
-        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473944 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_4'" */, 39);
-        Assign(buffer + 2 * 200, 200, _text + 473984 /* "NAIF_BODY_CODE += 3002" */, 22);
-        Assign(buffer + 3 * 200, 200, _text + 474008 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
+        Assign(buffer, 200, __text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, __text + 473944 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_4'" */, 39);
+        Assign(buffer + 2 * 200, 200, __text + 473984 /* "NAIF_BODY_CODE += 3002" */, 22);
+        Assign(buffer + 3 * 200, 200, __text + 474008 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
 
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 4));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 4));
 
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
         found = 1;
 
         //
         // Now invoke the module with an unknown code.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3001), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3001), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Verify that 3001 is available now. EXTKER success path.
         //
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 4));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 4));
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3000), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3000), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474040 /* "ZZBODTRN_TEST_BODY_4" */, 20, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474040 /* "ZZBODTRN_TEST_BODY_4" */, 20, ok);
 
         //
         // Check a built-in assignment, EXTKER failure path no "kernel
         // pool" masking.
         //
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 4));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 4));
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
 
         //
         // Check a built-in assignment, EXTKER failure path with "kernel
         // pool" masking.
         //
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 4));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 4));
 
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 399), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 399), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Set UPDATE and force EXTKER to be .FALSE., look for unknown code.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
         found = 1;
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3001), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3001), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Check to see that 3000 is no longer available.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
         found = 1;
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3000), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3000), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Lastly look up a built-in code's name.
         //
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 399), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 399), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 5064 /* "EARTH" */, 5, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 5064 /* "EARTH" */, 5, ok);
 
         _SpiceLib.ZZBODRST();
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474088 /* "ZZBODC2N - Coverage Test - no UPDATE" */, 36);
+        _TestUtil.TCASE(__text + 474088 /* "ZZBODC2N - Coverage Test - no UPDATE" */, 36);
 
         //
         // Force EXTKER to be set.
         //
-        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 474128 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_5'" */, 39);
-        Assign(buffer + 2 * 200, 200, _text + 473984 /* "NAIF_BODY_CODE += 3002" */, 22);
-        Assign(buffer + 3 * 200, 200, _text + 474008 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
+        Assign(buffer, 200, __text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, __text + 474128 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_5'" */, 39);
+        Assign(buffer + 2 * 200, 200, __text + 473984 /* "NAIF_BODY_CODE += 3002" */, 22);
+        Assign(buffer + 3 * 200, 200, __text + 474008 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
 
-        _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 4));
+        _SpiceLib.LMPOOL(buffer, 200, Arg(&__i1, 4));
 
         //
         // Make sure no watchers set UPDATE.
         //
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3001), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3001), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Now invoke ZZBODN2C with a code defined in the kernel pool.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3000), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3000), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474168 /* "ZZBODTRN_TEST_BODY_5" */, 20, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474168 /* "ZZBODTRN_TEST_BODY_5" */, 20, ok);
 
         //
         // Check a built-in code, EXTKER is .TRUE., with no "kernel pool"
         // masking.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
 
         //
         // Check a built-in code, EXTER is .TRUE., with "kernel pool"
         // masking.
         //
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 399), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 399), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Check for an unknown code.
         //
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3001), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3001), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Now clear the pool to remove EXTKER's .TRUE. status.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
         //
         // Look up an unknown code, to clear UPDATE's status.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3001), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3001), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Now check the previously defined codes in the kernel pool.
         //
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3000), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3000), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3002), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3002), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         //
         // Now look up the built-in codes.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 399), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 399), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 5064 /* "EARTH" */, 5, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 5064 /* "EARTH" */, 5, ok);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
 
         //
         // Lastly invoke it with an unknown code.
         //
-        Assign(name, 32, _text + 9664 /* "<UNCHANGED>" */, 11);
+        Assign(name, 32, __text + 9664 /* "<UNCHANGED>" */, 11);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 3001), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 3001), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 9664 /* "<UNCHANGED>" */, 11, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 9664 /* "<UNCHANGED>" */, 11, ok);
 
         _SpiceLib.ZZBODRST();
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474192 /* "ZZBODDEF - Exception SPICE(BLANKNAMEASSIGNED)" */, 45);
+        _TestUtil.TCASE(__text + 474192 /* "ZZBODDEF - Exception SPICE(BLANKNAMEASSIGNED)" */, 45);
 
-        _SpiceLib.ZZBODDEF(_text + 1072 /* " " */, 1, Arg(&_i1, 1000));
+        _SpiceLib.ZZBODDEF(__text + 1072 /* " " */, 1, Arg(&__i1, 1000));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 369304 /* "SPICE(BLANKNAMEASSIGNED)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 369304 /* "SPICE(BLANKNAMEASSIGNED)" */, 24, ok);
 
         //
         // Check that it did nothing to the name-code mapping
         // system.
         //
-        _SpiceLib.ZZBODN2C(_text + 1072 /* " " */, 1, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 1072 /* " " */, 1, &code, &found);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 1000), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 1000), name, 32, &found);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // Clean up.
@@ -748,32 +748,32 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474240 /* "ZZBODDEF - Coverage Tests - Name Replace Case" */, 45);
+        _TestUtil.TCASE(__text + 474240 /* "ZZBODDEF - Coverage Tests - Name Replace Case" */, 45);
 
         //
         // Replace the name for EARTH with the same code.  This forces a
         // simple replace, rather than a sort/update.
         //
-        _SpiceLib.ZZBODDEF(_text + 474288 /* "eArTh" */, 5, Arg(&_i1, 399));
+        _SpiceLib.ZZBODDEF(__text + 474288 /* "eArTh" */, 5, Arg(&__i1, 399));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // See if it worked.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 399), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 399), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474288 /* "eArTh" */, 5, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474288 /* "eArTh" */, 5, ok);
 
-        _SpiceLib.ZZBODN2C(_text + 474288 /* "eArTh" */, 5, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 474288 /* "eArTh" */, 5, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 399), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 399), Arg(&__i2, 0), ok);
 
         _SpiceLib.CLPOOL();
         _SpiceLib.ZZBODRST();
@@ -781,32 +781,32 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474296 /* "ZZBODDEF - Coverage Tests - Name Replace Sort" */, 45);
+        _TestUtil.TCASE(__text + 474296 /* "ZZBODDEF - Coverage Tests - Name Replace Sort" */, 45);
 
         //
         // Replace the name for EARTH with a new code.  This forces a
         // compression and append operation.
         //
-        _SpiceLib.ZZBODDEF(_text + 474344 /* "EaRtH" */, 5, Arg(&_i1, 1000));
+        _SpiceLib.ZZBODDEF(__text + 474344 /* "EaRtH" */, 5, Arg(&__i1, 1000));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // See if it worked.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 1000), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 1000), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474344 /* "EaRtH" */, 5, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474344 /* "EaRtH" */, 5, ok);
 
-        _SpiceLib.ZZBODN2C(_text + 474344 /* "EaRtH" */, 5, &code, ok);
+        _SpiceLib.ZZBODN2C(__text + 474344 /* "EaRtH" */, 5, &code, ok);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000), Arg(&__i2, 0), ok);
 
         _SpiceLib.CLPOOL();
         _SpiceLib.ZZBODRST();
@@ -814,32 +814,32 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474352 /* "ZZBODDEF - Coverage Tests - Append New" */, 38);
+        _TestUtil.TCASE(__text + 474352 /* "ZZBODDEF - Coverage Tests - Append New" */, 38);
 
         //
         // Replace the name for EARTH with a new code.  This forces a
         // compression and append operation.
         //
-        _SpiceLib.ZZBODDEF(_text + 474392 /* "SPUDSpam" */, 8, Arg(&_i1, 1000));
+        _SpiceLib.ZZBODDEF(__text + 474392 /* "SPUDSpam" */, 8, Arg(&__i1, 1000));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // See if it worked.
         //
-        _SpiceLib.ZZBODC2N(Arg(&_i1, 1000), name, 32, &found);
+        _SpiceLib.ZZBODC2N(Arg(&__i1, 1000), name, 32, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474392 /* "SPUDSpam" */, 8, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 474392 /* "SPUDSpam" */, 8, ok);
 
-        _SpiceLib.ZZBODN2C(_text + 474408 /* "spudspam" */, 8, &code, &found);
+        _SpiceLib.ZZBODN2C(__text + 474408 /* "spudspam" */, 8, &code, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, 1000), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, 1000), Arg(&__i2, 0), ok);
 
         _SpiceLib.CLPOOL();
         _SpiceLib.ZZBODRST();
@@ -855,14 +855,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZBDTN_scoped(int* ok)
     {
         // F_ZZBDTN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZBDTN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

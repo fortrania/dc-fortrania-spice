@@ -143,28 +143,28 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int width = 0;
         int lskip = 0;
         int rskip = 0;
         int indent = 0;
         int iskip = 0;
         int index = 0;
-        byte* _locals = _region.Start + 40;
+        byte* __locals = _region.Start + 40;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[288];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[288];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* token = _locals + 132;
-        byte* cseq = _locals + 264;
+        byte* line = __locals;
+        byte* token = __locals + 132;
+        byte* cseq = __locals + 264;
         int l = 0;
         int pgwid = 0;
         int begin = 0;
         int remain = 0;
-        byte* marker = _locals + 276;
-        int _i1 = 0;
+        byte* marker = __locals + 276;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling
@@ -175,31 +175,31 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 6048 /* "LIST" */, 4);
+            _SpiceLib.CHKIN(__text + 6048 /* "LIST" */, 4);
         }
 
         //
         // Retrieve the required parameters.
         //
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3752 /* "PAGEWIDTH" */, 9, &width);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3808 /* "LEFTSKIP" */, 8, &lskip);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6056 /* "RIGHTSKIP" */, 9, &rskip);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, &indent);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3856 /* "ITEMSKIP" */, 8, &iskip);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3752 /* "PAGEWIDTH" */, 9, &width);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3808 /* "LEFTSKIP" */, 8, &lskip);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6056 /* "RIGHTSKIP" */, 9, &rskip);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, &indent);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3856 /* "ITEMSKIP" */, 8, &iskip);
 
         //
         // The first token should be a recognized control sequence.
         //
-        _TOKENS_core(_text + 6072 /* "NEW" */, 3, source, source_len, n, cseq, 12, &l);
+        _TOKENS_core(__text + 6072 /* "NEW" */, 3, source, source_len, n, cseq, 12, &l);
 
         //
         // @newlist just resets the list index. That's all.
         //
-        if (IsEqual(cseq, 12, _text + 6080 /* "@newlist" */, 8))
+        if (IsEqual(cseq, 12, __text + 6080 /* "@newlist" */, 8))
         {
-            _PARAMS_core(_text + 3872 /* "SET" */, 3, _text + 6096 /* "LISTINDEX" */, 9, Arg(&_i1, 1));
+            _PARAMS_core(__text + 3872 /* "SET" */, 3, __text + 6096 /* "LISTINDEX" */, 9, Arg(&__i1, 1));
 
-            _SpiceLib.CHKOUT(_text + 6048 /* "LIST" */, 4);
+            _SpiceLib.CHKOUT(__text + 6048 /* "LIST" */, 4);
             return;
         }
 
@@ -207,21 +207,21 @@ public unsafe partial class InspektMain
         // The principal difference between the various items is the
         // marker that begins the first line.
         //
-        if (IsEqual(cseq, 12, _text + 6112 /* "@numitem" */, 8))
+        if (IsEqual(cseq, 12, __text + 6112 /* "@numitem" */, 8))
         {
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6096 /* "LISTINDEX" */, 9, &index);
-            _PARAMS_core(_text + 3872 /* "SET" */, 3, _text + 6096 /* "LISTINDEX" */, 9, Arg(&_i1, index + 1));
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6096 /* "LISTINDEX" */, 9, &index);
+            _PARAMS_core(__text + 3872 /* "SET" */, 3, __text + 6096 /* "LISTINDEX" */, 9, Arg(&__i1, index + 1));
 
             _SpiceLib.INTSTR(&index, marker, 5);
-            _SpiceLib.SUFFIX(_text + 1360 /* "." */, 1, Arg(&_i1, 0), marker, 5);
+            _SpiceLib.SUFFIX(__text + 1360 /* "." */, 1, Arg(&__i1, 0), marker, 5);
         }
-        else if (IsEqual(cseq, 12, _text + 6128 /* "@symitem" */, 8))
+        else if (IsEqual(cseq, 12, __text + 6128 /* "@symitem" */, 8))
         {
-            Assign(marker, 5, _text + 6144 /* "--" */, 2);
+            Assign(marker, 5, __text + 6144 /* "--" */, 2);
         }
-        else if (IsEqual(cseq, 12, _text + 6152 /* "@paritem" */, 8))
+        else if (IsEqual(cseq, 12, __text + 6152 /* "@paritem" */, 8))
         {
-            Assign(marker, 5, _text + 16 /* " " */, 1);
+            Assign(marker, 5, __text + 16 /* " " */, 1);
         }
 
         //
@@ -245,48 +245,48 @@ public unsafe partial class InspektMain
         begin = lskip + indent + iskip + 1;
         remain = pgwid;
 
-        Assign(line, 132, _text + 16 /* " " */, 1);
+        Assign(line, 132, __text + 16 /* " " */, 1);
         _SpiceLib.RJUST(marker, 5, line, lskip + indent);
 
-        Assign(token, 132, _text + 16 /* " " */, 1);
-        _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
+        Assign(token, 132, __text + 16 /* " " */, 1);
+        _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
 
-        while (!IsEqual(token, 132, _text + 16 /* " " */, 1))
+        while (!IsEqual(token, 132, __text + 16 /* " " */, 1))
         {
-            if (l > remain || IsEqual(token, 132, _text + 6176 /* "@newline" */, 8))
+            if (l > remain || IsEqual(token, 132, __text + 6176 /* "@newline" */, 8))
             {
-                _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
-                Assign(line, 132, _text + 16 /* " " */, 1);
+                _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
+                Assign(line, 132, __text + 16 /* " " */, 1);
                 remain = pgwid;
 
                 Assign(line + begin - 1, 132 - begin + 1, token, 132);
                 remain = remain - l - 1;
             }
-            else if (IsEqual(line + begin - 1, 132 - begin + 1, _text + 16 /* " " */, 1))
+            else if (IsEqual(line + begin - 1, 132 - begin + 1, __text + 16 /* " " */, 1))
             {
                 Assign(line + begin - 1, 132 - begin + 1, token, 132);
                 remain = remain - l - 1;
             }
             else
             {
-                _SpiceLib.SUFFIX(token, 132, Arg(&_i1, 1), line + begin - 1, 132 - begin + 1);
+                _SpiceLib.SUFFIX(token, 132, Arg(&__i1, 1), line + begin - 1, 132 - begin + 1);
                 remain = remain - l - 1;
             }
 
-            _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
+            _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
         }
 
-        if (!IsEqual(line, 132, _text + 16 /* " " */, 1))
+        if (!IsEqual(line, 132, __text + 16 /* " " */, 1))
         {
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
         }
 
         //
         // Every list item is followed by a blank line.
         //
-        _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+        _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 6048 /* "LIST" */, 4);
+        _SpiceLib.CHKOUT(__text + 6048 /* "LIST" */, 4);
         return;
     }
 
@@ -294,14 +294,14 @@ public unsafe partial class InspektMain
     private void _LIST_scoped(byte* source, int source_len, int* n)
     {
         // LIST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LIST_core(source, source_len, n);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -285,7 +285,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int length = 0;
         int positn = 0;
         int berase = 0;
@@ -295,13 +295,13 @@ public unsafe partial class SpiceLib
         int i = 0;
         int j = 0;
         double x = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* error = _locals;
+        byte* error = __locals;
         int pntr = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int maxwds_value = *maxwds;
@@ -347,7 +347,7 @@ public unsafe partial class SpiceLib
             FNDNWD(@string, string_len, &start, &i, &j);
             NPARSD(@string + i - 1, j - i + 1, &x, error, 80, &pntr);
 
-            if (IsEqual(error, 80, _text + 488 /* " " */, 1))
+            if (IsEqual(error, 80, __text + 488 /* " " */, 1))
             {
                 //
                 // ...  mark its starting position as a possible starting
@@ -363,7 +363,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            Assign(@string + berase - 1, string_len - berase + 1, _text + 488 /* " " */, 1);
+            Assign(@string + berase - 1, string_len - berase + 1, __text + 488 /* " " */, 1);
             *nfound = nfound_value;
             *parsed = parsed_value;
             return;
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
         // Now find all of the succeeding numeric words until we run out of
         // numeric words or string to look at.
         //
-        while ((start < length) && (IsEqual(error, 80, _text + 488 /* " " */, 1)))
+        while ((start < length) && (IsEqual(error, 80, __text + 488 /* " " */, 1)))
         {
             //
             // Find the next word and try to parse it as a number.
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
             FNDNWD(@string, string_len, &start, &i, &j);
             NPARSD(@string + i - 1, j - i + 1, &x, error, 80, &pntr);
 
-            if (IsEqual(error, 80, _text + 488 /* " " */, 1))
+            if (IsEqual(error, 80, __text + 488 /* " " */, 1))
             {
                 //
                 // It's a number! Congratulations!
@@ -434,7 +434,7 @@ public unsafe partial class SpiceLib
             j = j + 1;
         }
 
-        Assign(@string + i - 1, string_len - i + 1, _text + 488 /* " " */, 1);
+        Assign(@string + i - 1, string_len - i + 1, __text + 488 /* " " */, 1);
 
         *nfound = nfound_value;
         *parsed = parsed_value;
@@ -445,14 +445,14 @@ public unsafe partial class SpiceLib
     private void _DXTRCT_scoped(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
     {
         // DXTRCT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DXTRCT_core(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

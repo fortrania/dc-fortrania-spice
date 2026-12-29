@@ -480,13 +480,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nchrec = 1024;
         const int fmtver = 1000000;
         const int nulptr = -1;
         int ncomr = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ncomch_value = *ncomch;
         if (RETURN())
@@ -494,7 +494,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 37784 /* "DLAOPN" */, 6);
+        CHKIN(__text + 37784 /* "DLAOPN" */, 6);
 
         //
         // Compute the number of comment records required.
@@ -509,11 +509,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 37792 /* "Requested number of comment characters must be non-negative but was #." */, 70);
-            ERRINT(_text + 992 /* "#" */, 1, ncomch);
+            SETMSG(__text + 37792 /* "Requested number of comment characters must be non-negative but was #." */, 70);
+            ERRINT(__text + 992 /* "#" */, 1, ncomch);
             ncomch_value = *ncomch;
-            SIGERR(_text + 37864 /* "SPICE(BADRECORDCOUNT)" */, 21);
-            CHKOUT(_text + 37784 /* "DLAOPN" */, 6);
+            SIGERR(__text + 37864 /* "SPICE(BADRECORDCOUNT)" */, 21);
+            CHKOUT(__text + 37784 /* "DLAOPN" */, 6);
             return;
         }
 
@@ -525,20 +525,20 @@ public unsafe partial class SpiceLib
         //
         // Write the format version.
         //
-        DASADI(handle, Arg(&_i1, 1), Arg(&_i2, fmtver));
+        DASADI(handle, Arg(&__i1, 1), Arg(&__i2, fmtver));
 
         //
         // Initialize the forward and backward segment list pointers.
         //
-        DASADI(handle, Arg(&_i1, 1), Arg(&_i2, nulptr));
-        DASADI(handle, Arg(&_i1, 1), Arg(&_i2, nulptr));
+        DASADI(handle, Arg(&__i1, 1), Arg(&__i2, nulptr));
+        DASADI(handle, Arg(&__i1, 1), Arg(&__i2, nulptr));
 
         //
         // We leave the file open, since further writes to the file
         // should occur next.  The file will eventually be closed
         // by a call to DASCLS or DASLLC, if all goes well.
         //
-        CHKOUT(_text + 37784 /* "DLAOPN" */, 6);
+        CHKOUT(__text + 37784 /* "DLAOPN" */, 6);
         return;
     }
 }

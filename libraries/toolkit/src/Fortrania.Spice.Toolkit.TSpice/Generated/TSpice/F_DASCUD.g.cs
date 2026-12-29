@@ -33,10 +33,10 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DASCUD()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* rngmax = (int*)(_state + 0);
-        int* rngmin = (int*)(_state + 12);
-        int* sizes = (int*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(40);
+        int* rngmax = (int*)(__state + 0);
+        int* rngmin = (int*)(__state + 12);
+        int* sizes = (int*)(__state + 24);
         rngmax[0] = 4;
         rngmax[1] = 6;
         rngmax[2] = 8;
@@ -46,8 +46,8 @@ public unsafe partial class TSpiceMain
         sizes[0] = 1024;
         sizes[1] = 128;
         sizes[2] = 256;
-        _state_F_DASCUD = _state;
-        return _state;
+        _state_F_DASCUD = __state;
+        return __state;
     }
 
     // $Procedure      F_DASCUD ( DASCUD routine tests )
@@ -226,7 +226,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
         const int begdsc = 9;
         const int nwi = 256;
@@ -234,28 +234,28 @@ public unsafe partial class TSpiceMain
         const int @char = 1;
         const int nwd = 128;
         const int nwc = 1024;
-        byte* _state = _state_F_DASCUD;
-        if (_state == null)
+        byte* __state = _state_F_DASCUD;
+        if (__state == null)
         {
-            _state = _load_F_DASCUD();
+            __state = _load_F_DASCUD();
         }
-        int* rngmax = (int*)(_state + 0);
-        int* rngmin = (int*)(_state + 12);
-        int* sizes = (int*)(_state + 24);
-        byte* _locals = _region.Start + 1024;
+        int* rngmax = (int*)(__state + 0);
+        int* rngmin = (int*)(__state + 12);
+        int* sizes = (int*)(__state + 24);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2200];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2200];
+            __locals = __onStack;
         }
-        int* clrec = (int*)_locals;
+        int* clrec = (int*)__locals;
         int dscloc = 0;
         int dtype = 0;
         int free = 0;
-        int* fsum = (int*)(_locals + 1024);
-        int* lastla = (int*)(_locals + 1080);
-        int* lastrc = (int*)(_locals + 1092);
-        int* lastwd = (int*)(_locals + 1104);
+        int* fsum = (int*)(__locals + 1024);
+        int* lastla = (int*)(__locals + 1080);
+        int* lastrc = (int*)(__locals + 1092);
+        int* lastwd = (int*)(__locals + 1104);
         int nadd = 0;
         int nresvr = 0;
         int ncomr = 0;
@@ -265,15 +265,15 @@ public unsafe partial class TSpiceMain
         int prvtyp = 0;
         int recno = 0;
         int scrhan = 0;
-        int* xclrec = (int*)(_locals + 1116);
-        int* xfsum = (int*)(_locals + 2140);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* xclrec = (int*)(__locals + 1116);
+        int* xfsum = (int*)(__locals + 2140);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 112696 /* "F_DASCUD" */, 8);
+        _TestUtil.TOPEN(__text + 112696 /* "F_DASCUD" */, 8);
 
         //
         // Our approach to testing will be to create a scratch DAS
@@ -291,18 +291,18 @@ public unsafe partial class TSpiceMain
         // none the wiser.
         //
 
-        _TestUtil.TCASE(_text + 112712 /* "Tell DASCUD we're adding one integer datum.to an empty file." */, 60);
+        _TestUtil.TCASE(__text + 112712 /* "Tell DASCUD we're adding one integer datum.to an empty file." */, 60);
 
         _SpiceLib.DASOPS(&scrhan);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Update the file.  Note that the file update is generally made
         // to buffered records; these records might not be written to
         // the physical file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @int), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @int), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.  Note that the first cluster
@@ -335,7 +335,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -344,7 +344,7 @@ public unsafe partial class TSpiceMain
         //
         // Set up the expected first cluster record.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, nwi), xclrec);
+        _SpiceLib.CLEARI(Arg(&__i1, nwi), xclrec);
 
         xclrec[0] = 0;
         xclrec[1] = 0;
@@ -361,18 +361,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 112776 /* "Add one d.p. datum to the file." */, 31);
+        _TestUtil.TCASE(__text + 112776 /* "Add one d.p. datum to the file." */, 31);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, dp), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, dp), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -406,18 +406,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 112808 /* "Add one character datum to the file." */, 36);
+        _TestUtil.TCASE(__text + 112808 /* "Add one character datum to the file." */, 36);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @char), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @char), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -451,18 +451,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 112848 /* "Add data to fill up the first integer data record." */, 50);
+        _TestUtil.TCASE(__text + 112848 /* "Add data to fill up the first integer data record." */, 50);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @int), Arg(&_i2, nwi - 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @int), Arg(&__i2, nwi - 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -479,7 +479,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -494,18 +494,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 112904 /* "Add data to fill up 3 1/2 new integer data records.  This creates a second integer cluster." */, 91);
+        _TestUtil.TCASE(__text + 112904 /* "Add data to fill up 3 1/2 new integer data records.  This creates a second integer cluster." */, 91);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @int), Arg(&_i2, 7 * nwi / 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @int), Arg(&__i2, 7 * nwi / 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -521,7 +521,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -537,18 +537,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113000 /* "Add data to fill up 3 new integer data records. This extends the second integer cluster." */, 88);
+        _TestUtil.TCASE(__text + 113000 /* "Add data to fill up 3 new integer data records. This extends the second integer cluster." */, 88);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @int), Arg(&_i2, 3 * nwi));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @int), Arg(&__i2, 3 * nwi));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -563,7 +563,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -579,18 +579,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113096 /* "Add data to fill up 1 1/2 new integer data records. This extends the second integer cluster." */, 92);
+        _TestUtil.TCASE(__text + 113096 /* "Add data to fill up 1 1/2 new integer data records. This extends the second integer cluster." */, 92);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @int), Arg(&_i2, 3 * nwi / 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @int), Arg(&__i2, 3 * nwi / 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -609,7 +609,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -625,8 +625,8 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
@@ -635,13 +635,13 @@ public unsafe partial class TSpiceMain
         // the double precision and character cases.
         //
 
-        _TestUtil.TCASE(_text + 113192 /* "Add data to fill up the first d.p. data record." */, 47);
+        _TestUtil.TCASE(__text + 113192 /* "Add data to fill up the first d.p. data record." */, 47);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, dp), Arg(&_i2, nwd - 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, dp), Arg(&__i2, nwd - 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -658,7 +658,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -673,18 +673,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113240 /* "Add data to fill up 3 1/2 new d.p. data records.  This creates a second d.p. cluster." */, 85);
+        _TestUtil.TCASE(__text + 113240 /* "Add data to fill up 3 1/2 new d.p. data records.  This creates a second d.p. cluster." */, 85);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, dp), Arg(&_i2, 7 * nwd / 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, dp), Arg(&__i2, 7 * nwd / 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -700,7 +700,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -717,18 +717,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113328 /* "Add data to fill up 3 new d.p. data records. This extends the second d.p. cluster." */, 82);
+        _TestUtil.TCASE(__text + 113328 /* "Add data to fill up 3 new d.p. data records. This extends the second d.p. cluster." */, 82);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, dp), Arg(&_i2, 3 * nwd));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, dp), Arg(&__i2, 3 * nwd));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -743,7 +743,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -759,18 +759,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113416 /* "Add data to fill up 1 1/2 new d.p. data records. This extends the second d.p. cluster." */, 86);
+        _TestUtil.TCASE(__text + 113416 /* "Add data to fill up 1 1/2 new d.p. data records. This extends the second d.p. cluster." */, 86);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, dp), Arg(&_i2, 3 * nwd / 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, dp), Arg(&__i2, 3 * nwd / 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -789,7 +789,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -805,18 +805,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113504 /* "Add data to fill up the first char data record." */, 47);
+        _TestUtil.TCASE(__text + 113504 /* "Add data to fill up the first char data record." */, 47);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @char), Arg(&_i2, nwc - 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @char), Arg(&__i2, nwc - 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -833,7 +833,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -848,18 +848,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113552 /* "Add data to fill up 3 1/2 new char data records.  This creates a second char cluster." */, 85);
+        _TestUtil.TCASE(__text + 113552 /* "Add data to fill up 3 1/2 new char data records.  This creates a second char cluster." */, 85);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @char), Arg(&_i2, 7 * nwc / 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @char), Arg(&__i2, 7 * nwc / 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -875,7 +875,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -891,18 +891,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113640 /* "Add data to fill up 3 new char data records. This extends the second char cluster." */, 82);
+        _TestUtil.TCASE(__text + 113640 /* "Add data to fill up 3 new char data records. This extends the second char cluster." */, 82);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @char), Arg(&_i2, 3 * nwc));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @char), Arg(&__i2, 3 * nwc));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -917,7 +917,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -933,18 +933,18 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113728 /* "Add data to fill up 1 1/2 new char data records. This extends the second char cluster." */, 86);
+        _TestUtil.TCASE(__text + 113728 /* "Add data to fill up 1 1/2 new char data records. This extends the second char cluster." */, 86);
 
         //
         // Update the file.
         //
-        _SpiceLib.DASCUD(&scrhan, Arg(&_i1, @char), Arg(&_i2, 3 * nwc / 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASCUD(&scrhan, Arg(&__i1, @char), Arg(&__i2, 3 * nwc / 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the expected file summary.
@@ -963,7 +963,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -979,12 +979,12 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
-        _TestUtil.TCASE(_text + 113816 /* "Now add data, cycling types as we go, so as to fill in the first cluster directory.  We'll add one record of d.p. data, then one of int data, and so on." */, 152);
+        _TestUtil.TCASE(__text + 113816 /* "Now add data, cycling types as we go, so as to fill in the first cluster directory.  We'll add one record of d.p. data, then one of int data, and so on." */, 152);
 
         //
         // Update the file.
@@ -1002,7 +1002,7 @@ public unsafe partial class TSpiceMain
             dtype = prvtyp % 3 + 1;
 
             _SpiceLib.DASCUD(&scrhan, &dtype, &sizes[dtype - 1]);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set up the expected file summary.
@@ -1028,8 +1028,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Read the cluster record and compare.
                 //
-                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _CHKCDS_core(clrec, xclrec, ok);
             }
@@ -1052,7 +1052,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -1068,14 +1068,14 @@ public unsafe partial class TSpiceMain
         // Read the cluster record and compare.
         //
         recno = 1 + nresvr + ncomr + 1;
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
         prvclr = recno;
 
-        _TestUtil.TCASE(_text + 113976 /* "Add another set of data that fills in an entire cluster directory.  This time we'll alternate between integer and d.p. data.  We'll leave the last (INT) cluster half full." */, 171);
+        _TestUtil.TCASE(__text + 113976 /* "Add another set of data that fills in an entire cluster directory.  This time we'll alternate between integer and d.p. data.  We'll leave the last (INT) cluster half full." */, 171);
 
         recno = free - 1;
         dscloc = begdsc + 1;
@@ -1084,7 +1084,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the empty cluster directory.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, nwi), xclrec);
+        _SpiceLib.CLEARI(Arg(&__i1, nwi), xclrec);
 
         xclrec[0] = prvclr;
         xclrec[1] = 0;
@@ -1092,8 +1092,8 @@ public unsafe partial class TSpiceMain
         //
         // Read the cluster record and compare.
         //
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
@@ -1137,7 +1137,7 @@ public unsafe partial class TSpiceMain
             }
 
             _SpiceLib.DASCUD(&scrhan, &dtype, &nadd);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set up the expected file summary.
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -1215,8 +1215,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Read the cluster record and compare.
                 //
-                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _CHKCDS_core(clrec, xclrec, ok);
             }
@@ -1233,7 +1233,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -1247,14 +1247,14 @@ public unsafe partial class TSpiceMain
 
         // Read the cluster record and compare.
         //
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
         prvclr = recno;
 
-        _TestUtil.TCASE(_text + 114152 /* "Add another set of data that fills in an entire cluster directory.  This time we'll alternate between integer and character data.  We'll leave the last (CHAR) cluster half full." */, 177);
+        _TestUtil.TCASE(__text + 114152 /* "Add another set of data that fills in an entire cluster directory.  This time we'll alternate between integer and character data.  We'll leave the last (CHAR) cluster half full." */, 177);
 
         recno = free - 1;
         dscloc = begdsc + 1;
@@ -1263,7 +1263,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the empty cluster directory.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, nwi), xclrec);
+        _SpiceLib.CLEARI(Arg(&__i1, nwi), xclrec);
 
         xclrec[0] = prvclr;
         xclrec[1] = 0;
@@ -1271,15 +1271,15 @@ public unsafe partial class TSpiceMain
         //
         // Read the cluster record and compare.
         //
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
         //
         // Initialize the expected cluster directory.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, nwi), xclrec);
+        _SpiceLib.CLEARI(Arg(&__i1, nwi), xclrec);
 
         xclrec[0] = prvclr;
         xclrec[1] = 0;
@@ -1321,7 +1321,7 @@ public unsafe partial class TSpiceMain
             }
 
             _SpiceLib.DASCUD(&scrhan, &dtype, &nadd);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set up the expected file summary.
@@ -1358,7 +1358,7 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -1415,8 +1415,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Read the cluster record and compare.
                 //
-                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _CHKCDS_core(clrec, xclrec, ok);
             }
@@ -1433,7 +1433,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -1447,14 +1447,14 @@ public unsafe partial class TSpiceMain
 
         // Read the cluster record and compare.
         //
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
         prvclr = recno;
 
-        _TestUtil.TCASE(_text + 114336 /* "Add another set of data that fills in an entire cluster directory.  This time we'll alternate between d.p. and character data.  We'll leave the last(DP) cluster half full." */, 171);
+        _TestUtil.TCASE(__text + 114336 /* "Add another set of data that fills in an entire cluster directory.  This time we'll alternate between d.p. and character data.  We'll leave the last(DP) cluster half full." */, 171);
 
         recno = free - 1;
         dscloc = begdsc + 1;
@@ -1463,7 +1463,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the empty cluster directory.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, nwi), xclrec);
+        _SpiceLib.CLEARI(Arg(&__i1, nwi), xclrec);
 
         xclrec[0] = prvclr;
         xclrec[1] = 0;
@@ -1471,15 +1471,15 @@ public unsafe partial class TSpiceMain
         //
         // Read the cluster record and compare.
         //
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
         //
         // Initialize the expected cluster directory.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, nwi), xclrec);
+        _SpiceLib.CLEARI(Arg(&__i1, nwi), xclrec);
 
         xclrec[0] = prvclr;
         xclrec[1] = 0;
@@ -1521,7 +1521,7 @@ public unsafe partial class TSpiceMain
             }
 
             _SpiceLib.DASCUD(&scrhan, &dtype, &nadd);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Set up the expected file summary.
@@ -1558,7 +1558,7 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -1615,8 +1615,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Read the cluster record and compare.
                 //
-                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _CHKCDS_core(clrec, xclrec, ok);
             }
@@ -1633,7 +1633,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHFS(&scrhan, &nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         PACKFS(&nresvr, &nresvc, &ncomr, &ncomc, &free, lastla, lastrc, lastwd, fsum);
 
@@ -1647,8 +1647,8 @@ public unsafe partial class TSpiceMain
 
         // Read the cluster record and compare.
         //
-        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&_i1, 1), Arg(&_i2, nwi), clrec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASRRI(&scrhan, &recno, Arg(&__i1, 1), Arg(&__i2, nwi), clrec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _CHKCDS_core(clrec, xclrec, ok);
 
@@ -1662,14 +1662,14 @@ public unsafe partial class TSpiceMain
     private void _F_DASCUD_scoped(int* ok)
     {
         // F_DASCUD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DASCUD_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

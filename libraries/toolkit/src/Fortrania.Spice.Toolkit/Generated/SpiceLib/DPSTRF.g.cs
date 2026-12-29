@@ -285,7 +285,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double y = 0;
         int exp = 0;
         int first = 0;
@@ -295,8 +295,8 @@ public unsafe partial class SpiceLib
         int i = 0;
         int j = 0;
         int ovflow = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         maxdig = Math.Min(14, Math.Max(1, *sigdig));
 
         //
@@ -314,11 +314,11 @@ public unsafe partial class SpiceLib
         //
         if (*x < 0.0)
         {
-            Assign(@string, string_len, _text + 38184 /* "-" */, 1);
+            Assign(@string, string_len, __text + 38184 /* "-" */, 1);
         }
         else
         {
-            Assign(@string, string_len, _text + 488 /* " " */, 1);
+            Assign(@string, string_len, __text + 488 /* " " */, 1);
         }
 
         //
@@ -327,8 +327,8 @@ public unsafe partial class SpiceLib
         //
         if (*x == 0.0)
         {
-            ZZVSTSTR(x, _text + 488 /* " " */, 1, &exp);
-            ZZVSBSTR(Arg(&_i1, -1), &maxdig, Arg(&_i2, 0), @string + 1, string_len - 1, &ovflow);
+            ZZVSTSTR(x, __text + 488 /* " " */, 1, &exp);
+            ZZVSBSTR(Arg(&__i1, -1), &maxdig, Arg(&__i2, 0), @string + 1, string_len - 1, &ovflow);
             return;
         }
 
@@ -341,7 +341,7 @@ public unsafe partial class SpiceLib
         //
         // Create a virtual decimal string for Y.
         //
-        ZZVSTSTR(&y, _text + 488 /* " " */, 1, &exp);
+        ZZVSTSTR(&y, __text + 488 /* " " */, 1, &exp);
 
         //
         // Now we can just fill in the string by reading the appropriate
@@ -367,13 +367,13 @@ public unsafe partial class SpiceLib
 
         first = Math.Min(-1, first);
 
-        ZZVSBSTR(&first, &last, Arg(&_i1, 1), @string + 1, string_len - 1, &ovflow);
+        ZZVSBSTR(&first, &last, Arg(&__i1, 1), @string + 1, string_len - 1, &ovflow);
 
         if (ovflow != 0)
         {
             first = first - 1;
 
-            ZZVSBSTR(&first, &last, Arg(&_i1, 1), @string + 1, string_len - 1, &ovflow);
+            ZZVSBSTR(&first, &last, Arg(&__i1, 1), @string + 1, string_len - 1, &ovflow);
 
             //
             // We need to blank out the last digit of string.
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
 
             if (last > 0 && lastch <= string_len)
             {
-                Assign(@string + lastch - 1, string_len - lastch + 1, _text + 488 /* " " */, 1);
+                Assign(@string + lastch - 1, string_len - lastch + 1, __text + 488 /* " " */, 1);
             }
         }
 

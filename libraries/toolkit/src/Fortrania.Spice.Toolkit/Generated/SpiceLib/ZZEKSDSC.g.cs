@@ -148,14 +148,14 @@ public unsafe partial class SpiceLib
         const int sdscsz = 24;
         int mp = 0;
         int mbase = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Use discovery check-in.
         //
         ZZEKMLOC(handle, segno, &mp, &mbase);
-        DASRDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASRDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
         return;
     }

@@ -205,15 +205,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* idword = _locals;
-        byte* ifname = _locals + 8;
+        byte* idword = __locals;
+        byte* ifname = __locals + 8;
         int ncomc = 0;
         int ncomr = 0;
         int nresvc = 0;
@@ -228,18 +228,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 28520 /* "DASDC" */, 5);
+            _CHKIN_core(__text + 28520 /* "DASDC" */, 5);
         }
 
         //
         // Verify that the DAS file attached to HANDLE is opened with write
         // access.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 28520 /* "DASDC" */, 5);
+            _CHKOUT_core(__text + 28520 /* "DASDC" */, 5);
             return;
         }
 
@@ -252,7 +252,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 28520 /* "DASDC" */, 5);
+            _CHKOUT_core(__text + 28520 /* "DASDC" */, 5);
             return;
         }
 
@@ -266,7 +266,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 28520 /* "DASDC" */, 5);
+                _CHKOUT_core(__text + 28520 /* "DASDC" */, 5);
                 return;
             }
 
@@ -280,7 +280,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 28520 /* "DASDC" */, 5);
+                _CHKOUT_core(__text + 28520 /* "DASDC" */, 5);
                 return;
             }
 
@@ -294,7 +294,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 28520 /* "DASDC" */, 5);
+                _CHKOUT_core(__text + 28520 /* "DASDC" */, 5);
                 return;
             }
         }
@@ -302,7 +302,7 @@ public unsafe partial class SpiceLib
         //
         // We're done now, so goodbye.
         //
-        _CHKOUT_core(_text + 28520 /* "DASDC" */, 5);
+        _CHKOUT_core(__text + 28520 /* "DASDC" */, 5);
         return;
     }
 
@@ -310,14 +310,14 @@ public unsafe partial class SpiceLib
     private void _DASDC_scoped(int* handle)
     {
         // DASDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASDC_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

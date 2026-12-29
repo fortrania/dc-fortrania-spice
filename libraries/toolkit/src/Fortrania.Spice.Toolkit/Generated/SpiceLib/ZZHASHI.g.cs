@@ -75,7 +75,7 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzhashi = 0;
 
         // $ Brief_I/O
@@ -154,11 +154,11 @@ public unsafe partial class SpiceLib
         {
             zzhashi = 0;
 
-            CHKIN(_text + 215224 /* "ZZHASHI" */, 7);
-            SETMSG(_text + 215232 /* "The input hash function divisor was not a positive number. It was #." */, 68);
-            ERRINT(_text + 992 /* "#" */, 1, m);
-            SIGERR(_text + 215304 /* "SPICE(INVALIDDIVISOR)" */, 21);
-            CHKOUT(_text + 215224 /* "ZZHASHI" */, 7);
+            CHKIN(__text + 215224 /* "ZZHASHI" */, 7);
+            SETMSG(__text + 215232 /* "The input hash function divisor was not a positive number. It was #." */, 68);
+            ERRINT(__text + 992 /* "#" */, 1, m);
+            SIGERR(__text + 215304 /* "SPICE(INVALIDDIVISOR)" */, 21);
+            CHKOUT(__text + 215224 /* "ZZHASHI" */, 7);
             return zzhashi;
         }
 

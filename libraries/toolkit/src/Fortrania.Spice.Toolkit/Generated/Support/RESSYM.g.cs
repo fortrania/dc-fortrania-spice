@@ -67,17 +67,17 @@ public unsafe partial class Support
     // What RESSYM does, reached from its entry and from the cores of the project that call it.
     internal void _RESSYM_core(byte* input, int input_len, byte* output, int output_len)
     {
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        byte* substr = _locals;
-        byte* tab = _locals + 255;
-        byte* space = _locals + 256;
-        byte* equote = _locals + 257;
+        byte* substr = __locals;
+        byte* tab = __locals + 255;
+        byte* space = __locals + 256;
+        byte* equote = __locals + 257;
         int i = 0;
         int loc = 0;
         int r = 0;
@@ -85,7 +85,7 @@ public unsafe partial class Support
         int change = 0;
         int tran1 = 0;
         int tran2 = 0;
-        _SpiceLib._CHKIN_core(_text + 54352 /* "RESSYM" */, 6);
+        _SpiceLib._CHKIN_core(__text + 54352 /* "RESSYM" */, 6);
 
         *tab = *ToCharacter(9);
         *space = (byte)' ';
@@ -146,7 +146,7 @@ public unsafe partial class Support
             //
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib._CHKOUT_core(_text + 54352 /* "RESSYM" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 54352 /* "RESSYM" */, 6);
                 return;
             }
 
@@ -165,7 +165,7 @@ public unsafe partial class Support
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib._CHKOUT_core(_text + 54352 /* "RESSYM" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 54352 /* "RESSYM" */, 6);
                 return;
             }
         }
@@ -177,7 +177,7 @@ public unsafe partial class Support
             // protect symbol or query resolution.
             //
             i = 1;
-            NTHUQW(output, output_len, &i, _text + 48 /* " " */, 1, substr, 255, &loc);
+            NTHUQW(output, output_len, &i, __text + 48 /* " " */, 1, substr, 255, &loc);
 
             while (loc > 0)
             {
@@ -187,7 +187,7 @@ public unsafe partial class Support
                 _SpiceLib.REPLCH(output + loc - 1, e - loc + 1, equote, 1, space, 1, output + loc - 1, e - loc + 1);
 
                 i = i + 1;
-                NTHUQW(output, output_len, &i, _text + 48 /* " " */, 1, substr, 255, &loc);
+                NTHUQW(output, output_len, &i, __text + 48 /* " " */, 1, substr, 255, &loc);
             }
         }
 
@@ -196,7 +196,7 @@ public unsafe partial class Support
         //
         _SpiceLib.LJUST(output, output_len, output, output_len);
 
-        _SpiceLib._CHKOUT_core(_text + 54352 /* "RESSYM" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 54352 /* "RESSYM" */, 6);
         return;
     }
 
@@ -204,14 +204,14 @@ public unsafe partial class Support
     private void _RESSYM_scoped(byte* input, int input_len, byte* output, int output_len)
     {
         // RESSYM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RESSYM_core(input, input_len, output, output_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

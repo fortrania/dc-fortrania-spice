@@ -354,12 +354,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int zzput = -2;
         const int gf_tol = 3;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -380,16 +380,16 @@ public unsafe partial class SpiceLib
 
         if (*value <= 0.0)
         {
-            CHKIN(_text + 71312 /* "GFSTOL" */, 6);
-            SETMSG(_text + 71320 /* "Convergence tolerance must be greater-than zero. Input VALUE = #." */, 65);
-            ERRDP(_text + 992 /* "#" */, 1, value);
-            SIGERR(_text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
-            CHKOUT(_text + 71312 /* "GFSTOL" */, 6);
+            CHKIN(__text + 71312 /* "GFSTOL" */, 6);
+            SETMSG(__text + 71320 /* "Convergence tolerance must be greater-than zero. Input VALUE = #." */, 65);
+            ERRDP(__text + 992 /* "#" */, 1, value);
+            SIGERR(__text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
+            CHKOUT(__text + 71312 /* "GFSTOL" */, 6);
             return;
         }
         else
         {
-            ZZHOLDD(Arg(&_i1, zzput), Arg(&_i2, gf_tol), &ok, value);
+            ZZHOLDD(Arg(&__i1, zzput), Arg(&__i2, gf_tol), &ok, value);
         }
     }
 }

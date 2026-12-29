@@ -148,19 +148,19 @@ public unsafe partial class InspektMain
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
         const int dp = 2;
         const int ch = 1;
-        byte* _large = _region.Start + 16176;
+        byte* __large = _region.Start + 16176;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[48000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[48000];
+            __large = __largeOnStack;
         }
-        byte* subrow = _large;
-        byte* line = _large + 16000;
-        byte* temp = _large + 32000;
+        byte* subrow = __large;
+        byte* line = __large + 16000;
+        byte* temp = __large + 32000;
         int dummy = 0;
         int get = 0;
         int i = 0;
@@ -174,7 +174,7 @@ public unsafe partial class InspektMain
         int width = 0;
         int doquot = 0;
         int empty = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -189,8 +189,8 @@ public unsafe partial class InspektMain
         //
         nrows = 0;
 
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             CLNCMP(&idlist[i], &num);
             nrows = Math.Max(nrows, num);
@@ -199,13 +199,13 @@ public unsafe partial class InspektMain
         //
         // Now form each sub-row.
         //
-        int _last2 = nrows;
-        for (row = 1; row <= _last2; row += 1)
+        int __last2 = nrows;
+        for (row = 1; row <= __last2; row += 1)
         {
             //
             // This subrow starts out empty.
             //
-            Assign(subrow, 16000, _text + 16 /* " " */, 1);
+            Assign(subrow, 16000, __text + 16 /* " " */, 1);
             put = 1;
 
             //
@@ -213,8 +213,8 @@ public unsafe partial class InspektMain
             //
             empty = 1;
 
-            int _last3 = n_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = n_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 //
                 // Fetch the number of components of the next column to
@@ -227,7 +227,7 @@ public unsafe partial class InspektMain
                 // we can determine whether or not to quote it.
                 //
                 CLQ2ID(&idlist[i], &myid);
-                CLGAI(&myid, _text + 872 /* "TYPE" */, 4, &dummy, &thstyp);
+                CLGAI(&myid, __text + 872 /* "TYPE" */, 4, &dummy, &thstyp);
 
                 doquot = thstyp != @int && thstyp != dp ? 1 : 0;
 
@@ -235,7 +235,7 @@ public unsafe partial class InspektMain
                 {
                     CLPVAL(&idlist[i], &row, line, 16000, &width);
 
-                    if (IsEqual(line, 16000, _text + 2880 /* "<null>" */, 6) || IsEqual(line, 16000, _text + 2864 /* "<absent>" */, 8))
+                    if (IsEqual(line, 16000, __text + 2880 /* "<null>" */, 6) || IsEqual(line, 16000, __text + 2864 /* "<absent>" */, 8))
                     {
                         doquot = 1;
                     }
@@ -248,20 +248,20 @@ public unsafe partial class InspektMain
                     //
                     if (thstyp == ch && row > 1)
                     {
-                        CLPVAL(&idlist[i], Arg(&_i1, 1), temp, 16000, &width);
-                        if (!IsEqual(temp, 16000, _text + 2880 /* "<null>" */, 6) && !IsEqual(temp, 16000, _text + 2864 /* "<absent>" */, 8))
+                        CLPVAL(&idlist[i], Arg(&__i1, 1), temp, 16000, &width);
+                        if (!IsEqual(temp, 16000, __text + 2880 /* "<null>" */, 6) && !IsEqual(temp, 16000, __text + 2864 /* "<absent>" */, 8))
                         {
                             empty = 0;
                         }
                     }
                     else
                     {
-                        empty = empty != 0 && IsEqual(line, 16000, _text + 16 /* " " */, 1) ? 1 : 0;
+                        empty = empty != 0 && IsEqual(line, 16000, __text + 16 /* " " */, 1) ? 1 : 0;
                     }
                 }
                 else
                 {
-                    Assign(line, 16000, _text + 16 /* " " */, 1);
+                    Assign(line, 16000, __text + 16 /* " " */, 1);
                     last = 1;
                 }
 
@@ -270,8 +270,8 @@ public unsafe partial class InspektMain
                     SETCHR(quote, 1, &put, subrow, 16000);
                 }
 
-                int _last4 = last;
-                for (get = 1; get <= _last4; get += 1)
+                int __last4 = last;
+                for (get = 1; get <= __last4; get += 1)
                 {
                     SETCHR(line + get - 1, 1, &put, subrow, 16000);
 
@@ -312,14 +312,14 @@ public unsafe partial class InspektMain
     private void _WRTPRS_scoped(int* idlist, int* n, byte* del, int del_len, byte* quote, int quote_len)
     {
         // WRTPRS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _WRTPRS_core(idlist, n, del, del_len, quote, quote_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

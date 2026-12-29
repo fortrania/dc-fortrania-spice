@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_NPSGPT()
     {
-        byte* _state = _stateMemory.Allocate(496);
-        _state_F_NPSGPT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(496);
+        _state_F_NPSGPT = __state;
+        return __state;
     }
 
     // $Procedure F_NPSGPT ( NPSGPT tests )
@@ -152,39 +152,39 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_NPSGPT;
-        if (_state == null)
+        byte* __state = _state_F_NPSGPT;
+        if (__state == null)
         {
-            _state = _load_F_NPSGPT();
+            __state = _load_F_NPSGPT();
         }
-        byte* title = _state + 0;
-        double* dir = (double*)(_state + 160);
-        double* dist = (double*)(_state + 184);
-        double* dscale = (double*)(_state + 192);
-        double* ep1 = (double*)(_state + 200);
-        double* ep2 = (double*)(_state + 224);
-        double* maxscl = (double*)(_state + 248);
-        double* minscl = (double*)(_state + 256);
-        double* p = (double*)(_state + 264);
-        double* perp = (double*)(_state + 288);
-        double* pnear = (double*)(_state + 312);
-        double* scale = (double*)(_state + 336);
-        double* small = (double*)(_state + 344);
-        double* tol = (double*)(_state + 352);
-        double* udir = (double*)(_state + 360);
-        double* x = (double*)(_state + 384);
-        double* xdist = (double*)(_state + 408);
-        double* xpnear = (double*)(_state + 416);
-        double* y = (double*)(_state + 440);
-        double* z = (double*)(_state + 464);
-        int* i = (int*)(_state + 488);
-        int* nscale = (int*)(_state + 492);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* dir = (double*)(__state + 160);
+        double* dist = (double*)(__state + 184);
+        double* dscale = (double*)(__state + 192);
+        double* ep1 = (double*)(__state + 200);
+        double* ep2 = (double*)(__state + 224);
+        double* maxscl = (double*)(__state + 248);
+        double* minscl = (double*)(__state + 256);
+        double* p = (double*)(__state + 264);
+        double* perp = (double*)(__state + 288);
+        double* pnear = (double*)(__state + 312);
+        double* scale = (double*)(__state + 336);
+        double* small = (double*)(__state + 344);
+        double* tol = (double*)(__state + 352);
+        double* udir = (double*)(__state + 360);
+        double* x = (double*)(__state + 384);
+        double* xdist = (double*)(__state + 408);
+        double* xpnear = (double*)(__state + 416);
+        double* y = (double*)(__state + 440);
+        double* z = (double*)(__state + 464);
+        int* i = (int*)(__state + 488);
+        int* nscale = (int*)(__state + 492);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double dscale_value = *dscale;
         double minscl_value = *minscl;
@@ -204,7 +204,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.TOPEN(_text + 261016 /* "F_NPSGPT" */, 8);
+        _TestUtil.TOPEN(__text + 261016 /* "F_NPSGPT" */, 8);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -225,17 +225,17 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 261032 /* "Segment lies on X-axis between X = 1 and X = 2. Point has negative X." */, 69);
+        _TestUtil.TCASE(__text + 261032 /* "Segment lies on X-axis between X = 1 and X = 2. Point has negative X." */, 69);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
         small_value = *small;
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep1);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep2);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.VEQU(ep1, xpnear);
 
@@ -247,7 +247,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -261,7 +261,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -272,7 +272,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3432 /* "~" */, 1, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3432 /* "~" */, 1, xdist, tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -287,17 +287,17 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 261104 /* "Segment lies on X-axis between X = 1 and X = 2. Point has X = 1." */, 64);
+        _TestUtil.TCASE(__text + 261104 /* "Segment lies on X-axis between X = 1 and X = 2. Point has X = 1." */, 64);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
         small_value = *small;
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep1);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep2);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.VEQU(ep1, xpnear);
 
@@ -309,7 +309,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -323,7 +323,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -334,7 +334,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3432 /* "~" */, 1, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3432 /* "~" */, 1, xdist, tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -349,17 +349,17 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 261176 /* "Segment lies on X-axis between X = 1 and X = 2. Point has X = 2." */, 64);
+        _TestUtil.TCASE(__text + 261176 /* "Segment lies on X-axis between X = 1 and X = 2. Point has X = 2." */, 64);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
         small_value = *small;
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep1);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep2);
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.VEQU(ep2, xpnear);
 
@@ -371,7 +371,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -385,7 +385,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -396,7 +396,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3432 /* "~" */, 1, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3432 /* "~" */, 1, xdist, tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -411,17 +411,17 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 261248 /* "Segment lies on X-axis between X = 1 and X = 2. Point has X > 2." */, 64);
+        _TestUtil.TCASE(__text + 261248 /* "Segment lies on X-axis between X = 1 and X = 2. Point has X > 2." */, 64);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
         small_value = *small;
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep1);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), ep2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep1);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), ep2);
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), p);
 
         _SpiceLib.VEQU(ep2, xpnear);
 
@@ -433,7 +433,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -447,7 +447,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -458,7 +458,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3432 /* "~" */, 1, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3432 /* "~" */, 1, xdist, tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -477,16 +477,16 @@ public unsafe partial class TSpiceMain
         *nscale = 30;
         dscale_value = (*maxscl - minscl_value) / *nscale;
 
-        int _last1 = *nscale;
-        for (i_value = 0; i_value <= _last1; i_value += 1)
+        int __last1 = *nscale;
+        for (i_value = 0; i_value <= __last1; i_value += 1)
         {
             //
             // Generate endpoints of the segment.
             //
             scale_value = Math.Pow(10.0, (minscl_value + (i_value * dscale_value)));
 
-            _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 3.0), Arg(&_d3, -7.0), ep1);
-            _SpiceLib.VPACK(Arg(&_d1, 5.0), Arg(&_d2, -13.0), Arg(&_d3, -0.5), ep2);
+            _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 3.0), Arg(&__d3, -7.0), ep1);
+            _SpiceLib.VPACK(Arg(&__d1, 5.0), Arg(&__d2, -13.0), Arg(&__d3, -0.5), ep2);
 
             *scale = scale_value;
             _SpiceLib.VSCLIP(scale, ep1);
@@ -498,16 +498,16 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 160, _text + 261320 /* "Point projection is off EP1 end; I = #." */, 39);
+            Assign(title, 160, __text + 261320 /* "Point projection is off EP1 end; I = #." */, 39);
             *i = i_value;
-            _SpiceLib.REPMI(title, 160, _text + 1000 /* "#" */, 1, i, title, 160);
+            _SpiceLib.REPMI(title, 160, __text + 1000 /* "#" */, 1, i, title, 160);
             i_value = *i;
             *dscale = dscale_value;
             *minscl = minscl_value;
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -543,21 +543,21 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
             small_value = *small;
             i_value = *i;
 
-            _SpiceLib.VLCOM(Arg(&_d1, 2.0 * scale_value), y, Arg(&_d2, 5.0 * scale_value), z, perp);
+            _SpiceLib.VLCOM(Arg(&__d1, 2.0 * scale_value), y, Arg(&__d2, 5.0 * scale_value), z, perp);
 
             //
             // Generate an input point.
             //
             small_value = 1E-13;
 
-            _SpiceLib.VLCOM3(Arg(&_d1, 1.0), ep1, Arg(&_d2, -small_value), dir, Arg(&_d3, 1.0), perp, p);
+            _SpiceLib.VLCOM3(Arg(&__d1, 1.0), ep1, Arg(&__d2, -small_value), dir, Arg(&__d3, 1.0), perp, p);
 
             *tol = vtight;
 
@@ -571,7 +571,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -583,7 +583,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -594,7 +594,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+            _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -604,16 +604,16 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 160, _text + 261360 /* "Point projection is EP1; I = #." */, 31);
+            Assign(title, 160, __text + 261360 /* "Point projection is EP1; I = #." */, 31);
             *i = i_value;
-            _SpiceLib.REPMI(title, 160, _text + 1000 /* "#" */, 1, i, title, 160);
+            _SpiceLib.REPMI(title, 160, __text + 1000 /* "#" */, 1, i, title, 160);
             i_value = *i;
             *dscale = dscale_value;
             *minscl = minscl_value;
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -635,7 +635,7 @@ public unsafe partial class TSpiceMain
             //
             // Generate an input point.
             //
-            _SpiceLib.VLCOM3(Arg(&_d1, 1.0), ep1, Arg(&_d2, 0.0), dir, Arg(&_d3, 1.0), perp, p);
+            _SpiceLib.VLCOM3(Arg(&__d1, 1.0), ep1, Arg(&__d2, 0.0), dir, Arg(&__d3, 1.0), perp, p);
 
             *tol = vtight;
 
@@ -649,7 +649,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -661,7 +661,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+            _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -682,16 +682,16 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 160, _text + 261392 /* "Point projection is between EP1 and EP2; I = #." */, 47);
+            Assign(title, 160, __text + 261392 /* "Point projection is between EP1 and EP2; I = #." */, 47);
             *i = i_value;
-            _SpiceLib.REPMI(title, 160, _text + 1000 /* "#" */, 1, i, title, 160);
+            _SpiceLib.REPMI(title, 160, __text + 1000 /* "#" */, 1, i, title, 160);
             i_value = *i;
             *dscale = dscale_value;
             *minscl = minscl_value;
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -713,11 +713,11 @@ public unsafe partial class TSpiceMain
             //
             // Generate an input point.
             //
-            _SpiceLib.VLCOM3(Arg(&_d1, 0.5), ep1, Arg(&_d2, 0.5), ep2, Arg(&_d3, 1.0), perp, p);
+            _SpiceLib.VLCOM3(Arg(&__d1, 0.5), ep1, Arg(&__d2, 0.5), ep2, Arg(&__d3, 1.0), perp, p);
 
             *tol = vtight;
 
-            _SpiceLib.VLCOM(Arg(&_d1, 0.5), ep1, Arg(&_d2, 0.5), ep2, xpnear);
+            _SpiceLib.VLCOM(Arg(&__d1, 0.5), ep1, Arg(&__d2, 0.5), ep2, xpnear);
 
             *xdist = _SpiceLib.VNORM(perp);
 
@@ -727,7 +727,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -739,7 +739,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -750,7 +750,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+            _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -760,16 +760,16 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 160, _text + 261440 /* "Point projection is EP2; I = #." */, 31);
+            Assign(title, 160, __text + 261440 /* "Point projection is EP2; I = #." */, 31);
             *i = i_value;
-            _SpiceLib.REPMI(title, 160, _text + 1000 /* "#" */, 1, i, title, 160);
+            _SpiceLib.REPMI(title, 160, __text + 1000 /* "#" */, 1, i, title, 160);
             i_value = *i;
             *dscale = dscale_value;
             *minscl = minscl_value;
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -791,7 +791,7 @@ public unsafe partial class TSpiceMain
             //
             // Generate an input point.
             //
-            _SpiceLib.VLCOM3(Arg(&_d1, 1.0), ep2, Arg(&_d2, 0.0), dir, Arg(&_d3, 1.0), perp, p);
+            _SpiceLib.VLCOM3(Arg(&__d1, 1.0), ep2, Arg(&__d2, 0.0), dir, Arg(&__d3, 1.0), perp, p);
 
             *tol = vtight;
 
@@ -805,7 +805,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -817,7 +817,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -828,7 +828,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+            _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -838,16 +838,16 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 160, _text + 261472 /* "Point projection is off EP2 end; I = #." */, 39);
+            Assign(title, 160, __text + 261472 /* "Point projection is off EP2 end; I = #." */, 39);
             *i = i_value;
-            _SpiceLib.REPMI(title, 160, _text + 1000 /* "#" */, 1, i, title, 160);
+            _SpiceLib.REPMI(title, 160, __text + 1000 /* "#" */, 1, i, title, 160);
             i_value = *i;
             *dscale = dscale_value;
             *minscl = minscl_value;
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -872,7 +872,7 @@ public unsafe partial class TSpiceMain
             small_value = 1E-13;
 
             *small = small_value;
-            _SpiceLib.VLCOM3(Arg(&_d1, 1.0), ep2, small, dir, Arg(&_d2, 1.0), perp, p);
+            _SpiceLib.VLCOM3(Arg(&__d1, 1.0), ep2, small, dir, Arg(&__d2, 1.0), perp, p);
             small_value = *small;
 
             *tol = vtight;
@@ -887,7 +887,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -899,7 +899,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -910,7 +910,7 @@ public unsafe partial class TSpiceMain
             *scale = scale_value;
             *small = small_value;
             *i = i_value;
-            _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+            _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
             dscale_value = *dscale;
             minscl_value = *minscl;
             scale_value = *scale;
@@ -929,14 +929,14 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 261512 /* "EP1 == EP2" */, 10);
+        _TestUtil.TCASE(__text + 261512 /* "EP1 == EP2" */, 10);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
         small_value = *small;
         i_value = *i;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), ep2, Arg(&_d2, 1.0), dir, p);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), ep2, Arg(&__d2, 1.0), dir, p);
 
         _SpiceLib.NPSGPT(ep1, ep1, p, pnear, dist);
         *dscale = dscale_value;
@@ -944,7 +944,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpnear, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpnear, Arg(&__i1, 3), tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;
@@ -971,7 +971,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *small = small_value;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 260320 /* "DIST" */, 4, dist, _text + 3440 /* "~/" */, 2, xdist, tol, ok);
+        _TestUtil.CHCKSD(__text + 260320 /* "DIST" */, 4, dist, __text + 3440 /* "~/" */, 2, xdist, tol, ok);
         dscale_value = *dscale;
         minscl_value = *minscl;
         scale_value = *scale;

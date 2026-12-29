@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2NAME()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        _state_M2NAME = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(16);
+        _state_M2NAME = __state;
+        return __state;
     }
 
     // $Procedure      M2NAME ( Determine whether or not a word is a name )
@@ -179,17 +179,17 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int wrdlen = 32;
-        byte* _state = _state_M2NAME;
-        if (_state == null)
+        byte* __state = _state_M2NAME;
+        if (__state == null)
         {
-            _state = _load_M2NAME();
+            __state = _load_M2NAME();
         }
-        int* i = (int*)(_state + 0);
-        int* length = (int*)(_state + 4);
-        int* start = (int*)(_state + 8);
-        int* end = (int*)(_state + 12);
+        int* i = (int*)(__state + 0);
+        int* length = (int*)(__state + 4);
+        int* start = (int*)(__state + 8);
+        int* end = (int*)(__state + 12);
         int m2name = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
@@ -209,14 +209,14 @@ public unsafe partial class Support
         if (m2name != 0)
         {
             i_value = start_value;
-            m2name = ((int)(_text + 5128 /* "A" */)[0] <= (int)(word + i_value - 1)[0] && (int)(_text + 37304 /* "Z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(_text + 38136 /* "a" */)[0] <= (int)(word + i_value - 1)[0] && (int)(_text + 38144 /* "z" */)[0] >= (int)(word + i_value - 1)[0]) ? 1 : 0;
+            m2name = ((int)(__text + 5128 /* "A" */)[0] <= (int)(word + i_value - 1)[0] && (int)(__text + 37304 /* "Z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(__text + 38136 /* "a" */)[0] <= (int)(word + i_value - 1)[0] && (int)(__text + 38144 /* "z" */)[0] >= (int)(word + i_value - 1)[0]) ? 1 : 0;
 
             i_value = i_value + 1;
         }
 
         while (m2name != 0 && (i_value <= end_value))
         {
-            m2name = ((int)(_text + 5128 /* "A" */)[0] <= (int)(word + i_value - 1)[0] && (int)(_text + 37304 /* "Z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(_text + 38136 /* "a" */)[0] <= (int)(word + i_value - 1)[0] && (int)(_text + 38144 /* "z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(_text + 4968 /* "0" */)[0] <= (int)(word + i_value - 1)[0] && (int)(_text + 37296 /* "9" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(_text + 48680 /* "_" */)[0] == (int)(word + i_value - 1)[0]) || ((int)(_text + 4976 /* "-" */)[0] == (int)(word + i_value - 1)[0]) ? 1 : 0;
+            m2name = ((int)(__text + 5128 /* "A" */)[0] <= (int)(word + i_value - 1)[0] && (int)(__text + 37304 /* "Z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(__text + 38136 /* "a" */)[0] <= (int)(word + i_value - 1)[0] && (int)(__text + 38144 /* "z" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(__text + 4968 /* "0" */)[0] <= (int)(word + i_value - 1)[0] && (int)(__text + 37296 /* "9" */)[0] >= (int)(word + i_value - 1)[0]) || ((int)(__text + 48680 /* "_" */)[0] == (int)(word + i_value - 1)[0]) || ((int)(__text + 4976 /* "-" */)[0] == (int)(word + i_value - 1)[0]) ? 1 : 0;
 
             i_value = i_value + 1;
         }

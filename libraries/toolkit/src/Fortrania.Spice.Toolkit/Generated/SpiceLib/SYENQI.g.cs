@@ -218,13 +218,13 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int nval = 0;
         int locsym = 0;
         int locval = 0;
         int oldsym = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -235,7 +235,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 133480 /* "SYENQI" */, 6);
+            CHKIN(__text + 133480 /* "SYENQI" */, 6);
         }
 
         //
@@ -265,10 +265,10 @@ public unsafe partial class SpiceLib
             // have enough room for one extra addition in the value table.
             //
 
-            SETMSG(_text + 133488 /* "SYENQI: The addition of the value $ to the symbol # causes an overflow in the value table." */, 90);
-            ERRINT(_text + 77264 /* "$" */, 1, value);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
+            SETMSG(__text + 133488 /* "SYENQI: The addition of the value $ to the symbol # causes an overflow in the value table." */, 90);
+            ERRINT(__text + 77264 /* "$" */, 1, value);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
         }
         else
         {
@@ -279,13 +279,13 @@ public unsafe partial class SpiceLib
 
             locval = SUMAI(&tabptr[6], &locsym) + 1;
 
-            INSLAI(value, Arg(&_i1, 1), &locval, &tabval[6], &nval);
+            INSLAI(value, Arg(&__i1, 1), &locval, &tabval[6], &nval);
             SCARDI(&nval, tabval);
 
             tabptr[locsym + 5] = tabptr[locsym + 5] + 1;
         }
 
-        CHKOUT(_text + 133480 /* "SYENQI" */, 6);
+        CHKOUT(__text + 133480 /* "SYENQI" */, 6);
         return;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFFVU()
     {
-        byte* _state = _stateMemory.Allocate(481488);
-        _state_F_ZZGFFVU = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(481488);
+        _state_F_ZZGFFVU = __state;
+        return __state;
     }
 
     // $Procedure F_ZZGFFVU ( Test GF FOV utilities )
@@ -192,65 +192,65 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvrt = 10000;
-        byte* _state = _state_F_ZZGFFVU;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFFVU;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFFVU();
+            __state = _load_F_ZZGFFVU();
         }
-        byte* abcorr = _state + 0;
-        byte* fixref = _state + 200;
-        byte* inst = _state + 232;
-        byte* kvname = _state + 272;
-        byte* obsrvr = _state + 304;
-        byte* target = _state + 344;
-        byte* tframe = _state + 384;
-        byte* tshape = _state + 416;
-        byte* txtbuf = _state + 432;
-        double* angrad = (double*)(_state + 832);
-        double* badbnd = (double*)(_state + 840);
-        double* badrad = (double*)(_state + 240840);
-        double* bigrad = (double*)(_state + 240864);
-        double* bounds = (double*)(_state + 240872);
-        double* bsite = (double*)(_state + 240920);
-        double* d = (double*)(_state + 240944);
-        double* eps = (double*)(_state + 240952);
-        double* et = (double*)(_state + 240960);
-        double* fovbnd = (double*)(_state + 240968);
-        double* h = (double*)(_state + 480968);
-        double* lmbrad = (double*)(_state + 480976);
-        double* lt = (double*)(_state + 480984);
-        double* negbor = (double*)(_state + 480992);
-        double* pole = (double*)(_state + 481016);
-        double* r = (double*)(_state + 481040);
-        double* radii = (double*)(_state + 481048);
-        double* raydir = (double*)(_state + 481072);
-        double* refvec = (double*)(_state + 481096);
-        double* rotang = (double*)(_state + 481120);
-        double* rotbds = (double*)(_state + 481128);
-        double* rotbor = (double*)(_state + 481176);
-        double* smlrad = (double*)(_state + 481200);
-        double* svradi = (double*)(_state + 481208);
-        double* trgpos = (double*)(_state + 481232);
-        double* xform = (double*)(_state + 481256);
-        double* xformi = (double*)(_state + 481328);
-        double* x = (double*)(_state + 481400);
-        double* y = (double*)(_state + 481424);
-        int* han2 = (int*)(_state + 481448);
-        int* handle = (int*)(_state + 481452);
-        int* i = (int*)(_state + 481456);
-        int* instid = (int*)(_state + 481460);
-        int* n = (int*)(_state + 481464);
-        int* obsid = (int*)(_state + 481468);
-        int* tfrmid = (int*)(_state + 481472);
-        int* found = (int*)(_state + 481476);
-        int* vistat = (int*)(_state + 481480);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* fixref = __state + 200;
+        byte* inst = __state + 232;
+        byte* kvname = __state + 272;
+        byte* obsrvr = __state + 304;
+        byte* target = __state + 344;
+        byte* tframe = __state + 384;
+        byte* tshape = __state + 416;
+        byte* txtbuf = __state + 432;
+        double* angrad = (double*)(__state + 832);
+        double* badbnd = (double*)(__state + 840);
+        double* badrad = (double*)(__state + 240840);
+        double* bigrad = (double*)(__state + 240864);
+        double* bounds = (double*)(__state + 240872);
+        double* bsite = (double*)(__state + 240920);
+        double* d = (double*)(__state + 240944);
+        double* eps = (double*)(__state + 240952);
+        double* et = (double*)(__state + 240960);
+        double* fovbnd = (double*)(__state + 240968);
+        double* h = (double*)(__state + 480968);
+        double* lmbrad = (double*)(__state + 480976);
+        double* lt = (double*)(__state + 480984);
+        double* negbor = (double*)(__state + 480992);
+        double* pole = (double*)(__state + 481016);
+        double* r = (double*)(__state + 481040);
+        double* radii = (double*)(__state + 481048);
+        double* raydir = (double*)(__state + 481072);
+        double* refvec = (double*)(__state + 481096);
+        double* rotang = (double*)(__state + 481120);
+        double* rotbds = (double*)(__state + 481128);
+        double* rotbor = (double*)(__state + 481176);
+        double* smlrad = (double*)(__state + 481200);
+        double* svradi = (double*)(__state + 481208);
+        double* trgpos = (double*)(__state + 481232);
+        double* xform = (double*)(__state + 481256);
+        double* xformi = (double*)(__state + 481328);
+        double* x = (double*)(__state + 481400);
+        double* y = (double*)(__state + 481424);
+        int* han2 = (int*)(__state + 481448);
+        int* handle = (int*)(__state + 481452);
+        int* i = (int*)(__state + 481456);
+        int* instid = (int*)(__state + 481460);
+        int* n = (int*)(__state + 481464);
+        int* obsid = (int*)(__state + 481468);
+        int* tfrmid = (int*)(__state + 481472);
+        int* found = (int*)(__state + 481476);
+        int* vistat = (int*)(__state + 481480);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -262,14 +262,14 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 517320 /* "F_ZZGFFVU" */, 9);
+        _TestUtil.TOPEN(__text + 517320 /* "F_ZZGFFVU" */, 9);
         i_value = *i;
 
         //
         // ---- Case -------------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         i_value = *i;
 
         // Leapseconds:  Note that the LSK is deleted after loading, so we
@@ -277,39 +277,39 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TSTLSK();
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 217992 /* PCK = "zzgffvu.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 217992 /* PCK = "zzgffvu.tpc" */, 11, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 179400 /* SPK = "zzgffvu.bsp" */, 11, Arg(&__i1, 1), handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 1));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(__text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&__i1, 1), han2);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATIK(__text + 178728 /* NIK = "nat.ti" */, 6, __text + 178720 /* NSPK = "nat.bsp" */, 7, __text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -336,547 +336,547 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179416 /* "Bad observer or target name." */, 28);
+        _TestUtil.TCASE(__text + 179416 /* "Bad observer or target name." */, 28);
         i_value = *i;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 178776 /* "BET" */, 3);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 178776 /* "BET" */, 3);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 179456 /* "SN" */, 2);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 179456 /* "SN" */, 2);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179464 /* "Observer equals target" */, 22);
+        _TestUtil.TCASE(__text + 179464 /* "Observer equals target" */, 22);
         i_value = *i;
 
-        Assign(target, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179776 /* "Bad aberration correction for ellipsoid target." */, 47);
+        _TestUtil.TCASE(__text + 179776 /* "Bad aberration correction for ellipsoid target." */, 47);
         i_value = *i;
 
-        Assign(abcorr, 200, _text + 141696 /* "XS" */, 2);
+        Assign(abcorr, 200, __text + 141696 /* "XS" */, 2);
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179824 /* "Bad aberration correction for point target." */, 43);
+        _TestUtil.TCASE(__text + 179824 /* "Bad aberration correction for point target." */, 43);
         i_value = *i;
 
-        Assign(abcorr, 200, _text + 141688 /* "S" */, 1);
+        Assign(abcorr, 200, __text + 141688 /* "S" */, 1);
 
-        Assign(tshape, 9, _text + 179872 /* "POINT" */, 5);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 179872 /* "POINT" */, 5);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 178856 /* "Bad aberration correction for ray target." */, 41);
+        _TestUtil.TCASE(__text + 178856 /* "Bad aberration correction for ray target." */, 41);
         i_value = *i;
 
-        Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
+        Assign(abcorr, 200, __text + 141632 /* "LT+S" */, 4);
 
-        Assign(tshape, 9, _text + 179880 /* "Ray" */, 3);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 179880 /* "Ray" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179520 /* "Bad shape specification." */, 24);
+        _TestUtil.TCASE(__text + 179520 /* "Bad shape specification." */, 24);
         i_value = *i;
 
-        Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
+        Assign(abcorr, 200, __text + 141632 /* "LT+S" */, 4);
 
-        Assign(tshape, 9, _text + 179552 /* "Line" */, 4);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 179552 /* "Line" */, 4);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179560 /* "SPICE(INVALIDSHAPE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179560 /* "SPICE(INVALIDSHAPE)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179608 /* "Bad reference frame TFRAME" */, 26);
+        _TestUtil.TCASE(__text + 179608 /* "Bad reference frame TFRAME" */, 26);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(tframe, 32, _text + 178816 /* "EME2000" */, 7);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(tframe, 32, __text + 178816 /* "EME2000" */, 7);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179640 /* "Blank reference frame TFRAME for ellipsoidal target" */, 51);
+        _TestUtil.TCASE(__text + 179640 /* "Blank reference frame TFRAME for ellipsoidal target" */, 51);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(tframe, 32, _text + 1072 /* " " */, 1);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(tframe, 32, __text + 1072 /* " " */, 1);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517336 /* "Blank reference frame TFRAME for ray target" */, 43);
+        _TestUtil.TCASE(__text + 517336 /* "Blank reference frame TFRAME for ray target" */, 43);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 179600 /* "RAY" */, 3);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 200, _text + 141696 /* "XS" */, 2);
-        Assign(tframe, 32, _text + 1072 /* " " */, 1);
+        Assign(tshape, 9, __text + 179600 /* "RAY" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 200, __text + 141696 /* "XS" */, 2);
+        Assign(tframe, 32, __text + 1072 /* " " */, 1);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179696 /* "Reference frame TFRAME not centered on target when TSHAPE requires it." */, 70);
+        _TestUtil.TCASE(__text + 179696 /* "Reference frame TFRAME not centered on target when TSHAPE requires it." */, 70);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 136856 /* "Mars" */, 4);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 136856 /* "Mars" */, 4);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 178824 /* "Non-existent reference frame." */, 29);
+        _TestUtil.TCASE(__text + 178824 /* "Non-existent reference frame." */, 29);
         i_value = *i;
 
-        Assign(target, 36, _text + 179768 /* "beta" */, 4);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(tframe, 32, _text + 178816 /* "EME2000" */, 7);
+        Assign(target, 36, __text + 179768 /* "beta" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(tframe, 32, __text + 178816 /* "EME2000" */, 7);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179888 /* "No target radii in kernel pool" */, 30);
+        _TestUtil.TCASE(__text + 179888 /* "No target radii in kernel pool" */, 30);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, svradi, found);
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, svradi, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
         i_value = *i;
 
         //
         // Restore all three radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), svradi);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), svradi);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179944 /* "Bad target radii count" */, 22);
+        _TestUtil.TCASE(__text + 179944 /* "Bad target radii count" */, 22);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, svradi, found);
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, svradi, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 2), radii);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 2), radii);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         i_value = *i;
 
         //
         // Restore all three radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), svradi);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), svradi);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179968 /* "Bad target radii values" */, 23);
+        _TestUtil.TCASE(__text + 179968 /* "Bad target radii values" */, 23);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, svradi, found);
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, svradi, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 2.0), badrad);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 2.0), badrad);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
-        i_value = *i;
-
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 2.0), badrad);
-
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -2.0), badrad);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 2.0), badrad);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        i_value = *i;
+
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -2.0), badrad);
+
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         i_value = *i;
 
         //
         // Restore all three radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), svradi);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), svradi);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517384 /* "Bad ray direction vector RAYDIR" */, 31);
+        _TestUtil.TCASE(__text + 517384 /* "Bad ray direction vector RAYDIR" */, 31);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 179600 /* "RAY" */, 3);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141696 /* "XS" */, 2);
+        Assign(tshape, 9, __text + 179600 /* "RAY" */, 3);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141696 /* "XS" */, 2);
 
-        Assign(tframe, 32, _text /* "J2000" */, 5);
+        Assign(tframe, 32, __text /* "J2000" */, 5);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 178904 /* "No ID code for instrument." */, 26);
+        _TestUtil.TCASE(__text + 178904 /* "No ID code for instrument." */, 26);
         i_value = *i;
 
-        Assign(inst, 36, _text + 178936 /* "ALPHA_ELLIPSE" */, 13);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178936 /* "ALPHA_ELLIPSE" */, 13);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 178952 /* "Instrument parameters missing from kernel pool." */, 47);
+        _TestUtil.TCASE(__text + 178952 /* "Instrument parameters missing from kernel pool." */, 47);
         i_value = *i;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179000 /* "INS#_FOV_SHAPE" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179000 /* "INS#_FOV_SHAPE" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
         //
         // Delete the instrument shape from the kernel pool.
         //
         _SpiceLib.DVPOOL(kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
         i_value = *i;
 
         //
         // Restore the instrument shape value.
         //
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 179040 /* "ELLIPSE" */, 7);
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), __text + 179040 /* "ELLIPSE" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179048 /* "Degenerate FOV ellipse." */, 23);
+        _TestUtil.TCASE(__text + 179048 /* "Degenerate FOV ellipse." */, 23);
         i_value = *i;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
         // Fetch the instrument boresight vector from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, bsite, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, bsite, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Fetch the instrument boundary vectors from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3 * maxvrt), n, fovbnd, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3 * maxvrt), n, fovbnd, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Set the first boundary vector equal to the boresight vector.
         // Keep the second boundary vector.
         //
-        _SpiceLib.MOVED(bsite, Arg(&_i1, 3), &badbnd[0]);
-        _SpiceLib.MOVED(&fovbnd[3], Arg(&_i1, 3), &badbnd[3]);
+        _SpiceLib.MOVED(bsite, Arg(&__i1, 3), &badbnd[0]);
+        _SpiceLib.MOVED(&fovbnd[3], Arg(&__i1, 3), &badbnd[3]);
 
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         i_value = *i;
 
         //
         // Restore the first boundary vector and set the second
         // equal to the boresight vector.
         //
-        _SpiceLib.MOVED(&fovbnd[0], Arg(&_i1, 3), &badbnd[0]);
-        _SpiceLib.MOVED(bsite, Arg(&_i1, 3), &badbnd[3]);
+        _SpiceLib.MOVED(&fovbnd[0], Arg(&__i1, 3), &badbnd[0]);
+        _SpiceLib.MOVED(bsite, Arg(&__i1, 3), &badbnd[3]);
 
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         i_value = *i;
 
         //
@@ -884,46 +884,46 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PDPOOL(kvname, 32, n, fovbnd);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179112 /* "FOV boundary vector has excessive angular separation from boresight." */, 68);
+        _TestUtil.TCASE(__text + 179112 /* "FOV boundary vector has excessive angular separation from boresight." */, 68);
         i_value = *i;
 
-        Assign(inst, 36, _text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
+        Assign(inst, 36, __text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
         // Fetch the instrument boresight vector from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, bsite, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, bsite, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Fetch the instrument boundary vectors from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3 * maxvrt), n, fovbnd, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3 * maxvrt), n, fovbnd, found);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -935,22 +935,22 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179184 /* "SPICE(FACENOTFOUND)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179184 /* "SPICE(FACENOTFOUND)" */, 19, ok);
         i_value = *i;
 
         //
@@ -958,120 +958,120 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.PDPOOL(kvname, 32, n, fovbnd);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179992 /* "No target orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 179992 /* "No target orientation data available" */, 36);
         i_value = *i;
 
         //
         // This error is detected post-initialization.
         //
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 179304 /* "ITRF93" */, 6);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 179304 /* "ITRF93" */, 6);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *et = 0.0;
         _SpiceLib.ZZGFFVST(et, vistat);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 180032 /* "No target ephemeris data available" */, 34);
+        _TestUtil.TCASE(__text + 180032 /* "No target ephemeris data available" */, 34);
         i_value = *i;
 
         //
         // This error is detected post-initialization.
         //
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(tframe, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(tframe, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *et = 0.0;
         _SpiceLib.ZZGFFVST(et, vistat);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 179208 /* "No observer ephemeris data available" */, 36);
+        _TestUtil.TCASE(__text + 179208 /* "No observer ephemeris data available" */, 36);
         i_value = *i;
 
         //
         // This error is detected post-initialization.
         //
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(tframe, 32, _text + 179248 /* "IAU_SUN" */, 7);
-        Assign(obsrvr, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(tframe, 32, __text + 179248 /* "IAU_SUN" */, 7);
+        Assign(obsrvr, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *et = 0.0;
         _SpiceLib.ZZGFFVST(et, vistat);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 180088 /* "No TFRAME orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 180088 /* "No TFRAME orientation data available" */, 36);
         i_value = *i;
 
         //
         // This error is detected post-initialization.
         //
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(tframe, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(tframe, 32, __text + 179304 /* "ITRF93" */, 6);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *et = 0.0;
         _SpiceLib.ZZGFFVST(et, vistat);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         i_value = *i;
 
         // *********************************************************************
@@ -1090,7 +1090,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517416 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed at the Moon. Verify that ZZGFFVIN doesn't create an ellipsoid that intersects the Moon." */, 175);
+        _TestUtil.TCASE(__text + 517416 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed at the Moon. Verify that ZZGFFVIN doesn't create an ellipsoid that intersects the Moon." */, 175);
         i_value = *i;
 
         //
@@ -1100,12 +1100,12 @@ public unsafe partial class TSpiceMain
         // all three Moon radii to 1737.400 km. This test case relies on the
         // 2m difference.
         //
-        Assign(obsrvr, 36, _text + 517592 /* "301001" */, 6);
-        Assign(target, 36, _text + 368776 /* "Moon" */, 4);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(obsrvr, 36, __text + 517592 /* "301001" */, 6);
+        Assign(target, 36, __text + 368776 /* "Moon" */, 4);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
         *et = 0.0;
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
 
         //
         // Get the position of the center of the Moon relative to the
@@ -1113,7 +1113,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SPKPOS(target, 36, et, fixref, 32, abcorr, 200, obsrvr, 36, trgpos, lt);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1124,120 +1124,120 @@ public unsafe partial class TSpiceMain
         //     Y:  East
         //     Z:  Inward normal
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), pole);
-        _SpiceLib.TWOVEC(trgpos, Arg(&_i1, 3), pole, Arg(&_i2, 1), xform);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), pole);
+        _SpiceLib.TWOVEC(trgpos, Arg(&__i1, 3), pole, Arg(&__i2, 1), xform);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *obsid = 301001;
         *tfrmid = 1301001;
-        Assign(tframe, 32, _text + 517600 /* "TRANQUILITY_INST" */, 16);
+        Assign(tframe, 32, __text + 517600 /* "TRANQUILITY_INST" */, 16);
 
         //
         // Set the first instrument name and ID. Add the name-ID mapping
         // to the kernel pool.
         //
         *instid = 301001000;
-        Assign(inst, 36, _text + 517624 /* "INST_#" */, 6);
-        _SpiceLib.REPMI(inst, 36, _text + 1000 /* "#" */, 1, instid, inst, 36);
+        Assign(inst, 36, __text + 517624 /* "INST_#" */, 6);
+        _SpiceLib.REPMI(inst, 36, __text + 1000 /* "#" */, 1, instid, inst, 36);
 
-        Assign(txtbuf, 200, _text + 517632 /* "NAIF_BODY_NAME += '#'" */, 21);
-        _SpiceLib.REPMC(txtbuf, 200, _text + 1000 /* "#" */, 1, inst, 36, txtbuf, 200);
+        Assign(txtbuf, 200, __text + 517632 /* "NAIF_BODY_NAME += '#'" */, 21);
+        _SpiceLib.REPMC(txtbuf, 200, __text + 1000 /* "#" */, 1, inst, 36, txtbuf, 200);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        Assign(txtbuf + 1 * 200, 200, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-        _SpiceLib.REPMI(txtbuf + 1 * 200, 200, _text + 1000 /* "#" */, 1, instid, txtbuf + 1 * 200, 200);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.LMPOOL(txtbuf, 200, Arg(&_i1, 2));
+        Assign(txtbuf + 1 * 200, 200, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+        _SpiceLib.REPMI(txtbuf + 1 * 200, 200, __text + 1000 /* "#" */, 1, instid, txtbuf + 1 * 200, 200);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517656 /* "FRAME_#" */, 7);
-        _SpiceLib.REPMC(kvname, 32, _text + 1000 /* "#" */, 1, tframe, 32, kvname, 32);
+        _SpiceLib.LMPOOL(txtbuf, 200, Arg(&__i1, 2));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-        _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), tfrmid);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517664 /* "FRAME_#_NAME" */, 12);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        Assign(kvname, 32, __text + 517656 /* "FRAME_#" */, 7);
+        _SpiceLib.REPMC(kvname, 32, __text + 1000 /* "#" */, 1, tframe, 32, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), tframe, 32);
+        _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), tfrmid);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        Assign(kvname, 32, _text + 517680 /* "FRAME_#_CLASS" */, 13);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-        _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 4));
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517696 /* "FRAME_#_CLASS_ID" */, 16);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        Assign(kvname, 32, __text + 517664 /* "FRAME_#_NAME" */, 12);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
-        _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), tfrmid);
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), tframe, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        Assign(kvname, 32, _text + 517720 /* "FRAME_#_CENTER" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-        _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), obsid);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517736 /* "TKFRAME_#_RELATIVE" */, 18);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        Assign(kvname, 32, __text + 517680 /* "FRAME_#_CLASS" */, 13);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), fixref, 32);
+        _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 4));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        Assign(kvname, 32, _text + 517760 /* "TKFRAME_#_SPEC" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 442480 /* "MATRIX" */, 6);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517776 /* "TKFRAME_#_MATRIX" */, 16);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        Assign(kvname, 32, __text + 517696 /* "FRAME_#_CLASS_ID" */, 16);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+        _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), tfrmid);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        Assign(kvname, 32, __text + 517720 /* "FRAME_#_CENTER" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+        _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), obsid);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        Assign(kvname, 32, __text + 517736 /* "TKFRAME_#_RELATIVE" */, 18);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), fixref, 32);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        Assign(kvname, 32, __text + 517760 /* "TKFRAME_#_SPEC" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), __text + 442480 /* "MATRIX" */, 6);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        Assign(kvname, 32, __text + 517776 /* "TKFRAME_#_MATRIX" */, 16);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         _SpiceLib.XPOSE(xform, xformi);
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 9), xformi);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 9), xformi);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1245,45 +1245,45 @@ public unsafe partial class TSpiceMain
         // The instrument boresight points in the +Z direction of the
         // instrument frame (towards the center of the Moon).
         //
-        Assign(kvname, 32, _text + 179000 /* "INS#_FOV_SHAPE" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179000 /* "INS#_FOV_SHAPE" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 193040 /* "CIRCLE" */, 6);
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), __text + 193040 /* "CIRCLE" */, 6);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        Assign(kvname, 32, _text + 232368 /* "INS#_FOV_FRAME" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), tframe, 32);
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 232368 /* "INS#_FOV_FRAME" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), tframe, 32);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), bsite);
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), bsite);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), bsite);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), bsite);
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create a circular FOV with angular radius equal the angular
         // radius of the limb as seen from the observer.
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *r = radii[0];
@@ -1297,30 +1297,30 @@ public unsafe partial class TSpiceMain
         // Create a reference vector by rotating the boresight by ANGRAD
         // radians about the +Y axis of the instrument frame.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), y);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), y);
 
         _SpiceLib.VROTV(bsite, y, angrad, refvec);
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), refvec);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), refvec);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Initialize the GF FOV subsystem with parameters for the
         // instrument.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1328,30 +1328,30 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517808 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed away from the Moon. Verify that the target is outside of the FOV." */, 153);
+        _TestUtil.TCASE(__text + 517808 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed away from the Moon. Verify that the target is outside of the FOV." */, 153);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.VMINUS(bsite, negbor);
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), negbor);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), negbor);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1359,20 +1359,20 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VROTV(negbor, y, angrad, refvec);
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), refvec);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), refvec);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1380,24 +1380,24 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 0), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517968 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly less than twice the angular radius of the FOV and verify the target intersects the FOV cone." */, 243);
+        _TestUtil.TCASE(__text + 517968 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly less than twice the angular radius of the FOV and verify the target intersects the FOV cone." */, 243);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *eps = 1E-12;
@@ -1405,9 +1405,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VROTV(bsite, y, rotang, rotbor);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), rotbor);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), rotbor);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1415,20 +1415,20 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VROTV(rotbor, y, angrad, refvec);
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), refvec);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), refvec);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1436,24 +1436,24 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 518216 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly more than twice the angular radius of the FOV and verify the target does not intersect the FOV cone." */, 251);
+        _TestUtil.TCASE(__text + 518216 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly more than twice the angular radius of the FOV and verify the target does not intersect the FOV cone." */, 251);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *eps = 1E-12;
@@ -1461,9 +1461,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VROTV(bsite, y, rotang, rotbor);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), rotbor);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), rotbor);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1471,20 +1471,20 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VROTV(rotbor, y, angrad, refvec);
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), refvec);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), refvec);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1492,11 +1492,11 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 0), ok);
         i_value = *i;
 
         //
@@ -1507,53 +1507,53 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 518472 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Point the instrument at the target." */, 216);
+        _TestUtil.TCASE(__text + 518472 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Point the instrument at the target." */, 216);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), bsite);
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), bsite);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), bsite);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), bsite);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179000 /* "INS#_FOV_SHAPE" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179000 /* "INS#_FOV_SHAPE" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 179040 /* "ELLIPSE" */, 7);
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), __text + 179040 /* "ELLIPSE" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *bigrad = *angrad;
         *smlrad = *angrad / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), x);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), x);
 
         _SpiceLib.VROTV(bsite, y, bigrad, &bounds[0]);
         _SpiceLib.VROTV(bsite, x, smlrad, &bounds[3]);
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 6), bounds);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 6), bounds);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1561,24 +1561,24 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 518696 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target is not in the FOV cone." */, 425);
+        _TestUtil.TCASE(__text + 518696 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target is not in the FOV cone." */, 425);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1594,9 +1594,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VROTV(bsite, x, rotang, rotbor);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), rotbor);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), rotbor);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1607,20 +1607,20 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VROTV(&bounds[i_value * 3 - 3], x, rotang, &rotbds[i_value * 3 - 3]);
         }
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 6), rotbds);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 6), rotbds);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1628,24 +1628,24 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 0), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 519128 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects FOV cone." */, 424);
+        _TestUtil.TCASE(__text + 519128 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects FOV cone." */, 424);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1661,9 +1661,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VROTV(bsite, x, rotang, rotbor);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), rotbor);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), rotbor);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1674,20 +1674,20 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VROTV(&bounds[i_value * 3 - 3], x, rotang, &rotbds[i_value * 3 - 3]);
         }
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 6), rotbds);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 6), rotbds);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1695,24 +1695,24 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 519560 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target does not intersect the FOV cone." */, 434);
+        _TestUtil.TCASE(__text + 519560 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target does not intersect the FOV cone." */, 434);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1728,9 +1728,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VROTV(bsite, y, rotang, rotbor);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), rotbor);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), rotbor);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1741,20 +1741,20 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VROTV(&bounds[i_value * 3 - 3], y, rotang, &rotbds[i_value * 3 - 3]);
         }
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 6), rotbds);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 6), rotbds);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1762,24 +1762,24 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 0), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 520000 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects the FOV cone." */, 428);
+        _TestUtil.TCASE(__text + 520000 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects the FOV cone." */, 428);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1795,9 +1795,9 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VROTV(bsite, y, rotang, rotbor);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), rotbor);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), rotbor);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1808,20 +1808,20 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VROTV(&bounds[i_value * 3 - 3], y, rotang, &rotbds[i_value * 3 - 3]);
         }
 
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 6), rotbds);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 6), rotbds);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.ZZGFFVIN(inst, 36, tshape, 9, raydir, target, 36, fixref, 32, abcorr, 200, obsrvr, 36);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1829,38 +1829,38 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZGFFVST(et, vistat);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 517800 /* "VISTAT" */, 6, vistat, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         i_value = *i;
 
         _SpiceLib.SPKUEF(handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11);
+        _SpiceLib.DELFIL(__text + 179400 /* SPK = "zzgffvu.bsp" */, 11);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.SPKUEF(han2);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* NSPK = "nat.bsp" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _TestUtil.T_SUCCESS(ok);

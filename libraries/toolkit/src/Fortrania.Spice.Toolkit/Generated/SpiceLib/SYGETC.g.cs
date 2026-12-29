@@ -226,11 +226,11 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int locsym = 0;
         int locval = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -241,7 +241,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 133608 /* "SYGETC" */, 6);
+            CHKIN(__text + 133608 /* "SYGETC" */, 6);
         }
 
         //
@@ -271,13 +271,13 @@ public unsafe partial class SpiceLib
 
             *found = 1;
 
-            locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+            locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
             *n = tabptr[locsym + 5];
 
             MOVEC(tabval + (locval + 5) * tabval_len, tabval_len, n, values, values_len);
         }
 
-        CHKOUT(_text + 133608 /* "SYGETC" */, 6);
+        CHKOUT(__text + 133608 /* "SYGETC" */, 6);
         return;
     }
 }

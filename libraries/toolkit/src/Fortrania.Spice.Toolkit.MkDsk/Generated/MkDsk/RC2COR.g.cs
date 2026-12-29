@@ -189,7 +189,7 @@ public unsafe partial class MkDskMain
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Local variables
@@ -200,26 +200,26 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 17904 /* "RC2COR" */, 6);
+        _SpiceLib.CHKIN(__text + 17904 /* "RC2COR" */, 6);
 
         //
         // Make sure the step sizes are valid.
         //
         if (*colstp <= 0.0)
         {
-            _SpiceLib.SETMSG(_text + 17912 /* "Column step was #; must be strictly positive." */, 45);
-            _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, colstp);
-            _SpiceLib.SIGERR(_text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
-            _SpiceLib.CHKOUT(_text + 17904 /* "RC2COR" */, 6);
+            _SpiceLib.SETMSG(__text + 17912 /* "Column step was #; must be strictly positive." */, 45);
+            _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, colstp);
+            _SpiceLib.SIGERR(__text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
+            _SpiceLib.CHKOUT(__text + 17904 /* "RC2COR" */, 6);
             return;
         }
 
         if (*rowstp <= 0.0)
         {
-            _SpiceLib.SETMSG(_text + 17960 /* "Row step was #; must be strictly positive." */, 42);
-            _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, rowstp);
-            _SpiceLib.SIGERR(_text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
-            _SpiceLib.CHKOUT(_text + 17904 /* "RC2COR" */, 6);
+            _SpiceLib.SETMSG(__text + 17960 /* "Row step was #; must be strictly positive." */, 42);
+            _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, rowstp);
+            _SpiceLib.SIGERR(__text + 928 /* "SPICE(INVALIDSTEP)" */, 18);
+            _SpiceLib.CHKOUT(__text + 17904 /* "RC2COR" */, 6);
             return;
         }
 
@@ -235,7 +235,7 @@ public unsafe partial class MkDskMain
         coords[0] = *lftcor + ((*col - 1) * *colstp);
         coords[1] = *topcor - ((*row - 1) * *rowstp);
 
-        _SpiceLib.CHKOUT(_text + 17904 /* "RC2COR" */, 6);
+        _SpiceLib.CHKOUT(__text + 17904 /* "RC2COR" */, 6);
         return;
     }
 }

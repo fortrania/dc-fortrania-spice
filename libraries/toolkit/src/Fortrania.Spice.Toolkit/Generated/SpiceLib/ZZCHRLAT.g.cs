@@ -269,11 +269,11 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double angmrg = 1E-12;
         double mlat = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double dlon_value = *dlon;
 
@@ -287,22 +287,22 @@ public unsafe partial class SpiceLib
 
         if ((dlon_value < 0.0) || (dlon_value >= PI()))
         {
-            CHKIN(_text + 155608 /* "ZZCHRLAT" */, 8);
-            SETMSG(_text + 155624 /* "The input longitude extent was #; this value must be in the range [0 : pi ) radians." */, 84);
-            ERRDP(_text + 992 /* "#" */, 1, dlon);
+            CHKIN(__text + 155608 /* "ZZCHRLAT" */, 8);
+            SETMSG(__text + 155624 /* "The input longitude extent was #; this value must be in the range [0 : pi ) radians." */, 84);
+            ERRDP(__text + 992 /* "#" */, 1, dlon);
             dlon_value = *dlon;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 155608 /* "ZZCHRLAT" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 155608 /* "ZZCHRLAT" */, 8);
             return;
         }
 
         if (Math.Abs(*midlat) > (HALFPI() + angmrg))
         {
-            CHKIN(_text + 155608 /* "ZZCHRLAT" */, 8);
-            SETMSG(_text + 155712 /* "The input latitude was #; this value must be in the interval -pi/2 : pi/2 (radians)." */, 84);
-            ERRDP(_text + 992 /* "#" */, 1, midlat);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 155608 /* "ZZCHRLAT" */, 8);
+            CHKIN(__text + 155608 /* "ZZCHRLAT" */, 8);
+            SETMSG(__text + 155712 /* "The input latitude was #; this value must be in the interval -pi/2 : pi/2 (radians)." */, 84);
+            ERRDP(__text + 992 /* "#" */, 1, midlat);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 155608 /* "ZZCHRLAT" */, 8);
             return;
         }
 
@@ -310,7 +310,7 @@ public unsafe partial class SpiceLib
         // The input latitude is, at worst, slightly out of range.
         // Bracket it.
         //
-        mlat = BRCKTD(midlat, Arg(&_d1, -HALFPI()), Arg(&_d2, HALFPI()));
+        mlat = BRCKTD(midlat, Arg(&__d1, -HALFPI()), Arg(&__d2, HALFPI()));
 
         //
         // The endpoint latitude EPTLAT is defined by

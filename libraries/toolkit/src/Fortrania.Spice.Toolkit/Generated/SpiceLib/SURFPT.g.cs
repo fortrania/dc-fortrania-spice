@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SURFPT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(224);
-        byte* mssg = _state + 0;
-        Assign(mssg, 32, _text + 131600 /* "Axis A was nonpositive." */, 23);
-        Assign(mssg + 32, 32, _text + 131624 /* "Axis B was nonpositive." */, 23);
-        Assign(mssg + 64, 32, _text + 131648 /* "Axes A and B were nonpositive." */, 30);
-        Assign(mssg + 96, 32, _text + 131680 /* "Axis C was nonpositive." */, 23);
-        Assign(mssg + 128, 32, _text + 131704 /* "Axes A and C were nonpositive." */, 30);
-        Assign(mssg + 160, 32, _text + 131736 /* "Axes B and C were nonpositive." */, 30);
-        Assign(mssg + 192, 32, _text + 131768 /* "All three axes were nonpositive." */, 32);
-        _state_SURFPT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(224);
+        byte* mssg = __state + 0;
+        Assign(mssg, 32, __text + 131600 /* "Axis A was nonpositive." */, 23);
+        Assign(mssg + 32, 32, __text + 131624 /* "Axis B was nonpositive." */, 23);
+        Assign(mssg + 64, 32, __text + 131648 /* "Axes A and B were nonpositive." */, 30);
+        Assign(mssg + 96, 32, __text + 131680 /* "Axis C was nonpositive." */, 23);
+        Assign(mssg + 128, 32, __text + 131704 /* "Axes A and C were nonpositive." */, 30);
+        Assign(mssg + 160, 32, __text + 131736 /* "Axes B and C were nonpositive." */, 30);
+        Assign(mssg + 192, 32, __text + 131768 /* "All three axes were nonpositive." */, 32);
+        _state_SURFPT = __state;
+        return __state;
     }
 
     // $Procedure SURFPT ( Surface point on an ellipsoid )
@@ -337,33 +337,33 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_SURFPT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SURFPT;
+        if (__state == null)
         {
-            _state = _load_SURFPT();
+            __state = _load_SURFPT();
         }
-        byte* mssg = _state + 0;
-        byte* _locals = _region.Start + 105824;
+        byte* mssg = __state + 0;
+        byte* __locals = _region.Start + 105824;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        double* p = (double*)_locals;
+        double* p = (double*)__locals;
         double pmag = 0;
         double scale = 0;
         double sign = 0;
-        double* ux = (double*)(_locals + 24);
-        double* x = (double*)(_locals + 48);
-        double* y = (double*)(_locals + 72);
+        double* ux = (double*)(__locals + 24);
+        double* x = (double*)(__locals + 48);
+        double* y = (double*)(__locals + 72);
         double ymag = 0;
-        double* yproj = (double*)(_locals + 96);
+        double* yproj = (double*)(__locals + 96);
         int bad = 0;
-        byte* _s1 = _locals + 120;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* __s1 = __locals + 120;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -383,10 +383,10 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(u))
         {
-            _CHKIN_core(_text + 131824 /* "SURFPT" */, 6);
-            SETMSG(_text + 131832 /* "SURFPT: The input vector is the zero vector." */, 44);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 131824 /* "SURFPT" */, 6);
+            _CHKIN_core(__text + 131824 /* "SURFPT" */, 6);
+            SETMSG(__text + 131832 /* "SURFPT: The input vector is the zero vector." */, 44);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 131824 /* "SURFPT" */, 6);
             return;
         }
 
@@ -413,19 +413,19 @@ public unsafe partial class SpiceLib
 
         if (bad > 0)
         {
-            _CHKIN_core(_text + 131824 /* "SURFPT" */, 6);
-            SETMSG(Concat(_s1, 35).Add(mssg + (bad - 1) * 32, 32).Add(_text + 131816 /* " ? " */, 3).End(&_i1), _i1);
-            _ERRCH_core(_text + 131816 /* " ? " */, 3, _text + 84896 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
+            _CHKIN_core(__text + 131824 /* "SURFPT" */, 6);
+            SETMSG(Concat(__s1, 35).Add(mssg + (bad - 1) * 32, 32).Add(__text + 131816 /* " ? " */, 3).End(&__i1), __i1);
+            _ERRCH_core(__text + 131816 /* " ? " */, 3, __text + 84896 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
             c_value = *c;
 
-            SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-            _CHKOUT_core(_text + 131824 /* "SURFPT" */, 6);
+            SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+            _CHKOUT_core(__text + 131824 /* "SURFPT" */, 6);
             return;
         }
 
@@ -435,7 +435,7 @@ public unsafe partial class SpiceLib
         //
         *found = 0;
 
-        CLEARD(Arg(&_i1, 3), point);
+        CLEARD(Arg(&__i1, 3), point);
 
         //
         // Apply a linear transformation to the point, direction vector,
@@ -562,7 +562,7 @@ public unsafe partial class SpiceLib
         //
         // Find the intercept point on the unit sphere.
         //
-        VLCOM(Arg(&_d1, 1.0), p, Arg(&_d2, sign * scale), ux, point);
+        VLCOM(Arg(&__d1, 1.0), p, Arg(&__d2, sign * scale), ux, point);
 
         //
         // Undo our linear transformation.
@@ -580,14 +580,14 @@ public unsafe partial class SpiceLib
     private void _SURFPT_scoped(double* positn, double* u, double* a, double* b, double* c, double* point, int* found)
     {
         // SURFPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SURFPT_core(positn, u, a, b, c, point, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

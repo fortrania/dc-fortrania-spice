@@ -151,7 +151,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -162,7 +162,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 180184 /* "ZZEKCIX1" */, 8);
+            CHKIN(__text + 180184 /* "ZZEKCIX1" */, 8);
         }
 
         //
@@ -172,11 +172,11 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            CHKOUT(_text + 180184 /* "ZZEKCIX1" */, 8);
+            CHKOUT(__text + 180184 /* "ZZEKCIX1" */, 8);
             return;
         }
 
@@ -188,7 +188,7 @@ public unsafe partial class SpiceLib
 
         ZZEKTRIT(handle, &coldsc[6]);
 
-        CHKOUT(_text + 180184 /* "ZZEKCIX1" */, 8);
+        CHKOUT(__text + 180184 /* "ZZEKCIX1" */, 8);
         return;
     }
 }

@@ -88,135 +88,135 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* estrng = _locals;
-        byte* @string = _locals + 80;
+        byte* estrng = __locals;
+        byte* @string = __locals + 80;
         int sigdig = 0;
         double x = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 126024 /* "F_DPSTRF" */, 8);
+        _TestUtil.TOPEN(__text + 126024 /* "F_DPSTRF" */, 8);
 
-        _TestUtil.TCASE(_text + 126040 /* "Test Rounding X =  1.28372D+8, SIGDIG = 2" */, 41);
+        _TestUtil.TCASE(__text + 126040 /* "Test Rounding X =  1.28372D+8, SIGDIG = 2" */, 41);
 
         x = 128372000.0;
         sigdig = 2;
-        Assign(estrng, 80, _text + 126088 /* " 130000000." */, 11);
+        Assign(estrng, 80, __text + 126088 /* " 130000000." */, 11);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126104 /* "Test Rounding X = -1.28372D+8, SIGDIG = 2" */, 41);
+        _TestUtil.TCASE(__text + 126104 /* "Test Rounding X = -1.28372D+8, SIGDIG = 2" */, 41);
 
         x = -128372000.0;
         sigdig = 2;
-        Assign(estrng, 80, _text + 126152 /* "-130000000." */, 11);
+        Assign(estrng, 80, __text + 126152 /* "-130000000." */, 11);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126168 /* "Test Rounding X =  9.9995 , SIGDIG = 4" */, 38);
+        _TestUtil.TCASE(__text + 126168 /* "Test Rounding X =  9.9995 , SIGDIG = 4" */, 38);
 
         x = 9.9995;
         sigdig = 4;
-        Assign(estrng, 80, _text + 126208 /* " 10.00" */, 6);
+        Assign(estrng, 80, __text + 126208 /* " 10.00" */, 6);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126216 /* "Test Rounding X =  9.9995 , SIGDIG = 5" */, 38);
+        _TestUtil.TCASE(__text + 126216 /* "Test Rounding X =  9.9995 , SIGDIG = 5" */, 38);
 
         x = 9.9995;
         sigdig = 5;
-        Assign(estrng, 80, _text + 126256 /* " 9.9995" */, 7);
+        Assign(estrng, 80, __text + 126256 /* " 9.9995" */, 7);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126264 /* "Test small values X = 1.2829D-21, SIGDIG = 5" */, 44);
+        _TestUtil.TCASE(__text + 126264 /* "Test small values X = 1.2829D-21, SIGDIG = 5" */, 44);
 
         x = 1.2829E-21;
         sigdig = 5;
-        Assign(estrng, 80, _text + 126312 /* " 0.0000000000000000000012829" */, 28);
+        Assign(estrng, 80, __text + 126312 /* " 0.0000000000000000000012829" */, 28);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126344 /* "Test large values X = 9.92829D+35 SIGDIG = 3" */, 44);
+        _TestUtil.TCASE(__text + 126344 /* "Test large values X = 9.92829D+35 SIGDIG = 3" */, 44);
 
         x = 9.92829E+35;
         sigdig = 3;
-        Assign(estrng, 80, _text + 126392 /* " 993000000000000000000000000000000000." */, 38);
+        Assign(estrng, 80, __text + 126392 /* " 993000000000000000000000000000000000." */, 38);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126432 /* "Test large values X = 9.96829D+35 SIGDIG = 2" */, 44);
+        _TestUtil.TCASE(__text + 126432 /* "Test large values X = 9.96829D+35 SIGDIG = 2" */, 44);
 
         x = 9.96829E+35;
         sigdig = 2;
-        Assign(estrng, 80, _text + 126480 /* " 1000000000000000000000000000000000000." */, 39);
+        Assign(estrng, 80, __text + 126480 /* " 1000000000000000000000000000000000000." */, 39);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126520 /* "Intermediate value of X with non-zero integer and fractional parts.  X = 123.18272 SIGDIG = 14 " */, 95);
+        _TestUtil.TCASE(__text + 126520 /* "Intermediate value of X with non-zero integer and fractional parts.  X = 123.18272 SIGDIG = 14 " */, 95);
 
         x = 123.18272;
         sigdig = 14;
 
-        Assign(estrng, 80, _text + 126616 /* " 123.18272000000" */, 16);
+        Assign(estrng, 80, __text + 126616 /* " 123.18272000000" */, 16);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126640 /* "Intermediate value of X with non-zero integer and fractional parts.  X = -123.18272 SIGDIG = 14 " */, 96);
+        _TestUtil.TCASE(__text + 126640 /* "Intermediate value of X with non-zero integer and fractional parts.  X = -123.18272 SIGDIG = 14 " */, 96);
 
         x = -123.18272;
         sigdig = 14;
 
-        Assign(estrng, 80, _text + 126744 /* "-123.18272000000" */, 16);
+        Assign(estrng, 80, __text + 126744 /* "-123.18272000000" */, 16);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
-        _TestUtil.TCASE(_text + 126768 /* "Zero case X = 0, SIGDIG = 7 " */, 28);
+        _TestUtil.TCASE(__text + 126768 /* "Zero case X = 0, SIGDIG = 7 " */, 28);
 
         x = 0.0;
         sigdig = 7;
-        Assign(estrng, 80, _text + 126800 /* " 0.0000000" */, 10);
+        Assign(estrng, 80, __text + 126800 /* " 0.0000000" */, 10);
 
-        _SpiceLib.DPSTRF(&x, &sigdig, _text + 103200 /* "F" */, 1, @string, 80);
+        _SpiceLib.DPSTRF(&x, &sigdig, __text + 103200 /* "F" */, 1, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, estrng, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, estrng, 80, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -226,14 +226,14 @@ public unsafe partial class TSpiceMain
     private void _F_DPSTRF_scoped(int* ok)
     {
         // F_DPSTRF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DPSTRF_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

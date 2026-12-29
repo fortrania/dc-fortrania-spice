@@ -187,8 +187,8 @@ public unsafe partial class SpiceLib
         //
         // Check each character of OUTSTR and replace as necessary.
         //
-        int _last1 = outstr_len;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = outstr_len;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (*(outstr + i - 1) == *old)
             {

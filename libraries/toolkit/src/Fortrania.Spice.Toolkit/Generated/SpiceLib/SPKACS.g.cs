@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKACS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
-        byte* prvcor = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
+        byte* prvcor = __state + 0;
         first[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        _state_SPKACS = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        _state_SPKACS = __state;
+        return __state;
     }
 
     // $Procedure SPKACS ( SPK, aberration corrected state )
@@ -579,34 +579,34 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ssb = 0;
         const double delta = 1.0;
-        byte* _state = _state_SPKACS;
-        if (_state == null)
+        byte* __state = _state_SPKACS;
+        if (__state == null)
         {
-            _state = _load_SPKACS();
+            __state = _load_SPKACS();
         }
-        byte* prvcor = _state + 0;
-        int* first = (int*)(_state + 8);
-        int* usestl = (int*)(_state + 12);
-        byte* _locals = _region.Start + 2528;
+        byte* prvcor = __state + 0;
+        int* first = (int*)(__state + 8);
+        int* usestl = (int*)(__state + 12);
+        byte* __locals = _region.Start + 2528;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[232];
+            __locals = __onStack;
         }
-        double* acc = (double*)_locals;
+        double* acc = (double*)__locals;
         double ltssb = 0;
         double ssblt = 0;
-        double* ssbobs = (double*)(_locals + 24);
-        double* stobs = (double*)(_locals + 72);
+        double* ssbobs = (double*)(__locals + 24);
+        double* stobs = (double*)(__locals + 72);
         double t = 0;
         int i = 0;
         int refid = 0;
-        int* attblk = (int*)(_locals + 168);
-        int _i1 = 0;
-        double _d1 = 0;
+        int* attblk = (int*)(__locals + 168);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -624,7 +624,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 109984 /* RNAME = "SPKACS" */, 6);
+            _CHKIN_core(__text + 109984 /* RNAME = "SPKACS" */, 6);
         }
 
         if (first_value != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
@@ -637,7 +637,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 109984 /* RNAME = "SPKACS" */, 6);
+                _CHKOUT_core(__text + 109984 /* RNAME = "SPKACS" */, 6);
                 *first = first_value;
                 *usestl = usestl_value;
                 return;
@@ -670,10 +670,10 @@ public unsafe partial class SpiceLib
 
         if (refid == 0)
         {
-            SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-            _CHKOUT_core(_text + 109984 /* RNAME = "SPKACS" */, 6);
+            SETMSG(__text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 110056 /* "SPICE(BADFRAME)" */, 15);
+            _CHKOUT_core(__text + 109984 /* RNAME = "SPKACS" */, 6);
             *first = first_value;
             *usestl = usestl_value;
             return;
@@ -690,7 +690,7 @@ public unsafe partial class SpiceLib
         // Get the geometric state of the observer relative to the SSB,
         // which we'll call SSBOBS.
         //
-        _SPKGEO_core(obs, et, @ref, ref_len, Arg(&_i1, ssb), ssbobs, &ssblt);
+        _SPKGEO_core(obs, et, @ref, ref_len, Arg(&__i1, ssb), ssbobs, &ssblt);
         et_value = *et;
 
         if (usestl_value != 0)
@@ -705,14 +705,14 @@ public unsafe partial class SpiceLib
             {
                 t = et_value + (2 * i - 3) * delta;
 
-                _SPKGEO_core(obs, &t, @ref, ref_len, Arg(&_i1, ssb), &stobs[i * 6 - 6], &ltssb);
+                _SPKGEO_core(obs, &t, @ref, ref_len, Arg(&__i1, ssb), &stobs[i * 6 - 6], &ltssb);
             }
 
-            QDERIV(Arg(&_i1, 3), &stobs[3], &stobs[9], Arg(&_d1, delta), acc);
+            QDERIV(Arg(&__i1, 3), &stobs[3], &stobs[9], Arg(&__d1, delta), acc);
         }
         else
         {
-            CLEARD(Arg(&_i1, 3), acc);
+            CLEARD(Arg(&__i1, 3), acc);
         }
 
         //
@@ -722,7 +722,7 @@ public unsafe partial class SpiceLib
         _SPKAPS_core(targ, et, @ref, ref_len, abcorr, abcorr_len, ssbobs, acc, starg, lt, dlt);
         et_value = *et;
 
-        _CHKOUT_core(_text + 109984 /* RNAME = "SPKACS" */, 6);
+        _CHKOUT_core(__text + 109984 /* RNAME = "SPKACS" */, 6);
         *first = first_value;
         *usestl = usestl_value;
         return;
@@ -732,14 +732,14 @@ public unsafe partial class SpiceLib
     private void _SPKACS_scoped(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obs, double* starg, double* lt, double* dlt)
     {
         // SPKACS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKACS_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obs, starg, lt, dlt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

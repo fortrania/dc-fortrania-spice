@@ -169,7 +169,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dptbas = 2;
         const int @null = -2;
         const int uninit = -1;
@@ -191,12 +191,12 @@ public unsafe partial class SpiceLib
 
         if ((colidx < 1) || (colidx > ncols))
         {
-            CHKIN(_text + 190352 /* "ZZEKRD02" */, 8);
-            SETMSG(_text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &ncols);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 190352 /* "ZZEKRD02" */, 8);
+            CHKIN(__text + 190352 /* "ZZEKRD02" */, 8);
+            SETMSG(__text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &ncols);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 190352 /* "ZZEKRD02" */, 8);
             return;
         }
 
@@ -229,14 +229,14 @@ public unsafe partial class SpiceLib
             //
             recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            CHKIN(_text + 190352 /* "ZZEKRD02" */, 8);
-            SETMSG(_text + 190232 /* "Attempted to read uninitialized column entry.  SEGNO = #; COLIDX = #; RECNO = #; EK = #" */, 87);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 190320 /* "SPICE(UNINITIALIZEDVALUE)" */, 25);
-            CHKOUT(_text + 190352 /* "ZZEKRD02" */, 8);
+            CHKIN(__text + 190352 /* "ZZEKRD02" */, 8);
+            SETMSG(__text + 190232 /* "Attempted to read uninitialized column entry.  SEGNO = #; COLIDX = #; RECNO = #; EK = #" */, 87);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 190320 /* "SPICE(UNINITIALIZEDVALUE)" */, 25);
+            CHKOUT(__text + 190352 /* "ZZEKRD02" */, 8);
             return;
         }
         else
@@ -244,14 +244,14 @@ public unsafe partial class SpiceLib
             //
             // The data pointer is corrupted.
             //
-            CHKIN(_text + 190352 /* "ZZEKRD02" */, 8);
-            SETMSG(_text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 190352 /* "ZZEKRD02" */, 8);
+            CHKIN(__text + 190352 /* "ZZEKRD02" */, 8);
+            SETMSG(__text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 190352 /* "ZZEKRD02" */, 8);
             return;
         }
 

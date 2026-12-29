@@ -291,23 +291,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2048];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2048];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
-        byte* query = _locals + 512;
-        byte* qrytm1 = _locals + 1024;
-        byte* qrytm2 = _locals + 1536;
+        byte* errmsg = __locals;
+        byte* query = __locals + 512;
+        byte* qrytm1 = __locals + 1024;
+        byte* qrytm2 = __locals + 1536;
         double ramin = 0;
         double ramax = 0;
         double decmin = 0;
         double decmax = 0;
         int error = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double westra_value = *westra;
         double eastra_value = *eastra;
@@ -321,15 +321,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 126736 /* "STCF01" */, 6);
+            _CHKIN_core(__text + 126736 /* "STCF01" */, 6);
         }
 
         //
         // Query templates.
         //
-        Assign(qrytm1, 512, _text + 126744 /* "SELECT RA, DEC, RA_SIGMA, DEC_SIGMA,CATALOG_NUMBER, SPECTRAL_TYPE, VISUAL_MAGNITUDE FROM # WHERE ( RA  BETWEEN # AND # ) AND ( DEC BETWEEN # AND # ) " */, 149);
+        Assign(qrytm1, 512, __text + 126744 /* "SELECT RA, DEC, RA_SIGMA, DEC_SIGMA,CATALOG_NUMBER, SPECTRAL_TYPE, VISUAL_MAGNITUDE FROM # WHERE ( RA  BETWEEN # AND # ) AND ( DEC BETWEEN # AND # ) " */, 149);
 
-        Assign(qrytm2, 512, _text + 126896 /* "SELECT RA, DEC, RA_SIGMA, DEC_SIGMA,CATALOG_NUMBER, SPECTRAL_TYPE, VISUAL_MAGNITUDE FROM # WHERE ( ( RA BETWEEN # AND 360 ) OR   ( RA BETWEEN 0 AND #   )      ) AND   ( DEC BETWEEN # AND # ) " */, 191);
+        Assign(qrytm2, 512, __text + 126896 /* "SELECT RA, DEC, RA_SIGMA, DEC_SIGMA,CATALOG_NUMBER, SPECTRAL_TYPE, VISUAL_MAGNITUDE FROM # WHERE ( ( RA BETWEEN # AND 360 ) OR   ( RA BETWEEN 0 AND #   )      ) AND   ( DEC BETWEEN # AND # ) " */, 191);
 
         //
         // Choose query template to be used.
@@ -354,11 +354,11 @@ public unsafe partial class SpiceLib
         //
         // Construct query using inputs and chosen template.
         //
-        REPMC(query, 512, _text + 992 /* "#" */, 1, catnam, catnam_len, query, 512);
-        _REPMD_core(query, 512, _text + 992 /* "#" */, 1, &ramin, Arg(&_i1, 15), query, 512);
-        _REPMD_core(query, 512, _text + 992 /* "#" */, 1, &ramax, Arg(&_i1, 15), query, 512);
-        _REPMD_core(query, 512, _text + 992 /* "#" */, 1, &decmin, Arg(&_i1, 15), query, 512);
-        _REPMD_core(query, 512, _text + 992 /* "#" */, 1, &decmax, Arg(&_i1, 15), query, 512);
+        REPMC(query, 512, __text + 992 /* "#" */, 1, catnam, catnam_len, query, 512);
+        _REPMD_core(query, 512, __text + 992 /* "#" */, 1, &ramin, Arg(&__i1, 15), query, 512);
+        _REPMD_core(query, 512, __text + 992 /* "#" */, 1, &ramax, Arg(&__i1, 15), query, 512);
+        _REPMD_core(query, 512, __text + 992 /* "#" */, 1, &decmin, Arg(&__i1, 15), query, 512);
+        _REPMD_core(query, 512, __text + 992 /* "#" */, 1, &decmax, Arg(&__i1, 15), query, 512);
 
         //
         // Submit query and get number of stars. Check for
@@ -368,14 +368,14 @@ public unsafe partial class SpiceLib
 
         if (error != 0)
         {
-            SETMSG(_text + 127088 /* "Error querying type 1 star catalog. Error message: # " */, 53);
-            _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 512);
-            SIGERR(_text + 127144 /* "SPICE(QUERYFAILURE)" */, 19);
-            _CHKOUT_core(_text + 126736 /* "STCF01" */, 6);
+            SETMSG(__text + 127088 /* "Error querying type 1 star catalog. Error message: # " */, 53);
+            _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 512);
+            SIGERR(__text + 127144 /* "SPICE(QUERYFAILURE)" */, 19);
+            _CHKOUT_core(__text + 126736 /* "STCF01" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 126736 /* "STCF01" */, 6);
+        _CHKOUT_core(__text + 126736 /* "STCF01" */, 6);
         return;
     }
 
@@ -383,14 +383,14 @@ public unsafe partial class SpiceLib
     private void _STCF01_scoped(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
     {
         // STCF01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STCF01_core(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

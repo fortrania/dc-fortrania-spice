@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BATCH()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_BATCH = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_BATCH = __state;
+        return __state;
     }
 
     // $Procedure      BATCH (Tell whether or not a program is in batch mode)
@@ -90,12 +90,12 @@ public unsafe partial class Support
         //
 
 
-        byte* _state = _state_BATCH;
-        if (_state == null)
+        byte* __state = _state_BATCH;
+        if (__state == null)
         {
-            _state = _load_BATCH();
+            __state = _load_BATCH();
         }
-        int* inbtch = (int*)(_state + 0);
+        int* inbtch = (int*)(__state + 0);
         int batch = 0;
         batch = *inbtch != 0 ? 1 : 0;
         return batch != 0;
@@ -104,12 +104,12 @@ public unsafe partial class Support
     // $Procedure SETMOD (Set the reader to interative mode.)
     public bool SETMOD()
     {
-        byte* _state = _state_BATCH;
-        if (_state == null)
+        byte* __state = _state_BATCH;
+        if (__state == null)
         {
-            _state = _load_BATCH();
+            __state = _load_BATCH();
         }
-        int* inbtch = (int*)(_state + 0);
+        int* inbtch = (int*)(__state + 0);
         int setmod = 0;
 
         // $ Abstact
@@ -132,12 +132,12 @@ public unsafe partial class Support
     // $Procedure SETBAT (Set the reader to interative mode.)
     public bool SETBAT()
     {
-        byte* _state = _state_BATCH;
-        if (_state == null)
+        byte* __state = _state_BATCH;
+        if (__state == null)
         {
-            _state = _load_BATCH();
+            __state = _load_BATCH();
         }
-        int* inbtch = (int*)(_state + 0);
+        int* inbtch = (int*)(__state + 0);
         int setbat = 0;
 
         // $ Abstact

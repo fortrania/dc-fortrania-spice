@@ -33,16 +33,16 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SURFPV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(4848);
-        byte* descr = _state + 400;
-        double* smpa = (double*)(_state + 3640);
-        double* smpb = (double*)(_state + 3704);
-        double* smpc = (double*)(_state + 3768);
-        double* smpvst = (double*)(_state + 4216);
-        double* smpdst = (double*)(_state + 3832);
-        int* smpfnd = (int*)(_state + 4808);
-        Assign(descr, 400, _text + 385800 /* "Vertex moves; direction vector has zero velocity." */, 49);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(4848);
+        byte* descr = __state + 400;
+        double* smpa = (double*)(__state + 3640);
+        double* smpb = (double*)(__state + 3704);
+        double* smpc = (double*)(__state + 3768);
+        double* smpvst = (double*)(__state + 4216);
+        double* smpdst = (double*)(__state + 3832);
+        int* smpfnd = (int*)(__state + 4808);
+        Assign(descr, 400, __text + 385800 /* "Vertex moves; direction vector has zero velocity." */, 49);
         smpa[0] = 100.0;
         smpb[0] = 100.0;
         smpc[0] = 100.0;
@@ -50,7 +50,7 @@ public unsafe partial class TSpiceMain
         smpvst[5] = 1.0;
         smpdst[0] = -1.0;
         smpfnd[0] = 1;
-        Assign(descr + 400, 400, _text + 385856 /* "Direction vector scans upward; vertex has zero velocity." */, 56);
+        Assign(descr + 400, 400, __text + 385856 /* "Direction vector scans upward; vertex has zero velocity." */, 56);
         smpa[1] = 100.0;
         smpb[1] = 200.0;
         smpc[1] = 300.0;
@@ -58,7 +58,7 @@ public unsafe partial class TSpiceMain
         smpdst[6] = -1.0;
         smpdst[11] = 1.0;
         smpfnd[1] = 1;
-        Assign(descr + 800, 400, _text + 385920 /* "No intersection; ray passes above target." */, 41);
+        Assign(descr + 800, 400, __text + 385920 /* "No intersection; ray passes above target." */, 41);
         smpa[2] = 100.0;
         smpb[2] = 200.0;
         smpc[2] = 300.0;
@@ -66,21 +66,21 @@ public unsafe partial class TSpiceMain
         smpvst[14] = 310.0;
         smpdst[12] = -1.0;
         smpdst[17] = 1.0;
-        Assign(descr + 1200, 400, _text + 385968 /* "No intersection; ray points away from target." */, 45);
+        Assign(descr + 1200, 400, __text + 385968 /* "No intersection; ray points away from target." */, 45);
         smpa[3] = 100.0;
         smpb[3] = 200.0;
         smpc[3] = 300.0;
         smpvst[18] = 200.0;
         smpdst[18] = 1.0;
         smpdst[23] = 1.0;
-        Assign(descr + 1600, 400, _text + 386016 /* "Velocity not computable: ray scans upward too fast." */, 51);
+        Assign(descr + 1600, 400, __text + 386016 /* "Velocity not computable: ray scans upward too fast." */, 51);
         smpa[4] = 1.0;
         smpb[4] = 2.0;
         smpc[4] = 3.0;
         smpvst[24] = 2.0;
         smpdst[24] = -1.0;
         smpdst[29] = 1E+308;
-        Assign(descr + 2000, 400, _text + 386072 /* "Velocity not computable: vertex moves upward too fast." */, 54);
+        Assign(descr + 2000, 400, __text + 386072 /* "Velocity not computable: vertex moves upward too fast." */, 54);
         smpa[5] = 1.0;
         smpb[5] = 2.0;
         smpc[5] = 3.0;
@@ -88,7 +88,7 @@ public unsafe partial class TSpiceMain
         smpvst[32] = 2.0;
         smpvst[35] = 1.5E+308;
         smpdst[30] = -1.0;
-        Assign(descr + 2400, 400, _text + 386128 /* "Interior vertex; vertex not at origin." */, 38);
+        Assign(descr + 2400, 400, __text + 386128 /* "Interior vertex; vertex not at origin." */, 38);
         smpa[6] = 100.0;
         smpb[6] = 200.0;
         smpc[6] = 300.0;
@@ -96,15 +96,15 @@ public unsafe partial class TSpiceMain
         smpdst[36] = 1.0;
         smpdst[41] = 1.0;
         smpfnd[6] = 1;
-        Assign(descr + 2800, 400, _text + 386168 /* "Interior vertex; vertex is at origin." */, 37);
+        Assign(descr + 2800, 400, __text + 386168 /* "Interior vertex; vertex is at origin." */, 37);
         smpa[7] = 100.0;
         smpb[7] = 200.0;
         smpc[7] = 300.0;
         smpdst[42] = 1.0;
         smpdst[47] = 1.0;
         smpfnd[7] = 1;
-        _state_F_SURFPV = _state;
-        return _state;
+        _state_F_SURFPV = __state;
+        return __state;
     }
 
     // $Procedure F_SURFPV ( SURFPV tests )
@@ -253,41 +253,41 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsimpl = 8;
         const double tight = 1E-10;
         const int nrandm = 5000;
-        byte* _state = _state_F_SURFPV;
-        if (_state == null)
+        byte* __state = _state_F_SURFPV;
+        if (__state == null)
         {
-            _state = _load_F_SURFPV();
+            __state = _load_F_SURFPV();
         }
-        byte* title = _state + 0;
-        byte* descr = _state + 400;
-        double* a = (double*)(_state + 3600);
-        double* b = (double*)(_state + 3608);
-        double* c = (double*)(_state + 3616);
-        double* level = (double*)(_state + 3624);
-        double* sfactr = (double*)(_state + 3632);
-        double* smpa = (double*)(_state + 3640);
-        double* smpb = (double*)(_state + 3704);
-        double* smpc = (double*)(_state + 3768);
-        double* smpdst = (double*)(_state + 3832);
-        double* smpvst = (double*)(_state + 4216);
-        double* stdir = (double*)(_state + 4600);
-        double* stvrtx = (double*)(_state + 4648);
-        double* stx = (double*)(_state + 4696);
-        double* xstx = (double*)(_state + 4744);
-        int* i = (int*)(_state + 4792);
-        int* j = (int*)(_state + 4796);
-        int* seed = (int*)(_state + 4800);
-        int* found = (int*)(_state + 4804);
-        int* smpfnd = (int*)(_state + 4808);
-        int* xfound = (int*)(_state + 4840);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        byte* descr = __state + 400;
+        double* a = (double*)(__state + 3600);
+        double* b = (double*)(__state + 3608);
+        double* c = (double*)(__state + 3616);
+        double* level = (double*)(__state + 3624);
+        double* sfactr = (double*)(__state + 3632);
+        double* smpa = (double*)(__state + 3640);
+        double* smpb = (double*)(__state + 3704);
+        double* smpc = (double*)(__state + 3768);
+        double* smpdst = (double*)(__state + 3832);
+        double* smpvst = (double*)(__state + 4216);
+        double* stdir = (double*)(__state + 4600);
+        double* stvrtx = (double*)(__state + 4648);
+        double* stx = (double*)(__state + 4696);
+        double* xstx = (double*)(__state + 4744);
+        int* i = (int*)(__state + 4792);
+        int* j = (int*)(__state + 4796);
+        int* seed = (int*)(__state + 4800);
+        int* found = (int*)(__state + 4804);
+        int* smpfnd = (int*)(__state + 4808);
+        int* xfound = (int*)(__state + 4840);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double a_value = *a;
         double b_value = *b;
@@ -306,7 +306,7 @@ public unsafe partial class TSpiceMain
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 386208 /* "F_SURFPV" */, 8);
+        _TestUtil.TOPEN(__text + 386208 /* "F_SURFPV" */, 8);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -330,7 +330,7 @@ public unsafe partial class TSpiceMain
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 386224 /* "SURFPV: zero direction vector," */, 30);
+        _TestUtil.TCASE(__text + 386224 /* "SURFPV: zero direction vector," */, 30);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -339,8 +339,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 6), stvrtx);
-        _SpiceLib.CLEARD(Arg(&_i1, 6), stdir);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 6), stvrtx);
+        _SpiceLib.CLEARD(Arg(&__i1, 6), stdir);
         *a = a_value;
         *b = b_value;
         *c = c_value;
@@ -355,7 +355,7 @@ public unsafe partial class TSpiceMain
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 386256 /* "SURFPV: ellipsoid has one zero-length axis." */, 43);
+        _TestUtil.TCASE(__text + 386256 /* "SURFPV: ellipsoid has one zero-length axis." */, 43);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -382,17 +382,17 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 6), stvrtx);
-        _SpiceLib.FILLD(Arg(&_d1, -1.0), Arg(&_i1, 6), stdir);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 6), stvrtx);
+        _SpiceLib.FILLD(Arg(&__d1, -1.0), Arg(&__i1, 6), stdir);
 
-        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), stx, found);
+        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -401,14 +401,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), stx, found);
+        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -417,14 +417,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), stx, found);
+        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -442,7 +442,7 @@ public unsafe partial class TSpiceMain
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 386304 /* "SURFPV: ellipsoid has one negative axis." */, 40);
+        _TestUtil.TCASE(__text + 386304 /* "SURFPV: ellipsoid has one negative axis." */, 40);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -451,17 +451,17 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 6), stvrtx);
-        _SpiceLib.FILLD(Arg(&_d1, -1.0), Arg(&_i1, 6), stdir);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 6), stvrtx);
+        _SpiceLib.FILLD(Arg(&__d1, -1.0), Arg(&__i1, 6), stdir);
 
-        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), stx, found);
+        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -470,14 +470,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), stx, found);
+        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -486,14 +486,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), stx, found);
+        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -511,7 +511,7 @@ public unsafe partial class TSpiceMain
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 386352 /* "SURFPV: ray's vertex is on the ellipsoid" */, 40);
+        _TestUtil.TCASE(__text + 386352 /* "SURFPV: ray's vertex is on the ellipsoid" */, 40);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -520,20 +520,20 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _SpiceLib.FILLD(Arg(&_d1, 0.0), Arg(&_i1, 3), stvrtx);
+        _SpiceLib.FILLD(Arg(&__d1, 0.0), Arg(&__i1, 3), stvrtx);
         stvrtx[0] = 1.0;
-        _SpiceLib.FILLD(Arg(&_d1, 1.0), Arg(&_i1, 3), &stvrtx[3]);
+        _SpiceLib.FILLD(Arg(&__d1, 1.0), Arg(&__i1, 3), &stvrtx[3]);
 
-        _SpiceLib.FILLD(Arg(&_d1, -1.0), Arg(&_i1, 6), stdir);
+        _SpiceLib.FILLD(Arg(&__d1, -1.0), Arg(&__i1, 6), stdir);
 
-        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), stx, found);
+        _SpiceLib.SURFPV(stvrtx, stdir, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 386400 /* "SPICE(INVALIDVERTEX)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 386400 /* "SPICE(INVALIDVERTEX)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -542,14 +542,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xfound_value = *xfound;
 
-        _TestUtil.T_SURFPV(stvrtx, stdir, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), stx, found);
+        _TestUtil.T_SURFPV(stvrtx, stdir, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), stx, found);
         *a = a_value;
         *b = b_value;
         *c = c_value;
         *level = level_value;
         *sfactr = sfactr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 386400 /* "SPICE(INVALIDVERTEX)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 386400 /* "SPICE(INVALIDVERTEX)" */, 20, ok);
         a_value = *a;
         b_value = *b;
         c_value = *c;
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
             *level = level_value;
             *sfactr = sfactr_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             b_value = *b;
             c_value = *c;
@@ -610,7 +610,7 @@ public unsafe partial class TSpiceMain
             *level = level_value;
             *sfactr = sfactr_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 386424 /* "FOUND (0)" */, 9, found, &smpfnd[*i - 1], ok);
+            _TestUtil.CHCKSL(__text + 386424 /* "FOUND (0)" */, 9, found, &smpfnd[*i - 1], ok);
             a_value = *a;
             b_value = *b;
             c_value = *c;
@@ -633,7 +633,7 @@ public unsafe partial class TSpiceMain
             *level = level_value;
             *sfactr = sfactr_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             b_value = *b;
             c_value = *c;
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
             *level = level_value;
             *sfactr = sfactr_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 386440 /* "FOUND (1)" */, 9, found, &smpfnd[*i - 1], ok);
+            _TestUtil.CHCKSL(__text + 386440 /* "FOUND (1)" */, 9, found, &smpfnd[*i - 1], ok);
             a_value = *a;
             b_value = *b;
             c_value = *c;
@@ -669,7 +669,7 @@ public unsafe partial class TSpiceMain
                 *level = level_value;
                 *sfactr = sfactr_value;
                 *j = j_value;
-                _TestUtil.CHCKAD(_text + 386456 /* "STX(1:3)" */, 8, stx, _text + 3584 /* "~~/" */, 3, xstx, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(__text + 386456 /* "STX(1:3)" */, 8, stx, __text + 3584 /* "~~/" */, 3, xstx, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                 a_value = *a;
                 b_value = *b;
                 c_value = *c;
@@ -684,7 +684,7 @@ public unsafe partial class TSpiceMain
                 *level = level_value;
                 *sfactr = sfactr_value;
                 *j = j_value;
-                _TestUtil.CHCKAD(_text + 386472 /* "STX(4:6)" */, 8, &stx[3], _text + 3584 /* "~~/" */, 3, &xstx[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(__text + 386472 /* "STX(4:6)" */, 8, &stx[3], __text + 3584 /* "~~/" */, 3, &xstx[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                 a_value = *a;
                 b_value = *b;
                 c_value = *c;
@@ -715,21 +715,21 @@ public unsafe partial class TSpiceMain
             //
             // Get a scale factor.
             //
-            sfactr_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -290.0), Arg(&_d2, 290.0), seed));
+            sfactr_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -290.0), Arg(&__d2, 290.0), seed));
 
             //
             // Make up ellipsoid axis lengths.
             //
-            a_value = sfactr_value * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 2.0), seed);
-            b_value = sfactr_value * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 2.0), seed);
-            c_value = sfactr_value * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 2.0), seed);
+            a_value = sfactr_value * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 2.0), seed);
+            b_value = sfactr_value * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 2.0), seed);
+            c_value = sfactr_value * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 2.0), seed);
 
             //
             // We gotta have a ray vertex and vertex velocity.
             //
             for (j_value = 1; j_value <= 6; j_value += 1)
             {
-                stvrtx[j_value - 1] = 10 * sfactr_value * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
+                stvrtx[j_value - 1] = 10 * sfactr_value * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
             }
 
             //
@@ -750,7 +750,7 @@ public unsafe partial class TSpiceMain
                 {
                     if (level_value > 0.0)
                     {
-                        _SpiceLib.VSCLIP(Arg(&_d1, 2.0 / Math.Sqrt(level_value)), stvrtx);
+                        _SpiceLib.VSCLIP(Arg(&__d1, 2.0 / Math.Sqrt(level_value)), stvrtx);
                     }
                     else
                     {
@@ -758,7 +758,7 @@ public unsafe partial class TSpiceMain
                         // It's unlikely that we get here: the vertex is at
                         // the origin. Pick an exterior vertex.
                         //
-                        _SpiceLib.VPACK(Arg(&_d1, 2.0 * a_value), Arg(&_d2, 2.0 * b_value), Arg(&_d3, 2.0 * c_value), stvrtx);
+                        _SpiceLib.VPACK(Arg(&__d1, 2.0 * a_value), Arg(&__d2, 2.0 * b_value), Arg(&__d3, 2.0 * c_value), stvrtx);
                     }
                 }
             }
@@ -769,7 +769,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (level_value >= 1.0)
                 {
-                    _SpiceLib.VSCLIP(Arg(&_d1, 0.5 / Math.Sqrt(level_value)), stvrtx);
+                    _SpiceLib.VSCLIP(Arg(&__d1, 0.5 / Math.Sqrt(level_value)), stvrtx);
                 }
             }
 
@@ -779,37 +779,37 @@ public unsafe partial class TSpiceMain
             //
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                stdir[j_value - 1] = -stvrtx[j_value - 1] + sfactr_value * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
+                stdir[j_value - 1] = -stvrtx[j_value - 1] + sfactr_value * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
             }
 
             for (j_value = 4; j_value <= 6; j_value += 1)
             {
-                stdir[j_value - 1] = sfactr_value * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), seed);
+                stdir[j_value - 1] = sfactr_value * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), seed);
             }
 
-            Assign(title, 400, _text + 386488 /* "SURFPV Random case #.  A, B, C = # # #; STVRTX = (#, #, #, #, #, #) STDIR  = (#, #, #, #, #, #)" */, 95);
-            _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, i, title, 400);
+            Assign(title, 400, __text + 386488 /* "SURFPV Random case #.  A, B, C = # # #; STVRTX = (#, #, #, #, #, #) STDIR  = (#, #, #, #, #, #)" */, 95);
+            _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, i, title, 400);
             *a = a_value;
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, a, Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, a, Arg(&__i1, 14), title, 400);
             a_value = *a;
             *b = b_value;
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, b, Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, b, Arg(&__i1, 14), title, 400);
             b_value = *b;
             *c = c_value;
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, c, Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, c, Arg(&__i1, 14), title, 400);
             c_value = *c;
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stvrtx[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stvrtx[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stvrtx[2], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stvrtx[3], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stvrtx[4], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stvrtx[5], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stdir[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stdir[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stdir[2], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stdir[3], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stdir[4], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &stdir[5], Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stvrtx[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stvrtx[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stvrtx[2], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stvrtx[3], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stvrtx[4], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stvrtx[5], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stdir[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stdir[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stdir[2], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stdir[3], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stdir[4], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &stdir[5], Arg(&__i1, 14), title, 400);
 
             *a = a_value;
             *b = b_value;
@@ -842,7 +842,7 @@ public unsafe partial class TSpiceMain
             *level = level_value;
             *sfactr = sfactr_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             b_value = *b;
             c_value = *c;
@@ -865,7 +865,7 @@ public unsafe partial class TSpiceMain
             *level = level_value;
             *sfactr = sfactr_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             b_value = *b;
             c_value = *c;
@@ -880,7 +880,7 @@ public unsafe partial class TSpiceMain
             *level = level_value;
             *sfactr = sfactr_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 386424 /* "FOUND (0)" */, 9, found, xfound, ok);
+            _TestUtil.CHCKSL(__text + 386424 /* "FOUND (0)" */, 9, found, xfound, ok);
             a_value = *a;
             b_value = *b;
             c_value = *c;
@@ -901,7 +901,7 @@ public unsafe partial class TSpiceMain
                 *level = level_value;
                 *sfactr = sfactr_value;
                 *j = j_value;
-                _TestUtil.CHCKAD(_text + 386456 /* "STX(1:3)" */, 8, stx, _text + 3584 /* "~~/" */, 3, xstx, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(__text + 386456 /* "STX(1:3)" */, 8, stx, __text + 3584 /* "~~/" */, 3, xstx, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                 a_value = *a;
                 b_value = *b;
                 c_value = *c;
@@ -916,7 +916,7 @@ public unsafe partial class TSpiceMain
                 *level = level_value;
                 *sfactr = sfactr_value;
                 *j = j_value;
-                _TestUtil.CHCKAD(_text + 386472 /* "STX(4:6)" */, 8, &stx[3], _text + 3584 /* "~~/" */, 3, &xstx[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(__text + 386472 /* "STX(4:6)" */, 8, &stx[3], __text + 3584 /* "~~/" */, 3, &xstx[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                 a_value = *a;
                 b_value = *b;
                 c_value = *c;

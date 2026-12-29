@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_ILUFUN()
     {
-        byte* _state = _stateMemory.Allocate(272);
-        _state_T_ILUFUN = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(272);
+        _state_T_ILUFUN = __state;
+        return __state;
     }
 
     // $Procedure T_ILUFUN ( TSPICE illumination angle functions )
@@ -190,34 +190,34 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double t_ilufun = 0;
-        _SpiceLib.CHKIN(_text + 632912 /* "T_ILUFUN" */, 8);
+        _SpiceLib.CHKIN(__text + 632912 /* "T_ILUFUN" */, 8);
 
         t_ilufun = 0.0;
 
-        _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 632912 /* "T_ILUFUN" */, 8);
+        _SpiceLib.SIGERR(__text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 632912 /* "T_ILUFUN" */, 8);
         return t_ilufun;
     }
 
     // $Procedure T_ILUINI ( TSPICE: initialize entry points. )
     public double T_ILUINI(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_ILUFUN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_ILUFUN;
+        if (__state == null)
         {
-            _state = _load_T_ILUFUN();
+            __state = _load_T_ILUFUN();
         }
-        byte* svcorr = _state + 0;
-        byte* svilum = _state + 16;
-        byte* svmeth = _state + 56;
-        byte* svobs = _state + 112;
-        byte* svref = _state + 152;
-        byte* svtarg = _state + 184;
-        double* svnrml = (double*)(_state + 224);
-        double* svpnt = (double*)(_state + 248);
+        byte* svcorr = __state + 0;
+        byte* svilum = __state + 16;
+        byte* svmeth = __state + 56;
+        byte* svobs = __state + 112;
+        byte* svref = __state + 152;
+        byte* svtarg = __state + 184;
+        double* svnrml = (double*)(__state + 224);
+        double* svpnt = (double*)(__state + 248);
         double t_iluini = 0;
 
         // $ Abstract
@@ -393,7 +393,7 @@ public unsafe partial class TSpiceMain
             return t_iluini;
         }
 
-        _SpiceLib.CHKIN(_text + 632928 /* "T_ILUINI" */, 8);
+        _SpiceLib.CHKIN(__text + 632928 /* "T_ILUINI" */, 8);
 
         Assign(svmeth, 50, method, method_len);
         Assign(svtarg, 36, target, target_len);
@@ -405,7 +405,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VEQU(spoint, svpnt);
         _SpiceLib.VEQU(normal, svnrml);
 
-        _SpiceLib.CHKOUT(_text + 632928 /* "T_ILUINI" */, 8);
+        _SpiceLib.CHKOUT(__text + 632928 /* "T_ILUINI" */, 8);
         return t_iluini;
     }
 
@@ -423,30 +423,30 @@ public unsafe partial class TSpiceMain
     // What T_ILUPHS does, reached from its entry and from the cores of the project that call it.
     internal double _T_ILUPHS_core(double* et)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_ILUFUN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_ILUFUN;
+        if (__state == null)
         {
-            _state = _load_T_ILUFUN();
+            __state = _load_T_ILUFUN();
         }
-        byte* svcorr = _state + 0;
-        byte* svilum = _state + 16;
-        byte* svmeth = _state + 56;
-        byte* svobs = _state + 112;
-        byte* svref = _state + 152;
-        byte* svtarg = _state + 184;
-        double* svnrml = (double*)(_state + 224);
-        double* svpnt = (double*)(_state + 248);
+        byte* svcorr = __state + 0;
+        byte* svilum = __state + 16;
+        byte* svmeth = __state + 56;
+        byte* svobs = __state + 112;
+        byte* svref = __state + 152;
+        byte* svtarg = __state + 184;
+        double* svnrml = (double*)(__state + 224);
+        double* svpnt = (double*)(__state + 248);
         double t_iluphs = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* locemi = (double*)_locals;
-        double* locinc = (double*)(_locals + 16);
-        double* locphs = (double*)(_locals + 32);
+        double* locemi = (double*)__locals;
+        double* locinc = (double*)(__locals + 16);
+        double* locphs = (double*)(__locals + 32);
 
         // $ Abstract
         //
@@ -567,13 +567,13 @@ public unsafe partial class TSpiceMain
             return t_iluphs;
         }
 
-        _SpiceLib.CHKIN(_text + 632944 /* "T_ILUPHS" */, 8);
+        _SpiceLib.CHKIN(__text + 632944 /* "T_ILUPHS" */, 8);
 
         _SpiceLib.ZZILUSTA(svmeth, 50, svtarg, 36, svilum, 36, et, svref, 32, svcorr, 10, svobs, 36, svpnt, svnrml, locphs, locinc, locemi);
 
         t_iluphs = locphs[0];
 
-        _SpiceLib.CHKOUT(_text + 632944 /* "T_ILUPHS" */, 8);
+        _SpiceLib.CHKOUT(__text + 632944 /* "T_ILUPHS" */, 8);
         return t_iluphs;
     }
 
@@ -581,14 +581,14 @@ public unsafe partial class TSpiceMain
     private double _T_ILUPHS_scoped(double* et)
     {
         // T_ILUPHS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ILUPHS_core(et);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -606,30 +606,30 @@ public unsafe partial class TSpiceMain
     // What T_ILUINC does, reached from its entry and from the cores of the project that call it.
     internal double _T_ILUINC_core(double* et)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_ILUFUN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_ILUFUN;
+        if (__state == null)
         {
-            _state = _load_T_ILUFUN();
+            __state = _load_T_ILUFUN();
         }
-        byte* svcorr = _state + 0;
-        byte* svilum = _state + 16;
-        byte* svmeth = _state + 56;
-        byte* svobs = _state + 112;
-        byte* svref = _state + 152;
-        byte* svtarg = _state + 184;
-        double* svnrml = (double*)(_state + 224);
-        double* svpnt = (double*)(_state + 248);
+        byte* svcorr = __state + 0;
+        byte* svilum = __state + 16;
+        byte* svmeth = __state + 56;
+        byte* svobs = __state + 112;
+        byte* svref = __state + 152;
+        byte* svtarg = __state + 184;
+        double* svnrml = (double*)(__state + 224);
+        double* svpnt = (double*)(__state + 248);
         double t_iluinc = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* locemi = (double*)_locals;
-        double* locinc = (double*)(_locals + 16);
-        double* locphs = (double*)(_locals + 32);
+        double* locemi = (double*)__locals;
+        double* locinc = (double*)(__locals + 16);
+        double* locphs = (double*)(__locals + 32);
 
         // $ Abstract
         //
@@ -750,13 +750,13 @@ public unsafe partial class TSpiceMain
             return t_iluinc;
         }
 
-        _SpiceLib.CHKIN(_text + 632960 /* "T_ILUINC" */, 8);
+        _SpiceLib.CHKIN(__text + 632960 /* "T_ILUINC" */, 8);
 
         _SpiceLib.ZZILUSTA(svmeth, 50, svtarg, 36, svilum, 36, et, svref, 32, svcorr, 10, svobs, 36, svpnt, svnrml, locphs, locinc, locemi);
 
         t_iluinc = locinc[0];
 
-        _SpiceLib.CHKOUT(_text + 632960 /* "T_ILUINC" */, 8);
+        _SpiceLib.CHKOUT(__text + 632960 /* "T_ILUINC" */, 8);
         return t_iluinc;
     }
 
@@ -764,14 +764,14 @@ public unsafe partial class TSpiceMain
     private double _T_ILUINC_scoped(double* et)
     {
         // T_ILUINC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ILUINC_core(et);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -789,30 +789,30 @@ public unsafe partial class TSpiceMain
     // What T_ILUEMI does, reached from its entry and from the cores of the project that call it.
     internal double _T_ILUEMI_core(double* et)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_ILUFUN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_ILUFUN;
+        if (__state == null)
         {
-            _state = _load_T_ILUFUN();
+            __state = _load_T_ILUFUN();
         }
-        byte* svcorr = _state + 0;
-        byte* svilum = _state + 16;
-        byte* svmeth = _state + 56;
-        byte* svobs = _state + 112;
-        byte* svref = _state + 152;
-        byte* svtarg = _state + 184;
-        double* svnrml = (double*)(_state + 224);
-        double* svpnt = (double*)(_state + 248);
+        byte* svcorr = __state + 0;
+        byte* svilum = __state + 16;
+        byte* svmeth = __state + 56;
+        byte* svobs = __state + 112;
+        byte* svref = __state + 152;
+        byte* svtarg = __state + 184;
+        double* svnrml = (double*)(__state + 224);
+        double* svpnt = (double*)(__state + 248);
         double t_iluemi = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* locemi = (double*)_locals;
-        double* locinc = (double*)(_locals + 16);
-        double* locphs = (double*)(_locals + 32);
+        double* locemi = (double*)__locals;
+        double* locinc = (double*)(__locals + 16);
+        double* locphs = (double*)(__locals + 32);
 
         // $ Abstract
         //
@@ -933,13 +933,13 @@ public unsafe partial class TSpiceMain
             return t_iluemi;
         }
 
-        _SpiceLib.CHKIN(_text + 632976 /* "T_ILUEMI" */, 8);
+        _SpiceLib.CHKIN(__text + 632976 /* "T_ILUEMI" */, 8);
 
         _SpiceLib.ZZILUSTA(svmeth, 50, svtarg, 36, svilum, 36, et, svref, 32, svcorr, 10, svobs, 36, svpnt, svnrml, locphs, locinc, locemi);
 
         t_iluemi = locemi[0];
 
-        _SpiceLib.CHKOUT(_text + 632976 /* "T_ILUEMI" */, 8);
+        _SpiceLib.CHKOUT(__text + 632976 /* "T_ILUEMI" */, 8);
         return t_iluemi;
     }
 
@@ -947,14 +947,14 @@ public unsafe partial class TSpiceMain
     private double _T_ILUEMI_scoped(double* et)
     {
         // T_ILUEMI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ILUEMI_core(et);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

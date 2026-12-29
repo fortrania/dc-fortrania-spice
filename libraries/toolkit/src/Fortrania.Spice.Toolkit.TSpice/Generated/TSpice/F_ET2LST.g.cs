@@ -33,24 +33,24 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ET2LST()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(120);
-        int* bodies = (int*)(_state + 96);
-        byte* corsys = _state + 0;
-        double* longs = (double*)(_state + 64);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(120);
+        int* bodies = (int*)(__state + 96);
+        byte* corsys = __state + 0;
+        double* longs = (double*)(__state + 64);
         bodies[0] = 199;
         bodies[1] = 299;
         bodies[2] = 399;
         bodies[3] = 301;
         bodies[4] = 599;
         bodies[5] = 501;
-        Assign(corsys, 30, _text + 174424 /* "  PLANetocentRIC" */, 16);
-        Assign(corsys + 30, 30, _text + 174448 /* " planETOGRAPhic" */, 15);
+        Assign(corsys, 30, __text + 174424 /* "  PLANetocentRIC" */, 16);
+        Assign(corsys + 30, 30, __text + 174448 /* " planETOGRAPhic" */, 15);
         longs[0] = -90.0;
         longs[2] = 90.0;
         longs[3] = 180.0;
-        _state_F_ET2LST = _state;
-        return _state;
+        _state_F_ET2LST = __state;
+        return __state;
     }
 
     // $Procedure F_ET2LST ( Test the SPICELIB routine ET2LST )
@@ -200,33 +200,33 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nbods = 6;
         const int nsys = 2;
         const int nlong = 4;
         const int ntimes = 25;
-        byte* _state = _state_F_ET2LST;
-        if (_state == null)
+        byte* __state = _state_F_ET2LST;
+        if (__state == null)
         {
-            _state = _load_F_ET2LST();
+            __state = _load_F_ET2LST();
         }
-        byte* corsys = _state + 0;
-        double* longs = (double*)(_state + 64);
-        int* bodies = (int*)(_state + 96);
-        byte* _locals = _region.Start + 1024;
+        byte* corsys = __state + 0;
+        double* longs = (double*)(__state + 64);
+        int* bodies = (int*)(__state + 96);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[608];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[608];
+            __locals = __onStack;
         }
-        byte* ampm = _locals + 48;
-        byte* bodnam = _locals + 98;
-        byte* sysnam = _locals + 134;
-        byte* time = _locals + 164;
-        byte* title = _locals + 214;
-        byte* xampm = _locals + 454;
-        byte* xtime = _locals + 504;
-        byte* bpmkwd = _locals + 554;
+        byte* ampm = __locals + 48;
+        byte* bodnam = __locals + 98;
+        byte* sysnam = __locals + 134;
+        byte* time = __locals + 164;
+        byte* title = __locals + 214;
+        byte* xampm = __locals + 454;
+        byte* xtime = __locals + 504;
+        byte* bpmkwd = __locals + 554;
         double delta = 0;
         double et = 0;
         double lat = 0;
@@ -236,11 +236,11 @@ public unsafe partial class TSpiceMain
         double q = 0;
         double r = 0;
         double range = 0;
-        double* spoint = (double*)_locals;
+        double* spoint = (double*)__locals;
         double sunlat = 0;
         double sunlon = 0;
         double sunrad = 0;
-        double* x = (double*)(_locals + 24);
+        double* x = (double*)(__locals + 24);
         double rate = 0;
         int bodno = 0;
         int body = 0;
@@ -256,31 +256,31 @@ public unsafe partial class TSpiceMain
         int xsc = 0;
         int n = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
-        double _d4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
+        double __d4 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 174464 /* "F_ET2LST" */, 8);
+        _TestUtil.TOPEN(__text + 174464 /* "F_ET2LST" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 174480 /* "Setup:  load LSK, PCK, SPK kernels." */, 35);
+        _TestUtil.TCASE(__text + 174480 /* "Setup:  load LSK, PCK, SPK kernels." */, 35);
 
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TSTPCK(_text + 4328 /* PCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 4328 /* PCK = "test.tpc" */, 8, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 4312 /* SPK = "test.bsp" */, 8, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 4312 /* SPK = "test.bsp" */, 8, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check time computations for each body, longitude, and supported
@@ -309,12 +309,12 @@ public unsafe partial class TSpiceMain
                         //
                         // --- Case: ------------------------------------------------------
                         //
-                        Assign(title, 240, _text + 174520 /* "Normal case: body = #; system = #; longitude = #; ET = #." */, 57);
+                        Assign(title, 240, __text + 174520 /* "Normal case: body = #; system = #; longitude = #; ET = #." */, 57);
 
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &body, title, 240);
-                        _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, sysnam, 30, title, 240);
-                        _SpiceLib.REPMF(title, 240, _text + 1000 /* "#" */, 1, &@long, Arg(&_i1, 6), _text + 103200 /* "F" */, 1, title, 240);
-                        _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &et, Arg(&_i1, 14), title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &body, title, 240);
+                        _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, sysnam, 30, title, 240);
+                        _SpiceLib.REPMF(title, 240, __text + 1000 /* "#" */, 1, &@long, Arg(&__i1, 6), __text + 103200 /* "F" */, 1, title, 240);
+                        _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &et, Arg(&__i1, 14), title, 240);
                         _TestUtil.TCASE(title, 240);
 
                         //
@@ -324,10 +324,10 @@ public unsafe partial class TSpiceMain
                         // the apparent sub-solar point at ET.
                         //
                         _SpiceLib.BODC2N(&body, bodnam, 36, &found);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                        _TestUtil._T_SUBSOL_core(_text + 174584 /* "INTERCEPT" */, 9, bodnam, 36, &et, _text + 141632 /* "LT+S" */, 4, bodnam, 36, spoint);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._T_SUBSOL_core(__text + 174584 /* "INTERCEPT" */, 9, bodnam, 36, &et, __text + 141632 /* "LT+S" */, 4, bodnam, 36, spoint);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Find planetocentric coordinates of the sub-solar
@@ -341,9 +341,9 @@ public unsafe partial class TSpiceMain
                         // the planetographic system, convert it to the
                         // planetocentric system.
                         //
-                        if (_SpiceLib.EQSTR(sysnam, 30, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                        if (_SpiceLib.EQSTR(sysnam, 30, __text + 174600 /* "PLANETOGRAPHIC" */, 14))
                         {
-                            _SpiceLib.PGRREC(bodnam, 36, &@long, Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1000000.0), Arg(&_d4, 0.0), x);
+                            _SpiceLib.PGRREC(bodnam, 36, &@long, Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1000000.0), Arg(&__d4, 0.0), x);
 
                             //
                             // The output SRFLON is planetocentric longitude.
@@ -375,11 +375,11 @@ public unsafe partial class TSpiceMain
                         //
                         // Invert DELTA to account for the body rotation sense.
                         //
-                        Assign(bpmkwd, 50, _text + 174616 /* "BODY#_PM" */, 8);
-                        _SpiceLib.REPMI(bpmkwd, 50, _text + 1000 /* "#" */, 1, &body, bpmkwd, 50);
+                        Assign(bpmkwd, 50, __text + 174616 /* "BODY#_PM" */, 8);
+                        _SpiceLib.REPMI(bpmkwd, 50, __text + 1000 /* "#" */, 1, &body, bpmkwd, 50);
 
-                        _SpiceLib.GDPOOL(bpmkwd, 50, Arg(&_i1, 2), Arg(&_i2, 1), &n, &rate, &found);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _SpiceLib.GDPOOL(bpmkwd, 50, Arg(&__i1, 2), Arg(&__i2, 1), &n, &rate, &found);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         if (rate < 0.0)
                         {
@@ -400,13 +400,13 @@ public unsafe partial class TSpiceMain
                         // Convert the solar time to hours, minutes, and
                         // seconds.  These are our expected numeric values.
                         //
-                        _SpiceLib.RMAIND(&soltim, Arg(&_d1, 3600.0), &q, &r);
+                        _SpiceLib.RMAIND(&soltim, Arg(&__d1, 3600.0), &q, &r);
 
                         xhr = Nint(q);
 
                         soltim = soltim - Nint(q) * 3600.0;
 
-                        _SpiceLib.RMAIND(&soltim, Arg(&_d1, 60.0), &q, &r);
+                        _SpiceLib.RMAIND(&soltim, Arg(&__d1, 60.0), &q, &r);
 
                         xmn = Nint(q);
                         xsc = (int)r;
@@ -415,28 +415,28 @@ public unsafe partial class TSpiceMain
                         // See whether ET2LST agrees.
                         //
                         _SpiceLib.ET2LST(&et, &body, &@long, sysnam, 30, &hr, &mn, &sc, time, 50, ampm, 50);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Check results.
                         //
-                        _TestUtil._CHCKSI_core(_text + 174632 /* "HR" */, 2, &hr, _text + 1192 /* "=" */, 1, &xhr, Arg(&_i1, 0), ok);
-                        _TestUtil._CHCKSI_core(_text + 174640 /* "MN" */, 2, &mn, _text + 1192 /* "=" */, 1, &xmn, Arg(&_i1, 0), ok);
-                        _TestUtil._CHCKSI_core(_text + 174648 /* "SC" */, 2, &sc, _text + 1192 /* "=" */, 1, &xsc, Arg(&_i1, 0), ok);
+                        _TestUtil._CHCKSI_core(__text + 174632 /* "HR" */, 2, &hr, __text + 1192 /* "=" */, 1, &xhr, Arg(&__i1, 0), ok);
+                        _TestUtil._CHCKSI_core(__text + 174640 /* "MN" */, 2, &mn, __text + 1192 /* "=" */, 1, &xmn, Arg(&__i1, 0), ok);
+                        _TestUtil._CHCKSI_core(__text + 174648 /* "SC" */, 2, &sc, __text + 1192 /* "=" */, 1, &xsc, Arg(&__i1, 0), ok);
 
                         //
                         // Create the expected time strings.  Leading
                         // zeros are required.
                         //
 
-                        Assign(xtime, 50, _text + 174656 /* "  :  :" */, 6);
+                        Assign(xtime, 50, __text + 174656 /* "  :  :" */, 6);
 
-                        _SpiceLib.DPFMT(Arg(&_d1, (double)hr), _text + 174664 /* "0X" */, 2, xtime, 2);
-                        _SpiceLib.DPFMT(Arg(&_d1, (double)mn), _text + 174664 /* "0X" */, 2, xtime + 3, 2);
-                        _SpiceLib.DPFMT(Arg(&_d1, (double)sc), _text + 174664 /* "0X" */, 2, xtime + 6, 2);
+                        _SpiceLib.DPFMT(Arg(&__d1, (double)hr), __text + 174664 /* "0X" */, 2, xtime, 2);
+                        _SpiceLib.DPFMT(Arg(&__d1, (double)mn), __text + 174664 /* "0X" */, 2, xtime + 3, 2);
+                        _SpiceLib.DPFMT(Arg(&__d1, (double)sc), __text + 174664 /* "0X" */, 2, xtime + 6, 2);
 
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                        _TestUtil._CHCKSC_core(_text + 167672 /* "TIME" */, 4, time, 50, _text + 1192 /* "=" */, 1, xtime, 50, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKSC_core(__text + 167672 /* "TIME" */, 4, time, 50, __text + 1192 /* "=" */, 1, xtime, 50, ok);
 
                         //
                         // Create the 12-hour clock string.
@@ -445,11 +445,11 @@ public unsafe partial class TSpiceMain
 
                         if (hr < 12)
                         {
-                            Assign(xampm + 9, 4, _text + 174672 /* "A.M." */, 4);
+                            Assign(xampm + 9, 4, __text + 174672 /* "A.M." */, 4);
 
                             if (hr == 0)
                             {
-                                Assign(xampm, 2, _text + 174680 /* "12" */, 2);
+                                Assign(xampm, 2, __text + 174680 /* "12" */, 2);
                             }
                         }
                         else
@@ -458,17 +458,17 @@ public unsafe partial class TSpiceMain
 
                             if (hr == 0)
                             {
-                                Assign(xampm, 2, _text + 174680 /* "12" */, 2);
+                                Assign(xampm, 2, __text + 174680 /* "12" */, 2);
                             }
                             else
                             {
-                                _SpiceLib.DPFMT(Arg(&_d1, (double)hr), _text + 174664 /* "0X" */, 2, xampm, 2);
+                                _SpiceLib.DPFMT(Arg(&__d1, (double)hr), __text + 174664 /* "0X" */, 2, xampm, 2);
                             }
 
-                            Assign(xampm + 9, 4, _text + 174688 /* "P.M." */, 4);
+                            Assign(xampm + 9, 4, __text + 174688 /* "P.M." */, 4);
                         }
 
-                        _TestUtil._CHCKSC_core(_text + 174696 /* "AMPM" */, 4, ampm, 50, _text + 1192 /* "=" */, 1, xampm, 50, ok);
+                        _TestUtil._CHCKSC_core(__text + 174696 /* "AMPM" */, 4, ampm, 50, __text + 1192 /* "=" */, 1, xampm, 50, ok);
                     }
                 }
             }
@@ -481,63 +481,63 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 174704 /* "Exception:  body is sun." */, 24);
+        _TestUtil.TCASE(__text + 174704 /* "Exception:  body is sun." */, 24);
 
         et = 0.0;
         body = 10;
-        Assign(sysnam, 30, _text + 174736 /* "PLANETOCENTRIC" */, 14);
+        Assign(sysnam, 30, __text + 174736 /* "PLANETOCENTRIC" */, 14);
         @long = _SpiceLib.PI() / 4.0;
 
         _SpiceLib.ET2LST(&et, &body, &@long, sysnam, 30, &hr, &mn, &sc, time, 50, ampm, 50);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // According to the routine's specification, the time is always
         // 12 noon on the sun.
         //
-        _TestUtil._CHCKSI_core(_text + 174632 /* "HR" */, 2, &hr, _text + 1192 /* "=" */, 1, Arg(&_i1, 12), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 174640 /* "MN" */, 2, &mn, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 174648 /* "SC" */, 2, &sc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 174632 /* "HR" */, 2, &hr, __text + 1192 /* "=" */, 1, Arg(&__i1, 12), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 174640 /* "MN" */, 2, &mn, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 174648 /* "SC" */, 2, &sc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSC_core(_text + 167672 /* "TIME" */, 4, time, 50, _text + 1192 /* "=" */, 1, _text + 174752 /* "12:00:00" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 174696 /* "AMPM" */, 4, ampm, 50, _text + 1192 /* "=" */, 1, _text + 174768 /* "12:00:00 P.M." */, 13, ok);
+        _TestUtil._CHCKSC_core(__text + 167672 /* "TIME" */, 4, time, 50, __text + 1192 /* "=" */, 1, __text + 174752 /* "12:00:00" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 174696 /* "AMPM" */, 4, ampm, 50, __text + 1192 /* "=" */, 1, __text + 174768 /* "12:00:00 P.M." */, 13, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 174784 /* "Error:  unrecognized coordinate system." */, 39);
+        _TestUtil.TCASE(__text + 174784 /* "Error:  unrecognized coordinate system." */, 39);
 
         et = 0.0;
         body = 399;
-        Assign(sysnam, 30, _text + 174824 /* "MAGNETOSPHERIC" */, 14);
+        Assign(sysnam, 30, __text + 174824 /* "MAGNETOSPHERIC" */, 14);
         @long = _SpiceLib.PI() / 4.0;
 
         _SpiceLib.ET2LST(&et, &body, &@long, sysnam, 30, &hr, &mn, &sc, time, 50, ampm, 50);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 174840 /* "SPICE(UNKNOWNSYSTEM)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 174840 /* "SPICE(UNKNOWNSYSTEM)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 174864 /* "Error:  no frame associated with body." */, 38);
+        _TestUtil.TCASE(__text + 174864 /* "Error:  no frame associated with body." */, 38);
 
         et = 0.0;
         body = -77;
-        Assign(sysnam, 30, _text + 174736 /* "PLANETOCENTRIC" */, 14);
+        Assign(sysnam, 30, __text + 174736 /* "PLANETOCENTRIC" */, 14);
         @long = _SpiceLib.PI() / 4.0;
 
         _SpiceLib.ET2LST(&et, &body, &@long, sysnam, 30, &hr, &mn, &sc, time, 50, ampm, 50);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 174904 /* "SPICE(CANTFINDFRAME)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 174904 /* "SPICE(CANTFINDFRAME)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 174928 /* "Clean up:  delete SPK file." */, 27);
+        _TestUtil.TCASE(__text + 174928 /* "Clean up:  delete SPK file." */, 27);
 
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 4312 /* SPK = "test.bsp" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 4312 /* SPK = "test.bsp" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.
@@ -550,14 +550,14 @@ public unsafe partial class TSpiceMain
     private void _F_ET2LST_scoped(int* ok)
     {
         // F_ET2LST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ET2LST_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

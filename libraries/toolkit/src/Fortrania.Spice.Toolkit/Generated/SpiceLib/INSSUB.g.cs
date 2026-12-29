@@ -293,14 +293,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* chr = _locals;
+        byte* chr = __locals;
         int from = 0;
         int i = 0;
         int inlen = 0;
@@ -310,7 +310,7 @@ public unsafe partial class SpiceLib
         int sublen = 0;
         int to = 0;
         int same = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int loc_value = *loc;
 
@@ -339,13 +339,13 @@ public unsafe partial class SpiceLib
         //
         if ((loc_value < 1) || (loc_value > inlen + 1))
         {
-            _CHKIN_core(_text + 74640 /* "INSSUB" */, 6);
-            SETMSG(_text + 74648 /* "Index at which the substring is to be inserted is out of the valid range [1,#]. Requested index was *." */, 102);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, inlen + 1));
-            _ERRINT_core(_text + 600 /* "*" */, 1, loc);
+            _CHKIN_core(__text + 74640 /* "INSSUB" */, 6);
+            SETMSG(__text + 74648 /* "Index at which the substring is to be inserted is out of the valid range [1,#]. Requested index was *." */, 102);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, inlen + 1));
+            _ERRINT_core(__text + 600 /* "*" */, 1, loc);
             loc_value = *loc;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 74640 /* "INSSUB" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 74640 /* "INSSUB" */, 6);
             return;
         }
 
@@ -424,7 +424,7 @@ public unsafe partial class SpiceLib
         //
         if (outlen > inlen + sublen)
         {
-            Assign(@out + inlen + sublen + 1 - 1, out_len - (inlen + sublen + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(@out + inlen + sublen + 1 - 1, out_len - (inlen + sublen + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         return;
@@ -434,14 +434,14 @@ public unsafe partial class SpiceLib
     private void _INSSUB_scoped(byte* @in, int in_len, byte* sub, int sub_len, int* loc, byte* @out, int out_len)
     {
         // INSSUB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INSSUB_core(@in, in_len, sub, sub_len, loc, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

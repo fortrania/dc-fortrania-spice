@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_AB()
     {
-        byte* _state = _stateMemory.Allocate(4928);
-        _state_F_AB = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(4928);
+        _state_F_AB = __state;
+        return __state;
     }
 
     // $Procedure      F_AB ( Test DSK AB list routines )
@@ -163,40 +163,40 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxa = 100;
         const int mxcell = 300;
         const int nulptr = -1;
         const int navals = 3;
         const int maxb = 200;
-        byte* _state = _state_F_AB;
-        if (_state == null)
+        byte* __state = _state_F_AB;
+        if (__state == null)
         {
-            _state = _load_F_AB();
+            __state = _load_F_AB();
         }
-        byte* label = _state + 0;
-        int* alist = (int*)(_state + 80);
-        int* avals = (int*)(_state + 480);
-        int* blist = (int*)(_state + 492);
-        int* bval = (int*)(_state + 1292);
-        int* cells = (int*)(_state + 1296);
-        int* i = (int*)(_state + 3696);
-        int* j = (int*)(_state + 3700);
-        int* k = (int*)(_state + 3704);
-        int* n = (int*)(_state + 3708);
-        int* nb = (int*)(_state + 3712);
-        int* ncell = (int*)(_state + 3716);
-        int* xval = (int*)(_state + 3720);
-        int* xvals = (int*)(_state + 3724);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        byte* label = __state + 0;
+        int* alist = (int*)(__state + 80);
+        int* avals = (int*)(__state + 480);
+        int* blist = (int*)(__state + 492);
+        int* bval = (int*)(__state + 1292);
+        int* cells = (int*)(__state + 1296);
+        int* i = (int*)(__state + 3696);
+        int* j = (int*)(__state + 3700);
+        int* k = (int*)(__state + 3704);
+        int* n = (int*)(__state + 3708);
+        int* nb = (int*)(__state + 3712);
+        int* ncell = (int*)(__state + 3716);
+        int* xval = (int*)(__state + 3720);
+        int* xvals = (int*)(__state + 3724);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 2000 /* "F_AB" */, 4);
+        _TestUtil.TOPEN(__text + 2000 /* "F_AB" */, 4);
 
         // ***********************************************************************
         //
@@ -207,45 +207,45 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2008 /* "Bad cell count" */, 14);
+        _TestUtil.TCASE(__text + 2008 /* "Bad cell count" */, 14);
 
-        _SpiceLib.ZZINILNK(Arg(&_i1, maxa), Arg(&_i2, 0), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 2048 /* "Bad pointer count" */, 17);
-
-        _SpiceLib.ZZINILNK(Arg(&_i1, 0), Arg(&_i2, mxcell), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.ZZINILNK(Arg(&__i1, maxa), Arg(&__i2, 0), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2072 /* "Initialize an AB list" */, 21);
+        _TestUtil.TCASE(__text + 2048 /* "Bad pointer count" */, 17);
 
-        _SpiceLib.ZZINILNK(Arg(&_i1, maxa), Arg(&_i2, mxcell), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZINILNK(Arg(&__i1, 0), Arg(&__i2, mxcell), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 2072 /* "Initialize an AB list" */, 21);
+
+        _SpiceLib.ZZINILNK(Arg(&__i1, maxa), Arg(&__i2, mxcell), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The A list should have all entries initialized to "null."
         //
-        _SpiceLib.FILLI(Arg(&_i1, nulptr), Arg(&_i2, maxa), xvals);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FILLI(Arg(&__i1, nulptr), Arg(&__i2, maxa), xvals);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKAI(_text + 2096 /* "ALIST" */, 5, alist, _text + 1192 /* "=" */, 1, xvals, Arg(&_i1, maxa), ok);
+        _TestUtil.CHCKAI(__text + 2096 /* "ALIST" */, 5, alist, __text + 1192 /* "=" */, 1, xvals, Arg(&__i1, maxa), ok);
 
         //
         // The cell array should have all value elements set to 0.
         //
         for (*i = 1; *i <= mxcell; *i += 1)
         {
-            Assign(label, 80, _text + 2104 /* "CELLS(1,@)" */, 10);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2104 /* "CELLS(1,@)" */, 10);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 2], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 2], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
@@ -253,11 +253,11 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= mxcell; *i += 1)
         {
-            Assign(label, 80, _text + 2128 /* "CELLS(2,@)" */, 10);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2128 /* "CELLS(2,@)" */, 10);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, nulptr), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, nulptr), Arg(&__i2, 0), ok);
         }
 
         //
@@ -265,17 +265,17 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= maxa; *i += 1)
         {
-            Assign(label, 80, _text + 2144 /* "ALIST(@)" */, 8);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2144 /* "ALIST(@)" */, 8);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSI(label, 80, &alist[*i - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, nulptr), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &alist[*i - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, nulptr), Arg(&__i2, 0), ok);
         }
 
         //
         // The used cell count should be zero on output.
         //
-        _TestUtil.CHCKSI(_text + 2160 /* "NCELL" */, 5, ncell, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 2160 /* "NCELL" */, 5, ncell, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         // ***********************************************************************
         //
@@ -286,69 +286,69 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2168 /* "AVAL out of range" */, 17);
+        _TestUtil.TCASE(__text + 2168 /* "AVAL out of range" */, 17);
 
-        _SpiceLib.ZZINILNK(Arg(&_i1, maxa), Arg(&_i2, mxcell), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZINILNK(Arg(&__i1, maxa), Arg(&__i2, mxcell), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZADDLNK(Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, maxa), Arg(&_i4, mxcell), alist, ncell, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2192 /* "SPICE(AVALOUTOFRANGE)" */, 21, ok);
+        _SpiceLib.ZZADDLNK(Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, maxa), Arg(&__i4, mxcell), alist, ncell, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2192 /* "SPICE(AVALOUTOFRANGE)" */, 21, ok);
 
-        _SpiceLib.ZZADDLNK(Arg(&_i1, -1), Arg(&_i2, 1), Arg(&_i3, maxa), Arg(&_i4, mxcell), alist, ncell, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2192 /* "SPICE(AVALOUTOFRANGE)" */, 21, ok);
+        _SpiceLib.ZZADDLNK(Arg(&__i1, -1), Arg(&__i2, 1), Arg(&__i3, maxa), Arg(&__i4, mxcell), alist, ncell, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2192 /* "SPICE(AVALOUTOFRANGE)" */, 21, ok);
 
-        _SpiceLib.ZZADDLNK(Arg(&_i1, maxa + 1), Arg(&_i2, 1), Arg(&_i3, maxa), Arg(&_i4, mxcell), alist, ncell, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2192 /* "SPICE(AVALOUTOFRANGE)" */, 21, ok);
+        _SpiceLib.ZZADDLNK(Arg(&__i1, maxa + 1), Arg(&__i2, 1), Arg(&__i3, maxa), Arg(&__i4, mxcell), alist, ncell, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2192 /* "SPICE(AVALOUTOFRANGE)" */, 21, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2216 /* "Too many cell entries." */, 22);
+        _TestUtil.TCASE(__text + 2216 /* "Too many cell entries." */, 22);
 
-        _SpiceLib.ZZINILNK(Arg(&_i1, maxa), Arg(&_i2, mxcell), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZINILNK(Arg(&__i1, maxa), Arg(&__i2, mxcell), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (*i = 1; *i <= mxcell; *i += 1)
         {
-            _SpiceLib.ZZADDLNK(Arg(&_i1, 1), i, Arg(&_i2, maxa), Arg(&_i3, mxcell), alist, ncell, cells);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.ZZADDLNK(Arg(&__i1, 1), i, Arg(&__i2, maxa), Arg(&__i3, mxcell), alist, ncell, cells);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.ZZADDLNK(Arg(&_i1, 1), Arg(&_i2, *i + 1), Arg(&_i3, maxa), Arg(&_i4, mxcell), alist, ncell, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2240 /* "SPICE(CELLARRAYTOOSMALL)" */, 24, ok);
+        _SpiceLib.ZZADDLNK(Arg(&__i1, 1), Arg(&__i2, *i + 1), Arg(&__i3, maxa), Arg(&__i4, mxcell), alist, ncell, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2240 /* "SPICE(CELLARRAYTOOSMALL)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2272 /* "Build trivial list for one A-value." */, 35);
+        _TestUtil.TCASE(__text + 2272 /* "Build trivial list for one A-value." */, 35);
 
-        _SpiceLib.ZZINILNK(Arg(&_i1, maxa), Arg(&_i2, mxcell), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZINILNK(Arg(&__i1, maxa), Arg(&__i2, mxcell), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (*i = 1; *i <= mxcell; *i += 1)
         {
-            _SpiceLib.ZZADDLNK(Arg(&_i1, 1), i, Arg(&_i2, maxa), Arg(&_i3, mxcell), alist, ncell, cells);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.ZZADDLNK(Arg(&__i1, 1), i, Arg(&__i2, maxa), Arg(&__i3, mxcell), alist, ncell, cells);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // Check NCELL.
         //
-        _TestUtil.CHCKSI(_text + 2160 /* "NCELL" */, 5, ncell, _text + 1192 /* "=" */, 1, Arg(&_i1, mxcell), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 2160 /* "NCELL" */, 5, ncell, __text + 1192 /* "=" */, 1, Arg(&__i1, mxcell), Arg(&__i2, 0), ok);
 
         //
         // Check the pointer array. The first pointer should point to
         // the last cell; the other pointers should be null.
         //
-        _TestUtil.CHCKSI(_text + 2312 /* "ALIST(1)" */, 8, &alist[0], _text + 1192 /* "=" */, 1, Arg(&_i1, mxcell), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 2312 /* "ALIST(1)" */, 8, &alist[0], __text + 1192 /* "=" */, 1, Arg(&__i1, mxcell), Arg(&__i2, 0), ok);
 
         for (*i = 2; *i <= maxa; *i += 1)
         {
-            Assign(label, 80, _text + 2144 /* "ALIST(@)" */, 8);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2144 /* "ALIST(@)" */, 8);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSI(label, 80, &alist[*i - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, -1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &alist[*i - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, -1), Arg(&__i2, 0), ok);
         }
 
         //
@@ -356,15 +356,15 @@ public unsafe partial class TSpiceMain
         //
         for (*i = mxcell; *i >= 1; *i -= 1)
         {
-            Assign(label, 80, _text + 2104 /* "CELLS(1,@)" */, 10);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2104 /* "CELLS(1,@)" */, 10);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 2], _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 2], __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
 
-            Assign(label, 80, _text + 2128 /* "CELLS(2,@)" */, 10);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2128 /* "CELLS(2,@)" */, 10);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (*i > 1)
             {
@@ -375,27 +375,27 @@ public unsafe partial class TSpiceMain
                 *xval = -1;
             }
 
-            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 1], _text + 1192 /* "=" */, 1, xval, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 1], __text + 1192 /* "=" */, 1, xval, Arg(&__i1, 0), ok);
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2328 /* "Build a singleton list for each A-value." */, 40);
+        _TestUtil.TCASE(__text + 2328 /* "Build a singleton list for each A-value." */, 40);
 
-        _SpiceLib.ZZINILNK(Arg(&_i1, maxa), Arg(&_i2, mxcell), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZINILNK(Arg(&__i1, maxa), Arg(&__i2, mxcell), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (*i = maxa; *i >= 1; *i -= 1)
         {
-            _SpiceLib.ZZADDLNK(i, Arg(&_i1, -*i), Arg(&_i2, maxa), Arg(&_i3, mxcell), alist, ncell, cells);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.ZZADDLNK(i, Arg(&__i1, -*i), Arg(&__i2, maxa), Arg(&__i3, mxcell), alist, ncell, cells);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // Check NCELL.
         //
-        _TestUtil.CHCKSI(_text + 2160 /* "NCELL" */, 5, ncell, _text + 1192 /* "=" */, 1, Arg(&_i1, maxa), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 2160 /* "NCELL" */, 5, ncell, __text + 1192 /* "=" */, 1, Arg(&__i1, maxa), Arg(&__i2, 0), ok);
 
         //
         // Check the pointer array. The Ith pointer should point to
@@ -403,11 +403,11 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= maxa; *i += 1)
         {
-            Assign(label, 80, _text + 2144 /* "ALIST(@)" */, 8);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2144 /* "ALIST(@)" */, 8);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSI(label, 80, &alist[*i - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, maxa + 1 - *i), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &alist[*i - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, maxa + 1 - *i), Arg(&__i2, 0), ok);
         }
 
         //
@@ -415,30 +415,30 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= maxa; *i += 1)
         {
-            Assign(label, 80, _text + 2104 /* "CELLS(1,@)" */, 10);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2104 /* "CELLS(1,@)" */, 10);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             *xval = -(maxa + 1 - *i);
 
-            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 2], _text + 1192 /* "=" */, 1, xval, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 2], __text + 1192 /* "=" */, 1, xval, Arg(&__i1, 0), ok);
 
-            Assign(label, 80, _text + 2128 /* "CELLS(2,@)" */, 10);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2128 /* "CELLS(2,@)" */, 10);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             *xval = -1;
 
-            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 1], _text + 1192 /* "=" */, 1, xval, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &cells[*i * 2 - 1], __text + 1192 /* "=" */, 1, xval, Arg(&__i1, 0), ok);
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2376 /* "Build a list for each of three A-values, where the list additions are interleaved." */, 82);
+        _TestUtil.TCASE(__text + 2376 /* "Build a list for each of three A-values, where the list additions are interleaved." */, 82);
 
-        _SpiceLib.ZZINILNK(Arg(&_i1, maxa), Arg(&_i2, mxcell), ncell, alist, cells);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZINILNK(Arg(&__i1, maxa), Arg(&__i2, mxcell), ncell, alist, cells);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         avals[0] = 4;
         avals[1] = 1;
@@ -446,22 +446,22 @@ public unsafe partial class TSpiceMain
 
         *n = 20;
 
-        int _last11 = *n;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = *n;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             for (*j = 1; *j <= navals; *j += 1)
             {
                 *bval = (*j * 1000) + *i;
 
-                _SpiceLib.ZZADDLNK(&avals[*j - 1], bval, Arg(&_i1, maxa), Arg(&_i2, mxcell), alist, ncell, cells);
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.ZZADDLNK(&avals[*j - 1], bval, Arg(&__i1, maxa), Arg(&__i2, mxcell), alist, ncell, cells);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
         //
         // Check NCELL.
         //
-        _TestUtil.CHCKSI(_text + 2160 /* "NCELL" */, 5, ncell, _text + 1192 /* "=" */, 1, Arg(&_i1, navals * *n), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 2160 /* "NCELL" */, 5, ncell, __text + 1192 /* "=" */, 1, Arg(&__i1, navals * *n), Arg(&__i2, 0), ok);
 
         //
         // Recover the B values for each A value.
@@ -470,19 +470,19 @@ public unsafe partial class TSpiceMain
         {
             *j = alist[avals[*i - 1] - 1];
 
-            int _last14 = *n;
-            for (*k = 1; *k <= _last14; *k += 1)
+            int __last14 = *n;
+            for (*k = 1; *k <= __last14; *k += 1)
             {
                 *bval = cells[*j * 2 - 2];
 
                 *xval = (*i * 1000) + (*n + 1 - *k);
 
-                Assign(label, 80, _text + 2464 /* "BLIST(@) for AVAL @" */, 19);
-                _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, k, label, 80);
-                _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(label, 80, __text + 2464 /* "BLIST(@) for AVAL @" */, 19);
+                _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, k, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil.CHCKSI(label, 80, bval, _text + 1192 /* "=" */, 1, xval, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, bval, __text + 1192 /* "=" */, 1, xval, Arg(&__i1, 0), ok);
 
                 *j = cells[*j * 2 - 1];
             }
@@ -497,88 +497,88 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2488 /* "Collect the B-lists for AVALS from the previous ZZADDLNK case." */, 62);
+        _TestUtil.TCASE(__text + 2488 /* "Collect the B-lists for AVALS from the previous ZZADDLNK case." */, 62);
 
         for (*i = 1; *i <= navals; *i += 1)
         {
-            _SpiceLib.ZZTRVLNK(&avals[*i - 1], Arg(&_i1, maxa), alist, Arg(&_i2, mxcell), cells, Arg(&_i3, maxb), nb, blist);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.ZZTRVLNK(&avals[*i - 1], Arg(&__i1, maxa), alist, Arg(&__i2, mxcell), cells, Arg(&__i3, maxb), nb, blist);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Check size of returned list.
             //
-            _TestUtil.CHCKSI(_text + 2552 /* "NB" */, 2, nb, _text + 1192 /* "=" */, 1, n, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 2552 /* "NB" */, 2, nb, __text + 1192 /* "=" */, 1, n, Arg(&__i1, 0), ok);
 
             //
             // Check the list itself.
             //
-            int _last16 = *n;
-            for (*k = 1; *k <= _last16; *k += 1)
+            int __last16 = *n;
+            for (*k = 1; *k <= __last16; *k += 1)
             {
                 *xval = (*i * 1000) + (*n + 1 - *k);
 
-                Assign(label, 80, _text + 2464 /* "BLIST(@) for AVAL @" */, 19);
-                _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, k, label, 80);
-                _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(label, 80, __text + 2464 /* "BLIST(@) for AVAL @" */, 19);
+                _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, k, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil.CHCKSI(label, 80, &blist[*k - 1], _text + 1192 /* "=" */, 1, xval, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, &blist[*k - 1], __text + 1192 /* "=" */, 1, xval, Arg(&__i1, 0), ok);
             }
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2560 /* "Pointer for AVAL is null." */, 25);
+        _TestUtil.TCASE(__text + 2560 /* "Pointer for AVAL is null." */, 25);
 
         *i = -1;
-        _SpiceLib.ZZTRVLNK(Arg(&_i1, 1), Arg(&_i2, maxa), i, Arg(&_i3, mxcell), cells, Arg(&_i4, maxb), nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZTRVLNK(Arg(&__i1, 1), Arg(&__i2, maxa), i, Arg(&__i3, mxcell), cells, Arg(&__i4, maxb), nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check size of returned list.
         //
-        _TestUtil.CHCKSI(_text + 2552 /* "NB" */, 2, nb, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 2552 /* "NB" */, 2, nb, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2592 /* "Pointer for AVAL is out of range." */, 33);
+        _TestUtil.TCASE(__text + 2592 /* "Pointer for AVAL is out of range." */, 33);
 
         *i = -2;
-        _SpiceLib.ZZTRVLNK(Arg(&_i1, 1), Arg(&_i2, maxa), i, Arg(&_i3, mxcell), cells, Arg(&_i4, maxb), nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2632 /* "SPICE(POINTEROUTOFRANGE)" */, 24, ok);
+        _SpiceLib.ZZTRVLNK(Arg(&__i1, 1), Arg(&__i2, maxa), i, Arg(&__i3, mxcell), cells, Arg(&__i4, maxb), nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2632 /* "SPICE(POINTEROUTOFRANGE)" */, 24, ok);
 
         *i = 0;
-        _SpiceLib.ZZTRVLNK(Arg(&_i1, 1), Arg(&_i2, maxa), i, Arg(&_i3, mxcell), cells, Arg(&_i4, maxb), nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2632 /* "SPICE(POINTEROUTOFRANGE)" */, 24, ok);
+        _SpiceLib.ZZTRVLNK(Arg(&__i1, 1), Arg(&__i2, maxa), i, Arg(&__i3, mxcell), cells, Arg(&__i4, maxb), nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2632 /* "SPICE(POINTEROUTOFRANGE)" */, 24, ok);
 
         *i = mxcell + 1;
-        _SpiceLib.ZZTRVLNK(Arg(&_i1, 1), Arg(&_i2, maxa), i, Arg(&_i3, mxcell), cells, Arg(&_i4, maxb), nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2632 /* "SPICE(POINTEROUTOFRANGE)" */, 24, ok);
+        _SpiceLib.ZZTRVLNK(Arg(&__i1, 1), Arg(&__i2, maxa), i, Arg(&__i3, mxcell), cells, Arg(&__i4, maxb), nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2632 /* "SPICE(POINTEROUTOFRANGE)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2664 /* "AVAL out of range." */, 18);
+        _TestUtil.TCASE(__text + 2664 /* "AVAL out of range." */, 18);
 
-        _SpiceLib.ZZTRVLNK(Arg(&_i1, 0), Arg(&_i2, maxa), alist, Arg(&_i3, mxcell), cells, Arg(&_i4, maxb), nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.ZZTRVLNK(Arg(&__i1, 0), Arg(&__i2, maxa), alist, Arg(&__i3, mxcell), cells, Arg(&__i4, maxb), nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2712 /* "MAXB out of range." */, 18);
+        _TestUtil.TCASE(__text + 2712 /* "MAXB out of range." */, 18);
 
-        _SpiceLib.ZZTRVLNK(Arg(&_i1, 1), Arg(&_i2, maxa), alist, Arg(&_i3, mxcell), cells, Arg(&_i4, 0), nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _SpiceLib.ZZTRVLNK(Arg(&__i1, 1), Arg(&__i2, maxa), alist, Arg(&__i3, mxcell), cells, Arg(&__i4, 0), nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
 
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2760 /* "BLIST too large" */, 15);
+        _TestUtil.TCASE(__text + 2760 /* "BLIST too large" */, 15);
 
-        _SpiceLib.ZZTRVLNK(&avals[0], Arg(&_i1, maxa), alist, Arg(&_i2, mxcell), cells, Arg(&_i3, *n - 1), nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2776 /* "SPICE(BARRAYTOOSMALL)" */, 21, ok);
+        _SpiceLib.ZZTRVLNK(&avals[0], Arg(&__i1, maxa), alist, Arg(&__i2, mxcell), cells, Arg(&__i3, *n - 1), nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2776 /* "SPICE(BARRAYTOOSMALL)" */, 21, ok);
 
         // ***********************************************************************
         //
@@ -589,15 +589,15 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2800 /* "Untangle the interleaved list structure from the last ZZADDLNK case." */, 68);
+        _TestUtil.TCASE(__text + 2800 /* "Untangle the interleaved list structure from the last ZZADDLNK case." */, 68);
 
-        _SpiceLib.ZZUNTNGL(Arg(&_i1, maxa), Arg(&_i2, mxcell), cells, Arg(&_i3, maxb), alist, nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZUNTNGL(Arg(&__i1, maxa), Arg(&__i2, mxcell), cells, Arg(&__i3, maxb), alist, nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check size of returned array.
         //
-        _TestUtil.CHCKSI(_text + 2552 /* "NB" */, 2, nb, _text + 1192 /* "=" */, 1, Arg(&_i1, navals * (*n + 1)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 2552 /* "NB" */, 2, nb, __text + 1192 /* "=" */, 1, Arg(&__i1, navals * (*n + 1)), Arg(&__i2, 0), ok);
 
         //
         // Check the array itself.
@@ -610,36 +610,36 @@ public unsafe partial class TSpiceMain
             //
             *j = alist[avals[*i - 1] - 1];
 
-            Assign(label, 80, _text + 2872 /* "Count for AVAL @" */, 16);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(label, 80, __text + 2872 /* "Count for AVAL @" */, 16);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSI(label, 80, &blist[*j - 1], _text + 1192 /* "=" */, 1, n, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &blist[*j - 1], __text + 1192 /* "=" */, 1, n, Arg(&__i1, 0), ok);
 
             //
             // Check the B-values for the Ith list.
             //
-            int _last18 = *n;
-            for (*k = 1; *k <= _last18; *k += 1)
+            int __last18 = *n;
+            for (*k = 1; *k <= __last18; *k += 1)
             {
                 *xval = (*i * 1000) + (*n + 1 - *k);
 
-                Assign(label, 80, _text + 2464 /* "BLIST(@) for AVAL @" */, 19);
-                _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, k, label, 80);
-                _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(label, 80, __text + 2464 /* "BLIST(@) for AVAL @" */, 19);
+                _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, k, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil.CHCKSI(label, 80, &blist[*j + *k - 1], _text + 1192 /* "=" */, 1, xval, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, &blist[*j + *k - 1], __text + 1192 /* "=" */, 1, xval, Arg(&__i1, 0), ok);
             }
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 2896 /* "Output array size too small." */, 28);
+        _TestUtil.TCASE(__text + 2896 /* "Output array size too small." */, 28);
 
-        _SpiceLib.ZZUNTNGL(Arg(&_i1, maxa), Arg(&_i2, mxcell), cells, Arg(&_i3, 1), alist, nb, blist);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2776 /* "SPICE(BARRAYTOOSMALL)" */, 21, ok);
+        _SpiceLib.ZZUNTNGL(Arg(&__i1, maxa), Arg(&__i2, mxcell), cells, Arg(&__i3, 1), alist, nb, blist);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2776 /* "SPICE(BARRAYTOOSMALL)" */, 21, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

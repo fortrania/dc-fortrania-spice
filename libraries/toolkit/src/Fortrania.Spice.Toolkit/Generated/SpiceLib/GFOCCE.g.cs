@@ -1255,23 +1255,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool cstep = false;
         const double step = 1.0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1000];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1000];
+            __locals = __onStack;
         }
-        byte* lbshap = _locals;
-        byte* lfshap = _locals + 500;
+        byte* lbshap = __locals;
+        byte* lfshap = __locals + 500;
         double finish = 0;
         double start = 0;
         int count = 0;
         int i = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bail_value = *bail;
 
@@ -1283,34 +1283,34 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 70232 /* "GFOCCE" */, 6);
+        _CHKIN_core(__text + 70232 /* "GFOCCE" */, 6);
 
         //
         // Check the result window's size.
         //
         if (SIZED(result) < 2)
         {
-            SETMSG(_text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
-            _CHKOUT_core(_text + 70232 /* "GFOCCE" */, 6);
+            SETMSG(__text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
+            _CHKOUT_core(__text + 70232 /* "GFOCCE" */, 6);
             return;
         }
 
         //
         // Empty the RESULT window.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Check the convergence tolerance.
         //
         if (*tol <= 0.0)
         {
-            SETMSG(_text + 70056 /* "Tolerance must be positive but was #." */, 37);
-            _ERRDP_core(_text + 992 /* "#" */, 1, tol);
-            SIGERR(_text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
-            _CHKOUT_core(_text + 70232 /* "GFOCCE" */, 6);
+            SETMSG(__text + 70056 /* "Tolerance must be positive but was #." */, 37);
+            _ERRDP_core(__text + 992 /* "#" */, 1, tol);
+            SIGERR(__text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
+            _CHKOUT_core(__text + 70232 /* "GFOCCE" */, 6);
             return;
         }
 
@@ -1328,11 +1328,11 @@ public unsafe partial class SpiceLib
         // require modification to handle DSK-based shapes.
         //
 
-        if ((IsEqual(lfshap, 500, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(lbshap, 500, _text + 70240 /* PTSHAP = "POINT" */, 5)))
+        if ((IsEqual(lfshap, 500, __text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(lbshap, 500, __text + 70240 /* PTSHAP = "POINT" */, 5)))
         {
-            SETMSG(_text + 70248 /* "The front and back target shape specifications are both PTSHAP; at least one of these targets must be an extended object." */, 121);
-            SIGERR(_text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
-            _CHKOUT_core(_text + 70232 /* "GFOCCE" */, 6);
+            SETMSG(__text + 70248 /* "The front and back target shape specifications are both PTSHAP; at least one of these targets must be an extended object." */, 121);
+            SIGERR(__text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
+            _CHKOUT_core(__text + 70232 /* "GFOCCE" */, 6);
             return;
         }
 
@@ -1343,7 +1343,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 70232 /* "GFOCCE" */, 6);
+            _CHKOUT_core(__text + 70232 /* "GFOCCE" */, 6);
             return;
         }
 
@@ -1352,7 +1352,7 @@ public unsafe partial class SpiceLib
         //
         if (*rpt != 0)
         {
-            udrepi(_context.SuspendCallScope(udrepi_target), cnfine, _text + 70408 /* "Occultation/transit search " */, 27, _text + 69392 /* "done." */, 5);
+            udrepi(_context.SuspendCallScope(udrepi_target), cnfine, __text + 70408 /* "Occultation/transit search " */, 27, __text + 69392 /* "done." */, 5);
             _context.ResumeCallScope();
         }
 
@@ -1361,8 +1361,8 @@ public unsafe partial class SpiceLib
         //
         count = WNCARD(cnfine);
 
-        int _last1 = count;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = count;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Retrieve the bounds for the Ith interval of the confinement
@@ -1371,12 +1371,12 @@ public unsafe partial class SpiceLib
             //
             WNFETD(cnfine, &i, &start, &finish);
 
-            _ZZGFSOLV_core(&_GFOCCE_passes_ZZGFOCST, this, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&_i1, cstep ? 1 : 0), Arg(&_d1, step), &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, result);
+            _ZZGFSOLV_core(&_GFOCCE_passes_ZZGFOCST, this, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&__i1, cstep ? 1 : 0), Arg(&__d1, step), &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, result);
             bail_value = *bail;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 70232 /* "GFOCCE" */, 6);
+                _CHKOUT_core(__text + 70232 /* "GFOCCE" */, 6);
                 return;
             }
 
@@ -1391,7 +1391,7 @@ public unsafe partial class SpiceLib
                     // An interrupt has been issued. Return now regardless of
                     // whether the search has been completed.
                     //
-                    _CHKOUT_core(_text + 70232 /* "GFOCCE" */, 6);
+                    _CHKOUT_core(__text + 70232 /* "GFOCCE" */, 6);
                     return;
                 }
             }
@@ -1406,7 +1406,7 @@ public unsafe partial class SpiceLib
             _context.ResumeCallScope();
         }
 
-        _CHKOUT_core(_text + 70232 /* "GFOCCE" */, 6);
+        _CHKOUT_core(__text + 70232 /* "GFOCCE" */, 6);
         return;
     }
 
@@ -1414,14 +1414,14 @@ public unsafe partial class SpiceLib
     private void _GFOCCE_scoped(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* tol, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, double* cnfine, double* result)
     {
         // GFOCCE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFOCCE_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, tol, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, cnfine, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

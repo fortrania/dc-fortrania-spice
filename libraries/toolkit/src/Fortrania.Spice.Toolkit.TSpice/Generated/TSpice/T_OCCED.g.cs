@@ -351,7 +351,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int noocc = 0;
         const double ntol = 1E-14;
         const double dtol = 1E-12;
@@ -360,65 +360,65 @@ public unsafe partial class TSpiceMain
         const int annlr2 = 2;
         const int partl2 = 1;
         int t_occed = 0;
-        byte* _locals = _region.Start + 2600;
+        byte* __locals = _region.Start + 2600;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1368];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1368];
+            __locals = __onStack;
         }
-        double* bigctr = (double*)_locals;
+        double* bigctr = (double*)__locals;
         double bigr = 0;
-        double* ctrs = (double*)(_locals + 24);
-        double* dist = (double*)(_locals + 72);
-        double* invray = (double*)(_locals + 88);
+        double* ctrs = (double*)(__locals + 24);
+        double* dist = (double*)(__locals + 72);
+        double* invray = (double*)(__locals + 88);
         double level = 0;
-        double* limb = (double*)(_locals + 112);
-        double* lmbctr = (double*)(_locals + 184);
-        double* lmbmaj = (double*)(_locals + 208);
-        double* lmbmin = (double*)(_locals + 232);
-        double* lplane = (double*)(_locals + 256);
-        double* maxang = (double*)(_locals + 288);
-        double* maxpt = (double*)(_locals + 304);
-        double* maxrad = (double*)(_locals + 328);
+        double* limb = (double*)(__locals + 112);
+        double* lmbctr = (double*)(__locals + 184);
+        double* lmbmaj = (double*)(__locals + 208);
+        double* lmbmin = (double*)(__locals + 232);
+        double* lplane = (double*)(__locals + 256);
+        double* maxang = (double*)(__locals + 288);
+        double* maxpt = (double*)(__locals + 304);
+        double* maxrad = (double*)(__locals + 328);
         double maxsep = 0;
-        double* minpt = (double*)(_locals + 344);
-        double* minrad = (double*)(_locals + 368);
+        double* minpt = (double*)(__locals + 344);
+        double* minrad = (double*)(__locals + 368);
         double minsep = 0;
-        double* minvec = (double*)(_locals + 384);
-        double* r = (double*)(_locals + 408);
-        double* raydir = (double*)(_locals + 456);
-        double* rmat = (double*)(_locals + 480);
-        double* sclmat = (double*)(_locals + 624);
-        double* sclrot = (double*)(_locals + 696);
-        double* smlctr = (double*)(_locals + 768);
-        double* smlmaj = (double*)(_locals + 792);
-        double* smlmat = (double*)(_locals + 816);
-        double* smlmin = (double*)(_locals + 888);
-        double* smlvu = (double*)(_locals + 912);
-        double* t12pos = (double*)(_locals + 936);
-        double* tmpctr = (double*)(_locals + 960);
-        double* tmpmaj = (double*)(_locals + 984);
-        double* tmpmin = (double*)(_locals + 1008);
-        double* tpos = (double*)(_locals + 1032);
+        double* minvec = (double*)(__locals + 384);
+        double* r = (double*)(__locals + 408);
+        double* raydir = (double*)(__locals + 456);
+        double* rmat = (double*)(__locals + 480);
+        double* sclmat = (double*)(__locals + 624);
+        double* sclrot = (double*)(__locals + 696);
+        double* smlctr = (double*)(__locals + 768);
+        double* smlmaj = (double*)(__locals + 792);
+        double* smlmat = (double*)(__locals + 816);
+        double* smlmin = (double*)(__locals + 888);
+        double* smlvu = (double*)(__locals + 912);
+        double* t12pos = (double*)(__locals + 936);
+        double* tmpctr = (double*)(__locals + 960);
+        double* tmpmaj = (double*)(__locals + 984);
+        double* tmpmin = (double*)(__locals + 1008);
+        double* tpos = (double*)(__locals + 1032);
         double ttdist = 0;
         double uasize = 0;
         double ubdist = 0;
-        double* view = (double*)(_locals + 1080);
+        double* view = (double*)(__locals + 1080);
         double vph = 0;
-        double* vpproj = (double*)(_locals + 1104);
-        double* xlimb = (double*)(_locals + 1128);
-        double* xr = (double*)(_locals + 1200);
-        double* xtpos = (double*)(_locals + 1272);
-        double* xview = (double*)(_locals + 1320);
-        double* xvwtrg = (double*)(_locals + 1344);
+        double* vpproj = (double*)(__locals + 1104);
+        double* xlimb = (double*)(__locals + 1128);
+        double* xr = (double*)(__locals + 1200);
+        double* xtpos = (double*)(__locals + 1272);
+        double* xview = (double*)(__locals + 1320);
+        double* xvwtrg = (double*)(__locals + 1344);
         int bigidx = 0;
         int i = 0;
         int s = 0;
         int smlidx = 0;
         int sfront = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Overview
@@ -503,7 +503,7 @@ public unsafe partial class TSpiceMain
             return t_occed;
         }
 
-        _SpiceLib.CHKIN(_text + 554216 /* "T_OCCED" */, 7);
+        _SpiceLib.CHKIN(__text + 554216 /* "T_OCCED" */, 7);
 
         //
         // Extract the radii of the targets from the semi-axis vectors.
@@ -532,11 +532,11 @@ public unsafe partial class TSpiceMain
         //
         if ((minrad[0] <= 0.0) || (minrad[1] <= 0.0))
         {
-            _SpiceLib.SETMSG(_text + 633408 /* "Minimum radii of bodies 1 and 2 are #, #. Target radii must be positive." */, 72);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &minrad[0]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &minrad[1]);
-            _SpiceLib.SIGERR(_text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20);
-            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+            _SpiceLib.SETMSG(__text + 633408 /* "Minimum radii of bodies 1 and 2 are #, #. Target radii must be positive." */, 72);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &minrad[0]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &minrad[1]);
+            _SpiceLib.SIGERR(__text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20);
+            _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -555,10 +555,10 @@ public unsafe partial class TSpiceMain
 
             if (dist[i - 1] == 0.0)
             {
-                _SpiceLib.SETMSG(_text + 633488 /* "Center of object # coincides with the viewing point." */, 52);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
-                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+                _SpiceLib.SETMSG(__text + 633488 /* "Center of object # coincides with the viewing point." */, 52);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &i);
+                _SpiceLib.SIGERR(__text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
+                _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
         }
@@ -570,13 +570,13 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= 2; i += 1)
         {
-            if (!_SpiceLib.ISROT(&rmat[i * 9 - 9], Arg(&_d1, ntol), Arg(&_d2, dtol)))
+            if (!_SpiceLib.ISROT(&rmat[i * 9 - 9], Arg(&__d1, ntol), Arg(&__d2, dtol)))
             {
-                _SpiceLib.SETMSG(_text + 633544 /* "Matrix derived by unitizing columns of semi-axis matrix SEMAX# is not a rotation matrix.  The determinant of this matrix is #." */, 126);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, Arg(&_d1, _SpiceLib.DET(&rmat[i * 9 - 9])));
-                _SpiceLib.SIGERR(_text + 177744 /* "SPICE(NOTAROTATION)" */, 19);
-                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+                _SpiceLib.SETMSG(__text + 633544 /* "Matrix derived by unitizing columns of semi-axis matrix SEMAX# is not a rotation matrix.  The determinant of this matrix is #." */, 126);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &i);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, Arg(&__d1, _SpiceLib.DET(&rmat[i * 9 - 9])));
+                _SpiceLib.SIGERR(__text + 177744 /* "SPICE(NOTAROTATION)" */, 19);
+                _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
         }
@@ -593,9 +593,9 @@ public unsafe partial class TSpiceMain
         //
         if (ttdist <= (minrad[0] + minrad[1]))
         {
-            _SpiceLib.SETMSG(_text + 633672 /* "Targets must be non-intersecting, but  spheres inscribed in the targets intersect." */, 82);
-            _SpiceLib.SIGERR(_text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
-            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+            _SpiceLib.SETMSG(__text + 633672 /* "Targets must be non-intersecting, but  spheres inscribed in the targets intersect." */, 82);
+            _SpiceLib.SIGERR(__text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
+            _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -620,11 +620,11 @@ public unsafe partial class TSpiceMain
 
             if (level < 1.0)
             {
-                _SpiceLib.SETMSG(_text + 633760 /* "Viewpoint is inside target #; level surface parameter = #." */, 58);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &level);
-                _SpiceLib.SIGERR(_text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
-                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+                _SpiceLib.SETMSG(__text + 633760 /* "Viewpoint is inside target #; level surface parameter = #." */, 58);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &i);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &level);
+                _SpiceLib.SIGERR(__text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
+                _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
         }
@@ -648,11 +648,11 @@ public unsafe partial class TSpiceMain
                 // The viewing point is outside the sphere; we use the sphere
                 // to define the maximum angular radius.
                 //
-                maxang[i - 1] = _SpiceLib.DASINE(Arg(&_d1, maxrad[i - 1] / dist[i - 1]), Arg(&_d2, atol));
+                maxang[i - 1] = _SpiceLib.DASINE(Arg(&__d1, maxrad[i - 1] / dist[i - 1]), Arg(&__d2, atol));
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+                    _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
                     return t_occed;
                 }
             }
@@ -818,7 +818,7 @@ public unsafe partial class TSpiceMain
         // components by the reciprocals of the respective semi-axis
         // lengths of the large ellipsoid.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 9), sclmat);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), sclmat);
 
         sclmat[0] = 1.0 / r[bigidx * 3 - 3];
         sclmat[4] = 1.0 / r[bigidx * 3 - 2];
@@ -877,11 +877,11 @@ public unsafe partial class TSpiceMain
         // limb of the small ellipsoid.  The output MINPT is the limb
         // point at which the minimum angular separation is attained.
         //
-        _SpiceLib.ZZASRYEL(_text + 470968 /* "MIN" */, 3, xlimb, xview, raydir, &minsep, minpt);
+        _SpiceLib.ZZASRYEL(__text + 470968 /* "MIN" */, 3, xlimb, xview, raydir, &minsep, minpt);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+            _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -896,11 +896,11 @@ public unsafe partial class TSpiceMain
         // greater than or equal to 1, we'll use a safe arcsine
         // computation.
         //
-        uasize = _SpiceLib.DASINE(Arg(&_d1, 1.0 / bigr), Arg(&_d2, atol));
+        uasize = _SpiceLib.DASINE(Arg(&__d1, 1.0 / bigr), Arg(&__d2, atol));
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+            _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -918,7 +918,7 @@ public unsafe partial class TSpiceMain
             //
             t_occed = noocc;
 
-            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+            _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -1016,11 +1016,11 @@ public unsafe partial class TSpiceMain
             // emanating from the viewing point and passing through the
             // center of the sphere.
             //
-            _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, xlimb, xview, raydir, &maxsep, maxpt);
+            _SpiceLib.ZZASRYEL(__text + 471200 /* "MAX" */, 3, xlimb, xview, raydir, &maxsep, maxpt);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+                _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
 
@@ -1083,7 +1083,7 @@ public unsafe partial class TSpiceMain
         // T_OCCED has been set.
         //
 
-        _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
+        _SpiceLib.CHKOUT(__text + 554216 /* "T_OCCED" */, 7);
         return t_occed;
     }
 
@@ -1091,14 +1091,14 @@ public unsafe partial class TSpiceMain
     private int _T_OCCED_scoped(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
         // T_OCCED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ECHO()
     {
-        byte* _state = _stateMemory.Allocate(520);
-        int* first = (int*)(_state + 512);
+        byte* __state = _stateMemory.Allocate(520);
+        int* first = (int*)(__state + 512);
         first[0] = 1;
-        _state_ECHO = _state;
-        return _state;
+        _state_ECHO = __state;
+        return __state;
     }
 
     private static void _ECHO_passes_NSPWLN(object target, byte* a1, int a1_len)
@@ -189,31 +189,31 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ECHO;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ECHO;
+        if (__state == null)
         {
-            _state = _load_ECHO();
+            __state = _load_ECHO();
         }
-        byte* style = _state + 0;
-        byte* hide = _state + 80;
-        byte* seen = _state + 160;
-        byte* hstyle = _state + 240;
-        byte* dont = _state + 320;
-        byte* repeat = _state + 352;
-        byte* frstwd = _state + 384;
-        byte* scndwd = _state + 416;
-        byte* thrdwd = _state + 448;
-        byte* delim = _state + 480;
-        byte* cdelim = _state + 481;
-        byte* flag = _state + 483;
-        byte* lead = _state + 486;
-        int* loc = (int*)(_state + 492);
-        int* stat = (int*)(_state + 496);
-        int* doit = (int*)(_state + 508);
-        int* first = (int*)(_state + 512);
-        int* wipe = (int*)(_state + 516);
-        int _i1 = 0;
+        byte* style = __state + 0;
+        byte* hide = __state + 80;
+        byte* seen = __state + 160;
+        byte* hstyle = __state + 240;
+        byte* dont = __state + 320;
+        byte* repeat = __state + 352;
+        byte* frstwd = __state + 384;
+        byte* scndwd = __state + 416;
+        byte* thrdwd = __state + 448;
+        byte* delim = __state + 480;
+        byte* cdelim = __state + 481;
+        byte* flag = __state + 483;
+        byte* lead = __state + 486;
+        int* loc = (int*)(__state + 492);
+        int* stat = (int*)(__state + 496);
+        int* doit = (int*)(__state + 508);
+        int* first = (int*)(__state + 512);
+        int* wipe = (int*)(__state + 516);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int wipe_value = *wipe;
         if (*first != 0)
@@ -224,24 +224,24 @@ public unsafe partial class Support
             //
             *first = 0;
 
-            TRNLAT(_text + 33936 /* "DONT" */, 4, dont, 32);
-            TRNLAT(_text + 33944 /* "ECHO" */, 4, repeat, 32);
+            TRNLAT(__text + 33936 /* "DONT" */, 4, dont, 32);
+            TRNLAT(__text + 33944 /* "ECHO" */, 4, repeat, 32);
         }
 
-        _SpiceLib.NTHWD(transl, transl_len, Arg(&_i1, 1), frstwd, 32, loc);
-        _SpiceLib.NTHWD(transl, transl_len, Arg(&_i1, 2), scndwd, 32, loc);
-        _SpiceLib.NTHWD(transl, transl_len, Arg(&_i1, 3), thrdwd, 32, loc);
+        _SpiceLib.NTHWD(transl, transl_len, Arg(&__i1, 1), frstwd, 32, loc);
+        _SpiceLib.NTHWD(transl, transl_len, Arg(&__i1, 2), scndwd, 32, loc);
+        _SpiceLib.NTHWD(transl, transl_len, Arg(&__i1, 3), thrdwd, 32, loc);
 
         _SpiceLib.UCASE(frstwd, 32, frstwd, 32);
         _SpiceLib.UCASE(scndwd, 32, scndwd, 32);
         _SpiceLib.UCASE(thrdwd, 32, thrdwd, 32);
 
-        if (IsEqual(frstwd, 32, repeat, 32) && IsEqual(scndwd, 32, _text + 48 /* " " */, 1))
+        if (IsEqual(frstwd, 32, repeat, 32) && IsEqual(scndwd, 32, __text + 48 /* " " */, 1))
         {
             wipe_value = 1;
             *doit = 1;
         }
-        else if (IsEqual(frstwd, 32, dont, 32) && IsEqual(scndwd, 32, repeat, 32) && IsEqual(thrdwd, 32, _text + 48 /* " " */, 1))
+        else if (IsEqual(frstwd, 32, dont, 32) && IsEqual(scndwd, 32, repeat, 32) && IsEqual(thrdwd, 32, __text + 48 /* " " */, 1))
         {
             wipe_value = 1;
             *doit = 0;
@@ -269,19 +269,19 @@ public unsafe partial class Support
                 // (provided of course that ';' is the command
                 //
                 Concat(flag, 3).Add(delim, 1).Add(delim, 1).Add(delim, 1).Pad();
-                Concat(lead, 3).Add(delim, 1).Add(_text + 33952 /* "++" */, 2).Pad();
+                Concat(lead, 3).Add(delim, 1).Add(__text + 33952 /* "++" */, 2).Pad();
 
-                _SpiceLib.PREFIX(lead, 3, Arg(&_i1, 1), style, 80);
-                _SpiceLib.PREFIX(_text + 33960 /* "LEADER " */, 7, Arg(&_i1, 1), style, 80);
-                _SpiceLib.PREFIX(flag, 3, Arg(&_i1, 1), style, 80);
-                _SpiceLib.PREFIX(_text + 33968 /* "FLAG" */, 4, Arg(&_i1, 1), style, 80);
+                _SpiceLib.PREFIX(lead, 3, Arg(&__i1, 1), style, 80);
+                _SpiceLib.PREFIX(__text + 33960 /* "LEADER " */, 7, Arg(&__i1, 1), style, 80);
+                _SpiceLib.PREFIX(flag, 3, Arg(&__i1, 1), style, 80);
+                _SpiceLib.PREFIX(__text + 33968 /* "FLAG" */, 4, Arg(&__i1, 1), style, 80);
 
                 //
                 // Get the current status of the "log" port and
                 // for the moment inhibit writing to that port.
                 //
-                NSPGST(_text + 33976 /* "LOG" */, 3, stat);
-                NSPIOH(_text + 33976 /* "LOG" */, 3);
+                NSPGST(__text + 33976 /* "LOG" */, 3, stat);
+                NSPIOH(__text + 33976 /* "LOG" */, 3);
 
                 //
                 // Display the translated string.
@@ -293,7 +293,7 @@ public unsafe partial class Support
                 //
                 // Now re-establish the status of the log port.
                 //
-                NSPPST(_text + 33976 /* "LOG" */, 3, stat);
+                NSPPST(__text + 33976 /* "LOG" */, 3, stat);
 
                 //
                 // Send the translated string to the log file and
@@ -301,17 +301,17 @@ public unsafe partial class Support
                 // Note that we use a special logging style for
                 // echoing the symbol translation.
                 //
-                Assign(hstyle, 80, _text + 2928 /* "LEFT 1 RIGHT 78 " */, 16);
+                Assign(hstyle, 80, __text + 2928 /* "LEFT 1 RIGHT 78 " */, 16);
 
-                _SpiceLib.PREFIX(lead, 3, Arg(&_i1, 1), hstyle, 80);
-                _SpiceLib.PREFIX(_text + 33960 /* "LEADER " */, 7, Arg(&_i1, 1), hstyle, 80);
-                _SpiceLib.PREFIX(flag, 3, Arg(&_i1, 1), hstyle, 80);
-                _SpiceLib.PREFIX(_text + 33968 /* "FLAG" */, 4, Arg(&_i1, 1), hstyle, 80);
+                _SpiceLib.PREFIX(lead, 3, Arg(&__i1, 1), hstyle, 80);
+                _SpiceLib.PREFIX(__text + 33960 /* "LEADER " */, 7, Arg(&__i1, 1), hstyle, 80);
+                _SpiceLib.PREFIX(flag, 3, Arg(&__i1, 1), hstyle, 80);
+                _SpiceLib.PREFIX(__text + 33968 /* "FLAG" */, 4, Arg(&__i1, 1), hstyle, 80);
 
                 NSPGLS(seen, 80, hide, 80, cdelim, 1);
                 NSPLGS(seen, 80, hstyle, 80, cdelim, 1);
                 *wipe = wipe_value;
-                NSPLOG(transl, transl_len, Arg(&_i1, 1));
+                NSPLOG(transl, transl_len, Arg(&__i1, 1));
                 wipe_value = *wipe;
                 NSPLGS(seen, 80, hide, 80, cdelim, 1);
             }
@@ -319,7 +319,7 @@ public unsafe partial class Support
 
         if (wipe_value != 0)
         {
-            Assign(transl, transl_len, _text + 48 /* " " */, 1);
+            Assign(transl, transl_len, __text + 48 /* " " */, 1);
         }
 
         *wipe = wipe_value;
@@ -339,44 +339,44 @@ public unsafe partial class Support
     //
     public void DOECHO()
     {
-        byte* _state = _state_ECHO;
-        if (_state == null)
+        byte* __state = _state_ECHO;
+        if (__state == null)
         {
-            _state = _load_ECHO();
+            __state = _load_ECHO();
         }
-        int* doit = (int*)(_state + 508);
+        int* doit = (int*)(__state + 508);
         *doit = 1;
         return;
     }
 
     public void NOECHO()
     {
-        byte* _state = _state_ECHO;
-        if (_state == null)
+        byte* __state = _state_ECHO;
+        if (__state == null)
         {
-            _state = _load_ECHO();
+            __state = _load_ECHO();
         }
-        int* doit = (int*)(_state + 508);
+        int* doit = (int*)(__state + 508);
         *doit = 0;
         return;
     }
 
     public void GTECHO(byte* @string, int string_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ECHO;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ECHO;
+        if (__state == null)
         {
-            _state = _load_ECHO();
+            __state = _load_ECHO();
         }
-        int* doit = (int*)(_state + 508);
+        int* doit = (int*)(__state + 508);
         if (*doit != 0)
         {
-            Assign(@string, string_len, _text + 33984 /* "ENABLED" */, 7);
+            Assign(@string, string_len, __text + 33984 /* "ENABLED" */, 7);
         }
         else
         {
-            Assign(@string, string_len, _text + 33992 /* "DISABLED" */, 8);
+            Assign(@string, string_len, __text + 33992 /* "DISABLED" */, 8);
         }
 
         return;

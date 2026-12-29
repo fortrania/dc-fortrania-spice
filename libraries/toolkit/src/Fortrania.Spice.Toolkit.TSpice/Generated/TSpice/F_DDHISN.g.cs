@@ -154,58 +154,58 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int daf = 1;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[624];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[624];
+            __locals = __onStack;
         }
-        byte* arch = _locals + 16;
-        byte* fname = _locals + 36;
-        byte* fnmpat = _locals + 291;
-        byte* method = _locals + 546;
-        byte* strnat = _locals + 566;
-        byte* strnow = _locals + 574;
-        byte* rdsbff = _locals + 582;
-        int* handle = (int*)_locals;
+        byte* arch = __locals + 16;
+        byte* fname = __locals + 36;
+        byte* fnmpat = __locals + 291;
+        byte* method = __locals + 546;
+        byte* strnat = __locals + 566;
+        byte* strnow = __locals + 574;
+        byte* rdsbff = __locals + 582;
+        int* handle = (int*)__locals;
         int i = 0;
         int natfid = 0;
         int numfil = 0;
         int found = 0;
         int native = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 118312 /* "F_DDHISN" */, 8);
+        _TestUtil.TOPEN(__text + 118312 /* "F_DDHISN" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118328 /* "F_DDHISN Initialization" */, 23);
+        _TestUtil.TCASE(__text + 118328 /* "F_DDHISN Initialization" */, 23);
 
         //
         // Get the native binary file format for this platform.
         //
-        _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, strnat, 8);
+        _SpiceLib.ZZPLATFM(__text + 114776 /* "FILE_FORMAT" */, 11, strnat, 8);
         _SpiceLib.UCASE(strnat, 8, strnat, 8);
 
         //
         // Get the list of supported binary file formats for this platform.
         //
-        _SpiceLib.ZZPLATFM(_text + 118352 /* "READS_BFF" */, 9, rdsbff, 36);
+        _SpiceLib.ZZPLATFM(__text + 118352 /* "READS_BFF" */, 9, rdsbff, 36);
         _SpiceLib.UCASE(rdsbff, 36, rdsbff, 36);
 
         //
         // Set the filename pattern we will use.
         //
-        Assign(fnmpat, 255, _text + 114936 /* "test#.fil" */, 9);
+        Assign(fnmpat, 255, __text + 114936 /* "test#.fil" */, 9);
 
         //
         // Now create a file of each supported type.  We are just going to
@@ -214,12 +214,12 @@ public unsafe partial class TSpiceMain
         i = 1;
         _SpiceLib.NEXTWD(rdsbff, 36, strnow, 8, rdsbff, 36);
 
-        while (!IsEqual(strnow, 8, _text + 1072 /* " " */, 1))
+        while (!IsEqual(strnow, 8, __text + 1072 /* " " */, 1))
         {
             //
             // Build the name of the file we intend to use.
             //
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
 
             //
             // Check to see if this is the native format.
@@ -232,13 +232,13 @@ public unsafe partial class TSpiceMain
             //
             // Create the file.
             //
-            T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), strnow, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
+            T_CPTFIL(fname, 255, Arg(&__i1, daf), Arg(&__i2, 2), strnow, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i3, 1), Arg(&__i4, 0), __text + 118368 /* "DAF/SPK " */, 8);
 
             //
             // Open the file into the handle manager.
             //
-            Assign(method, 20, _text + 103688 /* "READ" */, 4);
-            Assign(arch, 20, _text + 114992 /* "DAF" */, 3);
+            Assign(method, 20, __text + 103688 /* "READ" */, 4);
+            Assign(arch, 20, __text + 114992 /* "DAF" */, 3);
 
             _SpiceLib.ZZDDHOPN(fname, 255, method, 20, arch, 20, &handle[i - 1]);
 
@@ -257,7 +257,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now that we have finished all of the initialization stuff,
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118384 /* "Exercise Native File Logic" */, 26);
+        _TestUtil.TCASE(__text + 118384 /* "Exercise Native File Logic" */, 26);
 
         //
         // Setup the inputs and outputs.
@@ -284,21 +284,21 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 118416 /* "NATIVE" */, 6, &native, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 118416 /* "NATIVE" */, 6, &native, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118424 /* "Exercise Non-Native File Logic" */, 30);
+        _TestUtil.TCASE(__text + 118424 /* "Exercise Non-Native File Logic" */, 30);
 
-        int _last1 = numfil;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = numfil;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // First check to see that this file is not of the native
@@ -320,20 +320,20 @@ public unsafe partial class TSpiceMain
                 //
                 // Check for the absence of an exception.
                 //
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Check outputs.
                 //
-                _TestUtil._CHCKSL_core(_text + 118416 /* "NATIVE" */, 6, &native, Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 118416 /* "NATIVE" */, 6, &native, Arg(&__i1, 0), ok);
+                _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 118456 /* "Exercise Unknown Handle Exception Logic" */, 39);
+        _TestUtil.TCASE(__text + 118456 /* "Exercise Unknown Handle Exception Logic" */, 39);
 
         //
         // Setup inputs and outputs for the zero-valued handle test.
@@ -344,19 +344,19 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHISN(Arg(&_i1, 0), &native, &found);
+        _SpiceLib.ZZDDHISN(Arg(&__i1, 0), &native, &found);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the outputs.  Since FOUND is FALSE, NATIVE should remain
         // unchanged.
         //
-        _TestUtil._CHCKSL_core(_text + 118416 /* "NATIVE" */, 6, &native, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 118416 /* "NATIVE" */, 6, &native, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // Setup the inputs and outputs for the opposite-sign handle test.
@@ -367,29 +367,29 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHISN(Arg(&_i1, -handle[0]), &native, &found);
+        _SpiceLib.ZZDDHISN(Arg(&__i1, -handle[0]), &native, &found);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 118416 /* "NATIVE" */, 6, &native, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 118416 /* "NATIVE" */, 6, &native, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // ----------------------------------------------------------------
         //
         //     Now clean up.
         //
-        int _last2 = numfil;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = numfil;
+        for (i = 1; i <= __last2; i += 1)
         {
-            _SpiceLib.ZZDDHCLS(&handle[i - 1], arch, 20, Arg(&_i1, 0));
-            _SpiceLib.REPMI(fnmpat, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.ZZDDHCLS(&handle[i - 1], arch, 20, Arg(&__i1, 0));
+            _SpiceLib.REPMI(fnmpat, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _TestUtil.KILFIL(fname, 255);
         }
 
@@ -404,14 +404,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHISN_scoped(int* ok)
     {
         // F_DDHISN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHISN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

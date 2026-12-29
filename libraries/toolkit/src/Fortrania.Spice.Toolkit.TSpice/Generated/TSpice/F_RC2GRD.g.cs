@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_RC2GRD()
     {
-        byte* _state = _stateMemory.Allocate(16432776);
-        _state_F_RC2GRD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(16432776);
+        _state_F_RC2GRD = __state;
+        return __state;
     }
 
     // $Procedure F_RC2GRD ( RC2GRD tests )
@@ -158,71 +158,71 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxgrd = 1000000;
         const int maxord = 2000;
-        byte* _state = _state_F_RC2GRD;
-        if (_state == null)
+        byte* __state = _state_F_RC2GRD;
+        if (__state == null)
         {
-            _state = _load_F_RC2GRD();
+            __state = _load_F_RC2GRD();
         }
-        byte* title = _state + 0;
-        byte* label = _state + 320;
-        double* bnds1 = (double*)(_state + 400);
-        double* bnds2 = (double*)(_state + 160416);
-        double* coset1 = (double*)(_state + 320432);
-        double* coset2 = (double*)(_state + 336480);
-        double* h = (double*)(_state + 352528);
-        double* mapbd1 = (double*)(_state + 352536);
-        double* mapbd2 = (double*)(_state + 352544);
-        double* mid1 = (double*)(_state + 352552);
-        double* mid2 = (double*)(_state + 352560);
-        double* pxmax1 = (double*)(_state + 352568);
-        double* pxmax2 = (double*)(_state + 352576);
-        double* pxmin1 = (double*)(_state + 352584);
-        double* pxmin2 = (double*)(_state + 352592);
-        double* w = (double*)(_state + 352600);
-        int* c1 = (int*)(_state + 352608);
-        int* c2 = (int*)(_state + 352612);
-        int* civor1 = (int*)(_state + 352616);
-        int* civor2 = (int*)(_state + 360616);
-        int* col = (int*)(_state + 368616);
-        int* i = (int*)(_state + 368620);
-        int* j = (int*)(_state + 368624);
-        int* k = (int*)(_state + 368628);
-        int* l = (int*)(_state + 368632);
-        int* m = (int*)(_state + 368636);
-        int* mapco1 = (int*)(_state + 368640);
-        int* mapco2 = (int*)(_state + 368644);
-        int* mrkset = (int*)(_state + 368648);
-        int* n1 = (int*)(_state + 4368672);
-        int* n2 = (int*)(_state + 4368676);
-        int* ncols = (int*)(_state + 4368680);
-        int* ncover = (int*)(_state + 4368684);
-        int* nrec = (int*)(_state + 4368688);
-        int* nrows = (int*)(_state + 4368692);
-        int* ord1 = (int*)(_state + 4368696);
-        int* ord2 = (int*)(_state + 4376696);
-        int* pxmap1 = (int*)(_state + 4384696);
-        int* pxmap2 = (int*)(_state + 4392696);
-        int* row = (int*)(_state + 4400696);
-        int* seed = (int*)(_state + 4400700);
-        int* tmpset = (int*)(_state + 4400704);
-        int* vset = (int*)(_state + 8400728);
-        int* xcivo1 = (int*)(_state + 12400752);
-        int* xcivo2 = (int*)(_state + 12408752);
-        int* xmap1 = (int*)(_state + 12416752);
-        int* xmap2 = (int*)(_state + 12424752);
-        int* xncols = (int*)(_state + 12432752);
-        int* xnrows = (int*)(_state + 12432756);
-        int* grid = (int*)(_state + 12432760);
-        int* includ = (int*)(_state + 16432760);
-        int* value = (int*)(_state + 16432764);
-        int* xvalue = (int*)(_state + 16432768);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* title = __state + 0;
+        byte* label = __state + 320;
+        double* bnds1 = (double*)(__state + 400);
+        double* bnds2 = (double*)(__state + 160416);
+        double* coset1 = (double*)(__state + 320432);
+        double* coset2 = (double*)(__state + 336480);
+        double* h = (double*)(__state + 352528);
+        double* mapbd1 = (double*)(__state + 352536);
+        double* mapbd2 = (double*)(__state + 352544);
+        double* mid1 = (double*)(__state + 352552);
+        double* mid2 = (double*)(__state + 352560);
+        double* pxmax1 = (double*)(__state + 352568);
+        double* pxmax2 = (double*)(__state + 352576);
+        double* pxmin1 = (double*)(__state + 352584);
+        double* pxmin2 = (double*)(__state + 352592);
+        double* w = (double*)(__state + 352600);
+        int* c1 = (int*)(__state + 352608);
+        int* c2 = (int*)(__state + 352612);
+        int* civor1 = (int*)(__state + 352616);
+        int* civor2 = (int*)(__state + 360616);
+        int* col = (int*)(__state + 368616);
+        int* i = (int*)(__state + 368620);
+        int* j = (int*)(__state + 368624);
+        int* k = (int*)(__state + 368628);
+        int* l = (int*)(__state + 368632);
+        int* m = (int*)(__state + 368636);
+        int* mapco1 = (int*)(__state + 368640);
+        int* mapco2 = (int*)(__state + 368644);
+        int* mrkset = (int*)(__state + 368648);
+        int* n1 = (int*)(__state + 4368672);
+        int* n2 = (int*)(__state + 4368676);
+        int* ncols = (int*)(__state + 4368680);
+        int* ncover = (int*)(__state + 4368684);
+        int* nrec = (int*)(__state + 4368688);
+        int* nrows = (int*)(__state + 4368692);
+        int* ord1 = (int*)(__state + 4368696);
+        int* ord2 = (int*)(__state + 4376696);
+        int* pxmap1 = (int*)(__state + 4384696);
+        int* pxmap2 = (int*)(__state + 4392696);
+        int* row = (int*)(__state + 4400696);
+        int* seed = (int*)(__state + 4400700);
+        int* tmpset = (int*)(__state + 4400704);
+        int* vset = (int*)(__state + 8400728);
+        int* xcivo1 = (int*)(__state + 12400752);
+        int* xcivo2 = (int*)(__state + 12408752);
+        int* xmap1 = (int*)(__state + 12416752);
+        int* xmap2 = (int*)(__state + 12424752);
+        int* xncols = (int*)(__state + 12432752);
+        int* xnrows = (int*)(__state + 12432756);
+        int* grid = (int*)(__state + 12432760);
+        int* includ = (int*)(__state + 16432760);
+        int* value = (int*)(__state + 16432764);
+        int* xvalue = (int*)(__state + 16432768);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double h_value = *h;
         double mid1_value = *mid1;
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.TOPEN(_text + 299136 /* "F_RC2GRD" */, 8);
+        _TestUtil.TOPEN(__text + 299136 /* "F_RC2GRD" */, 8);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -296,7 +296,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299152 /* "Simple case: two disjoint rectangles, common Y bounds" */, 53);
+        Assign(title, 320, __text + 299152 /* "Simple case: two disjoint rectangles, common Y bounds" */, 53);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -338,9 +338,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize all sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), vset);
 
         //
         // Note that the output grid should have a column corresponding to
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         *includ = 1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -429,7 +429,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299208 /* "NROWS" */, 5, nrows, _text + 1192 /* "=" */, 1, xnrows, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299208 /* "NROWS" */, 5, nrows, __text + 1192 /* "=" */, 1, xnrows, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299216 /* "NCOLS" */, 5, ncols, _text + 1192 /* "=" */, 1, xncols, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299216 /* "NCOLS" */, 5, ncols, __text + 1192 /* "=" */, 1, xncols, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -491,14 +491,14 @@ public unsafe partial class TSpiceMain
         //
         *i = 1;
 
-        int _last1 = *xncols + 1;
-        for (col_value = 1; col_value <= _last1; col_value += 1)
+        int __last1 = *xncols + 1;
+        for (col_value = 1; col_value <= __last1; col_value += 1)
         {
             *k = ((col_value - 1) / 2) + 1;
             *j = col_value - 2 * (*k - 1);
 
-            int _last2 = *xnrows;
-            for (row_value = 1; row_value <= _last2; row_value += 1)
+            int __last2 = *xnrows;
+            for (row_value = 1; row_value <= __last2; row_value += 1)
             {
                 xcivo1[*i - 1] = col_value;
                 *i = *i + 1;
@@ -522,7 +522,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299224 /* "CIVOR1" */, 6, civor1, _text + 1192 /* "=" */, 1, xcivo1, Arg(&_i1, *xncols + 1), ok);
+        _TestUtil.CHCKAI(__text + 299224 /* "CIVOR1" */, 6, civor1, __text + 1192 /* "=" */, 1, xcivo1, Arg(&__i1, *xncols + 1), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -544,14 +544,14 @@ public unsafe partial class TSpiceMain
 
         *i = 1;
 
-        int _last3 = *xncols + 1;
-        for (col_value = 1; col_value <= _last3; col_value += 1)
+        int __last3 = *xncols + 1;
+        for (col_value = 1; col_value <= __last3; col_value += 1)
         {
             *k = ((col_value - 1) / 2) + 1;
             *j = col_value - 2 * (*k - 1);
 
-            int _last4 = *xnrows + 1;
-            for (row_value = 1; row_value <= _last4; row_value += 1)
+            int __last4 = *xnrows + 1;
+            for (row_value = 1; row_value <= __last4; row_value += 1)
             {
                 xcivo2[*i - 1] = row_value;
                 *i = *i + 1;
@@ -575,7 +575,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299232 /* "CIVOR2" */, 6, civor2, _text + 1192 /* "=" */, 1, xcivo2, Arg(&_i1, *xnrows + 1), ok);
+        _TestUtil.CHCKAI(__text + 299232 /* "CIVOR2" */, 6, civor2, __text + 1192 /* "=" */, 1, xcivo2, Arg(&__i1, *xnrows + 1), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -598,12 +598,12 @@ public unsafe partial class TSpiceMain
         //
         // Check the pixel maps.
         //
-        int _last5 = *xncols + 1;
-        for (col_value = 1; col_value <= _last5; col_value += 1)
+        int __last5 = *xncols + 1;
+        for (col_value = 1; col_value <= __last5; col_value += 1)
         {
-            Assign(label, 80, _text + 299240 /* "Grid(1,*) coord 1" */, 17);
+            Assign(label, 80, __text + 299240 /* "Grid(1,*) coord 1" */, 17);
             *col = col_value;
-            _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
             col_value = *col;
 
             mapco1_value = pxmap1[col_value - 1];
@@ -635,7 +635,7 @@ public unsafe partial class TSpiceMain
             *nrec = nrec_value;
             *row = row_value;
             *xvalue = xvalue_value;
-            _TestUtil.CHCKSD(label, 80, mapbd1, _text + 1192 /* "=" */, 1, &bnds1[*i + *j * 2 - 3], (double*)Arg((float*)&_d1, 0F), ok);
+            _TestUtil.CHCKSD(label, 80, mapbd1, __text + 1192 /* "=" */, 1, &bnds1[*i + *j * 2 - 3], (double*)Arg((float*)&__d1, 0F), ok);
             h_value = *h;
             mid1_value = *mid1;
             mid2_value = *mid2;
@@ -656,12 +656,12 @@ public unsafe partial class TSpiceMain
             xvalue_value = *xvalue;
         }
 
-        int _last6 = *xnrows + 1;
-        for (row_value = 1; row_value <= _last6; row_value += 1)
+        int __last6 = *xnrows + 1;
+        for (row_value = 1; row_value <= __last6; row_value += 1)
         {
-            Assign(label, 80, _text + 299264 /* "Grid(*,1) coord 2" */, 17);
+            Assign(label, 80, __text + 299264 /* "Grid(*,1) coord 2" */, 17);
             *col = col_value;
-            _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
             col_value = *col;
 
             mapco2_value = pxmap2[row_value - 1];
@@ -693,7 +693,7 @@ public unsafe partial class TSpiceMain
             *nrec = nrec_value;
             *row = row_value;
             *xvalue = xvalue_value;
-            _TestUtil.CHCKSD(label, 80, mapbd2, _text + 1192 /* "=" */, 1, &bnds2[*i + *j * 2 - 3], (double*)Arg((float*)&_d1, 0F), ok);
+            _TestUtil.CHCKSD(label, 80, mapbd2, __text + 1192 /* "=" */, 1, &bnds2[*i + *j * 2 - 3], (double*)Arg((float*)&__d1, 0F), ok);
             h_value = *h;
             mid1_value = *mid1;
             mid2_value = *mid2;
@@ -718,18 +718,18 @@ public unsafe partial class TSpiceMain
         // Check the grid. Marked pixels are included in the
         // rectangle set.
         //
-        int _last7 = *xncols;
-        for (col_value = 1; col_value <= _last7; col_value += 1)
+        int __last7 = *xncols;
+        for (col_value = 1; col_value <= __last7; col_value += 1)
         {
-            int _last8 = *xnrows;
-            for (row_value = 1; row_value <= _last8; row_value += 1)
+            int __last8 = *xnrows;
+            for (row_value = 1; row_value <= __last8; row_value += 1)
             {
-                Assign(label, 80, _text + 299288 /* "Grid(*,*)" */, 9);
+                Assign(label, 80, __text + 299288 /* "Grid(*,*)" */, 9);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 *i = row_value + (col_value - 1) * nrows_value;
@@ -778,7 +778,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299304 /* "Simple case: two overlapping rectangles, both X and Y bounds overlap." */, 69);
+        Assign(title, 320, __text + 299304 /* "Simple case: two overlapping rectangles, both X and Y bounds overlap." */, 69);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -820,9 +820,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize all sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), vset);
 
         //
         // Note that the output grid should have a column corresponding to
@@ -851,7 +851,7 @@ public unsafe partial class TSpiceMain
         *includ = 1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -871,7 +871,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -911,7 +911,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299208 /* "NROWS" */, 5, nrows, _text + 1192 /* "=" */, 1, xnrows, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299208 /* "NROWS" */, 5, nrows, __text + 1192 /* "=" */, 1, xnrows, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -947,7 +947,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299216 /* "NCOLS" */, 5, ncols, _text + 1192 /* "=" */, 1, xncols, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299216 /* "NCOLS" */, 5, ncols, __text + 1192 /* "=" */, 1, xncols, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -994,7 +994,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299224 /* "CIVOR1" */, 6, civor1, _text + 1192 /* "=" */, 1, xcivo1, Arg(&_i1, *xncols + 1), ok);
+        _TestUtil.CHCKAI(__text + 299224 /* "CIVOR1" */, 6, civor1, __text + 1192 /* "=" */, 1, xcivo1, Arg(&__i1, *xncols + 1), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1036,7 +1036,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299232 /* "CIVOR2" */, 6, civor2, _text + 1192 /* "=" */, 1, xcivo2, Arg(&_i1, *xnrows + 1), ok);
+        _TestUtil.CHCKAI(__text + 299232 /* "CIVOR2" */, 6, civor2, __text + 1192 /* "=" */, 1, xcivo2, Arg(&__i1, *xnrows + 1), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1081,7 +1081,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299376 /* "PXMAP1" */, 6, pxmap1, _text + 1192 /* "=" */, 1, xmap1, Arg(&_i1, *xncols + 1), ok);
+        _TestUtil.CHCKAI(__text + 299376 /* "PXMAP1" */, 6, pxmap1, __text + 1192 /* "=" */, 1, xmap1, Arg(&__i1, *xncols + 1), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1123,7 +1123,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299384 /* "PXMAP2" */, 6, pxmap2, _text + 1192 /* "=" */, 1, xmap2, Arg(&_i1, *xnrows + 1), ok);
+        _TestUtil.CHCKAI(__text + 299384 /* "PXMAP2" */, 6, pxmap2, __text + 1192 /* "=" */, 1, xmap2, Arg(&__i1, *xnrows + 1), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1147,18 +1147,18 @@ public unsafe partial class TSpiceMain
         // Check the grid. Marked pixels are included in the
         // rectangle set.
         //
-        int _last9 = *xncols;
-        for (col_value = 1; col_value <= _last9; col_value += 1)
+        int __last9 = *xncols;
+        for (col_value = 1; col_value <= __last9; col_value += 1)
         {
-            int _last10 = *xnrows;
-            for (row_value = 1; row_value <= _last10; row_value += 1)
+            int __last10 = *xnrows;
+            for (row_value = 1; row_value <= __last10; row_value += 1)
             {
-                Assign(label, 80, _text + 299288 /* "Grid(*,*)" */, 9);
+                Assign(label, 80, __text + 299288 /* "Grid(*,*)" */, 9);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 xvalue_value = 1;
@@ -1216,7 +1216,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299392 /* "Simple case: 3x5 grid, no gaps." */, 31);
+        Assign(title, 320, __text + 299392 /* "Simple case: 3x5 grid, no gaps." */, 31);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -1258,9 +1258,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize all sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -1273,11 +1273,11 @@ public unsafe partial class TSpiceMain
 
         *i = 1;
 
-        int _last11 = *xncols;
-        for (col_value = 1; col_value <= _last11; col_value += 1)
+        int __last11 = *xncols;
+        for (col_value = 1; col_value <= __last11; col_value += 1)
         {
-            int _last12 = *xnrows;
-            for (row_value = 1; row_value <= _last12; row_value += 1)
+            int __last12 = *xnrows;
+            for (row_value = 1; row_value <= __last12; row_value += 1)
             {
                 bnds1[*i * 2 - 2] = col_value;
                 bnds1[*i * 2 - 1] = col_value + 1;
@@ -1294,7 +1294,7 @@ public unsafe partial class TSpiceMain
         // Find the coverage of the grid.
         //
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -1314,7 +1314,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1354,7 +1354,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299208 /* "NROWS" */, 5, nrows, _text + 1192 /* "=" */, 1, xnrows, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299208 /* "NROWS" */, 5, nrows, __text + 1192 /* "=" */, 1, xnrows, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1390,7 +1390,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299216 /* "NCOLS" */, 5, ncols, _text + 1192 /* "=" */, 1, xncols, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299216 /* "NCOLS" */, 5, ncols, __text + 1192 /* "=" */, 1, xncols, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1416,11 +1416,11 @@ public unsafe partial class TSpiceMain
         //
         *i = 1;
 
-        int _last13 = *xncols;
-        for (col_value = 1; col_value <= _last13; col_value += 1)
+        int __last13 = *xncols;
+        for (col_value = 1; col_value <= __last13; col_value += 1)
         {
-            int _last14 = *xnrows;
-            for (row_value = 1; row_value <= _last14; row_value += 1)
+            int __last14 = *xnrows;
+            for (row_value = 1; row_value <= __last14; row_value += 1)
             {
                 xcivo1[*i - 1] = col_value;
                 xcivo1[*i + 1 - 1] = col_value + 1;
@@ -1446,7 +1446,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299224 /* "CIVOR1" */, 6, civor1, _text + 1192 /* "=" */, 1, xcivo1, Arg(&_i1, 2 * *xncols), ok);
+        _TestUtil.CHCKAI(__text + 299224 /* "CIVOR1" */, 6, civor1, __text + 1192 /* "=" */, 1, xcivo1, Arg(&__i1, 2 * *xncols), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1468,11 +1468,11 @@ public unsafe partial class TSpiceMain
 
         *i = 1;
 
-        int _last15 = *xncols;
-        for (col_value = 1; col_value <= _last15; col_value += 1)
+        int __last15 = *xncols;
+        for (col_value = 1; col_value <= __last15; col_value += 1)
         {
-            int _last16 = *xnrows;
-            for (row_value = 1; row_value <= _last16; row_value += 1)
+            int __last16 = *xnrows;
+            for (row_value = 1; row_value <= __last16; row_value += 1)
             {
                 xcivo2[*i - 1] = row_value;
                 xcivo2[*i + 1 - 1] = row_value + 1;
@@ -1498,7 +1498,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299232 /* "CIVOR2" */, 6, civor2, _text + 1192 /* "=" */, 1, xcivo2, Arg(&_i1, 2 * *xnrows), ok);
+        _TestUtil.CHCKAI(__text + 299232 /* "CIVOR2" */, 6, civor2, __text + 1192 /* "=" */, 1, xcivo2, Arg(&__i1, 2 * *xnrows), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1521,18 +1521,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the pixel maps.
         //
-        int _last17 = *xncols + 1;
-        for (col_value = 1; col_value <= _last17; col_value += 1)
+        int __last17 = *xncols + 1;
+        for (col_value = 1; col_value <= __last17; col_value += 1)
         {
-            int _last18 = *xnrows + 1;
-            for (row_value = 1; row_value <= _last18; row_value += 1)
+            int __last18 = *xnrows + 1;
+            for (row_value = 1; row_value <= __last18; row_value += 1)
             {
-                Assign(label, 80, _text + 299424 /* "Grid(*,*) coord 1" */, 17);
+                Assign(label, 80, __text + 299424 /* "Grid(*,*) coord 1" */, 17);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 mapco1_value = pxmap1[col_value - 1];
@@ -1569,7 +1569,7 @@ public unsafe partial class TSpiceMain
                     *nrec = nrec_value;
                     *row = row_value;
                     *xvalue = xvalue_value;
-                    _TestUtil.CHCKSD(label, 80, mapbd1, _text + 1192 /* "=" */, 1, &bnds1[*k * 2 - 2], (double*)Arg((float*)&_d1, 0F), ok);
+                    _TestUtil.CHCKSD(label, 80, mapbd1, __text + 1192 /* "=" */, 1, &bnds1[*k * 2 - 2], (double*)Arg((float*)&__d1, 0F), ok);
                     h_value = *h;
                     mid1_value = *mid1;
                     mid2_value = *mid2;
@@ -1614,7 +1614,7 @@ public unsafe partial class TSpiceMain
                     *nrec = nrec_value;
                     *row = row_value;
                     *xvalue = xvalue_value;
-                    _TestUtil.CHCKSD(label, 80, mapbd1, _text + 1192 /* "=" */, 1, &bnds1[*k * 2 - 1], (double*)Arg((float*)&_d1, 0F), ok);
+                    _TestUtil.CHCKSD(label, 80, mapbd1, __text + 1192 /* "=" */, 1, &bnds1[*k * 2 - 1], (double*)Arg((float*)&__d1, 0F), ok);
                     h_value = *h;
                     mid1_value = *mid1;
                     mid2_value = *mid2;
@@ -1635,12 +1635,12 @@ public unsafe partial class TSpiceMain
                     xvalue_value = *xvalue;
                 }
 
-                Assign(label, 80, _text + 299448 /* "Grid(*,*) coord 2" */, 17);
+                Assign(label, 80, __text + 299448 /* "Grid(*,*) coord 2" */, 17);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 *j = (mapco2_value - 1) / 2 + 1;
@@ -1674,7 +1674,7 @@ public unsafe partial class TSpiceMain
                     *nrec = nrec_value;
                     *row = row_value;
                     *xvalue = xvalue_value;
-                    _TestUtil.CHCKSD(label, 80, mapbd2, _text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 2], (double*)Arg((float*)&_d1, 0F), ok);
+                    _TestUtil.CHCKSD(label, 80, mapbd2, __text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 2], (double*)Arg((float*)&__d1, 0F), ok);
                     h_value = *h;
                     mid1_value = *mid1;
                     mid2_value = *mid2;
@@ -1719,7 +1719,7 @@ public unsafe partial class TSpiceMain
                     *nrec = nrec_value;
                     *row = row_value;
                     *xvalue = xvalue_value;
-                    _TestUtil.CHCKSD(label, 80, mapbd2, _text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 1], (double*)Arg((float*)&_d1, 0F), ok);
+                    _TestUtil.CHCKSD(label, 80, mapbd2, __text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 1], (double*)Arg((float*)&__d1, 0F), ok);
                     h_value = *h;
                     mid1_value = *mid1;
                     mid2_value = *mid2;
@@ -1746,18 +1746,18 @@ public unsafe partial class TSpiceMain
         // Check the grid. Marked pixels are included in the
         // rectangle set.
         //
-        int _last19 = *xncols;
-        for (col_value = 1; col_value <= _last19; col_value += 1)
+        int __last19 = *xncols;
+        for (col_value = 1; col_value <= __last19; col_value += 1)
         {
-            int _last20 = *xnrows;
-            for (row_value = 1; row_value <= _last20; row_value += 1)
+            int __last20 = *xnrows;
+            for (row_value = 1; row_value <= __last20; row_value += 1)
             {
-                Assign(label, 80, _text + 299288 /* "Grid(*,*)" */, 9);
+                Assign(label, 80, __text + 299288 /* "Grid(*,*)" */, 9);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 *i = row_value + (col_value - 1) * nrows_value;
@@ -1804,7 +1804,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299472 /* "Simple case: 3x5 grid, no gaps. Reverse the order of the rectangle inputs." */, 74);
+        Assign(title, 320, __text + 299472 /* "Simple case: 3x5 grid, no gaps. Reverse the order of the rectangle inputs." */, 74);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -1846,9 +1846,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize all sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -1880,7 +1880,7 @@ public unsafe partial class TSpiceMain
         // Find the coverage of the grid.
         //
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -1900,7 +1900,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1940,7 +1940,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299208 /* "NROWS" */, 5, nrows, _text + 1192 /* "=" */, 1, xnrows, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299208 /* "NROWS" */, 5, nrows, __text + 1192 /* "=" */, 1, xnrows, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -1976,7 +1976,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299216 /* "NCOLS" */, 5, ncols, _text + 1192 /* "=" */, 1, xncols, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299216 /* "NCOLS" */, 5, ncols, __text + 1192 /* "=" */, 1, xncols, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2002,11 +2002,11 @@ public unsafe partial class TSpiceMain
         //
         *i = 1;
 
-        int _last23 = *xncols;
-        for (col_value = 1; col_value <= _last23; col_value += 1)
+        int __last23 = *xncols;
+        for (col_value = 1; col_value <= __last23; col_value += 1)
         {
-            int _last24 = *xnrows;
-            for (row_value = 1; row_value <= _last24; row_value += 1)
+            int __last24 = *xnrows;
+            for (row_value = 1; row_value <= __last24; row_value += 1)
             {
                 xcivo1[*i - 1] = *xncols + 1 - col_value;
                 xcivo1[*i + 1 - 1] = *xncols + 2 - col_value;
@@ -2032,7 +2032,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299224 /* "CIVOR1" */, 6, civor1, _text + 1192 /* "=" */, 1, xcivo1, Arg(&_i1, 2 * *xncols), ok);
+        _TestUtil.CHCKAI(__text + 299224 /* "CIVOR1" */, 6, civor1, __text + 1192 /* "=" */, 1, xcivo1, Arg(&__i1, 2 * *xncols), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2054,11 +2054,11 @@ public unsafe partial class TSpiceMain
 
         *i = 1;
 
-        int _last25 = *xncols;
-        for (col_value = 1; col_value <= _last25; col_value += 1)
+        int __last25 = *xncols;
+        for (col_value = 1; col_value <= __last25; col_value += 1)
         {
-            int _last26 = *xnrows;
-            for (row_value = 1; row_value <= _last26; row_value += 1)
+            int __last26 = *xnrows;
+            for (row_value = 1; row_value <= __last26; row_value += 1)
             {
                 xcivo2[*i - 1] = *xnrows + 1 - row_value;
                 xcivo2[*i + 1 - 1] = *xnrows + 2 - row_value;
@@ -2084,7 +2084,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKAI(_text + 299232 /* "CIVOR2" */, 6, civor2, _text + 1192 /* "=" */, 1, xcivo2, Arg(&_i1, 2 * *xnrows), ok);
+        _TestUtil.CHCKAI(__text + 299232 /* "CIVOR2" */, 6, civor2, __text + 1192 /* "=" */, 1, xcivo2, Arg(&__i1, 2 * *xnrows), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2107,18 +2107,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the pixel maps.
         //
-        int _last27 = *xncols + 1;
-        for (col_value = 1; col_value <= _last27; col_value += 1)
+        int __last27 = *xncols + 1;
+        for (col_value = 1; col_value <= __last27; col_value += 1)
         {
-            int _last28 = *xnrows + 1;
-            for (row_value = 1; row_value <= _last28; row_value += 1)
+            int __last28 = *xnrows + 1;
+            for (row_value = 1; row_value <= __last28; row_value += 1)
             {
-                Assign(label, 80, _text + 299424 /* "Grid(*,*) coord 1" */, 17);
+                Assign(label, 80, __text + 299424 /* "Grid(*,*) coord 1" */, 17);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 mapco1_value = pxmap1[col_value - 1];
@@ -2151,12 +2151,12 @@ public unsafe partial class TSpiceMain
                     // CALL CHCKSD ( LABEL, MAPBD1, '=', BNDS1(2,K), 0.0, OK )
                 }
 
-                Assign(label, 80, _text + 299448 /* "Grid(*,*) coord 2" */, 17);
+                Assign(label, 80, __text + 299448 /* "Grid(*,*) coord 2" */, 17);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 *j = (mapco2_value - 1) / 2 + 1;
@@ -2190,7 +2190,7 @@ public unsafe partial class TSpiceMain
                     *nrec = nrec_value;
                     *row = row_value;
                     *xvalue = xvalue_value;
-                    _TestUtil.CHCKSD(label, 80, mapbd2, _text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 2], (double*)Arg((float*)&_d1, 0F), ok);
+                    _TestUtil.CHCKSD(label, 80, mapbd2, __text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 2], (double*)Arg((float*)&__d1, 0F), ok);
                     h_value = *h;
                     mid1_value = *mid1;
                     mid2_value = *mid2;
@@ -2235,7 +2235,7 @@ public unsafe partial class TSpiceMain
                     *nrec = nrec_value;
                     *row = row_value;
                     *xvalue = xvalue_value;
-                    _TestUtil.CHCKSD(label, 80, mapbd2, _text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 1], (double*)Arg((float*)&_d1, 0F), ok);
+                    _TestUtil.CHCKSD(label, 80, mapbd2, __text + 1192 /* "=" */, 1, &bnds2[*k * 2 - 1], (double*)Arg((float*)&__d1, 0F), ok);
                     h_value = *h;
                     mid1_value = *mid1;
                     mid2_value = *mid2;
@@ -2262,18 +2262,18 @@ public unsafe partial class TSpiceMain
         // Check the grid. Marked pixels are included in the
         // rectangle set.
         //
-        int _last29 = *xncols;
-        for (col_value = 1; col_value <= _last29; col_value += 1)
+        int __last29 = *xncols;
+        for (col_value = 1; col_value <= __last29; col_value += 1)
         {
-            int _last30 = *xnrows;
-            for (row_value = 1; row_value <= _last30; row_value += 1)
+            int __last30 = *xnrows;
+            for (row_value = 1; row_value <= __last30; row_value += 1)
             {
-                Assign(label, 80, _text + 299288 /* "Grid(*,*)" */, 9);
+                Assign(label, 80, __text + 299288 /* "Grid(*,*)" */, 9);
                 *row = row_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, row, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, row, label, 80);
                 row_value = *row;
                 *col = col_value;
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, col, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, col, label, 80);
                 col_value = *col;
 
                 *i = row_value + (col_value - 1) * nrows_value;
@@ -2320,7 +2320,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299552 /* "Test a random set of rectangles." */, 32);
+        Assign(title, 320, __text + 299552 /* "Test a random set of rectangles." */, 32);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -2362,9 +2362,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize all sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), vset);
 
         nrec_value = 100;
 
@@ -2373,17 +2373,17 @@ public unsafe partial class TSpiceMain
 
         *seed = -1;
 
-        int _last31 = nrec_value;
-        for (*i = 1; *i <= _last31; *i += 1)
+        int __last31 = nrec_value;
+        for (*i = 1; *i <= __last31; *i += 1)
         {
             //
             // Set the bounds of the Ith rectangle.
             //
-            bnds1[*i * 2 - 2] = (_TestUtil.T_RANDD(Arg(&_d1, -(w_value / 2)), Arg(&_d2, w_value / 2), seed));
-            bnds1[*i * 2 - 1] = (_TestUtil.T_RANDD(&bnds1[*i * 2 - 2], Arg(&_d1, w_value / 2), seed));
+            bnds1[*i * 2 - 2] = (_TestUtil.T_RANDD(Arg(&__d1, -(w_value / 2)), Arg(&__d2, w_value / 2), seed));
+            bnds1[*i * 2 - 1] = (_TestUtil.T_RANDD(&bnds1[*i * 2 - 2], Arg(&__d1, w_value / 2), seed));
 
-            bnds2[*i * 2 - 2] = (_TestUtil.T_RANDD(Arg(&_d1, -(h_value / 2)), Arg(&_d2, h_value / 2), seed));
-            bnds2[*i * 2 - 1] = (_TestUtil.T_RANDD(&bnds2[*i * 2 - 2], Arg(&_d1, h_value / 2), seed));
+            bnds2[*i * 2 - 2] = (_TestUtil.T_RANDD(Arg(&__d1, -(h_value / 2)), Arg(&__d2, h_value / 2), seed));
+            bnds2[*i * 2 - 1] = (_TestUtil.T_RANDD(&bnds2[*i * 2 - 2], Arg(&__d1, h_value / 2), seed));
 
             //     WRITE (*,*) 'corners: ', BNDS1(1,I),BNDS2(1,I),
             // .                            BNDS1(2,I),BNDS2(2,I)
@@ -2396,7 +2396,7 @@ public unsafe partial class TSpiceMain
         //
         *n1 = 2 * nrec_value;
         _SpiceLib.MOVED(bnds1, n1, &coset1[6]);
-        _SpiceLib.VALIDD(Arg(&_i1, maxord), n1, coset1);
+        _SpiceLib.VALIDD(Arg(&__i1, maxord), n1, coset1);
         *h = h_value;
         *mid1 = mid1_value;
         *mid2 = mid2_value;
@@ -2414,7 +2414,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2439,7 +2439,7 @@ public unsafe partial class TSpiceMain
 
         *n2 = 2 * nrec_value;
         _SpiceLib.MOVED(bnds1, n1, &coset2[6]);
-        _SpiceLib.VALIDD(Arg(&_i1, maxord), n2, coset2);
+        _SpiceLib.VALIDD(Arg(&__i1, maxord), n2, coset2);
         *h = h_value;
         *mid1 = mid1_value;
         *mid2 = mid2_value;
@@ -2457,7 +2457,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2486,7 +2486,7 @@ public unsafe partial class TSpiceMain
         *includ = 1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -2506,7 +2506,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2546,7 +2546,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299208 /* "NROWS" */, 5, nrows, _text + 1192 /* "=" */, 1, xnrows, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299208 /* "NROWS" */, 5, nrows, __text + 1192 /* "=" */, 1, xnrows, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2582,7 +2582,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKSI(_text + 299216 /* "NCOLS" */, 5, ncols, _text + 1192 /* "=" */, 1, xncols, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 299216 /* "NCOLS" */, 5, ncols, __text + 1192 /* "=" */, 1, xncols, Arg(&__i1, 0), ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2607,8 +2607,8 @@ public unsafe partial class TSpiceMain
         //
         ncover_value = 0;
 
-        int _last32 = *ncols;
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = *ncols;
+        for (*i = 1; *i <= __last32; *i += 1)
         {
             //
             // Find the first coordinates of the boundaries corresponding
@@ -2628,8 +2628,8 @@ public unsafe partial class TSpiceMain
 
             mid1_value = (pxmin1_value + pxmax1_value) / 2;
 
-            int _last33 = nrows_value;
-            for (*j = 1; *j <= _last33; *j += 1)
+            int __last33 = nrows_value;
+            for (*j = 1; *j <= __last33; *j += 1)
             {
                 //
                 // Find the second coordinates of the boundaries corresponding
@@ -2655,8 +2655,8 @@ public unsafe partial class TSpiceMain
 
                 xvalue_value = 0;
 
-                int _last34 = nrec_value;
-                for (*k = 1; *k <= _last34; *k += 1)
+                int __last34 = nrec_value;
+                for (*k = 1; *k <= __last34; *k += 1)
                 {
                     if ((bnds1[*k * 2 - 2] < mid1_value) && (bnds1[*k * 2 - 1] > mid1_value) && (bnds2[*k * 2 - 2] < mid2_value) && (bnds2[*k * 2 - 1] > mid2_value))
                     {
@@ -2674,9 +2674,9 @@ public unsafe partial class TSpiceMain
                 // the XVALUE is .TRUE. Otherwise XVALUE is .FALSE.
                 //
 
-                Assign(label, 80, _text + 299592 /* "Pixel(*,*)" */, 10);
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, j, label, 80);
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, i, label, 80);
+                Assign(label, 80, __text + 299592 /* "Pixel(*,*)" */, 10);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, i, label, 80);
 
                 *k = *j + (*i - 1) * nrows_value;
 
@@ -2728,7 +2728,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299608 /* "Invalid value of NREC." */, 22);
+        Assign(title, 320, __text + 299608 /* "Invalid value of NREC." */, 22);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -2770,9 +2770,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize all sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), vset);
 
         //
         // Note that the output grid should have a column corresponding to
@@ -2801,7 +2801,7 @@ public unsafe partial class TSpiceMain
         nrec_value = 0;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -2821,7 +2821,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2844,7 +2844,7 @@ public unsafe partial class TSpiceMain
         nrec_value = -1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -2864,7 +2864,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2887,7 +2887,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299632 /* "MAXGRD is too small." */, 20);
+        Assign(title, 320, __text + 299632 /* "MAXGRD is too small." */, 20);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -2934,7 +2934,7 @@ public unsafe partial class TSpiceMain
         *includ = 1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, 2), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, 2), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -2954,7 +2954,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -2975,7 +2975,7 @@ public unsafe partial class TSpiceMain
         xvalue_value = *xvalue;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, -1), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, -1), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -2995,7 +2995,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -3018,7 +3018,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299656 /* "MAXORD is too small." */, 20);
+        Assign(title, 320, __text + 299656 /* "MAXORD is too small." */, 20);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -3065,7 +3065,7 @@ public unsafe partial class TSpiceMain
         *includ = 1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, 0), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, 0), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -3085,7 +3085,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -3106,7 +3106,7 @@ public unsafe partial class TSpiceMain
         xvalue_value = *xvalue;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, -1), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, -1), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -3126,7 +3126,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -3149,7 +3149,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 299680 /* "Invalid edge length." */, 20);
+        Assign(title, 320, __text + 299680 /* "Invalid edge length." */, 20);
 
         *h = h_value;
         *mid1 = mid1_value;
@@ -3211,7 +3211,7 @@ public unsafe partial class TSpiceMain
         *includ = 1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -3231,7 +3231,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 299704 /* "SPICE(INVALIDBOUNDS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 299704 /* "SPICE(INVALIDBOUNDS)" */, 20, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;
@@ -3269,7 +3269,7 @@ public unsafe partial class TSpiceMain
         *includ = 1;
 
         *nrec = nrec_value;
-        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&_i1, maxgrd), Arg(&_i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
+        _Support.RC2GRD(nrec, bnds1, bnds2, Arg(&__i1, maxgrd), Arg(&__i2, maxord), includ, ord1, ord2, civor1, civor2, pxmap1, pxmap2, nrows, ncols, grid);
         nrec_value = *nrec;
         nrows_value = *nrows;
         *h = h_value;
@@ -3289,7 +3289,7 @@ public unsafe partial class TSpiceMain
         *nrec = nrec_value;
         *row = row_value;
         *xvalue = xvalue_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 299704 /* "SPICE(INVALIDBOUNDS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 299704 /* "SPICE(INVALIDBOUNDS)" */, 20, ok);
         h_value = *h;
         mid1_value = *mid1;
         mid2_value = *mid2;

@@ -33,47 +33,47 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PHASEQ()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(552);
-        byte* rcorr = _state + 0;
-        byte* xcorr = _state + 56;
-        byte* target = _state + 96;
-        byte* illumn = _state + 248;
-        byte* obsrvr = _state + 400;
-        Assign(rcorr, 10, _text + 271136 /* "  nOne " */, 7);
-        Assign(rcorr + 10, 10, _text + 4192 /* " lT" */, 3);
-        Assign(rcorr + 20, 10, _text + 4208 /* "  Cn" */, 4);
-        Assign(rcorr + 30, 10, _text + 4224 /* " Lt + s" */, 7);
-        Assign(rcorr + 40, 10, _text + 4248 /* "cN + S" */, 6);
-        Assign(xcorr, 10, _text + 4200 /* " xlT" */, 4);
-        Assign(xcorr + 10, 10, _text + 4216 /* "  xCn" */, 5);
-        Assign(xcorr + 20, 10, _text + 4232 /* " XLt + s" */, 8);
-        Assign(xcorr + 30, 10, _text + 4256 /* "XcN + S" */, 7);
-        for (var _k = 0; _k < 2; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(552);
+        byte* rcorr = __state + 0;
+        byte* xcorr = __state + 56;
+        byte* target = __state + 96;
+        byte* illumn = __state + 248;
+        byte* obsrvr = __state + 400;
+        Assign(rcorr, 10, __text + 271136 /* "  nOne " */, 7);
+        Assign(rcorr + 10, 10, __text + 4192 /* " lT" */, 3);
+        Assign(rcorr + 20, 10, __text + 4208 /* "  Cn" */, 4);
+        Assign(rcorr + 30, 10, __text + 4224 /* " Lt + s" */, 7);
+        Assign(rcorr + 40, 10, __text + 4248 /* "cN + S" */, 6);
+        Assign(xcorr, 10, __text + 4200 /* " xlT" */, 4);
+        Assign(xcorr + 10, 10, __text + 4216 /* "  xCn" */, 5);
+        Assign(xcorr + 20, 10, __text + 4232 /* " XLt + s" */, 8);
+        Assign(xcorr + 30, 10, __text + 4256 /* "XcN + S" */, 7);
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(target + _k * 25, 25, _text + 219176 /* "ALPHA" */, 5);
+            Assign(target + __k * 25, 25, __text + 219176 /* "ALPHA" */, 5);
         }
-        Assign(target + 50, 25, _text + 102184 /* "X" */, 1);
-        Assign(target + 75, 25, _text + 219176 /* "ALPHA" */, 5);
-        Assign(target + 100, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(target + 125, 25, _text + 219176 /* "ALPHA" */, 5);
-        Assign(illumn, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(illumn + 25, 25, _text + 102184 /* "X" */, 1);
-        Assign(illumn + 50, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(illumn + 75, 25, _text + 219176 /* "ALPHA" */, 5);
-        for (var _k = 4; _k < 6; _k++)
+        Assign(target + 50, 25, __text + 102184 /* "X" */, 1);
+        Assign(target + 75, 25, __text + 219176 /* "ALPHA" */, 5);
+        Assign(target + 100, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(target + 125, 25, __text + 219176 /* "ALPHA" */, 5);
+        Assign(illumn, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(illumn + 25, 25, __text + 102184 /* "X" */, 1);
+        Assign(illumn + 50, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(illumn + 75, 25, __text + 219176 /* "ALPHA" */, 5);
+        for (var __k = 4; __k < 6; __k++)
         {
-            Assign(illumn + _k * 25, 25, _text + 138264 /* "SUN" */, 3);
+            Assign(illumn + __k * 25, 25, __text + 138264 /* "SUN" */, 3);
         }
-        Assign(obsrvr, 25, _text + 102184 /* "X" */, 1);
-        for (var _k = 1; _k < 4; _k++)
+        Assign(obsrvr, 25, __text + 102184 /* "X" */, 1);
+        for (var __k = 1; __k < 4; __k++)
         {
-            Assign(obsrvr + _k * 25, 25, _text + 179448 /* "BETA" */, 4);
+            Assign(obsrvr + __k * 25, 25, __text + 179448 /* "BETA" */, 4);
         }
-        Assign(obsrvr + 100, 25, _text + 219176 /* "ALPHA" */, 5);
-        Assign(obsrvr + 125, 25, _text + 138264 /* "SUN" */, 3);
-        _state_F_PHASEQ = _state;
-        return _state;
+        Assign(obsrvr + 100, 25, __text + 219176 /* "ALPHA" */, 5);
+        Assign(obsrvr + 125, 25, __text + 138264 /* "SUN" */, 3);
+        _state_F_PHASEQ = __state;
+        return __state;
     }
 
     // $Procedure F_PHASEQ ( PHASEQ tests )
@@ -206,56 +206,56 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nxcorr = 4;
         const int maxwin = 100;
         const int nwsep = 5;
         const double angtol = 1E-09;
         const int nrcorr = 5;
-        byte* _state = _state_F_PHASEQ;
-        if (_state == null)
+        byte* __state = _state_F_PHASEQ;
+        if (__state == null)
         {
-            _state = _load_F_PHASEQ();
+            __state = _load_F_PHASEQ();
         }
-        byte* rcorr = _state + 0;
-        byte* xcorr = _state + 56;
-        byte* target = _state + 96;
-        byte* illumn = _state + 248;
-        byte* obsrvr = _state + 400;
-        byte* _locals = _region.Start + 1024;
+        byte* rcorr = __state + 0;
+        byte* xcorr = __state + 56;
+        byte* target = __state + 96;
+        byte* illumn = __state + 248;
+        byte* obsrvr = __state + 400;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2008];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2008];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3032;
+        byte* __large = _region.Start + 3032;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4240];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4240];
+            __large = __largeOnStack;
         }
-        byte* abcorr = _locals + 1784;
-        byte* targ = _locals + 1809;
-        byte* illum = _locals + 1834;
-        byte* obs = _locals + 1859;
-        byte* txt = _locals + 1884;
-        double* v_phas = (double*)_locals;
+        byte* abcorr = __locals + 1784;
+        byte* targ = __locals + 1809;
+        byte* illum = __locals + 1834;
+        byte* obs = __locals + 1859;
+        byte* txt = __locals + 1884;
+        double* v_phas = (double*)__locals;
         double phas = 0;
         double xphas = 0;
         double et = 0;
-        double* posa = (double*)(_locals + 40);
-        double* posb = (double*)(_locals + 64);
+        double* posa = (double*)(__locals + 40);
+        double* posb = (double*)(__locals + 64);
         double adjust = 0;
-        double* cnfine = (double*)(_locals + 88);
+        double* cnfine = (double*)(__locals + 88);
         double et0 = 0;
         double et1 = 0;
         double tbeg = 0;
         double tend = 0;
         double lt = 0;
         double refval = 0;
-        double* result = (double*)(_locals + 936);
+        double* result = (double*)(__locals + 936);
         double step = 0;
-        double* work = (double*)_large;
+        double* work = (double*)__large;
         double rlog = 0;
         double t1 = 0;
         double tol = 0;
@@ -264,15 +264,15 @@ public unsafe partial class TSpiceMain
         int j = 0;
         int han = 0;
         int seed1 = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 271144 /* "F_PHASEQ" */, 8);
+        _TestUtil.TOPEN(__text + 271144 /* "F_PHASEQ" */, 8);
 
         _SpiceLib.KCLEAR();
         seed1 = -54290018;
@@ -280,34 +280,34 @@ public unsafe partial class TSpiceMain
         //
         // Case 1: Create test kernels.
         //
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil._NATPCK_core(_text + 225912 /* PCK = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATPCK_core(__text + 225912 /* PCK = "nat.pck" */, 7, Arg(&__i1, 0), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 225912 /* PCK = "nat.pck" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 225912 /* PCK = "nat.pck" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the SPK for Nat's Solar System.
         //
-        _TestUtil._NATSPK_core(_text + 271160 /* SPK = "nat.spk" */, 7, Arg(&_i1, 1), &han);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATSPK_core(__text + 271160 /* SPK = "nat.spk" */, 7, Arg(&__i1, 1), &han);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 271160 /* SPK = "nat.spk" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 271160 /* SPK = "nat.spk" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create an LSK, load using FURNSH.
         //
-        _TestUtil._ZZTSTLSK_core(_text + 271168 /* LSK = "phaseq.tls" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._ZZTSTLSK_core(__text + 271168 /* LSK = "phaseq.tls" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 271168 /* LSK = "phaseq.tls" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 271168 /* LSK = "phaseq.tls" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Case 2: Invalid body names.
@@ -325,15 +325,15 @@ public unsafe partial class TSpiceMain
             Assign(illum, 25, illumn + (i - 1) * 25, 25);
             Assign(obs, 25, obsrvr + (i - 1) * 25, 25);
 
-            Assign(txt, 124, _text + 271184 /* "Invalid body name test. TARG = #, ILLUM = #, OBS = #" */, 52);
-            _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, targ, 25, txt, 124);
-            _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, illum, 25, txt, 124);
-            _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, obs, 25, txt, 124);
+            Assign(txt, 124, __text + 271184 /* "Invalid body name test. TARG = #, ILLUM = #, OBS = #" */, 52);
+            _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, targ, 25, txt, 124);
+            _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, illum, 25, txt, 124);
+            _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, obs, 25, txt, 124);
 
             _TestUtil.TCASE(txt, 124);
 
             phas = _SpiceLib.PHASEQ(&et, targ, 25, illum, 25, obs, 25, abcorr, 25);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         }
 
         //
@@ -351,13 +351,13 @@ public unsafe partial class TSpiceMain
         {
             Assign(abcorr, 25, xcorr + (i - 1) * 10, 10);
 
-            Assign(txt, 124, _text + 271240 /* "Invalid aberration correction. ABCOR = #" */, 40);
-            _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, abcorr, 25, txt, 124);
+            Assign(txt, 124, __text + 271240 /* "Invalid aberration correction. ABCOR = #" */, 40);
+            _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, abcorr, 25, txt, 124);
 
             _TestUtil.TCASE(txt, 124);
 
             phas = _SpiceLib.PHASEQ(&et, targ, 25, illum, 25, obs, 25, abcorr, 25);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         }
 
         //
@@ -375,21 +375,21 @@ public unsafe partial class TSpiceMain
             Assign(illum, 25, illumn + (i - 1) * 25, 25);
             Assign(obs, 25, obsrvr + (i - 1) * 25, 25);
 
-            Assign(txt, 124, _text + 271288 /* "Not distinct body name test. TARG = #, ILLUM = #, OBS = #" */, 57);
-            _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, targ, 25, txt, 124);
-            _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, illum, 25, txt, 124);
-            _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, obs, 25, txt, 124);
+            Assign(txt, 124, __text + 271288 /* "Not distinct body name test. TARG = #, ILLUM = #, OBS = #" */, 57);
+            _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, targ, 25, txt, 124);
+            _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, illum, 25, txt, 124);
+            _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, obs, 25, txt, 124);
 
             _TestUtil.TCASE(txt, 124);
 
             phas = _SpiceLib.PHASEQ(&et, targ, 25, illum, 25, obs, 25, abcorr, 25);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         }
 
         //
         // Case 5:
         //
-        _TestUtil.TCASE(_text + 271352 /* "Separation angle vs phase angle - 1" */, 35);
+        _TestUtil.TCASE(__text + 271352 /* "Separation angle vs phase angle - 1" */, 35);
 
         //
         // Calculate the phase angle for geometry with BETA as
@@ -410,52 +410,52 @@ public unsafe partial class TSpiceMain
         adjust = 0.0;
         refval = 0.0;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Store the time bounds of our search interval in
         // the CNFINE confinement window.
         //
-        _SpiceLib.STR2ET(_text + 271392 /* "1999 DEC 31 21:00:00 TDB" */, 24, &et0);
-        _SpiceLib.STR2ET(_text + 271424 /* "2000 JAN 02 03:00:00 TDB" */, 24, &et1);
+        _SpiceLib.STR2ET(__text + 271392 /* "1999 DEC 31 21:00:00 TDB" */, 24, &et0);
+        _SpiceLib.STR2ET(__text + 271424 /* "2000 JAN 02 03:00:00 TDB" */, 24, &et1);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(&et0, &et1, cnfine);
 
-        _SpiceLib.GFSEP(_text + 138264 /* "SUN" */, 3, _text + 179872 /* "POINT" */, 5, _text + 179248 /* "IAU_SUN" */, 7, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 178760 /* "BETAFIXED" */, 9, abcorr, 25, _text + 219176 /* "ALPHA" */, 5, _text + 215104 /* "ABSMAX" */, 6, &refval, &adjust, &step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GFSEP(__text + 138264 /* "SUN" */, 3, __text + 179872 /* "POINT" */, 5, __text + 179248 /* "IAU_SUN" */, 7, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 178760 /* "BETAFIXED" */, 9, abcorr, 25, __text + 219176 /* "ALPHA" */, 5, __text + 215104 /* "ABSMAX" */, 6, &refval, &adjust, &step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the number of intervals in the result window.
         //
         count = 0;
         count = _SpiceLib.WNCARD(result);
-        _TestUtil._CHCKSI_core(_text + 217456 /* "COUNT" */, 5, &count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 217456 /* "COUNT" */, 5, &count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), &tbeg, &tend);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), &tbeg, &tend);
 
-        _SpiceLib.SPKPOS(_text + 138264 /* "SUN" */, 3, &tbeg, _text /* "J2000" */, 5, abcorr, 25, _text + 219176 /* "ALPHA" */, 5, posa, &lt);
-        _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, &tbeg, _text /* "J2000" */, 5, abcorr, 25, _text + 219176 /* "ALPHA" */, 5, posb, &lt);
+        _SpiceLib.SPKPOS(__text + 138264 /* "SUN" */, 3, &tbeg, __text /* "J2000" */, 5, abcorr, 25, __text + 219176 /* "ALPHA" */, 5, posa, &lt);
+        _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, &tbeg, __text /* "J2000" */, 5, abcorr, 25, __text + 219176 /* "ALPHA" */, 5, posb, &lt);
 
-        Assign(targ, 25, _text + 219176 /* "ALPHA" */, 5);
-        Assign(illum, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(obs, 25, _text + 179448 /* "BETA" */, 4);
+        Assign(targ, 25, __text + 219176 /* "ALPHA" */, 5);
+        Assign(illum, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(obs, 25, __text + 179448 /* "BETA" */, 4);
 
         phas = _SpiceLib.PHASEQ(&tbeg, targ, 25, illum, 25, obs, 25, abcorr, 25);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The angular separation should be within the ANGTOL
         // tolerance of the phase angle.
         //
-        _TestUtil._CHCKSD_core(_text + 271456 /* "SEP vs PHASE" */, 12, Arg(&_d1, _SpiceLib.VSEP(posa, posb)), _text + 3432 /* "~" */, 1, &phas, Arg(&_d2, angtol), ok);
+        _TestUtil._CHCKSD_core(__text + 271456 /* "SEP vs PHASE" */, 12, Arg(&__d1, _SpiceLib.VSEP(posa, posb)), __text + 3432 /* "~" */, 1, &phas, Arg(&__d2, angtol), ok);
 
         //
         // Case 6:
         //
-        _TestUtil.TCASE(_text + 271472 /* "Separation angle vs phase angle - 2" */, 35);
+        _TestUtil.TCASE(__text + 271472 /* "Separation angle vs phase angle - 2" */, 35);
 
         //
         // Use ALPHA as the observer with BETA as the target.
@@ -465,36 +465,36 @@ public unsafe partial class TSpiceMain
         // use of NONE correction.
         //
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(&et0, &et1, cnfine);
 
-        _SpiceLib.GFSEP(_text + 138264 /* "SUN" */, 3, _text + 179872 /* "POINT" */, 5, _text + 179248 /* "IAU_SUN" */, 7, _text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, abcorr, 25, _text + 179448 /* "BETA" */, 4, _text + 215104 /* "ABSMAX" */, 6, &refval, &adjust, &step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwsep), work, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GFSEP(__text + 138264 /* "SUN" */, 3, __text + 179872 /* "POINT" */, 5, __text + 179248 /* "IAU_SUN" */, 7, __text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, abcorr, 25, __text + 179448 /* "BETA" */, 4, __text + 215104 /* "ABSMAX" */, 6, &refval, &adjust, &step, cnfine, Arg(&__i1, maxwin), Arg(&__i2, nwsep), work, result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the number of intervals in the result window.
         //
         count = 0;
         count = _SpiceLib.WNCARD(result);
-        _TestUtil._CHCKSI_core(_text + 217456 /* "COUNT" */, 5, &count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 217456 /* "COUNT" */, 5, &count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), &tbeg, &tend);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), &tbeg, &tend);
 
-        _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, &tbeg, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posa, &lt);
-        _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, &tbeg, _text /* "J2000" */, 5, abcorr, 25, _text + 219176 /* "ALPHA" */, 5, posb, &lt);
+        _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, &tbeg, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posa, &lt);
+        _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, &tbeg, __text /* "J2000" */, 5, abcorr, 25, __text + 219176 /* "ALPHA" */, 5, posb, &lt);
 
-        Assign(targ, 25, _text + 179448 /* "BETA" */, 4);
-        Assign(illum, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(obs, 25, _text + 219176 /* "ALPHA" */, 5);
+        Assign(targ, 25, __text + 179448 /* "BETA" */, 4);
+        Assign(illum, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(obs, 25, __text + 219176 /* "ALPHA" */, 5);
 
         phas = _SpiceLib.PHASEQ(&tbeg, targ, 25, illum, 25, obs, 25, abcorr, 25);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The angular separation should be within the ANGTOL
         // tolerance of the phase angle, in this case, PI.
         //
-        _TestUtil._CHCKSD_core(_text + 271456 /* "SEP vs PHASE" */, 12, Arg(&_d1, _SpiceLib.VSEP(posa, posb)), _text + 3432 /* "~" */, 1, &phas, Arg(&_d2, angtol), ok);
+        _TestUtil._CHCKSD_core(__text + 271456 /* "SEP vs PHASE" */, 12, Arg(&__d1, _SpiceLib.VSEP(posa, posb)), __text + 3432 /* "~" */, 1, &phas, Arg(&__d2, angtol), ok);
 
         //
         // Case 7:
@@ -506,7 +506,7 @@ public unsafe partial class TSpiceMain
         for (i = 1; i <= nrcorr; i += 1)
         {
             v_phas[i - 1] = _SpiceLib.PHASEQ(&tbeg, targ, 25, illum, 25, obs, 25, rcorr + (i - 1) * 10, 10);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         for (i = 1; i <= nrcorr - 1; i += 1)
@@ -515,13 +515,13 @@ public unsafe partial class TSpiceMain
             {
                 if (i < j)
                 {
-                    Assign(txt, 124, _text + 271512 /* "Diff phase on diff abcorr, I = #, J = #" */, 39);
-                    _SpiceLib.REPMI(txt, 124, _text + 1000 /* "#" */, 1, &i, txt, 124);
-                    _SpiceLib.REPMI(txt, 124, _text + 1000 /* "#" */, 1, &j, txt, 124);
+                    Assign(txt, 124, __text + 271512 /* "Diff phase on diff abcorr, I = #, J = #" */, 39);
+                    _SpiceLib.REPMI(txt, 124, __text + 1000 /* "#" */, 1, &i, txt, 124);
+                    _SpiceLib.REPMI(txt, 124, __text + 1000 /* "#" */, 1, &j, txt, 124);
 
                     _TestUtil.TCASE(txt, 124);
 
-                    _TestUtil._CHCKSD_core(txt, 124, &v_phas[i - 1], _text + 75104 /* "!=" */, 2, &v_phas[j - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil._CHCKSD_core(txt, 124, &v_phas[i - 1], __text + 75104 /* "!=" */, 2, &v_phas[j - 1], Arg(&__d1, 0.0), ok);
                 }
             }
         }
@@ -555,7 +555,7 @@ public unsafe partial class TSpiceMain
             //
             // 10^9.477121254719663 ~ 3*10^9
             //
-            rlog = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, 9.0), &seed1);
+            rlog = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, 9.0), &seed1);
             t1 = Math.Pow(10.0, rlog);
 
             //
@@ -576,32 +576,32 @@ public unsafe partial class TSpiceMain
 
             for (j = 1; j <= 5; j += 1)
             {
-                Assign(txt, 124, _text + 271552 /* "PHASE(t) = PHASE(t + # * tau), CORR = #" */, 39);
-                _SpiceLib.REPMI(txt, 124, _text + 1000 /* "#" */, 1, Arg(&_i1, j * 10), txt, 124);
-                _SpiceLib.REPMC(txt, 124, _text + 1000 /* "#" */, 1, rcorr + (i - 1) * 10, 10, txt, 124);
+                Assign(txt, 124, __text + 271552 /* "PHASE(t) = PHASE(t + # * tau), CORR = #" */, 39);
+                _SpiceLib.REPMI(txt, 124, __text + 1000 /* "#" */, 1, Arg(&__i1, j * 10), txt, 124);
+                _SpiceLib.REPMC(txt, 124, __text + 1000 /* "#" */, 1, rcorr + (i - 1) * 10, 10, txt, 124);
 
                 _TestUtil.TCASE(txt, 124);
 
-                phas = _SpiceLib.PHASEQ(Arg(&_d1, t1 + j * _SpiceLib.SPD() * 10), targ, 25, illum, 25, obs, 25, rcorr + (i - 1) * 10, 10);
-                _TestUtil._CHCKSD_core(txt, 124, &phas, _text + 3432 /* "~" */, 1, &xphas, &tol, ok);
+                phas = _SpiceLib.PHASEQ(Arg(&__d1, t1 + j * _SpiceLib.SPD() * 10), targ, 25, illum, 25, obs, 25, rcorr + (i - 1) * 10, 10);
+                _TestUtil._CHCKSD_core(txt, 124, &phas, __text + 3432 /* "~" */, 1, &xphas, &tol, ok);
             }
         }
 
         //
         // Case N:
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 225912 /* PCK = "nat.pck" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 225912 /* PCK = "nat.pck" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 271168 /* LSK = "phaseq.tls" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 271168 /* LSK = "phaseq.tls" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 271160 /* SPK = "nat.spk" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 271160 /* SPK = "nat.spk" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -612,14 +612,14 @@ public unsafe partial class TSpiceMain
     private void _F_PHASEQ_scoped(int* ok)
     {
         // F_PHASEQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_PHASEQ_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

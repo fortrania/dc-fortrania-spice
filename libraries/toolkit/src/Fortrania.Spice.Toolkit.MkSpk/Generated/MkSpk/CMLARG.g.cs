@@ -253,34 +253,34 @@ public unsafe partial class MkSpkMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 696;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1672];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1672];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2368;
+        byte* __large = _region.Start + 2368;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4000];
+            __large = __largeOnStack;
         }
-        byte* line = _locals;
-        byte* rest = _locals + 512;
-        byte* error = _locals + 1024;
-        byte* messge = _large;
-        byte* begdat = _locals + 1536;
-        byte* begtxt = _locals + 1547;
-        byte* inptyp = _locals + 1558;
-        byte* outtyp = _locals + 1569;
-        byte* cmltmg = _locals + 1580;
+        byte* line = __locals;
+        byte* rest = __locals + 512;
+        byte* error = __locals + 1024;
+        byte* messge = __large;
+        byte* begdat = __locals + 1536;
+        byte* begtxt = __locals + 1547;
+        byte* inptyp = __locals + 1558;
+        byte* outtyp = __locals + 1569;
+        byte* cmltmg = __locals + 1580;
         int ptr = 0;
         int ioutyp = 0;
         int i = 0;
-        byte* _s1 = _locals + 1591;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals + 1591;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -291,14 +291,14 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 600 /* "CMLARG" */, 6);
+            _SpiceLib.CHKIN(__text + 600 /* "CMLARG" */, 6);
         }
 
         //
         // Form the terms that must enclose setup assignments
         //
-        Assign(begdat, 11, _text + 608 /* "\\begindata                                                                       " */, 81);
-        Assign(begtxt, 11, _text + 696 /* "\\begintext                                                                       " */, 81);
+        Assign(begdat, 11, __text + 608 /* "\\begindata                                                                       " */, 81);
+        Assign(begtxt, 11, __text + 696 /* "\\begintext                                                                       " */, 81);
 
         //
         // Read command line. Add one space at the beginning and one the
@@ -306,34 +306,34 @@ public unsafe partial class MkSpkMain
         // by spaces.
         //
         _Support.GETCML(line, 512);
-        Concat(rest, 512).Add(_text + 784 /* " " */, 1).Add(line, _SpiceLib.RTRIM(line, 512)).Add(_text + 784 /* " " */, 1).Pad();
+        Concat(rest, 512).Add(__text + 784 /* " " */, 1).Add(line, _SpiceLib.RTRIM(line, 512)).Add(__text + 784 /* " " */, 1).Pad();
         Assign(line, 512, rest, 512);
 
         //
         // Display usage and stop. Flags CMLUSS and CMLUSL are declared
         // in the include file.
         //
-        if (_SpiceLib.POS(line, 512, _text + 792 /* " -u " */, 4, Arg(&_i1, 1)) != 0 || _SpiceLib.POS(line, 512, _text + 800 /* " -usage " */, 8, Arg(&_i2, 1)) != 0)
+        if (_SpiceLib.POS(line, 512, __text + 792 /* " -u " */, 4, Arg(&__i1, 1)) != 0 || _SpiceLib.POS(line, 512, __text + 800 /* " -usage " */, 8, Arg(&__i2, 1)) != 0)
         {
-            Assign(messge, 80, _text + 816 /* "     Program usage:" */, 19);
-            Assign(messge + 1 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 2 * 80, 80, _text + 840 /* "           > mkspk [-setup <setup file name>]" */, 45);
-            Assign(messge + 3 * 80, 80, _text + 888 /* "                   [-input <input data file name>]" */, 50);
-            Assign(messge + 4 * 80, 80, _text + 944 /* "                   [-output <output SPK file name>]" */, 51);
-            Assign(messge + 5 * 80, 80, _text + 1000 /* "                   [-append]" */, 28);
-            Assign(messge + 6 * 80, 80, _text + 1032 /* "                   [-u|-usage]" */, 30);
-            Assign(messge + 7 * 80, 80, _text + 1064 /* "                   [-h|-help]" */, 29);
-            Assign(messge + 8 * 80, 80, _text + 1096 /* "                   [-t|-template] [<input data type> <output spk type>]" */, 71);
+            Assign(messge, 80, __text + 816 /* "     Program usage:" */, 19);
+            Assign(messge + 1 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 2 * 80, 80, __text + 840 /* "           > mkspk [-setup <setup file name>]" */, 45);
+            Assign(messge + 3 * 80, 80, __text + 888 /* "                   [-input <input data file name>]" */, 50);
+            Assign(messge + 4 * 80, 80, __text + 944 /* "                   [-output <output SPK file name>]" */, 51);
+            Assign(messge + 5 * 80, 80, __text + 1000 /* "                   [-append]" */, 28);
+            Assign(messge + 6 * 80, 80, __text + 1032 /* "                   [-u|-usage]" */, 30);
+            Assign(messge + 7 * 80, 80, __text + 1064 /* "                   [-h|-help]" */, 29);
+            Assign(messge + 8 * 80, 80, __text + 1096 /* "                   [-t|-template] [<input data type> <output spk type>]" */, 71);
 
-            Assign(messge + 9 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 10 * 80, 80, _text + 1168 /* "     If a setup file name isn't provided on the command line, the program" */, 73);
-            Assign(messge + 11 * 80, 80, _text + 1248 /* "     will prompt for it. It will not prompt for the input or output file" */, 72);
-            Assign(messge + 12 * 80, 80, _text + 1328 /* "     names; these file names must be provided on the command line or in the" */, 75);
-            Assign(messge + 13 * 80, 80, _text + 1408 /* "     setup file. If input and output file names are provided on the command" */, 75);
-            Assign(messge + 14 * 80, 80, _text + 1488 /* "     line, any file names assigned using setup keywords are ignored. The" */, 72);
-            Assign(messge + 15 * 80, 80, _text + 1568 /* "     input file must already exist and, if -append key or corresponding " */, 72);
-            Assign(messge + 16 * 80, 80, _text + 1648 /* "     setup file keyword is not specified, the output file must be a new file." */, 77);
-            Assign(messge + 17 * 80, 80, _text + 784 /* " " */, 1);
+            Assign(messge + 9 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 10 * 80, 80, __text + 1168 /* "     If a setup file name isn't provided on the command line, the program" */, 73);
+            Assign(messge + 11 * 80, 80, __text + 1248 /* "     will prompt for it. It will not prompt for the input or output file" */, 72);
+            Assign(messge + 12 * 80, 80, __text + 1328 /* "     names; these file names must be provided on the command line or in the" */, 75);
+            Assign(messge + 13 * 80, 80, __text + 1408 /* "     setup file. If input and output file names are provided on the command" */, 75);
+            Assign(messge + 14 * 80, 80, __text + 1488 /* "     line, any file names assigned using setup keywords are ignored. The" */, 72);
+            Assign(messge + 15 * 80, 80, __text + 1568 /* "     input file must already exist and, if -append key or corresponding " */, 72);
+            Assign(messge + 16 * 80, 80, __text + 1648 /* "     setup file keyword is not specified, the output file must be a new file." */, 77);
+            Assign(messge + 17 * 80, 80, __text + 784 /* " " */, 1);
 
             for (i = 1; i <= 18; i += 1)
             {
@@ -347,35 +347,35 @@ public unsafe partial class MkSpkMain
         // Display help and stop. Flags CMLHLS and CMLHLL are declared
         // in the include file.
         //
-        if (_SpiceLib.POS(line, 512, _text + 1728 /* " -h " */, 4, Arg(&_i1, 1)) != 0 || _SpiceLib.POS(line, 512, _text + 1736 /* " -help " */, 7, Arg(&_i2, 1)) != 0)
+        if (_SpiceLib.POS(line, 512, __text + 1728 /* " -h " */, 4, Arg(&__i1, 1)) != 0 || _SpiceLib.POS(line, 512, __text + 1736 /* " -help " */, 7, Arg(&__i2, 1)) != 0)
         {
-            Assign(messge, 80, _text + 1744 /* "     MKSPK is a NAIF Toolkit utility program that generates a spacecraft or" */, 75);
-            Assign(messge + 1 * 80, 80, _text + 1824 /* "     target body's ephemeris file in SPICE SPK format using one of the" */, 70);
-            Assign(messge + 2 * 80, 80, _text + 1896 /* "     following SPK types: 5, 8, 9, 10, 12, 13, 15, 17. This SPK file is" */, 71);
-            Assign(messge + 3 * 80, 80, _text + 1968 /* "     a binary file constructed according to the DAF (Double precision Array" */, 75);
-            Assign(messge + 4 * 80, 80, _text + 2048 /* "     File) architecture, containing one or more SPK data segments." */, 66);
-            Assign(messge + 5 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 6 * 80, 80, _text + 2120 /* "     The MKSPK program accepts one ASCII text file containing various" */, 69);
-            Assign(messge + 7 * 80, 80, _text + 2192 /* "     descriptions of input data (setup file) and a second ASCII text file" */, 73);
-            Assign(messge + 8 * 80, 80, _text + 2272 /* "     (input file) containing the ephemeris data to be processed." */, 64);
-            Assign(messge + 9 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 10 * 80, 80, _text + 2344 /* "     Input data could be time ordered lists of states (positions and" */, 68);
-            Assign(messge + 11 * 80, 80, _text + 2416 /* "     velocities), or sets of conic elements, or a set of equinoctial" */, 68);
-            Assign(messge + 12 * 80, 80, _text + 2488 /* "     elements, or sets of two-line elements. All input data must" */, 64);
-            Assign(messge + 13 * 80, 80, _text + 2560 /* "      be defined in a reference frame and relative to a body center, " */, 69);
-            Assign(messge + 14 * 80, 80, _text + 2632 /* "     both of which are specified in the setup" */, 45);
-            Assign(messge + 15 * 80, 80, _text + 2680 /* "     file." */, 10);
-            Assign(messge + 16 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 17 * 80, 80, _text + 2696 /* "     The program also allows the user to optionally specify some" */, 64);
-            Assign(messge + 18 * 80, 80, _text + 2768 /* "     descriptive text in a separate file (comment file) to be placed into" */, 73);
-            Assign(messge + 19 * 80, 80, _text + 2848 /* "     the ``comment area'' of the NAIF SPK ephemeris file." */, 57);
-            Assign(messge + 20 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 21 * 80, 80, _text + 2912 /* "     For documentation purposes content of the MKSPK setup file is" */, 66);
-            Assign(messge + 22 * 80, 80, _text + 2984 /* "     automatically placed at the end of the ``comment area'' of the SPK" */, 71);
-            Assign(messge + 23 * 80, 80, _text + 2680 /* "     file." */, 10);
-            Assign(messge + 24 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 25 * 80, 80, _text + 3056 /* "     Run the program with -usage command line key to see usage information." */, 75);
-            Assign(messge + 26 * 80, 80, _text + 784 /* " " */, 1);
+            Assign(messge, 80, __text + 1744 /* "     MKSPK is a NAIF Toolkit utility program that generates a spacecraft or" */, 75);
+            Assign(messge + 1 * 80, 80, __text + 1824 /* "     target body's ephemeris file in SPICE SPK format using one of the" */, 70);
+            Assign(messge + 2 * 80, 80, __text + 1896 /* "     following SPK types: 5, 8, 9, 10, 12, 13, 15, 17. This SPK file is" */, 71);
+            Assign(messge + 3 * 80, 80, __text + 1968 /* "     a binary file constructed according to the DAF (Double precision Array" */, 75);
+            Assign(messge + 4 * 80, 80, __text + 2048 /* "     File) architecture, containing one or more SPK data segments." */, 66);
+            Assign(messge + 5 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 6 * 80, 80, __text + 2120 /* "     The MKSPK program accepts one ASCII text file containing various" */, 69);
+            Assign(messge + 7 * 80, 80, __text + 2192 /* "     descriptions of input data (setup file) and a second ASCII text file" */, 73);
+            Assign(messge + 8 * 80, 80, __text + 2272 /* "     (input file) containing the ephemeris data to be processed." */, 64);
+            Assign(messge + 9 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 10 * 80, 80, __text + 2344 /* "     Input data could be time ordered lists of states (positions and" */, 68);
+            Assign(messge + 11 * 80, 80, __text + 2416 /* "     velocities), or sets of conic elements, or a set of equinoctial" */, 68);
+            Assign(messge + 12 * 80, 80, __text + 2488 /* "     elements, or sets of two-line elements. All input data must" */, 64);
+            Assign(messge + 13 * 80, 80, __text + 2560 /* "      be defined in a reference frame and relative to a body center, " */, 69);
+            Assign(messge + 14 * 80, 80, __text + 2632 /* "     both of which are specified in the setup" */, 45);
+            Assign(messge + 15 * 80, 80, __text + 2680 /* "     file." */, 10);
+            Assign(messge + 16 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 17 * 80, 80, __text + 2696 /* "     The program also allows the user to optionally specify some" */, 64);
+            Assign(messge + 18 * 80, 80, __text + 2768 /* "     descriptive text in a separate file (comment file) to be placed into" */, 73);
+            Assign(messge + 19 * 80, 80, __text + 2848 /* "     the ``comment area'' of the NAIF SPK ephemeris file." */, 57);
+            Assign(messge + 20 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 21 * 80, 80, __text + 2912 /* "     For documentation purposes content of the MKSPK setup file is" */, 66);
+            Assign(messge + 22 * 80, 80, __text + 2984 /* "     automatically placed at the end of the ``comment area'' of the SPK" */, 71);
+            Assign(messge + 23 * 80, 80, __text + 2680 /* "     file." */, 10);
+            Assign(messge + 24 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 25 * 80, 80, __text + 3056 /* "     Run the program with -usage command line key to see usage information." */, 75);
+            Assign(messge + 26 * 80, 80, __text + 784 /* " " */, 1);
 
             for (i = 1; i <= 27; i += 1)
             {
@@ -390,87 +390,87 @@ public unsafe partial class MkSpkMain
         // Flags CMLTMS and CMLTML and template keywords are declared
         // in the include file.
         //
-        if (_SpiceLib.POS(line, 512, _text + 3136 /* " -t " */, 4, Arg(&_i1, 1)) != 0 || _SpiceLib.POS(line, 512, _text + 3144 /* " -template " */, 11, Arg(&_i2, 1)) != 0)
+        if (_SpiceLib.POS(line, 512, __text + 3136 /* " -t " */, 4, Arg(&__i1, 1)) != 0 || _SpiceLib.POS(line, 512, __text + 3144 /* " -template " */, 11, Arg(&__i2, 1)) != 0)
         {
             //
             // Two top lines in the message are left blank because they will
             // be set depending on whether complete or input/output type
             // specific template will be displayed.
             //
-            Assign(messge, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 1 * 80, 80, _text + 784 /* " " */, 1);
+            Assign(messge, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 1 * 80, 80, __text + 784 /* " " */, 1);
 
-            Assign(messge + 2 * 80, 80, _text + 784 /* " " */, 1);
+            Assign(messge + 2 * 80, 80, __text + 784 /* " " */, 1);
             Assign(messge + 3 * 80, 80, begdat, 11);
-            Assign(messge + 4 * 80, 80, _text + 3160 /* "   INPUT_DATA_TYPE   = 'STATES' or 'ELEMENTS' or 'EQ_ELEMENTS' or 'TL_ELEMENTS'" */, 79);
-            Assign(messge + 5 * 80, 80, _text + 3240 /* "   OUTPUT_SPK_TYPE   = 5 or 8 or 9 or 10 or 12 or 13 or 15 or 17" */, 64);
-            Assign(messge + 6 * 80, 80, _text + 3312 /* "   OBJECT_ID         = NAIF numeric code of the object or TLE s/c code" */, 70);
-            Assign(messge + 7 * 80, 80, _text + 3384 /* " or" */, 3);
-            Assign(messge + 8 * 80, 80, _text + 3392 /* "   OBJECT_NAME       = 'NAIF supported object name'" */, 51);
-            Assign(messge + 9 * 80, 80, _text + 3448 /* "   CENTER_ID         = NAIF numeric code of the central body" */, 60);
-            Assign(messge + 10 * 80, 80, _text + 3384 /* " or" */, 3);
-            Assign(messge + 11 * 80, 80, _text + 3512 /* "   CENTER_NAME       = 'NAIF supported body name'" */, 49);
-            Assign(messge + 12 * 80, 80, _text + 3568 /* "   REF_FRAME_NAME    = 'reference frame name'" */, 45);
-            Assign(messge + 13 * 80, 80, _text + 3616 /* "   PRODUCER_ID       = 'producer identifier'" */, 44);
-            Assign(messge + 14 * 80, 80, _text + 3664 /* "   DATA_ORDER        = 'ordered list of input parameter names'" */, 62);
-            Assign(messge + 15 * 80, 80, _text + 3728 /* "   DATA_DELIMITER    = 'delimiter separating input data items'" */, 62);
-            Assign(messge + 16 * 80, 80, _text + 3792 /* "   LEAPSECONDS_FILE  = 'leapseconds file name'" */, 46);
-            Assign(messge + 17 * 80, 80, _text + 3840 /* "   INPUT_DATA_FILE   = 'input data file name'" */, 45);
-            Assign(messge + 18 * 80, 80, _text + 3888 /* "   OUTPUT_SPK_FILE   = 'output SPK file name'" */, 45);
-            Assign(messge + 19 * 80, 80, _text + 3936 /* "   PCK_FILE          = ( 'PCK_1 file name' 'PCK_2 file name' ... )" */, 66);
-            Assign(messge + 20 * 80, 80, _text + 4008 /* "   FRAME_DEF_FILE    = 'frame definition file name'" */, 51);
-            Assign(messge + 21 * 80, 80, _text + 4064 /* "   COMMENT_FILE      = 'comment file name'" */, 42);
-            Assign(messge + 22 * 80, 80, _text + 4112 /* "   INPUT_DATA_UNITS  = ( 'ANGLES = ang. unit' 'DISTANCES= dist. unit' )" */, 71);
-            Assign(messge + 23 * 80, 80, _text + 4184 /* "   EPOCH_STR_LENGTH  = length of epoch string" */, 45);
-            Assign(messge + 24 * 80, 80, _text + 4232 /* "   IGNORE_FIRST_LINE = number of initial file lines to be ignored" */, 65);
-            Assign(messge + 25 * 80, 80, _text + 4304 /* "   LINES_PER_RECORD  = number of lines in one input record" */, 58);
-            Assign(messge + 26 * 80, 80, _text + 4368 /* "   TIME_WRAPPER      = '# time wrapper'" */, 39);
-            Assign(messge + 27 * 80, 80, _text + 4408 /* "   START_TIME        = 'start time'" */, 35);
-            Assign(messge + 28 * 80, 80, _text + 4448 /* "   STOP_TIME         = 'stop time'" */, 34);
-            Assign(messge + 29 * 80, 80, _text + 4488 /* "   PRECESSION_TYPE   = 'NO PRECESSION' or" */, 41);
-            Assign(messge + 30 * 80, 80, _text + 4536 /* "                       'APSIDE PRECESSION ONLY' or" */, 50);
-            Assign(messge + 31 * 80, 80, _text + 4592 /* "                       'NODE PRECESSION ONLY' or" */, 48);
-            Assign(messge + 32 * 80, 80, _text + 4648 /* "                       'APSIDE AND NODE PRECESSION'" */, 51);
-            Assign(messge + 33 * 80, 80, _text + 4704 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange or Hermite interpolation" */, 77);
-            Assign(messge + 34 * 80, 80, _text + 4784 /* "   CENTER_GM         = center GM value" */, 38);
-            Assign(messge + 35 * 80, 80, _text + 4824 /* "   CENTER_POLE_RA    = the right ascension of the center's north pole" */, 69);
-            Assign(messge + 36 * 80, 80, _text + 4896 /* "   CENTER_POLE_DEC   = the declination of the center's north pole" */, 65);
-            Assign(messge + 37 * 80, 80, _text + 4968 /* "   CENTER_J2         = center's J2 value" */, 40);
-            Assign(messge + 38 * 80, 80, _text + 5016 /* "   CENTER_EQ_RADIUS  = center's equatorial radius" */, 49);
-            Assign(messge + 39 * 80, 80, _text + 5072 /* "   SEGMENT_ID        = 'segment identifier'" */, 43);
-            Assign(messge + 40 * 80, 80, _text + 5120 /* "   APPEND_TO_OUTPUT  = 'YES' or 'NO'" */, 36);
+            Assign(messge + 4 * 80, 80, __text + 3160 /* "   INPUT_DATA_TYPE   = 'STATES' or 'ELEMENTS' or 'EQ_ELEMENTS' or 'TL_ELEMENTS'" */, 79);
+            Assign(messge + 5 * 80, 80, __text + 3240 /* "   OUTPUT_SPK_TYPE   = 5 or 8 or 9 or 10 or 12 or 13 or 15 or 17" */, 64);
+            Assign(messge + 6 * 80, 80, __text + 3312 /* "   OBJECT_ID         = NAIF numeric code of the object or TLE s/c code" */, 70);
+            Assign(messge + 7 * 80, 80, __text + 3384 /* " or" */, 3);
+            Assign(messge + 8 * 80, 80, __text + 3392 /* "   OBJECT_NAME       = 'NAIF supported object name'" */, 51);
+            Assign(messge + 9 * 80, 80, __text + 3448 /* "   CENTER_ID         = NAIF numeric code of the central body" */, 60);
+            Assign(messge + 10 * 80, 80, __text + 3384 /* " or" */, 3);
+            Assign(messge + 11 * 80, 80, __text + 3512 /* "   CENTER_NAME       = 'NAIF supported body name'" */, 49);
+            Assign(messge + 12 * 80, 80, __text + 3568 /* "   REF_FRAME_NAME    = 'reference frame name'" */, 45);
+            Assign(messge + 13 * 80, 80, __text + 3616 /* "   PRODUCER_ID       = 'producer identifier'" */, 44);
+            Assign(messge + 14 * 80, 80, __text + 3664 /* "   DATA_ORDER        = 'ordered list of input parameter names'" */, 62);
+            Assign(messge + 15 * 80, 80, __text + 3728 /* "   DATA_DELIMITER    = 'delimiter separating input data items'" */, 62);
+            Assign(messge + 16 * 80, 80, __text + 3792 /* "   LEAPSECONDS_FILE  = 'leapseconds file name'" */, 46);
+            Assign(messge + 17 * 80, 80, __text + 3840 /* "   INPUT_DATA_FILE   = 'input data file name'" */, 45);
+            Assign(messge + 18 * 80, 80, __text + 3888 /* "   OUTPUT_SPK_FILE   = 'output SPK file name'" */, 45);
+            Assign(messge + 19 * 80, 80, __text + 3936 /* "   PCK_FILE          = ( 'PCK_1 file name' 'PCK_2 file name' ... )" */, 66);
+            Assign(messge + 20 * 80, 80, __text + 4008 /* "   FRAME_DEF_FILE    = 'frame definition file name'" */, 51);
+            Assign(messge + 21 * 80, 80, __text + 4064 /* "   COMMENT_FILE      = 'comment file name'" */, 42);
+            Assign(messge + 22 * 80, 80, __text + 4112 /* "   INPUT_DATA_UNITS  = ( 'ANGLES = ang. unit' 'DISTANCES= dist. unit' )" */, 71);
+            Assign(messge + 23 * 80, 80, __text + 4184 /* "   EPOCH_STR_LENGTH  = length of epoch string" */, 45);
+            Assign(messge + 24 * 80, 80, __text + 4232 /* "   IGNORE_FIRST_LINE = number of initial file lines to be ignored" */, 65);
+            Assign(messge + 25 * 80, 80, __text + 4304 /* "   LINES_PER_RECORD  = number of lines in one input record" */, 58);
+            Assign(messge + 26 * 80, 80, __text + 4368 /* "   TIME_WRAPPER      = '# time wrapper'" */, 39);
+            Assign(messge + 27 * 80, 80, __text + 4408 /* "   START_TIME        = 'start time'" */, 35);
+            Assign(messge + 28 * 80, 80, __text + 4448 /* "   STOP_TIME         = 'stop time'" */, 34);
+            Assign(messge + 29 * 80, 80, __text + 4488 /* "   PRECESSION_TYPE   = 'NO PRECESSION' or" */, 41);
+            Assign(messge + 30 * 80, 80, __text + 4536 /* "                       'APSIDE PRECESSION ONLY' or" */, 50);
+            Assign(messge + 31 * 80, 80, __text + 4592 /* "                       'NODE PRECESSION ONLY' or" */, 48);
+            Assign(messge + 32 * 80, 80, __text + 4648 /* "                       'APSIDE AND NODE PRECESSION'" */, 51);
+            Assign(messge + 33 * 80, 80, __text + 4704 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange or Hermite interpolation" */, 77);
+            Assign(messge + 34 * 80, 80, __text + 4784 /* "   CENTER_GM         = center GM value" */, 38);
+            Assign(messge + 35 * 80, 80, __text + 4824 /* "   CENTER_POLE_RA    = the right ascension of the center's north pole" */, 69);
+            Assign(messge + 36 * 80, 80, __text + 4896 /* "   CENTER_POLE_DEC   = the declination of the center's north pole" */, 65);
+            Assign(messge + 37 * 80, 80, __text + 4968 /* "   CENTER_J2         = center's J2 value" */, 40);
+            Assign(messge + 38 * 80, 80, __text + 5016 /* "   CENTER_EQ_RADIUS  = center's equatorial radius" */, 49);
+            Assign(messge + 39 * 80, 80, __text + 5072 /* "   SEGMENT_ID        = 'segment identifier'" */, 43);
+            Assign(messge + 40 * 80, 80, __text + 5120 /* "   APPEND_TO_OUTPUT  = 'YES' or 'NO'" */, 36);
             Assign(messge + 41 * 80, 80, begtxt, 11);
-            Assign(messge + 42 * 80, 80, _text + 784 /* " " */, 1);
-            Assign(messge + 43 * 80, 80, _text + 5160 /* "   TLE_INPUT_OBJ_ID  = code of the object to look for in the input TLE file" */, 75);
-            Assign(messge + 44 * 80, 80, _text + 5240 /* "   TLE_SPK_OBJ_ID    = NAIF ID to use in the output TLE-based SPK file" */, 70);
-            Assign(messge + 45 * 80, 80, _text + 5312 /* "   TLE_START_PAD     = 'duration units'" */, 39);
-            Assign(messge + 46 * 80, 80, _text + 5352 /* "   TLE_STOP_PAD      = 'duration units'" */, 39);
+            Assign(messge + 42 * 80, 80, __text + 784 /* " " */, 1);
+            Assign(messge + 43 * 80, 80, __text + 5160 /* "   TLE_INPUT_OBJ_ID  = code of the object to look for in the input TLE file" */, 75);
+            Assign(messge + 44 * 80, 80, __text + 5240 /* "   TLE_SPK_OBJ_ID    = NAIF ID to use in the output TLE-based SPK file" */, 70);
+            Assign(messge + 45 * 80, 80, __text + 5312 /* "   TLE_START_PAD     = 'duration units'" */, 39);
+            Assign(messge + 46 * 80, 80, __text + 5352 /* "   TLE_STOP_PAD      = 'duration units'" */, 39);
 
             //
             // Check whether type of input data and output SPK file were
             // specified after ``display-template'' command line option.
             //
-            if (_SpiceLib.POS(line, 512, _text + 3136 /* " -t " */, 4, Arg(&_i1, 1)) != 0)
+            if (_SpiceLib.POS(line, 512, __text + 3136 /* " -t " */, 4, Arg(&__i1, 1)) != 0)
             {
-                Assign(cmltmg, 11, _text + 5392 /* CMLTMS = "-t" */, 2);
+                Assign(cmltmg, 11, __text + 5392 /* CMLTMS = "-t" */, 2);
             }
-            else if (_SpiceLib.POS(line, 512, _text + 3144 /* " -template " */, 11, Arg(&_i1, 1)) != 0)
+            else if (_SpiceLib.POS(line, 512, __text + 3144 /* " -template " */, 11, Arg(&__i1, 1)) != 0)
             {
-                Assign(cmltmg, 11, _text + 5400 /* CMLTML = "-template" */, 9);
+                Assign(cmltmg, 11, __text + 5400 /* CMLTML = "-template" */, 9);
             }
 
             //
             // First, extract input data type.
             //
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, cmltmg, _SpiceLib.RTRIM(cmltmg, 11), Arg(&_i1, 1)) + _SpiceLib.NBLEN(cmltmg, 11)) - 1, 512 - (_SpiceLib.POS(line, 512, cmltmg, _SpiceLib.RTRIM(cmltmg, 11), Arg(&_i1, 1)) + _SpiceLib.NBLEN(cmltmg, 11)) + 1, inptyp, 11, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, cmltmg, _SpiceLib.RTRIM(cmltmg, 11), Arg(&__i1, 1)) + _SpiceLib.NBLEN(cmltmg, 11)) - 1, 512 - (_SpiceLib.POS(line, 512, cmltmg, _SpiceLib.RTRIM(cmltmg, 11), Arg(&__i1, 1)) + _SpiceLib.NBLEN(cmltmg, 11)) + 1, inptyp, 11, rest, 512);
 
-            if (IsEqual(inptyp, 11, _text + 784 /* " " */, 1))
+            if (IsEqual(inptyp, 11, __text + 784 /* " " */, 1))
             {
                 //
                 // No input/output type specified on command line. Full
                 // template display.
                 //
-                Assign(messge, 80, _text + 5416 /* "Complete MKSPK Setup File Template:  " */, 37);
+                Assign(messge, 80, __text + 5416 /* "Complete MKSPK Setup File Template:  " */, 37);
 
                 for (i = 1; i <= 9; i += 1)
                 {
@@ -504,30 +504,30 @@ public unsafe partial class MkSpkMain
                 //
                 // Check whether we can recognize input data type.
                 //
-                if (!_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && !_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && !_SpiceLib.EQSTR(inptyp, 11, _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && !_SpiceLib.EQSTR(inptyp, 11, _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11))
+                if (!_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && !_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && !_SpiceLib.EQSTR(inptyp, 11, __text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && !_SpiceLib.EQSTR(inptyp, 11, __text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11))
                 {
-                    _SpiceLib.SETMSG(_text + 5472 /* "Input data type '#' specified on command line after '#'/'#' option is not recognized. Supported input data types are #, #, # and #." */, 131);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, inptyp, 11);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5392 /* CMLTMS = "-t" */, 2);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5400 /* CMLTML = "-template" */, 9);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 392 /* INSTTP = "STATES" */, 6);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 368 /* INELTP = "ELEMENTS" */, 8);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11);
-                    _SpiceLib.SIGERR(_text + 5608 /* "SPICE(UNRECOGNDATATYPE)" */, 23);
+                    _SpiceLib.SETMSG(__text + 5472 /* "Input data type '#' specified on command line after '#'/'#' option is not recognized. Supported input data types are #, #, # and #." */, 131);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, inptyp, 11);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 5392 /* CMLTMS = "-t" */, 2);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 5400 /* CMLTML = "-template" */, 9);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 392 /* INSTTP = "STATES" */, 6);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 368 /* INELTP = "ELEMENTS" */, 8);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11);
+                    _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11);
+                    _SpiceLib.SIGERR(__text + 5608 /* "SPICE(UNRECOGNDATATYPE)" */, 23);
                 }
             }
 
             //
             // Now extract output SPK type.
             //
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, inptyp, _SpiceLib.RTRIM(inptyp, 11), Arg(&_i1, 1)) + _SpiceLib.NBLEN(inptyp, 11)) - 1, 512 - (_SpiceLib.POS(line, 512, inptyp, _SpiceLib.RTRIM(inptyp, 11), Arg(&_i1, 1)) + _SpiceLib.NBLEN(inptyp, 11)) + 1, outtyp, 11, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, inptyp, _SpiceLib.RTRIM(inptyp, 11), Arg(&__i1, 1)) + _SpiceLib.NBLEN(inptyp, 11)) - 1, 512 - (_SpiceLib.POS(line, 512, inptyp, _SpiceLib.RTRIM(inptyp, 11), Arg(&__i1, 1)) + _SpiceLib.NBLEN(inptyp, 11)) + 1, outtyp, 11, rest, 512);
 
-            if (IsEqual(outtyp, 11, _text + 784 /* " " */, 1))
+            if (IsEqual(outtyp, 11, __text + 784 /* " " */, 1))
             {
-                _SpiceLib.SETMSG(_text + 5632 /* "Both input/output types must be specified on command line for '#' option; only input type was provided." */, 103);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, cmltmg, 11);
-                _SpiceLib.SIGERR(_text + 5736 /* "SPICE(MISSINGARGUMENTS)" */, 23);
+                _SpiceLib.SETMSG(__text + 5632 /* "Both input/output types must be specified on command line for '#' option; only input type was provided." */, 103);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, cmltmg, 11);
+                _SpiceLib.SIGERR(__text + 5736 /* "SPICE(MISSINGARGUMENTS)" */, 23);
             }
 
             //
@@ -537,16 +537,16 @@ public unsafe partial class MkSpkMain
             _SpiceLib.NPARSI(outtyp, 11, &ioutyp, error, 512, &ptr);
             if (ptr != 0)
             {
-                _SpiceLib.SETMSG(_text + 5760 /* "Output SPK type '#' provided on the command line is not an integer number." */, 74);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, outtyp, 11);
-                _SpiceLib.SIGERR(_text + 5840 /* "SPICE(BADOUTPUTSPKTYPE)" */, 23);
+                _SpiceLib.SETMSG(__text + 5760 /* "Output SPK type '#' provided on the command line is not an integer number." */, 74);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, outtyp, 11);
+                _SpiceLib.SIGERR(__text + 5840 /* "SPICE(BADOUTPUTSPKTYPE)" */, 23);
             }
 
             if (ioutyp != 5 && ioutyp != 8 && ioutyp != 9 && ioutyp != 10 && ioutyp != 12 && ioutyp != 13 && ioutyp != 15 && ioutyp != 17)
             {
-                _SpiceLib.SETMSG(_text + 5864 /* "Output SPK type '#' provided on the command line is not supported. Supported SPK types are: 5, 8, 9, 10, 12, 13, 15 and 17. " */, 124);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, outtyp, 11);
-                _SpiceLib.SIGERR(_text + 5840 /* "SPICE(BADOUTPUTSPKTYPE)" */, 23);
+                _SpiceLib.SETMSG(__text + 5864 /* "Output SPK type '#' provided on the command line is not supported. Supported SPK types are: 5, 8, 9, 10, 12, 13, 15 and 17. " */, 124);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, outtyp, 11);
+                _SpiceLib.SIGERR(__text + 5840 /* "SPICE(BADOUTPUTSPKTYPE)" */, 23);
             }
 
             //
@@ -554,13 +554,13 @@ public unsafe partial class MkSpkMain
             // template depending of input/output type.
             //
             _SpiceLib.UCASE(inptyp, 11, inptyp, 11);
-            Concat(messge, 80).Add(_text + 5992 /* "MKSPK Setup File Template for input data type " */, 46).Add(inptyp, _SpiceLib.RTRIM(inptyp, 11)).Add(_text + 6040 /* " and output " */, 12).Pad();
-            Concat(messge + 1 * 80, 80).Add(_text + 6056 /* "SPK type " */, 9).Add(outtyp, 11).Pad();
-            Concat(messge + 4 * 80, 80).Add(_text + 6072 /* "   INPUT_DATA_TYPE   = '" */, 24).Add(inptyp, _SpiceLib.RTRIM(inptyp, 11)).Add(_text + 6104 /* "'" */, 1).Pad();
-            Concat(messge + 5 * 80, 80).Add(_text + 6112 /* "   OUTPUT_SPK_TYPE   = " */, 23).Add(outtyp, 11).Pad();
-            Assign(messge + 6 * 80, 80, _text + 6136 /* "   OBJECT_ID         = NAIF numeric code of the object" */, 54);
+            Concat(messge, 80).Add(__text + 5992 /* "MKSPK Setup File Template for input data type " */, 46).Add(inptyp, _SpiceLib.RTRIM(inptyp, 11)).Add(__text + 6040 /* " and output " */, 12).Pad();
+            Concat(messge + 1 * 80, 80).Add(__text + 6056 /* "SPK type " */, 9).Add(outtyp, 11).Pad();
+            Concat(messge + 4 * 80, 80).Add(__text + 6072 /* "   INPUT_DATA_TYPE   = '" */, 24).Add(inptyp, _SpiceLib.RTRIM(inptyp, 11)).Add(__text + 6104 /* "'" */, 1).Pad();
+            Concat(messge + 5 * 80, 80).Add(__text + 6112 /* "   OUTPUT_SPK_TYPE   = " */, 23).Add(outtyp, 11).Pad();
+            Assign(messge + 6 * 80, 80, __text + 6136 /* "   OBJECT_ID         = NAIF numeric code of the object" */, 54);
 
-            if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 5)
+            if (_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 5)
             {
                 //
                 // Input type is STATES, output type is 5.
@@ -572,12 +572,12 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 8)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 8)
             {
                 //
                 // Input type is STATES, output type is 8.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
+                Assign(messge + 33 * 80, 80, __text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -585,12 +585,12 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 9)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 9)
             {
                 //
                 // Input type is STATES, output type is 9.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
+                Assign(messge + 33 * 80, 80, __text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -598,12 +598,12 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 12)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 12)
             {
                 //
                 // Input type is STATES, output type is 12.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6264 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation " */, 66);
+                Assign(messge + 33 * 80, 80, __text + 6264 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation " */, 66);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -611,12 +611,12 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 13)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 13)
             {
                 //
                 // Input type is STATES, output type is 13.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6264 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation " */, 66);
+                Assign(messge + 33 * 80, 80, __text + 6264 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation " */, 66);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -624,7 +624,7 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 15)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 15)
             {
                 //
                 // Input type is STATES, output type is 15.
@@ -639,7 +639,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 17)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 17)
             {
                 //
                 // Input type is STATES, output type is 17.
@@ -654,7 +654,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 5)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 5)
             {
                 //
                 // Input type is ELEMENTS, output type is 5.
@@ -666,12 +666,12 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 8)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 8)
             {
                 //
                 // Input type is ELEMENTS, output type is 8.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
+                Assign(messge + 33 * 80, 80, __text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -680,12 +680,12 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 9)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 9)
             {
                 //
                 // Input type is ELEMENTS, output type is 9.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
+                Assign(messge + 33 * 80, 80, __text + 6192 /* "   POLYNOM_DEGREE    = polynomial degree of Lagrange interpolation" */, 66);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -694,12 +694,12 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 12)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 12)
             {
                 //
                 // Input type is ELEMENTS, output type is 12.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6336 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation" */, 65);
+                Assign(messge + 33 * 80, 80, __text + 6336 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation" */, 65);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -708,12 +708,12 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 13)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 13)
             {
                 //
                 // Input type is ELEMENTS, output type is 13.
                 //
-                Assign(messge + 33 * 80, 80, _text + 6336 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation" */, 65);
+                Assign(messge + 33 * 80, 80, __text + 6336 /* "   POLYNOM_DEGREE    = polynomial degree of Hermite interpolation" */, 65);
                 for (i = 1; i <= 27; i += 1)
                 {
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
@@ -722,7 +722,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 15)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 15)
             {
                 //
                 // Input type is ELEMENTS, output type is 15.
@@ -737,7 +737,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 17)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 17)
             {
                 //
                 // Input type is ELEMENTS, output type is 17.
@@ -752,7 +752,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && ioutyp == 17)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && ioutyp == 17)
             {
                 //
                 // Input type is EQ_ELEMENTS, output type is 17.
@@ -767,16 +767,16 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11) && ioutyp == 10)
+            else if (_SpiceLib.EQSTR(inptyp, 11, __text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11) && ioutyp == 10)
             {
                 //
                 // Input type is TL_ELEMENTS, output type is 10.
                 //
-                Assign(messge + 6 * 80, 80, _text + 6408 /* "   OBJECT_ID         = TLE satellite code " */, 42);
-                Assign(messge + 9 * 80, 80, Concat(_s1, 80).Add(messge + 9 * 80, _SpiceLib.RTRIM(messge + 9 * 80, 80)).Add(_text + 6456 /* " (399)" */, 6).End(&_i1), _i1);
-                Assign(messge + 11 * 80, 80, Concat(_s1, 80).Add(messge + 11 * 80, _SpiceLib.RTRIM(messge + 11 * 80, 80)).Add(_text + 6464 /* " ('EARTH')" */, 10).End(&_i1), _i1);
-                Assign(messge + 12 * 80, 80, Concat(_s1, 80).Add(messge + 12 * 80, _SpiceLib.RTRIM(messge + 12 * 80, 80)).Add(_text + 6480 /* " ('J2000')" */, 10).End(&_i1), _i1);
-                Assign(messge + 19 * 80, 80, _text + 6496 /* "   PCK_FILE          = 'Geophysical constants file name'" */, 56);
+                Assign(messge + 6 * 80, 80, __text + 6408 /* "   OBJECT_ID         = TLE satellite code " */, 42);
+                Assign(messge + 9 * 80, 80, Concat(__s1, 80).Add(messge + 9 * 80, _SpiceLib.RTRIM(messge + 9 * 80, 80)).Add(__text + 6456 /* " (399)" */, 6).End(&__i1), __i1);
+                Assign(messge + 11 * 80, 80, Concat(__s1, 80).Add(messge + 11 * 80, _SpiceLib.RTRIM(messge + 11 * 80, 80)).Add(__text + 6464 /* " ('EARTH')" */, 10).End(&__i1), __i1);
+                Assign(messge + 12 * 80, 80, Concat(__s1, 80).Add(messge + 12 * 80, _SpiceLib.RTRIM(messge + 12 * 80, 80)).Add(__text + 6480 /* " ('J2000')" */, 10).End(&__i1), __i1);
+                Assign(messge + 19 * 80, 80, __text + 6496 /* "   PCK_FILE          = 'Geophysical constants file name'" */, 56);
 
                 for (i = 1; i <= 9; i += 1)
                 {
@@ -810,10 +810,10 @@ public unsafe partial class MkSpkMain
                 //
                 // Well, input/output types mismatch - notify the user.
                 //
-                _SpiceLib.SETMSG(_text + 6560 /* "You cannot generate type # SPK from '#' input. See MKSPK User's Guide for valid input/output type combinations." */, 111);
-                _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, &ioutyp);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, inptyp, 11);
-                _SpiceLib.SIGERR(_text + 6672 /* "SPICE(TYPESMISMATCH)" */, 20);
+                _SpiceLib.SETMSG(__text + 6560 /* "You cannot generate type # SPK from '#' input. See MKSPK User's Guide for valid input/output type combinations." */, 111);
+                _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, &ioutyp);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, inptyp, 11);
+                _SpiceLib.SIGERR(__text + 6672 /* "SPICE(TYPESMISMATCH)" */, 20);
             }
 
             //
@@ -832,40 +832,40 @@ public unsafe partial class MkSpkMain
         // Get setup name from command line if it is present. Flag
         // CMLSET is declared in the include file.
         //
-        if (_SpiceLib.POS(line, 512, _text + 6696 /* " -setup " */, 8, Arg(&_i1, 1)) == 0)
+        if (_SpiceLib.POS(line, 512, __text + 6696 /* " -setup " */, 8, Arg(&__i1, 1)) == 0)
         {
-            _SpiceLib.TOSTDO(_text + 784 /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 6712 /* "SETUP FILE NAME> " */, 17, cmdfil, cmdfil_len);
+            _SpiceLib.TOSTDO(__text + 784 /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 6712 /* "SETUP FILE NAME> " */, 17, cmdfil, cmdfil_len);
         }
         else
         {
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6736 /* CMLSET = "-setup" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6736 /* CMLSET = "-setup" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6736 /* CMLSET = "-setup" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6736 /* CMLSET = "-setup" */, 6)) + 1, cmdfil, cmdfil_len, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, __text + 6736 /* CMLSET = "-setup" */, 6, Arg(&__i1, 1)) + _SpiceLib.NBLEN(__text + 6736 /* CMLSET = "-setup" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, __text + 6736 /* CMLSET = "-setup" */, 6, Arg(&__i1, 1)) + _SpiceLib.NBLEN(__text + 6736 /* CMLSET = "-setup" */, 6)) + 1, cmdfil, cmdfil_len, rest, 512);
         }
 
         //
         // Get input file name from command line if it is present.
         // Flag CMLINP is declared in the include file.
         //
-        if (_SpiceLib.POS(line, 512, _text + 6744 /* " -input " */, 8, Arg(&_i1, 1)) == 0)
+        if (_SpiceLib.POS(line, 512, __text + 6744 /* " -input " */, 8, Arg(&__i1, 1)) == 0)
         {
-            Assign(inpfn, inpfn_len, _text + 784 /* " " */, 1);
+            Assign(inpfn, inpfn_len, __text + 784 /* " " */, 1);
         }
         else
         {
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6760 /* CMLINP = "-input" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6760 /* CMLINP = "-input" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6760 /* CMLINP = "-input" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6760 /* CMLINP = "-input" */, 6)) + 1, inpfn, inpfn_len, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, __text + 6760 /* CMLINP = "-input" */, 6, Arg(&__i1, 1)) + _SpiceLib.NBLEN(__text + 6760 /* CMLINP = "-input" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, __text + 6760 /* CMLINP = "-input" */, 6, Arg(&__i1, 1)) + _SpiceLib.NBLEN(__text + 6760 /* CMLINP = "-input" */, 6)) + 1, inpfn, inpfn_len, rest, 512);
         }
 
         //
         // Get output file name from command line if it is present. Flag
         // CMLOUT declared in the include file.
         //
-        if (_SpiceLib.POS(line, 512, _text + 6768 /* " -output " */, 9, Arg(&_i1, 1)) == 0)
+        if (_SpiceLib.POS(line, 512, __text + 6768 /* " -output " */, 9, Arg(&__i1, 1)) == 0)
         {
-            Assign(outfn, outfn_len, _text + 784 /* " " */, 1);
+            Assign(outfn, outfn_len, __text + 784 /* " " */, 1);
         }
         else
         {
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6784 /* CMLOUT = "-output" */, 7, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6784 /* CMLOUT = "-output" */, 7)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6784 /* CMLOUT = "-output" */, 7, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6784 /* CMLOUT = "-output" */, 7)) + 1, outfn, outfn_len, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, __text + 6784 /* CMLOUT = "-output" */, 7, Arg(&__i1, 1)) + _SpiceLib.NBLEN(__text + 6784 /* CMLOUT = "-output" */, 7)) - 1, 512 - (_SpiceLib.POS(line, 512, __text + 6784 /* CMLOUT = "-output" */, 7, Arg(&__i1, 1)) + _SpiceLib.NBLEN(__text + 6784 /* CMLOUT = "-output" */, 7)) + 1, outfn, outfn_len, rest, 512);
         }
 
         //
@@ -873,7 +873,7 @@ public unsafe partial class MkSpkMain
         // an existing output file was requested. CMLAPP is declared in
         // the include file.
         //
-        if (_SpiceLib.POS(line, 512, _text + 6792 /* " -append " */, 9, Arg(&_i1, 1)) != 0)
+        if (_SpiceLib.POS(line, 512, __text + 6792 /* " -append " */, 9, Arg(&__i1, 1)) != 0)
         {
             *appflg = 1;
         }
@@ -882,7 +882,7 @@ public unsafe partial class MkSpkMain
             *appflg = 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 600 /* "CMLARG" */, 6);
+        _SpiceLib.CHKOUT(__text + 600 /* "CMLARG" */, 6);
 
         return;
     }
@@ -891,14 +891,14 @@ public unsafe partial class MkSpkMain
     private void _CMLARG_scoped(byte* cmdfil, int cmdfil_len, byte* inpfn, int inpfn_len, byte* outfn, int outfn_len, int* appflg)
     {
         // CMLARG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CMLARG_core(cmdfil, cmdfil_len, inpfn, inpfn_len, outfn, outfn_len, appflg);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

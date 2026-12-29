@@ -767,34 +767,34 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* arch = _locals + 96;
-        byte* kertyp = _locals + 176;
-        double* dc = (double*)_locals;
-        double* dctol = (double*)(_locals + 16);
-        double* descr = (double*)(_locals + 32);
+        byte* arch = __locals + 96;
+        byte* kertyp = __locals + 176;
+        double* dc = (double*)__locals;
+        double* dctol = (double*)(__locals + 16);
+        double* descr = (double*)(__locals + 32);
         double et = 0;
         int clkid = 0;
         int dtype = 0;
         int handle = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 72);
+        int* ic = (int*)(__locals + 72);
         int segbeg = 0;
         int segend = 0;
         int avok = 0;
         int found = 0;
         int istdb = 0;
         int seglvl = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int idcode_value = *idcode;
         int needav_value = *needav;
@@ -808,18 +808,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 7112 /* "CKCOV" */, 5);
+        _CHKIN_core(__text + 7112 /* "CKCOV" */, 5);
 
         //
         // Check tolerance value.
         //
         if (tol_value < 0.0)
         {
-            SETMSG(_text + 7120 /* "Tolerance must be non-negative; actual value was #." */, 51);
-            _ERRDP_core(_text + 992 /* "#" */, 1, tol);
+            SETMSG(__text + 7120 /* "Tolerance must be non-negative; actual value was #." */, 51);
+            _ERRDP_core(__text + 992 /* "#" */, 1, tol);
             tol_value = *tol;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
             return;
         }
 
@@ -827,19 +827,19 @@ public unsafe partial class SpiceLib
         // Use a logical flag to indicate whether this is a segment-level
         // coverage description.
         //
-        seglvl = EQSTR(level, level_len, _text + 7200 /* KWSEG = "SEGMENT" */, 7) ? 1 : 0;
+        seglvl = EQSTR(level, level_len, __text + 7200 /* KWSEG = "SEGMENT" */, 7) ? 1 : 0;
 
         //
         // Check coverage level keyword.
         //
-        if (!(seglvl != 0 || EQSTR(level, level_len, _text + 7208 /* KWINTV = "INTERVAL" */, 8)))
+        if (!(seglvl != 0 || EQSTR(level, level_len, __text + 7208 /* KWINTV = "INTERVAL" */, 8)))
         {
-            SETMSG(_text + 7224 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 7200 /* KWSEG = "SEGMENT" */, 7);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 7208 /* KWINTV = "INTERVAL" */, 8);
-            _ERRCH_core(_text + 992 /* "#" */, 1, level, level_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+            SETMSG(__text + 7224 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 7200 /* KWSEG = "SEGMENT" */, 7);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 7208 /* KWINTV = "INTERVAL" */, 8);
+            _ERRCH_core(__text + 992 /* "#" */, 1, level, level_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
             return;
         }
 
@@ -850,54 +850,54 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+            _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
             return;
         }
 
-        if (IsEqual(arch, 80, _text + 7312 /* "XFR" */, 3))
+        if (IsEqual(arch, 80, __text + 7312 /* "XFR" */, 3))
         {
-            SETMSG(_text + 7320 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  If the input file is an CK file in transfer format, run TOBIN on the file to convert it to binary format." */, 205);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ckfnm, ckfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, 80);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+            SETMSG(__text + 7320 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  If the input file is an CK file in transfer format, run TOBIN on the file to convert it to binary format." */, 205);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ckfnm, ckfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, 80);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
             return;
         }
-        else if (!IsEqual(arch, 80, _text + 7552 /* "DAF" */, 3))
+        else if (!IsEqual(arch, 80, __text + 7552 /* "DAF" */, 3))
         {
-            SETMSG(_text + 7560 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  Binary CK files have DAF architecture.  If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 340);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ckfnm, ckfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, 80);
-            SIGERR(_text + 7904 /* "SPICE(INVALIDARCHTYPE)" */, 22);
-            _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+            SETMSG(__text + 7560 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  Binary CK files have DAF architecture.  If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 340);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ckfnm, ckfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, 80);
+            SIGERR(__text + 7904 /* "SPICE(INVALIDARCHTYPE)" */, 22);
+            _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
             return;
         }
-        else if (!IsEqual(kertyp, 80, _text + 7928 /* "CK" */, 2))
+        else if (!IsEqual(kertyp, 80, __text + 7928 /* "CK" */, 2))
         {
-            SETMSG(_text + 7936 /* "Input file # has file type #. The file must be a binary CK file to be readable by this routine. If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 296);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ckfnm, ckfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kertyp, 80);
-            SIGERR(_text + 8240 /* "SPICE(INVALIDFILETYPE)" */, 22);
-            _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+            SETMSG(__text + 7936 /* "Input file # has file type #. The file must be a binary CK file to be readable by this routine. If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 296);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ckfnm, ckfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kertyp, 80);
+            SIGERR(__text + 8240 /* "SPICE(INVALIDFILETYPE)" */, 22);
+            _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
             return;
         }
 
         //
         // Set a logical flag indicating whether the time system is SCLK.
         //
-        istdb = EQSTR(timsys, timsys_len, _text + 8264 /* "TDB" */, 3) ? 1 : 0;
+        istdb = EQSTR(timsys, timsys_len, __text + 8264 /* "TDB" */, 3) ? 1 : 0;
 
         //
         // Check time system.
         //
         if (!(istdb != 0))
         {
-            if (!EQSTR(timsys, timsys_len, _text + 208 /* "SCLK" */, 4))
+            if (!EQSTR(timsys, timsys_len, __text + 208 /* "SCLK" */, 4))
             {
-                SETMSG(_text + 8272 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
-                _ERRCH_core(_text + 992 /* "#" */, 1, timsys, timsys_len);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+                SETMSG(__text + 8272 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
+                _ERRCH_core(__text + 992 /* "#" */, 1, timsys, timsys_len);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
                 return;
             }
         }
@@ -908,12 +908,12 @@ public unsafe partial class SpiceLib
         //
         if (istdb != 0)
         {
-            CKMETA(idcode, _text + 208 /* "SCLK" */, 4, &clkid);
+            CKMETA(idcode, __text + 208 /* "SCLK" */, 4, &clkid);
             idcode_value = *idcode;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+                _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
                 return;
             }
         }
@@ -925,7 +925,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+            _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
             return;
         }
 
@@ -959,7 +959,7 @@ public unsafe partial class SpiceLib
             // Fetch and unpack the segment descriptor.
             //
             DAFGS(descr);
-            _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+            _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
             //
             // Let AVOK indicate whether the segment satisfies the
@@ -1050,10 +1050,10 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        SETMSG(_text + 8360 /* "Supported CK data types are 1, 2, 3, 4, 5.  Data type of segment: #. This problem may indicate that you need to update your SPICE Toolkit." */, 138);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-                        SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+                        SETMSG(__text + 8360 /* "Supported CK data types are 1, 2, 3, 4, 5.  Data type of segment: #. This problem may indicate that you need to update your SPICE Toolkit." */, 138);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+                        SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                        _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
                         return;
                     }
                 }
@@ -1063,7 +1063,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+                _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
                 return;
             }
         }
@@ -1077,7 +1077,7 @@ public unsafe partial class SpiceLib
         //
         DAFCLS(&handle);
 
-        _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);
+        _CHKOUT_core(__text + 7112 /* "CKCOV" */, 5);
         return;
     }
 
@@ -1085,14 +1085,14 @@ public unsafe partial class SpiceLib
     private void _CKCOV_scoped(byte* ckfnm, int ckfnm_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
         // CKCOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKCOV_core(ckfnm, ckfnm_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -75,14 +75,14 @@ public unsafe partial class InspektMain
     // What FMTDP does, reached from its entry and from the cores of the project that call it.
     internal void _FMTDP_core(double* dpval, byte* format, int format_len, byte* @string, int string_len)
     {
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 64176;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 64176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[136];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int outlen = 0;
         int i = 0;
 
@@ -95,7 +95,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 2976 /* "FMTDP" */, 5);
+            _SpiceLib.CHKIN(__text + 2976 /* "FMTDP" */, 5);
         }
 
         _SpiceLib.DPFMT(dpval, format, format_len, tmpstr, 132);
@@ -105,8 +105,8 @@ public unsafe partial class InspektMain
 
         if (_SpiceLib.RTRIM(tmpstr, 132) > outlen)
         {
-            int _last1 = outlen;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = outlen;
+            for (i = 1; i <= __last1; i += 1)
             {
                 *(@string + i - 1) = (byte)'*';
             }
@@ -116,7 +116,7 @@ public unsafe partial class InspektMain
             Assign(@string, string_len, tmpstr, 132);
         }
 
-        _SpiceLib.CHKOUT(_text + 2976 /* "FMTDP" */, 5);
+        _SpiceLib.CHKOUT(__text + 2976 /* "FMTDP" */, 5);
         return;
     }
 
@@ -124,14 +124,14 @@ public unsafe partial class InspektMain
     private void _FMTDP_scoped(double* dpval, byte* format, int format_len, byte* @string, int string_len)
     {
         // FMTDP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FMTDP_core(dpval, format, format_len, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

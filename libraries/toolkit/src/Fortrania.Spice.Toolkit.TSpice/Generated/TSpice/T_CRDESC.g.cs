@@ -96,29 +96,29 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int scale = 10000;
-        byte* _locals = _region.Start + 1072;
+        byte* __locals = _region.Start + 1072;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
+        double* dc = (double*)__locals;
         int i = 0;
-        int* ic = (int*)(_locals + 16);
+        int* ic = (int*)(__locals + 16);
         int ni = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int segno_value = *segno;
-        _SpiceLib.CHKIN(_text + 631744 /* "T_CRDESC" */, 8);
+        _SpiceLib.CHKIN(__text + 631744 /* "T_CRDESC" */, 8);
 
-        if (_SpiceLib.EQSTR(type, type_len, _text + 7896 /* "SPK" */, 3))
+        if (_SpiceLib.EQSTR(type, type_len, __text + 7896 /* "SPK" */, 3))
         {
             ni = 6;
         }
-        else if (_SpiceLib.EQSTR(type, type_len, _text + 88960 /* "CK" */, 2))
+        else if (_SpiceLib.EQSTR(type, type_len, __text + 88960 /* "CK" */, 2))
         {
             ni = 6;
         }
@@ -128,17 +128,17 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.CLEARI(&ni, ic);
-        _SpiceLib.CLEARD(Arg(&_i1, nd), dc);
+        _SpiceLib.CLEARD(Arg(&__i1, nd), dc);
 
         ic[0] = *body;
 
-        int _last1 = ni;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = ni;
+        for (i = 2; i <= __last1; i += 1)
         {
             ic[i - 1] = scale * segno_value + i;
         }
 
-        if (_SpiceLib.EQSTR(type, type_len, _text + 88960 /* "CK" */, 2))
+        if (_SpiceLib.EQSTR(type, type_len, __text + 88960 /* "CK" */, 2))
         {
             ic[3] = 1;
         }
@@ -146,23 +146,23 @@ public unsafe partial class TSpiceMain
         dc[0] = *start;
         dc[1] = *stop;
 
-        _SpiceLib.DAFPS(Arg(&_i1, nd), &ni, dc, ic, descr);
+        _SpiceLib.DAFPS(Arg(&__i1, nd), &ni, dc, ic, descr);
 
-        _SpiceLib.CHKOUT(_text + 631744 /* "T_CRDESC" */, 8);
+        _SpiceLib.CHKOUT(__text + 631744 /* "T_CRDESC" */, 8);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CRDESC_scoped(byte* type, int type_len, int* segno, int* body, double* start, double* stop, double* descr)
     {
         // T_CRDESC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CRDESC_core(type, type_len, segno, body, start, stop, descr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

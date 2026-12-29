@@ -609,17 +609,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1344;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1344;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[208];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[208];
+            __locals = __onStack;
         }
-        byte* type = _locals + 80;
-        byte* modify = _locals + 85;
-        byte* pictur = _locals + 125;
-        double* tvec = (double*)_locals;
+        byte* type = __locals + 80;
+        byte* modify = __locals + 85;
+        byte* pictur = __locals + 125;
+        double* tvec = (double*)__locals;
         int day = 0;
         int month = 0;
         int ntvec = 0;
@@ -631,13 +631,13 @@ public unsafe partial class SpiceLib
         int ok = 0;
         int succes = 0;
         int yabbrv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // All the work of taking apart the string is handled
         // by TPARTV.
         //
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         succes = 1;
 
         TPARTV(@string, string_len, tvec, &ntvec, type, 5, modify, 8, &mods, &yabbrv, &succes, pictur, 80, errmsg, errmsg_len);
@@ -653,26 +653,26 @@ public unsafe partial class SpiceLib
         //
         if (mods != 0)
         {
-            if (!IsEqual(modify + 4 * 8, 8, _text + 488 /* " " */, 1))
+            if (!IsEqual(modify + 4 * 8, 8, __text + 488 /* " " */, 1))
             {
-                Assign(errmsg, errmsg_len, _text + 143224 /* "TPARSE does not support the specification of a time system in a string.  The time system # was specified. " */, 106);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, modify + 4 * 8, 8, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 143224 /* "TPARSE does not support the specification of a time system in a string.  The time system # was specified. " */, 106);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, modify + 4 * 8, 8, errmsg, errmsg_len);
                 return;
             }
-            else if (!IsEqual(modify + 2 * 8, 8, _text + 488 /* " " */, 1))
+            else if (!IsEqual(modify + 2 * 8, 8, __text + 488 /* " " */, 1))
             {
-                Assign(errmsg, errmsg_len, _text + 143336 /* "TPARSE does not support the specification of a time zone in a time string.  The time zone '#' was specified. " */, 109);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, modify + 2 * 8, 8, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 143336 /* "TPARSE does not support the specification of a time zone in a time string.  The time zone '#' was specified. " */, 109);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, modify + 2 * 8, 8, errmsg, errmsg_len);
                 return;
             }
-            else if (!IsEqual(modify + 3 * 8, 8, _text + 488 /* " " */, 1))
+            else if (!IsEqual(modify + 3 * 8, 8, __text + 488 /* " " */, 1))
             {
-                Assign(errmsg, errmsg_len, _text + 143448 /* "TPARSE does not support the AM/PM conventions for time strings. " */, 64);
+                Assign(errmsg, errmsg_len, __text + 143448 /* "TPARSE does not support the AM/PM conventions for time strings. " */, 64);
                 return;
             }
         }
 
-        if (IsEqual(type, 5, _text + 56096 /* "JD" */, 2))
+        if (IsEqual(type, 5, __text + 56096 /* "JD" */, 2))
         {
             //
             // Nothing to do but convert TVEC(1).
@@ -680,7 +680,7 @@ public unsafe partial class SpiceLib
 
             *sp2000 = (tvec[0] - J2000()) * SPD();
         }
-        else if (IsEqual(type, 5, _text + 56112 /* "YMD" */, 3) || IsEqual(type, 5, _text + 56160 /* "YD" */, 2))
+        else if (IsEqual(type, 5, __text + 56112 /* "YMD" */, 3) || IsEqual(type, 5, __text + 56160 /* "YD" */, 2))
         {
             TCHECK(tvec, type, 5, &mods, modify, 8, &ok, errmsg, errmsg_len);
 
@@ -693,7 +693,7 @@ public unsafe partial class SpiceLib
             // If we have day of year format, we move it into the
             // month-day of month format.
             //
-            if (IsEqual(type, 5, _text + 56160 /* "YD" */, 2))
+            if (IsEqual(type, 5, __text + 56160 /* "YD" */, 2))
             {
                 tvec[5] = tvec[4];
                 tvec[4] = tvec[3];
@@ -712,11 +712,11 @@ public unsafe partial class SpiceLib
             //
             // Fix up the year as needed.
             //
-            if (IsEqual(modify, 8, _text + 56216 /* "B.C." */, 4))
+            if (IsEqual(modify, 8, __text + 56216 /* "B.C." */, 4))
             {
                 year = 1 - year;
             }
-            else if (IsEqual(modify, 8, _text + 56208 /* "A.D." */, 4))
+            else if (IsEqual(modify, 8, __text + 56208 /* "A.D." */, 4))
             {
             }
             else if (year < 100)
@@ -743,7 +743,7 @@ public unsafe partial class SpiceLib
                 adjust = 1;
                 temp = year;
 
-                RMAINI(&temp, Arg(&_i1, 400), &q, &year);
+                RMAINI(&temp, Arg(&__i1, 400), &q, &year);
 
                 year = year + 400;
                 q = q - 1;
@@ -773,9 +773,9 @@ public unsafe partial class SpiceLib
             // error.
             //
 
-            Assign(errmsg, errmsg_len, _text + 143520 /* "The only type of time strings that are handled by TPARSE are 'JD', 'YMD' and 'YD' (year day-of-year).  You've entered a string of the type #. " */, 142);
+            Assign(errmsg, errmsg_len, __text + 143520 /* "The only type of time strings that are handled by TPARSE are 'JD', 'YMD' and 'YD' (year day-of-year).  You've entered a string of the type #. " */, 142);
 
-            REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, type, 5, errmsg, errmsg_len);
+            REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, type, 5, errmsg, errmsg_len);
         }
 
         return;
@@ -785,14 +785,14 @@ public unsafe partial class SpiceLib
     private void _TPARSE_scoped(byte* @string, int string_len, double* sp2000, byte* errmsg, int errmsg_len)
     {
         // TPARSE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TPARSE_core(@string, string_len, sp2000, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -173,71 +173,71 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int buflen = 2;
         const double vtight = 1E-15;
         const double mincos = 1E-15;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1104];
+            __locals = __onStack;
         }
-        byte* borest = _locals + 336;
-        byte* fovfrm = _locals + 432;
-        byte* fovshp = _locals + 464;
-        byte* frame = _locals + 496;
-        byte* instnm = _locals + 528;
-        byte* shape = _locals + 560;
-        byte* spec = _locals + 592;
-        byte* units = _locals + 624;
+        byte* borest = __locals + 336;
+        byte* fovfrm = __locals + 432;
+        byte* fovshp = __locals + 464;
+        byte* frame = __locals + 496;
+        byte* instnm = __locals + 528;
+        byte* shape = __locals + 560;
+        byte* spec = __locals + 592;
+        byte* units = __locals + 624;
         double angle = 0;
-        double* bsight = (double*)_locals;
-        double* bounds = (double*)(_locals + 24);
+        double* bsight = (double*)__locals;
+        double* bounds = (double*)(__locals + 24);
         double crsang = 0;
-        double* fovbs = (double*)(_locals + 144);
-        double* fovbnd = (double*)(_locals + 168);
-        double* refvec = (double*)(_locals + 288);
-        double* tmpvec = (double*)(_locals + 312);
+        double* fovbs = (double*)(__locals + 144);
+        double* fovbnd = (double*)(__locals + 168);
+        double* refvec = (double*)(__locals + 288);
+        double* tmpvec = (double*)(__locals + 312);
         int instid = 0;
         int n = 0;
         int room = 0;
-        byte* kwbore = _locals + 656;
-        byte* kwshap = _locals + 688;
-        byte* kwfram = _locals + 720;
-        byte* kwboun = _locals + 752;
-        byte* kwspec = _locals + 784;
-        byte* kwrvec = _locals + 816;
-        byte* kwrang = _locals + 848;
-        byte* kwaunt = _locals + 880;
-        byte* kwcang = _locals + 912;
-        byte* buffer = _locals + 944;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* kwbore = __locals + 656;
+        byte* kwshap = __locals + 688;
+        byte* kwfram = __locals + 720;
+        byte* kwboun = __locals + 752;
+        byte* kwspec = __locals + 784;
+        byte* kwrvec = __locals + 816;
+        byte* kwrang = __locals + 848;
+        byte* kwaunt = __locals + 880;
+        byte* kwcang = __locals + 912;
+        byte* buffer = __locals + 944;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 190888 /* "F_GETFOV" */, 8);
+        _TestUtil.TOPEN(__text + 190888 /* "F_GETFOV" */, 8);
 
-        Assign(kwboun, 32, _text + 190904 /* "INS-1000_FOV_BOUNDARY" */, 21);
-        Assign(kwbore, 32, _text + 190928 /* "INS-1000_BORESIGHT" */, 18);
-        Assign(kwshap, 32, _text + 190952 /* "INS-1000_FOV_SHAPE" */, 18);
-        Assign(kwfram, 32, _text + 190976 /* "INS-1000_FOV_FRAME" */, 18);
-        Assign(kwspec, 32, _text + 191000 /* "INS-1000_FOV_CLASS_SPEC" */, 23);
-        Assign(kwrvec, 32, _text + 191024 /* "INS-1000_FOV_REF_VECTOR" */, 23);
-        Assign(kwrang, 32, _text + 191048 /* "INS-1000_FOV_REF_ANGLE" */, 22);
-        Assign(kwaunt, 32, _text + 191072 /* "INS-1000_FOV_ANGLE_UNITS" */, 24);
-        Assign(kwcang, 32, _text + 191104 /* "INS-1000_FOV_CROSS_ANGLE" */, 24);
+        Assign(kwboun, 32, __text + 190904 /* "INS-1000_FOV_BOUNDARY" */, 21);
+        Assign(kwbore, 32, __text + 190928 /* "INS-1000_BORESIGHT" */, 18);
+        Assign(kwshap, 32, __text + 190952 /* "INS-1000_FOV_SHAPE" */, 18);
+        Assign(kwfram, 32, __text + 190976 /* "INS-1000_FOV_FRAME" */, 18);
+        Assign(kwspec, 32, __text + 191000 /* "INS-1000_FOV_CLASS_SPEC" */, 23);
+        Assign(kwrvec, 32, __text + 191024 /* "INS-1000_FOV_REF_VECTOR" */, 23);
+        Assign(kwrang, 32, __text + 191048 /* "INS-1000_FOV_REF_ANGLE" */, 22);
+        Assign(kwaunt, 32, __text + 191072 /* "INS-1000_FOV_ANGLE_UNITS" */, 24);
+        Assign(kwcang, 32, __text + 191104 /* "INS-1000_FOV_CROSS_ANGLE" */, 24);
 
         room = 3;
         instid = -1000;
 
-        Assign(shape, 32, _text + 191136 /* "POLYGON" */, 7);
-        Assign(frame, 32, _text + 191144 /* "CKERNEL" */, 7);
-        Assign(instnm, 32, _text + 191152 /* "CINSTR" */, 6);
-        Assign(units, 32, _text + 102112 /* "DEGREES" */, 7);
+        Assign(shape, 32, __text + 191136 /* "POLYGON" */, 7);
+        Assign(frame, 32, __text + 191144 /* "CKERNEL" */, 7);
+        Assign(instnm, 32, __text + 191152 /* "CINSTR" */, 6);
+        Assign(units, 32, __text + 102112 /* "DEGREES" */, 7);
 
         bounds[0] = 1.0;
         bounds[1] = 1.0;
@@ -271,10 +271,10 @@ public unsafe partial class TSpiceMain
         crsang = 60.0;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
-        _SpiceLib.PCPOOL(_text + 191160 /* "INS-1001_FOV_FRAME" */, 18, Arg(&_i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
+        _SpiceLib.PCPOOL(__text + 191160 /* "INS-1001_FOV_FRAME" */, 18, Arg(&__i1, 1), frame, 32);
 
         //
         // *****************************************************************
@@ -285,22 +285,22 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 191184 /* "Check that an exception is signaled if the name of the instrument can not be translated to its NAIF ID code -- check GETFVN." */, 124);
+        _TestUtil.TCASE(__text + 191184 /* "Check that an exception is signaled if the name of the instrument can not be translated to its NAIF ID code -- check GETFVN." */, 124);
 
         _SpiceLib.GETFVN(instnm, 32, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 191312 /* "Check that an exception is signaled if the frame of the instrument has not been stored in the kernel pool -- check GETFVN." */, 122);
+        _TestUtil.TCASE(__text + 191312 /* "Check that an exception is signaled if the frame of the instrument has not been stored in the kernel pool -- check GETFVN." */, 122);
 
-        Assign(buffer, 80, _text + 191440 /* "NAIF_BODY_CODE += -1000" */, 23);
-        Assign(buffer + 1 * 80, 80, _text + 191464 /* "NAIF_BODY_NAME += 'CINSTR'" */, 26);
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, buflen));
+        Assign(buffer, 80, __text + 191440 /* "NAIF_BODY_CODE += -1000" */, 23);
+        Assign(buffer + 1 * 80, 80, __text + 191464 /* "NAIF_BODY_NAME += 'CINSTR'" */, 26);
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, buflen));
 
         _SpiceLib.GETFVN(instnm, 32, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 191496 /* "SPICE(FRAMEMISSING)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 191496 /* "SPICE(FRAMEMISSING)" */, 19, ok);
 
         //
         // *****************************************************************
@@ -311,129 +311,129 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 191520 /* "Check that an exception is signaled if the frame of the instrument has not been stored in the kernel pool -- check GETFOV" */, 121);
+        _TestUtil.TCASE(__text + 191520 /* "Check that an exception is signaled if the frame of the instrument has not been stored in the kernel pool -- check GETFOV" */, 121);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 191496 /* "SPICE(FRAMEMISSING)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 191496 /* "SPICE(FRAMEMISSING)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 191648 /* "Check that an exception is signaled if the shape of the instrument field of view is not in the kernel pool." */, 107);
+        _TestUtil.TCASE(__text + 191648 /* "Check that an exception is signaled if the shape of the instrument field of view is not in the kernel pool." */, 107);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(_text + 191760 /* "INS-1001_FOV_SHAPE" */, 18, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(__text + 191760 /* "INS-1001_FOV_SHAPE" */, 18, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 191784 /* "Check that an exception is signaled if the shape specified is not one of the known shapes." */, 90);
+        _TestUtil.TCASE(__text + 191784 /* "Check that an exception is signaled if the shape specified is not one of the known shapes." */, 90);
 
-        Assign(shape, 32, _text + 191880 /* "SQUARE" */, 6);
+        Assign(shape, 32, __text + 191880 /* "SQUARE" */, 6);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 191888 /* "SPICE(SHAPENOTSUPPORTED)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 191888 /* "SPICE(SHAPENOTSUPPORTED)" */, 24, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 191920 /* "Check that an exception is signaled if the boresight information has not been stored in the kernel pool." */, 104);
+        _TestUtil.TCASE(__text + 191920 /* "Check that an exception is signaled if the boresight information has not been stored in the kernel pool." */, 104);
 
-        Assign(shape, 32, _text + 191136 /* "POLYGON" */, 7);
-        Assign(kwbore, 32, _text + 192032 /* "INS-1001_BORESIGHT" */, 18);
+        Assign(shape, 32, __text + 191136 /* "POLYGON" */, 7);
+        Assign(kwbore, 32, __text + 192032 /* "INS-1001_BORESIGHT" */, 18);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192056 /* "SPICE(BORESIGHTMISSING)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192056 /* "SPICE(BORESIGHTMISSING)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192080 /* "Check that an exception is signaled if the boresight is not a 3-vector." */, 71);
+        _TestUtil.TCASE(__text + 192080 /* "Check that an exception is signaled if the boresight is not a 3-vector." */, 71);
 
-        Assign(kwbore, 32, _text + 190928 /* "INS-1000_BORESIGHT" */, 18);
+        Assign(kwbore, 32, __text + 190928 /* "INS-1000_BORESIGHT" */, 18);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 2), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 2), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192152 /* "SPICE(BADBORESIGHTSPEC)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192152 /* "SPICE(BADBORESIGHTSPEC)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192176 /* "Check that an exception is signaled if the boresight is not a numeric 3-vector." */, 79);
+        _TestUtil.TCASE(__text + 192176 /* "Check that an exception is signaled if the boresight is not a numeric 3-vector." */, 79);
 
-        Assign(kwbore, 32, _text + 190928 /* "INS-1000_BORESIGHT" */, 18);
-        Assign(borest, 32, _text + 1832 /* "A" */, 1);
-        Assign(borest + 1 * 32, 32, _text + 11960 /* "B" */, 1);
-        Assign(borest + 2 * 32, 32, _text + 3416 /* "C" */, 1);
+        Assign(kwbore, 32, __text + 190928 /* "INS-1000_BORESIGHT" */, 18);
+        Assign(borest, 32, __text + 1832 /* "A" */, 1);
+        Assign(borest + 1 * 32, 32, __text + 11960 /* "B" */, 1);
+        Assign(borest + 2 * 32, 32, __text + 3416 /* "C" */, 1);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PCPOOL(kwbore, 32, Arg(&_i1, 3), borest, 32);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PCPOOL(kwbore, 32, Arg(&__i1, 3), borest, 32);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192152 /* "SPICE(BADBORESIGHTSPEC)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192152 /* "SPICE(BADBORESIGHTSPEC)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192256 /* "Check that an exception is signaled if the boresight is the zero vector." */, 72);
+        _TestUtil.TCASE(__text + 192256 /* "Check that an exception is signaled if the boresight is the zero vector." */, 72);
 
-        Assign(kwbore, 32, _text + 190928 /* "INS-1000_BORESIGHT" */, 18);
+        Assign(kwbore, 32, __text + 190928 /* "INS-1000_BORESIGHT" */, 18);
 
         tmpvec[0] = 0.0;
         tmpvec[1] = 0.0;
         tmpvec[2] = 0.0;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), tmpvec);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), tmpvec);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
-        _SpiceLib.GETFOV(&instid, Arg(&_i1, 4), fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192336 /* "SPICE(ZEROBORESIGHT)" */, 20, ok);
+        _SpiceLib.GETFOV(&instid, Arg(&__i1, 4), fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192336 /* "SPICE(ZEROBORESIGHT)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192360 /* "Check that an exception is signaled if the FOV class specification is not supported." */, 84);
+        _TestUtil.TCASE(__text + 192360 /* "Check that an exception is signaled if the FOV class specification is not supported." */, 84);
 
-        Assign(spec, 32, _text + 192448 /* "UNKNOWN_SPEC" */, 12);
+        Assign(spec, 32, __text + 192448 /* "UNKNOWN_SPEC" */, 12);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192464 /* "SPICE(UNSUPPORTEDSPEC)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192464 /* "SPICE(UNSUPPORTEDSPEC)" */, 22, ok);
 
         //
         // The following test cases cover the 'CORNERS' specification of
@@ -443,113 +443,113 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192488 /* "Check that an exception is signaled if the boundary vectors of the field of view have not been stored in the kernel pool " */, 121);
+        _TestUtil.TCASE(__text + 192488 /* "Check that an exception is signaled if the boundary vectors of the field of view have not been stored in the kernel pool " */, 121);
 
-        Assign(kwboun, 32, _text + 192616 /* "INS-1001_FOV_BOUNDARY" */, 21);
+        Assign(kwboun, 32, __text + 192616 /* "INS-1001_FOV_BOUNDARY" */, 21);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192640 /* "SPICE(BOUNDARYMISSING)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192640 /* "SPICE(BOUNDARYMISSING)" */, 22, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192664 /* "Check that an exception is signaled if there are too many vectors in the array of corner vectors." */, 97);
+        _TestUtil.TCASE(__text + 192664 /* "Check that an exception is signaled if there are too many vectors in the array of corner vectors." */, 97);
 
-        Assign(kwboun, 32, _text + 190904 /* "INS-1000_FOV_BOUNDARY" */, 21);
+        Assign(kwboun, 32, __text + 190904 /* "INS-1000_FOV_BOUNDARY" */, 21);
         room = 2;
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192792 /* "Check that an exception is signaled if the size of the array of boundary numbers is not a multiple of 3." */, 104);
+        _TestUtil.TCASE(__text + 192792 /* "Check that an exception is signaled if the size of the array of boundary numbers is not a multiple of 3." */, 104);
 
         room = 4;
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 11), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 11), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 192928 /* "Check that an exception is signaled if the number of boundary vectors for a circular field of view is not 1." */, 108);
+        _TestUtil.TCASE(__text + 192928 /* "Check that an exception is signaled if the number of boundary vectors for a circular field of view is not 1." */, 108);
 
-        Assign(shape, 32, _text + 193040 /* "CIRCLE" */, 6);
+        Assign(shape, 32, __text + 193040 /* "CIRCLE" */, 6);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 9), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 9), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193048 /* "Check that an exception is signaled if the number of boundary vectors for a elliptical field of view is not 2." */, 110);
+        _TestUtil.TCASE(__text + 193048 /* "Check that an exception is signaled if the number of boundary vectors for a elliptical field of view is not 2." */, 110);
 
-        Assign(shape, 32, _text + 179040 /* "ELLIPSE" */, 7);
+        Assign(shape, 32, __text + 179040 /* "ELLIPSE" */, 7);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 9), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 9), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193160 /* "Check that an exception is signaled if the number of boundary vectors for a rectangular field of view is not 4." */, 111);
+        _TestUtil.TCASE(__text + 193160 /* "Check that an exception is signaled if the number of boundary vectors for a rectangular field of view is not 4." */, 111);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 9), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 9), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193288 /* "Check that an exception is signaled if the number of boundary vectors for a polygonal field of view is not at least 3." */, 118);
+        _TestUtil.TCASE(__text + 193288 /* "Check that an exception is signaled if the number of boundary vectors for a polygonal field of view is not at least 3." */, 118);
 
-        Assign(shape, 32, _text + 191136 /* "POLYGON" */, 7);
+        Assign(shape, 32, __text + 191136 /* "POLYGON" */, 7);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 6), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 6), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
 
         //
         // The following test cases cover the 'ANGLES' specification of
@@ -557,314 +557,314 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193408 /* "Check that an exception is signaled if the shape specified is not one of the supported shapes for the ANGLES specification." */, 123);
+        _TestUtil.TCASE(__text + 193408 /* "Check that an exception is signaled if the shape specified is not one of the supported shapes for the ANGLES specification." */, 123);
 
-        Assign(spec, 32, _text + 193536 /* "ANGLES" */, 6);
-        Assign(shape, 32, _text + 191136 /* "POLYGON" */, 7);
+        Assign(spec, 32, __text + 193536 /* "ANGLES" */, 6);
+        Assign(shape, 32, __text + 191136 /* "POLYGON" */, 7);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 191888 /* "SPICE(SHAPENOTSUPPORTED)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 191888 /* "SPICE(SHAPENOTSUPPORTED)" */, 24, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193544 /* "Check that an exception is signaled if the FOV reference vector information has not been stored in the kernel pool." */, 115);
+        _TestUtil.TCASE(__text + 193544 /* "Check that an exception is signaled if the FOV reference vector information has not been stored in the kernel pool." */, 115);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
-        Assign(kwrvec, 32, _text + 193664 /* "INS-1001_FOV_REF_VECTOR" */, 23);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
+        Assign(kwrvec, 32, __text + 193664 /* "INS-1001_FOV_REF_VECTOR" */, 23);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 193688 /* "SPICE(REFVECTORMISSING)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 193688 /* "SPICE(REFVECTORMISSING)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193712 /* "Check that an exception is signaled if the FOV reference vector is not a 3-vector." */, 82);
+        _TestUtil.TCASE(__text + 193712 /* "Check that an exception is signaled if the FOV reference vector is not a 3-vector." */, 82);
 
-        Assign(kwrvec, 32, _text + 191024 /* "INS-1000_FOV_REF_VECTOR" */, 23);
+        Assign(kwrvec, 32, __text + 191024 /* "INS-1000_FOV_REF_VECTOR" */, 23);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 2), refvec);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 2), refvec);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 193800 /* "SPICE(BADREFVECTORSPEC)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 193800 /* "SPICE(BADREFVECTORSPEC)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193824 /* "Check that an exception is signaled if the FOV reference vector is not a numeric 3-vector." */, 90);
-        Assign(borest, 32, _text + 1832 /* "A" */, 1);
-        Assign(borest + 1 * 32, 32, _text + 11960 /* "B" */, 1);
-        Assign(borest + 2 * 32, 32, _text + 3416 /* "C" */, 1);
+        _TestUtil.TCASE(__text + 193824 /* "Check that an exception is signaled if the FOV reference vector is not a numeric 3-vector." */, 90);
+        Assign(borest, 32, __text + 1832 /* "A" */, 1);
+        Assign(borest + 1 * 32, 32, __text + 11960 /* "B" */, 1);
+        Assign(borest + 2 * 32, 32, __text + 3416 /* "C" */, 1);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PCPOOL(kwrvec, 32, Arg(&_i1, 3), borest, 32);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PCPOOL(kwrvec, 32, Arg(&__i1, 3), borest, 32);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 193800 /* "SPICE(BADREFVECTORSPEC)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 193800 /* "SPICE(BADREFVECTORSPEC)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 193920 /* "Check that an exception is signaled if the FOV reference vector is parallel to the boresight vector." */, 100);
+        _TestUtil.TCASE(__text + 193920 /* "Check that an exception is signaled if the FOV reference vector is parallel to the boresight vector." */, 100);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), bsight);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), bsight);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 193800 /* "SPICE(BADREFVECTORSPEC)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 193800 /* "SPICE(BADREFVECTORSPEC)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 194024 /* "Check that an exception is signaled if the FOV reference angle has not been stored in the kernel pool." */, 102);
+        _TestUtil.TCASE(__text + 194024 /* "Check that an exception is signaled if the FOV reference angle has not been stored in the kernel pool." */, 102);
 
-        Assign(kwrang, 32, _text + 194128 /* "INS-1001_FOV_REF_ANGLE" */, 22);
+        Assign(kwrang, 32, __text + 194128 /* "INS-1001_FOV_REF_ANGLE" */, 22);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 194152 /* "SPICE(REFANGLEMISSING)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 194152 /* "SPICE(REFANGLEMISSING)" */, 22, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 194176 /* "Check that an exception is signaled if the FOV reference angle units have not been stored in the kernel pool." */, 109);
+        _TestUtil.TCASE(__text + 194176 /* "Check that an exception is signaled if the FOV reference angle units have not been stored in the kernel pool." */, 109);
 
-        Assign(kwrang, 32, _text + 191048 /* "INS-1000_FOV_REF_ANGLE" */, 22);
-        Assign(kwaunt, 32, _text + 194288 /* "INS-1001_FOV_ANGLE_UNITS" */, 24);
+        Assign(kwrang, 32, __text + 191048 /* "INS-1000_FOV_REF_ANGLE" */, 22);
+        Assign(kwaunt, 32, __text + 194288 /* "INS-1001_FOV_ANGLE_UNITS" */, 24);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 194320 /* "SPICE(UNITSMISSING)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 194320 /* "SPICE(UNITSMISSING)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 194344 /* "Check that an exception is signaled if the FOV reference angle units are not recognized by CONVRT." */, 98);
+        _TestUtil.TCASE(__text + 194344 /* "Check that an exception is signaled if the FOV reference angle units are not recognized by CONVRT." */, 98);
 
-        Assign(kwaunt, 32, _text + 191072 /* "INS-1000_FOV_ANGLE_UNITS" */, 24);
-        Assign(units, 32, _text + 117064 /* "UNKNOWN" */, 7);
+        Assign(kwaunt, 32, __text + 191072 /* "INS-1000_FOV_ANGLE_UNITS" */, 24);
+        Assign(units, 32, __text + 117064 /* "UNKNOWN" */, 7);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 102160 /* "SPICE(UNITSNOTREC)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 102160 /* "SPICE(UNITSNOTREC)" */, 18, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 194448 /* "Check that an exception is signaled if the FOV reference angle units are not angular units." */, 91);
+        _TestUtil.TCASE(__text + 194448 /* "Check that an exception is signaled if the FOV reference angle units are not angular units." */, 91);
 
-        Assign(units, 32, _text + 101296 /* "KM" */, 2);
+        Assign(units, 32, __text + 101296 /* "KM" */, 2);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 194544 /* "Check that an exception is signaled if the available room for the boundary corner vectors is not enough for ANGLES/CIRCLE specification." */, 136);
+        _TestUtil.TCASE(__text + 194544 /* "Check that an exception is signaled if the available room for the boundary corner vectors is not enough for ANGLES/CIRCLE specification." */, 136);
 
-        Assign(shape, 32, _text + 193040 /* "CIRCLE" */, 6);
-        Assign(units, 32, _text + 102112 /* "DEGREES" */, 7);
+        Assign(shape, 32, __text + 193040 /* "CIRCLE" */, 6);
+        Assign(units, 32, __text + 102112 /* "DEGREES" */, 7);
         room = 0;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 194688 /* "Check that an exception is signaled if the FOV cross reference angle has not been stored in the kernel pool for ANGLES/ELLIPSE specification." */, 141);
+        _TestUtil.TCASE(__text + 194688 /* "Check that an exception is signaled if the FOV cross reference angle has not been stored in the kernel pool for ANGLES/ELLIPSE specification." */, 141);
 
-        Assign(shape, 32, _text + 179040 /* "ELLIPSE" */, 7);
-        Assign(kwcang, 32, _text + 194832 /* "INS-1001_FOV_CROSS_ANGLE" */, 24);
+        Assign(shape, 32, __text + 179040 /* "ELLIPSE" */, 7);
+        Assign(kwcang, 32, __text + 194832 /* "INS-1001_FOV_CROSS_ANGLE" */, 24);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 194864 /* "SPICE(CROSSANGLEMISSING)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 194864 /* "SPICE(CROSSANGLEMISSING)" */, 24, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 194896 /* "Check that an exception is signaled if the available room for the boundary corner vectors is not enough for ANGLESS/ELLIPSE specification." */, 138);
+        _TestUtil.TCASE(__text + 194896 /* "Check that an exception is signaled if the available room for the boundary corner vectors is not enough for ANGLESS/ELLIPSE specification." */, 138);
 
-        Assign(kwcang, 32, _text + 191104 /* "INS-1000_FOV_CROSS_ANGLE" */, 24);
+        Assign(kwcang, 32, __text + 191104 /* "INS-1000_FOV_CROSS_ANGLE" */, 24);
         room = 1;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195040 /* "Check that an exception is signaled if the FOV cross reference angle has not been stored in the kernel pool for ANGLE/RECTANGLE specification." */, 142);
+        _TestUtil.TCASE(__text + 195040 /* "Check that an exception is signaled if the FOV cross reference angle has not been stored in the kernel pool for ANGLE/RECTANGLE specification." */, 142);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
-        Assign(kwcang, 32, _text + 194832 /* "INS-1001_FOV_CROSS_ANGLE" */, 24);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
+        Assign(kwcang, 32, __text + 194832 /* "INS-1001_FOV_CROSS_ANGLE" */, 24);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 194864 /* "SPICE(CROSSANGLEMISSING)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 194864 /* "SPICE(CROSSANGLEMISSING)" */, 24, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195184 /* "Check that an exception is signaled if the available room for the boundary corner vectors is not enough for ANGLES/RECTANGLE specification." */, 139);
+        _TestUtil.TCASE(__text + 195184 /* "Check that an exception is signaled if the available room for the boundary corner vectors is not enough for ANGLES/RECTANGLE specification." */, 139);
 
-        Assign(kwcang, 32, _text + 191104 /* "INS-1000_FOV_CROSS_ANGLE" */, 24);
+        Assign(kwcang, 32, __text + 191104 /* "INS-1000_FOV_CROSS_ANGLE" */, 24);
         room = 3;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192768 /* "SPICE(BOUNDARYTOOBIG)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195328 /* "Check that an exception is signaled if the FOV definitions for ANGLES/RECTANGLE specification result in a degenerate case due to reference angle being ~90.0 degrees." */, 165);
+        _TestUtil.TCASE(__text + 195328 /* "Check that an exception is signaled if the FOV definitions for ANGLES/RECTANGLE specification result in a degenerate case due to reference angle being ~90.0 degrees." */, 165);
 
         room = 4;
         angle = Math.Acos(9E-16);
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195496 /* "Check that an exception is signaled if the FOV definitions for ANGLES/RECTANGLE specification result in a degenerate case due to cross angle being ~90.0 degrees." */, 161);
+        _TestUtil.TCASE(__text + 195496 /* "Check that an exception is signaled if the FOV definitions for ANGLES/RECTANGLE specification result in a degenerate case due to cross angle being ~90.0 degrees." */, 161);
 
         room = 4;
         angle = 1.0;
         crsang = Math.Acos(9E-16);
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 192904 /* "SPICE(BADBOUNDARY)" */, 18, ok);
 
         //
         // *****************************************************************
@@ -875,54 +875,54 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195664 /* "Check that we can get back a polygonal field of view -- check GETFVN." */, 69);
+        _TestUtil.TCASE(__text + 195664 /* "Check that we can get back a polygonal field of view -- check GETFVN." */, 69);
 
-        Assign(shape, 32, _text + 191136 /* "POLYGON" */, 7);
+        Assign(shape, 32, __text + 191136 /* "POLYGON" */, 7);
         room = 15;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 9), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 9), bounds);
 
-        Assign(buffer, 80, _text + 191440 /* "NAIF_BODY_CODE += -1000" */, 23);
-        Assign(buffer + 1 * 80, 80, _text + 191464 /* "NAIF_BODY_NAME += 'CINSTR'" */, 26);
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, buflen));
+        Assign(buffer, 80, __text + 191440 /* "NAIF_BODY_CODE += -1000" */, 23);
+        Assign(buffer + 1 * 80, 80, __text + 191464 /* "NAIF_BODY_NAME += 'CINSTR'" */, 26);
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, buflen));
 
         _SpiceLib.GETFVN(instnm, 32, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195760 /* "Check that we can get back a elliptical field of view -- check GETFVN." */, 70);
+        _TestUtil.TCASE(__text + 195760 /* "Check that we can get back a elliptical field of view -- check GETFVN." */, 70);
 
-        Assign(shape, 32, _text + 179040 /* "ELLIPSE" */, 7);
+        Assign(shape, 32, __text + 179040 /* "ELLIPSE" */, 7);
         room = 2;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 6), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 6), bounds);
 
-        Assign(buffer, 80, _text + 191440 /* "NAIF_BODY_CODE += -1000" */, 23);
-        Assign(buffer + 1 * 80, 80, _text + 191464 /* "NAIF_BODY_NAME += 'CINSTR'" */, 26);
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, buflen));
+        Assign(buffer, 80, __text + 191440 /* "NAIF_BODY_CODE += -1000" */, 23);
+        Assign(buffer + 1 * 80, 80, __text + 191464 /* "NAIF_BODY_NAME += 'CINSTR'" */, 26);
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, buflen));
 
         _SpiceLib.GETFVN(instnm, 32, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // *****************************************************************
@@ -938,90 +938,90 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195832 /* "Check that we can get back a rectangular field of view." */, 55);
+        _TestUtil.TCASE(__text + 195832 /* "Check that we can get back a rectangular field of view." */, 55);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
         room = 4;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 12), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 12), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 12), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 12), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195888 /* "Check that we can get back a circular field of view." */, 52);
+        _TestUtil.TCASE(__text + 195888 /* "Check that we can get back a circular field of view." */, 52);
 
-        Assign(shape, 32, _text + 193040 /* "CIRCLE" */, 6);
+        Assign(shape, 32, __text + 193040 /* "CIRCLE" */, 6);
         room = 1;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 3), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 3), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 195944 /* "Check that we can get back a elliptical field of view." */, 54);
+        _TestUtil.TCASE(__text + 195944 /* "Check that we can get back a elliptical field of view." */, 54);
 
-        Assign(shape, 32, _text + 179040 /* "ELLIPSE" */, 7);
+        Assign(shape, 32, __text + 179040 /* "ELLIPSE" */, 7);
         room = 2;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 6), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 6), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 196000 /* "Check that we can get back a polygonal field of view." */, 53);
+        _TestUtil.TCASE(__text + 196000 /* "Check that we can get back a polygonal field of view." */, 53);
 
-        Assign(shape, 32, _text + 191136 /* "POLYGON" */, 7);
+        Assign(shape, 32, __text + 191136 /* "POLYGON" */, 7);
         room = 15;
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwboun, 32, Arg(&_i1, 9), bounds);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwboun, 32, Arg(&__i1, 9), bounds);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
 
         //
         // The following test cases cover the 'ANGLES' specification of
@@ -1029,11 +1029,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 196056 /* "Check that we can get back a circular field of view from a CIRCLE/ANGLES specification." */, 87);
+        _TestUtil.TCASE(__text + 196056 /* "Check that we can get back a circular field of view from a CIRCLE/ANGLES specification." */, 87);
 
-        Assign(shape, 32, _text + 193040 /* "CIRCLE" */, 6);
+        Assign(shape, 32, __text + 193040 /* "CIRCLE" */, 6);
         room = 1;
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
         angle = 1.0;
 
         bounds[0] = 0.0;
@@ -1041,30 +1041,30 @@ public unsafe partial class TSpiceMain
         bounds[2] = Math.Cos(angle);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 196144 /* "Check that we can get back a ellipsoidal field of view from a ELLIPSE/ANGLES specification." */, 91);
+        _TestUtil.TCASE(__text + 196144 /* "Check that we can get back a ellipsoidal field of view from a ELLIPSE/ANGLES specification." */, 91);
 
-        Assign(shape, 32, _text + 179040 /* "ELLIPSE" */, 7);
+        Assign(shape, 32, __text + 179040 /* "ELLIPSE" */, 7);
         room = 2;
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
         angle = 1.0;
         crsang = 0.5;
 
@@ -1077,31 +1077,31 @@ public unsafe partial class TSpiceMain
         bounds[5] = Math.Cos(crsang);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 1192 /* "=" */, 1, bounds, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 1192 /* "=" */, 1, bounds, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 196240 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification." */, 93);
+        _TestUtil.TCASE(__text + 196240 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification." */, 93);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
         room = 4;
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
         angle = 0.1;
         crsang = 0.05;
 
@@ -1130,31 +1130,31 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 3432 /* "~" */, 1, bounds, Arg(&_i1, 12), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 3432 /* "~" */, 1, bounds, Arg(&__i1, 12), Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 196336 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification with reference angle with cosines close to MINCOS." */, 143);
+        _TestUtil.TCASE(__text + 196336 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification with reference angle with cosines close to MINCOS." */, 143);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
         room = 4;
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
         angle = _SpiceLib.HALFPI() - mincos;
         crsang = 0.1;
 
@@ -1183,31 +1183,31 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 3432 /* "~" */, 1, bounds, Arg(&_i1, 12), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 3432 /* "~" */, 1, bounds, Arg(&__i1, 12), Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 196480 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification with cross angle with cosines close to MINCOS." */, 139);
+        _TestUtil.TCASE(__text + 196480 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification with cross angle with cosines close to MINCOS." */, 139);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
         room = 4;
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
         angle = 0.2;
         crsang = _SpiceLib.HALFPI() - mincos;
 
@@ -1236,31 +1236,31 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 3432 /* "~" */, 1, bounds, Arg(&_i1, 12), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 3432 /* "~" */, 1, bounds, Arg(&__i1, 12), Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 196624 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification with both reference and cross angle with cosines close to  MINCOS." */, 159);
+        _TestUtil.TCASE(__text + 196624 /* "Check that we can get back a rectangular field of view from a RECTANGLE/ANGLES specification with both reference and cross angle with cosines close to  MINCOS." */, 159);
 
-        Assign(shape, 32, _text + 193272 /* "RECTANGLE" */, 9);
+        Assign(shape, 32, __text + 193272 /* "RECTANGLE" */, 9);
         room = 4;
-        Assign(units, 32, _text + 808 /* "RADIANS" */, 7);
+        Assign(units, 32, __text + 808 /* "RADIANS" */, 7);
         angle = _SpiceLib.HALFPI() - mincos;
         crsang = _SpiceLib.HALFPI() - mincos;
 
@@ -1289,22 +1289,22 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 
         _SpiceLib.CLPOOL();
-        _SpiceLib.PCPOOL(kwfram, 32, Arg(&_i1, 1), frame, 32);
-        _SpiceLib.PCPOOL(kwspec, 32, Arg(&_i1, 1), spec, 32);
-        _SpiceLib.PCPOOL(kwshap, 32, Arg(&_i1, 1), shape, 32);
-        _SpiceLib.PDPOOL(kwbore, 32, Arg(&_i1, 3), bsight);
-        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&_i1, 3), refvec);
-        _SpiceLib.PDPOOL(kwrang, 32, Arg(&_i1, 1), &angle);
-        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&_i1, 1), units, 32);
-        _SpiceLib.PDPOOL(kwcang, 32, Arg(&_i1, 1), &crsang);
+        _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
+        _SpiceLib.PCPOOL(kwspec, 32, Arg(&__i1, 1), spec, 32);
+        _SpiceLib.PCPOOL(kwshap, 32, Arg(&__i1, 1), shape, 32);
+        _SpiceLib.PDPOOL(kwbore, 32, Arg(&__i1, 3), bsight);
+        _SpiceLib.PDPOOL(kwrvec, 32, Arg(&__i1, 3), refvec);
+        _SpiceLib.PDPOOL(kwrang, 32, Arg(&__i1, 1), &angle);
+        _SpiceLib.PCPOOL(kwaunt, 32, Arg(&__i1, 1), units, 32);
+        _SpiceLib.PDPOOL(kwcang, 32, Arg(&__i1, 1), &crsang);
 
         _SpiceLib.GETFOV(&instid, &room, fovshp, 32, fovfrm, 32, fovbs, &n, fovbnd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 195736 /* "SHAPE" */, 5, fovshp, 32, _text + 1192 /* "=" */, 1, shape, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 98024 /* "FRAME" */, 5, fovfrm, 32, _text + 1192 /* "=" */, 1, frame, 32, ok);
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 195744 /* "FOVBS" */, 5, fovbs, _text + 1192 /* "=" */, 1, bsight, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKAD_core(_text + 195752 /* "FOVBND" */, 6, fovbnd, _text + 3432 /* "~" */, 1, bounds, Arg(&_i1, 12), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 195736 /* "SHAPE" */, 5, fovshp, 32, __text + 1192 /* "=" */, 1, shape, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 98024 /* "FRAME" */, 5, fovfrm, 32, __text + 1192 /* "=" */, 1, frame, 32, ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 195744 /* "FOVBS" */, 5, fovbs, __text + 1192 /* "=" */, 1, bsight, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 195752 /* "FOVBND" */, 6, fovbnd, __text + 3432 /* "~" */, 1, bounds, Arg(&__i1, 12), Arg(&__d1, vtight), ok);
 
         //
         // Leave the kernel pool clean.
@@ -1322,14 +1322,14 @@ public unsafe partial class TSpiceMain
     private void _F_GETFOV_scoped(int* ok)
     {
         // F_GETFOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_GETFOV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

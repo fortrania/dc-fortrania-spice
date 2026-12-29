@@ -457,26 +457,26 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 22;
         const int maxpch = 126;
         const int minpch = 32;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 328;
+        byte* __large = _region.Start + 328;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[5616];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[5616];
+            __large = __largeOnStack;
         }
-        byte* combuf = _large;
-        byte* idword = _locals;
-        byte* ifname = _locals + 8;
-        byte* line = _locals + 68;
+        byte* combuf = __large;
+        byte* idword = __locals;
+        byte* ifname = __locals + 8;
+        byte* line = __locals + 68;
         int i = 0;
         int intchr = 0;
         int iostat = 0;
@@ -490,7 +490,7 @@ public unsafe partial class SpiceLib
         int scrlun = 0;
         int eof = 0;
         int more = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -501,18 +501,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 27008 /* "DASACU" */, 6);
+            _CHKIN_core(__text + 27008 /* "DASACU" */, 6);
         }
 
         //
         // Verify that the DAS file attached to HANDLE is opened with write
         // access.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+            _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
             return;
         }
 
@@ -524,7 +524,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+            _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
             return;
         }
 
@@ -535,7 +535,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+            _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
             return;
         }
 
@@ -546,10 +546,10 @@ public unsafe partial class SpiceLib
 
         if (iostat != 0)
         {
-            SETMSG(_text + 27016 /* "Attempt to open a temporary file failed. IOSTAT = #." */, 52);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-            _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+            SETMSG(__text + 27016 /* "Attempt to open a temporary file failed. IOSTAT = #." */, 52);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+            _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
             return;
         }
 
@@ -560,7 +560,7 @@ public unsafe partial class SpiceLib
         // immediately following the line which contains the begin comments
         // marker.
         //
-        Assign(line, 255, _text + 488 /* " " */, 1);
+        Assign(line, 255, __text + 488 /* " " */, 1);
         eof = 0;
         while (!IsEqual(line, 255, begmrk, begmrk_len))
         {
@@ -570,7 +570,7 @@ public unsafe partial class SpiceLib
             if (FAILED())
             {
                 _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                 return;
             }
 
@@ -583,11 +583,11 @@ public unsafe partial class SpiceLib
             if (eof != 0)
             {
                 _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                SETMSG(_text + 27096 /* "The begin comments marker '#' was not found in the comment file '#'." */, 68);
-                _ERRCH_core(_text + 992 /* "#" */, 1, begmrk, begmrk_len);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, comlun);
-                SIGERR(_text + 27168 /* "SPICE(MARKERNOTFOUND)" */, 21);
-                _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                SETMSG(__text + 27096 /* "The begin comments marker '#' was not found in the comment file '#'." */, 68);
+                _ERRCH_core(__text + 992 /* "#" */, 1, begmrk, begmrk_len);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, comlun);
+                SIGERR(__text + 27168 /* "SPICE(MARKERNOTFOUND)" */, 21);
+                _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                 return;
             }
         }
@@ -597,8 +597,8 @@ public unsafe partial class SpiceLib
         // placing them a buffer at a time into the temporary file.
         // We also scan each line for non printing characters.
         //
-        Assign(line, 255, _text + 488 /* " " */, 1);
-        if (IsEqual(endmrk, endmrk_len, _text + 488 /* " " */, 1))
+        Assign(line, 255, __text + 488 /* " " */, 1);
+        if (IsEqual(endmrk, endmrk_len, __text + 488 /* " " */, 1))
         {
             //
             // If the end mark is blank, then we want to go until we hit the
@@ -607,12 +607,12 @@ public unsafe partial class SpiceLib
             while (!(eof != 0))
             {
                 numcom = 0;
-                READLA(comlun, Arg(&_i1, bufsiz), &numcom, combuf, 255, &eof);
+                READLA(comlun, Arg(&__i1, bufsiz), &numcom, combuf, 255, &eof);
 
                 if (FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                    _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                    _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                     return;
                 }
 
@@ -622,16 +622,16 @@ public unsafe partial class SpiceLib
                 //
                 if (numcom > 0)
                 {
-                    int _last1 = numcom;
-                    for (i = 1; i <= _last1; i += 1)
+                    int __last1 = numcom;
+                    for (i = 1; i <= __last1; i += 1)
                     {
                         length = LASTNB(combuf + (i - 1) * 255, 255);
 
                         //
                         // Scan the comment line for non printing characters.
                         //
-                        int _last2 = length;
-                        for (j = 1; j <= _last2; j += 1)
+                        int __last2 = length;
+                        for (j = 1; j <= __last2; j += 1)
                         {
                             //
                             // Check to see that the characters in the buffer
@@ -644,10 +644,10 @@ public unsafe partial class SpiceLib
                             if ((intchr > maxpch) || (intchr < minpch))
                             {
                                 _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                                SETMSG(_text + 27192 /* "A nonprinting character was encountered in the comments. Value: #" */, 65);
-                                _ERRINT_core(_text + 992 /* "#" */, 1, &intchr);
-                                SIGERR(_text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
-                                _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                                SETMSG(__text + 27192 /* "A nonprinting character was encountered in the comments. Value: #" */, 65);
+                                _ERRINT_core(__text + 992 /* "#" */, 1, &intchr);
+                                SIGERR(__text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                                _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                                 return;
                             }
                         }
@@ -662,7 +662,7 @@ public unsafe partial class SpiceLib
                 if (FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                    _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                    _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                     return;
                 }
             }
@@ -678,12 +678,12 @@ public unsafe partial class SpiceLib
             while (more != 0)
             {
                 numcom = 0;
-                READLA(comlun, Arg(&_i1, bufsiz), &numcom, combuf, 255, &eof);
+                READLA(comlun, Arg(&__i1, bufsiz), &numcom, combuf, 255, &eof);
 
                 if (FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                    _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                    _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                     return;
                 }
 
@@ -717,16 +717,16 @@ public unsafe partial class SpiceLib
                 //
                 if (numcom > 0)
                 {
-                    int _last3 = numcom;
-                    for (i = 1; i <= _last3; i += 1)
+                    int __last3 = numcom;
+                    for (i = 1; i <= __last3; i += 1)
                     {
                         length = LASTNB(combuf + (i - 1) * 255, 255);
 
                         //
                         // Scan the comment line for non printinig characters.
                         //
-                        int _last4 = length;
-                        for (j = 1; j <= _last4; j += 1)
+                        int __last4 = length;
+                        for (j = 1; j <= __last4; j += 1)
                         {
                             //
                             // Check to see that the characters in the buffer
@@ -739,10 +739,10 @@ public unsafe partial class SpiceLib
                             if ((intchr > maxpch) || (intchr < minpch))
                             {
                                 _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                                SETMSG(_text + 19752 /* "A nonprinting character was encountered in the comment buffer. Value: #" */, 71);
-                                _ERRINT_core(_text + 992 /* "#" */, 1, &intchr);
-                                SIGERR(_text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
-                                _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                                SETMSG(__text + 19752 /* "A nonprinting character was encountered in the comment buffer. Value: #" */, 71);
+                                _ERRINT_core(__text + 992 /* "#" */, 1, &intchr);
+                                SIGERR(__text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                                _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                                 return;
                             }
                         }
@@ -757,7 +757,7 @@ public unsafe partial class SpiceLib
                 if (FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                    _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                    _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                     return;
                 }
 
@@ -770,11 +770,11 @@ public unsafe partial class SpiceLib
                 if (more != 0 && eof != 0)
                 {
                     _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                    SETMSG(_text + 27264 /* "The end comments marker '#' was not found in the comment file '#'." */, 66);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, endmrk, endmrk_len);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, comlun);
-                    SIGERR(_text + 27168 /* "SPICE(MARKERNOTFOUND)" */, 21);
-                    _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                    SETMSG(__text + 27264 /* "The end comments marker '#' was not found in the comment file '#'." */, 66);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, endmrk, endmrk_len);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, comlun);
+                    SIGERR(__text + 27168 /* "SPICE(MARKERNOTFOUND)" */, 21);
+                    _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                     return;
                 }
             }
@@ -792,12 +792,12 @@ public unsafe partial class SpiceLib
         //
         if (*insbln != 0 && (ncomc > 0))
         {
-            _DASAC_core(handle, Arg(&_i1, 1), _text + 488 /* " " */, 1);
+            _DASAC_core(handle, Arg(&__i1, 1), __text + 488 /* " " */, 1);
 
             if (FAILED())
             {
                 _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                 return;
             }
         }
@@ -820,7 +820,7 @@ public unsafe partial class SpiceLib
             //
             // Read in a buffer of comment lines.
             //
-            READLA(&scrlun, Arg(&_i1, bufsiz), &numcom, combuf, 255, &eof);
+            READLA(&scrlun, Arg(&__i1, bufsiz), &numcom, combuf, 255, &eof);
 
             //
             // If we got some, add them to the comment area of the DAS file.
@@ -833,7 +833,7 @@ public unsafe partial class SpiceLib
             if (FAILED())
             {
                 _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
-                _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+                _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
                 return;
             }
         }
@@ -844,7 +844,7 @@ public unsafe partial class SpiceLib
         //
         _io.Require(_io.Close(ProgramUnits.DASACU.Value, scrlun));
 
-        _CHKOUT_core(_text + 27008 /* "DASACU" */, 6);
+        _CHKOUT_core(__text + 27008 /* "DASACU" */, 6);
         return;
     }
 
@@ -852,14 +852,14 @@ public unsafe partial class SpiceLib
     private void _DASACU_scoped(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
         // DASACU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

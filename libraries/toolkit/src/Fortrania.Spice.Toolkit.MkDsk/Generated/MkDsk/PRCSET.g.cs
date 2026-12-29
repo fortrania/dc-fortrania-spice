@@ -33,15 +33,15 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRCSET()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1024);
-        byte* csynms = _state + 0;
-        Assign(csynms, 255, _text + 9648 /* "LATITUDINAL" */, 11);
-        Assign(csynms + 255, 255, _text + 9664 /* "CYLINDRICAL" */, 11);
-        Assign(csynms + 510, 255, _text + 9680 /* "RECTANGULAR" */, 11);
-        Assign(csynms + 765, 255, _text + 9696 /* "PLANETODETIC" */, 12);
-        _state_PRCSET = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1024);
+        byte* csynms = __state + 0;
+        Assign(csynms, 255, __text + 9648 /* "LATITUDINAL" */, 11);
+        Assign(csynms + 255, 255, __text + 9664 /* "CYLINDRICAL" */, 11);
+        Assign(csynms + 510, 255, __text + 9680 /* "RECTANGULAR" */, 11);
+        Assign(csynms + 765, 255, __text + 9696 /* "PLANETODETIC" */, 12);
+        _state_PRCSET = __state;
+        return __state;
     }
 
     // $Procedure PRCSET ( Process setup file for MKDSK---umbrella routine )
@@ -207,17 +207,17 @@ public unsafe partial class MkDskMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 9712 /* "PRCSET" */, 6);
+        _SpiceLib.CHKIN(__text + 9712 /* "PRCSET" */, 6);
 
-        _SpiceLib.SIGERR(_text + 9720 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.SIGERR(__text + 9720 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        _SpiceLib.CHKOUT(_text + 9712 /* "PRCSET" */, 6);
+        _SpiceLib.CHKOUT(__text + 9712 /* "PRCSET" */, 6);
         return;
     }
 
@@ -236,25 +236,25 @@ public unsafe partial class MkDskMain
     // What GETSET does, reached from its entry and from the cores of the project that call it.
     internal void _GETSET_core(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PRCSET;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PRCSET;
+        if (__state == null)
         {
-            _state = _load_PRCSET();
+            __state = _load_PRCSET();
         }
-        int* init = (int*)(_state + 1020);
-        byte* _locals = _region.Start + 3056;
+        int* init = (int*)(__state + 1020);
+        byte* __locals = _region.Start + 3056;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* vtype = _locals;
-        byte* lsk = _locals + 1;
+        byte* vtype = __locals;
+        byte* lsk = __locals + 1;
         int n = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -422,25 +422,25 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 9744 /* "GETSET" */, 6);
+        _SpiceLib.CHKIN(__text + 9744 /* "GETSET" */, 6);
 
         //
         // Check the setup file name.
         //
-        if (IsEqual(setup, setup_len, _text + 96 /* " " */, 1))
+        if (IsEqual(setup, setup_len, __text + 96 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 9752 /* "Setup file name may not be blank." */, 33);
-            _SpiceLib.SIGERR(_text + 9792 /* "SPICE(BLANKFILENAME)" */, 20);
-            _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+            _SpiceLib.SETMSG(__text + 9752 /* "Setup file name may not be blank." */, 33);
+            _SpiceLib.SIGERR(__text + 9792 /* "SPICE(BLANKFILENAME)" */, 20);
+            _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
             return;
         }
 
         if (!_SpiceLib.EXISTS(setup, setup_len))
         {
-            _SpiceLib.SETMSG(_text + 9816 /* "Setup file <#> was not found." */, 29);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, setup, setup_len);
-            _SpiceLib.SIGERR(_text + 9848 /* "SPICE(FILENOTFOUND)" */, 19);
-            _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+            _SpiceLib.SETMSG(__text + 9816 /* "Setup file <#> was not found." */, 29);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, setup, setup_len);
+            _SpiceLib.SIGERR(__text + 9848 /* "SPICE(FILENOTFOUND)" */, 19);
+            _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
             return;
         }
 
@@ -451,7 +451,7 @@ public unsafe partial class MkDskMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+            _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
             return;
         }
 
@@ -460,29 +460,29 @@ public unsafe partial class MkDskMain
         // supersedes an input file name supplied in the setup file.
         // If the name is blank, the setup file must supply the name.
         //
-        if (IsEqual(input, input_len, _text + 96 /* " " */, 1))
+        if (IsEqual(input, input_len, __text + 96 /* " " */, 1))
         {
             //
             // Extract the input file name from the kernel pool.
             // Set the INPUT argument to the specified file name.
             //
-            _SpiceLib.GCPOOL(_text + 9872 /* KWINP = "INPUT_SHAPE_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, input, input_len, &found);
+            _SpiceLib.GCPOOL(__text + 9872 /* KWINP = "INPUT_SHAPE_FILE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, input, input_len, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 9896 /* "Input file was not specified on the command line or in the setup file." */, 70);
-                _SpiceLib.SIGERR(_text + 9968 /* "SPICE(NOFILESPEC)" */, 17);
-                _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+                _SpiceLib.SETMSG(__text + 9896 /* "Input file was not specified on the command line or in the setup file." */, 70);
+                _SpiceLib.SIGERR(__text + 9968 /* "SPICE(NOFILESPEC)" */, 17);
+                _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
                 return;
             }
         }
 
         if (!_SpiceLib.EXISTS(input, input_len))
         {
-            _SpiceLib.SETMSG(_text + 9992 /* "Input file <#> was not found." */, 29);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, input, input_len);
-            _SpiceLib.SIGERR(_text + 9848 /* "SPICE(FILENOTFOUND)" */, 19);
-            _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+            _SpiceLib.SETMSG(__text + 9992 /* "Input file <#> was not found." */, 29);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, input, input_len);
+            _SpiceLib.SIGERR(__text + 9848 /* "SPICE(FILENOTFOUND)" */, 19);
+            _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
             return;
         }
 
@@ -491,36 +491,36 @@ public unsafe partial class MkDskMain
         // supersedes an output file name supplied in the setup file.
         // If the name is blank, the setup file must supply the name.
         //
-        if (IsEqual(output, output_len, _text + 96 /* " " */, 1))
+        if (IsEqual(output, output_len, __text + 96 /* " " */, 1))
         {
             //
             // Extract the output file name from the kernel pool.
             // Set the INPUT argument to the specified file name.
             //
-            _SpiceLib.GCPOOL(_text + 10024 /* KWOUT = "OUTPUT_DSK_FILE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, output, output_len, &found);
+            _SpiceLib.GCPOOL(__text + 10024 /* KWOUT = "OUTPUT_DSK_FILE" */, 15, Arg(&__i1, 1), Arg(&__i2, 1), &n, output, output_len, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 10040 /* "Output file was not specified on the command line or in the setup file." */, 71);
-                _SpiceLib.SIGERR(_text + 9968 /* "SPICE(NOFILESPEC)" */, 17);
-                _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+                _SpiceLib.SETMSG(__text + 10040 /* "Output file was not specified on the command line or in the setup file." */, 71);
+                _SpiceLib.SIGERR(__text + 9968 /* "SPICE(NOFILESPEC)" */, 17);
+                _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
                 return;
             }
         }
 
         if (_SpiceLib.EXISTS(output, output_len))
         {
-            _SpiceLib.SETMSG(_text + 10112 /* "Output file <#> already exists." */, 31);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, output, output_len);
-            _SpiceLib.SIGERR(_text + 10144 /* "SPICE(FILEEXISTS)" */, 17);
-            _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+            _SpiceLib.SETMSG(__text + 10112 /* "Output file <#> already exists." */, 31);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, output, output_len);
+            _SpiceLib.SIGERR(__text + 10144 /* "SPICE(FILEEXISTS)" */, 17);
+            _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
             return;
         }
 
         //
         // Obtain the name of the leapseconds kernel and load the kernel.
         //
-        _SpiceLib.GCPOOL(_text + 10168 /* KWLSK = "LEAPSECONDS_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, lsk, 255, &found);
+        _SpiceLib.GCPOOL(__text + 10168 /* KWLSK = "LEAPSECONDS_FILE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, lsk, 255, &found);
 
         if (found != 0)
         {
@@ -528,7 +528,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+                _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
                 return;
             }
         }
@@ -537,29 +537,29 @@ public unsafe partial class MkDskMain
         // See whether a comment file specification was given.
         // Capture the file name if so.
         //
-        _SpiceLib.DTPOOL(_text + 10192 /* KWCMNT = "COMMENT_FILE" */, 12, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(__text + 10192 /* KWCMNT = "COMMENT_FILE" */, 12, &found, &n, vtype, 1);
 
         if (found != 0)
         {
             if (*vtype != 'C')
             {
-                _SpiceLib.SETMSG(_text + 10208 /* "Comment file name was not given a character string value in the setup file." */, 75);
-                _SpiceLib.SIGERR(_text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
-                _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+                _SpiceLib.SETMSG(__text + 10208 /* "Comment file name was not given a character string value in the setup file." */, 75);
+                _SpiceLib.SIGERR(__text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
+                _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 10192 /* KWCMNT = "COMMENT_FILE" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, cmtfil, cmtfil_len, &found);
+            _SpiceLib.GCPOOL(__text + 10192 /* KWCMNT = "COMMENT_FILE" */, 12, Arg(&__i1, 1), Arg(&__i2, 1), &n, cmtfil, cmtfil_len, &found);
         }
 
         if (!(found != 0))
         {
-            Assign(cmtfil, cmtfil_len, _text + 96 /* " " */, 1);
+            Assign(cmtfil, cmtfil_len, __text + 96 /* " " */, 1);
         }
 
         *init = 1;
 
-        _SpiceLib.CHKOUT(_text + 9744 /* "GETSET" */, 6);
+        _SpiceLib.CHKOUT(__text + 9744 /* "GETSET" */, 6);
         return;
     }
 
@@ -567,14 +567,14 @@ public unsafe partial class MkDskMain
     private void _GETSET_scoped(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len)
     {
         // GETSET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETSET_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -583,29 +583,29 @@ public unsafe partial class MkDskMain
     //
     public void GETTYP(int* dtype)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int n = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 10312 /* "GETTYP" */, 6);
+        _SpiceLib.CHKIN(__text + 10312 /* "GETTYP" */, 6);
 
-        _SpiceLib.GIPOOL(_text + 10320 /* KWDTYP = "DATA_TYPE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dtype, &found);
+        _SpiceLib.GIPOOL(__text + 10320 /* KWDTYP = "DATA_TYPE" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, dtype, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 10336 /* "No segment data type was provided in the setup file." */, 52);
-            _SpiceLib.SIGERR(_text + 10392 /* "SPICE(MISSINGDATATYPE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 10312 /* "GETTYP" */, 6);
+            _SpiceLib.SETMSG(__text + 10336 /* "No segment data type was provided in the setup file." */, 52);
+            _SpiceLib.SIGERR(__text + 10392 /* "SPICE(MISSINGDATATYPE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 10312 /* "GETTYP" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 10312 /* "GETTYP" */, 6);
+        _SpiceLib.CHKOUT(__text + 10312 /* "GETTYP" */, 6);
         return;
     }
 
@@ -626,33 +626,33 @@ public unsafe partial class MkDskMain
     // What GETGEN does, reached from its entry and from the cores of the project that call it.
     internal void _GETGEN_core(int* surfid, int* centid, byte* frame, int frame_len, double* first, double* last, int* dclass, int* dtype, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, int* makvpm)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsys = 4;
         const int cylsys = 2;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
         const int nsypar = 10;
-        byte* _state = _state_PRCSET;
-        if (_state == null)
+        byte* __state = _state_PRCSET;
+        if (__state == null)
         {
-            _state = _load_PRCSET();
+            __state = _load_PRCSET();
         }
-        byte* csynms = _state + 0;
-        byte* _locals = _region.Start + 3120;
+        byte* csynms = __state + 0;
+        byte* __locals = _region.Start + 3120;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1656];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1656];
+            __locals = __onStack;
         }
-        byte* surfnm = _locals;
-        byte* cval = _locals + 36;
-        byte* centnm = _locals + 291;
-        byte* sysnam = _locals + 327;
-        byte* vtype = _locals + 582;
-        byte* timstr = _locals + 583;
-        byte* unistr = _locals + 633;
-        byte* words = _locals + 1143;
+        byte* surfnm = __locals;
+        byte* cval = __locals + 36;
+        byte* centnm = __locals + 291;
+        byte* sysnam = __locals + 327;
+        byte* vtype = __locals + 582;
+        byte* timstr = __locals + 583;
+        byte* unistr = __locals + 633;
+        byte* words = __locals + 1143;
         double f = 0;
         double re = 0;
         double rp = 0;
@@ -661,8 +661,8 @@ public unsafe partial class MkDskMain
         int n = 0;
         int ntoken = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int corsys_value = *corsys;
 
@@ -675,15 +675,15 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 10416 /* "GETGEN" */, 6);
+        _SpiceLib.CHKIN(__text + 10416 /* "GETGEN" */, 6);
 
-        _SpiceLib.GCPOOL(_text + 10424 /* KWSURF = "SURFACE_NAME" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, surfnm, 36, &found);
+        _SpiceLib.GCPOOL(__text + 10424 /* KWSURF = "SURFACE_NAME" */, 12, Arg(&__i1, 1), Arg(&__i2, 1), &n, surfnm, 36, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 10440 /* "No surface name was provided in the setup file. Note that the surface must be specified by a string." */, 100);
-            _SpiceLib.SIGERR(_text + 10544 /* "SPICE(MISSINGSURFACE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 10440 /* "No surface name was provided in the setup file. Note that the surface must be specified by a string." */, 100);
+            _SpiceLib.SIGERR(__text + 10544 /* "SPICE(MISSINGSURFACE)" */, 21);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -691,13 +691,13 @@ public unsafe partial class MkDskMain
         //
         // Fetch the central body name; convert the name to an ID code.
         //
-        _SpiceLib.GCPOOL(_text + 10568 /* KWCENT = "CENTER_NAME" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), &n, centnm, 36, &found);
+        _SpiceLib.GCPOOL(__text + 10568 /* KWCENT = "CENTER_NAME" */, 11, Arg(&__i1, 1), Arg(&__i2, 1), &n, centnm, 36, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 10584 /* "No central body name was provided in the setup file. Note that the body must be specified by a string." */, 102);
-            _SpiceLib.SIGERR(_text + 10688 /* "SPICE(MISSINGCENTER)" */, 20);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 10584 /* "No central body name was provided in the setup file. Note that the body must be specified by a string." */, 102);
+            _SpiceLib.SIGERR(__text + 10688 /* "SPICE(MISSINGCENTER)" */, 20);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -709,10 +709,10 @@ public unsafe partial class MkDskMain
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 10712 /* "The central body name # could not be mapped to an integer ID code." */, 66);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, centnm, 36);
-            _SpiceLib.SIGERR(_text + 10784 /* "SPICE(NOTRANSLATION)" */, 20);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 10712 /* "The central body name # could not be mapped to an integer ID code." */, 66);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, centnm, 36);
+            _SpiceLib.SIGERR(__text + 10784 /* "SPICE(NOTRANSLATION)" */, 20);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -724,10 +724,10 @@ public unsafe partial class MkDskMain
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 10808 /* "The surface name # could not be mapped to an integer ID code." */, 61);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, surfnm, 36);
-            _SpiceLib.SIGERR(_text + 10784 /* "SPICE(NOTRANSLATION)" */, 20);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 10808 /* "The surface name # could not be mapped to an integer ID code." */, 61);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, surfnm, 36);
+            _SpiceLib.SIGERR(__text + 10784 /* "SPICE(NOTRANSLATION)" */, 20);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -736,20 +736,20 @@ public unsafe partial class MkDskMain
         // See whether an output DSK start time was given.
         // Capture the value if so.
         //
-        _SpiceLib.DTPOOL(_text + 10872 /* KWSTRT = "START_TIME" */, 10, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(__text + 10872 /* KWSTRT = "START_TIME" */, 10, &found, &n, vtype, 1);
 
         if (found != 0)
         {
             if (*vtype != 'C')
             {
-                _SpiceLib.SETMSG(_text + 10888 /* "DSK start time was not given a character string value in the setup file." */, 72);
-                _SpiceLib.SIGERR(_text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 10888 /* "DSK start time was not given a character string value in the setup file." */, 72);
+                _SpiceLib.SIGERR(__text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 10872 /* KWSTRT = "START_TIME" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, timstr, 50, &found);
+            _SpiceLib.GCPOOL(__text + 10872 /* KWSTRT = "START_TIME" */, 10, Arg(&__i1, 1), Arg(&__i2, 1), &n, timstr, 50, &found);
 
             if (found != 0)
             {
@@ -757,25 +757,25 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                    _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                     *corsys = corsys_value;
                     return;
                 }
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 10968 /* "DTPOOL says a start time was provided in the setup file, but GCPOOL can't find it (?)" */, 85);
-                _SpiceLib.SIGERR(_text + 11056 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 10968 /* "DTPOOL says a start time was provided in the setup file, but GCPOOL can't find it (?)" */, 85);
+                _SpiceLib.SIGERR(__text + 11056 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 11072 /* "No start time was provided in the setup file." */, 45);
-            _SpiceLib.SIGERR(_text + 11120 /* "SPICE(NOSTARTTIME)" */, 18);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 11072 /* "No start time was provided in the setup file." */, 45);
+            _SpiceLib.SIGERR(__text + 11120 /* "SPICE(NOSTARTTIME)" */, 18);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -784,20 +784,20 @@ public unsafe partial class MkDskMain
         // See whether an output DSK stop time was given.
         // Capture the value if so.
         //
-        _SpiceLib.DTPOOL(_text + 11144 /* KWSTOP = "STOP_TIME" */, 9, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(__text + 11144 /* KWSTOP = "STOP_TIME" */, 9, &found, &n, vtype, 1);
 
         if (found != 0)
         {
             if (*vtype != 'C')
             {
-                _SpiceLib.SETMSG(_text + 11160 /* "DSK stop time was not given a character string value in the setup file." */, 71);
-                _SpiceLib.SIGERR(_text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 11160 /* "DSK stop time was not given a character string value in the setup file." */, 71);
+                _SpiceLib.SIGERR(__text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 11144 /* KWSTOP = "STOP_TIME" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, timstr, 50, &found);
+            _SpiceLib.GCPOOL(__text + 11144 /* KWSTOP = "STOP_TIME" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, timstr, 50, &found);
 
             if (found != 0)
             {
@@ -805,25 +805,25 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                    _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                     *corsys = corsys_value;
                     return;
                 }
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 11232 /* "DTPOOL says a stop time was provided in the setup file, but GCPOOL can't find it (?)" */, 84);
-                _SpiceLib.SIGERR(_text + 11056 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 11232 /* "DTPOOL says a stop time was provided in the setup file, but GCPOOL can't find it (?)" */, 84);
+                _SpiceLib.SIGERR(__text + 11056 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 11320 /* "No stop time was provided in the setup file." */, 44);
-            _SpiceLib.SIGERR(_text + 11368 /* "SPICE(NOSTOPTIME)" */, 17);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 11320 /* "No stop time was provided in the setup file." */, 44);
+            _SpiceLib.SIGERR(__text + 11368 /* "SPICE(NOSTOPTIME)" */, 17);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -831,13 +831,13 @@ public unsafe partial class MkDskMain
         //
         // Get segment data class.
         //
-        _SpiceLib.GIPOOL(_text + 11392 /* KWCLSS = "DATA_CLASS" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, dclass, &found);
+        _SpiceLib.GIPOOL(__text + 11392 /* KWCLSS = "DATA_CLASS" */, 10, Arg(&__i1, 1), Arg(&__i2, 1), &n, dclass, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 11408 /* "No segment data class was provided in the setup file." */, 53);
-            _SpiceLib.SIGERR(_text + 11464 /* "SPICE(MISSINGDATACLASS)" */, 23);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 11408 /* "No segment data class was provided in the setup file." */, 53);
+            _SpiceLib.SIGERR(__text + 11464 /* "SPICE(MISSINGDATACLASS)" */, 23);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -845,13 +845,13 @@ public unsafe partial class MkDskMain
         //
         // Get segment data type.
         //
-        _SpiceLib.GIPOOL(_text + 10320 /* KWDTYP = "DATA_TYPE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dtype, &found);
+        _SpiceLib.GIPOOL(__text + 10320 /* KWDTYP = "DATA_TYPE" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, dtype, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 10336 /* "No segment data type was provided in the setup file." */, 52);
-            _SpiceLib.SIGERR(_text + 10392 /* "SPICE(MISSINGDATATYPE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 10336 /* "No segment data type was provided in the setup file." */, 52);
+            _SpiceLib.SIGERR(__text + 10392 /* "SPICE(MISSINGDATATYPE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -859,20 +859,20 @@ public unsafe partial class MkDskMain
         //
         // See whether a units string was provided.
         //
-        _SpiceLib.DTPOOL(_text + 11488 /* KWUNIT = "INPUT_DATA_UNITS" */, 16, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(__text + 11488 /* KWUNIT = "INPUT_DATA_UNITS" */, 16, &found, &n, vtype, 1);
 
         if (found != 0)
         {
             if (*vtype != 'C')
             {
-                _SpiceLib.SETMSG(_text + 11512 /* "Units specification was not given a character string value in the setup file." */, 77);
-                _SpiceLib.SIGERR(_text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 11512 /* "Units specification was not given a character string value in the setup file." */, 77);
+                _SpiceLib.SIGERR(__text + 10288 /* "SPICE(TYPEMISMATCH)" */, 19);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 11488 /* KWUNIT = "INPUT_DATA_UNITS" */, 16, Arg(&_i1, 1), Arg(&_i2, 2), &n, unistr, 255, &found);
+            _SpiceLib.GCPOOL(__text + 11488 /* KWUNIT = "INPUT_DATA_UNITS" */, 16, Arg(&__i1, 1), Arg(&__i2, 2), &n, unistr, 255, &found);
 
             if (found != 0)
             {
@@ -881,10 +881,10 @@ public unsafe partial class MkDskMain
                     //
                     // We need both distance and angular units.
                     //
-                    _SpiceLib.SETMSG(_text + 11592 /* "Improperly formatted unit specification in setup file: number of strings found was #. Both angular units and distance units must be specified." */, 142);
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &n);
-                    _SpiceLib.SIGERR(_text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
-                    _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                    _SpiceLib.SETMSG(__text + 11592 /* "Improperly formatted unit specification in setup file: number of strings found was #. Both angular units and distance units must be specified." */, 142);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &n);
+                    _SpiceLib.SIGERR(__text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
+                    _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                     *corsys = corsys_value;
                     return;
                 }
@@ -892,30 +892,30 @@ public unsafe partial class MkDskMain
                 //
                 // Parse the unit specifications.
                 //
-                Assign(aunits, aunits_len, _text + 96 /* " " */, 1);
-                Assign(dunits, dunits_len, _text + 96 /* " " */, 1);
+                Assign(aunits, aunits_len, __text + 96 /* " " */, 1);
+                Assign(dunits, dunits_len, __text + 96 /* " " */, 1);
 
-                int _last1 = n;
-                for (i = 1; i <= _last1; i += 1)
+                int __last1 = n;
+                for (i = 1; i <= __last1; i += 1)
                 {
-                    _SpiceLib.LPARSE(unistr + (i - 1) * 255, 255, _text + 11760 /* "=" */, 1, Arg(&_i1, 2), &ntoken, words, 255);
+                    _SpiceLib.LPARSE(unistr + (i - 1) * 255, 255, __text + 11760 /* "=" */, 1, Arg(&__i1, 2), &ntoken, words, 255);
 
                     if (ntoken != 2)
                     {
-                        _SpiceLib.SETMSG(_text + 11768 /* "Improperly formatted unit specification in setup file: #" */, 56);
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, unistr + (i - 1) * 255, 255);
-                        _SpiceLib.SIGERR(_text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
-                        _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                        _SpiceLib.SETMSG(__text + 11768 /* "Improperly formatted unit specification in setup file: #" */, 56);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, unistr + (i - 1) * 255, 255);
+                        _SpiceLib.SIGERR(__text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
+                        _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                         *corsys = corsys_value;
                         return;
                     }
 
-                    if (_SpiceLib.EQSTR(words, 255, _text + 11832 /* "ANGLES" */, 6))
+                    if (_SpiceLib.EQSTR(words, 255, __text + 11832 /* "ANGLES" */, 6))
                     {
                         _SpiceLib.LJUST(words + 1 * 255, 255, aunits, aunits_len);
                         _SpiceLib.UCASE(aunits, aunits_len, aunits, aunits_len);
                     }
-                    else if (_SpiceLib.EQSTR(words, 255, _text + 11840 /* "DISTANCES" */, 9))
+                    else if (_SpiceLib.EQSTR(words, 255, __text + 11840 /* "DISTANCES" */, 9))
                     {
                         _SpiceLib.LJUST(words + 1 * 255, 255, dunits, dunits_len);
                         _SpiceLib.UCASE(dunits, dunits_len, dunits, dunits_len);
@@ -924,55 +924,55 @@ public unsafe partial class MkDskMain
                         // Map "KILOMETERS" to "KM"; the latter is
                         // recognized by CONVRT.
                         //
-                        if (IsEqual(dunits, dunits_len, _text + 11856 /* "KILOMETERS" */, 10))
+                        if (IsEqual(dunits, dunits_len, __text + 11856 /* "KILOMETERS" */, 10))
                         {
-                            Assign(dunits, dunits_len, _text + 2248 /* "KM" */, 2);
+                            Assign(dunits, dunits_len, __text + 2248 /* "KM" */, 2);
                         }
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 11872 /* "Unrecognized dimension # in unit specification in setup file: #" */, 63);
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, words, 255);
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, unistr + (i - 1) * 255, 255);
-                        _SpiceLib.SIGERR(_text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
-                        _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                        _SpiceLib.SETMSG(__text + 11872 /* "Unrecognized dimension # in unit specification in setup file: #" */, 63);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, words, 255);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, unistr + (i - 1) * 255, 255);
+                        _SpiceLib.SIGERR(__text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
+                        _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                         *corsys = corsys_value;
                         return;
                     }
                 }
 
-                if (IsEqual(aunits, aunits_len, _text + 96 /* " " */, 1))
+                if (IsEqual(aunits, aunits_len, __text + 96 /* " " */, 1))
                 {
-                    _SpiceLib.SETMSG(_text + 11936 /* "Angular units were not set by the INPUT_DATA_UNITS setup file variable." */, 71);
-                    _SpiceLib.SIGERR(_text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
-                    _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                    _SpiceLib.SETMSG(__text + 11936 /* "Angular units were not set by the INPUT_DATA_UNITS setup file variable." */, 71);
+                    _SpiceLib.SIGERR(__text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
+                    _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                     *corsys = corsys_value;
                     return;
                 }
 
-                if (IsEqual(dunits, dunits_len, _text + 96 /* " " */, 1))
+                if (IsEqual(dunits, dunits_len, __text + 96 /* " " */, 1))
                 {
-                    _SpiceLib.SETMSG(_text + 12008 /* "Distance units were not set by the INPUT_DATA_UNITS setup file variable." */, 72);
-                    _SpiceLib.SIGERR(_text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
-                    _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                    _SpiceLib.SETMSG(__text + 12008 /* "Distance units were not set by the INPUT_DATA_UNITS setup file variable." */, 72);
+                    _SpiceLib.SIGERR(__text + 11736 /* "SPICE(SYNTAXERROR)" */, 18);
+                    _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                     *corsys = corsys_value;
                     return;
                 }
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 12088 /* "DTPOOL says a units assignment was provided in the setup file, but GCPOOL can't find it (?)" */, 91);
-                _SpiceLib.SIGERR(_text + 11056 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 12088 /* "DTPOOL says a units assignment was provided in the setup file, but GCPOOL can't find it (?)" */, 91);
+                _SpiceLib.SIGERR(__text + 11056 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 12184 /* "No unit specification was provided in the setup file." */, 53);
-            _SpiceLib.SIGERR(_text + 12240 /* "SPICE(NOUNITSPEC)" */, 17);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 12184 /* "No unit specification was provided in the setup file." */, 53);
+            _SpiceLib.SIGERR(__text + 12240 /* "SPICE(NOUNITSPEC)" */, 17);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -980,13 +980,13 @@ public unsafe partial class MkDskMain
         //
         // Get the reference frame name.
         //
-        _SpiceLib.GCPOOL(_text + 12264 /* KWFRAM = "REF_FRAME_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, frame, frame_len, &found);
+        _SpiceLib.GCPOOL(__text + 12264 /* KWFRAM = "REF_FRAME_NAME" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, frame, frame_len, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 12280 /* "No reference frame name was provided in the setup file." */, 55);
-            _SpiceLib.SIGERR(_text + 12336 /* "SPICE(MISSINGFRAME)" */, 19);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 12280 /* "No reference frame name was provided in the setup file." */, 55);
+            _SpiceLib.SIGERR(__text + 12336 /* "SPICE(MISSINGFRAME)" */, 19);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -998,10 +998,10 @@ public unsafe partial class MkDskMain
 
         if (framid == 0)
         {
-            _SpiceLib.SETMSG(_text + 12360 /* "Reference frame name # could not be mapped to a frame ID code." */, 62);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, frame, frame_len);
-            _SpiceLib.SIGERR(_text + 10784 /* "SPICE(NOTRANSLATION)" */, 20);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 12360 /* "Reference frame name # could not be mapped to a frame ID code." */, 62);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, frame, frame_len);
+            _SpiceLib.SIGERR(__text + 10784 /* "SPICE(NOTRANSLATION)" */, 20);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -1009,13 +1009,13 @@ public unsafe partial class MkDskMain
         //
         // Get the coordinate system name.
         //
-        _SpiceLib.GCPOOL(_text + 12424 /* KWCSYS = "COORDINATE_SYSTEM" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, sysnam, 255, &found);
+        _SpiceLib.GCPOOL(__text + 12424 /* KWCSYS = "COORDINATE_SYSTEM" */, 17, Arg(&__i1, 1), Arg(&__i2, 1), &n, sysnam, 255, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 12448 /* "No coordinate system name was provided in the setup file." */, 57);
-            _SpiceLib.SIGERR(_text + 12512 /* "SPICE(MISSINGCOORDSYS)" */, 22);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 12448 /* "No coordinate system name was provided in the setup file." */, 57);
+            _SpiceLib.SIGERR(__text + 12512 /* "SPICE(MISSINGCOORDSYS)" */, 22);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -1023,22 +1023,22 @@ public unsafe partial class MkDskMain
         //
         // Map the coordinate system name to an ID.
         //
-        corsys_value = _SpiceLib.ESRCHC(sysnam, 255, Arg(&_i1, nsys), csynms, 255);
+        corsys_value = _SpiceLib.ESRCHC(sysnam, 255, Arg(&__i1, nsys), csynms, 255);
 
         if (corsys_value == 0)
         {
-            _SpiceLib.SETMSG(_text + 12536 /* "Coordinate system name # was not recognized. " */, 45);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, sysnam, 255);
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 12536 /* "Coordinate system name # was not recognized. " */, 45);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, sysnam, 255);
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
         else if (corsys_value == cylsys)
         {
-            _SpiceLib.SETMSG(_text + 12584 /* "Cylindrical coordinates are not supported by this program." */, 58);
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+            _SpiceLib.SETMSG(__text + 12584 /* "Cylindrical coordinates are not supported by this program." */, 58);
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
             *corsys = corsys_value;
             return;
         }
@@ -1048,46 +1048,46 @@ public unsafe partial class MkDskMain
         //
         if ((corsys_value == latsys) || (corsys_value == pdtsys))
         {
-            _SpiceLib.GDPOOL(_text + 12648 /* KWMNLO = "MINIMUM_LONGITUDE" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor1, &found);
+            _SpiceLib.GDPOOL(__text + 12648 /* KWMNLO = "MINIMUM_LONGITUDE" */, 17, Arg(&__i1, 1), Arg(&__i2, 1), &n, mncor1, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 12672 /* "No minimum longitude was provided in the setup file." */, 52);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 12672 /* "No minimum longitude was provided in the setup file." */, 52);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 12760 /* KWMXLO = "MAXIMUM_LONGITUDE" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor1, &found);
+            _SpiceLib.GDPOOL(__text + 12760 /* KWMXLO = "MAXIMUM_LONGITUDE" */, 17, Arg(&__i1, 1), Arg(&__i2, 1), &n, mxcor1, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 12784 /* "No maximum longitude was provided in the setup file." */, 52);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 12784 /* "No maximum longitude was provided in the setup file." */, 52);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 12840 /* KWMNLA = "MINIMUM_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor2, &found);
+            _SpiceLib.GDPOOL(__text + 12840 /* KWMNLA = "MINIMUM_LATITUDE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, mncor2, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 12864 /* "No minimum latitude was provided in the setup file." */, 51);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 12864 /* "No minimum latitude was provided in the setup file." */, 51);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 12920 /* KWMXLA = "MAXIMUM_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor2, &found);
+            _SpiceLib.GDPOOL(__text + 12920 /* KWMXLA = "MAXIMUM_LATITUDE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, mxcor2, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 12944 /* "No maximum latitude was provided in the setup file." */, 51);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 12944 /* "No maximum latitude was provided in the setup file." */, 51);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
@@ -1095,46 +1095,46 @@ public unsafe partial class MkDskMain
 
         if (corsys_value == recsys)
         {
-            _SpiceLib.GDPOOL(_text + 13000 /* KWMNX = "MINIMUM_X" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor1, &found);
+            _SpiceLib.GDPOOL(__text + 13000 /* KWMNX = "MINIMUM_X" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, mncor1, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 13016 /* "No minimum X-coordinate was provided in the setup file." */, 55);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13016 /* "No minimum X-coordinate was provided in the setup file." */, 55);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13072 /* KWMXX = "MAXIMUM_X" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor1, &found);
+            _SpiceLib.GDPOOL(__text + 13072 /* KWMXX = "MAXIMUM_X" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, mxcor1, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 13088 /* "No maximum X-coordinate was provided in the setup file." */, 55);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13088 /* "No maximum X-coordinate was provided in the setup file." */, 55);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13144 /* KWMNY = "MINIMUM_Y" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor2, &found);
+            _SpiceLib.GDPOOL(__text + 13144 /* KWMNY = "MINIMUM_Y" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, mncor2, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 13160 /* "No minimum Y-coordinate was provided in the setup file." */, 55);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13160 /* "No minimum Y-coordinate was provided in the setup file." */, 55);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13216 /* KWMXY = "MAXIMUM_Y" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor2, &found);
+            _SpiceLib.GDPOOL(__text + 13216 /* KWMXY = "MAXIMUM_Y" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, mxcor2, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 13232 /* "No maximum Y-coordinate was provided in the setup file." */, 55);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13232 /* "No maximum Y-coordinate was provided in the setup file." */, 55);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
@@ -1143,39 +1143,39 @@ public unsafe partial class MkDskMain
         //
         // Get coordinate parameters, if necessary.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         if (corsys_value == pdtsys)
         {
-            _SpiceLib.GDPOOL(_text + 13288 /* KWRE = "EQUATORIAL_RADIUS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, &re, &found);
+            _SpiceLib.GDPOOL(__text + 13288 /* KWRE = "EQUATORIAL_RADIUS" */, 17, Arg(&__i1, 1), Arg(&__i2, 1), &n, &re, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 13312 /* "No equatorial radius for the planetodetic coordinate system's reference spheroid was provided in the setup file." */, 112);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13312 /* "No equatorial radius for the planetodetic coordinate system's reference spheroid was provided in the setup file." */, 112);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13432 /* KWRP = "POLAR_RADIUS" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, &rp, &found);
+            _SpiceLib.GDPOOL(__text + 13432 /* KWRP = "POLAR_RADIUS" */, 12, Arg(&__i1, 1), Arg(&__i2, 1), &n, &rp, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 13448 /* "No polar radius for the planetodetic coordinate system's reference spheroid was provided in the setup file." */, 107);
-                _SpiceLib.SIGERR(_text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13448 /* "No polar radius for the planetodetic coordinate system's reference spheroid was provided in the setup file." */, 107);
+                _SpiceLib.SIGERR(__text + 12728 /* "SPICE(MISSINGCOORDBOUND)" */, 24);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
 
             if ((re <= 0.0) || (rp <= 0.0))
             {
-                _SpiceLib.SETMSG(_text + 13560 /* "In the setup file, the equatorial radius = #; the polar radius = #. Both radii must be positive." */, 96);
-                _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &re);
-                _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, &rp);
-                _SpiceLib.SIGERR(_text + 13664 /* "SPICE(INVALIDRADII)" */, 19);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13560 /* "In the setup file, the equatorial radius = #; the polar radius = #. Both radii must be positive." */, 96);
+                _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &re);
+                _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, &rp);
+                _SpiceLib.SIGERR(__text + 13664 /* "SPICE(INVALIDRADII)" */, 19);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
@@ -1191,7 +1191,7 @@ public unsafe partial class MkDskMain
         //
         // Fetch the "make vertex-plate mapping" flag, if it's present.
         //
-        _SpiceLib.GCPOOL(_text + 13688 /* KWVTXM = "MAKE_VERTEX_PLATE_MAP" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(__text + 13688 /* KWVTXM = "MAKE_VERTEX_PLATE_MAP" */, 21, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
@@ -1203,26 +1203,26 @@ public unsafe partial class MkDskMain
         }
         else
         {
-            if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+            if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
             {
                 *makvpm = 1;
             }
-            else if (_SpiceLib.EQSTR(cval, 255, _text + 13720 /* "NO" */, 2))
+            else if (_SpiceLib.EQSTR(cval, 255, __text + 13720 /* "NO" */, 2))
             {
                 *makvpm = 0;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 13728 /* "\"Make vertex-plate map\" flag must be YES or NO but was #." */, 57);
-                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cval, 255);
-                _SpiceLib.SIGERR(_text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
-                _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+                _SpiceLib.SETMSG(__text + 13728 /* "\"Make vertex-plate map\" flag must be YES or NO but was #." */, 57);
+                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cval, 255);
+                _SpiceLib.SIGERR(__text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
+                _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
                 *corsys = corsys_value;
                 return;
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 10416 /* "GETGEN" */, 6);
+        _SpiceLib.CHKOUT(__text + 10416 /* "GETGEN" */, 6);
         *corsys = corsys_value;
         return;
     }
@@ -1231,14 +1231,14 @@ public unsafe partial class MkDskMain
     private void _GETGEN_scoped(int* surfid, int* centid, byte* frame, int frame_len, double* first, double* last, int* dclass, int* dtype, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, int* makvpm)
     {
         // GETGEN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETGEN_core(surfid, centid, frame, frame_len, first, last, dclass, dtype, aunits, aunits_len, dunits, dunits_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, makvpm);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1247,43 +1247,43 @@ public unsafe partial class MkDskMain
     //
     public void GETP02(int* pltype, double* voxscl, int* cgrscl)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcgs = 100;
         int n = 0;
         int csfnd = 0;
         int fsfnd = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 13816 /* "GETP02" */, 6);
+        _SpiceLib.CHKIN(__text + 13816 /* "GETP02" */, 6);
 
         //
         // Get the plate model type.
         //
-        _SpiceLib.GIPOOL(_text + 13824 /* KWPTYP = "PLATE_TYPE" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, pltype, &found);
+        _SpiceLib.GIPOOL(__text + 13824 /* KWPTYP = "PLATE_TYPE" */, 10, Arg(&__i1, 1), Arg(&__i2, 1), &n, pltype, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 13840 /* "No plate model type was provided in the setup file." */, 51);
-            _SpiceLib.SIGERR(_text + 13896 /* "SPICE(MISSINGPLATETYPE)" */, 23);
-            _SpiceLib.CHKOUT(_text + 13816 /* "GETP02" */, 6);
+            _SpiceLib.SETMSG(__text + 13840 /* "No plate model type was provided in the setup file." */, 51);
+            _SpiceLib.SIGERR(__text + 13896 /* "SPICE(MISSINGPLATETYPE)" */, 23);
+            _SpiceLib.CHKOUT(__text + 13816 /* "GETP02" */, 6);
             return;
         }
 
         //
         // Get the voxel scale.
         //
-        _SpiceLib.GDPOOL(_text + 13920 /* KWVSCL = "FINE_VOXEL_SCALE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, voxscl, &fsfnd);
+        _SpiceLib.GDPOOL(__text + 13920 /* KWVSCL = "FINE_VOXEL_SCALE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, voxscl, &fsfnd);
 
         //
         // Get the coarse voxel scale.
         //
-        _SpiceLib.GIPOOL(_text + 13944 /* KWCSCL = "COARSE_VOXEL_SCALE" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), &n, cgrscl, &csfnd);
+        _SpiceLib.GIPOOL(__text + 13944 /* KWCSCL = "COARSE_VOXEL_SCALE" */, 18, Arg(&__i1, 1), Arg(&__i2, 1), &n, cgrscl, &csfnd);
 
         //
         // It's ok if no scales were provided; otherwise both
@@ -1305,47 +1305,47 @@ public unsafe partial class MkDskMain
             //
             if (*voxscl <= 0.0)
             {
-                _SpiceLib.SETMSG(_text + 13968 /* "Fine voxel scale must be strictly positive but was #. (This scale normally should be greater than or equal to 1.0.)" */, 115);
-                _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, voxscl);
-                _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 13816 /* "GETP02" */, 6);
+                _SpiceLib.SETMSG(__text + 13968 /* "Fine voxel scale must be strictly positive but was #. (This scale normally should be greater than or equal to 1.0.)" */, 115);
+                _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, voxscl);
+                _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 13816 /* "GETP02" */, 6);
                 return;
             }
 
             if (*cgrscl < 1)
             {
-                _SpiceLib.SETMSG(_text + 14088 /* "Coarse voxel scale must be greater than or equal to 1, but was #." */, 65);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, cgrscl);
-                _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 13816 /* "GETP02" */, 6);
+                _SpiceLib.SETMSG(__text + 14088 /* "Coarse voxel scale must be greater than or equal to 1, but was #." */, 65);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, cgrscl);
+                _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 13816 /* "GETP02" */, 6);
                 return;
             }
             else if (*cgrscl > maxcgs)
             {
-                _SpiceLib.SETMSG(_text + 14160 /* "Coarse voxel scale must be less than or equal to #, but was #. (Normally this scale should not exceed 20.)" */, 106);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxcgs));
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, cgrscl);
-                _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 13816 /* "GETP02" */, 6);
+                _SpiceLib.SETMSG(__text + 14160 /* "Coarse voxel scale must be less than or equal to #, but was #. (Normally this scale should not exceed 20.)" */, 106);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxcgs));
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, cgrscl);
+                _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 13816 /* "GETP02" */, 6);
                 return;
             }
         }
         else if (!(fsfnd != 0))
         {
-            _SpiceLib.SETMSG(_text + 14272 /* "No fine voxel scale was provided in the setup file, but a coarse voxel scale was provided. Either add an assignment for the fine voxel scale, or provide neither scale, in which case the scales will be set automatically." */, 219);
-            _SpiceLib.SIGERR(_text + 14496 /* "SPICE(MISSINGVOXELSCALE)" */, 24);
-            _SpiceLib.CHKOUT(_text + 13816 /* "GETP02" */, 6);
+            _SpiceLib.SETMSG(__text + 14272 /* "No fine voxel scale was provided in the setup file, but a coarse voxel scale was provided. Either add an assignment for the fine voxel scale, or provide neither scale, in which case the scales will be set automatically." */, 219);
+            _SpiceLib.SIGERR(__text + 14496 /* "SPICE(MISSINGVOXELSCALE)" */, 24);
+            _SpiceLib.CHKOUT(__text + 13816 /* "GETP02" */, 6);
             return;
         }
         else if (!(csfnd != 0))
         {
-            _SpiceLib.SETMSG(_text + 14528 /* "No coarse voxel scale was provided in the setup file, but a fine voxel scale was provided. Either add an assignment for the coarse voxel scale, or provide neither scale, in which case the scales will be set automatically." */, 221);
-            _SpiceLib.SIGERR(_text + 14496 /* "SPICE(MISSINGVOXELSCALE)" */, 24);
-            _SpiceLib.CHKOUT(_text + 13816 /* "GETP02" */, 6);
+            _SpiceLib.SETMSG(__text + 14528 /* "No coarse voxel scale was provided in the setup file, but a fine voxel scale was provided. Either add an assignment for the coarse voxel scale, or provide neither scale, in which case the scales will be set automatically." */, 221);
+            _SpiceLib.SIGERR(__text + 14496 /* "SPICE(MISSINGVOXELSCALE)" */, 24);
+            _SpiceLib.CHKOUT(__text + 13816 /* "GETP02" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 13816 /* "GETP02" */, 6);
+        _SpiceLib.CHKOUT(__text + 13816 /* "GETP02" */, 6);
         return;
     }
 
@@ -1366,20 +1366,20 @@ public unsafe partial class MkDskMain
     // What GETG05 does, reached from its entry and from the cores of the project that call it.
     internal void _GETG05_core(int* corsys, int* wrap, int* mkncap, int* mkscap, int* rowmaj, int* topdwn, int* leftrt, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recsys = 3;
         const int pdtsys = 4;
-        byte* _locals = _region.Start + 3120;
+        byte* __locals = _region.Start + 3120;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* cval = _locals;
+        byte* cval = __locals;
         int n = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int corsys_value = *corsys;
         if (_SpiceLib.RETURN())
@@ -1387,7 +1387,7 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 14752 /* "GETG05" */, 6);
+        _SpiceLib.CHKIN(__text + 14752 /* "GETG05" */, 6);
 
         //
         // Initialize flags that are set conditionally.
@@ -1403,41 +1403,41 @@ public unsafe partial class MkDskMain
 
         if (corsys_value == recsys)
         {
-            _SpiceLib.GCPOOL(_text + 14760 /* KWWRAP = "WRAP_LONGITUDE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(__text + 14760 /* KWWRAP = "WRAP_LONGITUDE" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
             if (found != 0)
             {
-                if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+                if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
                 {
-                    _SpiceLib.SETMSG(_text + 14776 /* "The longitude wrap flag does not apply to rectangular coordinates. Set the flag value to 'NO' or delete the longitude wrap assignment from the setup file." */, 154);
-                    _SpiceLib.SIGERR(_text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                    _SpiceLib.SETMSG(__text + 14776 /* "The longitude wrap flag does not apply to rectangular coordinates. Set the flag value to 'NO' or delete the longitude wrap assignment from the setup file." */, 154);
+                    _SpiceLib.SIGERR(__text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                     return;
                 }
             }
 
-            _SpiceLib.GCPOOL(_text + 14936 /* KWNCAP = "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(__text + 14936 /* KWNCAP = "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
             if (found != 0)
             {
-                if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+                if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
                 {
-                    _SpiceLib.SETMSG(_text + 14960 /* "The north polar cap flag does not apply to rectangular coordinates. Set the flag value to 'NO' or delete the north polar cap flag assignment from the setup file." */, 161);
-                    _SpiceLib.SIGERR(_text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                    _SpiceLib.SETMSG(__text + 14960 /* "The north polar cap flag does not apply to rectangular coordinates. Set the flag value to 'NO' or delete the north polar cap flag assignment from the setup file." */, 161);
+                    _SpiceLib.SIGERR(__text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                     return;
                 }
             }
 
-            _SpiceLib.GCPOOL(_text + 15128 /* KWSCAP = "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(__text + 15128 /* KWSCAP = "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
             if (found != 0)
             {
-                if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+                if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
                 {
-                    _SpiceLib.SETMSG(_text + 15152 /* "The south polar cap flag does not apply to rectangular coordinates.  Set the flag value to 'NO' or delete the south polar cap flag assignment from the setup file." */, 162);
-                    _SpiceLib.SIGERR(_text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                    _SpiceLib.SETMSG(__text + 15152 /* "The south polar cap flag does not apply to rectangular coordinates.  Set the flag value to 'NO' or delete the south polar cap flag assignment from the setup file." */, 162);
+                    _SpiceLib.SIGERR(__text + 1264 /* "SPICE(SPURIOUSKEYWORD)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                     return;
                 }
             }
@@ -1445,26 +1445,26 @@ public unsafe partial class MkDskMain
             //
             // Get the coordinate of the top row.
             //
-            _SpiceLib.GDPOOL(_text + 15320 /* KWTY = "TOP_ROW_Y_COORDINATE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, topcor, &found);
+            _SpiceLib.GDPOOL(__text + 15320 /* KWTY = "TOP_ROW_Y_COORDINATE" */, 20, Arg(&__i1, 1), Arg(&__i2, 1), &n, topcor, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15344 /* "No Y-coordinate of the top row was  provided in the setup file." */, 63);
-                _SpiceLib.SIGERR(_text + 15408 /* "SPICE(MISSINGTOPCOR)" */, 20);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15344 /* "No Y-coordinate of the top row was  provided in the setup file." */, 63);
+                _SpiceLib.SIGERR(__text + 15408 /* "SPICE(MISSINGTOPCOR)" */, 20);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
             //
             // Get the coordinate of the left column.
             //
-            _SpiceLib.GDPOOL(_text + 15432 /* KWLX = "LEFT_COLUMN_X_COORDINATE" */, 24, Arg(&_i1, 1), Arg(&_i2, 1), &n, lftcor, &found);
+            _SpiceLib.GDPOOL(__text + 15432 /* KWLX = "LEFT_COLUMN_X_COORDINATE" */, 24, Arg(&__i1, 1), Arg(&__i2, 1), &n, lftcor, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15464 /* "No X-coordinate of the left column was  provided in the setup file." */, 67);
-                _SpiceLib.SIGERR(_text + 15536 /* "SPICE(MISSINGLEFTCOR)" */, 21);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15464 /* "No X-coordinate of the left column was  provided in the setup file." */, 67);
+                _SpiceLib.SIGERR(__text + 15536 /* "SPICE(MISSINGLEFTCOR)" */, 21);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
         }
@@ -1475,116 +1475,116 @@ public unsafe partial class MkDskMain
             //
             // Get the longitude wrap flag.
             //
-            _SpiceLib.GCPOOL(_text + 14760 /* KWWRAP = "WRAP_LONGITUDE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(__text + 14760 /* KWWRAP = "WRAP_LONGITUDE" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15560 /* "No longitude wrap flag was provided in the setup file." */, 54);
-                _SpiceLib.SIGERR(_text + 15616 /* "SPICE(MISSINGWRAPFLAG)" */, 22);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15560 /* "No longitude wrap flag was provided in the setup file." */, 54);
+                _SpiceLib.SIGERR(__text + 15616 /* "SPICE(MISSINGWRAPFLAG)" */, 22);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
-            if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+            if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
             {
                 *wrap = 1;
             }
-            else if (_SpiceLib.EQSTR(cval, 255, _text + 13720 /* "NO" */, 2))
+            else if (_SpiceLib.EQSTR(cval, 255, __text + 13720 /* "NO" */, 2))
             {
                 *wrap = 0;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 15640 /* "Longitude wrap flag must be YES or NO but was #." */, 48);
-                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cval, 255);
-                _SpiceLib.SIGERR(_text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15640 /* "Longitude wrap flag must be YES or NO but was #." */, 48);
+                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cval, 255);
+                _SpiceLib.SIGERR(__text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
             //
             // Get the north polar cap flag.
             //
-            _SpiceLib.GCPOOL(_text + 14936 /* KWNCAP = "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(__text + 14936 /* KWNCAP = "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15696 /* "No north polar cap flag was provided in the setup file." */, 55);
-                _SpiceLib.SIGERR(_text + 15752 /* "SPICE(MISSINGNCAPFLAG)" */, 22);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15696 /* "No north polar cap flag was provided in the setup file." */, 55);
+                _SpiceLib.SIGERR(__text + 15752 /* "SPICE(MISSINGNCAPFLAG)" */, 22);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
-            if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+            if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
             {
                 *mkncap = 1;
             }
-            else if (_SpiceLib.EQSTR(cval, 255, _text + 13720 /* "NO" */, 2))
+            else if (_SpiceLib.EQSTR(cval, 255, __text + 13720 /* "NO" */, 2))
             {
                 *mkncap = 0;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 15776 /* "North polar cap flag must be YES or NO but was #." */, 49);
-                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cval, 255);
-                _SpiceLib.SIGERR(_text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15776 /* "North polar cap flag must be YES or NO but was #." */, 49);
+                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cval, 255);
+                _SpiceLib.SIGERR(__text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
             //
             // Get the south polar cap flag.
             //
-            _SpiceLib.GCPOOL(_text + 15128 /* KWSCAP = "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(__text + 15128 /* KWSCAP = "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15832 /* "No south polar cap flag was provided in the setup file." */, 55);
-                _SpiceLib.SIGERR(_text + 15888 /* "SPICE(MISSINGSCAPFLAG)" */, 22);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15832 /* "No south polar cap flag was provided in the setup file." */, 55);
+                _SpiceLib.SIGERR(__text + 15888 /* "SPICE(MISSINGSCAPFLAG)" */, 22);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
-            if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+            if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
             {
                 *mkscap = 1;
             }
-            else if (_SpiceLib.EQSTR(cval, 255, _text + 13720 /* "NO" */, 2))
+            else if (_SpiceLib.EQSTR(cval, 255, __text + 13720 /* "NO" */, 2))
             {
                 *mkscap = 0;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 15912 /* "South polar cap flag must be YES or NO but was #." */, 49);
-                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cval, 255);
-                _SpiceLib.SIGERR(_text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15912 /* "South polar cap flag must be YES or NO but was #." */, 49);
+                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cval, 255);
+                _SpiceLib.SIGERR(__text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
             //
             // Get the coordinate of the top row.
             //
-            _SpiceLib.GDPOOL(_text + 15968 /* KWTLAT = "TOP_ROW_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, topcor, &found);
+            _SpiceLib.GDPOOL(__text + 15968 /* KWTLAT = "TOP_ROW_LATITUDE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, topcor, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 15992 /* "No latitude of the top row was  provided in the setup file." */, 59);
-                _SpiceLib.SIGERR(_text + 15408 /* "SPICE(MISSINGTOPCOR)" */, 20);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 15992 /* "No latitude of the top row was  provided in the setup file." */, 59);
+                _SpiceLib.SIGERR(__text + 15408 /* "SPICE(MISSINGTOPCOR)" */, 20);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
 
             //
             // Get the coordinate of the left column.
             //
-            _SpiceLib.GDPOOL(_text + 16056 /* KWLLON = "LEFT_COLUMN_LONGITUDE" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), &n, lftcor, &found);
+            _SpiceLib.GDPOOL(__text + 16056 /* KWLLON = "LEFT_COLUMN_LONGITUDE" */, 21, Arg(&__i1, 1), Arg(&__i2, 1), &n, lftcor, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 16080 /* "No longitude of the left column was  provided in the setup file." */, 64);
-                _SpiceLib.SIGERR(_text + 15536 /* "SPICE(MISSINGLEFTCOR)" */, 21);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 16080 /* "No longitude of the left column was  provided in the setup file." */, 64);
+                _SpiceLib.SIGERR(__text + 15536 /* "SPICE(MISSINGLEFTCOR)" */, 21);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
         }
@@ -1592,90 +1592,90 @@ public unsafe partial class MkDskMain
         //
         // Get the row major grid order flag.
         //
-        _SpiceLib.GCPOOL(_text + 16152 /* KWRMAJ = "INPUT_GRID_ORDER_ROW_MAJOR" */, 26, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(__text + 16152 /* KWRMAJ = "INPUT_GRID_ORDER_ROW_MAJOR" */, 26, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 16184 /* "No row major flag was provided in the setup file." */, 49);
-            _SpiceLib.SIGERR(_text + 16240 /* "SPICE(MISSINGROWMAJFLAG)" */, 24);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16184 /* "No row major flag was provided in the setup file." */, 49);
+            _SpiceLib.SIGERR(__text + 16240 /* "SPICE(MISSINGROWMAJFLAG)" */, 24);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
-        if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+        if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
         {
             *rowmaj = 1;
         }
-        else if (_SpiceLib.EQSTR(cval, 255, _text + 13720 /* "NO" */, 2))
+        else if (_SpiceLib.EQSTR(cval, 255, __text + 13720 /* "NO" */, 2))
         {
             *rowmaj = 0;
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 16272 /* "Row major flag must be YES or NO but was #." */, 43);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cval, 255);
-            _SpiceLib.SIGERR(_text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16272 /* "Row major flag must be YES or NO but was #." */, 43);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cval, 255);
+            _SpiceLib.SIGERR(__text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
         //
         // Get the top-down grid order flag.
         //
-        _SpiceLib.GCPOOL(_text + 16320 /* KWTOPD = "COLUMN_VALUE_ORDER_TOP_DOWN" */, 27, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(__text + 16320 /* KWTOPD = "COLUMN_VALUE_ORDER_TOP_DOWN" */, 27, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 16352 /* "No top-down flag was provided in the setup file." */, 48);
-            _SpiceLib.SIGERR(_text + 16408 /* "SPICE(MISSINGTOPDOWNFLAG)" */, 25);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16352 /* "No top-down flag was provided in the setup file." */, 48);
+            _SpiceLib.SIGERR(__text + 16408 /* "SPICE(MISSINGTOPDOWNFLAG)" */, 25);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
-        if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+        if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
         {
             *topdwn = 1;
         }
-        else if (_SpiceLib.EQSTR(cval, 255, _text + 13720 /* "NO" */, 2))
+        else if (_SpiceLib.EQSTR(cval, 255, __text + 13720 /* "NO" */, 2))
         {
             *topdwn = 0;
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 16440 /* "Top-down flag must be YES or NO but was #." */, 42);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cval, 255);
-            _SpiceLib.SIGERR(_text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16440 /* "Top-down flag must be YES or NO but was #." */, 42);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cval, 255);
+            _SpiceLib.SIGERR(__text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
         //
         // Get the left-right grid order flag.
         //
-        _SpiceLib.GCPOOL(_text + 16488 /* KWLFTR = "ROW_VALUE_ORDER_LEFT_RIGHT" */, 26, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(__text + 16488 /* KWLFTR = "ROW_VALUE_ORDER_LEFT_RIGHT" */, 26, Arg(&__i1, 1), Arg(&__i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 16520 /* "No left-right flag was provided in the setup file." */, 50);
-            _SpiceLib.SIGERR(_text + 16576 /* "SPICE(MISSINGLEFTRTFLAG)" */, 24);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16520 /* "No left-right flag was provided in the setup file." */, 50);
+            _SpiceLib.SIGERR(__text + 16576 /* "SPICE(MISSINGLEFTRTFLAG)" */, 24);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
-        if (_SpiceLib.EQSTR(cval, 255, _text + 13712 /* "YES" */, 3))
+        if (_SpiceLib.EQSTR(cval, 255, __text + 13712 /* "YES" */, 3))
         {
             *leftrt = 1;
         }
-        else if (_SpiceLib.EQSTR(cval, 255, _text + 13720 /* "NO" */, 2))
+        else if (_SpiceLib.EQSTR(cval, 255, __text + 13720 /* "NO" */, 2))
         {
             *leftrt = 0;
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 16608 /* "Left-right flag must be YES or NO but was #." */, 44);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cval, 255);
-            _SpiceLib.SIGERR(_text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16608 /* "Left-right flag must be YES or NO but was #." */, 44);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cval, 255);
+            _SpiceLib.SIGERR(__text + 13792 /* "SPICE(INVALIDFLAG)" */, 18);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
@@ -1684,13 +1684,13 @@ public unsafe partial class MkDskMain
             //
             // Get the height reference value.
             //
-            _SpiceLib.GDPOOL(_text + 16656 /* KWHREF = "HEIGHT_REFERENCE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, refval, &found);
+            _SpiceLib.GDPOOL(__text + 16656 /* KWHREF = "HEIGHT_REFERENCE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, refval, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 16680 /* "No height reference was provided in the setup file." */, 51);
-                _SpiceLib.SIGERR(_text + 16736 /* "SPICE(MISSINGHEIGHTREF)" */, 23);
-                _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+                _SpiceLib.SETMSG(__text + 16680 /* "No height reference was provided in the setup file." */, 51);
+                _SpiceLib.SIGERR(__text + 16736 /* "SPICE(MISSINGHEIGHTREF)" */, 23);
+                _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
                 return;
             }
         }
@@ -1698,69 +1698,69 @@ public unsafe partial class MkDskMain
         //
         // Get the height scale value.
         //
-        _SpiceLib.GDPOOL(_text + 16760 /* KWHSCL = "HEIGHT_SCALE" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, hscale, &found);
+        _SpiceLib.GDPOOL(__text + 16760 /* KWHSCL = "HEIGHT_SCALE" */, 12, Arg(&__i1, 1), Arg(&__i2, 1), &n, hscale, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 16776 /* "No height scale factor was provided in the setup file." */, 54);
-            _SpiceLib.SIGERR(_text + 16832 /* "SPICE(MISSINGHSCALE)" */, 20);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16776 /* "No height scale factor was provided in the setup file." */, 54);
+            _SpiceLib.SIGERR(__text + 16832 /* "SPICE(MISSINGHSCALE)" */, 20);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
         //
         // Get the column count.
         //
-        _SpiceLib.GIPOOL(_text + 16856 /* KWNCOL = "NUMBER_OF_COLUMNS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, ncols, &found);
+        _SpiceLib.GIPOOL(__text + 16856 /* KWNCOL = "NUMBER_OF_COLUMNS" */, 17, Arg(&__i1, 1), Arg(&__i2, 1), &n, ncols, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 16880 /* "No column count was provided in the setup file." */, 47);
-            _SpiceLib.SIGERR(_text + 16928 /* "SPICE(MISSINGNCOLS)" */, 19);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16880 /* "No column count was provided in the setup file." */, 47);
+            _SpiceLib.SIGERR(__text + 16928 /* "SPICE(MISSINGNCOLS)" */, 19);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
         //
         // Get the row count.
         //
-        _SpiceLib.GIPOOL(_text + 16952 /* KWNROW = "NUMBER_OF_ROWS" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, nrows, &found);
+        _SpiceLib.GIPOOL(__text + 16952 /* KWNROW = "NUMBER_OF_ROWS" */, 14, Arg(&__i1, 1), Arg(&__i2, 1), &n, nrows, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 16968 /* "No row count was provided in the setup file." */, 44);
-            _SpiceLib.SIGERR(_text + 17016 /* "SPICE(MISSINGNROWS)" */, 19);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 16968 /* "No row count was provided in the setup file." */, 44);
+            _SpiceLib.SIGERR(__text + 17016 /* "SPICE(MISSINGNROWS)" */, 19);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
         //
         // Get the column step size.
         //
-        _SpiceLib.GDPOOL(_text + 17040 /* KWCSTP = "COLUMN_STEP_SIZE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, colstp, &found);
+        _SpiceLib.GDPOOL(__text + 17040 /* KWCSTP = "COLUMN_STEP_SIZE" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, colstp, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 17064 /* "No column step size was  provided in the setup file." */, 52);
-            _SpiceLib.SIGERR(_text + 17120 /* "SPICE(MISSINGCOLSTEP)" */, 21);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 17064 /* "No column step size was  provided in the setup file." */, 52);
+            _SpiceLib.SIGERR(__text + 17120 /* "SPICE(MISSINGCOLSTEP)" */, 21);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
         //
         // Get the row step size.
         //
-        _SpiceLib.GDPOOL(_text + 17144 /* KWRSTP = "ROW_STEP_SIZE" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), &n, rowstp, &found);
+        _SpiceLib.GDPOOL(__text + 17144 /* KWRSTP = "ROW_STEP_SIZE" */, 13, Arg(&__i1, 1), Arg(&__i2, 1), &n, rowstp, &found);
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 17160 /* "No row step size was  provided in the setup file." */, 49);
-            _SpiceLib.SIGERR(_text + 17216 /* "SPICE(MISSINGROWSTEP)" */, 21);
-            _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+            _SpiceLib.SETMSG(__text + 17160 /* "No row step size was  provided in the setup file." */, 49);
+            _SpiceLib.SIGERR(__text + 17216 /* "SPICE(MISSINGROWSTEP)" */, 21);
+            _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 14752 /* "GETG05" */, 6);
+        _SpiceLib.CHKOUT(__text + 14752 /* "GETG05" */, 6);
         return;
     }
 
@@ -1768,14 +1768,14 @@ public unsafe partial class MkDskMain
     private void _GETG05_scoped(int* corsys, int* wrap, int* mkncap, int* mkscap, int* rowmaj, int* topdwn, int* leftrt, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp)
     {
         // GETG05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETG05_core(corsys, wrap, mkncap, mkscap, rowmaj, topdwn, leftrt, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

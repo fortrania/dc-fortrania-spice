@@ -341,8 +341,8 @@ public unsafe partial class SpiceLib
             r2 = 1.0 / dmag2;
 
             magdif = 0.0;
-            int _last1 = *ndim;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = *ndim;
+            for (i = 1; i <= __last1; i += 1)
             {
                 magdif = magdif + Pow((v1[i - 1] * r1 - v2[i - 1] * r2), 2);
             }
@@ -356,8 +356,8 @@ public unsafe partial class SpiceLib
             r2 = 1.0 / dmag2;
 
             magdif = 0.0;
-            int _last2 = *ndim;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = *ndim;
+            for (i = 1; i <= __last2; i += 1)
             {
                 magdif = magdif + Pow((v1[i - 1] * r1 + v2[i - 1] * r2), 2);
             }

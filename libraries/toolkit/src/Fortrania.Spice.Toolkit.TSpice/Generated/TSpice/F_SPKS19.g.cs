@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPKS19()
     {
-        byte* _state = _stateMemory.Allocate(227557888);
-        double* dscepc = (double*)(_state + 224);
-        double* dscsts = (double*)(_state + 296);
+        byte* __state = _stateMemory.Allocate(227557888);
+        double* dscepc = (double*)(__state + 224);
+        double* dscsts = (double*)(__state + 296);
         dscepc[0] = 100.0;
         dscepc[1] = 200.0;
         dscepc[2] = 300.0;
@@ -99,8 +99,8 @@ public unsafe partial class TSpiceMain
         dscsts[51] = 409.0;
         dscsts[52] = 509.0;
         dscsts[53] = 609.0;
-        _state_F_SPKS19 = _state;
-        return _state;
+        _state_F_SPKS19 = __state;
+        return __state;
     }
 
     // $Procedure F_SPKS19 ( SPK data type 19 subsetter tests )
@@ -237,7 +237,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndscrt = 9;
         const int s19tp1 = 1;
         const double tight = 1E-14;
@@ -248,67 +248,67 @@ public unsafe partial class TSpiceMain
         const int s19tp0 = 0;
         const int s19ps0 = 12;
         const int s19ps1 = 6;
-        byte* _state = _state_F_SPKS19;
-        if (_state == null)
+        byte* __state = _state_F_SPKS19;
+        if (__state == null)
         {
-            _state = _load_F_SPKS19();
+            __state = _load_F_SPKS19();
         }
-        byte* name = _state + 0;
-        byte* segid = _state + 80;
-        byte* xref = _state + 144;
-        double* begin = (double*)(_state + 176);
-        double* descr = (double*)(_state + 184);
-        double* dscepc = (double*)(_state + 224);
-        double* dscsts = (double*)(_state + 296);
-        double* epochs = (double*)(_state + 728);
-        double* end = (double*)(_state + 16800728);
-        double* endepc = (double*)(_state + 16800736);
-        double* escale = (double*)(_state + 16800744);
-        double* et = (double*)(_state + 16800752);
-        double* first = (double*)(_state + 16800760);
-        double* ivlbds = (double*)(_state + 16800768);
-        double* last = (double*)(_state + 16968776);
-        double* lt = (double*)(_state + 16968784);
-        double* packts = (double*)(_state + 16968792);
-        double* state = (double*)(_state + 218568792);
-        double* tmpfst = (double*)(_state + 218568840);
-        double* tmpivb = (double*)(_state + 218568848);
-        double* tmplst = (double*)(_state + 218736856);
-        double* xlt = (double*)(_state + 218736864);
-        double* xstate = (double*)(_state + 218736872);
-        double* xstbuf = (double*)(_state + 218736920);
-        int* cpad = (int*)(_state + 218737784);
-        int* degres = (int*)(_state + 218737788);
-        int* epcto = (int*)(_state + 218821788);
-        int* handle = (int*)(_state + 218821792);
-        int* i = (int*)(_state + 218821796);
-        int* ivbeg = (int*)(_state + 218821800);
-        int* j = (int*)(_state + 218821804);
-        int* k = (int*)(_state + 218821808);
-        int* ltrunc = (int*)(_state + 218821812);
-        int* nintvl = (int*)(_state + 218821816);
-        int* npad = (int*)(_state + 218821820);
-        int* npkts = (int*)(_state + 218821824);
-        int* pktbeg = (int*)(_state + 218905824);
-        int* pktoff = (int*)(_state + 218905828);
-        int* pktsiz = (int*)(_state + 218905832);
-        int* pktszs = (int*)(_state + 218905836);
-        int* pktsum = (int*)(_state + 218989836);
-        int* pktto = (int*)(_state + 227389840);
-        int* rectot = (int*)(_state + 227389844);
-        int* rtrunc = (int*)(_state + 227389848);
-        int* subhan = (int*)(_state + 227389852);
-        int* subtps = (int*)(_state + 227389856);
-        int* tmpniv = (int*)(_state + 227473856);
-        int* tmpnpk = (int*)(_state + 227473860);
-        int* tmptot = (int*)(_state + 227557860);
-        int* to = (int*)(_state + 227557864);
-        int* xbody = (int*)(_state + 227557868);
-        int* xcentr = (int*)(_state + 227557872);
-        int* found = (int*)(_state + 227557876);
-        int* sellst = (int*)(_state + 227557880);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* name = __state + 0;
+        byte* segid = __state + 80;
+        byte* xref = __state + 144;
+        double* begin = (double*)(__state + 176);
+        double* descr = (double*)(__state + 184);
+        double* dscepc = (double*)(__state + 224);
+        double* dscsts = (double*)(__state + 296);
+        double* epochs = (double*)(__state + 728);
+        double* end = (double*)(__state + 16800728);
+        double* endepc = (double*)(__state + 16800736);
+        double* escale = (double*)(__state + 16800744);
+        double* et = (double*)(__state + 16800752);
+        double* first = (double*)(__state + 16800760);
+        double* ivlbds = (double*)(__state + 16800768);
+        double* last = (double*)(__state + 16968776);
+        double* lt = (double*)(__state + 16968784);
+        double* packts = (double*)(__state + 16968792);
+        double* state = (double*)(__state + 218568792);
+        double* tmpfst = (double*)(__state + 218568840);
+        double* tmpivb = (double*)(__state + 218568848);
+        double* tmplst = (double*)(__state + 218736856);
+        double* xlt = (double*)(__state + 218736864);
+        double* xstate = (double*)(__state + 218736872);
+        double* xstbuf = (double*)(__state + 218736920);
+        int* cpad = (int*)(__state + 218737784);
+        int* degres = (int*)(__state + 218737788);
+        int* epcto = (int*)(__state + 218821788);
+        int* handle = (int*)(__state + 218821792);
+        int* i = (int*)(__state + 218821796);
+        int* ivbeg = (int*)(__state + 218821800);
+        int* j = (int*)(__state + 218821804);
+        int* k = (int*)(__state + 218821808);
+        int* ltrunc = (int*)(__state + 218821812);
+        int* nintvl = (int*)(__state + 218821816);
+        int* npad = (int*)(__state + 218821820);
+        int* npkts = (int*)(__state + 218821824);
+        int* pktbeg = (int*)(__state + 218905824);
+        int* pktoff = (int*)(__state + 218905828);
+        int* pktsiz = (int*)(__state + 218905832);
+        int* pktszs = (int*)(__state + 218905836);
+        int* pktsum = (int*)(__state + 218989836);
+        int* pktto = (int*)(__state + 227389840);
+        int* rectot = (int*)(__state + 227389844);
+        int* rtrunc = (int*)(__state + 227389848);
+        int* subhan = (int*)(__state + 227389852);
+        int* subtps = (int*)(__state + 227389856);
+        int* tmpniv = (int*)(__state + 227473856);
+        int* tmpnpk = (int*)(__state + 227473860);
+        int* tmptot = (int*)(__state + 227557860);
+        int* to = (int*)(__state + 227557864);
+        int* xbody = (int*)(__state + 227557868);
+        int* xcentr = (int*)(__state + 227557872);
+        int* found = (int*)(__state + 227557876);
+        int* sellst = (int*)(__state + 227557880);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -332,7 +332,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TOPEN(_text + 363608 /* "F_SPKS19" */, 8);
+        _TestUtil.TOPEN(__text + 363608 /* "F_SPKS19" */, 8);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 344856 /* "SPKW19 error case: bad frame name." */, 34);
+        _TestUtil.TCASE(__text + 344856 /* "SPKW19 error case: bad frame name." */, 34);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -390,7 +390,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -423,7 +423,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 345744 /* "Write a 1-interval subtype 1 segment." */, 37);
+        _TestUtil.TCASE(__text + 345744 /* "Write a 1-interval subtype 1 segment." */, 37);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -438,18 +438,18 @@ public unsafe partial class TSpiceMain
         //
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // This file lacks both interval directories and mini-segment
         // epoch directories.
         //
-        _SpiceLib.SPKOPN(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, _text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, __text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -458,7 +458,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -494,7 +494,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -514,7 +514,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -536,7 +536,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 363624 /* "Test SPKS19's ability to copy the segment we just created." */, 58);
+        _TestUtil.TCASE(__text + 363624 /* "Test SPKS19's ability to copy the segment we just created." */, 58);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -549,7 +549,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -558,7 +558,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -578,7 +578,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -598,7 +598,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -621,7 +621,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -641,7 +641,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -725,7 +725,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &dscsts[*pktbeg * 6 - 6], &dscepc[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &dscsts[*pktbeg * 6 - 6], &dscepc[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -748,7 +748,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -775,7 +775,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 363712 /* "Create a new SPK containing a copy of the segment that was just created." */, 72);
+        _TestUtil.TCASE(__text + 363712 /* "Create a new SPK containing a copy of the segment that was just created." */, 72);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -788,7 +788,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -797,7 +797,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -817,7 +817,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -837,7 +837,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -860,7 +860,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -880,7 +880,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -891,7 +891,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKOPN(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, _text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, Arg(&_i1, 0), subhan);
+        _SpiceLib.SPKOPN(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, __text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, Arg(&__i1, 0), subhan);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -900,7 +900,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -923,7 +923,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -966,7 +966,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -988,7 +988,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 345800 /* "Read states from the file just created. Epochs match input epochs." */, 66);
+        _TestUtil.TCASE(__text + 345800 /* "Read states from the file just created. Epochs match input epochs." */, 66);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -998,7 +998,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.FURNSH(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1007,7 +1007,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1020,14 +1020,14 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
-        int _last1 = npkts[0] - 2;
-        for (*i = 3; *i <= _last1; *i += 1)
+        int __last1 = npkts[0] - 2;
+        for (*i = 3; *i <= __last1; *i += 1)
         {
             *et = dscepc[*i - 1];
 
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -1036,7 +1036,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -1049,8 +1049,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 345872 /* "State #." */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 345872 /* "State #." */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *epcto = epcto_value;
@@ -1059,7 +1059,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -1078,7 +1078,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKAD(name, 80, state, _text + 252000 /* "~~" */, 2, &dscsts[*i * 6 - 6], Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(name, 80, state, __text + 252000 /* "~~" */, 2, &dscsts[*i * 6 - 6], Arg(&__i1, 6), Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -1102,7 +1102,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 345888 /* "Read states from the file just created. Epochs are at midpoints between adjacent input epochs." */, 94);
+        _TestUtil.TCASE(__text + 345888 /* "Read states from the file just created. Epochs are at midpoints between adjacent input epochs." */, 94);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -1114,14 +1114,14 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
-        int _last2 = npkts[0] - 3;
-        for (*i = 3; *i <= _last2; *i += 1)
+        int __last2 = npkts[0] - 3;
+        for (*i = 3; *i <= __last2; *i += 1)
         {
             *et = (dscepc[*i - 1] + dscepc[*i + 1 - 1]) / 2;
 
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -1130,7 +1130,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -1143,8 +1143,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 345872 /* "State #." */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 345872 /* "State #." */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *epcto = epcto_value;
@@ -1153,7 +1153,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -1177,7 +1177,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKAD(name, 80, state, _text + 252000 /* "~~" */, 2, xstate, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(name, 80, state, __text + 252000 /* "~~" */, 2, xstate, Arg(&__i1, 6), Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -1190,7 +1190,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.UNLOAD(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1199,7 +1199,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1214,7 +1214,7 @@ public unsafe partial class TSpiceMain
         // Remove the trivial SPK we created; we'll create a new
         // one with more complexity.
         //
-        _SpiceLib.DELFIL(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.DELFIL(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1223,7 +1223,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1237,7 +1237,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the input file as well.
         //
-        _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1246,7 +1246,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1276,7 +1276,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 363808 /* "Write a 2-interval subtype 2 segment." */, 37);
+        _TestUtil.TCASE(__text + 363808 /* "Write a 2-interval subtype 2 segment." */, 37);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -1291,18 +1291,18 @@ public unsafe partial class TSpiceMain
         //
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // This file lacks both interval directories and mini-segment
         // epoch directories.
         //
-        _SpiceLib.SPKOPN(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, _text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, __text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1311,7 +1311,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1324,8 +1324,8 @@ public unsafe partial class TSpiceMain
 
         nintvl_value = 2;
 
-        int _last4 = nintvl_value;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = nintvl_value;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             npkts[*i - 1] = ndscrt;
             subtps[*i - 1] = s19tp2;
@@ -1341,11 +1341,11 @@ public unsafe partial class TSpiceMain
         pktto_value = 1;
         endepc_value = 100.0;
 
-        int _last5 = nintvl_value;
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = nintvl_value;
+        for (*i = 1; *i <= __last5; *i += 1)
         {
-            int _last6 = npkts[*i - 1];
-            for (*j = 1; *j <= _last6; *j += 1)
+            int __last6 = npkts[*i - 1];
+            for (*j = 1; *j <= __last6; *j += 1)
             {
                 epochs[to_value - 1] = endepc_value + ((*j - 1) * 100.0);
 
@@ -1385,7 +1385,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1405,7 +1405,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1427,7 +1427,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 363848 /* "Test SPKS19's ability to copy the segment we just created; subtype 2 case." */, 74);
+        _TestUtil.TCASE(__text + 363848 /* "Test SPKS19's ability to copy the segment we just created; subtype 2 case." */, 74);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -1440,7 +1440,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1449,7 +1449,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1469,7 +1469,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1489,7 +1489,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1512,7 +1512,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1532,7 +1532,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1620,7 +1620,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[(*pktbeg - 1) * *pktsiz + 1 - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[(*pktbeg - 1) * *pktsiz + 1 - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1639,7 +1639,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1662,7 +1662,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1689,7 +1689,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 363928 /* "Create a new SPK containing a copy of the segment that was just created. Subtype 2 case." */, 88);
+        _TestUtil.TCASE(__text + 363928 /* "Create a new SPK containing a copy of the segment that was just created. Subtype 2 case." */, 88);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -1702,7 +1702,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1711,7 +1711,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1731,7 +1731,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1751,7 +1751,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1774,7 +1774,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1794,7 +1794,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1805,7 +1805,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKOPN(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, _text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, Arg(&_i1, 0), subhan);
+        _SpiceLib.SPKOPN(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, __text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, Arg(&__i1, 0), subhan);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1814,7 +1814,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1837,7 +1837,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1860,7 +1860,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1880,7 +1880,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1902,7 +1902,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364024 /* "Read states from the file just created. Epochs match input epochs. Subtype 2 case." */, 82);
+        _TestUtil.TCASE(__text + 364024 /* "Read states from the file just created. Epochs match input epochs. Subtype 2 case." */, 82);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -1912,7 +1912,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.FURNSH(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1921,7 +1921,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1934,14 +1934,14 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
-        int _last8 = *rectot - 2;
-        for (*i = 3; *i <= _last8; *i += 1)
+        int __last8 = *rectot - 2;
+        for (*i = 3; *i <= __last8; *i += 1)
         {
             *et = epochs[*i - 1];
 
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -1950,7 +1950,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -1963,8 +1963,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 345872 /* "State #." */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 345872 /* "State #." */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *epcto = epcto_value;
@@ -1973,7 +1973,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -1994,7 +1994,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKAD(name, 80, state, _text + 252000 /* "~~" */, 2, &packts[*j - 1], Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(name, 80, state, __text + 252000 /* "~~" */, 2, &packts[*j - 1], Arg(&__i1, 6), Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -2018,7 +2018,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364112 /* "Read states from the file just created. Epochs are at midpoints between adjacent input epochs. Subtype 2 case." */, 110);
+        _TestUtil.TCASE(__text + 364112 /* "Read states from the file just created. Epochs are at midpoints between adjacent input epochs. Subtype 2 case." */, 110);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -2030,12 +2030,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Buffer expected states.
         //
-        _SpiceLib.UNLOAD(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.UNLOAD(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2044,7 +2044,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2055,7 +2055,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2064,7 +2064,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2075,12 +2075,12 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        int _last9 = *rectot - 3;
-        for (*i = 3; *i <= _last9; *i += 1)
+        int __last9 = *rectot - 3;
+        for (*i = 3; *i <= __last9; *i += 1)
         {
             *et = (epochs[*i - 1] + epochs[*i + 1 - 1]) / 2;
 
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, &xstbuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, &xstbuf[*i * 6 - 6], lt);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -2089,7 +2089,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -2101,7 +2101,7 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        _SpiceLib.UNLOAD(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2110,7 +2110,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2121,7 +2121,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.FURNSH(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2130,7 +2130,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2141,12 +2141,12 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        int _last10 = *rectot - 3;
-        for (*i = 3; *i <= _last10; *i += 1)
+        int __last10 = *rectot - 3;
+        for (*i = 3; *i <= __last10; *i += 1)
         {
             *et = (epochs[*i - 1] + epochs[*i + 1 - 1]) / 2;
 
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -2155,7 +2155,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -2168,8 +2168,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 345872 /* "State #." */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 345872 /* "State #." */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *epcto = epcto_value;
@@ -2178,7 +2178,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -2189,7 +2189,7 @@ public unsafe partial class TSpiceMain
                 pktto_value = *pktto;
                 to_value = *to;
 
-                _SpiceLib.MOVED(&xstbuf[*i * 6 - 6], Arg(&_i1, 6), xstate);
+                _SpiceLib.MOVED(&xstbuf[*i * 6 - 6], Arg(&__i1, 6), xstate);
 
                 *endepc = endepc_value;
                 *escale = escale_value;
@@ -2199,7 +2199,7 @@ public unsafe partial class TSpiceMain
                 *npad = npad_value;
                 *pktto = pktto_value;
                 *to = to_value;
-                _TestUtil.CHCKAD(name, 80, state, _text + 252000 /* "~~" */, 2, xstate, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(name, 80, state, __text + 252000 /* "~~" */, 2, xstate, Arg(&__i1, 6), Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -2212,7 +2212,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.UNLOAD(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2221,7 +2221,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2236,7 +2236,7 @@ public unsafe partial class TSpiceMain
         // Remove the trivial SPK we created; we'll create a new
         // one with more complexity.
         //
-        _SpiceLib.DELFIL(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+        _SpiceLib.DELFIL(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2245,7 +2245,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2259,7 +2259,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the input file as well.
         //
-        _SpiceLib.DELFIL(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2268,7 +2268,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2312,7 +2312,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 346800 /* "Create an SPK with interval directories." */, 40);
+        _TestUtil.TCASE(__text + 346800 /* "Create an SPK with interval directories." */, 40);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -2322,7 +2322,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKOPN(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, _text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, __text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2331,7 +2331,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2347,12 +2347,12 @@ public unsafe partial class TSpiceMain
         //
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -2364,7 +2364,7 @@ public unsafe partial class TSpiceMain
         // counts of elements in the first through Ith packets.
         // Initialize PKTSUM here.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, maxepc + 1), &pktsum[0]);
+        _SpiceLib.CLEARI(Arg(&__i1, maxepc + 1), &pktsum[0]);
 
         //
         // Set the packet counts, subtypes, and degrees.
@@ -2374,8 +2374,8 @@ public unsafe partial class TSpiceMain
         // we'll create larger mini-segments at the beginning
         // and end of the segment.
         //
-        int _last11 = nintvl_value;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = nintvl_value;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             if (*i <= 2)
             {
@@ -2442,8 +2442,8 @@ public unsafe partial class TSpiceMain
         //
         endepc_value = 0.0;
 
-        int _last12 = nintvl_value;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = nintvl_value;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             //
             // Set the interval start time.
@@ -2481,8 +2481,8 @@ public unsafe partial class TSpiceMain
             //
             // This is the common epoch-generating loop.
             //
-            int _last14 = npkts[*i - 1];
-            for (*j = 1; *j <= _last14; *j += 1)
+            int __last14 = npkts[*i - 1];
+            for (*j = 1; *j <= __last14; *j += 1)
             {
                 epcto_value = epcto_value + 1;
 
@@ -2501,8 +2501,8 @@ public unsafe partial class TSpiceMain
             //
             if ((*i <= 2) || (*i >= nintvl_value - 1))
             {
-                int _last15 = npad_value;
-                for (*j = 1; *j <= _last15; *j += 1)
+                int __last15 = npad_value;
+                for (*j = 1; *j <= __last15; *j += 1)
                 {
                     epcto_value = epcto_value + 1;
 
@@ -2548,14 +2548,14 @@ public unsafe partial class TSpiceMain
 
         pktto_value = 0;
 
-        int _last16 = nintvl_value;
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = nintvl_value;
+        for (*i = 1; *i <= __last16; *i += 1)
         {
             //
             // Assign the packets for the Ith interval.
             //
-            int _last17 = npkts[*i - 1];
-            for (*j = 1; *j <= _last17; *j += 1)
+            int __last17 = npkts[*i - 1];
+            for (*j = 1; *j <= __last17; *j += 1)
             {
                 //
                 // Position components:
@@ -2610,7 +2610,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2630,7 +2630,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2652,7 +2652,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364240 /* "Trivial case: subset is whole file." */, 35);
+        _TestUtil.TCASE(__text + 364240 /* "Trivial case: subset is whole file." */, 35);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -2665,7 +2665,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2674,7 +2674,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2694,7 +2694,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2714,7 +2714,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2737,7 +2737,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2757,7 +2757,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2770,12 +2770,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -2793,7 +2793,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2816,7 +2816,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2838,7 +2838,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364280 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the first interval start time." */, 155);
+        _TestUtil.TCASE(__text + 364280 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the first interval start time." */, 155);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -2851,7 +2851,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2860,7 +2860,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2880,7 +2880,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2900,7 +2900,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2923,7 +2923,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2943,7 +2943,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2956,12 +2956,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -3003,7 +3003,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         tmpivb[0] = epochs[*pktbeg + npad_value - 1];
         tmpivb[*tmpniv + 1 - 1] = epochs[*pktbeg + 2 * npad_value - 1];
@@ -3022,7 +3022,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3045,7 +3045,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3060,7 +3060,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3069,7 +3069,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3080,7 +3080,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3089,7 +3089,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3100,7 +3100,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3109,7 +3109,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3120,7 +3120,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3129,7 +3129,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3140,7 +3140,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3149,7 +3149,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3160,7 +3160,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3169,26 +3169,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        endepc_value = *endepc;
-        escale_value = *escale;
-        epcto_value = *epcto;
-        k_value = *k;
-        nintvl_value = *nintvl;
-        npad_value = *npad;
-        pktto_value = *pktto;
-        to_value = *to;
-
-        *endepc = endepc_value;
-        *escale = escale_value;
-        *epcto = epcto_value;
-        *k = k_value;
-        *nintvl = nintvl_value;
-        *npad = npad_value;
-        *pktto = pktto_value;
-        *to = to_value;
-        _TestUtil.CHCKAD(_text + 364440 /* "Position: " */, 10, state, _text + 1192 /* "=" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3207,7 +3188,26 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 364456 /* "Velocity: " */, 10, &state[3], _text + 1192 /* "=" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 364440 /* "Position: " */, 10, state, __text + 1192 /* "=" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        endepc_value = *endepc;
+        escale_value = *escale;
+        epcto_value = *epcto;
+        k_value = *k;
+        nintvl_value = *nintvl;
+        npad_value = *npad;
+        pktto_value = *pktto;
+        to_value = *to;
+
+        *endepc = endepc_value;
+        *escale = escale_value;
+        *epcto = epcto_value;
+        *k = k_value;
+        *nintvl = nintvl_value;
+        *npad = npad_value;
+        *pktto = pktto_value;
+        *to = to_value;
+        _TestUtil.CHCKAD(__text + 364456 /* "Velocity: " */, 10, &state[3], __text + 1192 /* "=" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3221,9 +3221,9 @@ public unsafe partial class TSpiceMain
         //
         // Clean up the subset file.
         //
-        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -3232,7 +3232,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -3255,7 +3255,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364472 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the first interval end time." */, 153);
+        _TestUtil.TCASE(__text + 364472 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the first interval end time." */, 153);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -3268,7 +3268,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3277,7 +3277,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3297,7 +3297,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3317,7 +3317,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3340,7 +3340,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3360,7 +3360,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3373,12 +3373,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // In this case, since the segment time coincides with the end
@@ -3425,7 +3425,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         tmpivb[0] = epochs[*pktbeg - 1];
         tmpivb[1] = epochs[*pktbeg + npad_value - 1];
@@ -3445,7 +3445,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3468,7 +3468,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3483,7 +3483,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3492,7 +3492,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3503,7 +3503,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3512,7 +3512,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3523,7 +3523,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3532,7 +3532,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3543,7 +3543,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3552,7 +3552,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3563,7 +3563,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3572,7 +3572,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3583,7 +3583,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3592,26 +3592,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        endepc_value = *endepc;
-        escale_value = *escale;
-        epcto_value = *epcto;
-        k_value = *k;
-        nintvl_value = *nintvl;
-        npad_value = *npad;
-        pktto_value = *pktto;
-        to_value = *to;
-
-        *endepc = endepc_value;
-        *escale = escale_value;
-        *epcto = epcto_value;
-        *k = k_value;
-        *nintvl = nintvl_value;
-        *npad = npad_value;
-        *pktto = pktto_value;
-        *to = to_value;
-        _TestUtil.CHCKAD(_text + 364440 /* "Position: " */, 10, state, _text + 1192 /* "=" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3630,7 +3611,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 364456 /* "Velocity: " */, 10, &state[3], _text + 1192 /* "=" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 364440 /* "Position: " */, 10, state, __text + 1192 /* "=" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3641,9 +3622,28 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
+        *endepc = endepc_value;
+        *escale = escale_value;
+        *epcto = epcto_value;
+        *k = k_value;
+        *nintvl = nintvl_value;
+        *npad = npad_value;
+        *pktto = pktto_value;
+        *to = to_value;
+        _TestUtil.CHCKAD(__text + 364456 /* "Velocity: " */, 10, &state[3], __text + 1192 /* "=" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        endepc_value = *endepc;
+        escale_value = *escale;
+        epcto_value = *epcto;
+        k_value = *k;
+        nintvl_value = *nintvl;
+        npad_value = *npad;
+        pktto_value = *pktto;
+        to_value = *to;
+
+        if (_SpiceLib.EXISTS(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -3652,7 +3652,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -3675,7 +3675,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364632 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the last interval end time." */, 152);
+        _TestUtil.TCASE(__text + 364632 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the last interval end time." */, 152);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -3688,7 +3688,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3697,7 +3697,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3717,7 +3717,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3737,7 +3737,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3760,7 +3760,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3780,7 +3780,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3793,12 +3793,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -3840,7 +3840,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         tmpivb[*ivbeg - 1] = epochs[*pktbeg - 1];
         tmpivb[*ivbeg + 1 - 1] = ivlbds[nintvl_value + 1 - 1];
@@ -3859,7 +3859,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3882,7 +3882,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3897,7 +3897,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3906,7 +3906,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3917,7 +3917,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3926,7 +3926,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3937,7 +3937,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3946,7 +3946,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3957,7 +3957,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3966,7 +3966,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3977,7 +3977,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3986,7 +3986,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3997,7 +3997,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4006,26 +4006,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        endepc_value = *endepc;
-        escale_value = *escale;
-        epcto_value = *epcto;
-        k_value = *k;
-        nintvl_value = *nintvl;
-        npad_value = *npad;
-        pktto_value = *pktto;
-        to_value = *to;
-
-        *endepc = endepc_value;
-        *escale = escale_value;
-        *epcto = epcto_value;
-        *k = k_value;
-        *nintvl = nintvl_value;
-        *npad = npad_value;
-        *pktto = pktto_value;
-        *to = to_value;
-        _TestUtil.CHCKAD(_text + 364440 /* "Position: " */, 10, state, _text + 1192 /* "=" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4044,7 +4025,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 364456 /* "Velocity: " */, 10, &state[3], _text + 1192 /* "=" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 364440 /* "Position: " */, 10, state, __text + 1192 /* "=" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4055,9 +4036,28 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
+        *endepc = endepc_value;
+        *escale = escale_value;
+        *epcto = epcto_value;
+        *k = k_value;
+        *nintvl = nintvl_value;
+        *npad = npad_value;
+        *pktto = pktto_value;
+        *to = to_value;
+        _TestUtil.CHCKAD(__text + 364456 /* "Velocity: " */, 10, &state[3], __text + 1192 /* "=" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        endepc_value = *endepc;
+        escale_value = *escale;
+        epcto_value = *epcto;
+        k_value = *k;
+        nintvl_value = *nintvl;
+        npad_value = *npad;
+        pktto_value = *pktto;
+        to_value = *to;
+
+        if (_SpiceLib.EXISTS(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -4066,7 +4066,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -4089,7 +4089,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364792 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located between two interior epochs." */, 150);
+        _TestUtil.TCASE(__text + 364792 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located between two interior epochs." */, 150);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -4102,7 +4102,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4111,7 +4111,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4131,7 +4131,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4151,7 +4151,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4174,7 +4174,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4194,7 +4194,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4207,12 +4207,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -4254,7 +4254,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         tmpivb[*ivbeg - 1] = epochs[*pktbeg - 1];
         tmpivb[*ivbeg + 1 - 1] = epochs[*pktbeg + 2 * npad_value + 1 - 1];
@@ -4273,7 +4273,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4296,7 +4296,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4311,7 +4311,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4320,7 +4320,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4331,7 +4331,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4340,7 +4340,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4351,7 +4351,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4360,7 +4360,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4371,7 +4371,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4380,7 +4380,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4391,7 +4391,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4400,7 +4400,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4411,7 +4411,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4420,26 +4420,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        endepc_value = *endepc;
-        escale_value = *escale;
-        epcto_value = *epcto;
-        k_value = *k;
-        nintvl_value = *nintvl;
-        npad_value = *npad;
-        pktto_value = *pktto;
-        to_value = *to;
-
-        *endepc = endepc_value;
-        *escale = escale_value;
-        *epcto = epcto_value;
-        *k = k_value;
-        *nintvl = nintvl_value;
-        *npad = npad_value;
-        *pktto = pktto_value;
-        *to = to_value;
-        _TestUtil.CHCKAD(_text + 364440 /* "Position: " */, 10, state, _text + 1192 /* "=" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4458,7 +4439,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 364456 /* "Velocity: " */, 10, &state[3], _text + 1192 /* "=" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 364440 /* "Position: " */, 10, state, __text + 1192 /* "=" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4469,9 +4450,28 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
+        *endepc = endepc_value;
+        *escale = escale_value;
+        *epcto = epcto_value;
+        *k = k_value;
+        *nintvl = nintvl_value;
+        *npad = npad_value;
+        *pktto = pktto_value;
+        *to = to_value;
+        _TestUtil.CHCKAD(__text + 364456 /* "Velocity: " */, 10, &state[3], __text + 1192 /* "=" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        endepc_value = *endepc;
+        escale_value = *escale;
+        epcto_value = *epcto;
+        k_value = *k;
+        nintvl_value = *nintvl;
+        npad_value = *npad;
+        pktto_value = *pktto;
+        to_value = *to;
+
+        if (_SpiceLib.EXISTS(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -4480,7 +4480,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -4503,7 +4503,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 364944 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the end of the third interpolation interval." */, 169);
+        _TestUtil.TCASE(__text + 364944 /* "Test the structure of a subsetted segment created from the large SPK file. Coverage is for the singleton interval located at the end of the third interpolation interval." */, 169);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -4523,7 +4523,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4532,7 +4532,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4552,7 +4552,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4572,7 +4572,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4595,7 +4595,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4615,7 +4615,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4628,12 +4628,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -4684,7 +4684,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         tmpivb[*ivbeg - 1] = epochs[*pktbeg - 1];
         tmpivb[*ivbeg + 1 - 1] = ivlbds[*ivbeg + 1 - 1];
@@ -4717,7 +4717,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4740,7 +4740,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4755,7 +4755,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4764,7 +4764,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4775,7 +4775,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, xstate, xlt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4784,7 +4784,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4795,7 +4795,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4804,7 +4804,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4815,7 +4815,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4824,7 +4824,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4835,7 +4835,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKEZ(xbody, begin, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+        _SpiceLib.SPKEZ(xbody, begin, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4844,7 +4844,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4855,7 +4855,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4864,26 +4864,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        endepc_value = *endepc;
-        escale_value = *escale;
-        epcto_value = *epcto;
-        k_value = *k;
-        nintvl_value = *nintvl;
-        npad_value = *npad;
-        pktto_value = *pktto;
-        to_value = *to;
-
-        *endepc = endepc_value;
-        *escale = escale_value;
-        *epcto = epcto_value;
-        *k = k_value;
-        *nintvl = nintvl_value;
-        *npad = npad_value;
-        *pktto = pktto_value;
-        *to = to_value;
-        _TestUtil.CHCKAD(_text + 364440 /* "Position: " */, 10, state, _text + 1192 /* "=" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4902,7 +4883,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKAD(_text + 364456 /* "Velocity: " */, 10, &state[3], _text + 1192 /* "=" */, 1, &xstate[3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 364440 /* "Position: " */, 10, state, __text + 1192 /* "=" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4913,9 +4894,28 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
+        *endepc = endepc_value;
+        *escale = escale_value;
+        *epcto = epcto_value;
+        *k = k_value;
+        *nintvl = nintvl_value;
+        *npad = npad_value;
+        *pktto = pktto_value;
+        *to = to_value;
+        _TestUtil.CHCKAD(__text + 364456 /* "Velocity: " */, 10, &state[3], __text + 1192 /* "=" */, 1, &xstate[3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        endepc_value = *endepc;
+        escale_value = *escale;
+        epcto_value = *epcto;
+        k_value = *k;
+        nintvl_value = *nintvl;
+        npad_value = *npad;
+        pktto_value = *pktto;
+        to_value = *to;
+
+        if (_SpiceLib.EXISTS(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -4924,7 +4924,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -4947,7 +4947,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 365120 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire first mini-segment. Inset the segment end time slightly to prevent addition of a small interval on the right." */, 199);
+        _TestUtil.TCASE(__text + 365120 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire first mini-segment. Inset the segment end time slightly to prevent addition of a small interval on the right." */, 199);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -4960,7 +4960,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4969,7 +4969,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4989,7 +4989,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5009,7 +5009,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5032,7 +5032,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5052,7 +5052,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5065,12 +5065,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -5109,7 +5109,7 @@ public unsafe partial class TSpiceMain
         //
         // Copy the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         *tmptot = tmpnpk[0];
 
@@ -5124,7 +5124,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5147,7 +5147,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5169,7 +5169,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 365320 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire first mini-segment." */, 109);
+        _TestUtil.TCASE(__text + 365320 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire first mini-segment." */, 109);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -5182,7 +5182,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5191,7 +5191,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5211,7 +5211,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5231,7 +5231,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5254,7 +5254,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5274,7 +5274,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5287,12 +5287,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count. The output segment will contain
@@ -5335,7 +5335,7 @@ public unsafe partial class TSpiceMain
         //
         // Copy and adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         tmpivb[2] = epochs[npkts[0] + 1 + 2 * npad_value - 1];
 
@@ -5352,7 +5352,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5375,7 +5375,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5397,7 +5397,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 365432 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with one interpolation interval. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the interval. Start and stop times are inset and lie between members of the epoch list." */, 301);
+        _TestUtil.TCASE(__text + 365432 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with one interpolation interval. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the interval. Start and stop times are inset and lie between members of the epoch list." */, 301);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -5410,7 +5410,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5419,7 +5419,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5439,7 +5439,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5459,7 +5459,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5482,7 +5482,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5502,7 +5502,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5515,12 +5515,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -5572,7 +5572,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         //
         // Since we have only one interval, the total epoch
@@ -5599,7 +5599,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5622,7 +5622,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5644,7 +5644,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 365736 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with one interpolation interval. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the interval. Start and stop times coincide with members of the epoch list." */, 289);
+        _TestUtil.TCASE(__text + 365736 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with one interpolation interval. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the interval. Start and stop times coincide with members of the epoch list." */, 289);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -5657,7 +5657,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5666,7 +5666,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5686,7 +5686,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5706,7 +5706,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5729,7 +5729,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5749,7 +5749,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5762,12 +5762,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -5819,7 +5819,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         //
         // Since we have only one interval, the total epoch
@@ -5843,7 +5843,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5866,7 +5866,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5888,7 +5888,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 366032 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with two interpolation intervals. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the second interval. The output segment has no \"middle group.\" Start and stop times are inset; they lie between members of the epoch list." */, 353);
+        _TestUtil.TCASE(__text + 366032 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with two interpolation intervals. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the second interval. The output segment has no \"middle group.\" Start and stop times are inset; they lie between members of the epoch list." */, 353);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -5901,7 +5901,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5910,7 +5910,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5930,7 +5930,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5950,7 +5950,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5973,7 +5973,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5993,7 +5993,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6006,12 +6006,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -6064,7 +6064,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         //
         // Since we have two intervals, the total epoch
@@ -6091,7 +6091,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6114,7 +6114,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6136,7 +6136,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 366392 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with two interpolation interval. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the second interval. The output segment has no \"middle group.\" Start and stop times coincide with members of the epoch list." */, 338);
+        _TestUtil.TCASE(__text + 366392 /* "Test the structure of a subsetted segment created from the large SPK file. Create a file with two interpolation interval. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the second interval. The output segment has no \"middle group.\" Start and stop times coincide with members of the epoch list." */, 338);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -6149,7 +6149,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6158,7 +6158,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6178,7 +6178,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6198,7 +6198,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6221,7 +6221,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6241,7 +6241,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6254,12 +6254,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -6312,7 +6312,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         //
         // Since we have only one interval, the total epoch
@@ -6345,7 +6345,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6368,7 +6368,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6390,7 +6390,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 366736 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the last. Start and stop times are inset and lie between members of the epoch list." */, 250);
+        _TestUtil.TCASE(__text + 366736 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the last. Start and stop times are inset and lie between members of the epoch list." */, 250);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -6403,7 +6403,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6412,7 +6412,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6432,7 +6432,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6452,7 +6452,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6475,7 +6475,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6495,7 +6495,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6508,12 +6508,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -6566,7 +6566,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         *tmptot = *rectot - (*pktbeg - 1) - *rtrunc;
 
@@ -6584,7 +6584,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6607,7 +6607,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6629,7 +6629,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 366992 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the last. Start and stop times coincide with members of the epoch list." */, 238);
+        _TestUtil.TCASE(__text + 366992 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the first interval, and truncate the last 500 packets of the last. Start and stop times coincide with members of the epoch list." */, 238);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -6642,7 +6642,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6651,7 +6651,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6671,7 +6671,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6691,7 +6691,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6714,7 +6714,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6734,7 +6734,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6747,12 +6747,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -6805,7 +6805,7 @@ public unsafe partial class TSpiceMain
         //
         // Adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         *tmptot = *rectot - (*pktbeg - 1) - *rtrunc;
 
@@ -6823,7 +6823,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6846,7 +6846,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6868,7 +6868,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 367232 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the penultimate interval, and truncate the last 500 packets of the last. Start and stop times are inset and lie between members of the epoch list." */, 256);
+        _TestUtil.TCASE(__text + 367232 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the penultimate interval, and truncate the last 500 packets of the last. Start and stop times are inset and lie between members of the epoch list." */, 256);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -6881,7 +6881,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6890,7 +6890,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6910,7 +6910,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6930,7 +6930,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6953,7 +6953,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6973,7 +6973,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6986,12 +6986,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -7069,7 +7069,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7092,7 +7092,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7114,7 +7114,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 367496 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the penultimate interval, and truncate the last 500 packets of the last. Start and stop times coincide with members of the epoch list." */, 244);
+        _TestUtil.TCASE(__text + 367496 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the penultimate interval, and truncate the last 500 packets of the last. Start and stop times coincide with members of the epoch list." */, 244);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -7127,7 +7127,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7136,7 +7136,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7156,7 +7156,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7176,7 +7176,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7199,7 +7199,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7219,7 +7219,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7232,12 +7232,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -7315,7 +7315,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7338,7 +7338,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7360,7 +7360,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 367744 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the last interval, and truncate the last 500 packets of the last. Start and stop times are inset and lie between members of the epoch list." */, 249);
+        _TestUtil.TCASE(__text + 367744 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the last interval, and truncate the last 500 packets of the last. Start and stop times are inset and lie between members of the epoch list." */, 249);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -7373,7 +7373,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7382,7 +7382,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7402,7 +7402,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7422,7 +7422,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7445,7 +7445,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7465,7 +7465,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7478,12 +7478,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -7555,7 +7555,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7578,7 +7578,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7600,7 +7600,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 368000 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the last interval, and truncate the last 500 packets of the last. Start and stop times are members of the epoch list." */, 227);
+        _TestUtil.TCASE(__text + 368000 /* "Test the structure of a subsetted segment created from the large SPK file. Skip over the first 500 packets of the last interval, and truncate the last 500 packets of the last. Start and stop times are members of the epoch list." */, 227);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -7613,7 +7613,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7622,7 +7622,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7642,7 +7642,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7662,7 +7662,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7685,7 +7685,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7705,7 +7705,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7718,12 +7718,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -7795,7 +7795,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7818,7 +7818,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7840,7 +7840,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 368232 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire final mini-segment. Inset the segment start time slightly to prevent addition of a small interval on the left." */, 200);
+        _TestUtil.TCASE(__text + 368232 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire final mini-segment. Inset the segment start time slightly to prevent addition of a small interval on the left." */, 200);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -7853,7 +7853,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7862,7 +7862,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7882,7 +7882,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7902,7 +7902,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7925,7 +7925,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7945,7 +7945,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7958,12 +7958,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count.
@@ -8001,7 +8001,7 @@ public unsafe partial class TSpiceMain
         //
         // Copy the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         *tmptot = tmpnpk[nintvl_value - 1];
 
@@ -8016,7 +8016,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8039,7 +8039,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8061,7 +8061,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 368440 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire final mini-segment." */, 109);
+        _TestUtil.TCASE(__text + 368440 /* "Test the structure of a subsetted segment created from the large SPK file. Use the entire final mini-segment." */, 109);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -8074,7 +8074,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -8083,7 +8083,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8103,7 +8103,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8123,7 +8123,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8146,7 +8146,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8166,7 +8166,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8179,12 +8179,12 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Set the interval count. Note that a zero-length
@@ -8229,7 +8229,7 @@ public unsafe partial class TSpiceMain
         //
         // Copy and adjust the interval bounds.
         //
-        _SpiceLib.MOVED(ivlbds, Arg(&_i1, nintvl_value + 1), tmpivb);
+        _SpiceLib.MOVED(ivlbds, Arg(&__i1, nintvl_value + 1), tmpivb);
 
         tmpivb[nintvl_value - 1 - 1] = epochs[*pktbeg - 1];
 
@@ -8246,7 +8246,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, __text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&__i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8269,7 +8269,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8291,7 +8291,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        _TestUtil.TCASE(_text + 331600 /* "Clean up:  delete SPK files." */, 28);
+        _TestUtil.TCASE(__text + 331600 /* "Clean up:  delete SPK files." */, 28);
         endepc_value = *endepc;
         escale_value = *escale;
         epcto_value = *epcto;
@@ -8301,9 +8301,9 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 344928 /* SPK19E = "test19err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 344928 /* SPK19E = "test19err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 344928 /* SPK19E = "test19err.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 344928 /* SPK19E = "test19err.bsp" */, 13);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -8312,7 +8312,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -8324,9 +8324,9 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        if (_SpiceLib.EXISTS(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -8335,7 +8335,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -8347,9 +8347,9 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        if (_SpiceLib.EXISTS(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10))
+        if (_SpiceLib.EXISTS(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+            _SpiceLib.DELFIL(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -8358,7 +8358,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -8370,9 +8370,9 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        if (_SpiceLib.EXISTS(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14))
+        if (_SpiceLib.EXISTS(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
+            _SpiceLib.DELFIL(__text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -8381,7 +8381,7 @@ public unsafe partial class TSpiceMain
             *npad = npad_value;
             *pktto = pktto_value;
             *to = to_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;

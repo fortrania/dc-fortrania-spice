@@ -474,14 +474,14 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 153016;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 153016;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        double* q = (double*)_locals;
+        double* q = (double*)__locals;
 
         //
         // Standard SPICE error handling.
@@ -492,7 +492,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 96008 /* "RAXISA" */, 6);
+            _CHKIN_core(__text + 96008 /* "RAXISA" */, 6);
         }
 
         //
@@ -506,7 +506,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 96008 /* "RAXISA" */, 6);
+            _CHKOUT_core(__text + 96008 /* "RAXISA" */, 6);
             return;
         }
 
@@ -538,7 +538,7 @@ public unsafe partial class SpiceLib
             *angle = 2.0 * Math.Atan2(VNORM(&q[1]), q[0]);
         }
 
-        _CHKOUT_core(_text + 96008 /* "RAXISA" */, 6);
+        _CHKOUT_core(__text + 96008 /* "RAXISA" */, 6);
         return;
     }
 
@@ -546,14 +546,14 @@ public unsafe partial class SpiceLib
     private void _RAXISA_scoped(double* matrix, double* axis, double* angle)
     {
         // RAXISA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RAXISA_core(matrix, axis, angle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -277,14 +277,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lgrint = 0;
         double c1 = 0;
         double c2 = 0;
         double denom = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         double x_value = *x;
@@ -305,12 +305,12 @@ public unsafe partial class SpiceLib
         {
             lgrint = 0.0;
 
-            CHKIN(_text + 79600 /* "LGRINT" */, 6);
-            SETMSG(_text + 71544 /* "Array size must be positive; was #." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            CHKIN(__text + 79600 /* "LGRINT" */, 6);
+            SETMSG(__text + 71544 /* "Array size must be positive; was #." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 79600 /* "LGRINT" */, 6);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 79600 /* "LGRINT" */, 6);
             return lgrint;
         }
 
@@ -402,15 +402,15 @@ public unsafe partial class SpiceLib
         //     I
         //
         //
-        int _last1 = n_value;
+        int __last1 = n_value;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (ShouldMoveElements(yvals, work, _last1))
+        if (ShouldMoveElements(yvals, work, __last1))
         {
-            i = MoveElements(yvals, work, _last1);
+            i = MoveElements(yvals, work, __last1);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 work[i - 1] = yvals[i - 1];
             }
@@ -420,24 +420,24 @@ public unsafe partial class SpiceLib
         // Compute columns 2 through N of the table.  Note that DENOM must
         // be non-zero, or else a divide-by-zero error will occur.
         //
-        int _last2 = n_value - 1;
-        for (j = 1; j <= _last2; j += 1)
+        int __last2 = n_value - 1;
+        for (j = 1; j <= __last2; j += 1)
         {
-            int _last3 = n_value - j;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = n_value - j;
+            for (i = 1; i <= __last3; i += 1)
             {
                 denom = xvals[i - 1] - xvals[i + j - 1];
 
                 if (denom == 0.0)
                 {
                     lgrint = 0.0;
-                    CHKIN(_text + 79600 /* "LGRINT" */, 6);
-                    SETMSG(_text + 71640 /* "XVALS(#) = XVALS(#) = #" */, 23);
-                    ERRINT(_text + 992 /* "#" */, 1, &i);
-                    ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, i + j));
-                    ERRDP(_text + 992 /* "#" */, 1, &xvals[i - 1]);
-                    SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-                    CHKOUT(_text + 79600 /* "LGRINT" */, 6);
+                    CHKIN(__text + 79600 /* "LGRINT" */, 6);
+                    SETMSG(__text + 71640 /* "XVALS(#) = XVALS(#) = #" */, 23);
+                    ERRINT(__text + 992 /* "#" */, 1, &i);
+                    ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, i + j));
+                    ERRDP(__text + 992 /* "#" */, 1, &xvals[i - 1]);
+                    SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+                    CHKOUT(__text + 79600 /* "LGRINT" */, 6);
                     return lgrint;
                 }
 

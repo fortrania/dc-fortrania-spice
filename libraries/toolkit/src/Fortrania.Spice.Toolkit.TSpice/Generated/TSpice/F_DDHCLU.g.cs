@@ -148,29 +148,29 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int nut = 0;
         int output = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* utlck = (int*)_locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        int* utlck = (int*)__locals;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 115392 /* "F_DDHCLU" */, 8);
+        _TestUtil.TOPEN(__text + 115392 /* "F_DDHCLU" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115408 /* "Empty table exceptional case." */, 29);
+        _TestUtil.TCASE(__text + 115408 /* "Empty table exceptional case." */, 29);
 
         //
         // Prepare the inputs and output default values.
@@ -188,32 +188,32 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSI_core(_text + 115440 /* "ZZDDHCLU" */, 8, &output, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 115440 /* "ZZDDHCLU" */, 8, &output, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115456 /* "Non-empty table, nominal case." */, 30);
+        _TestUtil.TCASE(__text + 115456 /* "Non-empty table, nominal case." */, 30);
 
         //
         // Prepare the inputs and output default values.
         //
         nut = 10;
 
-        int _last1 = nut;
+        int __last1 = nut;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (_last1 >= LongRun)
+        if (__last1 >= LongRun)
         {
-            i = FillElements(utlck, _last1, 0);
+            i = FillElements(utlck, __last1, 0);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 utlck[i - 1] = 0;
             }
@@ -232,12 +232,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSI_core(_text + 115440 /* "ZZDDHCLU" */, 8, &output, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 115440 /* "ZZDDHCLU" */, 8, &output, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         //
         // Close out the test family.
@@ -250,14 +250,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHCLU_scoped(int* ok)
     {
         // F_DDHCLU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHCLU_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

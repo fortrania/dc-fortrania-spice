@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SRFNRM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1072);
-        int* first = (int*)(_state + 928);
-        byte* prvmth = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1072);
+        int* first = (int*)(__state + 928);
+        byte* prvmth = __state + 0;
         first[0] = 1;
-        Assign(prvmth, 500, _text + 488 /* " " */, 1);
-        _state_SRFNRM = _state;
-        return _state;
+        Assign(prvmth, 500, __text + 488 /* " " */, 1);
+        _state_SRFNRM = __state;
+        return __state;
     }
 
     // $Procedure SRFNRM ( Map surface points to outward normal vectors )
@@ -915,44 +915,44 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsrf = 100;
         const int ellshp = 1;
         const int dskshp = 2;
         const int keyptm = 4;
-        byte* _state = _state_SRFNRM;
-        if (_state == null)
+        byte* __state = _state_SRFNRM;
+        if (__state == null)
         {
-            _state = _load_SRFNRM();
+            __state = _load_SRFNRM();
         }
-        byte* prvmth = _state + 0;
-        double* maxr = (double*)(_state + 504);
-        int* nsurf = (int*)(_state + 512);
-        int* shape = (int*)(_state + 516);
-        int* srfctr = (int*)(_state + 520);
-        int* srflst = (int*)(_state + 528);
-        int* first = (int*)(_state + 928);
-        int* pri = (int*)(_state + 932);
-        int* svctr1 = (int*)(_state + 936);
-        byte* svtarg = _state + 944;
-        int* svtcde = (int*)(_state + 980);
-        int* svfnd1 = (int*)(_state + 984);
-        int* svctr2 = (int*)(_state + 988);
-        byte* svfref = _state + 1000;
-        int* svfxfc = (int*)(_state + 1032);
-        int* svctr3 = (int*)(_state + 1036);
-        int* svprvt = (int*)(_state + 1044);
-        double* svradi = (double*)(_state + 1048);
-        byte* _locals = _region.Start;
+        byte* prvmth = __state + 0;
+        double* maxr = (double*)(__state + 504);
+        int* nsurf = (int*)(__state + 512);
+        int* shape = (int*)(__state + 516);
+        int* srfctr = (int*)(__state + 520);
+        int* srflst = (int*)(__state + 528);
+        int* first = (int*)(__state + 928);
+        int* pri = (int*)(__state + 932);
+        int* svctr1 = (int*)(__state + 936);
+        byte* svtarg = __state + 944;
+        int* svtcde = (int*)(__state + 980);
+        int* svfnd1 = (int*)(__state + 984);
+        int* svctr2 = (int*)(__state + 988);
+        byte* svfref = __state + 1000;
+        int* svfxfc = (int*)(__state + 1032);
+        int* svctr3 = (int*)(__state + 1036);
+        int* svprvt = (int*)(__state + 1044);
+        double* svradi = (double*)(__state + 1048);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* lmbtyp = _locals;
-        byte* shpstr = _locals + 20;
-        byte* subtyp = _locals + 29;
-        byte* trmtyp = _locals + 49;
+        byte* lmbtyp = __locals;
+        byte* shpstr = __locals + 20;
+        byte* subtyp = __locals + 29;
+        byte* trmtyp = __locals + 49;
         double a2 = 0;
         double b2 = 0;
         double c2 = 0;
@@ -968,7 +968,7 @@ public unsafe partial class SpiceLib
         int trgcde = 0;
         int fnd = 0;
         int surfup = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int npts_value = *npts;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -981,7 +981,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+        _CHKIN_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
 
         if (first_value != 0)
         {
@@ -1005,7 +1005,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+            _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1013,10 +1013,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+            SETMSG(__text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1031,7 +1031,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+            _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1039,10 +1039,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1053,12 +1053,12 @@ public unsafe partial class SpiceLib
         //
         if (fxcent != trgcde)
         {
-            SETMSG(_text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &fxcent);
-            SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+            SETMSG(__text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &fxcent);
+            SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+            _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1083,7 +1083,7 @@ public unsafe partial class SpiceLib
             // failure occurs in this branch. Once success is assured, we can
             // record the current method in the previous method string.
             //
-            Assign(prvmth, 500, _text + 488 /* " " */, 1);
+            Assign(prvmth, 500, __text + 488 /* " " */, 1);
 
             //
             // Parse the method string. If the string is valid, the
@@ -1093,21 +1093,21 @@ public unsafe partial class SpiceLib
             // For DSK shapes, the surface list array and count will be set
             // if the method string contains a surface list.
             //
-            _ZZPRSMET_core(&trgcde, method, method_len, Arg(&_i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, lmbtyp, 20, trmtyp, 20);
+            _ZZPRSMET_core(&trgcde, method, method_len, Arg(&__i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, lmbtyp, 20, trmtyp, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
             }
 
-            if (EQSTR(shpstr, 9, _text + 1320 /* "ELLIPSOID" */, 9))
+            if (EQSTR(shpstr, 9, __text + 1320 /* "ELLIPSOID" */, 9))
             {
                 shape_value = ellshp;
             }
-            else if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
+            else if (EQSTR(shpstr, 9, __text + 41848 /* "DSK" */, 3))
             {
                 shape_value = dskshp;
             }
@@ -1116,10 +1116,10 @@ public unsafe partial class SpiceLib
                 //
                 // This is a backstop check.
                 //
-                SETMSG(_text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
-                _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                SETMSG(__text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
+                _ERRCH_core(__text + 992 /* "#" */, 1, shpstr, 9);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1129,13 +1129,13 @@ public unsafe partial class SpiceLib
             // There should be no subtype specification in the method
             // string.
             //
-            if (!IsEqual(subtyp, 20, _text + 488 /* " " */, 1))
+            if (!IsEqual(subtyp, 20, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 125776 /* "Spurious sub-observer point type <#> was present in the method string #. The sub-observer type is valid in the method strings for SUBPNT and SUBSLR, but is not applicable for SRFNRM." */, 182);
-                _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
-                _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                SETMSG(__text + 125776 /* "Spurious sub-observer point type <#> was present in the method string #. The sub-observer type is valid in the method strings for SUBPNT and SUBSLR, but is not applicable for SRFNRM." */, 182);
+                _ERRCH_core(__text + 992 /* "#" */, 1, subtyp, 20);
+                _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+                _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1165,11 +1165,11 @@ public unsafe partial class SpiceLib
             //
             // Look up target radii using counter.
             //
-            ZZBODVCD(&trgcde, _text + 78800 /* "RADII" */, 5, Arg(&_i1, 3), svctr3, &n, svradi);
+            ZZBODVCD(&trgcde, __text + 78800 /* "RADII" */, 5, Arg(&__i1, 3), svctr3, &n, svradi);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1177,13 +1177,13 @@ public unsafe partial class SpiceLib
 
             if (Math.Min(Math.Min(svradi[0], svradi[1]), svradi[2]) <= 0.0)
             {
-                SETMSG(_text + 78808 /* "Body # radii should be positive but were # # #." */, 47);
-                _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[0]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[2]);
-                SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                SETMSG(__text + 78808 /* "Body # radii should be positive but were # # #." */, 47);
+                _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &svradi[0]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &svradi[1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &svradi[2]);
+                SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+                _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1199,15 +1199,15 @@ public unsafe partial class SpiceLib
             //
             *maxr = Math.Max(Math.Max(svradi[0], svradi[1]), svradi[2]);
 
-            DSKGTL(Arg(&_i1, keyptm), &ptsrfm);
+            DSKGTL(Arg(&__i1, keyptm), &ptsrfm);
 
             limit = ptsrfm * *maxr;
 
             //
             // Generate normal vectors.
             //
-            int _last1 = npts_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = npts_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 a2 = svradi[0] * svradi[0];
                 b2 = svradi[1] * svradi[1];
@@ -1221,11 +1221,11 @@ public unsafe partial class SpiceLib
                 //
                 if (Math.Abs(level - 1.0) >= limit)
                 {
-                    SETMSG(_text + 125960 /* "Input point at index # is not on the target body surface. The level surface parameter (x/a)**2 + (y/b)**2 + (z/c)**2 for this point is #." */, 137);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &level);
-                    SIGERR(_text + 126104 /* "SPICE(POINTNOTONSURFACE)" */, 24);
-                    _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                    SETMSG(__text + 125960 /* "Input point at index # is not on the target body surface. The level surface parameter (x/a)**2 + (y/b)**2 + (z/c)**2 for this point is #." */, 137);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &level);
+                    SIGERR(__text + 126104 /* "SPICE(POINTNOTONSURFACE)" */, 24);
+                    _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                     *shape = shape_value;
                     *first = first_value;
                     return;
@@ -1235,7 +1235,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                    _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                     *shape = shape_value;
                     *first = first_value;
                     return;
@@ -1247,8 +1247,8 @@ public unsafe partial class SpiceLib
             //
             // Generate normal vectors.
             //
-            int _last2 = npts_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = npts_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 //
                 // Use the DSK API segment buffering system to efficiently
@@ -1262,7 +1262,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+                    _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
                     *shape = shape_value;
                     *first = first_value;
                     return;
@@ -1276,16 +1276,16 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 79504 /* "Input method <#> does not specify the target shape as either ELLIPSOID or DSK." */, 78);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+            SETMSG(__text + 79504 /* "Input method <#> does not specify the target shape as either ELLIPSOID or DSK." */, 78);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
         }
 
-        _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
+        _CHKOUT_core(__text + 125768 /* RNAME = "SRFNRM" */, 6);
         *shape = shape_value;
         *first = first_value;
         return;
@@ -1295,14 +1295,14 @@ public unsafe partial class SpiceLib
     private void _SRFNRM_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
     {
         // SRFNRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFNRM_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

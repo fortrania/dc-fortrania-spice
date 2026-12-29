@@ -274,19 +274,19 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double magtol = 1E-14;
         double @const = 0;
-        byte* _locals = _region.Start + 5896;
+        byte* __locals = _region.Start + 5896;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* normal = (double*)_locals;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* normal = (double*)__locals;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Check RETURN but use discovery check-in.
@@ -305,13 +305,13 @@ public unsafe partial class SpiceLib
         //
         // The normal vector returned by PL2NVC should be a unit vector.
         //
-        if (!APPROX(Arg(&_d1, VNORM(normal)), Arg(&_d2, 1.0), Arg(&_d3, magtol)))
+        if (!APPROX(Arg(&__d1, VNORM(normal)), Arg(&__d2, 1.0), Arg(&__d3, magtol)))
         {
-            _CHKIN_core(_text + 147728 /* "VPRJP" */, 5);
-            SETMSG(_text + 147736 /* "Normal vector returned by PL2NVC does not have unit length; the difference of the length from 1 is #. The input plane is invalid. " */, 130);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, VNORM(normal) - 1.0));
-            SIGERR(_text + 147872 /* "SPICE(NONUNITNORMAL)" */, 20);
-            _CHKOUT_core(_text + 147728 /* "VPRJP" */, 5);
+            _CHKIN_core(__text + 147728 /* "VPRJP" */, 5);
+            SETMSG(__text + 147736 /* "Normal vector returned by PL2NVC does not have unit length; the difference of the length from 1 is #. The input plane is invalid. " */, 130);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, VNORM(normal) - 1.0));
+            SIGERR(__text + 147872 /* "SPICE(NONUNITNORMAL)" */, 20);
+            _CHKOUT_core(__text + 147728 /* "VPRJP" */, 5);
             return;
         }
 
@@ -332,7 +332,7 @@ public unsafe partial class SpiceLib
         //
         // Subtracting this multiple of NORMAL from VIN yields VOUT.
         //
-        VLCOM(Arg(&_d1, 1.0), vin, Arg(&_d2, @const - VDOT(vin, normal)), normal, vout);
+        VLCOM(Arg(&__d1, 1.0), vin, Arg(&__d2, @const - VDOT(vin, normal)), normal, vout);
 
         return;
     }
@@ -341,14 +341,14 @@ public unsafe partial class SpiceLib
     private void _VPRJP_scoped(double* vin, double* plane, double* vout)
     {
         // VPRJP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VPRJP_core(vin, plane, vout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -261,7 +261,7 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int ptr = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -279,26 +279,26 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 256104 /* "ZZTRVLNK" */, 8);
+        CHKIN(__text + 256104 /* "ZZTRVLNK" */, 8);
 
         if ((*aval < 1) || (*aval > *maxa))
         {
-            SETMSG(_text + 256120 /* "Index AVAL is out of range. Index = #1. Valid range = 1:#2." */, 59);
-            ERRINT(_text + 24184 /* "#1" */, 2, aval);
-            ERRINT(_text + 24192 /* "#2" */, 2, maxa);
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 256104 /* "ZZTRVLNK" */, 8);
+            SETMSG(__text + 256120 /* "Index AVAL is out of range. Index = #1. Valid range = 1:#2." */, 59);
+            ERRINT(__text + 24184 /* "#1" */, 2, aval);
+            ERRINT(__text + 24192 /* "#2" */, 2, maxa);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 256104 /* "ZZTRVLNK" */, 8);
             *nb = nb_value;
             return;
         }
 
         if (maxb_value < 1)
         {
-            SETMSG(_text + 256184 /* "Maximum output list size MAXB is invalid. MAXB = #1." */, 52);
-            ERRINT(_text + 24184 /* "#1" */, 2, maxb);
+            SETMSG(__text + 256184 /* "Maximum output list size MAXB is invalid. MAXB = #1." */, 52);
+            ERRINT(__text + 24184 /* "#1" */, 2, maxb);
             maxb_value = *maxb;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 256104 /* "ZZTRVLNK" */, 8);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 256104 /* "ZZTRVLNK" */, 8);
             *nb = nb_value;
             return;
         }
@@ -312,12 +312,12 @@ public unsafe partial class SpiceLib
         {
             if ((ptr < -1) || (ptr == 0) || (ptr > cellsz_value))
             {
-                SETMSG(_text + 256240 /* "Value in PNTRS array is not a valid index in the cell array.Value = #1. Array size = #2." */, 88);
-                ERRINT(_text + 24184 /* "#1" */, 2, &ptr);
-                ERRINT(_text + 24192 /* "#2" */, 2, cellsz);
+                SETMSG(__text + 256240 /* "Value in PNTRS array is not a valid index in the cell array.Value = #1. Array size = #2." */, 88);
+                ERRINT(__text + 24184 /* "#1" */, 2, &ptr);
+                ERRINT(__text + 24192 /* "#2" */, 2, cellsz);
                 cellsz_value = *cellsz;
-                SIGERR(_text + 256336 /* "SPICE(POINTEROUTOFRANGE)" */, 24);
-                CHKOUT(_text + 256104 /* "ZZTRVLNK" */, 8);
+                SIGERR(__text + 256336 /* "SPICE(POINTEROUTOFRANGE)" */, 24);
+                CHKOUT(__text + 256104 /* "ZZTRVLNK" */, 8);
                 *nb = nb_value;
                 return;
             }
@@ -326,19 +326,19 @@ public unsafe partial class SpiceLib
 
             if (nb_value > maxb_value)
             {
-                SETMSG(_text + 256368 /* "Output value count is larger than B-list array room. Count = #1. Output array room = #2. Input pointer index was #3. Input pointer list size was #4. Last pointer was #5. Cell size was #6." */, 187);
+                SETMSG(__text + 256368 /* "Output value count is larger than B-list array room. Count = #1. Output array room = #2. Input pointer index was #3. Input pointer list size was #4. Last pointer was #5. Cell size was #6." */, 187);
                 *nb = nb_value;
-                ERRINT(_text + 24184 /* "#1" */, 2, nb);
+                ERRINT(__text + 24184 /* "#1" */, 2, nb);
                 nb_value = *nb;
-                ERRINT(_text + 24192 /* "#2" */, 2, maxb);
+                ERRINT(__text + 24192 /* "#2" */, 2, maxb);
                 maxb_value = *maxb;
-                ERRINT(_text + 93712 /* "#3" */, 2, aval);
-                ERRINT(_text + 236528 /* "#4" */, 2, maxa);
-                ERRINT(_text + 256560 /* "#5" */, 2, &ptr);
-                ERRINT(_text + 256568 /* "#6" */, 2, cellsz);
+                ERRINT(__text + 93712 /* "#3" */, 2, aval);
+                ERRINT(__text + 236528 /* "#4" */, 2, maxa);
+                ERRINT(__text + 256560 /* "#5" */, 2, &ptr);
+                ERRINT(__text + 256568 /* "#6" */, 2, cellsz);
                 cellsz_value = *cellsz;
-                SIGERR(_text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
-                CHKOUT(_text + 256104 /* "ZZTRVLNK" */, 8);
+                SIGERR(__text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
+                CHKOUT(__text + 256104 /* "ZZTRVLNK" */, 8);
                 *nb = nb_value;
                 return;
             }
@@ -351,7 +351,7 @@ public unsafe partial class SpiceLib
         //
         // Standard SPICE error handling.
         //
-        CHKOUT(_text + 256104 /* "ZZTRVLNK" */, 8);
+        CHKOUT(__text + 256104 /* "ZZTRVLNK" */, 8);
         *nb = nb_value;
         return;
     }

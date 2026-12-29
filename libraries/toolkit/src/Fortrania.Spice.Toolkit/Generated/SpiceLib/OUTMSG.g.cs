@@ -33,25 +33,25 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_OUTMSG()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(408);
-        byte* defmsg = _state + 80;
-        int* first = (int*)(_state + 400);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(408);
+        byte* defmsg = __state + 80;
+        int* first = (int*)(__state + 400);
         new Span<byte>(defmsg, 80).Fill((byte)' ');
-        Assign(defmsg + 0, 40, _text + 86888 /* "Oh, by the way:  The SPICELIB error hand" */, 40);
-        Assign(defmsg + 40, 40, _text + 86936 /* "ling actions are USER-TAILORABLE.  You" */, 38);
+        Assign(defmsg + 0, 40, __text + 86888 /* "Oh, by the way:  The SPICELIB error hand" */, 40);
+        Assign(defmsg + 40, 40, __text + 86936 /* "ling actions are USER-TAILORABLE.  You" */, 38);
         new Span<byte>(defmsg + 80, 80).Fill((byte)' ');
-        Assign(defmsg + 80, 40, _text + 86976 /* "can choose whether the Toolkit aborts or" */, 40);
-        Assign(defmsg + 120, 40, _text + 87024 /* " continues when errors occur, which   " */, 38);
+        Assign(defmsg + 80, 40, __text + 86976 /* "can choose whether the Toolkit aborts or" */, 40);
+        Assign(defmsg + 120, 40, __text + 87024 /* " continues when errors occur, which   " */, 38);
         new Span<byte>(defmsg + 160, 80).Fill((byte)' ');
-        Assign(defmsg + 160, 40, _text + 87064 /* "error messages to output, and where to s" */, 40);
-        Assign(defmsg + 200, 40, _text + 87112 /* "end the output.  Please read the ERROR" */, 38);
+        Assign(defmsg + 160, 40, __text + 87064 /* "error messages to output, and where to s" */, 40);
+        Assign(defmsg + 200, 40, __text + 87112 /* "end the output.  Please read the ERROR" */, 38);
         new Span<byte>(defmsg + 240, 80).Fill((byte)' ');
-        Assign(defmsg + 240, 40, _text + 87152 /* "\"Required Reading\" file, or see the rout" */, 40);
-        Assign(defmsg + 280, 40, _text + 87200 /* "ines ERRACT, ERRDEV, and ERRPRT.      " */, 38);
+        Assign(defmsg + 240, 40, __text + 87152 /* "\"Required Reading\" file, or see the rout" */, 40);
+        Assign(defmsg + 280, 40, __text + 87200 /* "ines ERRACT, ERRDEV, and ERRPRT.      " */, 38);
         first[0] = 1;
-        _state_OUTMSG = _state;
-        return _state;
+        _state_OUTMSG = __state;
+        return __state;
     }
 
     // $Procedure OUTMSG ( Output Error Messages )
@@ -566,41 +566,41 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ll = 80;
         const int maxwrd = 5;
         const int deflen = 4;
-        byte* _state = _state_OUTMSG;
-        if (_state == null)
+        byte* __state = _state_OUTMSG;
+        if (__state == null)
         {
-            _state = _load_OUTMSG();
+            __state = _load_OUTMSG();
         }
-        byte* border = _state + 0;
-        byte* defmsg = _state + 80;
-        int* first = (int*)(_state + 400);
-        byte* _locals = _region.Start + 374784;
+        byte* border = __state + 0;
+        byte* defmsg = __state + 80;
+        int* first = (int*)(__state + 400);
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2592];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2592];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 377376;
+        byte* __large = _region.Start + 377376;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[1840];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[1840];
+            __large = __largeOnStack;
         }
-        byte* device = _locals;
-        byte* line = _locals + 255;
-        byte* lmsg = _locals + 335;
-        byte* name = _locals + 2175;
-        byte* outwrd = _large;
-        byte* smsg = _locals + 2207;
-        byte* tmpmsg = _locals + 2232;
-        byte* upword = _locals + 2337;
-        byte* versn = _locals + 2346;
-        byte* words = _locals + 2426;
-        byte* xmsg = _locals + 2471;
+        byte* device = __locals;
+        byte* line = __locals + 255;
+        byte* lmsg = __locals + 335;
+        byte* name = __locals + 2175;
+        byte* outwrd = __large;
+        byte* smsg = __locals + 2207;
+        byte* tmpmsg = __locals + 2232;
+        byte* upword = __locals + 2337;
+        byte* versn = __locals + 2346;
+        byte* words = __locals + 2426;
+        byte* xmsg = __locals + 2471;
         int depth = 0;
         int i = 0;
         int index = 0;
@@ -615,8 +615,8 @@ public unsafe partial class SpiceLib
         int output = 0;
         int @short = 0;
         int trace = 0;
-        byte* _s1 = _locals + 2551;
-        int _i1 = 0;
+        byte* __s1 = __locals + 2551;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -652,30 +652,30 @@ public unsafe partial class SpiceLib
         // a word we don't recognize in the list, we signal an error
         // and continue parsing the list.
         //
-        _LPARSE_core(list, list_len, _text + 54792 /* "," */, 1, Arg(&_i1, maxwrd), &numwrd, words, 9);
+        _LPARSE_core(list, list_len, __text + 54792 /* "," */, 1, Arg(&__i1, maxwrd), &numwrd, words, 9);
 
-        int _last2 = numwrd;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = numwrd;
+        for (i = 1; i <= __last2; i += 1)
         {
             UCASE(words + (i - 1) * 9, 9, upword, 9);
 
-            if (IsEqual(upword, 9, _text + 54696 /* "SHORT" */, 5))
+            if (IsEqual(upword, 9, __text + 54696 /* "SHORT" */, 5))
             {
                 @short = 1;
             }
-            else if (IsEqual(upword, 9, _text + 54712 /* "EXPLAIN" */, 7))
+            else if (IsEqual(upword, 9, __text + 54712 /* "EXPLAIN" */, 7))
             {
                 expl = 1;
             }
-            else if (IsEqual(upword, 9, _text + 54704 /* "LONG" */, 4))
+            else if (IsEqual(upword, 9, __text + 54704 /* "LONG" */, 4))
             {
                 @long = 1;
             }
-            else if (IsEqual(upword, 9, _text + 54720 /* "TRACEBACK" */, 9))
+            else if (IsEqual(upword, 9, __text + 54720 /* "TRACEBACK" */, 9))
             {
                 trace = 1;
             }
-            else if (IsEqual(upword, 9, _text + 6120 /* "DEFAULT" */, 7))
+            else if (IsEqual(upword, 9, __text + 6120 /* "DEFAULT" */, 7))
             {
                 dfault = 1;
             }
@@ -691,10 +691,10 @@ public unsafe partial class SpiceLib
                 //
                 GETDEV(device, 255);
 
-                WRLINE(device, 255, _text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22);
-                WRLINE(device, 255, _text + 488 /* " " */, 1);
-                WRLINE(device, 255, _text + 87240 /* "OUTMSG:  An invalid message type was specified in the type list. " */, 65);
-                WRLINE(device, 255, Concat(_s1, 38).Add(_text + 87312 /* "The invalid message type was " */, 29).Add(words + (i - 1) * 9, 9).End(&_i1), _i1);
+                WRLINE(device, 255, __text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22);
+                WRLINE(device, 255, __text + 488 /* " " */, 1);
+                WRLINE(device, 255, __text + 87240 /* "OUTMSG:  An invalid message type was specified in the type list. " */, 65);
+                WRLINE(device, 255, Concat(__s1, 38).Add(__text + 87312 /* "The invalid message type was " */, 29).Add(words + (i - 1) * 9, 9).End(&__i1), __i1);
             }
         }
 
@@ -710,7 +710,7 @@ public unsafe partial class SpiceLib
         //
         GETDEV(device, 255);
 
-        output = (@short != 0 && _MSGSEL_core(_text + 54696 /* "SHORT" */, 5)) || (expl != 0 && _MSGSEL_core(_text + 54712 /* "EXPLAIN" */, 7)) || (@long != 0 && _MSGSEL_core(_text + 54704 /* "LONG" */, 4)) || (trace != 0 && _MSGSEL_core(_text + 54720 /* "TRACEBACK" */, 9)) || (dfault != 0 && _MSGSEL_core(_text + 6120 /* "DEFAULT" */, 7)) && (!IsEqual(device, 255, _text + 54552 /* "NULL" */, 4)) ? 1 : 0;
+        output = (@short != 0 && _MSGSEL_core(__text + 54696 /* "SHORT" */, 5)) || (expl != 0 && _MSGSEL_core(__text + 54712 /* "EXPLAIN" */, 7)) || (@long != 0 && _MSGSEL_core(__text + 54704 /* "LONG" */, 4)) || (trace != 0 && _MSGSEL_core(__text + 54720 /* "TRACEBACK" */, 9)) || (dfault != 0 && _MSGSEL_core(__text + 6120 /* "DEFAULT" */, 7)) && (!IsEqual(device, 255, __text + 54552 /* "NULL" */, 4)) ? 1 : 0;
 
         //
         // We go ahead and output those messages that have been specified
@@ -732,19 +732,19 @@ public unsafe partial class SpiceLib
         // Write the starting border: skip a line, write the border,
         // skip a line.
         //
-        WRLINE(device, 255, _text + 488 /* " " */, 1);
+        WRLINE(device, 255, __text + 488 /* " " */, 1);
         WRLINE(device, 255, border, 80);
-        WRLINE(device, 255, _text + 488 /* " " */, 1);
+        WRLINE(device, 255, __text + 488 /* " " */, 1);
 
         //
         // Output the toolkit version and skip a line.
         //
-        TKVRSN(_text + 87344 /* "TOOLKIT" */, 7, versn, 80);
+        TKVRSN(__text + 87344 /* "TOOLKIT" */, 7, versn, 80);
 
-        Concat(line, 80).Add(_text + 87352 /* "Toolkit version: " */, 17).Add(versn, 80).Pad();
+        Concat(line, 80).Add(__text + 87352 /* "Toolkit version: " */, 17).Add(versn, 80).Pad();
 
         WRLINE(device, 255, line, 80);
-        WRLINE(device, 255, _text + 488 /* " " */, 1);
+        WRLINE(device, 255, __text + 488 /* " " */, 1);
 
         //
         // Next, we output the messages specified in the list
@@ -754,7 +754,7 @@ public unsafe partial class SpiceLib
         // explanation.  If both are to be output, they are
         // concatenated into a single message.
         //
-        if ((@short != 0 && _MSGSEL_core(_text + 54696 /* "SHORT" */, 5)) && (expl != 0 && _MSGSEL_core(_text + 54712 /* "EXPLAIN" */, 7)))
+        if ((@short != 0 && _MSGSEL_core(__text + 54696 /* "SHORT" */, 5)) && (expl != 0 && _MSGSEL_core(__text + 54712 /* "EXPLAIN" */, 7)))
         {
             //
             // Extract the short message from global storage; then get
@@ -763,12 +763,12 @@ public unsafe partial class SpiceLib
             GETSMS(smsg, 25);
             EXPLN(smsg, 25, xmsg, 80);
 
-            Concat(tmpmsg, 105).Add(smsg, RTRIM(smsg, 25)).Add(_text + 87376 /* " -- " */, 4).Add(xmsg, 80).Pad();
+            Concat(tmpmsg, 105).Add(smsg, RTRIM(smsg, 25)).Add(__text + 87376 /* " -- " */, 4).Add(xmsg, 80).Pad();
 
             WRLINE(device, 255, tmpmsg, 105);
-            WRLINE(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, __text + 488 /* " " */, 1);
         }
-        else if (@short != 0 && _MSGSEL_core(_text + 54696 /* "SHORT" */, 5))
+        else if (@short != 0 && _MSGSEL_core(__text + 54696 /* "SHORT" */, 5))
         {
             //
             // Output the short error message without the explanation.
@@ -776,9 +776,9 @@ public unsafe partial class SpiceLib
             GETSMS(smsg, 25);
 
             WRLINE(device, 255, smsg, 25);
-            WRLINE(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, __text + 488 /* " " */, 1);
         }
-        else if (expl != 0 && _MSGSEL_core(_text + 54712 /* "EXPLAIN" */, 7))
+        else if (expl != 0 && _MSGSEL_core(__text + 54712 /* "EXPLAIN" */, 7))
         {
             //
             // Obtain the explanatory text for the short error
@@ -788,10 +788,10 @@ public unsafe partial class SpiceLib
             EXPLN(smsg, 25, xmsg, 80);
 
             WRLINE(device, 255, xmsg, 80);
-            WRLINE(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, __text + 488 /* " " */, 1);
         }
 
-        if (@long != 0 && _MSGSEL_core(_text + 54704 /* "LONG" */, 4))
+        if (@long != 0 && _MSGSEL_core(__text + 54704 /* "LONG" */, 4))
         {
             //
             // Extract the long message from global storage and
@@ -803,15 +803,15 @@ public unsafe partial class SpiceLib
             // Get the number of words in the error message.
             //
             numwrd = WDCNT(lmsg, 1840);
-            Assign(line, 80, _text + 488 /* " " */, 1);
+            Assign(line, 80, __text + 488 /* " " */, 1);
             start = 1;
 
             //
             // Format the words into output lines and display them as
             // needed.
             //
-            int _last3 = numwrd;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = numwrd;
+            for (i = 1; i <= __last3; i += 1)
             {
                 NEXTWD(lmsg, 1840, outwrd, 1840, lmsg, 1840);
 
@@ -867,7 +867,7 @@ public unsafe partial class SpiceLib
                         if (remain < 10)
                         {
                             WRLINE(device, 255, line, 80);
-                            Assign(line, 80, _text + 488 /* " " */, 1);
+                            Assign(line, 80, __text + 488 /* " " */, 1);
                             remain = ll;
                             start = 1;
                         }
@@ -883,11 +883,11 @@ public unsafe partial class SpiceLib
                             Assign(line + start - 1, 80 - start + 1, outwrd, remain);
                             WRLINE(device, 255, line, 80);
 
-                            Assign(outwrd, remain, _text + 488 /* " " */, 1);
+                            Assign(outwrd, remain, __text + 488 /* " " */, 1);
 
                             LJUST(outwrd, 1840, outwrd, 1840);
 
-                            Assign(line, 80, _text + 488 /* " " */, 1);
+                            Assign(line, 80, __text + 488 /* " " */, 1);
                             wrdlen = wrdlen - remain;
                             remain = ll;
                             start = 1;
@@ -911,15 +911,15 @@ public unsafe partial class SpiceLib
             //
             // We may need to write the remaining part of a line.
             //
-            if (!IsEqual(line, 80, _text + 488 /* " " */, 1))
+            if (!IsEqual(line, 80, __text + 488 /* " " */, 1))
             {
                 WRLINE(device, 255, line, 80);
             }
 
-            WRLINE(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, __text + 488 /* " " */, 1);
         }
 
-        if (trace != 0 && _MSGSEL_core(_text + 54720 /* "TRACEBACK" */, 9))
+        if (trace != 0 && _MSGSEL_core(__text + 54720 /* "TRACEBACK" */, 9))
         {
             //
             // Extract the traceback from global storage and
@@ -933,18 +933,18 @@ public unsafe partial class SpiceLib
                 // We know we'll be outputting some trace information.
                 // So, write a line telling the reader what's coming.
                 //
-                WRLINE(device, 255, _text + 87384 /* "A traceback follows.  The name of the highest level module is first." */, 68);
+                WRLINE(device, 255, __text + 87384 /* "A traceback follows.  The name of the highest level module is first." */, 68);
 
                 //
                 // While there are more names in the traceback
                 // representation, we stuff them into output lines and
                 // write the lines out when they are full.
                 //
-                Assign(line, 80, _text + 488 /* " " */, 1);
+                Assign(line, 80, __text + 488 /* " " */, 1);
                 remain = ll;
 
-                int _last4 = depth;
-                for (index = 1; index <= _last4; index += 1)
+                int __last4 = depth;
+                for (index = 1; index <= __last4; index += 1)
                 {
                     //
                     // For each module name in the traceback representation,
@@ -966,7 +966,7 @@ public unsafe partial class SpiceLib
                     //
                     if (index == 1)
                     {
-                        SUFFIX(name, 32, Arg(&_i1, 0), line, 80);
+                        SUFFIX(name, 32, Arg(&__i1, 0), line, 80);
                         remain = remain - length;
                     }
                     else
@@ -978,13 +978,13 @@ public unsafe partial class SpiceLib
                         //
                         if (remain >= 4)
                         {
-                            SUFFIX(_text + 87456 /* "-->" */, 3, Arg(&_i1, 1), line, 80);
+                            SUFFIX(__text + 87456 /* "-->" */, 3, Arg(&__i1, 1), line, 80);
                             remain = remain - 4;
                         }
                         else
                         {
                             WRLINE(device, 255, line, 80);
-                            Assign(line, 80, _text + 87456 /* "-->" */, 3);
+                            Assign(line, 80, __text + 87456 /* "-->" */, 3);
                             remain = ll - 3;
                         }
 
@@ -995,7 +995,7 @@ public unsafe partial class SpiceLib
                         //
                         if (remain >= length)
                         {
-                            SUFFIX(name, 32, Arg(&_i1, 1), line, 80);
+                            SUFFIX(name, 32, Arg(&__i1, 1), line, 80);
                             remain = remain - length - 1;
                         }
                         else
@@ -1013,12 +1013,12 @@ public unsafe partial class SpiceLib
                 // names, or part of a long name.  If it does,
                 // we now write it out.
                 //
-                if (!IsEqual(line, 80, _text + 488 /* " " */, 1))
+                if (!IsEqual(line, 80, __text + 488 /* " " */, 1))
                 {
                     WRLINE(device, 255, line, 80);
                 }
 
-                WRLINE(device, 255, _text + 488 /* " " */, 1);
+                WRLINE(device, 255, __text + 488 /* " " */, 1);
             }
 
             //
@@ -1028,7 +1028,7 @@ public unsafe partial class SpiceLib
             //
         }
 
-        if (dfault != 0 && _MSGSEL_core(_text + 6120 /* "DEFAULT" */, 7))
+        if (dfault != 0 && _MSGSEL_core(__text + 6120 /* "DEFAULT" */, 7))
         {
             //
             // Output the default message:
@@ -1038,7 +1038,7 @@ public unsafe partial class SpiceLib
                 WRLINE(device, 255, defmsg + (i - 1) * 80, 80);
             }
 
-            WRLINE(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, __text + 488 /* " " */, 1);
         }
 
         //
@@ -1058,14 +1058,14 @@ public unsafe partial class SpiceLib
     private void _OUTMSG_scoped(byte* list, int list_len)
     {
         // OUTMSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _OUTMSG_core(list, list_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -79,36 +79,36 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* rot = (double*)_locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        double* rot = (double*)__locals;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 78400 /* "F_CHGRFX" */, 8);
+        _TestUtil.TOPEN(__text + 78400 /* "F_CHGRFX" */, 8);
 
-        _TestUtil.TCASE(_text + 78416 /* "Make sure an unrecognized FROM frame is properly diagnosed. " */, 60);
+        _TestUtil.TCASE(__text + 78416 /* "Make sure an unrecognized FROM frame is properly diagnosed. " */, 60);
 
-        _SpiceLib.IRFROT(Arg(&_i1, 1), Arg(&_i2, 10013), rot);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
+        _SpiceLib.IRFROT(Arg(&__i1, 1), Arg(&__i2, 10013), rot);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
 
-        _TestUtil.TCASE(_text + 78480 /* "Make sure an unrecognized TO frame is properly diagnosed. " */, 58);
+        _TestUtil.TCASE(__text + 78480 /* "Make sure an unrecognized TO frame is properly diagnosed. " */, 58);
 
-        _SpiceLib.IRFROT(Arg(&_i1, 10013), Arg(&_i2, 1), rot);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
+        _SpiceLib.IRFROT(Arg(&__i1, 10013), Arg(&__i2, 1), rot);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
 
-        _TestUtil.TCASE(_text + 78544 /* "Make sure an unrecognized DEFAULT frame is properly diagnosed. " */, 63);
+        _TestUtil.TCASE(__text + 78544 /* "Make sure an unrecognized DEFAULT frame is properly diagnosed. " */, 63);
 
-        _SpiceLib.IRFDEF(Arg(&_i1, 10013));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
+        _SpiceLib.IRFDEF(Arg(&__i1, 10013));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 1008 /* "SPICE(IRFNOTREC)" */, 16, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -118,14 +118,14 @@ public unsafe partial class TSpiceMain
     private void _F_CHGRFX_scoped(int* ok)
     {
         // F_CHGRFX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CHGRFX_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

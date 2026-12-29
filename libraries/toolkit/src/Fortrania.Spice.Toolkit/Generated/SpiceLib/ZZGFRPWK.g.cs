@@ -33,24 +33,24 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFRPWK()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(136);
-        int* check = (int*)(_state + 116);
-        byte* finish = _state + 0;
-        int* first = (int*)(_state + 132);
-        int* ls = (int*)(_state + 120);
-        byte* start = _state + 16;
-        int* stdout = (int*)(_state + 124);
-        int* svunit = (int*)(_state + 128);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(136);
+        int* check = (int*)(__state + 116);
+        byte* finish = __state + 0;
+        int* first = (int*)(__state + 132);
+        int* ls = (int*)(__state + 120);
+        byte* start = __state + 16;
+        int* stdout = (int*)(__state + 124);
+        int* svunit = (int*)(__state + 128);
         check[0] = 1;
-        Assign(finish, 13, _text + 488 /* " " */, 1);
+        Assign(finish, 13, __text + 488 /* " " */, 1);
         first[0] = 1;
         ls[0] = 1;
-        Assign(start, 55, _text + 488 /* " " */, 1);
+        Assign(start, 55, __text + 488 /* " " */, 1);
         stdout[0] = 6;
         svunit[0] = 6;
-        _state_ZZGFRPWK = _state;
-        return _state;
+        _state_ZZGFRPWK = __state;
+        return __state;
     }
 
     // $Procedure    ZZGFRPWK ( Geometry finder report work done on a task )
@@ -270,10 +270,10 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 211648 /* "ZZGFRPWK" */, 8);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 211648 /* "ZZGFRPWK" */, 8);
+        byte* __text = _textBlock;
+        CHKIN(__text + 211648 /* "ZZGFRPWK" */, 8);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 211648 /* "ZZGFRPWK" */, 8);
         return;
     }
 
@@ -292,34 +292,34 @@ public unsafe partial class SpiceLib
     // What ZZGFTSWK does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFTSWK_core(double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFRPWK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFRPWK;
+        if (__state == null)
         {
-            _state = _load_ZZGFRPWK();
+            __state = _load_ZZGFRPWK();
         }
-        byte* finish = _state + 0;
-        byte* start = _state + 16;
-        double* done = (double*)(_state + 72);
-        double* entire = (double*)(_state + 80);
-        double* lstsec = (double*)(_state + 96);
-        double* step = (double*)(_state + 104);
-        int* calls = (int*)(_state + 112);
-        int* check = (int*)(_state + 116);
-        int* ls = (int*)(_state + 120);
-        int* stdout = (int*)(_state + 124);
-        int* svunit = (int*)(_state + 128);
-        int* first = (int*)(_state + 132);
-        byte* _locals = _region.Start;
+        byte* finish = __state + 0;
+        byte* start = __state + 16;
+        double* done = (double*)(__state + 72);
+        double* entire = (double*)(__state + 80);
+        double* lstsec = (double*)(__state + 96);
+        double* step = (double*)(__state + 104);
+        int* calls = (int*)(__state + 112);
+        int* check = (int*)(__state + 116);
+        int* ls = (int*)(__state + 120);
+        int* stdout = (int*)(__state + 124);
+        int* svunit = (int*)(__state + 128);
+        int* first = (int*)(__state + 132);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* messge = _locals + 48;
-        double* tvec = (double*)_locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* messge = __locals + 48;
+        double* tvec = (double*)__locals;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int ls_value = *ls;
         int first_value = *first;
@@ -506,7 +506,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 211664 /* "ZZGFTSWK" */, 8);
+        _CHKIN_core(__text + 211664 /* "ZZGFTSWK" */, 8);
 
         //
         // On the first pass, obtain the logical unit for
@@ -514,7 +514,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            _STDIO_core(_text + 71128 /* "STDOUT" */, 6, stdout);
+            _STDIO_core(__text + 71128 /* "STDOUT" */, 6, stdout);
 
             //
             // The output unit is STDOUT unless the caller
@@ -553,7 +553,7 @@ public unsafe partial class SpiceLib
         // Compose the output message.
         //
         ls_value = RTRIM(start, 55);
-        Concat(messge, 78).Add(start, ls_value).Add(_text + 211680 /* "   0.00% " */, 9).Add(finish, 13).Pad();
+        Concat(messge, 78).Add(start, ls_value).Add(__text + 211680 /* "   0.00% " */, 9).Add(finish, 13).Pad();
 
         //
         // Display a blank line, make sure we don't overwrite anything
@@ -561,19 +561,19 @@ public unsafe partial class SpiceLib
         //
         if (*svunit == *stdout)
         {
-            ZZGFDSPS(Arg(&_i1, 1), messge, 78, _text /* "A" */, 1, Arg(&_i2, 0));
+            ZZGFDSPS(Arg(&__i1, 1), messge, 78, __text /* "A" */, 1, Arg(&__i2, 0));
         }
         else
         {
             //
             // Write the message without special carriage control.
             //
-            WRITLN(_text + 488 /* " " */, 1, svunit);
-            WRITLN(_text + 488 /* " " */, 1, svunit);
+            WRITLN(__text + 488 /* " " */, 1, svunit);
+            WRITLN(__text + 488 /* " " */, 1, svunit);
             WRITLN(messge, 78, svunit);
         }
 
-        _CHKOUT_core(_text + 211664 /* "ZZGFTSWK" */, 8);
+        _CHKOUT_core(__text + 211664 /* "ZZGFTSWK" */, 8);
         *ls = ls_value;
         *first = first_value;
         return;
@@ -583,14 +583,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFTSWK_scoped(double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
     {
         // ZZGFTSWK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFTSWK_core(total, wait, tcheck, begin, begin_len, end, end_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -609,40 +609,40 @@ public unsafe partial class SpiceLib
     // What ZZGFWKIN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFWKIN_core(double* incr)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFRPWK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFRPWK;
+        if (__state == null)
         {
-            _state = _load_ZZGFRPWK();
+            __state = _load_ZZGFRPWK();
         }
-        byte* finish = _state + 0;
-        byte* start = _state + 16;
-        double* done = (double*)(_state + 72);
-        double* entire = (double*)(_state + 80);
-        double* svincr = (double*)(_state + 88);
-        double* lstsec = (double*)(_state + 96);
-        double* step = (double*)(_state + 104);
-        int* calls = (int*)(_state + 112);
-        int* check = (int*)(_state + 116);
-        int* ls = (int*)(_state + 120);
-        int* stdout = (int*)(_state + 124);
-        int* svunit = (int*)(_state + 128);
-        byte* _locals = _region.Start + 72;
+        byte* finish = __state + 0;
+        byte* start = __state + 16;
+        double* done = (double*)(__state + 72);
+        double* entire = (double*)(__state + 80);
+        double* svincr = (double*)(__state + 88);
+        double* lstsec = (double*)(__state + 96);
+        double* step = (double*)(__state + 104);
+        int* calls = (int*)(__state + 112);
+        int* check = (int*)(__state + 116);
+        int* ls = (int*)(__state + 120);
+        int* stdout = (int*)(__state + 124);
+        int* svunit = (int*)(__state + 128);
+        byte* __locals = _region.Start + 72;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[136];
+            __locals = __onStack;
         }
-        byte* prcent = _locals + 48;
-        byte* messge = _locals + 58;
+        byte* prcent = __locals + 48;
+        byte* messge = __locals + 58;
         double cursec = 0;
         double fractn = 0;
-        double* tvec = (double*)_locals;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* tvec = (double*)__locals;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double incr_value = *incr;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -769,7 +769,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 211696 /* "ZZGFWKIN" */, 8);
+        _CHKIN_core(__text + 211696 /* "ZZGFWKIN" */, 8);
 
         *svincr = incr_value;
         done_value = done_value + incr_value;
@@ -777,7 +777,7 @@ public unsafe partial class SpiceLib
 
         if (entire_value == 0)
         {
-            _CHKOUT_core(_text + 211696 /* "ZZGFWKIN" */, 8);
+            _CHKOUT_core(__text + 211696 /* "ZZGFWKIN" */, 8);
             *done = done_value;
             *lstsec = lstsec_value;
             *calls = calls_value;
@@ -799,17 +799,17 @@ public unsafe partial class SpiceLib
                 //
                 // Report how much work has been done.
                 //
-                fractn = BRCKTD(Arg(&_d1, (done_value / entire_value) * 100.0), Arg(&_d2, 0.0), Arg(&_d3, 100.0));
+                fractn = BRCKTD(Arg(&__d1, (done_value / entire_value) * 100.0), Arg(&__d2, 0.0), Arg(&__d3, 100.0));
 
-                _DPFMT_core(&fractn, _text + 211712 /* "xxx.xx" */, 6, prcent, 10);
+                _DPFMT_core(&fractn, __text + 211712 /* "xxx.xx" */, 6, prcent, 10);
 
                 *(prcent + 6) = (byte)'%';
 
-                Concat(messge, 78).Add(start, *ls).Add(_text + 488 /* " " */, 1).Add(prcent, 7).Add(_text + 488 /* " " */, 1).Add(finish, RTRIM(finish, 13)).Pad();
+                Concat(messge, 78).Add(start, *ls).Add(__text + 488 /* " " */, 1).Add(prcent, 7).Add(__text + 488 /* " " */, 1).Add(finish, RTRIM(finish, 13)).Pad();
 
                 if (*svunit == *stdout)
                 {
-                    ZZGFDSPS(Arg(&_i1, 0), messge, 78, _text /* "A" */, 1, Arg(&_i2, 0));
+                    ZZGFDSPS(Arg(&__i1, 0), messge, 78, __text /* "A" */, 1, Arg(&__i2, 0));
                 }
                 else
                 {
@@ -821,7 +821,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 211696 /* "ZZGFWKIN" */, 8);
+        _CHKOUT_core(__text + 211696 /* "ZZGFWKIN" */, 8);
         *done = done_value;
         *lstsec = lstsec_value;
         *calls = calls_value;
@@ -832,29 +832,29 @@ public unsafe partial class SpiceLib
     private void _ZZGFWKIN_scoped(double* incr)
     {
         // ZZGFWKIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFWKIN_core(incr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZGFWKAD ( Geometry finder work reporting adjustment )
     public void ZZGFWKAD(double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
     {
-        byte* _state = _state_ZZGFRPWK;
-        if (_state == null)
+        byte* __state = _state_ZZGFRPWK;
+        if (__state == null)
         {
-            _state = _load_ZZGFRPWK();
+            __state = _load_ZZGFRPWK();
         }
-        byte* finish = _state + 0;
-        byte* start = _state + 16;
-        double* step = (double*)(_state + 104);
-        int* check = (int*)(_state + 116);
+        byte* finish = __state + 0;
+        byte* start = __state + 16;
+        double* step = (double*)(__state + 104);
+        int* check = (int*)(__state + 116);
 
         // $ Abstract
         //
@@ -1046,15 +1046,15 @@ public unsafe partial class SpiceLib
     // $Procedure ZZGFWUN ( Geometry finder set work report output unit )
     public void ZZGFWKUN(int* unit)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFRPWK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFRPWK;
+        if (__state == null)
         {
-            _state = _load_ZZGFRPWK();
+            __state = _load_ZZGFRPWK();
         }
-        int* stdout = (int*)(_state + 124);
-        int* svunit = (int*)(_state + 128);
-        int* first = (int*)(_state + 132);
+        int* stdout = (int*)(__state + 124);
+        int* svunit = (int*)(__state + 128);
+        int* first = (int*)(__state + 132);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -1177,7 +1177,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            STDIO(_text + 71128 /* "STDOUT" */, 6, stdout);
+            STDIO(__text + 71128 /* "STDOUT" */, 6, stdout);
 
             first_value = 0;
         }
@@ -1191,18 +1191,18 @@ public unsafe partial class SpiceLib
     // $Procedure ZZGFWKMO ( Geometry finder work reporting monitor )
     public void ZZGFWKMO(int* unit, double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len, double* incr)
     {
-        byte* _state = _state_ZZGFRPWK;
-        if (_state == null)
+        byte* __state = _state_ZZGFRPWK;
+        if (__state == null)
         {
-            _state = _load_ZZGFRPWK();
+            __state = _load_ZZGFRPWK();
         }
-        byte* finish = _state + 0;
-        byte* start = _state + 16;
-        double* entire = (double*)(_state + 80);
-        double* svincr = (double*)(_state + 88);
-        double* step = (double*)(_state + 104);
-        int* check = (int*)(_state + 116);
-        int* svunit = (int*)(_state + 128);
+        byte* finish = __state + 0;
+        byte* start = __state + 16;
+        double* entire = (double*)(__state + 80);
+        double* svincr = (double*)(__state + 88);
+        double* step = (double*)(__state + 104);
+        int* check = (int*)(__state + 116);
+        int* svunit = (int*)(__state + 128);
 
         // $ Abstract
         //

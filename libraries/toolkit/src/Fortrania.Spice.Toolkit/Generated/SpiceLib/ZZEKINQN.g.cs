@@ -175,44 +175,44 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int itrue = 1;
         const int eqvdsz = 6;
         int free = 0;
         int init = 0;
         int room = 0;
         int size = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in.
         //
-        ZZEKREQI(eqryi, _text + 181936 /* "INITIALIZED" */, 11, &init);
+        ZZEKREQI(eqryi, __text + 181936 /* "INITIALIZED" */, 11, &init);
 
         if (init != itrue)
         {
-            CHKIN(_text + 182216 /* "ZZEKINQN" */, 8);
-            SETMSG(_text + 181968 /* "Encoded query must be initialized before it may be written." */, 59);
-            SIGERR(_text + 71232 /* "SPICE(NOTINITIALIZED)" */, 21);
-            CHKOUT(_text + 182216 /* "ZZEKINQN" */, 8);
+            CHKIN(__text + 182216 /* "ZZEKINQN" */, 8);
+            SETMSG(__text + 181968 /* "Encoded query must be initialized before it may be written." */, 59);
+            SIGERR(__text + 71232 /* "SPICE(NOTINITIALIZED)" */, 21);
+            CHKOUT(__text + 182216 /* "ZZEKINQN" */, 8);
             return;
         }
 
         //
         // Get the numeric free pointer; make sure there's enough room.
         //
-        ZZEKREQI(eqryi, _text + 182232 /* "FREE_NUM" */, 8, &free);
-        ZZEKREQI(eqryi, _text + 182248 /* "NUM_BUF_SIZE" */, 12, &size);
+        ZZEKREQI(eqryi, __text + 182232 /* "FREE_NUM" */, 8, &free);
+        ZZEKREQI(eqryi, __text + 182248 /* "NUM_BUF_SIZE" */, 12, &size);
 
         room = size - free + 1;
 
         if (room <= 0)
         {
-            CHKIN(_text + 182216 /* "ZZEKINQN" */, 8);
-            SETMSG(_text + 182264 /* "Out of room in numeric portion of encoded query; only # elements were available." */, 80);
-            ERRINT(_text + 992 /* "#" */, 1, &size);
-            SIGERR(_text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-            CHKOUT(_text + 182216 /* "ZZEKINQN" */, 8);
+            CHKIN(__text + 182216 /* "ZZEKINQN" */, 8);
+            SETMSG(__text + 182264 /* "Out of room in numeric portion of encoded query; only # elements were available." */, 80);
+            ERRINT(__text + 992 /* "#" */, 1, &size);
+            SIGERR(__text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+            CHKOUT(__text + 182216 /* "ZZEKINQN" */, 8);
             return;
         }
 
@@ -225,7 +225,7 @@ public unsafe partial class SpiceLib
         //
         // Fill in the descriptor.
         //
-        CLEARI(Arg(&_i1, eqvdsz), descr);
+        CLEARI(Arg(&__i1, eqvdsz), descr);
 
         descr[0] = *type;
         descr[1] = *lexbeg;
@@ -235,7 +235,7 @@ public unsafe partial class SpiceLib
         //
         // Update the numeric free pointer.
         //
-        ZZEKWEQI(_text + 182232 /* "FREE_NUM" */, 8, Arg(&_i1, free + 1), eqryi);
+        ZZEKWEQI(__text + 182232 /* "FREE_NUM" */, 8, Arg(&__i1, free + 1), eqryi);
 
         return;
     }

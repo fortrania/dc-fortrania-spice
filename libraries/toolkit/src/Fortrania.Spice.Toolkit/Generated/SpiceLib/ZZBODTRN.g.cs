@@ -33,19 +33,19 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZBODTRN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2217328);
-        int* first = (int*)(_state + 2217316);
-        int* nodata = (int*)(_state + 2217184);
-        int* nwatch = (int*)(_state + 2217312);
-        byte* wnames = _state + 2217232;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2217328);
+        int* first = (int*)(__state + 2217316);
+        int* nodata = (int*)(__state + 2217184);
+        int* nwatch = (int*)(__state + 2217312);
+        byte* wnames = __state + 2217232;
         first[0] = 1;
         nodata[0] = 1;
         nwatch[0] = 2;
-        Assign(wnames, 32, _text + 154144 /* "NAIF_BODY_NAME" */, 14);
-        Assign(wnames + 32, 32, _text + 154128 /* "NAIF_BODY_CODE" */, 14);
-        _state_ZZBODTRN = _state;
-        return _state;
+        Assign(wnames, 32, __text + 154144 /* "NAIF_BODY_NAME" */, 14);
+        Assign(wnames + 32, 32, __text + 154128 /* "NAIF_BODY_CODE" */, 14);
+        _state_ZZBODTRN = __state;
+        return __state;
     }
 
     // $Procedure ZZBODTRN ( Private --- Body name and code translation )
@@ -803,7 +803,7 @@ public unsafe partial class SpiceLib
         // Data statements.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICELIB error handling.
@@ -814,9 +814,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 155088 /* "ZZBODTRN" */, 8);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 155088 /* "ZZBODTRN" */, 8);
+            CHKIN(__text + 155088 /* "ZZBODTRN" */, 8);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 155088 /* "ZZBODTRN" */, 8);
         }
 
         return;
@@ -825,48 +825,48 @@ public unsafe partial class SpiceLib
     // $Procedure ZZBODN2C ( Private --- Body name to code )
     public void ZZBODN2C(byte* name, int name_len, int* code, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxe = 853;
-        byte* _state = _state_ZZBODTRN;
-        if (_state == null)
+        byte* __state = _state_ZZBODTRN;
+        if (__state == null)
         {
-            _state = _load_ZZBODTRN();
+            __state = _load_ZZBODTRN();
         }
-        byte* defnam = _state + 0;
-        byte* defnor = _state + 30712;
-        int* defcod = (int*)(_state + 61420);
-        int* defsiz = (int*)(_state + 64832);
-        int* dnmlst = (int*)(_state + 64836);
-        int* dnmpol = (int*)(_state + 68248);
-        byte* dnmnms = _state + 71688;
-        int* dnmidx = (int*)(_state + 102396);
-        int* didlst = (int*)(_state + 105808);
-        int* didpol = (int*)(_state + 109220);
-        int* didids = (int*)(_state + 112656);
-        int* dididx = (int*)(_state + 116068);
-        byte* kernam = _state + 119480;
-        byte* kernor = _state + 658872;
-        int* kercod = (int*)(_state + 1198260);
-        int* kersiz = (int*)(_state + 1258192);
-        int* knmlst = (int*)(_state + 1258196);
-        int* knmpol = (int*)(_state + 1318128);
-        byte* knmnms = _state + 1378088;
-        int* knmidx = (int*)(_state + 1917476);
-        int* kidlst = (int*)(_state + 1977408);
-        int* kidpol = (int*)(_state + 2037340);
-        int* kidids = (int*)(_state + 2097296);
-        int* kididx = (int*)(_state + 2157228);
-        int* subctr = (int*)(_state + 2217160);
-        int* pulctr = (int*)(_state + 2217168);
-        int* extker = (int*)(_state + 2217180);
-        int* nodata = (int*)(_state + 2217184);
-        byte* tmpnam = _state + 2217192;
-        byte* wnames = _state + 2217232;
-        int* i = (int*)(_state + 2217300);
-        int* nwatch = (int*)(_state + 2217312);
-        int* first = (int*)(_state + 2217316);
-        int* lupdte = (int*)(_state + 2217320);
-        int _i1 = 0;
+        byte* defnam = __state + 0;
+        byte* defnor = __state + 30712;
+        int* defcod = (int*)(__state + 61420);
+        int* defsiz = (int*)(__state + 64832);
+        int* dnmlst = (int*)(__state + 64836);
+        int* dnmpol = (int*)(__state + 68248);
+        byte* dnmnms = __state + 71688;
+        int* dnmidx = (int*)(__state + 102396);
+        int* didlst = (int*)(__state + 105808);
+        int* didpol = (int*)(__state + 109220);
+        int* didids = (int*)(__state + 112656);
+        int* dididx = (int*)(__state + 116068);
+        byte* kernam = __state + 119480;
+        byte* kernor = __state + 658872;
+        int* kercod = (int*)(__state + 1198260);
+        int* kersiz = (int*)(__state + 1258192);
+        int* knmlst = (int*)(__state + 1258196);
+        int* knmpol = (int*)(__state + 1318128);
+        byte* knmnms = __state + 1378088;
+        int* knmidx = (int*)(__state + 1917476);
+        int* kidlst = (int*)(__state + 1977408);
+        int* kidpol = (int*)(__state + 2037340);
+        int* kidids = (int*)(__state + 2097296);
+        int* kididx = (int*)(__state + 2157228);
+        int* subctr = (int*)(__state + 2217160);
+        int* pulctr = (int*)(__state + 2217168);
+        int* extker = (int*)(__state + 2217180);
+        int* nodata = (int*)(__state + 2217184);
+        byte* tmpnam = __state + 2217192;
+        byte* wnames = __state + 2217232;
+        int* i = (int*)(__state + 2217300);
+        int* nwatch = (int*)(__state + 2217312);
+        int* first = (int*)(__state + 2217316);
+        int* lupdte = (int*)(__state + 2217320);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nodata_value = *nodata;
         int i_value = *i;
@@ -1113,7 +1113,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 155104 /* "ZZBODN2C" */, 8);
+            CHKIN(__text + 155104 /* "ZZBODN2C" */, 8);
         }
 
         //
@@ -1141,11 +1141,11 @@ public unsafe partial class SpiceLib
             // Populate the initial values of the DEFNAM, DEFNOR, and DEFCOD
             // arrays from the built-in code-name list.
             //
-            ZZBODGET(Arg(&_i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
+            ZZBODGET(Arg(&__i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155104 /* "ZZBODN2C" */, 8);
+                CHKOUT(__text + 155104 /* "ZZBODN2C" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1154,11 +1154,11 @@ public unsafe partial class SpiceLib
             //
             // Populate the initial built-in code-name hashes.
             //
-            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&_i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
+            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&__i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155104 /* "ZZBODN2C" */, 8);
+                CHKOUT(__text + 155104 /* "ZZBODN2C" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1168,11 +1168,11 @@ public unsafe partial class SpiceLib
             // Set up the watchers for the kernel pool name-code mapping
             // variables.
             //
-            SWPOOL(_text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
+            SWPOOL(__text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155104 /* "ZZBODN2C" */, 8);
+                CHKOUT(__text + 155104 /* "ZZBODN2C" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1190,7 +1190,7 @@ public unsafe partial class SpiceLib
         // LUPDTE.  This ensures that any initial assignments are properly
         // processed.
         //
-        ZZCVPOOL(_text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
+        ZZCVPOOL(__text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
 
         if (*lupdte != 0 || nodata_value != 0)
         {
@@ -1209,7 +1209,7 @@ public unsafe partial class SpiceLib
             {
                 nodata_value = 1;
 
-                CHKOUT(_text + 155104 /* "ZZBODN2C" */, 8);
+                CHKOUT(__text + 155104 /* "ZZBODN2C" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1222,7 +1222,7 @@ public unsafe partial class SpiceLib
         // Normalize the input argument NAME. We will look this normalized
         // name up in the built-in and kernel pool names hashes.
         //
-        LJUCRS(Arg(&_i1, 1), name, name_len, tmpnam, 36);
+        LJUCRS(Arg(&__i1, 1), name, name_len, tmpnam, 36);
 
         //
         // If necessary, first examine the contents of the kernel pool
@@ -1240,7 +1240,7 @@ public unsafe partial class SpiceLib
             {
                 *code = kercod[knmidx[i_value - 1] - 1];
                 *found = 1;
-                CHKOUT(_text + 155104 /* "ZZBODN2C" */, 8);
+                CHKOUT(__text + 155104 /* "ZZBODN2C" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1260,7 +1260,7 @@ public unsafe partial class SpiceLib
             *found = 1;
         }
 
-        CHKOUT(_text + 155104 /* "ZZBODN2C" */, 8);
+        CHKOUT(__text + 155104 /* "ZZBODN2C" */, 8);
         *nodata = nodata_value;
         *first = first_value;
         return;
@@ -1269,48 +1269,48 @@ public unsafe partial class SpiceLib
     // $Procedure ZZBODC2N ( Private --- Body code to name )
     public void ZZBODC2N(int* code, byte* name, int name_len, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxe = 853;
-        byte* _state = _state_ZZBODTRN;
-        if (_state == null)
+        byte* __state = _state_ZZBODTRN;
+        if (__state == null)
         {
-            _state = _load_ZZBODTRN();
+            __state = _load_ZZBODTRN();
         }
-        byte* defnam = _state + 0;
-        byte* defnor = _state + 30712;
-        int* defcod = (int*)(_state + 61420);
-        int* defsiz = (int*)(_state + 64832);
-        int* dnmlst = (int*)(_state + 64836);
-        int* dnmpol = (int*)(_state + 68248);
-        byte* dnmnms = _state + 71688;
-        int* dnmidx = (int*)(_state + 102396);
-        int* didlst = (int*)(_state + 105808);
-        int* didpol = (int*)(_state + 109220);
-        int* didids = (int*)(_state + 112656);
-        int* dididx = (int*)(_state + 116068);
-        byte* kernam = _state + 119480;
-        byte* kernor = _state + 658872;
-        int* kercod = (int*)(_state + 1198260);
-        int* kersiz = (int*)(_state + 1258192);
-        int* knmlst = (int*)(_state + 1258196);
-        int* knmpol = (int*)(_state + 1318128);
-        byte* knmnms = _state + 1378088;
-        int* knmidx = (int*)(_state + 1917476);
-        int* kidlst = (int*)(_state + 1977408);
-        int* kidpol = (int*)(_state + 2037340);
-        int* kidids = (int*)(_state + 2097296);
-        int* kididx = (int*)(_state + 2157228);
-        int* subctr = (int*)(_state + 2217160);
-        int* pulctr = (int*)(_state + 2217168);
-        int* extker = (int*)(_state + 2217180);
-        int* nodata = (int*)(_state + 2217184);
-        byte* wnames = _state + 2217232;
-        int* i = (int*)(_state + 2217300);
-        int* j = (int*)(_state + 2217308);
-        int* nwatch = (int*)(_state + 2217312);
-        int* first = (int*)(_state + 2217316);
-        int* lupdte = (int*)(_state + 2217320);
-        int _i1 = 0;
+        byte* defnam = __state + 0;
+        byte* defnor = __state + 30712;
+        int* defcod = (int*)(__state + 61420);
+        int* defsiz = (int*)(__state + 64832);
+        int* dnmlst = (int*)(__state + 64836);
+        int* dnmpol = (int*)(__state + 68248);
+        byte* dnmnms = __state + 71688;
+        int* dnmidx = (int*)(__state + 102396);
+        int* didlst = (int*)(__state + 105808);
+        int* didpol = (int*)(__state + 109220);
+        int* didids = (int*)(__state + 112656);
+        int* dididx = (int*)(__state + 116068);
+        byte* kernam = __state + 119480;
+        byte* kernor = __state + 658872;
+        int* kercod = (int*)(__state + 1198260);
+        int* kersiz = (int*)(__state + 1258192);
+        int* knmlst = (int*)(__state + 1258196);
+        int* knmpol = (int*)(__state + 1318128);
+        byte* knmnms = __state + 1378088;
+        int* knmidx = (int*)(__state + 1917476);
+        int* kidlst = (int*)(__state + 1977408);
+        int* kidpol = (int*)(__state + 2037340);
+        int* kidids = (int*)(__state + 2097296);
+        int* kididx = (int*)(__state + 2157228);
+        int* subctr = (int*)(__state + 2217160);
+        int* pulctr = (int*)(__state + 2217168);
+        int* extker = (int*)(__state + 2217180);
+        int* nodata = (int*)(__state + 2217184);
+        byte* wnames = __state + 2217232;
+        int* i = (int*)(__state + 2217300);
+        int* j = (int*)(__state + 2217308);
+        int* nwatch = (int*)(__state + 2217312);
+        int* first = (int*)(__state + 2217316);
+        int* lupdte = (int*)(__state + 2217320);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nodata_value = *nodata;
         int i_value = *i;
@@ -1556,7 +1556,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 155120 /* "ZZBODC2N" */, 8);
+            CHKIN(__text + 155120 /* "ZZBODC2N" */, 8);
         }
 
         //
@@ -1584,11 +1584,11 @@ public unsafe partial class SpiceLib
             // Populate the initial values of the DEFNAM, DEFNOR, and DEFCOD
             // arrays from the built-in code list.
             //
-            ZZBODGET(Arg(&_i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
+            ZZBODGET(Arg(&__i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155120 /* "ZZBODC2N" */, 8);
+                CHKOUT(__text + 155120 /* "ZZBODC2N" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1597,11 +1597,11 @@ public unsafe partial class SpiceLib
             //
             // Populate the initial built-in code-name hashes.
             //
-            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&_i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
+            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&__i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155120 /* "ZZBODC2N" */, 8);
+                CHKOUT(__text + 155120 /* "ZZBODC2N" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1611,11 +1611,11 @@ public unsafe partial class SpiceLib
             // Set up the watchers for the kernel pool name-code mapping
             // variables.
             //
-            SWPOOL(_text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
+            SWPOOL(__text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155120 /* "ZZBODC2N" */, 8);
+                CHKOUT(__text + 155120 /* "ZZBODC2N" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1633,7 +1633,7 @@ public unsafe partial class SpiceLib
         // LUPDTE. This ensures that any initial assignments are properly
         // processed.
         //
-        ZZCVPOOL(_text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
+        ZZCVPOOL(__text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
 
         if (*lupdte != 0 || nodata_value != 0)
         {
@@ -1652,7 +1652,7 @@ public unsafe partial class SpiceLib
             {
                 nodata_value = 1;
 
-                CHKOUT(_text + 155120 /* "ZZBODC2N" */, 8);
+                CHKOUT(__text + 155120 /* "ZZBODC2N" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1677,7 +1677,7 @@ public unsafe partial class SpiceLib
             {
                 Assign(name, name_len, kernam + (kididx[i_value - 1] - 1) * 36, 36);
                 *found = 1;
-                CHKOUT(_text + 155120 /* "ZZBODC2N" */, 8);
+                CHKOUT(__text + 155120 /* "ZZBODC2N" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -1736,7 +1736,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 155120 /* "ZZBODC2N" */, 8);
+        CHKOUT(__text + 155120 /* "ZZBODC2N" */, 8);
         *nodata = nodata_value;
         *first = first_value;
         return;
@@ -1745,36 +1745,36 @@ public unsafe partial class SpiceLib
     // $Procedure ZZBODDEF ( Private --- Body name/code definition )
     public void ZZBODDEF(byte* name, int name_len, int* code)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxe = 853;
-        byte* _state = _state_ZZBODTRN;
-        if (_state == null)
+        byte* __state = _state_ZZBODTRN;
+        if (__state == null)
         {
-            _state = _load_ZZBODTRN();
+            __state = _load_ZZBODTRN();
         }
-        byte* defnam = _state + 0;
-        byte* defnor = _state + 30712;
-        int* defcod = (int*)(_state + 61420);
-        int* defsiz = (int*)(_state + 64832);
-        int* dnmlst = (int*)(_state + 64836);
-        int* dnmpol = (int*)(_state + 68248);
-        byte* dnmnms = _state + 71688;
-        int* dnmidx = (int*)(_state + 102396);
-        int* didlst = (int*)(_state + 105808);
-        int* didpol = (int*)(_state + 109220);
-        int* didids = (int*)(_state + 112656);
-        int* dididx = (int*)(_state + 116068);
-        int* subctr = (int*)(_state + 2217160);
-        int* pulctr = (int*)(_state + 2217168);
-        int* bodchg = (int*)(_state + 2217176);
-        byte* tmpnam = _state + 2217192;
-        byte* wnames = _state + 2217232;
-        int* codidx = (int*)(_state + 2217296);
-        int* i = (int*)(_state + 2217300);
-        int* index = (int*)(_state + 2217304);
-        int* nwatch = (int*)(_state + 2217312);
-        int* first = (int*)(_state + 2217316);
-        int _i1 = 0;
+        byte* defnam = __state + 0;
+        byte* defnor = __state + 30712;
+        int* defcod = (int*)(__state + 61420);
+        int* defsiz = (int*)(__state + 64832);
+        int* dnmlst = (int*)(__state + 64836);
+        int* dnmpol = (int*)(__state + 68248);
+        byte* dnmnms = __state + 71688;
+        int* dnmidx = (int*)(__state + 102396);
+        int* didlst = (int*)(__state + 105808);
+        int* didpol = (int*)(__state + 109220);
+        int* didids = (int*)(__state + 112656);
+        int* dididx = (int*)(__state + 116068);
+        int* subctr = (int*)(__state + 2217160);
+        int* pulctr = (int*)(__state + 2217168);
+        int* bodchg = (int*)(__state + 2217176);
+        byte* tmpnam = __state + 2217192;
+        byte* wnames = __state + 2217232;
+        int* codidx = (int*)(__state + 2217296);
+        int* i = (int*)(__state + 2217300);
+        int* index = (int*)(__state + 2217304);
+        int* nwatch = (int*)(__state + 2217312);
+        int* first = (int*)(__state + 2217316);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int defsiz_value = *defsiz;
         int codidx_value = *codidx;
@@ -2074,7 +2074,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 155136 /* "ZZBODDEF" */, 8);
+            CHKIN(__text + 155136 /* "ZZBODDEF" */, 8);
         }
 
         //
@@ -2098,12 +2098,12 @@ public unsafe partial class SpiceLib
             // arrays from the built-in code list.
             //
             *defsiz = defsiz_value;
-            ZZBODGET(Arg(&_i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
+            ZZBODGET(Arg(&__i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
             defsiz_value = *defsiz;
 
             if (FAILED())
             {
-                CHKOUT(_text + 155136 /* "ZZBODDEF" */, 8);
+                CHKOUT(__text + 155136 /* "ZZBODDEF" */, 8);
                 *defsiz = defsiz_value;
                 *codidx = codidx_value;
                 *i = i_value;
@@ -2116,12 +2116,12 @@ public unsafe partial class SpiceLib
             // Populate the initial built-in code-name hashes.
             //
             *defsiz = defsiz_value;
-            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&_i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
+            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&__i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
             defsiz_value = *defsiz;
 
             if (FAILED())
             {
-                CHKOUT(_text + 155136 /* "ZZBODDEF" */, 8);
+                CHKOUT(__text + 155136 /* "ZZBODDEF" */, 8);
                 *defsiz = defsiz_value;
                 *codidx = codidx_value;
                 *i = i_value;
@@ -2134,11 +2134,11 @@ public unsafe partial class SpiceLib
             // Set up the watchers for the kernel pool name-code mapping
             // variables.
             //
-            SWPOOL(_text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
+            SWPOOL(__text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155136 /* "ZZBODDEF" */, 8);
+                CHKOUT(__text + 155136 /* "ZZBODDEF" */, 8);
                 *defsiz = defsiz_value;
                 *codidx = codidx_value;
                 *i = i_value;
@@ -2157,14 +2157,14 @@ public unsafe partial class SpiceLib
         // Begin by verifying that the user is not attempting to assign a
         // blank string a code.
         //
-        if (IsEqual(name, name_len, _text + 488 /* " " */, 1))
+        if (IsEqual(name, name_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 154896 /* "An attempt to assign the code, #, to a blank string was made.  Check loaded text kernels for a blank string in the NAIF_BODY_NAME array." */, 136);
+            SETMSG(__text + 154896 /* "An attempt to assign the code, #, to a blank string was made.  Check loaded text kernels for a blank string in the NAIF_BODY_NAME array." */, 136);
             *i = i_value;
-            ERRINT(_text + 992 /* "#" */, 1, i);
+            ERRINT(__text + 992 /* "#" */, 1, i);
             i_value = *i;
-            SIGERR(_text + 155040 /* "SPICE(BLANKNAMEASSIGNED)" */, 24);
-            CHKOUT(_text + 155136 /* "ZZBODDEF" */, 8);
+            SIGERR(__text + 155040 /* "SPICE(BLANKNAMEASSIGNED)" */, 24);
+            CHKOUT(__text + 155136 /* "ZZBODDEF" */, 8);
             *defsiz = defsiz_value;
             *codidx = codidx_value;
             *i = i_value;
@@ -2182,7 +2182,7 @@ public unsafe partial class SpiceLib
         //
         // Get normalized form of the input NAME.
         //
-        LJUCRS(Arg(&_i1, 1), name, name_len, tmpnam, 36);
+        LJUCRS(Arg(&__i1, 1), name, name_len, tmpnam, 36);
 
         //
         // Determine if we are going to replace an entry currently present
@@ -2240,7 +2240,7 @@ public unsafe partial class SpiceLib
 
                 Assign(defnam + (index_value - 1) * 36, 36, name, name_len);
 
-                CHKOUT(_text + 155136 /* "ZZBODDEF" */, 8);
+                CHKOUT(__text + 155136 /* "ZZBODDEF" */, 8);
                 *defsiz = defsiz_value;
                 *codidx = codidx_value;
                 *i = i_value;
@@ -2255,8 +2255,8 @@ public unsafe partial class SpiceLib
             // DEFCOD. This will require recomputing the hashes. First
             // compress out the existing entry.
             //
-            int _last1 = defsiz_value;
-            for (i_value = index_value + 1; i_value <= _last1; i_value += 1)
+            int __last1 = defsiz_value;
+            for (i_value = index_value + 1; i_value <= __last1; i_value += 1)
             {
                 Assign(defnam + (i_value - 1 - 1) * 36, 36, defnam + (i_value - 1) * 36, 36);
                 Assign(defnor + (i_value - 1 - 1) * 36, 36, defnor + (i_value - 1) * 36, 36);
@@ -2271,13 +2271,13 @@ public unsafe partial class SpiceLib
             //
             if (defsiz_value >= maxe)
             {
-                SETMSG(_text + 155152 /* "There is no room available for adding '#'  to the list of name/code pairs. The number of names that can be supported is #.  This number has been reached. " */, 154);
-                ERRCH(_text + 992 /* "#" */, 1, name, name_len);
+                SETMSG(__text + 155152 /* "There is no room available for adding '#'  to the list of name/code pairs. The number of names that can be supported is #.  This number has been reached. " */, 154);
+                ERRCH(__text + 992 /* "#" */, 1, name, name_len);
                 *defsiz = defsiz_value;
-                ERRINT(_text + 992 /* "#" */, 1, defsiz);
+                ERRINT(__text + 992 /* "#" */, 1, defsiz);
                 defsiz_value = *defsiz;
-                SIGERR(_text + 155312 /* "SPICE(TOOMANYPAIRS)" */, 19);
-                CHKOUT(_text + 155136 /* "ZZBODDEF" */, 8);
+                SIGERR(__text + 155312 /* "SPICE(TOOMANYPAIRS)" */, 19);
+                CHKOUT(__text + 155136 /* "ZZBODDEF" */, 8);
                 *defsiz = defsiz_value;
                 *codidx = codidx_value;
                 *i = i_value;
@@ -2311,10 +2311,10 @@ public unsafe partial class SpiceLib
         // Reset the built-in/BODDEF hashes.
         //
         *defsiz = defsiz_value;
-        ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&_i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
+        ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&__i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
         defsiz_value = *defsiz;
 
-        CHKOUT(_text + 155136 /* "ZZBODDEF" */, 8);
+        CHKOUT(__text + 155136 /* "ZZBODDEF" */, 8);
         *defsiz = defsiz_value;
         *codidx = codidx_value;
         *i = i_value;
@@ -2326,46 +2326,46 @@ public unsafe partial class SpiceLib
     // $Procedure ZZBODKIK ( Private --- Run the kernel read block )
     public void ZZBODKIK()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxe = 853;
-        byte* _state = _state_ZZBODTRN;
-        if (_state == null)
+        byte* __state = _state_ZZBODTRN;
+        if (__state == null)
         {
-            _state = _load_ZZBODTRN();
+            __state = _load_ZZBODTRN();
         }
-        byte* defnam = _state + 0;
-        byte* defnor = _state + 30712;
-        int* defcod = (int*)(_state + 61420);
-        int* defsiz = (int*)(_state + 64832);
-        int* dnmlst = (int*)(_state + 64836);
-        int* dnmpol = (int*)(_state + 68248);
-        byte* dnmnms = _state + 71688;
-        int* dnmidx = (int*)(_state + 102396);
-        int* didlst = (int*)(_state + 105808);
-        int* didpol = (int*)(_state + 109220);
-        int* didids = (int*)(_state + 112656);
-        int* dididx = (int*)(_state + 116068);
-        byte* kernam = _state + 119480;
-        byte* kernor = _state + 658872;
-        int* kercod = (int*)(_state + 1198260);
-        int* kersiz = (int*)(_state + 1258192);
-        int* knmlst = (int*)(_state + 1258196);
-        int* knmpol = (int*)(_state + 1318128);
-        byte* knmnms = _state + 1378088;
-        int* knmidx = (int*)(_state + 1917476);
-        int* kidlst = (int*)(_state + 1977408);
-        int* kidpol = (int*)(_state + 2037340);
-        int* kidids = (int*)(_state + 2097296);
-        int* kididx = (int*)(_state + 2157228);
-        int* subctr = (int*)(_state + 2217160);
-        int* pulctr = (int*)(_state + 2217168);
-        int* extker = (int*)(_state + 2217180);
-        int* nodata = (int*)(_state + 2217184);
-        byte* wnames = _state + 2217232;
-        int* nwatch = (int*)(_state + 2217312);
-        int* first = (int*)(_state + 2217316);
-        int* lupdte = (int*)(_state + 2217320);
-        int _i1 = 0;
+        byte* defnam = __state + 0;
+        byte* defnor = __state + 30712;
+        int* defcod = (int*)(__state + 61420);
+        int* defsiz = (int*)(__state + 64832);
+        int* dnmlst = (int*)(__state + 64836);
+        int* dnmpol = (int*)(__state + 68248);
+        byte* dnmnms = __state + 71688;
+        int* dnmidx = (int*)(__state + 102396);
+        int* didlst = (int*)(__state + 105808);
+        int* didpol = (int*)(__state + 109220);
+        int* didids = (int*)(__state + 112656);
+        int* dididx = (int*)(__state + 116068);
+        byte* kernam = __state + 119480;
+        byte* kernor = __state + 658872;
+        int* kercod = (int*)(__state + 1198260);
+        int* kersiz = (int*)(__state + 1258192);
+        int* knmlst = (int*)(__state + 1258196);
+        int* knmpol = (int*)(__state + 1318128);
+        byte* knmnms = __state + 1378088;
+        int* knmidx = (int*)(__state + 1917476);
+        int* kidlst = (int*)(__state + 1977408);
+        int* kidpol = (int*)(__state + 2037340);
+        int* kidids = (int*)(__state + 2097296);
+        int* kididx = (int*)(__state + 2157228);
+        int* subctr = (int*)(__state + 2217160);
+        int* pulctr = (int*)(__state + 2217168);
+        int* extker = (int*)(__state + 2217180);
+        int* nodata = (int*)(__state + 2217184);
+        byte* wnames = __state + 2217232;
+        int* nwatch = (int*)(__state + 2217312);
+        int* first = (int*)(__state + 2217316);
+        int* lupdte = (int*)(__state + 2217320);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nodata_value = *nodata;
         int first_value = *first;
@@ -2515,7 +2515,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 155336 /* "ZZBODKIK" */, 8);
+            CHKIN(__text + 155336 /* "ZZBODKIK" */, 8);
         }
 
         //
@@ -2538,11 +2538,11 @@ public unsafe partial class SpiceLib
             // Populate the initial values of the DEFNAM, DEFNOR, and DEFCOD
             // arrays from the built-in code list.
             //
-            ZZBODGET(Arg(&_i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
+            ZZBODGET(Arg(&__i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155336 /* "ZZBODKIK" */, 8);
+                CHKOUT(__text + 155336 /* "ZZBODKIK" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -2551,11 +2551,11 @@ public unsafe partial class SpiceLib
             //
             // Populate the initial built-in/BODDEF hashes.
             //
-            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&_i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
+            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&__i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155336 /* "ZZBODKIK" */, 8);
+                CHKOUT(__text + 155336 /* "ZZBODKIK" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -2565,11 +2565,11 @@ public unsafe partial class SpiceLib
             // Set up the watchers for the kernel pool name-code mapping
             // variables.
             //
-            SWPOOL(_text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
+            SWPOOL(__text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155336 /* "ZZBODKIK" */, 8);
+                CHKOUT(__text + 155336 /* "ZZBODKIK" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -2587,7 +2587,7 @@ public unsafe partial class SpiceLib
         // LUPDTE. This ensures that any initial assignments are properly
         // processed.
         //
-        ZZCVPOOL(_text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
+        ZZCVPOOL(__text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
 
         if (*lupdte != 0 || nodata_value != 0)
         {
@@ -2606,7 +2606,7 @@ public unsafe partial class SpiceLib
             {
                 nodata_value = 1;
 
-                CHKOUT(_text + 155336 /* "ZZBODKIK" */, 8);
+                CHKOUT(__text + 155336 /* "ZZBODKIK" */, 8);
                 *nodata = nodata_value;
                 *first = first_value;
                 return;
@@ -2615,7 +2615,7 @@ public unsafe partial class SpiceLib
             nodata_value = 0;
         }
 
-        CHKOUT(_text + 155336 /* "ZZBODKIK" */, 8);
+        CHKOUT(__text + 155336 /* "ZZBODKIK" */, 8);
         *nodata = nodata_value;
         *first = first_value;
         return;
@@ -2624,32 +2624,32 @@ public unsafe partial class SpiceLib
     // $Procedure ZZBODRST ( Private --- Body List Reset )
     public void ZZBODRST()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxe = 853;
-        byte* _state = _state_ZZBODTRN;
-        if (_state == null)
+        byte* __state = _state_ZZBODTRN;
+        if (__state == null)
         {
-            _state = _load_ZZBODTRN();
+            __state = _load_ZZBODTRN();
         }
-        byte* defnam = _state + 0;
-        byte* defnor = _state + 30712;
-        int* defcod = (int*)(_state + 61420);
-        int* defsiz = (int*)(_state + 64832);
-        int* dnmlst = (int*)(_state + 64836);
-        int* dnmpol = (int*)(_state + 68248);
-        byte* dnmnms = _state + 71688;
-        int* dnmidx = (int*)(_state + 102396);
-        int* didlst = (int*)(_state + 105808);
-        int* didpol = (int*)(_state + 109220);
-        int* didids = (int*)(_state + 112656);
-        int* dididx = (int*)(_state + 116068);
-        int* subctr = (int*)(_state + 2217160);
-        int* pulctr = (int*)(_state + 2217168);
-        int* bodchg = (int*)(_state + 2217176);
-        byte* wnames = _state + 2217232;
-        int* nwatch = (int*)(_state + 2217312);
-        int* first = (int*)(_state + 2217316);
-        int _i1 = 0;
+        byte* defnam = __state + 0;
+        byte* defnor = __state + 30712;
+        int* defcod = (int*)(__state + 61420);
+        int* defsiz = (int*)(__state + 64832);
+        int* dnmlst = (int*)(__state + 64836);
+        int* dnmpol = (int*)(__state + 68248);
+        byte* dnmnms = __state + 71688;
+        int* dnmidx = (int*)(__state + 102396);
+        int* didlst = (int*)(__state + 105808);
+        int* didpol = (int*)(__state + 109220);
+        int* didids = (int*)(__state + 112656);
+        int* dididx = (int*)(__state + 116068);
+        int* subctr = (int*)(__state + 2217160);
+        int* pulctr = (int*)(__state + 2217168);
+        int* bodchg = (int*)(__state + 2217176);
+        byte* wnames = __state + 2217232;
+        int* nwatch = (int*)(__state + 2217312);
+        int* first = (int*)(__state + 2217316);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int bodchg_value = *bodchg;
         int first_value = *first;
@@ -2774,7 +2774,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 155352 /* "ZZBODRST" */, 8);
+            CHKIN(__text + 155352 /* "ZZBODRST" */, 8);
         }
 
         //
@@ -2797,11 +2797,11 @@ public unsafe partial class SpiceLib
             // Populate the initial values of the DEFNAM, DEFNOR, and DEFCOD
             // arrays from the built-in code list.
             //
-            ZZBODGET(Arg(&_i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
+            ZZBODGET(Arg(&__i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155352 /* "ZZBODRST" */, 8);
+                CHKOUT(__text + 155352 /* "ZZBODRST" */, 8);
                 *bodchg = bodchg_value;
                 *first = first_value;
                 return;
@@ -2810,11 +2810,11 @@ public unsafe partial class SpiceLib
             //
             // Populate the initial built-in code-name hashes.
             //
-            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&_i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
+            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&__i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155352 /* "ZZBODRST" */, 8);
+                CHKOUT(__text + 155352 /* "ZZBODRST" */, 8);
                 *bodchg = bodchg_value;
                 *first = first_value;
                 return;
@@ -2824,11 +2824,11 @@ public unsafe partial class SpiceLib
             // Set up the watchers for the kernel pool name-code mapping
             // variables.
             //
-            SWPOOL(_text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
+            SWPOOL(__text + 155088 /* "ZZBODTRN" */, 8, nwatch, wnames, 32);
 
             if (FAILED())
             {
-                CHKOUT(_text + 155352 /* "ZZBODRST" */, 8);
+                CHKOUT(__text + 155352 /* "ZZBODRST" */, 8);
                 *bodchg = bodchg_value;
                 *first = first_value;
                 return;
@@ -2859,15 +2859,15 @@ public unsafe partial class SpiceLib
             // to the improper specification of MAXE it would have been
             // signaled already to the user.
             //
-            ZZBODGET(Arg(&_i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
+            ZZBODGET(Arg(&__i1, maxe), defnam, 36, defnor, 36, defcod, defsiz);
 
             //
             // Reset the built-in/BODDEF hashes.
             //
-            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&_i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
+            ZZBODINI(defnam, 36, defnor, 36, defcod, defsiz, Arg(&__i1, maxe), dnmlst, dnmpol, dnmnms, 36, dnmidx, didlst, didpol, didids, dididx);
         }
 
-        CHKOUT(_text + 155352 /* "ZZBODRST" */, 8);
+        CHKOUT(__text + 155352 /* "ZZBODRST" */, 8);
         *bodchg = bodchg_value;
         *first = first_value;
         return;
@@ -2876,29 +2876,29 @@ public unsafe partial class SpiceLib
     // $Procedure ZZBCTRCK ( Private -- check/update user's ZZBODTRN counter )
     public void ZZBCTRCK(int* usrctr, int* update)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZBODTRN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZBODTRN;
+        if (__state == null)
         {
-            _state = _load_ZZBODTRN();
+            __state = _load_ZZBODTRN();
         }
-        byte* kernam = _state + 119480;
-        byte* kernor = _state + 658872;
-        int* kercod = (int*)(_state + 1198260);
-        int* kersiz = (int*)(_state + 1258192);
-        int* knmlst = (int*)(_state + 1258196);
-        int* knmpol = (int*)(_state + 1318128);
-        byte* knmnms = _state + 1378088;
-        int* knmidx = (int*)(_state + 1917476);
-        int* kidlst = (int*)(_state + 1977408);
-        int* kidpol = (int*)(_state + 2037340);
-        int* kidids = (int*)(_state + 2097296);
-        int* kididx = (int*)(_state + 2157228);
-        int* subctr = (int*)(_state + 2217160);
-        int* pulctr = (int*)(_state + 2217168);
-        int* extker = (int*)(_state + 2217180);
-        int* nodata = (int*)(_state + 2217184);
-        int* lupdte = (int*)(_state + 2217320);
+        byte* kernam = __state + 119480;
+        byte* kernor = __state + 658872;
+        int* kercod = (int*)(__state + 1198260);
+        int* kersiz = (int*)(__state + 1258192);
+        int* knmlst = (int*)(__state + 1258196);
+        int* knmpol = (int*)(__state + 1318128);
+        byte* knmnms = __state + 1378088;
+        int* knmidx = (int*)(__state + 1917476);
+        int* kidlst = (int*)(__state + 1977408);
+        int* kidpol = (int*)(__state + 2037340);
+        int* kidids = (int*)(__state + 2097296);
+        int* kididx = (int*)(__state + 2157228);
+        int* subctr = (int*)(__state + 2217160);
+        int* pulctr = (int*)(__state + 2217168);
+        int* extker = (int*)(__state + 2217180);
+        int* nodata = (int*)(__state + 2217184);
+        int* lupdte = (int*)(__state + 2217320);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nodata_value = *nodata;
 
@@ -3100,14 +3100,14 @@ public unsafe partial class SpiceLib
         //
         // Check for updates to the kernel pool variables.
         //
-        ZZCVPOOL(_text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
+        ZZCVPOOL(__text + 155088 /* "ZZBODTRN" */, 8, pulctr, lupdte);
 
         if (*lupdte != 0 || nodata_value != 0)
         {
             //
             // Check in because ZZBODKER can fail.
             //
-            CHKIN(_text + 155368 /* "ZZBCTRCK" */, 8);
+            CHKIN(__text + 155368 /* "ZZBCTRCK" */, 8);
 
             //
             // Conservatively increment the ZZBODTRN state counter in
@@ -3124,14 +3124,14 @@ public unsafe partial class SpiceLib
             {
                 nodata_value = 1;
 
-                CHKOUT(_text + 155368 /* "ZZBCTRCK" */, 8);
+                CHKOUT(__text + 155368 /* "ZZBCTRCK" */, 8);
                 *nodata = nodata_value;
                 return;
             }
 
             nodata_value = 0;
 
-            CHKOUT(_text + 155368 /* "ZZBCTRCK" */, 8);
+            CHKOUT(__text + 155368 /* "ZZBCTRCK" */, 8);
         }
 
         //

@@ -71,13 +71,13 @@ public unsafe partial class BriefMain
         int get = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         mtasiz = objlis[3];
         nhave = objlis[2];
 
         if (nhave == 0)
         {
-            _SpiceLib.SCARDI(Arg(&_i1, 0), objlis);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), objlis);
             return;
         }
 
@@ -89,8 +89,8 @@ public unsafe partial class BriefMain
         get = 1;
         put = 1;
 
-        int _last1 = nhave;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nhave;
+        for (i = 1; i <= __last1; i += 1)
         {
             while (objlis[get + 5] == @null)
             {
@@ -99,8 +99,8 @@ public unsafe partial class BriefMain
 
             if (put != get)
             {
-                int _last2 = mtasiz;
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = mtasiz;
+                for (j = 1; j <= __last2; j += 1)
                 {
                     objlis[put + 5] = objlis[get + 5];
                     put = put + 1;
@@ -114,7 +114,7 @@ public unsafe partial class BriefMain
             }
         }
 
-        _SpiceLib.SCARDI(Arg(&_i1, nhave * mtasiz), objlis);
+        _SpiceLib.SCARDI(Arg(&__i1, nhave * mtasiz), objlis);
 
         return;
     }

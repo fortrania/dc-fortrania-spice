@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EQNCPV()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 0);
         first[0] = 1;
-        _state_EQNCPV = _state;
-        return _state;
+        _state_EQNCPV = __state;
+        return __state;
     }
 
     // $Procedure EQNCPV (Equinoctial Elements to position and velocity)
@@ -353,14 +353,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_EQNCPV;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_EQNCPV;
+        if (__state == null)
         {
-            _state = _load_EQNCPV();
+            __state = _load_EQNCPV();
         }
-        int* first = (int*)(_state + 0);
-        double* pi2 = (double*)(_state + 8);
+        int* first = (int*)(__state + 0);
+        double* pi2 = (double*)(__state + 8);
         double a = 0;
         double b = 0;
         double can = 0;
@@ -374,13 +374,13 @@ public unsafe partial class SpiceLib
         double dlpdt = 0;
         double dlp = 0;
         double mldt = 0;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* trans = (double*)_locals;
+        double* trans = (double*)__locals;
         double sa = 0;
         double ca = 0;
         double sd = 0;
@@ -398,7 +398,7 @@ public unsafe partial class SpiceLib
         double san = 0;
         double sf = 0;
         double sn = 0;
-        double* temp = (double*)(_locals + 72);
+        double* temp = (double*)(__locals + 72);
         double x1 = 0;
         double y1 = 0;
         double h = 0;
@@ -407,10 +407,10 @@ public unsafe partial class SpiceLib
         double ml = 0;
         double nfac = 0;
         double eecan = 0;
-        double* xhold = (double*)(_locals + 96);
-        double* vf = (double*)(_locals + 144);
-        double* vg = (double*)(_locals + 168);
-        double _d1 = 0;
+        double* xhold = (double*)(__locals + 96);
+        double* vf = (double*)(__locals + 144);
+        double* vg = (double*)(__locals + 168);
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double rapol_value = *rapol;
         double decpol_value = *decpol;
@@ -428,7 +428,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 53664 /* "EQNCPV" */, 6);
+        _CHKIN_core(__text + 53664 /* "EQNCPV" */, 6);
 
         //
         // The first time through this routine we fetch the various
@@ -446,11 +446,11 @@ public unsafe partial class SpiceLib
         //
         if (eqel[0] <= 0.0)
         {
-            SETMSG(_text + 53672 /* "The semi-major axis supplied to EQNCPV was non-positive. The value is required to be positive by this routine. The value supplied was #. " */, 137);
+            SETMSG(__text + 53672 /* "The semi-major axis supplied to EQNCPV was non-positive. The value is required to be positive by this routine. The value supplied was #. " */, 137);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, &eqel[0]);
-            SIGERR(_text + 53816 /* "SPICE(BADSEMIAXIS)" */, 18);
-            _CHKOUT_core(_text + 53664 /* "EQNCPV" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &eqel[0]);
+            SIGERR(__text + 53816 /* "SPICE(BADSEMIAXIS)" */, 18);
+            _CHKOUT_core(__text + 53664 /* "EQNCPV" */, 6);
             *first = first_value;
             *pi2 = pi2_value;
             return;
@@ -460,13 +460,13 @@ public unsafe partial class SpiceLib
 
         if (ecc > 0.9)
         {
-            SETMSG(_text + 53840 /* "The routine EQNCPV can reliably evaluate states from equinoctial elements if the eccentricity of the orbit associated with the elements is less than 0.9.  The eccentricity associated with the elements supplies is #.  The values of H and K are: # and # respectively. " */, 266);
+            SETMSG(__text + 53840 /* "The routine EQNCPV can reliably evaluate states from equinoctial elements if the eccentricity of the orbit associated with the elements is less than 0.9.  The eccentricity associated with the elements supplies is #.  The values of H and K are: # and # respectively. " */, 266);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ecc);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &eqel[1]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &eqel[2]);
-            SIGERR(_text + 54112 /* "SPICE(ECCOUTOFRANGE)" */, 20);
-            _CHKOUT_core(_text + 53664 /* "EQNCPV" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ecc);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &eqel[1]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &eqel[2]);
+            SIGERR(__text + 54112 /* "SPICE(ECCOUTOFRANGE)" */, 20);
+            _CHKOUT_core(__text + 53664 /* "EQNCPV" */, 6);
             *first = first_value;
             *pi2 = pi2_value;
             return;
@@ -668,7 +668,7 @@ public unsafe partial class SpiceLib
         temp[1] = nodedt * xhold[0];
         temp[2] = 0.0;
 
-        VLCOM3(Arg(&_d1, 1.0), temp, &dx, vf, &dy, vg, &xhold[3]);
+        VLCOM3(Arg(&__d1, 1.0), temp, &dx, vf, &dy, vg, &xhold[3]);
 
         //
         // Transform to an inertial state vector
@@ -676,7 +676,7 @@ public unsafe partial class SpiceLib
         _MXV_core(trans, &xhold[0], &state[0]);
         _MXV_core(trans, &xhold[3], &state[3]);
 
-        _CHKOUT_core(_text + 53664 /* "EQNCPV" */, 6);
+        _CHKOUT_core(__text + 53664 /* "EQNCPV" */, 6);
         *first = first_value;
         *pi2 = pi2_value;
         return;
@@ -686,14 +686,14 @@ public unsafe partial class SpiceLib
     private void _EQNCPV_scoped(double* et, double* epoch, double* eqel, double* rapol, double* decpol, double* state)
     {
         // EQNCPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EQNCPV_core(et, epoch, eqel, rapol, decpol, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

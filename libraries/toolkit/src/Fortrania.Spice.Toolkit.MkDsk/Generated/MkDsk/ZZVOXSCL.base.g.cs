@@ -202,7 +202,7 @@ public unsafe partial class MkDskMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcgr = 100000;
         const int maxvox = 100000000;
         double corsz = 0;
@@ -222,7 +222,7 @@ public unsafe partial class MkDskMain
         int nx = 0;
         int ny = 0;
         int nz = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int trgcor_value = *trgcor;
         int corscl_value = *corscl;
@@ -232,31 +232,31 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 20320 /* "ZZVOXSCL" */, 8);
+        _SpiceLib.CHKIN(__text + 20320 /* "ZZVOXSCL" */, 8);
 
         //
         // Our target counts must be positive.
         //
         if ((trgcor_value < 1) || (trgcor_value > maxcgr))
         {
-            _SpiceLib.SETMSG(_text + 20336 /* "Target coarse voxel count = #; count must be in the range 1:#." */, 62);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, trgcor);
+            _SpiceLib.SETMSG(__text + 20336 /* "Target coarse voxel count = #; count must be in the range 1:#." */, 62);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, trgcor);
             trgcor_value = *trgcor;
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxcgr));
-            _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 20320 /* "ZZVOXSCL" */, 8);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxcgr));
+            _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 20320 /* "ZZVOXSCL" */, 8);
             *corscl = corscl_value;
             return;
         }
 
         if (*trgfin < trgcor_value)
         {
-            _SpiceLib.SETMSG(_text + 20400 /* "Target fine voxel count = #; target coarse count is #; target fine count must be greater than or equal to target coarse count." */, 126);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, trgfin);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, trgcor);
+            _SpiceLib.SETMSG(__text + 20400 /* "Target fine voxel count = #; target coarse count is #; target fine count must be greater than or equal to target coarse count." */, 126);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, trgfin);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, trgcor);
             trgcor_value = *trgcor;
-            _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 20320 /* "ZZVOXSCL" */, 8);
+            _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 20320 /* "ZZVOXSCL" */, 8);
             *corscl = corscl_value;
             return;
         }
@@ -266,10 +266,10 @@ public unsafe partial class MkDskMain
         //
         if (*avplex <= 0.0)
         {
-            _SpiceLib.SETMSG(_text + 20528 /* "Average plate extent = #; extent must be strictly positive." */, 59);
-            _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, avplex);
-            _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 20320 /* "ZZVOXSCL" */, 8);
+            _SpiceLib.SETMSG(__text + 20528 /* "Average plate extent = #; extent must be strictly positive." */, 59);
+            _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, avplex);
+            _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 20320 /* "ZZVOXSCL" */, 8);
             *corscl = corscl_value;
             return;
         }
@@ -427,7 +427,7 @@ public unsafe partial class MkDskMain
         //
         *finscl = finsz / *avplex;
 
-        _SpiceLib.CHKOUT(_text + 20320 /* "ZZVOXSCL" */, 8);
+        _SpiceLib.CHKOUT(__text + 20320 /* "ZZVOXSCL" */, 8);
         *corscl = corscl_value;
         return;
     }

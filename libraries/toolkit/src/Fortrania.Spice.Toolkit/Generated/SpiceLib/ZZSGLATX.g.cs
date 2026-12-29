@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSGLATX()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        double* z = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        double* z = (double*)(__state + 0);
         z[2] = 1.0;
-        _state_ZZSGLATX = _state;
-        return _state;
+        _state_ZZSGLATX = __state;
+        return __state;
     }
 
     // $Procedure ZZSGLATX ( Line segment latitude extent )
@@ -296,33 +296,33 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZSGLATX;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZSGLATX;
+        if (__state == null)
         {
-            _state = _load_ZZSGLATX();
+            __state = _load_ZZSGLATX();
         }
-        double* z = (double*)(_state + 0);
-        byte* _locals = _region.Start + 105936;
+        double* z = (double*)(__state + 0);
+        byte* __locals = _region.Start + 105936;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        double* crease = (double*)_locals;
-        double* dir = (double*)(_locals + 24);
+        double* crease = (double*)__locals;
+        double* dir = (double*)(__locals + 24);
         double dp1 = 0;
         double dp2 = 0;
         double lat = 0;
         double lat1 = 0;
         double lat2 = 0;
         double lon = 0;
-        double* normal = (double*)(_locals + 48);
-        double* plane2 = (double*)(_locals + 72);
+        double* normal = (double*)(__locals + 48);
+        double* plane2 = (double*)(__locals + 72);
         double r = 0;
-        double* t = (double*)(_locals + 104);
+        double* t = (double*)(__locals + 104);
         int nxpts = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double minlat_value = *minlat;
         double maxlat_value = *maxlat;
@@ -337,7 +337,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 242216 /* "ZZSGLATX" */, 8);
+        _CHKIN_core(__text + 242216 /* "ZZSGLATX" */, 8);
 
         //
         // Start by computing latitude at the segment's endpoints.
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
             // segment endpoints, and possibly at every point on the
             // segment. We've already computed the outputs.
             //
-            _CHKOUT_core(_text + 242216 /* "ZZSGLATX" */, 8);
+            _CHKOUT_core(__text + 242216 /* "ZZSGLATX" */, 8);
             *minlat = minlat_value;
             *maxlat = maxlat_value;
             return;
@@ -418,7 +418,7 @@ public unsafe partial class SpiceLib
             // round-off error) with the X-Y plane. We've already computed
             // the outputs.
             //
-            _CHKOUT_core(_text + 242216 /* "ZZSGLATX" */, 8);
+            _CHKOUT_core(__text + 242216 /* "ZZSGLATX" */, 8);
             *minlat = minlat_value;
             *maxlat = maxlat_value;
             return;
@@ -459,7 +459,7 @@ public unsafe partial class SpiceLib
             // an error. Therefore we don't check FAILED after the
             // following call.
             //
-            _NVC2PL_core(crease, Arg(&_d1, 0.0), plane2);
+            _NVC2PL_core(crease, Arg(&__d1, 0.0), plane2);
 
             VSUB(p2, p1, dir);
 
@@ -467,7 +467,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 242216 /* "ZZSGLATX" */, 8);
+                _CHKOUT_core(__text + 242216 /* "ZZSGLATX" */, 8);
                 *minlat = minlat_value;
                 *maxlat = maxlat_value;
                 return;
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
         // In all of the numbered cases the extrema occur at the endpoints.
         // and have been found already. In all cases, the outputs are set.
         //
-        _CHKOUT_core(_text + 242216 /* "ZZSGLATX" */, 8);
+        _CHKOUT_core(__text + 242216 /* "ZZSGLATX" */, 8);
         *minlat = minlat_value;
         *maxlat = maxlat_value;
         return;
@@ -542,14 +542,14 @@ public unsafe partial class SpiceLib
     private void _ZZSGLATX_scoped(double* p1, double* p2, double* minlat, double* minp, double* maxlat, double* maxp)
     {
         // ZZSGLATX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSGLATX_core(p1, p2, minlat, minp, maxlat, maxp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

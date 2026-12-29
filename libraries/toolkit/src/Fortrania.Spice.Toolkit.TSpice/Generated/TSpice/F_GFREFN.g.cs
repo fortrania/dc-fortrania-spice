@@ -153,7 +153,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-12;
         double t = 0;
         double t1 = 0;
@@ -162,23 +162,23 @@ public unsafe partial class TSpiceMain
         double rlog = 0;
         int i = 0;
         int seed1 = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* txt = _locals;
+        byte* txt = __locals;
         int s1 = 0;
         int s2 = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 227712 /* "F_GFREFN" */, 8);
+        _TestUtil.TOPEN(__text + 227712 /* "F_GFREFN" */, 8);
 
         seed1 = -82763653;
 
@@ -190,15 +190,15 @@ public unsafe partial class TSpiceMain
             //
             // Set T1 and T2 so that TEXP = (T1 + T2)/2.
             //
-            rlog = _TestUtil.T_RANDD(Arg(&_d1, -6.0), Arg(&_d2, 14.0), &seed1);
+            rlog = _TestUtil.T_RANDD(Arg(&__d1, -6.0), Arg(&__d2, 14.0), &seed1);
             t1 = Math.Pow(10, rlog) * 1.0;
             t2 = Math.Pow(10, rlog) * 3.0;
             texp = Math.Pow(10, rlog) * 2.0;
 
-            Assign(txt, 128, _text + 227728 /* "T1 = +/- #1, T2 = +/-#2, random test" */, 36);
+            Assign(txt, 128, __text + 227728 /* "T1 = +/- #1, T2 = +/-#2, random test" */, 36);
 
-            _SpiceLib.REPMD(txt, 128, _text + 227768 /* "#1" */, 2, &t1, Arg(&_i1, 12), txt, 128);
-            _SpiceLib.REPMD(txt, 128, _text + 227776 /* "#2" */, 2, &t2, Arg(&_i1, 12), txt, 128);
+            _SpiceLib.REPMD(txt, 128, __text + 227768 /* "#1" */, 2, &t1, Arg(&__i1, 12), txt, 128);
+            _SpiceLib.REPMD(txt, 128, __text + 227776 /* "#2" */, 2, &t2, Arg(&__i1, 12), txt, 128);
 
             _TestUtil.TCASE(txt, 128);
 
@@ -206,13 +206,13 @@ public unsafe partial class TSpiceMain
             // T1 < T2.
             //
             _SpiceLib.GFREFN(&t1, &t2, &s1, &s2, &t);
-            _TestUtil._CHCKSD_core(txt, 128, &t, _text + 3440 /* "~/" */, 2, &texp, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(txt, 128, &t, __text + 3440 /* "~/" */, 2, &texp, Arg(&__d1, tight), ok);
 
             //
             // Negate the lot; T2 < T1
             //
-            _SpiceLib.GFREFN(Arg(&_d1, -t1), Arg(&_d2, -t2), &s1, &s2, &t);
-            _TestUtil._CHCKSD_core(txt, 128, &t, _text + 3440 /* "~/" */, 2, Arg(&_d1, -texp), Arg(&_d2, tight), ok);
+            _SpiceLib.GFREFN(Arg(&__d1, -t1), Arg(&__d2, -t2), &s1, &s2, &t);
+            _TestUtil._CHCKSD_core(txt, 128, &t, __text + 3440 /* "~/" */, 2, Arg(&__d1, -texp), Arg(&__d2, tight), ok);
         }
 
         _TestUtil.T_SUCCESS(ok);
@@ -224,14 +224,14 @@ public unsafe partial class TSpiceMain
     private void _F_GFREFN_scoped(int* ok)
     {
         // F_GFREFN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_GFREFN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -200,7 +200,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nth_value = *nth;
@@ -214,7 +214,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 133592 /* "SYFETD" */, 6);
+            CHKIN(__text + 133592 /* "SYFETD" */, 6);
         }
 
         //
@@ -240,7 +240,7 @@ public unsafe partial class SpiceLib
             Assign(name, name_len, tabsym + (nth_value + 5) * tabsym_len, tabsym_len);
         }
 
-        CHKOUT(_text + 133592 /* "SYFETD" */, 6);
+        CHKOUT(__text + 133592 /* "SYFETD" */, 6);
         return;
     }
 }

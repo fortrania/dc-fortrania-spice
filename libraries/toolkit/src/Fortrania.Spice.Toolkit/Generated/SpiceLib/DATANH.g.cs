@@ -179,7 +179,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double datanh = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;
@@ -194,7 +194,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 36024 /* "DATANH" */, 6);
+            CHKIN(__text + 36024 /* "DATANH" */, 6);
             datanh = 0.0;
         }
 
@@ -203,16 +203,16 @@ public unsafe partial class SpiceLib
         //
         if (Math.Abs(x_value) >= 1.0)
         {
-            SETMSG(_text + 36032 /* "DATANH: Argument out of range." */, 30);
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            SETMSG(__text + 36032 /* "DATANH: Argument out of range." */, 30);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
 
-            CHKOUT(_text + 36024 /* "DATANH" */, 6);
+            CHKOUT(__text + 36024 /* "DATANH" */, 6);
             return datanh;
         }
 
         datanh = 0.5 * Math.Log((1.0 + x_value) / (1.0 - x_value));
 
-        CHKOUT(_text + 36024 /* "DATANH" */, 6);
+        CHKOUT(__text + 36024 /* "DATANH" */, 6);
 
         return datanh;
     }

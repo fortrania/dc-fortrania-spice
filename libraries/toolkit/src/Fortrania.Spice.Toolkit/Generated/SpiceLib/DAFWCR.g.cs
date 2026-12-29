@@ -214,10 +214,10 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int unit = 0;
         int iostat = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -228,10 +228,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 26040 /* "DAFWCR" */, 6);
+            CHKIN(__text + 26040 /* "DAFWCR" */, 6);
         }
 
-        ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &unit);
+        ZZDDHHLU(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &unit);
 
         //
         // Look out for
@@ -242,29 +242,29 @@ public unsafe partial class SpiceLib
         //
         //   -- Failed write.
         //
-        DAFSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DAFSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (crec_len != 1000)
         {
-            SETMSG(_text + 26048 /* "Expected length of character record is 1000. Length of passed record is #" */, 73);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, crec_len));
-            SIGERR(_text + 23792 /* "SPICE(DAFBADCRECLEN)" */, 20);
+            SETMSG(__text + 26048 /* "Expected length of character record is 1000. Length of passed record is #" */, 73);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, crec_len));
+            SIGERR(__text + 23792 /* "SPICE(DAFBADCRECLEN)" */, 20);
         }
         else
         {
-            var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFWCR.Value, unit, record: *recno);
-            _writer1.Write(crec, crec_len, 1);
-            iostat = _writer1.End();
+            var __writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFWCR.Value, unit, record: *recno);
+            __writer1.Write(crec, crec_len, 1);
+            iostat = __writer1.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 26128 /* "Character record write failed. Value of IOSTAT was #" */, 52);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                SETMSG(__text + 26128 /* "Character record write failed. Value of IOSTAT was #" */, 52);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
             }
         }
 
-        CHKOUT(_text + 26040 /* "DAFWCR" */, 6);
+        CHKOUT(__text + 26040 /* "DAFWCR" */, 6);
         return;
     }
 
@@ -272,14 +272,14 @@ public unsafe partial class SpiceLib
     private void _DAFWCR_scoped(int* handle, int* recno, byte* crec, int crec_len)
     {
         // DAFWCR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFWCR_core(handle, recno, crec, crec_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

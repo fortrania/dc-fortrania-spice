@@ -244,7 +244,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dptbas = 2;
         const int chr = 1;
         const int encsiz = 5;
@@ -252,13 +252,13 @@ public unsafe partial class SpiceLib
         const int cfpidx = 1015;
         const int @null = -2;
         const int uninit = -1;
-        byte* _locals = _region.Start + 140264;
+        byte* __locals = _region.Start + 140264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* column = _locals;
+        byte* column = __locals;
         int avail = 0;
         int @base = 0;
         int colidx = 0;
@@ -283,8 +283,8 @@ public unsafe partial class SpiceLib
         int remain = 0;
         int start = 0;
         int strlen = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int beg_value = *beg;
         int end_value = *end;
@@ -299,12 +299,12 @@ public unsafe partial class SpiceLib
 
         if ((colidx < 1) || (colidx > ncols))
         {
-            _CHKIN_core(_text + 190600 /* "ZZEKRD06" */, 8);
-            SETMSG(_text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &colidx);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ncols);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 190600 /* "ZZEKRD06" */, 8);
+            _CHKIN_core(__text + 190600 /* "ZZEKRD06" */, 8);
+            SETMSG(__text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &colidx);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ncols);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 190600 /* "ZZEKRD06" */, 8);
             return;
         }
 
@@ -326,16 +326,16 @@ public unsafe partial class SpiceLib
 
             recno = _ZZEKRP2N_core(handle, &segdsc[1], recptr);
 
-            _CHKIN_core(_text + 190600 /* "ZZEKRD06" */, 8);
-            SETMSG(_text + 190616 /* "String value has length #; output string can hold only # characters.  COLUMN = #; SEGNO = #; RECNO = #; EK = #" */, 110);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &strlen);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &cvlen);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segdsc[1]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 190728 /* "SPICE(STRINGTRUNCATED)" */, 22);
-            _CHKOUT_core(_text + 190600 /* "ZZEKRD06" */, 8);
+            _CHKIN_core(__text + 190600 /* "ZZEKRD06" */, 8);
+            SETMSG(__text + 190616 /* "String value has length #; output string can hold only # characters.  COLUMN = #; SEGNO = #; RECNO = #; EK = #" */, 110);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &strlen);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &cvlen);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segdsc[1]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 190728 /* "SPICE(STRINGTRUNCATED)" */, 22);
+            _CHKOUT_core(__text + 190600 /* "ZZEKRD06" */, 8);
             return;
         }
 
@@ -386,7 +386,7 @@ public unsafe partial class SpiceLib
             // of the element from the base of the page on which the column
             // entry starts.
             //
-            ZZEKPGPG(Arg(&_i1, chr), &datptr, &p, &@base);
+            ZZEKPGPG(Arg(&__i1, chr), &datptr, &p, &@base);
 
             ptroff = datptr - @base;
             offset = ptroff + encsiz + strlen * (beg_value - 1);
@@ -416,8 +416,8 @@ public unsafe partial class SpiceLib
                 // Get the link to the next page, then look up the base
                 // address of that page.
                 //
-                _ZZEKGEI_core(handle, Arg(&_i1, @base + cfpidx), &p);
-                ZZEKPGBS(Arg(&_i1, chr), &p, &@base);
+                _ZZEKGEI_core(handle, Arg(&__i1, @base + cfpidx), &p);
+                ZZEKPGBS(Arg(&__i1, chr), &p, &@base);
 
                 pg = pg + 1;
             }
@@ -453,7 +453,7 @@ public unsafe partial class SpiceLib
 
                     if (nread > 0)
                     {
-                        DASRDC(handle, &datptr, Arg(&_i1, datptr + nread - 1), &start, Arg(&_i2, start + nread - 1), cvals + (eltidx - 1) * cvals_len, cvals_len);
+                        DASRDC(handle, &datptr, Arg(&__i1, datptr + nread - 1), &start, Arg(&__i2, start + nread - 1), cvals + (eltidx - 1) * cvals_len, cvals_len);
 
                         start = start + nread;
                         remain = remain - nread;
@@ -465,8 +465,8 @@ public unsafe partial class SpiceLib
                         // Go to the next page for the continuation of the
                         // current string.
                         //
-                        _ZZEKGEI_core(handle, Arg(&_i1, @base + cfpidx), &p);
-                        ZZEKPGBS(Arg(&_i1, chr), &p, &@base);
+                        _ZZEKGEI_core(handle, Arg(&__i1, @base + cfpidx), &p);
+                        ZZEKPGBS(Arg(&__i1, chr), &p, &@base);
 
                         datptr = @base + 1;
                     }
@@ -501,8 +501,8 @@ public unsafe partial class SpiceLib
                             // Go to the next page for the continuation of the
                             // current string.
                             //
-                            _ZZEKGEI_core(handle, Arg(&_i1, @base + cfpidx), &p);
-                            ZZEKPGBS(Arg(&_i1, chr), &p, &@base);
+                            _ZZEKGEI_core(handle, Arg(&__i1, @base + cfpidx), &p);
+                            ZZEKPGBS(Arg(&__i1, chr), &p, &@base);
 
                             datptr = @base + 1;
                         }
@@ -514,7 +514,7 @@ public unsafe partial class SpiceLib
                 //
                 if (cvlen > strlen)
                 {
-                    Assign(cvals + (eltidx - 1) * cvals_len + strlen + 1 - 1, cvals_len - (strlen + 1) + 1, _text + 488 /* " " */, 1);
+                    Assign(cvals + (eltidx - 1) * cvals_len + strlen + 1 - 1, cvals_len - (strlen + 1) + 1, __text + 488 /* " " */, 1);
                 }
 
                 eltidx = eltidx + 1;
@@ -539,14 +539,14 @@ public unsafe partial class SpiceLib
 
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 190600 /* "ZZEKRD06" */, 8);
-            SETMSG(_text + 190384 /* "Attempted to read uninitialized column entry.  SEGNO = #; COLUMN = #; RECNO = #; EK = #" */, 87);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segdsc[1]);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 190472 /* "SPICE(UNINITIALIZED)" */, 20);
-            _CHKOUT_core(_text + 190600 /* "ZZEKRD06" */, 8);
+            _CHKIN_core(__text + 190600 /* "ZZEKRD06" */, 8);
+            SETMSG(__text + 190384 /* "Attempted to read uninitialized column entry.  SEGNO = #; COLUMN = #; RECNO = #; EK = #" */, 87);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segdsc[1]);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 190472 /* "SPICE(UNINITIALIZED)" */, 20);
+            _CHKOUT_core(__text + 190600 /* "ZZEKRD06" */, 8);
             return;
         }
         else
@@ -558,14 +558,14 @@ public unsafe partial class SpiceLib
 
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 190600 /* "ZZEKRD06" */, 8);
-            SETMSG(_text + 190496 /* "Data pointer is corrupted. SEGNO = #; COLUMN =  #; RECNO = #; EK = #" */, 68);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segdsc[1]);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 190600 /* "ZZEKRD06" */, 8);
+            _CHKIN_core(__text + 190600 /* "ZZEKRD06" */, 8);
+            SETMSG(__text + 190496 /* "Data pointer is corrupted. SEGNO = #; COLUMN =  #; RECNO = #; EK = #" */, 68);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segdsc[1]);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 190600 /* "ZZEKRD06" */, 8);
             return;
         }
 
@@ -576,14 +576,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKRD06_scoped(int* handle, int* segdsc, int* coldsc, int* recptr, int* beg, int* end, byte* cvals, int cvals_len, int* isnull, int* found)
     {
         // ZZEKRD06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKRD06_core(handle, segdsc, coldsc, recptr, beg, end, cvals, cvals_len, isnull, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

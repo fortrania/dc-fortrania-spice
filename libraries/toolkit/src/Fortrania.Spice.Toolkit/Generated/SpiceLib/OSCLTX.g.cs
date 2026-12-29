@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_OSCLTX()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* pass1 = (int*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(16);
+        int* pass1 = (int*)(__state + 8);
         pass1[0] = 1;
-        _state_OSCLTX = _state;
-        return _state;
+        _state_OSCLTX = __state;
+        return __state;
     }
 
     // $Procedure OSCLTX ( Extended osculating elements from state )
@@ -607,17 +607,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 200.0;
         const int oscxsz = 20;
         const double small = 1E-10;
-        byte* _state = _state_OSCLTX;
-        if (_state == null)
+        byte* __state = _state_OSCLTX;
+        if (__state == null)
         {
-            _state = _load_OSCLTX();
+            __state = _load_OSCLTX();
         }
-        double* limit = (double*)(_state + 0);
-        int* pass1 = (int*)(_state + 8);
+        double* limit = (double*)(__state + 0);
+        int* pass1 = (int*)(__state + 8);
         double a = 0;
         double b = 0;
         double c1 = 0;
@@ -625,29 +625,29 @@ public unsafe partial class SpiceLib
         double dec = 0;
         double e = 0;
         double ecc = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* eccvec = (double*)_locals;
+        double* eccvec = (double*)__locals;
         double mucubr = 0;
         double nu = 0;
-        double* pole = (double*)(_locals + 24);
+        double* pole = (double*)(__locals + 24);
         double range = 0;
-        double* rhat = (double*)(_locals + 48);
+        double* rhat = (double*)(__locals + 48);
         double rmag = 0;
-        double* rperi = (double*)(_locals + 72);
+        double* rperi = (double*)(__locals + 72);
         double tau = 0;
-        double* vel = (double*)(_locals + 96);
+        double* vel = (double*)(__locals + 96);
         double vmag = 0;
-        double* xmat = (double*)(_locals + 120);
+        double* xmat = (double*)(__locals + 120);
         int cmptau = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double mu_value = *mu;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -660,7 +660,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 86880 /* "OSCLTX" */, 6);
+        _CHKIN_core(__text + 86880 /* "OSCLTX" */, 6);
 
         if (pass1_value != 0)
         {
@@ -673,7 +673,7 @@ public unsafe partial class SpiceLib
         // is necessary because this routine may return early if A or TAU
         // cannot be computed.
         //
-        CLEARD(Arg(&_i1, oscxsz - 8), &elts[8]);
+        CLEARD(Arg(&__i1, oscxsz - 8), &elts[8]);
         nu = 0.0;
         tau = 0.0;
         a = 0.0;
@@ -687,7 +687,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 86880 /* "OSCLTX" */, 6);
+            _CHKOUT_core(__text + 86880 /* "OSCLTX" */, 6);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -727,7 +727,7 @@ public unsafe partial class SpiceLib
 
         vmag = VNORM(vel);
 
-        ecc = EXACT(&elts[1], Arg(&_d1, 0.0), Arg(&_d2, small));
+        ecc = EXACT(&elts[1], Arg(&__d1, 0.0), Arg(&__d2, small));
 
         if (ecc != 0.0)
         {
@@ -755,11 +755,11 @@ public unsafe partial class SpiceLib
             // Compute the transformation from the frame of the input state
             // to the perifocal frame.
             //
-            _TWOVEC_core(eccvec, Arg(&_i1, 1), pole, Arg(&_i2, 3), xmat);
+            _TWOVEC_core(eccvec, Arg(&__i1, 1), pole, Arg(&__i2, 3), xmat);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 86880 /* "OSCLTX" */, 6);
+                _CHKOUT_core(__text + 86880 /* "OSCLTX" */, 6);
                 *limit = limit_value;
                 *pass1 = pass1_value;
                 return;
@@ -829,7 +829,7 @@ public unsafe partial class SpiceLib
             //
             // This is the parabolic case.
             //
-            _CHKOUT_core(_text + 86880 /* "OSCLTX" */, 6);
+            _CHKOUT_core(__text + 86880 /* "OSCLTX" */, 6);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -842,7 +842,7 @@ public unsafe partial class SpiceLib
             //
             // We can't safely compute E.
             //
-            _CHKOUT_core(_text + 86880 /* "OSCLTX" */, 6);
+            _CHKOUT_core(__text + 86880 /* "OSCLTX" */, 6);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -859,7 +859,7 @@ public unsafe partial class SpiceLib
             // We can't safely compute A. The case of E equal to 0
             // gets the code to this point.
             //
-            _CHKOUT_core(_text + 86880 /* "OSCLTX" */, 6);
+            _CHKOUT_core(__text + 86880 /* "OSCLTX" */, 6);
             *limit = limit_value;
             *pass1 = pass1_value;
             return;
@@ -928,7 +928,7 @@ public unsafe partial class SpiceLib
         //
         elts[10] = tau;
 
-        _CHKOUT_core(_text + 86880 /* "OSCLTX" */, 6);
+        _CHKOUT_core(__text + 86880 /* "OSCLTX" */, 6);
         *limit = limit_value;
         *pass1 = pass1_value;
         return;
@@ -938,14 +938,14 @@ public unsafe partial class SpiceLib
     private void _OSCLTX_scoped(double* state, double* et, double* mu, double* elts)
     {
         // OSCLTX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _OSCLTX_core(state, et, mu, elts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

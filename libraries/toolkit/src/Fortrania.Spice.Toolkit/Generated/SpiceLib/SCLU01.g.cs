@@ -33,45 +33,45 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SCLU01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1752);
-        byte* namlst = _state + 960;
-        int* lb = (int*)(_state + 1680);
-        int* ub = (int*)(_state + 1716);
-        byte* nfdmsg = _state + 320;
-        byte* nummsg = _state + 640;
-        byte* bvlmsg = _state + 0;
-        Assign(namlst, 80, _text + 99704 /* "SCLK01_COEFFICIENTS" */, 19);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1752);
+        byte* namlst = __state + 960;
+        int* lb = (int*)(__state + 1680);
+        int* ub = (int*)(__state + 1716);
+        byte* nfdmsg = __state + 320;
+        byte* nummsg = __state + 640;
+        byte* bvlmsg = __state + 0;
+        Assign(namlst, 80, __text + 99704 /* "SCLK01_COEFFICIENTS" */, 19);
         lb[0] = 3;
         ub[0] = 300000;
-        Assign(namlst + 80, 80, _text + 99728 /* "SCLK_PARTITION_START" */, 20);
+        Assign(namlst + 80, 80, __text + 99728 /* "SCLK_PARTITION_START" */, 20);
         lb[1] = 1;
         ub[1] = 9999;
-        Assign(namlst + 160, 80, _text + 99752 /* "SCLK_PARTITION_END" */, 18);
+        Assign(namlst + 160, 80, __text + 99752 /* "SCLK_PARTITION_END" */, 18);
         lb[2] = 1;
         ub[2] = 9999;
-        Assign(namlst + 240, 80, _text + 99776 /* "SCLK01_N_FIELDS" */, 15);
+        Assign(namlst + 240, 80, __text + 99776 /* "SCLK01_N_FIELDS" */, 15);
         lb[3] = 1;
         ub[3] = 1;
-        Assign(namlst + 320, 80, _text + 99792 /* "SCLK01_OFFSETS" */, 14);
+        Assign(namlst + 320, 80, __text + 99792 /* "SCLK01_OFFSETS" */, 14);
         lb[4] = 1;
         ub[4] = 10;
-        Assign(namlst + 400, 80, _text + 99808 /* "SCLK01_MODULI" */, 13);
+        Assign(namlst + 400, 80, __text + 99808 /* "SCLK01_MODULI" */, 13);
         lb[5] = 1;
         ub[5] = 10;
-        Assign(namlst + 480, 80, _text + 99824 /* "SCLK01_OUTPUT_DELIM" */, 19);
+        Assign(namlst + 480, 80, __text + 99824 /* "SCLK01_OUTPUT_DELIM" */, 19);
         lb[6] = 1;
         ub[6] = 1;
-        Assign(namlst + 560, 80, _text + 99848 /* "SCLK01_KERNEL_ID" */, 16);
+        Assign(namlst + 560, 80, __text + 99848 /* "SCLK01_KERNEL_ID" */, 16);
         lb[7] = 1;
         ub[7] = 1;
-        Assign(namlst + 640, 80, _text + 99872 /* "SCLK01_TIME_SYSTEM" */, 18);
+        Assign(namlst + 640, 80, __text + 99872 /* "SCLK01_TIME_SYSTEM" */, 18);
         ub[8] = 1;
-        Assign(nfdmsg, 320, _text + 99896 /* "# not found. Did you load the SCLK kernel?" */, 42);
-        Assign(nummsg, 320, _text + 99944 /* "# values found for #: valid range is #:#." */, 41);
-        Assign(bvlmsg, 320, _text + 99992 /* "Invalid value found for #:  #." */, 30);
-        _state_SCLU01 = _state;
-        return _state;
+        Assign(nfdmsg, 320, __text + 99896 /* "# not found. Did you load the SCLK kernel?" */, 42);
+        Assign(nummsg, 320, __text + 99944 /* "# values found for #: valid range is #:#." */, 41);
+        Assign(bvlmsg, 320, __text + 99992 /* "Invalid value found for #:  #." */, 30);
+        _state_SCLU01 = __state;
+        return __state;
     }
 
     // $Procedure SCLU01 ( SCLK look up, type 1 )
@@ -339,7 +339,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -349,11 +349,11 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 100024 /* "SCLU01" */, 6);
+        CHKIN(__text + 100024 /* "SCLU01" */, 6);
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 100024 /* "SCLU01" */, 6);
+        CHKOUT(__text + 100024 /* "SCLU01" */, 6);
         return;
     }
 
@@ -372,34 +372,34 @@ public unsafe partial class SpiceLib
     // What SCLI01 does, reached from its entry and from the cores of the project that call it.
     internal void _SCLI01_core(byte* name, int name_len, int* sc, int* maxnv, int* n, int* ival)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nkitem = 9;
         const int ndelim = 5;
         const int mxnfld = 10;
         const int mxtsys = 2;
-        byte* _state = _state_SCLU01;
-        if (_state == null)
+        byte* __state = _state_SCLU01;
+        if (__state == null)
         {
-            _state = _load_SCLU01();
+            __state = _load_SCLU01();
         }
-        byte* bvlmsg = _state + 0;
-        byte* nfdmsg = _state + 320;
-        byte* nummsg = _state + 640;
-        byte* namlst = _state + 960;
-        int* lb = (int*)(_state + 1680);
-        int* ub = (int*)(_state + 1716);
-        byte* _locals = _region.Start + 374344;
+        byte* bvlmsg = __state + 0;
+        byte* nfdmsg = __state + 320;
+        byte* nummsg = __state + 640;
+        byte* namlst = __state + 960;
+        int* lb = (int*)(__state + 1680);
+        int* ub = (int*)(__state + 1716);
+        byte* __locals = _region.Start + 374344;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[408];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[408];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
-        byte* tmpnam = _locals + 320;
-        byte* type = _locals + 400;
+        byte* errmsg = __locals;
+        byte* tmpnam = __locals + 320;
+        byte* type = __locals + 400;
         int i = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -683,7 +683,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 100032 /* "SCLI01" */, 6);
+        _CHKIN_core(__text + 100032 /* "SCLI01" */, 6);
 
         //
         // Form the name of the kernel pool data item, and do the lookup.
@@ -693,8 +693,8 @@ public unsafe partial class SpiceLib
         //
         Assign(tmpnam, 80, name, name_len);
 
-        SUFFIX(_text + 100040 /* "_#" */, 2, Arg(&_i1, 0), tmpnam, 80);
-        _REPMI_core(tmpnam, 80, _text + 992 /* "#" */, 1, Arg(&_i1, -*sc), tmpnam, 80);
+        SUFFIX(__text + 100040 /* "_#" */, 2, Arg(&__i1, 0), tmpnam, 80);
+        _REPMI_core(tmpnam, 80, __text + 992 /* "#" */, 1, Arg(&__i1, -*sc), tmpnam, 80);
 
         //
         // Make sure we have enough room for the item in our output
@@ -704,13 +704,13 @@ public unsafe partial class SpiceLib
 
         if (*n > *maxnv)
         {
-            SETMSG(_text + 100048 /* "Item # for SCLK # has size # but output array has size #." */, 57);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tmpnam, 80);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxnv);
-            SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+            SETMSG(__text + 100048 /* "Item # for SCLK # has size # but output array has size #." */, 57);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tmpnam, 80);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxnv);
+            SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
             return;
         }
 
@@ -719,19 +719,19 @@ public unsafe partial class SpiceLib
         //
         if (found != 0 && (*type != 'N'))
         {
-            SETMSG(_text + 100112 /* "Kernel variable # for spacecraft clock # does not have numeric type." */, 68);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tmpnam, 80);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-            SIGERR(_text + 100184 /* "SPICE(BADKERNELVARTYPE)" */, 23);
-            _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+            SETMSG(__text + 100112 /* "Kernel variable # for spacecraft clock # does not have numeric type." */, 68);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tmpnam, 80);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+            SIGERR(__text + 100184 /* "SPICE(BADKERNELVARTYPE)" */, 23);
+            _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
             return;
         }
 
-        GIPOOL(tmpnam, 80, Arg(&_i1, 1), maxnv, n, ival, &found);
+        GIPOOL(tmpnam, 80, Arg(&__i1, 1), maxnv, n, ival, &found);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+            _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
             return;
         }
 
@@ -749,15 +749,15 @@ public unsafe partial class SpiceLib
 
             if (IsEqual(name, name_len, namlst + 8 * 80, 80))
             {
-                _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+                _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
                 return;
             }
             else
             {
                 SETMSG(nfdmsg, 320);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tmpnam, 80);
-                SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tmpnam, 80);
+                SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
                 return;
             }
         }
@@ -781,19 +781,19 @@ public unsafe partial class SpiceLib
         // See if the input name is in the list of items we know about.
         // If it is, perform the bound checks that apply.
         //
-        i = ISRCHC(name, name_len, Arg(&_i1, nkitem), namlst, 80);
+        i = ISRCHC(name, name_len, Arg(&__i1, nkitem), namlst, 80);
 
         if (i != 0)
         {
             if ((*n < lb[i - 1]) || (*n > ub[i - 1]))
             {
-                _REPMI_core(nummsg, 320, _text + 992 /* "#" */, 1, n, errmsg, 320);
-                REPMC(errmsg, 320, _text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
-                _REPMI_core(errmsg, 320, _text + 992 /* "#" */, 1, &lb[i - 1], errmsg, 320);
-                _REPMI_core(errmsg, 320, _text + 992 /* "#" */, 1, &ub[i - 1], errmsg, 320);
+                _REPMI_core(nummsg, 320, __text + 992 /* "#" */, 1, n, errmsg, 320);
+                REPMC(errmsg, 320, __text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
+                _REPMI_core(errmsg, 320, __text + 992 /* "#" */, 1, &lb[i - 1], errmsg, 320);
+                _REPMI_core(errmsg, 320, __text + 992 /* "#" */, 1, &ub[i - 1], errmsg, 320);
                 SETMSG(errmsg, 320);
-                SIGERR(_text + 100208 /* "SPICE(SIZEOUTOFRANGE)" */, 21);
-                _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+                SIGERR(__text + 100208 /* "SPICE(SIZEOUTOFRANGE)" */, 21);
+                _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
                 return;
             }
         }
@@ -814,11 +814,11 @@ public unsafe partial class SpiceLib
         {
             if ((ival[0] < 1) || (ival[0] > ndelim))
             {
-                REPMC(bvlmsg, 320, _text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
-                _REPMI_core(errmsg, 320, _text + 992 /* "#" */, 1, &ival[0], errmsg, 320);
+                REPMC(bvlmsg, 320, __text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
+                _REPMI_core(errmsg, 320, __text + 992 /* "#" */, 1, &ival[0], errmsg, 320);
                 SETMSG(errmsg, 320);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
                 return;
             }
         }
@@ -827,11 +827,11 @@ public unsafe partial class SpiceLib
         {
             if ((ival[0] < 1) || (ival[0] > mxnfld))
             {
-                REPMC(bvlmsg, 320, _text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
-                _REPMI_core(errmsg, 320, _text + 992 /* "#" */, 1, &ival[0], errmsg, 320);
+                REPMC(bvlmsg, 320, __text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
+                _REPMI_core(errmsg, 320, __text + 992 /* "#" */, 1, &ival[0], errmsg, 320);
                 SETMSG(errmsg, 320);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
                 return;
             }
         }
@@ -840,16 +840,16 @@ public unsafe partial class SpiceLib
         {
             if ((ival[0] < 1) || (ival[0] > mxtsys))
             {
-                REPMC(bvlmsg, 320, _text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
-                _REPMI_core(errmsg, 320, _text + 992 /* "#" */, 1, &ival[0], errmsg, 320);
+                REPMC(bvlmsg, 320, __text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
+                _REPMI_core(errmsg, 320, __text + 992 /* "#" */, 1, &ival[0], errmsg, 320);
                 SETMSG(errmsg, 320);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
                 return;
             }
         }
 
-        _CHKOUT_core(_text + 100032 /* "SCLI01" */, 6);
+        _CHKOUT_core(__text + 100032 /* "SCLI01" */, 6);
         return;
     }
 
@@ -857,14 +857,14 @@ public unsafe partial class SpiceLib
     private void _SCLI01_scoped(byte* name, int name_len, int* sc, int* maxnv, int* n, int* ival)
     {
         // SCLI01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCLI01_core(name, name_len, sc, maxnv, n, ival);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -883,36 +883,36 @@ public unsafe partial class SpiceLib
     // What SCLD01 does, reached from its entry and from the cores of the project that call it.
     internal void _SCLD01_core(byte* name, int name_len, int* sc, int* maxnv, int* n, double* dval)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nkitem = 9;
         const int kvnmln = 32;
-        byte* _state = _state_SCLU01;
-        if (_state == null)
+        byte* __state = _state_SCLU01;
+        if (__state == null)
         {
-            _state = _load_SCLU01();
+            __state = _load_SCLU01();
         }
-        byte* bvlmsg = _state + 0;
-        byte* nfdmsg = _state + 320;
-        byte* nummsg = _state + 640;
-        byte* namlst = _state + 960;
-        int* lb = (int*)(_state + 1680);
-        int* ub = (int*)(_state + 1716);
-        byte* _locals = _region.Start + 374344;
+        byte* bvlmsg = __state + 0;
+        byte* nfdmsg = __state + 320;
+        byte* nummsg = __state + 640;
+        byte* namlst = __state + 960;
+        int* lb = (int*)(__state + 1680);
+        int* ub = (int*)(__state + 1716);
+        byte* __locals = _region.Start + 374344;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[440];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[440];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
-        byte* kvname = _locals + 320;
-        byte* tmpnam = _locals + 352;
-        byte* type = _locals + 432;
+        byte* errmsg = __locals;
+        byte* kvname = __locals + 320;
+        byte* tmpnam = __locals + 352;
+        byte* type = __locals + 432;
         int i = 0;
         int nf = 0;
         int nfield = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -1233,15 +1233,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 100232 /* "SCLD01" */, 6);
+        _CHKIN_core(__text + 100232 /* "SCLD01" */, 6);
 
         //
         // Form the name of the kernel pool datum, and do the lookup.
         //
         Assign(tmpnam, 80, name, name_len);
 
-        SUFFIX(_text + 100040 /* "_#" */, 2, Arg(&_i1, 0), tmpnam, 80);
-        _REPMI_core(tmpnam, 80, _text + 992 /* "#" */, 1, Arg(&_i1, -*sc), tmpnam, 80);
+        SUFFIX(__text + 100040 /* "_#" */, 2, Arg(&__i1, 0), tmpnam, 80);
+        _REPMI_core(tmpnam, 80, __text + 992 /* "#" */, 1, Arg(&__i1, -*sc), tmpnam, 80);
 
         //
         // Make sure we have enough room for the item in our output
@@ -1253,14 +1253,14 @@ public unsafe partial class SpiceLib
 
         if (n_value > *maxnv)
         {
-            SETMSG(_text + 100240 /* "Item # has size # but output array has size #." */, 46);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tmpnam, 80);
+            SETMSG(__text + 100240 /* "Item # has size # but output array has size #." */, 46);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tmpnam, 80);
             *n = n_value;
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxnv);
-            SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxnv);
+            SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
             *n = n_value;
             return;
         }
@@ -1270,17 +1270,17 @@ public unsafe partial class SpiceLib
         //
         if (found != 0 && (*type != 'N'))
         {
-            SETMSG(_text + 100112 /* "Kernel variable # for spacecraft clock # does not have numeric type." */, 68);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tmpnam, 80);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-            SIGERR(_text + 100184 /* "SPICE(BADKERNELVARTYPE)" */, 23);
-            _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+            SETMSG(__text + 100112 /* "Kernel variable # for spacecraft clock # does not have numeric type." */, 68);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tmpnam, 80);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+            SIGERR(__text + 100184 /* "SPICE(BADKERNELVARTYPE)" */, 23);
+            _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
             *n = n_value;
             return;
         }
 
         *n = n_value;
-        GDPOOL(tmpnam, 80, Arg(&_i1, 1), maxnv, n, dval, &found);
+        GDPOOL(tmpnam, 80, Arg(&__i1, 1), maxnv, n, dval, &found);
         n_value = *n;
 
         if (FAILED())
@@ -1288,7 +1288,7 @@ public unsafe partial class SpiceLib
             //
             // This code should be unreachable but is provided for safety.
             //
-            _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+            _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
             *n = n_value;
             return;
         }
@@ -1304,9 +1304,9 @@ public unsafe partial class SpiceLib
             n_value = 0;
 
             SETMSG(nfdmsg, 320);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tmpnam, 80);
-            SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-            _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tmpnam, 80);
+            SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+            _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
             *n = n_value;
             return;
         }
@@ -1337,21 +1337,21 @@ public unsafe partial class SpiceLib
         // See if the input name is in the list of items we know about.
         // If it is, perform the bounds checks that apply.
         //
-        i = ISRCHC(name, name_len, Arg(&_i1, nkitem), namlst, 80);
+        i = ISRCHC(name, name_len, Arg(&__i1, nkitem), namlst, 80);
 
         if (i != 0)
         {
             if ((n_value < lb[i - 1]) || (n_value > ub[i - 1]))
             {
                 *n = n_value;
-                _REPMI_core(nummsg, 320, _text + 992 /* "#" */, 1, n, errmsg, 320);
+                _REPMI_core(nummsg, 320, __text + 992 /* "#" */, 1, n, errmsg, 320);
                 n_value = *n;
-                REPMC(errmsg, 320, _text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
-                _REPMI_core(errmsg, 320, _text + 992 /* "#" */, 1, &lb[i - 1], errmsg, 320);
-                _REPMI_core(errmsg, 320, _text + 992 /* "#" */, 1, &ub[i - 1], errmsg, 320);
+                REPMC(errmsg, 320, __text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
+                _REPMI_core(errmsg, 320, __text + 992 /* "#" */, 1, &lb[i - 1], errmsg, 320);
+                _REPMI_core(errmsg, 320, __text + 992 /* "#" */, 1, &ub[i - 1], errmsg, 320);
                 SETMSG(errmsg, 320);
-                SIGERR(_text + 100208 /* "SPICE(SIZEOUTOFRANGE)" */, 21);
-                _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+                SIGERR(__text + 100208 /* "SPICE(SIZEOUTOFRANGE)" */, 21);
+                _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1361,13 +1361,13 @@ public unsafe partial class SpiceLib
         {
             if (((n_value / 3) * 3) != n_value)
             {
-                SETMSG(_text + 100288 /* "Coefficient count for # must be multiple of 3 but was #." */, 56);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tmpnam, 80);
+                SETMSG(__text + 100288 /* "Coefficient count for # must be multiple of 3 but was #." */, 56);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tmpnam, 80);
                 *n = n_value;
-                _ERRINT_core(_text + 992 /* "#" */, 1, n);
+                _ERRINT_core(__text + 992 /* "#" */, 1, n);
                 n_value = *n;
-                SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-                _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+                SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+                _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1379,16 +1379,16 @@ public unsafe partial class SpiceLib
         //
         if (IsEqual(name, name_len, namlst + 5 * 80, 80))
         {
-            int _last1 = n_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = n_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (dval[i - 1] < 1.0)
                 {
-                    REPMC(bvlmsg, 320, _text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
-                    _REPMD_core(errmsg, 320, _text + 992 /* "#" */, 1, &dval[i - 1], Arg(&_i1, 14), errmsg, 320);
+                    REPMC(bvlmsg, 320, __text + 992 /* "#" */, 1, tmpnam, 80, errmsg, 320);
+                    _REPMD_core(errmsg, 320, __text + 992 /* "#" */, 1, &dval[i - 1], Arg(&__i1, 14), errmsg, 320);
                     SETMSG(errmsg, 320);
-                    SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                    _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+                    SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                    _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
                     *n = n_value;
                     return;
                 }
@@ -1402,24 +1402,24 @@ public unsafe partial class SpiceLib
             //
             Assign(kvname, 32, namlst + 3 * 80, 32);
 
-            SUFFIX(_text + 100040 /* "_#" */, 2, Arg(&_i1, 0), kvname, 32);
-            _REPMI_core(kvname, 32, _text + 992 /* "#" */, 1, Arg(&_i1, -*sc), kvname, 32);
+            SUFFIX(__text + 100040 /* "_#" */, 2, Arg(&__i1, 0), kvname, 32);
+            _REPMI_core(kvname, 32, __text + 992 /* "#" */, 1, Arg(&__i1, -*sc), kvname, 32);
 
-            GIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 1), &nf, &nfield, &found);
+            GIPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 1), &nf, &nfield, &found);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+                _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
                 *n = n_value;
                 return;
             }
 
             if (!(found != 0))
             {
-                SETMSG(_text + 100352 /* "Field count was not found for SCLK #." */, 37);
-                _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-                SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+                SETMSG(__text + 100352 /* "Field count was not found for SCLK #." */, 37);
+                _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+                SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
                 *n = n_value;
                 return;
             }
@@ -1428,26 +1428,26 @@ public unsafe partial class SpiceLib
             {
                 if (IsEqual(name, name_len, namlst + 5 * 80, 80))
                 {
-                    SETMSG(_text + 100392 /* "Modulus count # does not match field count # for SCLK #." */, 56);
+                    SETMSG(__text + 100392 /* "Modulus count # does not match field count # for SCLK #." */, 56);
                 }
                 else
                 {
-                    SETMSG(_text + 100456 /* "Offset count # does not match field count # for SCLK #." */, 55);
+                    SETMSG(__text + 100456 /* "Offset count # does not match field count # for SCLK #." */, 55);
                 }
 
                 *n = n_value;
-                _ERRINT_core(_text + 992 /* "#" */, 1, n);
+                _ERRINT_core(__text + 992 /* "#" */, 1, n);
                 n_value = *n;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &nfield);
-                _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-                SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-                _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &nfield);
+                _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+                SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+                _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
                 *n = n_value;
                 return;
             }
         }
 
-        _CHKOUT_core(_text + 100232 /* "SCLD01" */, 6);
+        _CHKOUT_core(__text + 100232 /* "SCLD01" */, 6);
         *n = n_value;
         return;
     }
@@ -1456,14 +1456,14 @@ public unsafe partial class SpiceLib
     private void _SCLD01_scoped(byte* name, int name_len, int* sc, int* maxnv, int* n, double* dval)
     {
         // SCLD01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCLD01_core(name, name_len, sc, maxnv, n, dval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

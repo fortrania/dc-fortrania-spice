@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2NTEM()
     {
-        byte* _state = _stateMemory.Allocate(112);
-        _state_M2NTEM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(112);
+        _state_M2NTEM = __state;
+        return __state;
     }
 
     // $Procedure      M2NTEM ( Parse the numeric template of a @number )
@@ -195,19 +195,19 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2NTEM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2NTEM;
+        if (__state == null)
         {
-            _state = _load_M2NTEM();
+            __state = _load_M2NTEM();
         }
-        int* begin = (int*)(_state + 0);
-        int* last = (int*)(_state + 4);
-        int* j = (int*)(_state + 8);
-        int* k = (int*)(_state + 12);
-        byte* error = _state + 16;
-        double* minval = (double*)(_state + 96);
-        double* maxval = (double*)(_state + 104);
+        int* begin = (int*)(__state + 0);
+        int* last = (int*)(__state + 4);
+        int* j = (int*)(__state + 8);
+        int* k = (int*)(__state + 12);
+        byte* error = __state + 16;
+        double* minval = (double*)(__state + 96);
+        double* maxval = (double*)(__state + 104);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int beg_value = *beg;
         int end_value = *end;
@@ -223,7 +223,7 @@ public unsafe partial class Support
         //
         // First get the min and max's for this kind of word.
         //
-        if (IsEqual(@base, base_len, _text + 43912 /* "@int" */, 4))
+        if (IsEqual(@base, base_len, __text + 43912 /* "@int" */, 4))
         {
             minval_value = (double)_SpiceLib.INTMIN();
             maxval_value = (double)_SpiceLib.INTMAX();
@@ -244,7 +244,7 @@ public unsafe partial class Support
             _SpiceLib.NPARSD(@string + begin_value + 1 - 1, last_value - (begin_value + 1) + 1, b, error, 80, j);
             j_value = *j;
 
-            if (!IsEqual(error, 80, _text + 48 /* " " */, 1))
+            if (!IsEqual(error, 80, __text + 48 /* " " */, 1))
             {
                 *b = maxval_value;
             }
@@ -255,7 +255,7 @@ public unsafe partial class Support
             _SpiceLib.NPARSD(@string + begin_value - 1, last_value - 1 - begin_value + 1, a, error, 80, j);
             j_value = *j;
 
-            if (!IsEqual(error, 80, _text + 48 /* " " */, 1))
+            if (!IsEqual(error, 80, __text + 48 /* " " */, 1))
             {
                 *a = minval_value;
             }
@@ -264,18 +264,18 @@ public unsafe partial class Support
         }
         else
         {
-            j_value = Index(@string + begin_value - 1, last_value - begin_value + 1, _text + 4984 /* ":" */, 1) + beg_value;
+            j_value = Index(@string + begin_value - 1, last_value - begin_value + 1, __text + 4984 /* ":" */, 1) + beg_value;
 
             _SpiceLib.NPARSD(@string + begin_value - 1, j_value - 1 - begin_value + 1, a, error, 80, k);
 
-            if (!IsEqual(error, 80, _text + 48 /* " " */, 1))
+            if (!IsEqual(error, 80, __text + 48 /* " " */, 1))
             {
                 *a = minval_value;
             }
 
             _SpiceLib.NPARSD(@string + j_value + 1 - 1, last_value - (j_value + 1) + 1, b, error, 80, k);
 
-            if (!IsEqual(error, 80, _text + 48 /* " " */, 1))
+            if (!IsEqual(error, 80, __text + 48 /* " " */, 1))
             {
                 *b = maxval_value;
             }

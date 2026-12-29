@@ -163,14 +163,14 @@ public unsafe partial class BriefMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 25088;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 25088;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        byte* name = _locals;
+        byte* name = __locals;
         int i = 0;
         int found = 0;
         double x = 0;
@@ -178,15 +178,15 @@ public unsafe partial class BriefMain
         int cent = 0;
         int frclss = 0;
         int clssid = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int namord_value = *namord;
-        Assign(objnam, objnam_len, _text + 240 /* " " */, 1);
+        Assign(objnam, objnam_len, __text + 240 /* " " */, 1);
 
-        int _last1 = *objsiz - 1;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *objsiz - 1;
+        for (i = 1; i <= __last1; i += 1)
         {
-            Assign(name, 48, _text + 240 /* " " */, 1);
+            Assign(name, 48, __text + 240 /* " " */, 1);
 
             //
             // If name ordering was requested, try to get a name.
@@ -205,15 +205,15 @@ public unsafe partial class BriefMain
                 // For PCK 'center' IDs (OBJECT(2)), use FRINFO/FRMNAM as they
                 // are frame IDs.
                 //
-                if (IsEqual(kertyp, kertyp_len, _text + 3072 /* "SPK" */, 3))
+                if (IsEqual(kertyp, kertyp_len, __text + 3072 /* "SPK" */, 3))
                 {
                     _SpiceLib.BODC2N(&@object[i - 1], name, 48, &found);
                 }
-                else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3) && i == 1)
+                else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3) && i == 1)
                 {
-                    _SpiceLib.CCIFRM(Arg(&_i1, 2), &@object[i - 1], &frcode, name, 48, &cent, &found);
+                    _SpiceLib.CCIFRM(Arg(&__i1, 2), &@object[i - 1], &frcode, name, 48, &cent, &found);
                 }
-                else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3) && i == 2)
+                else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3) && i == 2)
                 {
                     _SpiceLib.FRINFO(&@object[i - 1], &cent, &frclss, &clssid, &found);
                     if (found != 0)
@@ -232,8 +232,8 @@ public unsafe partial class BriefMain
                 if (!(found != 0))
                 {
                     x = (double)@object[i - 1];
-                    _SpiceLib.DPFMT(&x, _text + 5904 /* "+0XXXXXXXXXXX" */, 13, name, 48);
-                    _SpiceLib.REPLCH(name, 48, _text + 5920 /* "-" */, 1, _text + 5928 /* "$" */, 1, name, 48);
+                    _SpiceLib.DPFMT(&x, __text + 5904 /* "+0XXXXXXXXXXX" */, 13, name, 48);
+                    _SpiceLib.REPLCH(name, 48, __text + 5920 /* "-" */, 1, __text + 5928 /* "$" */, 1, name, 48);
                 }
             }
             else
@@ -242,11 +242,11 @@ public unsafe partial class BriefMain
                 // If name ordering was not requested, turn ID into a string.
                 //
                 x = (double)@object[i - 1];
-                _SpiceLib.DPFMT(&x, _text + 5904 /* "+0XXXXXXXXXXX" */, 13, name, 48);
-                _SpiceLib.REPLCH(name, 48, _text + 5920 /* "-" */, 1, _text + 5928 /* "$" */, 1, name, 48);
+                _SpiceLib.DPFMT(&x, __text + 5904 /* "+0XXXXXXXXXXX" */, 13, name, 48);
+                _SpiceLib.REPLCH(name, 48, __text + 5920 /* "-" */, 1, __text + 5928 /* "$" */, 1, name, 48);
             }
 
-            _SpiceLib.SUFFIX(name, 48, Arg(&_i1, 1), objnam, objnam_len);
+            _SpiceLib.SUFFIX(name, 48, Arg(&__i1, 1), objnam, objnam_len);
         }
 
         return;
@@ -256,14 +256,14 @@ public unsafe partial class BriefMain
     private void _MAKNAM_scoped(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
     {
         // MAKNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MAKNAM_core(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

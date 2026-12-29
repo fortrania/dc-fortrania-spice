@@ -33,13 +33,13 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPPWD()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* myleft = (int*)(_state + 32);
-        int* myrght = (int*)(_state + 36);
+        byte* __state = _stateMemory.Allocate(40);
+        int* myleft = (int*)(__state + 32);
+        int* myrght = (int*)(__state + 36);
         myleft[0] = 1;
         myrght[0] = 80;
-        _state_NSPPWD = _state;
-        return _state;
+        _state_NSPPWD = __state;
+        return __state;
     }
 
     // $Procedure      NSPPWD ( NSP --- Page width)
@@ -192,17 +192,17 @@ public unsafe partial class Support
 
     public void NSPMRG(byte* margin, int margin_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_NSPPWD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_NSPPWD;
+        if (__state == null)
         {
-            _state = _load_NSPPWD();
+            __state = _load_NSPPWD();
         }
-        byte* strlft = _state + 0;
-        byte* strrht = _state + 16;
-        int* myleft = (int*)(_state + 32);
-        int* myrght = (int*)(_state + 36);
-        int _i1 = 0;
+        byte* strlft = __state + 0;
+        byte* strrht = __state + 16;
+        int* myleft = (int*)(__state + 32);
+        int* myrght = (int*)(__state + 36);
+        int __i1 = 0;
 
         //
         // Return the current margins to be used by the NICEIO and NICEPR
@@ -212,11 +212,11 @@ public unsafe partial class Support
         _SpiceLib.INTSTR(myleft, strlft, 16);
         _SpiceLib.INTSTR(myrght, strrht, 16);
 
-        Assign(margin, margin_len, _text + 51056 /* "LEFT" */, 4);
+        Assign(margin, margin_len, __text + 51056 /* "LEFT" */, 4);
 
-        _SpiceLib.SUFFIX(strlft, 16, Arg(&_i1, 1), margin, margin_len);
-        _SpiceLib.SUFFIX(_text + 51160 /* "RIGHT" */, 5, Arg(&_i1, 1), margin, margin_len);
-        _SpiceLib.SUFFIX(strrht, 16, Arg(&_i1, 1), margin, margin_len);
+        _SpiceLib.SUFFIX(strlft, 16, Arg(&__i1, 1), margin, margin_len);
+        _SpiceLib.SUFFIX(__text + 51160 /* "RIGHT" */, 5, Arg(&__i1, 1), margin, margin_len);
+        _SpiceLib.SUFFIX(strrht, 16, Arg(&__i1, 1), margin, margin_len);
 
         return;
     }
@@ -224,13 +224,13 @@ public unsafe partial class Support
     public void NSPSLR(int* left, int* right)
     {
         const int mxpgwd = 131;
-        byte* _state = _state_NSPPWD;
-        if (_state == null)
+        byte* __state = _state_NSPPWD;
+        if (__state == null)
         {
-            _state = _load_NSPPWD();
+            __state = _load_NSPPWD();
         }
-        int* myleft = (int*)(_state + 32);
-        int* myrght = (int*)(_state + 36);
+        int* myleft = (int*)(__state + 32);
+        int* myrght = (int*)(__state + 36);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int left_value = *left;
         int right_value = *right;
@@ -252,13 +252,13 @@ public unsafe partial class Support
 
     public void NSPGLR(int* left, int* right)
     {
-        byte* _state = _state_NSPPWD;
-        if (_state == null)
+        byte* __state = _state_NSPPWD;
+        if (__state == null)
         {
-            _state = _load_NSPPWD();
+            __state = _load_NSPPWD();
         }
-        int* myleft = (int*)(_state + 32);
-        int* myrght = (int*)(_state + 36);
+        int* myleft = (int*)(__state + 32);
+        int* myrght = (int*)(__state + 36);
 
         //
         // Get the left and right margins that are currently

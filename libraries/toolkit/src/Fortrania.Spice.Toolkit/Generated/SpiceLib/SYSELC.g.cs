@@ -251,12 +251,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int locsym = 0;
         int locval = 0;
         int n = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int begin_value = *begin;
         int end_value = *end;
@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 135064 /* "SYSELC" */, 6);
+            CHKIN(__text + 135064 /* "SYSELC" */, 6);
         }
 
         //
@@ -301,9 +301,9 @@ public unsafe partial class SpiceLib
             if (begin_value >= 1 && begin_value <= n && end_value >= 1 && end_value <= n && begin_value <= end_value)
             {
                 *found = 1;
-                locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+                locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
 
-                MOVEC(tabval + (locval + begin_value - 1 + 5) * tabval_len, tabval_len, Arg(&_i1, end_value - begin_value + 1), values, values_len);
+                MOVEC(tabval + (locval + begin_value - 1 + 5) * tabval_len, tabval_len, Arg(&__i1, end_value - begin_value + 1), values, values_len);
             }
             else
             {
@@ -311,7 +311,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 135064 /* "SYSELC" */, 6);
+        CHKOUT(__text + 135064 /* "SYSELC" */, 6);
         return;
     }
 }

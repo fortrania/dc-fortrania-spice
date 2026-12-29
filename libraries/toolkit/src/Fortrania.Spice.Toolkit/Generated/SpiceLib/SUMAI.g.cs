@@ -186,8 +186,8 @@ public unsafe partial class SpiceLib
         //
         // Sum the elements. If N is zero or negative, nothing happens.
         //
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             sum = sum + array[i - 1];
         }

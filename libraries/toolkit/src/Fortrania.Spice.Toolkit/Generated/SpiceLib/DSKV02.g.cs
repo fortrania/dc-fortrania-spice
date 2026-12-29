@@ -448,21 +448,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kwvert = 19;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* dskdsc = (double*)_locals;
+        double* dskdsc = (double*)__locals;
         int lcroom = 0;
         int lcstrt = 0;
         int np = 0;
         int nv = 0;
         int unit = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int start_value = *start;
         if (RETURN())
@@ -470,7 +470,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 42728 /* "DSKV02" */, 6);
+        _CHKIN_core(__text + 42728 /* "DSKV02" */, 6);
 
         //
         // Look up the DSK descriptor for this segment.
@@ -489,19 +489,19 @@ public unsafe partial class SpiceLib
         //
         if ((start_value < 1) || (start_value > nv))
         {
-            _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+            _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
-            SETMSG(_text + 42736 /* "Segment in DSK file # with DAS base addresses INT = #, DP = #, CHR = # contains # vertices, so START must be in the range 1:#; actual value was #." */, 146);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dladsc[2]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dladsc[4]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dladsc[6]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nv);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nv);
-            _ERRINT_core(_text + 992 /* "#" */, 1, start);
+            SETMSG(__text + 42736 /* "Segment in DSK file # with DAS base addresses INT = #, DP = #, CHR = # contains # vertices, so START must be in the range 1:#; actual value was #." */, 146);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dladsc[2]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dladsc[4]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dladsc[6]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nv);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nv);
+            _ERRINT_core(__text + 992 /* "#" */, 1, start);
             start_value = *start;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 42728 /* "DSKV02" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 42728 /* "DSKV02" */, 6);
             return;
         }
 
@@ -514,7 +514,7 @@ public unsafe partial class SpiceLib
         lcstrt = 3 * (start_value - 1) + 1;
         lcroom = 3 * *room;
 
-        DSKD02(handle, dladsc, Arg(&_i1, kwvert), &lcstrt, &lcroom, n, vrtces);
+        DSKD02(handle, dladsc, Arg(&__i1, kwvert), &lcstrt, &lcroom, n, vrtces);
 
         //
         // Change the output count from one of d.p. numbers to one of
@@ -522,7 +522,7 @@ public unsafe partial class SpiceLib
         //
         *n = *n / 3;
 
-        _CHKOUT_core(_text + 42728 /* "DSKV02" */, 6);
+        _CHKOUT_core(__text + 42728 /* "DSKV02" */, 6);
         return;
     }
 
@@ -530,14 +530,14 @@ public unsafe partial class SpiceLib
     private void _DSKV02_scoped(int* handle, int* dladsc, int* start, int* room, int* n, double* vrtces)
     {
         // DSKV02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKV02_core(handle, dladsc, start, room, n, vrtces);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

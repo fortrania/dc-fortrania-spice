@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_CHKVOX()
     {
-        byte* _state = _stateMemory.Allocate(536);
-        _state_T_CHKVOX = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(536);
+        _state_T_CHKVOX = __state;
+        return __state;
     }
 
     // **********************************************************************
@@ -108,31 +108,31 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double expand = 1E-12;
         const double tol = 1E-11;
-        byte* _state = _state_T_CHKVOX;
-        if (_state == null)
+        byte* __state = _state_T_CHKVOX;
+        if (__state == null)
         {
-            _state = _load_T_CHKVOX();
+            __state = _load_T_CHKVOX();
         }
-        byte* lngmsg = _state + 0;
-        double* d = (double*)(_state + 320);
-        double* dxtent = (double*)(_state + 328);
-        double* egress = (double*)(_state + 352);
-        double* egrvtx = (double*)(_state + 376);
-        double* negdir = (double*)(_state + 400);
-        double* origin = (double*)(_state + 424);
-        double* prvxpt = (double*)(_state + 448);
-        double* udir = (double*)(_state + 472);
-        double* xpt = (double*)(_state + 496);
-        int* i = (int*)(_state + 520);
-        int* idelta = (int*)(_state + 524);
-        int* j = (int*)(_state + 528);
-        int* found = (int*)(_state + 532);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* lngmsg = __state + 0;
+        double* d = (double*)(__state + 320);
+        double* dxtent = (double*)(__state + 328);
+        double* egress = (double*)(__state + 352);
+        double* egrvtx = (double*)(__state + 376);
+        double* negdir = (double*)(__state + 400);
+        double* origin = (double*)(__state + 424);
+        double* prvxpt = (double*)(__state + 448);
+        double* udir = (double*)(__state + 472);
+        double* xpt = (double*)(__state + 496);
+        int* i = (int*)(__state + 520);
+        int* idelta = (int*)(__state + 524);
+        int* j = (int*)(__state + 528);
+        int* found = (int*)(__state + 532);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -155,7 +155,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 629232 /* "T_CHKVOX" */, 8);
+        _SpiceLib.CHKIN(__text + 629232 /* "T_CHKVOX" */, 8);
 
         //
         // Make sure the solution has at least one voxel, so we
@@ -163,11 +163,11 @@ public unsafe partial class TSpiceMain
         //
         if (n_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 629248 /* "Voxel list size is #; size must be positive." */, 44);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, n);
+            _SpiceLib.SETMSG(__text + 629248 /* "Voxel list size is #; size must be positive." */, 44);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, n);
             n_value = *n;
-            _SpiceLib.SIGERR(_text + 629296 /* "SPICE(BADLISTSIZE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+            _SpiceLib.SIGERR(__text + 629296 /* "SPICE(BADLISTSIZE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
             *d = d_value;
             *i = i_value;
             *idelta = idelta_value;
@@ -178,24 +178,24 @@ public unsafe partial class TSpiceMain
         //
         // Make sure the voxel coordinates are in range.
         //
-        int _last1 = n_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = n_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
                 if ((voxlst[j_value + i_value * 3 - 4] < 1) || (voxlst[j_value + i_value * 3 - 4] > extent[j_value - 1]))
                 {
-                    _SpiceLib.SETMSG(_text + 629320 /* "Coordinate # of voxel # was #; valid range is 1:#." */, 50);
+                    _SpiceLib.SETMSG(__text + 629320 /* "Coordinate # of voxel # was #; valid range is 1:#." */, 50);
                     *j = j_value;
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, j);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, j);
                     j_value = *j;
                     *i = i_value;
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
                     i_value = *i;
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[j_value + i_value * 3 - 4]);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &extent[j_value - 1]);
-                    _SpiceLib.SIGERR(_text + 629376 /* "SPICE(BADVOXCOORD)" */, 18);
-                    _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[j_value + i_value * 3 - 4]);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &extent[j_value - 1]);
+                    _SpiceLib.SIGERR(__text + 629376 /* "SPICE(BADVOXCOORD)" */, 18);
+                    _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
                     *d = d_value;
                     *i = i_value;
                     *idelta = idelta_value;
@@ -219,15 +219,15 @@ public unsafe partial class TSpiceMain
 
             if ((vertex[i_value - 1] < (voxlst[i_value - 1] - 1)) || (vertex[i_value - 1] > voxlst[i_value - 1]))
             {
-                _SpiceLib.SETMSG(_text + 629400 /* "Coordinate # of vertex was #; valid range, given by voxel 1, is #:#." */, 68);
+                _SpiceLib.SETMSG(__text + 629400 /* "Coordinate # of vertex was #; valid range, given by voxel 1, is #:#." */, 68);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &vertex[i_value - 1]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, Arg(&_i1, voxlst[i_value - 1] - 1));
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[i_value - 1]);
-                _SpiceLib.SIGERR(_text + 629472 /* "SPICE(BADFIRSTVOX)" */, 18);
-                _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &vertex[i_value - 1]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, Arg(&__i1, voxlst[i_value - 1] - 1));
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[i_value - 1]);
+                _SpiceLib.SIGERR(__text + 629472 /* "SPICE(BADFIRSTVOX)" */, 18);
+                _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
                 *d = d_value;
                 *i = i_value;
                 *idelta = idelta_value;
@@ -262,7 +262,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VHAT(raydir, udir);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), vertex, Arg(&_d2, 2.0 * d_value), udir, egrvtx);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), vertex, Arg(&__d2, 2.0 * d_value), udir, egrvtx);
 
         _SpiceLib.VMINUS(udir, negdir);
 
@@ -281,18 +281,18 @@ public unsafe partial class TSpiceMain
 
         if (!(found_value != 0))
         {
-            _SpiceLib.SETMSG(_text + 629496 /* "Uh-oh. Intersection of reversed ray with voxel grid was not found. Input ray vertex: # # #; direction: # # #; grid extents: # # #." */, 130);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &vertex[0]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &vertex[1]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &vertex[2]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &raydir[0]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &raydir[1]);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &raydir[2]);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &extent[0]);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &extent[1]);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &extent[2]);
-            _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+            _SpiceLib.SETMSG(__text + 629496 /* "Uh-oh. Intersection of reversed ray with voxel grid was not found. Input ray vertex: # # #; direction: # # #; grid extents: # # #." */, 130);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &vertex[0]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &vertex[1]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &vertex[2]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &raydir[0]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &raydir[1]);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &raydir[2]);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &extent[0]);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &extent[1]);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &extent[2]);
+            _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
             *d = d_value;
             *i = i_value;
             *idelta = idelta_value;
@@ -305,7 +305,7 @@ public unsafe partial class TSpiceMain
         //
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
-            egress[i_value - 1] = _SpiceLib.BRCKTD(&egress[i_value - 1], Arg(&_d1, 0.0), Arg(&_d2, (double)extent[i_value - 1]));
+            egress[i_value - 1] = _SpiceLib.BRCKTD(&egress[i_value - 1], Arg(&__d1, 0.0), Arg(&__d2, (double)extent[i_value - 1]));
         }
 
         //
@@ -318,15 +318,15 @@ public unsafe partial class TSpiceMain
             //
             if ((egress[i_value - 1] < (voxlst[i_value + n_value * 3 - 4] - 1) - tol) || (egress[i_value - 1] > voxlst[i_value + n_value * 3 - 4] + tol))
             {
-                _SpiceLib.SETMSG(_text + 629632 /* "Coordinate # of egress was #; valid range, given by voxel N, is #:#." */, 68);
+                _SpiceLib.SETMSG(__text + 629632 /* "Coordinate # of egress was #; valid range, given by voxel N, is #:#." */, 68);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &egress[i_value - 1]);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, Arg(&_d1, voxlst[i_value + n_value * 3 - 4] - 1 - tol));
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, Arg(&_d1, voxlst[i_value + n_value * 3 - 4] + tol));
-                _SpiceLib.SIGERR(_text + 629704 /* "SPICE(BADLASSTVOX)" */, 18);
-                _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &egress[i_value - 1]);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, Arg(&__d1, voxlst[i_value + n_value * 3 - 4] - 1 - tol));
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, Arg(&__d1, voxlst[i_value + n_value * 3 - 4] + tol));
+                _SpiceLib.SIGERR(__text + 629704 /* "SPICE(BADLASSTVOX)" */, 18);
+                _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
                 *d = d_value;
                 *i = i_value;
                 *idelta = idelta_value;
@@ -342,8 +342,8 @@ public unsafe partial class TSpiceMain
         // this is to sum the absolute values of the differences of the
         // coordinates.
         //
-        int _last9 = n_value;
-        for (i_value = 2; i_value <= _last9; i_value += 1)
+        int __last9 = n_value;
+        for (i_value = 2; i_value <= __last9; i_value += 1)
         {
             //
             // Note DELTA has INTEGER type.
@@ -357,19 +357,19 @@ public unsafe partial class TSpiceMain
 
             if (idelta_value != 1)
             {
-                _SpiceLib.SETMSG(_text + 629728 /* "Voxel at index # is # # #; voxel at index # is # # #. Absolute values of  coordinate differences should sum to 1." */, 113);
+                _SpiceLib.SETMSG(__text + 629728 /* "Voxel at index # is # # #; voxel at index # is # # #. Absolute values of  coordinate differences should sum to 1." */, 113);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 3]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 2]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 1]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, Arg(&_i1, i_value - 1));
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[(i_value - 1) * 3 - 3]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[(i_value - 1) * 3 - 2]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[(i_value - 1) * 3 - 1]);
-                _SpiceLib.SIGERR(_text + 629848 /* "SPICE(BADVOXELDIFF)" */, 19);
-                _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 3]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 2]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 1]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, Arg(&__i1, i_value - 1));
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[(i_value - 1) * 3 - 3]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[(i_value - 1) * 3 - 2]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[(i_value - 1) * 3 - 1]);
+                _SpiceLib.SIGERR(__text + 629848 /* "SPICE(BADVOXELDIFF)" */, 19);
+                _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
                 *d = d_value;
                 *i = i_value;
                 *idelta = idelta_value;
@@ -385,10 +385,10 @@ public unsafe partial class TSpiceMain
         // shifted by -EXPAND in each coordinate. This will give us an
         // expanded voxel concentric with the original.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 3), prvxpt);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), prvxpt);
 
-        int _last11 = n_value;
-        for (i_value = 1; i_value <= _last11; i_value += 1)
+        int __last11 = n_value;
+        for (i_value = 1; i_value <= __last11; i_value += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -407,41 +407,41 @@ public unsafe partial class TSpiceMain
             {
                 if (i_value > 1)
                 {
-                    Assign(lngmsg, 320, _text + 629872 /* "Intersection of ray with voxel # (list size = #) was not  found. Input ray vertex: # # #; direction: # # #; grid extents: # # #. Voxel coordinates: # # #. Coordinates of ray intercept with previous voxel are # # #." */, 214);
+                    Assign(lngmsg, 320, __text + 629872 /* "Intersection of ray with voxel # (list size = #) was not  found. Input ray vertex: # # #; direction: # # #; grid extents: # # #. Voxel coordinates: # # #. Coordinates of ray intercept with previous voxel are # # #." */, 214);
                 }
                 else
                 {
-                    Assign(lngmsg, 320, _text + 630088 /* "Intersection of ray with voxel # (list size = #) was not  found. Input ray vertex: # # #; direction: # # #; grid extents: # # #. Voxel coordinates: # # #." */, 154);
+                    Assign(lngmsg, 320, __text + 630088 /* "Intersection of ray with voxel # (list size = #) was not  found. Input ray vertex: # # #; direction: # # #; grid extents: # # #. Voxel coordinates: # # #." */, 154);
                 }
 
                 _SpiceLib.SETMSG(lngmsg, 320);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, n);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, n);
                 n_value = *n;
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &vertex[0]);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &vertex[1]);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &vertex[2]);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &raydir[0]);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &raydir[1]);
-                _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &raydir[2]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &extent[0]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &extent[1]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &extent[2]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 3]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 2]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 1]);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &vertex[0]);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &vertex[1]);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &vertex[2]);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &raydir[0]);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &raydir[1]);
+                _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &raydir[2]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &extent[0]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &extent[1]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &extent[2]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 3]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 2]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &voxlst[i_value * 3 - 1]);
 
                 if (i_value > 1)
                 {
-                    _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &prvxpt[0]);
-                    _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &prvxpt[1]);
-                    _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &prvxpt[2]);
+                    _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &prvxpt[0]);
+                    _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &prvxpt[1]);
+                    _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, &prvxpt[2]);
                 }
 
-                _SpiceLib.SIGERR(_text + 630248 /* "SPICE(VOXELNOTHIT)" */, 18);
-                _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+                _SpiceLib.SIGERR(__text + 630248 /* "SPICE(VOXELNOTHIT)" */, 18);
+                _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
                 *d = d_value;
                 *i = i_value;
                 *idelta = idelta_value;
@@ -452,7 +452,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VEQU(xpt, prvxpt);
         }
 
-        _SpiceLib.CHKOUT(_text + 629232 /* "T_CHKVOX" */, 8);
+        _SpiceLib.CHKOUT(__text + 629232 /* "T_CHKVOX" */, 8);
         *d = d_value;
         *i = i_value;
         *idelta = idelta_value;

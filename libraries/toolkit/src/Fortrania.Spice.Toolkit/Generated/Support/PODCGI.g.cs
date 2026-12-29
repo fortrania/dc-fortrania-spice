@@ -185,11 +185,11 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int number = 0;
         int offset = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -200,7 +200,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53080 /* "PODCGI" */, 6);
+            _SpiceLib.CHKIN(__text + 53080 /* "PODCGI" */, 6);
         }
 
         //
@@ -254,16 +254,16 @@ public unsafe partial class Support
         {
             pod[3] = pod[offset + 5];
 
-            int _last1 = offset + number;
-            for (i = offset + 1; i <= _last1; i += 1)
+            int __last1 = offset + number;
+            for (i = offset + 1; i <= __last1; i += 1)
             {
                 pod[i - 1 + 5] = pod[i + 5];
             }
 
-            _SpiceLib.SCARDI(Arg(&_i1, offset + number - 1), pod);
+            _SpiceLib.SCARDI(Arg(&__i1, offset + number - 1), pod);
         }
 
-        _SpiceLib.CHKOUT(_text + 53080 /* "PODCGI" */, 6);
+        _SpiceLib.CHKOUT(__text + 53080 /* "PODCGI" */, 6);
         return;
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDSKBBL()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 12);
         first[0] = 1;
-        _state_ZZDSKBBL = _state;
-        return _state;
+        _state_ZZDSKBBL = __state;
+        return __state;
     }
 
     private static bool _ZZDSKBBL_passes_ZZDSKNOT(object target, int* a1, int* a2, double* a3)
@@ -220,23 +220,23 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDSKBBL;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDSKBBL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKBBL();
+            __state = _load_ZZDSKBBL();
         }
-        int* ctr = (int*)(_state + 0);
-        int* prvbod = (int*)(_state + 8);
-        int* first = (int*)(_state + 12);
-        byte* _locals = _region.Start + 107256;
+        int* ctr = (int*)(__state + 0);
+        int* prvbod = (int*)(__state + 8);
+        int* first = (int*)(__state + 12);
+        byte* __locals = _region.Start + 107256;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[224];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[224];
+            __locals = __onStack;
         }
-        double* dskdsc = (double*)_locals;
-        int* dladsc = (int*)(_locals + 192);
+        double* dskdsc = (double*)__locals;
+        int* dladsc = (int*)(__locals + 192);
         int handle = 0;
         int newbod = 0;
         int segfnd = 0;
@@ -246,7 +246,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 163320 /* "ZZDSKBBL" */, 8);
+        _CHKIN_core(__text + 163320 /* "ZZDSKBBL" */, 8);
 
         if (*first != 0)
         {
@@ -291,7 +291,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 163320 /* "ZZDSKBBL" */, 8);
+        _CHKOUT_core(__text + 163320 /* "ZZDSKBBL" */, 8);
         return;
     }
 
@@ -299,14 +299,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKBBL_scoped(int* bodyid)
     {
         // ZZDSKBBL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKBBL_core(bodyid);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

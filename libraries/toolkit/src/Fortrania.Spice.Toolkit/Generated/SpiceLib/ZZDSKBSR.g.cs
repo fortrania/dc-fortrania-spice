@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDSKBSR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2402144);
-        int* pass1 = (int*)(_state + 2402140);
-        byte* status = _state + 2402080;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2402144);
+        int* pass1 = (int*)(__state + 2402140);
+        byte* status = __state + 2402080;
         pass1[0] = 1;
-        Assign(status, 40, _text + 6232 /* "BOGUS ENTRY" */, 11);
-        _state_ZZDSKBSR = _state;
-        return _state;
+        Assign(status, 40, __text + 6232 /* "BOGUS ENTRY" */, 11);
+        _state_ZZDSKBSR = __state;
+        return __state;
     }
 
     // $Procedure      ZZDSKBSR ( DSK, buffer segments for readers )
@@ -387,7 +387,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Nobody has any business calling ZZDSKBSR directly.
@@ -397,9 +397,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 163336 /* "ZZDSKBSR" */, 8);
-        SIGERR(_text + 163352 /* "SPICE(DSKBOGUSENTRY)" */, 20);
-        CHKOUT(_text + 163336 /* "ZZDSKBSR" */, 8);
+        CHKIN(__text + 163336 /* "ZZDSKBSR" */, 8);
+        SIGERR(__text + 163352 /* "SPICE(DSKBOGUSENTRY)" */, 20);
+        CHKOUT(__text + 163336 /* "ZZDSKBSR" */, 8);
 
         return;
     }
@@ -407,35 +407,35 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDSKLSF ( DSK, load shape file )
     public void ZZDSKLSF(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int stsize = 10000;
         const int ftsize = 5000;
-        byte* _state = _state_ZZDSKBSR;
-        if (_state == null)
+        byte* __state = _state_ZZDSKBSR;
+        if (__state == null)
         {
-            _state = _load_ZZDSKBSR();
+            __state = _load_ZZDSKBSR();
         }
-        int* dskctr = (int*)(_state + 0);
-        int* nft = (int*)(_state + 8);
-        int* fthan = (int*)(_state + 12);
-        int* ftnum = (int*)(_state + 20012);
-        int* next = (int*)(_state + 40012);
-        int* findex = (int*)(_state + 40016);
-        int* btbeg = (int*)(_state + 40024);
-        int* btexp = (int*)(_state + 40424);
-        int* bthfs = (int*)(_state + 40824);
-        int* btbod = (int*)(_state + 41224);
-        int* btlfs = (int*)(_state + 41624);
-        int* nbt = (int*)(_state + 42024);
-        int* sthan = (int*)(_state + 1962032);
-        int* stpool = (int*)(_state + 2322032);
-        byte* status = _state + 2402080;
-        int* pass1 = (int*)(_state + 2402140);
+        int* dskctr = (int*)(__state + 0);
+        int* nft = (int*)(__state + 8);
+        int* fthan = (int*)(__state + 12);
+        int* ftnum = (int*)(__state + 20012);
+        int* next = (int*)(__state + 40012);
+        int* findex = (int*)(__state + 40016);
+        int* btbeg = (int*)(__state + 40024);
+        int* btexp = (int*)(__state + 40424);
+        int* bthfs = (int*)(__state + 40824);
+        int* btbod = (int*)(__state + 41224);
+        int* btlfs = (int*)(__state + 41624);
+        int* nbt = (int*)(__state + 42024);
+        int* sthan = (int*)(__state + 1962032);
+        int* stpool = (int*)(__state + 2322032);
+        byte* status = __state + 2402080;
+        int* pass1 = (int*)(__state + 2402140);
         int i = 0;
         int j = 0;
         int nxtseg = 0;
         int p = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -617,7 +617,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 163376 /* "ZZDSKLSF" */, 8);
+        CHKIN(__text + 163376 /* "ZZDSKLSF" */, 8);
 
         if (pass1_value != 0)
         {
@@ -639,7 +639,7 @@ public unsafe partial class SpiceLib
         // Don't allow a search to continue after loading a file; a new
         // search should be re-started.
         //
-        Assign(status, 40, _text + 6232 /* "BOGUS ENTRY" */, 11);
+        Assign(status, 40, __text + 6232 /* "BOGUS ENTRY" */, 11);
 
         //
         // Nothing works unless at least one file has been loaded, so
@@ -648,7 +648,7 @@ public unsafe partial class SpiceLib
         //
         if (nbt_value == 0)
         {
-            LNKINI(Arg(&_i1, stsize), stpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
         }
 
         //
@@ -659,7 +659,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 163376 /* "ZZDSKLSF" */, 8);
+            CHKOUT(__text + 163376 /* "ZZDSKLSF" */, 8);
             *nft = nft_value;
             *next = next_value;
             *findex = findex_value;
@@ -690,8 +690,8 @@ public unsafe partial class SpiceLib
             //
             nft_value = nft_value - 1;
 
-            int _last1 = nft_value;
-            for (i = findex_value; i <= _last1; i += 1)
+            int __last1 = nft_value;
+            for (i = findex_value; i <= __last1; i += 1)
             {
                 fthan[i - 1] = fthan[i + 1 - 1];
                 ftnum[i - 1] = ftnum[i + 1 - 1];
@@ -769,10 +769,10 @@ public unsafe partial class SpiceLib
                 DASCLS(handle);
                 handle_value = *handle;
 
-                SETMSG(_text + 163392 /* "Number of files loaded is at a maximum, as specified by the parameter FTSIZE, the value of which is #. You will need to load fewer files. Consider unloading any files that are not needed." */, 187);
-                ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-                SIGERR(_text + 163584 /* "SPICE(DSKTOOMANYFILES)" */, 22);
-                CHKOUT(_text + 163376 /* "ZZDSKLSF" */, 8);
+                SETMSG(__text + 163392 /* "Number of files loaded is at a maximum, as specified by the parameter FTSIZE, the value of which is #. You will need to load fewer files. Consider unloading any files that are not needed." */, 187);
+                ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+                SIGERR(__text + 163584 /* "SPICE(DSKTOOMANYFILES)" */, 22);
+                CHKOUT(__text + 163376 /* "ZZDSKLSF" */, 8);
                 *nft = nft_value;
                 *next = next_value;
                 *findex = findex_value;
@@ -807,8 +807,8 @@ public unsafe partial class SpiceLib
             // Set any body table entries that are lower than FTNUM(1)
             // to zero.
             //
-            int _last2 = nbt_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nbt_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 //
                 // Re-map the HFS table for the Ith body.
@@ -862,8 +862,8 @@ public unsafe partial class SpiceLib
             //
             // Re-map the file number table itself.
             //
-            int _last3 = nft_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = nft_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 ftnum[i - 1] = i;
             }
@@ -881,7 +881,7 @@ public unsafe partial class SpiceLib
         fthan[nft_value - 1] = handle_value;
         ftnum[nft_value - 1] = next_value;
 
-        CHKOUT(_text + 163376 /* "ZZDSKLSF" */, 8);
+        CHKOUT(__text + 163376 /* "ZZDSKLSF" */, 8);
         *nft = nft_value;
         *next = next_value;
         *findex = findex_value;
@@ -893,27 +893,27 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDSKUSF ( DSK, Unload shape file )
     public void ZZDSKUSF(int* handle)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDSKBSR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDSKBSR;
+        if (__state == null)
         {
-            _state = _load_ZZDSKBSR();
+            __state = _load_ZZDSKBSR();
         }
-        int* dskctr = (int*)(_state + 0);
-        int* nft = (int*)(_state + 8);
-        int* fthan = (int*)(_state + 12);
-        int* ftnum = (int*)(_state + 20012);
-        int* findex = (int*)(_state + 40016);
-        int* btbeg = (int*)(_state + 40024);
-        int* btexp = (int*)(_state + 40424);
-        int* bthfs = (int*)(_state + 40824);
-        int* btbod = (int*)(_state + 41224);
-        int* btlfs = (int*)(_state + 41624);
-        int* nbt = (int*)(_state + 42024);
-        int* sthan = (int*)(_state + 1962032);
-        int* stpool = (int*)(_state + 2322032);
-        byte* status = _state + 2402080;
-        int* pass1 = (int*)(_state + 2402140);
+        int* dskctr = (int*)(__state + 0);
+        int* nft = (int*)(__state + 8);
+        int* fthan = (int*)(__state + 12);
+        int* ftnum = (int*)(__state + 20012);
+        int* findex = (int*)(__state + 40016);
+        int* btbeg = (int*)(__state + 40024);
+        int* btexp = (int*)(__state + 40424);
+        int* bthfs = (int*)(__state + 40824);
+        int* btbod = (int*)(__state + 41224);
+        int* btlfs = (int*)(__state + 41624);
+        int* nbt = (int*)(__state + 42024);
+        int* sthan = (int*)(__state + 1962032);
+        int* stpool = (int*)(__state + 2322032);
+        byte* status = __state + 2402080;
+        int* pass1 = (int*)(__state + 2402140);
         int i = 0;
         int nxtseg = 0;
         int p = 0;
@@ -1065,7 +1065,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 163608 /* "ZZDSKUSF" */, 8);
+        CHKIN(__text + 163608 /* "ZZDSKUSF" */, 8);
 
         if (pass1_value != 0)
         {
@@ -1087,7 +1087,7 @@ public unsafe partial class SpiceLib
         // Don't allow a search to continue after unloading a file; a new
         // search should be re-started.
         //
-        Assign(status, 40, _text + 6232 /* "BOGUS ENTRY" */, 11);
+        Assign(status, 40, __text + 6232 /* "BOGUS ENTRY" */, 11);
 
         //
         // All of the stored segments from the file must be removed
@@ -1103,7 +1103,7 @@ public unsafe partial class SpiceLib
 
         if (findex_value == 0)
         {
-            CHKOUT(_text + 163608 /* "ZZDSKUSF" */, 8);
+            CHKOUT(__text + 163608 /* "ZZDSKUSF" */, 8);
             *nft = nft_value;
             *findex = findex_value;
             *nbt = nbt_value;
@@ -1120,8 +1120,8 @@ public unsafe partial class SpiceLib
 
         nft_value = nft_value - 1;
 
-        int _last1 = nft_value;
-        for (i = findex_value; i <= _last1; i += 1)
+        int __last1 = nft_value;
+        for (i = findex_value; i <= __last1; i += 1)
         {
             fthan[i - 1] = fthan[i + 1 - 1];
             ftnum[i - 1] = ftnum[i + 1 - 1];
@@ -1183,7 +1183,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 163608 /* "ZZDSKUSF" */, 8);
+        CHKOUT(__text + 163608 /* "ZZDSKUSF" */, 8);
         *nft = nft_value;
         *findex = findex_value;
         *nbt = nbt_value;
@@ -1194,22 +1194,22 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDSKBSS ( DSK, begin search for segment )
     public void ZZDSKBSS(int* bodyid)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDSKBSR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDSKBSR;
+        if (__state == null)
         {
-            _state = _load_ZZDSKBSR();
+            __state = _load_ZZDSKBSR();
         }
-        int* dskctr = (int*)(_state + 0);
-        int* nft = (int*)(_state + 8);
-        int* bindex = (int*)(_state + 40020);
-        int* btbod = (int*)(_state + 41224);
-        int* nbt = (int*)(_state + 42024);
-        byte* status = _state + 2402080;
-        int* savep = (int*)(_state + 2402120);
-        int* svbody = (int*)(_state + 2402124);
-        int* top = (int*)(_state + 2402128);
-        int* pass1 = (int*)(_state + 2402140);
+        int* dskctr = (int*)(__state + 0);
+        int* nft = (int*)(__state + 8);
+        int* bindex = (int*)(__state + 40020);
+        int* btbod = (int*)(__state + 41224);
+        int* nbt = (int*)(__state + 42024);
+        byte* status = __state + 2402080;
+        int* savep = (int*)(__state + 2402120);
+        int* svbody = (int*)(__state + 2402124);
+        int* top = (int*)(__state + 2402128);
+        int* pass1 = (int*)(__state + 2402140);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int bindex_value = *bindex;
         int pass1_value = *pass1;
@@ -1364,7 +1364,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 163624 /* "ZZDSKBSS" */, 8);
+        CHKIN(__text + 163624 /* "ZZDSKBSS" */, 8);
 
         if (pass1_value != 0)
         {
@@ -1386,9 +1386,9 @@ public unsafe partial class SpiceLib
         //
         if (*nft == 0)
         {
-            SETMSG(_text + 163640 /* "At least one DSK file must have been loaded by ZZDSKLSF before a search can be started." */, 87);
-            SIGERR(_text + 163728 /* "SPICE(NOLOADEDDSKFILES)" */, 23);
-            CHKOUT(_text + 163624 /* "ZZDSKBSS" */, 8);
+            SETMSG(__text + 163640 /* "At least one DSK file must have been loaded by ZZDSKLSF before a search can be started." */, 87);
+            SIGERR(__text + 163728 /* "SPICE(NOLOADEDDSKFILES)" */, 23);
+            CHKOUT(__text + 163624 /* "ZZDSKBSS" */, 8);
             *bindex = bindex_value;
             *pass1 = pass1_value;
             return;
@@ -1407,7 +1407,7 @@ public unsafe partial class SpiceLib
 
         if (bindex_value == 0)
         {
-            Assign(status, 40, _text + 88320 /* "NEW BODY" */, 8);
+            Assign(status, 40, __text + 88320 /* "NEW BODY" */, 8);
         }
         else
         {
@@ -1415,7 +1415,7 @@ public unsafe partial class SpiceLib
             // Set the status so that ZZDSKSNS will determine whether to check
             // the segment list or search new files.
             //
-            Assign(status, 40, _text + 6624 /* "?" */, 1);
+            Assign(status, 40, __text + 6624 /* "?" */, 1);
         }
 
         //
@@ -1423,7 +1423,7 @@ public unsafe partial class SpiceLib
         //
         *savep = -1;
 
-        CHKOUT(_text + 163624 /* "ZZDSKBSS" */, 8);
+        CHKOUT(__text + 163624 /* "ZZDSKBSS" */, 8);
         *bindex = bindex_value;
         *pass1 = pass1_value;
         return;
@@ -1444,53 +1444,53 @@ public unsafe partial class SpiceLib
     // What ZZDSKSNS does, reached from its entry and from the cores of the project that call it.
     internal void _ZZDSKSNS_core(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int btsize = 100;
         const int dladsz = 8;
         const int dskdsz = 24;
-        byte* _state = _state_ZZDSKBSR;
-        if (_state == null)
+        byte* __state = _state_ZZDSKBSR;
+        if (__state == null)
         {
-            _state = _load_ZZDSKBSR();
+            __state = _load_ZZDSKBSR();
         }
-        int* dskctr = (int*)(_state + 0);
-        int* nft = (int*)(_state + 8);
-        int* fthan = (int*)(_state + 12);
-        int* ftnum = (int*)(_state + 20012);
-        int* findex = (int*)(_state + 40016);
-        int* bindex = (int*)(_state + 40020);
-        int* btbeg = (int*)(_state + 40024);
-        int* btexp = (int*)(_state + 40424);
-        int* bthfs = (int*)(_state + 40824);
-        int* btbod = (int*)(_state + 41224);
-        int* btlfs = (int*)(_state + 41624);
-        int* nbt = (int*)(_state + 42024);
-        double* stdskd = (double*)(_state + 42032);
-        int* sthan = (int*)(_state + 1962032);
-        int* stdlad = (int*)(_state + 2002032);
-        int* stpool = (int*)(_state + 2322032);
-        byte* status = _state + 2402080;
-        int* savep = (int*)(_state + 2402120);
-        int* svbody = (int*)(_state + 2402124);
-        int* top = (int*)(_state + 2402128);
-        int* begsch = (int*)(_state + 2402132);
-        int* fnd = (int*)(_state + 2402136);
-        int* pass1 = (int*)(_state + 2402140);
-        byte* _locals = _region.Start + 107480;
+        int* dskctr = (int*)(__state + 0);
+        int* nft = (int*)(__state + 8);
+        int* fthan = (int*)(__state + 12);
+        int* ftnum = (int*)(__state + 20012);
+        int* findex = (int*)(__state + 40016);
+        int* bindex = (int*)(__state + 40020);
+        int* btbeg = (int*)(__state + 40024);
+        int* btexp = (int*)(__state + 40424);
+        int* bthfs = (int*)(__state + 40824);
+        int* btbod = (int*)(__state + 41224);
+        int* btlfs = (int*)(__state + 41624);
+        int* nbt = (int*)(__state + 42024);
+        double* stdskd = (double*)(__state + 42032);
+        int* sthan = (int*)(__state + 1962032);
+        int* stdlad = (int*)(__state + 2002032);
+        int* stpool = (int*)(__state + 2322032);
+        byte* status = __state + 2402080;
+        int* savep = (int*)(__state + 2402120);
+        int* svbody = (int*)(__state + 2402124);
+        int* top = (int*)(__state + 2402128);
+        int* begsch = (int*)(__state + 2402132);
+        int* fnd = (int*)(__state + 2402136);
+        int* pass1 = (int*)(__state + 2402140);
+        byte* __locals = _region.Start + 107480;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[448];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[448];
+            __locals = __onStack;
         }
-        byte* doing = _locals + 288;
-        byte* stack = _locals + 328;
-        byte* urgent = _locals + 408;
-        double* dsklds = (double*)_locals;
+        byte* doing = __locals + 288;
+        byte* stack = __locals + 328;
+        byte* urgent = __locals + 408;
+        double* dsklds = (double*)__locals;
         int cheap = 0;
         int cost = 0;
-        int* dlalds = (int*)(_locals + 192);
-        int* dlanxt = (int*)(_locals + 224);
-        int* dlaprv = (int*)(_locals + 256);
+        int* dlalds = (int*)(__locals + 192);
+        int* dlanxt = (int*)(__locals + 224);
+        int* dlaprv = (int*)(__locals + 256);
         int head = 0;
         int i = 0;
         int minexp = 0;
@@ -1499,7 +1499,7 @@ public unsafe partial class SpiceLib
         int p = 0;
         int prvnod = 0;
         int tail = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -1718,7 +1718,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+        _CHKIN_core(__text + 163752 /* "ZZDSKSNS" */, 8);
 
         if (*pass1 != 0)
         {
@@ -1883,21 +1883,21 @@ public unsafe partial class SpiceLib
         //    error will be signaled.
         //
 
-        if (IsEqual(status, 40, _text + 6232 /* "BOGUS ENTRY" */, 11))
+        if (IsEqual(status, 40, __text + 6232 /* "BOGUS ENTRY" */, 11))
         {
-            SETMSG(_text + 163768 /* "Must begin a search by calling ZZDSKBSS first." */, 46);
-            SIGERR(_text + 163816 /* "SPICE(CALLZZDSKBSSFIRST)" */, 24);
-            _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+            SETMSG(__text + 163768 /* "Must begin a search by calling ZZDSKBSS first." */, 46);
+            SIGERR(__text + 163816 /* "SPICE(CALLZZDSKBSSFIRST)" */, 24);
+            _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
             return;
         }
 
-        while (!IsEqual(status, 40, _text + 6712 /* "HOPELESS" */, 8))
+        while (!IsEqual(status, 40, __text + 6712 /* "HOPELESS" */, 8))
         {
             //
             // If new files have been added, they have to be searched.
             // Otherwise, go right to the list of stored segments.
             //
-            if (IsEqual(status, 40, _text + 6624 /* "?" */, 1))
+            if (IsEqual(status, 40, __text + 6624 /* "?" */, 1))
             {
                 //
                 // There are two ways to get to this point.
@@ -1911,7 +1911,7 @@ public unsafe partial class SpiceLib
 
                 if (bthfs[*bindex - 1] < ftnum[*nft - 1])
                 {
-                    Assign(status, 40, _text + 6728 /* "NEW FILES" */, 9);
+                    Assign(status, 40, __text + 6728 /* "NEW FILES" */, 9);
                 }
                 else
                 {
@@ -1928,10 +1928,10 @@ public unsafe partial class SpiceLib
                     // this body.
                     //
                     p = btbeg[*bindex - 1];
-                    Assign(status, 40, _text + 6744 /* "CHECK LIST" */, 10);
+                    Assign(status, 40, __text + 6744 /* "CHECK LIST" */, 10);
                 }
             }
-            else if (IsEqual(status, 40, _text + 88320 /* "NEW BODY" */, 8))
+            else if (IsEqual(status, 40, __text + 88320 /* "NEW BODY" */, 8))
             {
                 //
                 // New bodies are added to the end of the body
@@ -1972,8 +1972,8 @@ public unsafe partial class SpiceLib
                     cheap = 1;
                     minexp = btexp[0];
 
-                    int _last1 = *nbt;
-                    for (i = 2; i <= _last1; i += 1)
+                    int __last1 = *nbt;
+                    for (i = 2; i <= __last1; i += 1)
                     {
                         if (btexp[i - 1] < minexp)
                         {
@@ -2010,9 +2010,9 @@ public unsafe partial class SpiceLib
                 // Now search all of the files for segments relating to
                 // this body.
                 //
-                Assign(status, 40, _text + 6760 /* "OLD FILES" */, 9);
+                Assign(status, 40, __text + 6760 /* "OLD FILES" */, 9);
             }
-            else if (IsEqual(status, 40, _text + 6728 /* "NEW FILES" */, 9))
+            else if (IsEqual(status, 40, __text + 6728 /* "NEW FILES" */, 9))
             {
                 //
                 // When new files exist, they should be searched in forward
@@ -2048,11 +2048,11 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                    _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                     return;
                 }
 
-                Assign(status, 40, _text + 6776 /* "NEW SEGMENTS" */, 12);
+                Assign(status, 40, __text + 6776 /* "NEW SEGMENTS" */, 12);
 
                 //
                 // The cost of the list contributed by the new file is
@@ -2060,7 +2060,7 @@ public unsafe partial class SpiceLib
                 //
                 cost = 0;
             }
-            else if (IsEqual(status, 40, _text + 6776 /* "NEW SEGMENTS" */, 12))
+            else if (IsEqual(status, 40, __text + 6776 /* "NEW SEGMENTS" */, 12))
             {
                 //
                 // New files are searched in forward order. Segments, when
@@ -2095,13 +2095,13 @@ public unsafe partial class SpiceLib
 
                     if (*fnd != 0)
                     {
-                        MOVEI(dlanxt, Arg(&_i1, dladsz), dlalds);
+                        MOVEI(dlanxt, Arg(&__i1, dladsz), dlalds);
                     }
                 }
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                    _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                     return;
                 }
 
@@ -2112,7 +2112,7 @@ public unsafe partial class SpiceLib
                     // whether we need to examine another new file, or
                     // whether we're ready to check the list.
                     //
-                    Assign(status, 40, _text + 6624 /* "?" */, 1);
+                    Assign(status, 40, __text + 6624 /* "?" */, 1);
                     btexp[*bindex - 1] = btexp[*bindex - 1] + cost;
                 }
                 else
@@ -2129,15 +2129,15 @@ public unsafe partial class SpiceLib
                         // The segment is for the body of interest. Add this
                         // segment to the front of the list.
                         //
-                        Assign(doing, 40, _text + 6776 /* "NEW SEGMENTS" */, 12);
-                        Assign(urgent, 40, _text + 6792 /* "ADD TO FRONT" */, 12);
-                        Assign(status, 40, _text + 6808 /* "SUSPEND" */, 7);
+                        Assign(doing, 40, __text + 6776 /* "NEW SEGMENTS" */, 12);
+                        Assign(urgent, 40, __text + 6792 /* "ADD TO FRONT" */, 12);
+                        Assign(status, 40, __text + 6808 /* "SUSPEND" */, 7);
                     }
 
                     cost = cost + 1;
                 }
             }
-            else if (IsEqual(status, 40, _text + 6760 /* "OLD FILES" */, 9))
+            else if (IsEqual(status, 40, __text + 6760 /* "OLD FILES" */, 9))
             {
                 //
                 // If we haven't reset the status, we'll return for another
@@ -2176,11 +2176,11 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                    _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                     return;
                 }
 
-                Assign(status, 40, _text + 6816 /* "OLD SEGMENTS" */, 12);
+                Assign(status, 40, __text + 6816 /* "OLD SEGMENTS" */, 12);
 
                 //
                 // The next thing we'll do is search through all the segments
@@ -2190,7 +2190,7 @@ public unsafe partial class SpiceLib
                 //
                 cost = 0;
             }
-            else if (IsEqual(status, 40, _text + 6816 /* "OLD SEGMENTS" */, 12))
+            else if (IsEqual(status, 40, __text + 6816 /* "OLD SEGMENTS" */, 12))
             {
                 //
                 // Old files are searched in backward order. Segments, when
@@ -2222,13 +2222,13 @@ public unsafe partial class SpiceLib
 
                     if (*fnd != 0)
                     {
-                        MOVEI(dlaprv, Arg(&_i1, dladsz), dlalds);
+                        MOVEI(dlaprv, Arg(&__i1, dladsz), dlalds);
                     }
                 }
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                    _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                     return;
                 }
 
@@ -2243,7 +2243,7 @@ public unsafe partial class SpiceLib
                     btlfs[*bindex - 1] = ftnum[*findex - 1];
                     btexp[*bindex - 1] = btexp[*bindex - 1] + cost;
                     p = btbeg[*bindex - 1];
-                    Assign(status, 40, _text + 6744 /* "CHECK LIST" */, 10);
+                    Assign(status, 40, __text + 6744 /* "CHECK LIST" */, 10);
                 }
                 else
                 {
@@ -2254,7 +2254,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                        _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                         return;
                     }
 
@@ -2263,15 +2263,15 @@ public unsafe partial class SpiceLib
                         //
                         // This is a segment for the body of interest.
                         //
-                        Assign(doing, 40, _text + 6816 /* "OLD SEGMENTS" */, 12);
-                        Assign(urgent, 40, _text + 6832 /* "ADD TO END" */, 10);
-                        Assign(status, 40, _text + 6808 /* "SUSPEND" */, 7);
+                        Assign(doing, 40, __text + 6816 /* "OLD SEGMENTS" */, 12);
+                        Assign(urgent, 40, __text + 6832 /* "ADD TO END" */, 10);
+                        Assign(status, 40, __text + 6808 /* "SUSPEND" */, 7);
                     }
 
                     cost = cost + 1;
                 }
             }
-            else if (IsEqual(status, 40, _text + 6744 /* "CHECK LIST" */, 10))
+            else if (IsEqual(status, 40, __text + 6744 /* "CHECK LIST" */, 10))
             {
                 //
                 // Okay, all the new files (and maybe an old file or two)
@@ -2299,9 +2299,9 @@ public unsafe partial class SpiceLib
                 {
                     if (_context.ResumeCallScope(cmpfun(_context.SuspendCallScope(cmpfun_target), &sthan[p - 1], &stdlad[p * 8 - 8], &stdskd[p * 24 - 24])))
                     {
-                        MOVEI(&stdlad[p * 8 - 8], Arg(&_i1, dladsz), dladsc);
+                        MOVEI(&stdlad[p * 8 - 8], Arg(&__i1, dladsz), dladsc);
 
-                        MOVED(&stdskd[p * 24 - 24], Arg(&_i1, dskdsz), dskdsc);
+                        MOVED(&stdskd[p * 24 - 24], Arg(&__i1, dskdsz), dskdsc);
 
                         *handle = sthan[p - 1];
                         *found = 1;
@@ -2313,7 +2313,7 @@ public unsafe partial class SpiceLib
                         //
                         *savep = stpool[p * 2 + 10];
 
-                        _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                        _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                         return;
                     }
 
@@ -2333,14 +2333,14 @@ public unsafe partial class SpiceLib
                 //
                 if (btlfs[*bindex - 1] > ftnum[0])
                 {
-                    Assign(status, 40, _text + 6760 /* "OLD FILES" */, 9);
+                    Assign(status, 40, __text + 6760 /* "OLD FILES" */, 9);
                 }
                 else
                 {
-                    Assign(status, 40, _text + 6712 /* "HOPELESS" */, 8);
+                    Assign(status, 40, __text + 6712 /* "HOPELESS" */, 8);
                 }
             }
-            else if (IsEqual(status, 40, _text + 6848 /* "MAKE ROOM" */, 9))
+            else if (IsEqual(status, 40, __text + 6848 /* "MAKE ROOM" */, 9))
             {
                 //
                 // When adding a new segment to a full table, one of the
@@ -2378,8 +2378,8 @@ public unsafe partial class SpiceLib
                 minexp = INTMAX();
                 cheap = 0;
 
-                int _last2 = *nbt;
-                for (i = 1; i <= _last2; i += 1)
+                int __last2 = *nbt;
+                for (i = 1; i <= __last2; i += 1)
                 {
                     if (i != *bindex)
                     {
@@ -2404,7 +2404,7 @@ public unsafe partial class SpiceLib
                     // Do depends on the task that was suspended before
                     // entering MAKE ROOM.
                     //
-                    if (IsEqual(stack + (*top - 1) * 40, 40, _text + 6832 /* "ADD TO END" */, 10))
+                    if (IsEqual(stack + (*top - 1) * 40, 40, __text + 6832 /* "ADD TO END" */, 10))
                     {
                         //
                         // The segment meta-data from the current file cannot
@@ -2486,16 +2486,16 @@ public unsafe partial class SpiceLib
                         // Make sure that a new search is started before this
                         // routine is called again.
                         //
-                        Assign(status, 40, _text + 6712 /* "HOPELESS" */, 8);
+                        Assign(status, 40, __text + 6712 /* "HOPELESS" */, 8);
                         *top = 0;
 
                         //
                         // It's finally time to signal the error.
                         //
-                        SETMSG(_text + 163848 /* "ZZDSKSNS ran out of segment table room while trying to append to the tail of the segment list for body #. Current state is ADD TO END." */, 134);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, svbody);
-                        SIGERR(_text + 163984 /* "SPICE(BUFFEROVERFLOW)" */, 21);
-                        _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                        SETMSG(__text + 163848 /* "ZZDSKSNS ran out of segment table room while trying to append to the tail of the segment list for body #. Current state is ADD TO END." */, 134);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, svbody);
+                        SIGERR(__text + 163984 /* "SPICE(BUFFEROVERFLOW)" */, 21);
+                        _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                         return;
                     }
                     else
@@ -2525,7 +2525,7 @@ public unsafe partial class SpiceLib
                         bthfs[*bindex - 1] = ftnum[*nft - 1];
                         btlfs[*bindex - 1] = ftnum[*nft - 1] + 1;
 
-                        Assign(status, 40, _text + 6760 /* "OLD FILES" */, 9);
+                        Assign(status, 40, __text + 6760 /* "OLD FILES" */, 9);
                     }
 
                     //
@@ -2570,10 +2570,10 @@ public unsafe partial class SpiceLib
                     // One less body now.
                     //
                     *nbt = *nbt - 1;
-                    Assign(status, 40, _text + 6888 /* "RESUME" */, 6);
+                    Assign(status, 40, __text + 6888 /* "RESUME" */, 6);
                 }
             }
-            else if (IsEqual(status, 40, _text + 6792 /* "ADD TO FRONT" */, 12))
+            else if (IsEqual(status, 40, __text + 6792 /* "ADD TO FRONT" */, 12))
             {
                 //
                 // At this point, we either made room by freeing a non-empty
@@ -2594,9 +2594,9 @@ public unsafe partial class SpiceLib
 
                 if (LNKNFN(stpool) == 0)
                 {
-                    Assign(doing, 40, _text + 6792 /* "ADD TO FRONT" */, 12);
-                    Assign(urgent, 40, _text + 6848 /* "MAKE ROOM" */, 9);
-                    Assign(status, 40, _text + 6808 /* "SUSPEND" */, 7);
+                    Assign(doing, 40, __text + 6792 /* "ADD TO FRONT" */, 12);
+                    Assign(urgent, 40, __text + 6848 /* "MAKE ROOM" */, 9);
+                    Assign(status, 40, __text + 6808 /* "SUSPEND" */, 7);
                 }
                 else
                 {
@@ -2612,12 +2612,12 @@ public unsafe partial class SpiceLib
                     // Store the DLA and DSK descriptors for this segment in
                     // the segment table.
                     //
-                    MOVEI(dlalds, Arg(&_i1, dladsz), &stdlad[@new * 8 - 8]);
-                    MOVED(dsklds, Arg(&_i1, dskdsz), &stdskd[@new * 24 - 24]);
+                    MOVEI(dlalds, Arg(&__i1, dladsz), &stdlad[@new * 8 - 8]);
+                    MOVED(dsklds, Arg(&__i1, dskdsz), &stdskd[@new * 24 - 24]);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                        _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                         return;
                     }
 
@@ -2628,10 +2628,10 @@ public unsafe partial class SpiceLib
                     LNKILB(&@new, &btbeg[*bindex - 1], stpool);
                     btbeg[*bindex - 1] = @new;
 
-                    Assign(status, 40, _text + 6888 /* "RESUME" */, 6);
+                    Assign(status, 40, __text + 6888 /* "RESUME" */, 6);
                 }
             }
-            else if (IsEqual(status, 40, _text + 6832 /* "ADD TO END" */, 10))
+            else if (IsEqual(status, 40, __text + 6832 /* "ADD TO END" */, 10))
             {
                 //
                 // The current segment information should be linked in at
@@ -2642,9 +2642,9 @@ public unsafe partial class SpiceLib
                 //
                 if (LNKNFN(stpool) == 0)
                 {
-                    Assign(doing, 40, _text + 6832 /* "ADD TO END" */, 10);
-                    Assign(urgent, 40, _text + 6848 /* "MAKE ROOM" */, 9);
-                    Assign(status, 40, _text + 6808 /* "SUSPEND" */, 7);
+                    Assign(doing, 40, __text + 6832 /* "ADD TO END" */, 10);
+                    Assign(urgent, 40, __text + 6848 /* "MAKE ROOM" */, 9);
+                    Assign(status, 40, __text + 6808 /* "SUSPEND" */, 7);
                 }
                 else
                 {
@@ -2659,12 +2659,12 @@ public unsafe partial class SpiceLib
                     // Store the DLA and DSK descriptors for this segment in
                     // the segment table.
                     //
-                    MOVEI(dlalds, Arg(&_i1, dladsz), &stdlad[@new * 8 - 8]);
-                    MOVED(dsklds, Arg(&_i1, dskdsz), &stdskd[@new * 24 - 24]);
+                    MOVEI(dlalds, Arg(&__i1, dladsz), &stdlad[@new * 8 - 8]);
+                    MOVED(dsklds, Arg(&__i1, dskdsz), &stdskd[@new * 24 - 24]);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+                        _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
                         return;
                     }
 
@@ -2685,10 +2685,10 @@ public unsafe partial class SpiceLib
                         LNKILA(&tail, &@new, stpool);
                     }
 
-                    Assign(status, 40, _text + 6888 /* "RESUME" */, 6);
+                    Assign(status, 40, __text + 6888 /* "RESUME" */, 6);
                 }
             }
-            else if (IsEqual(status, 40, _text + 6808 /* "SUSPEND" */, 7))
+            else if (IsEqual(status, 40, __text + 6808 /* "SUSPEND" */, 7))
             {
                 //
                 // When a task is suspended, the current activity is placed on
@@ -2699,7 +2699,7 @@ public unsafe partial class SpiceLib
                 Assign(stack + (*top - 1) * 40, 40, doing, 40);
                 Assign(status, 40, urgent, 40);
             }
-            else if (IsEqual(status, 40, _text + 6888 /* "RESUME" */, 6))
+            else if (IsEqual(status, 40, __text + 6888 /* "RESUME" */, 6))
             {
                 Assign(status, 40, stack + (*top - 1) * 40, 40);
                 *top = *top - 1;
@@ -2712,7 +2712,7 @@ public unsafe partial class SpiceLib
         //
         *found = 0;
 
-        _CHKOUT_core(_text + 163752 /* "ZZDSKSNS" */, 8);
+        _CHKOUT_core(__text + 163752 /* "ZZDSKSNS" */, 8);
         return;
     }
 
@@ -2720,27 +2720,27 @@ public unsafe partial class SpiceLib
     private void _ZZDSKSNS_scoped(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
         // ZZDSKSNS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKSNS_core(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZDSKCHK ( DSK, check for file updates )
     public void ZZDSKCHK(int* usrctr, int* update)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDSKBSR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDSKBSR;
+        if (__state == null)
         {
-            _state = _load_ZZDSKBSR();
+            __state = _load_ZZDSKBSR();
         }
-        int* dskctr = (int*)(_state + 0);
+        int* dskctr = (int*)(__state + 0);
 
         // $ Abstract
         //
@@ -2894,11 +2894,11 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 164008 /* "ZZDSKCHK" */, 8);
+        CHKIN(__text + 164008 /* "ZZDSKCHK" */, 8);
 
         ZZCTRCHK(dskctr, usrctr, update);
 
-        CHKOUT(_text + 164008 /* "ZZDSKCHK" */, 8);
+        CHKOUT(__text + 164008 /* "ZZDSKCHK" */, 8);
         return;
     }
 }

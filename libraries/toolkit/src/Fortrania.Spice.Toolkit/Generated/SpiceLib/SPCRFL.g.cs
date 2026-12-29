@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPCRFL()
     {
-        byte* _state = _stateMemory.Allocate(2136);
-        _state_SPCRFL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2136);
+        _state_SPCRFL = __state;
+        return __state;
     }
 
     // $Procedure SPCRFL ( SPK and CK, read first line of comments )
@@ -299,32 +299,32 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcpr = 1000;
-        byte* _state = _state_SPCRFL;
-        if (_state == null)
+        byte* __state = _state_SPCRFL;
+        if (__state == null)
         {
-            _state = _load_SPCRFL();
+            __state = _load_SPCRFL();
         }
-        byte* eot = _state + 0;
-        byte* ifname = _state + 8;
-        byte* @null = _state + 68;
-        byte* record = _state + 72;
-        int* bward = (int*)(_state + 2076);
-        int* dafu = (int*)(_state + 2080);
-        int* eol = (int*)(_state + 2084);
-        int* free = (int*)(_state + 2088);
-        int* fward = (int*)(_state + 2092);
-        int* hanbuf = (int*)(_state + 2096);
-        int* iostat = (int*)(_state + 2100);
-        int* nd = (int*)(_state + 2104);
-        int* ni = (int*)(_state + 2108);
-        int* nrr = (int*)(_state + 2112);
-        int* posnul = (int*)(_state + 2116);
-        int* rec = (int*)(_state + 2120);
-        int* called = (int*)(_state + 2128);
-        int* eocsav = (int*)(_state + 2132);
-        int _i1 = 0;
+        byte* eot = __state + 0;
+        byte* ifname = __state + 8;
+        byte* @null = __state + 68;
+        byte* record = __state + 72;
+        int* bward = (int*)(__state + 2076);
+        int* dafu = (int*)(__state + 2080);
+        int* eol = (int*)(__state + 2084);
+        int* free = (int*)(__state + 2088);
+        int* fward = (int*)(__state + 2092);
+        int* hanbuf = (int*)(__state + 2096);
+        int* iostat = (int*)(__state + 2100);
+        int* nd = (int*)(__state + 2104);
+        int* ni = (int*)(__state + 2108);
+        int* nrr = (int*)(__state + 2112);
+        int* posnul = (int*)(__state + 2116);
+        int* rec = (int*)(__state + 2120);
+        int* called = (int*)(__state + 2128);
+        int* eocsav = (int*)(__state + 2132);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int eoc_value = *eoc;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -345,7 +345,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 108848 /* "SPCRFL" */, 6);
+            CHKIN(__text + 108848 /* "SPCRFL" */, 6);
         }
 
         //
@@ -367,10 +367,10 @@ public unsafe partial class SpiceLib
 
         if (nrr_value == 0)
         {
-            Assign(line, line_len, _text + 488 /* " " */, 1);
+            Assign(line, line_len, __text + 488 /* " " */, 1);
             eoc_value = 1;
             *eocsav = eoc_value != 0 ? 1 : 0;
-            CHKOUT(_text + 108848 /* "SPCRFL" */, 6);
+            CHKOUT(__text + 108848 /* "SPCRFL" */, 6);
             *eoc = eoc_value;
             *eol = eol_value;
             *nrr = nrr_value;
@@ -382,11 +382,11 @@ public unsafe partial class SpiceLib
         // We need to read directly from the SPK/CK file, using a logical
         // unit instead of a handle.
         //
-        ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), dafu);
+        ZZDDHHLU(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), dafu);
 
         if (FAILED())
         {
-            CHKOUT(_text + 108848 /* "SPCRFL" */, 6);
+            CHKOUT(__text + 108848 /* "SPCRFL" */, 6);
             *eoc = eoc_value;
             *eol = eol_value;
             *nrr = nrr_value;
@@ -411,18 +411,18 @@ public unsafe partial class SpiceLib
         //
         *rec = 2;
 
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: *rec);
-        _reader1.Read(record, 1000, 1);
-        *iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: *rec);
+        __reader1.Read(record, 1000, 1);
+        *iostat = __reader1.End();
 
         if (*iostat != 0)
         {
-            SETMSG(_text + 108856 /* "Error reading comment area of the binary file named FNM at record #.  Value of IOSTAT is #." */, 91);
-            ERRINT(_text + 992 /* "#" */, 1, rec);
-            ERRINT(_text + 992 /* "#" */, 1, iostat);
-            ERRFNM(_text + 108560 /* "FNM" */, 3, dafu);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            CHKOUT(_text + 108848 /* "SPCRFL" */, 6);
+            SETMSG(__text + 108856 /* "Error reading comment area of the binary file named FNM at record #.  Value of IOSTAT is #." */, 91);
+            ERRINT(__text + 992 /* "#" */, 1, rec);
+            ERRINT(__text + 992 /* "#" */, 1, iostat);
+            ERRFNM(__text + 108560 /* "FNM" */, 3, dafu);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            CHKOUT(__text + 108848 /* "SPCRFL" */, 6);
             *eoc = eoc_value;
             *eol = eol_value;
             *nrr = nrr_value;
@@ -434,7 +434,7 @@ public unsafe partial class SpiceLib
         // The first line of comments begins with the first character
         // of the record.  A NULL character specifies the end.
         //
-        posnul_value = POS(record, 1000, @null, 1, Arg(&_i1, 1));
+        posnul_value = POS(record, 1000, @null, 1, Arg(&__i1, 1));
 
         if (posnul_value == 0)
         {
@@ -461,7 +461,7 @@ public unsafe partial class SpiceLib
         //
         if (eol_value == 0)
         {
-            Assign(line, line_len, _text + 488 /* " " */, 1);
+            Assign(line, line_len, __text + 488 /* " " */, 1);
         }
         else
         {
@@ -471,7 +471,7 @@ public unsafe partial class SpiceLib
         eoc_value = 0;
         *eocsav = eoc_value != 0 ? 1 : 0;
 
-        CHKOUT(_text + 108848 /* "SPCRFL" */, 6);
+        CHKOUT(__text + 108848 /* "SPCRFL" */, 6);
         *eoc = eoc_value;
         *eol = eol_value;
         *nrr = nrr_value;
@@ -483,14 +483,14 @@ public unsafe partial class SpiceLib
     private void _SPCRFL_scoped(int* handle, byte* line, int line_len, int* eoc)
     {
         // SPCRFL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCRFL_core(handle, line, line_len, eoc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -509,29 +509,29 @@ public unsafe partial class SpiceLib
     // What SPCRNL does, reached in its call scope.
     private void _SPCRNL_core(byte* line, int line_len, int* eoc)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcpr = 1000;
-        byte* _state = _state_SPCRFL;
-        if (_state == null)
+        byte* __state = _state_SPCRFL;
+        if (__state == null)
         {
-            _state = _load_SPCRFL();
+            __state = _load_SPCRFL();
         }
-        byte* eot = _state + 0;
-        byte* @null = _state + 68;
-        byte* record = _state + 72;
-        byte* temp = _state + 1072;
-        int* bol = (int*)(_state + 2072);
-        int* dafu = (int*)(_state + 2080);
-        int* eol = (int*)(_state + 2084);
-        int* fward = (int*)(_state + 2092);
-        int* hanbuf = (int*)(_state + 2096);
-        int* iostat = (int*)(_state + 2100);
-        int* posnul = (int*)(_state + 2116);
-        int* rec = (int*)(_state + 2120);
-        int* tmplen = (int*)(_state + 2124);
-        int* called = (int*)(_state + 2128);
-        int* eocsav = (int*)(_state + 2132);
-        int _i1 = 0;
+        byte* eot = __state + 0;
+        byte* @null = __state + 68;
+        byte* record = __state + 72;
+        byte* temp = __state + 1072;
+        int* bol = (int*)(__state + 2072);
+        int* dafu = (int*)(__state + 2080);
+        int* eol = (int*)(__state + 2084);
+        int* fward = (int*)(__state + 2092);
+        int* hanbuf = (int*)(__state + 2096);
+        int* iostat = (int*)(__state + 2100);
+        int* posnul = (int*)(__state + 2116);
+        int* rec = (int*)(__state + 2120);
+        int* tmplen = (int*)(__state + 2124);
+        int* called = (int*)(__state + 2128);
+        int* eocsav = (int*)(__state + 2132);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int eoc_value = *eoc;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -778,7 +778,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 108952 /* "SPCRNL" */, 6);
+            CHKIN(__text + 108952 /* "SPCRNL" */, 6);
         }
 
         //
@@ -787,9 +787,9 @@ public unsafe partial class SpiceLib
         //
         if (!(*called != 0))
         {
-            SETMSG(_text + 108960 /* "You must call SPCRFL to read the first line of comments before calling SPCRNL to read the next line." */, 100);
-            SIGERR(_text + 109064 /* "SPICE(SPCRFLNOTCALLED)" */, 22);
-            CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+            SETMSG(__text + 108960 /* "You must call SPCRFL to read the first line of comments before calling SPCRNL to read the next line." */, 100);
+            SIGERR(__text + 109064 /* "SPICE(SPCRFLNOTCALLED)" */, 22);
+            CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
             *eoc = eoc_value;
             *bol = bol_value;
             *eol = eol_value;
@@ -807,9 +807,9 @@ public unsafe partial class SpiceLib
         //
         if (eocsav_value != 0)
         {
-            Assign(line, line_len, _text + 488 /* " " */, 1);
+            Assign(line, line_len, __text + 488 /* " " */, 1);
             eoc_value = 1;
-            CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+            CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
             *eoc = eoc_value;
             *bol = bol_value;
             *eol = eol_value;
@@ -824,11 +824,11 @@ public unsafe partial class SpiceLib
         //
         // Retrieve a logical unit for HANBUF.
         //
-        ZZDDHHLU(hanbuf, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), dafu);
+        ZZDDHHLU(hanbuf, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), dafu);
 
         if (FAILED())
         {
-            CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+            CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
             *eoc = eoc_value;
             *bol = bol_value;
             *eol = eol_value;
@@ -864,11 +864,11 @@ public unsafe partial class SpiceLib
             //
             if (rec_value >= fward_value)
             {
-                SETMSG(_text + 109088 /* "The comment area of the binary file named FNM is formatted incorrectly. The end of the comments is not marked as it should be in record #. Calling SPCDC or DAFRRR will remove the comment area and eliminate this format error. Comments should be written ONLY by SPCAC." */, 266);
-                ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, rec_value - 1));
-                ERRFNM(_text + 108560 /* "FNM" */, 3, dafu);
-                SIGERR(_text + 109360 /* "SPICE(FORMATERROR)" */, 18);
-                CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+                SETMSG(__text + 109088 /* "The comment area of the binary file named FNM is formatted incorrectly. The end of the comments is not marked as it should be in record #. Calling SPCDC or DAFRRR will remove the comment area and eliminate this format error. Comments should be written ONLY by SPCAC." */, 266);
+                ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, rec_value - 1));
+                ERRFNM(__text + 108560 /* "FNM" */, 3, dafu);
+                SIGERR(__text + 109360 /* "SPICE(FORMATERROR)" */, 18);
+                CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
                 *eoc = eoc_value;
                 *bol = bol_value;
                 *eol = eol_value;
@@ -883,22 +883,22 @@ public unsafe partial class SpiceLib
             //
             // All clear to read the record.
             //
-            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
-            _reader2.Read(record, 1000, 1);
-            iostat_value = _reader2.End();
+            var __reader2 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
+            __reader2.Read(record, 1000, 1);
+            iostat_value = __reader2.End();
 
             if (iostat_value != 0)
             {
-                SETMSG(_text + 108856 /* "Error reading comment area of the binary file named FNM at record #.  Value of IOSTAT is #." */, 91);
+                SETMSG(__text + 108856 /* "Error reading comment area of the binary file named FNM at record #.  Value of IOSTAT is #." */, 91);
                 *rec = rec_value;
-                ERRINT(_text + 992 /* "#" */, 1, rec);
+                ERRINT(__text + 992 /* "#" */, 1, rec);
                 rec_value = *rec;
                 *iostat = iostat_value;
-                ERRINT(_text + 992 /* "#" */, 1, iostat);
+                ERRINT(__text + 992 /* "#" */, 1, iostat);
                 iostat_value = *iostat;
-                ERRFNM(_text + 108560 /* "FNM" */, 3, dafu);
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+                ERRFNM(__text + 108560 /* "FNM" */, 3, dafu);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
                 *eoc = eoc_value;
                 *bol = bol_value;
                 *eol = eol_value;
@@ -923,10 +923,10 @@ public unsafe partial class SpiceLib
             // There isn't a next line to get.  We're at the end of
             // the comments.
             //
-            Assign(line, line_len, _text + 488 /* " " */, 1);
+            Assign(line, line_len, __text + 488 /* " " */, 1);
             eoc_value = 1;
             eocsav_value = eoc_value != 0 ? 1 : 0;
-            CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+            CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
             *eoc = eoc_value;
             *bol = bol_value;
             *eol = eol_value;
@@ -944,10 +944,10 @@ public unsafe partial class SpiceLib
             // Just a NULL means a blank line.
             //
             eol_value = bol_value - 1;
-            Assign(line, line_len, _text + 488 /* " " */, 1);
+            Assign(line, line_len, __text + 488 /* " " */, 1);
             eoc_value = 0;
             eocsav_value = eoc_value != 0 ? 1 : 0;
-            CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+            CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
             *eoc = eoc_value;
             *bol = bol_value;
             *eol = eol_value;
@@ -994,11 +994,11 @@ public unsafe partial class SpiceLib
             //
             if (rec_value >= fward_value)
             {
-                SETMSG(_text + 109088 /* "The comment area of the binary file named FNM is formatted incorrectly. The end of the comments is not marked as it should be in record #. Calling SPCDC or DAFRRR will remove the comment area and eliminate this format error. Comments should be written ONLY by SPCAC." */, 266);
-                ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, rec_value - 1));
-                ERRFNM(_text + 108560 /* "FNM" */, 3, dafu);
-                SIGERR(_text + 109360 /* "SPICE(FORMATERROR)" */, 18);
-                CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+                SETMSG(__text + 109088 /* "The comment area of the binary file named FNM is formatted incorrectly. The end of the comments is not marked as it should be in record #. Calling SPCDC or DAFRRR will remove the comment area and eliminate this format error. Comments should be written ONLY by SPCAC." */, 266);
+                ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, rec_value - 1));
+                ERRFNM(__text + 108560 /* "FNM" */, 3, dafu);
+                SIGERR(__text + 109360 /* "SPICE(FORMATERROR)" */, 18);
+                CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
                 *eoc = eoc_value;
                 *bol = bol_value;
                 *eol = eol_value;
@@ -1013,22 +1013,22 @@ public unsafe partial class SpiceLib
             //
             // All clear to read the record.
             //
-            var _reader3 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
-            _reader3.Read(record, 1000, 1);
-            iostat_value = _reader3.End();
+            var __reader3 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
+            __reader3.Read(record, 1000, 1);
+            iostat_value = __reader3.End();
 
             if (iostat_value != 0)
             {
-                SETMSG(_text + 108856 /* "Error reading comment area of the binary file named FNM at record #.  Value of IOSTAT is #." */, 91);
+                SETMSG(__text + 108856 /* "Error reading comment area of the binary file named FNM at record #.  Value of IOSTAT is #." */, 91);
                 *rec = rec_value;
-                ERRINT(_text + 992 /* "#" */, 1, rec);
+                ERRINT(__text + 992 /* "#" */, 1, rec);
                 rec_value = *rec;
                 *iostat = iostat_value;
-                ERRINT(_text + 992 /* "#" */, 1, iostat);
+                ERRINT(__text + 992 /* "#" */, 1, iostat);
                 iostat_value = *iostat;
-                ERRFNM(_text + 108560 /* "FNM" */, 3, dafu);
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+                ERRFNM(__text + 108560 /* "FNM" */, 3, dafu);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
                 *eoc = eoc_value;
                 *bol = bol_value;
                 *eol = eol_value;
@@ -1046,13 +1046,13 @@ public unsafe partial class SpiceLib
             // MAXCPR characters according to SPCAC.  So BOL and the NULL
             // should be in the same record or in adjacent records.
             //
-            posnul_value = POS(record, 1000, @null, 1, Arg(&_i1, 1));
+            posnul_value = POS(record, 1000, @null, 1, Arg(&__i1, 1));
 
             if (posnul_value == 0)
             {
-                SETMSG(_text + 109384 /* "Cannot find the end of the line.  There is something wrong with the format of thecomments." */, 90);
-                SIGERR(_text + 109360 /* "SPICE(FORMATERROR)" */, 18);
-                CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+                SETMSG(__text + 109384 /* "Cannot find the end of the line.  There is something wrong with the format of thecomments." */, 90);
+                SIGERR(__text + 109360 /* "SPICE(FORMATERROR)" */, 18);
+                CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
                 *eoc = eoc_value;
                 *bol = bol_value;
                 *eol = eol_value;
@@ -1082,7 +1082,7 @@ public unsafe partial class SpiceLib
             eocsav_value = eoc_value != 0 ? 1 : 0;
         }
 
-        CHKOUT(_text + 108952 /* "SPCRNL" */, 6);
+        CHKOUT(__text + 108952 /* "SPCRNL" */, 6);
         *eoc = eoc_value;
         *bol = bol_value;
         *eol = eol_value;
@@ -1098,14 +1098,14 @@ public unsafe partial class SpiceLib
     private void _SPCRNL_scoped(byte* line, int line_len, int* eoc)
     {
         // SPCRNL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCRNL_core(line, line_len, eoc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

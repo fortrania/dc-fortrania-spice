@@ -33,33 +33,33 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SUMCK()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2736);
-        byte* menutl = _state + 712;
-        byte* menuvl = _state + 976;
-        byte* menutx = _state + 736;
-        byte* menunm = _state + 703;
-        Assign(menutl, 20, _text + 5160 /* "CK Summary Options" */, 18);
-        Assign(menuvl, 20, _text + 2312 /* "QUIT" */, 4);
-        Assign(menuvl + 20, 20, _text + 5184 /* "Skip" */, 4);
-        Assign(menuvl + 40, 20, _text + 5192 /* "ENTIRE_FILE" */, 11);
-        Assign(menuvl + 60, 20, _text + 5208 /* "BY_INSTRUMENT_ID" */, 16);
-        Assign(menuvl + 80, 20, _text + 5232 /* "BY_UTC_INTERVAL" */, 15);
-        Assign(menuvl + 100, 20, _text + 5248 /* "BY_SCLK_INTERVAL" */, 16);
-        Assign(menutx, 40, _text + 5272 /* "Quit, returning to main menu." */, 29);
-        Assign(menutx + 40, 40, _text + 5184 /* "Skip" */, 4);
-        Assign(menutx + 80, 40, _text + 5304 /* "Summarize entire file." */, 22);
-        Assign(menutx + 120, 40, _text + 5328 /* "Summarize by NAIF instrument ID code." */, 37);
-        Assign(menutx + 160, 40, _text + 5368 /* "Summarize by UTC time interval." */, 31);
-        Assign(menutx + 200, 40, _text + 5400 /* "Summarize by SCLK time interval." */, 32);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2736);
+        byte* menutl = __state + 712;
+        byte* menuvl = __state + 976;
+        byte* menutx = __state + 736;
+        byte* menunm = __state + 703;
+        Assign(menutl, 20, __text + 5160 /* "CK Summary Options" */, 18);
+        Assign(menuvl, 20, __text + 2312 /* "QUIT" */, 4);
+        Assign(menuvl + 20, 20, __text + 5184 /* "Skip" */, 4);
+        Assign(menuvl + 40, 20, __text + 5192 /* "ENTIRE_FILE" */, 11);
+        Assign(menuvl + 60, 20, __text + 5208 /* "BY_INSTRUMENT_ID" */, 16);
+        Assign(menuvl + 80, 20, __text + 5232 /* "BY_UTC_INTERVAL" */, 15);
+        Assign(menuvl + 100, 20, __text + 5248 /* "BY_SCLK_INTERVAL" */, 16);
+        Assign(menutx, 40, __text + 5272 /* "Quit, returning to main menu." */, 29);
+        Assign(menutx + 40, 40, __text + 5184 /* "Skip" */, 4);
+        Assign(menutx + 80, 40, __text + 5304 /* "Summarize entire file." */, 22);
+        Assign(menutx + 120, 40, __text + 5328 /* "Summarize by NAIF instrument ID code." */, 37);
+        Assign(menutx + 160, 40, __text + 5368 /* "Summarize by UTC time interval." */, 31);
+        Assign(menutx + 200, 40, __text + 5400 /* "Summarize by SCLK time interval." */, 32);
         *menunm = (byte)'Q';
         *(menunm + 1) = (byte)'.';
         *(menunm + 2) = (byte)'F';
         *(menunm + 3) = (byte)'I';
         *(menunm + 4) = (byte)'U';
         *(menunm + 5) = (byte)'S';
-        _state_SUMCK = _state;
-        return _state;
+        _state_SUMCK = __state;
+        return __state;
     }
 
     // $Procedure      SUMCK ( Summarize a CK file )
@@ -435,61 +435,61 @@ public unsafe partial class SpacitMain
         // Define the menu option names ...
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int stdout = 6;
         const int numopt = 6;
         const int utcpre = 3;
-        byte* _state = _state_SUMCK;
-        if (_state == null)
+        byte* __state = _state_SUMCK;
+        if (__state == null)
         {
-            _state = _load_SUMCK();
+            __state = _load_SUMCK();
         }
-        byte* bsclk = _state + 0;
-        byte* begutc = _state + 32;
-        byte* esclk = _state + 64;
-        byte* endutc = _state + 96;
-        byte* errmsg = _state + 128;
-        byte* line = _state + 448;
-        byte* menunm = _state + 703;
-        byte* menutl = _state + 712;
-        byte* menutx = _state + 736;
-        byte* menuvl = _state + 976;
-        byte* option = _state + 1096;
-        byte* segid = _state + 1120;
-        byte* sumsep = _state + 1160;
-        byte* separ = _state + 1240;
-        byte* tmpstr = _state + 1320;
-        byte* fnmout = _state + 1400;
-        byte* lpsout = _state + 1656;
-        byte* sclout = _state + 1912;
-        byte* typout = _state + 2168;
-        int* instid = (int*)(_state + 2424);
-        int* missin = (int*)(_state + 2428);
-        int* menuop = (int*)(_state + 2432);
-        int* segbad = (int*)(_state + 2436);
-        int* segead = (int*)(_state + 2440);
-        int* segfrm = (int*)(_state + 2444);
-        int* segrts = (int*)(_state + 2448);
-        int* segins = (int*)(_state + 2452);
-        int* segtyp = (int*)(_state + 2456);
-        double* intrvl = (double*)(_state + 2464);
-        double* segint = (double*)(_state + 2528);
-        double* intsct = (double*)(_state + 2592);
-        double* beget = (double*)(_state + 2656);
-        double* begscl = (double*)(_state + 2664);
-        double* endet = (double*)(_state + 2672);
-        double* endscl = (double*)(_state + 2680);
-        double* segbtm = (double*)(_state + 2688);
-        double* segetm = (double*)(_state + 2696);
-        int* anyseg = (int*)(_state + 2704);
-        int* contnu = (int*)(_state + 2708);
-        int* done = (int*)(_state + 2712);
-        int* error = (int*)(_state + 2716);
-        int* found = (int*)(_state + 2720);
-        int* haveit = (int*)(_state + 2724);
-        int* segfnd = (int*)(_state + 2728);
-        int* tryagn = (int*)(_state + 2732);
-        int _i1 = 0;
+        byte* bsclk = __state + 0;
+        byte* begutc = __state + 32;
+        byte* esclk = __state + 64;
+        byte* endutc = __state + 96;
+        byte* errmsg = __state + 128;
+        byte* line = __state + 448;
+        byte* menunm = __state + 703;
+        byte* menutl = __state + 712;
+        byte* menutx = __state + 736;
+        byte* menuvl = __state + 976;
+        byte* option = __state + 1096;
+        byte* segid = __state + 1120;
+        byte* sumsep = __state + 1160;
+        byte* separ = __state + 1240;
+        byte* tmpstr = __state + 1320;
+        byte* fnmout = __state + 1400;
+        byte* lpsout = __state + 1656;
+        byte* sclout = __state + 1912;
+        byte* typout = __state + 2168;
+        int* instid = (int*)(__state + 2424);
+        int* missin = (int*)(__state + 2428);
+        int* menuop = (int*)(__state + 2432);
+        int* segbad = (int*)(__state + 2436);
+        int* segead = (int*)(__state + 2440);
+        int* segfrm = (int*)(__state + 2444);
+        int* segrts = (int*)(__state + 2448);
+        int* segins = (int*)(__state + 2452);
+        int* segtyp = (int*)(__state + 2456);
+        double* intrvl = (double*)(__state + 2464);
+        double* segint = (double*)(__state + 2528);
+        double* intsct = (double*)(__state + 2592);
+        double* beget = (double*)(__state + 2656);
+        double* begscl = (double*)(__state + 2664);
+        double* endet = (double*)(__state + 2672);
+        double* endscl = (double*)(__state + 2680);
+        double* segbtm = (double*)(__state + 2688);
+        double* segetm = (double*)(__state + 2696);
+        int* anyseg = (int*)(__state + 2704);
+        int* contnu = (int*)(__state + 2708);
+        int* done = (int*)(__state + 2712);
+        int* error = (int*)(__state + 2716);
+        int* found = (int*)(__state + 2720);
+        int* haveit = (int*)(__state + 2724);
+        int* segfnd = (int*)(__state + 2728);
+        int* tryagn = (int*)(__state + 2732);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int logfil_value = *logfil;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -524,26 +524,26 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 5440 /* "SUMCK" */, 5);
+            _SpiceLib.CHKIN(__text + 5440 /* "SUMCK" */, 5);
         }
 
         //
         // Initialize the separator.
         //
-        Assign(separ, 80, _text + 2752 /* "********************************************************************************" */, 80);
+        Assign(separ, 80, __text + 2752 /* "********************************************************************************" */, 80);
 
         //
         // Initialize the segment separator.
         //
-        Assign(sumsep, 80, _text + 5448 /* "--------------------------------------------------------------------------------" */, 80);
+        Assign(sumsep, 80, __text + 5448 /* "--------------------------------------------------------------------------------" */, 80);
 
         //
         // Set the sizes of the window cells that we will use if the file
         // is to be summarized by time.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, 2), intrvl);
-        _SpiceLib.SSIZED(Arg(&_i1, 2), segint);
-        _SpiceLib.SSIZED(Arg(&_i1, 2), intsct);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), intrvl);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), segint);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), intsct);
 
         //
         // Initialize a few things before we start.
@@ -558,8 +558,8 @@ public unsafe partial class SpacitMain
             //
             contnu_value = 1;
 
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-            _Support.GETOPT(menutl, 20, Arg(&_i1, numopt), menunm, 1, menutx, 40, menuop);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+            _Support.GETOPT(menutl, 20, Arg(&__i1, numopt), menunm, 1, menutx, 40, menuop);
             menuop_value = *menuop;
 
             if (_SpiceLib.FAILED())
@@ -573,49 +573,49 @@ public unsafe partial class SpacitMain
                 // Perform all of the setup necessary to perform the summary.
                 // This include prompting for input values required, etc.
                 //
-                _SpiceLib.REPMC(_text + 5536 /* FNMLBL = "Summary for CK file: #" */, 22, _text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
-                _SpiceLib.REPMC(_text + 5560 /* LPSLBL = "Leapseconds File   : #" */, 22, _text + 656 /* "#" */, 1, lpsfnm, lpsfnm_len, lpsout, 255);
-                _SpiceLib.REPMC(_text + 5584 /* SCLLBL = "SCLK File          : #" */, 22, _text + 656 /* "#" */, 1, sclfnm, sclfnm_len, sclout, 255);
+                _SpiceLib.REPMC(__text + 5536 /* FNMLBL = "Summary for CK file: #" */, 22, __text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
+                _SpiceLib.REPMC(__text + 5560 /* LPSLBL = "Leapseconds File   : #" */, 22, __text + 656 /* "#" */, 1, lpsfnm, lpsfnm_len, lpsout, 255);
+                _SpiceLib.REPMC(__text + 5584 /* SCLLBL = "SCLK File          : #" */, 22, __text + 656 /* "#" */, 1, sclfnm, sclfnm_len, sclout, 255);
 
                 Assign(option, 20, menuvl + (menuop_value - 1) * 20, 20);
 
-                if (IsEqual(option, 20, _text + 2312 /* "QUIT" */, 4))
+                if (IsEqual(option, 20, __text + 2312 /* "QUIT" */, 4))
                 {
                     contnu_value = 0;
                     done_value = 1;
                 }
-                else if (IsEqual(option, 20, _text + 5192 /* "ENTIRE_FILE" */, 11))
+                else if (IsEqual(option, 20, __text + 5192 /* "ENTIRE_FILE" */, 11))
                 {
                     //
                     // Summarize the entire file.
                     //
-                    _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, _text + 5632 /* "Entire File" */, 11, typout, 255);
+                    _SpiceLib.REPMC(__text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, __text + 656 /* "#" */, 1, __text + 5632 /* "Entire File" */, 11, typout, 255);
                 }
-                else if (IsEqual(option, 20, _text + 5208 /* "BY_INSTRUMENT_ID" */, 16))
+                else if (IsEqual(option, 20, __text + 5208 /* "BY_INSTRUMENT_ID" */, 16))
                 {
                     //
                     // Summarize for a specified body.
                     //
                     // First, we need to get the instrument ID code.
                     //
-                    Assign(errmsg, 320, _text + 696 /* " " */, 1);
+                    Assign(errmsg, 320, __text + 696 /* " " */, 1);
                     haveit_value = 0;
                     tryagn_value = 1;
 
                     while (tryagn_value != 0)
                     {
                         error_value = 0;
-                        var _writer1 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _io.Require(_writer1.End());
-                        var _writer2 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _writer2.Write(_text + 5648 /* "Enter the desired NAIF instrument code." */, 39);
-                        _io.Require(_writer2.End());
-                        var _writer3 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _io.Require(_writer3.End());
+                        var __writer1 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        _io.Require(__writer1.End());
+                        var __writer2 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        __writer2.Write(__text + 5648 /* "Enter the desired NAIF instrument code." */, 39);
+                        _io.Require(__writer2.End());
+                        var __writer3 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        _io.Require(__writer3.End());
                         *instid = instid_value;
                         *error = error_value;
                         *haveit = haveit_value;
-                        GETINT(_text + 5688 /* IDPRM = "Instrument ID code? " */, 20, instid, haveit, error, errmsg, 320);
+                        GETINT(__text + 5688 /* IDPRM = "Instrument ID code? " */, 20, instid, haveit, error, errmsg, 320);
                         instid_value = *instid;
                         error_value = *error;
                         haveit_value = *haveit;
@@ -623,26 +623,26 @@ public unsafe partial class SpacitMain
                         {
                             if (error_value != 0)
                             {
-                                var _writer4 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer4.End());
-                                var _writer5 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _writer5.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                _io.Require(_writer5.End());
+                                var __writer4 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer4.End());
+                                var __writer5 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                __writer5.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                _io.Require(__writer5.End());
                             }
                             if (!(haveit_value != 0))
                             {
-                                var _writer6 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer6.End());
-                                var _writer7 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _writer7.Write(_text + 5712 /* "A NAIF instrument ID code must be entered for this option." */, 58);
-                                _io.Require(_writer7.End());
+                                var __writer6 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer6.End());
+                                var __writer7 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                __writer7.Write(__text + 5712 /* "A NAIF instrument ID code must be entered for this option." */, 58);
+                                _io.Require(__writer7.End());
                             }
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
-                                var _writer8 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer8.End());
+                                var __writer8 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer8.End());
                                 *tryagn = tryagn_value;
-                                _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
+                                _Support.CNFIRM(__text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                                 tryagn_value = *tryagn;
                                 if (!(tryagn_value != 0))
                                 {
@@ -661,14 +661,14 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        Assign(tmpstr, 80, _text + 5800 /* "By Instrument ID #" */, 18);
-                        _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
+                        Assign(tmpstr, 80, __text + 5800 /* "By Instrument ID #" */, 18);
+                        _SpiceLib.REPMC(__text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, __text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
                         *instid = instid_value;
-                        _SpiceLib.REPMI(typout, 255, _text + 656 /* "#" */, 1, instid, typout, 255);
+                        _SpiceLib.REPMI(typout, 255, __text + 656 /* "#" */, 1, instid, typout, 255);
                         instid_value = *instid;
                     }
                 }
-                else if (IsEqual(option, 20, _text + 5232 /* "BY_UTC_INTERVAL" */, 15))
+                else if (IsEqual(option, 20, __text + 5232 /* "BY_UTC_INTERVAL" */, 15))
                 {
                     //
                     // Summarize for given UTC time interval.
@@ -676,42 +676,42 @@ public unsafe partial class SpacitMain
                     // First, we need to get the UTC time string for the
                     // begin time.
                     //
-                    Assign(errmsg, 320, _text + 696 /* " " */, 1);
+                    Assign(errmsg, 320, __text + 696 /* " " */, 1);
                     haveit_value = 0;
                     tryagn_value = 1;
 
                     while (tryagn_value != 0)
                     {
                         error_value = 0;
-                        var _writer9 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _io.Require(_writer9.End());
-                        var _writer10 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _writer10.Write(_text + 5824 /* "Enter the desired beginning UTC time." */, 37);
-                        _io.Require(_writer10.End());
-                        var _writer11 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _io.Require(_writer11.End());
+                        var __writer9 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        _io.Require(__writer9.End());
+                        var __writer10 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        __writer10.Write(__text + 5824 /* "Enter the desired beginning UTC time." */, 37);
+                        _io.Require(__writer10.End());
+                        var __writer11 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        _io.Require(__writer11.End());
                         *error = error_value;
                         *haveit = haveit_value;
-                        GETCHR(_text + 5864 /* UTCPRM = "UTC time? " */, 10, begutc, 32, haveit, error, errmsg, 320);
+                        GETCHR(__text + 5864 /* UTCPRM = "UTC time? " */, 10, begutc, 32, haveit, error, errmsg, 320);
                         error_value = *error;
                         haveit_value = *haveit;
                         if ((!(haveit_value != 0)) || error_value != 0)
                         {
                             if (error_value != 0)
                             {
-                                var _writer12 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer12.End());
-                                var _writer13 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _writer13.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                _io.Require(_writer13.End());
+                                var __writer12 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer12.End());
+                                var __writer13 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                __writer13.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                _io.Require(__writer13.End());
                             }
                             if (!(haveit_value != 0))
                             {
-                                var _writer14 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer14.End());
-                                var _writer15 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _writer15.Write(_text + 5880 /* "A beginning UTC time string must be entered for this option." */, 60);
-                                _io.Require(_writer15.End());
+                                var __writer14 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer14.End());
+                                var __writer15 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                __writer15.Write(__text + 5880 /* "A beginning UTC time string must be entered for this option." */, 60);
+                                _io.Require(__writer15.End());
                             }
                         }
                         else
@@ -735,7 +735,7 @@ public unsafe partial class SpacitMain
                         if (haveit_value != 0)
                         {
                             _SpiceLib.UTC2ET(begutc, 32, beget);
-                            _SpiceLib.ET2UTC(beget, _text + 688 /* "C" */, 1, Arg(&_i1, utcpre), begutc, 32);
+                            _SpiceLib.ET2UTC(beget, __text + 688 /* "C" */, 1, Arg(&__i1, utcpre), begutc, 32);
                             if (_SpiceLib.FAILED())
                             {
                                 _SpiceLib.RESET();
@@ -749,10 +749,10 @@ public unsafe partial class SpacitMain
                         //
                         if ((!(haveit_value != 0)) || error_value != 0)
                         {
-                            var _writer16 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _io.Require(_writer16.End());
+                            var __writer16 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            _io.Require(__writer16.End());
                             *tryagn = tryagn_value;
-                            _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
+                            _Support.CNFIRM(__text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                             tryagn_value = *tryagn;
                             if (!(tryagn_value != 0))
                             {
@@ -766,42 +766,42 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        Assign(errmsg, 320, _text + 696 /* " " */, 1);
+                        Assign(errmsg, 320, __text + 696 /* " " */, 1);
                         haveit_value = 0;
                         tryagn_value = 1;
 
                         while (tryagn_value != 0)
                         {
                             error_value = 0;
-                            var _writer17 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _io.Require(_writer17.End());
-                            var _writer18 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _writer18.Write(_text + 5944 /* "Enter the desired ending UTC time." */, 34);
-                            _io.Require(_writer18.End());
-                            var _writer19 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _io.Require(_writer19.End());
+                            var __writer17 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            _io.Require(__writer17.End());
+                            var __writer18 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            __writer18.Write(__text + 5944 /* "Enter the desired ending UTC time." */, 34);
+                            _io.Require(__writer18.End());
+                            var __writer19 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            _io.Require(__writer19.End());
                             *error = error_value;
                             *haveit = haveit_value;
-                            GETCHR(_text + 5864 /* UTCPRM = "UTC time? " */, 10, endutc, 32, haveit, error, errmsg, 320);
+                            GETCHR(__text + 5864 /* UTCPRM = "UTC time? " */, 10, endutc, 32, haveit, error, errmsg, 320);
                             error_value = *error;
                             haveit_value = *haveit;
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
                                 if (error_value != 0)
                                 {
-                                    var _writer20 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _io.Require(_writer20.End());
-                                    var _writer21 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _writer21.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                    _io.Require(_writer21.End());
+                                    var __writer20 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    _io.Require(__writer20.End());
+                                    var __writer21 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    __writer21.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                    _io.Require(__writer21.End());
                                 }
                                 if (!(haveit_value != 0))
                                 {
-                                    var _writer22 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _io.Require(_writer22.End());
-                                    var _writer23 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _writer23.Write(_text + 5984 /* "An ending UTC time string must be entered for this option." */, 58);
-                                    _io.Require(_writer23.End());
+                                    var __writer22 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    _io.Require(__writer22.End());
+                                    var __writer23 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    __writer23.Write(__text + 5984 /* "An ending UTC time string must be entered for this option." */, 58);
+                                    _io.Require(__writer23.End());
                                 }
                             }
                             else
@@ -825,7 +825,7 @@ public unsafe partial class SpacitMain
                             if (haveit_value != 0)
                             {
                                 _SpiceLib.UTC2ET(endutc, 32, endet);
-                                _SpiceLib.ET2UTC(endet, _text + 688 /* "C" */, 1, Arg(&_i1, utcpre), endutc, 32);
+                                _SpiceLib.ET2UTC(endet, __text + 688 /* "C" */, 1, Arg(&__i1, utcpre), endutc, 32);
                                 if (_SpiceLib.FAILED())
                                 {
                                     _SpiceLib.RESET();
@@ -839,10 +839,10 @@ public unsafe partial class SpacitMain
                             //
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
-                                var _writer24 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer24.End());
+                                var __writer24 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer24.End());
                                 *tryagn = tryagn_value;
-                                _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
+                                _Support.CNFIRM(__text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                                 tryagn_value = *tryagn;
                                 if (!(tryagn_value != 0))
                                 {
@@ -862,7 +862,7 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        _SpiceLib.SCARDD(Arg(&_i1, 0), intrvl);
+                        _SpiceLib.SCARDD(Arg(&__i1, 0), intrvl);
                         _SpiceLib.WNINSD(beget, endet, intrvl);
                         if (_SpiceLib.FAILED())
                         {
@@ -875,39 +875,39 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        Assign(tmpstr, 80, _text + 6048 /* "By # Time Interval #" */, 20);
-                        _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 6072 /* "UTC" */, 3, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 6080 /* "(#, #)" */, 6, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, begutc, 32, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, endutc, 32, typout, 255);
+                        Assign(tmpstr, 80, __text + 6048 /* "By # Time Interval #" */, 20);
+                        _SpiceLib.REPMC(__text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, __text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, __text + 6072 /* "UTC" */, 3, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, __text + 6080 /* "(#, #)" */, 6, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, begutc, 32, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, endutc, 32, typout, 255);
                     }
                 }
-                else if (IsEqual(option, 20, _text + 5248 /* "BY_SCLK_INTERVAL" */, 16))
+                else if (IsEqual(option, 20, __text + 5248 /* "BY_SCLK_INTERVAL" */, 16))
                 {
                     //
                     // Summarize for given SCLK time interval.
                     //
                     // First, we need to get spacecraft ID code.
                     //
-                    Assign(errmsg, 320, _text + 696 /* " " */, 1);
+                    Assign(errmsg, 320, __text + 696 /* " " */, 1);
                     haveit_value = 0;
                     tryagn_value = 1;
 
                     while (tryagn_value != 0)
                     {
                         error_value = 0;
-                        var _writer25 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _io.Require(_writer25.End());
-                        var _writer26 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _writer26.Write(_text + 6088 /* "Enter the desired NAIF spacecraft ID code." */, 42);
-                        _io.Require(_writer26.End());
-                        var _writer27 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                        _io.Require(_writer27.End());
+                        var __writer25 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        _io.Require(__writer25.End());
+                        var __writer26 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        __writer26.Write(__text + 6088 /* "Enter the desired NAIF spacecraft ID code." */, 42);
+                        _io.Require(__writer26.End());
+                        var __writer27 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                        _io.Require(__writer27.End());
                         *missin = missin_value;
                         *error = error_value;
                         *haveit = haveit_value;
-                        GETINT(_text + 6136 /* SCPRM = "Spacecraft ID code? " */, 20, missin, haveit, error, errmsg, 320);
+                        GETINT(__text + 6136 /* SCPRM = "Spacecraft ID code? " */, 20, missin, haveit, error, errmsg, 320);
                         missin_value = *missin;
                         error_value = *error;
                         haveit_value = *haveit;
@@ -915,26 +915,26 @@ public unsafe partial class SpacitMain
                         {
                             if (error_value != 0)
                             {
-                                var _writer28 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer28.End());
-                                var _writer29 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _writer29.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                _io.Require(_writer29.End());
+                                var __writer28 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer28.End());
+                                var __writer29 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                __writer29.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                _io.Require(__writer29.End());
                             }
                             if (!(haveit_value != 0))
                             {
-                                var _writer30 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer30.End());
-                                var _writer31 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _writer31.Write(_text + 6160 /* "A NAIF spacecraft ID code must be entered for this option." */, 58);
-                                _io.Require(_writer31.End());
+                                var __writer30 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer30.End());
+                                var __writer31 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                __writer31.Write(__text + 6160 /* "A NAIF spacecraft ID code must be entered for this option." */, 58);
+                                _io.Require(__writer31.End());
                             }
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
-                                var _writer32 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer32.End());
+                                var __writer32 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer32.End());
                                 *tryagn = tryagn_value;
-                                _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
+                                _Support.CNFIRM(__text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                                 tryagn_value = *tryagn;
                                 if (!(tryagn_value != 0))
                                 {
@@ -954,42 +954,42 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        Assign(errmsg, 320, _text + 696 /* " " */, 1);
+                        Assign(errmsg, 320, __text + 696 /* " " */, 1);
                         haveit_value = 0;
                         tryagn_value = 1;
 
                         while (tryagn_value != 0)
                         {
                             error_value = 0;
-                            var _writer33 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _io.Require(_writer33.End());
-                            var _writer34 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _writer34.Write(_text + 6224 /* "Enter the desired beginning SCLK time." */, 38);
-                            _io.Require(_writer34.End());
-                            var _writer35 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _io.Require(_writer35.End());
+                            var __writer33 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            _io.Require(__writer33.End());
+                            var __writer34 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            __writer34.Write(__text + 6224 /* "Enter the desired beginning SCLK time." */, 38);
+                            _io.Require(__writer34.End());
+                            var __writer35 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            _io.Require(__writer35.End());
                             *error = error_value;
                             *haveit = haveit_value;
-                            GETCHR(_text + 6264 /* SCLPRM = "SCLK time? " */, 11, bsclk, 32, haveit, error, errmsg, 320);
+                            GETCHR(__text + 6264 /* SCLPRM = "SCLK time? " */, 11, bsclk, 32, haveit, error, errmsg, 320);
                             error_value = *error;
                             haveit_value = *haveit;
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
                                 if (error_value != 0)
                                 {
-                                    var _writer36 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _io.Require(_writer36.End());
-                                    var _writer37 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _writer37.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                    _io.Require(_writer37.End());
+                                    var __writer36 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    _io.Require(__writer36.End());
+                                    var __writer37 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    __writer37.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                    _io.Require(__writer37.End());
                                 }
                                 if (!(haveit_value != 0))
                                 {
-                                    var _writer38 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _io.Require(_writer38.End());
-                                    var _writer39 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _writer39.Write(_text + 6280 /* "A beginning SCLK time string must be entered for this option." */, 61);
-                                    _io.Require(_writer39.End());
+                                    var __writer38 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    _io.Require(__writer38.End());
+                                    var __writer39 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    __writer39.Write(__text + 6280 /* "A beginning SCLK time string must be entered for this option." */, 61);
+                                    _io.Require(__writer39.End());
                                 }
                             }
                             else
@@ -1018,7 +1018,7 @@ public unsafe partial class SpacitMain
                                 *missin = missin_value;
                                 _SpiceLib.SCT2E(missin, begscl, beget);
                                 missin_value = *missin;
-                                _SpiceLib.ET2UTC(beget, _text + 688 /* "C" */, 1, Arg(&_i1, utcpre), begutc, 32);
+                                _SpiceLib.ET2UTC(beget, __text + 688 /* "C" */, 1, Arg(&__i1, utcpre), begutc, 32);
                                 *missin = missin_value;
                                 _SpiceLib.SCDECD(missin, begscl, bsclk, 32);
                                 missin_value = *missin;
@@ -1035,10 +1035,10 @@ public unsafe partial class SpacitMain
                             //
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
-                                var _writer40 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer40.End());
+                                var __writer40 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer40.End());
                                 *tryagn = tryagn_value;
-                                _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
+                                _Support.CNFIRM(__text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                                 tryagn_value = *tryagn;
                                 if (!(tryagn_value != 0))
                                 {
@@ -1053,42 +1053,42 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        Assign(errmsg, 320, _text + 696 /* " " */, 1);
+                        Assign(errmsg, 320, __text + 696 /* " " */, 1);
                         haveit_value = 0;
                         tryagn_value = 1;
 
                         while (tryagn_value != 0)
                         {
                             error_value = 0;
-                            var _writer41 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _io.Require(_writer41.End());
-                            var _writer42 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _writer42.Write(_text + 6344 /* "Enter the desired ending SCLK time." */, 35);
-                            _io.Require(_writer42.End());
-                            var _writer43 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                            _io.Require(_writer43.End());
+                            var __writer41 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            _io.Require(__writer41.End());
+                            var __writer42 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            __writer42.Write(__text + 6344 /* "Enter the desired ending SCLK time." */, 35);
+                            _io.Require(__writer42.End());
+                            var __writer43 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                            _io.Require(__writer43.End());
                             *error = error_value;
                             *haveit = haveit_value;
-                            GETCHR(_text + 6264 /* SCLPRM = "SCLK time? " */, 11, esclk, 32, haveit, error, errmsg, 320);
+                            GETCHR(__text + 6264 /* SCLPRM = "SCLK time? " */, 11, esclk, 32, haveit, error, errmsg, 320);
                             error_value = *error;
                             haveit_value = *haveit;
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
                                 if (error_value != 0)
                                 {
-                                    var _writer44 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _io.Require(_writer44.End());
-                                    var _writer45 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _writer45.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                    _io.Require(_writer45.End());
+                                    var __writer44 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    _io.Require(__writer44.End());
+                                    var __writer45 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    __writer45.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                    _io.Require(__writer45.End());
                                 }
                                 if (!(haveit_value != 0))
                                 {
-                                    var _writer46 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _io.Require(_writer46.End());
-                                    var _writer47 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                    _writer47.Write(_text + 6384 /* "An ending SCLK time string must be entered for this option." */, 59);
-                                    _io.Require(_writer47.End());
+                                    var __writer46 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    _io.Require(__writer46.End());
+                                    var __writer47 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                    __writer47.Write(__text + 6384 /* "An ending SCLK time string must be entered for this option." */, 59);
+                                    _io.Require(__writer47.End());
                                 }
                             }
                             else
@@ -1117,7 +1117,7 @@ public unsafe partial class SpacitMain
                                 *missin = missin_value;
                                 _SpiceLib.SCT2E(missin, endscl, endet);
                                 missin_value = *missin;
-                                _SpiceLib.ET2UTC(endet, _text + 688 /* "C" */, 1, Arg(&_i1, utcpre), endutc, 32);
+                                _SpiceLib.ET2UTC(endet, __text + 688 /* "C" */, 1, Arg(&__i1, utcpre), endutc, 32);
                                 *missin = missin_value;
                                 _SpiceLib.SCDECD(missin, endscl, esclk, 32);
                                 missin_value = *missin;
@@ -1134,10 +1134,10 @@ public unsafe partial class SpacitMain
                             //
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
-                                var _writer48 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
-                                _io.Require(_writer48.End());
+                                var __writer48 = _io.BeginListWrite(ProgramUnits.SUMCK.Value, 6);
+                                _io.Require(__writer48.End());
                                 *tryagn = tryagn_value;
-                                _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
+                                _Support.CNFIRM(__text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                                 tryagn_value = *tryagn;
                                 if (!(tryagn_value != 0))
                                 {
@@ -1157,7 +1157,7 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        _SpiceLib.SCARDD(Arg(&_i1, 0), intrvl);
+                        _SpiceLib.SCARDD(Arg(&__i1, 0), intrvl);
                         _SpiceLib.WNINSD(beget, endet, intrvl);
                         if (_SpiceLib.FAILED())
                         {
@@ -1170,12 +1170,12 @@ public unsafe partial class SpacitMain
                     //
                     if (contnu_value != 0)
                     {
-                        Assign(tmpstr, 80, _text + 6048 /* "By # Time Interval #" */, 20);
-                        _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 672 /* "SCLK" */, 4, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 6080 /* "(#, #)" */, 6, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, bsclk, 32, typout, 255);
-                        _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, esclk, 32, typout, 255);
+                        Assign(tmpstr, 80, __text + 6048 /* "By # Time Interval #" */, 20);
+                        _SpiceLib.REPMC(__text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, __text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, __text + 672 /* "SCLK" */, 4, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, __text + 6080 /* "(#, #)" */, 6, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, bsclk, 32, typout, 255);
+                        _SpiceLib.REPMC(typout, 255, __text + 656 /* "#" */, 1, esclk, 32, typout, 255);
                     }
                 }
 
@@ -1186,25 +1186,25 @@ public unsafe partial class SpacitMain
                 //
                 if (contnu_value != 0)
                 {
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(separ, 80, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(fnmout, 255, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(lpsout, 255, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(sclout, 255, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(typout, 255, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(separ, 80, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(fnmout, 255, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(lpsout, 255, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(sclout, 255, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(typout, 255, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
 
                     if (logfil_value != 0)
                     {
-                        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
                         _SpiceLib.WRITLN(separ, 80, loglun);
-                        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
                         _SpiceLib.WRITLN(fnmout, 255, loglun);
                         _SpiceLib.WRITLN(lpsout, 255, loglun);
                         _SpiceLib.WRITLN(sclout, 255, loglun);
                         _SpiceLib.WRITLN(typout, 255, loglun);
-                        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
                     }
 
                     anyseg_value = 0;
@@ -1219,8 +1219,8 @@ public unsafe partial class SpacitMain
                         // anything initially.
                         //
                         segfnd_value = 0;
-                        _SpiceLib.SCARDD(Arg(&_i1, 0), intsct);
-                        _SpiceLib.SCARDD(Arg(&_i1, 0), segint);
+                        _SpiceLib.SCARDD(Arg(&__i1, 0), intsct);
+                        _SpiceLib.SCARDD(Arg(&__i1, 0), segint);
 
                         //
                         // Get the descriptor of the segment.
@@ -1232,15 +1232,15 @@ public unsafe partial class SpacitMain
                         // Check to see if the current segment satisfies the
                         // current search criteria.
                         //
-                        if (IsEqual(option, 20, _text + 5192 /* "ENTIRE_FILE" */, 11))
+                        if (IsEqual(option, 20, __text + 5192 /* "ENTIRE_FILE" */, 11))
                         {
                             segfnd_value = 1;
                         }
-                        else if (IsEqual(option, 20, _text + 5208 /* "BY_INSTRUMENT_ID" */, 16))
+                        else if (IsEqual(option, 20, __text + 5208 /* "BY_INSTRUMENT_ID" */, 16))
                         {
                             segfnd_value = instid_value == segins_value ? 1 : 0;
                         }
-                        else if (IsEqual(option, 20, _text + 5232 /* "BY_UTC_INTERVAL" */, 15))
+                        else if (IsEqual(option, 20, __text + 5232 /* "BY_UTC_INTERVAL" */, 15))
                         {
                             //
                             // Create an interval out of the epochs in the
@@ -1270,7 +1270,7 @@ public unsafe partial class SpacitMain
                                 segfnd_value = _SpiceLib.CARDD(intsct) > 0 ? 1 : 0;
                             }
                         }
-                        else if (IsEqual(option, 20, _text + 5248 /* "BY_SCLK_INTERVAL" */, 16))
+                        else if (IsEqual(option, 20, __text + 5248 /* "BY_SCLK_INTERVAL" */, 16))
                         {
                             //
                             // Create an interval out of the epochs in the
@@ -1314,12 +1314,12 @@ public unsafe partial class SpacitMain
                             //
                             // Display the segment summary.
                             //
-                            _SpiceLib.WRITLN(sumsep, 80, Arg(&_i1, stdout));
+                            _SpiceLib.WRITLN(sumsep, 80, Arg(&__i1, stdout));
                             if (logfil_value != 0)
                             {
                                 _SpiceLib.WRITLN(sumsep, 80, loglun);
                             }
-                            CKWSS(Arg(&_i1, stdout), segid, 40, segins, segfrm, segtyp, segrts, segbtm, segetm);
+                            CKWSS(Arg(&__i1, stdout), segid, 40, segins, segfrm, segtyp, segrts, segbtm, segetm);
                             segins_value = *segins;
                             if (logfil_value != 0)
                             {
@@ -1327,7 +1327,7 @@ public unsafe partial class SpacitMain
                                 segins_value = *segins;
                             }
 
-                            _SpiceLib.WRITLN(sumsep, 80, Arg(&_i1, stdout));
+                            _SpiceLib.WRITLN(sumsep, 80, Arg(&__i1, stdout));
                             if (logfil_value != 0)
                             {
                                 _SpiceLib.WRITLN(sumsep, 80, loglun);
@@ -1353,8 +1353,8 @@ public unsafe partial class SpacitMain
                 //
                 if (contnu_value != 0 && (!(anyseg_value != 0)))
                 {
-                    Assign(line, 255, _text + 6448 /* "No matching segments were found." */, 32);
-                    _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                    Assign(line, 255, __text + 6448 /* "No matching segments were found." */, 32);
+                    _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
 
                     if (logfil_value != 0)
                     {
@@ -1364,14 +1364,14 @@ public unsafe partial class SpacitMain
 
                 if (contnu_value != 0)
                 {
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(separ, 80, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(separ, 80, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
                     if (logfil_value != 0)
                     {
-                        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
                         _SpiceLib.WRITLN(separ, 80, loglun);
-                        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
                     }
                 }
             }
@@ -1386,7 +1386,7 @@ public unsafe partial class SpacitMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 5440 /* "SUMCK" */, 5);
+        _SpiceLib.CHKOUT(__text + 5440 /* "SUMCK" */, 5);
         *instid = instid_value;
         *missin = missin_value;
         *anyseg = anyseg_value;
@@ -1403,14 +1403,14 @@ public unsafe partial class SpacitMain
     private void _SUMCK_scoped(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
     {
         // SUMCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SUMCK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

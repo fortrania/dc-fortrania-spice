@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lgresp = 0;
         double c1 = 0;
         double c2 = 0;
@@ -365,12 +365,12 @@ public unsafe partial class SpiceLib
         {
             lgresp = 0.0;
 
-            CHKIN(_text + 79584 /* "LGRESP" */, 6);
-            SETMSG(_text + 71544 /* "Array size must be positive; was #." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            CHKIN(__text + 79584 /* "LGRESP" */, 6);
+            SETMSG(__text + 71544 /* "Array size must be positive; was #." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 79584 /* "LGRESP" */, 6);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 79584 /* "LGRESP" */, 6);
             return lgresp;
         }
 
@@ -381,10 +381,10 @@ public unsafe partial class SpiceLib
         {
             lgresp = 0.0;
 
-            CHKIN(_text + 79584 /* "LGRESP" */, 6);
-            SETMSG(_text + 71584 /* "Step size was zero." */, 19);
-            SIGERR(_text + 71608 /* "SPICE(INVALIDSTEPSIZE)" */, 22);
-            CHKOUT(_text + 79584 /* "LGRESP" */, 6);
+            CHKIN(__text + 79584 /* "LGRESP" */, 6);
+            SETMSG(__text + 71584 /* "Step size was zero." */, 19);
+            SIGERR(__text + 71608 /* "SPICE(INVALIDSTEPSIZE)" */, 22);
+            CHKOUT(__text + 79584 /* "LGRESP" */, 6);
             return lgresp;
         }
 
@@ -486,15 +486,15 @@ public unsafe partial class SpiceLib
         //     I
         //
         //
-        int _last1 = n_value;
+        int __last1 = n_value;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (ShouldMoveElements(yvals, work, _last1))
+        if (ShouldMoveElements(yvals, work, __last1))
         {
-            i = MoveElements(yvals, work, _last1);
+            i = MoveElements(yvals, work, __last1);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 work[i - 1] = yvals[i - 1];
             }
@@ -503,11 +503,11 @@ public unsafe partial class SpiceLib
         //
         // Compute columns 2 through N of the table.
         //
-        int _last2 = n_value - 1;
-        for (j = 1; j <= _last2; j += 1)
+        int __last2 = n_value - 1;
+        for (j = 1; j <= __last2; j += 1)
         {
-            int _last3 = n_value - j;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = n_value - j;
+            for (i = 1; i <= __last3; i += 1)
             {
                 c1 = (double)(i + j) - newx;
                 c2 = newx - (double)i;

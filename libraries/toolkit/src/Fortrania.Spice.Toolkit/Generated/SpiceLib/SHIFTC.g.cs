@@ -197,8 +197,8 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nshift_value = *nshift;
 
@@ -211,7 +211,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 107608 /* "SHIFTC" */, 6);
+            CHKIN(__text + 107608 /* "SHIFTC" */, 6);
         }
 
         //
@@ -226,7 +226,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SHIFTR(@in, in_len, Arg(&_i1, -nshift_value), fillc, 1, @out, out_len);
+                SHIFTR(@in, in_len, Arg(&__i1, -nshift_value), fillc, 1, @out, out_len);
             }
         }
         else if (*dir == 'R' || *dir == 'r')
@@ -238,18 +238,18 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SHIFTL(@in, in_len, Arg(&_i1, -nshift_value), fillc, 1, @out, out_len);
+                SHIFTL(@in, in_len, Arg(&__i1, -nshift_value), fillc, 1, @out, out_len);
             }
         }
         else
         {
-            SETMSG(_text + 107616 /* "Shift direction (#) must be L, l, R, or r." */, 42);
-            ERRCH(_text + 992 /* "#" */, 1, dir, 1);
+            SETMSG(__text + 107616 /* "Shift direction (#) must be L, l, R, or r." */, 42);
+            ERRCH(__text + 992 /* "#" */, 1, dir, 1);
 
-            SIGERR(_text + 107664 /* "SPICE(ILLEGSHIFTDIR)" */, 20);
+            SIGERR(__text + 107664 /* "SPICE(ILLEGSHIFTDIR)" */, 20);
         }
 
-        CHKOUT(_text + 107608 /* "SHIFTC" */, 6);
+        CHKOUT(__text + 107608 /* "SHIFTC" */, 6);
         return;
     }
 }

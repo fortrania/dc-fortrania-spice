@@ -350,8 +350,8 @@ public unsafe partial class SpiceLib
         // Restore the original signs of the elements of the order vector,
         // in case the vector is to be used again with another array.
         //
-        int _last1 = ndim_value;
-        for (index = 1; index <= _last1; index += 1)
+        int __last1 = ndim_value;
+        for (index = 1; index <= __last1; index += 1)
         {
             iorder[index - 1] = Math.Abs(iorder[index - 1]);
         }

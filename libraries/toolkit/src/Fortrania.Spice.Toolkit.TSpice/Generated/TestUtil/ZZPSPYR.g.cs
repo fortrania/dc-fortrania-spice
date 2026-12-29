@@ -188,21 +188,21 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* perp = (double*)_locals;
+        double* perp = (double*)__locals;
         int cpout = 0;
         int cvout = 0;
         int i = 0;
         int j = 0;
         int np = 0;
         int nv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         if (_SpiceLib.RETURN())
@@ -210,7 +210,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 203264 /* "ZZPSPYR" */, 7);
+        _SpiceLib.CHKIN(__text + 203264 /* "ZZPSPYR" */, 7);
 
         //
         // Check the space in the output cells.
@@ -223,40 +223,40 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.SIZED(vout) < cvout)
         {
-            _SpiceLib.SETMSG(_text + 202976 /* "Output vertex array size is #; required space is # elements." */, 60);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZED(vout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cvout);
-            _SpiceLib.SIGERR(_text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
-            _SpiceLib.CHKOUT(_text + 203264 /* "ZZPSPYR" */, 7);
+            _SpiceLib.SETMSG(__text + 202976 /* "Output vertex array size is #; required space is # elements." */, 60);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZED(vout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cvout);
+            _SpiceLib.SIGERR(__text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
+            _SpiceLib.CHKOUT(__text + 203264 /* "ZZPSPYR" */, 7);
             return;
         }
 
         if (_SpiceLib.SIZEI(pout) < cpout)
         {
-            _SpiceLib.SETMSG(_text + 203040 /* "Output plate array size is #; required space is # elements." */, 59);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZEI(pout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cpout);
-            _SpiceLib.SIGERR(_text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
-            _SpiceLib.CHKOUT(_text + 203264 /* "ZZPSPYR" */, 7);
+            _SpiceLib.SETMSG(__text + 203040 /* "Output plate array size is #; required space is # elements." */, 59);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZEI(pout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cpout);
+            _SpiceLib.SIGERR(__text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
+            _SpiceLib.CHKOUT(__text + 203264 /* "ZZPSPYR" */, 7);
             return;
         }
 
         //
         // Check the order of the input vertices.
         //
-        int _last1 = n_value - 1;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value - 1;
+        for (i = 1; i <= __last1; i += 1)
         {
             perp[0] = -vrtces[i * 2 - 1];
             perp[1] = vrtces[i * 2 - 2];
 
-            if (_SpiceLib.VDOTG(&vrtces[(i + 1) * 2 - 2], perp, Arg(&_i1, 2)) <= 0.0)
+            if (_SpiceLib.VDOTG(&vrtces[(i + 1) * 2 - 2], perp, Arg(&__i1, 2)) <= 0.0)
             {
-                _SpiceLib.SETMSG(_text + 203104 /* "Input vertices are not in strictly increasing order: rotation angle from vertex # to vertex # about the +Z axis is not positive." */, 128);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, i + 1));
-                _SpiceLib.SIGERR(_text + 203240 /* "SPICE(BADVERTEXORDER)" */, 21);
-                _SpiceLib.CHKOUT(_text + 203264 /* "ZZPSPYR" */, 7);
+                _SpiceLib.SETMSG(__text + 203104 /* "Input vertices are not in strictly increasing order: rotation angle from vertex # to vertex # about the +Z axis is not positive." */, 128);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, i + 1));
+                _SpiceLib.SIGERR(__text + 203240 /* "SPICE(BADVERTEXORDER)" */, 21);
+                _SpiceLib.CHKOUT(__text + 203264 /* "ZZPSPYR" */, 7);
                 return;
             }
         }
@@ -266,8 +266,8 @@ public unsafe partial class TestUtil
         //
         j = 1;
 
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             vout[j + 5] = vrtces[i * 2 - 2];
             vout[j + 1 + 5] = vrtces[i * 2 - 1];
@@ -279,7 +279,7 @@ public unsafe partial class TestUtil
         // The penultimate vertex is the origin. The last
         // vertex is the apex.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 6), &vout[cvout - 5 + 5]);
+        _SpiceLib.CLEARD(Arg(&__i1, 6), &vout[cvout - 5 + 5]);
 
         vout[cvout + 5] = -Math.Abs(*h);
 
@@ -290,8 +290,8 @@ public unsafe partial class TestUtil
         //
         j = 1;
 
-        int _last3 = n_value - 1;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value - 1;
+        for (i = 1; i <= __last3; i += 1)
         {
             pout[j + 5] = nv - 1;
             pout[j + 1 + 5] = i;
@@ -311,8 +311,8 @@ public unsafe partial class TestUtil
         //
         j = j + 3;
 
-        int _last4 = n_value - 1;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = n_value - 1;
+        for (i = 1; i <= __last4; i += 1)
         {
             pout[j + 5] = i;
             pout[j + 1 + 5] = nv;
@@ -329,7 +329,7 @@ public unsafe partial class TestUtil
 
         _SpiceLib.SCARDI(&cpout, pout);
 
-        _SpiceLib.CHKOUT(_text + 203264 /* "ZZPSPYR" */, 7);
+        _SpiceLib.CHKOUT(__text + 203264 /* "ZZPSPYR" */, 7);
         return;
     }
 
@@ -337,14 +337,14 @@ public unsafe partial class TestUtil
     private void _ZZPSPYR_scoped(int* n, double* vrtces, double* h, double* vout, int* pout)
     {
         // ZZPSPYR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSPYR_core(n, vrtces, h, vout, pout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

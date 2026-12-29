@@ -516,18 +516,18 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         int @class = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        int* coldsc = (int*)_locals;
+        int* coldsc = (int*)__locals;
         int dtype = 0;
-        int* segdsc = (int*)(_locals + 44);
+        int* segdsc = (int*)(__locals + 44);
 
         //
         // Standard SPICE error handling.
@@ -538,7 +538,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49008 /* "EKACLC" */, 6);
+            _CHKIN_core(__text + 49008 /* "EKACLC" */, 6);
         }
 
         //
@@ -549,7 +549,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49008 /* "EKACLC" */, 6);
+            _CHKOUT_core(__text + 49008 /* "EKACLC" */, 6);
             return;
         }
 
@@ -561,11 +561,11 @@ public unsafe partial class SpiceLib
 
         if (dtype != chr)
         {
-            SETMSG(_text + 49016 /* "Column # is of type #; EKACLC only works with character columns." */, 64);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, column_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            SIGERR(_text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
-            _CHKOUT_core(_text + 49008 /* "EKACLC" */, 6);
+            SETMSG(__text + 49016 /* "Column # is of type #; EKACLC only works with character columns." */, 64);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, column_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            SIGERR(__text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
+            _CHKOUT_core(__text + 49008 /* "EKACLC" */, 6);
             return;
         }
 
@@ -599,15 +599,15 @@ public unsafe partial class SpiceLib
             //
             // This is an unsupported column class.
             //
-            SETMSG(_text + 49088 /* "Unsupported column class code # found in descriptor for column #." */, 65);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, column_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 49008 /* "EKACLC" */, 6);
+            SETMSG(__text + 49088 /* "Unsupported column class code # found in descriptor for column #." */, 65);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, column_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 49008 /* "EKACLC" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 49008 /* "EKACLC" */, 6);
+        _CHKOUT_core(__text + 49008 /* "EKACLC" */, 6);
         return;
     }
 
@@ -615,14 +615,14 @@ public unsafe partial class SpiceLib
     private void _EKACLC_scoped(int* handle, int* segno, byte* column, int column_len, byte* cvals, int cvals_len, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
     {
         // EKACLC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKACLC_core(handle, segno, column, column_len, cvals, cvals_len, entszs, nlflgs, rcptrs, wkindx);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

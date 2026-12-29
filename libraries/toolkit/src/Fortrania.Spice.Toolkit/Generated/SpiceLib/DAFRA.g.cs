@@ -241,17 +241,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4048];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4048];
+            __locals = __onStack;
         }
-        byte* holdn = _locals + 2048;
-        byte* tempn = _locals + 3048;
-        double* holds = (double*)_locals;
-        double* temps = (double*)(_locals + 1024);
+        byte* holdn = __locals + 2048;
+        byte* tempn = __locals + 3048;
+        double* holds = (double*)__locals;
+        double* temps = (double*)(__locals + 1024);
         int hold = 0;
         int i = 0;
         int index = 0;
@@ -268,7 +268,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 23592 /* "DAFRA" */, 5);
+            _CHKIN_core(__text + 23592 /* "DAFRA" */, 5);
         }
 
         //
@@ -276,7 +276,7 @@ public unsafe partial class SpiceLib
         //
         if (*n < 2)
         {
-            _CHKOUT_core(_text + 23592 /* "DAFRA" */, 5);
+            _CHKOUT_core(__text + 23592 /* "DAFRA" */, 5);
             return;
         }
 
@@ -285,9 +285,9 @@ public unsafe partial class SpiceLib
         //
         if (!ISORDV(iorder, n))
         {
-            SETMSG(_text + 23600 /* "Sorry, IORDER is not an order vector." */, 37);
-            SIGERR(_text + 23640 /* "SPICE(DISORDER)" */, 15);
-            _CHKOUT_core(_text + 23592 /* "DAFRA" */, 5);
+            SETMSG(__text + 23600 /* "Sorry, IORDER is not an order vector." */, 37);
+            SIGERR(__text + 23640 /* "SPICE(DISORDER)" */, 15);
+            _CHKOUT_core(__text + 23592 /* "DAFRA" */, 5);
             return;
         }
 
@@ -308,16 +308,16 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 23592 /* "DAFRA" */, 5);
+            _CHKOUT_core(__text + 23592 /* "DAFRA" */, 5);
             return;
         }
         else if (total < *n)
         {
-            SETMSG(_text + 23656 /* "N (#) exceeds number of arrays (#)." */, 35);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &total);
-            SIGERR(_text + 23696 /* "SPICE(DISARRAY)" */, 15);
-            _CHKOUT_core(_text + 23592 /* "DAFRA" */, 5);
+            SETMSG(__text + 23656 /* "N (#) exceeds number of arrays (#)." */, 35);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &total);
+            SIGERR(__text + 23696 /* "SPICE(DISARRAY)" */, 15);
+            _CHKOUT_core(__text + 23592 /* "DAFRA" */, 5);
             return;
         }
 
@@ -351,8 +351,8 @@ public unsafe partial class SpiceLib
 
             DAFBFS(handle);
 
-            int _last1 = index;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = index;
+            for (i = 1; i <= __last1; i += 1)
             {
                 DAFFNA(&found);
             }
@@ -375,8 +375,8 @@ public unsafe partial class SpiceLib
                 //
                 DAFBFS(handle);
 
-                int _last2 = hold;
-                for (i = 1; i <= _last2; i += 1)
+                int __last2 = hold;
+                for (i = 1; i <= __last2; i += 1)
                 {
                     DAFFNA(&found);
                 }
@@ -391,8 +391,8 @@ public unsafe partial class SpiceLib
                 //
                 DAFBFS(handle);
 
-                int _last3 = index;
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = index;
+                for (i = 1; i <= __last3; i += 1)
                 {
                     DAFFNA(&found);
                 }
@@ -413,8 +413,8 @@ public unsafe partial class SpiceLib
             //
             DAFBFS(handle);
 
-            int _last4 = index;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = index;
+            for (i = 1; i <= __last4; i += 1)
             {
                 DAFFNA(&found);
             }
@@ -439,13 +439,13 @@ public unsafe partial class SpiceLib
         // Restore the original signs of the elements of the order
         // vector, for the next go around.
         //
-        int _last5 = *n;
-        for (index = 1; index <= _last5; index += 1)
+        int __last5 = *n;
+        for (index = 1; index <= __last5; index += 1)
         {
             iorder[index - 1] = Math.Abs(iorder[index - 1]);
         }
 
-        _CHKOUT_core(_text + 23592 /* "DAFRA" */, 5);
+        _CHKOUT_core(__text + 23592 /* "DAFRA" */, 5);
         return;
     }
 
@@ -453,14 +453,14 @@ public unsafe partial class SpiceLib
     private void _DAFRA_scoped(int* handle, int* iorder, int* n)
     {
         // DAFRA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFRA_core(handle, iorder, n);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -230,15 +230,15 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* frame = _locals + 96;
-        byte* segid = _locals + 128;
+        byte* frame = __locals + 96;
+        byte* segid = __locals + 128;
         int body = 0;
         int center = 0;
         int degree = 0;
@@ -247,7 +247,7 @@ public unsafe partial class TestUtil
         int n = 0;
         int @ref = 0;
         double gm = 0;
-        double* states = (double*)_locals;
+        double* states = (double*)__locals;
         double epoch = 0;
         double first = 0;
         double last = 0;
@@ -258,7 +258,7 @@ public unsafe partial class TestUtil
         // a new SPC file for writing.
         //
         KILFIL(file, file_len);
-        _SpiceLib.SPCOPN(file, file_len, _text + 22432 /* "TestUtilitySPK" */, 14, &handle);
+        _SpiceLib.SPCOPN(file, file_len, __text + 22432 /* "TestUtilitySPK" */, 14, &handle);
 
         //
         // Now just construct the state information needed  to create
@@ -314,14 +314,14 @@ public unsafe partial class TestUtil
     private void _ZZTSTSPK_scoped(byte* file, int file_len)
     {
         // ZZTSTSPK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTSTSPK_core(file, file_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

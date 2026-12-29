@@ -194,21 +194,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 107256;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 107256;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* diag = (double*)_locals;
-        double* l = (double*)(_locals + 24);
-        double* maxcor = (double*)(_locals + 48);
-        double* mincor = (double*)(_locals + 72);
+        double* diag = (double*)__locals;
+        double* l = (double*)(__locals + 24);
+        double* maxcor = (double*)(__locals + 48);
+        double* mincor = (double*)(__locals + 72);
         int i = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lx_value = *lx;
         double ly_value = *ly;
@@ -237,13 +237,13 @@ public unsafe partial class SpiceLib
 
             if (l[i - 1] <= 0.0)
             {
-                _CHKIN_core(_text + 235240 /* "ZZRECBOX" */, 8);
-                SETMSG(_text + 235256 /* "Coordinate # bounds were #:#; bounds must be strictly increasing." */, 65);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &mincor[i - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &maxcor[i - 1]);
-                SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 235240 /* "ZZRECBOX" */, 8);
+                _CHKIN_core(__text + 235240 /* "ZZRECBOX" */, 8);
+                SETMSG(__text + 235256 /* "Coordinate # bounds were #:#; bounds must be strictly increasing." */, 65);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &mincor[i - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &maxcor[i - 1]);
+                SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 235240 /* "ZZRECBOX" */, 8);
                 *lx = lx_value;
                 *ly = ly_value;
                 *lz = lz_value;
@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
         // The radius is the distance from the center of the box
         // to any corner.
         //
-        VPACK(Arg(&_d1, lx_value / 2), Arg(&_d2, ly_value / 2), Arg(&_d3, lz_value / 2), diag);
+        VPACK(Arg(&__d1, lx_value / 2), Arg(&__d2, ly_value / 2), Arg(&__d3, lz_value / 2), diag);
 
         *radius = VNORM(diag);
 
@@ -284,14 +284,14 @@ public unsafe partial class SpiceLib
     private void _ZZRECBOX_scoped(double* bounds, double* center, double* lx, double* ly, double* lz, double* radius)
     {
         // ZZRECBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRECBOX_core(bounds, center, lx, ly, lz, radius);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

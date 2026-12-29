@@ -33,12 +33,12 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_WCLK01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(8);
-        byte* dlchrs = _state + 0;
-        Assign(dlchrs, 5, _text + 198416 /* ".:-, " */, 5);
-        _state_T_WCLK01 = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(8);
+        byte* dlchrs = __state + 0;
+        Assign(dlchrs, 5, __text + 198416 /* ".:-, " */, 5);
+        _state_T_WCLK01 = __state;
+        return __state;
     }
 
     // $Procedure T_WCLK01 ( Write a type 1 SCLK kernel )
@@ -501,27 +501,27 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxnfld = 10;
         const int ndelim = 5;
         const int mxpart = 9999;
         const int mxcoef = 100000;
-        byte* _state = _state_T_WCLK01;
-        if (_state == null)
+        byte* __state = _state_T_WCLK01;
+        if (__state == null)
         {
-            _state = _load_T_WCLK01();
+            __state = _load_T_WCLK01();
         }
-        byte* dlchrs = _state + 0;
-        byte* _locals = _region.Start + 1024;
+        byte* dlchrs = __state + 0;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[680];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[680];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
-        byte* line = _locals + 240;
-        byte* longln = _locals + 320;
-        byte* numstr = _locals + 520;
+        byte* errmsg = __locals;
+        byte* line = __locals + 240;
+        byte* longln = __locals + 320;
+        byte* numstr = __locals + 520;
         double sp2000 = 0;
         double prodm = 0;
         int i = 0;
@@ -533,9 +533,9 @@ public unsafe partial class TestUtil
         int strid = 0;
         int timcde = 0;
         int unit = 0;
-        byte* _s1 = _locals + 600;
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals + 600;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nfield_value = *nfield;
         int nparts_value = *nparts;
@@ -545,7 +545,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 198424 /* "T_WCLK01" */, 8);
+        _SpiceLib.CHKIN(__text + 198424 /* "T_WCLK01" */, 8);
 
         //
         // The clock ID to use in strings is the negative of
@@ -558,10 +558,10 @@ public unsafe partial class TestUtil
         //
         if (_SpiceLib.EXISTS(fname, fname_len))
         {
-            _SpiceLib.SETMSG(_text + 198440 /* "File # already exists." */, 22);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.SIGERR(_text + 197776 /* "SPICE(FILEEXISTS)" */, 17);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 198440 /* "File # already exists." */, 22);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.SIGERR(__text + 197776 /* "SPICE(FILEEXISTS)" */, 17);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
@@ -572,23 +572,23 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
         //
         // Write the SCLK ID word.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
-        _SpiceLib.WRITLN(_text + 198464 /* "KPL/SCLK" */, 8, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 198464 /* "KPL/SCLK" */, 8, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Write any initial comments that may have been
         // supplied.
         //
-        int _last1 = _SpiceLib.CARDC(coms, coms_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = _SpiceLib.CARDC(coms, coms_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.WRITLN(coms + (i + 5) * coms_len, coms_len, &unit);
         }
@@ -596,9 +596,9 @@ public unsafe partial class TestUtil
         //
         // Write the "begindata" marker.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
-        _SpiceLib.WRITLN(BEGDAT(_s1, 80), 80, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(BEGDAT(__s1, 80), 80, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Write the kernel ID. The kernel ID must be a date
@@ -613,97 +613,97 @@ public unsafe partial class TestUtil
 
         if (l == 0)
         {
-            _SpiceLib.SETMSG(_text + 198480 /* "Kernel ID written to file # must be non-blank." */, 46);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.SIGERR(_text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 198480 /* "Kernel ID written to file # must be non-blank." */, 46);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.SIGERR(__text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        if (Index(line, l, _text + 248 /* " " */, 1) != 0)
+        if (Index(line, l, __text + 248 /* " " */, 1) != 0)
         {
-            _SpiceLib.SETMSG(_text + 198552 /* "Kernel ID <#> written to file # must contain no embedded blanks" */, 63);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, kerid, kerid_len);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.SIGERR(_text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 198552 /* "Kernel ID <#> written to file # must contain no embedded blanks" */, 63);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, kerid, kerid_len);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.SIGERR(__text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
         if (*line != '@')
         {
-            _SpiceLib.SETMSG(_text + 198616 /* "Kernel ID <#> written to file # must be of the form @<date> where date contains no embedded blanks." */, 99);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, kerid, kerid_len);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.SIGERR(_text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 198616 /* "Kernel ID <#> written to file # must be of the form @<date> where date contains no embedded blanks." */, 99);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, kerid, kerid_len);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.SIGERR(__text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
         if (l < 9)
         {
-            _SpiceLib.SETMSG(_text + 198616 /* "Kernel ID <#> written to file # must be of the form @<date> where date contains no embedded blanks." */, 99);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, kerid, kerid_len);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.SIGERR(_text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 198616 /* "Kernel ID <#> written to file # must be of the form @<date> where date contains no embedded blanks." */, 99);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, kerid, kerid_len);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.SIGERR(__text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
         _SpiceLib.TPARSE(line + 1, l - 1, &sp2000, errmsg, 240);
 
-        if (!IsEqual(errmsg, 240, _text + 248 /* " " */, 1))
+        if (!IsEqual(errmsg, 240, __text + 248 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 198720 /* "Kernel ID <#> written to file # must be of the form @<date> where date contains no embedded blanks. TPARSE returned message < # > " */, 130);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, kerid, kerid_len);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, errmsg, 240);
-            _SpiceLib.SIGERR(_text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 198720 /* "Kernel ID <#> written to file # must be of the form @<date> where date contains no embedded blanks. TPARSE returned message < # > " */, 130);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, kerid, kerid_len);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, errmsg, 240);
+            _SpiceLib.SIGERR(__text + 198528 /* "SPICE(INVALIDIDSTRING)" */, 22);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        Assign(line, 80, _text + 198856 /* "   SCLK_KERNEL_ID                  = ( # )" */, 42);
-        _SpiceLib.REPMC(line, 80, _text + 240 /* "#" */, 1, kerid, kerid_len, line, 80);
+        Assign(line, 80, __text + 198856 /* "   SCLK_KERNEL_ID                  = ( # )" */, 42);
+        _SpiceLib.REPMC(line, 80, __text + 240 /* "#" */, 1, kerid, kerid_len, line, 80);
 
         _SpiceLib.WRITLN(line, 80, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Write the SCLK data type: for this routine, the value
         // is always 1.
         //
-        Assign(line, 80, _text + 198904 /* "   SCLK_DATA_TYPE_#              = ( 1 )" */, 40);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &strid, line, 80);
+        Assign(line, 80, __text + 198904 /* "   SCLK_DATA_TYPE_#              = ( 1 )" */, 40);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &strid, line, 80);
 
         _SpiceLib.WRITLN(line, 80, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Write the time system code.
         //
-        if (_SpiceLib.EQSTR(timsys, timsys_len, _text + 198952 /* "TDB" */, 3))
+        if (_SpiceLib.EQSTR(timsys, timsys_len, __text + 198952 /* "TDB" */, 3))
         {
             timcde = 1;
         }
-        else if (_SpiceLib.EQSTR(timsys, timsys_len, _text + 198960 /* "TDT" */, 3))
+        else if (_SpiceLib.EQSTR(timsys, timsys_len, __text + 198960 /* "TDT" */, 3))
         {
             timcde = 2;
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 198968 /* "SCLK time system for file # must be TDB or TDT but was #." */, 57);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, timsys, timsys_len);
-            _SpiceLib.SIGERR(_text + 199032 /* "SPICE(INVALIDTIMESYSTEM)" */, 24);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 198968 /* "SCLK time system for file # must be TDB or TDT but was #." */, 57);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, timsys, timsys_len);
+            _SpiceLib.SIGERR(__text + 199032 /* "SPICE(INVALIDTIMESYSTEM)" */, 24);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        Assign(line, 80, _text + 198904 /* "   SCLK_DATA_TYPE_#              = ( 1 )" */, 40);
-        Assign(line, 80, _text + 199064 /* "   SCLK01_TIME_SYSTEM_#          = ( # )" */, 40);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &strid, line, 80);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &timcde, line, 80);
+        Assign(line, 80, __text + 198904 /* "   SCLK_DATA_TYPE_#              = ( 1 )" */, 40);
+        Assign(line, 80, __text + 199064 /* "   SCLK01_TIME_SYSTEM_#          = ( # )" */, 40);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &strid, line, 80);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &timcde, line, 80);
 
         //
         // No blank line follows this output because the clock
@@ -717,19 +717,19 @@ public unsafe partial class TestUtil
         //
         if ((nfield_value < 1) || (nfield_value > mxnfld))
         {
-            _SpiceLib.SETMSG(_text + 199112 /* "SCLK field count for file # must be in range 1:# but was #." */, 59);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, mxnfld));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nfield);
+            _SpiceLib.SETMSG(__text + 199112 /* "SCLK field count for file # must be in range 1:# but was #." */, 59);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, mxnfld));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nfield);
             nfield_value = *nfield;
-            _SpiceLib.SIGERR(_text + 199176 /* "SPICE(INVALIDFIELDCOUNT)" */, 24);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SIGERR(__text + 199176 /* "SPICE(INVALIDFIELDCOUNT)" */, 24);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        Assign(line, 80, _text + 199208 /* "   SCLK01_N_FIELDS_#             = ( # )" */, 40);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &strid, line, 80);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, nfield, line, 80);
+        Assign(line, 80, __text + 199208 /* "   SCLK01_N_FIELDS_#             = ( # )" */, 40);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &strid, line, 80);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, nfield, line, 80);
         nfield_value = *nfield;
 
         _SpiceLib.WRITLN(line, 80, &unit);
@@ -737,21 +737,21 @@ public unsafe partial class TestUtil
         //
         // Write the moduli. Recall these are d.p. numbers.
         //
-        int _last2 = nfield_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nfield_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // All moduli must be in the range 1 : 1e14.
             //
             if ((moduli[i - 1] < 1.0) || (moduli[i - 1] > 100000000000000.0))
             {
-                _SpiceLib.SETMSG(_text + 199256 /* "SCLK modulus # for file # must be in range 1 : # but was #." */, 59);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, Arg(&_d1, 100000000000000.0));
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &moduli[i - 1]);
-                _SpiceLib.SIGERR(_text + 199320 /* "SPICE(INVALIDMODULUS)" */, 21);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 199256 /* "SCLK modulus # for file # must be in range 1 : # but was #." */, 59);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, Arg(&__d1, 100000000000000.0));
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &moduli[i - 1]);
+                _SpiceLib.SIGERR(__text + 199320 /* "SPICE(INVALIDMODULUS)" */, 21);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
         }
@@ -762,21 +762,21 @@ public unsafe partial class TestUtil
         //
         prodm = moduli[0];
 
-        int _last3 = nfield_value;
-        for (i = 2; i <= _last3; i += 1)
+        int __last3 = nfield_value;
+        for (i = 2; i <= __last3; i += 1)
         {
             prodm = prodm * moduli[i - 1];
         }
 
         if (prodm > 1000000000000000.0)
         {
-            _SpiceLib.SETMSG(_text + 199344 /* "SCLK modulus product for file # must be in range # : # but was #. (Lower bound is 2**NFIELD.)" */, 93);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, Pow(2, nfield_value)));
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, Arg(&_d1, 1000000000000000.0));
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &prodm);
-            _SpiceLib.SIGERR(_text + 199440 /* "SPICE(INVALIDMODULI)" */, 20);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 199344 /* "SCLK modulus product for file # must be in range # : # but was #. (Lower bound is 2**NFIELD.)" */, 93);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, Pow(2, nfield_value)));
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, Arg(&__d1, 1000000000000000.0));
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &prodm);
+            _SpiceLib.SIGERR(__text + 199440 /* "SPICE(INVALIDMODULI)" */, 20);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
@@ -789,26 +789,26 @@ public unsafe partial class TestUtil
         // before writing the line.
         //
 
-        Assign(longln, 200, _text + 199464 /* "   SCLK01_MODULI_#               = ( #" */, 38);
-        _SpiceLib.REPMI(longln, 200, _text + 240 /* "#" */, 1, &strid, longln, 200);
+        Assign(longln, 200, __text + 199464 /* "   SCLK01_MODULI_#               = ( #" */, 38);
+        _SpiceLib.REPMI(longln, 200, __text + 240 /* "#" */, 1, &strid, longln, 200);
 
         if (nfield_value <= 4)
         {
-            int _last4 = nfield_value - 1;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = nfield_value - 1;
+            for (i = 1; i <= __last4; i += 1)
             {
-                _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, _text + 199504 /* "# #" */, 3, longln, 200);
+                _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, __text + 199504 /* "# #" */, 3, longln, 200);
 
-                _SpiceLib.DPFMT(&moduli[i - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+                _SpiceLib.DPFMT(&moduli[i - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
                 _SpiceLib.LJUST(numstr, 80, numstr, 80);
-                _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+                _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
             }
 
-            _SpiceLib.DPFMT(&moduli[nfield_value - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+            _SpiceLib.DPFMT(&moduli[nfield_value - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
-            _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+            _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
-            _SpiceLib.SUFFIX(_text + 198272 /* ")" */, 1, Arg(&_i1, 1), longln, 200);
+            _SpiceLib.SUFFIX(__text + 198272 /* ")" */, 1, Arg(&__i1, 1), longln, 200);
 
             lnb = _SpiceLib.LASTNB(longln, 200);
 
@@ -833,14 +833,14 @@ public unsafe partial class TestUtil
             //
             // Fill in the first line and write it.
             //
-            _SpiceLib.DPFMT(&moduli[0], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+            _SpiceLib.DPFMT(&moduli[0], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
-            _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+            _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
             //
             // Append a comma to the line.
             //
-            _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), longln, 200);
+            _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), longln, 200);
 
             _SpiceLib.WRITLN(longln, 200, &unit);
 
@@ -848,15 +848,15 @@ public unsafe partial class TestUtil
             // Fill in the lines preceding the last line and
             // write these as well.
             //
-            int _last5 = nfield_value - 1;
-            for (i = 2; i <= _last5; i += 1)
+            int __last5 = nfield_value - 1;
+            for (i = 2; i <= __last5; i += 1)
             {
-                Assign(longln, 200, _text + 248 /* " " */, 1);
-                Assign(longln + start - 1, 200 - start + 1, _text + 199528 /* "#," */, 2);
+                Assign(longln, 200, __text + 248 /* " " */, 1);
+                Assign(longln + start - 1, 200 - start + 1, __text + 199528 /* "#," */, 2);
 
-                _SpiceLib.DPFMT(&moduli[i - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+                _SpiceLib.DPFMT(&moduli[i - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
                 _SpiceLib.LJUST(numstr, 80, numstr, 80);
-                _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+                _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
                 _SpiceLib.WRITLN(longln, 200, &unit);
             }
@@ -864,12 +864,12 @@ public unsafe partial class TestUtil
             //
             // Fill in and write the last line.
             //
-            Assign(longln, 200, _text + 248 /* " " */, 1);
-            Assign(longln + start - 1, 200 - start + 1, _text + 199536 /* "# )" */, 3);
+            Assign(longln, 200, __text + 248 /* " " */, 1);
+            Assign(longln + start - 1, 200 - start + 1, __text + 199536 /* "# )" */, 3);
 
-            _SpiceLib.DPFMT(&moduli[nfield_value - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+            _SpiceLib.DPFMT(&moduli[nfield_value - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
-            _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+            _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
             _SpiceLib.WRITLN(longln, 200, &unit);
         }
@@ -879,21 +879,21 @@ public unsafe partial class TestUtil
         // The method is the same as for the moduli, except for
         // the range check.
         //
-        int _last6 = nfield_value;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = nfield_value;
+        for (i = 1; i <= __last6; i += 1)
         {
             //
             // All offsets must be in the range 0 : moduli(i)-1.
             //
             if ((offset[i - 1] < 0.0) || (offset[i - 1] > moduli[0] - 1))
             {
-                _SpiceLib.SETMSG(_text + 199544 /* "SCLK offset # for file # must be in range 0 : # but was #." */, 58);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, Arg(&_d1, moduli[i - 1] - 1));
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &offset[i - 1]);
-                _SpiceLib.SIGERR(_text + 199608 /* "SPICE(INVALIDOFFSET)" */, 20);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 199544 /* "SCLK offset # for file # must be in range 0 : # but was #." */, 58);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, Arg(&__d1, moduli[i - 1] - 1));
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &offset[i - 1]);
+                _SpiceLib.SIGERR(__text + 199608 /* "SPICE(INVALIDOFFSET)" */, 20);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
         }
@@ -906,26 +906,26 @@ public unsafe partial class TestUtil
         // Build the line in a long string; check the length
         // before writing the line.
         //
-        Assign(longln, 200, _text + 199632 /* "   SCLK01_OFFSETS_#              = ( #" */, 38);
-        _SpiceLib.REPMI(longln, 200, _text + 240 /* "#" */, 1, &strid, longln, 200);
+        Assign(longln, 200, __text + 199632 /* "   SCLK01_OFFSETS_#              = ( #" */, 38);
+        _SpiceLib.REPMI(longln, 200, __text + 240 /* "#" */, 1, &strid, longln, 200);
 
         if (nfield_value <= 4)
         {
-            int _last7 = nfield_value - 1;
-            for (i = 1; i <= _last7; i += 1)
+            int __last7 = nfield_value - 1;
+            for (i = 1; i <= __last7; i += 1)
             {
-                _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, _text + 199504 /* "# #" */, 3, longln, 200);
+                _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, __text + 199504 /* "# #" */, 3, longln, 200);
 
-                _SpiceLib.DPFMT(&offset[i - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+                _SpiceLib.DPFMT(&offset[i - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
                 _SpiceLib.LJUST(numstr, 80, numstr, 80);
-                _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+                _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
             }
 
-            _SpiceLib.DPFMT(&offset[nfield_value - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+            _SpiceLib.DPFMT(&offset[nfield_value - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
-            _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+            _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
-            _SpiceLib.SUFFIX(_text + 198272 /* ")" */, 1, Arg(&_i1, 1), longln, 200);
+            _SpiceLib.SUFFIX(__text + 198272 /* ")" */, 1, Arg(&__i1, 1), longln, 200);
 
             lnb = _SpiceLib.LASTNB(longln, 200);
 
@@ -950,14 +950,14 @@ public unsafe partial class TestUtil
             //
             // Fill in the first line and write it.
             //
-            _SpiceLib.DPFMT(&offset[0], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+            _SpiceLib.DPFMT(&offset[0], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
-            _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+            _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
             //
             // Append a comma to the line.
             //
-            _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), longln, 200);
+            _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), longln, 200);
 
             _SpiceLib.WRITLN(longln, 200, &unit);
 
@@ -965,15 +965,15 @@ public unsafe partial class TestUtil
             // Fill in the lines preceding the last line and
             // write these as well.
             //
-            int _last8 = nfield_value - 1;
-            for (i = 2; i <= _last8; i += 1)
+            int __last8 = nfield_value - 1;
+            for (i = 2; i <= __last8; i += 1)
             {
-                Assign(longln, 200, _text + 248 /* " " */, 1);
-                Assign(longln + start - 1, 200 - start + 1, _text + 199528 /* "#," */, 2);
+                Assign(longln, 200, __text + 248 /* " " */, 1);
+                Assign(longln + start - 1, 200 - start + 1, __text + 199528 /* "#," */, 2);
 
-                _SpiceLib.DPFMT(&offset[i - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+                _SpiceLib.DPFMT(&offset[i - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
                 _SpiceLib.LJUST(numstr, 80, numstr, 80);
-                _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+                _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
                 _SpiceLib.WRITLN(longln, 200, &unit);
             }
@@ -981,12 +981,12 @@ public unsafe partial class TestUtil
             //
             // Fill in and write the last line.
             //
-            Assign(longln, 200, _text + 248 /* " " */, 1);
-            Assign(longln + start - 1, 200 - start + 1, _text + 199536 /* "# )" */, 3);
+            Assign(longln, 200, __text + 248 /* " " */, 1);
+            Assign(longln + start - 1, 200 - start + 1, __text + 199536 /* "# )" */, 3);
 
-            _SpiceLib.DPFMT(&offset[nfield_value - 1], _text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
+            _SpiceLib.DPFMT(&offset[nfield_value - 1], __text + 199512 /* "XXXXXXXXXXXXXX" */, 14, numstr, 80);
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
-            _SpiceLib.REPMC(longln, 200, _text + 240 /* "#" */, 1, numstr, 80, longln, 200);
+            _SpiceLib.REPMC(longln, 200, __text + 240 /* "#" */, 1, numstr, 80, longln, 200);
 
             _SpiceLib.WRITLN(longln, 200, &unit);
         }
@@ -998,24 +998,24 @@ public unsafe partial class TestUtil
 
         if (j == 0)
         {
-            _SpiceLib.SETMSG(_text + 199672 /* "SCLK output delimiter for file # must be in set {#} but was #." */, 62);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.SETMSG(__text + 199672 /* "SCLK output delimiter for file # must be in set {#} but was #." */, 62);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
 
             for (i = 1; i <= ndelim - 1; i += 1)
             {
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, Concat(_s1, 8).Add(_text + 240 /* "#" */, 1).Add(dlchrs + i - 1, 1).Add(_text + 199736 /* ",#" */, 2).End(&_i1), _i1);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, Concat(__s1, 8).Add(__text + 240 /* "#" */, 1).Add(dlchrs + i - 1, 1).Add(__text + 199736 /* ",#" */, 2).End(&__i1), __i1);
             }
 
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, dlchrs + 4, 1);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, delim, delim_len);
-            _SpiceLib.SIGERR(_text + 199744 /* "SPICE(INVALIDDELIMITER)" */, 23);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, dlchrs + 4, 1);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, delim, delim_len);
+            _SpiceLib.SIGERR(__text + 199744 /* "SPICE(INVALIDDELIMITER)" */, 23);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        Assign(line, 80, _text + 199768 /* "   SCLK01_OUTPUT_DELIM_#         = ( # )" */, 40);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &strid, line, 80);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &j, line, 80);
+        Assign(line, 80, __text + 199768 /* "   SCLK01_OUTPUT_DELIM_#         = ( # )" */, 40);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &strid, line, 80);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &j, line, 80);
 
         _SpiceLib.WRITLN(line, 80, &unit);
 
@@ -1023,25 +1023,25 @@ public unsafe partial class TestUtil
         // A blank line separates the clock attributes from the
         // partition data.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Write the partition start data; one value only per line.
         //
         if ((nparts_value < 1) || (nparts_value > mxpart))
         {
-            _SpiceLib.SETMSG(_text + 199816 /* "SCLK partition count for file # must be in range 1 : # but was #." */, 65);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, mxpart));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nparts);
+            _SpiceLib.SETMSG(__text + 199816 /* "SCLK partition count for file # must be in range 1 : # but was #." */, 65);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, mxpart));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nparts);
             nparts_value = *nparts;
-            _SpiceLib.SIGERR(_text + 199888 /* "SPICE(BADPARTITIONCOUNT)" */, 24);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SIGERR(__text + 199888 /* "SPICE(BADPARTITIONCOUNT)" */, 24);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        int _last10 = nparts_value;
-        for (i = 1; i <= _last10; i += 1)
+        int __last10 = nparts_value;
+        for (i = 1; i <= __last10; i += 1)
         {
             //
             // Partition start readouts must be at least zero
@@ -1050,13 +1050,13 @@ public unsafe partial class TestUtil
             //
             if ((pstart[i - 1] < 0.0) || (pstart[i - 1] >= pstop[i - 1]))
             {
-                _SpiceLib.SETMSG(_text + 199920 /* "SCLK partition start # for file # must be in range 0 : # but was #." */, 67);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, Arg(&_d1, pstop[i - 1] - 1));
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstart[i - 1]);
-                _SpiceLib.SIGERR(_text + 199992 /* "SPICE(BADPARTITIONSTART)" */, 24);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 199920 /* "SCLK partition start # for file # must be in range 0 : # but was #." */, 67);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, Arg(&__d1, pstop[i - 1] - 1));
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstart[i - 1]);
+                _SpiceLib.SIGERR(__text + 199992 /* "SPICE(BADPARTITIONSTART)" */, 24);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
 
@@ -1065,18 +1065,18 @@ public unsafe partial class TestUtil
             //
             if (pstart[i - 1] != Math.Round(pstart[i - 1], MidpointRounding.AwayFromZero))
             {
-                _SpiceLib.SETMSG(_text + 200024 /* "SCLK partition start # for file # must be integral but was #." */, 61);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstart[i - 1]);
-                _SpiceLib.SIGERR(_text + 199992 /* "SPICE(BADPARTITIONSTART)" */, 24);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 200024 /* "SCLK partition start # for file # must be integral but was #." */, 61);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstart[i - 1]);
+                _SpiceLib.SIGERR(__text + 199992 /* "SPICE(BADPARTITIONSTART)" */, 24);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
         }
 
-        Assign(line, 80, _text + 200088 /* "   SCLK_PARTITION_START_#        = ( #" */, 38);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &strid, line, 80);
+        Assign(line, 80, __text + 200088 /* "   SCLK_PARTITION_START_#        = ( #" */, 38);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &strid, line, 80);
 
         //
         // Record the value start index in the line.
@@ -1088,31 +1088,31 @@ public unsafe partial class TestUtil
         // because the SPICE formatting routines can't handle 16
         // significant digits.
         //
-        var _writer1 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
-        _writer1.Write(pstart[0]);
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+        __writer1.Write(pstart[0]);
+        iostat = __writer1.End();
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 200128 /* "SCLK partition start # for file # could not be formatted; value = #; IOSTAT = #." */, 80);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstart[0]);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 200216 /* "SPICE(WRITEERROR)" */, 17);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 200128 /* "SCLK partition start # for file # could not be formatted; value = #; IOSTAT = #." */, 80);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstart[0]);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 200216 /* "SPICE(WRITEERROR)" */, 17);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        _SpiceLib.REPMC(line, 80, _text + 240 /* "#" */, 1, numstr, 80, line, 80);
+        _SpiceLib.REPMC(line, 80, __text + 240 /* "#" */, 1, numstr, 80, line, 80);
 
         if (nparts_value > 1)
         {
-            _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), line, 80);
+            _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), line, 80);
         }
         else
         {
-            _SpiceLib.SUFFIX(_text + 198272 /* ")" */, 1, Arg(&_i1, 1), line, 80);
+            _SpiceLib.SUFFIX(__text + 198272 /* ")" */, 1, Arg(&__i1, 1), line, 80);
         }
 
         _SpiceLib.WRITLN(line, 80, &unit);
@@ -1122,68 +1122,68 @@ public unsafe partial class TestUtil
             //
             // Write the rest of the partitions.
             //
-            int _last11 = nparts_value - 1;
-            for (i = 2; i <= _last11; i += 1)
+            int __last11 = nparts_value - 1;
+            for (i = 2; i <= __last11; i += 1)
             {
-                var _writer2 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
-                _writer2.Write(pstart[i - 1]);
-                iostat = _writer2.End();
+                var __writer2 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+                __writer2.Write(pstart[i - 1]);
+                iostat = __writer2.End();
 
                 if (iostat != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 200128 /* "SCLK partition start # for file # could not be formatted; value = #; IOSTAT = #." */, 80);
-                    _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                    _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                    _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstart[i - 1]);
-                    _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 200216 /* "SPICE(WRITEERROR)" */, 17);
-                    _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                    _SpiceLib.SETMSG(__text + 200128 /* "SCLK partition start # for file # could not be formatted; value = #; IOSTAT = #." */, 80);
+                    _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                    _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                    _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstart[i - 1]);
+                    _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                    _SpiceLib.SIGERR(__text + 200216 /* "SPICE(WRITEERROR)" */, 17);
+                    _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                     return;
                 }
 
                 _SpiceLib.LJUST(numstr, 80, numstr, 80);
 
-                Assign(line, 80, _text + 248 /* " " */, 1);
+                Assign(line, 80, __text + 248 /* " " */, 1);
                 Assign(line + start - 1, 80 - start + 1, numstr, 80);
 
-                _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), line, 80);
+                _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), line, 80);
 
                 _SpiceLib.WRITLN(line, 80, &unit);
             }
 
-            var _writer3 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
-            _writer3.Write(pstart[nparts_value - 1]);
-            iostat = _writer3.End();
+            var __writer3 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+            __writer3.Write(pstart[nparts_value - 1]);
+            iostat = __writer3.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 200128 /* "SCLK partition start # for file # could not be formatted; value = #; IOSTAT = #." */, 80);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstart[i - 1]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 200216 /* "SPICE(WRITEERROR)" */, 17);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 200128 /* "SCLK partition start # for file # could not be formatted; value = #; IOSTAT = #." */, 80);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstart[i - 1]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 200216 /* "SPICE(WRITEERROR)" */, 17);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
 
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
 
-            Assign(line, 80, _text + 248 /* " " */, 1);
+            Assign(line, 80, __text + 248 /* " " */, 1);
             Assign(line + start - 1, 80 - start + 1, numstr, 80);
 
-            _SpiceLib.SUFFIX(_text + 198272 /* ")" */, 1, Arg(&_i1, 1), line, 80);
+            _SpiceLib.SUFFIX(__text + 198272 /* ")" */, 1, Arg(&__i1, 1), line, 80);
 
             _SpiceLib.WRITLN(line, 80, &unit);
         }
 
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Write the partition stop data; one value only per line.
         //
-        int _last12 = nparts_value;
-        for (i = 1; i <= _last12; i += 1)
+        int __last12 = nparts_value;
+        for (i = 1; i <= __last12; i += 1)
         {
             //
             // Partition stop readouts must be strictly greater than the
@@ -1192,14 +1192,14 @@ public unsafe partial class TestUtil
             //
             if (pstop[i - 1] > prodm)
             {
-                _SpiceLib.SETMSG(_text + 200240 /* "SCLK partition stop # for file # must be in range # : # but was #." */, 66);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstart[i - 1]);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &prodm);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstop[i - 1]);
-                _SpiceLib.SIGERR(_text + 200312 /* "SPICE(BADPARTITIONSTOP)" */, 23);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 200240 /* "SCLK partition stop # for file # must be in range # : # but was #." */, 66);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstart[i - 1]);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &prodm);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstop[i - 1]);
+                _SpiceLib.SIGERR(__text + 200312 /* "SPICE(BADPARTITIONSTOP)" */, 23);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
 
@@ -1208,18 +1208,18 @@ public unsafe partial class TestUtil
             //
             if (pstop[i - 1] != Math.Round(pstop[i - 1], MidpointRounding.AwayFromZero))
             {
-                _SpiceLib.SETMSG(_text + 200336 /* "SCLK partition stop # for file # must be integral but was #." */, 60);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstop[i - 1]);
-                _SpiceLib.SIGERR(_text + 200312 /* "SPICE(BADPARTITIONSTOP)" */, 23);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 200336 /* "SCLK partition stop # for file # must be integral but was #." */, 60);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstop[i - 1]);
+                _SpiceLib.SIGERR(__text + 200312 /* "SPICE(BADPARTITIONSTOP)" */, 23);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
         }
 
-        Assign(line, 80, _text + 200400 /* "   SCLK_PARTITION_END_#          = ( #" */, 38);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &strid, line, 80);
+        Assign(line, 80, __text + 200400 /* "   SCLK_PARTITION_END_#          = ( #" */, 38);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &strid, line, 80);
 
         //
         // Record the value start index in the line.
@@ -1231,31 +1231,31 @@ public unsafe partial class TestUtil
         // because the SPICE formatting routines can't handle 16
         // significant digits.
         //
-        var _writer4 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
-        _writer4.Write(pstop[0]);
-        iostat = _writer4.End();
+        var __writer4 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+        __writer4.Write(pstop[0]);
+        iostat = __writer4.End();
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 200440 /* "SCLK partition stop # for file # could not be formatted; value = #; IOSTAT = #." */, 79);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstop[0]);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 200216 /* "SPICE(WRITEERROR)" */, 17);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 200440 /* "SCLK partition stop # for file # could not be formatted; value = #; IOSTAT = #." */, 79);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstop[0]);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 200216 /* "SPICE(WRITEERROR)" */, 17);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        _SpiceLib.REPMC(line, 80, _text + 240 /* "#" */, 1, numstr, 80, line, 80);
+        _SpiceLib.REPMC(line, 80, __text + 240 /* "#" */, 1, numstr, 80, line, 80);
 
         if (nparts_value > 1)
         {
-            _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), line, 80);
+            _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), line, 80);
         }
         else
         {
-            _SpiceLib.SUFFIX(_text + 198272 /* ")" */, 1, Arg(&_i1, 1), line, 80);
+            _SpiceLib.SUFFIX(__text + 198272 /* ")" */, 1, Arg(&__i1, 1), line, 80);
         }
 
         _SpiceLib.WRITLN(line, 80, &unit);
@@ -1265,62 +1265,62 @@ public unsafe partial class TestUtil
             //
             // Write the rest of the partitions.
             //
-            int _last13 = nparts_value - 1;
-            for (i = 2; i <= _last13; i += 1)
+            int __last13 = nparts_value - 1;
+            for (i = 2; i <= __last13; i += 1)
             {
-                var _writer5 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
-                _writer5.Write(pstop[i - 1]);
-                iostat = _writer5.End();
+                var __writer5 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+                __writer5.Write(pstop[i - 1]);
+                iostat = __writer5.End();
 
                 if (iostat != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 200440 /* "SCLK partition stop # for file # could not be formatted; value = #; IOSTAT = #." */, 79);
-                    _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                    _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                    _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstop[i - 1]);
-                    _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 200216 /* "SPICE(WRITEERROR)" */, 17);
-                    _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                    _SpiceLib.SETMSG(__text + 200440 /* "SCLK partition stop # for file # could not be formatted; value = #; IOSTAT = #." */, 79);
+                    _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                    _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                    _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstop[i - 1]);
+                    _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                    _SpiceLib.SIGERR(__text + 200216 /* "SPICE(WRITEERROR)" */, 17);
+                    _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                     return;
                 }
 
                 _SpiceLib.LJUST(numstr, 80, numstr, 80);
 
-                Assign(line, 80, _text + 248 /* " " */, 1);
+                Assign(line, 80, __text + 248 /* " " */, 1);
                 Assign(line + start - 1, 80 - start + 1, numstr, 80);
 
-                _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), line, 80);
+                _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), line, 80);
 
                 _SpiceLib.WRITLN(line, 80, &unit);
             }
 
-            var _writer6 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
-            _writer6.Write(pstop[nparts_value - 1]);
-            iostat = _writer6.End();
+            var __writer6 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+            __writer6.Write(pstop[nparts_value - 1]);
+            iostat = __writer6.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 200440 /* "SCLK partition stop # for file # could not be formatted; value = #; IOSTAT = #." */, 79);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &pstop[i - 1]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 200216 /* "SPICE(WRITEERROR)" */, 17);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 200440 /* "SCLK partition stop # for file # could not be formatted; value = #; IOSTAT = #." */, 79);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &pstop[i - 1]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 200216 /* "SPICE(WRITEERROR)" */, 17);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
 
             _SpiceLib.LJUST(numstr, 80, numstr, 80);
 
-            Assign(line, 80, _text + 248 /* " " */, 1);
+            Assign(line, 80, __text + 248 /* " " */, 1);
             Assign(line + start - 1, 80 - start + 1, numstr, 80);
 
-            _SpiceLib.SUFFIX(_text + 198272 /* ")" */, 1, Arg(&_i1, 1), line, 80);
+            _SpiceLib.SUFFIX(__text + 198272 /* ")" */, 1, Arg(&__i1, 1), line, 80);
 
             _SpiceLib.WRITLN(line, 80, &unit);
         }
 
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Prepare to write the coefficients.
@@ -1330,13 +1330,13 @@ public unsafe partial class TestUtil
         //
         if ((ncoeff_value < 1) || (ncoeff_value > mxcoef))
         {
-            _SpiceLib.SETMSG(_text + 200520 /* "SCLK coefficient record count for file # must be in range 1 : # but was #." */, 74);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, mxcoef));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, ncoeff);
+            _SpiceLib.SETMSG(__text + 200520 /* "SCLK coefficient record count for file # must be in range 1 : # but was #." */, 74);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, mxcoef));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, ncoeff);
             ncoeff_value = *ncoeff;
-            _SpiceLib.SIGERR(_text + 200600 /* "SPICE(BADRECORDCOUNT)" */, 21);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SIGERR(__text + 200600 /* "SPICE(BADRECORDCOUNT)" */, 21);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
@@ -1346,27 +1346,27 @@ public unsafe partial class TestUtil
         //
         if (coeffs[0] < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 200624 /* "First tick coefficient  for file # must be non-negative but was #." */, 66);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[0]);
-            _SpiceLib.SIGERR(_text + 200696 /* "SPICE(NEGATIVETICK)" */, 19);
-            _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+            _SpiceLib.SETMSG(__text + 200624 /* "First tick coefficient  for file # must be non-negative but was #." */, 66);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[0]);
+            _SpiceLib.SIGERR(__text + 200696 /* "SPICE(NEGATIVETICK)" */, 19);
+            _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
             return;
         }
 
-        int _last14 = ncoeff_value;
-        for (i = 2; i <= _last14; i += 1)
+        int __last14 = ncoeff_value;
+        for (i = 2; i <= __last14; i += 1)
         {
             if (coeffs[i * 3 - 3] <= coeffs[(i - 1) * 3 - 3])
             {
-                _SpiceLib.SETMSG(_text + 200720 /* "In file #, tick coefficient # at index # must be strictly less than coefficient # at index # but was not. " */, 106);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[(i - 1) * 3 - 3]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, i - 1));
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[i * 3 - 3]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 200832 /* "SPICE(TICKSOUTOFORDER)" */, 22);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 200720 /* "In file #, tick coefficient # at index # must be strictly less than coefficient # at index # but was not. " */, 106);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[(i - 1) * 3 - 3]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, i - 1));
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[i * 3 - 3]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.SIGERR(__text + 200832 /* "SPICE(TICKSOUTOFORDER)" */, 22);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
         }
@@ -1374,19 +1374,19 @@ public unsafe partial class TestUtil
         //
         // The parallel time system values must be strictly increasing.
         //
-        int _last15 = ncoeff_value;
-        for (i = 2; i <= _last15; i += 1)
+        int __last15 = ncoeff_value;
+        for (i = 2; i <= __last15; i += 1)
         {
             if (coeffs[i * 3 - 2] <= coeffs[(i - 1) * 3 - 2])
             {
-                _SpiceLib.SETMSG(_text + 200856 /* "In file #, parallel time coefficient # at index # must be strictly less than coefficient # at index # but was not. " */, 115);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[(i - 1) * 3 - 2]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, i - 1));
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[i * 3 - 2]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 200976 /* "SPICE(TIMESOUTOFORDER)" */, 22);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 200856 /* "In file #, parallel time coefficient # at index # must be strictly less than coefficient # at index # but was not. " */, 115);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[(i - 1) * 3 - 2]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, i - 1));
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[i * 3 - 2]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.SIGERR(__text + 200976 /* "SPICE(TIMESOUTOFORDER)" */, 22);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
         }
@@ -1394,17 +1394,17 @@ public unsafe partial class TestUtil
         //
         // The SCLK rate values must be strictly positive.
         //
-        int _last16 = ncoeff_value;
-        for (i = 1; i <= _last16; i += 1)
+        int __last16 = ncoeff_value;
+        for (i = 1; i <= __last16; i += 1)
         {
             if (coeffs[i * 3 - 1] <= 0.0)
             {
-                _SpiceLib.SETMSG(_text + 201000 /* "In file #, SCLK rate coefficient # at index # must be strictly positive but was not. " */, 85);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[(i - 1) * 3 - 1]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 201088 /* "SPICE(NONPOSITIVERATE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 201000 /* "In file #, SCLK rate coefficient # at index # must be strictly positive but was not. " */, 85);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[(i - 1) * 3 - 1]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.SIGERR(__text + 201088 /* "SPICE(NONPOSITIVERATE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
         }
@@ -1413,61 +1413,61 @@ public unsafe partial class TestUtil
         // Write the coefficient data; three values per line.
         // The first line contains no data.
         //
-        Assign(line, 80, _text + 201112 /* "   SCLK01_COEFFICIENTS_#         = (" */, 36);
-        _SpiceLib.REPMI(line, 80, _text + 240 /* "#" */, 1, &strid, line, 80);
+        Assign(line, 80, __text + 201112 /* "   SCLK01_COEFFICIENTS_#         = (" */, 36);
+        _SpiceLib.REPMI(line, 80, __text + 240 /* "#" */, 1, &strid, line, 80);
 
         _SpiceLib.WRITLN(line, 80, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-        int _last17 = ncoeff_value;
-        for (i = 1; i <= _last17; i += 1)
+        int __last17 = ncoeff_value;
+        for (i = 1; i <= __last17; i += 1)
         {
             //
             // We must format coefficients using a Fortran internal write
             // because the SPICE formatting routines can't handle 16
             // significant digits.
             //
-            var _writer7 = _io.BeginFormattedWrite(line, 80, 1, "(3X,F20.1,2E26.16)"u8);
+            var __writer7 = _io.BeginFormattedWrite(line, 80, 1, "(3X,F20.1,2E26.16)"u8);
             for (j = 1; j <= 3; j += 1)
             {
-                _writer7.Write(coeffs[j + i * 3 - 4]);
+                __writer7.Write(coeffs[j + i * 3 - 4]);
             }
-            iostat = _writer7.End();
+            iostat = __writer7.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 201152 /* "Coefficient record # for file # could not be formatted; values = # # #; IOSTAT = #." */, 83);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fname, fname_len);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[i * 3 - 3]);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[i * 3 - 2]);
-                _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &coeffs[i * 3 - 1]);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 200216 /* "SPICE(WRITEERROR)" */, 17);
-                _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+                _SpiceLib.SETMSG(__text + 201152 /* "Coefficient record # for file # could not be formatted; values = # # #; IOSTAT = #." */, 83);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fname, fname_len);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[i * 3 - 3]);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[i * 3 - 2]);
+                _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &coeffs[i * 3 - 1]);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 200216 /* "SPICE(WRITEERROR)" */, 17);
+                _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
                 return;
             }
 
             _SpiceLib.WRITLN(line, 80, &unit);
         }
 
-        Assign(line, 80, _text + 201240 /* "   )" */, 4);
+        Assign(line, 80, __text + 201240 /* "   )" */, 4);
 
         _SpiceLib.WRITLN(line, 80, &unit);
 
         //
         // Write a final "begintext" marker.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
-        _SpiceLib.WRITLN(BEGTXT(_s1, 80), 80, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(BEGTXT(__s1, 80), 80, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Finish the file.
         //
         _io.Require(_io.Close(ProgramUnits.T_WCLK01.Value, unit));
 
-        _SpiceLib.CHKOUT(_text + 198424 /* "T_WCLK01" */, 8);
+        _SpiceLib.CHKOUT(__text + 198424 /* "T_WCLK01" */, 8);
         return;
     }
 
@@ -1475,14 +1475,14 @@ public unsafe partial class TestUtil
     private void _T_WCLK01_scoped(byte* fname, int fname_len, byte* coms, int coms_len, int* clkid, byte* kerid, int kerid_len, byte* timsys, int timsys_len, int* nfield, double* moduli, double* offset, byte* delim, int delim_len, int* nparts, double* pstart, double* pstop, int* ncoeff, double* coeffs)
     {
         // T_WCLK01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_WCLK01_core(fname, fname_len, coms, coms_len, clkid, kerid, kerid_len, timsys, timsys_len, nfield, moduli, offset, delim, delim_len, nparts, pstart, pstop, ncoeff, coeffs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -150,7 +150,7 @@ public unsafe partial class Support
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zznsppok = 0;
         int id = 0;
 
@@ -170,11 +170,11 @@ public unsafe partial class Support
         //
         if (id == 0)
         {
-            _SpiceLib.CHKIN(_text + 61088 /* "ZZNSPPOK" */, 8);
-            _SpiceLib.SETMSG(_text + 61104 /* "$ is an unrecognized port." */, 26);
-            _SpiceLib.ERRCH(_text + 34840 /* "$" */, 1, port, port_len);
-            _SpiceLib.SIGERR(_text + 61136 /* "NSPIO(UNKNOWNPORT)" */, 18);
-            _SpiceLib.CHKOUT(_text + 61088 /* "ZZNSPPOK" */, 8);
+            _SpiceLib.CHKIN(__text + 61088 /* "ZZNSPPOK" */, 8);
+            _SpiceLib.SETMSG(__text + 61104 /* "$ is an unrecognized port." */, 26);
+            _SpiceLib.ERRCH(__text + 34840 /* "$" */, 1, port, port_len);
+            _SpiceLib.SIGERR(__text + 61136 /* "NSPIO(UNKNOWNPORT)" */, 18);
+            _SpiceLib.CHKOUT(__text + 61088 /* "ZZNSPPOK" */, 8);
         }
 
         return zznsppok;

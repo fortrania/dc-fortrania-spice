@@ -33,21 +33,21 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFTFOV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(801232);
-        byte* abcors = _state + 200;
-        byte* instrs = _state + 272;
-        Assign(abcors, 5, _text + 5248 /* "NONE" */, 4);
-        Assign(abcors + 5, 5, _text + 141656 /* "CN" */, 2);
-        Assign(abcors + 10, 5, _text + 141672 /* "XCN" */, 3);
-        Assign(abcors + 15, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(abcors + 20, 5, _text + 141680 /* "XCN+S" */, 5);
-        Assign(instrs, 36, _text + 178568 /* "ALPHA_CIRCLE_NONE" */, 17);
-        Assign(instrs + 36, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(instrs + 72, 36, _text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
-        Assign(instrs + 108, 36, _text + 178640 /* "ALPHA_DIAMOND_NONE" */, 18);
-        _state_F_GFTFOV = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(801232);
+        byte* abcors = __state + 200;
+        byte* instrs = __state + 272;
+        Assign(abcors, 5, __text + 5248 /* "NONE" */, 4);
+        Assign(abcors + 5, 5, __text + 141656 /* "CN" */, 2);
+        Assign(abcors + 10, 5, __text + 141672 /* "XCN" */, 3);
+        Assign(abcors + 15, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(abcors + 20, 5, __text + 141680 /* "XCN+S" */, 5);
+        Assign(instrs, 36, __text + 178568 /* "ALPHA_CIRCLE_NONE" */, 17);
+        Assign(instrs + 36, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(instrs + 72, 36, __text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
+        Assign(instrs + 108, 36, __text + 178640 /* "ALPHA_DIAMOND_NONE" */, 18);
+        _state_F_GFTFOV = __state;
+        return __state;
     }
 
     // $Procedure      F_GFTFOV ( Test GFTFOV )
@@ -198,64 +198,64 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 20000;
         const int maxvrt = 10000;
         const int ninst = 4;
         const int ncors = 5;
         const double timtol = 2E-06;
         const double cnvtol = 1E-06;
-        byte* _state = _state_F_GFTFOV;
-        if (_state == null)
+        byte* __state = _state_F_GFTFOV;
+        if (__state == null)
         {
-            _state = _load_F_GFTFOV();
+            __state = _load_F_GFTFOV();
         }
-        byte* abcorr = _state + 0;
-        byte* abcors = _state + 200;
-        byte* inst = _state + 232;
-        byte* instrs = _state + 272;
-        byte* kvname = _state + 416;
-        byte* newfrm = _state + 448;
-        byte* oldfrm = _state + 480;
-        byte* obsrvr = _state + 512;
-        byte* qname = _state + 552;
-        byte* target = _state + 592;
-        byte* tframe = _state + 632;
-        byte* title = _state + 664;
-        byte* tshape = _state + 864;
-        double* badbnd = (double*)(_state + 880);
-        double* badrad = (double*)(_state + 240880);
-        double* beg = (double*)(_state + 240904);
-        double* bsite = (double*)(_state + 240912);
-        double* cnfine = (double*)(_state + 240936);
-        double* delta = (double*)(_state + 400984);
-        double* end = (double*)(_state + 400992);
-        double* endpt = (double*)(_state + 401000);
-        double* fovbnd = (double*)(_state + 401016);
-        double* left = (double*)(_state + 641016);
-        double* radii = (double*)(_state + 641024);
-        double* raydir = (double*)(_state + 641048);
-        double* result = (double*)(_state + 641072);
-        double* right = (double*)(_state + 801120);
-        double* step = (double*)(_state + 801128);
-        double* svradi = (double*)(_state + 801136);
-        double* xtime = (double*)(_state + 801160);
-        int* han2 = (int*)(_state + 801168);
-        int* handle = (int*)(_state + 801172);
-        int* i = (int*)(_state + 801176);
-        int* ins = (int*)(_state + 801180);
-        int* instid = (int*)(_state + 801184);
-        int* n = (int*)(_state + 801188);
-        int* nc = (int*)(_state + 801192);
-        int* attblk = (int*)(_state + 801196);
-        int* found = (int*)(_state + 801220);
-        int* uselt = (int*)(_state + 801224);
-        int* xmit = (int*)(_state + 801228);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* abcors = __state + 200;
+        byte* inst = __state + 232;
+        byte* instrs = __state + 272;
+        byte* kvname = __state + 416;
+        byte* newfrm = __state + 448;
+        byte* oldfrm = __state + 480;
+        byte* obsrvr = __state + 512;
+        byte* qname = __state + 552;
+        byte* target = __state + 592;
+        byte* tframe = __state + 632;
+        byte* title = __state + 664;
+        byte* tshape = __state + 864;
+        double* badbnd = (double*)(__state + 880);
+        double* badrad = (double*)(__state + 240880);
+        double* beg = (double*)(__state + 240904);
+        double* bsite = (double*)(__state + 240912);
+        double* cnfine = (double*)(__state + 240936);
+        double* delta = (double*)(__state + 400984);
+        double* end = (double*)(__state + 400992);
+        double* endpt = (double*)(__state + 401000);
+        double* fovbnd = (double*)(__state + 401016);
+        double* left = (double*)(__state + 641016);
+        double* radii = (double*)(__state + 641024);
+        double* raydir = (double*)(__state + 641048);
+        double* result = (double*)(__state + 641072);
+        double* right = (double*)(__state + 801120);
+        double* step = (double*)(__state + 801128);
+        double* svradi = (double*)(__state + 801136);
+        double* xtime = (double*)(__state + 801160);
+        int* han2 = (int*)(__state + 801168);
+        int* handle = (int*)(__state + 801172);
+        int* i = (int*)(__state + 801176);
+        int* ins = (int*)(__state + 801180);
+        int* instid = (int*)(__state + 801184);
+        int* n = (int*)(__state + 801188);
+        int* nc = (int*)(__state + 801192);
+        int* attblk = (int*)(__state + 801196);
+        int* found = (int*)(__state + 801220);
+        int* uselt = (int*)(__state + 801224);
+        int* xmit = (int*)(__state + 801228);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         int i_value = *i;
@@ -275,7 +275,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TOPEN(_text + 232336 /* "F_GFTFOV" */, 8);
+        _TestUtil.TOPEN(__text + 232336 /* "F_GFTFOV" */, 8);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -314,7 +314,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -326,12 +326,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 217992 /* PCK = "zzgffvu.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 217992 /* PCK = "zzgffvu.tpc" */, 11, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 179400 /* SPK = "zzgffvu.bsp" */, 11, Arg(&__i1, 1), handle);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -339,7 +339,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -352,7 +352,7 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 1));
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -360,7 +360,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(__text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&__i1, 1), han2);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -377,7 +377,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -386,7 +386,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATIK(__text + 178728 /* NIK = "nat.ti" */, 6, __text + 178720 /* NSPK = "nat.bsp" */, 7, __text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -394,7 +394,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -433,7 +433,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 227800 /* "Bad step size" */, 13);
+        _TestUtil.TCASE(__text + 227800 /* "Bad step size" */, 13);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -442,18 +442,18 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 178776 /* "BET" */, 3);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 178776 /* "BET" */, 3);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 0.0;
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -484,7 +484,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 215632 /* "Result window too small" */, 23);
+        _TestUtil.TCASE(__text + 215632 /* "Result window too small" */, 23);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -493,18 +493,18 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 0), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 0), result);
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 300.0;
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218008 /* "SPICE(WINDOWTOOSMALL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218008 /* "SPICE(WINDOWTOOSMALL)" */, 21, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -528,8 +528,8 @@ public unsafe partial class TSpiceMain
         //
         // Restore window sizes.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // --- Case: ------------------------------------------------------
@@ -541,7 +541,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179416 /* "Bad observer or target name." */, 28);
+        _TestUtil.TCASE(__text + 179416 /* "Bad observer or target name." */, 28);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -550,15 +550,15 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 178776 /* "BET" */, 3);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 178776 /* "BET" */, 3);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -569,7 +569,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -578,10 +578,10 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 179456 /* "SN" */, 2);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 179456 /* "SN" */, 2);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -592,47 +592,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
-        delta_value = *delta;
-        i_value = *i;
-        ins_value = *ins;
-        n_value = *n;
-        nc_value = *nc;
-        uselt_value = *uselt;
-        xmit_value = *xmit;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *delta = delta_value;
-        *i = i_value;
-        *ins = ins_value;
-        *n = n_value;
-        *nc = nc_value;
-        *uselt = uselt_value;
-        *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179464 /* "Observer equals target" */, 22);
-        delta_value = *delta;
-        i_value = *i;
-        ins_value = *ins;
-        n_value = *n;
-        nc_value = *nc;
-        uselt_value = *uselt;
-        xmit_value = *xmit;
-
-        Assign(target, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-
-        _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
-
-        *delta = delta_value;
-        *i = i_value;
-        *ins = ins_value;
-        *n = n_value;
-        *nc = nc_value;
-        *uselt = uselt_value;
-        *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -651,7 +611,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179776 /* "Bad aberration correction for ellipsoid target." */, 47);
+        _TestUtil.TCASE(__text + 179464 /* "Observer equals target" */, 22);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -660,11 +620,8 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(abcorr, 200, _text + 141696 /* "XS" */, 2);
-
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -675,7 +632,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -694,7 +651,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179824 /* "Bad aberration correction for point target." */, 43);
+        _TestUtil.TCASE(__text + 179776 /* "Bad aberration correction for ellipsoid target." */, 47);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -703,11 +660,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(abcorr, 200, _text + 141688 /* "S" */, 1);
+        Assign(abcorr, 200, __text + 141696 /* "XS" */, 2);
 
-        Assign(tshape, 9, _text + 179872 /* "POINT" */, 5);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -718,7 +675,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -737,7 +694,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 178856 /* "Bad aberration correction for ray target." */, 41);
+        _TestUtil.TCASE(__text + 179824 /* "Bad aberration correction for point target." */, 43);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -746,11 +703,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
+        Assign(abcorr, 200, __text + 141688 /* "S" */, 1);
 
-        Assign(tshape, 9, _text + 179880 /* "Ray" */, 3);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 179872 /* "POINT" */, 5);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -761,7 +718,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -780,7 +737,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179520 /* "Bad shape specification." */, 24);
+        _TestUtil.TCASE(__text + 178856 /* "Bad aberration correction for ray target." */, 41);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -789,11 +746,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
+        Assign(abcorr, 200, __text + 141632 /* "LT+S" */, 4);
 
-        Assign(tshape, 9, _text + 179552 /* "Line" */, 4);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 179880 /* "Ray" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -804,7 +761,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179560 /* "SPICE(INVALIDSHAPE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -823,7 +780,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179608 /* "Bad reference frame TFRAME" */, 26);
+        _TestUtil.TCASE(__text + 179520 /* "Bad shape specification." */, 24);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -832,11 +789,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(tframe, 32, _text + 178816 /* "EME2000" */, 7);
+        Assign(abcorr, 200, __text + 141632 /* "LT+S" */, 4);
+
+        Assign(tshape, 9, __text + 179552 /* "Line" */, 4);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -847,7 +804,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179560 /* "SPICE(INVALIDSHAPE)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -866,7 +823,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179640 /* "Blank reference frame TFRAME for ellipsoidal target" */, 51);
+        _TestUtil.TCASE(__text + 179608 /* "Bad reference frame TFRAME" */, 26);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -875,11 +832,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(tframe, 32, _text + 1072 /* " " */, 1);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(tframe, 32, __text + 178816 /* "EME2000" */, 7);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -890,7 +847,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -909,7 +866,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179584 /* "Bad shape: ray." */, 15);
+        _TestUtil.TCASE(__text + 179640 /* "Blank reference frame TFRAME for ellipsoidal target" */, 51);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -918,11 +875,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 179600 /* "RAY" */, 3);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 200, _text + 141696 /* "XS" */, 2);
-        Assign(tframe, 32, _text + 1072 /* " " */, 1);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(tframe, 32, __text + 1072 /* " " */, 1);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -933,7 +890,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -952,7 +909,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179696 /* "Reference frame TFRAME not centered on target when TSHAPE requires it." */, 70);
+        _TestUtil.TCASE(__text + 179584 /* "Bad shape: ray." */, 15);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -961,10 +918,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 136856 /* "Mars" */, 4);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(tshape, 9, __text + 179600 /* "RAY" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 200, __text + 141696 /* "XS" */, 2);
+        Assign(tframe, 32, __text + 1072 /* " " */, 1);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -975,7 +933,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -994,7 +952,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 178824 /* "Non-existent reference frame." */, 29);
+        _TestUtil.TCASE(__text + 179696 /* "Reference frame TFRAME not centered on target when TSHAPE requires it." */, 70);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1003,10 +961,10 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(target, 36, _text + 179768 /* "beta" */, 4);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(tframe, 32, _text + 178816 /* "EME2000" */, 7);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 136856 /* "Mars" */, 4);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -1017,7 +975,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1036,7 +994,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179888 /* "No target radii in kernel pool" */, 30);
+        _TestUtil.TCASE(__text + 178824 /* "Non-existent reference frame." */, 29);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1045,15 +1003,13 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(target, 36, __text + 179768 /* "beta" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(tframe, 32, __text + 178816 /* "EME2000" */, 7);
 
-        *n = n_value;
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, svradi, found);
-        n_value = *n;
+        _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
+
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1061,7 +1017,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1070,7 +1026,9 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
+        //
+        // --- Case: ------------------------------------------------------
+        //
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1078,7 +1036,49 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TCASE(__text + 179888 /* "No target radii in kernel pool" */, 30);
+        delta_value = *delta;
+        i_value = *i;
+        ins_value = *ins;
+        n_value = *n;
+        nc_value = *nc;
+        uselt_value = *uselt;
+        xmit_value = *xmit;
+
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+
+        *n = n_value;
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, svradi, found);
+        n_value = *n;
+        *delta = delta_value;
+        *i = i_value;
+        *ins = ins_value;
+        *n = n_value;
+        *nc = nc_value;
+        *uselt = uselt_value;
+        *xmit = xmit_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        i_value = *i;
+        ins_value = *ins;
+        n_value = *n;
+        nc_value = *nc;
+        uselt_value = *uselt;
+        xmit_value = *xmit;
+
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
+        *delta = delta_value;
+        *i = i_value;
+        *ins = ins_value;
+        *n = n_value;
+        *nc = nc_value;
+        *uselt = uselt_value;
+        *xmit = xmit_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1096,7 +1096,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1108,7 +1108,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore all three radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), svradi);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), svradi);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1116,7 +1116,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1135,7 +1135,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179944 /* "Bad target radii count" */, 22);
+        _TestUtil.TCASE(__text + 179944 /* "Bad target radii count" */, 22);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1144,14 +1144,14 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         *n = n_value;
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, svradi, found);
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, svradi, found);
         n_value = *n;
         *delta = delta_value;
         *i = i_value;
@@ -1160,7 +1160,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1169,7 +1169,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 2), radii);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 2), radii);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1177,7 +1177,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1195,7 +1195,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1207,7 +1207,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore all three radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), svradi);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), svradi);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1215,7 +1215,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1234,7 +1234,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179968 /* "Bad target radii values" */, 23);
+        _TestUtil.TCASE(__text + 179968 /* "Bad target radii values" */, 23);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1243,14 +1243,14 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         *n = n_value;
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, svradi, found);
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, svradi, found);
         n_value = *n;
         *delta = delta_value;
         *i = i_value;
@@ -1259,7 +1259,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1268,9 +1268,9 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 2.0), badrad);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 2.0), badrad);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1278,44 +1278,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        i_value = *i;
-        ins_value = *ins;
-        n_value = *n;
-        nc_value = *nc;
-        uselt_value = *uselt;
-        xmit_value = *xmit;
-
-        _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
-
-        *delta = delta_value;
-        *i = i_value;
-        *ins = ins_value;
-        *n = n_value;
-        *nc = nc_value;
-        *uselt = uselt_value;
-        *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
-        delta_value = *delta;
-        i_value = *i;
-        ins_value = *ins;
-        n_value = *n;
-        nc_value = *nc;
-        uselt_value = *uselt;
-        xmit_value = *xmit;
-
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 2.0), badrad);
-
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
-        *delta = delta_value;
-        *i = i_value;
-        *ins = ins_value;
-        *n = n_value;
-        *nc = nc_value;
-        *uselt = uselt_value;
-        *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1333,7 +1296,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1342,9 +1305,9 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -2.0), badrad);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 2.0), badrad);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1352,26 +1315,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        delta_value = *delta;
-        i_value = *i;
-        ins_value = *ins;
-        n_value = *n;
-        nc_value = *nc;
-        uselt_value = *uselt;
-        xmit_value = *xmit;
-
-        *n = n_value;
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, radii, found);
-        n_value = *n;
-        *delta = delta_value;
-        *i = i_value;
-        *ins = ins_value;
-        *n = n_value;
-        *nc = nc_value;
-        *uselt = uselt_value;
-        *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1389,7 +1333,63 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        delta_value = *delta;
+        i_value = *i;
+        ins_value = *ins;
+        n_value = *n;
+        nc_value = *nc;
+        uselt_value = *uselt;
+        xmit_value = *xmit;
+
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -2.0), badrad);
+
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
+        *delta = delta_value;
+        *i = i_value;
+        *ins = ins_value;
+        *n = n_value;
+        *nc = nc_value;
+        *uselt = uselt_value;
+        *xmit = xmit_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        i_value = *i;
+        ins_value = *ins;
+        n_value = *n;
+        nc_value = *nc;
+        uselt_value = *uselt;
+        xmit_value = *xmit;
+
+        *n = n_value;
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, radii, found);
+        n_value = *n;
+        *delta = delta_value;
+        *i = i_value;
+        *ins = ins_value;
+        *n = n_value;
+        *nc = nc_value;
+        *uselt = uselt_value;
+        *xmit = xmit_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        delta_value = *delta;
+        i_value = *i;
+        ins_value = *ins;
+        n_value = *n;
+        nc_value = *nc;
+        uselt_value = *uselt;
+        xmit_value = *xmit;
+
+        _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
+
+        *delta = delta_value;
+        *i = i_value;
+        *ins = ins_value;
+        *n = n_value;
+        *nc = nc_value;
+        *uselt = uselt_value;
+        *xmit = xmit_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1401,7 +1401,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore all three radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), svradi);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), svradi);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1409,7 +1409,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1419,7 +1419,7 @@ public unsafe partial class TSpiceMain
         xmit_value = *xmit;
 
         *n = n_value;
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, radii, found);
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), n, radii, found);
         n_value = *n;
         *delta = delta_value;
         *i = i_value;
@@ -1428,7 +1428,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1447,7 +1447,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 178904 /* "No ID code for instrument." */, 26);
+        _TestUtil.TCASE(__text + 178904 /* "No ID code for instrument." */, 26);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1456,15 +1456,15 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(inst, 36, _text + 178936 /* "ALPHA_ELLIPSE" */, 13);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178936 /* "ALPHA_ELLIPSE" */, 13);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -1475,7 +1475,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1494,7 +1494,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 178952 /* "Instrument parameters missing from kernel pool." */, 47);
+        _TestUtil.TCASE(__text + 178952 /* "Instrument parameters missing from kernel pool." */, 47);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1503,7 +1503,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *delta = delta_value;
@@ -1513,7 +1513,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1528,7 +1528,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1537,8 +1537,8 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(kvname, 32, _text + 179000 /* "INS#_FOV_SHAPE" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179000 /* "INS#_FOV_SHAPE" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
         //
         // Delete the instrument shape from the kernel pool.
@@ -1551,7 +1551,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1560,14 +1560,14 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -1578,7 +1578,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1590,7 +1590,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the instrument shape value.
         //
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 179040 /* "ELLIPSE" */, 7);
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), __text + 179040 /* "ELLIPSE" */, 7);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -1598,7 +1598,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1617,7 +1617,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179048 /* "Degenerate FOV ellipse." */, 23);
+        _TestUtil.TCASE(__text + 179048 /* "Degenerate FOV ellipse." */, 23);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1626,7 +1626,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *delta = delta_value;
@@ -1636,7 +1636,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1651,7 +1651,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1663,11 +1663,11 @@ public unsafe partial class TSpiceMain
         //
         // Fetch the instrument boresight vector from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
         *n = n_value;
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, bsite, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, bsite, found);
         n_value = *n;
         *delta = delta_value;
         *i = i_value;
@@ -1676,7 +1676,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1688,11 +1688,11 @@ public unsafe partial class TSpiceMain
         //
         // Fetch the instrument boundary vectors from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
         *n = n_value;
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3 * maxvrt), n, fovbnd, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3 * maxvrt), n, fovbnd, found);
         n_value = *n;
         *delta = delta_value;
         *i = i_value;
@@ -1701,7 +1701,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1716,7 +1716,7 @@ public unsafe partial class TSpiceMain
         *n = n_value;
         _SpiceLib.MOVED(fovbnd, n, badbnd);
         n_value = *n;
-        _SpiceLib.MOVED(bsite, Arg(&_i1, 3), &badbnd[0]);
+        _SpiceLib.MOVED(bsite, Arg(&__i1, 3), &badbnd[0]);
 
         *n = n_value;
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
@@ -1728,7 +1728,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1737,14 +1737,14 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -1755,7 +1755,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1768,8 +1768,8 @@ public unsafe partial class TSpiceMain
         // Restore the first boundary vector and set the second
         // equal to the boresight vector.
         //
-        _SpiceLib.MOVED(&fovbnd[0], Arg(&_i1, 3), &badbnd[0]);
-        _SpiceLib.MOVED(bsite, Arg(&_i1, 3), &badbnd[3]);
+        _SpiceLib.MOVED(&fovbnd[0], Arg(&__i1, 3), &badbnd[0]);
+        _SpiceLib.MOVED(bsite, Arg(&__i1, 3), &badbnd[3]);
 
         *n = n_value;
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
@@ -1781,7 +1781,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1790,14 +1790,14 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -1808,7 +1808,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1830,7 +1830,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1849,7 +1849,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179112 /* "FOV boundary vector has excessive angular separation from boresight." */, 68);
+        _TestUtil.TCASE(__text + 179112 /* "FOV boundary vector has excessive angular separation from boresight." */, 68);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1858,7 +1858,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(inst, 36, _text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
+        Assign(inst, 36, __text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *delta = delta_value;
@@ -1868,7 +1868,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1883,7 +1883,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1895,11 +1895,11 @@ public unsafe partial class TSpiceMain
         //
         // Fetch the instrument boresight vector from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
         *n = n_value;
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, bsite, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, bsite, found);
         n_value = *n;
         *delta = delta_value;
         *i = i_value;
@@ -1908,7 +1908,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1920,11 +1920,11 @@ public unsafe partial class TSpiceMain
         //
         // Fetch the instrument boundary vectors from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
         *n = n_value;
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3 * maxvrt), n, fovbnd, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3 * maxvrt), n, fovbnd, found);
         n_value = *n;
         *delta = delta_value;
         *i = i_value;
@@ -1933,7 +1933,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1961,7 +1961,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -1970,14 +1970,14 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -1988,7 +1988,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179184 /* "SPICE(FACENOTFOUND)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179184 /* "SPICE(FACENOTFOUND)" */, 19, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2010,7 +2010,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2029,7 +2029,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179992 /* "No target orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 179992 /* "No target orientation data available" */, 36);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2044,7 +2044,7 @@ public unsafe partial class TSpiceMain
         // At this point, we need an actual, non-empty confinement
         // window.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.SPD()), cnfine);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -2052,7 +2052,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2061,12 +2061,12 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(tframe, 32, _text + 179304 /* "ITRF93" */, 6);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(tframe, 32, __text + 179304 /* "ITRF93" */, 6);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -2077,7 +2077,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2096,7 +2096,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 180032 /* "No target ephemeris data available" */, 34);
+        _TestUtil.TCASE(__text + 180032 /* "No target ephemeris data available" */, 34);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2108,7 +2108,7 @@ public unsafe partial class TSpiceMain
         //
         // This error is detected post-initialization.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.SPD()), cnfine);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -2116,7 +2116,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2125,11 +2125,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(tframe, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(tframe, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -2140,7 +2140,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2159,7 +2159,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 179208 /* "No observer ephemeris data available" */, 36);
+        _TestUtil.TCASE(__text + 179208 /* "No observer ephemeris data available" */, 36);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2171,7 +2171,7 @@ public unsafe partial class TSpiceMain
         //
         // This error is detected post-initialization.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.SPD()), cnfine);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -2179,7 +2179,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2188,11 +2188,11 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(tframe, 32, _text + 179248 /* "IAU_SUN" */, 7);
-        Assign(obsrvr, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(tframe, 32, __text + 179248 /* "IAU_SUN" */, 7);
+        Assign(obsrvr, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -2203,7 +2203,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2222,7 +2222,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 180088 /* "No TFRAME orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 180088 /* "No TFRAME orientation data available" */, 36);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2234,7 +2234,7 @@ public unsafe partial class TSpiceMain
         //
         // This error is detected post-initialization.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.SPD()), cnfine);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -2242,7 +2242,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2251,10 +2251,10 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(tshape, 9, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(tframe, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(tshape, 9, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(tframe, 32, __text + 179304 /* "ITRF93" */, 6);
 
         _SpiceLib.GFTFOV(inst, 36, target, 36, tshape, 9, tframe, 32, abcorr, 200, obsrvr, 36, step, cnfine, result);
 
@@ -2265,7 +2265,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -2309,18 +2309,18 @@ public unsafe partial class TSpiceMain
         //
         // Initialize inputs for the search.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
 
         //
         // Use a 3-day span that covers 3 events.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, -(0.5 * _SpiceLib.SPD())), Arg(&_d2, 2.5 * _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(0.5 * _SpiceLib.SPD())), Arg(&__d2, 2.5 * _SpiceLib.SPD()), cnfine);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 300.0;
 
         for (ins_value = 1; ins_value <= ninst; ins_value += 1)
@@ -2343,7 +2343,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -2375,7 +2375,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2391,7 +2391,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKSL(_text + 232352 /* "INSTID found" */, 12, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 232352 /* "INSTID found" */, 12, found, Arg(&__i1, 1), ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2400,9 +2400,9 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(kvname, 32, _text + 232368 /* "INS#_FOV_FRAME" */, 14);
+                    Assign(kvname, 32, __text + 232368 /* "INS#_FOV_FRAME" */, 14);
 
-                    _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+                    _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2410,7 +2410,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2420,7 +2420,7 @@ public unsafe partial class TSpiceMain
                     xmit_value = *xmit;
 
                     *n = n_value;
-                    _SpiceLib.GCPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, oldfrm, 32, found);
+                    _SpiceLib.GCPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, oldfrm, 32, found);
                     n_value = *n;
                     *delta = delta_value;
                     *i = i_value;
@@ -2429,7 +2429,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2445,7 +2445,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKSL(_text + 232384 /* "frame found" */, 11, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 232384 /* "frame found" */, 11, found, Arg(&__i1, 1), ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2456,7 +2456,7 @@ public unsafe partial class TSpiceMain
 
                     Assign(newfrm, 32, oldfrm, 32);
 
-                    _SpiceLib.SUFFIX(_text + 232400 /* "_#" */, 2, Arg(&_i1, 0), newfrm, 32);
+                    _SpiceLib.SUFFIX(__text + 232400 /* "_#" */, 2, Arg(&__i1, 0), newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2464,7 +2464,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2477,7 +2477,7 @@ public unsafe partial class TSpiceMain
                     // Substitute the aberration correction flag into
                     // the frame name.
                     //
-                    _SpiceLib.REPMC(newfrm, 32, _text + 1000 /* "#" */, 1, abcorr, 200, newfrm, 32);
+                    _SpiceLib.REPMC(newfrm, 32, __text + 1000 /* "#" */, 1, abcorr, 200, newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2485,7 +2485,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2501,7 +2501,7 @@ public unsafe partial class TSpiceMain
                     //
                     // We must remove the '+' symbol from the name.
                     //
-                    _SpiceLib.CMPRSS(_text + 124112 /* "+" */, 1, Arg(&_i1, 0), newfrm, 32, newfrm, 32);
+                    _SpiceLib.CMPRSS(__text + 124112 /* "+" */, 1, Arg(&__i1, 0), newfrm, 32, newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2509,7 +2509,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2522,7 +2522,7 @@ public unsafe partial class TSpiceMain
                     // Insert the new instrument frame association into
                     // the kernel pool.
                     //
-                    _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), newfrm, 32);
+                    _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2530,7 +2530,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2551,13 +2551,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Set up the TCASE call.
                 //
-                Assign(title, 200, _text + 180128 /* "Target #; target shape #; Inst. #; #; inst frame #" */, 50);
+                Assign(title, 200, __text + 180128 /* "Target #; target shape #; Inst. #; #; inst frame #" */, 50);
 
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, tshape, 9, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, inst, 36, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, newfrm, 32, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, target, 36, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, tshape, 9, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, inst, 36, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, newfrm, 32, title, 200);
                 *delta = delta_value;
                 *i = i_value;
                 *ins = ins_value;
@@ -2565,7 +2565,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -2601,7 +2601,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -2622,7 +2622,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -2633,8 +2633,8 @@ public unsafe partial class TSpiceMain
 
                 if (n_value > 0)
                 {
-                    int _last3 = n_value;
-                    for (i_value = 1; i_value <= _last3; i_value += 1)
+                    int __last3 = n_value;
+                    for (i_value = 1; i_value <= __last3; i_value += 1)
                     {
                         *i = i_value;
                         _SpiceLib.WNFETD(result, i, &endpt[0], &endpt[1]);
@@ -2646,7 +2646,7 @@ public unsafe partial class TSpiceMain
                         *nc = nc_value;
                         *uselt = uselt_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         i_value = *i;
                         ins_value = *ins;
@@ -2681,9 +2681,9 @@ public unsafe partial class TSpiceMain
                             delta_value = 0.0;
                         }
 
-                        Assign(qname, 40, _text + 218136 /* "Start time @" */, 12);
+                        Assign(qname, 40, __text + 218136 /* "Start time @" */, 12);
                         *i = i_value;
-                        _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                        _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                         i_value = *i;
 
                         *xtime = (i_value - 1) * _SpiceLib.SPD() + delta_value;
@@ -2695,7 +2695,7 @@ public unsafe partial class TSpiceMain
                         *nc = nc_value;
                         *uselt = uselt_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(qname, 40, &endpt[0], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                        _TestUtil.CHCKSD(qname, 40, &endpt[0], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                         delta_value = *delta;
                         i_value = *i;
                         ins_value = *ins;
@@ -2704,9 +2704,9 @@ public unsafe partial class TSpiceMain
                         uselt_value = *uselt;
                         xmit_value = *xmit;
 
-                        Assign(qname, 40, _text + 218152 /* "Stop time @" */, 11);
+                        Assign(qname, 40, __text + 218152 /* "Stop time @" */, 11);
                         *i = i_value;
-                        _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                        _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                         i_value = *i;
 
                         *xtime = (i_value - 1) * _SpiceLib.SPD() + 600.0 + delta_value;
@@ -2718,7 +2718,7 @@ public unsafe partial class TSpiceMain
                         *nc = nc_value;
                         *uselt = uselt_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(qname, 40, &endpt[1], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                        _TestUtil.CHCKSD(qname, 40, &endpt[1], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                         delta_value = *delta;
                         i_value = *i;
                         ins_value = *ins;
@@ -2743,7 +2743,7 @@ public unsafe partial class TSpiceMain
                     // Restore the old instrument frame association in
                     // the kernel pool.
                     //
-                    _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), oldfrm, 32);
+                    _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), oldfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2751,7 +2751,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2777,10 +2777,10 @@ public unsafe partial class TSpiceMain
         // This should cause each FOV entry to start 1 minute late and end
         // 1 minute early.
         //
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tshape, 9, _text + 179872 /* "POINT" */, 5);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tshape, 9, __text + 179872 /* "POINT" */, 5);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 300.0;
 
         for (ins_value = 1; ins_value <= ninst; ins_value += 1)
@@ -2803,7 +2803,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -2835,7 +2835,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2851,7 +2851,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKSL(_text + 232352 /* "INSTID found" */, 12, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 232352 /* "INSTID found" */, 12, found, Arg(&__i1, 1), ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2860,9 +2860,9 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(kvname, 32, _text + 232368 /* "INS#_FOV_FRAME" */, 14);
+                    Assign(kvname, 32, __text + 232368 /* "INS#_FOV_FRAME" */, 14);
 
-                    _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+                    _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2870,7 +2870,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2880,7 +2880,7 @@ public unsafe partial class TSpiceMain
                     xmit_value = *xmit;
 
                     *n = n_value;
-                    _SpiceLib.GCPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, oldfrm, 32, found);
+                    _SpiceLib.GCPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, oldfrm, 32, found);
                     n_value = *n;
                     *delta = delta_value;
                     *i = i_value;
@@ -2889,7 +2889,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2905,7 +2905,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKSL(_text + 232384 /* "frame found" */, 11, found, Arg(&_i1, 1), ok);
+                    _TestUtil.CHCKSL(__text + 232384 /* "frame found" */, 11, found, Arg(&__i1, 1), ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2916,7 +2916,7 @@ public unsafe partial class TSpiceMain
 
                     Assign(newfrm, 32, oldfrm, 32);
 
-                    _SpiceLib.SUFFIX(_text + 232400 /* "_#" */, 2, Arg(&_i1, 0), newfrm, 32);
+                    _SpiceLib.SUFFIX(__text + 232400 /* "_#" */, 2, Arg(&__i1, 0), newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2924,7 +2924,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2937,7 +2937,7 @@ public unsafe partial class TSpiceMain
                     // Substitute the aberration correction flag into
                     // the frame name.
                     //
-                    _SpiceLib.REPMC(newfrm, 32, _text + 1000 /* "#" */, 1, abcorr, 200, newfrm, 32);
+                    _SpiceLib.REPMC(newfrm, 32, __text + 1000 /* "#" */, 1, abcorr, 200, newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2945,7 +2945,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2961,7 +2961,7 @@ public unsafe partial class TSpiceMain
                     //
                     // We must remove the '+' symbol from the name.
                     //
-                    _SpiceLib.CMPRSS(_text + 124112 /* "+" */, 1, Arg(&_i1, 0), newfrm, 32, newfrm, 32);
+                    _SpiceLib.CMPRSS(__text + 124112 /* "+" */, 1, Arg(&__i1, 0), newfrm, 32, newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2969,7 +2969,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -2982,7 +2982,7 @@ public unsafe partial class TSpiceMain
                     // Insert the new instrument frame association into
                     // the kernel pool.
                     //
-                    _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), newfrm, 32);
+                    _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), newfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -2990,7 +2990,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -3011,13 +3011,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Set up the TCASE call.
                 //
-                Assign(title, 200, _text + 180128 /* "Target #; target shape #; Inst. #; #; inst frame #" */, 50);
+                Assign(title, 200, __text + 180128 /* "Target #; target shape #; Inst. #; #; inst frame #" */, 50);
 
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, tshape, 9, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, inst, 36, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, newfrm, 32, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, target, 36, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, tshape, 9, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, inst, 36, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, newfrm, 32, title, 200);
                 *delta = delta_value;
                 *i = i_value;
                 *ins = ins_value;
@@ -3025,7 +3025,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -3061,7 +3061,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -3082,7 +3082,7 @@ public unsafe partial class TSpiceMain
                 *nc = nc_value;
                 *uselt = uselt_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
                 delta_value = *delta;
                 i_value = *i;
                 ins_value = *ins;
@@ -3093,8 +3093,8 @@ public unsafe partial class TSpiceMain
 
                 if (n_value > 0)
                 {
-                    int _last6 = n_value;
-                    for (i_value = 1; i_value <= _last6; i_value += 1)
+                    int __last6 = n_value;
+                    for (i_value = 1; i_value <= __last6; i_value += 1)
                     {
                         *i = i_value;
                         _SpiceLib.WNFETD(result, i, &endpt[0], &endpt[1]);
@@ -3106,7 +3106,7 @@ public unsafe partial class TSpiceMain
                         *nc = nc_value;
                         *uselt = uselt_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         i_value = *i;
                         ins_value = *ins;
@@ -3141,9 +3141,9 @@ public unsafe partial class TSpiceMain
                             delta_value = 0.0;
                         }
 
-                        Assign(qname, 40, _text + 218136 /* "Start time @" */, 12);
+                        Assign(qname, 40, __text + 218136 /* "Start time @" */, 12);
                         *i = i_value;
-                        _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                        _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                         i_value = *i;
 
                         *xtime = (i_value - 1) * _SpiceLib.SPD() + delta_value + 60.0;
@@ -3155,7 +3155,7 @@ public unsafe partial class TSpiceMain
                         *nc = nc_value;
                         *uselt = uselt_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(qname, 40, &endpt[0], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                        _TestUtil.CHCKSD(qname, 40, &endpt[0], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                         delta_value = *delta;
                         i_value = *i;
                         ins_value = *ins;
@@ -3164,9 +3164,9 @@ public unsafe partial class TSpiceMain
                         uselt_value = *uselt;
                         xmit_value = *xmit;
 
-                        Assign(qname, 40, _text + 218152 /* "Stop time @" */, 11);
+                        Assign(qname, 40, __text + 218152 /* "Stop time @" */, 11);
                         *i = i_value;
-                        _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                        _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                         i_value = *i;
 
                         *xtime = (i_value - 1) * _SpiceLib.SPD() + 600.0 + delta_value - 60.0;
@@ -3178,7 +3178,7 @@ public unsafe partial class TSpiceMain
                         *nc = nc_value;
                         *uselt = uselt_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(qname, 40, &endpt[1], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                        _TestUtil.CHCKSD(qname, 40, &endpt[1], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                         delta_value = *delta;
                         i_value = *i;
                         ins_value = *ins;
@@ -3203,7 +3203,7 @@ public unsafe partial class TSpiceMain
                     // Restore the old instrument frame association in
                     // the kernel pool.
                     //
-                    _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), oldfrm, 32);
+                    _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), oldfrm, 32);
                     *delta = delta_value;
                     *i = i_value;
                     *ins = ins_value;
@@ -3211,7 +3211,7 @@ public unsafe partial class TSpiceMain
                     *nc = nc_value;
                     *uselt = uselt_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     i_value = *i;
                     ins_value = *ins;
@@ -3234,7 +3234,7 @@ public unsafe partial class TSpiceMain
         //
         // Case
         //
-        Assign(title, 200, _text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
+        Assign(title, 200, __text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3257,15 +3257,15 @@ public unsafe partial class TSpiceMain
         //
 
         i_value = 1;
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tshape, 9, _text + 179872 /* "POINT" */, 5);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tshape, 9, __text + 179872 /* "POINT" */, 5);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 1.0;
         Assign(inst, 36, instrs + (i_value - 1) * 36, 36);
         Assign(abcorr, 200, abcors + (i_value - 1) * 5, 5);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3273,7 +3273,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3285,9 +3285,9 @@ public unsafe partial class TSpiceMain
         //
         // Use a 3-day span that covers 3 events.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, -(0.5 * _SpiceLib.SPD())), Arg(&_d2, 2.5 * _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(0.5 * _SpiceLib.SPD())), Arg(&__d2, 2.5 * _SpiceLib.SPD()), cnfine);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3295,7 +3295,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3312,7 +3312,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3330,7 +3330,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, n, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, n, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3339,7 +3339,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3347,7 +3347,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3356,7 +3356,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3364,7 +3364,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3377,7 +3377,7 @@ public unsafe partial class TSpiceMain
         // Reset tol.
         //
 
-        _SpiceLib.GFSTOL(Arg(&_d1, 0.0001));
+        _SpiceLib.GFSTOL(Arg(&__d1, 0.0001));
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3385,7 +3385,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3402,7 +3402,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3420,7 +3420,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, n, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, n, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3429,7 +3429,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3437,7 +3437,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3458,7 +3458,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKSD(title, 200, beg, _text + 75104 /* "!=" */, 2, left, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(title, 200, beg, __text + 75104 /* "!=" */, 2, left, Arg(&__d1, 0.0), ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3470,7 +3470,7 @@ public unsafe partial class TSpiceMain
         //
         // Reset the convergence tolerance.
         //
-        _SpiceLib.GFSTOL(Arg(&_d1, cnvtol));
+        _SpiceLib.GFSTOL(Arg(&__d1, cnvtol));
 
         //
         // --- Case: ------------------------------------------------------
@@ -3482,7 +3482,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3499,7 +3499,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3508,7 +3508,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DELFIL(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11);
+        _SpiceLib.DELFIL(__text + 179400 /* SPK = "zzgffvu.bsp" */, 11);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3516,7 +3516,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3533,7 +3533,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;
@@ -3542,7 +3542,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* NSPK = "nat.bsp" */, 7);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3550,7 +3550,7 @@ public unsafe partial class TSpiceMain
         *nc = nc_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         i_value = *i;
         ins_value = *ins;

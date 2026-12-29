@@ -387,21 +387,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double onebyc = 0;
-        byte* _locals = _region.Start + 139520;
+        byte* __locals = _region.Start + 139520;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* u = (double*)_locals;
-        double* vbyc = (double*)(_locals + 24);
+        double* u = (double*)__locals;
+        double* vbyc = (double*)(__locals + 24);
         double lensqr = 0;
-        double* h = (double*)(_locals + 48);
+        double* h = (double*)(__locals + 48);
         double sinphi = 0;
         double phi = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -412,7 +412,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 127680 /* "STELAB" */, 6);
+            _CHKIN_core(__text + 127680 /* "STELAB" */, 6);
         }
 
         //
@@ -445,12 +445,12 @@ public unsafe partial class SpiceLib
 
         if (lensqr >= 1.0)
         {
-            SETMSG(_text + 127688 /* "Velocity components of observer were:  dx/dt = *, dy/dt = *, dz/dt = *." */, 71);
-            _ERRDP_core(_text + 600 /* "*" */, 1, &vobs[0]);
-            _ERRDP_core(_text + 600 /* "*" */, 1, &vobs[1]);
-            _ERRDP_core(_text + 600 /* "*" */, 1, &vobs[2]);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 127680 /* "STELAB" */, 6);
+            SETMSG(__text + 127688 /* "Velocity components of observer were:  dx/dt = *, dy/dt = *, dz/dt = *." */, 71);
+            _ERRDP_core(__text + 600 /* "*" */, 1, &vobs[0]);
+            _ERRDP_core(__text + 600 /* "*" */, 1, &vobs[1]);
+            _ERRDP_core(__text + 600 /* "*" */, 1, &vobs[2]);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 127680 /* "STELAB" */, 6);
             return;
         }
 
@@ -474,10 +474,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            MOVED(pobj, Arg(&_i1, 3), appobj);
+            MOVED(pobj, Arg(&__i1, 3), appobj);
         }
 
-        _CHKOUT_core(_text + 127680 /* "STELAB" */, 6);
+        _CHKOUT_core(__text + 127680 /* "STELAB" */, 6);
         return;
     }
 
@@ -485,14 +485,14 @@ public unsafe partial class SpiceLib
     private void _STELAB_scoped(double* pobj, double* vobs, double* appobj)
     {
         // STELAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STELAB_core(pobj, vobs, appobj);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

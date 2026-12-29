@@ -219,7 +219,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dptbas = 2;
         const int dp = 2;
         const int dpsize = 126;
@@ -240,7 +240,7 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int remain = 0;
         int start = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int beg_value = *beg;
         int end_value = *end;
@@ -256,12 +256,12 @@ public unsafe partial class SpiceLib
 
         if ((colidx < 1) || (colidx > ncols))
         {
-            CHKIN(_text + 190584 /* "ZZEKRD05" */, 8);
-            SETMSG(_text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &ncols);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 190584 /* "ZZEKRD05" */, 8);
+            CHKIN(__text + 190584 /* "ZZEKRD05" */, 8);
+            SETMSG(__text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &ncols);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 190584 /* "ZZEKRD05" */, 8);
             return;
         }
 
@@ -307,7 +307,7 @@ public unsafe partial class SpiceLib
             // The request is valid, so read the data.  The first step is to
             // locate the element at index BEG.
             //
-            ZZEKPGPG(Arg(&_i1, dp), &datptr, &p, &@base);
+            ZZEKPGPG(Arg(&__i1, dp), &datptr, &p, &@base);
 
             minidx = 1;
             maxidx = @base + dpsize - datptr;
@@ -318,10 +318,10 @@ public unsafe partial class SpiceLib
                 //
                 // Locate the page on which the element is continued.
                 //
-                ZZEKGFWD(handle, Arg(&_i1, dp), &p, &ptemp);
+                ZZEKGFWD(handle, Arg(&__i1, dp), &p, &ptemp);
                 p = ptemp;
 
-                ZZEKPGBS(Arg(&_i1, dp), &p, &@base);
+                ZZEKPGBS(Arg(&__i1, dp), &p, &@base);
 
                 //
                 // Determine the highest-indexed element of the column entry
@@ -351,7 +351,7 @@ public unsafe partial class SpiceLib
             //
             nread = Math.Min(remain, (@base + dpsize - datptr + 1));
 
-            DASRDD(handle, &datptr, Arg(&_i1, datptr + nread - 1), &dvals[start - 1]);
+            DASRDD(handle, &datptr, Arg(&__i1, datptr + nread - 1), &dvals[start - 1]);
 
             remain = remain - nread;
 
@@ -360,16 +360,16 @@ public unsafe partial class SpiceLib
                 //
                 // Locate the page on which the element is continued.
                 //
-                ZZEKGFWD(handle, Arg(&_i1, dp), &p, &ptemp);
+                ZZEKGFWD(handle, Arg(&__i1, dp), &p, &ptemp);
                 p = ptemp;
 
-                ZZEKPGBS(Arg(&_i1, dp), &p, &@base);
+                ZZEKPGBS(Arg(&__i1, dp), &p, &@base);
 
                 datptr = @base + 1;
                 start = start + nread;
                 nread = Math.Min(remain, dpsize);
 
-                DASRDD(handle, &datptr, Arg(&_i1, datptr + nread - 1), &dvals[start - 1]);
+                DASRDD(handle, &datptr, Arg(&__i1, datptr + nread - 1), &dvals[start - 1]);
 
                 remain = remain - nread;
             }
@@ -391,14 +391,14 @@ public unsafe partial class SpiceLib
             //
             recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            CHKIN(_text + 190584 /* "ZZEKRD05" */, 8);
-            SETMSG(_text + 190232 /* "Attempted to read uninitialized column entry.  SEGNO = #; COLIDX = #; RECNO = #; EK = #" */, 87);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 190320 /* "SPICE(UNINITIALIZEDVALUE)" */, 25);
-            CHKOUT(_text + 190584 /* "ZZEKRD05" */, 8);
+            CHKIN(__text + 190584 /* "ZZEKRD05" */, 8);
+            SETMSG(__text + 190232 /* "Attempted to read uninitialized column entry.  SEGNO = #; COLIDX = #; RECNO = #; EK = #" */, 87);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 190320 /* "SPICE(UNINITIALIZEDVALUE)" */, 25);
+            CHKOUT(__text + 190584 /* "ZZEKRD05" */, 8);
             return;
         }
         else
@@ -408,14 +408,14 @@ public unsafe partial class SpiceLib
             //
             recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            CHKIN(_text + 190584 /* "ZZEKRD05" */, 8);
-            SETMSG(_text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, &colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 190584 /* "ZZEKRD05" */, 8);
+            CHKIN(__text + 190584 /* "ZZEKRD05" */, 8);
+            SETMSG(__text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, &colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 190584 /* "ZZEKRD05" */, 8);
             return;
         }
 

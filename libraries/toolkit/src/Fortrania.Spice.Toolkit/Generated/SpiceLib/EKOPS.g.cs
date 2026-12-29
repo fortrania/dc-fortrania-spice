@@ -503,13 +503,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
         const int sgtidx = 1;
         int @base = 0;
         int p = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -520,14 +520,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 50032 /* "EKOPS" */, 5);
+            CHKIN(__text + 50032 /* "EKOPS" */, 5);
         }
 
         DASOPS(handle);
 
         if (FAILED())
         {
-            CHKOUT(_text + 50032 /* "EKOPS" */, 5);
+            CHKOUT(__text + 50032 /* "EKOPS" */, 5);
             return;
         }
 
@@ -539,7 +539,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 50032 /* "EKOPS" */, 5);
+            CHKOUT(__text + 50032 /* "EKOPS" */, 5);
             return;
         }
 
@@ -547,7 +547,7 @@ public unsafe partial class SpiceLib
         // Allocate the first integer page for the file's metadata.  We
         // don't need to examine the page number; it's 1.
         //
-        ZZEKPGAN(handle, Arg(&_i1, @int), &p, &@base);
+        ZZEKPGAN(handle, Arg(&__i1, @int), &p, &@base);
 
         //
         // Initialize a new tree.  This tree will point to the file's
@@ -558,12 +558,12 @@ public unsafe partial class SpiceLib
         //
         // Save the segment pointer's root page number.
         //
-        DASUDI(handle, Arg(&_i1, @base + sgtidx), Arg(&_i2, @base + sgtidx), &p);
+        DASUDI(handle, Arg(&__i1, @base + sgtidx), Arg(&__i2, @base + sgtidx), &p);
 
         //
         // That's it.  We're ready to add data to the file.
         //
-        CHKOUT(_text + 50032 /* "EKOPS" */, 5);
+        CHKOUT(__text + 50032 /* "EKOPS" */, 5);
         return;
     }
 }

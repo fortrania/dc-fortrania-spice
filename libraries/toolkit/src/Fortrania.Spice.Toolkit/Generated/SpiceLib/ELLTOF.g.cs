@@ -196,7 +196,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tol = 1E-15;
         double m = 0;
         double mprime = 0;
@@ -212,8 +212,8 @@ public unsafe partial class SpiceLib
         double deriv = 0;
         double deriv2 = 0;
         double change = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double ma_value = *ma;
         double ecc_value = *ecc;
@@ -229,13 +229,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 53248 /* "ELLTOF" */, 6);
+            CHKIN(__text + 53248 /* "ELLTOF" */, 6);
         }
 
         if (ecc_value < 0.0 || ecc_value >= 1.0)
         {
-            SIGERR(_text + 53256 /* "SPICE(WRONGCONIC)" */, 17);
-            CHKOUT(_text + 53248 /* "ELLTOF" */, 6);
+            SIGERR(__text + 53256 /* "SPICE(WRONGCONIC)" */, 17);
+            CHKOUT(__text + 53248 /* "ELLTOF" */, 6);
             *e = e_value;
             return;
         }
@@ -359,7 +359,7 @@ public unsafe partial class SpiceLib
             r = 3.0 * (m / ecc_value);
             qr = Math.Sqrt(Pow(q, 3) + r * r);
 
-            e_value = DCBRT(Arg(&_d1, r + qr)) + DCBRT(Arg(&_d2, r - qr));
+            e_value = DCBRT(Arg(&__d1, r + qr)) + DCBRT(Arg(&__d2, r - qr));
         }
 
         //
@@ -405,7 +405,7 @@ public unsafe partial class SpiceLib
             e_value = -e_value;
         }
 
-        CHKOUT(_text + 53248 /* "ELLTOF" */, 6);
+        CHKOUT(__text + 53248 /* "ELLTOF" */, 6);
         *e = e_value;
         return;
     }

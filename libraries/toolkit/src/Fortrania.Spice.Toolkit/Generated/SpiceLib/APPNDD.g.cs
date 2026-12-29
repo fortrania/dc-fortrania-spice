@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nwcard = 0;
 
         //
@@ -284,7 +284,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 632 /* "APPNDD" */, 6);
+            CHKIN(__text + 632 /* "APPNDD" */, 6);
         }
 
         //
@@ -303,13 +303,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 640 /* "The cell cannot accommodate the addition of the element *. " */, 59);
+            SETMSG(__text + 640 /* "The cell cannot accommodate the addition of the element *. " */, 59);
 
-            ERRDP(_text + 600 /* "*" */, 1, item);
-            SIGERR(_text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
+            ERRDP(__text + 600 /* "*" */, 1, item);
+            SIGERR(__text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
         }
 
-        CHKOUT(_text + 632 /* "APPNDD" */, 6);
+        CHKOUT(__text + 632 /* "APPNDD" */, 6);
         return;
     }
 }

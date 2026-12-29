@@ -258,20 +258,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 141672;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 141672;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* name = _locals;
+        byte* name = __locals;
         int iostat = 0;
 
         //
         // Initialize the variables.
         //
-        Assign(name, 128, _text + 488 /* " " */, 1);
+        Assign(name, 128, __text + 488 /* " " */, 1);
 
         //
         // Get the name of the file attached to the logical unit number.
@@ -290,9 +290,9 @@ public unsafe partial class SpiceLib
         // filename was unavailable from the system.
         //
 
-        if ((iostat != 0) || (IsEqual(name, 128, _text + 488 /* " " */, 1)))
+        if ((iostat != 0) || (IsEqual(name, 128, __text + 488 /* " " */, 1)))
         {
-            Assign(name, 128, _text + 54624 /* "<unavailable from the system>" */, 29);
+            Assign(name, 128, __text + 54624 /* "<unavailable from the system>" */, 29);
         }
 
         //
@@ -307,14 +307,14 @@ public unsafe partial class SpiceLib
     private void _ERRFNM_scoped(byte* marker, int marker_len, int* unit)
     {
         // ERRFNM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRFNM_core(marker, marker_len, unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

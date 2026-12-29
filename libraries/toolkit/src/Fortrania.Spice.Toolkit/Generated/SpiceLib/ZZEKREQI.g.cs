@@ -33,42 +33,42 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKREQI()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(576);
-        byte* namlst = _state + 0;
-        int* namidx = (int*)(_state + 516);
-        Assign(namlst, 32, _text + 190800 /* "ARCHITECTURE" */, 12);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(576);
+        byte* namlst = __state + 0;
+        int* namidx = (int*)(__state + 516);
+        Assign(namlst, 32, __text + 190800 /* "ARCHITECTURE" */, 12);
         namidx[0] = 2;
-        Assign(namlst + 32, 32, _text + 181936 /* "INITIALIZED" */, 11);
+        Assign(namlst + 32, 32, __text + 181936 /* "INITIALIZED" */, 11);
         namidx[1] = 3;
-        Assign(namlst + 64, 32, _text + 179704 /* "PARSED" */, 6);
+        Assign(namlst + 64, 32, __text + 179704 /* "PARSED" */, 6);
         namidx[2] = 4;
-        Assign(namlst + 96, 32, _text + 183568 /* "NAMES_RESOLVED" */, 14);
+        Assign(namlst + 96, 32, __text + 183568 /* "NAMES_RESOLVED" */, 14);
         namidx[3] = 5;
-        Assign(namlst + 128, 32, _text + 190816 /* "TIMES_RESOLVED" */, 14);
+        Assign(namlst + 128, 32, __text + 190816 /* "TIMES_RESOLVED" */, 14);
         namidx[4] = 6;
-        Assign(namlst + 160, 32, _text + 187000 /* "SEM_CHECKED" */, 11);
+        Assign(namlst + 160, 32, __text + 187000 /* "SEM_CHECKED" */, 11);
         namidx[5] = 7;
-        Assign(namlst + 192, 32, _text + 52192 /* "NUM_TABLES" */, 10);
+        Assign(namlst + 192, 32, __text + 52192 /* "NUM_TABLES" */, 10);
         namidx[6] = 8;
-        Assign(namlst + 224, 32, _text + 52256 /* "NUM_CONJUNCTIONS" */, 16);
+        Assign(namlst + 224, 32, __text + 52256 /* "NUM_CONJUNCTIONS" */, 16);
         namidx[7] = 10;
-        Assign(namlst + 256, 32, _text + 183432 /* "NUM_CONSTRAINTS" */, 15);
+        Assign(namlst + 256, 32, __text + 183432 /* "NUM_CONSTRAINTS" */, 15);
         namidx[8] = 9;
-        Assign(namlst + 288, 32, _text + 50080 /* "NUM_SELECT_COLS" */, 15);
+        Assign(namlst + 288, 32, __text + 50080 /* "NUM_SELECT_COLS" */, 15);
         namidx[9] = 12;
-        Assign(namlst + 320, 32, _text + 52208 /* "NUM_ORDERBY_COLS" */, 16);
+        Assign(namlst + 320, 32, __text + 52208 /* "NUM_ORDERBY_COLS" */, 16);
         namidx[10] = 11;
-        Assign(namlst + 352, 32, _text + 182248 /* "NUM_BUF_SIZE" */, 12);
+        Assign(namlst + 352, 32, __text + 182248 /* "NUM_BUF_SIZE" */, 12);
         namidx[11] = 13;
-        Assign(namlst + 384, 32, _text + 182232 /* "FREE_NUM" */, 8);
+        Assign(namlst + 384, 32, __text + 182232 /* "FREE_NUM" */, 8);
         namidx[12] = 14;
-        Assign(namlst + 416, 32, _text + 182096 /* "CHR_BUF_SIZE" */, 12);
+        Assign(namlst + 416, 32, __text + 182096 /* "CHR_BUF_SIZE" */, 12);
         namidx[13] = 15;
-        Assign(namlst + 448, 32, _text + 182080 /* "FREE_CHR" */, 8);
+        Assign(namlst + 448, 32, __text + 182080 /* "FREE_CHR" */, 8);
         namidx[14] = 16;
-        _state_ZZEKREQI = _state;
-        return _state;
+        _state_ZZEKREQI = __state;
+        return __state;
     }
 
     // $Procedure   ZZEKREQI ( Private: EK, read from encoded query, integer )
@@ -202,18 +202,18 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxnam = 15;
-        byte* _state = _state_ZZEKREQI;
-        if (_state == null)
+        byte* __state = _state_ZZEKREQI;
+        if (__state == null)
         {
-            _state = _load_ZZEKREQI();
+            __state = _load_ZZEKREQI();
         }
-        byte* namlst = _state + 0;
-        byte* tmpnam = _state + 480;
-        int* i = (int*)(_state + 512);
-        int* namidx = (int*)(_state + 516);
-        int _i1 = 0;
+        byte* namlst = __state + 0;
+        byte* tmpnam = __state + 480;
+        int* i = (int*)(__state + 512);
+        int* namidx = (int*)(__state + 516);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -226,15 +226,15 @@ public unsafe partial class SpiceLib
         LJUST(name, name_len, tmpnam, 32);
         UCASE(tmpnam, 32, tmpnam, 32);
 
-        i_value = ISRCHC(tmpnam, 32, Arg(&_i1, maxnam), namlst, 32);
+        i_value = ISRCHC(tmpnam, 32, Arg(&__i1, maxnam), namlst, 32);
 
         if (i_value == 0)
         {
-            CHKIN(_text + 190832 /* "ZZEKREQI" */, 8);
-            SETMSG(_text + 190848 /* "Item # not found." */, 17);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 49384 /* "SPICE(INVALIDNAME)" */, 18);
-            CHKOUT(_text + 190832 /* "ZZEKREQI" */, 8);
+            CHKIN(__text + 190832 /* "ZZEKREQI" */, 8);
+            SETMSG(__text + 190848 /* "Item # not found." */, 17);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 49384 /* "SPICE(INVALIDNAME)" */, 18);
+            CHKOUT(__text + 190832 /* "ZZEKREQI" */, 8);
             *i = i_value;
             return;
         }

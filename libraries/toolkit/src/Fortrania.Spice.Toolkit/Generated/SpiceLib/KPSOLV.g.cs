@@ -183,7 +183,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxnewt = 5;
         double kpsolv = 0;
         double cosx = 0;
@@ -202,7 +202,7 @@ public unsafe partial class SpiceLib
         double yxm = 0;
         int i = 0;
         int maxit = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         //
         // We give the function an initial value, just in case
@@ -217,15 +217,15 @@ public unsafe partial class SpiceLib
 
         if (ecc2 >= 1.0)
         {
-            CHKIN(_text + 78464 /* "KPSOLV" */, 6);
-            SETMSG(_text + 78472 /* "The magnitude of the vector EVEC = ( #, # ) must be less than 1.  However, the magnitude of this vector is #." */, 109);
+            CHKIN(__text + 78464 /* "KPSOLV" */, 6);
+            SETMSG(__text + 78472 /* "The magnitude of the vector EVEC = ( #, # ) must be less than 1.  However, the magnitude of this vector is #." */, 109);
 
-            ERRDP(_text + 992 /* "#" */, 1, &h);
-            ERRDP(_text + 992 /* "#" */, 1, &k);
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, Math.Sqrt(ecc2)));
+            ERRDP(__text + 992 /* "#" */, 1, &h);
+            ERRDP(__text + 992 /* "#" */, 1, &k);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, Math.Sqrt(ecc2)));
 
-            SIGERR(_text + 78584 /* "SPICE(EVECOUTOFRANGE)" */, 21);
-            CHKOUT(_text + 78464 /* "KPSOLV" */, 6);
+            SIGERR(__text + 78584 /* "SPICE(EVECOUTOFRANGE)" */, 21);
+            CHKOUT(__text + 78464 /* "KPSOLV" */, 6);
             return kpsolv;
         }
 
@@ -275,8 +275,8 @@ public unsafe partial class SpiceLib
         //
         maxit = Math.Min(32, Math.Max(1, Nint(1.0 / (1.0 - ecc))));
 
-        int _last1 = maxit;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = maxit;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Compute the next midpoint.  We bracket XM by XL and XU just in

@@ -249,36 +249,36 @@ public unsafe partial class TSpiceMain
         // SPICELIB functions.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int reclen = 32;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        int* fail = (int*)_locals;
+        int* fail = (int*)__locals;
         int native = 0;
         int iostat = 0;
         int number = 0;
         int rec = 0;
         int i = 0;
         int j = 0;
-        byte* line = _locals + 8;
-        byte* files = _locals + 104;
-        byte* termin = _locals + 140;
-        byte* expect = _locals + 146;
-        byte* outtrm = _locals + 161;
-        byte* word = _locals + 166;
-        byte* wrklin = _locals + 171;
-        byte* shrtln = _locals + 221;
-        byte* xshrtl = _locals + 237;
-        int _i1 = 0;
+        byte* line = __locals + 8;
+        byte* files = __locals + 104;
+        byte* termin = __locals + 140;
+        byte* expect = __locals + 146;
+        byte* outtrm = __locals + 161;
+        byte* word = __locals + 166;
+        byte* wrklin = __locals + 171;
+        byte* shrtln = __locals + 221;
+        byte* xshrtl = __locals + 237;
+        int __i1 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 469624 /* "F_ZZASC1" */, 8);
+        _TestUtil.TOPEN(__text + 469624 /* "F_ZZASC1" */, 8);
 
         //
         // Define the data to write to test files. ID the
@@ -287,25 +287,25 @@ public unsafe partial class TSpiceMain
         // assignments. The third line contains the data to write.
         // Thirty-two characters written forty times.
         //
-        Assign(line, 32, _text + 469640 /* "KPL/LSK                         " */, 32);
-        Assign(line + 1 * 32, 32, _text + 469680 /* "\\begintext                      " */, 32);
-        Assign(line + 2 * 32, 32, _text + 469720 /* "12345678901234567890123456789012" */, 32);
+        Assign(line, 32, __text + 469640 /* "KPL/LSK                         " */, 32);
+        Assign(line + 1 * 32, 32, __text + 469680 /* "\\begintext                      " */, 32);
+        Assign(line + 2 * 32, 32, __text + 469720 /* "12345678901234567890123456789012" */, 32);
 
         //
         // Initialize the file names and the corresponding line
         // terminators.
         //
-        Assign(files, 12, _text + 469760 /* "mac.ker" */, 7);
-        Assign(files + 1 * 12, 12, _text + 469768 /* "unix.ker" */, 8);
-        Assign(files + 2 * 12, 12, _text + 469784 /* "dos.ker" */, 7);
+        Assign(files, 12, __text + 469760 /* "mac.ker" */, 7);
+        Assign(files + 1 * 12, 12, __text + 469768 /* "unix.ker" */, 8);
+        Assign(files + 2 * 12, 12, __text + 469784 /* "dos.ker" */, 7);
 
         Assign(termin, 2, ToCharacter(13), 1);
         Assign(termin + 1 * 2, 2, ToCharacter(10), 1);
-        Assign(termin + 2 * 2, 2, _text + 469792 /* "\u000d\u000a" */, 2);
+        Assign(termin + 2 * 2, 2, __text + 469792 /* "\u000d\u000a" */, 2);
 
-        Assign(expect, 5, _text + 469800 /* "CR" */, 2);
-        Assign(expect + 1 * 5, 5, _text + 469808 /* "LF" */, 2);
-        Assign(expect + 2 * 5, 5, _text + 469816 /* "CR-LF" */, 5);
+        Assign(expect, 5, __text + 469800 /* "CR" */, 2);
+        Assign(expect + 1 * 5, 5, __text + 469808 /* "LF" */, 2);
+        Assign(expect + 2 * 5, 5, __text + 469816 /* "CR-LF" */, 5);
 
         //
         // Initialize the REC marker value. Start from the
@@ -347,9 +347,9 @@ public unsafe partial class TSpiceMain
             //
             // Write the line to record REC then increment REC.
             //
-            var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC1.Value, number, record: rec);
-            _writer1.Write(line, 32, 1);
-            _io.Require(_writer1.End());
+            var __writer1 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC1.Value, number, record: rec);
+            __writer1.Write(line, 32, 1);
+            _io.Require(__writer1.End());
             rec = rec + 1;
 
             //
@@ -361,9 +361,9 @@ public unsafe partial class TSpiceMain
             //
             // Write the line to record REC then increment REC.
             //
-            var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC1.Value, number, record: rec);
-            _writer2.Write(line + 1 * 32, 32, 1);
-            _io.Require(_writer2.End());
+            var __writer2 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC1.Value, number, record: rec);
+            __writer2.Write(line + 1 * 32, 32, 1);
+            _io.Require(__writer2.End());
             rec = rec + 1;
 
             //
@@ -379,9 +379,9 @@ public unsafe partial class TSpiceMain
             //
             for (j = 1; j <= 40; j += 1)
             {
-                var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC1.Value, number, record: rec);
-                _writer3.Write(line + 2 * 32, 32, 1);
-                _io.Require(_writer3.End());
+                var __writer3 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC1.Value, number, record: rec);
+                __writer3.Write(line + 2 * 32, 32, 1);
+                _io.Require(__writer3.End());
                 rec = rec + 1;
             }
 
@@ -396,7 +396,7 @@ public unsafe partial class TSpiceMain
         //
         // Case 1
         //
-        _TestUtil.TCASE(_text + 469824 /* "Check for correct terminator ID" */, 31);
+        _TestUtil.TCASE(__text + 469824 /* "Check for correct terminator ID" */, 31);
 
         //
         // Start tests. Check the correct response for each file.
@@ -405,15 +405,15 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.ZZASCII(files + (i - 1) * 12, 12, wrklin, 50, Arg(&_i1, 0), outtrm, 5);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 469856 /* "Terminator" */, 10, outtrm, 5, _text + 1192 /* "=" */, 1, expect + (i - 1) * 5, 5, ok);
+            _SpiceLib.ZZASCII(files + (i - 1) * 12, 12, wrklin, 50, Arg(&__i1, 0), outtrm, 5);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 469856 /* "Terminator" */, 10, outtrm, 5, __text + 1192 /* "=" */, 1, expect + (i - 1) * 5, 5, ok);
         }
 
         //
         // Case 2
         //
-        _TestUtil.TCASE(_text + 469872 /* "Check for failure for short line" */, 32);
+        _TestUtil.TCASE(__text + 469872 /* "Check for failure for short line" */, 32);
 
         //
         // Test that a scan fails when using a line length shorter than
@@ -423,15 +423,15 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.ZZASCII(files + (i - 1) * 12, 12, shrtln, 16, Arg(&_i1, 0), outtrm, 5);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 469856 /* "Terminator" */, 10, outtrm, 5, _text + 1192 /* "=" */, 1, _text + 8008 /* "?" */, 1, ok);
+            _SpiceLib.ZZASCII(files + (i - 1) * 12, 12, shrtln, 16, Arg(&__i1, 0), outtrm, 5);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 469856 /* "Terminator" */, 10, outtrm, 5, __text + 1192 /* "=" */, 1, __text + 8008 /* "?" */, 1, ok);
         }
 
         //
         // Retrieve the proper line terminator for the platform.
         //
-        _SpiceLib.ZZPLATFM(_text + 469912 /* "TEXT_FORMAT" */, 11, word, 5);
+        _SpiceLib.ZZPLATFM(__text + 469912 /* "TEXT_FORMAT" */, 11, word, 5);
 
         //
         // Set the index for the native terminator.
@@ -459,7 +459,7 @@ public unsafe partial class TSpiceMain
             //
             // BAD BUG! This block should never execute.
             //
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 469928 /* "UNKNOWNLINETERMINATOR" */, 21, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 469928 /* "UNKNOWNLINETERMINATOR" */, 21, ok);
 
             //
             // Clean-up. Delete files.
@@ -479,14 +479,14 @@ public unsafe partial class TSpiceMain
         //
         // Case 3
         //
-        _TestUtil.TCASE(_text + 469952 /* "Check for correct FURNSH response, native." */, 42);
+        _TestUtil.TCASE(__text + 469952 /* "Check for correct FURNSH response, native." */, 42);
 
         //
         // Check a native file passes through a FURNSH call without
         // an error signal.
         //
         _SpiceLib.FURNSH(files + (native - 1) * 12, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Unload the kernel so we don't mess-up another kernel
@@ -497,29 +497,29 @@ public unsafe partial class TSpiceMain
         //
         // Case 4
         //
-        _TestUtil.TCASE(_text + 470000 /* "Check for correct FURNSH response, non-native." */, 46);
+        _TestUtil.TCASE(__text + 470000 /* "Check for correct FURNSH response, non-native." */, 46);
 
         //
         // Check a non-native file causes an error signal when used in a
         // FURNSH call.
         //
         _SpiceLib.FURNSH(files + (fail[0] - 1) * 12, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22, ok);
 
         _SpiceLib.FURNSH(files + (fail[1] - 1) * 12, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22, ok);
 
         //
         // Case 5
         //
-        _TestUtil.TCASE(_text + 470072 /* "Check for ZZASCII short work line signal." */, 41);
+        _TestUtil.TCASE(__text + 470072 /* "Check for ZZASCII short work line signal." */, 41);
 
         //
         // Ensure ZZASCII signals an error for work line lengths
         // below the 3 character threshold.
         //
-        _SpiceLib.ZZASCII(files + (native - 1) * 12, 12, xshrtl, 2, Arg(&_i1, 0), outtrm, 5);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 470120 /* "SPICE(STRINGTOOSHORT)" */, 21, ok);
+        _SpiceLib.ZZASCII(files + (native - 1) * 12, 12, xshrtl, 2, Arg(&__i1, 0), outtrm, 5);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 470120 /* "SPICE(STRINGTOOSHORT)" */, 21, ok);
 
         //
         // Clean-up. Delete files.
@@ -541,14 +541,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZASC1_scoped(int* ok)
     {
         // F_ZZASC1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _F_ZZASC1_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

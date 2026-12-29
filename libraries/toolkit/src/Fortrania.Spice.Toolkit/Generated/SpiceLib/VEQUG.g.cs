@@ -229,15 +229,15 @@ public unsafe partial class SpiceLib
         //
 
         int i = 0;
-        int _last1 = *ndim;
+        int __last1 = *ndim;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (ShouldMoveElements(vin, vout, _last1))
+        if (ShouldMoveElements(vin, vout, __last1))
         {
-            i = MoveElements(vin, vout, _last1);
+            i = MoveElements(vin, vout, __last1);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 vout[i - 1] = vin[i - 1];
             }

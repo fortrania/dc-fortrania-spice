@@ -256,7 +256,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int nptr = 0;
         int nval = 0;
@@ -266,8 +266,8 @@ public unsafe partial class SpiceLib
         int oldsym = 0;
         int newsym = 0;
         int newval = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -278,7 +278,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 134328 /* "SYPUTD" */, 6);
+            CHKIN(__text + 134328 /* "SYPUTD" */, 6);
         }
 
         //
@@ -286,9 +286,9 @@ public unsafe partial class SpiceLib
         //
         if (*n < 1)
         {
-            SETMSG(_text + 134336 /* "SYPUTD: The dimension of the values array isless than one." */, 58);
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            CHKOUT(_text + 134328 /* "SYPUTD" */, 6);
+            SETMSG(__text + 134336 /* "SYPUTD: The dimension of the values array isless than one." */, 58);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            CHKOUT(__text + 134328 /* "SYPUTD" */, 6);
             return;
         }
 
@@ -311,7 +311,7 @@ public unsafe partial class SpiceLib
         //
         if (oldsym != 0)
         {
-            locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+            locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
             dimval = tabptr[locsym + 5];
             newsym = 0;
         }
@@ -330,21 +330,21 @@ public unsafe partial class SpiceLib
 
         if (nsym + newsym > SIZEC(tabsym, tabsym_len))
         {
-            SETMSG(_text + 134400 /* "SYPUTD: Addition of the new symbol # causes an overflow in the name table." */, 74);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20);
+            SETMSG(__text + 134400 /* "SYPUTD: Addition of the new symbol # causes an overflow in the name table." */, 74);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20);
         }
         else if (nptr + newsym > SIZEI(tabptr))
         {
-            SETMSG(_text + 134480 /* "SYPUTD: Addition of the new symbol # causes an overflow in the pointer table." */, 77);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23);
+            SETMSG(__text + 134480 /* "SYPUTD: Addition of the new symbol # causes an overflow in the pointer table." */, 77);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23);
         }
         else if (nval + newval > SIZED(tabval))
         {
-            SETMSG(_text + 134560 /* "SYPUTD: Addition of the new symbol # causes an overflow in the value table." */, 75);
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
+            SETMSG(__text + 134560 /* "SYPUTD: Addition of the new symbol # causes an overflow in the value table." */, 75);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
         }
         else
         {
@@ -366,10 +366,10 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                INSLAC(name, name_len, Arg(&_i1, 1), Arg(&_i2, locsym + 1), tabsym + 6 * tabsym_len, tabsym_len, &nsym);
+                INSLAC(name, name_len, Arg(&__i1, 1), Arg(&__i2, locsym + 1), tabsym + 6 * tabsym_len, tabsym_len, &nsym);
                 SCARDC(&nsym, tabsym, tabsym_len);
 
-                INSLAI(n, Arg(&_i1, 1), Arg(&_i2, locsym + 1), &tabptr[6], &nptr);
+                INSLAI(n, Arg(&__i1, 1), Arg(&__i2, locsym + 1), &tabptr[6], &nptr);
                 SCARDI(&nptr, tabptr);
             }
 
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
             SCARDD(&nval, tabval);
         }
 
-        CHKOUT(_text + 134328 /* "SYPUTD" */, 6);
+        CHKOUT(__text + 134328 /* "SYPUTD" */, 6);
         return;
     }
 }

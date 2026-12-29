@@ -354,7 +354,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double arg = 0;
         double lambda = 0;
         double na2 = 0;
@@ -364,7 +364,7 @@ public unsafe partial class SpiceLib
         double sb = 0;
         double sc = 0;
         double scale = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -387,16 +387,16 @@ public unsafe partial class SpiceLib
         //
         if ((a_value <= 0.0) || (b_value <= 0.0) || (c_value <= 0.0))
         {
-            CHKIN(_text + 47112 /* "EDNMPT" */, 6);
-            SETMSG(_text + 47120 /* "All ellipsoid semi-axis lengths must be strictly positive. Lengths were: A = #; B = #; C = #" */, 92);
-            ERRDP(_text + 992 /* "#" */, 1, a);
+            CHKIN(__text + 47112 /* "EDNMPT" */, 6);
+            SETMSG(__text + 47120 /* "All ellipsoid semi-axis lengths must be strictly positive. Lengths were: A = #; B = #; C = #" */, 92);
+            ERRDP(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            ERRDP(_text + 992 /* "#" */, 1, b);
+            ERRDP(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            ERRDP(_text + 992 /* "#" */, 1, c);
+            ERRDP(__text + 992 /* "#" */, 1, c);
             c_value = *c;
-            SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-            CHKOUT(_text + 47112 /* "EDNMPT" */, 6);
+            SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+            CHKOUT(__text + 47112 /* "EDNMPT" */, 6);
             return;
         }
 
@@ -406,9 +406,9 @@ public unsafe partial class SpiceLib
         //
         scale = Math.Max(Math.Max(a_value, b_value), c_value);
 
-        sa = TOUCHD(Arg(&_d1, a_value / scale));
-        sb = TOUCHD(Arg(&_d1, b_value / scale));
-        sc = TOUCHD(Arg(&_d1, c_value / scale));
+        sa = TOUCHD(Arg(&__d1, a_value / scale));
+        sb = TOUCHD(Arg(&__d1, b_value / scale));
+        sc = TOUCHD(Arg(&__d1, c_value / scale));
 
         //
         // If any of the scaled-semi axes underflowed to zero,
@@ -416,13 +416,13 @@ public unsafe partial class SpiceLib
         //
         if ((sa <= 0.0) || (sb <= 0.0) || (sc <= 0.0))
         {
-            CHKIN(_text + 47112 /* "EDNMPT" */, 6);
-            SETMSG(_text + 47240 /* "Scaled semi-axis lengths must be strictly positive. Scaled lengths were: SA = #; SB = #; SC = #" */, 95);
-            ERRDP(_text + 992 /* "#" */, 1, &sa);
-            ERRDP(_text + 992 /* "#" */, 1, &sb);
-            ERRDP(_text + 992 /* "#" */, 1, &sc);
-            SIGERR(_text + 47336 /* "SPICE(AXISUNDERFLOW)" */, 20);
-            CHKOUT(_text + 47112 /* "EDNMPT" */, 6);
+            CHKIN(__text + 47112 /* "EDNMPT" */, 6);
+            SETMSG(__text + 47240 /* "Scaled semi-axis lengths must be strictly positive. Scaled lengths were: SA = #; SB = #; SC = #" */, 95);
+            ERRDP(__text + 992 /* "#" */, 1, &sa);
+            ERRDP(__text + 992 /* "#" */, 1, &sb);
+            ERRDP(__text + 992 /* "#" */, 1, &sc);
+            SIGERR(__text + 47336 /* "SPICE(AXISUNDERFLOW)" */, 20);
+            CHKOUT(__text + 47112 /* "EDNMPT" */, 6);
             return;
         }
 
@@ -431,10 +431,10 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(normal))
         {
-            CHKIN(_text + 47112 /* "EDNMPT" */, 6);
-            SETMSG(_text + 47360 /* "The input normal vector was the zero vector. There is no solution." */, 66);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            CHKOUT(_text + 47112 /* "EDNMPT" */, 6);
+            CHKIN(__text + 47112 /* "EDNMPT" */, 6);
+            SETMSG(__text + 47360 /* "The input normal vector was the zero vector. There is no solution." */, 66);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            CHKOUT(__text + 47112 /* "EDNMPT" */, 6);
             return;
         }
 
@@ -472,15 +472,15 @@ public unsafe partial class SpiceLib
         nb2 = normal[1] * sb * sb;
         nc2 = normal[2] * sc * sc;
 
-        arg = TOUCHD(Arg(&_d1, (na2 * normal[0]) + (nb2 * normal[1]) + (nc2 * normal[2])));
+        arg = TOUCHD(Arg(&__d1, (na2 * normal[0]) + (nb2 * normal[1]) + (nc2 * normal[2])));
 
         if (arg <= 0.0)
         {
-            CHKIN(_text + 47112 /* "EDNMPT" */, 6);
-            SETMSG(_text + 47456 /* "Scale factor LAMBDA must be positive, but reciprocal of square of LAMBDA is #." */, 78);
-            ERRDP(_text + 992 /* "#" */, 1, &arg);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            CHKOUT(_text + 47112 /* "EDNMPT" */, 6);
+            CHKIN(__text + 47112 /* "EDNMPT" */, 6);
+            SETMSG(__text + 47456 /* "Scale factor LAMBDA must be positive, but reciprocal of square of LAMBDA is #." */, 78);
+            ERRDP(__text + 992 /* "#" */, 1, &arg);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            CHKOUT(__text + 47112 /* "EDNMPT" */, 6);
             return;
         }
 

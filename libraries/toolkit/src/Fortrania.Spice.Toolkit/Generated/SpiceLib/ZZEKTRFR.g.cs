@@ -199,7 +199,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int trmxdp = 10;
         const int trkidr = 88;
         const int trkidc = 64;
@@ -211,16 +211,16 @@ public unsafe partial class SpiceLib
         int nkeys = 0;
         int nkids = 0;
         int node = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1144];
+            __locals = __onStack;
         }
-        int* page = (int*)_locals;
+        int* page = (int*)__locals;
         int remain = 0;
-        int* stack = (int*)(_locals + 1024);
-        int _i1 = 0;
+        int* stack = (int*)(__locals + 1024);
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -230,7 +230,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 195424 /* "ZZEKTRFR" */, 8);
+        _CHKIN_core(__text + 195424 /* "ZZEKTRFR" */, 8);
 
         //
         // Read in the root node.
@@ -245,13 +245,13 @@ public unsafe partial class SpiceLib
 
         if (depth > trmxdp)
         {
-            SETMSG(_text + 194328 /* "Tree has depth #; max supported depth is #.EK = #; TREE = #." */, 60);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &depth);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, trmxdp));
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, tree);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            _CHKOUT_core(_text + 195424 /* "ZZEKTRFR" */, 8);
+            SETMSG(__text + 194328 /* "Tree has depth #; max supported depth is #.EK = #; TREE = #." */, 60);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &depth);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, trmxdp));
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, tree);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            _CHKOUT_core(__text + 195424 /* "ZZEKTRFR" */, 8);
             return;
         }
 
@@ -346,7 +346,7 @@ public unsafe partial class SpiceLib
                 //
                 // This node has no children.  We can free this page.
                 //
-                ZZEKPGFR(handle, Arg(&_i1, @int), &node);
+                ZZEKPGFR(handle, Arg(&__i1, @int), &node);
 
                 remain = remain - 1;
 
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
             //
         }
 
-        _CHKOUT_core(_text + 195424 /* "ZZEKTRFR" */, 8);
+        _CHKOUT_core(__text + 195424 /* "ZZEKTRFR" */, 8);
         return;
     }
 
@@ -390,14 +390,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRFR_scoped(int* handle, int* tree)
     {
         // ZZEKTRFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTRFR_core(handle, tree);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

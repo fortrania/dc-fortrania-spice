@@ -209,7 +209,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int minlen = 5;
         int @base = 0;
         int num = 0;
@@ -227,16 +227,16 @@ public unsafe partial class SpiceLib
         }
         else if (string_len < minlen)
         {
-            CHKIN(_text + 53280 /* "ENCHAR" */, 6);
-            SIGERR(_text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
-            CHKOUT(_text + 53280 /* "ENCHAR" */, 6);
+            CHKIN(__text + 53280 /* "ENCHAR" */, 6);
+            SIGERR(__text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
+            CHKOUT(__text + 53280 /* "ENCHAR" */, 6);
             return;
         }
         else if (number_value < 0)
         {
-            CHKIN(_text + 53280 /* "ENCHAR" */, 6);
-            SIGERR(_text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
-            CHKOUT(_text + 53280 /* "ENCHAR" */, 6);
+            CHKIN(__text + 53280 /* "ENCHAR" */, 6);
+            SIGERR(__text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
+            CHKOUT(__text + 53280 /* "ENCHAR" */, 6);
             return;
         }
 
@@ -258,9 +258,9 @@ public unsafe partial class SpiceLib
         //
         if (num > 0)
         {
-            CHKIN(_text + 53280 /* "ENCHAR" */, 6);
-            SIGERR(_text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
-            CHKOUT(_text + 53280 /* "ENCHAR" */, 6);
+            CHKIN(__text + 53280 /* "ENCHAR" */, 6);
+            SIGERR(__text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
+            CHKOUT(__text + 53280 /* "ENCHAR" */, 6);
         }
 
         return;
@@ -269,7 +269,7 @@ public unsafe partial class SpiceLib
     // $Procedure DECHAR ( Decode a character string )
     public void DECHAR(byte* @string, int string_len, int* number)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int minlen = 5;
         int @base = 0;
         int i = 0;
@@ -435,9 +435,9 @@ public unsafe partial class SpiceLib
         }
         else if (string_len < minlen)
         {
-            CHKIN(_text + 53336 /* "DECHAR" */, 6);
-            SIGERR(_text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
-            CHKOUT(_text + 53336 /* "DECHAR" */, 6);
+            CHKIN(__text + 53336 /* "DECHAR" */, 6);
+            SIGERR(__text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
+            CHKOUT(__text + 53336 /* "DECHAR" */, 6);
             *number = number_value;
             return;
         }

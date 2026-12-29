@@ -147,22 +147,22 @@ public unsafe partial class BriefMain
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int r = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Get name of the body.
         //
-        Assign(name, name_len, _text + 240 /* " " */, 1);
-        GETNAM(&@object[0], p1, p1_len, kertyp, kertyp_len, _text + 5880 /* "OBJECT" */, 6, name, name_len);
+        Assign(name, name_len, __text + 240 /* " " */, 1);
+        GETNAM(&@object[0], p1, p1_len, kertyp, kertyp_len, __text + 5880 /* "OBJECT" */, 6, name, name_len);
 
         //
         // Indicate non-inertial frame.
         //
         if (@object[*sobj - 1] != 1)
         {
-            _SpiceLib.SUFFIX(_text + 8336 /* "*" */, 1, Arg(&_i1, 0), name, name_len);
+            _SpiceLib.SUFFIX(__text + 8336 /* "*" */, 1, Arg(&__i1, 0), name, name_len);
         }
 
         //
@@ -170,12 +170,12 @@ public unsafe partial class BriefMain
         //
         if (*size > 1)
         {
-            _SpiceLib.SUFFIX(wd, wd_len, Arg(&_i1, 1), name, name_len);
+            _SpiceLib.SUFFIX(wd, wd_len, Arg(&__i1, 1), name, name_len);
             r = _SpiceLib.RTRIM(name, name_len) + 2;
 
             if (r < name_len)
             {
-                GETNAM(&@object[1], p2, p2_len, kertyp, kertyp_len, _text + 5888 /* "CENTER" */, 6, name + r - 1, name_len - r + 1);
+                GETNAM(&@object[1], p2, p2_len, kertyp, kertyp_len, __text + 5888 /* "CENTER" */, 6, name + r - 1, name_len - r + 1);
             }
         }
 

@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_ELAPSD()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* first = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* first = (int*)(__state + 0);
         first[0] = 1;
-        _state_T_ELAPSD = _state;
-        return _state;
+        _state_T_ELAPSD = __state;
+        return __state;
     }
 
     // $Procedure T_ELAPSD ( Time program execution )
@@ -175,28 +175,28 @@ public unsafe partial class TSpiceMain
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_T_ELAPSD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_ELAPSD;
+        if (__state == null)
         {
-            _state = _load_T_ELAPSD();
+            __state = _load_T_ELAPSD();
         }
-        int* first = (int*)(_state + 0);
-        double* secs0 = (double*)(_state + 8);
-        double* secsp = (double*)(_state + 16);
-        byte* _locals = _region.Start + 449056;
+        int* first = (int*)(__state + 0);
+        double* secs0 = (double*)(__state + 8);
+        double* secsp = (double*)(__state + 16);
+        byte* __locals = _region.Start + 449056;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[224];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[224];
+            __locals = __onStack;
         }
-        double* tvec = (double*)_locals;
+        double* tvec = (double*)__locals;
         double secs = 0;
-        byte* hline = _locals + 48;
-        byte* hword = _locals + 98;
-        byte* _s1 = _locals + 130;
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* hline = __locals + 48;
+        byte* hword = __locals + 98;
+        byte* __s1 = __locals + 130;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         double secs0_value = *secs0;
@@ -226,15 +226,15 @@ public unsafe partial class TSpiceMain
             Assign(hline, 50, title, title_len);
             _SpiceLib.RJUST(hline, 50, hline, 50);
 
-            if (_SpiceLib.EQSTR(kind, kind_len, _text + 117008 /* "TOTAL" */, 5))
+            if (_SpiceLib.EQSTR(kind, kind_len, __text + 117008 /* "TOTAL" */, 5))
             {
-                _SpiceLib.DPFMT(Arg(&_d1, secs - secs0_value), _text + 125592 /* "xxxxxx.xxx" */, 10, hword, 32);
-                _SpiceLib.TOSTDO(Concat(_s1, 92).Add(hline, 50).Add(_text + 632848 /* ": elapsed " */, 10).Add(hword, 32).End(&_i1), _i1);
+                _SpiceLib.DPFMT(Arg(&__d1, secs - secs0_value), __text + 125592 /* "xxxxxx.xxx" */, 10, hword, 32);
+                _SpiceLib.TOSTDO(Concat(__s1, 92).Add(hline, 50).Add(__text + 632848 /* ": elapsed " */, 10).Add(hword, 32).End(&__i1), __i1);
             }
             else
             {
-                _SpiceLib.DPFMT(Arg(&_d1, secs - secsp_value), _text + 125592 /* "xxxxxx.xxx" */, 10, hword, 32);
-                _SpiceLib.TOSTDO(Concat(_s1, 92).Add(hline, 50).Add(_text + 632848 /* ": elapsed " */, 10).Add(hword, 32).End(&_i1), _i1);
+                _SpiceLib.DPFMT(Arg(&__d1, secs - secsp_value), __text + 125592 /* "xxxxxx.xxx" */, 10, hword, 32);
+                _SpiceLib.TOSTDO(Concat(__s1, 92).Add(hline, 50).Add(__text + 632848 /* ": elapsed " */, 10).Add(hword, 32).End(&__i1), __i1);
             }
         }
 
@@ -250,14 +250,14 @@ public unsafe partial class TSpiceMain
     private void _T_ELAPSD_scoped(int* report, byte* title, int title_len, byte* kind, int kind_len)
     {
         // T_ELAPSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ELAPSD_core(report, title, title_len, kind, kind_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

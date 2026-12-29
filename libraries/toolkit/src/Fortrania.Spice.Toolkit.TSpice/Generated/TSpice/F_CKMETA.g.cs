@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CKMETA()
     {
-        byte* _state = _stateMemory.Allocate(12352);
-        _state_F_CKMETA = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(12352);
+        _state_F_CKMETA = __state;
+        return __state;
     }
 
     // $Procedure F_CKMETA ( Family of CKMETA tests )
@@ -190,55 +190,55 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nids = 73;
-        byte* _state = _state_F_CKMETA;
-        if (_state == null)
+        byte* __state = _state_F_CKMETA;
+        if (__state == null)
         {
-            _state = _load_F_CKMETA();
+            __state = _load_F_CKMETA();
         }
-        byte* sclkws = _state + 0;
-        byte* sclkwb = _state + 2336;
-        byte* spkkws = _state + 4672;
-        byte* spkkwb = _state + 7008;
-        byte* keywrd = _state + 9344;
-        int* cksm = (int*)(_state + 9408);
-        int* ckbg = (int*)(_state + 9700);
-        int* sclksm = (int*)(_state + 9992);
-        int* sclkbg = (int*)(_state + 10284);
-        int* sclkps = (int*)(_state + 10576);
-        int* sclkpb = (int*)(_state + 10868);
-        int* spksm = (int*)(_state + 11160);
-        int* spkbg = (int*)(_state + 11452);
-        int* spkps = (int*)(_state + 11744);
-        int* spkpb = (int*)(_state + 12036);
-        int* idcode = (int*)(_state + 12328);
-        int* sclkid = (int*)(_state + 12332);
-        int* spkid = (int*)(_state + 12336);
-        int* sunit = (int*)(_state + 12340);
-        int* i = (int*)(_state + 12344);
-        int* j = (int*)(_state + 12348);
-        byte* _locals = _region.Start + 1024;
+        byte* sclkws = __state + 0;
+        byte* sclkwb = __state + 2336;
+        byte* spkkws = __state + 4672;
+        byte* spkkwb = __state + 7008;
+        byte* keywrd = __state + 9344;
+        int* cksm = (int*)(__state + 9408);
+        int* ckbg = (int*)(__state + 9700);
+        int* sclksm = (int*)(__state + 9992);
+        int* sclkbg = (int*)(__state + 10284);
+        int* sclkps = (int*)(__state + 10576);
+        int* sclkpb = (int*)(__state + 10868);
+        int* spksm = (int*)(__state + 11160);
+        int* spkbg = (int*)(__state + 11452);
+        int* spkps = (int*)(__state + 11744);
+        int* spkpb = (int*)(__state + 12036);
+        int* idcode = (int*)(__state + 12328);
+        int* sclkid = (int*)(__state + 12332);
+        int* spkid = (int*)(__state + 12336);
+        int* sunit = (int*)(__state + 12340);
+        int* i = (int*)(__state + 12344);
+        int* j = (int*)(__state + 12348);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 98840 /* "F_CKMETA" */, 8);
+        _TestUtil.TOPEN(__text + 98840 /* "F_CKMETA" */, 8);
 
         //
         // Populate test arrays and make test text kernel.
         //
-        _TestUtil.KILFIL(_text + 98856 /* "myconns.ker" */, 11);
-        _SpiceLib.TXTOPN(_text + 98856 /* "myconns.ker" */, 11, sunit);
-        _SpiceLib.WRITLN(_TestUtil.BEGDAT(_s1, 16), 16, sunit);
+        _TestUtil.KILFIL(__text + 98856 /* "myconns.ker" */, 11);
+        _SpiceLib.TXTOPN(__text + 98856 /* "myconns.ker" */, 11, sunit);
+        _SpiceLib.WRITLN(_TestUtil.BEGDAT(__s1, 16), 16, sunit);
 
         for (*i = 1; *i <= nids; *i += 1)
         {
@@ -278,32 +278,32 @@ public unsafe partial class TSpiceMain
             //
             // POOL variables and agents.
             //
-            Assign(keywrd, 64, _text + 98872 /* "CK_#_SCLK = #" */, 13);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &cksm[*i - 1], keywrd, 64);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &sclkps[*i - 1], keywrd, 64);
+            Assign(keywrd, 64, __text + 98872 /* "CK_#_SCLK = #" */, 13);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &cksm[*i - 1], keywrd, 64);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &sclkps[*i - 1], keywrd, 64);
             _SpiceLib.WRITLN(keywrd, 64, sunit);
-            _SpiceLib.NTHWD(keywrd, 64, Arg(&_i1, 1), sclkws + (*i - 1) * 32, 32, j);
+            _SpiceLib.NTHWD(keywrd, 64, Arg(&__i1, 1), sclkws + (*i - 1) * 32, 32, j);
 
-            Assign(keywrd, 64, _text + 98888 /* "CK_#_SPK = #" */, 12);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &cksm[*i - 1], keywrd, 64);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &spkps[*i - 1], keywrd, 64);
+            Assign(keywrd, 64, __text + 98888 /* "CK_#_SPK = #" */, 12);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &cksm[*i - 1], keywrd, 64);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &spkps[*i - 1], keywrd, 64);
             _SpiceLib.WRITLN(keywrd, 64, sunit);
-            _SpiceLib.NTHWD(keywrd, 64, Arg(&_i1, 1), spkkws + (*i - 1) * 32, 32, j);
+            _SpiceLib.NTHWD(keywrd, 64, Arg(&__i1, 1), spkkws + (*i - 1) * 32, 32, j);
 
-            Assign(keywrd, 64, _text + 98872 /* "CK_#_SCLK = #" */, 13);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &ckbg[*i - 1], keywrd, 64);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &sclkpb[*i - 1], keywrd, 64);
+            Assign(keywrd, 64, __text + 98872 /* "CK_#_SCLK = #" */, 13);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &ckbg[*i - 1], keywrd, 64);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &sclkpb[*i - 1], keywrd, 64);
             _SpiceLib.WRITLN(keywrd, 64, sunit);
-            _SpiceLib.NTHWD(keywrd, 64, Arg(&_i1, 1), sclkwb + (*i - 1) * 32, 32, j);
+            _SpiceLib.NTHWD(keywrd, 64, Arg(&__i1, 1), sclkwb + (*i - 1) * 32, 32, j);
 
-            Assign(keywrd, 64, _text + 98888 /* "CK_#_SPK = #" */, 12);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &ckbg[*i - 1], keywrd, 64);
-            _SpiceLib.REPMI(keywrd, 64, _text + 1000 /* "#" */, 1, &spkpb[*i - 1], keywrd, 64);
+            Assign(keywrd, 64, __text + 98888 /* "CK_#_SPK = #" */, 12);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &ckbg[*i - 1], keywrd, 64);
+            _SpiceLib.REPMI(keywrd, 64, __text + 1000 /* "#" */, 1, &spkpb[*i - 1], keywrd, 64);
             _SpiceLib.WRITLN(keywrd, 64, sunit);
-            _SpiceLib.NTHWD(keywrd, 64, Arg(&_i1, 1), spkkwb + (*i - 1) * 32, 32, j);
+            _SpiceLib.NTHWD(keywrd, 64, Arg(&__i1, 1), spkkwb + (*i - 1) * 32, 32, j);
         }
 
-        _SpiceLib.WRITLN(_TestUtil.BEGTXT(_s1, 16), 16, sunit);
+        _SpiceLib.WRITLN(_TestUtil.BEGTXT(__s1, 16), 16, sunit);
         _io.Require(_io.Close(ProgramUnits.F_CKMETA.Value, *sunit));
 
         _SpiceLib.CLPOOL();
@@ -319,14 +319,14 @@ public unsafe partial class TSpiceMain
         //
         // Test exception for unrecognized meta item.
         //
-        _TestUtil.TCASE(_text + 98904 /* "Unrecognized CKMETA item" */, 24);
+        _TestUtil.TCASE(__text + 98904 /* "Unrecognized CKMETA item" */, 24);
 
         *idcode = 1;
 
-        _SpiceLib.CKMETA(Arg(&_i1, -10000), _text + 98936 /* "IK" */, 2, idcode);
+        _SpiceLib.CKMETA(Arg(&__i1, -10000), __text + 98936 /* "IK" */, 2, idcode);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 98944 /* "SPICE(UNKNOWNCKMETA)" */, 20, ok);
-        _TestUtil._CHCKSI_core(_text + 98968 /* "IDCODE" */, 6, idcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 98944 /* "SPICE(UNKNOWNCKMETA)" */, 20, ok);
+        _TestUtil._CHCKSI_core(__text + 98968 /* "IDCODE" */, 6, idcode, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // *****************************************************************
@@ -339,25 +339,25 @@ public unsafe partial class TSpiceMain
         //
         // Test default IDs.
         //
-        _TestUtil.TCASE(_text + 98976 /* "Default ID codes both SCLK and SPK." */, 35);
+        _TestUtil.TCASE(__text + 98976 /* "Default ID codes both SCLK and SPK." */, 35);
 
         for (*i = 1; *i <= nids; *i += 1)
         {
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclksm[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclksm[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spksm[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spksm[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkbg[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkbg[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkbg[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkbg[*i - 1], Arg(&__i1, 0), ok);
         }
 
         //
@@ -365,27 +365,27 @@ public unsafe partial class TSpiceMain
         //
         // Test POOL IDs.
         //
-        _SpiceLib.LDPOOL(_text + 98856 /* "myconns.ker" */, 11);
+        _SpiceLib.LDPOOL(__text + 98856 /* "myconns.ker" */, 11);
 
-        _TestUtil.TCASE(_text + 99032 /* "POOL ID codes for both SCLK and SPK. " */, 37);
+        _TestUtil.TCASE(__text + 99032 /* "POOL ID codes for both SCLK and SPK. " */, 37);
 
         for (*i = 1; *i <= nids; *i += 1)
         {
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkps[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkps[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkps[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkps[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkpb[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkpb[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkpb[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkpb[*i - 1], Arg(&__i1, 0), ok);
         }
 
         //
@@ -399,25 +399,25 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DVPOOL(sclkwb + (*i - 1) * 32, 32);
         }
 
-        _TestUtil.TCASE(_text + 99072 /* "Default ID codes for SCLK, POOL ID codes for SPK." */, 49);
+        _TestUtil.TCASE(__text + 99072 /* "Default ID codes for SCLK, POOL ID codes for SPK." */, 49);
 
         for (*i = 1; *i <= nids; *i += 1)
         {
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclksm[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclksm[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkps[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkps[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkbg[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkbg[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkpb[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkpb[*i - 1], Arg(&__i1, 0), ok);
         }
 
         //
@@ -427,27 +427,27 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LDPOOL(_text + 98856 /* "myconns.ker" */, 11);
+        _SpiceLib.LDPOOL(__text + 98856 /* "myconns.ker" */, 11);
 
-        _TestUtil.TCASE(_text + 99128 /* "POOL ID codes for both SCLK and SPK, pass 2. " */, 45);
+        _TestUtil.TCASE(__text + 99128 /* "POOL ID codes for both SCLK and SPK, pass 2. " */, 45);
 
         for (*i = 1; *i <= nids; *i += 1)
         {
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkps[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkps[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkps[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkps[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkpb[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkpb[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkpb[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkpb[*i - 1], Arg(&__i1, 0), ok);
         }
 
         //
@@ -461,25 +461,25 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DVPOOL(spkkwb + (*i - 1) * 32, 32);
         }
 
-        _TestUtil.TCASE(_text + 99176 /* "Default ID codes for SPK, POOL ID codes for SCLK." */, 49);
+        _TestUtil.TCASE(__text + 99176 /* "Default ID codes for SPK, POOL ID codes for SCLK." */, 49);
 
         for (*i = 1; *i <= nids; *i += 1)
         {
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkps[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkps[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spksm[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spksm[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkpb[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkpb[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkbg[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkbg[*i - 1], Arg(&__i1, 0), ok);
         }
 
         //
@@ -489,31 +489,31 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.CLPOOL();
 
-        _TestUtil.TCASE(_text + 99232 /* "Default ID codes both SCLK and SPK, pass 2." */, 43);
+        _TestUtil.TCASE(__text + 99232 /* "Default ID codes both SCLK and SPK, pass 2." */, 43);
 
         for (*i = 1; *i <= nids; *i += 1)
         {
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclksm[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclksm[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&cksm[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spksm[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&cksm[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spksm[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 1584 /* "SCLK" */, 4, sclkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99016 /* "SCLKID" */, 6, sclkid, _text + 1192 /* "=" */, 1, &sclkbg[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 1584 /* "SCLK" */, 4, sclkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99016 /* "SCLKID" */, 6, sclkid, __text + 1192 /* "=" */, 1, &sclkbg[*i - 1], Arg(&__i1, 0), ok);
 
-            _SpiceLib.CKMETA(&ckbg[*i - 1], _text + 7896 /* "SPK" */, 3, spkid);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 99024 /* "SPKID" */, 5, spkid, _text + 1192 /* "=" */, 1, &spkbg[*i - 1], Arg(&_i1, 0), ok);
+            _SpiceLib.CKMETA(&ckbg[*i - 1], __text + 7896 /* "SPK" */, 3, spkid);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 99024 /* "SPKID" */, 5, spkid, __text + 1192 /* "=" */, 1, &spkbg[*i - 1], Arg(&__i1, 0), ok);
         }
 
         //
         // Clean up.
         //
-        _TestUtil.KILFIL(_text + 98856 /* "myconns.ker" */, 11);
+        _TestUtil.KILFIL(__text + 98856 /* "myconns.ker" */, 11);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -523,14 +523,14 @@ public unsafe partial class TSpiceMain
     private void _F_CKMETA_scoped(int* ok)
     {
         // F_CKMETA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CKMETA_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

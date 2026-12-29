@@ -62,11 +62,11 @@ public unsafe partial class BriefMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @null = 0;
         int ptr = 0;
         int ok = 0;
-        OBJCHK(_text + 8024 /* "OBJREM" */, 6, obj, objlis, &ok);
+        OBJCHK(__text + 8024 /* "OBJREM" */, 6, obj, objlis, &ok);
 
         if (!(ok != 0))
         {

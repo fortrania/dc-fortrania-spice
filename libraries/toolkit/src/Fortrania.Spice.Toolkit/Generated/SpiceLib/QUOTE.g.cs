@@ -180,22 +180,22 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
 
         //
         // Check for blank string first.
         //
-        if (IsEqual(@in, in_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@in, in_len, __text + 488 /* " " */, 1))
         {
             Assign(@out, out_len, left, 1);
-            SUFFIX(right, 1, Arg(&_i1, 1), @out, out_len);
+            SUFFIX(right, 1, Arg(&__i1, 1), @out, out_len);
         }
         else
         {
             Assign(@out, out_len, @in + FRSTNB(@in, in_len) - 1, LASTNB(@in, in_len) - FRSTNB(@in, in_len) + 1);
-            PREFIX(left, 1, Arg(&_i1, 0), @out, out_len);
-            SUFFIX(right, 1, Arg(&_i1, 0), @out, out_len);
+            PREFIX(left, 1, Arg(&__i1, 0), @out, out_len);
+            SUFFIX(right, 1, Arg(&__i1, 0), @out, out_len);
         }
 
         return;

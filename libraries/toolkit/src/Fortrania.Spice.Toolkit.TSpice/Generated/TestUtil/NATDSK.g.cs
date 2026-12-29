@@ -240,21 +240,21 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int alpha = 1000;
         const int beta = 2000;
         const int latsys = 1;
         const int nsypar = 10;
-        byte* _locals = _region.Start + 1432;
+        byte* __locals = _region.Start + 1432;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        double* arad = (double*)_locals;
-        double* bounds = (double*)(_locals + 24);
-        double* brad = (double*)(_locals + 56);
-        double* corpar = (double*)(_locals + 80);
+        double* arad = (double*)__locals;
+        double* bounds = (double*)(__locals + 24);
+        double* brad = (double*)(__locals + 56);
+        double* corpar = (double*)(__locals + 80);
         double first = 0;
         double last = 0;
         int bodyid = 0;
@@ -262,14 +262,14 @@ public unsafe partial class TestUtil
         int n = 0;
         int surfid = 0;
         int makvtl = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 6912 /* "NATDSK" */, 6);
+        _SpiceLib.CHKIN(__text + 6912 /* "NATDSK" */, 6);
 
         //
         // Delete any existing file of the same name.
@@ -280,7 +280,7 @@ public unsafe partial class TestUtil
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6912 /* "NATDSK" */, 6);
+                _SpiceLib.CHKOUT(__text + 6912 /* "NATDSK" */, 6);
                 return;
             }
         }
@@ -288,12 +288,12 @@ public unsafe partial class TestUtil
         //
         // Fetch body radii.
         //
-        _SpiceLib.BODVCD(Arg(&_i1, alpha), _text + 6920 /* "RADII" */, 5, Arg(&_i2, 3), &n, arad);
-        _SpiceLib.BODVCD(Arg(&_i1, beta), _text + 6920 /* "RADII" */, 5, Arg(&_i2, 3), &n, brad);
+        _SpiceLib.BODVCD(Arg(&__i1, alpha), __text + 6920 /* "RADII" */, 5, Arg(&__i2, 3), &n, arad);
+        _SpiceLib.BODVCD(Arg(&__i1, beta), __text + 6920 /* "RADII" */, 5, Arg(&__i2, 3), &n, brad);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 6912 /* "NATDSK" */, 6);
+            _SpiceLib.CHKOUT(__text + 6912 /* "NATDSK" */, 6);
             return;
         }
 
@@ -307,7 +307,7 @@ public unsafe partial class TestUtil
         last = 100 * _SpiceLib.JYEAR();
         corsys = latsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         //
         // Set longitude and latitude bounds for the segment.
@@ -327,7 +327,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 6912 /* "NATDSK" */, 6);
+            _SpiceLib.CHKOUT(__text + 6912 /* "NATDSK" */, 6);
             return;
         }
 
@@ -340,7 +340,7 @@ public unsafe partial class TestUtil
         last = 100 * _SpiceLib.JYEAR();
         corsys = latsys;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         //
         // Set longitude and latitude bounds for the segment.
@@ -360,11 +360,11 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 6912 /* "NATDSK" */, 6);
+            _SpiceLib.CHKOUT(__text + 6912 /* "NATDSK" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 6912 /* "NATDSK" */, 6);
+        _SpiceLib.CHKOUT(__text + 6912 /* "NATDSK" */, 6);
         return;
     }
 
@@ -372,14 +372,14 @@ public unsafe partial class TestUtil
     private void _NATDSK_scoped(byte* dsk, int dsk_len, byte* aframe, int aframe_len, int* anlon, int* anlat, byte* bframe, int bframe_len, int* bnlon, int* bnlat)
     {
         // NATDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NATDSK_core(dsk, dsk_len, aframe, aframe_len, anlon, anlat, bframe, bframe_len, bnlon, bnlat);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

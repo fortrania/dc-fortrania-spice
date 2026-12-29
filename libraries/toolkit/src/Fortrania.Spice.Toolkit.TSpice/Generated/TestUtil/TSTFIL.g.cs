@@ -250,24 +250,24 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxtry = 20;
-        byte* _locals = _region.Start + 1546960;
+        byte* __locals = _region.Start + 1546960;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[384];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[384];
+            __locals = __onStack;
         }
-        byte* fname = _locals;
-        byte* name = _locals + 127;
-        byte* @this = _locals + 254;
+        byte* fname = __locals;
+        byte* name = __locals + 127;
+        byte* @this = __locals + 254;
         int badopn = 0;
         int more = 0;
-        _SpiceLib.CHKIN(_text + 28448 /* "TSTFIL" */, 6);
+        _SpiceLib.CHKIN(__text + 28448 /* "TSTFIL" */, 6);
 
-        Assign(fname, 127, _text + 248 /* " " */, 1);
-        Assign(name, 127, _text + 248 /* " " */, 1);
-        Assign(@this, 127, _text + 248 /* " " */, 1);
+        Assign(fname, 127, __text + 248 /* " " */, 1);
+        Assign(name, 127, __text + 248 /* " " */, 1);
+        Assign(@this, 127, __text + 248 /* " " */, 1);
 
         _Support.FSTSTR(pattrn, pattrn_len, fname, 127);
         Assign(name, 127, fname, 127);
@@ -282,18 +282,18 @@ public unsafe partial class TestUtil
             while (_SpiceLib.EXISTS(name, 127) && more != 0)
             {
                 Assign(@this, 127, name, 127);
-                Assign(name, 127, _text + 248 /* " " */, 1);
+                Assign(name, 127, __text + 248 /* " " */, 1);
                 _Support.NXTSTR(pattrn, pattrn_len, @this, 127, name, 127);
                 more = !IsEqual(name, 127, fname, 127) ? 1 : 0;
             }
 
             if (!(more != 0))
             {
-                Assign(file, file_len, _text + 248 /* " " */, 1);
-                _SpiceLib.SETMSG(_text + 28456 /* "It was not possible to create a # file as specified. All appropriately named files already exist." */, 97);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, port, port_len);
-                _SpiceLib.SIGERR(_text + 28560 /* "CMLOOP(CANNOTMAKEFILE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 28448 /* "TSTFIL" */, 6);
+                Assign(file, file_len, __text + 248 /* " " */, 1);
+                _SpiceLib.SETMSG(__text + 28456 /* "It was not possible to create a # file as specified. All appropriately named files already exist." */, 97);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, port, port_len);
+                _SpiceLib.SIGERR(__text + 28560 /* "CMLOOP(CANNOTMAKEFILE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 28448 /* "TSTFIL" */, 6);
                 return;
             }
             else
@@ -331,7 +331,7 @@ public unsafe partial class TestUtil
                 // specified name.  We can quit now.
                 //
                 TSTSLF(file, file_len);
-                _SpiceLib.CHKOUT(_text + 28448 /* "TSTFIL" */, 6);
+                _SpiceLib.CHKOUT(__text + 28448 /* "TSTFIL" */, 6);
                 return;
             }
         }
@@ -342,8 +342,8 @@ public unsafe partial class TestUtil
         // the problem as much as we're going to.  Just set FILE
         // to a blank and return.
         //
-        Assign(file, file_len, _text + 248 /* " " */, 1);
-        _SpiceLib.CHKOUT(_text + 28448 /* "TSTFIL" */, 6);
+        Assign(file, file_len, __text + 248 /* " " */, 1);
+        _SpiceLib.CHKOUT(__text + 28448 /* "TSTFIL" */, 6);
 
         return;
     }
@@ -352,14 +352,14 @@ public unsafe partial class TestUtil
     private void _TSTFIL_scoped(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
         // TSTFIL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TSTFIL_core(pattrn, pattrn_len, port, port_len, file, file_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_NEARPT()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_F_NEARPT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_F_NEARPT = __state;
+        return __state;
     }
 
     // $Procedure F_NEARPT ( NEARPT tests )
@@ -208,54 +208,54 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double atol = 1E-14;
         const double stol = 1E-11;
         const int nxrand = 4000;
         const double tight = 1E-13;
         const double medium = 1E-09;
-        byte* _state = _state_F_NEARPT;
-        if (_state == null)
+        byte* __state = _state_F_NEARPT;
+        if (__state == null)
         {
-            _state = _load_F_NEARPT();
+            __state = _load_F_NEARPT();
         }
-        double* origin = (double*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        double* origin = (double*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[664];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[664];
+            __locals = __onStack;
         }
-        byte* title = _locals + 264;
+        byte* title = __locals + 264;
         double a = 0;
         double alt = 0;
         double b = 0;
         double c = 0;
-        double* ellips = (double*)_locals;
-        double* gv1 = (double*)(_locals + 72);
-        double* gv2 = (double*)(_locals + 96);
+        double* ellips = (double*)__locals;
+        double* gv1 = (double*)(__locals + 72);
+        double* gv2 = (double*)(__locals + 96);
         double ipalt = 0;
-        double* ipnear = (double*)(_locals + 120);
+        double* ipnear = (double*)(__locals + 120);
         double level = 0;
-        double* normal = (double*)(_locals + 144);
-        double* pnear = (double*)(_locals + 168);
+        double* normal = (double*)(__locals + 144);
+        double* pnear = (double*)(__locals + 168);
         double s = 0;
         double scale = 0;
         double sfactr = 0;
-        double* srfx = (double*)(_locals + 192);
+        double* srfx = (double*)(__locals + 192);
         double theta = 0;
-        double* viewpt = (double*)(_locals + 216);
-        double* xpt = (double*)(_locals + 240);
+        double* viewpt = (double*)(__locals + 216);
+        double* xpt = (double*)(__locals + 240);
         int i = 0;
         int pindex = 0;
         int seed = 0;
         int found = 0;
         int isnear = 0;
         int valpt = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 257816 /* "F_NEARPT" */, 8);
+        _TestUtil.TOPEN(__text + 257816 /* "F_NEARPT" */, 8);
 
         //
         //     NEARPT simple cases:
@@ -300,63 +300,63 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 257832 /* "NEARPT: ellipsoid is sphere; point is at origin." */, 48);
+        _TestUtil.TCASE(__text + 257832 /* "NEARPT: ellipsoid is sphere; point is at origin." */, 48);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), viewpt);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), viewpt);
 
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, Arg(&_d1, -1.0), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, Arg(&__d1, -1.0), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSD_core(_text + 257896 /* "VNORM(PNEAR)" */, 12, Arg(&_d1, _SpiceLib.VNORM(pnear)), _text + 3432 /* "~" */, 1, Arg(&_d2, 1.0), Arg(&_d3, atol), ok);
-        ok_value = *ok;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 257912 /* "NEARPT: ellipsoid is sphere; point is exterior on +Z axis." */, 58);
-
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 5.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xpt);
-
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 252000 /* "~~" */, 2, xpt, Arg(&_i1, 3), Arg(&_d1, atol), ok);
-        ok_value = *ok;
-
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, Arg(&_d1, 4.0), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257896 /* "VNORM(PNEAR)" */, 12, Arg(&__d1, _SpiceLib.VNORM(pnear)), __text + 3432 /* "~" */, 1, Arg(&__d2, 1.0), Arg(&__d3, atol), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 257976 /* "NEARPT: ellipsoid is sphere; point is interior on ray generated by (1,1,1)" */, 74);
+        _TestUtil.TCASE(__text + 257912 /* "NEARPT: ellipsoid is sphere; point is exterior on +Z axis." */, 58);
+
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 5.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xpt);
+
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 252000 /* "~~" */, 2, xpt, Arg(&__i1, 3), Arg(&__d1, atol), ok);
+        ok_value = *ok;
+
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, Arg(&__d1, 4.0), Arg(&__d2, atol), ok);
+        ok_value = *ok;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 257976 /* "NEARPT: ellipsoid is sphere; point is interior on ray generated by (1,1,1)" */, 74);
 
         s = 1 / Math.Sqrt(3.0);
 
-        _SpiceLib.VPACK(Arg(&_d1, s / 2.0), Arg(&_d2, s / 2.0), Arg(&_d3, s / 2.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, s / 2.0), Arg(&__d2, s / 2.0), Arg(&__d3, s / 2.0), viewpt);
 
         _SpiceLib.VPACK(&s, &s, &s, xpt);
 
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 252000 /* "~~" */, 2, xpt, Arg(&_i1, 3), Arg(&_d1, atol), ok);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 252000 /* "~~" */, 2, xpt, Arg(&__i1, 3), Arg(&__d1, atol), ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, Arg(&_d1, -0.5), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, Arg(&__d1, -0.5), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 258056 /* "NEARPT: ellipsoid is triaxial; point is on selected outward normal." */, 67);
+        _TestUtil.TCASE(__text + 258056 /* "NEARPT: ellipsoid is triaxial; point is on selected outward normal." */, 67);
 
         //
         // Start with the unit sphere and a point on the ray (1,1,1);
@@ -368,12 +368,12 @@ public unsafe partial class TSpiceMain
 
         s = 1 / Math.Sqrt(3.0);
 
-        _SpiceLib.VPACK(Arg(&_d1, a * s), Arg(&_d2, b * s), Arg(&_d3, c * s), srfx);
+        _SpiceLib.VPACK(Arg(&__d1, a * s), Arg(&__d2, b * s), Arg(&__d3, c * s), srfx);
 
         //
         // Create the outward unit normal at SRFX.
         //
-        _SpiceLib.VPACK(Arg(&_d1, srfx[0] / (a * a)), Arg(&_d2, srfx[1] / (b * b)), Arg(&_d3, srfx[2] / (c * c)), normal);
+        _SpiceLib.VPACK(Arg(&__d1, srfx[0] / (a * a)), Arg(&__d2, srfx[1] / (b * b)), Arg(&__d3, srfx[2] / (c * c)), normal);
 
         _SpiceLib.VHATIP(normal);
 
@@ -383,23 +383,23 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VADD(srfx, normal, viewpt);
 
         _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
         //
         // The near point should be the surface point at which the
         // normal was generated.
         //
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 252000 /* "~~" */, 2, srfx, Arg(&_i1, 3), Arg(&_d1, atol), ok);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 252000 /* "~~" */, 2, srfx, Arg(&__i1, 3), Arg(&__d1, atol), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 258128 /* "NEARPT: ellipsoid is triaxial; point is on selected inward normal." */, 66);
+        _TestUtil.TCASE(__text + 258128 /* "NEARPT: ellipsoid is triaxial; point is on selected inward normal." */, 66);
 
         //
         // Start with the unit sphere and a point on the ray (1,1,1);
@@ -411,75 +411,75 @@ public unsafe partial class TSpiceMain
 
         s = 1 / Math.Sqrt(3.0);
 
-        _SpiceLib.VPACK(Arg(&_d1, a * s), Arg(&_d2, b * s), Arg(&_d3, c * s), srfx);
+        _SpiceLib.VPACK(Arg(&__d1, a * s), Arg(&__d2, b * s), Arg(&__d3, c * s), srfx);
 
         //
         // Create the outward unit normal at SRFX.
         //
-        _SpiceLib.VPACK(Arg(&_d1, srfx[0] / (a * a)), Arg(&_d2, srfx[1] / (b * b)), Arg(&_d3, srfx[2] / (c * c)), normal);
+        _SpiceLib.VPACK(Arg(&__d1, srfx[0] / (a * a)), Arg(&__d2, srfx[1] / (b * b)), Arg(&__d3, srfx[2] / (c * c)), normal);
 
         _SpiceLib.VHATIP(normal);
 
         //
         // Create a view point at altitude 1 along the normal.
         //
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), srfx, Arg(&_d2, -0.1), normal, viewpt);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), srfx, Arg(&__d2, -0.1), normal, viewpt);
 
         _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, Arg(&_d1, -0.1), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, Arg(&__d1, -0.1), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
         //
         // The near point should be the surface point at which the
         // normal was generated.
         //
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 252000 /* "~~" */, 2, srfx, Arg(&_i1, 3), Arg(&_d1, atol), ok);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 252000 /* "~~" */, 2, srfx, Arg(&__i1, 3), Arg(&__d1, atol), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 258200 /* "NEARPT: ellipsoid is bi-axial; point is at origin." */, 50);
+        _TestUtil.TCASE(__text + 258200 /* "NEARPT: ellipsoid is bi-axial; point is at origin." */, 50);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), viewpt);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), viewpt);
 
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 2.0), Arg(&_d2, 2.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 2.0), Arg(&__d2, 2.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, Arg(&_d1, -1.0), Arg(&_d2, atol), ok);
-        ok_value = *ok;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 258256 /* "NEARPT: ellipsoid is tri-axial; point is at origin." */, 51);
-
-        _SpiceLib.CLEARD(Arg(&_i1, 3), viewpt);
-
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 3.0), Arg(&_d2, 2.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, Arg(&_d1, -1.0), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, Arg(&__d1, -1.0), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 258312 /* "NEARPT: interior prolate case. Viewpoint is on the long axis; solution is off-axis." */, 83);
+        _TestUtil.TCASE(__text + 258256 /* "NEARPT: ellipsoid is tri-axial; point is at origin." */, 51);
+
+        _SpiceLib.CLEARD(Arg(&__i1, 3), viewpt);
+
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 3.0), Arg(&__d2, 2.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, Arg(&__d1, -1.0), Arg(&__d2, atol), ok);
+        ok_value = *ok;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 258312 /* "NEARPT: interior prolate case. Viewpoint is on the long axis; solution is off-axis." */, 83);
 
         a = 10.0;
         b = 5.0;
         c = 5.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 7.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 7.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), viewpt);
 
         _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -488,38 +488,38 @@ public unsafe partial class TSpiceMain
         valpt = _T_ISEDPT_core(pnear, &a, &b, &c, ok) ? 1 : 0;
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 258400 /* "Is on ellipsoid" */, 15, &valpt, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 258400 /* "Is on ellipsoid" */, 15, &valpt, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         //
         // Make sure the solution satisfies the orthogonality
         // condition.
         //
-        isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&_d1, atol), Arg(&_d2, stol), ok) ? 1 : 0;
+        isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&__d1, atol), Arg(&__d2, stol), ok) ? 1 : 0;
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 258416 /* "Is critical point" */, 17, &isnear, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 258416 /* "Is critical point" */, 17, &isnear, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         //
         // Make sure altitude is greater than -2.95.
         //
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 7344 /* ">" */, 1, Arg(&_d1, -2.95), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 7344 /* ">" */, 1, Arg(&__d1, -2.95), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 258440 /* "NEARPT: interior prolate case. Repeat previous case with point closer to the origin." */, 84);
+        _TestUtil.TCASE(__text + 258440 /* "NEARPT: interior prolate case. Repeat previous case with point closer to the origin." */, 84);
 
         a = 10.0;
         b = 5.0;
         c = 5.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), viewpt);
 
         _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -528,38 +528,38 @@ public unsafe partial class TSpiceMain
         valpt = _T_ISEDPT_core(pnear, &a, &b, &c, ok) ? 1 : 0;
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 258400 /* "Is on ellipsoid" */, 15, &valpt, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 258400 /* "Is on ellipsoid" */, 15, &valpt, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         //
         // Make sure the solution satisfies the orthogonality
         // condition.
         //
-        isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&_d1, atol), Arg(&_d2, stol), ok) ? 1 : 0;
+        isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&__d1, atol), Arg(&__d2, stol), ok) ? 1 : 0;
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 258416 /* "Is critical point" */, 17, &isnear, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 258416 /* "Is critical point" */, 17, &isnear, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         //
         // Make sure altitude is greater than -5.
         //
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 7344 /* ">" */, 1, Arg(&_d1, -5.0), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 7344 /* ">" */, 1, Arg(&__d1, -5.0), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 258528 /* "NEARPT: interior prolate case. Repeat previous case with point near axis endpoint." */, 82);
+        _TestUtil.TCASE(__text + 258528 /* "NEARPT: interior prolate case. Repeat previous case with point near axis endpoint." */, 82);
 
         a = 10.0;
         b = 5.0;
         c = 5.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 9.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 9.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), viewpt);
 
         _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
@@ -568,27 +568,27 @@ public unsafe partial class TSpiceMain
         valpt = _T_ISEDPT_core(pnear, &a, &b, &c, ok) ? 1 : 0;
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 258400 /* "Is on ellipsoid" */, 15, &valpt, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 258400 /* "Is on ellipsoid" */, 15, &valpt, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         //
         // Make sure the solution satisfies the orthogonality
         // condition.
         //
-        isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&_d1, atol), Arg(&_d2, stol), ok) ? 1 : 0;
+        isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&__d1, atol), Arg(&__d2, stol), ok) ? 1 : 0;
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 258416 /* "Is critical point" */, 17, &isnear, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 258416 /* "Is critical point" */, 17, &isnear, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         //
         // Make sure near point is axis endpoint.
         //
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 7344 /* ">" */, 1, Arg(&_d1, -1.0), Arg(&_d2, atol), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 7344 /* ">" */, 1, Arg(&__d1, -1.0), Arg(&__d2, atol), ok);
         ok_value = *ok;
 
-        _SpiceLib.VPACK(&a, Arg(&_d1, 0.0), Arg(&_d2, 0.0), xpt);
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 252000 /* "~~" */, 2, xpt, Arg(&_i1, 3), Arg(&_d1, atol), ok);
+        _SpiceLib.VPACK(&a, Arg(&__d1, 0.0), Arg(&__d2, 0.0), xpt);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 252000 /* "~~" */, 2, xpt, Arg(&__i1, 3), Arg(&__d1, atol), ok);
         ok_value = *ok;
 
         //
@@ -609,16 +609,16 @@ public unsafe partial class TSpiceMain
             //
             //        Make up ellipsoid axis lengths.
             //
-            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
-            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
-            c = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
+            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
+            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
+            c = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
 
             //
             // Create viewing point.
             //
-            viewpt[0] = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -3.0), Arg(&_d2, 100.0), &seed));
-            viewpt[1] = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -3.0), Arg(&_d2, 100.0), &seed));
-            viewpt[2] = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -3.0), Arg(&_d2, 100.0), &seed));
+            viewpt[0] = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -3.0), Arg(&__d2, 100.0), &seed));
+            viewpt[1] = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -3.0), Arg(&__d2, 100.0), &seed));
+            viewpt[2] = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -3.0), Arg(&__d2, 100.0), &seed));
 
             //
             // Find the level surface parameter of the view point.
@@ -640,18 +640,18 @@ public unsafe partial class TSpiceMain
                 //
                 // Scale the point up a tad for safety.
                 //
-                _SpiceLib.VSCL(Arg(&_d1, (1.0 + 1E-15)), srfx, viewpt);
+                _SpiceLib.VSCL(Arg(&__d1, (1.0 + 1E-15)), srfx, viewpt);
             }
 
-            Assign(title, 400, _text + 258616 /* "Initial NEARPT exterior random case #. For this set of cases, we don't use extreme scale differences for the axis lengths:  range is [0.1 : 10]. VIEWPT components are in range [0.001 : 1.e150]. A = #; B = #; C = #; VIEWPT = (#,#,#)." */, 232);
+            Assign(title, 400, __text + 258616 /* "Initial NEARPT exterior random case #. For this set of cases, we don't use extreme scale differences for the axis lengths:  range is [0.1 : 10]. VIEWPT components are in range [0.001 : 1.e150]. A = #; B = #; C = #; VIEWPT = (#,#,#)." */, 232);
 
-            _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &a, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &b, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &c, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[2], Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &a, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &b, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &c, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[2], Arg(&__i1, 14), title, 400);
 
             _TestUtil.TCASE(title, 400);
 
@@ -659,7 +659,7 @@ public unsafe partial class TSpiceMain
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             if (ok_value != 0)
@@ -671,17 +671,17 @@ public unsafe partial class TSpiceMain
                 valpt = _T_ISEDPT_core(pnear, &a, &b, &c, ok) ? 1 : 0;
                 ok_value = *ok;
 
-                _TestUtil._CHCKSL_core(_text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&__i1, 1), ok);
                 ok_value = *ok;
 
                 //
                 // The outward normal at the near point should point towards
                 // the view point.
                 //
-                isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&_d1, atol), Arg(&_d2, stol), ok) ? 1 : 0;
+                isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&__d1, atol), Arg(&__d2, stol), ok) ? 1 : 0;
                 ok_value = *ok;
 
-                _TestUtil._CHCKSL_core(_text + 258888 /* "Is signed outward normal parallel to  near point-view point vector?  Is distance correct?" */, 89, &isnear, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 258888 /* "Is signed outward normal parallel to  near point-view point vector?  Is distance correct?" */, 89, &isnear, Arg(&__i1, 1), ok);
                 ok_value = *ok;
             }
         }
@@ -702,16 +702,16 @@ public unsafe partial class TSpiceMain
             //
             //        Make up ellipsoid axis lengths.
             //
-            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
-            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
-            c = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
+            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
+            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
+            c = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
 
             //
             // Create viewing point.
             //
-            viewpt[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            viewpt[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            viewpt[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            viewpt[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            viewpt[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            viewpt[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             //
             // Find the level surface parameter of the view point.
@@ -733,20 +733,20 @@ public unsafe partial class TSpiceMain
                 //
                 // Scale the point down to make it usable.
                 //
-                sfactr = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, 1.0 - 1E-06), &seed);
+                sfactr = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, 1.0 - 1E-06), &seed);
 
                 _SpiceLib.VSCL(&sfactr, srfx, viewpt);
             }
 
-            Assign(title, 400, _text + 258984 /* "Initial NEARPT interior random case #. For this set of cases, we don't use extreme scale differences for the axis lengths:  range is [0.1 : 10]. VIEWPT components are in range [0.001 : 1.e150]. A = #; B = #; C = #; VIEWPT = (#,#,#)." */, 232);
+            Assign(title, 400, __text + 258984 /* "Initial NEARPT interior random case #. For this set of cases, we don't use extreme scale differences for the axis lengths:  range is [0.1 : 10]. VIEWPT components are in range [0.001 : 1.e150]. A = #; B = #; C = #; VIEWPT = (#,#,#)." */, 232);
 
-            _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &a, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &b, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &c, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[2], Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &a, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &b, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &c, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[2], Arg(&__i1, 14), title, 400);
 
             _TestUtil.TCASE(title, 400);
 
@@ -754,7 +754,7 @@ public unsafe partial class TSpiceMain
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -770,17 +770,17 @@ public unsafe partial class TSpiceMain
                 valpt = _T_ISEDPT_core(pnear, &a, &b, &c, ok) ? 1 : 0;
                 ok_value = *ok;
 
-                _TestUtil._CHCKSL_core(_text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&__i1, 1), ok);
                 ok_value = *ok;
 
                 //
                 // The inward normal at the near point should point towards
                 // the view point.
                 //
-                isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&_d1, atol), Arg(&_d2, stol), ok) ? 1 : 0;
+                isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&__d1, atol), Arg(&__d2, stol), ok) ? 1 : 0;
                 ok_value = *ok;
 
-                _TestUtil._CHCKSL_core(_text + 259224 /* "Is signed normal parallel to  near point-view point vector?  Is distance correct?" */, 81, &isnear, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 259224 /* "Is signed normal parallel to  near point-view point vector?  Is distance correct?" */, 81, &isnear, Arg(&__i1, 1), ok);
                 ok_value = *ok;
             }
         }
@@ -799,9 +799,9 @@ public unsafe partial class TSpiceMain
             //
             //        Make up ellipsoid axis lengths.
             //
-            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
-            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
-            c = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed));
+            a = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
+            b = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
+            c = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed));
 
             //
             // Do a few tests to check for problems in the special
@@ -841,9 +841,9 @@ public unsafe partial class TSpiceMain
             // Create viewing point.  We pick a plane index, a scale factor
             // to give us the radius of the point, and an angular argument.
             //
-            pindex = Nint(_TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 3.0), &seed));
-            scale = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, 1.0), &seed);
-            theta = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+            pindex = Nint(_TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 3.0), &seed));
+            scale = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, 1.0), &seed);
+            theta = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
             if (pindex == 1)
             {
@@ -859,8 +859,8 @@ public unsafe partial class TSpiceMain
                 // vectors for the intersection ellipse defined by the
                 // ellipsoid and the y-z plane.  We'll use this ellipse later.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), &b, Arg(&_d2, 0.0), gv1);
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &c, gv2);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), &b, Arg(&__d2, 0.0), gv1);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &c, gv2);
             }
             else if (pindex == 2)
             {
@@ -871,8 +871,8 @@ public unsafe partial class TSpiceMain
                 viewpt[1] = 0.0;
                 viewpt[2] = scale * c * Math.Sin(theta);
 
-                _SpiceLib.VPACK(&a, Arg(&_d1, 0.0), Arg(&_d2, 0.0), gv1);
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &c, gv2);
+                _SpiceLib.VPACK(&a, Arg(&__d1, 0.0), Arg(&__d2, 0.0), gv1);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &c, gv2);
             }
             else
             {
@@ -883,8 +883,8 @@ public unsafe partial class TSpiceMain
                 viewpt[1] = scale * b * Math.Sin(theta);
                 viewpt[2] = 0.0;
 
-                _SpiceLib.VPACK(&a, Arg(&_d1, 0.0), Arg(&_d2, 0.0), gv1);
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), &b, Arg(&_d2, 0.0), gv2);
+                _SpiceLib.VPACK(&a, Arg(&__d1, 0.0), Arg(&__d2, 0.0), gv1);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), &b, Arg(&__d2, 0.0), gv2);
             }
 
             //
@@ -908,15 +908,15 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VSCLIP(&sfactr, viewpt);
             }
 
-            Assign(title, 400, _text + 259312 /* "NEARPT interior principal plane random case #.  For this set of cases, we don't use extreme scale differences for the axis lengths:  range is [0.1 : 10]. VIEWPT components are in range [0.001 : 1.e150]. A = #; B = #; C = #; VIEWPT = (#,#,#)." */, 241);
+            Assign(title, 400, __text + 259312 /* "NEARPT interior principal plane random case #.  For this set of cases, we don't use extreme scale differences for the axis lengths:  range is [0.1 : 10]. VIEWPT components are in range [0.001 : 1.e150]. A = #; B = #; C = #; VIEWPT = (#,#,#)." */, 241);
 
-            _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &a, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &b, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &c, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &viewpt[2], Arg(&_i1, 14), title, 400);
+            _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &a, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &b, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &c, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &viewpt[2], Arg(&__i1, 14), title, 400);
 
             _TestUtil.TCASE(title, 400);
 
@@ -924,7 +924,7 @@ public unsafe partial class TSpiceMain
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -940,7 +940,7 @@ public unsafe partial class TSpiceMain
                 valpt = _T_ISEDPT_core(pnear, &a, &b, &c, ok) ? 1 : 0;
                 ok_value = *ok;
 
-                _TestUtil._CHCKSL_core(_text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&__i1, 1), ok);
                 ok_value = *ok;
 
                 //
@@ -949,10 +949,10 @@ public unsafe partial class TSpiceMain
                 // tolerance for the angular separation.  We also use a
                 // slightly looser altitude tolerance.
                 //
-                isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&_d1, tight), Arg(&_d2, medium), ok) ? 1 : 0;
+                isnear = _T_ISNPPT_core(viewpt, &a, &b, &c, pnear, &alt, Arg(&__d1, tight), Arg(&__d2, medium), ok) ? 1 : 0;
                 ok_value = *ok;
 
-                _TestUtil._CHCKSL_core(_text + 259224 /* "Is signed normal parallel to  near point-view point vector?  Is distance correct?" */, 81, &isnear, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 259224 /* "Is signed normal parallel to  near point-view point vector?  Is distance correct?" */, 81, &isnear, Arg(&__i1, 1), ok);
                 ok_value = *ok;
 
                 if (pnear[pindex - 1] != 0.0)
@@ -969,7 +969,7 @@ public unsafe partial class TSpiceMain
                     // We expect the in-plane "altitude" to be greater than
                     // or equal to that of the out-of-plane near point.
                     //
-                    _TestUtil._CHCKSD_core(_text + 259560 /* "IPALT" */, 5, &ipalt, _text + 104224 /* ">=" */, 2, &alt, Arg(&_d1, 0.0), ok);
+                    _TestUtil._CHCKSD_core(__text + 259560 /* "IPALT" */, 5, &ipalt, __text + 104224 /* ">=" */, 2, &alt, Arg(&__d1, 0.0), ok);
                     ok_value = *ok;
 
                     // WRITE (*,*) 'IPALT - ALT = ', IPALT - ALT
@@ -989,82 +989,82 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 259568 /* "NEARPT: ellipsoid has one zero-length axis." */, 43);
+        _TestUtil.TCASE(__text + 259568 /* "NEARPT: ellipsoid has one zero-length axis." */, 43);
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 3), viewpt);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 3), viewpt);
 
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         ok_value = *ok;
 
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         ok_value = *ok;
 
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
-        ok_value = *ok;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 259616 /* "NEARPT: ellipsoid has one negative-length axis." */, 47);
-
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
-        ok_value = *ok;
-
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
-        ok_value = *ok;
-
-        _SpiceLib.NEARPT(viewpt, Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 259664 /* "NEARPT: ratio of longest to shortest axes is too large." */, 55);
+        _TestUtil.TCASE(__text + 259616 /* "NEARPT: ellipsoid has one negative-length axis." */, 47);
+
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        ok_value = *ok;
+
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        ok_value = *ok;
+
+        _SpiceLib.NEARPT(viewpt, Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), pnear, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        ok_value = *ok;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 259664 /* "NEARPT: ratio of longest to shortest axes is too large." */, 55);
 
         a = 1E-06;
         b = 1E+150;
         c = 1.0;
 
         _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         ok_value = *ok;
 
         _SpiceLib.NEARPT(viewpt, &c, &a, &b, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         ok_value = *ok;
 
         _SpiceLib.NEARPT(viewpt, &b, &c, &a, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 259720 /* "NEARPT: product of scaled axis magnitude and scaled POSITN component is too large." */, 82);
+        _TestUtil.TCASE(__text + 259720 /* "NEARPT: product of scaled axis magnitude and scaled POSITN component is too large." */, 82);
 
         a = 1E-06;
         b = 1E+75;
         c = 1.0;
 
-        _SpiceLib.VPACK(&a, Arg(&_d1, Math.Pow(b, 3.0)), &c, viewpt);
+        _SpiceLib.VPACK(&a, Arg(&__d1, Math.Pow(b, 3.0)), &c, viewpt);
         _SpiceLib.NEARPT(viewpt, &a, &b, &c, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
         ok_value = *ok;
 
-        _SpiceLib.VPACK(&c, &a, Arg(&_d1, Math.Pow(b, 3.0)), viewpt);
+        _SpiceLib.VPACK(&c, &a, Arg(&__d1, Math.Pow(b, 3.0)), viewpt);
         _SpiceLib.NEARPT(viewpt, &c, &a, &b, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
         ok_value = *ok;
 
-        _SpiceLib.VPACK(Arg(&_d1, Math.Pow(b, 3.0)), &c, &a, viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, Math.Pow(b, 3.0)), &c, &a, viewpt);
         _SpiceLib.NEARPT(viewpt, &b, &c, &a, pnear, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
         ok_value = *ok;
 
         //
@@ -1079,14 +1079,14 @@ public unsafe partial class TSpiceMain
     private void _F_NEARPT_scoped(int* ok)
     {
         // F_NEARPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_NEARPT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -205,7 +205,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int acard = 0;
         int bcard = 0;
         int csize = 0;
@@ -220,7 +220,7 @@ public unsafe partial class SpiceLib
         int over = 0;
         int keep = 0;
         int unrslv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -230,7 +230,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 148368 /* "WNDIFD" */, 6);
+        CHKIN(__text + 148368 /* "WNDIFD" */, 6);
 
         //
         // Find the cardinality of the input windows, and the allowed size
@@ -252,12 +252,12 @@ public unsafe partial class SpiceLib
         if (bcard == 0)
         {
             COPYD(a, c);
-            CHKOUT(_text + 148368 /* "WNDIFD" */, 6);
+            CHKOUT(__text + 148368 /* "WNDIFD" */, 6);
             return;
         }
         else if (acard == 0)
         {
-            CHKOUT(_text + 148368 /* "WNDIFD" */, 6);
+            CHKOUT(__text + 148368 /* "WNDIFD" */, 6);
             return;
         }
 
@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
                             c[put + 5] = f;
                             c[put + 1 + 5] = b[bpb + 5];
 
-                            SCARDD(Arg(&_i1, put + 1), c);
+                            SCARDD(Arg(&__i1, put + 1), c);
 
                             put = put + 2;
                         }
@@ -451,7 +451,7 @@ public unsafe partial class SpiceLib
                 {
                     c[put + 5] = f;
                     c[put + 1 + 5] = l;
-                    SCARDD(Arg(&_i1, put + 1), c);
+                    SCARDD(Arg(&__i1, put + 1), c);
                     put = put + 2;
                 }
                 else
@@ -475,14 +475,14 @@ public unsafe partial class SpiceLib
         {
             needed = over + csize;
 
-            SETMSG(_text + 148376 /* "The output window did not have sufficient room to contain the result of the window difference.  It has room for # endpoints, but # were needed to describe the difference. " */, 171);
+            SETMSG(__text + 148376 /* "The output window did not have sufficient room to contain the result of the window difference.  It has room for # endpoints, but # were needed to describe the difference. " */, 171);
 
-            ERRINT(_text + 992 /* "#" */, 1, &csize);
-            ERRINT(_text + 992 /* "#" */, 1, &needed);
-            SIGERR(_text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
+            ERRINT(__text + 992 /* "#" */, 1, &csize);
+            ERRINT(__text + 992 /* "#" */, 1, &needed);
+            SIGERR(__text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
         }
 
-        CHKOUT(_text + 148368 /* "WNDIFD" */, 6);
+        CHKOUT(__text + 148368 /* "WNDIFD" */, 6);
 
         return;
     }

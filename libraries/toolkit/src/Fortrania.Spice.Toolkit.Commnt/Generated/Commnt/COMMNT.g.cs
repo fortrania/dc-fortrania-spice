@@ -33,32 +33,32 @@ public unsafe partial class CommntMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_COMMNT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(12392);
-        int* insbln = (int*)(_state + 12376);
-        byte* maintl = _state + 1592;
-        byte* mainvl = _state + 1816;
-        byte* maintx = _state + 1616;
-        byte* mainnm = _state + 1584;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(12392);
+        int* insbln = (int*)(__state + 12376);
+        byte* maintl = __state + 1592;
+        byte* mainvl = __state + 1816;
+        byte* maintx = __state + 1616;
+        byte* mainnm = __state + 1584;
         insbln[0] = 1;
-        Assign(maintl, 20, _text + 1512 /* "COMMNT Options      " */, 20);
-        Assign(mainvl, 20, _text + 1536 /* "QUIT                " */, 20);
-        Assign(mainvl + 20, 20, _text + 1560 /* "ADD_COMMENTS        " */, 20);
-        Assign(mainvl + 40, 20, _text + 1584 /* "READ_COMMENTS       " */, 20);
-        Assign(mainvl + 60, 20, _text + 1608 /* "EXTRACT_COMMENTS    " */, 20);
-        Assign(mainvl + 80, 20, _text + 1632 /* "DELETE_COMMENTS     " */, 20);
-        Assign(maintx, 40, _text + 1656 /* "Quit." */, 5);
-        Assign(maintx + 40, 40, _text + 1664 /* "Add comments to a binary file." */, 30);
-        Assign(maintx + 80, 40, _text + 1696 /* "Read the comments in a binary file." */, 35);
-        Assign(maintx + 120, 40, _text + 1736 /* "Extract comments from a binary file." */, 36);
-        Assign(maintx + 160, 40, _text + 1776 /* "Delete the comments in a binary file." */, 37);
+        Assign(maintl, 20, __text + 1512 /* "COMMNT Options      " */, 20);
+        Assign(mainvl, 20, __text + 1536 /* "QUIT                " */, 20);
+        Assign(mainvl + 20, 20, __text + 1560 /* "ADD_COMMENTS        " */, 20);
+        Assign(mainvl + 40, 20, __text + 1584 /* "READ_COMMENTS       " */, 20);
+        Assign(mainvl + 60, 20, __text + 1608 /* "EXTRACT_COMMENTS    " */, 20);
+        Assign(mainvl + 80, 20, __text + 1632 /* "DELETE_COMMENTS     " */, 20);
+        Assign(maintx, 40, __text + 1656 /* "Quit." */, 5);
+        Assign(maintx + 40, 40, __text + 1664 /* "Add comments to a binary file." */, 30);
+        Assign(maintx + 80, 40, __text + 1696 /* "Read the comments in a binary file." */, 35);
+        Assign(maintx + 120, 40, __text + 1736 /* "Extract comments from a binary file." */, 36);
+        Assign(maintx + 160, 40, __text + 1776 /* "Delete the comments in a binary file." */, 37);
         *mainnm = (byte)'Q';
         *(mainnm + 1) = (byte)'A';
         *(mainnm + 2) = (byte)'R';
         *(mainnm + 3) = (byte)'E';
         *(mainnm + 4) = (byte)'D';
-        _state_COMMNT = _state;
-        return _state;
+        _state_COMMNT = __state;
+        return __state;
     }
 
     // $Procedure   COMMNT ( Comment utility program )
@@ -290,53 +290,53 @@ public unsafe partial class CommntMain
         // Define the main menu option names ...
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxopn = 1;
         const int mnopt = 5;
         const int comidx = 2;
         const int binidx = 1;
         const int stdout = 6;
-        byte* _state = _state_COMMNT;
-        if (_state == null)
+        byte* __state = _state_COMMNT;
+        if (__state == null)
         {
-            _state = _load_COMMNT();
+            __state = _load_COMMNT();
         }
-        byte* arch = _state + 0;
-        byte* errmsg = _state + 8;
-        byte* fnmtbl = _state + 328;
-        byte* line = _state + 584;
-        byte* mainnm = _state + 1584;
-        byte* maintl = _state + 1592;
-        byte* maintx = _state + 1616;
-        byte* mainvl = _state + 1816;
-        byte* messag = _state + 1920;
-        byte* messgs = _state + 2920;
-        byte* option = _state + 9920;
-        byte* prmpts = _state + 9944;
-        byte* prmtbl = _state + 10104;
-        byte* statbl = _state + 10266;
-        byte* status = _state + 10272;
-        byte* type = _state + 12272;
-        byte* tkv = _state + 12280;
-        int* comlun = (int*)(_state + 12292);
-        int* handle = (int*)(_state + 12296);
-        int* i = (int*)(_state + 12300);
-        int* iopt = (int*)(_state + 12304);
-        int* numfnm = (int*)(_state + 12308);
-        int* numopn = (int*)(_state + 12312);
-        int* opnset = (int*)(_state + 12316);
-        int* r = (int*)(_state + 12344);
-        int* tblidx = (int*)(_state + 12348);
-        int* comnts = (int*)(_state + 12356);
-        int* contnu = (int*)(_state + 12360);
-        int* done = (int*)(_state + 12364);
-        int* eoc = (int*)(_state + 12368);
-        int* fileok = (int*)(_state + 12372);
-        int* insbln = (int*)(_state + 12376);
-        int* more = (int*)(_state + 12380);
-        int* ndfnms = (int*)(_state + 12384);
-        int* tryagn = (int*)(_state + 12388);
-        int _i1 = 0;
+        byte* arch = __state + 0;
+        byte* errmsg = __state + 8;
+        byte* fnmtbl = __state + 328;
+        byte* line = __state + 584;
+        byte* mainnm = __state + 1584;
+        byte* maintl = __state + 1592;
+        byte* maintx = __state + 1616;
+        byte* mainvl = __state + 1816;
+        byte* messag = __state + 1920;
+        byte* messgs = __state + 2920;
+        byte* option = __state + 9920;
+        byte* prmpts = __state + 9944;
+        byte* prmtbl = __state + 10104;
+        byte* statbl = __state + 10266;
+        byte* status = __state + 10272;
+        byte* type = __state + 12272;
+        byte* tkv = __state + 12280;
+        int* comlun = (int*)(__state + 12292);
+        int* handle = (int*)(__state + 12296);
+        int* i = (int*)(__state + 12300);
+        int* iopt = (int*)(__state + 12304);
+        int* numfnm = (int*)(__state + 12308);
+        int* numopn = (int*)(__state + 12312);
+        int* opnset = (int*)(__state + 12316);
+        int* r = (int*)(__state + 12344);
+        int* tblidx = (int*)(__state + 12348);
+        int* comnts = (int*)(__state + 12356);
+        int* contnu = (int*)(__state + 12360);
+        int* done = (int*)(__state + 12364);
+        int* eoc = (int*)(__state + 12368);
+        int* fileok = (int*)(__state + 12372);
+        int* insbln = (int*)(__state + 12376);
+        int* more = (int*)(__state + 12380);
+        int* ndfnms = (int*)(__state + 12384);
+        int* tryagn = (int*)(__state + 12388);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int comlun_value = *comlun;
         int i_value = *i;
@@ -356,10 +356,10 @@ public unsafe partial class CommntMain
         //
         // Register the COMMNT main program with the SPICELIB error handler.
         //
-        _SpiceLib.CHKIN(_text + 1816 /* "COMMNT" */, 6);
+        _SpiceLib.CHKIN(__text + 1816 /* "COMMNT" */, 6);
         CLCOMM();
 
-        _SpiceLib.TKVRSN(_text + 1824 /* "TOOLKIT" */, 7, tkv, 12);
+        _SpiceLib.TKVRSN(__text + 1824 /* "TOOLKIT" */, 7, tkv, 12);
         r_value = _SpiceLib.RTRIM(tkv, 12);
 
         //
@@ -369,7 +369,7 @@ public unsafe partial class CommntMain
         // error, display an appropriate message, then call RESET at the
         // end of the loop to continue.
         //
-        _SpiceLib.ERRACT(_text + 640 /* "SET" */, 3, _text + 1832 /* "RETURN" */, 6);
+        _SpiceLib.ERRACT(__text + 640 /* "SET" */, 3, __text + 1832 /* "RETURN" */, 6);
 
         //
         // Set the error messages that we want to have displayed. We will
@@ -380,13 +380,13 @@ public unsafe partial class CommntMain
         // possible to have an error signalled and not see any error
         // information. This is not a very useful thing.
         //
-        _SpiceLib.ERRPRT(_text + 640 /* "SET" */, 3, _text + 656 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
+        _SpiceLib.ERRPRT(__text + 640 /* "SET" */, 3, __text + 656 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
 
         //
         // Set up the prompt table for the different types of files.
         //
-        Assign(prmtbl + 1 * 80, 80, _text + 1840 /* "Enter the name of the comment file to be #." */, 43);
-        Assign(prmtbl, 80, _text + 1888 /* "Enter the name of the binary file." */, 34);
+        Assign(prmtbl + 1 * 80, 80, __text + 1840 /* "Enter the name of the comment file to be #." */, 43);
+        Assign(prmtbl, 80, __text + 1888 /* "Enter the name of the binary file." */, 34);
 
         //
         // Set up the message table for the different ``types'' of
@@ -394,33 +394,33 @@ public unsafe partial class CommntMain
         // have their missing parts filled in after the option and file type
         // havve been selected.
         //
-        Assign(messgs, 1000, _text + 1928 /* "Reading the comment area of the # file." */, 39);
-        Assign(messgs + 1 * 1000, 1000, _text + 1968 /* "Adding comments to the # file." */, 30);
-        Assign(messgs + 2 * 1000, 1000, _text + 2000 /* "Extracting comments from the # file." */, 36);
-        Assign(messgs + 3 * 1000, 1000, _text + 2040 /* "Deleting the comment area of # file." */, 36);
-        Assign(messgs + 4 * 1000, 1000, _text + 2080 /* "Quitting the program." */, 21);
-        Assign(messgs + 5 * 1000, 1000, _text + 2104 /* "The comments were successfully #." */, 33);
-        Assign(messgs + 6 * 1000, 1000, _text + 2144 /* "The comments were NOT successfully #." */, 37);
+        Assign(messgs, 1000, __text + 1928 /* "Reading the comment area of the # file." */, 39);
+        Assign(messgs + 1 * 1000, 1000, __text + 1968 /* "Adding comments to the # file." */, 30);
+        Assign(messgs + 2 * 1000, 1000, __text + 2000 /* "Extracting comments from the # file." */, 36);
+        Assign(messgs + 3 * 1000, 1000, __text + 2040 /* "Deleting the comment area of # file." */, 36);
+        Assign(messgs + 4 * 1000, 1000, __text + 2080 /* "Quitting the program." */, 21);
+        Assign(messgs + 5 * 1000, 1000, __text + 2104 /* "The comments were successfully #." */, 33);
+        Assign(messgs + 6 * 1000, 1000, __text + 2144 /* "The comments were NOT successfully #." */, 37);
 
         //
         // Display a brief commercial with the name of the program and the
         // version.
         //
-        Assign(line, 1000, _text + 2184 /* "   Welcome to COMMNT Version: #" */, 31);
-        _SpiceLib.REPMC(line, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2216 /* VERSN = "6.0.1" */, 5, line, 1000);
+        Assign(line, 1000, __text + 2184 /* "   Welcome to COMMNT Version: #" */, 31);
+        _SpiceLib.REPMC(line, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2216 /* VERSN = "6.0.1" */, 5, line, 1000);
 
-        _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
         _SpiceLib.TOSTDO(line, 1000);
 
-        Concat(line, 1000).Add(_text + 2224 /* "        (Spice Toolkit " */, 23).Add(tkv, r_value).Add(_text + 2248 /* ")" */, 1).Pad();
+        Concat(line, 1000).Add(__text + 2224 /* "        (Spice Toolkit " */, 23).Add(tkv, r_value).Add(__text + 2248 /* ")" */, 1).Pad();
         _SpiceLib.TOSTDO(line, 1000);
-        _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
 
         //
         // Initialize the CELL oriented set for collecting open DAF or DAS
         // files in the event of an error.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxopn), opnset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxopn), opnset);
 
         //
         // While there is still more to do ...
@@ -442,14 +442,14 @@ public unsafe partial class CommntMain
             //
             // Initialize the filename table, ...
             //
-            Assign(fnmtbl, 128, _text + 168 /* " " */, 1);
-            Assign(fnmtbl + 1 * 128, 128, _text + 168 /* " " */, 1);
+            Assign(fnmtbl, 128, __text + 168 /* " " */, 1);
+            Assign(fnmtbl + 1 * 128, 128, __text + 168 /* " " */, 1);
 
             //
             // the file status table, ...
             //
-            Assign(statbl, 3, _text + 168 /* " " */, 1);
-            Assign(statbl + 1 * 3, 3, _text + 168 /* " " */, 1);
+            Assign(statbl, 3, __text + 168 /* " " */, 1);
+            Assign(statbl + 1 * 3, 3, __text + 168 /* " " */, 1);
 
             //
             // the table indices, ...
@@ -465,14 +465,14 @@ public unsafe partial class CommntMain
             //
             // the prompts in the prompt table, ...
             //
-            Assign(prmpts, 80, _text + 168 /* " " */, 1);
-            Assign(prmpts + 1 * 80, 80, _text + 168 /* " " */, 1);
+            Assign(prmpts, 80, __text + 168 /* " " */, 1);
+            Assign(prmpts + 1 * 80, 80, __text + 168 /* " " */, 1);
 
             //
             // the message, and the option.
             //
-            Assign(messag, 1000, _text + 168 /* " " */, 1);
-            Assign(option, 20, _text + 168 /* " " */, 1);
+            Assign(messag, 1000, __text + 168 /* " " */, 1);
+            Assign(option, 20, __text + 168 /* " " */, 1);
 
             //
             // Set the status messages.
@@ -483,7 +483,7 @@ public unsafe partial class CommntMain
             //
             // Get the option to be performed from the main menu.
             //
-            _Support.GETOPT(maintl, 20, Arg(&_i1, mnopt), mainnm, 1, maintx, 40, iopt);
+            _Support.GETOPT(maintl, 20, Arg(&__i1, mnopt), mainnm, 1, maintx, 40, iopt);
             iopt_value = *iopt;
 
             Assign(option, 20, mainvl + (iopt_value - 1) * 20, 20);
@@ -494,84 +494,84 @@ public unsafe partial class CommntMain
             //
             if (contnu_value != 0)
             {
-                if (IsEqual(option, 20, _text + 960 /* "ADD_COMMENTS" */, 12))
+                if (IsEqual(option, 20, __text + 960 /* "ADD_COMMENTS" */, 12))
                 {
                     ndfnms_value = 1;
                     numfnm_value = 2;
                     Assign(messag, 1000, messgs + 1 * 1000, 1000);
                     tblidx[0] = comidx;
                     Assign(prmpts, 80, prmtbl + 1 * 80, 80);
-                    _SpiceLib.REPMC(prmpts, 80, _text + 744 /* REPMRK = "#" */, 1, _text + 2256 /* "added" */, 5, prmpts, 80);
+                    _SpiceLib.REPMC(prmpts, 80, __text + 744 /* REPMRK = "#" */, 1, __text + 2256 /* "added" */, 5, prmpts, 80);
 
-                    Assign(statbl + 1 * 3, 3, _text + 2264 /* "OLD" */, 3);
+                    Assign(statbl + 1 * 3, 3, __text + 2264 /* "OLD" */, 3);
                     tblidx[1] = binidx;
                     Assign(prmpts + 1 * 80, 80, prmtbl, 80);
-                    Assign(statbl, 3, _text + 2264 /* "OLD" */, 3);
+                    Assign(statbl, 3, __text + 2264 /* "OLD" */, 3);
 
                     //
                     // Set the operation status messages.
                     //
                     Assign(status, 1000, messgs + 5 * 1000, 1000);
-                    _SpiceLib.REPMC(status, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2256 /* "added" */, 5, status, 1000);
+                    _SpiceLib.REPMC(status, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2256 /* "added" */, 5, status, 1000);
                     Assign(status + 1 * 1000, 1000, messgs + 6 * 1000, 1000);
-                    _SpiceLib.REPMC(status + 1 * 1000, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2256 /* "added" */, 5, status + 1 * 1000, 1000);
+                    _SpiceLib.REPMC(status + 1 * 1000, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2256 /* "added" */, 5, status + 1 * 1000, 1000);
                 }
-                else if (IsEqual(option, 20, _text + 2272 /* "READ_COMMENTS" */, 13))
+                else if (IsEqual(option, 20, __text + 2272 /* "READ_COMMENTS" */, 13))
                 {
                     ndfnms_value = 1;
                     numfnm_value = 1;
                     Assign(messag, 1000, messgs, 1000);
                     tblidx[0] = binidx;
                     Assign(prmpts, 80, prmtbl, 80);
-                    Assign(statbl, 3, _text + 2264 /* "OLD" */, 3);
+                    Assign(statbl, 3, __text + 2264 /* "OLD" */, 3);
 
                     //
                     // Set the operation status messages.
                     //
                     Assign(status, 1000, messgs + 5 * 1000, 1000);
-                    _SpiceLib.REPMC(status, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2288 /* "read" */, 4, status, 1000);
+                    _SpiceLib.REPMC(status, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2288 /* "read" */, 4, status, 1000);
                     Assign(status + 1 * 1000, 1000, messgs + 6 * 1000, 1000);
-                    _SpiceLib.REPMC(status + 1 * 1000, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2288 /* "read" */, 4, status + 1 * 1000, 1000);
+                    _SpiceLib.REPMC(status + 1 * 1000, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2288 /* "read" */, 4, status + 1 * 1000, 1000);
                 }
-                else if (IsEqual(option, 20, _text + 88 /* "EXTRACT_COMMENTS" */, 16))
+                else if (IsEqual(option, 20, __text + 88 /* "EXTRACT_COMMENTS" */, 16))
                 {
                     ndfnms_value = 1;
                     numfnm_value = 2;
                     Assign(messag, 1000, messgs + 2 * 1000, 1000);
                     tblidx[0] = binidx;
                     Assign(prmpts, 80, prmtbl, 80);
-                    Assign(statbl, 3, _text + 2264 /* "OLD" */, 3);
+                    Assign(statbl, 3, __text + 2264 /* "OLD" */, 3);
                     tblidx[1] = comidx;
                     Assign(prmpts + 1 * 80, 80, prmtbl + 1 * 80, 80);
-                    _SpiceLib.REPMC(prmpts + 1 * 80, 80, _text + 744 /* REPMRK = "#" */, 1, _text + 2296 /* "created" */, 7, prmpts + 1 * 80, 80);
-                    Assign(statbl + 1 * 3, 3, _text + 2304 /* "NEW" */, 3);
+                    _SpiceLib.REPMC(prmpts + 1 * 80, 80, __text + 744 /* REPMRK = "#" */, 1, __text + 2296 /* "created" */, 7, prmpts + 1 * 80, 80);
+                    Assign(statbl + 1 * 3, 3, __text + 2304 /* "NEW" */, 3);
 
                     //
                     // Set the operation status messages.
                     //
                     Assign(status, 1000, messgs + 5 * 1000, 1000);
-                    _SpiceLib.REPMC(status, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2312 /* "extracted" */, 9, status, 1000);
+                    _SpiceLib.REPMC(status, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2312 /* "extracted" */, 9, status, 1000);
                     Assign(status + 1 * 1000, 1000, messgs + 6 * 1000, 1000);
-                    _SpiceLib.REPMC(status + 1 * 1000, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2312 /* "extracted" */, 9, status + 1 * 1000, 1000);
+                    _SpiceLib.REPMC(status + 1 * 1000, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2312 /* "extracted" */, 9, status + 1 * 1000, 1000);
                 }
-                else if (IsEqual(option, 20, _text + 2328 /* "DELETE_COMMENTS" */, 15))
+                else if (IsEqual(option, 20, __text + 2328 /* "DELETE_COMMENTS" */, 15))
                 {
                     ndfnms_value = 1;
                     numfnm_value = 1;
                     Assign(messag, 1000, messgs + 3 * 1000, 1000);
                     tblidx[0] = binidx;
                     Assign(prmpts, 80, prmtbl, 80);
-                    Assign(statbl, 3, _text + 2264 /* "OLD" */, 3);
+                    Assign(statbl, 3, __text + 2264 /* "OLD" */, 3);
 
                     //
                     // Set the operation status messages.
                     //
                     Assign(status, 1000, messgs + 5 * 1000, 1000);
-                    _SpiceLib.REPMC(status, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2344 /* "deleted" */, 7, status, 1000);
+                    _SpiceLib.REPMC(status, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2344 /* "deleted" */, 7, status, 1000);
                     Assign(status + 1 * 1000, 1000, messgs + 6 * 1000, 1000);
-                    _SpiceLib.REPMC(status + 1 * 1000, 1000, _text + 744 /* REPMRK = "#" */, 1, _text + 2344 /* "deleted" */, 7, status + 1 * 1000, 1000);
+                    _SpiceLib.REPMC(status + 1 * 1000, 1000, __text + 744 /* REPMRK = "#" */, 1, __text + 2344 /* "deleted" */, 7, status + 1 * 1000, 1000);
                 }
-                else if (IsEqual(option, 20, _text + 2352 /* "QUIT" */, 4))
+                else if (IsEqual(option, 20, __text + 2352 /* "QUIT" */, 4))
                 {
                     Assign(messag, 1000, messgs + 4 * 1000, 1000);
                 }
@@ -594,12 +594,12 @@ public unsafe partial class CommntMain
 
                     while (tryagn_value != 0)
                     {
-                        _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                        _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                         _SpiceLib.TOSTDO(prmpts + (i_value - 1) * 80, 80);
-                        _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                        _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
 
                         *fileok = fileok_value;
-                        _Support.GETFNM(_text + 2360 /* FILPRM = "Filename? " */, 10, statbl + (tblidx[i_value - 1] - 1) * 3, 3, fnmtbl + (tblidx[i_value - 1] - 1) * 128, 128, fileok, errmsg, 320);
+                        _Support.GETFNM(__text + 2360 /* FILPRM = "Filename? " */, 10, statbl + (tblidx[i_value - 1] - 1) * 3, 3, fnmtbl + (tblidx[i_value - 1] - 1) * 128, 128, fileok, errmsg, 320);
                         fileok_value = *fileok;
 
                         //
@@ -615,12 +615,12 @@ public unsafe partial class CommntMain
                         }
                         else
                         {
-                            _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                            _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                             _SpiceLib.TOSTDO(errmsg, 320);
-                            _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                            _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
 
                             *tryagn = tryagn_value;
-                            _Support.CNFIRM(_text + 2376 /* "Try again? (Yes/No) " */, 20, tryagn);
+                            _Support.CNFIRM(__text + 2376 /* "Try again? (Yes/No) " */, 20, tryagn);
                             tryagn_value = *tryagn;
 
                             if (!(tryagn_value != 0))
@@ -656,13 +656,13 @@ public unsafe partial class CommntMain
             //
             if (contnu_value != 0 && ndfnms_value != 0)
             {
-                if ((IsEqual(arch, 3, _text + 776 /* "?" */, 1)) || (IsEqual(type, 4, _text + 776 /* "?" */, 1)))
+                if ((IsEqual(arch, 3, __text + 776 /* "?" */, 1)) || (IsEqual(type, 4, __text + 776 /* "?" */, 1)))
                 {
                     contnu_value = 0;
 
-                    _SpiceLib.SETMSG(_text + 2400 /* "The architecture and type of the binary file '#' could not be determined. A common error is to give the name of a text file instead of the name of a binary file." */, 161);
-                    _SpiceLib.ERRCH(_text + 744 /* "#" */, 1, fnmtbl, 128);
-                    _SpiceLib.SIGERR(_text + 848 /* "SPICE(BADFILEFORMAT)" */, 20);
+                    _SpiceLib.SETMSG(__text + 2400 /* "The architecture and type of the binary file '#' could not be determined. A common error is to give the name of a text file instead of the name of a binary file." */, 161);
+                    _SpiceLib.ERRCH(__text + 744 /* "#" */, 1, fnmtbl, 128);
+                    _SpiceLib.SIGERR(__text + 848 /* "SPICE(BADFILEFORMAT)" */, 20);
                 }
             }
 
@@ -672,7 +672,7 @@ public unsafe partial class CommntMain
             //
             if (contnu_value != 0 && ndfnms_value != 0)
             {
-                _SpiceLib.REPMC(messag, 1000, _text + 744 /* REPMRK = "#" */, 1, type, 4, messag, 1000);
+                _SpiceLib.REPMC(messag, 1000, __text + 744 /* REPMRK = "#" */, 1, type, 4, messag, 1000);
             }
 
             //
@@ -680,26 +680,26 @@ public unsafe partial class CommntMain
             //
             if (contnu_value != 0)
             {
-                if (IsEqual(option, 20, _text + 2352 /* "QUIT" */, 4))
+                if (IsEqual(option, 20, __text + 2352 /* "QUIT" */, 4))
                 {
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(messag, 1000);
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
 
                     done_value = 1;
                 }
-                else if (IsEqual(option, 20, _text + 960 /* "ADD_COMMENTS" */, 12))
+                else if (IsEqual(option, 20, __text + 960 /* "ADD_COMMENTS" */, 12))
                 {
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(messag, 1000);
 
-                    Assign(line, 1000, _text + 2568 /* "From File: #" */, 12);
-                    _SpiceLib.REPMC(line, 1000, _text + 744 /* REPMRK = "#" */, 1, fnmtbl + 1 * 128, 128, line, 1000);
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    Assign(line, 1000, __text + 2568 /* "From File: #" */, 12);
+                    _SpiceLib.REPMC(line, 1000, __text + 744 /* REPMRK = "#" */, 1, fnmtbl + 1 * 128, 128, line, 1000);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(line, 1000);
 
-                    Assign(line, 1000, _text + 2584 /* "To File  : #" */, 12);
-                    _SpiceLib.REPMC(line, 1000, _text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
+                    Assign(line, 1000, __text + 2584 /* "To File  : #" */, 12);
+                    _SpiceLib.REPMC(line, 1000, __text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
                     _SpiceLib.TOSTDO(line, 1000);
 
                     //
@@ -711,47 +711,47 @@ public unsafe partial class CommntMain
 
                     if (!_SpiceLib.FAILED())
                     {
-                        if (IsEqual(type, 4, _text + 2600 /* CKTYP = "CK" */, 2))
+                        if (IsEqual(type, 4, __text + 2600 /* CKTYP = "CK" */, 2))
                         {
                             //
                             // Open the binary file, add the comments, and close
                             // the binary file.
                             //
                             _SpiceLib.DAFOPW(fnmtbl, 128, handle);
-                            _SpiceLib.SPCAC(handle, comlun, _text + 168 /* " " */, 1, _text + 168 /* " " */, 1);
+                            _SpiceLib.SPCAC(handle, comlun, __text + 168 /* " " */, 1, __text + 168 /* " " */, 1);
                             comlun_value = *comlun;
                             _SpiceLib.DAFCLS(handle);
                         }
-                        else if (IsEqual(type, 4, _text + 2608 /* PCKTYP = "PCK" */, 3))
+                        else if (IsEqual(type, 4, __text + 2608 /* PCKTYP = "PCK" */, 3))
                         {
                             //
                             // Open the binary file, add the comments, and close
                             // the binary file.
                             //
                             _SpiceLib.DAFOPW(fnmtbl, 128, handle);
-                            _SpiceLib.SPCAC(handle, comlun, _text + 168 /* " " */, 1, _text + 168 /* " " */, 1);
+                            _SpiceLib.SPCAC(handle, comlun, __text + 168 /* " " */, 1, __text + 168 /* " " */, 1);
                             comlun_value = *comlun;
                             _SpiceLib.DAFCLS(handle);
                         }
-                        else if (IsEqual(type, 4, _text + 2616 /* SPKTYP = "SPK" */, 3))
+                        else if (IsEqual(type, 4, __text + 2616 /* SPKTYP = "SPK" */, 3))
                         {
                             //
                             // Open the binary file, add the comments, and close
                             // the binary file.
                             //
                             _SpiceLib.DAFOPW(fnmtbl, 128, handle);
-                            _SpiceLib.SPCAC(handle, comlun, _text + 168 /* " " */, 1, _text + 168 /* " " */, 1);
+                            _SpiceLib.SPCAC(handle, comlun, __text + 168 /* " " */, 1, __text + 168 /* " " */, 1);
                             comlun_value = *comlun;
                             _SpiceLib.DAFCLS(handle);
                         }
-                        else if (IsEqual(type, 4, _text + 2624 /* EKTYP = "EK" */, 2))
+                        else if (IsEqual(type, 4, __text + 2624 /* EKTYP = "EK" */, 2))
                         {
                             //
                             // Open the binary file, add the comments, and close
                             // the binary file.
                             //
                             _SpiceLib.DASOPW(fnmtbl, 128, handle);
-                            _SpiceLib.DASACU(comlun, _text + 168 /* " " */, 1, _text + 168 /* " " */, 1, insbln, handle);
+                            _SpiceLib.DASACU(comlun, __text + 168 /* " " */, 1, __text + 168 /* " " */, 1, insbln, handle);
                             comlun_value = *comlun;
                             _SpiceLib.DASCLS(handle);
                         }
@@ -765,7 +765,7 @@ public unsafe partial class CommntMain
                     //
                     // Display the status of the operation that was selected.
                     //
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     if (_SpiceLib.FAILED())
                     {
                         _SpiceLib.TOSTDO(status + 1 * 1000, 1000);
@@ -775,18 +775,18 @@ public unsafe partial class CommntMain
                         _SpiceLib.TOSTDO(status, 1000);
                     }
                 }
-                else if (IsEqual(option, 20, _text + 2272 /* "READ_COMMENTS" */, 13))
+                else if (IsEqual(option, 20, __text + 2272 /* "READ_COMMENTS" */, 13))
                 {
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(messag, 1000);
 
-                    Assign(line, 1000, _text + 2632 /* "File: #" */, 7);
-                    _SpiceLib.REPMC(line, 1000, _text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    Assign(line, 1000, __text + 2632 /* "File: #" */, 7);
+                    _SpiceLib.REPMC(line, 1000, __text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(line, 1000);
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
 
-                    if (IsEqual(type, 4, _text + 2600 /* CKTYP = "CK" */, 2))
+                    if (IsEqual(type, 4, __text + 2600 /* CKTYP = "CK" */, 2))
                     {
                         //
                         // Open the binary file, read the comments, and close
@@ -806,7 +806,7 @@ public unsafe partial class CommntMain
                         {
                             if (eoc_value != 0)
                             {
-                                _SpiceLib.TOSTDO(_text + 2640 /* "There were no comments found in the file." */, 41);
+                                _SpiceLib.TOSTDO(__text + 2640 /* "There were no comments found in the file." */, 41);
                             }
 
                             while ((!(eoc_value != 0)) && (!_SpiceLib.FAILED()))
@@ -820,7 +820,7 @@ public unsafe partial class CommntMain
 
                         _SpiceLib.DAFCLS(handle);
                     }
-                    else if (IsEqual(type, 4, _text + 2608 /* PCKTYP = "PCK" */, 3))
+                    else if (IsEqual(type, 4, __text + 2608 /* PCKTYP = "PCK" */, 3))
                     {
                         //
                         // Open the binary file, read the comments, and close
@@ -840,7 +840,7 @@ public unsafe partial class CommntMain
                         {
                             if (eoc_value != 0)
                             {
-                                _SpiceLib.TOSTDO(_text + 2688 /* "There were no commentfound in the file." */, 39);
+                                _SpiceLib.TOSTDO(__text + 2688 /* "There were no commentfound in the file." */, 39);
                             }
 
                             while ((!(eoc_value != 0)) && (!_SpiceLib.FAILED()))
@@ -854,7 +854,7 @@ public unsafe partial class CommntMain
 
                         _SpiceLib.DAFCLS(handle);
                     }
-                    else if (IsEqual(type, 4, _text + 2616 /* SPKTYP = "SPK" */, 3))
+                    else if (IsEqual(type, 4, __text + 2616 /* SPKTYP = "SPK" */, 3))
                     {
                         //
                         // Open the binary file, read the comments, and close
@@ -874,7 +874,7 @@ public unsafe partial class CommntMain
                         {
                             if (eoc_value != 0)
                             {
-                                _SpiceLib.TOSTDO(_text + 2640 /* "There were no comments found in the file." */, 41);
+                                _SpiceLib.TOSTDO(__text + 2640 /* "There were no comments found in the file." */, 41);
                             }
 
                             while ((!(eoc_value != 0)) && (!_SpiceLib.FAILED()))
@@ -888,7 +888,7 @@ public unsafe partial class CommntMain
 
                         _SpiceLib.DAFCLS(handle);
                     }
-                    else if (IsEqual(type, 4, _text + 2624 /* EKTYP = "EK" */, 2))
+                    else if (IsEqual(type, 4, __text + 2624 /* EKTYP = "EK" */, 2))
                     {
                         //
                         // Open the binary file, read the comments, and close
@@ -896,13 +896,13 @@ public unsafe partial class CommntMain
                         //
                         _SpiceLib.DASOPR(fnmtbl, 128, handle);
                         *comnts = comnts_value;
-                        _SpiceLib.DASECU(handle, Arg(&_i1, stdout), comnts);
+                        _SpiceLib.DASECU(handle, Arg(&__i1, stdout), comnts);
                         comnts_value = *comnts;
                         _SpiceLib.DASCLS(handle);
 
                         if (!(comnts_value != 0))
                         {
-                            Assign(line, 1000, _text + 2640 /* "There were no comments found in the file." */, 41);
+                            Assign(line, 1000, __text + 2640 /* "There were no comments found in the file." */, 41);
                             _SpiceLib.TOSTDO(line, 1000);
                         }
                     }
@@ -910,7 +910,7 @@ public unsafe partial class CommntMain
                     //
                     // Display the status of the operation that was selected.
                     //
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     if (_SpiceLib.FAILED())
                     {
                         _SpiceLib.TOSTDO(status + 1 * 1000, 1000);
@@ -920,18 +920,18 @@ public unsafe partial class CommntMain
                         _SpiceLib.TOSTDO(status, 1000);
                     }
                 }
-                else if (IsEqual(option, 20, _text + 88 /* "EXTRACT_COMMENTS" */, 16))
+                else if (IsEqual(option, 20, __text + 88 /* "EXTRACT_COMMENTS" */, 16))
                 {
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(messag, 1000);
 
-                    Assign(line, 1000, _text + 2568 /* "From File: #" */, 12);
-                    _SpiceLib.REPMC(line, 1000, _text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    Assign(line, 1000, __text + 2568 /* "From File: #" */, 12);
+                    _SpiceLib.REPMC(line, 1000, __text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(line, 1000);
 
-                    Assign(line, 1000, _text + 2584 /* "To File  : #" */, 12);
-                    _SpiceLib.REPMC(line, 1000, _text + 744 /* REPMRK = "#" */, 1, fnmtbl + 1 * 128, 128, line, 1000);
+                    Assign(line, 1000, __text + 2584 /* "To File  : #" */, 12);
+                    _SpiceLib.REPMC(line, 1000, __text + 744 /* REPMRK = "#" */, 1, fnmtbl + 1 * 128, 128, line, 1000);
                     _SpiceLib.TOSTDO(line, 1000);
 
                     //
@@ -942,7 +942,7 @@ public unsafe partial class CommntMain
 
                     if (!_SpiceLib.FAILED())
                     {
-                        if (IsEqual(type, 4, _text + 2600 /* CKTYP = "CK" */, 2))
+                        if (IsEqual(type, 4, __text + 2600 /* CKTYP = "CK" */, 2))
                         {
                             //
                             // Open the binary file, extract the comments, and
@@ -953,7 +953,7 @@ public unsafe partial class CommntMain
                             comlun_value = *comlun;
                             _SpiceLib.DAFCLS(handle);
                         }
-                        else if (IsEqual(type, 4, _text + 2608 /* PCKTYP = "PCK" */, 3))
+                        else if (IsEqual(type, 4, __text + 2608 /* PCKTYP = "PCK" */, 3))
                         {
                             //
                             // Open the binary file, extract the comments, and
@@ -964,7 +964,7 @@ public unsafe partial class CommntMain
                             comlun_value = *comlun;
                             _SpiceLib.DAFCLS(handle);
                         }
-                        else if (IsEqual(type, 4, _text + 2616 /* SPKTYP = "SPK" */, 3))
+                        else if (IsEqual(type, 4, __text + 2616 /* SPKTYP = "SPK" */, 3))
                         {
                             //
                             // Open the binary file, extract the comments, and
@@ -975,7 +975,7 @@ public unsafe partial class CommntMain
                             comlun_value = *comlun;
                             _SpiceLib.DAFCLS(handle);
                         }
-                        else if (IsEqual(type, 4, _text + 2624 /* EKTYP = "EK" */, 2))
+                        else if (IsEqual(type, 4, __text + 2624 /* EKTYP = "EK" */, 2))
                         {
                             //
                             // Open the binary file, extract the comments, and
@@ -990,7 +990,7 @@ public unsafe partial class CommntMain
 
                             if (!(comnts_value != 0))
                             {
-                                Assign(line, 1000, _text + 2640 /* "There were no comments found in the file." */, 41);
+                                Assign(line, 1000, __text + 2640 /* "There were no comments found in the file." */, 41);
                                 _SpiceLib.TOSTDO(line, 1000);
                             }
                         }
@@ -1004,7 +1004,7 @@ public unsafe partial class CommntMain
                     //
                     // Display the status of the operation that was selected.
                     //
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     if (_SpiceLib.FAILED())
                     {
                         _SpiceLib.TOSTDO(status + 1 * 1000, 1000);
@@ -1014,17 +1014,17 @@ public unsafe partial class CommntMain
                         _SpiceLib.TOSTDO(status, 1000);
                     }
                 }
-                else if (IsEqual(option, 20, _text + 2328 /* "DELETE_COMMENTS" */, 15))
+                else if (IsEqual(option, 20, __text + 2328 /* "DELETE_COMMENTS" */, 15))
                 {
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(messag, 1000);
 
-                    Assign(line, 1000, _text + 2632 /* "File: #" */, 7);
-                    _SpiceLib.REPMC(line, 1000, _text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    Assign(line, 1000, __text + 2632 /* "File: #" */, 7);
+                    _SpiceLib.REPMC(line, 1000, __text + 744 /* REPMRK = "#" */, 1, fnmtbl, 128, line, 1000);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     _SpiceLib.TOSTDO(line, 1000);
 
-                    if (IsEqual(type, 4, _text + 2600 /* CKTYP = "CK" */, 2))
+                    if (IsEqual(type, 4, __text + 2600 /* CKTYP = "CK" */, 2))
                     {
                         //
                         // Open the binary file, delete the comments, and close
@@ -1034,7 +1034,7 @@ public unsafe partial class CommntMain
                         _SpiceLib.SPCDC(handle);
                         _SpiceLib.DAFCLS(handle);
                     }
-                    else if (IsEqual(type, 4, _text + 2608 /* PCKTYP = "PCK" */, 3))
+                    else if (IsEqual(type, 4, __text + 2608 /* PCKTYP = "PCK" */, 3))
                     {
                         //
                         // Open the binary file, delete the comments, and close
@@ -1044,7 +1044,7 @@ public unsafe partial class CommntMain
                         _SpiceLib.SPCDC(handle);
                         _SpiceLib.DAFCLS(handle);
                     }
-                    else if (IsEqual(type, 4, _text + 2616 /* SPKTYP = "SPK" */, 3))
+                    else if (IsEqual(type, 4, __text + 2616 /* SPKTYP = "SPK" */, 3))
                     {
                         //
                         // Open the binary file, delete the comments, and close
@@ -1054,7 +1054,7 @@ public unsafe partial class CommntMain
                         _SpiceLib.SPCDC(handle);
                         _SpiceLib.DAFCLS(handle);
                     }
-                    else if (IsEqual(type, 4, _text + 2624 /* EKTYP = "EK" */, 2))
+                    else if (IsEqual(type, 4, __text + 2624 /* EKTYP = "EK" */, 2))
                     {
                         //
                         // Open the binary file, delete the comments, and close
@@ -1068,7 +1068,7 @@ public unsafe partial class CommntMain
                     //
                     // Display the status of the operation that was selected.
                     //
-                    _SpiceLib.TOSTDO(_text + 168 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 168 /* " " */, 1);
                     if (_SpiceLib.FAILED())
                     {
                         _SpiceLib.TOSTDO(status + 1 * 1000, 1000);
@@ -1098,8 +1098,8 @@ public unsafe partial class CommntMain
                 //
                 // Clear out any binary file handles in the open set, OPNSET.
                 //
-                _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-                _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+                _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+                _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
                 //
                 // Get the handles for any DAF files which may still be open.
@@ -1110,8 +1110,8 @@ public unsafe partial class CommntMain
 
                 if (numopn_value > 0)
                 {
-                    int _last1 = numopn_value;
-                    for (i_value = 1; i_value <= _last1; i_value += 1)
+                    int __last1 = numopn_value;
+                    for (i_value = 1; i_value <= __last1; i_value += 1)
                     {
                         _SpiceLib.DAFCLS(&opnset[i_value + 5]);
                     }
@@ -1120,8 +1120,8 @@ public unsafe partial class CommntMain
                 //
                 // Clear out any binary file handles in the open set, OPNSET.
                 //
-                _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-                _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+                _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+                _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
                 //
                 // Get the handles for any DAS files which may still be open.
@@ -1132,8 +1132,8 @@ public unsafe partial class CommntMain
 
                 if (numopn_value > 0)
                 {
-                    int _last2 = numopn_value;
-                    for (i_value = 1; i_value <= _last2; i_value += 1)
+                    int __last2 = numopn_value;
+                    for (i_value = 1; i_value <= __last2; i_value += 1)
                     {
                         _SpiceLib.DASCLS(&opnset[i_value + 5]);
                     }
@@ -1145,7 +1145,7 @@ public unsafe partial class CommntMain
                 // because we do not know whether the extraction was completed
                 // successfully.
                 //
-                if (IsEqual(option, 20, _text + 88 /* "EXTRACT_COMMENTS" */, 16))
+                if (IsEqual(option, 20, __text + 88 /* "EXTRACT_COMMENTS" */, 16))
                 {
                     if (_SpiceLib.EXISTS(fnmtbl + 1 * 128, 128))
                     {
@@ -1161,7 +1161,7 @@ public unsafe partial class CommntMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 1816 /* "COMMNT" */, 6);
+        _SpiceLib.CHKOUT(__text + 1816 /* "COMMNT" */, 6);
         *i = i_value;
         *numfnm = numfnm_value;
         *numopn = numopn_value;

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASCLS()
     {
-        byte* _state = _stateMemory.Allocate(20032);
-        int* pass1 = (int*)(_state + 20024);
+        byte* __state = _stateMemory.Allocate(20032);
+        int* pass1 = (int*)(__state + 20024);
         pass1[0] = 1;
-        _state_DASCLS = _state;
-        return _state;
+        _state_DASCLS = __state;
+        return __state;
     }
 
     // $Procedure DASCLS ( DAS, close file )
@@ -472,26 +472,26 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DASCLS;
-        if (_state == null)
+        byte* __state = _state_DASCLS;
+        if (__state == null)
         {
-            _state = _load_DASCLS();
+            __state = _load_DASCLS();
         }
-        int* fhset = (int*)(_state + 0);
-        int* pass1 = (int*)(_state + 20024);
-        byte* _locals = _region.Start + 18848;
+        int* fhset = (int*)(__state + 0);
+        int* pass1 = (int*)(__state + 20024);
+        byte* __locals = _region.Start + 18848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* method = _locals;
+        byte* method = __locals;
         int iostat = 0;
         int unit = 0;
         int notscr = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
 
@@ -504,11 +504,11 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 28272 /* "DASCLS" */, 6);
+        _CHKIN_core(__text + 28272 /* "DASCLS" */, 6);
 
         if (pass1_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhset);
+            SSIZEI(Arg(&__i1, ftsize), fhset);
             pass1_value = 0;
         }
 
@@ -536,7 +536,7 @@ public unsafe partial class SpiceLib
 
         if (!ELEMI(handle, fhset))
         {
-            _CHKOUT_core(_text + 28272 /* "DASCLS" */, 6);
+            _CHKOUT_core(__text + 28272 /* "DASCLS" */, 6);
             *pass1 = pass1_value;
             return;
         }
@@ -549,12 +549,12 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 28272 /* "DASCLS" */, 6);
+            _CHKOUT_core(__text + 28272 /* "DASCLS" */, 6);
             *pass1 = pass1_value;
             return;
         }
 
-        if (IsEqual(method, 10, _text + 28280 /* "WRITE " */, 6))
+        if (IsEqual(method, 10, __text + 28280 /* "WRITE " */, 6))
         {
             //
             // Make sure that all buffered records belonging to the
@@ -566,11 +566,11 @@ public unsafe partial class SpiceLib
             // We cannot directly test the status of the file, but if
             // the file is unnamed, it must be a scratch file.
             //
-            _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+            _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 28272 /* "DASCLS" */, 6);
+                _CHKOUT_core(__text + 28272 /* "DASCLS" */, 6);
                 *pass1 = pass1_value;
                 return;
             }
@@ -579,12 +579,12 @@ public unsafe partial class SpiceLib
 
             if (iostat != 0)
             {
-                SETMSG(_text + 28288 /* "Error occurred while performing an  INQUIRE on a DAS file about to be closed.  IOSTAT = #. File handle was #.  Logical unit was #." */, 130);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &unit);
-                SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-                _CHKOUT_core(_text + 28272 /* "DASCLS" */, 6);
+                SETMSG(__text + 28288 /* "Error occurred while performing an  INQUIRE on a DAS file about to be closed.  IOSTAT = #. File handle was #.  Logical unit was #." */, 130);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &unit);
+                SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+                _CHKOUT_core(__text + 28272 /* "DASCLS" */, 6);
                 *pass1 = pass1_value;
                 return;
             }
@@ -604,7 +604,7 @@ public unsafe partial class SpiceLib
         //
         DASLLC(handle);
 
-        _CHKOUT_core(_text + 28272 /* "DASCLS" */, 6);
+        _CHKOUT_core(__text + 28272 /* "DASCLS" */, 6);
         *pass1 = pass1_value;
         return;
     }
@@ -613,14 +613,14 @@ public unsafe partial class SpiceLib
     private void _DASCLS_scoped(int* handle)
     {
         // DASCLS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASCLS_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

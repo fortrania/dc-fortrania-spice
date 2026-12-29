@@ -33,16 +33,16 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DELTET()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(104);
-        byte* missed = _state + 0;
-        Assign(missed, 20, _text + 36696 /* "DELTET/DELTA_T_A, #" */, 19);
-        Assign(missed + 20, 20, _text + 36720 /* "DELTET/K, #" */, 11);
-        Assign(missed + 40, 20, _text + 36736 /* "DELTET/EB, #" */, 12);
-        Assign(missed + 60, 20, _text + 36752 /* "DELTET/M, #" */, 11);
-        Assign(missed + 80, 20, _text + 36768 /* "DELTET/DELTA_AT, #" */, 18);
-        _state_DELTET = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(104);
+        byte* missed = __state + 0;
+        Assign(missed, 20, __text + 36696 /* "DELTET/DELTA_T_A, #" */, 19);
+        Assign(missed + 20, 20, __text + 36720 /* "DELTET/K, #" */, 11);
+        Assign(missed + 40, 20, __text + 36736 /* "DELTET/EB, #" */, 12);
+        Assign(missed + 60, 20, __text + 36752 /* "DELTET/M, #" */, 11);
+        Assign(missed + 80, 20, __text + 36768 /* "DELTET/DELTA_AT, #" */, 18);
+        _state_DELTET = __state;
+        return __state;
     }
 
     // $Procedure DELTET ( Delta ET, ET - UTC )
@@ -304,24 +304,24 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nmax = 200;
-        byte* _state = _state_DELTET;
-        if (_state == null)
+        byte* __state = _state_DELTET;
+        if (__state == null)
         {
-            _state = _load_DELTET();
+            __state = _load_DELTET();
         }
-        byte* missed = _state + 0;
-        byte* _locals = _region.Start;
+        byte* missed = __state + 0;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3248];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3248];
+            __locals = __onStack;
         }
-        byte* type = _locals + 3236;
-        byte* dtype = _locals + 3240;
+        byte* type = __locals + 3236;
+        byte* dtype = __locals + 3240;
         double aet = 0;
-        double* dleap = (double*)_locals;
+        double* dleap = (double*)__locals;
         double dta = 0;
         double ea = 0;
         double eb = 0;
@@ -329,14 +329,14 @@ public unsafe partial class SpiceLib
         double ettai = 0;
         double k = 0;
         double leaps = 0;
-        double* m = (double*)(_locals + 3200);
+        double* m = (double*)(__locals + 3200);
         double ma = 0;
         int i = 0;
         int n = 0;
         int nleap = 0;
-        int* found = (int*)(_locals + 3216);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* found = (int*)(__locals + 3216);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double epoch_value = *epoch;
 
@@ -349,7 +349,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 36792 /* "DELTET" */, 6);
+            _CHKIN_core(__text + 36792 /* "DELTET" */, 6);
         }
 
         //
@@ -364,47 +364,47 @@ public unsafe partial class SpiceLib
         // DLEAP(1,i) is the number of leap seconds at DLEAP(2,i) UTC
         // seconds past J2000.
         //
-        GDPOOL(_text + 36800 /* "DELTET/DELTA_T_A" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, &dta, &found[0]);
-        GDPOOL(_text + 36824 /* "DELTET/K" */, 8, Arg(&_i1, 1), Arg(&_i2, 1), &n, &k, &found[1]);
-        GDPOOL(_text + 36840 /* "DELTET/EB" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, &eb, &found[2]);
-        GDPOOL(_text + 36856 /* "DELTET/M" */, 8, Arg(&_i1, 1), Arg(&_i2, 2), &n, m, &found[3]);
+        GDPOOL(__text + 36800 /* "DELTET/DELTA_T_A" */, 16, Arg(&__i1, 1), Arg(&__i2, 1), &n, &dta, &found[0]);
+        GDPOOL(__text + 36824 /* "DELTET/K" */, 8, Arg(&__i1, 1), Arg(&__i2, 1), &n, &k, &found[1]);
+        GDPOOL(__text + 36840 /* "DELTET/EB" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), &n, &eb, &found[2]);
+        GDPOOL(__text + 36856 /* "DELTET/M" */, 8, Arg(&__i1, 1), Arg(&__i2, 2), &n, m, &found[3]);
 
         //
         // Check that the number of leapseconds is not too great for our
         // buffer size (not likely).
         //
-        DTPOOL(_text + 36872 /* "DELTET/DELTA_AT" */, 15, &found[4], &nleap, dtype, 1);
+        DTPOOL(__text + 36872 /* "DELTET/DELTA_AT" */, 15, &found[4], &nleap, dtype, 1);
 
         if (nleap > (2 * nmax))
         {
-            SETMSG(_text + 36888 /* "Number of leapseconds, #, is greater than the number that can be buffered, #." */, 77);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nleap / 2));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nmax));
-            SIGERR(_text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-            _CHKOUT_core(_text + 36792 /* "DELTET" */, 6);
+            SETMSG(__text + 36888 /* "Number of leapseconds, #, is greater than the number that can be buffered, #." */, 77);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nleap / 2));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nmax));
+            SIGERR(__text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+            _CHKOUT_core(__text + 36792 /* "DELTET" */, 6);
             return;
         }
 
-        GDPOOL(_text + 36872 /* "DELTET/DELTA_AT" */, 15, Arg(&_i1, 1), Arg(&_i2, 2 * nmax), &nleap, &dleap[0], &found[4]);
+        GDPOOL(__text + 36872 /* "DELTET/DELTA_AT" */, 15, Arg(&__i1, 1), Arg(&__i2, 2 * nmax), &nleap, &dleap[0], &found[4]);
 
         nleap = nleap / 2;
 
         if (!(found[0] != 0 && found[1] != 0 && found[2] != 0 && found[3] != 0 && found[4] != 0))
         {
-            SETMSG(_text + 36992 /* "The following, needed to compute Delta ET (ET - UTC), could not be found in the kernel pool: #" */, 94);
+            SETMSG(__text + 36992 /* "The following, needed to compute Delta ET (ET - UTC), could not be found in the kernel pool: #" */, 94);
 
             for (i = 1; i <= 5; i += 1)
             {
                 if (!(found[i - 1] != 0))
                 {
-                    _ERRCH_core(_text + 992 /* "#" */, 1, missed + (i - 1) * 20, 20);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, missed + (i - 1) * 20, 20);
                 }
             }
 
-            _ERRCH_core(_text + 37088 /* ", #" */, 3, _text + 2680 /* "." */, 1);
-            SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+            _ERRCH_core(__text + 37088 /* ", #" */, 3, __text + 2680 /* "." */, 1);
+            SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
 
-            _CHKOUT_core(_text + 36792 /* "DELTET" */, 6);
+            _CHKOUT_core(__text + 36792 /* "DELTET" */, 6);
             return;
         }
 
@@ -424,10 +424,10 @@ public unsafe partial class SpiceLib
         // When counting leap seconds for UTC epochs, we can compare
         // directly against the values in DLEAP.
         //
-        if (IsEqual(type, 4, _text + 37096 /* "UTC" */, 3))
+        if (IsEqual(type, 4, __text + 37096 /* "UTC" */, 3))
         {
-            int _last2 = nleap;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nleap;
+            for (i = 1; i <= __last2; i += 1)
             {
                 if (epoch_value >= dleap[i * 2 - 1])
                 {
@@ -435,7 +435,7 @@ public unsafe partial class SpiceLib
                 }
             }
         }
-        else if (IsEqual(type, 4, _text + 37104 /* "ET" */, 2))
+        else if (IsEqual(type, 4, __text + 37104 /* "ET" */, 2))
         {
             //
             // For ET epochs, things are a little tougher. In order to compare
@@ -448,8 +448,8 @@ public unsafe partial class SpiceLib
             // For now, we'll settle for one that works.
             //
 
-            int _last3 = nleap;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = nleap;
+            for (i = 1; i <= __last3; i += 1)
             {
                 if (epoch_value > dleap[i * 2 - 1])
                 {
@@ -474,11 +474,11 @@ public unsafe partial class SpiceLib
             // Uh, those are the only choices.
             //
 
-            SETMSG(_text + 37112 /* "Epoch type was #" */, 16);
-            _ERRCH_core(_text + 992 /* "#" */, 1, type, 4);
-            SIGERR(_text + 37136 /* "SPICE(INVALIDEPOCH)" */, 19);
+            SETMSG(__text + 37112 /* "Epoch type was #" */, 16);
+            _ERRCH_core(__text + 992 /* "#" */, 1, type, 4);
+            SIGERR(__text + 37136 /* "SPICE(INVALIDEPOCH)" */, 19);
 
-            _CHKOUT_core(_text + 36792 /* "DELTET" */, 6);
+            _CHKOUT_core(__text + 36792 /* "DELTET" */, 6);
             return;
         }
 
@@ -486,11 +486,11 @@ public unsafe partial class SpiceLib
         // Add the constant offset, leap seconds, and the relativistic term
         // (as before, computed at the nearest ET second).
         //
-        if (IsEqual(type, 4, _text + 37104 /* "ET" */, 2))
+        if (IsEqual(type, 4, __text + 37104 /* "ET" */, 2))
         {
             aet = Math.Round(epoch_value, MidpointRounding.AwayFromZero);
         }
-        else if (IsEqual(type, 4, _text + 37096 /* "UTC" */, 3))
+        else if (IsEqual(type, 4, __text + 37096 /* "UTC" */, 3))
         {
             aet = Math.Round(epoch_value + dta + leaps, MidpointRounding.AwayFromZero);
         }
@@ -501,7 +501,7 @@ public unsafe partial class SpiceLib
 
         *delta = dta + leaps + ettai;
 
-        _CHKOUT_core(_text + 36792 /* "DELTET" */, 6);
+        _CHKOUT_core(__text + 36792 /* "DELTET" */, 6);
         return;
     }
 
@@ -509,14 +509,14 @@ public unsafe partial class SpiceLib
     private void _DELTET_scoped(double* epoch, byte* eptype, int eptype_len, double* delta)
     {
         // DELTET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DELTET_core(epoch, eptype, eptype_len, delta);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

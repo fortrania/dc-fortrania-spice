@@ -175,7 +175,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double dacosh = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;
@@ -190,7 +190,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 19424 /* "DACOSH" */, 6);
+            CHKIN(__text + 19424 /* "DACOSH" */, 6);
             dacosh = 0.0;
         }
 
@@ -200,10 +200,10 @@ public unsafe partial class SpiceLib
 
         if (x_value < 1.0)
         {
-            SETMSG(_text + 19432 /* "DACOSH: Invalid argument, X is less than one." */, 45);
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            SETMSG(__text + 19432 /* "DACOSH: Invalid argument, X is less than one." */, 45);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
 
-            CHKOUT(_text + 19424 /* "DACOSH" */, 6);
+            CHKOUT(__text + 19424 /* "DACOSH" */, 6);
             return dacosh;
         }
 
@@ -215,7 +215,7 @@ public unsafe partial class SpiceLib
         //
         dacosh = Math.Log(x_value + x_value * Math.Sqrt(1.0 - (1.0 / x_value) / x_value));
 
-        CHKOUT(_text + 19424 /* "DACOSH" */, 6);
+        CHKOUT(__text + 19424 /* "DACOSH" */, 6);
         return dacosh;
     }
 }

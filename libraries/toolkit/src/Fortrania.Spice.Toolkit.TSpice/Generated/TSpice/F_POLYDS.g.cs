@@ -183,23 +183,23 @@ public unsafe partial class TSpiceMain
         // Function for (a particular) polynomial third derivative:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        double* coeffs = (double*)_locals;
-        double* p = (double*)(_locals + 128);
+        double* coeffs = (double*)__locals;
+        double* p = (double*)(__locals + 128);
         double t = 0;
         int deg = 0;
         int i = 0;
         int nderiv = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         static double f(double x) => 1.0 + 3.0 * x + 0.5 * (x * x) + Pow(x, 3) + 0.5 * Pow(x, 4) - Pow(x, 5) + Pow(x, 6);
         static double df1(double x) => 3.0 + x + 3.0 * (x * x) + 2.0 * Pow(x, 3) - 5.0 * Pow(x, 4) + 6.0 * Pow(x, 5);
         static double df2(double x) => 1.0 + 6.0 * x + 6.0 * (x * x) - 20.0 * Pow(x, 3) + 30.0 * Pow(x, 4);
@@ -208,7 +208,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 276320 /* "F_POLYDS" */, 8);
+        _TestUtil.TOPEN(__text + 276320 /* "F_POLYDS" */, 8);
 
         //
         // *****************************************************************
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         // calculate the value of the polynomial and its first 3
         // derivatives at input COEFF values.
         //
-        _TestUtil.TCASE(_text + 276336 /* "POLYDS normal case #1: Calculate the value of the polynomial and its first 3 derivatives. Evaluate at input COEFF values." */, 121);
+        _TestUtil.TCASE(__text + 276336 /* "POLYDS normal case #1: Calculate the value of the polynomial and its first 3 derivatives. Evaluate at input COEFF values." */, 121);
 
         coeffs[0] = 1.0;
         coeffs[1] = 3.0;
@@ -240,18 +240,18 @@ public unsafe partial class TSpiceMain
         deg = 6;
         nderiv = 3;
 
-        int _last1 = deg;
-        for (i = 0; i <= _last1; i += 1)
+        int __last1 = deg;
+        for (i = 0; i <= __last1; i += 1)
         {
             t = coeffs[i];
 
             _SpiceLib.POLYDS(coeffs, &deg, &nderiv, &t, p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSD_core(_text + 276464 /* "f(coeffs(i))" */, 12, &p[0], _text + 3432 /* "~" */, 1, Arg(&_d1, f(t)), Arg(&_d2, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 276480 /* "df1(coeffs(i))" */, 14, &p[1], _text + 3432 /* "~" */, 1, Arg(&_d1, df1(t)), Arg(&_d2, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 276496 /* "df2(coeffs(i))" */, 14, &p[2], _text + 3432 /* "~" */, 1, Arg(&_d1, df2(t)), Arg(&_d2, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 276512 /* "df3(coeffs(i))" */, 14, &p[3], _text + 3432 /* "~" */, 1, Arg(&_d1, df3(t)), Arg(&_d2, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 276464 /* "f(coeffs(i))" */, 12, &p[0], __text + 3432 /* "~" */, 1, Arg(&__d1, f(t)), Arg(&__d2, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 276480 /* "df1(coeffs(i))" */, 14, &p[1], __text + 3432 /* "~" */, 1, Arg(&__d1, df1(t)), Arg(&__d2, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 276496 /* "df2(coeffs(i))" */, 14, &p[2], __text + 3432 /* "~" */, 1, Arg(&__d1, df2(t)), Arg(&__d2, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 276512 /* "df3(coeffs(i))" */, 14, &p[3], __text + 3432 /* "~" */, 1, Arg(&__d1, df3(t)), Arg(&__d2, tight), ok);
         }
 
         //
@@ -265,22 +265,22 @@ public unsafe partial class TSpiceMain
         // calculate the value of the polynomial and its first 3
         // derivatives at input T = 0.3D0.
         //
-        _TestUtil.TCASE(_text + 276528 /* "POLYDS normal case #2: Calculate the value of the polynomial and its first 3 derivatives. Evaluate at input T = 0.3D0." */, 118);
+        _TestUtil.TCASE(__text + 276528 /* "POLYDS normal case #2: Calculate the value of the polynomial and its first 3 derivatives. Evaluate at input T = 0.3D0." */, 118);
 
         t = 0.3;
 
         _SpiceLib.POLYDS(coeffs, &deg, &nderiv, &t, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 276648 /* "f(0.3)" */, 6, &p[0], _text + 3432 /* "~" */, 1, Arg(&_d1, f(t)), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276656 /* "df1(0.3)" */, 8, &p[1], _text + 3432 /* "~" */, 1, Arg(&_d1, df1(t)), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276672 /* "df2(0.3)" */, 8, &p[2], _text + 3432 /* "~" */, 1, Arg(&_d1, df2(t)), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276688 /* "df3(0.3)" */, 8, &p[3], _text + 3432 /* "~" */, 1, Arg(&_d1, df3(t)), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276648 /* "f(0.3)" */, 6, &p[0], __text + 3432 /* "~" */, 1, Arg(&__d1, f(t)), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276656 /* "df1(0.3)" */, 8, &p[1], __text + 3432 /* "~" */, 1, Arg(&__d1, df1(t)), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276672 /* "df2(0.3)" */, 8, &p[2], __text + 3432 /* "~" */, 1, Arg(&__d1, df2(t)), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276688 /* "df3(0.3)" */, 8, &p[3], __text + 3432 /* "~" */, 1, Arg(&__d1, df3(t)), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 276704 /* "POLYDS normal case #3: linear polynomial." */, 41);
+        _TestUtil.TCASE(__text + 276704 /* "POLYDS normal case #3: linear polynomial." */, 41);
 
         coeffs[0] = 1.0;
         coeffs[1] = 3.0;
@@ -290,17 +290,17 @@ public unsafe partial class TSpiceMain
         t = 0.3;
 
         _SpiceLib.POLYDS(coeffs, &deg, &nderiv, &t, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 276648 /* "f(0.3)" */, 6, &p[0], _text + 1192 /* "=" */, 1, Arg(&_d1, 1.9), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276656 /* "df1(0.3)" */, 8, &p[1], _text + 1192 /* "=" */, 1, Arg(&_d1, 3.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276672 /* "df2(0.3)" */, 8, &p[2], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276688 /* "df3(0.3)" */, 8, &p[3], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276648 /* "f(0.3)" */, 6, &p[0], __text + 1192 /* "=" */, 1, Arg(&__d1, 1.9), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276656 /* "df1(0.3)" */, 8, &p[1], __text + 1192 /* "=" */, 1, Arg(&__d1, 3.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276672 /* "df2(0.3)" */, 8, &p[2], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276688 /* "df3(0.3)" */, 8, &p[3], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 276752 /* "POLYDS normal case #4: constant polynomial." */, 43);
+        _TestUtil.TCASE(__text + 276752 /* "POLYDS normal case #4: constant polynomial." */, 43);
 
         coeffs[0] = 1.0;
         deg = 0;
@@ -309,17 +309,17 @@ public unsafe partial class TSpiceMain
         t = 0.3;
 
         _SpiceLib.POLYDS(coeffs, &deg, &nderiv, &t, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 276648 /* "f(0.3)" */, 6, &p[0], _text + 1192 /* "=" */, 1, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276656 /* "df1(0.3)" */, 8, &p[1], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276672 /* "df2(0.3)" */, 8, &p[2], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276688 /* "df3(0.3)" */, 8, &p[3], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276648 /* "f(0.3)" */, 6, &p[0], __text + 1192 /* "=" */, 1, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276656 /* "df1(0.3)" */, 8, &p[1], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276672 /* "df2(0.3)" */, 8, &p[2], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276688 /* "df3(0.3)" */, 8, &p[3], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 276800 /* "POLYDS exceptional case #1: NDERIV less than zero." */, 50);
+        _TestUtil.TCASE(__text + 276800 /* "POLYDS exceptional case #1: NDERIV less than zero." */, 50);
 
         coeffs[0] = 1.0;
         deg = 0;
@@ -332,22 +332,22 @@ public unsafe partial class TSpiceMain
         t = 0.3;
 
         _SpiceLib.POLYDS(coeffs, &deg, &nderiv, &t, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // In this case, the routine is expected to return without
         // doing anything. The values that were set in P should be
         // not modified.
         //
-        _TestUtil._CHCKSD_core(_text + 276648 /* "f(0.3)" */, 6, &p[0], _text + 1192 /* "=" */, 1, Arg(&_d1, 10.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276656 /* "df1(0.3)" */, 8, &p[1], _text + 1192 /* "=" */, 1, Arg(&_d1, 7.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276672 /* "df2(0.3)" */, 8, &p[2], _text + 1192 /* "=" */, 1, Arg(&_d1, -2.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276688 /* "df3(0.3)" */, 8, &p[3], _text + 1192 /* "=" */, 1, Arg(&_d1, 13.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276648 /* "f(0.3)" */, 6, &p[0], __text + 1192 /* "=" */, 1, Arg(&__d1, 10.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276656 /* "df1(0.3)" */, 8, &p[1], __text + 1192 /* "=" */, 1, Arg(&__d1, 7.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276672 /* "df2(0.3)" */, 8, &p[2], __text + 1192 /* "=" */, 1, Arg(&__d1, -2.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276688 /* "df3(0.3)" */, 8, &p[3], __text + 1192 /* "=" */, 1, Arg(&__d1, 13.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 276856 /* "POLYDS exceptional case #2: DEG less than zero." */, 47);
+        _TestUtil.TCASE(__text + 276856 /* "POLYDS exceptional case #2: DEG less than zero." */, 47);
 
         coeffs[0] = 1.0;
         deg = -1;
@@ -360,16 +360,16 @@ public unsafe partial class TSpiceMain
         t = 0.3;
 
         _SpiceLib.POLYDS(coeffs, &deg, &nderiv, &t, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // In this case, the routine is expected to return but the
         // array P should be initialized to zeros.
         //
-        _TestUtil._CHCKSD_core(_text + 276648 /* "f(0.3)" */, 6, &p[0], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276656 /* "df1(0.3)" */, 8, &p[1], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276672 /* "df2(0.3)" */, 8, &p[2], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 276688 /* "df3(0.3)" */, 8, &p[3], _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276648 /* "f(0.3)" */, 6, &p[0], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276656 /* "df1(0.3)" */, 8, &p[1], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276672 /* "df2(0.3)" */, 8, &p[2], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 276688 /* "df3(0.3)" */, 8, &p[3], __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -379,14 +379,14 @@ public unsafe partial class TSpiceMain
     private void _F_POLYDS_scoped(int* ok)
     {
         // F_POLYDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_POLYDS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,25 +33,25 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STCC01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(5616);
-        byte* cat1nm = _state + 432;
-        byte* cat1dt = _state + 0;
-        Assign(cat1nm, 32, _text + 126456 /* "CATALOG_NUMBER" */, 14);
-        Assign(cat1nm + 32, 32, _text + 126472 /* "RA" */, 2);
-        Assign(cat1nm + 64, 32, _text + 55856 /* "DEC" */, 3);
-        Assign(cat1nm + 96, 32, _text + 126480 /* "RA_SIGMA" */, 8);
-        Assign(cat1nm + 128, 32, _text + 126496 /* "DEC_SIGMA" */, 9);
-        Assign(cat1nm + 160, 32, _text + 126512 /* "VISUAL_MAGNITUDE" */, 16);
-        Assign(cat1nm + 192, 32, _text + 126536 /* "SPECTRAL_TYPE" */, 13);
-        Assign(cat1dt, 4, _text + 50064 /* "INT" */, 3);
-        for (var _k = 1; _k < 6; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(5616);
+        byte* cat1nm = __state + 432;
+        byte* cat1dt = __state + 0;
+        Assign(cat1nm, 32, __text + 126456 /* "CATALOG_NUMBER" */, 14);
+        Assign(cat1nm + 32, 32, __text + 126472 /* "RA" */, 2);
+        Assign(cat1nm + 64, 32, __text + 55856 /* "DEC" */, 3);
+        Assign(cat1nm + 96, 32, __text + 126480 /* "RA_SIGMA" */, 8);
+        Assign(cat1nm + 128, 32, __text + 126496 /* "DEC_SIGMA" */, 9);
+        Assign(cat1nm + 160, 32, __text + 126512 /* "VISUAL_MAGNITUDE" */, 16);
+        Assign(cat1nm + 192, 32, __text + 126536 /* "SPECTRAL_TYPE" */, 13);
+        Assign(cat1dt, 4, __text + 50064 /* "INT" */, 3);
+        for (var __k = 1; __k < 6; __k++)
         {
-            Assign(cat1dt + _k * 4, 4, _text + 50056 /* "DP" */, 2);
+            Assign(cat1dt + __k * 4, 4, __text + 50056 /* "DP" */, 2);
         }
-        Assign(cat1dt + 24, 4, _text + 50048 /* "CHR" */, 3);
-        _state_STCC01 = _state;
-        return _state;
+        Assign(cat1dt + 24, 4, __text + 50048 /* "CHR" */, 3);
+        _state_STCC01 = __state;
+        return __state;
     }
 
     // $Procedure STCC01 ( STAR catalog type 1, check whether type 1 )
@@ -244,30 +244,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int cat1nc = 7;
-        byte* _state = _state_STCC01;
-        if (_state == null)
+        byte* __state = _state_STCC01;
+        if (__state == null)
         {
-            _state = _load_STCC01();
+            __state = _load_STCC01();
         }
-        byte* cat1dt = _state + 0;
-        byte* dtypes = _state + 28;
-        byte* cat1nm = _state + 432;
-        byte* cnames = _state + 656;
-        byte* tmptnm = _state + 3856;
-        byte* tnmprv = _state + 3920;
-        int* i = (int*)(_state + 3984);
-        int* j = (int*)(_state + 3988);
-        int* ncols = (int*)(_state + 3992);
-        int* nrows = (int*)(_state + 3996);
-        int* numseg = (int*)(_state + 4000);
-        int* sizes = (int*)(_state + 4004);
-        int* strlns = (int*)(_state + 4404);
-        int* tmphnd = (int*)(_state + 4804);
-        int* found = (int*)(_state + 4808);
-        int* indexd = (int*)(_state + 4812);
-        int* nullok = (int*)(_state + 5212);
+        byte* cat1dt = __state + 0;
+        byte* dtypes = __state + 28;
+        byte* cat1nm = __state + 432;
+        byte* cnames = __state + 656;
+        byte* tmptnm = __state + 3856;
+        byte* tnmprv = __state + 3920;
+        int* i = (int*)(__state + 3984);
+        int* j = (int*)(__state + 3988);
+        int* ncols = (int*)(__state + 3992);
+        int* nrows = (int*)(__state + 3996);
+        int* numseg = (int*)(__state + 4000);
+        int* sizes = (int*)(__state + 4004);
+        int* strlns = (int*)(__state + 4404);
+        int* tmphnd = (int*)(__state + 4804);
+        int* found = (int*)(__state + 4808);
+        int* indexd = (int*)(__state + 4812);
+        int* nullok = (int*)(__state + 5212);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -287,14 +287,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 126552 /* "STCC01" */, 6);
+            CHKIN(__text + 126552 /* "STCC01" */, 6);
         }
 
         //
         // More initial values.
         //
-        Assign(tabnam, tabnam_len, _text + 488 /* " " */, 1);
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(tabnam, tabnam_len, __text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         *istyp1 = 1;
 
         //
@@ -312,9 +312,9 @@ public unsafe partial class SpiceLib
 
         if (numseg_value <= 0)
         {
-            Assign(errmsg, errmsg_len, _text + 126560 /* "File contains no data." */, 22);
+            Assign(errmsg, errmsg_len, __text + 126560 /* "File contains no data." */, 22);
             *istyp1 = 0;
-            CHKOUT(_text + 126552 /* "STCC01" */, 6);
+            CHKOUT(__text + 126552 /* "STCC01" */, 6);
             *i = i_value;
             *j = j_value;
             *numseg = numseg_value;
@@ -327,8 +327,8 @@ public unsafe partial class SpiceLib
         // contain pieces of the same table. If not then set
         // an error message and return to the calling routine.
         //
-        int _last1 = numseg_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = numseg_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             *i = i_value;
             EKSSUM(tmphnd, i, tmptnm, 64, nrows, ncols, cnames, 32, dtypes, 4, sizes, strlns, indexd, nullok);
@@ -338,9 +338,9 @@ public unsafe partial class SpiceLib
             {
                 if (!IsEqual(tmptnm, 64, tnmprv, 64))
                 {
-                    Assign(errmsg, errmsg_len, _text + 126584 /* "File contains more than one data table." */, 39);
+                    Assign(errmsg, errmsg_len, __text + 126584 /* "File contains more than one data table." */, 39);
                     *istyp1 = 0;
-                    CHKOUT(_text + 126552 /* "STCC01" */, 6);
+                    CHKOUT(__text + 126552 /* "STCC01" */, 6);
                     *i = i_value;
                     *j = j_value;
                     *numseg = numseg_value;
@@ -360,9 +360,9 @@ public unsafe partial class SpiceLib
 
         if (*ncols < cat1nc)
         {
-            Assign(errmsg, errmsg_len, _text + 126624 /* "File contains too few data columns." */, 35);
+            Assign(errmsg, errmsg_len, __text + 126624 /* "File contains too few data columns." */, 35);
             *istyp1 = 0;
-            CHKOUT(_text + 126552 /* "STCC01" */, 6);
+            CHKOUT(__text + 126552 /* "STCC01" */, 6);
             *i = i_value;
             *j = j_value;
             *numseg = numseg_value;
@@ -388,9 +388,9 @@ public unsafe partial class SpiceLib
 
             if (!(found_value != 0))
             {
-                Concat(errmsg, errmsg_len).Add(_text + 126664 /* " Column " */, 8).Add(cat1nm + (i_value - 1) * 32, NBLEN(cat1nm + (i_value - 1) * 32, 32)).Add(_text + 126680 /* " is not found or improperly declared in the file." */, 49).Pad();
+                Concat(errmsg, errmsg_len).Add(__text + 126664 /* " Column " */, 8).Add(cat1nm + (i_value - 1) * 32, NBLEN(cat1nm + (i_value - 1) * 32, 32)).Add(__text + 126680 /* " is not found or improperly declared in the file." */, 49).Pad();
                 *istyp1 = 0;
-                CHKOUT(_text + 126552 /* "STCC01" */, 6);
+                CHKOUT(__text + 126552 /* "STCC01" */, 6);
                 *i = i_value;
                 *j = j_value;
                 *numseg = numseg_value;
@@ -409,7 +409,7 @@ public unsafe partial class SpiceLib
 
         EKCLS(tmphnd);
 
-        CHKOUT(_text + 126552 /* "STCC01" */, 6);
+        CHKOUT(__text + 126552 /* "STCC01" */, 6);
         *i = i_value;
         *j = j_value;
         *numseg = numseg_value;

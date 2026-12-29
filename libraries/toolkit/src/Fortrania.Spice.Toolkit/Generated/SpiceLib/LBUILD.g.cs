@@ -206,7 +206,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int lpos = 0;
         int first = 0;
         int last = 0;
@@ -214,7 +214,7 @@ public unsafe partial class SpiceLib
         int llen = 0;
         int ilen = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -228,19 +228,19 @@ public unsafe partial class SpiceLib
         // DLEN is the length of DELIM.
         // ILEN is the length of the next item in the list.
         //
-        Assign(list, list_len, _text + 488 /* " " */, 1);
+        Assign(list, list_len, __text + 488 /* " " */, 1);
         lpos = 1;
         llen = list_len;
         dlen = delim_len;
 
         if (n_value > 0)
         {
-            int _last1 = n_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = n_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (lpos <= llen)
                 {
-                    if (IsEqual(items + (i - 1) * items_len, items_len, _text + 488 /* " " */, 1))
+                    if (IsEqual(items + (i - 1) * items_len, items_len, __text + 488 /* " " */, 1))
                     {
                         Assign(list + lpos - 1, list_len - lpos + 1, delim, delim_len);
                         lpos = lpos + dlen;
@@ -252,7 +252,7 @@ public unsafe partial class SpiceLib
                         ilen = last - first + 1;
 
                         Assign(list + lpos - 1, list_len - lpos + 1, items + (i - 1) * items_len + first - 1, last - first + 1);
-                        SUFFIX(delim, delim_len, Arg(&_i1, 0), list, list_len);
+                        SUFFIX(delim, delim_len, Arg(&__i1, 0), list, list_len);
 
                         lpos = lpos + ilen + dlen;
                     }
@@ -265,7 +265,7 @@ public unsafe partial class SpiceLib
             //
             if (lpos - dlen <= llen)
             {
-                Assign(list + lpos - dlen - 1, list_len - (lpos - dlen) + 1, _text + 488 /* " " */, 1);
+                Assign(list + lpos - dlen - 1, list_len - (lpos - dlen) + 1, __text + 488 /* " " */, 1);
             }
         }
 

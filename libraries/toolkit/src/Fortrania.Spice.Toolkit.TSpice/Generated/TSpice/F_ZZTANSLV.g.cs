@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZTANSLV()
     {
-        byte* _state = _stateMemory.Allocate(128120);
-        _state_F_ZZTANSLV = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(128120);
+        _state_F_ZZTANSLV = __state;
+        return __state;
     }
 
     private static void _F_ZZTANSLV_passes_T_TANSTA(object target, double* a1, int* a2, double* a3)
@@ -176,32 +176,32 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 2000;
-        byte* _state = _state_F_ZZTANSLV;
-        if (_state == null)
+        byte* __state = _state_F_ZZTANSLV;
+        if (__state == null)
         {
-            _state = _load_F_ZZTANSLV();
+            __state = _load_F_ZZTANSLV();
         }
-        double* cnvtol = (double*)(_state + 0);
-        double* finish = (double*)(_state + 8);
-        double* points = (double*)(_state + 16);
-        double* start = (double*)(_state + 48016);
-        double* step = (double*)(_state + 48024);
-        double* tol = (double*)(_state + 48032);
-        double* result = (double*)(_state + 48040);
-        double* xreslt = (double*)(_state + 64088);
-        double* xpnts = (double*)(_state + 80088);
-        int* i = (int*)(_state + 128088);
-        int* j = (int*)(_state + 128092);
-        int* n = (int*)(_state + 128096);
-        int* xn = (int*)(_state + 128100);
-        int* cstep = (int*)(_state + 128104);
-        int* endflg = (int*)(_state + 128108);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* cnvtol = (double*)(__state + 0);
+        double* finish = (double*)(__state + 8);
+        double* points = (double*)(__state + 16);
+        double* start = (double*)(__state + 48016);
+        double* step = (double*)(__state + 48024);
+        double* tol = (double*)(__state + 48032);
+        double* result = (double*)(__state + 48040);
+        double* xreslt = (double*)(__state + 64088);
+        double* xpnts = (double*)(__state + 80088);
+        int* i = (int*)(__state + 128088);
+        int* j = (int*)(__state + 128092);
+        int* n = (int*)(__state + 128096);
+        int* xn = (int*)(__state + 128100);
+        int* cstep = (int*)(__state + 128104);
+        int* endflg = (int*)(__state + 128108);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -215,7 +215,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 607480 /* "F_ZZTANSLV" */, 10);
+        _TestUtil.TOPEN(__text + 607480 /* "F_ZZTANSLV" */, 10);
         i_value = *i;
         j_value = *j;
 
@@ -230,14 +230,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 607496 /* "Find all state transitions on interval [1,10]. Use constant step of 0.5." */, 72);
+        _TestUtil.TCASE(__text + 607496 /* "Find all state transitions on interval [1,10]. Use constant step of 0.5." */, 72);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -254,7 +254,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -266,15 +266,15 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the interval endpoints.
         //
-        int _last1 = 2 * *xn;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = 2 * *xn;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             xreslt[i_value - 1] = (double)i_value;
         }
@@ -283,7 +283,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -293,12 +293,12 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
@@ -307,8 +307,8 @@ public unsafe partial class TSpiceMain
         // transitions, so the first and last points in the array are
         // not checked.
         //
-        int _last2 = 2 * *xn;
-        for (i_value = 1; i_value <= _last2; i_value += 2)
+        int __last2 = 2 * *xn;
+        for (i_value = 1; i_value <= __last2; i_value += 2)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -319,7 +319,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, &points[3], _text + 3432 /* "~" */, 1, &xpnts[3], Arg(&_i1, 3 * (2 * *xn - 2)), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, &points[3], __text + 3432 /* "~" */, 1, &xpnts[3], Arg(&__i1, 3 * (2 * *xn - 2)), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -328,23 +328,23 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 607624 /* "Find all state transitions on interval [1,10]. Use a step of 0.5, but use the GF step callback." */, 95);
+        _TestUtil.TCASE(__text + 607624 /* "Find all state transitions on interval [1,10]. Use a step of 0.5, but use the GF step callback." */, 95);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         *cstep = 0;
 
-        _SpiceLib.GFSSTP(Arg(&_d1, 0.5));
+        _SpiceLib.GFSSTP(Arg(&__d1, 0.5));
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -360,7 +360,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -372,15 +372,15 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the interval endpoints.
         //
-        int _last4 = 2 * *xn;
-        for (i_value = 1; i_value <= _last4; i_value += 1)
+        int __last4 = 2 * *xn;
+        for (i_value = 1; i_value <= __last4; i_value += 1)
         {
             xreslt[i_value - 1] = (double)i_value;
         }
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -399,12 +399,12 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
@@ -413,8 +413,8 @@ public unsafe partial class TSpiceMain
         // transitions, so the first and last points in the array are
         // not checked.
         //
-        int _last5 = 2 * *xn;
-        for (i_value = 1; i_value <= _last5; i_value += 2)
+        int __last5 = 2 * *xn;
+        for (i_value = 1; i_value <= __last5; i_value += 2)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -425,7 +425,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, &points[3], _text + 3432 /* "~" */, 1, &xpnts[3], Arg(&_i1, 3 * (2 * *xn - 2)), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, &points[3], __text + 3432 /* "~" */, 1, &xpnts[3], Arg(&__i1, 3 * (2 * *xn - 2)), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -434,14 +434,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 607720 /* "Find all state transitions on interval [1,10]. Use constant step of 0.99." */, 73);
+        _TestUtil.TCASE(__text + 607720 /* "Find all state transitions on interval [1,10]. Use constant step of 0.99." */, 73);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -458,7 +458,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -470,15 +470,15 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the interval endpoints.
         //
-        int _last7 = 2 * *xn;
-        for (i_value = 1; i_value <= _last7; i_value += 1)
+        int __last7 = 2 * *xn;
+        for (i_value = 1; i_value <= __last7; i_value += 1)
         {
             xreslt[i_value - 1] = (double)i_value;
         }
@@ -487,7 +487,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -497,12 +497,12 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
@@ -511,8 +511,8 @@ public unsafe partial class TSpiceMain
         // transitions, so the first and last points in the array are
         // not checked.
         //
-        int _last8 = 2 * *xn;
-        for (i_value = 1; i_value <= _last8; i_value += 2)
+        int __last8 = 2 * *xn;
+        for (i_value = 1; i_value <= __last8; i_value += 2)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -523,7 +523,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, &points[3], _text + 3432 /* "~" */, 1, &xpnts[3], Arg(&_i1, 3 * (2 * *xn - 2)), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, &points[3], __text + 3432 /* "~" */, 1, &xpnts[3], Arg(&__i1, 3 * (2 * *xn - 2)), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -532,14 +532,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 607800 /* "Find all state transitions on interval [0.5,10.5]. Use constant step of 0.5." */, 76);
+        _TestUtil.TCASE(__text + 607800 /* "Find all state transitions on interval [0.5,10.5]. Use constant step of 0.5." */, 76);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -556,7 +556,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -568,15 +568,15 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the interval endpoints.
         //
-        int _last10 = 2 * *xn;
-        for (i_value = 1; i_value <= _last10; i_value += 1)
+        int __last10 = 2 * *xn;
+        for (i_value = 1; i_value <= __last10; i_value += 1)
         {
             xreslt[i_value - 1] = (double)i_value;
         }
@@ -585,7 +585,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -595,20 +595,20 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the returned points. All of the points should be valid.
         //
-        int _last11 = 2 * *xn;
-        for (i_value = 1; i_value <= _last11; i_value += 2)
+        int __last11 = 2 * *xn;
+        for (i_value = 1; i_value <= __last11; i_value += 2)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -619,7 +619,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 3432 /* "~" */, 1, xpnts, Arg(&_i1, 6 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 3432 /* "~" */, 1, xpnts, Arg(&__i1, 6 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -628,23 +628,23 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 607880 /* "Find all state transitions on interval [0.5,10.5]. Use a step of 0.5, but use the GF step callback." */, 99);
+        _TestUtil.TCASE(__text + 607880 /* "Find all state transitions on interval [0.5,10.5]. Use a step of 0.5, but use the GF step callback." */, 99);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         *cstep = 0;
 
-        _SpiceLib.GFSSTP(Arg(&_d1, 0.5));
+        _SpiceLib.GFSSTP(Arg(&__d1, 0.5));
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -660,7 +660,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -672,15 +672,15 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the interval endpoints.
         //
-        int _last13 = 2 * *xn;
-        for (i_value = 1; i_value <= _last13; i_value += 1)
+        int __last13 = 2 * *xn;
+        for (i_value = 1; i_value <= __last13; i_value += 1)
         {
             xreslt[i_value - 1] = (double)i_value;
         }
@@ -689,7 +689,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -699,20 +699,20 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the returned points. All of the points should be valid.
         //
-        int _last14 = 2 * *xn;
-        for (i_value = 1; i_value <= _last14; i_value += 2)
+        int __last14 = 2 * *xn;
+        for (i_value = 1; i_value <= __last14; i_value += 2)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -723,7 +723,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 3432 /* "~" */, 1, xpnts, Arg(&_i1, 6 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 3432 /* "~" */, 1, xpnts, Arg(&__i1, 6 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -732,14 +732,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 607984 /* "Find all state transitions on interval [0.5,10.5]. Use constant step of 0.99." */, 77);
+        _TestUtil.TCASE(__text + 607984 /* "Find all state transitions on interval [0.5,10.5]. Use constant step of 0.99." */, 77);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -756,7 +756,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -768,15 +768,15 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the interval endpoints.
         //
-        int _last16 = 2 * *xn;
-        for (i_value = 1; i_value <= _last16; i_value += 1)
+        int __last16 = 2 * *xn;
+        for (i_value = 1; i_value <= __last16; i_value += 1)
         {
             xreslt[i_value - 1] = (double)i_value;
         }
@@ -785,7 +785,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -795,20 +795,20 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
         //
         // Check the returned points. All of the points should be valid.
         //
-        int _last17 = 2 * *xn;
-        for (i_value = 1; i_value <= _last17; i_value += 2)
+        int __last17 = 2 * *xn;
+        for (i_value = 1; i_value <= __last17; i_value += 2)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -819,7 +819,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 3432 /* "~" */, 1, xpnts, Arg(&_i1, 6 * *xn), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 3432 /* "~" */, 1, xpnts, Arg(&__i1, 6 * *xn), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -828,7 +828,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608064 /* "Look for state transition on interval [2.0,2.5]. Use constant step of 0.5. A transition should be found. The first interval endpoint should be considered a non-transition endpoint, while the second one should be considered a transition." */, 236);
+        _TestUtil.TCASE(__text + 608064 /* "Look for state transition on interval [2.0,2.5]. Use constant step of 0.5. A transition should be found. The first interval endpoint should be considered a non-transition endpoint, while the second one should be considered a transition." */, 236);
         i_value = *i;
         j_value = *j;
 
@@ -837,10 +837,10 @@ public unsafe partial class TSpiceMain
         // nowhere else.
         //
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -850,7 +850,7 @@ public unsafe partial class TSpiceMain
         *finish = 2.5;
         *cnvtol = 1E-12;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -859,7 +859,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -872,13 +872,13 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
@@ -887,7 +887,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
@@ -903,18 +903,18 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2), tol, ok);
         i_value = *i;
         j_value = *j;
 
         //
         // The point value at X = 2 is the same as at X = 1.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), xpnts);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), xpnts);
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, &points[3], _text + 252000 /* "~~" */, 2, xpnts, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, &points[3], __text + 252000 /* "~~" */, 2, xpnts, Arg(&__i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -923,7 +923,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608304 /* "Look for state transition on interval [2.5,3.0]. Use constant step of 0.5. A transition should be found. The first interval endpoint should be considered a transition endpoint, while the second one should NOT be considered a transition." */, 236);
+        _TestUtil.TCASE(__text + 608304 /* "Look for state transition on interval [2.5,3.0]. Use constant step of 0.5. A transition should be found. The first interval endpoint should be considered a transition endpoint, while the second one should NOT be considered a transition." */, 236);
         i_value = *i;
         j_value = *j;
 
@@ -932,10 +932,10 @@ public unsafe partial class TSpiceMain
         // nowhere else.
         //
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -945,7 +945,7 @@ public unsafe partial class TSpiceMain
         *finish = 3.0;
         *cnvtol = 1E-12;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -954,7 +954,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -967,13 +967,13 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 607576 /* "First endpoint flag" */, 19, &endflg[0], Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
@@ -982,7 +982,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 607600 /* "Last endpoint flag" */, 18, &endflg[1], Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
 
@@ -998,18 +998,18 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 221144 /* "RESULT" */, 6, &result[6], _text + 3432 /* "~" */, 1, xreslt, Arg(&_i1, 2), tol, ok);
+        _TestUtil.CHCKAD(__text + 221144 /* "RESULT" */, 6, &result[6], __text + 3432 /* "~" */, 1, xreslt, Arg(&__i1, 2), tol, ok);
         i_value = *i;
         j_value = *j;
 
         //
         // The point value should correspond to the left endpoint.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), xpnts);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, 5.0), xpnts);
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 252432 /* "POINTS" */, 6, points, _text + 252000 /* "~~" */, 2, xpnts, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 252432 /* "POINTS" */, 6, points, __text + 252000 /* "~~" */, 2, xpnts, Arg(&__i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1024,14 +1024,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608544 /* "Non-positive tolerance." */, 23);
+        _TestUtil.TCASE(__text + 608544 /* "Non-positive tolerance." */, 23);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
         *finish = 3.0;
         *cnvtol = 0.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1050,7 +1050,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1063,7 +1063,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1072,14 +1072,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608568 /* "Tolerance too small compared to START." */, 38);
+        _TestUtil.TCASE(__text + 608568 /* "Tolerance too small compared to START." */, 38);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1090,7 +1090,7 @@ public unsafe partial class TSpiceMain
 
         *cnvtol = 1E-20 * *start;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1099,7 +1099,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1108,14 +1108,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608608 /* "Tolerance too small compared to FINISH." */, 39);
+        _TestUtil.TCASE(__text + 608608 /* "Tolerance too small compared to FINISH." */, 39);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1126,7 +1126,7 @@ public unsafe partial class TSpiceMain
 
         *cnvtol = 1E-20 * *finish;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1135,7 +1135,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1144,14 +1144,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608648 /* "Non-positive constant step." */, 27);
+        _TestUtil.TCASE(__text + 608648 /* "Non-positive constant step." */, 27);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1162,7 +1162,7 @@ public unsafe partial class TSpiceMain
 
         *cnvtol = 0.001 * *finish;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1171,7 +1171,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 405608 /* "SPICE(INVALIDCONSTSTEP)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 405608 /* "SPICE(INVALIDCONSTSTEP)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1184,7 +1184,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 405608 /* "SPICE(INVALIDCONSTSTEP)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 405608 /* "SPICE(INVALIDCONSTSTEP)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1193,14 +1193,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608680 /* "Constant step is positive but too small." */, 40);
+        _TestUtil.TCASE(__text + 608680 /* "Constant step is positive but too small." */, 40);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1212,7 +1212,7 @@ public unsafe partial class TSpiceMain
 
         *cnvtol = 0.001 * *finish;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1221,7 +1221,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 405608 /* "SPICE(INVALIDCONSTSTEP)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 405608 /* "SPICE(INVALIDCONSTSTEP)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1230,14 +1230,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608728 /* "START > FINISH." */, 15);
+        _TestUtil.TCASE(__text + 608728 /* "START > FINISH." */, 15);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1248,7 +1248,7 @@ public unsafe partial class TSpiceMain
 
         *cnvtol = 1E-12;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1257,7 +1257,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1266,7 +1266,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608744 /* "START = FINISH." */, 15);
+        _TestUtil.TCASE(__text + 608744 /* "START = FINISH." */, 15);
         i_value = *i;
         j_value = *j;
 
@@ -1274,10 +1274,10 @@ public unsafe partial class TSpiceMain
         // This is a non-error exception.
         //
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1288,7 +1288,7 @@ public unsafe partial class TSpiceMain
 
         *cnvtol = 1E-12;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1297,7 +1297,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1306,14 +1306,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608760 /* "Points array too small." */, 23);
+        _TestUtil.TCASE(__text + 608760 /* "Points array too small." */, 23);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 8), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 8), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1323,7 +1323,7 @@ public unsafe partial class TSpiceMain
         *finish = 10.5;
         *cnvtol = 1E-12;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1332,7 +1332,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1341,14 +1341,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 608784 /* "Result window too small." */, 24);
+        _TestUtil.TCASE(__text + 608784 /* "Result window too small." */, 24);
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 9), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 9), result);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -1358,7 +1358,7 @@ public unsafe partial class TSpiceMain
         *finish = 10.5;
         *cnvtol = 1E-12;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxwin), points);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxwin), points);
 
         *i = i_value;
         *j = j_value;
@@ -1367,7 +1367,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
         i_value = *i;
         j_value = *j;
 

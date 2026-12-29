@@ -184,21 +184,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int cpsize = 1014;
         const int chr = 1;
-        byte* _locals = _region.Start + 1200;
+        byte* __locals = _region.Start + 1200;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1024];
+            __locals = __onStack;
         }
-        byte* page = _locals;
+        byte* page = __locals;
         int from = 0;
         int npage = 0;
         int to = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nvals_value = *nvals;
         int p_value = *p;
@@ -213,7 +213,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 197312 /* "ZZEKWPAL" */, 8);
+            _CHKIN_core(__text + 197312 /* "ZZEKWPAL" */, 8);
         }
 
         //
@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
         npage = (nvals_value + cpsize - 1) / cpsize;
 
         *p = p_value;
-        ZZEKACPS(handle, segdsc, Arg(&_i1, chr), &npage, p, @base);
+        ZZEKACPS(handle, segdsc, Arg(&__i1, chr), &npage, p, @base);
         p_value = *p;
 
         //
@@ -234,10 +234,10 @@ public unsafe partial class SpiceLib
         // to.
         //
         to = 1;
-        Assign(page, 1024, _text + 488 /* " " */, 1);
+        Assign(page, 1024, __text + 488 /* " " */, 1);
 
-        int _last1 = nvals_value;
-        for (from = 1; from <= _last1; from += 1)
+        int __last1 = nvals_value;
+        for (from = 1; from <= __last1; from += 1)
         {
             //
             // The Assignment.
@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
                 // Set the link count.
                 //
                 *p = p_value;
-                ZZEKSLNK(handle, Arg(&_i1, chr), p, Arg(&_i2, to - 1));
+                ZZEKSLNK(handle, Arg(&__i1, chr), p, Arg(&__i2, to - 1));
                 p_value = *p;
 
                 //
@@ -281,7 +281,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 197312 /* "ZZEKWPAL" */, 8);
+        _CHKOUT_core(__text + 197312 /* "ZZEKWPAL" */, 8);
         *p = p_value;
         return;
     }
@@ -290,14 +290,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKWPAL_scoped(int* handle, int* segdsc, int* nvals, int* lvals, int* p, int* @base)
     {
         // ZZEKWPAL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKWPAL_core(handle, segdsc, nvals, lvals, p, @base);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

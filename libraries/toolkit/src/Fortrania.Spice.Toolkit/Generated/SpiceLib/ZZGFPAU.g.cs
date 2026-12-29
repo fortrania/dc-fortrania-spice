@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFPAU()
     {
-        byte* _state = _stateMemory.Allocate(80);
-        _state_ZZGFPAU = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(80);
+        _state_ZZGFPAU = __state;
+        return __state;
     }
 
     // $Procedure ZZGFPAU ( Private --- GF, phase angle utility routine )
@@ -266,10 +266,10 @@ public unsafe partial class SpiceLib
         // Saved Variables
         //
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 210880 /* "ZZGFPAU" */, 7);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 210880 /* "ZZGFPAU" */, 7);
+        byte* __text = _textBlock;
+        CHKIN(__text + 210880 /* "ZZGFPAU" */, 7);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 210880 /* "ZZGFPAU" */, 7);
 
         return;
     }
@@ -277,19 +277,19 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZGFPAIN ( Private --- GF, phase angle initialization )
     public void ZZGFPAIN(byte* target, int target_len, byte* illmn, int illmn_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFPAU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFPAU;
+        if (__state == null)
         {
-            _state = _load_ZZGFPAU();
+            __state = _load_ZZGFPAU();
         }
-        byte* svabco = _state + 0;
-        int* svillm = (int*)(_state + 8);
-        int* svobs = (int*)(_state + 12);
-        int* svtarg = (int*)(_state + 16);
-        int* svablk = (int*)(_state + 20);
+        byte* svabco = __state + 0;
+        int* svillm = (int*)(__state + 8);
+        int* svobs = (int*)(__state + 12);
+        int* svtarg = (int*)(__state + 16);
+        int* svablk = (int*)(__state + 20);
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -478,7 +478,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 210888 /* "ZZGFPAIN" */, 8);
+        CHKIN(__text + 210888 /* "ZZGFPAIN" */, 8);
 
         //
         // Find NAIF IDs for TARGET, ILLMN, and OBSRVR.
@@ -487,10 +487,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
-            ERRCH(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            CHKOUT(_text + 210888 /* "ZZGFPAIN" */, 8);
+            SETMSG(__text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
+            ERRCH(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            CHKOUT(__text + 210888 /* "ZZGFPAIN" */, 8);
             return;
         }
 
@@ -498,10 +498,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 210904 /* "The illuminator object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 167);
-            ERRCH(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            CHKOUT(_text + 210888 /* "ZZGFPAIN" */, 8);
+            SETMSG(__text + 210904 /* "The illuminator object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 167);
+            ERRCH(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            CHKOUT(__text + 210888 /* "ZZGFPAIN" */, 8);
             return;
         }
 
@@ -509,10 +509,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 211072 /* "The observer object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 164);
-            ERRCH(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            CHKOUT(_text + 210888 /* "ZZGFPAIN" */, 8);
+            SETMSG(__text + 211072 /* "The observer object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 164);
+            ERRCH(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            CHKOUT(__text + 210888 /* "ZZGFPAIN" */, 8);
             return;
         }
 
@@ -521,12 +521,12 @@ public unsafe partial class SpiceLib
         //
         if ((*svtarg == *svobs) || (*svtarg == *svillm) || (*svobs == *svillm))
         {
-            SETMSG(_text + 91472 /* "The observer, illuminator, and target must be distinct objects, but are not: OBSRVR = #, TARGET = #, are not: ILLMN= #." */, 119);
-            ERRCH(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            ERRCH(_text + 992 /* "#" */, 1, target, target_len);
-            ERRCH(_text + 992 /* "#" */, 1, illmn, illmn_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            CHKOUT(_text + 210888 /* "ZZGFPAIN" */, 8);
+            SETMSG(__text + 91472 /* "The observer, illuminator, and target must be distinct objects, but are not: OBSRVR = #, TARGET = #, are not: ILLMN= #." */, 119);
+            ERRCH(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            ERRCH(__text + 992 /* "#" */, 1, target, target_len);
+            ERRCH(__text + 992 /* "#" */, 1, illmn, illmn_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            CHKOUT(__text + 210888 /* "ZZGFPAIN" */, 8);
             return;
         }
 
@@ -534,7 +534,7 @@ public unsafe partial class SpiceLib
         // Squeeze all blanks out of the aberration correction
         // string; ensure the string is in upper case.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), abcorr, abcorr_len, svabco, 5);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), abcorr, abcorr_len, svabco, 5);
         UCASE(svabco, 5, svabco, 5);
 
         //
@@ -545,7 +545,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 210888 /* "ZZGFPAIN" */, 8);
+            CHKOUT(__text + 210888 /* "ZZGFPAIN" */, 8);
             return;
         }
 
@@ -555,14 +555,14 @@ public unsafe partial class SpiceLib
 
         if (svablk[4] != 0)
         {
-            SETMSG(_text + 91360 /* "Invalid aberration correction '#'. Phase angle geometry calculations currently restricted to reception cases." */, 109);
-            ERRCH(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 210888 /* "ZZGFPAIN" */, 8);
+            SETMSG(__text + 91360 /* "Invalid aberration correction '#'. Phase angle geometry calculations currently restricted to reception cases." */, 109);
+            ERRCH(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 210888 /* "ZZGFPAIN" */, 8);
             return;
         }
 
-        CHKOUT(_text + 210888 /* "ZZGFPAIN" */, 8);
+        CHKOUT(__text + 210888 /* "ZZGFPAIN" */, 8);
         return;
     }
 
@@ -581,30 +581,30 @@ public unsafe partial class SpiceLib
     // What ZZGFPADC does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFPADC_core(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFPAU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFPAU;
+        if (__state == null)
         {
-            _state = _load_ZZGFPAU();
+            __state = _load_ZZGFPAU();
         }
-        byte* svabco = _state + 0;
-        int* svillm = (int*)(_state + 8);
-        int* svobs = (int*)(_state + 12);
-        int* svtarg = (int*)(_state + 16);
-        int* svablk = (int*)(_state + 20);
+        byte* svabco = __state + 0;
+        int* svillm = (int*)(__state + 8);
+        int* svobs = (int*)(__state + 12);
+        int* svtarg = (int*)(__state + 16);
+        int* svablk = (int*)(__state + 20);
         double dsep = 0;
         double lt = 0;
         double dlt = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        double* s1 = (double*)_locals;
-        double* s2 = (double*)(_locals + 48);
-        double* uvec = (double*)(_locals + 96);
-        double _d1 = 0;
+        double* s1 = (double*)__locals;
+        double* s2 = (double*)(__locals + 48);
+        double* uvec = (double*)(__locals + 96);
+        double __d1 = 0;
 
         // $ Abstract
         //
@@ -738,16 +738,16 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 211240 /* "ZZGFPADC" */, 8);
+        _CHKIN_core(__text + 211240 /* "ZZGFPADC" */, 8);
 
         //
         // Get the state of the TARG object relative to OBS at ET.
         //
-        SPKEZ(svtarg, et, _text + 2944 /* REF = "J2000" */, 5, svabco, 5, svobs, s1, &lt);
+        SPKEZ(svtarg, et, __text + 2944 /* REF = "J2000" */, 5, svabco, 5, svobs, s1, &lt);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211240 /* "ZZGFPADC" */, 8);
+            _CHKOUT_core(__text + 211240 /* "ZZGFPADC" */, 8);
             return;
         }
 
@@ -760,15 +760,15 @@ public unsafe partial class SpiceLib
             //
             // No correction, geometric.
             //
-            SPKEZ(svillm, et, _text + 2944 /* REF = "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
+            SPKEZ(svillm, et, __text + 2944 /* REF = "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
         }
         else
         {
-            SPKEZ(svillm, Arg(&_d1, *et - lt), _text + 2944 /* REF = "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
+            SPKEZ(svillm, Arg(&__d1, *et - lt), __text + 2944 /* REF = "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 211240 /* "ZZGFPADC" */, 8);
+                _CHKOUT_core(__text + 211240 /* "ZZGFPADC" */, 8);
                 return;
             }
 
@@ -797,12 +797,12 @@ public unsafe partial class SpiceLib
             //
             // Apply the correction to the velocity vector components.
             //
-            VSCLIP(Arg(&_d1, 1.0 - dlt), &s2[3]);
+            VSCLIP(Arg(&__d1, 1.0 - dlt), &s2[3]);
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211240 /* "ZZGFPADC" */, 8);
+            _CHKOUT_core(__text + 211240 /* "ZZGFPADC" */, 8);
             return;
         }
 
@@ -834,7 +834,7 @@ public unsafe partial class SpiceLib
 
         *decres = -dsep < 0.0 ? 1 : 0;
 
-        _CHKOUT_core(_text + 211240 /* "ZZGFPADC" */, 8);
+        _CHKOUT_core(__text + 211240 /* "ZZGFPADC" */, 8);
         return;
     }
 
@@ -842,29 +842,29 @@ public unsafe partial class SpiceLib
     private void _ZZGFPADC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFPADC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFPADC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZGFPAGQ ( Private --- GF, phase angle between two bodies )
     public void ZZGFPAGQ(double* et, double* rvl)
     {
-        byte* _state = _state_ZZGFPAU;
-        if (_state == null)
+        byte* __state = _state_ZZGFPAU;
+        if (__state == null)
         {
-            _state = _load_ZZGFPAU();
+            __state = _load_ZZGFPAU();
         }
-        byte* svabco = _state + 0;
-        int* svillm = (int*)(_state + 8);
-        int* svobs = (int*)(_state + 12);
-        int* svtarg = (int*)(_state + 16);
+        byte* svabco = __state + 0;
+        int* svillm = (int*)(__state + 8);
+        int* svobs = (int*)(__state + 12);
+        int* svtarg = (int*)(__state + 16);
 
         // $ Abstract
         //
@@ -983,16 +983,16 @@ public unsafe partial class SpiceLib
     public void ZZGFPAX(int* xtarg, int* xillmn, byte* xabcor, int xabcor_len, int* xobs, int* xablk)
     {
         const int abatsz = 6;
-        byte* _state = _state_ZZGFPAU;
-        if (_state == null)
+        byte* __state = _state_ZZGFPAU;
+        if (__state == null)
         {
-            _state = _load_ZZGFPAU();
+            __state = _load_ZZGFPAU();
         }
-        byte* svabco = _state + 0;
-        int* svillm = (int*)(_state + 8);
-        int* svobs = (int*)(_state + 12);
-        int* svtarg = (int*)(_state + 16);
-        int* svablk = (int*)(_state + 20);
+        byte* svabco = __state + 0;
+        int* svillm = (int*)(__state + 8);
+        int* svobs = (int*)(__state + 12);
+        int* svtarg = (int*)(__state + 16);
+        int* svablk = (int*)(__state + 20);
         int i = 0;
 
         // $ Abstract

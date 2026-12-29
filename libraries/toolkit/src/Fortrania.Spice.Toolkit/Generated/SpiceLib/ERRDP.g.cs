@@ -300,17 +300,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _locals = _region.Start + 374784;
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3704];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3704];
+            __locals = __onStack;
         }
-        byte* lngmsg = _locals;
-        byte* tmpmsg = _locals + 1840;
-        byte* dpstrg = _locals + 3680;
+        byte* lngmsg = __locals;
+        byte* tmpmsg = __locals + 1840;
+        byte* dpstrg = __locals + 3680;
         int strpos = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Executable Code:
@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         // string.
         //
         GETLMS(lngmsg, 1840);
-        _DPSTR_core(dpnum, Arg(&_i1, 14), dpstrg, 21);
+        _DPSTR_core(dpnum, Arg(&__i1, 14), dpstrg, 21);
         LJUST(dpstrg, 21, dpstrg, 21);
 
         //
@@ -403,14 +403,14 @@ public unsafe partial class SpiceLib
     private void _ERRDP_scoped(byte* marker, int marker_len, double* dpnum)
     {
         // ERRDP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRDP_core(marker, marker_len, dpnum);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

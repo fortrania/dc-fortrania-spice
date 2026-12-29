@@ -33,19 +33,19 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_QUAT()
     {
-        byte* _state = _stateMemory.Allocate(160);
-        double* qidneg = (double*)(_state + 32);
-        double* qid = (double*)(_state + 0);
-        double* qi = (double*)(_state + 64);
-        double* qj = (double*)(_state + 96);
-        double* qk = (double*)(_state + 128);
+        byte* __state = _stateMemory.Allocate(160);
+        double* qidneg = (double*)(__state + 32);
+        double* qid = (double*)(__state + 0);
+        double* qi = (double*)(__state + 64);
+        double* qj = (double*)(__state + 96);
+        double* qk = (double*)(__state + 128);
         qidneg[0] = -1.0;
         qid[0] = 1.0;
         qi[1] = 1.0;
         qj[2] = 1.0;
         qk[3] = 1.0;
-        _state_F_QUAT = _state;
-        return _state;
+        _state_F_QUAT = __state;
+        return __state;
     }
 
     // $Procedure F_QUAT ( Quaternion routine tests )
@@ -210,128 +210,128 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
-        byte* _state = _state_F_QUAT;
-        if (_state == null)
+        byte* __state = _state_F_QUAT;
+        if (__state == null)
         {
-            _state = _load_F_QUAT();
+            __state = _load_F_QUAT();
         }
-        double* qid = (double*)(_state + 0);
-        double* qidneg = (double*)(_state + 32);
-        double* qi = (double*)(_state + 64);
-        double* qj = (double*)(_state + 96);
-        double* qk = (double*)(_state + 128);
-        byte* _locals = _region.Start + 1024;
+        double* qid = (double*)(__state + 0);
+        double* qidneg = (double*)(__state + 32);
+        double* qi = (double*)(__state + 64);
+        double* qj = (double*)(__state + 96);
+        double* qk = (double*)(__state + 128);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1000];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1000];
+            __locals = __onStack;
         }
-        double* angle = (double*)_locals;
-        double* av = (double*)(_locals + 24);
-        double* avx = (double*)(_locals + 48);
-        double* dm = (double*)(_locals + 72);
-        double* dq = (double*)(_locals + 144);
-        double* expav = (double*)(_locals + 176);
-        double* m1 = (double*)(_locals + 200);
-        double* m2 = (double*)(_locals + 272);
-        double* mexp = (double*)(_locals + 344);
-        double* mout = (double*)(_locals + 416);
-        double* q = (double*)(_locals + 488);
-        double* q1 = (double*)(_locals + 520);
-        double* q2 = (double*)(_locals + 552);
-        double* qav = (double*)(_locals + 584);
-        double* qexp = (double*)(_locals + 616);
-        double* qout = (double*)(_locals + 648);
-        double* qtmp = (double*)(_locals + 680);
-        double* xtrans = (double*)(_locals + 712);
+        double* angle = (double*)__locals;
+        double* av = (double*)(__locals + 24);
+        double* avx = (double*)(__locals + 48);
+        double* dm = (double*)(__locals + 72);
+        double* dq = (double*)(__locals + 144);
+        double* expav = (double*)(__locals + 176);
+        double* m1 = (double*)(__locals + 200);
+        double* m2 = (double*)(__locals + 272);
+        double* mexp = (double*)(__locals + 344);
+        double* mout = (double*)(__locals + 416);
+        double* q = (double*)(__locals + 488);
+        double* q1 = (double*)(__locals + 520);
+        double* q2 = (double*)(__locals + 552);
+        double* qav = (double*)(__locals + 584);
+        double* qexp = (double*)(__locals + 616);
+        double* qout = (double*)(__locals + 648);
+        double* qtmp = (double*)(__locals + 680);
+        double* xtrans = (double*)(__locals + 712);
         int i = 0;
         int j = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 298272 /* "F_QUAT" */, 6);
+        _TestUtil.TOPEN(__text + 298272 /* "F_QUAT" */, 6);
 
         //
         // QXQ tests follow:
         //
-        _TestUtil.TCASE(_text + 298280 /* "QXQ test:  Check compliance with  Hamilton's rules.  Test QI x QJ." */, 66);
+        _TestUtil.TCASE(__text + 298280 /* "QXQ test:  Check compliance with  Hamilton's rules.  Test QI x QJ." */, 66);
 
         _SpiceLib.QXQ(qi, qj, qout);
-        _TestUtil._CHCKAD_core(_text + 298352 /* "i*j" */, 3, qout, _text + 3432 /* "~" */, 1, qk, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298352 /* "i*j" */, 3, qout, __text + 3432 /* "~" */, 1, qk, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 298360 /* "Check compliance with Hamilton's rules.  Test QJ x QK." */, 54);
+        _TestUtil.TCASE(__text + 298360 /* "Check compliance with Hamilton's rules.  Test QJ x QK." */, 54);
 
         _SpiceLib.QXQ(qj, qk, qout);
-        _TestUtil._CHCKAD_core(_text + 298416 /* "j*k" */, 3, qout, _text + 3432 /* "~" */, 1, qi, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298416 /* "j*k" */, 3, qout, __text + 3432 /* "~" */, 1, qi, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 298424 /* "Check compliance with Hamilton's rules.  Test QK x QI." */, 54);
+        _TestUtil.TCASE(__text + 298424 /* "Check compliance with Hamilton's rules.  Test QK x QI." */, 54);
 
         _SpiceLib.QXQ(qk, qi, qout);
-        _TestUtil._CHCKAD_core(_text + 298480 /* "k*i" */, 3, qout, _text + 3432 /* "~" */, 1, qj, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298480 /* "k*i" */, 3, qout, __text + 3432 /* "~" */, 1, qj, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 298488 /* "Check compliance with Hamilton's rules.  Test QI x QI." */, 54);
+        _TestUtil.TCASE(__text + 298488 /* "Check compliance with Hamilton's rules.  Test QI x QI." */, 54);
         _SpiceLib.QXQ(qi, qi, qout);
-        _TestUtil._CHCKAD_core(_text + 298544 /* "i*i" */, 3, qout, _text + 3432 /* "~" */, 1, qidneg, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298544 /* "i*i" */, 3, qout, __text + 3432 /* "~" */, 1, qidneg, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 298552 /* "Check compliance with Hamilton's rules.  Test QJ x QJ." */, 54);
+        _TestUtil.TCASE(__text + 298552 /* "Check compliance with Hamilton's rules.  Test QJ x QJ." */, 54);
 
         _SpiceLib.QXQ(qj, qj, qout);
-        _TestUtil._CHCKAD_core(_text + 298608 /* "j*j" */, 3, qout, _text + 3432 /* "~" */, 1, qidneg, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298608 /* "j*j" */, 3, qout, __text + 3432 /* "~" */, 1, qidneg, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 298616 /* "Check compliance with Hamilton's rules.  Test QK x QK." */, 54);
+        _TestUtil.TCASE(__text + 298616 /* "Check compliance with Hamilton's rules.  Test QK x QK." */, 54);
 
         _SpiceLib.QXQ(qk, qk, qout);
-        _TestUtil._CHCKAD_core(_text + 298672 /* "k*k" */, 3, qout, _text + 3432 /* "~" */, 1, qidneg, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298672 /* "k*k" */, 3, qout, __text + 3432 /* "~" */, 1, qidneg, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
         qexp[0] = 1.0;
         qexp[1] = 2.0;
         qexp[2] = 3.0;
         qexp[3] = 4.0;
 
-        _TestUtil.TCASE(_text + 298680 /* "Check right-multiplication by the identity." */, 43);
+        _TestUtil.TCASE(__text + 298680 /* "Check right-multiplication by the identity." */, 43);
         _SpiceLib.QXQ(qexp, qid, qout);
-        _TestUtil._CHCKAD_core(_text + 298728 /* "QEXP * 1" */, 8, qout, _text + 3432 /* "~" */, 1, qexp, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298728 /* "QEXP * 1" */, 8, qout, __text + 3432 /* "~" */, 1, qexp, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 298744 /* "Check left-multiplication by the identity." */, 42);
+        _TestUtil.TCASE(__text + 298744 /* "Check left-multiplication by the identity." */, 42);
         _SpiceLib.QXQ(qid, qexp, qout);
-        _TestUtil._CHCKAD_core(_text + 298792 /* "1 * QEXP" */, 8, qout, _text + 3432 /* "~" */, 1, qexp, Arg(&_i1, 4), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 298792 /* "1 * QEXP" */, 8, qout, __text + 3432 /* "~" */, 1, qexp, Arg(&__i1, 4), Arg(&__d1, tight), ok);
 
         //
         // Try a more complex case:  multiply two rotation matrices
         // via quaternion multiplication.
         //
-        _TestUtil.TCASE(_text + 298808 /* "Multiply two rotations via quaternion multiplication." */, 53);
+        _TestUtil.TCASE(__text + 298808 /* "Multiply two rotations via quaternion multiplication." */, 53);
 
-        _SpiceLib.EUL2M(Arg(&_d1, _SpiceLib.RPD() * 20.0), Arg(&_d2, _SpiceLib.RPD() * 10.0), Arg(&_d3, _SpiceLib.RPD() * 70.0), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), m1);
+        _SpiceLib.EUL2M(Arg(&__d1, _SpiceLib.RPD() * 20.0), Arg(&__d2, _SpiceLib.RPD() * 10.0), Arg(&__d3, _SpiceLib.RPD() * 70.0), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), m1);
 
-        _SpiceLib.EUL2M(Arg(&_d1, _SpiceLib.RPD() * (-20.0)), Arg(&_d2, _SpiceLib.RPD() * 30.0), Arg(&_d3, _SpiceLib.RPD() * (-10.0)), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), m2);
+        _SpiceLib.EUL2M(Arg(&__d1, _SpiceLib.RPD() * (-20.0)), Arg(&__d2, _SpiceLib.RPD() * 30.0), Arg(&__d3, _SpiceLib.RPD() * (-10.0)), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), m2);
 
         _SpiceLib.M2Q(m1, q1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.M2Q(m2, q2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.QXQ(q1, q2, qout);
         _SpiceLib.Q2M(qout, mout);
 
         _SpiceLib.MXM(m1, m2, mexp);
 
-        _TestUtil._CHCKAD_core(_text + 256384 /* "MOUT" */, 4, mout, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKAD_core(__text + 256384 /* "MOUT" */, 4, mout, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-12), ok);
 
         //
         // QDQ2AV tests follow:
         //
-        _TestUtil.TCASE(_text + 298864 /* "Produce quaternion and derivative from Euler angles and a.v.  Recover a.v. from QDQ2AV; compare to original a.v." */, 112);
+        _TestUtil.TCASE(__text + 298864 /* "Produce quaternion and derivative from Euler angles and a.v.  Recover a.v. from QDQ2AV; compare to original a.v." */, 112);
 
         //
         // Start with a known rotation and angular velocity.  Find
@@ -348,7 +348,7 @@ public unsafe partial class TSpiceMain
         angle[1] = 50.0 * _SpiceLib.RPD();
         angle[2] = -(60.0 * _SpiceLib.RPD());
 
-        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), m1);
+        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), m1);
 
         _SpiceLib.M2Q(m1, q);
 
@@ -364,8 +364,8 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.QXQ(q, qav, dq);
 
-        _SpiceLib.VSCLG(Arg(&_d1, -0.5), dq, Arg(&_i1, 4), qtmp);
-        _SpiceLib.MOVED(qtmp, Arg(&_i1, 4), dq);
+        _SpiceLib.VSCLG(Arg(&__d1, -0.5), dq, Arg(&__i1, 4), qtmp);
+        _SpiceLib.MOVED(qtmp, Arg(&__i1, 4), dq);
 
         //
         // Recover angular velocity from Q and DQ.
@@ -377,14 +377,14 @@ public unsafe partial class TSpiceMain
         // an intermediate check; it demonstrates invertibility but
         // not correctness of our formulas.
         //
-        _TestUtil._CHCKAD_core(_text + 298984 /* "AV from Q and DQ" */, 16, av, _text + 3432 /* "~" */, 1, expav, Arg(&_i1, 3), Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKAD_core(__text + 298984 /* "AV from Q and DQ" */, 16, av, __text + 3432 /* "~" */, 1, expav, Arg(&__i1, 3), Arg(&__d1, 1E-12), ok);
 
         //
         // Convert Q back to a rotation matrix.
         //
         _SpiceLib.Q2M(q, m1);
 
-        _TestUtil.TCASE(_text + 299008 /* "Map a quaternion and derivative to angular velocity via a transformation matrix and xf2rav.  Compare to result from QDQ2AV." */, 123);
+        _TestUtil.TCASE(__text + 299008 /* "Map a quaternion and derivative to angular velocity via a transformation matrix and xf2rav.  Compare to result from QDQ2AV." */, 123);
 
         //
         // Convert Q and DQ to a rotation derivative matrix.  This
@@ -415,7 +415,7 @@ public unsafe partial class TSpiceMain
         // Form the state transformation matrix corresponding to M1
         // and DM.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 36), xtrans);
+        _SpiceLib.CLEARD(Arg(&__i1, 36), xtrans);
 
         //
         // Upper left block:
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
         // Compare the angular velocity obtained from the state
         // transformation with that from QDQ2AV.
         //
-        _TestUtil._CHCKAD_core(_text + 298984 /* "AV from Q and DQ" */, 16, av, _text + 3432 /* "~" */, 1, avx, Arg(&_i1, 3), Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKAD_core(__text + 298984 /* "AV from Q and DQ" */, 16, av, __text + 3432 /* "~" */, 1, avx, Arg(&__i1, 3), Arg(&__d1, 1E-12), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -466,14 +466,14 @@ public unsafe partial class TSpiceMain
     private void _F_QUAT_scoped(int* ok)
     {
         // F_QUAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_QUAT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

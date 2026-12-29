@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_FNDCMP()
     {
-        byte* _state = _stateMemory.Allocate(44000528);
-        _state_F_FNDCMP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(44000528);
+        _state_F_FNDCMP = __state;
+        return __state;
     }
 
     // $Procedure F_FNDCMP ( FNDCMP tests )
@@ -163,44 +163,44 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxgrd = 1000000;
-        byte* _state = _state_F_FNDCMP;
-        if (_state == null)
+        byte* __state = _state_F_FNDCMP;
+        if (__state == null)
         {
-            _state = _load_F_FNDCMP();
+            __state = _load_F_FNDCMP();
         }
-        byte* label = _state + 0;
-        byte* title = _state + 80;
-        int* col = (int*)(_state + 400);
-        int* i = (int*)(_state + 404);
-        int* j = (int*)(_state + 408);
-        int* k = (int*)(_state + 412);
-        int* maxpxx = (int*)(_state + 416);
-        int* maxpxy = (int*)(_state + 4000416);
-        int* minpxx = (int*)(_state + 8000416);
-        int* minpxy = (int*)(_state + 12000416);
-        int* mrkset = (int*)(_state + 16000416);
-        int* n = (int*)(_state + 20000440);
-        int* ncols = (int*)(_state + 20000444);
-        int* ncomp = (int*)(_state + 20000448);
-        int* ngap = (int*)(_state + 20000452);
-        int* ngrid = (int*)(_state + 20000456);
-        int* nrows = (int*)(_state + 20000460);
-        int* row = (int*)(_state + 20000464);
-        int* seed = (int*)(_state + 20000468);
-        int* tmpset = (int*)(_state + 20000472);
-        int* vset = (int*)(_state + 24000496);
-        int* w = (int*)(_state + 28000520);
-        int* xbds = (int*)(_state + 28000524);
-        int* grid = (int*)(_state + 32000524);
-        int* grid1 = (int*)(_state + 36000524);
-        int* grid2 = (int*)(_state + 40000524);
-        int* value = (int*)(_state + 44000524);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* label = __state + 0;
+        byte* title = __state + 80;
+        int* col = (int*)(__state + 400);
+        int* i = (int*)(__state + 404);
+        int* j = (int*)(__state + 408);
+        int* k = (int*)(__state + 412);
+        int* maxpxx = (int*)(__state + 416);
+        int* maxpxy = (int*)(__state + 4000416);
+        int* minpxx = (int*)(__state + 8000416);
+        int* minpxy = (int*)(__state + 12000416);
+        int* mrkset = (int*)(__state + 16000416);
+        int* n = (int*)(__state + 20000440);
+        int* ncols = (int*)(__state + 20000444);
+        int* ncomp = (int*)(__state + 20000448);
+        int* ngap = (int*)(__state + 20000452);
+        int* ngrid = (int*)(__state + 20000456);
+        int* nrows = (int*)(__state + 20000460);
+        int* row = (int*)(__state + 20000464);
+        int* seed = (int*)(__state + 20000468);
+        int* tmpset = (int*)(__state + 20000472);
+        int* vset = (int*)(__state + 24000496);
+        int* w = (int*)(__state + 28000520);
+        int* xbds = (int*)(__state + 28000524);
+        int* grid = (int*)(__state + 32000524);
+        int* grid1 = (int*)(__state + 36000524);
+        int* grid2 = (int*)(__state + 40000524);
+        int* value = (int*)(__state + 44000524);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.TOPEN(_text + 177768 /* "F_FNDCMP" */, 8);
+        _TestUtil.TOPEN(__text + 177768 /* "F_FNDCMP" */, 8);
         col_value = *col;
         j_value = *j;
         k_value = *k;
@@ -246,7 +246,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 177784 /* "Output arrays are too small to accommodate the output rectangle set." */, 68);
+        Assign(title, 320, __text + 177784 /* "Output arrays are too small to accommodate the output rectangle set." */, 68);
 
         *col = col_value;
         *j = j_value;
@@ -268,9 +268,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize all sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), mrkset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), tmpset);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxgrd), vset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), mrkset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), tmpset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxgrd), vset);
 
         value_value = 0;
 
@@ -283,11 +283,11 @@ public unsafe partial class TSpiceMain
 
         *ngap = 0;
 
-        int _last1 = *ncols;
-        for (col_value = 1; col_value <= _last1; col_value += 1)
+        int __last1 = *ncols;
+        for (col_value = 1; col_value <= __last1; col_value += 1)
         {
-            int _last2 = nrows_value;
-            for (row_value = 1; row_value <= _last2; row_value += 1)
+            int __last2 = nrows_value;
+            for (row_value = 1; row_value <= __last2; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -324,7 +324,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -344,7 +344,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 177856 /* "Trivial case: 3x3 grid, no gaps." */, 32);
+        Assign(title, 320, __text + 177856 /* "Trivial case: 3x3 grid, no gaps." */, 32);
 
         *col = col_value;
         *j = j_value;
@@ -373,11 +373,11 @@ public unsafe partial class TSpiceMain
         nrows_value = 3;
         *ncols = 3;
 
-        int _last3 = *ncols;
-        for (col_value = 1; col_value <= _last3; col_value += 1)
+        int __last3 = *ncols;
+        for (col_value = 1; col_value <= __last3; col_value += 1)
         {
-            int _last4 = nrows_value;
-            for (row_value = 1; row_value <= _last4; row_value += 1)
+            int __last4 = nrows_value;
+            for (row_value = 1; row_value <= __last4; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -390,7 +390,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -402,7 +402,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -421,7 +421,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -435,7 +435,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 177904 /* "Trivial case: 3x3 grid, one big gap." */, 36);
+        Assign(title, 320, __text + 177904 /* "Trivial case: 3x3 grid, one big gap." */, 36);
 
         *col = col_value;
         *j = j_value;
@@ -454,20 +454,20 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
         //
         value_value = 0;
 
-        int _last5 = *ncols;
-        for (col_value = 1; col_value <= _last5; col_value += 1)
+        int __last5 = *ncols;
+        for (col_value = 1; col_value <= __last5; col_value += 1)
         {
-            int _last6 = nrows_value;
-            for (row_value = 1; row_value <= _last6; row_value += 1)
+            int __last6 = nrows_value;
+            for (row_value = 1; row_value <= __last6; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -480,7 +480,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -492,7 +492,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -511,7 +511,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -533,7 +533,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -570,7 +570,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -588,7 +588,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -602,7 +602,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 177976 /* "3x3 grid, gap at element (2,2)." */, 31);
+        Assign(title, 320, __text + 177976 /* "3x3 grid, gap at element (2,2)." */, 31);
 
         *col = col_value;
         *j = j_value;
@@ -621,20 +621,20 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
         //
         value_value = 0;
 
-        int _last7 = *ncols;
-        for (col_value = 1; col_value <= _last7; col_value += 1)
+        int __last7 = *ncols;
+        for (col_value = 1; col_value <= __last7; col_value += 1)
         {
-            int _last8 = nrows_value;
-            for (row_value = 1; row_value <= _last8; row_value += 1)
+            int __last8 = nrows_value;
+            for (row_value = 1; row_value <= __last8; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -653,7 +653,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -665,7 +665,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -684,7 +684,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -706,7 +706,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -724,7 +724,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -743,7 +743,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -761,7 +761,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -775,7 +775,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178008 /* "3x3 grid, middle column is a gap." */, 33);
+        Assign(title, 320, __text + 178008 /* "3x3 grid, middle column is a gap." */, 33);
 
         *col = col_value;
         *j = j_value;
@@ -794,20 +794,20 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
         //
         value_value = 0;
 
-        int _last9 = *ncols;
-        for (col_value = 1; col_value <= _last9; col_value += 1)
+        int __last9 = *ncols;
+        for (col_value = 1; col_value <= __last9; col_value += 1)
         {
-            int _last10 = nrows_value;
-            for (row_value = 1; row_value <= _last10; row_value += 1)
+            int __last10 = nrows_value;
+            for (row_value = 1; row_value <= __last10; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -820,7 +820,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -851,7 +851,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -873,7 +873,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -891,7 +891,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -910,7 +910,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -928,7 +928,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -942,7 +942,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178048 /* "3x3 grid, middle row is a gap." */, 30);
+        Assign(title, 320, __text + 178048 /* "3x3 grid, middle row is a gap." */, 30);
 
         *col = col_value;
         *j = j_value;
@@ -961,20 +961,20 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
         //
         value_value = 0;
 
-        int _last11 = *ncols;
-        for (col_value = 1; col_value <= _last11; col_value += 1)
+        int __last11 = *ncols;
+        for (col_value = 1; col_value <= __last11; col_value += 1)
         {
-            int _last12 = nrows_value;
-            for (row_value = 1; row_value <= _last12; row_value += 1)
+            int __last12 = nrows_value;
+            for (row_value = 1; row_value <= __last12; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -987,7 +987,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -999,7 +999,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1018,7 +1018,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1040,7 +1040,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1058,7 +1058,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1077,7 +1077,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1095,7 +1095,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1109,7 +1109,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178080 /* "3x3 grid, all corners are gaps" */, 30);
+        Assign(title, 320, __text + 178080 /* "3x3 grid, all corners are gaps" */, 30);
 
         *col = col_value;
         *j = j_value;
@@ -1128,20 +1128,20 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
         //
         value_value = 0;
 
-        int _last13 = *ncols;
-        for (col_value = 1; col_value <= _last13; col_value += 1)
+        int __last13 = *ncols;
+        for (col_value = 1; col_value <= __last13; col_value += 1)
         {
-            int _last14 = nrows_value;
-            for (row_value = 1; row_value <= _last14; row_value += 1)
+            int __last14 = nrows_value;
+            for (row_value = 1; row_value <= __last14; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -1161,7 +1161,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -1173,7 +1173,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1192,7 +1192,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1219,7 +1219,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1243,7 +1243,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1267,7 +1267,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1291,7 +1291,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1305,7 +1305,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178112 /* "3x3 grid, all corners are present; central cross is a gap." */, 58);
+        Assign(title, 320, __text + 178112 /* "3x3 grid, all corners are present; central cross is a gap." */, 58);
 
         *col = col_value;
         *j = j_value;
@@ -1324,9 +1324,9 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -1334,11 +1334,11 @@ public unsafe partial class TSpiceMain
         value_value = 0;
         *ngap = 0;
 
-        int _last15 = *ncols;
-        for (col_value = 1; col_value <= _last15; col_value += 1)
+        int __last15 = *ncols;
+        for (col_value = 1; col_value <= __last15; col_value += 1)
         {
-            int _last16 = nrows_value;
-            for (row_value = 1; row_value <= _last16; row_value += 1)
+            int __last16 = nrows_value;
+            for (row_value = 1; row_value <= __last16; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -1366,7 +1366,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -1378,7 +1378,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1397,7 +1397,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1423,7 +1423,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1446,7 +1446,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1469,7 +1469,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1492,7 +1492,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1511,7 +1511,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -1523,7 +1523,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1539,8 +1539,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last17 = ncomp_value;
-        for (*i = 1; *i <= _last17; *i += 1)
+        int __last17 = ncomp_value;
+        for (*i = 1; *i <= __last17; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -1557,7 +1557,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1571,7 +1571,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178192 /* "3x3 grid, first column and first row are gaps" */, 45);
+        Assign(title, 320, __text + 178192 /* "3x3 grid, first column and first row are gaps" */, 45);
 
         *col = col_value;
         *j = j_value;
@@ -1590,9 +1590,9 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -1600,11 +1600,11 @@ public unsafe partial class TSpiceMain
         value_value = 0;
         *ngap = 0;
 
-        int _last18 = *ncols;
-        for (col_value = 1; col_value <= _last18; col_value += 1)
+        int __last18 = *ncols;
+        for (col_value = 1; col_value <= __last18; col_value += 1)
         {
-            int _last19 = nrows_value;
-            for (row_value = 1; row_value <= _last19; row_value += 1)
+            int __last19 = nrows_value;
+            for (row_value = 1; row_value <= __last19; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -1632,7 +1632,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -1644,7 +1644,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1663,7 +1663,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1688,7 +1688,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1710,7 +1710,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1732,7 +1732,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1754,7 +1754,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1773,7 +1773,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -1785,7 +1785,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1801,8 +1801,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last20 = ncomp_value;
-        for (*i = 1; *i <= _last20; *i += 1)
+        int __last20 = ncomp_value;
+        for (*i = 1; *i <= __last20; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -1819,7 +1819,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1833,7 +1833,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178240 /* "3x3 grid, last column and first row are gaps" */, 44);
+        Assign(title, 320, __text + 178240 /* "3x3 grid, last column and first row are gaps" */, 44);
 
         *col = col_value;
         *j = j_value;
@@ -1852,9 +1852,9 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -1863,11 +1863,11 @@ public unsafe partial class TSpiceMain
 
         *ngap = 0;
 
-        int _last21 = *ncols;
-        for (col_value = 1; col_value <= _last21; col_value += 1)
+        int __last21 = *ncols;
+        for (col_value = 1; col_value <= __last21; col_value += 1)
         {
-            int _last22 = nrows_value;
-            for (row_value = 1; row_value <= _last22; row_value += 1)
+            int __last22 = nrows_value;
+            for (row_value = 1; row_value <= __last22; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -1895,7 +1895,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -1907,7 +1907,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1926,7 +1926,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1951,7 +1951,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1973,7 +1973,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -1995,7 +1995,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2017,7 +2017,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2036,7 +2036,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2048,7 +2048,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2064,8 +2064,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last23 = ncomp_value;
-        for (*i = 1; *i <= _last23; *i += 1)
+        int __last23 = ncomp_value;
+        for (*i = 1; *i <= __last23; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -2082,7 +2082,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2096,7 +2096,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178288 /* "3x3 grid, first column and last row are gaps" */, 44);
+        Assign(title, 320, __text + 178288 /* "3x3 grid, first column and last row are gaps" */, 44);
 
         *col = col_value;
         *j = j_value;
@@ -2115,9 +2115,9 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -2129,11 +2129,11 @@ public unsafe partial class TSpiceMain
         //
         *ngap = 0;
 
-        int _last24 = *ncols;
-        for (col_value = 1; col_value <= _last24; col_value += 1)
+        int __last24 = *ncols;
+        for (col_value = 1; col_value <= __last24; col_value += 1)
         {
-            int _last25 = nrows_value;
-            for (row_value = 1; row_value <= _last25; row_value += 1)
+            int __last25 = nrows_value;
+            for (row_value = 1; row_value <= __last25; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -2161,7 +2161,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2173,7 +2173,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2192,7 +2192,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2217,7 +2217,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2239,7 +2239,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2261,7 +2261,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2283,7 +2283,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2302,7 +2302,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2314,7 +2314,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2330,8 +2330,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last26 = ncomp_value;
-        for (*i = 1; *i <= _last26; *i += 1)
+        int __last26 = ncomp_value;
+        for (*i = 1; *i <= __last26; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -2348,7 +2348,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2362,7 +2362,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178336 /* "3x3 grid, last column and last row are gaps" */, 43);
+        Assign(title, 320, __text + 178336 /* "3x3 grid, last column and last row are gaps" */, 43);
 
         *col = col_value;
         *j = j_value;
@@ -2381,9 +2381,9 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -2395,11 +2395,11 @@ public unsafe partial class TSpiceMain
         //
         *ngap = 0;
 
-        int _last27 = *ncols;
-        for (col_value = 1; col_value <= _last27; col_value += 1)
+        int __last27 = *ncols;
+        for (col_value = 1; col_value <= __last27; col_value += 1)
         {
-            int _last28 = nrows_value;
-            for (row_value = 1; row_value <= _last28; row_value += 1)
+            int __last28 = nrows_value;
+            for (row_value = 1; row_value <= __last28; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -2427,7 +2427,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2439,7 +2439,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2458,7 +2458,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2483,7 +2483,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2505,7 +2505,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2527,7 +2527,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2549,7 +2549,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2568,7 +2568,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2580,7 +2580,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2596,8 +2596,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last29 = ncomp_value;
-        for (*i = 1; *i <= _last29; *i += 1)
+        int __last29 = ncomp_value;
+        for (*i = 1; *i <= __last29; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -2614,7 +2614,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2628,7 +2628,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178336 /* "3x3 grid, last column and last row are gaps" */, 43);
+        Assign(title, 320, __text + 178336 /* "3x3 grid, last column and last row are gaps" */, 43);
 
         *col = col_value;
         *j = j_value;
@@ -2647,9 +2647,9 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -2661,11 +2661,11 @@ public unsafe partial class TSpiceMain
         //
         *ngap = 0;
 
-        int _last30 = *ncols;
-        for (col_value = 1; col_value <= _last30; col_value += 1)
+        int __last30 = *ncols;
+        for (col_value = 1; col_value <= __last30; col_value += 1)
         {
-            int _last31 = nrows_value;
-            for (row_value = 1; row_value <= _last31; row_value += 1)
+            int __last31 = nrows_value;
+            for (row_value = 1; row_value <= __last31; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -2693,7 +2693,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2705,7 +2705,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2724,7 +2724,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2749,7 +2749,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2771,7 +2771,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2793,7 +2793,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2815,7 +2815,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2834,7 +2834,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2846,7 +2846,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2862,8 +2862,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last32 = ncomp_value;
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = ncomp_value;
+        for (*i = 1; *i <= __last32; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -2880,7 +2880,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2894,7 +2894,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178336 /* "3x3 grid, last column and last row are gaps" */, 43);
+        Assign(title, 320, __text + 178336 /* "3x3 grid, last column and last row are gaps" */, 43);
 
         *col = col_value;
         *j = j_value;
@@ -2913,9 +2913,9 @@ public unsafe partial class TSpiceMain
         w_value = *w;
         value_value = *value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -2927,11 +2927,11 @@ public unsafe partial class TSpiceMain
         //
         *ngap = 0;
 
-        int _last33 = *ncols;
-        for (col_value = 1; col_value <= _last33; col_value += 1)
+        int __last33 = *ncols;
+        for (col_value = 1; col_value <= __last33; col_value += 1)
         {
-            int _last34 = nrows_value;
-            for (row_value = 1; row_value <= _last34; row_value += 1)
+            int __last34 = nrows_value;
+            for (row_value = 1; row_value <= __last34; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -2959,7 +2959,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -2971,7 +2971,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -2990,7 +2990,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 177896 /* "NCOMP" */, 5, ncomp, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 177896 /* "NCOMP" */, 5, ncomp, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3015,7 +3015,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177944 /* "MINPXX" */, 6, minpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177944 /* "MINPXX" */, 6, minpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3037,7 +3037,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177952 /* "MAXPXX" */, 6, maxpxx, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177952 /* "MAXPXX" */, 6, maxpxx, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3059,7 +3059,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177960 /* "MINPXY" */, 6, minpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177960 /* "MINPXY" */, 6, minpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3081,7 +3081,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKAI(_text + 177968 /* "MAXPXY" */, 6, maxpxy, _text + 1192 /* "=" */, 1, xbds, ncomp, ok);
+        _TestUtil.CHCKAI(__text + 177968 /* "MAXPXY" */, 6, maxpxy, __text + 1192 /* "=" */, 1, xbds, ncomp, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3100,7 +3100,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -3112,7 +3112,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3128,8 +3128,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last35 = ncomp_value;
-        for (*i = 1; *i <= _last35; *i += 1)
+        int __last35 = ncomp_value;
+        for (*i = 1; *i <= __last35; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -3146,7 +3146,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3160,7 +3160,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178384 /* "101x101 grid. Every other pixel is a gap." */, 41);
+        Assign(title, 320, __text + 178384 /* "101x101 grid. Every other pixel is a gap." */, 41);
 
         *col = col_value;
         *j = j_value;
@@ -3186,9 +3186,9 @@ public unsafe partial class TSpiceMain
         nrows_value = 101;
         *ncols = 101;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
@@ -3197,11 +3197,11 @@ public unsafe partial class TSpiceMain
 
         *ngap = 0;
 
-        int _last36 = *ncols;
-        for (col_value = 1; col_value <= _last36; col_value += 1)
+        int __last36 = *ncols;
+        for (col_value = 1; col_value <= __last36; col_value += 1)
         {
-            int _last37 = nrows_value;
-            for (row_value = 1; row_value <= _last37; row_value += 1)
+            int __last37 = nrows_value;
+            for (row_value = 1; row_value <= __last37; row_value += 1)
             {
                 *i = (col_value - 1) * nrows_value + row_value;
 
@@ -3229,7 +3229,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -3241,7 +3241,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3257,20 +3257,20 @@ public unsafe partial class TSpiceMain
         // each output component with gap values. The result should
         // match the copy of the input grid.
         //
-        int _last38 = *n;
-        for (*i = 1; *i <= _last38; *i += 1)
+        int __last38 = *n;
+        for (*i = 1; *i <= __last38; *i += 1)
         {
             grid2[*i - 1] = 1;
         }
 
-        int _last39 = ncomp_value;
-        for (*i = 1; *i <= _last39; *i += 1)
+        int __last39 = ncomp_value;
+        for (*i = 1; *i <= __last39; *i += 1)
         {
-            int _last40 = maxpxx[*i - 1];
-            for (j_value = minpxx[*i - 1]; j_value <= _last40; j_value += 1)
+            int __last40 = maxpxx[*i - 1];
+            for (j_value = minpxx[*i - 1]; j_value <= __last40; j_value += 1)
             {
-                int _last41 = maxpxy[*i - 1];
-                for (k_value = minpxy[*i - 1]; k_value <= _last41; k_value += 1)
+                int __last41 = maxpxy[*i - 1];
+                for (k_value = minpxy[*i - 1]; k_value <= __last41; k_value += 1)
                 {
                     w_value = (j_value - 1) * nrows_value + k_value;
 
@@ -3291,8 +3291,8 @@ public unsafe partial class TSpiceMain
         {
             if (grid2[*i - 1] != 0 != (grid1[*i - 1] != 0))
             {
-                Assign(label, 80, _text + 178432 /* "GRID2 element *" */, 15);
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, i, label, 80);
+                Assign(label, 80, __text + 178432 /* "GRID2 element *" */, 15);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, i, label, 80);
 
                 *ok = ok_value;
                 *col = col_value;
@@ -3325,7 +3325,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -3337,7 +3337,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3353,8 +3353,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last42 = ncomp_value;
-        for (*i = 1; *i <= _last42; *i += 1)
+        int __last42 = ncomp_value;
+        for (*i = 1; *i <= __last42; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -3371,7 +3371,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3395,7 +3395,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 178448 /* "300x300 grid. Random pixels are selected as gap members." */, 56);
+        Assign(title, 320, __text + 178448 /* "300x300 grid. Random pixels are selected as gap members." */, 56);
 
         *col = col_value;
         *j = j_value;
@@ -3419,17 +3419,17 @@ public unsafe partial class TSpiceMain
 
         *n = *ncols * nrows_value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
 
         //
         // VALUE is the logical value indicating a gap.
         //
         value_value = 0;
 
-        int _last43 = *n;
-        for (*i = 1; *i <= _last43; *i += 1)
+        int __last43 = *n;
+        for (*i = 1; *i <= __last43; *i += 1)
         {
             grid[*i - 1] = 1;
         }
@@ -3441,10 +3441,10 @@ public unsafe partial class TSpiceMain
         *ngap = 0;
         *seed = -1;
 
-        int _last44 = j_value;
-        for (*i = 1; *i <= _last44; *i += 1)
+        int __last44 = j_value;
+        for (*i = 1; *i <= __last44; *i += 1)
         {
-            j_value = Nint(_TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, (double)*n), seed));
+            j_value = Nint(_TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, (double)*n), seed));
 
             //
             // We might have duplicate values of J. Count the current pixel
@@ -3468,7 +3468,7 @@ public unsafe partial class TSpiceMain
         //
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -3480,7 +3480,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3496,20 +3496,20 @@ public unsafe partial class TSpiceMain
         // each output component with gap values. The result should
         // match the copy of the input grid.
         //
-        int _last45 = *n;
-        for (*i = 1; *i <= _last45; *i += 1)
+        int __last45 = *n;
+        for (*i = 1; *i <= __last45; *i += 1)
         {
             grid2[*i - 1] = 1;
         }
 
-        int _last46 = ncomp_value;
-        for (*i = 1; *i <= _last46; *i += 1)
+        int __last46 = ncomp_value;
+        for (*i = 1; *i <= __last46; *i += 1)
         {
-            int _last47 = maxpxx[*i - 1];
-            for (j_value = minpxx[*i - 1]; j_value <= _last47; j_value += 1)
+            int __last47 = maxpxx[*i - 1];
+            for (j_value = minpxx[*i - 1]; j_value <= __last47; j_value += 1)
             {
-                int _last48 = maxpxy[*i - 1];
-                for (k_value = minpxy[*i - 1]; k_value <= _last48; k_value += 1)
+                int __last48 = maxpxy[*i - 1];
+                for (k_value = minpxy[*i - 1]; k_value <= __last48; k_value += 1)
                 {
                     w_value = (j_value - 1) * nrows_value + k_value;
 
@@ -3530,8 +3530,8 @@ public unsafe partial class TSpiceMain
         {
             if (grid2[*i - 1] != 0 != (grid1[*i - 1] != 0))
             {
-                Assign(label, 80, _text + 178432 /* "GRID2 element *" */, 15);
-                _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, i, label, 80);
+                Assign(label, 80, __text + 178432 /* "GRID2 element *" */, 15);
+                _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, i, label, 80);
 
                 *ok = ok_value;
                 *col = col_value;
@@ -3564,7 +3564,7 @@ public unsafe partial class TSpiceMain
 
         *nrows = nrows_value;
         *value = value_value;
-        _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+        _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
         ncomp_value = *ncomp;
         nrows_value = *nrows;
         value_value = *value;
@@ -3576,7 +3576,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3592,8 +3592,8 @@ public unsafe partial class TSpiceMain
         //
         j_value = 0;
 
-        int _last49 = ncomp_value;
-        for (*i = 1; *i <= _last49; *i += 1)
+        int __last49 = ncomp_value;
+        for (*i = 1; *i <= __last49; *i += 1)
         {
             j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
         }
@@ -3610,7 +3610,7 @@ public unsafe partial class TSpiceMain
         *row = row_value;
         *w = w_value;
         *value = value_value;
-        _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *n - *ngap), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *n - *ngap), Arg(&__i2, 0), ok);
         ok_value = *ok;
         col_value = *col;
         j_value = *j;
@@ -3639,15 +3639,15 @@ public unsafe partial class TSpiceMain
         // select. Since some indices may overlap, the actual gap
         // size may be smaller.
         //
-        int _last50 = *ngrid - 1;
-        for (*n = 1; *n <= _last50; *n += 1)
+        int __last50 = *ngrid - 1;
+        for (*n = 1; *n <= __last50; *n += 1)
         {
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 320, _text + 178512 /* "Random case: grid size = #; nominal gap count = #." */, 50);
-            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, ngrid, title, 320);
-            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, n, title, 320);
+            Assign(title, 320, __text + 178512 /* "Random case: grid size = #; nominal gap count = #." */, 50);
+            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, ngrid, title, 320);
+            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, n, title, 320);
             *ok = ok_value;
             *col = col_value;
             *j = j_value;
@@ -3656,7 +3656,7 @@ public unsafe partial class TSpiceMain
             *row = row_value;
             *w = w_value;
             *value = value_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             col_value = *col;
             j_value = *j;
@@ -3693,8 +3693,8 @@ public unsafe partial class TSpiceMain
             //
             value_value = 0;
 
-            int _last51 = *ngrid;
-            for (*i = 1; *i <= _last51; *i += 1)
+            int __last51 = *ngrid;
+            for (*i = 1; *i <= __last51; *i += 1)
             {
                 grid[*i - 1] = 1;
             }
@@ -3702,10 +3702,10 @@ public unsafe partial class TSpiceMain
             *ngap = 0;
             *seed = -1;
 
-            int _last52 = *n;
-            for (*i = 1; *i <= _last52; *i += 1)
+            int __last52 = *n;
+            for (*i = 1; *i <= __last52; *i += 1)
             {
-                j_value = Nint(_TestUtil.T_RANDD(Arg(&_d1, 2.0), Arg(&_d2, (double)(*ngrid - 1)), seed));
+                j_value = Nint(_TestUtil.T_RANDD(Arg(&__d1, 2.0), Arg(&__d2, (double)(*ngrid - 1)), seed));
 
                 //
                 // We might have duplicate values of J. Count the current pixel
@@ -3731,7 +3731,7 @@ public unsafe partial class TSpiceMain
             //
             *nrows = nrows_value;
             *value = value_value;
-            _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+            _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
             ncomp_value = *ncomp;
             nrows_value = *nrows;
             value_value = *value;
@@ -3743,7 +3743,7 @@ public unsafe partial class TSpiceMain
             *row = row_value;
             *w = w_value;
             *value = value_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             col_value = *col;
             j_value = *j;
@@ -3759,20 +3759,20 @@ public unsafe partial class TSpiceMain
             // each output component with gap values. The result should
             // match the copy of the input grid.
             //
-            int _last53 = *ngrid;
-            for (*i = 1; *i <= _last53; *i += 1)
+            int __last53 = *ngrid;
+            for (*i = 1; *i <= __last53; *i += 1)
             {
                 grid2[*i - 1] = 1;
             }
 
-            int _last54 = ncomp_value;
-            for (*i = 1; *i <= _last54; *i += 1)
+            int __last54 = ncomp_value;
+            for (*i = 1; *i <= __last54; *i += 1)
             {
-                int _last55 = maxpxx[*i - 1];
-                for (j_value = minpxx[*i - 1]; j_value <= _last55; j_value += 1)
+                int __last55 = maxpxx[*i - 1];
+                for (j_value = minpxx[*i - 1]; j_value <= __last55; j_value += 1)
                 {
-                    int _last56 = maxpxy[*i - 1];
-                    for (k_value = minpxy[*i - 1]; k_value <= _last56; k_value += 1)
+                    int __last56 = maxpxy[*i - 1];
+                    for (k_value = minpxy[*i - 1]; k_value <= __last56; k_value += 1)
                     {
                         w_value = (j_value - 1) * nrows_value + k_value;
 
@@ -3793,8 +3793,8 @@ public unsafe partial class TSpiceMain
             {
                 if (grid2[*i - 1] != 0 != (grid1[*i - 1] != 0))
                 {
-                    Assign(label, 80, _text + 178432 /* "GRID2 element *" */, 15);
-                    _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, i, label, 80);
+                    Assign(label, 80, __text + 178432 /* "GRID2 element *" */, 15);
+                    _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, i, label, 80);
 
                     *ok = ok_value;
                     *col = col_value;
@@ -3827,7 +3827,7 @@ public unsafe partial class TSpiceMain
 
             *nrows = nrows_value;
             *value = value_value;
-            _Support.FNDCMP(nrows, ncols, value, Arg(&_i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
+            _Support.FNDCMP(nrows, ncols, value, Arg(&__i1, maxgrd), grid1, vset, mrkset, tmpset, ncomp, minpxx, maxpxx, minpxy, maxpxy);
             ncomp_value = *ncomp;
             nrows_value = *nrows;
             value_value = *value;
@@ -3839,7 +3839,7 @@ public unsafe partial class TSpiceMain
             *row = row_value;
             *w = w_value;
             *value = value_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             col_value = *col;
             j_value = *j;
@@ -3855,8 +3855,8 @@ public unsafe partial class TSpiceMain
             //
             j_value = 0;
 
-            int _last57 = ncomp_value;
-            for (*i = 1; *i <= _last57; *i += 1)
+            int __last57 = ncomp_value;
+            for (*i = 1; *i <= __last57; *i += 1)
             {
                 j_value = j_value + ((maxpxx[*i - 1] - minpxx[*i - 1] + 1) * (maxpxy[*i - 1] - minpxy[*i - 1] + 1));
             }
@@ -3873,7 +3873,7 @@ public unsafe partial class TSpiceMain
             *row = row_value;
             *w = w_value;
             *value = value_value;
-            _TestUtil.CHCKSI(_text + 178176 /* "J (coverage)" */, 12, j, _text + 1192 /* "=" */, 1, Arg(&_i1, *ngrid - *ngap), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 178176 /* "J (coverage)" */, 12, j, __text + 1192 /* "=" */, 1, Arg(&__i1, *ngrid - *ngap), Arg(&__i2, 0), ok);
             ok_value = *ok;
             col_value = *col;
             j_value = *j;

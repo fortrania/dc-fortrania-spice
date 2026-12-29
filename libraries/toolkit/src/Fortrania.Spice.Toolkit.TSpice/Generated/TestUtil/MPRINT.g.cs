@@ -211,17 +211,17 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lnsize = 132;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[272];
+            __locals = __onStack;
         }
-        byte* temp = _locals;
-        byte* line = _locals + 132;
-        byte* toobig = _locals + 264;
+        byte* temp = __locals;
+        byte* line = __locals + 132;
+        byte* toobig = __locals + 264;
         int width = 0;
         int c = 0;
         int i = 0;
@@ -239,20 +239,20 @@ public unsafe partial class TestUtil
         if (width - 6 + space - 1 < 1)
         {
             stars = 1;
-            Assign(toobig, 8, _text + 6720 /* "********" */, 8);
+            Assign(toobig, 8, __text + 6720 /* "********" */, 8);
         }
         else
         {
             stars = 0;
         }
 
-        int _last1 = rows_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = rows_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             c = 1;
 
-            int _last2 = cols_value;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = cols_value;
+            for (j = 1; j <= __last2; j += 1)
             {
                 _SpiceLib.DPFMT(&mat[i + (j - 1) * (rows_value) - 1], fmt, fmt_len, temp, 132);
 
@@ -260,12 +260,12 @@ public unsafe partial class TestUtil
                 {
                     if (stars != 0)
                     {
-                        Assign(temp, 132, _text + 248 /* " " */, 1);
+                        Assign(temp, 132, __text + 248 /* " " */, 1);
                         Assign(temp, width, toobig, 8);
                     }
                     else
                     {
-                        _SpiceLib.DPSTRF(&mat[i + (j - 1) * (rows_value) - 1], &sigdig, _text + 6736 /* "E" */, 1, temp, 132);
+                        _SpiceLib.DPSTRF(&mat[i + (j - 1) * (rows_value) - 1], &sigdig, __text + 6736 /* "E" */, 1, temp, 132);
                     }
                 }
 
@@ -296,14 +296,14 @@ public unsafe partial class TestUtil
     private void _MPRINT_scoped(double* mat, int* rows, int* cols, byte* fmt, int fmt_len)
     {
         // MPRINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MPRINT_core(mat, rows, cols, fmt, fmt_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

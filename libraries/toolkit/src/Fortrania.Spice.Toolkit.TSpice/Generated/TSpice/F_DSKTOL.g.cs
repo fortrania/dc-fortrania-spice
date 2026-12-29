@@ -138,7 +138,7 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int keyxfr = 1;
         const double xfract = 1E-10;
         const int keysgr = 2;
@@ -153,9 +153,9 @@ public unsafe partial class TSpiceMain
         const double lonali = 1E-12;
         double dpval = 0;
         double newval = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Saved values
@@ -166,7 +166,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 132696 /* "F_DSKTOL" */, 8);
+        _TestUtil.TOPEN(__text + 132696 /* "F_DSKTOL" */, 8);
 
         // ***********************************************************************
         //
@@ -177,103 +177,103 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 132712 /* "DSKGTL test: get expansion fraction" */, 35);
+        _TestUtil.TCASE(__text + 132712 /* "DSKGTL test: get expansion fraction" */, 35);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keyxfr), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        //
-        // We expect exact equality, since we're comparing against
-        // a value declared in an include file common to this
-        // test family and the DSKTOL package.
-        //
-        _TestUtil.CHCKSD(_text + 132752 /* "XFRACT" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, xfract), Arg(&_d2, 0.0), ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 132760 /* "DSKGTL test: get greedy segment parameter" */, 41);
-
-        _SpiceLib.DSKGTL(Arg(&_i1, keysgr), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyxfr), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact equality, since we're comparing against
         // a value declared in an include file common to this
         // test family and the DSKTOL package.
         //
-        _TestUtil.CHCKSD(_text + 132808 /* "SGREED" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, sgreed), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132752 /* "XFRACT" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, xfract), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 132816 /* "DSKGTL test: get segment pad margin" */, 35);
+        _TestUtil.TCASE(__text + 132760 /* "DSKGTL test: get greedy segment parameter" */, 41);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keyspm), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keysgr), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact equality, since we're comparing against
         // a value declared in an include file common to this
         // test family and the DSKTOL package.
         //
-        _TestUtil.CHCKSD(_text + 132856 /* "SGPADM" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, sgpadm), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132808 /* "SGREED" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, sgreed), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 132864 /* "DSKGTL test: get surface-point membership margin" */, 48);
+        _TestUtil.TCASE(__text + 132816 /* "DSKGTL test: get segment pad margin" */, 35);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keyptm), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyspm), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact equality, since we're comparing against
         // a value declared in an include file common to this
         // test family and the DSKTOL package.
         //
-        _TestUtil.CHCKSD(_text + 132920 /* "PTMEMM" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, ptmemm), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132856 /* "SGPADM" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, sgpadm), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 132928 /* "DSKGTL test: get angular rounding margin" */, 40);
+        _TestUtil.TCASE(__text + 132864 /* "DSKGTL test: get surface-point membership margin" */, 48);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keyamg), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyptm), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact equality, since we're comparing against
         // a value declared in an include file common to this
         // test family and the DSKTOL package.
         //
-        _TestUtil.CHCKSD(_text + 132976 /* "ANGMRG" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, angmrg), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132920 /* "PTMEMM" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, ptmemm), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 132984 /* "DSKGTL test: get longitude alias margin" */, 39);
+        _TestUtil.TCASE(__text + 132928 /* "DSKGTL test: get angular rounding margin" */, 40);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keylal), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyamg), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact equality, since we're comparing against
         // a value declared in an include file common to this
         // test family and the DSKTOL package.
         //
-        _TestUtil.CHCKSD(_text + 133024 /* "LONALI" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, lonali), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132976 /* "ANGMRG" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, angmrg), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133032 /* "DSKGTL test: keyword out of range" */, 33);
+        _TestUtil.TCASE(__text + 132984 /* "DSKGTL test: get longitude alias margin" */, 39);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, 0), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keylal), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, 7), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        //
+        // We expect exact equality, since we're comparing against
+        // a value declared in an include file common to this
+        // test family and the DSKTOL package.
+        //
+        _TestUtil.CHCKSD(__text + 133024 /* "LONALI" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, lonali), Arg(&__d2, 0.0), ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 133032 /* "DSKGTL test: keyword out of range" */, 33);
+
+        _SpiceLib.DSKGTL(Arg(&__i1, 0), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+
+        _SpiceLib.DSKGTL(Arg(&__i1, 7), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
 
         // ***********************************************************************
         //
@@ -284,149 +284,149 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133072 /* "DSKSTL test: set expansion fraction" */, 35);
+        _TestUtil.TCASE(__text + 133072 /* "DSKSTL test: set expansion fraction" */, 35);
 
         newval = 0.001;
 
-        _SpiceLib.DSKSTL(Arg(&_i1, keyxfr), &newval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keyxfr), &newval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keyxfr), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyxfr), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 132752 /* "XFRACT" */, 6, &dpval, _text + 1192 /* "=" */, 1, &newval, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132752 /* "XFRACT" */, 6, &dpval, __text + 1192 /* "=" */, 1, &newval, Arg(&__d1, 0.0), ok);
 
         //
         // Restore default.
         //
-        _SpiceLib.DSKSTL(Arg(&_i1, keyxfr), Arg(&_d1, xfract));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keyxfr), Arg(&__d1, xfract));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133112 /* "DSKSTL test: set greedy parameter" */, 33);
+        _TestUtil.TCASE(__text + 133112 /* "DSKSTL test: set greedy parameter" */, 33);
 
         newval = 0.01;
 
-        _SpiceLib.DSKSTL(Arg(&_i1, keysgr), &newval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keysgr), &newval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keysgr), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keysgr), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 132808 /* "SGREED" */, 6, &dpval, _text + 1192 /* "=" */, 1, &newval, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132808 /* "SGREED" */, 6, &dpval, __text + 1192 /* "=" */, 1, &newval, Arg(&__d1, 0.0), ok);
 
         //
         // Restore default.
         //
-        _SpiceLib.DSKSTL(Arg(&_i1, keysgr), Arg(&_d1, sgreed));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keysgr), Arg(&__d1, sgreed));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133152 /* "DSKSTL test: set pad margin" */, 27);
+        _TestUtil.TCASE(__text + 133152 /* "DSKSTL test: set pad margin" */, 27);
 
         newval = 0.1;
 
-        _SpiceLib.DSKSTL(Arg(&_i1, keyspm), &newval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keyspm), &newval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keyspm), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyspm), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 132856 /* "SGPADM" */, 6, &dpval, _text + 1192 /* "=" */, 1, &newval, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132856 /* "SGPADM" */, 6, &dpval, __text + 1192 /* "=" */, 1, &newval, Arg(&__d1, 0.0), ok);
 
         //
         // Restore default.
         //
-        _SpiceLib.DSKSTL(Arg(&_i1, keyspm), Arg(&_d1, sgpadm));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keyspm), Arg(&__d1, sgpadm));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133184 /* "DSKSTL test: set plate membership margin" */, 40);
+        _TestUtil.TCASE(__text + 133184 /* "DSKSTL test: set plate membership margin" */, 40);
 
         newval = 0.001;
 
-        _SpiceLib.DSKSTL(Arg(&_i1, keyptm), &newval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keyptm), &newval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DSKGTL(Arg(&_i1, keyptm), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyptm), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 132920 /* "PTMEMM" */, 6, &dpval, _text + 1192 /* "=" */, 1, &newval, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132920 /* "PTMEMM" */, 6, &dpval, __text + 1192 /* "=" */, 1, &newval, Arg(&__d1, 0.0), ok);
 
         //
         // Restore default.
         //
-        _SpiceLib.DSKSTL(Arg(&_i1, keyptm), Arg(&_d1, ptmemm));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keyptm), Arg(&__d1, ptmemm));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133232 /* "DSKSTL test: try to set angular rounding margin" */, 47);
+        _TestUtil.TCASE(__text + 133232 /* "DSKSTL test: try to set angular rounding margin" */, 47);
 
         //
         // This parameter is not adjustable.
         //
         newval = 0.001;
 
-        _SpiceLib.DSKSTL(Arg(&_i1, keyamg), &newval);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 133280 /* "SPICE(IMMUTABLEVALUE)" */, 21, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keyamg), &newval);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 133280 /* "SPICE(IMMUTABLEVALUE)" */, 21, ok);
 
         //
         // Make sure no change occurred.
         //
-        _SpiceLib.DSKGTL(Arg(&_i1, keyamg), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keyamg), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact equality, since we're comparing against
         // a value declared in an include file common to this
         // test family and the DSKTOL package.
         //
-        _TestUtil.CHCKSD(_text + 132976 /* "ANGMRG" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, angmrg), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 132976 /* "ANGMRG" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, angmrg), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133304 /* "DSKSTL test: try to set longitude alias margin" */, 46);
+        _TestUtil.TCASE(__text + 133304 /* "DSKSTL test: try to set longitude alias margin" */, 46);
 
         //
         // This parameter is not adjustable.
         //
         newval = 0.001;
 
-        _SpiceLib.DSKSTL(Arg(&_i1, keylal), &newval);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 133280 /* "SPICE(IMMUTABLEVALUE)" */, 21, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, keylal), &newval);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 133280 /* "SPICE(IMMUTABLEVALUE)" */, 21, ok);
 
         //
         // Make sure no change occurred.
         //
-        _SpiceLib.DSKGTL(Arg(&_i1, keylal), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DSKGTL(Arg(&__i1, keylal), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact equality, since we're comparing against
         // a value declared in an include file common to this
         // test family and the DSKTOL package.
         //
-        _TestUtil.CHCKSD(_text + 133024 /* "LONALI" */, 6, &dpval, _text + 1192 /* "=" */, 1, Arg(&_d1, lonali), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 133024 /* "LONALI" */, 6, &dpval, __text + 1192 /* "=" */, 1, Arg(&__d1, lonali), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 133352 /* "DSKSTL test: keyword out of range" */, 33);
+        _TestUtil.TCASE(__text + 133352 /* "DSKSTL test: keyword out of range" */, 33);
 
-        _SpiceLib.DSKSTL(Arg(&_i1, 0), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, 0), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
 
-        _SpiceLib.DSKSTL(Arg(&_i1, 7), &dpval);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DSKSTL(Arg(&__i1, 7), &dpval);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
 
         //
         // Close out the test family.

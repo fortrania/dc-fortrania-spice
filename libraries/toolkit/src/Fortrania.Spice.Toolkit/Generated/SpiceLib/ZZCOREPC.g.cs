@@ -219,14 +219,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 139464;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 139464;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        int* corblk = (int*)_locals;
+        int* corblk = (int*)__locals;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double lt_value = *lt;
@@ -235,7 +235,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 156424 /* "ZZCOREPC" */, 8);
+        _CHKIN_core(__text + 156424 /* "ZZCOREPC" */, 8);
 
         //
         // Parse the aberration correction string.  Obtain a correction
@@ -273,7 +273,7 @@ public unsafe partial class SpiceLib
             *etcorr = et_value;
         }
 
-        _CHKOUT_core(_text + 156424 /* "ZZCOREPC" */, 8);
+        _CHKOUT_core(__text + 156424 /* "ZZCOREPC" */, 8);
         return;
     }
 
@@ -281,14 +281,14 @@ public unsafe partial class SpiceLib
     private void _ZZCOREPC_scoped(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
     {
         // ZZCOREPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCOREPC_core(abcorr, abcorr_len, et, lt, etcorr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

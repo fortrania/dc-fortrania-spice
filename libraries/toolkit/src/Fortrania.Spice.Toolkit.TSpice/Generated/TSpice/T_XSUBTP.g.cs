@@ -64,21 +64,21 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int c06tp0 = 0;
         const int c06tp1 = 1;
         const int c06tp2 = 2;
         const int c06tp3 = 3;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        double* avq = (double*)_locals;
-        double* dq = (double*)(_locals + 32);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* avq = (double*)__locals;
+        double* dq = (double*)(__locals + 32);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int subtyp_value = *subtyp;
         if (_SpiceLib.RETURN())
@@ -96,7 +96,7 @@ public unsafe partial class TSpiceMain
             // Create a quaternion derivative from a quaternion and avv. Pack
             // the quaternion and its derivative into the RECORD array.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), record);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), record);
 
             //
             // From the header of QDQ2AV we have the equation:
@@ -112,16 +112,16 @@ public unsafe partial class TSpiceMain
 
             avq[0] = 0.0;
 
-            _SpiceLib.VSCL(Arg(&_d1, -0.5), avv, &avq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, -0.5), avv, &avq[1]);
             _SpiceLib.QXQ(quat, avq, dq);
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &record[4]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &record[4]);
         }
         else if (subtyp_value == c06tp1)
         {
             //
             // No transformation required.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), record);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), record);
         }
         else if (subtyp_value == c06tp2)
         {
@@ -129,7 +129,7 @@ public unsafe partial class TSpiceMain
             // Create a quaternion derivative from a quaternion and avv. Pack
             // the quaternion and its derivative into the RECORD array.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), record);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), record);
 
             //
             // From the header of QDQ2AV we have the equation:
@@ -145,9 +145,9 @@ public unsafe partial class TSpiceMain
             //
             avq[0] = 0.0;
 
-            _SpiceLib.VSCL(Arg(&_d1, -0.5), avv, &avq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, -0.5), avv, &avq[1]);
             _SpiceLib.QXQ(quat, avq, dq);
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &record[4]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &record[4]);
 
             //
             // Transfer the avv and its derivative.
@@ -160,15 +160,15 @@ public unsafe partial class TSpiceMain
             //
             // No transformation required.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), record);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), record);
             _SpiceLib.VEQU(avv, &record[4]);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 637680 /* "SUBTYP was #." */, 13);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, subtyp);
+            _SpiceLib.SETMSG(__text + 637680 /* "SUBTYP was #." */, 13);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, subtyp);
             subtyp_value = *subtyp;
-            _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
 
             // CALL CHKOUT ( 'T_XSUBTP' )
             return;
@@ -182,14 +182,14 @@ public unsafe partial class TSpiceMain
     private void _T_XSUBTP_scoped(double* quat, double* avv, double* davv, int* subtyp, int* size, double* record)
     {
         // T_XSUBTP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_XSUBTP_core(quat, avv, davv, subtyp, size, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

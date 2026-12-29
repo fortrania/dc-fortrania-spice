@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZVRTPLT()
     {
-        byte* _state = _stateMemory.Allocate(1240128);
-        _state_F_ZZVRTPLT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1240128);
+        _state_F_ZZVRTPLT = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZVRTPLT ( Test ZZVRTPLT )
@@ -158,42 +158,42 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 10000;
         const int maxp = 20000;
         const int mxlist = 70000;
         const int mxcel = 60000;
-        byte* _state = _state_F_ZZVRTPLT;
-        if (_state == null)
+        byte* __state = _state_F_ZZVRTPLT;
+        if (__state == null)
         {
-            _state = _load_F_ZZVRTPLT();
+            __state = _load_F_ZZVRTPLT();
         }
-        byte* label = _state + 0;
-        double* a = (double*)(_state + 40);
-        double* b = (double*)(_state + 48);
-        double* c = (double*)(_state + 56);
-        double* verts = (double*)(_state + 64);
-        int* cells = (int*)(_state + 240064);
-        int* celsiz = (int*)(_state + 720064);
-        int* i = (int*)(_state + 720068);
-        int* j = (int*)(_state + 720072);
-        int* k = (int*)(_state + 720076);
-        int* plates = (int*)(_state + 720080);
-        int* maxlst = (int*)(_state + 960080);
-        int* n = (int*)(_state + 960084);
-        int* nlat = (int*)(_state + 960088);
-        int* nlist = (int*)(_state + 960092);
-        int* nlon = (int*)(_state + 960096);
-        int* np = (int*)(_state + 960100);
-        int* nv = (int*)(_state + 960104);
-        int* p = (int*)(_state + 960108);
-        int* plt = (int*)(_state + 960112);
-        int* pltlst = (int*)(_state + 960116);
-        int* vrtptr = (int*)(_state + 1200116);
-        int* vtx = (int*)(_state + 1240116);
-        int* found = (int*)(_state + 1240120);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* label = __state + 0;
+        double* a = (double*)(__state + 40);
+        double* b = (double*)(__state + 48);
+        double* c = (double*)(__state + 56);
+        double* verts = (double*)(__state + 64);
+        int* cells = (int*)(__state + 240064);
+        int* celsiz = (int*)(__state + 720064);
+        int* i = (int*)(__state + 720068);
+        int* j = (int*)(__state + 720072);
+        int* k = (int*)(__state + 720076);
+        int* plates = (int*)(__state + 720080);
+        int* maxlst = (int*)(__state + 960080);
+        int* n = (int*)(__state + 960084);
+        int* nlat = (int*)(__state + 960088);
+        int* nlist = (int*)(__state + 960092);
+        int* nlon = (int*)(__state + 960096);
+        int* np = (int*)(__state + 960100);
+        int* nv = (int*)(__state + 960104);
+        int* p = (int*)(__state + 960108);
+        int* plt = (int*)(__state + 960112);
+        int* pltlst = (int*)(__state + 960116);
+        int* vrtptr = (int*)(__state + 1200116);
+        int* vtx = (int*)(__state + 1240116);
+        int* found = (int*)(__state + 1240120);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -215,7 +215,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TOPEN(_text + 624288 /* "F_ZZVRTPLT" */, 10);
+        _TestUtil.TOPEN(__text + 624288 /* "F_ZZVRTPLT" */, 10);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -242,7 +242,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
+        _TestUtil.TCASE(__text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -259,7 +259,7 @@ public unsafe partial class TSpiceMain
         *nlon = 100;
         *nlat = 50;
 
-        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv, verts, np, plates);
+        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv, verts, np, plates);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -289,7 +289,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 624304 /* "Create vertex-plate mapping for tessellated ellipsoid." */, 54);
+        _TestUtil.TCASE(__text + 624304 /* "Create vertex-plate mapping for tessellated ellipsoid." */, 54);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -301,7 +301,7 @@ public unsafe partial class TSpiceMain
 
         *maxlst = mxlist;
 
-        _SpiceLib.ZZVRTPLT(nv, np, plates, Arg(&_i1, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
+        _SpiceLib.ZZVRTPLT(nv, np, plates, Arg(&__i1, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -310,7 +310,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKSI(_text + 624360 /* "NLIST" */, 5, nlist, _text + 1192 /* "=" */, 1, Arg(&_i1, *nv + 3 * *np), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 624360 /* "NLIST" */, 5, nlist, __text + 1192 /* "=" */, 1, Arg(&__i1, *nv + 3 * *np), Arg(&__i2, 0), ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -349,12 +349,12 @@ public unsafe partial class TSpiceMain
         //
         // Each vertex pointer should be in the range 1:NLIST-1.
         //
-        int _last1 = *nv;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nv;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
-            Assign(label, 40, _text + 624368 /* "VRTPTR(#)" */, 9);
+            Assign(label, 40, __text + 624368 /* "VRTPTR(#)" */, 9);
             *i = i_value;
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, i, label, 40);
             i_value = *i;
             *i = i_value;
             *j = j_value;
@@ -364,7 +364,7 @@ public unsafe partial class TSpiceMain
             *plt = plt_value;
             *vtx = vtx_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             k_value = *k;
@@ -382,7 +382,7 @@ public unsafe partial class TSpiceMain
             *plt = plt_value;
             *vtx = vtx_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 40, vrtptr, _text + 104224 /* ">=" */, 2, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 40, vrtptr, __text + 104224 /* ">=" */, 2, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             k_value = *k;
@@ -399,7 +399,7 @@ public unsafe partial class TSpiceMain
             *plt = plt_value;
             *vtx = vtx_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 40, vrtptr, _text + 7568 /* "<=" */, 2, Arg(&_i1, *nlist - 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 40, vrtptr, __text + 7568 /* "<=" */, 2, Arg(&__i1, *nlist - 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             k_value = *k;
@@ -414,13 +414,13 @@ public unsafe partial class TSpiceMain
         // Given the tiling pattern, except for the polar vertices,
         // each vertex's plate count should be in the range 1:6.
         //
-        int _last2 = *nv - 2;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *nv - 2;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             n_value = pltlst[vrtptr[i_value - 1] - 1];
-            Assign(label, 40, _text + 624384 /* "Plate count(#)" */, 14);
+            Assign(label, 40, __text + 624384 /* "Plate count(#)" */, 14);
             *i = i_value;
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, i, label, 40);
             i_value = *i;
             *i = i_value;
             *j = j_value;
@@ -430,7 +430,7 @@ public unsafe partial class TSpiceMain
             *plt = plt_value;
             *vtx = vtx_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
             k_value = *k;
@@ -448,7 +448,7 @@ public unsafe partial class TSpiceMain
             *plt = plt_value;
             *vtx = vtx_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 40, n, _text + 104224 /* ">=" */, 2, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 40, n, __text + 104224 /* ">=" */, 2, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             k_value = *k;
@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
             *plt = plt_value;
             *vtx = vtx_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 40, n, _text + 7568 /* "<=" */, 2, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 40, n, __text + 7568 /* "<=" */, 2, Arg(&__i1, 6), Arg(&__i2, 0), ok);
             i_value = *i;
             j_value = *j;
             k_value = *k;
@@ -482,9 +482,9 @@ public unsafe partial class TSpiceMain
         i_value = *nv - 1;
 
         n_value = pltlst[vrtptr[i_value - 1] - 1];
-        Assign(label, 40, _text + 624384 /* "Plate count(#)" */, 14);
+        Assign(label, 40, __text + 624384 /* "Plate count(#)" */, 14);
         *i = i_value;
-        _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
+        _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, i, label, 40);
         i_value = *i;
         *i = i_value;
         *j = j_value;
@@ -494,7 +494,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKSI(label, 40, n, _text + 1192 /* "=" */, 1, nlon, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(label, 40, n, __text + 1192 /* "=" */, 1, nlon, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -525,9 +525,9 @@ public unsafe partial class TSpiceMain
         i_value = *nv;
 
         n_value = pltlst[vrtptr[i_value - 1] - 1];
-        Assign(label, 40, _text + 624384 /* "Plate count(#)" */, 14);
+        Assign(label, 40, __text + 624384 /* "Plate count(#)" */, 14);
         *i = i_value;
-        _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
+        _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, i, label, 40);
         i_value = *i;
         *i = i_value;
         *j = j_value;
@@ -537,7 +537,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -555,7 +555,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKSI(label, 40, n, _text + 1192 /* "=" */, 1, nlon, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(label, 40, n, __text + 1192 /* "=" */, 1, nlon, Arg(&__i1, 0), ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -569,8 +569,8 @@ public unsafe partial class TSpiceMain
         // Make sure each plate is on the plate lists of
         // its three vertices.
         //
-        int _last3 = *np;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = *np;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -601,13 +601,13 @@ public unsafe partial class TSpiceMain
                     found_value = (plt_value == i_value) ? 1 : 0;
                 }
 
-                Assign(label, 40, _text + 624400 /* "Entry for plate(#), vertex(#)" */, 29);
+                Assign(label, 40, __text + 624400 /* "Entry for plate(#), vertex(#)" */, 29);
 
                 *i = i_value;
-                _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
+                _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, i, label, 40);
                 i_value = *i;
                 *vtx = vtx_value;
-                _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, vtx, label, 40);
+                _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, vtx, label, 40);
                 vtx_value = *vtx;
                 *i = i_value;
                 *j = j_value;
@@ -617,7 +617,7 @@ public unsafe partial class TSpiceMain
                 *plt = plt_value;
                 *vtx = vtx_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
                 k_value = *k;
@@ -635,7 +635,7 @@ public unsafe partial class TSpiceMain
                 *plt = plt_value;
                 *vtx = vtx_value;
                 *found = found_value;
-                _TestUtil.CHCKSL(label, 40, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(label, 40, found, Arg(&__i1, 1), ok);
                 i_value = *i;
                 j_value = *j;
                 k_value = *k;
@@ -671,7 +671,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 131256 /* "Bad plate count." */, 16);
+        _TestUtil.TCASE(__text + 131256 /* "Bad plate count." */, 16);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -683,7 +683,7 @@ public unsafe partial class TSpiceMain
 
         *maxlst = mxcel;
 
-        _SpiceLib.ZZVRTPLT(nv, Arg(&_i1, 0), plates, Arg(&_i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
+        _SpiceLib.ZZVRTPLT(nv, Arg(&__i1, 0), plates, Arg(&__i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -692,7 +692,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -702,7 +702,7 @@ public unsafe partial class TSpiceMain
         vtx_value = *vtx;
         found_value = *found;
 
-        _SpiceLib.ZZVRTPLT(nv, Arg(&_i1, -1), plates, Arg(&_i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
+        _SpiceLib.ZZVRTPLT(nv, Arg(&__i1, -1), plates, Arg(&__i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -711,7 +711,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -732,7 +732,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 131208 /* "Bad vertex count." */, 17);
+        _TestUtil.TCASE(__text + 131208 /* "Bad vertex count." */, 17);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -744,7 +744,7 @@ public unsafe partial class TSpiceMain
 
         *maxlst = mxcel;
 
-        _SpiceLib.ZZVRTPLT(Arg(&_i1, 0), np, plates, Arg(&_i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
+        _SpiceLib.ZZVRTPLT(Arg(&__i1, 0), np, plates, Arg(&__i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -753,7 +753,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131232 /* "SPICE(BADVERTEXCOUNT)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131232 /* "SPICE(BADVERTEXCOUNT)" */, 21, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -763,7 +763,7 @@ public unsafe partial class TSpiceMain
         vtx_value = *vtx;
         found_value = *found;
 
-        _SpiceLib.ZZVRTPLT(Arg(&_i1, -1), np, plates, Arg(&_i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
+        _SpiceLib.ZZVRTPLT(Arg(&__i1, -1), np, plates, Arg(&__i2, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -772,7 +772,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131232 /* "SPICE(BADVERTEXCOUNT)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131232 /* "SPICE(BADVERTEXCOUNT)" */, 21, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -793,7 +793,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 624432 /* "Cell array too small." */, 21);
+        _TestUtil.TCASE(__text + 624432 /* "Cell array too small." */, 21);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -816,7 +816,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2240 /* "SPICE(CELLARRAYTOOSMALL)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2240 /* "SPICE(CELLARRAYTOOSMALL)" */, 24, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -837,7 +837,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 624456 /* "Plate list too small." */, 21);
+        _TestUtil.TCASE(__text + 624456 /* "Plate list too small." */, 21);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -849,7 +849,7 @@ public unsafe partial class TSpiceMain
 
         *maxlst = 3 * *np + *nv - 1;
 
-        _SpiceLib.ZZVRTPLT(nv, np, plates, Arg(&_i1, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
+        _SpiceLib.ZZVRTPLT(nv, np, plates, Arg(&__i1, mxcel), maxlst, cells, vrtptr, nlist, pltlst);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -858,7 +858,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131456 /* "SPICE(PLATELISTTOOSMALL)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131456 /* "SPICE(PLATELISTTOOSMALL)" */, 24, ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;

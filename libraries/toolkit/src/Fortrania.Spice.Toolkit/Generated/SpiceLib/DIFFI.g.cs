@@ -211,7 +211,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int apoint = 0;
         int bpoint = 0;
         int csize = 0;
@@ -227,7 +227,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 37728 /* "DIFFI" */, 5);
+        CHKIN(__text + 37728 /* "DIFFI" */, 5);
 
         //
         // Find the cardinality of the input sets, and the allowed size
@@ -321,11 +321,11 @@ public unsafe partial class SpiceLib
 
         if (over > 0)
         {
-            EXCESS(&over, _text + 37688 /* "set" */, 3);
-            SIGERR(_text + 37696 /* "SPICE(SETEXCESS)" */, 16);
+            EXCESS(&over, __text + 37688 /* "set" */, 3);
+            SIGERR(__text + 37696 /* "SPICE(SETEXCESS)" */, 16);
         }
 
-        CHKOUT(_text + 37728 /* "DIFFI" */, 5);
+        CHKOUT(__text + 37728 /* "DIFFI" */, 5);
 
         return;
     }

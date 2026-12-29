@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int eqvbas = 19;
         const int eqvdsz = 6;
@@ -244,23 +244,23 @@ public unsafe partial class SpiceLib
         const int eqbstr = 4;
         const int eqestr = 5;
         const int itrue = 1;
-        byte* _locals = _region.Start + 131152;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1400];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1400];
+            __locals = __onStack;
         }
-        byte* alias = _locals + 48;
-        byte* colnam = _locals + 688;
-        byte* table = _locals + 720;
-        byte* timstr = _locals + 1360;
-        byte* touchc = _locals + 1392;
+        byte* alias = __locals + 48;
+        byte* colnam = __locals + 688;
+        byte* table = __locals + 720;
+        byte* timstr = __locals + 1360;
+        byte* touchc = __locals + 1392;
         double et = 0;
-        int* attdsc = (int*)_locals;
+        int* attdsc = (int*)__locals;
         int @base = 0;
         int cnstyp = 0;
         int colidx = 0;
-        int* descr = (int*)(_locals + 24);
+        int* descr = (int*)(__locals + 24);
         int dtype = 0;
         int i = 0;
         int irsolv = 0;
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         int sb = 0;
         int se = 0;
         int tabidx = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int error_value = *error;
 
@@ -280,7 +280,7 @@ public unsafe partial class SpiceLib
         // No error to start with.
         //
         error_value = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         *errptr = 0;
 
         *touchc = *query;
@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         // The query must have had names resolved at this point, or it's no
         // go.
         //
-        ZZEKREQI(eqryi, _text + 183568 /* "NAMES_RESOLVED" */, 14, &irsolv);
+        ZZEKREQI(eqryi, __text + 183568 /* "NAMES_RESOLVED" */, 14, &irsolv);
 
         if (FAILED())
         {
@@ -299,10 +299,10 @@ public unsafe partial class SpiceLib
 
         if (irsolv == ifalse)
         {
-            _CHKIN_core(_text + 195336 /* "ZZEKTRES" */, 8);
-            SETMSG(_text + 195352 /* "Names are not resolved in encoded query." */, 40);
-            SIGERR(_text + 195400 /* "SPICE(NAMESNOTRESOLVED)" */, 23);
-            _CHKOUT_core(_text + 195336 /* "ZZEKTRES" */, 8);
+            _CHKIN_core(__text + 195336 /* "ZZEKTRES" */, 8);
+            SETMSG(__text + 195352 /* "Names are not resolved in encoded query." */, 40);
+            SIGERR(__text + 195400 /* "SPICE(NAMESNOTRESOLVED)" */, 23);
+            _CHKOUT_core(__text + 195336 /* "ZZEKTRES" */, 8);
             *error = error_value;
             return;
         }
@@ -311,11 +311,11 @@ public unsafe partial class SpiceLib
         // Time strings occur only on the right sides of constraints.
         // Examine each constraint that compares a column and a value.
         //
-        ZZEKREQI(eqryi, _text + 52192 /* "NUM_TABLES" */, 10, &ntab);
-        ZZEKREQI(eqryi, _text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
+        ZZEKREQI(eqryi, __text + 52192 /* "NUM_TABLES" */, 10, &ntab);
+        ZZEKREQI(eqryi, __text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
 
-        int _last1 = ncns;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncns;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Calculate the base address of the constraint.
@@ -375,9 +375,9 @@ public unsafe partial class SpiceLib
                     // Insert the ET value into the query, and replace the
                     // value descriptor for the time string.
                     //
-                    ZZEKINQN(&et, Arg(&_i1, time), &lxb, &lxe, eqryi, eqryd, descr);
+                    ZZEKINQN(&et, Arg(&__i1, time), &lxb, &lxe, eqryi, eqryd, descr);
 
-                    MOVEI(descr, Arg(&_i1, eqvdsz), &eqryi[@base + eqbval + 5]);
+                    MOVEI(descr, Arg(&__i1, eqvdsz), &eqryi[@base + eqbval + 5]);
                 }
 
                 //
@@ -395,7 +395,7 @@ public unsafe partial class SpiceLib
         //
         // Indicate completion of time resolution.
         //
-        ZZEKWEQI(_text + 190816 /* "TIMES_RESOLVED" */, 14, Arg(&_i1, itrue), eqryi);
+        ZZEKWEQI(__text + 190816 /* "TIMES_RESOLVED" */, 14, Arg(&__i1, itrue), eqryi);
 
         *error = error_value;
         return;
@@ -405,14 +405,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRES_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKTRES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTRES_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

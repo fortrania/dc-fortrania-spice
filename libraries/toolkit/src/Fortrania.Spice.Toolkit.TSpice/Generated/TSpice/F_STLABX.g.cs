@@ -95,67 +95,67 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tol = 1E-14;
         double angle = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* axis = (double*)_locals;
-        double* corpos = (double*)(_locals + 24);
-        double* obsvel = (double*)(_locals + 48);
-        double* savec = (double*)(_locals + 72);
-        double* trgpos = (double*)(_locals + 96);
-        double* exppos = (double*)(_locals + 120);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* axis = (double*)__locals;
+        double* corpos = (double*)(__locals + 24);
+        double* obsvel = (double*)(__locals + 48);
+        double* savec = (double*)(__locals + 72);
+        double* trgpos = (double*)(__locals + 96);
+        double* exppos = (double*)(__locals + 120);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 372424 /* "F_STLABX" */, 8);
+        _TestUtil.TOPEN(__text + 372424 /* "F_STLABX" */, 8);
 
         //
         // Case 1.
         //
-        _TestUtil.TCASE(_text + 372440 /* "Check error handling for excessive speed." */, 41);
+        _TestUtil.TCASE(__text + 372440 /* "Check error handling for excessive speed." */, 41);
 
-        _SpiceLib.VPACK(Arg(&_d1, 300000000.0), Arg(&_d2, 200000000.0), Arg(&_d3, -400000000.0), trgpos);
-        _SpiceLib.VPACK(Arg(&_d1, 10000000000.0), Arg(&_d2, 1000000000.0), Arg(&_d3, 10000000000.0), obsvel);
+        _SpiceLib.VPACK(Arg(&__d1, 300000000.0), Arg(&__d2, 200000000.0), Arg(&__d3, -400000000.0), trgpos);
+        _SpiceLib.VPACK(Arg(&__d1, 10000000000.0), Arg(&__d2, 1000000000.0), Arg(&__d3, 10000000000.0), obsvel);
 
         _SpiceLib.STLABX(trgpos, obsvel, corpos);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // Case 2.
         //
-        _TestUtil.TCASE(_text + 372488 /* "Try a routine computation." */, 26);
+        _TestUtil.TCASE(__text + 372488 /* "Try a routine computation." */, 26);
 
         //
         // Set up a reasonable velocity vector.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 3.0), Arg(&_d3, 9.0), obsvel);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 3.0), Arg(&__d3, 9.0), obsvel);
 
         //
         // Get the transmission stellar aberration correction from
         // STLABX.
         //
         _SpiceLib.STLABX(trgpos, obsvel, corpos);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Obtain the target position vector, corrected for the usual
         // stellar aberration effect.
         //
         _SpiceLib.STELAB(trgpos, obsvel, savec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the rotation axis about which POJB was rotated to
@@ -163,7 +163,7 @@ public unsafe partial class TSpiceMain
         // and SAVEC as well.
         //
         _SpiceLib.UCRSS(trgpos, savec, axis);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         angle = _SpiceLib.VSEP(trgpos, savec);
 
@@ -172,10 +172,10 @@ public unsafe partial class TSpiceMain
         // about AXIS in the opposite direction required to obtain
         // SAVEC.
         //
-        _SpiceLib.VROTV(trgpos, axis, Arg(&_d1, -angle), exppos);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.VROTV(trgpos, axis, Arg(&__d1, -angle), exppos);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 372520 /* "CORPOS" */, 6, corpos, _text + 3584 /* "~~/" */, 3, exppos, Arg(&_i1, 3), Arg(&_d1, tol), ok);
+        _TestUtil._CHCKAD_core(__text + 372520 /* "CORPOS" */, 6, corpos, __text + 3584 /* "~~/" */, 3, exppos, Arg(&__i1, 3), Arg(&__d1, tol), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -185,14 +185,14 @@ public unsafe partial class TSpiceMain
     private void _F_STLABX_scoped(int* ok)
     {
         // F_STLABX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_STLABX_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

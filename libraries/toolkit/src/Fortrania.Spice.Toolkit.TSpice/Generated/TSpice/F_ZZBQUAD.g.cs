@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZBQUAD()
     {
-        byte* _state = _stateMemory.Allocate(408);
-        _state_F_ZZBQUAD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(408);
+        _state_F_ZZBQUAD = __state;
+        return __state;
     }
 
     // $Procedure F_ZZBQUAD ( ZZBQUAD tests )
@@ -157,30 +157,30 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
         const double tight = 1E-12;
-        byte* _state = _state_F_ZZBQUAD;
-        if (_state == null)
+        byte* __state = _state_F_ZZBQUAD;
+        if (__state == null)
         {
-            _state = _load_F_ZZBQUAD();
+            __state = _load_F_ZZBQUAD();
         }
-        byte* title = _state + 0;
-        double* a = (double*)(_state + 320);
-        double* b = (double*)(_state + 328);
-        double* c = (double*)(_state + 336);
-        double* ub = (double*)(_state + 344);
-        double* r1 = (double*)(_state + 352);
-        double* r2 = (double*)(_state + 360);
-        double* tol = (double*)(_state + 368);
-        double* xr1 = (double*)(_state + 376);
-        double* xr2 = (double*)(_state + 384);
-        int* n = (int*)(_state + 392);
-        int* nx = (int*)(_state + 396);
-        int* xn = (int*)(_state + 400);
-        int* xnx = (int*)(_state + 404);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* title = __state + 0;
+        double* a = (double*)(__state + 320);
+        double* b = (double*)(__state + 328);
+        double* c = (double*)(__state + 336);
+        double* ub = (double*)(__state + 344);
+        double* r1 = (double*)(__state + 352);
+        double* r2 = (double*)(__state + 360);
+        double* tol = (double*)(__state + 368);
+        double* xr1 = (double*)(__state + 376);
+        double* xr2 = (double*)(__state + 384);
+        int* n = (int*)(__state + 392);
+        int* nx = (int*)(__state + 396);
+        int* xn = (int*)(__state + 400);
+        int* xnx = (int*)(__state + 404);
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Initial values
@@ -189,7 +189,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 487584 /* "F_ZZBQUAD" */, 9);
+        _TestUtil.TOPEN(__text + 487584 /* "F_ZZBQUAD" */, 9);
 
         // **********************************************************************
         //
@@ -200,7 +200,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487600 /* "Coefficients have absolute values that are too large." */, 53);
+        Assign(title, 320, __text + 487600 /* "Coefficients have absolute values that are too large." */, 53);
 
         _TestUtil.TCASE(title, 320);
 
@@ -210,34 +210,34 @@ public unsafe partial class TSpiceMain
         *ub = 10.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *a = -1E+160;
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *a = 1.0;
         *b = 1E+160;
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *b = -1E+160;
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *b = 1.0;
         *c = 1E+160;
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *b = 1.0;
         *c = 1E+160;
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *c = -1E+160;
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *a = 1E+160;
         *b = 1.0;
@@ -245,12 +245,12 @@ public unsafe partial class TSpiceMain
         *ub = 10.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487656 /* "Non-postive upper bound." */, 24);
+        Assign(title, 320, __text + 487656 /* "Non-postive upper bound." */, 24);
         _TestUtil.TCASE(title, 320);
 
         *a = 1.0;
@@ -260,17 +260,17 @@ public unsafe partial class TSpiceMain
         *ub = 0.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *ub = -1.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487688 /* "Bound has absolute values that are too large." */, 45);
+        Assign(title, 320, __text + 487688 /* "Bound has absolute values that are too large." */, 45);
         _TestUtil.TCASE(title, 320);
 
         *a = 1.0;
@@ -279,7 +279,7 @@ public unsafe partial class TSpiceMain
         *ub = 1E+160;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         // **********************************************************************
         //
@@ -290,7 +290,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487736 /* "Complex roots" */, 13);
+        Assign(title, 320, __text + 487736 /* "Complex roots" */, 13);
 
         _TestUtil.TCASE(title, 320);
 
@@ -314,26 +314,26 @@ public unsafe partial class TSpiceMain
         *ub = 10.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 0;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 0;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 0.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487768 /* "First order equation, no roots excluded" */, 39);
+        Assign(title, 320, __text + 487768 /* "First order equation, no roots excluded" */, 39);
 
         _TestUtil.TCASE(title, 320);
 
@@ -353,26 +353,26 @@ public unsafe partial class TSpiceMain
         *ub = 10.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 1;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 0;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = -4.0;
         *xr2 = -4.0;
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 3440 /* "~/" */, 2, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487808 /* "First order equation, both roots excluded" */, 41);
+        Assign(title, 320, __text + 487808 /* "First order equation, both roots excluded" */, 41);
 
         _TestUtil.TCASE(title, 320);
 
@@ -392,26 +392,26 @@ public unsafe partial class TSpiceMain
         *ub = 4.0 - 1E-12;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 0;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 1;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 0.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487856 /* "Degenerate equation; form is 0 = 0. N should be set to -1." */, 58);
+        Assign(title, 320, __text + 487856 /* "Degenerate equation; form is 0 = 0. N should be set to -1." */, 58);
 
         _TestUtil.TCASE(title, 320);
 
@@ -431,26 +431,26 @@ public unsafe partial class TSpiceMain
         *ub = 10.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = -1;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 0;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 0.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487920 /* "Degenerate equation; form is 1 = 0. N should be set to -2." */, 58);
+        Assign(title, 320, __text + 487920 /* "Degenerate equation; form is 1 = 0. N should be set to -2." */, 58);
 
         _TestUtil.TCASE(title, 320);
 
@@ -470,26 +470,26 @@ public unsafe partial class TSpiceMain
         *ub = 10.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = -2;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 0;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 0.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487984 /* "Single root of multiplicity 2; root is too large to compute." */, 60);
+        Assign(title, 320, __text + 487984 /* "Single root of multiplicity 2; root is too large to compute." */, 60);
 
         _TestUtil.TCASE(title, 320);
 
@@ -502,13 +502,13 @@ public unsafe partial class TSpiceMain
         *ub = 3.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 0;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 1;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         // **********************************************************************
         //
@@ -519,7 +519,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488048 /* "Trivial case: equation with two small real roots. The upper bound does not exclude roots." */, 89);
+        Assign(title, 320, __text + 488048 /* "Trivial case: equation with two small real roots. The upper bound does not exclude roots." */, 89);
 
         _TestUtil.TCASE(title, 320);
 
@@ -542,26 +542,26 @@ public unsafe partial class TSpiceMain
         *ub = 10.0;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 2;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 0;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 1.0;
         *xr2 = 2.0;
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 3440 /* "~/" */, 2, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488144 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes the larger root." */, 119);
+        Assign(title, 320, __text + 488144 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes the larger root." */, 119);
 
         _TestUtil.TCASE(title, 320);
 
@@ -584,26 +584,26 @@ public unsafe partial class TSpiceMain
         *ub = 200.0 - 1E-12;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 1;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 1;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 1.0;
         *xr2 = 0.0;
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488264 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes both roots." */, 114);
+        Assign(title, 320, __text + 488264 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes both roots." */, 114);
 
         _TestUtil.TCASE(title, 320);
 
@@ -613,26 +613,26 @@ public unsafe partial class TSpiceMain
         *ub = 1.0 - 1E-12;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 0;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 2;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 0.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488384 /* "Equation with two small real roots; the root of larger magnitude is negative. No roots are excluded." */, 100);
+        Assign(title, 320, __text + 488384 /* "Equation with two small real roots; the root of larger magnitude is negative. No roots are excluded." */, 100);
 
         _TestUtil.TCASE(title, 320);
 
@@ -655,26 +655,26 @@ public unsafe partial class TSpiceMain
         *ub = 200.0 + 1E-12;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 2;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 0;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 1.0;
         *xr2 = -200.0;
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 3440 /* "~/" */, 2, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488488 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes the root of larger magnitude." */, 132);
+        Assign(title, 320, __text + 488488 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes the root of larger magnitude." */, 132);
 
         _TestUtil.TCASE(title, 320);
 
@@ -697,26 +697,26 @@ public unsafe partial class TSpiceMain
         *ub = 200.0 - 1E-12;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 1;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 1;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 1.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488624 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes both roots." */, 114);
+        Assign(title, 320, __text + 488624 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes both roots." */, 114);
 
         _TestUtil.TCASE(title, 320);
 
@@ -739,26 +739,26 @@ public unsafe partial class TSpiceMain
         *ub = 1.0 - 1E-12;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 0;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 2;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 0.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488744 /* "Equation with two large real roots. The upper bound excludes the larger root." */, 77);
+        Assign(title, 320, __text + 488744 /* "Equation with two large real roots. The upper bound excludes the larger root." */, 77);
 
         _TestUtil.TCASE(title, 320);
 
@@ -781,26 +781,26 @@ public unsafe partial class TSpiceMain
         *ub = 1.5E+70;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 1;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 1;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 1E+70;
         *xr2 = 0.0;
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488824 /* "Equation with two large real roots. The upper bound excludes both roots." */, 72);
+        Assign(title, 320, __text + 488824 /* "Equation with two large real roots. The upper bound excludes both roots." */, 72);
 
         _TestUtil.TCASE(title, 320);
 
@@ -823,21 +823,21 @@ public unsafe partial class TSpiceMain
         *ub = 1E+70 - 1E+56;
 
         _SpiceLib.ZZBQUAD(a, b, c, ub, n, nx, r1, r2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *xn = 0;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
         *xnx = 2;
-        _TestUtil.CHCKSI(_text + 487752 /* "NX" */, 2, nx, _text + 1192 /* "=" */, 1, xnx, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 487752 /* "NX" */, 2, nx, __text + 1192 /* "=" */, 1, xnx, Arg(&__i1, 0), ok);
 
         *xr1 = 0.0;
         *xr2 = 0.0;
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
-        _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
+        _TestUtil.CHCKSD(__text + 487760 /* "R1" */, 2, r1, __text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // Close out the test family.

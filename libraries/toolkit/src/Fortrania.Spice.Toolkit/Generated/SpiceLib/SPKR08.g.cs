@@ -249,16 +249,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int statsz = 6;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* contrl = (double*)_locals;
-        double* dc = (double*)(_locals + 32);
+        double* contrl = (double*)__locals;
+        double* dc = (double*)(__locals + 32);
         double start = 0;
         double step = 0;
         int begin = 0;
@@ -266,14 +266,14 @@ public unsafe partial class SpiceLib
         int end = 0;
         int first = 0;
         int grpsiz = 0;
-        int* ic = (int*)(_locals + 48);
+        int* ic = (int*)(__locals + 48);
         int last = 0;
         int low = 0;
         int n = 0;
         int near = 0;
         int type = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
 
@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         // Unpack the segment descriptor, and get the start and end addresses
         // of the segment.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         type = ic[3];
         begin = ic[4];
@@ -300,11 +300,11 @@ public unsafe partial class SpiceLib
         //
         if ((type != 8) && (type != 12))
         {
-            _CHKIN_core(_text + 117616 /* "SPKR08" */, 6);
-            SETMSG(_text + 117624 /* "You are attempting to locate type 8 or type 12 data in a type # data segment." */, 77);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            SIGERR(_text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
-            _CHKOUT_core(_text + 117616 /* "SPKR08" */, 6);
+            _CHKIN_core(__text + 117616 /* "SPKR08" */, 6);
+            SETMSG(__text + 117624 /* "You are attempting to locate type 8 or type 12 data in a type # data segment." */, 77);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            SIGERR(__text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
+            _CHKOUT_core(__text + 117616 /* "SPKR08" */, 6);
             return;
         }
 
@@ -314,14 +314,14 @@ public unsafe partial class SpiceLib
         //
         if ((et_value < dc[0]) || (et_value > dc[1]))
         {
-            _CHKIN_core(_text + 117616 /* "SPKR08" */, 6);
-            SETMSG(_text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
-            _ERRDP_core(_text + 992 /* "#" */, 1, et);
+            _CHKIN_core(__text + 117616 /* "SPKR08" */, 6);
+            SETMSG(__text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
+            _ERRDP_core(__text + 992 /* "#" */, 1, et);
             et_value = *et;
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[1]);
-            SIGERR(_text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
-            _CHKOUT_core(_text + 117616 /* "SPKR08" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[1]);
+            SIGERR(__text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
+            _CHKOUT_core(__text + 117616 /* "SPKR08" */, 6);
             return;
         }
 
@@ -354,7 +354,7 @@ public unsafe partial class SpiceLib
         // states make up our output record.
         //
         //
-        DAFGDA(handle, Arg(&_i1, end - 3), &end, contrl);
+        DAFGDA(handle, Arg(&__i1, end - 3), &end, contrl);
 
         start = contrl[0];
         step = contrl[1];
@@ -406,7 +406,7 @@ public unsafe partial class SpiceLib
         //
         // Read the states.
         //
-        DAFGDA(handle, Arg(&_i1, begin + (first - 1) * statsz), Arg(&_i2, begin + last * statsz - 1), &record[3]);
+        DAFGDA(handle, Arg(&__i1, begin + (first - 1) * statsz), Arg(&__i2, begin + last * statsz - 1), &record[3]);
 
         return;
     }
@@ -415,14 +415,14 @@ public unsafe partial class SpiceLib
     private void _SPKR08_scoped(int* handle, double* descr, double* et, double* record)
     {
         // SPKR08 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKR08_core(handle, descr, et, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -305,27 +305,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 1024;
-        byte* _locals = _region.Start + 8;
+        byte* __locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4152];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4152];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4160;
+        byte* __large = _region.Start + 4160;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[9200];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[9200];
+            __large = __largeOnStack;
         }
-        byte* idword = _locals + 3000;
-        byte* ifname = _locals + 3008;
-        byte* line = _locals + 3068;
-        byte* name = _locals + 3148;
-        double* buffer = (double*)_large;
-        double* dsumry = (double*)_locals;
-        double* summry = (double*)(_locals + 1000);
+        byte* idword = __locals + 3000;
+        byte* ifname = __locals + 3008;
+        byte* line = __locals + 3068;
+        byte* name = __locals + 3148;
+        double* buffer = (double*)__large;
+        double* dsumry = (double*)__locals;
+        double* summry = (double*)(__locals + 1000);
         int binhdl = 0;
         int binlun = 0;
         int bward = 0;
@@ -334,7 +334,7 @@ public unsafe partial class SpiceLib
         int free = 0;
         int fward = 0;
         int iostat = 0;
-        int* isumry = (int*)(_locals + 2000);
+        int* isumry = (int*)(__locals + 2000);
         int nd = 0;
         int ni = 0;
         int numarr = 0;
@@ -342,8 +342,8 @@ public unsafe partial class SpiceLib
         int numlft = 0;
         int snmlen = 0;
         int found = 0;
-        byte* _s1 = _large + 8192;
-        int _i1 = 0;
+        byte* __s1 = __large + 8192;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int xfrlun_value = *xfrlun;
 
@@ -356,7 +356,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 22088 /* "DAFBT" */, 5);
+            _CHKIN_core(__text + 22088 /* "DAFBT" */, 5);
         }
 
         //
@@ -488,7 +488,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -501,7 +501,7 @@ public unsafe partial class SpiceLib
         // unit. We need to do this in order to accurately move the file
         // ID word to the DAF transfer file.
         //
-        _ZZDDHHLU_core(&binhdl, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &binlun);
+        _ZZDDHHLU_core(&binhdl, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &binlun);
 
         //
         // If the translation failed, checkout and return, as an appropriate
@@ -509,7 +509,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -517,17 +517,17 @@ public unsafe partial class SpiceLib
         // Read the ID word from the binary file. It should be the first 8
         // characters on the first record in the file.
         //
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFBT.Value, binlun, record: 1);
-        _reader1.Read(idword, 8, 1);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFBT.Value, binlun, record: 1);
+        __reader1.Read(idword, 8, 1);
+        iostat = __reader1.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 22096 /* "Error reading the file ID word from the binary DAF file '#'. IOSTAT = #." */, 72);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &binlun);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            SETMSG(__text + 22096 /* "Error reading the file ID word from the binary DAF file '#'. IOSTAT = #." */, 72);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &binlun);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -541,7 +541,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -553,36 +553,36 @@ public unsafe partial class SpiceLib
         // for other purposes. Right now, it simply contains an expanded
         // description of the file type information ``word.''
         //
-        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _writer2.Write(_text + 22176 /* "DAFETF NAIF DAF ENCODED TRANSFER FILE" */, 37);
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        __writer2.Write(__text + 22176 /* "DAFETF NAIF DAF ENCODED TRANSFER FILE" */, 37);
+        iostat = __writer2.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 22216 /* "Error writing to the DAF transfer file '#'.IOSTAT = #." */, 54);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 22216 /* "Error writing to the DAF transfer file '#'.IOSTAT = #." */, 54);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
         //
         // Write the ID word to the DAF transfer file.
         //
-        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _writer3.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _writer3.End();
+        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        __writer3.Write(Concat(__s1, 10).Add(__text + 480 /* "'" */, 1).Add(idword, 8).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+        iostat = __writer3.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -592,30 +592,30 @@ public unsafe partial class SpiceLib
         isumry[0] = nd;
         isumry[1] = ni;
 
-        WRENCI(xfrlun, Arg(&_i1, 2), isumry);
+        WRENCI(xfrlun, Arg(&__i1, 2), isumry);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
         //
         // Write out the internal file name.
         //
-        var _writer4 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _writer4.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _writer4.End();
+        var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        __writer4.Write(Concat(__s1, 62).Add(__text + 480 /* "'" */, 1).Add(ifname, 60).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+        iostat = __writer4.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -632,7 +632,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -659,7 +659,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                 return;
             }
 
@@ -692,7 +692,7 @@ public unsafe partial class SpiceLib
                     // message will have already been set by the routine which
                     // signaled the error.
                     //
-                    _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                    _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                     return;
                 }
 
@@ -707,39 +707,39 @@ public unsafe partial class SpiceLib
                 //
                 dtacnt = isumry[ni - 1] - isumry[ni - 1 - 1] + 1;
 
-                Assign(line, 80, _text + 22328 /* "BEGIN_ARRAY # #" */, 15);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numarr, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &dtacnt, line, 80);
-                var _writer5 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                _writer5.Write(line, RTRIM(line, 80));
-                iostat = _writer5.End();
+                Assign(line, 80, __text + 22328 /* "BEGIN_ARRAY # #" */, 15);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numarr, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &dtacnt, line, 80);
+                var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                __writer5.Write(line, RTRIM(line, 80));
+                iostat = __writer5.End();
 
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                     return;
                 }
 
                 //
                 // Write the name of the current array.
                 //
-                var _writer6 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                _writer6.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, snmlen).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-                iostat = _writer6.End();
+                var __writer6 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                __writer6.Write(Concat(__s1, 1002).Add(__text + 480 /* "'" */, 1).Add(name, snmlen).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+                iostat = __writer6.End();
 
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                     return;
                 }
 
@@ -755,7 +755,7 @@ public unsafe partial class SpiceLib
                 // ISUMRY(NI-1) and ISUMRY(NI), since these values vary with
                 // the number of reserved records allocated.
                 //
-                WRENCI(xfrlun, Arg(&_i1, ni - 2), isumry);
+                WRENCI(xfrlun, Arg(&__i1, ni - 2), isumry);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -766,7 +766,7 @@ public unsafe partial class SpiceLib
                     // will have already been set by the routine which signaled
                     // the error.
                     //
-                    _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                    _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                     return;
                 }
 
@@ -789,7 +789,7 @@ public unsafe partial class SpiceLib
                     // indices into the array, inclusive: thus the subtraction
                     // of 1 in the call.
                     //
-                    DAFGDA(&binhdl, &dtabeg, Arg(&_i1, dtabeg + numdta - 1), buffer);
+                    DAFGDA(&binhdl, &dtabeg, Arg(&__i1, dtabeg + numdta - 1), buffer);
 
                     if (FAILED())
                     {
@@ -799,7 +799,7 @@ public unsafe partial class SpiceLib
                         // an error is detected, so we don't continue doing
                         // things for a long time.
                         //
-                        _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                        _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                         return;
                     }
 
@@ -807,20 +807,20 @@ public unsafe partial class SpiceLib
                     // Write out the count of double precision numbers which are
                     // in the buffer.
                     //
-                    Assign(line, 80, _text + 992 /* "#" */, 1);
-                    _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                    var _writer7 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                    _writer7.Write(line, RTRIM(line, 80));
-                    iostat = _writer7.End();
+                    Assign(line, 80, __text + 992 /* "#" */, 1);
+                    _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
+                    var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                    __writer7.Write(line, RTRIM(line, 80));
+                    iostat = __writer7.End();
 
                     if (iostat != 0)
                     {
-                        SETMSG(_text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                        SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                        _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                        SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                        _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                         return;
                     }
 
@@ -839,7 +839,7 @@ public unsafe partial class SpiceLib
                         // an error is detected, so we don't continue doing
                         // things for a long time.
                         //
-                        _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                        _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                         return;
                     }
 
@@ -847,21 +847,21 @@ public unsafe partial class SpiceLib
                     dtabeg = dtabeg + numdta;
                 }
 
-                Assign(line, 80, _text + 22344 /* "END_ARRAY # #" */, 13);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numarr, line, 80);
-                _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &dtacnt, line, 80);
-                var _writer8 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                _writer8.Write(line, RTRIM(line, 80));
-                iostat = _writer8.End();
+                Assign(line, 80, __text + 22344 /* "END_ARRAY # #" */, 13);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numarr, line, 80);
+                _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &dtacnt, line, 80);
+                var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                __writer8.Write(line, RTRIM(line, 80));
+                iostat = __writer8.End();
 
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
                     return;
                 }
             }
@@ -875,20 +875,20 @@ public unsafe partial class SpiceLib
         //
         // Write out the number of arrays processed.
         //
-        Assign(line, 80, _text + 22360 /* "TOTAL_ARRAYS #" */, 14);
-        _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numarr, line, 80);
-        var _writer9 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _writer9.Write(line, RTRIM(line, 80));
-        iostat = _writer9.End();
+        Assign(line, 80, __text + 22360 /* "TOTAL_ARRAYS #" */, 14);
+        _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numarr, line, 80);
+        var __writer9 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        __writer9.Write(line, RTRIM(line, 80));
+        iostat = __writer9.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 22272 /* "Error writing to the DAF transfer file '#'. IOSTAT = #." */, 55);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
             return;
         }
 
@@ -897,7 +897,7 @@ public unsafe partial class SpiceLib
         //
         DAFCLS(&binhdl);
 
-        _CHKOUT_core(_text + 22088 /* "DAFBT" */, 5);
+        _CHKOUT_core(__text + 22088 /* "DAFBT" */, 5);
         return;
     }
 
@@ -905,14 +905,14 @@ public unsafe partial class SpiceLib
     private void _DAFBT_scoped(byte* binfil, int binfil_len, int* xfrlun)
     {
         // DAFBT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFBT_core(binfil, binfil_len, xfrlun);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -185,8 +185,8 @@ public unsafe partial class SpiceLib
         //
 
         int i = 0;
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             Assign(arrto + (i - 1) * arrto_len, arrto_len, arrfrm + (i - 1) * arrfrm_len, arrfrm_len);
         }

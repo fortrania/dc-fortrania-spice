@@ -33,51 +33,51 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFSPU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(848);
-        byte* targt1 = _state + 0;
-        byte* targt2 = _state + 304;
-        byte* obsrvr = _state + 152;
-        byte* corr = _state + 456;
-        byte* shapes = _state + 688;
-        Assign(targt1, 25, _text + 219176 /* "ALPHA" */, 5);
-        Assign(targt1 + 25, 25, _text + 102184 /* "X" */, 1);
-        for (var _k = 2; _k < 5; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(848);
+        byte* targt1 = __state + 0;
+        byte* targt2 = __state + 304;
+        byte* obsrvr = __state + 152;
+        byte* corr = __state + 456;
+        byte* shapes = __state + 688;
+        Assign(targt1, 25, __text + 219176 /* "ALPHA" */, 5);
+        Assign(targt1 + 25, 25, __text + 102184 /* "X" */, 1);
+        for (var __k = 2; __k < 5; __k++)
         {
-            Assign(targt1 + _k * 25, 25, _text + 219176 /* "ALPHA" */, 5);
+            Assign(targt1 + __k * 25, 25, __text + 219176 /* "ALPHA" */, 5);
         }
-        Assign(targt1 + 125, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(targt2, 25, _text + 102184 /* "X" */, 1);
-        for (var _k = 1; _k < 3; _k++)
+        Assign(targt1 + 125, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(targt2, 25, __text + 102184 /* "X" */, 1);
+        for (var __k = 1; __k < 3; __k++)
         {
-            Assign(targt2 + _k * 25, 25, _text + 179448 /* "BETA" */, 4);
+            Assign(targt2 + __k * 25, 25, __text + 179448 /* "BETA" */, 4);
         }
-        Assign(targt2 + 75, 25, _text + 219176 /* "ALPHA" */, 5);
-        for (var _k = 4; _k < 6; _k++)
+        Assign(targt2 + 75, 25, __text + 219176 /* "ALPHA" */, 5);
+        for (var __k = 4; __k < 6; __k++)
         {
-            Assign(targt2 + _k * 25, 25, _text + 179448 /* "BETA" */, 4);
+            Assign(targt2 + __k * 25, 25, __text + 179448 /* "BETA" */, 4);
         }
-        for (var _k = 0; _k < 2; _k++)
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(obsrvr + _k * 25, 25, _text + 138264 /* "SUN" */, 3);
+            Assign(obsrvr + __k * 25, 25, __text + 138264 /* "SUN" */, 3);
         }
-        Assign(obsrvr + 50, 25, _text + 102184 /* "X" */, 1);
-        Assign(obsrvr + 75, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(obsrvr + 100, 25, _text + 179448 /* "BETA" */, 4);
-        Assign(obsrvr + 125, 25, _text + 138264 /* "SUN" */, 3);
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 25, 25, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 50, 25, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 75, 25, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 100, 25, _text + 215432 /* " cn + s" */, 7);
-        Assign(corr + 125, 25, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 150, 25, _text + 215440 /* "XLT + S" */, 7);
-        Assign(corr + 175, 25, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 200, 25, _text + 141680 /* "XCN+S" */, 5);
-        Assign(shapes, 80, _text + 179872 /* "POINT" */, 5);
-        Assign(shapes + 80, 80, _text + 217744 /* "SPHERE" */, 6);
-        _state_F_ZZGFSPU = _state;
-        return _state;
+        Assign(obsrvr + 50, 25, __text + 102184 /* "X" */, 1);
+        Assign(obsrvr + 75, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(obsrvr + 100, 25, __text + 179448 /* "BETA" */, 4);
+        Assign(obsrvr + 125, 25, __text + 138264 /* "SUN" */, 3);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 25, 25, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 50, 25, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 75, 25, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 100, 25, __text + 215432 /* " cn + s" */, 7);
+        Assign(corr + 125, 25, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 150, 25, __text + 215440 /* "XLT + S" */, 7);
+        Assign(corr + 175, 25, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 200, 25, __text + 141680 /* "XCN+S" */, 5);
+        Assign(shapes, 80, __text + 179872 /* "POINT" */, 5);
+        Assign(shapes + 80, 80, __text + 217744 /* "SPHERE" */, 6);
+        _state_F_ZZGFSPU = __state;
+        return __state;
     }
 
     // $Procedure F_ZZGFSPU ( ZZGFSPU family tests )
@@ -230,105 +230,105 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncorr = 9;
         const double vtight = 1E-12;
-        byte* _state = _state_F_ZZGFSPU;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFSPU;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFSPU();
+            __state = _load_F_ZZGFSPU();
         }
-        byte* targt1 = _state + 0;
-        byte* obsrvr = _state + 152;
-        byte* targt2 = _state + 304;
-        byte* corr = _state + 456;
-        byte* shapes = _state + 688;
-        byte* _locals = _region.Start + 1024;
+        byte* targt1 = __state + 0;
+        byte* obsrvr = __state + 152;
+        byte* targt2 = __state + 304;
+        byte* corr = __state + 456;
+        byte* shapes = __state + 688;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[784];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[784];
+            __locals = __onStack;
         }
-        byte* xabcr = _locals + 128;
-        byte* xref = _locals + 153;
-        byte* yref = _locals + 203;
-        byte* abcorr = _locals + 228;
-        byte* frame = _locals + 253;
-        byte* from = _locals + 303;
-        byte* of = _locals + 383;
-        byte* shape = _locals + 543;
-        byte* txt = _locals + 703;
-        double* axesa = (double*)_locals;
-        double* axesb = (double*)(_locals + 24);
+        byte* xabcr = __locals + 128;
+        byte* xref = __locals + 153;
+        byte* yref = __locals + 203;
+        byte* abcorr = __locals + 228;
+        byte* frame = __locals + 253;
+        byte* from = __locals + 303;
+        byte* of = __locals + 383;
+        byte* shape = __locals + 543;
+        byte* txt = __locals + 703;
+        double* axesa = (double*)__locals;
+        double* axesb = (double*)(__locals + 24);
         double et = 0;
         double hanga = 0;
         double hangb = 0;
         double lt = 0;
-        double* posa = (double*)(_locals + 48);
-        double* posb = (double*)(_locals + 72);
+        double* posa = (double*)(__locals + 48);
+        double* posb = (double*)(__locals + 72);
         double rada = 0;
         double radb = 0;
         double sep = 0;
         double theta = 0;
-        double* xrad = (double*)(_locals + 96);
+        double* xrad = (double*)(__locals + 96);
         int han1 = 0;
         int i = 0;
         int j = 0;
         int k = 0;
-        int* xbod = (int*)(_locals + 112);
+        int* xbod = (int*)(__locals + 112);
         int xobs = 0;
-        int* xshp = (int*)(_locals + 120);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int* xshp = (int*)(__locals + 120);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 527992 /* "F_ZZGFSPU" */, 9);
+        _TestUtil.TOPEN(__text + 527992 /* "F_ZZGFSPU" */, 9);
 
         //
         // Case 1: Create kernels, load same.
         //
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
         // Leapseconds:  Note that the LSK is deleted after loading, so we
         // don't have to clean it up later.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create a PCK, load using FURNSH.
         //
 
-        _TestUtil._NATPCK_core(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATPCK_core(__text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&__i1, 0), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 225912 /* PCK1 = "nat.pck" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create an SPK, load using FURNSH.
         //
 
-        _TestUtil._NATSPK_core(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), &han1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATSPK_core(__text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&__i1, 1), &han1);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Assign the body radii.
         //
-        _SpiceLib.ZZGFTREB(Arg(&_i1, 1000), axesa);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZGFTREB(Arg(&__i1, 1000), axesa);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         rada = Math.Max(Math.Max(axesa[0], axesa[1]), axesa[2]);
 
-        _SpiceLib.ZZGFTREB(Arg(&_i1, 2000), axesb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZGFTREB(Arg(&__i1, 2000), axesb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         radb = Math.Max(Math.Max(axesb[0], axesb[1]), axesb[2]);
 
@@ -338,8 +338,8 @@ public unsafe partial class TSpiceMain
         Assign(abcorr, 25, corr, 25);
         Assign(shape, 80, shapes, 80);
         Assign(shape + 1 * 80, 80, shapes, 80);
-        Assign(frame, 25, _text + 456 /* "ECLIPJ2000" */, 10);
-        Assign(frame + 1 * 25, 25, _text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frame, 25, __text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frame + 1 * 25, 25, __text + 456 /* "ECLIPJ2000" */, 10);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -347,15 +347,15 @@ public unsafe partial class TSpiceMain
             Assign(of + 1 * 80, 80, targt2 + (i - 1) * 25, 25);
             Assign(from, 80, obsrvr + (i - 1) * 25, 25);
 
-            Assign(txt, 80, _text + 528008 /* "Invalid body name test. OF(1) = #, OF(2) = #, FROM = #" */, 54);
-            _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of, 80, txt, 80);
-            _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of + 1 * 80, 80, txt, 80);
-            _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, from, 80, txt, 80);
+            Assign(txt, 80, __text + 528008 /* "Invalid body name test. OF(1) = #, OF(2) = #, FROM = #" */, 54);
+            _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, of, 80, txt, 80);
+            _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, of + 1 * 80, 80, txt, 80);
+            _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, from, 80, txt, 80);
 
             _TestUtil.TCASE(txt, 80);
 
             _SpiceLib.ZZGFSPIN(of, 80, from, 80, shape, 80, frame, 25, abcorr, 25);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         }
 
         //
@@ -364,8 +364,8 @@ public unsafe partial class TSpiceMain
         Assign(abcorr, 25, corr, 25);
         Assign(shape, 80, shapes, 80);
         Assign(shape + 1 * 80, 80, shapes, 80);
-        Assign(frame, 25, _text + 456 /* "ECLIPJ2000" */, 10);
-        Assign(frame + 1 * 25, 25, _text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frame, 25, __text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frame + 1 * 25, 25, __text + 456 /* "ECLIPJ2000" */, 10);
 
         for (i = 4; i <= 6; i += 1)
         {
@@ -373,58 +373,58 @@ public unsafe partial class TSpiceMain
             Assign(of + 1 * 80, 80, targt2 + (i - 1) * 25, 25);
             Assign(from, 80, obsrvr + (i - 1) * 25, 25);
 
-            Assign(txt, 80, _text + 528064 /* "Not distinct body name test. OF(1) = #, OF(2) = #, FROM = #" */, 59);
-            _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of, 80, txt, 80);
-            _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of + 1 * 80, 80, txt, 80);
-            _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, from, 80, txt, 80);
+            Assign(txt, 80, __text + 528064 /* "Not distinct body name test. OF(1) = #, OF(2) = #, FROM = #" */, 59);
+            _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, of, 80, txt, 80);
+            _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, of + 1 * 80, 80, txt, 80);
+            _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, from, 80, txt, 80);
 
             _TestUtil.TCASE(txt, 80);
 
             _SpiceLib.ZZGFSPIN(of, 80, from, 80, shape, 80, frame, 25, abcorr, 25);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         }
 
         //
         // Case 4:
         //
         Assign(abcorr, 25, corr, 25);
-        Assign(shape, 80, _text + 102184 /* "X" */, 1);
+        Assign(shape, 80, __text + 102184 /* "X" */, 1);
         Assign(shape + 1 * 80, 80, shapes + 1 * 80, 80);
-        Assign(frame, 25, _text + 456 /* "ECLIPJ2000" */, 10);
-        Assign(frame + 1 * 25, 25, _text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frame, 25, __text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frame + 1 * 25, 25, __text + 456 /* "ECLIPJ2000" */, 10);
         Assign(of, 80, targt1, 25);
         Assign(of + 1 * 80, 80, targt2 + 1 * 25, 25);
         Assign(from, 80, obsrvr, 25);
 
-        Assign(txt, 80, _text + 528128 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
-        _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape, 80, txt, 80);
-        _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape + 1 * 80, 80, txt, 80);
+        Assign(txt, 80, __text + 528128 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
+        _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, shape, 80, txt, 80);
+        _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, shape + 1 * 80, 80, txt, 80);
 
         _TestUtil.TCASE(txt, 80);
 
         _SpiceLib.ZZGFSPIN(of, 80, from, 80, shape, 80, frame, 25, abcorr, 25);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
 
         Assign(shape, 80, shapes, 80);
-        Assign(shape + 1 * 80, 80, _text + 102184 /* "X" */, 1);
+        Assign(shape + 1 * 80, 80, __text + 102184 /* "X" */, 1);
 
-        Assign(txt, 80, _text + 528128 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
-        _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape, 80, txt, 80);
-        _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape + 1 * 80, 80, txt, 80);
+        Assign(txt, 80, __text + 528128 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
+        _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, shape, 80, txt, 80);
+        _SpiceLib.REPMC(txt, 80, __text + 1000 /* "#" */, 1, shape + 1 * 80, 80, txt, 80);
 
         _TestUtil.TCASE(txt, 80);
 
         _SpiceLib.ZZGFSPIN(of, 80, from, 80, shape, 80, frame, 25, abcorr, 25);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
 
         //
         // Case 5: Confirm initialized values are correctly saved.
         //
-        Assign(of, 80, _text + 237144 /* "1000" */, 4);
-        Assign(of + 1 * 80, 80, _text + 528176 /* "2000" */, 4);
-        Assign(from, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(frame, 25, _text + 456 /* "ECLIPJ2000" */, 10);
-        Assign(frame + 1 * 25, 25, _text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(of, 80, __text + 237144 /* "1000" */, 4);
+        Assign(of + 1 * 80, 80, __text + 528176 /* "2000" */, 4);
+        Assign(from, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(frame, 25, __text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frame + 1 * 25, 25, __text + 456 /* "ECLIPJ2000" */, 10);
 
         for (i = 1; i <= 2; i += 1)
         {
@@ -436,9 +436,9 @@ public unsafe partial class TSpiceMain
                     Assign(shape, 80, shapes + (i - 1) * 80, 80);
                     Assign(shape + 1 * 80, 80, shapes + (j - 1) * 80, 80);
 
-                    _SpiceLib.REPMC(_text + 528184 /* "ZZGFSPX #1 #2 #3" */, 16, _text + 227768 /* "#1" */, 2, abcorr, 25, txt, 80);
-                    _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, shape, 80, txt, 80);
-                    _SpiceLib.REPMC(txt, 80, _text + 455808 /* "#3" */, 2, shape + 1 * 80, 80, txt, 80);
+                    _SpiceLib.REPMC(__text + 528184 /* "ZZGFSPX #1 #2 #3" */, 16, __text + 227768 /* "#1" */, 2, abcorr, 25, txt, 80);
+                    _SpiceLib.REPMC(txt, 80, __text + 227776 /* "#2" */, 2, shape, 80, txt, 80);
+                    _SpiceLib.REPMC(txt, 80, __text + 455808 /* "#3" */, 2, shape + 1 * 80, 80, txt, 80);
 
                     _TestUtil.TCASE(txt, 80);
 
@@ -450,46 +450,46 @@ public unsafe partial class TSpiceMain
                     // Squeaky cleanse the ABCORR string.
                     //
                     _SpiceLib.UCASE(abcorr, 25, abcorr, 25);
-                    _SpiceLib.CMPRSS(_text + 1072 /* " " */, 1, Arg(&_i1, 0), abcorr, 25, abcorr, 25);
+                    _SpiceLib.CMPRSS(__text + 1072 /* " " */, 1, Arg(&__i1, 0), abcorr, 25, abcorr, 25);
 
-                    _TestUtil._CHCKSC_core(_text + 528208 /* "XABCR" */, 5, xabcr, 25, _text + 1192 /* "=" */, 1, abcorr, 25, ok);
+                    _TestUtil._CHCKSC_core(__text + 528208 /* "XABCR" */, 5, xabcr, 25, __text + 1192 /* "=" */, 1, abcorr, 25, ok);
 
                     //
                     // Check IDs for target bodies array.
                     //
-                    _TestUtil._CHCKSI_core(_text + 528216 /* "XBOD 1" */, 6, &xbod[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1000), Arg(&_i2, 0), ok);
-                    _TestUtil._CHCKSI_core(_text + 528224 /* "XBOD 2" */, 6, &xbod[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 2000), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 528216 /* "XBOD 1" */, 6, &xbod[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1000), Arg(&__i2, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 528224 /* "XBOD 2" */, 6, &xbod[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 2000), Arg(&__i2, 0), ok);
 
                     //
                     // All calculations use J2000 frame.
                     //
-                    _TestUtil._CHCKSC_core(_text + 528232 /* "YREF" */, 4, yref, 25, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
+                    _TestUtil._CHCKSC_core(__text + 528232 /* "YREF" */, 4, yref, 25, __text + 1192 /* "=" */, 1, __text /* "J2000" */, 5, ok);
 
-                    _TestUtil._CHCKSC_core(_text + 528240 /* "XREF(1)" */, 7, xref, 25, _text + 1192 /* "=" */, 1, frame, 25, ok);
-                    _TestUtil._CHCKSC_core(_text + 528248 /* "XREF(2)" */, 7, xref + 1 * 25, 25, _text + 1192 /* "=" */, 1, frame + 1 * 25, 25, ok);
+                    _TestUtil._CHCKSC_core(__text + 528240 /* "XREF(1)" */, 7, xref, 25, __text + 1192 /* "=" */, 1, frame, 25, ok);
+                    _TestUtil._CHCKSC_core(__text + 528248 /* "XREF(2)" */, 7, xref + 1 * 25, 25, __text + 1192 /* "=" */, 1, frame + 1 * 25, 25, ok);
 
                     //
                     // Check ID for observer body.
                     //
-                    _TestUtil._CHCKSI_core(_text + 528256 /* "XOBS" */, 4, &xobs, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 528256 /* "XOBS" */, 4, &xobs, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
 
                     //
                     // Check Index for SHAPES array.
                     //
-                    _TestUtil._CHCKSI_core(_text + 528264 /* "XSHP 1" */, 6, &xshp[0], _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
-                    _TestUtil._CHCKSI_core(_text + 528272 /* "XSHP 2" */, 6, &xshp[1], _text + 1192 /* "=" */, 1, &j, Arg(&_i1, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 528264 /* "XSHP 1" */, 6, &xshp[0], __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 528272 /* "XSHP 2" */, 6, &xshp[1], __text + 1192 /* "=" */, 1, &j, Arg(&__i1, 0), ok);
 
                     //
                     // Check radii for spherical body, XSHP(I) = 2
                     //
                     if (xshp[0] == 2)
                     {
-                        _TestUtil._CHCKSD_core(_text + 528280 /* "RAD 1" */, 5, &xrad[0], _text + 1192 /* "=" */, 1, &rada, Arg(&_d1, 0.0), ok);
+                        _TestUtil._CHCKSD_core(__text + 528280 /* "RAD 1" */, 5, &xrad[0], __text + 1192 /* "=" */, 1, &rada, Arg(&__d1, 0.0), ok);
                     }
 
                     if (xshp[1] == 2)
                     {
-                        _TestUtil._CHCKSD_core(_text + 528288 /* "RAD 2" */, 5, &xrad[1], _text + 1192 /* "=" */, 1, &radb, Arg(&_d1, 0.0), ok);
+                        _TestUtil._CHCKSD_core(__text + 528288 /* "RAD 2" */, 5, &xrad[1], __text + 1192 /* "=" */, 1, &radb, Arg(&__d1, 0.0), ok);
                     }
                 }
             }
@@ -518,20 +518,20 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528296 /* "ZZSEPQ Sphere/Sphere #1, ABCORR #2" */, 34, _text + 227768 /* "#1" */, 2, &i, txt, 80);
-                _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
+                _SpiceLib.REPMI(__text + 528296 /* "ZZSEPQ Sphere/Sphere #1, ABCORR #2" */, 34, __text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMC(txt, 80, __text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
-                sep = _SpiceLib.ZZSEPQ(&et, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada, &radb, Arg(&_i3, 10), abcorr, 25, _text /* "J2000" */, 5);
+                sep = _SpiceLib.ZZSEPQ(&et, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada, &radb, Arg(&__i3, 10), abcorr, 25, __text /* "J2000" */, 5);
 
-                _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posa, &lt);
-                _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posb, &lt);
+                _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posa, &lt);
+                _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posb, &lt);
 
                 hanga = Math.Asin(rada / _SpiceLib.VNORM(posa));
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(__text + 528336 /* "ZZSEPQ" */, 6, &sep, __text + 3432 /* "~" */, 1, &theta, Arg(&__d1, vtight), ok);
 
                 et = et + 60.0;
             }
@@ -544,20 +544,20 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528344 /* "ZZSEPQ Point/Sphere #1, ABCORR #2" */, 33, _text + 227768 /* "#1" */, 2, &i, txt, 80);
-                _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
+                _SpiceLib.REPMI(__text + 528344 /* "ZZSEPQ Point/Sphere #1, ABCORR #2" */, 33, __text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMC(txt, 80, __text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
-                sep = _SpiceLib.ZZSEPQ(&et, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada, &radb, Arg(&_i3, 10), abcorr, 25, _text /* "J2000" */, 5);
+                sep = _SpiceLib.ZZSEPQ(&et, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada, &radb, Arg(&__i3, 10), abcorr, 25, __text /* "J2000" */, 5);
 
-                _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posa, &lt);
-                _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posb, &lt);
+                _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posa, &lt);
+                _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posb, &lt);
 
                 hanga = Math.Asin(rada / _SpiceLib.VNORM(posa));
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(__text + 528336 /* "ZZSEPQ" */, 6, &sep, __text + 3432 /* "~" */, 1, &theta, Arg(&__d1, vtight), ok);
 
                 et = et + 60.0;
             }
@@ -571,20 +571,20 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528384 /* "ZZSEPQ Sphere/Point #1, ABCORR #2" */, 33, _text + 227768 /* "#1" */, 2, &i, txt, 80);
-                _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
+                _SpiceLib.REPMI(__text + 528384 /* "ZZSEPQ Sphere/Point #1, ABCORR #2" */, 33, __text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMC(txt, 80, __text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
-                sep = _SpiceLib.ZZSEPQ(&et, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada, &radb, Arg(&_i3, 10), abcorr, 25, _text /* "J2000" */, 5);
+                sep = _SpiceLib.ZZSEPQ(&et, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada, &radb, Arg(&__i3, 10), abcorr, 25, __text /* "J2000" */, 5);
 
-                _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posa, &lt);
-                _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posb, &lt);
+                _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posa, &lt);
+                _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posb, &lt);
 
                 hanga = Math.Asin(rada / _SpiceLib.VNORM(posa));
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(__text + 528336 /* "ZZSEPQ" */, 6, &sep, __text + 3432 /* "~" */, 1, &theta, Arg(&__d1, vtight), ok);
 
                 et = et + 60.0;
             }
@@ -598,20 +598,20 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528424 /* "ZZSEPQ Point/Point #1, ABCORR #2" */, 32, _text + 227768 /* "#1" */, 2, &i, txt, 80);
-                _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
+                _SpiceLib.REPMI(__text + 528424 /* "ZZSEPQ Point/Point #1, ABCORR #2" */, 32, __text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMC(txt, 80, __text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
-                sep = _SpiceLib.ZZSEPQ(&et, Arg(&_i1, 1000), Arg(&_i2, 2000), &rada, &radb, Arg(&_i3, 10), abcorr, 25, _text /* "J2000" */, 5);
+                sep = _SpiceLib.ZZSEPQ(&et, Arg(&__i1, 1000), Arg(&__i2, 2000), &rada, &radb, Arg(&__i3, 10), abcorr, 25, __text /* "J2000" */, 5);
 
-                _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posa, &lt);
-                _SpiceLib.SPKPOS(_text + 179448 /* "BETA" */, 4, &et, _text /* "J2000" */, 5, abcorr, 25, _text + 138264 /* "SUN" */, 3, posb, &lt);
+                _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posa, &lt);
+                _SpiceLib.SPKPOS(__text + 179448 /* "BETA" */, 4, &et, __text /* "J2000" */, 5, abcorr, 25, __text + 138264 /* "SUN" */, 3, posb, &lt);
 
                 hanga = Math.Asin(rada / _SpiceLib.VNORM(posa));
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(__text + 528336 /* "ZZSEPQ" */, 6, &sep, __text + 3432 /* "~" */, 1, &theta, Arg(&__d1, vtight), ok);
 
                 et = et + 60.0;
             }
@@ -620,15 +620,15 @@ public unsafe partial class TSpiceMain
         //
         // Case N
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 225912 /* PCK1 = "nat.pck" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -639,14 +639,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFSPU_scoped(int* ok)
     {
         // F_ZZGFSPU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZGFSPU_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

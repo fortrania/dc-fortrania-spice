@@ -203,7 +203,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int maxptr = 0;
 
         //
@@ -215,7 +215,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 54368 /* "SBINIT_1" */, 8);
+            _SpiceLib.CHKIN(__text + 54368 /* "SBINIT_1" */, 8);
         }
 
         //
@@ -227,7 +227,7 @@ public unsafe partial class Support
 
         if (*psize < maxptr)
         {
-            _SpiceLib.SIGERR(_text + 54384 /* "SPICE(SBINSUFPTRSIZE)" */, 21);
+            _SpiceLib.SIGERR(__text + 54384 /* "SPICE(SBINSUFPTRSIZE)" */, 21);
         }
         else
         {
@@ -235,7 +235,7 @@ public unsafe partial class Support
             LBINIT_1(&maxptr, vdim, ptrs, buffer, buffer_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 54368 /* "SBINIT_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 54368 /* "SBINIT_1" */, 8);
         return;
     }
 }

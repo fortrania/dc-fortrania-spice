@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETDEL()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        byte* delim = _state + 0;
+        byte* __state = _stateMemory.Allocate(8);
+        byte* delim = __state + 0;
         *delim = (byte)';';
-        _state_GETDEL = _state;
-        return _state;
+        _state_GETDEL = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -75,24 +75,24 @@ public unsafe partial class Support
         // should consider another career.
         //
 
-        byte* _state = _state_GETDEL;
-        if (_state == null)
+        byte* __state = _state_GETDEL;
+        if (__state == null)
         {
-            _state = _load_GETDEL();
+            __state = _load_GETDEL();
         }
-        byte* delim = _state + 0;
+        byte* delim = __state + 0;
         *letter = *delim;
         return;
     }
 
     public void SETDEL(byte* letter, int letter_len)
     {
-        byte* _state = _state_GETDEL;
-        if (_state == null)
+        byte* __state = _state_GETDEL;
+        if (__state == null)
         {
-            _state = _load_GETDEL();
+            __state = _load_GETDEL();
         }
-        byte* delim = _state + 0;
+        byte* delim = __state + 0;
         *delim = *letter;
         return;
     }

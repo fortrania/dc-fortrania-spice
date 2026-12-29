@@ -168,7 +168,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
         int exists = 0;
         int opened = 0;
@@ -182,17 +182,17 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 60072 /* "FN2LUN" */, 6);
+            CHKIN(__text + 60072 /* "FN2LUN" */, 6);
         }
 
         //
         // First we test to see if the filename is blank.
         //
-        if (IsEqual(filnam, filnam_len, _text + 488 /* " " */, 1))
+        if (IsEqual(filnam, filnam_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 60080 /* "The filename is blank." */, 22);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            CHKOUT(_text + 60072 /* "FN2LUN" */, 6);
+            SETMSG(__text + 60080 /* "The filename is blank." */, 22);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            CHKOUT(__text + 60072 /* "FN2LUN" */, 6);
             return;
         }
 
@@ -203,11 +203,11 @@ public unsafe partial class SpiceLib
 
         if (iostat != 0)
         {
-            SETMSG(_text + 60104 /* "INQUIRE error on file '#'. The value of IOSTAT is: #." */, 53);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            CHKOUT(_text + 60072 /* "FN2LUN" */, 6);
+            SETMSG(__text + 60104 /* "INQUIRE error on file '#'. The value of IOSTAT is: #." */, 53);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            CHKOUT(__text + 60072 /* "FN2LUN" */, 6);
             return;
         }
 
@@ -218,10 +218,10 @@ public unsafe partial class SpiceLib
         //
         if (!(exists != 0))
         {
-            SETMSG(_text + 60160 /* "No file with the name '#' was found." */, 36);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            SIGERR(_text + 60200 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
-            CHKOUT(_text + 60072 /* "FN2LUN" */, 6);
+            SETMSG(__text + 60160 /* "No file with the name '#' was found." */, 36);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            SIGERR(__text + 60200 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
+            CHKOUT(__text + 60072 /* "FN2LUN" */, 6);
             return;
         }
 
@@ -231,14 +231,14 @@ public unsafe partial class SpiceLib
         //
         if (!(opened != 0))
         {
-            SETMSG(_text + 60224 /* "There was not an open file associated with the filename '#'." */, 60);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            SIGERR(_text + 60288 /* "SPICE(FILENOTOPEN)" */, 18);
-            CHKOUT(_text + 60072 /* "FN2LUN" */, 6);
+            SETMSG(__text + 60224 /* "There was not an open file associated with the filename '#'." */, 60);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            SIGERR(__text + 60288 /* "SPICE(FILENOTOPEN)" */, 18);
+            CHKOUT(__text + 60072 /* "FN2LUN" */, 6);
             return;
         }
 
-        CHKOUT(_text + 60072 /* "FN2LUN" */, 6);
+        CHKOUT(__text + 60072 /* "FN2LUN" */, 6);
         return;
     }
 }

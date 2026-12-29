@@ -33,12 +33,12 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPAB2T()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(888);
-        byte* messag = _state + 400;
-        Assign(messag, 255, _text + 1232 /* "Converting from binary file to transfer file." */, 45);
-        _state_SPAB2T = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(888);
+        byte* messag = __state + 400;
+        Assign(messag, 255, __text + 1232 /* "Converting from binary file to transfer file." */, 45);
+        _state_SPAB2T = __state;
+        return __state;
     }
 
     // $Procedure      SPAB2T ( SPACIT, convert binary to transfer )
@@ -195,26 +195,26 @@ public unsafe partial class SpacitMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int stdout = 6;
-        byte* _state = _state_SPAB2T;
-        if (_state == null)
+        byte* __state = _state_SPAB2T;
+        if (__state == null)
         {
-            _state = _load_SPAB2T();
+            __state = _load_SPAB2T();
         }
-        byte* arch = _state + 0;
-        byte* binfnm = _state + 8;
-        byte* bfstat = _state + 138;
-        byte* line = _state + 144;
-        byte* messag = _state + 400;
-        byte* prmpt = _state + 656;
-        byte* xfrfnm = _state + 736;
-        byte* xfstat = _state + 864;
-        byte* type = _state + 868;
-        int* handle = (int*)(_state + 872);
-        int* xfrlun = (int*)(_state + 876);
-        int* fileok = (int*)(_state + 880);
-        int _i1 = 0;
+        byte* arch = __state + 0;
+        byte* binfnm = __state + 8;
+        byte* bfstat = __state + 138;
+        byte* line = __state + 144;
+        byte* messag = __state + 400;
+        byte* prmpt = __state + 656;
+        byte* xfrfnm = __state + 736;
+        byte* xfstat = __state + 864;
+        byte* type = __state + 868;
+        int* handle = (int*)(__state + 872);
+        int* xfrlun = (int*)(__state + 876);
+        int* fileok = (int*)(__state + 880);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int logfil_value = *logfil;
 
@@ -227,23 +227,23 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1280 /* "SPAB2T" */, 6);
+            _SpiceLib.CHKIN(__text + 1280 /* "SPAB2T" */, 6);
         }
 
         //
         //
         //
-        Assign(bfstat, 3, _text + 1288 /* "OLD" */, 3);
-        Assign(xfstat, 3, _text + 1296 /* "NEW" */, 3);
+        Assign(bfstat, 3, __text + 1288 /* "OLD" */, 3);
+        Assign(xfstat, 3, __text + 1296 /* "NEW" */, 3);
 
         *fileok = 0;
-        Assign(prmpt, 80, _text + 1304 /* "   Binary file  : " */, 18);
+        Assign(prmpt, 80, __text + 1304 /* "   Binary file  : " */, 18);
 
         _Support.GETFNM_1(prmpt, 80, bfstat, 3, binfnm, 128, fileok);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 1280 /* "SPAB2T" */, 6);
+            _SpiceLib.CHKOUT(__text + 1280 /* "SPAB2T" */, 6);
             return;
         }
 
@@ -251,69 +251,69 @@ public unsafe partial class SpacitMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 1280 /* "SPAB2T" */, 6);
+            _SpiceLib.CHKOUT(__text + 1280 /* "SPAB2T" */, 6);
             return;
         }
 
-        if ((IsEqual(arch, 3, _text + 1328 /* "?" */, 1)) || (IsEqual(type, 4, _text + 1328 /* "?" */, 1)))
+        if ((IsEqual(arch, 3, __text + 1328 /* "?" */, 1)) || (IsEqual(type, 4, __text + 1328 /* "?" */, 1)))
         {
-            _SpiceLib.SETMSG(_text + 1336 /* "The architecture and type of the file '#' could not be determined." */, 66);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, binfnm, 128);
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(BADFILEFORMAT)" */, 20);
-            _SpiceLib.CHKOUT(_text + 1280 /* "SPAB2T" */, 6);
+            _SpiceLib.SETMSG(__text + 1336 /* "The architecture and type of the file '#' could not be determined." */, 66);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, binfnm, 128);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(BADFILEFORMAT)" */, 20);
+            _SpiceLib.CHKOUT(__text + 1280 /* "SPAB2T" */, 6);
             return;
         }
-        else if ((!IsEqual(arch, 3, _text + 1432 /* "DAF" */, 3)) && (!IsEqual(arch, 3, _text + 1440 /* "DAS" */, 3)))
+        else if ((!IsEqual(arch, 3, __text + 1432 /* "DAF" */, 3)) && (!IsEqual(arch, 3, __text + 1440 /* "DAS" */, 3)))
         {
-            _SpiceLib.SETMSG(_text + 1448 /* "The file '#' was not a binary SPICE file. In order to convert a file it must be a binary CK, EK, PCK, or SPK file." */, 114);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, binfnm, 128);
-            _SpiceLib.SIGERR(_text + 1568 /* "SPICE(IMPROPERFILE)" */, 19);
-            _SpiceLib.CHKOUT(_text + 1280 /* "SPAB2T" */, 6);
+            _SpiceLib.SETMSG(__text + 1448 /* "The file '#' was not a binary SPICE file. In order to convert a file it must be a binary CK, EK, PCK, or SPK file." */, 114);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, binfnm, 128);
+            _SpiceLib.SIGERR(__text + 1568 /* "SPICE(IMPROPERFILE)" */, 19);
+            _SpiceLib.CHKOUT(__text + 1280 /* "SPAB2T" */, 6);
             return;
         }
 
         *fileok = 0;
-        Assign(prmpt, 80, _text + 1592 /* "   Transfer file: " */, 18);
+        Assign(prmpt, 80, __text + 1592 /* "   Transfer file: " */, 18);
 
         _Support.GETFNM_1(prmpt, 80, xfstat, 3, xfrfnm, 128, fileok);
 
         if (!(*fileok != 0))
         {
-            _SpiceLib.CHKOUT(_text + 1280 /* "SPAB2T" */, 6);
+            _SpiceLib.CHKOUT(__text + 1280 /* "SPAB2T" */, 6);
             return;
         }
 
-        Assign(line, 255, _text + 1616 /* "   #" */, 4);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, messag, 255, line, 255);
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+        Assign(line, 255, __text + 1616 /* "   #" */, 4);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, messag, 255, line, 255);
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             _SpiceLib.WRITLN(line, 255, loglun);
         }
 
-        Assign(line, 255, _text + 1624 /* "   Converting Binary File: #" */, 28);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, binfnm, 128, line, 255);
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+        Assign(line, 255, __text + 1624 /* "   Converting Binary File: #" */, 28);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, binfnm, 128, line, 255);
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             _SpiceLib.WRITLN(line, 255, loglun);
         }
 
-        Assign(line, 255, _text + 1656 /* "   To Transfer File      : #" */, 28);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, xfrfnm, 128, line, 255);
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        Assign(line, 255, __text + 1656 /* "   To Transfer File      : #" */, 28);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, xfrfnm, 128, line, 255);
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
             _SpiceLib.WRITLN(line, 255, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
-        _SpiceLib.WRITLN(_text + 1688 /* "   Please wait..." */, 17, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(__text + 1688 /* "   Please wait..." */, 17, Arg(&__i1, stdout));
 
         _Support.CONVBT(binfnm, 128, xfrfnm, 128);
 
@@ -321,7 +321,7 @@ public unsafe partial class SpacitMain
         {
             _SpiceLib.RESET();
 
-            if (IsEqual(arch, 3, _text + 1432 /* "DAF" */, 3))
+            if (IsEqual(arch, 3, __text + 1432 /* "DAF" */, 3))
             {
                 _SpiceLib.DAFFNH(binfnm, 128, handle);
                 _SpiceLib.DAFCLS(handle);
@@ -342,23 +342,23 @@ public unsafe partial class SpacitMain
                 _SpiceLib.DELFIL(xfrfnm, 128);
             }
 
-            _SpiceLib.CHKOUT(_text + 1280 /* "SPAB2T" */, 6);
+            _SpiceLib.CHKOUT(__text + 1280 /* "SPAB2T" */, 6);
             return;
         }
 
-        Assign(line, 255, _text + 1712 /* "   Transfer file '#' created." */, 29);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, xfrfnm, 128, line, 255);
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        Assign(line, 255, __text + 1712 /* "   Transfer file '#' created." */, 29);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, xfrfnm, 128, line, 255);
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             _SpiceLib.WRITLN(line, 255, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
-        _SpiceLib.CHKOUT(_text + 1280 /* "SPAB2T" */, 6);
+        _SpiceLib.CHKOUT(__text + 1280 /* "SPAB2T" */, 6);
         return;
     }
 }

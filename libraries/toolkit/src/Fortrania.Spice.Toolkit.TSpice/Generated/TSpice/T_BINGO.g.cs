@@ -197,20 +197,20 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recl = 1024;
         const int daf = 1;
         const int das = 2;
-        byte* _locals = _region.Start + 28584;
+        byte* __locals = _region.Start + 28584;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[280];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[280];
+            __locals = __onStack;
         }
-        byte* arch = _locals;
-        byte* fname = _locals + 8;
-        byte* idword = _locals + 263;
-        byte* type = _locals + 271;
+        byte* arch = __locals;
+        byte* fname = __locals + 8;
+        byte* idword = __locals + 263;
+        byte* type = __locals + 271;
         int handle = 0;
         int iamh = 0;
         int iarc = 0;
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 628192 /* "T_BINGO" */, 7);
+        _SpiceLib.CHKIN(__text + 628192 /* "T_BINGO" */, 7);
 
         //
         // First things first, check to see if the handle manager has
@@ -237,11 +237,11 @@ public unsafe partial class TSpiceMain
 
         if (found != 0)
         {
-            _SpiceLib.SETMSG(_text + 628200 /* "Can not create file, '#'.  It is currently loaded and associated with handle, #.  This routine may only create files not currently loaded." */, 138);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, oname, oname_len);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &handle);
-            _SpiceLib.SIGERR(_text + 628344 /* "SPICE(CANTCREATEFILE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
+            _SpiceLib.SETMSG(__text + 628200 /* "Can not create file, '#'.  It is currently loaded and associated with handle, #.  This routine may only create files not currently loaded." */, 138);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, oname, oname_len);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &handle);
+            _SpiceLib.SIGERR(__text + 628344 /* "SPICE(CANTCREATEFILE)" */, 21);
+            _SpiceLib.CHKOUT(__text + 628192 /* "T_BINGO" */, 7);
             return;
         }
 
@@ -270,35 +270,35 @@ public unsafe partial class TSpiceMain
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 628368 /* "Unable to open file, '#'. IOSTAT = #." */, 37);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, iname, iname_len);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
+                _SpiceLib.SETMSG(__text + 628368 /* "Unable to open file, '#'. IOSTAT = #." */, 37);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, iname, iname_len);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
+                _SpiceLib.CHKOUT(__text + 628192 /* "T_BINGO" */, 7);
                 return;
             }
 
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.T_BINGO.Value, unit, record: 1);
-            _reader1.Read(idword, 8, 1);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.T_BINGO.Value, unit, record: 1);
+            __reader1.Read(idword, 8, 1);
+            iostat = __reader1.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 628432 /* "Unable to read ID word from file, '#'.  IOSTAT = #." */, 51);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, iname, iname_len);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 628488 /* "SPICE(FILEREADFAILED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
+                _SpiceLib.SETMSG(__text + 628432 /* "Unable to read ID word from file, '#'.  IOSTAT = #." */, 51);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, iname, iname_len);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 628488 /* "SPICE(FILEREADFAILED)" */, 21);
+                _SpiceLib.CHKOUT(__text + 628192 /* "T_BINGO" */, 7);
                 return;
             }
 
             _SpiceLib.IDW2AT(idword, 8, arch, 8, type, 8);
 
-            if (_SpiceLib.EQSTR(arch, 8, _text + 114992 /* "DAF" */, 3))
+            if (_SpiceLib.EQSTR(arch, 8, __text + 114992 /* "DAF" */, 3))
             {
                 iarc = daf;
             }
-            else if (_SpiceLib.EQSTR(arch, 8, _text + 103696 /* "DAS" */, 3))
+            else if (_SpiceLib.EQSTR(arch, 8, __text + 103696 /* "DAS" */, 3))
             {
                 iarc = das;
             }
@@ -323,13 +323,13 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 628512 /* "The architecture of file, '#', is unknown.  No conversion possible." */, 67);
-            _SpiceLib.SIGERR(_text + 628584 /* "SPICE(UNKNOWNARCH)" */, 18);
-            _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
+            _SpiceLib.SETMSG(__text + 628512 /* "The architecture of file, '#', is unknown.  No conversion possible." */, 67);
+            _SpiceLib.SIGERR(__text + 628584 /* "SPICE(UNKNOWNARCH)" */, 18);
+            _SpiceLib.CHKOUT(__text + 628192 /* "T_BINGO" */, 7);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
+        _SpiceLib.CHKOUT(__text + 628192 /* "T_BINGO" */, 7);
         return;
     }
 
@@ -337,14 +337,14 @@ public unsafe partial class TSpiceMain
     private void _T_BINGO_scoped(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
         // T_BINGO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _T_BINGO_core(iname, iname_len, oname, oname_len, obff);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

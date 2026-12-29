@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRYTREC()
     {
-        byte* _state = _stateMemory.Allocate(280);
-        int* next = (int*)(_state + 244);
+        byte* __state = _stateMemory.Allocate(280);
+        int* next = (int*)(__state + 244);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
-        _state_F_ZZRYTREC = _state;
-        return _state;
+        _state_F_ZZRYTREC = __state;
+        return __state;
     }
 
     // $Procedure F_ZZRYTREC ( ZZRYTREC tests )
@@ -160,40 +160,40 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_ZZRYTREC;
-        if (_state == null)
+        byte* __state = _state_F_ZZRYTREC;
+        if (__state == null)
         {
-            _state = _load_F_ZZRYTREC();
+            __state = _load_F_ZZRYTREC();
         }
-        double* bounds = (double*)(_state + 0);
-        double* d = (double*)(_state + 48);
-        double* delta = (double*)(_state + 72);
-        double* h = (double*)(_state + 80);
-        double* l = (double*)(_state + 88);
-        double* margin = (double*)(_state + 96);
-        double* raydir = (double*)(_state + 104);
-        double* tol = (double*)(_state + 128);
-        double* vertex = (double*)(_state + 136);
-        double* w = (double*)(_state + 160);
-        double* xpt = (double*)(_state + 168);
-        double* xxpt = (double*)(_state + 192);
-        int* c1 = (int*)(_state + 216);
-        int* c2 = (int*)(_state + 220);
-        int* f = (int*)(_state + 224);
-        int* i = (int*)(_state + 228);
-        int* j = (int*)(_state + 232);
-        int* k = (int*)(_state + 236);
-        int* m = (int*)(_state + 240);
-        int* next = (int*)(_state + 244);
-        int* nxpts = (int*)(_state + 256);
-        int* p = (int*)(_state + 260);
-        int* perpco = (int*)(_state + 264);
-        int* s = (int*)(_state + 272);
-        int* xnxpts = (int*)(_state + 276);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* bounds = (double*)(__state + 0);
+        double* d = (double*)(__state + 48);
+        double* delta = (double*)(__state + 72);
+        double* h = (double*)(__state + 80);
+        double* l = (double*)(__state + 88);
+        double* margin = (double*)(__state + 96);
+        double* raydir = (double*)(__state + 104);
+        double* tol = (double*)(__state + 128);
+        double* vertex = (double*)(__state + 136);
+        double* w = (double*)(__state + 160);
+        double* xpt = (double*)(__state + 168);
+        double* xxpt = (double*)(__state + 192);
+        int* c1 = (int*)(__state + 216);
+        int* c2 = (int*)(__state + 220);
+        int* f = (int*)(__state + 224);
+        int* i = (int*)(__state + 228);
+        int* j = (int*)(__state + 232);
+        int* k = (int*)(__state + 236);
+        int* m = (int*)(__state + 240);
+        int* next = (int*)(__state + 244);
+        int* nxpts = (int*)(__state + 256);
+        int* p = (int*)(__state + 260);
+        int* perpco = (int*)(__state + 264);
+        int* s = (int*)(__state + 272);
+        int* xnxpts = (int*)(__state + 276);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double margin_value = *margin;
@@ -221,7 +221,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TOPEN(_text + 581064 /* "F_ZZRYTREC" */, 10);
+        _TestUtil.TOPEN(__text + 581064 /* "F_ZZRYTREC" */, 10);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581080 /* "Hit case. Zero MARGIN." */, 22);
+        _TestUtil.TCASE(__text + 581080 /* "Hit case. Zero MARGIN." */, 22);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -312,7 +312,7 @@ public unsafe partial class TSpiceMain
             {
                 m_value = 2 * j_value - 3;
 
-                _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
 
                 vertex[i_value - 1] = 2 * m_value * d[i_value - 1];
 
@@ -332,7 +332,7 @@ public unsafe partial class TSpiceMain
                 *m = m_value;
                 *p = p_value;
                 *s = s_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 margin_value = *margin;
                 c1_value = *c1;
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
                 *m = m_value;
                 *p = p_value;
                 *s = s_value;
-                _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
                 delta_value = *delta;
                 margin_value = *margin;
                 c1_value = *c1;
@@ -377,7 +377,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Create the expected intercept point.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, 3), xxpt);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), xxpt);
                 xxpt[i_value - 1] = m_value * d[i_value - 1] / 2;
 
                 *tol = vtight;
@@ -393,7 +393,7 @@ public unsafe partial class TSpiceMain
                 *m = m_value;
                 *p = p_value;
                 *s = s_value;
-                _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                 delta_value = *delta;
                 margin_value = *margin;
                 c1_value = *c1;
@@ -422,7 +422,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581104 /* "Miss case. Zero MARGIN." */, 23);
+        _TestUtil.TCASE(__text + 581104 /* "Miss case. Zero MARGIN." */, 23);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -469,13 +469,13 @@ public unsafe partial class TSpiceMain
                         //
                         s_value = 2 * p_value - 3;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
 
                         vertex[i_value - 1] = 2 * f_value * d[i_value - 1];
                         vertex[c1_value - 1] = s_value * ((d[c1_value - 1] / 2) + delta_value);
                         vertex[c2_value - 1] = 0.0;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
                         raydir[i_value - 1] = -f_value;
 
@@ -495,7 +495,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -524,7 +524,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+                        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -571,7 +571,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581128 /* "Hit case. Positive MARGIN." */, 26);
+        _TestUtil.TCASE(__text + 581128 /* "Hit case. Positive MARGIN." */, 26);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -621,13 +621,13 @@ public unsafe partial class TSpiceMain
                         //
                         s_value = 2 * p_value - 3;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
 
                         vertex[i_value - 1] = 2 * f_value * d[i_value - 1];
                         vertex[c1_value - 1] = s_value * ((d[c1_value - 1] / 2) + delta_value);
                         vertex[c2_value - 1] = 0.0;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
                         raydir[i_value - 1] = -f_value;
 
@@ -645,7 +645,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -674,7 +674,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+                        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -690,7 +690,7 @@ public unsafe partial class TSpiceMain
                         //
                         // Create the expected intercept point.
                         //
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), xxpt);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), xxpt);
 
                         xxpt[i_value - 1] = f_value * ((d[i_value - 1] / 2) + (margin_value * d[i_value - 1]));
                         xxpt[c1_value - 1] = vertex[c1_value - 1];
@@ -709,7 +709,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -756,7 +756,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581160 /* "Miss case. Positive MARGIN." */, 27);
+        _TestUtil.TCASE(__text + 581160 /* "Miss case. Positive MARGIN." */, 27);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -805,13 +805,13 @@ public unsafe partial class TSpiceMain
                         //
                         s_value = 2 * p_value - 3;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
 
                         vertex[i_value - 1] = 2 * f_value * d[i_value - 1];
                         vertex[c1_value - 1] = s_value * ((d[c1_value - 1] / 2) + delta_value);
                         vertex[c2_value - 1] = 0.0;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
                         raydir[i_value - 1] = -f_value;
 
@@ -829,7 +829,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -858,7 +858,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+                        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -911,7 +911,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581192 /* "Vertex inside element. Positive MARGIN." */, 39);
+        _TestUtil.TCASE(__text + 581192 /* "Vertex inside element. Positive MARGIN." */, 39);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -964,13 +964,13 @@ public unsafe partial class TSpiceMain
                         //
                         s_value = 2 * p_value - 3;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
 
                         vertex[i_value - 1] = (d[i_value - 1] / 2) * delta_value;
                         vertex[c1_value - 1] = s_value * ((d[c1_value - 1] / 2) + delta_value);
                         vertex[c2_value - 1] = 0.0;
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
                         raydir[i_value - 1] = -f_value;
 
@@ -988,7 +988,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -1017,7 +1017,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+                        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -1046,7 +1046,7 @@ public unsafe partial class TSpiceMain
                         *m = m_value;
                         *p = p_value;
                         *s = s_value;
-                        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 1192 /* "=" */, 1, xxpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+                        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 1192 /* "=" */, 1, xxpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
                         delta_value = *delta;
                         margin_value = *margin;
                         c1_value = *c1;
@@ -1099,7 +1099,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581232 /* "Bounds out of order." */, 20);
+        _TestUtil.TCASE(__text + 581232 /* "Bounds out of order." */, 20);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -1125,7 +1125,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.SWAPD(&bounds[i_value * 2 - 2], &bounds[i_value * 2 - 1]);
 
-            _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+            _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
             vertex[i_value - 1] = 2 * d[i_value - 1];
 
             _SpiceLib.VMINUS(vertex, raydir);
@@ -1144,7 +1144,7 @@ public unsafe partial class TSpiceMain
             *m = m_value;
             *p = p_value;
             *s = s_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 581256 /* "SPICE(BADCOORDBOUNDS)" */, 21, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 581256 /* "SPICE(BADCOORDBOUNDS)" */, 21, ok);
             delta_value = *delta;
             margin_value = *margin;
             c1_value = *c1;

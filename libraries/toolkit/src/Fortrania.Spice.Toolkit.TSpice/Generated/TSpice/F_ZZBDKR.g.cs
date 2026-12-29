@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZBDKR()
     {
-        byte* _state = _stateMemory.Allocate(2099928);
-        _state_F_ZZBDKR = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2099928);
+        _state_F_ZZBDKR = __state;
+        return __state;
     }
 
     // $Procedure F_ZZBDKR ( Body Kernel Pool Initialization Test Family )
@@ -163,44 +163,44 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nroom = 14983;
         const int tkbase = 10000;
         const int maxval = 5;
-        byte* _state = _state_F_ZZBDKR;
-        if (_state == null)
+        byte* __state = _state_F_ZZBDKR;
+        if (__state == null)
         {
-            _state = _load_F_ZZBDKR();
+            __state = _load_F_ZZBDKR();
         }
-        byte* buffer = _state + 0;
-        int* nvals = (int*)(_state + 1600);
-        byte* kernam = _state + 1608;
-        byte* kernor = _state + 541000;
-        int* kercod = (int*)(_state + 1080388);
-        int* kersiz = (int*)(_state + 1140320);
-        int* extker = (int*)(_state + 1140324);
-        int* bnmlst = (int*)(_state + 1140328);
-        int* bnmpol = (int*)(_state + 1200260);
-        byte* bnmnms = _state + 1260216;
-        int* bnmidx = (int*)(_state + 1799604);
-        int* bidlst = (int*)(_state + 1859536);
-        int* bidpol = (int*)(_state + 1919468);
-        int* bidids = (int*)(_state + 1979424);
-        int* bididx = (int*)(_state + 2039356);
-        byte* names = _state + 2099288;
-        byte* nornam = _state + 2099472;
-        int* codes = (int*)(_state + 2099652);
-        int* namfnd = (int*)(_state + 2099672);
-        int* codfnd = (int*)(_state + 2099692);
-        int* namidx = (int*)(_state + 2099712);
-        int* codidx = (int*)(_state + 2099732);
-        int* i = (int*)(_state + 2099752);
-        int* j = (int*)(_state + 2099756);
-        byte* title = _state + 2099760;
-        byte* line = _state + 2099840;
-        int* @case = (int*)(_state + 2099920);
-        int* found = (int*)(_state + 2099924);
-        int _i1 = 0;
+        byte* buffer = __state + 0;
+        int* nvals = (int*)(__state + 1600);
+        byte* kernam = __state + 1608;
+        byte* kernor = __state + 541000;
+        int* kercod = (int*)(__state + 1080388);
+        int* kersiz = (int*)(__state + 1140320);
+        int* extker = (int*)(__state + 1140324);
+        int* bnmlst = (int*)(__state + 1140328);
+        int* bnmpol = (int*)(__state + 1200260);
+        byte* bnmnms = __state + 1260216;
+        int* bnmidx = (int*)(__state + 1799604);
+        int* bidlst = (int*)(__state + 1859536);
+        int* bidpol = (int*)(__state + 1919468);
+        int* bidids = (int*)(__state + 1979424);
+        int* bididx = (int*)(__state + 2039356);
+        byte* names = __state + 2099288;
+        byte* nornam = __state + 2099472;
+        int* codes = (int*)(__state + 2099652);
+        int* namfnd = (int*)(__state + 2099672);
+        int* codfnd = (int*)(__state + 2099692);
+        int* namidx = (int*)(__state + 2099712);
+        int* codidx = (int*)(__state + 2099732);
+        int* i = (int*)(__state + 2099752);
+        int* j = (int*)(__state + 2099756);
+        byte* title = __state + 2099760;
+        byte* line = __state + 2099840;
+        int* @case = (int*)(__state + 2099920);
+        int* found = (int*)(__state + 2099924);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nvals_value = *nvals;
         int @case_value = *@case;
@@ -210,7 +210,7 @@ public unsafe partial class TSpiceMain
         //
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.TOPEN(_text + 472968 /* "F_ZZBDKR" */, 8);
+        _TestUtil.TOPEN(__text + 472968 /* "F_ZZBDKR" */, 8);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -219,7 +219,7 @@ public unsafe partial class TSpiceMain
         //
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.TCASE(_text + 472984 /* "SPICE(MISSINGKPV) exception" */, 27);
+        _TestUtil.TCASE(__text + 472984 /* "SPICE(MISSINGKPV) exception" */, 27);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -233,26 +233,26 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         //
         // Now load up NAIF_BODY_CODE and call ZZBODKER.
         //
-        Assign(buffer, 80, _text + 473016 /* "NAIF_BODY_CODE = 1000" */, 21);
+        Assign(buffer, 80, __text + 473016 /* "NAIF_BODY_CODE = 1000" */, 21);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 1));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 1));
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -262,13 +262,13 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 473040 /* "SPICE(MISSINGKPV)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 473040 /* "SPICE(MISSINGKPV)" */, 17, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -277,13 +277,13 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.CLPOOL();
 
-        Assign(buffer, 80, _text + 473064 /* "NAIF_BODY_NAME = 'TEST_BODY_ZZBODKER'" */, 37);
+        Assign(buffer, 80, __text + 473064 /* "NAIF_BODY_NAME = 'TEST_BODY_ZZBODKER'" */, 37);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 1));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 1));
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -293,13 +293,13 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 473040 /* "SPICE(MISSINGKPV)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 473040 /* "SPICE(MISSINGKPV)" */, 17, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -313,7 +313,7 @@ public unsafe partial class TSpiceMain
         //
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.TCASE(_text + 473104 /* "SPICE(KERVARTOOBIG) exception" */, 29);
+        _TestUtil.TCASE(__text + 473104 /* "SPICE(KERVARTOOBIG) exception" */, 29);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -323,24 +323,24 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nroom; *i += 1)
         {
-            Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-            Assign(buffer + 1 * 80, 80, _text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
+            Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+            Assign(buffer + 1 * 80, 80, __text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
 
-            _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer, 80);
-            _SpiceLib.REPMI(buffer + 1 * 80, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer + 1 * 80, 80);
+            _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer, 80);
+            _SpiceLib.REPMI(buffer + 1 * 80, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer + 1 * 80, 80);
 
-            _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+            _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
         }
 
-        Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+        Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
 
-        _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + nroom + 1), buffer, 80);
+        _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + nroom + 1), buffer, 80);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 1));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 1));
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -353,13 +353,13 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -371,30 +371,30 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= nroom; *i += 1)
         {
-            Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-            Assign(buffer + 1 * 80, 80, _text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
+            Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+            Assign(buffer + 1 * 80, 80, __text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
 
-            _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer, 80);
-            _SpiceLib.REPMI(buffer + 1 * 80, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer + 1 * 80, 80);
+            _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer, 80);
+            _SpiceLib.REPMI(buffer + 1 * 80, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer + 1 * 80, 80);
 
-            _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+            _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             @case_value = *@case;
         }
 
-        Assign(buffer, 80, _text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
+        Assign(buffer, 80, __text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
 
-        _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + nroom + 1), buffer, 80);
+        _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + nroom + 1), buffer, 80);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 1));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 1));
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -407,13 +407,13 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -425,17 +425,17 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= nroom + 1; *i += 1)
         {
-            Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-            Assign(buffer + 1 * 80, 80, _text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
+            Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+            Assign(buffer + 1 * 80, 80, __text + 473136 /* "NAIF_BODY_NAME += 'NAME_#'" */, 26);
 
-            _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer, 80);
-            _SpiceLib.REPMI(buffer + 1 * 80, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, tkbase + *i), buffer + 1 * 80, 80);
+            _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer, 80);
+            _SpiceLib.REPMI(buffer + 1 * 80, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, tkbase + *i), buffer + 1 * 80, 80);
 
-            _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+            _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             @case_value = *@case;
         }
@@ -449,13 +449,13 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 10392 /* "SPICE(KERVARTOOBIG)" */, 19, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -466,7 +466,7 @@ public unsafe partial class TSpiceMain
         //
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.TCASE(_text + 473168 /* "SPICE(BADDIMENSIONS) exception" */, 30);
+        _TestUtil.TCASE(__text + 473168 /* "SPICE(BADDIMENSIONS) exception" */, 30);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -474,15 +474,15 @@ public unsafe partial class TSpiceMain
         // To hit this, we have to have mismatched kernel pool
         // arrays with cardinality less than NROOM.
         //
-        Assign(buffer, 80, _text + 473200 /* "NAIF_BODY_CODE += 10001" */, 23);
-        Assign(buffer + 1 * 80, 80, _text + 473224 /* "NAIF_BODY_NAME += 'TEST_BODY_ZZBODKER'" */, 38);
-        Assign(buffer + 2 * 80, 80, _text + 473264 /* "NAIF_BODY_CODE += 10002" */, 23);
+        Assign(buffer, 80, __text + 473200 /* "NAIF_BODY_CODE += 10001" */, 23);
+        Assign(buffer + 1 * 80, 80, __text + 473224 /* "NAIF_BODY_NAME += 'TEST_BODY_ZZBODKER'" */, 38);
+        Assign(buffer + 2 * 80, 80, __text + 473264 /* "NAIF_BODY_CODE += 10002" */, 23);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 3));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 3));
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -495,13 +495,13 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
         //
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.TCASE(_text + 473288 /* "SPICE(BLANKNAMEASSIGNED) exception" */, 34);
+        _TestUtil.TCASE(__text + 473288 /* "SPICE(BLANKNAMEASSIGNED) exception" */, 34);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -520,14 +520,14 @@ public unsafe partial class TSpiceMain
         // To hit this exception, we need only assign a blank name
         // to a code.
         //
-        Assign(buffer, 80, _text + 473328 /* "NAIF_BODY_CODE += 1000" */, 22);
-        Assign(buffer + 1 * 80, 80, _text + 473352 /* "NAIF_BODY_NAME += ' '" */, 21);
+        Assign(buffer, 80, __text + 473328 /* "NAIF_BODY_CODE += 1000" */, 22);
+        Assign(buffer + 1 * 80, 80, __text + 473352 /* "NAIF_BODY_NAME += ' '" */, 21);
 
-        _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+        _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -540,13 +540,13 @@ public unsafe partial class TSpiceMain
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369304 /* "SPICE(BLANKNAMEASSIGNED)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 369304 /* "SPICE(BLANKNAMEASSIGNED)" */, 24, ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
         *nvals = nvals_value;
         *@case = @case_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         nvals_value = *nvals;
         @case_value = *@case;
 
@@ -568,24 +568,24 @@ public unsafe partial class TSpiceMain
                 codfnd[*i - 1] = 1;
             }
 
-            _SpiceLib.CLEARC(Arg(&_i1, maxval), names, 36);
-            _SpiceLib.CLEARC(Arg(&_i1, maxval), nornam, 36);
-            _SpiceLib.CLEARI(Arg(&_i1, maxval), codes);
+            _SpiceLib.CLEARC(Arg(&__i1, maxval), names, 36);
+            _SpiceLib.CLEARC(Arg(&__i1, maxval), nornam, 36);
+            _SpiceLib.CLEARI(Arg(&__i1, maxval), codes);
 
-            _SpiceLib.CLEARI(Arg(&_i1, maxval), namidx);
-            _SpiceLib.CLEARI(Arg(&_i1, maxval), codidx);
+            _SpiceLib.CLEARI(Arg(&__i1, maxval), namidx);
+            _SpiceLib.CLEARI(Arg(&__i1, maxval), codidx);
 
-            _SpiceLib.CLEARC(Arg(&_i1, nroom), kernam, 36);
-            _SpiceLib.CLEARC(Arg(&_i1, nroom), kernor, 36);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), kercod);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), bnmlst);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), bnmpol);
-            _SpiceLib.CLEARC(Arg(&_i1, nroom), bnmnms, 36);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), bnmidx);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), bidlst);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), bidpol);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), bidids);
-            _SpiceLib.CLEARI(Arg(&_i1, nroom), bididx);
+            _SpiceLib.CLEARC(Arg(&__i1, nroom), kernam, 36);
+            _SpiceLib.CLEARC(Arg(&__i1, nroom), kernor, 36);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), kercod);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), bnmlst);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), bnmpol);
+            _SpiceLib.CLEARC(Arg(&__i1, nroom), bnmnms, 36);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), bnmidx);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), bidlst);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), bidpol);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), bidids);
+            _SpiceLib.CLEARI(Arg(&__i1, nroom), bididx);
 
             *extker = 0;
 
@@ -598,44 +598,44 @@ public unsafe partial class TSpiceMain
                 // This is simple mapping with a few distinct names mapping
                 // to a few distinct IDs.
                 //
-                Assign(title, 80, _text + 472616 /* "Simple one-to-one mapping" */, 25);
+                Assign(title, 80, __text + 472616 /* "Simple one-to-one mapping" */, 25);
 
                 nvals_value = 3;
 
-                Assign(names, 36, _text + 472648 /* " Alpha" */, 6);
-                Assign(nornam, 36, _text + 219176 /* "ALPHA" */, 5);
+                Assign(names, 36, __text + 472648 /* " Alpha" */, 6);
+                Assign(nornam, 36, __text + 219176 /* "ALPHA" */, 5);
                 codes[0] = 1001;
                 namfnd[0] = 1;
                 codfnd[0] = 1;
                 namidx[0] = 1;
                 codidx[0] = 1;
 
-                Assign(names + 1 * 36, 36, _text + 472656 /* "    BraVo" */, 9);
-                Assign(nornam + 1 * 36, 36, _text + 472672 /* "BRAVO" */, 5);
+                Assign(names + 1 * 36, 36, __text + 472656 /* "    BraVo" */, 9);
+                Assign(nornam + 1 * 36, 36, __text + 472672 /* "BRAVO" */, 5);
                 codes[1] = 1002;
                 namfnd[1] = 1;
                 codfnd[1] = 1;
                 namidx[1] = 2;
                 codidx[1] = 2;
 
-                Assign(names + 2 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 2 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 2 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 2 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[2] = 1003;
                 namfnd[2] = 1;
                 codfnd[2] = 1;
                 namidx[2] = 3;
                 codidx[2] = 3;
 
-                Assign(names + 3 * 36, 36, _text + 472704 /* "   Delta" */, 8);
-                Assign(nornam + 3 * 36, 36, _text + 472720 /* "DELTA" */, 5);
+                Assign(names + 3 * 36, 36, __text + 472704 /* "   Delta" */, 8);
+                Assign(nornam + 3 * 36, 36, __text + 472720 /* "DELTA" */, 5);
                 codes[3] = 1004;
                 namfnd[3] = 0;
                 codfnd[3] = 0;
                 namidx[3] = 0;
                 codidx[3] = 0;
 
-                Assign(names + 4 * 36, 36, _text + 472728 /* "     eCHo" */, 9);
-                Assign(nornam + 4 * 36, 36, _text + 472744 /* "ECHO" */, 4);
+                Assign(names + 4 * 36, 36, __text + 472728 /* "     eCHo" */, 9);
+                Assign(nornam + 4 * 36, 36, __text + 472744 /* "ECHO" */, 4);
                 codes[4] = 1005;
                 namfnd[4] = 0;
                 codfnd[4] = 0;
@@ -647,44 +647,44 @@ public unsafe partial class TSpiceMain
                 //
                 // This mapping has a few duplicate pairs.
                 //
-                Assign(title, 80, _text + 472752 /* "Mapping with duplicates" */, 23);
+                Assign(title, 80, __text + 472752 /* "Mapping with duplicates" */, 23);
 
                 nvals_value = 4;
 
-                Assign(names, 36, _text + 472656 /* "    BraVo" */, 9);
-                Assign(nornam, 36, _text + 472672 /* "BRAVO" */, 5);
+                Assign(names, 36, __text + 472656 /* "    BraVo" */, 9);
+                Assign(nornam, 36, __text + 472672 /* "BRAVO" */, 5);
                 codes[0] = 1002;
                 namfnd[0] = 1;
                 codfnd[0] = 1;
                 namidx[0] = 2;
                 codidx[0] = 2;
 
-                Assign(names + 1 * 36, 36, _text + 472656 /* "    BraVo" */, 9);
-                Assign(nornam + 1 * 36, 36, _text + 472672 /* "BRAVO" */, 5);
+                Assign(names + 1 * 36, 36, __text + 472656 /* "    BraVo" */, 9);
+                Assign(nornam + 1 * 36, 36, __text + 472672 /* "BRAVO" */, 5);
                 codes[1] = 1002;
                 namfnd[1] = 1;
                 codfnd[1] = 1;
                 namidx[1] = 2;
                 codidx[1] = 2;
 
-                Assign(names + 2 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 2 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 2 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 2 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[2] = 1003;
                 namfnd[2] = 1;
                 codfnd[2] = 1;
                 namidx[2] = 4;
                 codidx[2] = 4;
 
-                Assign(names + 3 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 3 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 3 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 3 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[3] = 1003;
                 namfnd[3] = 1;
                 codfnd[3] = 1;
                 namidx[3] = 4;
                 codidx[3] = 4;
 
-                Assign(names + 4 * 36, 36, _text + 472728 /* "     eCHo" */, 9);
-                Assign(nornam + 4 * 36, 36, _text + 472744 /* "ECHO" */, 4);
+                Assign(names + 4 * 36, 36, __text + 472728 /* "     eCHo" */, 9);
+                Assign(nornam + 4 * 36, 36, __text + 472744 /* "ECHO" */, 4);
                 codes[4] = 1005;
                 namfnd[4] = 0;
                 codfnd[4] = 0;
@@ -697,44 +697,44 @@ public unsafe partial class TSpiceMain
                 // This mapping has a few distinct names mapping to the
                 // same ID.
                 //
-                Assign(title, 80, _text + 472776 /* "Mapping with different names and same ID" */, 40);
+                Assign(title, 80, __text + 472776 /* "Mapping with different names and same ID" */, 40);
 
                 nvals_value = 3;
 
-                Assign(names, 36, _text + 472648 /* " Alpha" */, 6);
-                Assign(nornam, 36, _text + 219176 /* "ALPHA" */, 5);
+                Assign(names, 36, __text + 472648 /* " Alpha" */, 6);
+                Assign(nornam, 36, __text + 219176 /* "ALPHA" */, 5);
                 codes[0] = 1003;
                 namfnd[0] = 1;
                 codfnd[0] = 1;
                 namidx[0] = 1;
                 codidx[0] = 3;
 
-                Assign(names + 1 * 36, 36, _text + 472656 /* "    BraVo" */, 9);
-                Assign(nornam + 1 * 36, 36, _text + 472672 /* "BRAVO" */, 5);
+                Assign(names + 1 * 36, 36, __text + 472656 /* "    BraVo" */, 9);
+                Assign(nornam + 1 * 36, 36, __text + 472672 /* "BRAVO" */, 5);
                 codes[1] = 1003;
                 namfnd[1] = 1;
                 codfnd[1] = 1;
                 namidx[1] = 2;
                 codidx[1] = 3;
 
-                Assign(names + 2 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 2 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 2 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 2 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[2] = 1003;
                 namfnd[2] = 1;
                 codfnd[2] = 1;
                 namidx[2] = 3;
                 codidx[2] = 3;
 
-                Assign(names + 3 * 36, 36, _text + 472704 /* "   Delta" */, 8);
-                Assign(nornam + 3 * 36, 36, _text + 472720 /* "DELTA" */, 5);
+                Assign(names + 3 * 36, 36, __text + 472704 /* "   Delta" */, 8);
+                Assign(nornam + 3 * 36, 36, __text + 472720 /* "DELTA" */, 5);
                 codes[3] = 1004;
                 namfnd[3] = 0;
                 codfnd[3] = 0;
                 namidx[3] = 0;
                 codidx[3] = 0;
 
-                Assign(names + 4 * 36, 36, _text + 472728 /* "     eCHo" */, 9);
-                Assign(nornam + 4 * 36, 36, _text + 472744 /* "ECHO" */, 4);
+                Assign(names + 4 * 36, 36, __text + 472728 /* "     eCHo" */, 9);
+                Assign(nornam + 4 * 36, 36, __text + 472744 /* "ECHO" */, 4);
                 codes[4] = 1005;
                 namfnd[4] = 0;
                 codfnd[4] = 0;
@@ -747,44 +747,44 @@ public unsafe partial class TSpiceMain
                 // This mapping has the single name mapping to a few different
                 // IDs, all of which but the last should be masked.
                 //
-                Assign(title, 80, _text + 472824 /* "Mapping with same name different (masked) ID" */, 44);
+                Assign(title, 80, __text + 472824 /* "Mapping with same name different (masked) ID" */, 44);
 
                 nvals_value = 5;
 
-                Assign(names, 36, _text + 472656 /* "    BraVo" */, 9);
-                Assign(nornam, 36, _text + 472672 /* "BRAVO" */, 5);
+                Assign(names, 36, __text + 472656 /* "    BraVo" */, 9);
+                Assign(nornam, 36, __text + 472672 /* "BRAVO" */, 5);
                 codes[0] = 1001;
                 namfnd[0] = 1;
                 codfnd[0] = 0;
                 namidx[0] = 2;
                 codidx[0] = 0;
 
-                Assign(names + 1 * 36, 36, _text + 472656 /* "    BraVo" */, 9);
-                Assign(nornam + 1 * 36, 36, _text + 472672 /* "BRAVO" */, 5);
+                Assign(names + 1 * 36, 36, __text + 472656 /* "    BraVo" */, 9);
+                Assign(nornam + 1 * 36, 36, __text + 472672 /* "BRAVO" */, 5);
                 codes[1] = 1002;
                 namfnd[1] = 1;
                 codfnd[1] = 1;
                 namidx[1] = 2;
                 codidx[1] = 2;
 
-                Assign(names + 2 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 2 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 2 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 2 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[2] = 1003;
                 namfnd[2] = 1;
                 codfnd[2] = 0;
                 namidx[2] = 5;
                 codidx[2] = 0;
 
-                Assign(names + 3 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 3 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 3 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 3 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[3] = 1004;
                 namfnd[3] = 1;
                 codfnd[3] = 0;
                 namidx[3] = 5;
                 codidx[3] = 0;
 
-                Assign(names + 4 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 4 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 4 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 4 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[4] = 1005;
                 namfnd[4] = 1;
                 codfnd[4] = 1;
@@ -797,44 +797,44 @@ public unsafe partial class TSpiceMain
                 // This is a mixed case with a few distinct names mapping to
                 // the same ID and a single name mapping for more than one ID.
                 //
-                Assign(title, 80, _text + 472872 /* "Mixed mapping" */, 13);
+                Assign(title, 80, __text + 472872 /* "Mixed mapping" */, 13);
 
                 nvals_value = 4;
 
-                Assign(names, 36, _text + 472648 /* " Alpha" */, 6);
-                Assign(nornam, 36, _text + 219176 /* "ALPHA" */, 5);
+                Assign(names, 36, __text + 472648 /* " Alpha" */, 6);
+                Assign(nornam, 36, __text + 219176 /* "ALPHA" */, 5);
                 codes[0] = 1002;
                 namfnd[0] = 1;
                 codfnd[0] = 1;
                 namidx[0] = 1;
                 codidx[0] = 2;
 
-                Assign(names + 1 * 36, 36, _text + 472656 /* "    BraVo" */, 9);
-                Assign(nornam + 1 * 36, 36, _text + 472672 /* "BRAVO" */, 5);
+                Assign(names + 1 * 36, 36, __text + 472656 /* "    BraVo" */, 9);
+                Assign(nornam + 1 * 36, 36, __text + 472672 /* "BRAVO" */, 5);
                 codes[1] = 1002;
                 namfnd[1] = 1;
                 codfnd[1] = 1;
                 namidx[1] = 2;
                 codidx[1] = 2;
 
-                Assign(names + 2 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 2 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 2 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 2 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[2] = 1003;
                 namfnd[2] = 1;
                 codfnd[2] = 0;
                 namidx[2] = 4;
                 codidx[2] = 0;
 
-                Assign(names + 3 * 36, 36, _text + 472680 /* "  Charlie" */, 9);
-                Assign(nornam + 3 * 36, 36, _text + 472696 /* "CHARLIE" */, 7);
+                Assign(names + 3 * 36, 36, __text + 472680 /* "  Charlie" */, 9);
+                Assign(nornam + 3 * 36, 36, __text + 472696 /* "CHARLIE" */, 7);
                 codes[3] = 1004;
                 namfnd[3] = 1;
                 codfnd[3] = 1;
                 namidx[3] = 4;
                 codidx[3] = 4;
 
-                Assign(names + 4 * 36, 36, _text + 472728 /* "     eCHo" */, 9);
-                Assign(nornam + 4 * 36, 36, _text + 472744 /* "ECHO" */, 4);
+                Assign(names + 4 * 36, 36, __text + 472728 /* "     eCHo" */, 9);
+                Assign(nornam + 4 * 36, 36, __text + 472744 /* "ECHO" */, 4);
                 codes[4] = 1005;
                 namfnd[4] = 0;
                 codfnd[4] = 0;
@@ -859,18 +859,18 @@ public unsafe partial class TSpiceMain
             //
             // Package values into POOL variables and put them in the POOL.
             //
-            int _last6 = nvals_value;
-            for (*i = 1; *i <= _last6; *i += 1)
+            int __last6 = nvals_value;
+            for (*i = 1; *i <= __last6; *i += 1)
             {
-                Assign(buffer, 80, _text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
-                Assign(buffer + 1 * 80, 80, _text + 473376 /* "NAIF_BODY_NAME += '" */, 19);
+                Assign(buffer, 80, __text + 10264 /* "NAIF_BODY_CODE += #" */, 19);
+                Assign(buffer + 1 * 80, 80, __text + 473376 /* "NAIF_BODY_NAME += '" */, 19);
 
-                _SpiceLib.REPMI(buffer, 80, _text + 1000 /* "#" */, 1, &codes[*i - 1], buffer, 80);
+                _SpiceLib.REPMI(buffer, 80, __text + 1000 /* "#" */, 1, &codes[*i - 1], buffer, 80);
 
-                _SpiceLib.SUFFIX(names + (*i - 1) * 36, 36, Arg(&_i1, 0), buffer + 1 * 80, 80);
-                _SpiceLib.SUFFIX(_text + 116648 /* "'" */, 1, Arg(&_i1, 0), buffer + 1 * 80, 80);
+                _SpiceLib.SUFFIX(names + (*i - 1) * 36, 36, Arg(&__i1, 0), buffer + 1 * 80, 80);
+                _SpiceLib.SUFFIX(__text + 116648 /* "'" */, 1, Arg(&__i1, 0), buffer + 1 * 80, 80);
 
-                _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 2));
+                _SpiceLib.LMPOOL(buffer, 80, Arg(&__i1, 2));
             }
 
             //
@@ -880,7 +880,7 @@ public unsafe partial class TSpiceMain
 
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nvals_value = *nvals;
             @case_value = *@case;
 
@@ -889,30 +889,30 @@ public unsafe partial class TSpiceMain
             //
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 1), ok);
             nvals_value = *nvals;
             @case_value = *@case;
 
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKSI(_text + 473400 /* "KERSIZ" */, 6, kersiz, _text + 1192 /* "=" */, 1, nvals, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 473400 /* "KERSIZ" */, 6, kersiz, __text + 1192 /* "=" */, 1, nvals, Arg(&__i1, 0), ok);
             nvals_value = *nvals;
             @case_value = *@case;
 
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKAC(_text + 473408 /* "KERNAM" */, 6, kernam, 36, _text + 1192 /* "=" */, 1, names, 36, nvals, ok);
+            _TestUtil.CHCKAC(__text + 473408 /* "KERNAM" */, 6, kernam, 36, __text + 1192 /* "=" */, 1, names, 36, nvals, ok);
             nvals_value = *nvals;
             @case_value = *@case;
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKAC(_text + 473416 /* "KERNOR" */, 6, kernor, 36, _text + 1192 /* "=" */, 1, nornam, 36, nvals, ok);
+            _TestUtil.CHCKAC(__text + 473416 /* "KERNOR" */, 6, kernor, 36, __text + 1192 /* "=" */, 1, nornam, 36, nvals, ok);
             nvals_value = *nvals;
             @case_value = *@case;
 
             *nvals = nvals_value;
             *@case = @case_value;
-            _TestUtil.CHCKAI(_text + 473424 /* "KERCOD" */, 6, kercod, _text + 1192 /* "=" */, 1, codes, nvals, ok);
+            _TestUtil.CHCKAI(__text + 473424 /* "KERCOD" */, 6, kercod, __text + 1192 /* "=" */, 1, codes, nvals, ok);
             nvals_value = *nvals;
             @case_value = *@case;
 
@@ -928,8 +928,8 @@ public unsafe partial class TSpiceMain
 
                 *found = *j != 0 ? 1 : 0;
 
-                Assign(line, 80, _text + 472888 /* "Name # found in hash" */, 20);
-                _SpiceLib.REPMC(line, 80, _text + 1000 /* "#" */, 1, nornam + (*i - 1) * 36, 36, line, 80);
+                Assign(line, 80, __text + 472888 /* "Name # found in hash" */, 20);
+                _SpiceLib.REPMC(line, 80, __text + 1000 /* "#" */, 1, nornam + (*i - 1) * 36, 36, line, 80);
                 *nvals = nvals_value;
                 *@case = @case_value;
                 _TestUtil.CHCKSL(line, 80, found, &namfnd[*i - 1], ok);
@@ -940,7 +940,7 @@ public unsafe partial class TSpiceMain
                 {
                     *nvals = nvals_value;
                     *@case = @case_value;
-                    _TestUtil.CHCKSI(_text + 472912 /* "BNMIDX(J)" */, 9, &bnmidx[*j - 1], _text + 1192 /* "=" */, 1, &namidx[*i - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 472912 /* "BNMIDX(J)" */, 9, &bnmidx[*j - 1], __text + 1192 /* "=" */, 1, &namidx[*i - 1], Arg(&__i1, 0), ok);
                     nvals_value = *nvals;
                     @case_value = *@case;
                 }
@@ -952,8 +952,8 @@ public unsafe partial class TSpiceMain
 
                 *found = *j != 0 ? 1 : 0;
 
-                Assign(line, 80, _text + 472928 /* "CODE # found in hash" */, 20);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &codes[*i - 1], line, 80);
+                Assign(line, 80, __text + 472928 /* "CODE # found in hash" */, 20);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &codes[*i - 1], line, 80);
                 *nvals = nvals_value;
                 *@case = @case_value;
                 _TestUtil.CHCKSL(line, 80, found, &codfnd[*i - 1], ok);
@@ -964,7 +964,7 @@ public unsafe partial class TSpiceMain
                 {
                     *nvals = nvals_value;
                     *@case = @case_value;
-                    _TestUtil.CHCKSI(_text + 472952 /* "BIDIDX(J)" */, 9, &bididx[*j - 1], _text + 1192 /* "=" */, 1, &codidx[*i - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 472952 /* "BIDIDX(J)" */, 9, &bididx[*j - 1], __text + 1192 /* "=" */, 1, &codidx[*i - 1], Arg(&__i1, 0), ok);
                     nvals_value = *nvals;
                     @case_value = *@case;
                 }

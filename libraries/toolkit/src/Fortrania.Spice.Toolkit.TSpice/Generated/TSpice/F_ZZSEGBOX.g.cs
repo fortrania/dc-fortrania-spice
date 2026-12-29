@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZSEGBOX()
     {
-        byte* _state = _stateMemory.Allocate(1424);
-        _state_F_ZZSEGBOX = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1424);
+        _state_F_ZZSEGBOX = __state;
+        return __state;
     }
 
     // $Procedure F_ZZSEGBOX ( ZZSEGBOX tests )
@@ -156,7 +156,7 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int nsypar = 10;
         const double vtight = 1E-14;
@@ -164,49 +164,49 @@ public unsafe partial class TSpiceMain
         const int recsys = 3;
         const int cylsys = 2;
         const int ndsks = 3;
-        byte* _state = _state_F_ZZSEGBOX;
-        if (_state == null)
+        byte* __state = _state_F_ZZSEGBOX;
+        if (__state == null)
         {
-            _state = _load_F_ZZSEGBOX();
+            __state = _load_F_ZZSEGBOX();
         }
-        byte* dsks = _state + 0;
-        byte* frname = _state + 768;
-        double* a = (double*)(_state + 800);
-        double* b = (double*)(_state + 808);
-        double* bounds = (double*)(_state + 816);
-        double* boxctr = (double*)(_state + 864);
-        double* c = (double*)(_state + 888);
-        double* corpar = (double*)(_state + 896);
-        double* dskdsc = (double*)(_state + 976);
-        double* f = (double*)(_state + 1168);
-        double* first = (double*)(_state + 1176);
-        double* last = (double*)(_state + 1184);
-        double* lr = (double*)(_state + 1192);
-        double* lt = (double*)(_state + 1200);
-        double* lz = (double*)(_state + 1208);
-        double* maxv = (double*)(_state + 1216);
-        double* minv = (double*)(_state + 1240);
-        double* radius = (double*)(_state + 1264);
-        double* tol = (double*)(_state + 1272);
-        double* vertex = (double*)(_state + 1280);
-        double* xctr = (double*)(_state + 1304);
-        double* xrad = (double*)(_state + 1328);
-        int* bodyid = (int*)(_state + 1336);
-        int* corsys = (int*)(_state + 1340);
-        int* dladsc = (int*)(_state + 1344);
-        int* handle = (int*)(_state + 1376);
-        int* i = (int*)(_state + 1380);
-        int* j = (int*)(_state + 1384);
-        int* n = (int*)(_state + 1388);
-        int* nlat = (int*)(_state + 1392);
-        int* nlon = (int*)(_state + 1396);
-        int* np = (int*)(_state + 1400);
-        int* nv = (int*)(_state + 1404);
-        int* surfid = (int*)(_state + 1408);
-        int* found = (int*)(_state + 1412);
-        int* makvtl = (int*)(_state + 1416);
-        int* usepad = (int*)(_state + 1420);
-        int _i1 = 0;
+        byte* dsks = __state + 0;
+        byte* frname = __state + 768;
+        double* a = (double*)(__state + 800);
+        double* b = (double*)(__state + 808);
+        double* bounds = (double*)(__state + 816);
+        double* boxctr = (double*)(__state + 864);
+        double* c = (double*)(__state + 888);
+        double* corpar = (double*)(__state + 896);
+        double* dskdsc = (double*)(__state + 976);
+        double* f = (double*)(__state + 1168);
+        double* first = (double*)(__state + 1176);
+        double* last = (double*)(__state + 1184);
+        double* lr = (double*)(__state + 1192);
+        double* lt = (double*)(__state + 1200);
+        double* lz = (double*)(__state + 1208);
+        double* maxv = (double*)(__state + 1216);
+        double* minv = (double*)(__state + 1240);
+        double* radius = (double*)(__state + 1264);
+        double* tol = (double*)(__state + 1272);
+        double* vertex = (double*)(__state + 1280);
+        double* xctr = (double*)(__state + 1304);
+        double* xrad = (double*)(__state + 1328);
+        int* bodyid = (int*)(__state + 1336);
+        int* corsys = (int*)(__state + 1340);
+        int* dladsc = (int*)(__state + 1344);
+        int* handle = (int*)(__state + 1376);
+        int* i = (int*)(__state + 1380);
+        int* j = (int*)(__state + 1384);
+        int* n = (int*)(__state + 1388);
+        int* nlat = (int*)(__state + 1392);
+        int* nlon = (int*)(__state + 1396);
+        int* np = (int*)(__state + 1400);
+        int* nv = (int*)(__state + 1404);
+        int* surfid = (int*)(__state + 1408);
+        int* found = (int*)(__state + 1412);
+        int* makvtl = (int*)(__state + 1416);
+        int* usepad = (int*)(__state + 1420);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -220,7 +220,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 583792 /* "F_ZZSEGBOX" */, 10);
+        _TestUtil.TOPEN(__text + 583792 /* "F_ZZSEGBOX" */, 10);
         i_value = *i;
         j_value = *j;
 
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 583808 /* "Check bounding sphere for segment using the Latitudinal coordinate system." */, 74);
+        _TestUtil.TCASE(__text + 583808 /* "Check bounding sphere for segment using the Latitudinal coordinate system." */, 74);
         i_value = *i;
         j_value = *j;
 
@@ -247,7 +247,7 @@ public unsafe partial class TSpiceMain
 
         *bodyid = 499;
         *surfid = 1;
-        Assign(frname, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frname, 32, __text + 126888 /* "IAU_MARS" */, 8);
         *first = -(100 * _SpiceLib.JYEAR());
         *last = 100 * _SpiceLib.JYEAR();
         *corsys = latsys;
@@ -256,7 +256,7 @@ public unsafe partial class TSpiceMain
         *b = *a;
         *c = 3375.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         //
         // Longitude bounds:
@@ -282,14 +282,14 @@ public unsafe partial class TSpiceMain
         *makvtl = 0;
         *usepad = 1;
 
-        Assign(dsks, 255, _text + 583888 /* "zzsegbox_lat.bds" */, 16);
+        Assign(dsks, 255, __text + 583888 /* "zzsegbox_lat.bds" */, 16);
 
         if (_SpiceLib.EXISTS(dsks, 255))
         {
             _SpiceLib.DELFIL(dsks, 255);
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
         }
@@ -300,7 +300,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.T_SECDS2(bodyid, surfid, frname, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsks, 255);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -310,34 +310,34 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DASOPR(dsks, 255, handle);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DLABFS(handle, dladsc, found);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 583912 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 583912 /* "DLA segment found" */, 17, found, Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DSKGD(handle, dladsc, dskdsc);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DASCLS(handle);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -354,14 +354,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSEGBOX(dskdsc, boxctr, radius);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.ZZLATBOX(bounds, xctr, lr, lt, lz, xrad);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -369,12 +369,12 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3440 /* "~/" */, 2, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3440 /* "~/" */, 2, xrad, tol, ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 583936 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 583936 /* "BOXCTR" */, 6, boxctr, __text + 3584 /* "~~/" */, 3, xctr, Arg(&__i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -383,7 +383,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 583944 /* "Check bounding sphere for segment using the Planetodetic coordinate system." */, 75);
+        _TestUtil.TCASE(__text + 583944 /* "Check bounding sphere for segment using the Planetodetic coordinate system." */, 75);
         i_value = *i;
         j_value = *j;
 
@@ -395,7 +395,7 @@ public unsafe partial class TSpiceMain
 
         *bodyid = 599;
         *surfid = 1;
-        Assign(frname, 32, _text + 136560 /* "IAU_JUPITER" */, 11);
+        Assign(frname, 32, __text + 136560 /* "IAU_JUPITER" */, 11);
         *first = -(100 * _SpiceLib.JYEAR());
         *last = 100 * _SpiceLib.JYEAR();
         *corsys = pdtsys;
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
         corpar[0] = *a;
         corpar[1] = *f;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar - 2), &corpar[2]);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar - 2), &corpar[2]);
 
         //
         // Longitude bounds:
@@ -435,14 +435,14 @@ public unsafe partial class TSpiceMain
         *makvtl = 0;
         *usepad = 0;
 
-        Assign(dsks + 1 * 255, 255, _text + 584024 /* "zzsegbox_pdt.bds" */, 16);
+        Assign(dsks + 1 * 255, 255, __text + 584024 /* "zzsegbox_pdt.bds" */, 16);
 
         if (_SpiceLib.EXISTS(dsks + 1 * 255, 255))
         {
             _SpiceLib.DELFIL(dsks + 1 * 255, 255);
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
         }
@@ -453,7 +453,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.T_SECDS2(bodyid, surfid, frname, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsks + 1 * 255, 255);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -463,34 +463,34 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DASOPR(dsks + 1 * 255, 255, handle);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DLABFS(handle, dladsc, found);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 583912 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 583912 /* "DLA segment found" */, 17, found, Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DSKGD(handle, dladsc, dskdsc);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DASCLS(handle);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -507,14 +507,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSEGBOX(dskdsc, boxctr, radius);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, xctr, lr, lt, lz, xrad);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -522,12 +522,12 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3440 /* "~/" */, 2, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3440 /* "~/" */, 2, xrad, tol, ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 583936 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 583936 /* "BOXCTR" */, 6, boxctr, __text + 3584 /* "~~/" */, 3, xctr, Arg(&__i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -536,7 +536,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 584048 /* "Check bounding sphere for segment using the Rectangular coordinate system." */, 74);
+        _TestUtil.TCASE(__text + 584048 /* "Check bounding sphere for segment using the Rectangular coordinate system." */, 74);
         i_value = *i;
         j_value = *j;
 
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
         //
         *bodyid = 699;
         *surfid = 1;
-        Assign(frname, 32, _text + 5632 /* "IAU_SATURN" */, 10);
+        Assign(frname, 32, __text + 5632 /* "IAU_SATURN" */, 10);
         *first = -(100 * _SpiceLib.JYEAR());
         *last = 100 * _SpiceLib.JYEAR();
         *corsys = latsys;
@@ -560,7 +560,7 @@ public unsafe partial class TSpiceMain
         *b = *a;
         *c = 54364.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         //
         // Longitude bounds:
@@ -586,14 +586,14 @@ public unsafe partial class TSpiceMain
         *makvtl = 0;
         *usepad = 1;
 
-        Assign(dsks + 2 * 255, 255, _text + 584128 /* "zzsegbox_rec.bds" */, 16);
+        Assign(dsks + 2 * 255, 255, __text + 584128 /* "zzsegbox_rec.bds" */, 16);
 
         if (_SpiceLib.EXISTS(dsks + 2 * 255, 255))
         {
             _SpiceLib.DELFIL(dsks + 2 * 255, 255);
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
         }
@@ -604,7 +604,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.T_SECDS2(bodyid, surfid, frname, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsks, 255);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -614,27 +614,27 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DASOPR(dsks, 255, handle);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DLABFS(handle, dladsc, found);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 583912 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 583912 /* "DLA segment found" */, 17, found, Arg(&__i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.DSKGD(handle, dladsc, dskdsc);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DSKZ02(handle, dladsc, nv, np);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -662,15 +662,15 @@ public unsafe partial class TSpiceMain
             maxv[i_value - 1] = _SpiceLib.DPMIN();
         }
 
-        int _last2 = *nv;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *nv;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             *i = i_value;
-            _SpiceLib.DSKV02(handle, dladsc, i, Arg(&_i1, 1), n, vertex);
+            _SpiceLib.DSKV02(handle, dladsc, i, Arg(&__i1, 1), n, vertex);
             i_value = *i;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             j_value = *j;
 
@@ -684,7 +684,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DASCLS(handle);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -707,7 +707,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSEGBOX(dskdsc, boxctr, radius);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -720,7 +720,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRECBOX(bounds, xctr, lr, lt, lz, xrad);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -728,12 +728,12 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3440 /* "~/" */, 2, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3440 /* "~/" */, 2, xrad, tol, ok);
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 583936 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 583936 /* "BOXCTR" */, 6, boxctr, __text + 3584 /* "~~/" */, 3, xctr, Arg(&__i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -748,7 +748,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 584152 /* "Error: try segment using cylindrical coordinates." */, 49);
+        _TestUtil.TCASE(__text + 584152 /* "Error: try segment using cylindrical coordinates." */, 49);
         i_value = *i;
         j_value = *j;
 
@@ -761,7 +761,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSEGBOX(dskdsc, boxctr, radius);
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         i_value = *i;
         j_value = *j;
 
@@ -774,14 +774,14 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 112680 /* "Clean up" */, 8);
+        _TestUtil.TCASE(__text + 112680 /* "Clean up" */, 8);
         i_value = *i;
         j_value = *j;
 
         _SpiceLib.KCLEAR();
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
 
@@ -792,7 +792,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.DELFIL(dsks + (i_value - 1) * 255, 255);
                 *i = i_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 j_value = *j;
             }

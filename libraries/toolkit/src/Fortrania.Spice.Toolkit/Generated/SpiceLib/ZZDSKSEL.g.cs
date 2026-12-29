@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDSKSEL()
     {
-        byte* _state = _stateMemory.Allocate(568);
-        int* first = (int*)(_state + 560);
+        byte* __state = _stateMemory.Allocate(568);
+        int* first = (int*)(__state + 560);
         first[0] = 1;
-        _state_ZZDSKSEL = _state;
-        return _state;
+        _state_ZZDSKSEL = __state;
+        return __state;
     }
 
     // $Procedure ZZDSKSEL ( DSK, segment selection callback umbrella )
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzdsksel = 0;
         int i = 0;
 
@@ -317,21 +317,21 @@ public unsafe partial class SpiceLib
         i = TOUCHI(dladsc);
         i = TOUCHI(framid);
 
-        CHKIN(_text + 165592 /* "ZZDSKSEL" */, 8);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 165592 /* "ZZDSKSEL" */, 8);
+        CHKIN(__text + 165592 /* "ZZDSKSEL" */, 8);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 165592 /* "ZZDSKSEL" */, 8);
         return zzdsksel != 0;
     }
 
     // $Procedure ZZDSKSBD ( DSK, set body ID )
     public bool ZZDSKSBD(int* bodyid)
     {
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        int* savbid = (int*)(_state + 136);
+        int* savbid = (int*)(__state + 136);
         int zzdsksbd = 0;
 
         // $ Abstract
@@ -473,12 +473,12 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDSKBDC ( DSK, check segment's body ID )
     public bool ZZDSKBDC(int* handle, int* dladsc, double* dskdsc)
     {
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        int* savbid = (int*)(_state + 136);
+        int* savbid = (int*)(__state + 136);
         int zzdskbdc = 0;
 
         // $ Abstract
@@ -767,20 +767,20 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDSKSIT ( DSK, set body ID, surfaces, and time )
     public bool ZZDSKSIT(int* bodyid, int* nsurf, int* srflst, double* et)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsrf = 100;
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* savet = (double*)(_state + 24);
-        int* savbid = (int*)(_state + 136);
-        int* savnsf = (int*)(_state + 148);
-        int* savsrf = (int*)(_state + 152);
+        double* savet = (double*)(__state + 24);
+        int* savbid = (int*)(__state + 136);
+        int* savnsf = (int*)(__state + 148);
+        int* savsrf = (int*)(__state + 152);
         int zzdsksit = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -931,27 +931,27 @@ public unsafe partial class SpiceLib
 
         if (*nsurf > maxsrf)
         {
-            CHKIN(_text + 165608 /* "ZZDSKSIT" */, 8);
+            CHKIN(__text + 165608 /* "ZZDSKSIT" */, 8);
 
-            SETMSG(_text + 165624 /* "Maximum allowed surface ID count is #; input count was #." */, 57);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxsrf));
-            ERRINT(_text + 992 /* "#" */, 1, nsurf);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 165608 /* "ZZDSKSIT" */, 8);
+            SETMSG(__text + 165624 /* "Maximum allowed surface ID count is #; input count was #." */, 57);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxsrf));
+            ERRINT(__text + 992 /* "#" */, 1, nsurf);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 165608 /* "ZZDSKSIT" */, 8);
             return zzdsksit != 0;
         }
 
         *savnsf = *nsurf;
 
-        int _last1 = *nsurf;
+        int __last1 = *nsurf;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (ShouldMoveElements(srflst, savsrf, _last1))
+        if (ShouldMoveElements(srflst, savsrf, __last1))
         {
-            i = MoveElements(srflst, savsrf, _last1);
+            i = MoveElements(srflst, savsrf, __last1);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 savsrf[i - 1] = srflst[i - 1];
             }
@@ -965,15 +965,15 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDSKCIT ( DSK, check body ID, surface, and time )
     public bool ZZDSKCIT(int* handle, int* dladsc, double* dskdsc)
     {
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* savet = (double*)(_state + 24);
-        int* savbid = (int*)(_state + 136);
-        int* savnsf = (int*)(_state + 148);
-        int* savsrf = (int*)(_state + 152);
+        double* savet = (double*)(__state + 24);
+        int* savbid = (int*)(__state + 136);
+        int* savnsf = (int*)(__state + 148);
+        int* savsrf = (int*)(__state + 152);
         int zzdskcit = 0;
         int surf = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1148,15 +1148,15 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDSKUSC ( DSK, set body ID, coordinates, and time )
     public bool ZZDSKUSC(int* bodyid, double* et, double* cor1, double* cor2)
     {
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* savco1 = (double*)(_state + 8);
-        double* savco2 = (double*)(_state + 16);
-        double* savet = (double*)(_state + 24);
-        int* savbid = (int*)(_state + 136);
+        double* savco1 = (double*)(__state + 8);
+        double* savco2 = (double*)(__state + 16);
+        double* savet = (double*)(__state + 24);
+        int* savbid = (int*)(__state + 136);
         int zzdskusc = 0;
 
         // $ Abstract
@@ -1325,29 +1325,29 @@ public unsafe partial class SpiceLib
         const int latsys = 1;
         const int pdtsys = 4;
         const double margin = 1E-12;
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* pi2 = (double*)(_state + 0);
-        double* savco1 = (double*)(_state + 8);
-        double* savco2 = (double*)(_state + 16);
-        double* savet = (double*)(_state + 24);
-        int* savbid = (int*)(_state + 136);
-        int* first = (int*)(_state + 560);
+        double* pi2 = (double*)(__state + 0);
+        double* savco1 = (double*)(__state + 8);
+        double* savco2 = (double*)(__state + 16);
+        double* savet = (double*)(__state + 24);
+        int* savbid = (int*)(__state + 136);
+        int* first = (int*)(__state + 560);
         int zzdskumc = 0;
         double co1max = 0;
         double co1min = 0;
         double co2max = 0;
         double co2min = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        double* loccor = (double*)_locals;
+        double* loccor = (double*)__locals;
         double scale = 0;
         int segsys = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1615,14 +1615,14 @@ public unsafe partial class SpiceLib
     private bool _ZZDSKUMC_scoped(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKUMC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZDSKUMC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1630,21 +1630,21 @@ public unsafe partial class SpiceLib
     public bool ZZDSKMSC(int* bodyid, int* surfid, int* framid, int* corsys, double* corpar, double* et, double* cor1, double* cor2)
     {
         const int nsypar = 10;
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* savco1 = (double*)(_state + 8);
-        double* savco2 = (double*)(_state + 16);
-        double* savet = (double*)(_state + 24);
-        double* savpar = (double*)(_state + 32);
-        int* savbid = (int*)(_state + 136);
-        int* savfid = (int*)(_state + 144);
-        int* savsys = (int*)(_state + 552);
-        int* savtrg = (int*)(_state + 556);
+        double* savco1 = (double*)(__state + 8);
+        double* savco2 = (double*)(__state + 16);
+        double* savet = (double*)(__state + 24);
+        double* savpar = (double*)(__state + 32);
+        int* savbid = (int*)(__state + 136);
+        int* savfid = (int*)(__state + 144);
+        int* savsys = (int*)(__state + 552);
+        int* savtrg = (int*)(__state + 556);
         int zzdskmsc = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -1816,7 +1816,7 @@ public unsafe partial class SpiceLib
         *savfid = *framid;
         *savsys = *corsys;
 
-        MOVED(corpar, Arg(&_i1, nsypar), savpar);
+        MOVED(corpar, Arg(&__i1, nsypar), savpar);
 
         *savet = *et;
         *savco1 = *cor1;
@@ -1842,33 +1842,33 @@ public unsafe partial class SpiceLib
         const int pdtsys = 4;
         const double margin = 1E-12;
         const int latsys = 1;
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* pi2 = (double*)(_state + 0);
-        double* savco1 = (double*)(_state + 8);
-        double* savco2 = (double*)(_state + 16);
-        double* savet = (double*)(_state + 24);
-        double* savpar = (double*)(_state + 32);
-        int* savbid = (int*)(_state + 136);
-        int* savfid = (int*)(_state + 144);
-        int* savsys = (int*)(_state + 552);
-        int* savtrg = (int*)(_state + 556);
-        int* first = (int*)(_state + 560);
+        double* pi2 = (double*)(__state + 0);
+        double* savco1 = (double*)(__state + 8);
+        double* savco2 = (double*)(__state + 16);
+        double* savet = (double*)(__state + 24);
+        double* savpar = (double*)(__state + 32);
+        int* savbid = (int*)(__state + 136);
+        int* savfid = (int*)(__state + 144);
+        int* savsys = (int*)(__state + 552);
+        int* savtrg = (int*)(__state + 556);
+        int* first = (int*)(__state + 560);
         int zzdskmmc = 0;
         double co1max = 0;
         double co1min = 0;
         double co2max = 0;
         double co2min = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        double* loccor = (double*)_locals;
+        double* loccor = (double*)__locals;
         double scale = 0;
         int segsys = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2194,31 +2194,31 @@ public unsafe partial class SpiceLib
     private bool _ZZDSKMMC_scoped(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKMMC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZDSKMMC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZDSKSRC ( DSK, setup rectangular coordinate search )
     public bool ZZDSKSRC(int* surfid, int* bodyid, int* dclass, double* et, int* framid, double* pos)
     {
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* savet = (double*)(_state + 24);
-        double* savpos = (double*)(_state + 112);
-        int* savbid = (int*)(_state + 136);
-        int* savcls = (int*)(_state + 140);
-        int* savfid = (int*)(_state + 144);
-        int* savtrg = (int*)(_state + 556);
+        double* savet = (double*)(__state + 24);
+        double* savpos = (double*)(__state + 112);
+        int* savbid = (int*)(__state + 136);
+        int* savcls = (int*)(__state + 140);
+        int* savfid = (int*)(__state + 144);
+        int* savtrg = (int*)(__state + 556);
         int zzdsksrc = 0;
 
         // $ Abstract
@@ -2404,23 +2404,23 @@ public unsafe partial class SpiceLib
     // What ZZDSKMRC does, reached from its entry and from the cores of the project that call it.
     internal bool _ZZDSKMRC_core(int* handle, int* dladsc, double* dskdsc)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int pdtsys = 4;
         const double margin = 1E-12;
-        byte* _state = _state_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSEL();
+            __state = _load_ZZDSKSEL();
         }
-        double* pi2 = (double*)(_state + 0);
-        double* savet = (double*)(_state + 24);
-        double* savpos = (double*)(_state + 112);
-        int* savbid = (int*)(_state + 136);
-        int* savcls = (int*)(_state + 140);
-        int* savfid = (int*)(_state + 144);
-        int* savtrg = (int*)(_state + 556);
-        int* first = (int*)(_state + 560);
+        double* pi2 = (double*)(__state + 0);
+        double* savet = (double*)(__state + 24);
+        double* savpos = (double*)(__state + 112);
+        int* savbid = (int*)(__state + 136);
+        int* savcls = (int*)(__state + 140);
+        int* savfid = (int*)(__state + 144);
+        int* savtrg = (int*)(__state + 556);
+        int* first = (int*)(__state + 560);
         int zzdskmrc = 0;
         double alt = 0;
         double co1max = 0;
@@ -2429,17 +2429,17 @@ public unsafe partial class SpiceLib
         double co2min = 0;
         double f = 0;
         double lat = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* locpos = (double*)_locals;
+        double* locpos = (double*)__locals;
         double lon = 0;
         double r = 0;
         double re = 0;
-        double* rmat = (double*)(_locals + 24);
+        double* rmat = (double*)(__locals + 24);
         int segfid = 0;
         int segsys = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2699,10 +2699,10 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                _CHKIN_core(_text + 165688 /* "ZZDSKMRC" */, 8);
-                SETMSG(_text + 165704 /* "Backstop error (0): this code should be unreachable." */, 52);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 165688 /* "ZZDSKMRC" */, 8);
+                _CHKIN_core(__text + 165688 /* "ZZDSKMRC" */, 8);
+                SETMSG(__text + 165704 /* "Backstop error (0): this code should be unreachable." */, 52);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 165688 /* "ZZDSKMRC" */, 8);
                 *pi2 = pi2_value;
                 *first = first_value;
                 return zzdskmrc != 0;
@@ -2729,11 +2729,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 165688 /* "ZZDSKMRC" */, 8);
-            SETMSG(_text + 165760 /* "Only planetocentric and planetodetic coordinates are supported by this entry point. Segment coordinate system was #." */, 116);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segsys);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 165688 /* "ZZDSKMRC" */, 8);
+            _CHKIN_core(__text + 165688 /* "ZZDSKMRC" */, 8);
+            SETMSG(__text + 165760 /* "Only planetocentric and planetodetic coordinates are supported by this entry point. Segment coordinate system was #." */, 116);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segsys);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 165688 /* "ZZDSKMRC" */, 8);
             *pi2 = pi2_value;
             *first = first_value;
             return zzdskmrc != 0;
@@ -2783,14 +2783,14 @@ public unsafe partial class SpiceLib
     private bool _ZZDSKMRC_scoped(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKMRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZDSKMRC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

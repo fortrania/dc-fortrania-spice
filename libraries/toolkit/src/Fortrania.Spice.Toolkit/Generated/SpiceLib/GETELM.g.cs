@@ -780,15 +780,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int ok = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* error = _locals;
+        byte* error = __locals;
 
         //
         // Standard SPICE error handling.
@@ -798,7 +798,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 61872 /* "GETELM" */, 6);
+        _CHKIN_core(__text + 61872 /* "GETELM" */, 6);
 
         //
         // Pass the input to the parse routine...
@@ -811,14 +811,14 @@ public unsafe partial class SpiceLib
         //
         if (!(ok != 0))
         {
-            SETMSG(_text + 61880 /* "Error in TLE set. #" */, 19);
-            _ERRCH_core(_text + 992 /* "#" */, 1, error, 256);
-            SIGERR(_text + 61904 /* "SPICE(BADTLE)" */, 13);
-            _CHKOUT_core(_text + 61872 /* "GETELM" */, 6);
+            SETMSG(__text + 61880 /* "Error in TLE set. #" */, 19);
+            _ERRCH_core(__text + 992 /* "#" */, 1, error, 256);
+            SIGERR(__text + 61904 /* "SPICE(BADTLE)" */, 13);
+            _CHKOUT_core(__text + 61872 /* "GETELM" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 61872 /* "GETELM" */, 6);
+        _CHKOUT_core(__text + 61872 /* "GETELM" */, 6);
         return;
     }
 
@@ -826,14 +826,14 @@ public unsafe partial class SpiceLib
     private void _GETELM_scoped(int* frstyr, byte* lines, int lines_len, double* epoch, double* elems)
     {
         // GETELM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETELM_core(frstyr, lines, lines_len, epoch, elems);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

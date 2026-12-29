@@ -33,15 +33,15 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SUMEK()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(16);
-        byte* strtyp = _state + 0;
-        Assign(strtyp, 4, _text + 6488 /* "CHR " */, 4);
-        Assign(strtyp + 4, 4, _text + 6496 /* "DP  " */, 4);
-        Assign(strtyp + 8, 4, _text + 6504 /* "INT " */, 4);
-        Assign(strtyp + 12, 4, _text + 6512 /* "TIME" */, 4);
-        _state_SUMEK = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(16);
+        byte* strtyp = __state + 0;
+        Assign(strtyp, 4, __text + 6488 /* "CHR " */, 4);
+        Assign(strtyp + 4, 4, __text + 6496 /* "DP  " */, 4);
+        Assign(strtyp + 8, 4, __text + 6504 /* "INT " */, 4);
+        Assign(strtyp + 12, 4, __text + 6512 /* "TIME" */, 4);
+        _state_SUMEK = __state;
+        return __state;
     }
 
     // $Procedure      SUMEK ( Summarize the tables in a binary EK file )
@@ -291,7 +291,7 @@ public unsafe partial class SpacitMain
         // Set up some character string equivalents for the data types.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int stdout = 6;
         const int dscidx = 16;
         const int mynmid = 4;
@@ -307,31 +307,31 @@ public unsafe partial class SpacitMain
         const int @int = 3;
         const int time = 4;
         const int linppg = 22;
-        byte* _state = _state_SUMEK;
-        if (_state == null)
+        byte* __state = _state_SUMEK;
+        if (__state == null)
         {
-            _state = _load_SUMEK();
+            __state = _load_SUMEK();
         }
-        byte* strtyp = _state + 0;
-        byte* _locals = _region.Start + 480;
+        byte* strtyp = __state + 0;
+        byte* __locals = _region.Start + 480;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4032];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4032];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4512;
+        byte* __large = _region.Start + 4512;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4400];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4400];
+            __large = __largeOnStack;
         }
-        byte* cnames = _locals + 96;
-        byte* line = _locals + 3296;
-        byte* tabnam = _locals + 3551;
-        byte* sumsep = _locals + 3615;
-        byte* separ = _locals + 3695;
-        byte* fnmout = _locals + 3775;
-        int* cdscrs = (int*)_large;
+        byte* cnames = __locals + 96;
+        byte* line = __locals + 3296;
+        byte* tabnam = __locals + 3551;
+        byte* sumsep = __locals + 3615;
+        byte* separ = __locals + 3695;
+        byte* fnmout = __locals + 3775;
+        int* cdscrs = (int*)__large;
         int i = 0;
         int j = 0;
         int lincnt = 0;
@@ -339,8 +339,8 @@ public unsafe partial class SpacitMain
         int ncols = 0;
         int nrows = 0;
         int nsegs = 0;
-        int* segdsc = (int*)_locals;
-        int _i1 = 0;
+        int* segdsc = (int*)__locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int logfil_value = *logfil;
 
@@ -353,45 +353,45 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 6520 /* "SUMEK" */, 5);
+            _SpiceLib.CHKIN(__text + 6520 /* "SUMEK" */, 5);
         }
 
         //
         // Initialize the separator.
         //
-        Assign(separ, 80, _text + 2752 /* "********************************************************************************" */, 80);
+        Assign(separ, 80, __text + 2752 /* "********************************************************************************" */, 80);
 
         //
         // Initialize the table separator.
         //
-        Assign(sumsep, 80, _text + 5448 /* "--------------------------------------------------------------------------------" */, 80);
+        Assign(sumsep, 80, __text + 5448 /* "--------------------------------------------------------------------------------" */, 80);
 
         //
         // Verify that the file attached to HANDLE is opened for reading
         // by calling the routine to signal an invalid access mode on a
         // handle.
         //
-        _SpiceLib.DASSIH(handle, _text + 6528 /* "READ" */, 4);
+        _SpiceLib.DASSIH(handle, __text + 6528 /* "READ" */, 4);
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+            _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
             return;
         }
 
-        _SpiceLib.REPMC(_text + 6536 /* FNMLBL = "Summary for EK file: #" */, 22, _text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(separ, 80, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(fnmout, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.REPMC(__text + 6536 /* FNMLBL = "Summary for EK file: #" */, 22, __text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(separ, 80, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(fnmout, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
 
         if (logfil_value != 0)
         {
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             _SpiceLib.WRITLN(separ, 80, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             _SpiceLib.WRITLN(fnmout, 255, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
         //
@@ -399,20 +399,20 @@ public unsafe partial class SpacitMain
         //
         nsegs = _SpiceLib.EKNSEG(handle);
 
-        Assign(line, 255, _text + 6560 /* "Number of Tables: #" */, 19);
-        _SpiceLib.REPMI(line, 255, _text + 656 /* "#" */, 1, &nsegs, line, 255);
+        Assign(line, 255, __text + 6560 /* "Number of Tables: #" */, 19);
+        _SpiceLib.REPMI(line, 255, __text + 656 /* "#" */, 1, &nsegs, line, 255);
 
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
             _SpiceLib.WRITLN(line, 255, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+            _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
             return;
         }
 
@@ -420,8 +420,8 @@ public unsafe partial class SpacitMain
         // Loop through all of the tables in the EK file, writing out the
         // summary information for each of them.
         //
-        int _last1 = nsegs;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nsegs;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Get the summary information for the EK table with index I.
@@ -430,30 +430,30 @@ public unsafe partial class SpacitMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                 return;
             }
 
             //
             // Write out the current table number.
             //
-            Assign(line, 255, _text + 6584 /* "Table number: #" */, 15);
-            _SpiceLib.REPMI(line, 255, _text + 656 /* "#" */, 1, &i, line, 255);
-            _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+            Assign(line, 255, __text + 6584 /* "Table number: #" */, 15);
+            _SpiceLib.REPMI(line, 255, __text + 656 /* "#" */, 1, &i, line, 255);
+            _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
             if (logfil_value != 0)
             {
                 _SpiceLib.WRITLN(line, 255, loglun);
             }
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                 return;
             }
 
             //
             // Write out a line that marks the beginning of the table.
             //
-            _SpiceLib.WRITLN(sumsep, 80, Arg(&_i1, stdout));
+            _SpiceLib.WRITLN(sumsep, 80, Arg(&__i1, stdout));
             if (logfil_value != 0)
             {
                 _SpiceLib.WRITLN(sumsep, 80, loglun);
@@ -461,7 +461,7 @@ public unsafe partial class SpacitMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                 return;
             }
 
@@ -469,17 +469,17 @@ public unsafe partial class SpacitMain
             // Write out the table name.
             //
             mark = dscidx;
-            Assign(line, 255, _text + 6600 /* "   Table Name:" */, 14);
-            Assign(line + mark - 1, 255 - mark + 1, _text + 656 /* "#" */, 1);
-            _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, tabnam, 64, line, 255);
-            _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+            Assign(line, 255, __text + 6600 /* "   Table Name:" */, 14);
+            Assign(line + mark - 1, 255 - mark + 1, __text + 656 /* "#" */, 1);
+            _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, tabnam, 64, line, 255);
+            _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
             if (logfil_value != 0)
             {
                 _SpiceLib.WRITLN(line, 255, loglun);
             }
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                 return;
             }
 
@@ -488,17 +488,17 @@ public unsafe partial class SpacitMain
             //
             mark = dscidx;
             nrows = segdsc[5];
-            Assign(line, 255, _text + 6616 /* "   Rows      :" */, 14);
-            Assign(line + mark - 1, 255 - mark + 1, _text + 656 /* "#" */, 1);
-            _SpiceLib.REPMI(line, 255, _text + 656 /* "#" */, 1, &nrows, line, 255);
-            _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+            Assign(line, 255, __text + 6616 /* "   Rows      :" */, 14);
+            Assign(line + mark - 1, 255 - mark + 1, __text + 656 /* "#" */, 1);
+            _SpiceLib.REPMI(line, 255, __text + 656 /* "#" */, 1, &nrows, line, 255);
+            _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
             if (logfil_value != 0)
             {
                 _SpiceLib.WRITLN(line, 255, loglun);
             }
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                 return;
             }
 
@@ -507,17 +507,17 @@ public unsafe partial class SpacitMain
             //
             mark = dscidx;
             ncols = segdsc[4];
-            Assign(line, 255, _text + 6632 /* "   Columns   :" */, 14);
-            Assign(line + mark - 1, 255 - mark + 1, _text + 656 /* "#" */, 1);
-            _SpiceLib.REPMI(line, 255, _text + 656 /* "#" */, 1, &ncols, line, 255);
-            _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+            Assign(line, 255, __text + 6632 /* "   Columns   :" */, 14);
+            Assign(line + mark - 1, 255 - mark + 1, __text + 656 /* "#" */, 1);
+            _SpiceLib.REPMI(line, 255, __text + 656 /* "#" */, 1, &ncols, line, 255);
+            _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
             if (logfil_value != 0)
             {
                 _SpiceLib.WRITLN(line, 255, loglun);
             }
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                 return;
             }
 
@@ -525,8 +525,8 @@ public unsafe partial class SpacitMain
             // Begin writing out the columns for this table.
             //
             lincnt = 0;
-            int _last2 = ncols;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = ncols;
+            for (j = 1; j <= __last2; j += 1)
             {
                 //
                 // If we need to, write out some headings for the EK column
@@ -534,31 +534,31 @@ public unsafe partial class SpacitMain
                 //
                 if (lincnt == 0)
                 {
-                    _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+                    _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
 
-                    Assign(line, 255, _text + 696 /* " " */, 1);
-                    Assign(line + 3, 252, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6648 /* "Column Name" */, 11, line, 255);
+                    Assign(line, 255, __text + 696 /* " " */, 1);
+                    Assign(line + 3, 252, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6648 /* "Column Name" */, 11, line, 255);
 
-                    Assign(line + 36, 219, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6664 /* "Type" */, 4, line, 255);
+                    Assign(line + 36, 219, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6664 /* "Type" */, 4, line, 255);
 
-                    Assign(line + 41, 214, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6672 /* "Length" */, 6, line, 255);
+                    Assign(line + 41, 214, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6672 /* "Length" */, 6, line, 255);
 
-                    Assign(line + 48, 207, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6680 /* "Fixed" */, 5, line, 255);
+                    Assign(line + 48, 207, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6680 /* "Fixed" */, 5, line, 255);
 
-                    Assign(line + 54, 201, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6688 /* "Size" */, 4, line, 255);
+                    Assign(line + 54, 201, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6688 /* "Size" */, 4, line, 255);
 
-                    Assign(line + 65, 190, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6696 /* "Index" */, 5, line, 255);
+                    Assign(line + 65, 190, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6696 /* "Index" */, 5, line, 255);
 
-                    Assign(line + 71, 184, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6704 /* "Null" */, 4, line, 255);
+                    Assign(line + 71, 184, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6704 /* "Null" */, 4, line, 255);
 
-                    _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                    _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
                     if (logfil_value != 0)
                     {
                         _SpiceLib.WRITLN(line, 255, loglun);
@@ -567,16 +567,16 @@ public unsafe partial class SpacitMain
                     //
                     // Write out a seperator line for the table headings.
                     //
-                    Assign(line, 255, _text + 6712 /* "   -------------------------------- ---- ------ ----- ---------- ----- ----" */, 75);
+                    Assign(line, 255, __text + 6712 /* "   -------------------------------- ---- ------ ----- ---------- ----- ----" */, 75);
 
-                    _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                    _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
                     if (logfil_value != 0)
                     {
                         _SpiceLib.WRITLN(line, 255, loglun);
                     }
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                        _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                         return;
                     }
                 }
@@ -586,51 +586,51 @@ public unsafe partial class SpacitMain
                 //
                 // Place the column name into the output line.
                 //
-                Assign(line + 3, 252, _text + 656 /* "#" */, 1);
-                _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, cnames + (j - 1) * 32, 32, line, 255);
+                Assign(line + 3, 252, __text + 656 /* "#" */, 1);
+                _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, cnames + (j - 1) * 32, 32, line, 255);
 
                 //
                 // Place the column data type and length, if applicable, into
                 // the output line.
                 //
-                Assign(line + 36, 219, _text + 656 /* "#" */, 1);
+                Assign(line + 36, 219, __text + 656 /* "#" */, 1);
                 if (cdscrs[j * 11 - 10] == chr)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, strtyp, 4, line, 255);
-                    Assign(line + 41, 214, _text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, strtyp, 4, line, 255);
+                    Assign(line + 41, 214, __text + 656 /* "#" */, 1);
                     if (cdscrs[j * 11 - 9] == ifalse)
                     {
-                        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6792 /* "Var" */, 3, line, 255);
+                        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6792 /* "Var" */, 3, line, 255);
                     }
                     else
                     {
-                        _SpiceLib.REPMI(line, 255, _text + 656 /* "#" */, 1, &cdscrs[j * 11 - 9], line, 255);
+                        _SpiceLib.REPMI(line, 255, __text + 656 /* "#" */, 1, &cdscrs[j * 11 - 9], line, 255);
                     }
                 }
                 else if (cdscrs[j * 11 - 10] == dp)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, strtyp + 1 * 4, 4, line, 255);
-                    Assign(line + 41, 214, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, strtyp + 1 * 4, 4, line, 255);
+                    Assign(line + 41, 214, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else if (cdscrs[j * 11 - 10] == @int)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, strtyp + 2 * 4, 4, line, 255);
-                    Assign(line + 41, 214, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, strtyp + 2 * 4, 4, line, 255);
+                    Assign(line + 41, 214, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else if (cdscrs[j * 11 - 10] == time)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, strtyp + 3 * 4, 4, line, 255);
-                    Assign(line + 41, 214, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, strtyp + 3 * 4, 4, line, 255);
+                    Assign(line + 41, 214, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 6808 /* "Unknown data type encountered, value: #" */, 39);
-                    _SpiceLib.ERRINT(_text + 656 /* "#" */, 1, &cdscrs[j * 11 - 10]);
-                    _SpiceLib.SIGERR(_text + 6848 /* "SPICE(UNKNOWNDATATYPE)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                    _SpiceLib.SETMSG(__text + 6808 /* "Unknown data type encountered, value: #" */, 39);
+                    _SpiceLib.ERRINT(__text + 656 /* "#" */, 1, &cdscrs[j * 11 - 10]);
+                    _SpiceLib.SIGERR(__text + 6848 /* "SPICE(UNKNOWNDATATYPE)" */, 22);
+                    _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                     return;
                 }
 
@@ -638,57 +638,57 @@ public unsafe partial class SpacitMain
                 // Place the fixed length column indicator and the length, when
                 // applicable, into the output line.
                 //
-                Assign(line + 48, 207, _text + 656 /* "#" */, 1);
+                Assign(line + 48, 207, __text + 656 /* "#" */, 1);
                 if (cdscrs[j * 11 - 8] == ifalse)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* NO = "N" */, 1, line, 255);
-                    Assign(line + 54, 201, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6872 /* NO = "N" */, 1, line, 255);
+                    Assign(line + 54, 201, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* YES = "Y" */, 1, line, 255);
-                    Assign(line + 54, 201, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMI(line, 255, _text + 656 /* "#" */, 1, &cdscrs[j * 11 - 8], line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6880 /* YES = "Y" */, 1, line, 255);
+                    Assign(line + 54, 201, __text + 656 /* "#" */, 1);
+                    _SpiceLib.REPMI(line, 255, __text + 656 /* "#" */, 1, &cdscrs[j * 11 - 8], line, 255);
                 }
 
                 //
                 // Place the indexed column indicator into the output line.
                 //
-                Assign(line + 65, 190, _text + 656 /* "#" */, 1);
+                Assign(line + 65, 190, __text + 656 /* "#" */, 1);
                 if (cdscrs[j * 11 - 6] != ifalse)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* YES = "Y" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6880 /* YES = "Y" */, 1, line, 255);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* NO = "N" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6872 /* NO = "N" */, 1, line, 255);
                 }
 
                 //
                 // Place the null values column indicator into the output line.
                 //
-                Assign(line + 71, 184, _text + 656 /* "#" */, 1);
+                Assign(line + 71, 184, __text + 656 /* "#" */, 1);
                 if (cdscrs[j * 11 - 4] != ifalse)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* YES = "Y" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6880 /* YES = "Y" */, 1, line, 255);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* NO = "N" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, __text + 6872 /* NO = "N" */, 1, line, 255);
                 }
 
                 //
                 // Finally, write out the column description.
                 //
-                _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+                _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
                 if (logfil_value != 0)
                 {
                     _SpiceLib.WRITLN(line, 255, loglun);
                 }
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                    _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                     return;
                 }
 
@@ -706,7 +706,7 @@ public unsafe partial class SpacitMain
                 //
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                    _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                     return;
                 }
             }
@@ -715,12 +715,12 @@ public unsafe partial class SpacitMain
             // Write out a line that marks the end of the table, and then
             // skip a line.
             //
-            _SpiceLib.WRITLN(sumsep, 80, Arg(&_i1, stdout));
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+            _SpiceLib.WRITLN(sumsep, 80, Arg(&__i1, stdout));
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
             if (logfil_value != 0)
             {
                 _SpiceLib.WRITLN(sumsep, 80, loglun);
-                _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+                _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
             }
 
             //
@@ -728,20 +728,20 @@ public unsafe partial class SpacitMain
             //
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+                _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
                 return;
             }
         }
 
-        _SpiceLib.WRITLN(separ, 80, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(separ, 80, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (logfil_value != 0)
         {
             _SpiceLib.WRITLN(separ, 80, loglun);
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
-        _SpiceLib.CHKOUT(_text + 6520 /* "SUMEK" */, 5);
+        _SpiceLib.CHKOUT(__text + 6520 /* "SUMEK" */, 5);
         return;
     }
 
@@ -749,14 +749,14 @@ public unsafe partial class SpacitMain
     private void _SUMEK_scoped(int* handle, byte* binfnm, int binfnm_len, int* logfil, int* loglun)
     {
         // SUMEK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SUMEK_core(handle, binfnm, binfnm_len, logfil, loglun);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

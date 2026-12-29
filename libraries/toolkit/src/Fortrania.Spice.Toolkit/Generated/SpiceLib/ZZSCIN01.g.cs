@@ -76,7 +76,7 @@ public unsafe partial class SpiceLib
 
 
         const int mxnclk = 100;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Brief_I/O
         //
@@ -182,8 +182,8 @@ public unsafe partial class SpiceLib
         // ZZHSIINI won't signal an error as long as the parameter MXNCLK
         // is positive, so we don't check FAILED here.
         //
-        ZZHSIINI(Arg(&_i1, mxnclk), hdsclk, scpool);
-        CLEARI(Arg(&_i1, mxnclk), clklst);
+        ZZHSIINI(Arg(&__i1, mxnclk), hdsclk, scpool);
+        CLEARI(Arg(&__i1, mxnclk), clklst);
 
         *dpfree = 1;
         *ifree = 1;

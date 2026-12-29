@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZMKSPIN()
     {
-        byte* _state = _stateMemory.Allocate(472);
-        _state_ZZMKSPIN = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(472);
+        _state_ZZMKSPIN = __state;
+        return __state;
     }
 
     // $Procedure ZZMKSPIN ( Make spatial index of plates )
@@ -361,73 +361,73 @@ public unsafe partial class SpiceLib
         // to static.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxplt = 32000000;
         const double tol = 0.001;
         const int maxvox = 100000000;
         const int maxcgr = 100000;
-        byte* _state = _state_ZZMKSPIN;
-        if (_state == null)
+        byte* __state = _state_ZZMKSPIN;
+        if (__state == null)
         {
-            _state = _load_ZZMKSPIN();
+            __state = _load_ZZMKSPIN();
         }
-        double* avext = (double*)(_state + 0);
-        double* bxmax = (double*)(_state + 8);
-        double* bxmin = (double*)(_state + 16);
-        double* bymax = (double*)(_state + 24);
-        double* bymin = (double*)(_state + 32);
-        double* bzmax = (double*)(_state + 40);
-        double* bzmin = (double*)(_state + 48);
-        double* cvxsiz = (double*)(_state + 56);
-        double* mdltol = (double*)(_state + 64);
-        double* vmod = (double*)(_state + 72);
-        double* xextnt = (double*)(_state + 96);
-        double* xmax = (double*)(_state + 144);
-        double* xmin = (double*)(_state + 152);
-        double* xp = (double*)(_state + 160);
-        double* xvmax = (double*)(_state + 184);
-        double* xvmin = (double*)(_state + 192);
-        double* ymax = (double*)(_state + 200);
-        double* ymin = (double*)(_state + 208);
-        double* yp = (double*)(_state + 216);
-        double* yvmax = (double*)(_state + 240);
-        double* yvmin = (double*)(_state + 248);
-        double* zmax = (double*)(_state + 256);
-        double* zmin = (double*)(_state + 264);
-        double* zp = (double*)(_state + 272);
-        double* zvmax = (double*)(_state + 296);
-        double* zvmin = (double*)(_state + 304);
-        int* cgof1d = (int*)(_state + 312);
-        int* cgoff = (int*)(_state + 316);
-        int* cgrdim = (int*)(_state + 328);
-        int* cgxyz = (int*)(_state + 340);
-        int* cvid = (int*)(_state + 352);
-        int* gxmax = (int*)(_state + 356);
-        int* gxmin = (int*)(_state + 360);
-        int* gymax = (int*)(_state + 364);
-        int* gymin = (int*)(_state + 368);
-        int* gzmax = (int*)(_state + 372);
-        int* gzmin = (int*)(_state + 376);
-        int* i = (int*)(_state + 380);
-        int* ix = (int*)(_state + 384);
-        int* ixptr = (int*)(_state + 388);
-        int* iy = (int*)(_state + 392);
-        int* iz = (int*)(_state + 396);
-        int* j = (int*)(_state + 400);
-        int* ncell = (int*)(_state + 404);
-        int* ncgflg = (int*)(_state + 408);
-        int* npcg = (int*)(_state + 412);
-        int* nx = (int*)(_state + 416);
-        int* ny = (int*)(_state + 420);
-        int* nz = (int*)(_state + 424);
-        int* q = (int*)(_state + 428);
-        int* r = (int*)(_state + 432);
-        int* to = (int*)(_state + 436);
-        int* vixyz = (int*)(_state + 440);
-        int* vcoord = (int*)(_state + 452);
-        int* inbox = (int*)(_state + 464);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* avext = (double*)(__state + 0);
+        double* bxmax = (double*)(__state + 8);
+        double* bxmin = (double*)(__state + 16);
+        double* bymax = (double*)(__state + 24);
+        double* bymin = (double*)(__state + 32);
+        double* bzmax = (double*)(__state + 40);
+        double* bzmin = (double*)(__state + 48);
+        double* cvxsiz = (double*)(__state + 56);
+        double* mdltol = (double*)(__state + 64);
+        double* vmod = (double*)(__state + 72);
+        double* xextnt = (double*)(__state + 96);
+        double* xmax = (double*)(__state + 144);
+        double* xmin = (double*)(__state + 152);
+        double* xp = (double*)(__state + 160);
+        double* xvmax = (double*)(__state + 184);
+        double* xvmin = (double*)(__state + 192);
+        double* ymax = (double*)(__state + 200);
+        double* ymin = (double*)(__state + 208);
+        double* yp = (double*)(__state + 216);
+        double* yvmax = (double*)(__state + 240);
+        double* yvmin = (double*)(__state + 248);
+        double* zmax = (double*)(__state + 256);
+        double* zmin = (double*)(__state + 264);
+        double* zp = (double*)(__state + 272);
+        double* zvmax = (double*)(__state + 296);
+        double* zvmin = (double*)(__state + 304);
+        int* cgof1d = (int*)(__state + 312);
+        int* cgoff = (int*)(__state + 316);
+        int* cgrdim = (int*)(__state + 328);
+        int* cgxyz = (int*)(__state + 340);
+        int* cvid = (int*)(__state + 352);
+        int* gxmax = (int*)(__state + 356);
+        int* gxmin = (int*)(__state + 360);
+        int* gymax = (int*)(__state + 364);
+        int* gymin = (int*)(__state + 368);
+        int* gzmax = (int*)(__state + 372);
+        int* gzmin = (int*)(__state + 376);
+        int* i = (int*)(__state + 380);
+        int* ix = (int*)(__state + 384);
+        int* ixptr = (int*)(__state + 388);
+        int* iy = (int*)(__state + 392);
+        int* iz = (int*)(__state + 396);
+        int* j = (int*)(__state + 400);
+        int* ncell = (int*)(__state + 404);
+        int* ncgflg = (int*)(__state + 408);
+        int* npcg = (int*)(__state + 412);
+        int* nx = (int*)(__state + 416);
+        int* ny = (int*)(__state + 420);
+        int* nz = (int*)(__state + 424);
+        int* q = (int*)(__state + 428);
+        int* r = (int*)(__state + 432);
+        int* to = (int*)(__state + 436);
+        int* vixyz = (int*)(__state + 440);
+        int* vcoord = (int*)(__state + 452);
+        int* inbox = (int*)(__state + 464);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int np_value = *np;
         int cgscal_value = *cgscal;
@@ -525,19 +525,19 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 227968 /* "ZZMKSPIN" */, 8);
+        CHKIN(__text + 227968 /* "ZZMKSPIN" */, 8);
 
         //
         // Check NP.
         //
         if ((np_value < 1) || (np_value > maxplt))
         {
-            SETMSG(_text + 40392 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
-            ERRINT(_text + 992 /* "#" */, 1, np);
+            SETMSG(__text + 40392 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
+            ERRINT(__text + 992 /* "#" */, 1, np);
             np_value = *np;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxplt));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxplt));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
             *nvxtot = nvxtot_value;
             *avext = avext_value;
             *bxmax = bxmax_value;
@@ -590,11 +590,11 @@ public unsafe partial class SpiceLib
         //
         if (cgscal_value < 1)
         {
-            SETMSG(_text + 227984 /* "Coarse voxel scale = #; scale must be positive." */, 47);
-            ERRINT(_text + 992 /* "#" */, 1, cgscal);
+            SETMSG(__text + 227984 /* "Coarse voxel scale = #; scale must be positive." */, 47);
+            ERRINT(__text + 992 /* "#" */, 1, cgscal);
             cgscal_value = *cgscal;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
             *nvxtot = nvxtot_value;
             *avext = avext_value;
             *bxmax = bxmax_value;
@@ -653,8 +653,8 @@ public unsafe partial class SpiceLib
         zmin_value = DPMAX();
         zmax_value = DPMIN();
 
-        int _last1 = np_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = np_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             bxmin_value = DPMAX();
             bxmax_value = DPMIN();
@@ -792,13 +792,13 @@ public unsafe partial class SpiceLib
         //
         if (nvxtot_value > maxvox)
         {
-            SETMSG(_text + 45040 /* "Fine voxel count NVXTOT = #; count must be in the range 1:#." */, 60);
+            SETMSG(__text + 45040 /* "Fine voxel count NVXTOT = #; count must be in the range 1:#." */, 60);
             *nvxtot = nvxtot_value;
-            ERRINT(_text + 992 /* "#" */, 1, nvxtot);
+            ERRINT(__text + 992 /* "#" */, 1, nvxtot);
             nvxtot_value = *nvxtot;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxvox));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxvox));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
             *nvxtot = nvxtot_value;
             *avext = avext_value;
             *bxmax = bxmax_value;
@@ -849,14 +849,14 @@ public unsafe partial class SpiceLib
         //
         if ((cgscal_value < 1) || (cgscal_value > Math.Pow(nvxtot_value, (1.0 / 3))))
         {
-            SETMSG(_text + 45104 /* "Coarse voxel scale = #; scale must be in the range 1:NVXTOT**3, where NVXTOT is the total fine voxel count. In this case, NVXTOT = #." */, 133);
-            ERRINT(_text + 992 /* "#" */, 1, cgscal);
+            SETMSG(__text + 45104 /* "Coarse voxel scale = #; scale must be in the range 1:NVXTOT**3, where NVXTOT is the total fine voxel count. In this case, NVXTOT = #." */, 133);
+            ERRINT(__text + 992 /* "#" */, 1, cgscal);
             cgscal_value = *cgscal;
             *nvxtot = nvxtot_value;
-            ERRINT(_text + 992 /* "#" */, 1, nvxtot);
+            ERRINT(__text + 992 /* "#" */, 1, nvxtot);
             nvxtot_value = *nvxtot;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
             *nvxtot = nvxtot_value;
             *avext = avext_value;
             *bxmax = bxmax_value;
@@ -911,14 +911,14 @@ public unsafe partial class SpiceLib
 
         if (r_value != 0)
         {
-            SETMSG(_text + 45240 /* "Coarse voxel scale = #; the cube of the scale must divide NVXTOT evenly, where NVXTOT is the total  fine voxel count. In this case, NVXTOT = #." */, 143);
-            ERRINT(_text + 992 /* "#" */, 1, cgscal);
+            SETMSG(__text + 45240 /* "Coarse voxel scale = #; the cube of the scale must divide NVXTOT evenly, where NVXTOT is the total  fine voxel count. In this case, NVXTOT = #." */, 143);
+            ERRINT(__text + 992 /* "#" */, 1, cgscal);
             cgscal_value = *cgscal;
             *nvxtot = nvxtot_value;
-            ERRINT(_text + 992 /* "#" */, 1, nvxtot);
+            ERRINT(__text + 992 /* "#" */, 1, nvxtot);
             nvxtot_value = *nvxtot;
-            SIGERR(_text + 45384 /* "SPICE(INCOMPATIBLESCALE)" */, 24);
-            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+            SIGERR(__text + 45384 /* "SPICE(INCOMPATIBLESCALE)" */, 24);
+            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
             *nvxtot = nvxtot_value;
             *avext = avext_value;
             *bxmax = bxmax_value;
@@ -972,11 +972,11 @@ public unsafe partial class SpiceLib
 
         if (*ncgflg > maxcgr)
         {
-            SETMSG(_text + 228032 /* "Number of coarse voxels # exceeds limit #. Increase coarse voxel scale, fine voxel scale, or both." */, 98);
-            ERRINT(_text + 992 /* "#" */, 1, ncgflg);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxcgr));
-            SIGERR(_text + 228136 /* "SPICE(COARSEGRIDOVERFLOW)" */, 25);
-            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+            SETMSG(__text + 228032 /* "Number of coarse voxels # exceeds limit #. Increase coarse voxel scale, fine voxel scale, or both." */, 98);
+            ERRINT(__text + 992 /* "#" */, 1, ncgflg);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxcgr));
+            SIGERR(__text + 228136 /* "SPICE(COARSEGRIDOVERFLOW)" */, 25);
+            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
             *nvxtot = nvxtot_value;
             *avext = avext_value;
             *bxmax = bxmax_value;
@@ -1040,8 +1040,8 @@ public unsafe partial class SpiceLib
         //
         to_value = 1;
 
-        int _last4 = np_value;
-        for (i_value = 1; i_value <= _last4; i_value += 1)
+        int __last4 = np_value;
+        for (i_value = 1; i_value <= __last4; i_value += 1)
         {
             //
             // Find the extents of the Ith plate, where the extents
@@ -1061,17 +1061,17 @@ public unsafe partial class SpiceLib
             zp[1] = vrtces[plates[i_value * 3 - 2] * 3 - 1];
             zp[2] = vrtces[plates[i_value * 3 - 1] * 3 - 1];
 
-            bxmin_value = BRCKTD(Arg(&_d1, Math.Min(Math.Min(xp[0], xp[1]), xp[2]) - mdltol_value), &xextnt[0], &xextnt[1]);
+            bxmin_value = BRCKTD(Arg(&__d1, Math.Min(Math.Min(xp[0], xp[1]), xp[2]) - mdltol_value), &xextnt[0], &xextnt[1]);
 
-            bxmax_value = BRCKTD(Arg(&_d1, Math.Max(Math.Max(xp[0], xp[1]), xp[2]) + mdltol_value), &xextnt[0], &xextnt[1]);
+            bxmax_value = BRCKTD(Arg(&__d1, Math.Max(Math.Max(xp[0], xp[1]), xp[2]) + mdltol_value), &xextnt[0], &xextnt[1]);
 
-            bymin_value = BRCKTD(Arg(&_d1, Math.Min(Math.Min(yp[0], yp[1]), yp[2]) - mdltol_value), &xextnt[2], &xextnt[3]);
+            bymin_value = BRCKTD(Arg(&__d1, Math.Min(Math.Min(yp[0], yp[1]), yp[2]) - mdltol_value), &xextnt[2], &xextnt[3]);
 
-            bymax_value = BRCKTD(Arg(&_d1, Math.Max(Math.Max(yp[0], yp[1]), yp[2]) + mdltol_value), &xextnt[2], &xextnt[3]);
+            bymax_value = BRCKTD(Arg(&__d1, Math.Max(Math.Max(yp[0], yp[1]), yp[2]) + mdltol_value), &xextnt[2], &xextnt[3]);
 
-            bzmin_value = BRCKTD(Arg(&_d1, Math.Min(Math.Min(zp[0], zp[1]), zp[2]) - mdltol_value), &xextnt[4], &xextnt[5]);
+            bzmin_value = BRCKTD(Arg(&__d1, Math.Min(Math.Min(zp[0], zp[1]), zp[2]) - mdltol_value), &xextnt[4], &xextnt[5]);
 
-            bzmax_value = BRCKTD(Arg(&_d1, Math.Max(Math.Max(zp[0], zp[1]), zp[2]) + mdltol_value), &xextnt[4], &xextnt[5]);
+            bzmax_value = BRCKTD(Arg(&__d1, Math.Max(Math.Max(zp[0], zp[1]), zp[2]) + mdltol_value), &xextnt[4], &xextnt[5]);
 
             //
             // Find the range of voxel coordinates that contain the bounding
@@ -1097,15 +1097,15 @@ public unsafe partial class SpiceLib
                 // A corner of the bounding box lies outside the voxel grid.
                 // This should never occur.
                 //
-                SETMSG(_text + 228168 /* "BUG: bounding box of plate is outside of voxel grid. Input coordinates were (#, #, #). Plate ID = #." */, 100);
-                ERRDP(_text + 992 /* "#" */, 1, &vmod[0]);
-                ERRDP(_text + 992 /* "#" */, 1, &vmod[1]);
-                ERRDP(_text + 992 /* "#" */, 1, &vmod[2]);
+                SETMSG(__text + 228168 /* "BUG: bounding box of plate is outside of voxel grid. Input coordinates were (#, #, #). Plate ID = #." */, 100);
+                ERRDP(__text + 992 /* "#" */, 1, &vmod[0]);
+                ERRDP(__text + 992 /* "#" */, 1, &vmod[1]);
+                ERRDP(__text + 992 /* "#" */, 1, &vmod[2]);
                 *i = i_value;
-                ERRINT(_text + 992 /* "#" */, 1, i);
+                ERRINT(__text + 992 /* "#" */, 1, i);
                 i_value = *i;
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
                 *nvxtot = nvxtot_value;
                 *avext = avext_value;
                 *bxmax = bxmax_value;
@@ -1177,15 +1177,15 @@ public unsafe partial class SpiceLib
                 // A corner of the bounding box lies outside the voxel grid.
                 // This should never occur.
                 //
-                SETMSG(_text + 228168 /* "BUG: bounding box of plate is outside of voxel grid. Input coordinates were (#, #, #). Plate ID = #." */, 100);
-                ERRDP(_text + 992 /* "#" */, 1, &vmod[0]);
-                ERRDP(_text + 992 /* "#" */, 1, &vmod[1]);
-                ERRDP(_text + 992 /* "#" */, 1, &vmod[2]);
+                SETMSG(__text + 228168 /* "BUG: bounding box of plate is outside of voxel grid. Input coordinates were (#, #, #). Plate ID = #." */, 100);
+                ERRDP(__text + 992 /* "#" */, 1, &vmod[0]);
+                ERRDP(__text + 992 /* "#" */, 1, &vmod[1]);
+                ERRDP(__text + 992 /* "#" */, 1, &vmod[2]);
                 *i = i_value;
-                ERRINT(_text + 992 /* "#" */, 1, i);
+                ERRINT(__text + 992 /* "#" */, 1, i);
                 i_value = *i;
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
                 *nvxtot = nvxtot_value;
                 *avext = avext_value;
                 *bxmax = bxmax_value;
@@ -1241,14 +1241,14 @@ public unsafe partial class SpiceLib
             // Determine voxels that the bounding box of the plate
             // intersects.
             //
-            int _last5 = gzmax_value;
-            for (iz_value = gzmin_value; iz_value <= _last5; iz_value += 1)
+            int __last5 = gzmax_value;
+            for (iz_value = gzmin_value; iz_value <= __last5; iz_value += 1)
             {
-                int _last6 = gymax_value;
-                for (iy_value = gymin_value; iy_value <= _last6; iy_value += 1)
+                int __last6 = gymax_value;
+                for (iy_value = gymin_value; iy_value <= __last6; iy_value += 1)
                 {
-                    int _last7 = gxmax_value;
-                    for (ix_value = gxmin_value; ix_value <= _last7; ix_value += 1)
+                    int __last7 = gxmax_value;
+                    for (ix_value = gxmin_value; ix_value <= __last7; ix_value += 1)
                     {
                         vixyz[0] = ix_value;
                         vixyz[1] = iy_value;
@@ -1270,7 +1270,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+                            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
                             *nvxtot = nvxtot_value;
                             *avext = avext_value;
                             *bxmax = bxmax_value;
@@ -1341,7 +1341,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+                            CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
                             *nvxtot = nvxtot_value;
                             *avext = avext_value;
                             *bxmax = bxmax_value;
@@ -1414,7 +1414,7 @@ public unsafe partial class SpiceLib
         //
         ZZUNTNGL(nvxptr, mxcell, cells, maxvxl, vxptr, nvxlst, vxlist);
 
-        CHKOUT(_text + 227968 /* "ZZMKSPIN" */, 8);
+        CHKOUT(__text + 227968 /* "ZZMKSPIN" */, 8);
         *nvxtot = nvxtot_value;
         *avext = avext_value;
         *bxmax = bxmax_value;

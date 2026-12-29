@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PUTACT()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* savact = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(8);
+        int* savact = (int*)(__state + 0);
         savact[0] = 5;
-        _state_PUTACT = _state;
-        return _state;
+        _state_PUTACT = __state;
+        return __state;
     }
 
     // $Procedure PUTACT ( Store Error Response Action )
@@ -227,12 +227,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _state = _state_PUTACT;
-        if (_state == null)
+        byte* __state = _state_PUTACT;
+        if (__state == null)
         {
-            _state = _load_PUTACT();
+            __state = _load_PUTACT();
         }
-        int* savact = (int*)(_state + 0);
+        int* savact = (int*)(__state + 0);
 
         //
         // Executable Code:
@@ -246,12 +246,12 @@ public unsafe partial class SpiceLib
     // $Procedure GETACT ( Get Error Response Action )
     public void GETACT(int* action)
     {
-        byte* _state = _state_PUTACT;
-        if (_state == null)
+        byte* __state = _state_PUTACT;
+        if (__state == null)
         {
-            _state = _load_PUTACT();
+            __state = _load_PUTACT();
         }
-        int* savact = (int*)(_state + 0);
+        int* savact = (int*)(__state + 0);
 
         // $ Abstract
         //

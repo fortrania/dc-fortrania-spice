@@ -246,24 +246,24 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxtry = 20;
-        byte* _locals = _region.Start + 3072;
+        byte* __locals = _region.Start + 3072;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[384];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[384];
+            __locals = __onStack;
         }
-        byte* fname = _locals;
-        byte* name = _locals + 128;
-        byte* @this = _locals + 256;
+        byte* fname = __locals;
+        byte* name = __locals + 128;
+        byte* @this = __locals + 256;
         int badopn = 0;
         int more = 0;
-        _SpiceLib._CHKIN_core(_text + 50680 /* "NEWFIL" */, 6);
+        _SpiceLib._CHKIN_core(__text + 50680 /* "NEWFIL" */, 6);
 
-        Assign(fname, 128, _text + 48 /* " " */, 1);
-        Assign(name, 128, _text + 48 /* " " */, 1);
-        Assign(@this, 128, _text + 48 /* " " */, 1);
+        Assign(fname, 128, __text + 48 /* " " */, 1);
+        Assign(name, 128, __text + 48 /* " " */, 1);
+        Assign(@this, 128, __text + 48 /* " " */, 1);
 
         FSTSTR(pattrn, pattrn_len, fname, 128);
         Assign(name, 128, fname, 128);
@@ -278,18 +278,18 @@ public unsafe partial class Support
             while (_SpiceLib.EXISTS(name, 128) && more != 0)
             {
                 Assign(@this, 128, name, 128);
-                Assign(name, 128, _text + 48 /* " " */, 1);
+                Assign(name, 128, __text + 48 /* " " */, 1);
                 NXTSTR(pattrn, pattrn_len, @this, 128, name, 128);
                 more = !IsEqual(name, 128, fname, 128) ? 1 : 0;
             }
 
             if (!(more != 0))
             {
-                Assign(file, file_len, _text + 48 /* " " */, 1);
-                _SpiceLib.SETMSG(_text + 50688 /* "It was not possible to create a # file as specified. All appropriately named files already exist." */, 97);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, port, port_len);
-                _SpiceLib.SIGERR(_text + 50792 /* "CMLOOP(CANNOTMAKEFILE)" */, 22);
-                _SpiceLib._CHKOUT_core(_text + 50680 /* "NEWFIL" */, 6);
+                Assign(file, file_len, __text + 48 /* " " */, 1);
+                _SpiceLib.SETMSG(__text + 50688 /* "It was not possible to create a # file as specified. All appropriately named files already exist." */, 97);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, port, port_len);
+                _SpiceLib.SIGERR(__text + 50792 /* "CMLOOP(CANNOTMAKEFILE)" */, 22);
+                _SpiceLib._CHKOUT_core(__text + 50680 /* "NEWFIL" */, 6);
                 return;
             }
             else
@@ -326,7 +326,7 @@ public unsafe partial class Support
                 // We were successful in opening the port with the
                 // specified name.  We can quit now.
                 //
-                _SpiceLib._CHKOUT_core(_text + 50680 /* "NEWFIL" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 50680 /* "NEWFIL" */, 6);
                 return;
             }
         }
@@ -337,8 +337,8 @@ public unsafe partial class Support
         // the problem as much as we're going to.  Just set FILE
         // to a blank and return.
         //
-        Assign(file, file_len, _text + 48 /* " " */, 1);
-        _SpiceLib._CHKOUT_core(_text + 50680 /* "NEWFIL" */, 6);
+        Assign(file, file_len, __text + 48 /* " " */, 1);
+        _SpiceLib._CHKOUT_core(__text + 50680 /* "NEWFIL" */, 6);
 
         return;
     }
@@ -347,14 +347,14 @@ public unsafe partial class Support
     private void _NEWFIL_scoped(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
         // NEWFIL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NEWFIL_core(pattrn, pattrn_len, port, port_len, file, file_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

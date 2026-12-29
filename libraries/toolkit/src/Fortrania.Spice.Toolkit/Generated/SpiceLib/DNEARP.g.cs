@@ -498,7 +498,7 @@ public unsafe partial class SpiceLib
         // Spicelib functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Local Variables
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 38016 /* "DNEARP" */, 6);
+        CHKIN(__text + 38016 /* "DNEARP" */, 6);
 
         //
         // Until we have reason to believe otherwise, we set FOUND to TRUE.
@@ -530,7 +530,7 @@ public unsafe partial class SpiceLib
         if (FAILED())
         {
             *found = 0;
-            CHKOUT(_text + 38016 /* "DNEARP" */, 6);
+            CHKOUT(__text + 38016 /* "DNEARP" */, 6);
             return;
         }
 
@@ -546,11 +546,11 @@ public unsafe partial class SpiceLib
         if (FAILED())
         {
             *found = 0;
-            CHKOUT(_text + 38016 /* "DNEARP" */, 6);
+            CHKOUT(__text + 38016 /* "DNEARP" */, 6);
             return;
         }
 
-        CHKOUT(_text + 38016 /* "DNEARP" */, 6);
+        CHKOUT(__text + 38016 /* "DNEARP" */, 6);
 
         return;
     }

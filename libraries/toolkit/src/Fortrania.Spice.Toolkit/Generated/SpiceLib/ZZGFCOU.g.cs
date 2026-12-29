@@ -33,42 +33,42 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFCOU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1432);
-        byte* sysnms = _state + 1096;
-        byte* crdnms = _state + 0;
-        double* y = (double*)(_state + 1384);
-        Assign(sysnms, 32, _text + 149944 /* "RECTANGULAR" */, 11);
-        Assign(sysnms + 32, 32, _text + 149976 /* "LATITUDINAL" */, 11);
-        Assign(sysnms + 64, 32, _text + 173992 /* "RA/DEC" */, 6);
-        Assign(sysnms + 96, 32, _text + 149992 /* "SPHERICAL" */, 9);
-        Assign(sysnms + 128, 32, _text + 149960 /* "CYLINDRICAL" */, 11);
-        Assign(sysnms + 160, 32, _text + 150008 /* "GEODETIC" */, 8);
-        Assign(sysnms + 192, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14);
-        Assign(crdnms, 32, _text + 144 /* "X" */, 1);
-        Assign(crdnms + 32, 32, _text + 53640 /* "Y" */, 1);
-        Assign(crdnms + 64, 32, _text + 53656 /* "Z" */, 1);
-        Assign(crdnms + 96, 32, _text + 203672 /* "RADIUS" */, 6);
-        Assign(crdnms + 128, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 160, 32, _text + 169616 /* "LATITUDE" */, 8);
-        Assign(crdnms + 192, 32, _text + 203680 /* "RANGE" */, 5);
-        Assign(crdnms + 224, 32, _text + 203688 /* "RIGHT ASCENSION" */, 15);
-        Assign(crdnms + 256, 32, _text + 203704 /* "DECLINATION" */, 11);
-        Assign(crdnms + 288, 32, _text + 203672 /* "RADIUS" */, 6);
-        Assign(crdnms + 320, 32, _text + 203720 /* "COLATITUDE" */, 10);
-        Assign(crdnms + 352, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 384, 32, _text + 203672 /* "RADIUS" */, 6);
-        Assign(crdnms + 416, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 448, 32, _text + 53656 /* "Z" */, 1);
-        Assign(crdnms + 480, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 512, 32, _text + 169616 /* "LATITUDE" */, 8);
-        Assign(crdnms + 544, 32, _text + 203736 /* "ALTITUDE" */, 8);
-        Assign(crdnms + 576, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 608, 32, _text + 169616 /* "LATITUDE" */, 8);
-        Assign(crdnms + 640, 32, _text + 203736 /* "ALTITUDE" */, 8);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1432);
+        byte* sysnms = __state + 1096;
+        byte* crdnms = __state + 0;
+        double* y = (double*)(__state + 1384);
+        Assign(sysnms, 32, __text + 149944 /* "RECTANGULAR" */, 11);
+        Assign(sysnms + 32, 32, __text + 149976 /* "LATITUDINAL" */, 11);
+        Assign(sysnms + 64, 32, __text + 173992 /* "RA/DEC" */, 6);
+        Assign(sysnms + 96, 32, __text + 149992 /* "SPHERICAL" */, 9);
+        Assign(sysnms + 128, 32, __text + 149960 /* "CYLINDRICAL" */, 11);
+        Assign(sysnms + 160, 32, __text + 150008 /* "GEODETIC" */, 8);
+        Assign(sysnms + 192, 32, __text + 55000 /* "PLANETOGRAPHIC" */, 14);
+        Assign(crdnms, 32, __text + 144 /* "X" */, 1);
+        Assign(crdnms + 32, 32, __text + 53640 /* "Y" */, 1);
+        Assign(crdnms + 64, 32, __text + 53656 /* "Z" */, 1);
+        Assign(crdnms + 96, 32, __text + 203672 /* "RADIUS" */, 6);
+        Assign(crdnms + 128, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 160, 32, __text + 169616 /* "LATITUDE" */, 8);
+        Assign(crdnms + 192, 32, __text + 203680 /* "RANGE" */, 5);
+        Assign(crdnms + 224, 32, __text + 203688 /* "RIGHT ASCENSION" */, 15);
+        Assign(crdnms + 256, 32, __text + 203704 /* "DECLINATION" */, 11);
+        Assign(crdnms + 288, 32, __text + 203672 /* "RADIUS" */, 6);
+        Assign(crdnms + 320, 32, __text + 203720 /* "COLATITUDE" */, 10);
+        Assign(crdnms + 352, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 384, 32, __text + 203672 /* "RADIUS" */, 6);
+        Assign(crdnms + 416, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 448, 32, __text + 53656 /* "Z" */, 1);
+        Assign(crdnms + 480, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 512, 32, __text + 169616 /* "LATITUDE" */, 8);
+        Assign(crdnms + 544, 32, __text + 203736 /* "ALTITUDE" */, 8);
+        Assign(crdnms + 576, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 608, 32, __text + 169616 /* "LATITUDE" */, 8);
+        Assign(crdnms + 640, 32, __text + 203736 /* "ALTITUDE" */, 8);
         y[1] = 1.0;
-        _state_ZZGFCOU = _state;
-        return _state;
+        _state_ZZGFCOU = __state;
+        return __state;
     }
 
     // $Procedure ZZGFCOU ( GF, coordinate utility package )
@@ -387,7 +387,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // This routine should never be called.
@@ -397,9 +397,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 203952 /* "ZZGFCOU" */, 7);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 203952 /* "ZZGFCOU" */, 7);
+        CHKIN(__text + 203952 /* "ZZGFCOU" */, 7);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 203952 /* "ZZGFCOU" */, 7);
         return;
     }
 
@@ -418,34 +418,34 @@ public unsafe partial class SpiceLib
     // What ZZGFCOIN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCOIN_core(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsys = 7;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* crdnms = _state + 0;
-        byte* svcorr = _state + 672;
-        byte* svcrd = _state + 696;
-        byte* svcsys = _state + 728;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svrcnm = _state + 992;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        byte* sysnms = _state + 1096;
-        double* svdvec = (double*)(_state + 1320);
-        double* svf = (double*)(_state + 1344);
-        double* svradi = (double*)(_state + 1352);
-        double* svre = (double*)(_state + 1376);
-        double* y = (double*)(_state + 1384);
-        int* svcidx = (int*)(_state + 1408);
-        int* svdctr = (int*)(_state + 1412);
-        int* svobs = (int*)(_state + 1416);
-        int* svrctr = (int*)(_state + 1420);
-        int* svsens = (int*)(_state + 1424);
-        int* svtarg = (int*)(_state + 1428);
+        byte* crdnms = __state + 0;
+        byte* svcorr = __state + 672;
+        byte* svcrd = __state + 696;
+        byte* svcsys = __state + 728;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svrcnm = __state + 992;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        byte* sysnms = __state + 1096;
+        double* svdvec = (double*)(__state + 1320);
+        double* svf = (double*)(__state + 1344);
+        double* svradi = (double*)(__state + 1352);
+        double* svre = (double*)(__state + 1376);
+        double* y = (double*)(__state + 1384);
+        int* svcidx = (int*)(__state + 1408);
+        int* svdctr = (int*)(__state + 1412);
+        int* svobs = (int*)(__state + 1416);
+        int* svrctr = (int*)(__state + 1420);
+        int* svsens = (int*)(__state + 1424);
+        int* svtarg = (int*)(__state + 1428);
         double alt = 0;
         double lat = 0;
         double lon = 0;
@@ -453,15 +453,15 @@ public unsafe partial class SpiceLib
         int clssid = 0;
         int frcode = 0;
         int sysidx = 0;
-        byte* _locals = _region.Start + 6272;
+        byte* __locals = _region.Start + 6272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        int* attblk = (int*)_locals;
+        int* attblk = (int*)__locals;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int svcidx_value = *svcidx;
 
@@ -879,7 +879,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+        _CHKIN_core(__text + 203960 /* "ZZGFCOIN" */, 8);
 
         //
         // Find NAIF IDs for TARGET and OBSRVR.
@@ -888,10 +888,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+            SETMSG(__text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
             *svcidx = svcidx_value;
             return;
         }
@@ -900,10 +900,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+            SETMSG(__text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
             *svcidx = svcidx_value;
             return;
         }
@@ -913,11 +913,11 @@ public unsafe partial class SpiceLib
         //
         if (*svtarg == *svobs)
         {
-            SETMSG(_text + 204304 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #." */, 86);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+            SETMSG(__text + 204304 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #." */, 86);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
             *svcidx = svcidx_value;
             return;
         }
@@ -926,7 +926,7 @@ public unsafe partial class SpiceLib
         // Squeeze all blanks out of the aberration correction
         // string; ensure the string is in upper case.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), abcorr, abcorr_len, svcorr, 20);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), abcorr, abcorr_len, svcorr, 20);
         UCASE(svcorr, 20, svcorr, 20);
 
         //
@@ -937,7 +937,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+            _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
             *svcidx = svcidx_value;
             return;
         }
@@ -946,21 +946,21 @@ public unsafe partial class SpiceLib
         // Store a compressed, upper case, left-justified copy of VECDEF.
         //
         LJUST(vecdef, vecdef_len, svvdef, 32);
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), svvdef, 32, svvdef, 32);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), svvdef, 32, svvdef, 32);
         UCASE(svvdef, 32, svvdef, 32);
 
         //
         // Check SVVDEF.
         //
-        if ((!IsEqual(svvdef, 32, _text + 70608 /* POSDEF = "POSITION" */, 8)) && (!IsEqual(svvdef, 32, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) && (!IsEqual(svvdef, 32, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
+        if ((!IsEqual(svvdef, 32, __text + 70608 /* POSDEF = "POSITION" */, 8)) && (!IsEqual(svvdef, 32, __text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) && (!IsEqual(svvdef, 32, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
         {
             //
             // We don't recognize this vector definition.
             //
-            SETMSG(_text + 204392 /* "The vector definition # is not supported." */, 41);
-            _ERRCH_core(_text + 992 /* "#" */, 1, vecdef, vecdef_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+            SETMSG(__text + 204392 /* "The vector definition # is not supported." */, 41);
+            _ERRCH_core(__text + 992 /* "#" */, 1, vecdef, vecdef_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
             *svcidx = svcidx_value;
             return;
         }
@@ -969,20 +969,20 @@ public unsafe partial class SpiceLib
         // Store a compressed, upper case, left-justified copy of CRDSYS.
         //
         LJUST(crdsys, crdsys_len, svcsys, 32);
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), svcsys, 32, svcsys, 32);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), svcsys, 32, svcsys, 32);
         UCASE(svcsys, 32, svcsys, 32);
 
-        sysidx = ISRCHC(svcsys, 32, Arg(&_i1, nsys), sysnms, 32);
+        sysidx = ISRCHC(svcsys, 32, Arg(&__i1, nsys), sysnms, 32);
 
         if (sysidx == 0)
         {
             //
             // We don't recognize this system name.
             //
-            SETMSG(_text + 203760 /* "The coordinate system # is not supported." */, 41);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+            SETMSG(__text + 203760 /* "The coordinate system # is not supported." */, 41);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
             *svcidx = svcidx_value;
             return;
         }
@@ -991,25 +991,25 @@ public unsafe partial class SpiceLib
         // Store a compressed, upper case, left-justified copy of CRDNAM.
         //
         LJUST(crdnam, crdnam_len, svcrd, 32);
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), svcrd, 32, svcrd, 32);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), svcrd, 32, svcrd, 32);
         UCASE(svcrd, 32, svcrd, 32);
 
         //
         // Find and save the index of the coordinate name in the list of
         // supported names.
         //
-        svcidx_value = ISRCHC(svcrd, 32, Arg(&_i1, 3), crdnms + (sysidx * 3 - 3) * 32, 32);
+        svcidx_value = ISRCHC(svcrd, 32, Arg(&__i1, 3), crdnms + (sysidx * 3 - 3) * 32, 32);
 
         if (svcidx_value == 0)
         {
             //
             // We don't recognize this coordinate name.
             //
-            SETMSG(_text + 203808 /* "The coordinate name # belonging to the coordinate system # is not recognized." */, 77);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdnam, crdnam_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+            SETMSG(__text + 203808 /* "The coordinate name # belonging to the coordinate system # is not recognized." */, 77);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdnam, crdnam_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
             *svcidx = svcidx_value;
             return;
         }
@@ -1024,7 +1024,7 @@ public unsafe partial class SpiceLib
         // The remaining work is a function of the vector definition
         // and the coordinate system.
         //
-        if ((IsEqual(svvdef, 32, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(svvdef, 32, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)) || (IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
+        if ((IsEqual(svvdef, 32, __text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(svvdef, 32, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)) || (IsEqual(svcsys, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
         {
             //
             // The coordinate is defined using a sub-observer point or
@@ -1042,10 +1042,10 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                SETMSG(_text + 204440 /* "Frame system did not recognize frame #." */, 39);
-                _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-                SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-                _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+                SETMSG(__text + 204440 /* "Frame system did not recognize frame #." */, 39);
+                _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+                SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+                _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
                 *svcidx = svcidx_value;
                 return;
             }
@@ -1055,18 +1055,18 @@ public unsafe partial class SpiceLib
             // definitions, make sure the input frame's center is
             // the target body.
             //
-            if ((IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
+            if ((IsEqual(vecdef, vecdef_len, __text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
             {
                 if (*svrctr != *svtarg)
                 {
-                    SETMSG(_text + 204480 /* "Vector definition method is #, but input reference frame # has center #. For this vector definition, the frame must be centered on the target body #." */, 149);
+                    SETMSG(__text + 204480 /* "Vector definition method is #, but input reference frame # has center #. For this vector definition, the frame must be centered on the target body #." */, 149);
 
-                    _ERRCH_core(_text + 992 /* "#" */, 1, vecdef, vecdef_len);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, svrctr);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                    SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                    _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, vecdef, vecdef_len);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, svrctr);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                    SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                    _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
                     *svcidx = svcidx_value;
                     return;
                 }
@@ -1082,23 +1082,23 @@ public unsafe partial class SpiceLib
             // Ensure the radii data exists. If not, return an error message
             // with useful information.
             //
-            if (!_BODFND_core(svrctr, _text + 78800 /* "RADII" */, 5))
+            if (!_BODFND_core(svrctr, __text + 78800 /* "RADII" */, 5))
             {
-                if ((IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
+                if ((IsEqual(svcsys, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
                 {
-                    SETMSG(_text + 204632 /* "No RADII data in kernel pool for frame '#' center body #. Geodetic and planetographic coordinates require a reference frame centered on a finite body. Confirm the proper input frame. Bodies {0,..,9} represent barycenters and so lack physical properties." */, 253);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, svrctr);
-                    SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-                    _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+                    SETMSG(__text + 204632 /* "No RADII data in kernel pool for frame '#' center body #. Geodetic and planetographic coordinates require a reference frame centered on a finite body. Confirm the proper input frame. Bodies {0,..,9} represent barycenters and so lack physical properties." */, 253);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, svrctr);
+                    SIGERR(__text + 110056 /* "SPICE(BADFRAME)" */, 15);
+                    _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
                 }
                 else
                 {
-                    SETMSG(_text + 204888 /* "No RADII data in kernel pool for frame '#' center body #. Confirm the proper input frame. Bodies {0,..,9} represent barycenters and so lack physical properties." */, 160);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, svrctr);
-                    SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-                    _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+                    SETMSG(__text + 204888 /* "No RADII data in kernel pool for frame '#' center body #. Confirm the proper input frame. Bodies {0,..,9} represent barycenters and so lack physical properties." */, 160);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, svrctr);
+                    SIGERR(__text + 110056 /* "SPICE(BADFRAME)" */, 15);
+                    _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
                 }
 
                 *svcidx = svcidx_value;
@@ -1112,7 +1112,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+                _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
                 *svcidx = svcidx_value;
                 return;
             }
@@ -1126,19 +1126,19 @@ public unsafe partial class SpiceLib
             // which are not allowed with geodetic or planetographic
             // coordinates.
             //
-            if ((IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
+            if ((IsEqual(svcsys, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
             {
                 if (svradi[0] != svradi[1])
                 {
-                    SETMSG(_text + 205056 /* "Central body # of reference frame # has radii # # #. Unequal equatorial ellipsoid radii are not supported for # coordinates. " */, 125);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, svrctr);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[0]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[2]);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-                    SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                    _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+                    SETMSG(__text + 205056 /* "Central body # of reference frame # has radii # # #. Unequal equatorial ellipsoid radii are not supported for # coordinates. " */, 125);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, svrctr);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &svradi[0]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &svradi[1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &svradi[2]);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+                    SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                    _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
                     *svcidx = svcidx_value;
                     return;
                 }
@@ -1163,7 +1163,7 @@ public unsafe partial class SpiceLib
             //
             // Save the computation method, if required.
             //
-            if ((IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
+            if ((IsEqual(vecdef, vecdef_len, __text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
             {
                 //
                 // The coordinate is defined using a sub-observer point or
@@ -1179,7 +1179,7 @@ public unsafe partial class SpiceLib
                 //
                 // Simply initialize SVMETH with a blank string.
                 //
-                Assign(svmeth, 200, _text + 488 /* " " */, 1);
+                Assign(svmeth, 200, __text + 488 /* " " */, 1);
             }
 
             //
@@ -1188,7 +1188,7 @@ public unsafe partial class SpiceLib
             // coordinates are associated is the center of REF. Find the
             // longitude of the +Y axis.
             //
-            if (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+            if (IsEqual(svcsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 BODC2S(svrctr, svrcnm, 36);
 
@@ -1219,18 +1219,18 @@ public unsafe partial class SpiceLib
         // need to check and store the variables associated with the
         // ray.
         //
-        if (IsEqual(svvdef, 32, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+        if (IsEqual(svvdef, 32, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
         {
             if (VZERO(dvec))
             {
-                SETMSG(_text + 205184 /* "Ray's direction vector is the zero vector. This variable might be uninitialized." */, 80);
-                SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+                SETMSG(__text + 205184 /* "Ray's direction vector is the zero vector. This variable might be uninitialized." */, 80);
+                SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
             }
 
             //
             // Save DVEC and DREF.
             //
-            MOVED(dvec, Arg(&_i1, 3), svdvec);
+            MOVED(dvec, Arg(&__i1, 3), svdvec);
 
             Assign(svdref, 32, dref, dref_len);
 
@@ -1243,10 +1243,10 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                SETMSG(_text + 204440 /* "Frame system did not recognize frame #." */, 39);
-                _ERRCH_core(_text + 992 /* "#" */, 1, dref, dref_len);
-                SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-                _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+                SETMSG(__text + 204440 /* "Frame system did not recognize frame #." */, 39);
+                _ERRCH_core(__text + 992 /* "#" */, 1, dref, dref_len);
+                SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+                _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
                 *svcidx = svcidx_value;
                 return;
             }
@@ -1256,13 +1256,13 @@ public unsafe partial class SpiceLib
             //
             // Simply give initial values to SVDREF, SVDCTR, and SVDVEC.
             //
-            Assign(svdref, 32, _text + 488 /* " " */, 1);
+            Assign(svdref, 32, __text + 488 /* " " */, 1);
             *svdctr = 0;
 
-            CLEARD(Arg(&_i1, 3), svdvec);
+            CLEARD(Arg(&__i1, 3), svdvec);
         }
 
-        _CHKOUT_core(_text + 203960 /* "ZZGFCOIN" */, 8);
+        _CHKOUT_core(__text + 203960 /* "ZZGFCOIN" */, 8);
         *svcidx = svcidx_value;
         return;
     }
@@ -1271,14 +1271,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOIN_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len)
     {
         // ZZGFCOIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1297,32 +1297,32 @@ public unsafe partial class SpiceLib
     // What ZZGFCOG does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCOG_core(double* et, double* crdval)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* svcorr = _state + 672;
-        byte* svcrd = _state + 696;
-        byte* svcsys = _state + 728;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        double* svdvec = (double*)(_state + 1320);
-        double* svf = (double*)(_state + 1344);
-        double* svre = (double*)(_state + 1376);
-        int* svobs = (int*)(_state + 1416);
-        int* svrctr = (int*)(_state + 1420);
-        int* svtarg = (int*)(_state + 1428);
-        byte* _locals = _region.Start + 6272;
+        byte* svcorr = __state + 672;
+        byte* svcrd = __state + 696;
+        byte* svcsys = __state + 728;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        double* svdvec = (double*)(__state + 1320);
+        double* svf = (double*)(__state + 1344);
+        double* svre = (double*)(__state + 1376);
+        int* svobs = (int*)(__state + 1416);
+        int* svrctr = (int*)(__state + 1420);
+        int* svtarg = (int*)(__state + 1428);
+        byte* __locals = _region.Start + 6272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* timstr = _locals;
+        byte* timstr = __locals;
         int found = 0;
 
         // $ Abstract
@@ -1459,7 +1459,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 205272 /* "ZZGFCOG" */, 7);
+            _CHKIN_core(__text + 205272 /* "ZZGFCOG" */, 7);
         }
 
         _ZZGFCOQ_core(svvdef, 32, svmeth, 200, svtarg, et, svref, 32, svcorr, 20, svobs, svdref, 32, svdvec, svcsys, 32, svrctr, svre, svf, svcrd, 32, crdval, &found);
@@ -1468,15 +1468,15 @@ public unsafe partial class SpiceLib
         {
             ETCAL(et, timstr, 40);
 
-            SETMSG(_text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svcrd, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 40);
-            SIGERR(_text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
-            _CHKOUT_core(_text + 205272 /* "ZZGFCOG" */, 7);
+            SETMSG(__text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svcrd, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 40);
+            SIGERR(__text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
+            _CHKOUT_core(__text + 205272 /* "ZZGFCOG" */, 7);
             return;
         }
 
-        _CHKOUT_core(_text + 205272 /* "ZZGFCOG" */, 7);
+        _CHKOUT_core(__text + 205272 /* "ZZGFCOG" */, 7);
         return;
     }
 
@@ -1484,14 +1484,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOG_scoped(double* et, double* crdval)
     {
         // ZZGFCOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOG_core(et, crdval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1510,37 +1510,37 @@ public unsafe partial class SpiceLib
     // What ZZGFCODC does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCODC_core(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* svcorr = _state + 672;
-        byte* svcrd = _state + 696;
-        byte* svcsys = _state + 728;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        double* svdvec = (double*)(_state + 1320);
-        double* svf = (double*)(_state + 1344);
-        double* svradi = (double*)(_state + 1352);
-        double* svre = (double*)(_state + 1376);
-        int* svcidx = (int*)(_state + 1408);
-        int* svdctr = (int*)(_state + 1412);
-        int* svobs = (int*)(_state + 1416);
-        int* svsens = (int*)(_state + 1424);
-        int* svtarg = (int*)(_state + 1428);
-        byte* _locals = _region.Start;
+        byte* svcorr = __state + 672;
+        byte* svcrd = __state + 696;
+        byte* svcsys = __state + 728;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        double* svdvec = (double*)(__state + 1320);
+        double* svf = (double*)(__state + 1344);
+        double* svradi = (double*)(__state + 1352);
+        double* svre = (double*)(__state + 1376);
+        int* svcidx = (int*)(__state + 1408);
+        int* svdctr = (int*)(__state + 1412);
+        int* svobs = (int*)(__state + 1416);
+        int* svsens = (int*)(__state + 1424);
+        int* svtarg = (int*)(__state + 1428);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        byte* timstr = _locals + 60;
-        double* state = (double*)_locals;
-        int* cdsign = (int*)(_locals + 48);
+        byte* timstr = __locals + 60;
+        double* state = (double*)__locals;
+        int* cdsign = (int*)(__locals + 48);
         int found = 0;
 
         // $ Abstract
@@ -1710,7 +1710,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205352 /* "ZZGFCODC" */, 8);
+        _CHKIN_core(__text + 205352 /* "ZZGFCODC" */, 8);
 
         //
         // Fetch the state from which the coordinate is derived. If the
@@ -1725,11 +1725,11 @@ public unsafe partial class SpiceLib
 
             ETCAL(et, timstr, 40);
 
-            SETMSG(_text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svcrd, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 40);
-            SIGERR(_text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
-            _CHKOUT_core(_text + 205352 /* "ZZGFCODC" */, 8);
+            SETMSG(__text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svcrd, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 40);
+            SIGERR(__text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
+            _CHKOUT_core(__text + 205352 /* "ZZGFCODC" */, 8);
             return;
         }
 
@@ -1746,7 +1746,7 @@ public unsafe partial class SpiceLib
         //
         *decres = cdsign[*svcidx - 1] == -1 ? 1 : 0;
 
-        _CHKOUT_core(_text + 205352 /* "ZZGFCODC" */, 8);
+        _CHKOUT_core(__text + 205352 /* "ZZGFCODC" */, 8);
         return;
     }
 
@@ -1754,14 +1754,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCODC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCODC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCODC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1780,29 +1780,29 @@ public unsafe partial class SpiceLib
     // What ZZGFCOEX does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCOEX_core(void* udfunc, object udfunc_target, double* et, int* crdfnd)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* svcorr = _state + 672;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        double* svdvec = (double*)(_state + 1320);
-        double* svradi = (double*)(_state + 1352);
-        int* svdctr = (int*)(_state + 1412);
-        int* svobs = (int*)(_state + 1416);
-        int* svtarg = (int*)(_state + 1428);
-        byte* _locals = _region.Start;
+        byte* svcorr = __state + 672;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        double* svdvec = (double*)(__state + 1320);
+        double* svradi = (double*)(__state + 1352);
+        int* svdctr = (int*)(__state + 1412);
+        int* svobs = (int*)(__state + 1416);
+        int* svtarg = (int*)(__state + 1428);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* state = (double*)_locals;
+        double* state = (double*)__locals;
 
         // $ Abstract
         //
@@ -1952,7 +1952,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205368 /* "ZZGFCOEX" */, 8);
+        _CHKIN_core(__text + 205368 /* "ZZGFCOEX" */, 8);
 
         //
         // Simply attempt to compute the state. The returned found flag
@@ -1960,7 +1960,7 @@ public unsafe partial class SpiceLib
         //
         ZZGFCOST(svvdef, 32, svmeth, 200, svtarg, et, svref, 32, svcorr, 20, svobs, svdref, 32, svdctr, svdvec, svradi, state, crdfnd);
 
-        _CHKOUT_core(_text + 205368 /* "ZZGFCOEX" */, 8);
+        _CHKOUT_core(__text + 205368 /* "ZZGFCOEX" */, 8);
         return;
     }
 
@@ -1968,14 +1968,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOEX_scoped(void* udfunc, object udfunc_target, double* et, int* crdfnd)
     {
         // ZZGFCOEX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOEX_core(udfunc, udfunc_target, et, crdfnd);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1994,32 +1994,32 @@ public unsafe partial class SpiceLib
     // What ZZGFCOCG does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCOCG_core(double* et, double* crdval)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* svcorr = _state + 672;
-        byte* svcrd = _state + 696;
-        byte* svcsys = _state + 728;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        double* svdvec = (double*)(_state + 1320);
-        double* svf = (double*)(_state + 1344);
-        double* svre = (double*)(_state + 1376);
-        int* svobs = (int*)(_state + 1416);
-        int* svrctr = (int*)(_state + 1420);
-        int* svtarg = (int*)(_state + 1428);
-        byte* _locals = _region.Start + 6272;
+        byte* svcorr = __state + 672;
+        byte* svcrd = __state + 696;
+        byte* svcsys = __state + 728;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        double* svdvec = (double*)(__state + 1320);
+        double* svf = (double*)(__state + 1344);
+        double* svre = (double*)(__state + 1376);
+        int* svobs = (int*)(__state + 1416);
+        int* svrctr = (int*)(__state + 1420);
+        int* svtarg = (int*)(__state + 1428);
+        byte* __locals = _region.Start + 6272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* timstr = _locals;
+        byte* timstr = __locals;
         double value = 0;
         int found = 0;
 
@@ -2154,7 +2154,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205384 /* "ZZGFCOCG" */, 8);
+        _CHKIN_core(__text + 205384 /* "ZZGFCOCG" */, 8);
 
         _ZZGFCOQ_core(svvdef, 32, svmeth, 200, svtarg, et, svref, 32, svcorr, 20, svobs, svdref, 32, svdvec, svcsys, 32, svrctr, svre, svf, svcrd, 32, &value, &found);
 
@@ -2162,17 +2162,17 @@ public unsafe partial class SpiceLib
         {
             ETCAL(et, timstr, 40);
 
-            SETMSG(_text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svcrd, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 40);
-            SIGERR(_text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
-            _CHKOUT_core(_text + 205384 /* "ZZGFCOCG" */, 8);
+            SETMSG(__text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svcrd, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 40);
+            SIGERR(__text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
+            _CHKOUT_core(__text + 205384 /* "ZZGFCOCG" */, 8);
             return;
         }
 
         *crdval = Math.Cos(value);
 
-        _CHKOUT_core(_text + 205384 /* "ZZGFCOCG" */, 8);
+        _CHKOUT_core(__text + 205384 /* "ZZGFCOCG" */, 8);
         return;
     }
 
@@ -2180,14 +2180,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOCG_scoped(double* et, double* crdval)
     {
         // ZZGFCOCG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOCG_core(et, crdval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2206,32 +2206,32 @@ public unsafe partial class SpiceLib
     // What ZZGFCOSG does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCOSG_core(double* et, double* crdval)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* svcorr = _state + 672;
-        byte* svcrd = _state + 696;
-        byte* svcsys = _state + 728;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        double* svdvec = (double*)(_state + 1320);
-        double* svf = (double*)(_state + 1344);
-        double* svre = (double*)(_state + 1376);
-        int* svobs = (int*)(_state + 1416);
-        int* svrctr = (int*)(_state + 1420);
-        int* svtarg = (int*)(_state + 1428);
-        byte* _locals = _region.Start + 6272;
+        byte* svcorr = __state + 672;
+        byte* svcrd = __state + 696;
+        byte* svcsys = __state + 728;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        double* svdvec = (double*)(__state + 1320);
+        double* svf = (double*)(__state + 1344);
+        double* svre = (double*)(__state + 1376);
+        int* svobs = (int*)(__state + 1416);
+        int* svrctr = (int*)(__state + 1420);
+        int* svtarg = (int*)(__state + 1428);
+        byte* __locals = _region.Start + 6272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* timstr = _locals;
+        byte* timstr = __locals;
         double value = 0;
         int found = 0;
 
@@ -2363,7 +2363,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205400 /* "ZZGFCOSG" */, 8);
+        _CHKIN_core(__text + 205400 /* "ZZGFCOSG" */, 8);
 
         _ZZGFCOQ_core(svvdef, 32, svmeth, 200, svtarg, et, svref, 32, svcorr, 20, svobs, svdref, 32, svdvec, svcsys, 32, svrctr, svre, svf, svcrd, 32, &value, &found);
 
@@ -2371,17 +2371,17 @@ public unsafe partial class SpiceLib
         {
             ETCAL(et, timstr, 40);
 
-            SETMSG(_text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svcrd, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 40);
-            SIGERR(_text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
-            _CHKOUT_core(_text + 205400 /* "ZZGFCOSG" */, 8);
+            SETMSG(__text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svcrd, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 40);
+            SIGERR(__text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
+            _CHKOUT_core(__text + 205400 /* "ZZGFCOSG" */, 8);
             return;
         }
 
         *crdval = Math.Sin(value);
 
-        _CHKOUT_core(_text + 205400 /* "ZZGFCOSG" */, 8);
+        _CHKOUT_core(__text + 205400 /* "ZZGFCOSG" */, 8);
         return;
     }
 
@@ -2389,14 +2389,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOSG_scoped(double* et, double* crdval)
     {
         // ZZGFCOSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOSG_core(et, crdval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2415,45 +2415,45 @@ public unsafe partial class SpiceLib
     // What ZZGFCOCD does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCOCD_core(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* svcorr = _state + 672;
-        byte* svcrd = _state + 696;
-        byte* svcsys = _state + 728;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svrcnm = _state + 992;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        double* svdvec = (double*)(_state + 1320);
-        double* svf = (double*)(_state + 1344);
-        double* svradi = (double*)(_state + 1352);
-        double* svre = (double*)(_state + 1376);
-        int* svcidx = (int*)(_state + 1408);
-        int* svdctr = (int*)(_state + 1412);
-        int* svobs = (int*)(_state + 1416);
-        int* svsens = (int*)(_state + 1424);
-        int* svtarg = (int*)(_state + 1428);
+        byte* svcorr = __state + 672;
+        byte* svcrd = __state + 696;
+        byte* svcsys = __state + 728;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svrcnm = __state + 992;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        double* svdvec = (double*)(__state + 1320);
+        double* svf = (double*)(__state + 1344);
+        double* svradi = (double*)(__state + 1352);
+        double* svre = (double*)(__state + 1376);
+        int* svcidx = (int*)(__state + 1408);
+        int* svdctr = (int*)(__state + 1412);
+        int* svobs = (int*)(__state + 1416);
+        int* svsens = (int*)(__state + 1424);
+        int* svtarg = (int*)(__state + 1428);
         int crdsys_len = 1;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* crdsys = _locals + 84;
+        byte* crdsys = __locals + 84;
         new Span<byte>(crdsys, 1).Fill((byte)' ');
-        byte* timstr = _locals + 85;
-        double* coords = (double*)_locals;
-        double* state = (double*)(_locals + 24);
+        byte* timstr = __locals + 85;
+        double* coords = (double*)__locals;
+        double* state = (double*)(__locals + 24);
         double value = 0;
-        int* cdsign = (int*)(_locals + 72);
+        int* cdsign = (int*)(__locals + 72);
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2622,7 +2622,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205416 /* "ZZGFCOCD" */, 8);
+        _CHKIN_core(__text + 205416 /* "ZZGFCOCD" */, 8);
 
         //
         // The derivative of cosine of the coordinate Q is
@@ -2641,11 +2641,11 @@ public unsafe partial class SpiceLib
 
             ETCAL(et, timstr, 40);
 
-            SETMSG(_text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svcrd, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 40);
-            SIGERR(_text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
-            _CHKOUT_core(_text + 205416 /* "ZZGFCOCD" */, 8);
+            SETMSG(__text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svcrd, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 40);
+            SIGERR(__text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
+            _CHKOUT_core(__text + 205416 /* "ZZGFCOCD" */, 8);
             return;
         }
 
@@ -2654,34 +2654,34 @@ public unsafe partial class SpiceLib
         // computed resides in STATE. Convert the position portion of STATE
         // to the specified coordinate system.
         //
-        if (IsEqual(svcsys, 32, _text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
+        if (IsEqual(svcsys, 32, __text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
         {
             //
             // No conversion needed for rectangular coordinates.
             //
-            MOVED(state, Arg(&_i1, 3), coords);
+            MOVED(state, Arg(&__i1, 3), coords);
         }
-        else if (IsEqual(svcsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
+        else if (IsEqual(svcsys, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
         {
             RECLAT(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
+        else if (IsEqual(svcsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6))
         {
             RECRAD(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
+        else if (IsEqual(svcsys, 32, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
             RECSPH(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
+        else if (IsEqual(svcsys, 32, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             RECCYL(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
+        else if (IsEqual(svcsys, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8))
         {
             _RECGEO_core(state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(svcsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             _RECPGR_core(svrcnm, 36, state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }
@@ -2690,10 +2690,10 @@ public unsafe partial class SpiceLib
             //
             // We should never arrive here.
             //
-            SETMSG(_text + 203760 /* "The coordinate system # is not supported." */, 41);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 205416 /* "ZZGFCOCD" */, 8);
+            SETMSG(__text + 203760 /* "The coordinate system # is not supported." */, 41);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 205416 /* "ZZGFCOCD" */, 8);
             return;
         }
 
@@ -2714,7 +2714,7 @@ public unsafe partial class SpiceLib
         //
         *decres = (-(Math.Sin(value) * cdsign[*svcidx - 1])) < 0.0 ? 1 : 0;
 
-        _CHKOUT_core(_text + 205416 /* "ZZGFCOCD" */, 8);
+        _CHKOUT_core(__text + 205416 /* "ZZGFCOCD" */, 8);
         return;
     }
 
@@ -2722,14 +2722,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOCD_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCOCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOCD_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2748,45 +2748,45 @@ public unsafe partial class SpiceLib
     // What ZZGFCOSD does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFCOSD_core(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFCOU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFCOU;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOU();
+            __state = _load_ZZGFCOU();
         }
-        byte* svcorr = _state + 672;
-        byte* svcrd = _state + 696;
-        byte* svcsys = _state + 728;
-        byte* svdref = _state + 760;
-        byte* svmeth = _state + 792;
-        byte* svrcnm = _state + 992;
-        byte* svref = _state + 1032;
-        byte* svvdef = _state + 1064;
-        double* svdvec = (double*)(_state + 1320);
-        double* svf = (double*)(_state + 1344);
-        double* svradi = (double*)(_state + 1352);
-        double* svre = (double*)(_state + 1376);
-        int* svcidx = (int*)(_state + 1408);
-        int* svdctr = (int*)(_state + 1412);
-        int* svobs = (int*)(_state + 1416);
-        int* svsens = (int*)(_state + 1424);
-        int* svtarg = (int*)(_state + 1428);
+        byte* svcorr = __state + 672;
+        byte* svcrd = __state + 696;
+        byte* svcsys = __state + 728;
+        byte* svdref = __state + 760;
+        byte* svmeth = __state + 792;
+        byte* svrcnm = __state + 992;
+        byte* svref = __state + 1032;
+        byte* svvdef = __state + 1064;
+        double* svdvec = (double*)(__state + 1320);
+        double* svf = (double*)(__state + 1344);
+        double* svradi = (double*)(__state + 1352);
+        double* svre = (double*)(__state + 1376);
+        int* svcidx = (int*)(__state + 1408);
+        int* svdctr = (int*)(__state + 1412);
+        int* svobs = (int*)(__state + 1416);
+        int* svsens = (int*)(__state + 1424);
+        int* svtarg = (int*)(__state + 1428);
         int crdsys_len = 1;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* crdsys = _locals + 84;
+        byte* crdsys = __locals + 84;
         new Span<byte>(crdsys, 1).Fill((byte)' ');
-        byte* timstr = _locals + 85;
-        double* coords = (double*)_locals;
-        double* state = (double*)(_locals + 24);
+        byte* timstr = __locals + 85;
+        double* coords = (double*)__locals;
+        double* state = (double*)(__locals + 24);
         double value = 0;
-        int* cdsign = (int*)(_locals + 72);
+        int* cdsign = (int*)(__locals + 72);
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2954,7 +2954,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205432 /* "ZZGFCOSD" */, 8);
+        _CHKIN_core(__text + 205432 /* "ZZGFCOSD" */, 8);
 
         //
         // The derivative of the sine of the coordinate Q is
@@ -2972,11 +2972,11 @@ public unsafe partial class SpiceLib
 
             ETCAL(et, timstr, 40);
 
-            SETMSG(_text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svcrd, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 40);
-            SIGERR(_text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
-            _CHKOUT_core(_text + 205432 /* "ZZGFCOSD" */, 8);
+            SETMSG(__text + 205280 /* "Coordinate # could not be computed at # TDB" */, 43);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svcrd, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, timstr, 40);
+            SIGERR(__text + 205328 /* "SPICE(NOTCOMPUTABLE)" */, 20);
+            _CHKOUT_core(__text + 205432 /* "ZZGFCOSD" */, 8);
             return;
         }
 
@@ -2985,34 +2985,34 @@ public unsafe partial class SpiceLib
         // computed resides in STATE. Convert the position portion of STATE
         // to the specified coordinate system.
         //
-        if (IsEqual(svcsys, 32, _text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
+        if (IsEqual(svcsys, 32, __text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
         {
             //
             // No conversion needed for rectangular coordinates.
             //
-            MOVED(state, Arg(&_i1, 3), coords);
+            MOVED(state, Arg(&__i1, 3), coords);
         }
-        else if (IsEqual(svcsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
+        else if (IsEqual(svcsys, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
         {
             RECLAT(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
+        else if (IsEqual(svcsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6))
         {
             RECRAD(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
+        else if (IsEqual(svcsys, 32, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
             RECSPH(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
+        else if (IsEqual(svcsys, 32, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             RECCYL(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
+        else if (IsEqual(svcsys, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8))
         {
             _RECGEO_core(state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(svcsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             _RECPGR_core(svrcnm, 36, state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }
@@ -3021,10 +3021,10 @@ public unsafe partial class SpiceLib
             //
             // We should never arrive here.
             //
-            SETMSG(_text + 203760 /* "The coordinate system # is not supported." */, 41);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 205432 /* "ZZGFCOSD" */, 8);
+            SETMSG(__text + 203760 /* "The coordinate system # is not supported." */, 41);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 205432 /* "ZZGFCOSD" */, 8);
             return;
         }
 
@@ -3045,7 +3045,7 @@ public unsafe partial class SpiceLib
         //
         *decres = (Math.Cos(value) * cdsign[*svcidx - 1]) < 0.0 ? 1 : 0;
 
-        _CHKOUT_core(_text + 205432 /* "ZZGFCOSD" */, 8);
+        _CHKOUT_core(__text + 205432 /* "ZZGFCOSD" */, 8);
         return;
     }
 
@@ -3053,14 +3053,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOSD_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCOSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOSD_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

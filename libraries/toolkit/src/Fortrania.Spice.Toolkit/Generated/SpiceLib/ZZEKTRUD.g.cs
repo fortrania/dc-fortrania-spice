@@ -218,7 +218,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int trkeyr = 5;
         const int trdatr = 172;
         const int trkidr = 88;
@@ -234,13 +234,13 @@ public unsafe partial class SpiceLib
         int leaf = 0;
         int level = 0;
         int loffst = 0;
-        byte* _locals = _region.Start + 176;
+        byte* __locals = _region.Start + 176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3072];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3072];
+            __locals = __onStack;
         }
-        int* lpage = (int*)_locals;
+        int* lpage = (int*)__locals;
         int lpidx = 0;
         int lpidx2 = 0;
         int lpkey = 0;
@@ -258,7 +258,7 @@ public unsafe partial class SpiceLib
         int poffst = 0;
         int prev = 0;
         int root = 0;
-        int* rpage = (int*)(_locals + 1024);
+        int* rpage = (int*)(__locals + 1024);
         int rpidx = 0;
         int rpidx2 = 0;
         int rpkey = 0;
@@ -269,8 +269,8 @@ public unsafe partial class SpiceLib
         int tnkeys = 0;
         int toffst = 0;
         int totkey = 0;
-        int* tpage = (int*)(_locals + 2048);
-        int _i1 = 0;
+        int* tpage = (int*)(__locals + 2048);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int key_value = *key;
 
@@ -296,13 +296,13 @@ public unsafe partial class SpiceLib
 
         if ((key_value < 1) || (key_value > totkey))
         {
-            _CHKIN_core(_text + 196176 /* "ZZEKTRUD" */, 8);
-            SETMSG(_text + 196192 /* "Key = #. Valid range is 1:#.  File = #." */, 39);
-            _ERRINT_core(_text + 992 /* "#" */, 1, key);
+            _CHKIN_core(__text + 196176 /* "ZZEKTRUD" */, 8);
+            SETMSG(__text + 196192 /* "Key = #. Valid range is 1:#.  File = #." */, 39);
+            _ERRINT_core(__text + 992 /* "#" */, 1, key);
             key_value = *key;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &totkey);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _CHKOUT_core(_text + 196176 /* "ZZEKTRUD" */, 8);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &totkey);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _CHKOUT_core(__text + 196176 /* "ZZEKTRUD" */, 8);
             return;
         }
 
@@ -341,15 +341,15 @@ public unsafe partial class SpiceLib
             // Shift the keys, data pointer, and child pointers to the left
             // of the deleted key.  Update the shifted keys.
             //
-            int _last1 = nkeys - 1;
-            for (i = key_value; i <= _last1; i += 1)
+            int __last1 = nkeys - 1;
+            for (i = key_value; i <= __last1; i += 1)
             {
                 rpage[trkeyr + i - 1] = rpage[trkeyr + i + 1 - 1] - 1;
                 rpage[trdatr + i - 1] = rpage[trdatr + i + 1 - 1];
             }
 
-            int _last2 = nkeys;
-            for (i = key_value; i <= _last2; i += 1)
+            int __last2 = nkeys;
+            for (i = key_value; i <= __last2; i += 1)
             {
                 rpage[trkidr + i - 1] = rpage[trkidr + i + 1 - 1];
             }
@@ -488,15 +488,15 @@ public unsafe partial class SpiceLib
                 //
                 if (tnkeys < mnkeyc)
                 {
-                    _CHKIN_core(_text + 196176 /* "ZZEKTRUD" */, 8);
-                    SETMSG(_text + 196232 /* "Node = #. Tree = #. File = #. Key count = #; max allowed, including overflow, is #." */, 83);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &target);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, tree);
-                    _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &tnkeys);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxkeyc + 1));
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 196176 /* "ZZEKTRUD" */, 8);
+                    _CHKIN_core(__text + 196176 /* "ZZEKTRUD" */, 8);
+                    SETMSG(__text + 196232 /* "Node = #. Tree = #. File = #. Key count = #; max allowed, including overflow, is #." */, 83);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &target);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, tree);
+                    _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &tnkeys);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxkeyc + 1));
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 196176 /* "ZZEKTRUD" */, 8);
                     return;
                 }
 
@@ -506,20 +506,20 @@ public unsafe partial class SpiceLib
                 // leftmost elements first.  Update the shifted key values
                 // while we're at it.
                 //
-                int _last3 = tnkeys - 1;
-                for (i = keyidx; i <= _last3; i += 1)
+                int __last3 = tnkeys - 1;
+                for (i = keyidx; i <= __last3; i += 1)
                 {
                     tpage[trkeyc + i - 1] = tpage[trkeyc + i + 1 - 1] - 1;
                 }
 
-                int _last4 = tnkeys - 1;
-                for (i = keyidx; i <= _last4; i += 1)
+                int __last4 = tnkeys - 1;
+                for (i = keyidx; i <= __last4; i += 1)
                 {
                     tpage[trdatc + i - 1] = tpage[trdatc + i + 1 - 1];
                 }
 
-                int _last5 = tnkeys;
-                for (i = keyidx; i <= _last5; i += 1)
+                int __last5 = tnkeys;
+                for (i = keyidx; i <= __last5; i += 1)
                 {
                     tpage[trkidc + i - 1] = tpage[trkidc + i + 1 - 1];
                 }
@@ -554,7 +554,7 @@ public unsafe partial class SpiceLib
                 // a property of B*-trees, of which EK trees are a subclass.
                 // Find this predecessor.
                 //
-                ZZEKTRLK(handle, tree, Arg(&_i1, key_value - 1), &prev, &leaf, &loffst, &level, &datptr);
+                ZZEKTRLK(handle, tree, Arg(&__i1, key_value - 1), &prev, &leaf, &loffst, &level, &datptr);
 
                 if (FAILED())
                 {
@@ -569,7 +569,7 @@ public unsafe partial class SpiceLib
                 // addressing method, we want to do this look-up while
                 // we're sure it will work.
                 //
-                _ZZEKTRPI_core(handle, tree, Arg(&_i1, key_value - 1), &parent, &pkey, &poffst, &lpidx, &lpkey, &lsib, &rpidx, &rpkey, &rsib);
+                _ZZEKTRPI_core(handle, tree, Arg(&__i1, key_value - 1), &parent, &pkey, &poffst, &lpidx, &lpkey, &lsib, &rpidx, &rpkey, &rsib);
 
                 if (FAILED())
                 {
@@ -610,8 +610,8 @@ public unsafe partial class SpiceLib
                 //
                 nlkeys = lpage[0];
 
-                int _last6 = nlkeys - 1;
-                for (i = prev; i <= _last6; i += 1)
+                int __last6 = nlkeys - 1;
+                for (i = prev; i <= __last6; i += 1)
                 {
                     lpage[trkeyc + i - 1] = lpage[trkeyc + i + 1 - 1] - 1;
                     lpage[trdatc + i - 1] = lpage[trdatc + i + 1 - 1];
@@ -675,8 +675,8 @@ public unsafe partial class SpiceLib
 
                 if (rpidx > 0)
                 {
-                    int _last7 = tnkeys;
-                    for (i = rpidx; i <= _last7; i += 1)
+                    int __last7 = tnkeys;
+                    for (i = rpidx; i <= __last7; i += 1)
                     {
                         tpage[trkeyc + i - 1] = tpage[trkeyc + i - 1] - 1;
                     }
@@ -700,8 +700,8 @@ public unsafe partial class SpiceLib
 
             if (rpidx > 0)
             {
-                int _last8 = tnkeys;
-                for (i = rpidx; i <= _last8; i += 1)
+                int __last8 = tnkeys;
+                for (i = rpidx; i <= __last8; i += 1)
                 {
                     rpage[trkeyr + i - 1] = rpage[trkeyr + i - 1] - 1;
                 }
@@ -725,14 +725,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRUD_scoped(int* handle, int* tree, int* key, int* trgkey, int* undrfl)
     {
         // ZZEKTRUD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTRUD_core(handle, tree, key, trgkey, undrfl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

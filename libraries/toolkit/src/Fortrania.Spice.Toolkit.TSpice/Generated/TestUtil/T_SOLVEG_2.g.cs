@@ -241,14 +241,14 @@ public unsafe partial class TestUtil
             //
             // First normalize each row of the matrix.
             //
-            int _last1 = dim_value;
-            for (i = start; i <= _last1; i += 1)
+            int __last1 = dim_value;
+            for (i = start; i <= __last1; i += 1)
             {
                 maxmag = 0;
                 mag = 0;
 
-                int _last2 = dim_value;
-                for (j = start; j <= _last2; j += 1)
+                int __last2 = dim_value;
+                for (j = start; j <= __last2; j += 1)
                 {
                     if (Math.Abs(a[i + (j - 1) * (dim_value) - 1]) > maxmag)
                     {
@@ -264,8 +264,8 @@ public unsafe partial class TestUtil
                     return;
                 }
 
-                int _last3 = dim_value;
-                for (j = start; j <= _last3; j += 1)
+                int __last3 = dim_value;
+                for (j = start; j <= __last3; j += 1)
                 {
                     temp = a[i + (j - 1) * (dim_value) - 1] / maxmag;
                     mag = mag + temp * temp;
@@ -273,14 +273,14 @@ public unsafe partial class TestUtil
 
                 mag = maxmag * Math.Sqrt(mag);
 
-                int _last4 = dim_value;
-                for (j = start; j <= _last4; j += 1)
+                int __last4 = dim_value;
+                for (j = start; j <= __last4; j += 1)
                 {
                     a[i + (j - 1) * (dim_value) - 1] = a[i + (j - 1) * (dim_value) - 1] / mag;
                 }
 
-                int _last5 = neq_value;
-                for (k = 1; k <= _last5; k += 1)
+                int __last5 = neq_value;
+                for (k = 1; k <= __last5; k += 1)
                 {
                     b[i + (k - 1) * (dim_value) - 1] = b[i + (k - 1) * (dim_value) - 1] / mag;
                 }
@@ -292,8 +292,8 @@ public unsafe partial class TestUtil
             move = start;
             maxmag = Math.Abs(a[start + (start - 1) * (dim_value) - 1]);
 
-            int _last6 = dim_value;
-            for (i = start + 1; i <= _last6; i += 1)
+            int __last6 = dim_value;
+            for (i = start + 1; i <= __last6; i += 1)
             {
                 if (Math.Abs(a[i + (start - 1) * (dim_value) - 1]) > maxmag)
                 {
@@ -308,14 +308,14 @@ public unsafe partial class TestUtil
             //
             if (move != start)
             {
-                int _last7 = dim_value;
-                for (i = start; i <= _last7; i += 1)
+                int __last7 = dim_value;
+                for (i = start; i <= __last7; i += 1)
                 {
                     _SpiceLib.SWAPD(&a[move + (i - 1) * (dim_value) - 1], &a[start + (i - 1) * (dim_value) - 1]);
                 }
 
-                int _last8 = neq_value;
-                for (k = 1; k <= _last8; k += 1)
+                int __last8 = neq_value;
+                for (k = 1; k <= __last8; k += 1)
                 {
                     _SpiceLib.SWAPD(&b[move + (k - 1) * (dim_value) - 1], &b[start + (k - 1) * (dim_value) - 1]);
                 }
@@ -326,29 +326,29 @@ public unsafe partial class TestUtil
             //
             mag = a[start + (start - 1) * (dim_value) - 1];
 
-            int _last9 = neq_value;
-            for (k = 1; k <= _last9; k += 1)
+            int __last9 = neq_value;
+            for (k = 1; k <= __last9; k += 1)
             {
                 b[start + (k - 1) * (dim_value) - 1] = b[start + (k - 1) * (dim_value) - 1] / mag;
             }
 
-            int _last10 = dim_value;
-            for (i = start + 1; i <= _last10; i += 1)
+            int __last10 = dim_value;
+            for (i = start + 1; i <= __last10; i += 1)
             {
                 a[start + (i - 1) * (dim_value) - 1] = a[start + (i - 1) * (dim_value) - 1] / mag;
             }
 
-            int _last11 = dim_value;
-            for (i = start + 1; i <= _last11; i += 1)
+            int __last11 = dim_value;
+            for (i = start + 1; i <= __last11; i += 1)
             {
-                int _last12 = neq_value;
-                for (k = 1; k <= _last12; k += 1)
+                int __last12 = neq_value;
+                for (k = 1; k <= __last12; k += 1)
                 {
                     b[i + (k - 1) * (dim_value) - 1] = b[i + (k - 1) * (dim_value) - 1] - a[i + (start - 1) * (dim_value) - 1] * b[start + (k - 1) * (dim_value) - 1];
                 }
 
-                int _last13 = dim_value;
-                for (j = start + 1; j <= _last13; j += 1)
+                int __last13 = dim_value;
+                for (j = start + 1; j <= __last13; j += 1)
                 {
                     a[i + (j - 1) * (dim_value) - 1] = a[i + (j - 1) * (dim_value) - 1] - a[i + (start - 1) * (dim_value) - 1] * a[start + (j - 1) * (dim_value) - 1];
                 }
@@ -360,15 +360,15 @@ public unsafe partial class TestUtil
         //
         // Back substitute to get the solution.
         //
-        int _last14 = neq_value;
-        for (k = 1; k <= _last14; k += 1)
+        int __last14 = neq_value;
+        for (k = 1; k <= __last14; k += 1)
         {
             for (i = dim_value; i >= 1; i -= 1)
             {
                 part = 0;
 
-                int _last16 = i + 1;
-                for (j = dim_value; j >= _last16; j -= 1)
+                int __last16 = i + 1;
+                for (j = dim_value; j >= __last16; j -= 1)
                 {
                     part = part + a[i + (j - 1) * (dim_value) - 1] * x[j + (k - 1) * (dim_value) - 1];
                 }

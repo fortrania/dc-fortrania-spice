@@ -767,37 +767,37 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eqimin = 27869;
         const int maxqnm = 100;
         const int maxtok = 500;
-        byte* _locals = _region.Start + 2048;
+        byte* __locals = _region.Start + 2048;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3600];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3600];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 5648;
+        byte* __large = _region.Start + 5648;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[125504];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[125504];
+            __large = __largeOnStack;
         }
-        byte* chrbuf = _locals + 1600;
-        byte* eqryc = _large + 123500;
-        double* eqryd = (double*)_locals;
-        double* numvls = (double*)(_locals + 800);
-        int* chbegs = (int*)_large;
-        int* chends = (int*)(_large + 2000);
-        int* eqryi = (int*)(_large + 4000);
+        byte* chrbuf = __locals + 1600;
+        byte* eqryc = __large + 123500;
+        double* eqryd = (double*)__locals;
+        double* numvls = (double*)(__locals + 800);
+        int* chbegs = (int*)__large;
+        int* chends = (int*)(__large + 2000);
+        int* eqryi = (int*)(__large + 4000);
         int errptr = 0;
-        int* lxbegs = (int*)(_large + 115500);
-        int* lxends = (int*)(_large + 117500);
+        int* lxbegs = (int*)(__large + 115500);
+        int* lxends = (int*)(__large + 117500);
         int ntoken = 0;
-        int* tokens = (int*)(_large + 119500);
-        int* values = (int*)(_large + 121500);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* tokens = (int*)(__large + 119500);
+        int* values = (int*)(__large + 121500);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -808,22 +808,22 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49736 /* "EKFIND" */, 6);
+            _CHKIN_core(__text + 49736 /* "EKFIND" */, 6);
         }
 
         //
         // Initialize the encoded query each time, for safety.
         //
-        ZZEKQINI(Arg(&_i1, eqimin), Arg(&_i2, maxqnm), eqryi, eqryc, 2000, eqryd);
+        ZZEKQINI(Arg(&__i1, eqimin), Arg(&__i2, maxqnm), eqryi, eqryc, 2000, eqryd);
 
         //
         // Find the tokens in the input query.
         //
-        ZZEKSCAN(query, query_len, Arg(&_i1, maxtok), Arg(&_i2, maxqnm), &ntoken, tokens, lxbegs, lxends, values, numvls, chrbuf, 2000, chbegs, chends, error, errmsg, errmsg_len);
+        ZZEKSCAN(query, query_len, Arg(&__i1, maxtok), Arg(&__i2, maxqnm), &ntoken, tokens, lxbegs, lxends, values, numvls, chrbuf, 2000, chbegs, chends, error, errmsg, errmsg_len);
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 49736 /* "EKFIND" */, 6);
+            _CHKOUT_core(__text + 49736 /* "EKFIND" */, 6);
             return;
         }
 
@@ -834,7 +834,7 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 49736 /* "EKFIND" */, 6);
+            _CHKOUT_core(__text + 49736 /* "EKFIND" */, 6);
             return;
         }
 
@@ -845,7 +845,7 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 49736 /* "EKFIND" */, 6);
+            _CHKOUT_core(__text + 49736 /* "EKFIND" */, 6);
             return;
         }
 
@@ -856,7 +856,7 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 49736 /* "EKFIND" */, 6);
+            _CHKOUT_core(__text + 49736 /* "EKFIND" */, 6);
             return;
         }
 
@@ -867,7 +867,7 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 49736 /* "EKFIND" */, 6);
+            _CHKOUT_core(__text + 49736 /* "EKFIND" */, 6);
             return;
         }
 
@@ -877,7 +877,7 @@ public unsafe partial class SpiceLib
         //
         EKSRCH(eqryi, eqryc, 2000, eqryd, nmrows, error, errmsg, errmsg_len);
 
-        _CHKOUT_core(_text + 49736 /* "EKFIND" */, 6);
+        _CHKOUT_core(__text + 49736 /* "EKFIND" */, 6);
         return;
     }
 
@@ -885,14 +885,14 @@ public unsafe partial class SpiceLib
     private void _EKFIND_scoped(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
     {
         // EKFIND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKFIND_core(query, query_len, nmrows, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -210,13 +210,13 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 257128 /* "ZZVALCOR" */, 8);
+        CHKIN(__text + 257128 /* "ZZVALCOR" */, 8);
 
         //
         // Parse the aberration correction string and obtain
@@ -226,7 +226,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 257128 /* "ZZVALCOR" */, 8);
+            CHKOUT(__text + 257128 /* "ZZVALCOR" */, 8);
             return;
         }
 
@@ -236,10 +236,10 @@ public unsafe partial class SpiceLib
         //
         if (attblk[5] != 0)
         {
-            SETMSG(_text + 257144 /* "Aberration correction specification # calls for relativistic corrections, which are not supported." */, 98);
-            ERRCH(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 257128 /* "ZZVALCOR" */, 8);
+            SETMSG(__text + 257144 /* "Aberration correction specification # calls for relativistic corrections, which are not supported." */, 98);
+            ERRCH(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 257128 /* "ZZVALCOR" */, 8);
             return;
         }
 
@@ -249,14 +249,14 @@ public unsafe partial class SpiceLib
         //
         if (attblk[2] != 0 && (!(attblk[1] != 0)))
         {
-            SETMSG(_text + 257248 /* "Aberration correction specification # calls for stellar aberration correction without light time correction; this combination is not supported." */, 143);
-            ERRCH(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 257128 /* "ZZVALCOR" */, 8);
+            SETMSG(__text + 257248 /* "Aberration correction specification # calls for stellar aberration correction without light time correction; this combination is not supported." */, 143);
+            ERRCH(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 257128 /* "ZZVALCOR" */, 8);
             return;
         }
 
-        CHKOUT(_text + 257128 /* "ZZVALCOR" */, 8);
+        CHKOUT(__text + 257128 /* "ZZVALCOR" */, 8);
         return;
     }
 }

@@ -33,30 +33,30 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HLPMEN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(47360);
-        byte* optnam = _state + 46960;
-        Assign(optnam, 2, _text + 3368 /* "P" */, 1);
-        Assign(optnam + 2, 2, _text + 3376 /* "Q" */, 1);
-        Assign(optnam + 4, 2, _text + 3384 /* "1" */, 1);
-        Assign(optnam + 6, 2, _text + 3392 /* "2" */, 1);
-        Assign(optnam + 8, 2, _text + 3400 /* "3" */, 1);
-        Assign(optnam + 10, 2, _text + 3408 /* "4" */, 1);
-        Assign(optnam + 12, 2, _text + 3416 /* "5" */, 1);
-        Assign(optnam + 14, 2, _text + 3424 /* "6" */, 1);
-        Assign(optnam + 16, 2, _text + 3432 /* "7" */, 1);
-        Assign(optnam + 18, 2, _text + 3440 /* "8" */, 1);
-        Assign(optnam + 20, 2, _text + 3448 /* "9" */, 1);
-        Assign(optnam + 22, 2, _text + 3456 /* "A" */, 1);
-        Assign(optnam + 24, 2, _text + 3464 /* "B" */, 1);
-        Assign(optnam + 26, 2, _text + 3472 /* "C" */, 1);
-        Assign(optnam + 28, 2, _text + 3480 /* "D" */, 1);
-        Assign(optnam + 30, 2, _text + 3488 /* "E" */, 1);
-        Assign(optnam + 32, 2, _text + 3496 /* "F" */, 1);
-        Assign(optnam + 34, 2, _text + 3504 /* "G" */, 1);
-        Assign(optnam + 36, 2, _text + 3512 /* "H" */, 1);
-        _state_HLPMEN = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(47360);
+        byte* optnam = __state + 46960;
+        Assign(optnam, 2, __text + 3368 /* "P" */, 1);
+        Assign(optnam + 2, 2, __text + 3376 /* "Q" */, 1);
+        Assign(optnam + 4, 2, __text + 3384 /* "1" */, 1);
+        Assign(optnam + 6, 2, __text + 3392 /* "2" */, 1);
+        Assign(optnam + 8, 2, __text + 3400 /* "3" */, 1);
+        Assign(optnam + 10, 2, __text + 3408 /* "4" */, 1);
+        Assign(optnam + 12, 2, __text + 3416 /* "5" */, 1);
+        Assign(optnam + 14, 2, __text + 3424 /* "6" */, 1);
+        Assign(optnam + 16, 2, __text + 3432 /* "7" */, 1);
+        Assign(optnam + 18, 2, __text + 3440 /* "8" */, 1);
+        Assign(optnam + 20, 2, __text + 3448 /* "9" */, 1);
+        Assign(optnam + 22, 2, __text + 3456 /* "A" */, 1);
+        Assign(optnam + 24, 2, __text + 3464 /* "B" */, 1);
+        Assign(optnam + 26, 2, __text + 3472 /* "C" */, 1);
+        Assign(optnam + 28, 2, __text + 3480 /* "D" */, 1);
+        Assign(optnam + 30, 2, __text + 3488 /* "E" */, 1);
+        Assign(optnam + 32, 2, __text + 3496 /* "F" */, 1);
+        Assign(optnam + 34, 2, __text + 3504 /* "G" */, 1);
+        Assign(optnam + 36, 2, __text + 3512 /* "H" */, 1);
+        _state_HLPMEN = __state;
+        return __state;
     }
 
     private static void _HLPMEN_passes_NSPWLN(object target, byte* a1, int a1_len)
@@ -114,36 +114,36 @@ public unsafe partial class InspektMain
 
     public void HLPINT()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxmen = 100;
         const int ndat = 3;
         const int maxlin = 500;
         const int txtqty = 3;
-        byte* _state = _state_HLPMEN;
-        if (_state == null)
+        byte* __state = _state_HLPMEN;
+        if (__state == null)
         {
-            _state = _load_HLPMEN();
+            __state = _load_HLPMEN();
         }
-        int* b = (int*)(_state + 0);
-        int* i = (int*)(_state + 4);
-        int* n = (int*)(_state + 16);
-        int* ntxt = (int*)(_state + 24);
-        int* found = (int*)(_state + 40);
-        byte* help = _state + 48;
-        byte* txtnam = _state + 40528;
-        int* txtptr = (int*)(_state + 43920);
-        int* txtdat = (int*)(_state + 44344);
-        int* txinfo = (int*)(_state + 46208);
-        byte* name = _state + 46224;
-        byte* lname = _state + 46256;
-        byte* ordnl = _state + 46288;
-        byte* messge = _state + 47000;
-        int* ftitle = (int*)(_state + 47200);
-        int* menbeg = (int*)(_state + 47268);
-        int* item = (int*)(_state + 47272);
-        int* j = (int*)(_state + 47276);
-        byte* style = _state + 47280;
-        int _i1 = 0;
+        int* b = (int*)(__state + 0);
+        int* i = (int*)(__state + 4);
+        int* n = (int*)(__state + 16);
+        int* ntxt = (int*)(__state + 24);
+        int* found = (int*)(__state + 40);
+        byte* help = __state + 48;
+        byte* txtnam = __state + 40528;
+        int* txtptr = (int*)(__state + 43920);
+        int* txtdat = (int*)(__state + 44344);
+        int* txinfo = (int*)(__state + 46208);
+        byte* name = __state + 46224;
+        byte* lname = __state + 46256;
+        byte* ordnl = __state + 46288;
+        byte* messge = __state + 47000;
+        int* ftitle = (int*)(__state + 47200);
+        int* menbeg = (int*)(__state + 47268);
+        int* item = (int*)(__state + 47272);
+        int* j = (int*)(__state + 47276);
+        byte* style = __state + 47280;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int i_value = *i;
@@ -160,15 +160,15 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 3520 /* "HLPINT" */, 6);
-        _SpiceLib.SSIZEC(Arg(&_i1, maxmen), txtnam, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxmen), txtptr);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxmen * ndat), txtdat);
+        _SpiceLib.CHKIN(__text + 3520 /* "HLPINT" */, 6);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxmen), txtnam, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxmen), txtptr);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxmen * ndat), txtdat);
 
         HLPSIZ(ntxt);
 
-        int _last1 = *ntxt;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *ntxt;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             //
             // For each help screen determine it's menu name, the location
@@ -176,7 +176,7 @@ public unsafe partial class InspektMain
             //
             // Fetch the I'th block of help text.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, maxlin), help, 80);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxlin), help, 80);
             *i = i_value;
             HLPTXT(i, help, 80);
             i_value = *i;
@@ -194,10 +194,10 @@ public unsafe partial class InspektMain
             {
                 b_value = _SpiceLib.LTRIM(help + (j_value + 5) * 80, 80);
 
-                if (IsEqual(help + (j_value + 5) * 80 + b_value - 1, b_value + 1 - b_value + 1, _text + 3528 /* "@@" */, 2))
+                if (IsEqual(help + (j_value + 5) * 80 + b_value - 1, b_value + 1 - b_value + 1, __text + 3528 /* "@@" */, 2))
                 {
                     ftitle_value = 1;
-                    _SpiceLib.CMPRSS(_text + 16 /* " " */, 1, Arg(&_i1, 1), help + (j_value + 5) * 80 + b_value + 2 - 1, 80 - (b_value + 2) + 1, name, 32);
+                    _SpiceLib.CMPRSS(__text + 16 /* " " */, 1, Arg(&__i1, 1), help + (j_value + 5) * 80 + b_value + 2 - 1, 80 - (b_value + 2) + 1, name, 32);
                     _SpiceLib.UCASE(name, 32, name, 32);
                     _SpiceLib.LJUST(name, 32, name, 32);
 
@@ -210,7 +210,7 @@ public unsafe partial class InspektMain
                     // the integer text data table.
                     //
 
-                    _SpiceLib.SYPUTI(name, 32, txinfo, Arg(&_i1, txtqty), txtnam, 32, txtptr, txtdat);
+                    _SpiceLib.SYPUTI(name, 32, txinfo, Arg(&__i1, txtqty), txtnam, 32, txtptr, txtdat);
 
                     //
                     // Set J to point past the end of the text so that
@@ -234,10 +234,10 @@ public unsafe partial class InspektMain
                 _SpiceLib.INTORD(i, ordnl, 32);
                 i_value = *i;
                 _SpiceLib.LCASE(ordnl, 32, ordnl, 32);
-                _SpiceLib.SETMSG(_text + 3536 /* "The # block of help text does not have a title. " */, 48);
-                _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, ordnl, 32);
-                _SpiceLib.SIGERR(_text + 3592 /* "SPICE(UNTITLEDHELP)" */, 19);
-                _SpiceLib.CHKOUT(_text + 3520 /* "HLPINT" */, 6);
+                _SpiceLib.SETMSG(__text + 3536 /* "The # block of help text does not have a title. " */, 48);
+                _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, ordnl, 32);
+                _SpiceLib.SIGERR(__text + 3592 /* "SPICE(UNTITLEDHELP)" */, 19);
+                _SpiceLib.CHKOUT(__text + 3520 /* "HLPINT" */, 6);
                 *b = b_value;
                 *i = i_value;
                 *ftitle = ftitle_value;
@@ -252,8 +252,8 @@ public unsafe partial class InspektMain
         // to make sure every menu item points to something in
         // the help list.
         //
-        int _last2 = _SpiceLib.CARDC(txtnam, 32);
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = _SpiceLib.CARDC(txtnam, 32);
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             Assign(name, 32, txtnam + (i_value + 5) * 32, 32);
             _SpiceLib.SYGETI(name, 32, txtnam, 32, txtptr, txtdat, n, txinfo, found);
@@ -261,22 +261,22 @@ public unsafe partial class InspektMain
             *item = txinfo[1];
             menbeg_value = txinfo[0];
 
-            _SpiceLib.SCARDC(Arg(&_i1, maxlin), help, 80);
+            _SpiceLib.SCARDC(Arg(&__i1, maxlin), help, 80);
             HLPTXT(item, help, 80);
 
-            int _last3 = _SpiceLib.CARDC(help, 80);
-            for (j_value = menbeg_value; j_value <= _last3; j_value += 1)
+            int __last3 = _SpiceLib.CARDC(help, 80);
+            for (j_value = menbeg_value; j_value <= __last3; j_value += 1)
             {
                 _SpiceLib.UCASE(help + (j_value + 5) * 80, 80, lname, 32);
                 _SpiceLib.LJUST(lname, 32, lname, 32);
-                _SpiceLib.CMPRSS(_text + 16 /* " " */, 1, Arg(&_i1, 1), lname, 32, lname, 32);
+                _SpiceLib.CMPRSS(__text + 16 /* " " */, 1, Arg(&__i1, 1), lname, 32, lname, 32);
 
-                if (!_SpiceLib.ELEMC(lname, 32, txtnam, 32) && !IsEqual(lname, 32, _text + 16 /* " " */, 1) && !IsEqual(lname, 32, _text + 3616 /* "QUIT HELP" */, 9))
+                if (!_SpiceLib.ELEMC(lname, 32, txtnam, 32) && !IsEqual(lname, 32, __text + 16 /* " " */, 1) && !IsEqual(lname, 32, __text + 3616 /* "QUIT HELP" */, 9))
                 {
-                    Assign(messge, 200, _text + 3632 /* "Under the topic '#', (the #'th text block) the link menu item # does not point to a recognized help section. " */, 109);
-                    _SpiceLib.REPMC(messge, 200, _text + 704 /* "#" */, 1, name, 32, messge, 200);
-                    _SpiceLib.REPMI(messge, 200, _text + 704 /* "#" */, 1, item, messge, 200);
-                    _SpiceLib.REPMC(messge, 200, _text + 704 /* "#" */, 1, lname, 32, messge, 200);
+                    Assign(messge, 200, __text + 3632 /* "Under the topic '#', (the #'th text block) the link menu item # does not point to a recognized help section. " */, 109);
+                    _SpiceLib.REPMC(messge, 200, __text + 704 /* "#" */, 1, name, 32, messge, 200);
+                    _SpiceLib.REPMI(messge, 200, __text + 704 /* "#" */, 1, item, messge, 200);
+                    _SpiceLib.REPMC(messge, 200, __text + 704 /* "#" */, 1, lname, 32, messge, 200);
 
                     _Support.NSPMRG(style, 80);
                     *b = b_value;
@@ -294,7 +294,7 @@ public unsafe partial class InspektMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 3520 /* "HLPINT" */, 6);
+        _SpiceLib.CHKOUT(__text + 3520 /* "HLPINT" */, 6);
         *b = b_value;
         *i = i_value;
         *ftitle = ftitle_value;
@@ -309,52 +309,52 @@ public unsafe partial class InspektMain
     //
     public void DOHELP(byte* topic, int topic_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlin = 500;
         const int maxvst = 20;
-        byte* _state = _state_HLPMEN;
-        if (_state == null)
+        byte* __state = _state_HLPMEN;
+        if (__state == null)
         {
-            _state = _load_HLPMEN();
+            __state = _load_HLPMEN();
         }
-        int* b = (int*)(_state + 0);
-        int* i = (int*)(_state + 4);
-        int* indx = (int*)(_state + 8);
-        int* last = (int*)(_state + 12);
-        int* n = (int*)(_state + 16);
-        int* nopt = (int*)(_state + 20);
-        int* option = (int*)(_state + 28);
-        int* ostart = (int*)(_state + 32);
-        int* size = (int*)(_state + 36);
-        int* found = (int*)(_state + 40);
-        byte* help = _state + 48;
-        byte* txtnam = _state + 40528;
-        int* txtptr = (int*)(_state + 43920);
-        int* txtdat = (int*)(_state + 44344);
-        byte* visitd = _state + 45568;
-        int* txinfo = (int*)(_state + 46208);
-        byte* name = _state + 46224;
-        byte* respns = _state + 46320;
-        byte* opttxt = _state + 46352;
-        byte* optnam = _state + 46960;
-        byte* messge = _state + 47000;
-        int* dopmt = (int*)(_state + 47204);
-        int* didpmt = (int*)(_state + 47208);
-        int* lstat = (int*)(_state + 47212);
-        int* sstat = (int*)(_state + 47224);
-        int* dothem = (int*)(_state + 47236);
-        int* pagewd = (int*)(_state + 47240);
-        int* pageht = (int*)(_state + 47244);
-        int* opagwd = (int*)(_state + 47248);
-        int* olskip = (int*)(_state + 47252);
-        int* olndnt = (int*)(_state + 47256);
-        int* oindnt = (int*)(_state + 47260);
-        int* oiskip = (int*)(_state + 47264);
-        int* menbeg = (int*)(_state + 47268);
-        int* j = (int*)(_state + 47276);
-        byte* style = _state + 47280;
-        int _i1 = 0;
-        int _i2 = 0;
+        int* b = (int*)(__state + 0);
+        int* i = (int*)(__state + 4);
+        int* indx = (int*)(__state + 8);
+        int* last = (int*)(__state + 12);
+        int* n = (int*)(__state + 16);
+        int* nopt = (int*)(__state + 20);
+        int* option = (int*)(__state + 28);
+        int* ostart = (int*)(__state + 32);
+        int* size = (int*)(__state + 36);
+        int* found = (int*)(__state + 40);
+        byte* help = __state + 48;
+        byte* txtnam = __state + 40528;
+        int* txtptr = (int*)(__state + 43920);
+        int* txtdat = (int*)(__state + 44344);
+        byte* visitd = __state + 45568;
+        int* txinfo = (int*)(__state + 46208);
+        byte* name = __state + 46224;
+        byte* respns = __state + 46320;
+        byte* opttxt = __state + 46352;
+        byte* optnam = __state + 46960;
+        byte* messge = __state + 47000;
+        int* dopmt = (int*)(__state + 47204);
+        int* didpmt = (int*)(__state + 47208);
+        int* lstat = (int*)(__state + 47212);
+        int* sstat = (int*)(__state + 47224);
+        int* dothem = (int*)(__state + 47236);
+        int* pagewd = (int*)(__state + 47240);
+        int* pageht = (int*)(__state + 47244);
+        int* opagwd = (int*)(__state + 47248);
+        int* olskip = (int*)(__state + 47252);
+        int* olndnt = (int*)(__state + 47256);
+        int* oindnt = (int*)(__state + 47260);
+        int* oiskip = (int*)(__state + 47264);
+        int* menbeg = (int*)(__state + 47268);
+        int* j = (int*)(__state + 47276);
+        byte* style = __state + 47280;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int i_value = *i;
@@ -373,15 +373,15 @@ public unsafe partial class InspektMain
         // Fetch the margins to be used for displaying text
         //
         last_value = 1;
-        Assign(visitd + (last_value - 1) * 32, 32, _text + 3744 /* "HELP" */, 4);
+        Assign(visitd + (last_value - 1) * 32, 32, __text + 3744 /* "HELP" */, 4);
 
-        if (IsEqual(topic, topic_len, _text + 16 /* " " */, 1))
+        if (IsEqual(topic, topic_len, __text + 16 /* " " */, 1))
         {
-            Assign(name, 32, _text + 3744 /* "HELP" */, 4);
+            Assign(name, 32, __text + 3744 /* "HELP" */, 4);
         }
         else
         {
-            _SpiceLib.CMPRSS(_text + 16 /* " " */, 1, Arg(&_i1, 1), topic, topic_len, name, 32);
+            _SpiceLib.CMPRSS(__text + 16 /* " " */, 1, Arg(&__i1, 1), topic, topic_len, name, 32);
             _SpiceLib.LJUST(name, 32, name, 32);
             _SpiceLib.UCASE(name, 32, name, 32);
 
@@ -401,7 +401,7 @@ public unsafe partial class InspektMain
                 // of name and look for a pattern match.
                 //
                 i_value = 1;
-                _SpiceLib.SUFFIX(_text + 880 /* "*" */, 1, Arg(&_i1, 0), name, 32);
+                _SpiceLib.SUFFIX(__text + 880 /* "*" */, 1, Arg(&__i1, 0), name, 32);
             }
 
             while (i_value <= _SpiceLib.CARDC(txtnam, 32))
@@ -421,7 +421,7 @@ public unsafe partial class InspektMain
                 // Still no match.  Put a wild card on the front of name
                 // and look for a match.
                 //
-                _SpiceLib.PREFIX(_text + 880 /* "*" */, 1, Arg(&_i1, 0), name, 32);
+                _SpiceLib.PREFIX(__text + 880 /* "*" */, 1, Arg(&__i1, 0), name, 32);
                 i_value = 1;
 
                 while (i_value <= _SpiceLib.CARDC(txtnam, 32))
@@ -437,7 +437,7 @@ public unsafe partial class InspektMain
             }
         }
 
-        if (!IsEqual(name, 32, _text + 3744 /* "HELP" */, 4))
+        if (!IsEqual(name, 32, __text + 3744 /* "HELP" */, 4))
         {
             last_value = last_value + 1;
             Assign(visitd + (last_value - 1) * 32, 32, name, 32);
@@ -454,22 +454,22 @@ public unsafe partial class InspektMain
         // Get the current page settings.
         //
         *dothem = 0;
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3752 /* "PAGEWIDTH" */, 9, n, pagewd);
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3768 /* "PAGEHEIGHT" */, 10, n, pageht);
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3784 /* "HELPPROMPT" */, 10, n, dothem);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3752 /* "PAGEWIDTH" */, 9, n, pagewd);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3768 /* "PAGEHEIGHT" */, 10, n, pageht);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3784 /* "HELPPROMPT" */, 10, n, dothem);
         dopmt_value = *dothem != 0 ? 1 : 0;
 
-        PARAMS(_text + 3800 /* "GET" */, 3, _text + 3752 /* "PAGEWIDTH" */, 9, opagwd);
-        PARAMS(_text + 3800 /* "GET" */, 3, _text + 3808 /* "LEFTSKIP" */, 8, olskip);
-        PARAMS(_text + 3800 /* "GET" */, 3, _text + 3824 /* "LITERALINDENT" */, 13, olndnt);
-        PARAMS(_text + 3800 /* "GET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, oindnt);
-        PARAMS(_text + 3800 /* "GET" */, 3, _text + 3856 /* "ITEMSKIP" */, 8, oiskip);
+        PARAMS(__text + 3800 /* "GET" */, 3, __text + 3752 /* "PAGEWIDTH" */, 9, opagwd);
+        PARAMS(__text + 3800 /* "GET" */, 3, __text + 3808 /* "LEFTSKIP" */, 8, olskip);
+        PARAMS(__text + 3800 /* "GET" */, 3, __text + 3824 /* "LITERALINDENT" */, 13, olndnt);
+        PARAMS(__text + 3800 /* "GET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, oindnt);
+        PARAMS(__text + 3800 /* "GET" */, 3, __text + 3856 /* "ITEMSKIP" */, 8, oiskip);
 
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3752 /* "PAGEWIDTH" */, 9, pagewd);
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3808 /* "LEFTSKIP" */, 8, Arg(&_i1, 3));
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3824 /* "LITERALINDENT" */, 13, Arg(&_i1, 2));
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, Arg(&_i1, 4));
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3856 /* "ITEMSKIP" */, 8, Arg(&_i1, 2));
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3752 /* "PAGEWIDTH" */, 9, pagewd);
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3808 /* "LEFTSKIP" */, 8, Arg(&__i1, 3));
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3824 /* "LITERALINDENT" */, 13, Arg(&__i1, 2));
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, Arg(&__i1, 4));
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3856 /* "ITEMSKIP" */, 8, Arg(&__i1, 2));
 
         while (found_value != 0)
         {
@@ -484,7 +484,7 @@ public unsafe partial class InspektMain
             //
             // Fetch the text associated with this item.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, maxlin), help, 80);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxlin), help, 80);
             HLPTXT(indx, help, 80);
 
             //
@@ -499,7 +499,7 @@ public unsafe partial class InspektMain
             {
                 nopt_value = 1;
                 ostart_value = 1;
-                Assign(opttxt, 32, _text + 3880 /* "Previous Topic" */, 14);
+                Assign(opttxt, 32, __text + 3880 /* "Previous Topic" */, 14);
             }
             else
             {
@@ -507,10 +507,10 @@ public unsafe partial class InspektMain
                 nopt_value = 0;
             }
 
-            int _last1 = _SpiceLib.CARDC(help, 80);
-            for (j_value = menbeg_value; j_value <= _last1; j_value += 1)
+            int __last1 = _SpiceLib.CARDC(help, 80);
+            for (j_value = menbeg_value; j_value <= __last1; j_value += 1)
             {
-                if (!IsEqual(help + (j_value + 5) * 80, 80, _text + 16 /* " " */, 1))
+                if (!IsEqual(help + (j_value + 5) * 80, 80, __text + 16 /* " " */, 1))
                 {
                     nopt_value = nopt_value + 1;
                     Assign(opttxt + (nopt_value - 1) * 32, 32, help + (j_value + 5) * 80, 80);
@@ -527,18 +527,18 @@ public unsafe partial class InspektMain
                 // Set up the page manager for receiving output.
                 //
                 _Support.PAGRST();
-                _Support.PAGSET(_text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&_i1, 0));
-                _Support.PAGSET(_text + 3752 /* "PAGEWIDTH" */, 9, pagewd);
-                _Support.PAGSET(_text + 3768 /* "PAGEHEIGHT" */, 10, pageht);
-                _Support.PAGSET(_text + 3912 /* "NOSPACETITLE" */, 12, Arg(&_i1, 0));
-                _Support.PAGSET(_text + 3928 /* "NOSPACEHEADER" */, 13, Arg(&_i1, 0));
-                _Support.PAGSET(_text + 3944 /* "NOSPACEFOOTER" */, 13, Arg(&_i1, 0));
+                _Support.PAGSET(__text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&__i1, 0));
+                _Support.PAGSET(__text + 3752 /* "PAGEWIDTH" */, 9, pagewd);
+                _Support.PAGSET(__text + 3768 /* "PAGEHEIGHT" */, 10, pageht);
+                _Support.PAGSET(__text + 3912 /* "NOSPACETITLE" */, 12, Arg(&__i1, 0));
+                _Support.PAGSET(__text + 3928 /* "NOSPACEHEADER" */, 13, Arg(&__i1, 0));
+                _Support.PAGSET(__text + 3944 /* "NOSPACEFOOTER" */, 13, Arg(&__i1, 0));
 
                 if (dopmt_value != 0)
                 {
-                    _Support.PAGSET(_text + 3960 /* "PROMPT" */, 6, Arg(&_i1, 1));
-                    _Support.PAGSCN(_text + 3960 /* "PROMPT" */, 6);
-                    _Support.PAGPUT(_text + 3968 /* "---" */, 3);
+                    _Support.PAGSET(__text + 3960 /* "PROMPT" */, 6, Arg(&__i1, 1));
+                    _Support.PAGSCN(__text + 3960 /* "PROMPT" */, 6);
+                    _Support.PAGPUT(__text + 3968 /* "---" */, 3);
                 }
 
                 //
@@ -547,17 +547,17 @@ public unsafe partial class InspektMain
                 // the characters '@@' which we don't want to display
                 //
                 b_value = _SpiceLib.FRSTNB(help + (menbeg_value - 1 + 5) * 80, 80);
-                _Support.PAGSCN(_text + 3976 /* "TITLE" */, 5);
-                _Support.PAGPUT(_text + 16 /* " " */, 1);
+                _Support.PAGSCN(__text + 3976 /* "TITLE" */, 5);
+                _Support.PAGPUT(__text + 16 /* " " */, 1);
                 _Support.PAGPUT(help + (menbeg_value - 1 + 5) * 80 + b_value + 2 - 1, 80 - (b_value + 2) + 1);
-                _Support.PAGPUT(_text + 16 /* " " */, 1);
+                _Support.PAGPUT(__text + 16 /* " " */, 1);
 
                 //
                 // That's it.  The page settings are all in order
                 // Set the page section to BODY so that the stuff
                 // created by SUBTEX will be displayed appropriately.
                 //
-                _Support.PAGSCN(_text + 3984 /* "BODY" */, 4);
+                _Support.PAGSCN(__text + 3984 /* "BODY" */, 4);
 
                 //
                 // Set the cardinality of the HELP buffer so that
@@ -586,15 +586,15 @@ public unsafe partial class InspektMain
                 // time. (This gives the user a chance to read the
                 // output before going on to the next menu.)
                 //
-                _Support.NSPGST(_text + 3992 /* "LOG" */, 3, lstat);
-                _Support.NSPGST(_text + 4000 /* "SAVE" */, 4, sstat);
-                _Support.NSPIOH(_text + 3992 /* "LOG" */, 3);
-                _Support.NSPIOH(_text + 4000 /* "SAVE" */, 4);
+                _Support.NSPGST(__text + 3992 /* "LOG" */, 3, lstat);
+                _Support.NSPGST(__text + 4000 /* "SAVE" */, 4, sstat);
+                _Support.NSPIOH(__text + 3992 /* "LOG" */, 3);
+                _Support.NSPIOH(__text + 4000 /* "SAVE" */, 4);
 
-                _SpiceLib.PROMPT(_text + 3968 /* "---" */, 3, respns, 32);
+                _SpiceLib.PROMPT(__text + 3968 /* "---" */, 3, respns, 32);
 
-                _Support.NSPPST(_text + 3992 /* "LOG" */, 3, lstat);
-                _Support.NSPPST(_text + 4000 /* "SAVE" */, 4, sstat);
+                _Support.NSPPST(__text + 3992 /* "LOG" */, 3, lstat);
+                _Support.NSPPST(__text + 4000 /* "SAVE" */, 4, sstat);
             }
 
             //
@@ -619,7 +619,7 @@ public unsafe partial class InspektMain
                 }
 
                 *nopt = nopt_value;
-                _Support.GETOPT_2(_text + 16 /* " " */, 1, Arg(&_i1, 1), nopt, optnam + (ostart_value - 1) * 2, 2, opttxt, 32, Arg(&_i2, 3), option);
+                _Support.GETOPT_2(__text + 16 /* " " */, 1, Arg(&__i1, 1), nopt, optnam + (ostart_value - 1) * 2, 2, opttxt, 32, Arg(&__i2, 3), option);
                 nopt_value = *nopt;
                 option_value = *option;
 
@@ -629,7 +629,7 @@ public unsafe partial class InspektMain
                 //
                 _SpiceLib.UCASE(opttxt + (option_value - 1) * 32, 32, name, 32);
                 _SpiceLib.LJUST(name, 32, name, 32);
-                _SpiceLib.CMPRSS(_text + 16 /* " " */, 1, Arg(&_i1, 1), name, 32, name, 32);
+                _SpiceLib.CMPRSS(__text + 16 /* " " */, 1, Arg(&__i1, 1), name, 32, name, 32);
 
                 //
                 // We keep a buffer of previouly visited topics.  If
@@ -638,7 +638,7 @@ public unsafe partial class InspektMain
                 //
                 // Also the number of previous topics is now smaller.
                 //
-                if (IsEqual(name, 32, _text + 4008 /* "PREVIOUS TOPIC" */, 14))
+                if (IsEqual(name, 32, __text + 4008 /* "PREVIOUS TOPIC" */, 14))
                 {
                     last_value = Math.Max(1, last_value - 1);
                     Assign(name, 32, visitd + (last_value - 1) * 32, 32);
@@ -673,14 +673,14 @@ public unsafe partial class InspektMain
             }
             else
             {
-                Assign(name, 32, _text + 3616 /* "QUIT HELP" */, 9);
+                Assign(name, 32, __text + 3616 /* "QUIT HELP" */, 9);
                 found_value = 0;
             }
         }
 
-        if (!IsEqual(name, 32, _text + 3616 /* "QUIT HELP" */, 9))
+        if (!IsEqual(name, 32, __text + 3616 /* "QUIT HELP" */, 9))
         {
-            Concat(messge, 200).Add(_text + 4024 /* "Sorry, but no help is available for " */, 36).Add(name, 32).Pad();
+            Concat(messge, 200).Add(__text + 4024 /* "Sorry, but no help is available for " */, 36).Add(name, 32).Pad();
             _Support.NSPMRG(style, 80);
             *b = b_value;
             *i = i_value;
@@ -707,11 +707,11 @@ public unsafe partial class InspektMain
             j_value = *j;
         }
 
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3752 /* "PAGEWIDTH" */, 9, opagwd);
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3808 /* "LEFTSKIP" */, 8, olskip);
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3824 /* "LITERALINDENT" */, 13, olndnt);
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, oindnt);
-        PARAMS(_text + 3872 /* "SET" */, 3, _text + 3856 /* "ITEMSKIP" */, 8, oiskip);
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3752 /* "PAGEWIDTH" */, 9, opagwd);
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3808 /* "LEFTSKIP" */, 8, olskip);
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3824 /* "LITERALINDENT" */, 13, olndnt);
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, oindnt);
+        PARAMS(__text + 3872 /* "SET" */, 3, __text + 3856 /* "ITEMSKIP" */, 8, oiskip);
 
         *b = b_value;
         *i = i_value;

@@ -33,37 +33,37 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ISO2UTC()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(64);
-        byte* months = _state + 0;
-        byte* imonth = _state + 40;
-        Assign(months, 3, _text + 75488 /* "???" */, 3);
-        Assign(months + 3, 3, _text + 55768 /* "JAN" */, 3);
-        Assign(months + 6, 3, _text + 55776 /* "FEB" */, 3);
-        Assign(months + 9, 3, _text + 55784 /* "MAR" */, 3);
-        Assign(months + 12, 3, _text + 55792 /* "APR" */, 3);
-        Assign(months + 15, 3, _text + 55800 /* "MAY" */, 3);
-        Assign(months + 18, 3, _text + 55808 /* "JUN" */, 3);
-        Assign(months + 21, 3, _text + 55816 /* "JUL" */, 3);
-        Assign(months + 24, 3, _text + 55824 /* "AUG" */, 3);
-        Assign(months + 27, 3, _text + 55832 /* "SEP" */, 3);
-        Assign(months + 30, 3, _text + 55840 /* "OCT" */, 3);
-        Assign(months + 33, 3, _text + 55848 /* "NOV" */, 3);
-        Assign(months + 36, 3, _text + 55856 /* "DEC" */, 3);
-        Assign(imonth, 2, _text + 39104 /* "01" */, 2);
-        Assign(imonth + 2, 2, _text + 39112 /* "02" */, 2);
-        Assign(imonth + 4, 2, _text + 39120 /* "03" */, 2);
-        Assign(imonth + 6, 2, _text + 39128 /* "04" */, 2);
-        Assign(imonth + 8, 2, _text + 39136 /* "05" */, 2);
-        Assign(imonth + 10, 2, _text + 39144 /* "06" */, 2);
-        Assign(imonth + 12, 2, _text + 39152 /* "07" */, 2);
-        Assign(imonth + 14, 2, _text + 39160 /* "08" */, 2);
-        Assign(imonth + 16, 2, _text + 39168 /* "09" */, 2);
-        Assign(imonth + 18, 2, _text + 39176 /* "10" */, 2);
-        Assign(imonth + 20, 2, _text + 39184 /* "11" */, 2);
-        Assign(imonth + 22, 2, _text + 39192 /* "12" */, 2);
-        _state_ISO2UTC = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(64);
+        byte* months = __state + 0;
+        byte* imonth = __state + 40;
+        Assign(months, 3, __text + 75488 /* "???" */, 3);
+        Assign(months + 3, 3, __text + 55768 /* "JAN" */, 3);
+        Assign(months + 6, 3, __text + 55776 /* "FEB" */, 3);
+        Assign(months + 9, 3, __text + 55784 /* "MAR" */, 3);
+        Assign(months + 12, 3, __text + 55792 /* "APR" */, 3);
+        Assign(months + 15, 3, __text + 55800 /* "MAY" */, 3);
+        Assign(months + 18, 3, __text + 55808 /* "JUN" */, 3);
+        Assign(months + 21, 3, __text + 55816 /* "JUL" */, 3);
+        Assign(months + 24, 3, __text + 55824 /* "AUG" */, 3);
+        Assign(months + 27, 3, __text + 55832 /* "SEP" */, 3);
+        Assign(months + 30, 3, __text + 55840 /* "OCT" */, 3);
+        Assign(months + 33, 3, __text + 55848 /* "NOV" */, 3);
+        Assign(months + 36, 3, __text + 55856 /* "DEC" */, 3);
+        Assign(imonth, 2, __text + 39104 /* "01" */, 2);
+        Assign(imonth + 2, 2, __text + 39112 /* "02" */, 2);
+        Assign(imonth + 4, 2, __text + 39120 /* "03" */, 2);
+        Assign(imonth + 6, 2, __text + 39128 /* "04" */, 2);
+        Assign(imonth + 8, 2, __text + 39136 /* "05" */, 2);
+        Assign(imonth + 10, 2, __text + 39144 /* "06" */, 2);
+        Assign(imonth + 12, 2, __text + 39152 /* "07" */, 2);
+        Assign(imonth + 14, 2, __text + 39160 /* "08" */, 2);
+        Assign(imonth + 16, 2, __text + 39168 /* "09" */, 2);
+        Assign(imonth + 18, 2, __text + 39176 /* "10" */, 2);
+        Assign(imonth + 20, 2, __text + 39184 /* "11" */, 2);
+        Assign(imonth + 22, 2, __text + 39192 /* "12" */, 2);
+        _state_ISO2UTC = __state;
+        return __state;
     }
 
     // $Procedure ISO2UTC ( Convert ISO time strings to UTC strings. )
@@ -299,27 +299,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nmnths = 12;
-        byte* _state = _state_ISO2UTC;
-        if (_state == null)
+        byte* __state = _state_ISO2UTC;
+        if (__state == null)
         {
-            _state = _load_ISO2UTC();
+            __state = _load_ISO2UTC();
         }
-        byte* months = _state + 0;
-        byte* imonth = _state + 40;
-        byte* _locals = _region.Start;
+        byte* months = __state + 0;
+        byte* imonth = __state + 40;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[232];
+            __locals = __onStack;
         }
-        byte* ascii = _locals;
-        byte* mystr = _locals + 100;
+        byte* ascii = __locals;
+        byte* mystr = __locals + 100;
         int l = 0;
         int m = 0;
         int change = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         static bool digit(int i, byte* ascii) => (int)(ascii + i - 1)[0] >= (int)AddrOf("0"u8)[0] && (int)(ascii + i - 1)[0] <= (int)AddrOf("9"u8)[0];
         static bool hyphen(int i, byte* ascii) => Compare(ascii + i - 1, 1, AddrOf("-"u8), 1) == 0;
         static bool t(int i, byte* ascii) => Compare(ascii + i - 1, 1, AddrOf("T"u8), 1) == 0 || Compare(ascii + i - 1, 1, AddrOf("t"u8), 1) == 0;
@@ -334,7 +334,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 75496 /* "ISO2UTC" */, 7);
+            _CHKIN_core(__text + 75496 /* "ISO2UTC" */, 7);
         }
 
         //
@@ -358,7 +358,7 @@ public unsafe partial class SpiceLib
             //
             if (digit(1, ascii) && digit(2, ascii) && digit(3, ascii) && digit(4, ascii) && hyphen(5, ascii) && digit(6, ascii) && digit(7, ascii) && digit(8, ascii))
             {
-                Concat(mystr, 128).Add(ascii, 5).Add(_text + 55768 /* "JAN" */, 3).Add(ascii + 4, 96).Pad();
+                Concat(mystr, 128).Add(ascii, 5).Add(__text + 55768 /* "JAN" */, 3).Add(ascii + 4, 96).Pad();
                 change = 1;
             }
         }
@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
             //
             if (digit(1, ascii) && digit(2, ascii) && digit(3, ascii) && digit(4, ascii) && hyphen(5, ascii) && digit(6, ascii) && digit(7, ascii) && hyphen(8, ascii) && digit(9, ascii) && digit(10, ascii))
             {
-                m = BSRCHC(ascii + 5, 2, Arg(&_i1, nmnths), imonth, 2);
+                m = BSRCHC(ascii + 5, 2, Arg(&__i1, nmnths), imonth, 2);
                 Concat(mystr, 128).Add(ascii, 5).Add(months + m * 3, 3).Add(ascii + 7, 93).Pad();
                 change = 1;
             }
@@ -385,14 +385,14 @@ public unsafe partial class SpiceLib
             //
             if (digit(1, ascii) && digit(2, ascii) && digit(3, ascii) && digit(4, ascii) && hyphen(5, ascii) && digit(6, ascii) && digit(7, ascii) && digit(8, ascii) && t(9, ascii) && digit(10, ascii) && digit(11, ascii) && colon(12, ascii) && digit(13, ascii) && digit(14, ascii) && colon(15, ascii) && digit(16, ascii) && digit(17, ascii))
             {
-                Concat(mystr, 128).Add(ascii, 5).Add(_text + 55768 /* "JAN" */, 3).Add(ascii + 4, 4).Add(_text + 488 /* " " */, 1).Add(ascii + 9, 91).Pad();
+                Concat(mystr, 128).Add(ascii, 5).Add(__text + 55768 /* "JAN" */, 3).Add(ascii + 4, 4).Add(__text + 488 /* " " */, 1).Add(ascii + 9, 91).Pad();
 
                 change = 1;
             }
             else if (digit(1, ascii) && digit(2, ascii) && digit(3, ascii) && digit(4, ascii) && hyphen(5, ascii) && digit(6, ascii) && digit(7, ascii) && hyphen(8, ascii) && digit(9, ascii) && digit(10, ascii) && t(11, ascii) && digit(12, ascii) && digit(13, ascii) && colon(14, ascii) && digit(15, ascii) && digit(16, ascii) && colon(17, ascii) && digit(18, ascii) && digit(19, ascii))
             {
-                m = BSRCHC(ascii + 5, 2, Arg(&_i1, nmnths), imonth, 2);
-                Concat(mystr, 128).Add(ascii, 5).Add(months + m * 3, 3).Add(ascii + 7, 3).Add(_text + 488 /* " " */, 1).Add(ascii + 11, 89).Pad();
+                m = BSRCHC(ascii + 5, 2, Arg(&__i1, nmnths), imonth, 2);
+                Concat(mystr, 128).Add(ascii, 5).Add(months + m * 3, 3).Add(ascii + 7, 3).Add(__text + 488 /* " " */, 1).Add(ascii + 11, 89).Pad();
 
                 change = 1;
             }
@@ -404,32 +404,32 @@ public unsafe partial class SpiceLib
         //
         if (!(change != 0))
         {
-            Assign(error, error_len, _text + 75504 /* "The input string does not match the format expected of ISO time strings. The acceptable formats are: yyyy-ddd, yyyy-mm-dd, yyyy-dddThh:mm:ss[.ss...], and yyyy-mm-ddThh:mm:ss[.ss...].  The input string was #. " */, 208);
+            Assign(error, error_len, __text + 75504 /* "The input string does not match the format expected of ISO time strings. The acceptable formats are: yyyy-ddd, yyyy-mm-dd, yyyy-dddThh:mm:ss[.ss...], and yyyy-mm-ddThh:mm:ss[.ss...].  The input string was #. " */, 208);
 
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, mystr, l, error, error_len);
-            _CHKOUT_core(_text + 75496 /* "ISO2UTC" */, 7);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, mystr, l, error, error_len);
+            _CHKOUT_core(__text + 75496 /* "ISO2UTC" */, 7);
             return;
         }
 
         //
         // Check for a year out of the range from 1000 to 2999
         //
-        if (change != 0 && (Compare(ascii, 4, _text + 75720 /* "1000" */, 4) < 0 || Compare(ascii, 4, _text + 75728 /* "2999" */, 4) > 0))
+        if (change != 0 && (Compare(ascii, 4, __text + 75720 /* "1000" */, 4) < 0 || Compare(ascii, 4, __text + 75728 /* "2999" */, 4) > 0))
         {
-            Assign(error, error_len, _text + 75736 /* "Years outside the range from 1000 to 2999 are not supported in SPICE-ISO format. You've supplied a time string of the form # ... " */, 129);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, ascii, 7, error, error_len);
-            _CHKOUT_core(_text + 75496 /* "ISO2UTC" */, 7);
+            Assign(error, error_len, __text + 75736 /* "Years outside the range from 1000 to 2999 are not supported in SPICE-ISO format. You've supplied a time string of the form # ... " */, 129);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, ascii, 7, error, error_len);
+            _CHKOUT_core(__text + 75496 /* "ISO2UTC" */, 7);
             return;
         }
 
         //
         // That's it.
         //
-        Assign(error, error_len, _text + 488 /* " " */, 1);
+        Assign(error, error_len, __text + 488 /* " " */, 1);
 
         Assign(utcstr, utcstr_len, mystr, 128);
 
-        _CHKOUT_core(_text + 75496 /* "ISO2UTC" */, 7);
+        _CHKOUT_core(__text + 75496 /* "ISO2UTC" */, 7);
 
         return;
     }
@@ -438,14 +438,14 @@ public unsafe partial class SpiceLib
     private void _ISO2UTC_scoped(byte* tstrng, int tstrng_len, byte* utcstr, int utcstr_len, byte* error, int error_len)
     {
         // ISO2UTC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ISO2UTC_core(tstrng, tstrng_len, utcstr, utcstr_len, error, error_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

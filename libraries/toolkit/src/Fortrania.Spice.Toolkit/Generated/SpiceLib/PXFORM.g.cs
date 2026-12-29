@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PXFORM()
     {
-        byte* _state = _stateMemory.Allocate(96);
-        int* first = (int*)(_state + 92);
+        byte* __state = _stateMemory.Allocate(96);
+        int* first = (int*)(__state + 92);
         first[0] = 1;
-        _state_PXFORM = _state;
-        return _state;
+        _state_PXFORM = __state;
+        return __state;
     }
 
     // $Procedure PXFORM ( Position Transformation Matrix )
@@ -259,19 +259,19 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_PXFORM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PXFORM;
+        if (__state == null)
         {
-            _state = _load_PXFORM();
+            __state = _load_PXFORM();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svfrom = _state + 8;
-        int* svfcod = (int*)(_state + 40);
-        int* svctr2 = (int*)(_state + 44);
-        byte* svto = _state + 56;
-        int* svtcde = (int*)(_state + 88);
-        int* first = (int*)(_state + 92);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svfrom = __state + 8;
+        int* svfcod = (int*)(__state + 40);
+        int* svctr2 = (int*)(__state + 44);
+        byte* svto = __state + 56;
+        int* svtcde = (int*)(__state + 88);
+        int* first = (int*)(__state + 92);
         int fcode = 0;
         int tcode = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -286,7 +286,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 95704 /* "PXFORM" */, 6);
+        CHKIN(__text + 95704 /* "PXFORM" */, 6);
 
         //
         // Initialization.
@@ -315,25 +315,25 @@ public unsafe partial class SpiceLib
         }
         else if (fcode == 0 && tcode == 0)
         {
-            SETMSG(_text + 95712 /* "Neither of the frames # or # was recognized as a known reference frame. " */, 72);
-            ERRCH(_text + 992 /* "#" */, 1, from, from_len);
-            ERRCH(_text + 992 /* "#" */, 1, to, to_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            SETMSG(__text + 95712 /* "Neither of the frames # or # was recognized as a known reference frame. " */, 72);
+            ERRCH(__text + 992 /* "#" */, 1, from, from_len);
+            ERRCH(__text + 992 /* "#" */, 1, to, to_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
         }
         else if (fcode == 0)
         {
-            SETMSG(_text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
-            ERRCH(_text + 992 /* "#" */, 1, from, from_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            SETMSG(__text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
+            ERRCH(__text + 992 /* "#" */, 1, from, from_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
         }
         else if (tcode == 0)
         {
-            SETMSG(_text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
-            ERRCH(_text + 992 /* "#" */, 1, to, to_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            SETMSG(__text + 95792 /* "The frame # was not recognized as a known reference frame. " */, 59);
+            ERRCH(__text + 992 /* "#" */, 1, to, to_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
         }
 
-        CHKOUT(_text + 95704 /* "PXFORM" */, 6);
+        CHKOUT(__text + 95704 /* "PXFORM" */, 6);
         *first = first_value;
         return;
     }

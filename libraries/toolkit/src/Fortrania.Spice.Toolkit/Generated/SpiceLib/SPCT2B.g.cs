@@ -292,18 +292,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1000];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1000];
+            __locals = __onStack;
         }
-        byte* line = _locals;
+        byte* line = __locals;
         int handle = 0;
         int iostat = 0;
         int scrtch = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
 
@@ -316,7 +316,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 109480 /* "SPCT2B" */, 6);
+            _CHKIN_core(__text + 109480 /* "SPCT2B" */, 6);
         }
 
         //
@@ -325,7 +325,7 @@ public unsafe partial class SpiceLib
         // it reads from the text file, it will signal an error.
         // Initially, no records are reserved.
         //
-        DAFT2B(unit, binary, binary_len, Arg(&_i1, 0));
+        DAFT2B(unit, binary, binary_len, Arg(&__i1, 0));
         unit_value = *unit;
 
         //
@@ -338,24 +338,24 @@ public unsafe partial class SpiceLib
         // is check out, leaving the file pointer where it is, but
         // that's better than signaling an error.
         //
-        var _reader1 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
-        _reader1.Read(line, 1000);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
+        __reader1.Read(line, 1000);
+        iostat = __reader1.End();
 
         if (iostat > 0)
         {
-            SETMSG(_text + 109488 /* "Error reading the text file named FNM.  Value of IOSTAT is #." */, 61);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            _ERRFNM_core(_text + 108560 /* "FNM" */, 3, unit);
+            SETMSG(__text + 109488 /* "Error reading the text file named FNM.  Value of IOSTAT is #." */, 61);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            _ERRFNM_core(__text + 108560 /* "FNM" */, 3, unit);
             unit_value = *unit;
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 109480 /* "SPCT2B" */, 6);
             return;
         }
 
-        if ((!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, _text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25)) || (iostat < 0))
+        if ((!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, __text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25)) || (iostat < 0))
         {
-            _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
+            _CHKOUT_core(__text + 109480 /* "SPCT2B" */, 6);
             return;
         }
 
@@ -374,25 +374,25 @@ public unsafe partial class SpiceLib
 
         if (iostat != 0)
         {
-            SETMSG(_text + 109552 /* "Error opening a scratch file.  File name was FNM.  Value of IOSTAT is #." */, 72);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            _ERRFNM_core(_text + 108560 /* "FNM" */, 3, &scrtch);
-            SIGERR(_text + 109632 /* "SPICE(FILEOPENERROR)" */, 20);
-            _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
+            SETMSG(__text + 109552 /* "Error opening a scratch file.  File name was FNM.  Value of IOSTAT is #." */, 72);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            _ERRFNM_core(__text + 108560 /* "FNM" */, 3, &scrtch);
+            SIGERR(__text + 109632 /* "SPICE(FILEOPENERROR)" */, 20);
+            _CHKOUT_core(__text + 109480 /* "SPCT2B" */, 6);
             return;
         }
 
-        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
-        _writer2.Write(line, RTRIM(line, 1000));
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
+        __writer2.Write(line, RTRIM(line, 1000));
+        iostat = __writer2.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 109656 /* "Error writing to scratch file. File name is FNM.  Value of IOSTAT is #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            _ERRFNM_core(_text + 108560 /* "FNM" */, 3, &scrtch);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
+            SETMSG(__text + 109656 /* "Error writing to scratch file. File name is FNM.  Value of IOSTAT is #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            _ERRFNM_core(__text + 108560 /* "FNM" */, 3, &scrtch);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 109480 /* "SPCT2B" */, 6);
             return;
         }
 
@@ -400,34 +400,34 @@ public unsafe partial class SpiceLib
         // Continue reading lines from the text file and storing them
         // in the scratch file until we get to the end marker.
         //
-        while (!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, _text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23))
+        while (!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, __text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23))
         {
-            var _reader3 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
-            _reader3.Read(line, 1000);
-            iostat = _reader3.End();
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
+            __reader3.Read(line, 1000);
+            iostat = __reader3.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 109488 /* "Error reading the text file named FNM.  Value of IOSTAT is #." */, 61);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                _ERRFNM_core(_text + 108560 /* "FNM" */, 3, unit);
+                SETMSG(__text + 109488 /* "Error reading the text file named FNM.  Value of IOSTAT is #." */, 61);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                _ERRFNM_core(__text + 108560 /* "FNM" */, 3, unit);
                 unit_value = *unit;
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                _CHKOUT_core(__text + 109480 /* "SPCT2B" */, 6);
                 return;
             }
 
-            var _writer4 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
-            _writer4.Write(line, RTRIM(line, 1000));
-            iostat = _writer4.End();
+            var __writer4 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
+            __writer4.Write(line, RTRIM(line, 1000));
+            iostat = __writer4.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 109728 /* "Error writing to scratch file.  File name is FNM.  Value of IOSTAT is #." */, 72);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                _ERRFNM_core(_text + 108560 /* "FNM" */, 3, &scrtch);
-                SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
+                SETMSG(__text + 109728 /* "Error writing to scratch file.  File name is FNM.  Value of IOSTAT is #." */, 72);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                _ERRFNM_core(__text + 108560 /* "FNM" */, 3, &scrtch);
+                SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _CHKOUT_core(__text + 109480 /* "SPCT2B" */, 6);
                 return;
             }
         }
@@ -438,7 +438,7 @@ public unsafe partial class SpiceLib
         //
         DAFOPW(binary, binary_len, &handle);
 
-        SPCAC(&handle, &scrtch, _text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25, _text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
+        SPCAC(&handle, &scrtch, __text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25, __text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
 
         //
         // Close the files.  The scratch file is automatically deleted.
@@ -447,7 +447,7 @@ public unsafe partial class SpiceLib
 
         _io.Require(_io.Close(ProgramUnits.SPCT2B.Value, scrtch));
 
-        _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
+        _CHKOUT_core(__text + 109480 /* "SPCT2B" */, 6);
         return;
     }
 
@@ -455,14 +455,14 @@ public unsafe partial class SpiceLib
     private void _SPCT2B_scoped(int* unit, byte* binary, int binary_len)
     {
         // SPCT2B called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCT2B_core(unit, binary, binary_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

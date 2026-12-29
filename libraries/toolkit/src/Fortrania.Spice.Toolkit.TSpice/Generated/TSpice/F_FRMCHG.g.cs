@@ -97,38 +97,38 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 83;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3448];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3448];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4472;
+        byte* __large = _region.Start + 4472;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[7840];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[7840];
+            __large = __largeOnStack;
         }
-        byte* deftxt = _large;
-        byte* error = _locals + 3348;
-        byte* lines = _large + 1200;
-        double* av = (double*)_locals;
+        byte* deftxt = __large;
+        byte* error = __locals + 3348;
+        byte* lines = __large + 1200;
+        double* av = (double*)__locals;
         double et = 0;
-        double* rot = (double*)(_locals + 24);
-        double* rott = (double*)(_locals + 96);
-        double* tsipm = (double*)(_locals + 168);
-        double* tspmi = (double*)(_locals + 456);
-        double* txform = (double*)(_locals + 744);
-        double* xform = (double*)(_locals + 1032);
-        double* modify = (double*)(_locals + 1320);
-        double* expect = (double*)(_locals + 1608);
-        double* tmpxfm = (double*)(_locals + 1896);
-        double* tk2ck = (double*)(_locals + 2184);
-        double* tk2in = (double*)(_locals + 2472);
-        double* tk2j2 = (double*)(_locals + 2760);
-        double* ck2in = (double*)(_locals + 3048);
+        double* rot = (double*)(__locals + 24);
+        double* rott = (double*)(__locals + 96);
+        double* tsipm = (double*)(__locals + 168);
+        double* tspmi = (double*)(__locals + 456);
+        double* txform = (double*)(__locals + 744);
+        double* xform = (double*)(__locals + 1032);
+        double* modify = (double*)(__locals + 1320);
+        double* expect = (double*)(__locals + 1608);
+        double* tmpxfm = (double*)(__locals + 1896);
+        double* tk2ck = (double*)(__locals + 2184);
+        double* tk2in = (double*)(__locals + 2472);
+        double* tk2j2 = (double*)(__locals + 2760);
+        double* ck2in = (double*)(__locals + 3048);
         int earth = 0;
         int cent = 0;
         int @class = 0;
@@ -141,105 +141,105 @@ public unsafe partial class TSpiceMain
         int k = 0;
         int m = 0;
         int ntext = 0;
-        int* xpctd = (int*)(_locals + 3336);
+        int* xpctd = (int*)(__locals + 3336);
         int xcent = 0;
         int xclass = 0;
         int xclsid = 0;
         int found = 0;
-        byte* _s1 = _locals + 3428;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals + 3428;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 184432 /* "F_FRMCHG" */, 8);
+        _TestUtil.TOPEN(__text + 184432 /* "F_FRMCHG" */, 8);
 
-        Assign(lines, 80, _text + 184448 /* "This is a test frame kernel for the fictional instrument TST_PHEONIX" */, 68);
-        Assign(lines + 1 * 80, 80, _text + 184520 /* "on board the fictional spacecraft PHEONIX. A C-kernel for" */, 57);
-        Assign(lines + 2 * 80, 80, _text + 184584 /* "the platform on which TST_PHEONIX is mounted can be generated" */, 61);
-        Assign(lines + 3 * 80, 80, _text + 184648 /* "by calling the test utility TSTCK3." */, 35);
-        Assign(lines + 4 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 5 * 80, 80, _text + 184688 /* "This kernel describes only the orientation attributes of the" */, 60);
-        Assign(lines + 6 * 80, 80, _text + 184752 /* "TST_PHOENIX instrument." */, 23);
-        Assign(lines + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 8 * 80, 80, _text + 184776 /* "This kernel is intended only for test purposes.  It is primarily" */, 64);
-        Assign(lines + 9 * 80, 80, _text + 184848 /* "useful for testing frame routines" */, 33);
-        Assign(lines + 10 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 11 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 12 * 80, 80, _text + 184888 /* "Next we need to supply the various bits of frame identification for" */, 67);
-        Assign(lines + 13 * 80, 80, _text + 184960 /* "this instrument." */, 16);
-        Assign(lines + 14 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 15 * 80, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(lines + 16 * 80, 80, _text + 184984 /* "FRAME_-399999_CLASS    =  4" */, 27);
-        Assign(lines + 17 * 80, 80, _text + 185016 /* "FRAME_-399999_CENTER   =  399" */, 29);
-        Assign(lines + 18 * 80, 80, _text + 185048 /* "FRAME_-399999_CLASS_ID = -399999" */, 32);
-        Assign(lines + 19 * 80, 80, _text + 185088 /* "FRAME_-399999_NAME     = 'TOPOCENTRIC'" */, 38);
-        Assign(lines + 20 * 80, 80, _text + 185128 /* "FRAME_TOPOCENTRIC      = -399999" */, 32);
-        Assign(lines + 21 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 22 * 80, 80, _text + 185168 /* "FRAME_-111111_CLASS    =  4" */, 27);
-        Assign(lines + 23 * 80, 80, _text + 185200 /* "FRAME_-111111_CENTER   = -9" */, 27);
-        Assign(lines + 24 * 80, 80, _text + 185232 /* "FRAME_-111111_CLASS_ID = -111111" */, 32);
-        Assign(lines + 25 * 80, 80, _text + 185272 /* "FRAME_-111111_NAME     = 'TST-PHOENIX'" */, 38);
-        Assign(lines + 26 * 80, 80, _text + 185312 /* "FRAME_TST-PHOENIX      = -111111" */, 32);
-        Assign(lines + 27 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 28 * 80, 80, _text + 185352 /* "FRAME_-9999_CLASS      =  3" */, 27);
-        Assign(lines + 29 * 80, 80, _text + 185384 /* "FRAME_-9999_CENTER     = -9" */, 27);
-        Assign(lines + 30 * 80, 80, _text + 185416 /* "FRAME_-9999_CLASS_ID   = -9999" */, 30);
-        Assign(lines + 31 * 80, 80, _text + 185448 /* "FRAME_-9999_NAME       = 'PHOENIX'" */, 34);
-        Assign(lines + 32 * 80, 80, _text + 185488 /* "FRAME_PHOENIX          = -9999" */, 30);
-        Assign(lines + 33 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 34 * 80, 80, _text + 185520 /* "CK_-9999_SCLK          =  -9" */, 28);
-        Assign(lines + 35 * 80, 80, _text + 185552 /* "CK_-9999_SPK           =  -9" */, 28);
-        Assign(lines + 36 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 37 * 80, 80, _text + 185584 /* "TKFRAME_-111111_SPEC      = 'MATRIX'" */, 36);
-        Assign(lines + 38 * 80, 80, _text + 185624 /* "TKFRAME_-111111_RELATIVE  = 'PHOENIX'" */, 37);
-        Assign(lines + 39 * 80, 80, _text + 185664 /* "TKFRAME_-111111_MATRIX    =  ( 0.48" */, 35);
-        Assign(lines + 40 * 80, 80, _text + 185704 /* "                               0.60" */, 35);
-        Assign(lines + 41 * 80, 80, _text + 185744 /* "                               0.64" */, 35);
-        Assign(lines + 42 * 80, 80, _text + 185784 /* "                              -0.8" */, 34);
-        Assign(lines + 43 * 80, 80, _text + 185824 /* "                               0.0" */, 34);
-        Assign(lines + 44 * 80, 80, _text + 185864 /* "                               0.6" */, 34);
-        Assign(lines + 45 * 80, 80, _text + 185904 /* "                               0.36" */, 35);
-        Assign(lines + 46 * 80, 80, _text + 185944 /* "                              -0.80" */, 35);
-        Assign(lines + 47 * 80, 80, _text + 185984 /* "                               0.48 )" */, 37);
-        Assign(lines + 48 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 49 * 80, 80, _text + 186024 /* "TKFRAME_-399999_SPEC       = 'ANGLES'" */, 37);
-        Assign(lines + 50 * 80, 80, _text + 186064 /* "TKFRAME_-399999_RELATIVE   = 'IAU_EARTH'" */, 40);
-        Assign(lines + 51 * 80, 80, _text + 186112 /* "TKFRAME_-399999_ANGLES     = ( 90, 56.1829, -118.0 )" */, 52);
-        Assign(lines + 52 * 80, 80, _text + 186168 /* "TKFRAME_-399999_AXES       = ( 3, 2, 3 )" */, 40);
-        Assign(lines + 53 * 80, 80, _text + 186216 /* "TKFRAME_-399999_UNITS      = 'DEGREES'" */, 38);
-        Assign(lines + 54 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 55 * 80, 80, _TestUtil.BEGTXT(_s1, 16), 16);
-        Assign(lines + 56 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 57 * 80, 80, _text + 186256 /* "  " */, 2);
-        Assign(lines + 58 * 80, 80, _text + 186256 /* "  " */, 2);
-        Assign(lines + 59 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 60 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 61 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 62 * 80, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(lines + 63 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 64 * 80, 80, _text + 186264 /* "FRAME_-222222_CLASS    =  4" */, 27);
-        Assign(lines + 65 * 80, 80, _text + 186296 /* "FRAME_-222222_CENTER   = -9" */, 27);
-        Assign(lines + 66 * 80, 80, _text + 186328 /* "FRAME_-222222_CLASS_ID = -222222" */, 32);
-        Assign(lines + 67 * 80, 80, _text + 186368 /* "FRAME_-222222_NAME     = 'TST_PHOENIX2'" */, 39);
-        Assign(lines + 68 * 80, 80, _text + 186408 /* "FRAME_TST_PHOENIX2     = -222222" */, 32);
-        Assign(lines + 69 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 70 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 71 * 80, 80, _text + 186448 /* "TKFRAME_-222222_RELATIVE   =  'PHOENIX'" */, 39);
-        Assign(lines + 72 * 80, 80, _text + 186488 /* "TKFRAME_-222222_SPEC       =  'MATRIX'" */, 38);
-        Assign(lines + 73 * 80, 80, _text + 186528 /* "TKFRAME_-222222_MATRIX     = ( 0.48" */, 35);
-        Assign(lines + 74 * 80, 80, _text + 185704 /* "                               0.60" */, 35);
-        Assign(lines + 75 * 80, 80, _text + 185744 /* "                               0.64" */, 35);
-        Assign(lines + 76 * 80, 80, _text + 185784 /* "                              -0.8" */, 34);
-        Assign(lines + 77 * 80, 80, _text + 185824 /* "                               0.0" */, 34);
-        Assign(lines + 78 * 80, 80, _text + 185864 /* "                               0.6" */, 34);
-        Assign(lines + 79 * 80, 80, _text + 185904 /* "                               0.36" */, 35);
-        Assign(lines + 80 * 80, 80, _text + 185944 /* "                              -0.80" */, 35);
-        Assign(lines + 81 * 80, 80, _text + 185984 /* "                               0.48 )" */, 37);
-        Assign(lines + 82 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(lines, 80, __text + 184448 /* "This is a test frame kernel for the fictional instrument TST_PHEONIX" */, 68);
+        Assign(lines + 1 * 80, 80, __text + 184520 /* "on board the fictional spacecraft PHEONIX. A C-kernel for" */, 57);
+        Assign(lines + 2 * 80, 80, __text + 184584 /* "the platform on which TST_PHEONIX is mounted can be generated" */, 61);
+        Assign(lines + 3 * 80, 80, __text + 184648 /* "by calling the test utility TSTCK3." */, 35);
+        Assign(lines + 4 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 5 * 80, 80, __text + 184688 /* "This kernel describes only the orientation attributes of the" */, 60);
+        Assign(lines + 6 * 80, 80, __text + 184752 /* "TST_PHOENIX instrument." */, 23);
+        Assign(lines + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 8 * 80, 80, __text + 184776 /* "This kernel is intended only for test purposes.  It is primarily" */, 64);
+        Assign(lines + 9 * 80, 80, __text + 184848 /* "useful for testing frame routines" */, 33);
+        Assign(lines + 10 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 11 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 12 * 80, 80, __text + 184888 /* "Next we need to supply the various bits of frame identification for" */, 67);
+        Assign(lines + 13 * 80, 80, __text + 184960 /* "this instrument." */, 16);
+        Assign(lines + 14 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 15 * 80, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(lines + 16 * 80, 80, __text + 184984 /* "FRAME_-399999_CLASS    =  4" */, 27);
+        Assign(lines + 17 * 80, 80, __text + 185016 /* "FRAME_-399999_CENTER   =  399" */, 29);
+        Assign(lines + 18 * 80, 80, __text + 185048 /* "FRAME_-399999_CLASS_ID = -399999" */, 32);
+        Assign(lines + 19 * 80, 80, __text + 185088 /* "FRAME_-399999_NAME     = 'TOPOCENTRIC'" */, 38);
+        Assign(lines + 20 * 80, 80, __text + 185128 /* "FRAME_TOPOCENTRIC      = -399999" */, 32);
+        Assign(lines + 21 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 22 * 80, 80, __text + 185168 /* "FRAME_-111111_CLASS    =  4" */, 27);
+        Assign(lines + 23 * 80, 80, __text + 185200 /* "FRAME_-111111_CENTER   = -9" */, 27);
+        Assign(lines + 24 * 80, 80, __text + 185232 /* "FRAME_-111111_CLASS_ID = -111111" */, 32);
+        Assign(lines + 25 * 80, 80, __text + 185272 /* "FRAME_-111111_NAME     = 'TST-PHOENIX'" */, 38);
+        Assign(lines + 26 * 80, 80, __text + 185312 /* "FRAME_TST-PHOENIX      = -111111" */, 32);
+        Assign(lines + 27 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 28 * 80, 80, __text + 185352 /* "FRAME_-9999_CLASS      =  3" */, 27);
+        Assign(lines + 29 * 80, 80, __text + 185384 /* "FRAME_-9999_CENTER     = -9" */, 27);
+        Assign(lines + 30 * 80, 80, __text + 185416 /* "FRAME_-9999_CLASS_ID   = -9999" */, 30);
+        Assign(lines + 31 * 80, 80, __text + 185448 /* "FRAME_-9999_NAME       = 'PHOENIX'" */, 34);
+        Assign(lines + 32 * 80, 80, __text + 185488 /* "FRAME_PHOENIX          = -9999" */, 30);
+        Assign(lines + 33 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 34 * 80, 80, __text + 185520 /* "CK_-9999_SCLK          =  -9" */, 28);
+        Assign(lines + 35 * 80, 80, __text + 185552 /* "CK_-9999_SPK           =  -9" */, 28);
+        Assign(lines + 36 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 37 * 80, 80, __text + 185584 /* "TKFRAME_-111111_SPEC      = 'MATRIX'" */, 36);
+        Assign(lines + 38 * 80, 80, __text + 185624 /* "TKFRAME_-111111_RELATIVE  = 'PHOENIX'" */, 37);
+        Assign(lines + 39 * 80, 80, __text + 185664 /* "TKFRAME_-111111_MATRIX    =  ( 0.48" */, 35);
+        Assign(lines + 40 * 80, 80, __text + 185704 /* "                               0.60" */, 35);
+        Assign(lines + 41 * 80, 80, __text + 185744 /* "                               0.64" */, 35);
+        Assign(lines + 42 * 80, 80, __text + 185784 /* "                              -0.8" */, 34);
+        Assign(lines + 43 * 80, 80, __text + 185824 /* "                               0.0" */, 34);
+        Assign(lines + 44 * 80, 80, __text + 185864 /* "                               0.6" */, 34);
+        Assign(lines + 45 * 80, 80, __text + 185904 /* "                               0.36" */, 35);
+        Assign(lines + 46 * 80, 80, __text + 185944 /* "                              -0.80" */, 35);
+        Assign(lines + 47 * 80, 80, __text + 185984 /* "                               0.48 )" */, 37);
+        Assign(lines + 48 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 49 * 80, 80, __text + 186024 /* "TKFRAME_-399999_SPEC       = 'ANGLES'" */, 37);
+        Assign(lines + 50 * 80, 80, __text + 186064 /* "TKFRAME_-399999_RELATIVE   = 'IAU_EARTH'" */, 40);
+        Assign(lines + 51 * 80, 80, __text + 186112 /* "TKFRAME_-399999_ANGLES     = ( 90, 56.1829, -118.0 )" */, 52);
+        Assign(lines + 52 * 80, 80, __text + 186168 /* "TKFRAME_-399999_AXES       = ( 3, 2, 3 )" */, 40);
+        Assign(lines + 53 * 80, 80, __text + 186216 /* "TKFRAME_-399999_UNITS      = 'DEGREES'" */, 38);
+        Assign(lines + 54 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 55 * 80, 80, _TestUtil.BEGTXT(__s1, 16), 16);
+        Assign(lines + 56 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 57 * 80, 80, __text + 186256 /* "  " */, 2);
+        Assign(lines + 58 * 80, 80, __text + 186256 /* "  " */, 2);
+        Assign(lines + 59 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 60 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 61 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 62 * 80, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(lines + 63 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 64 * 80, 80, __text + 186264 /* "FRAME_-222222_CLASS    =  4" */, 27);
+        Assign(lines + 65 * 80, 80, __text + 186296 /* "FRAME_-222222_CENTER   = -9" */, 27);
+        Assign(lines + 66 * 80, 80, __text + 186328 /* "FRAME_-222222_CLASS_ID = -222222" */, 32);
+        Assign(lines + 67 * 80, 80, __text + 186368 /* "FRAME_-222222_NAME     = 'TST_PHOENIX2'" */, 39);
+        Assign(lines + 68 * 80, 80, __text + 186408 /* "FRAME_TST_PHOENIX2     = -222222" */, 32);
+        Assign(lines + 69 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 70 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 71 * 80, 80, __text + 186448 /* "TKFRAME_-222222_RELATIVE   =  'PHOENIX'" */, 39);
+        Assign(lines + 72 * 80, 80, __text + 186488 /* "TKFRAME_-222222_SPEC       =  'MATRIX'" */, 38);
+        Assign(lines + 73 * 80, 80, __text + 186528 /* "TKFRAME_-222222_MATRIX     = ( 0.48" */, 35);
+        Assign(lines + 74 * 80, 80, __text + 185704 /* "                               0.60" */, 35);
+        Assign(lines + 75 * 80, 80, __text + 185744 /* "                               0.64" */, 35);
+        Assign(lines + 76 * 80, 80, __text + 185784 /* "                              -0.8" */, 34);
+        Assign(lines + 77 * 80, 80, __text + 185824 /* "                               0.0" */, 34);
+        Assign(lines + 78 * 80, 80, __text + 185864 /* "                               0.6" */, 34);
+        Assign(lines + 79 * 80, 80, __text + 185904 /* "                               0.36" */, 35);
+        Assign(lines + 80 * 80, 80, __text + 185944 /* "                              -0.80" */, 35);
+        Assign(lines + 81 * 80, 80, __text + 185984 /* "                               0.48 )" */, 37);
+        Assign(lines + 82 * 80, 80, __text + 1072 /* " " */, 1);
 
         //
         // Clean out the kernel pool. Just in case we have something
@@ -251,25 +251,25 @@ public unsafe partial class TSpiceMain
         // Create and load the test kernels that will be needed during
         // this test.
         //
-        _TestUtil.TSTTXT(_text + 186568 /* "phoenix2.tk" */, 11, lines, 80, Arg(&_i1, nlines), Arg(&_i2, 1), Arg(&_i3, 1));
-        _TestUtil.TSTPCK(_text + 186584 /* "test.pck" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.TSTCK3(_text + 98520 /* "phoenix.bc" */, 10, _text + 186600 /* "phoenix.tsc" */, 11, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &handle);
+        _TestUtil.TSTTXT(__text + 186568 /* "phoenix2.tk" */, 11, lines, 80, Arg(&__i1, nlines), Arg(&__i2, 1), Arg(&__i3, 1));
+        _TestUtil.TSTPCK(__text + 186584 /* "test.pck" */, 8, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil.TSTCK3(__text + 98520 /* "phoenix.bc" */, 10, __text + 186600 /* "phoenix.tsc" */, 11, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 0), &handle);
 
-        _SpiceLib.CKLPF(_text + 98520 /* "phoenix.bc" */, 10, &handle);
-        _SpiceLib.TPARSE(_text + 186616 /* "1 Jan 2195" */, 10, &et, error, 80);
+        _SpiceLib.CKLPF(__text + 98520 /* "phoenix.bc" */, 10, &handle);
+        _SpiceLib.TPARSE(__text + 186616 /* "1 Jan 2195" */, 10, &et, error, 80);
 
-        _TestUtil.TCASE(_text + 186632 /* "Exercise the exception handling for the case in which information is not provided that is sufficient to transform from one frame to another. " */, 141);
+        _TestUtil.TCASE(__text + 186632 /* "Exercise the exception handling for the case in which information is not provided that is sufficient to transform from one frame to another. " */, 141);
 
-        _SpiceLib.FRMCHG(Arg(&_i1, -222222), Arg(&_i2, 1), &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 186776 /* "SPICE(NOFRAMECONNECT)" */, 21, ok);
+        _SpiceLib.FRMCHG(Arg(&__i1, -222222), Arg(&__i2, 1), &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 186776 /* "SPICE(NOFRAMECONNECT)" */, 21, ok);
 
-        _TestUtil.TCASE(_text + 186800 /* "Verify that if a frame is not recognized, that an error is signalled that says so. " */, 83);
+        _TestUtil.TCASE(__text + 186800 /* "Verify that if a frame is not recognized, that an error is signalled that says so. " */, 83);
 
-        _SpiceLib.TPARSE(_text + 186888 /* "1 Jan 1995" */, 10, &et, error, 80);
-        _SpiceLib.FRMCHG(Arg(&_i1, 27687628), Arg(&_i2, -1987291), &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
+        _SpiceLib.TPARSE(__text + 186888 /* "1 Jan 1995" */, 10, &et, error, 80);
+        _SpiceLib.FRMCHG(Arg(&__i1, 27687628), Arg(&__i2, -1987291), &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 186904 /* "Verify that all inertial frames are recognized and that they produce the expected transformation. " */, 98);
+        _TestUtil.TCASE(__text + 186904 /* "Verify that all inertial frames are recognized and that they produce the expected transformation. " */, 98);
 
         for (i = 1; i <= 18; i += 1)
         {
@@ -296,58 +296,58 @@ public unsafe partial class TSpiceMain
                     }
                 }
 
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 187008 /* "Subcase. Frame 1 = #, Frame 2 = #." */, 34);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 187008 /* "Subcase. Frame 1 = #, Frame 2 = #." */, 34);
                 _TestUtil.TSTMSI(&i);
                 _TestUtil.TSTMSI(&j);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, txform, Arg(&_i1, 36), Arg(&_d1, 1E-13), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, txform, Arg(&__i1, 36), Arg(&__d1, 1E-13), ok);
             }
         }
 
         //
         // Clear the extra message.
         //
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 187048 /* "Verify that the transformations from inertial to bodyfixed frames behave as expected. " */, 86);
+        _TestUtil.TCASE(__text + 187048 /* "Verify that the transformations from inertial to bodyfixed frames behave as expected. " */, 86);
 
         for (i = 10010; i <= 10027; i += 1)
         {
             j = i;
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 187136 /* "Subcase: Frame ID = # " */, 22);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 187136 /* "Subcase: Frame ID = # " */, 22);
             _TestUtil.TSTMSI(&j);
 
             _SpiceLib.FRINFO(&j, &cent, &@class, &clssid, &found);
-            _SpiceLib.TISBOD(_text /* "J2000" */, 5, &clssid, &et, tsipm);
-            _SpiceLib.FRMCHG(Arg(&_i1, 1), &j, &et, xform);
+            _SpiceLib.TISBOD(__text /* "J2000" */, 5, &clssid, &et, tsipm);
+            _SpiceLib.FRMCHG(Arg(&__i1, 1), &j, &et, xform);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 1192 /* "=" */, 1, tsipm, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 1192 /* "=" */, 1, tsipm, Arg(&__i1, 36), Arg(&__d1, 0.0), ok);
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 187160 /* "Verify that the transformations from bodyfixed to inertial frames behave as expected. " */, 86);
+        _TestUtil.TCASE(__text + 187160 /* "Verify that the transformations from bodyfixed to inertial frames behave as expected. " */, 86);
 
         for (i = 10010; i <= 10027; i += 1)
         {
             j = i;
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 187136 /* "Subcase: Frame ID = # " */, 22);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 187136 /* "Subcase: Frame ID = # " */, 22);
             _TestUtil.TSTMSI(&j);
 
             _SpiceLib.FRINFO(&j, &cent, &@class, &clssid, &found);
-            _SpiceLib.TISBOD(_text /* "J2000" */, 5, &clssid, &et, tsipm);
+            _SpiceLib.TISBOD(__text /* "J2000" */, 5, &clssid, &et, tsipm);
             _SpiceLib.INVSTM(tsipm, tspmi);
-            _SpiceLib.FRMCHG(&j, Arg(&_i1, 1), &et, xform);
+            _SpiceLib.FRMCHG(&j, Arg(&__i1, 1), &et, xform);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 1192 /* "=" */, 1, tspmi, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 1192 /* "=" */, 1, tspmi, Arg(&__i1, 36), Arg(&__d1, 0.0), ok);
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 187248 /* "Verify that C-kernel frames to inertial frame transformations are carried out correctly. " */, 89);
+        _TestUtil.TCASE(__text + 187248 /* "Verify that C-kernel frames to inertial frame transformations are carried out correctly. " */, 89);
 
         //
         // First construct the transformation from the C-kernel
@@ -358,84 +358,84 @@ public unsafe partial class TSpiceMain
         _SpiceLib.RAV2XF(rot, av, tmpxfm);
         _SpiceLib.INVSTM(tmpxfm, txform);
 
-        _SpiceLib.NAMFRM(_text /* "J2000" */, 5, &xpctd[0]);
-        _SpiceLib.NAMFRM(_text + 88 /* "FK4" */, 3, &xpctd[1]);
-        _SpiceLib.NAMFRM(_text + 328 /* "GALACTIC" */, 8, &xpctd[2]);
+        _SpiceLib.NAMFRM(__text /* "J2000" */, 5, &xpctd[0]);
+        _SpiceLib.NAMFRM(__text + 88 /* "FK4" */, 3, &xpctd[1]);
+        _SpiceLib.NAMFRM(__text + 328 /* "GALACTIC" */, 8, &xpctd[2]);
 
         for (i = 1; i <= 3; i += 1)
         {
             id = -10002 + i;
 
             _SpiceLib.FRINFO(&xpctd[i - 1], &xcent, &xclass, &xclsid, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 187344 /* "Expected frame info" */, 19, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 187344 /* "Expected frame info" */, 19, &found, Arg(&__i1, 1), ok);
 
             //
             // Define a CK frame associated with instrument having ID code
             // "ID"; the pointing for this instrument is given by the CK
             // created by the test utility TSTCK3.
             //
-            Assign(deftxt, 80, _text + 187368 /* "FRAME_CK_INSTID                  =  INSTID" */, 42);
-            Assign(deftxt + 1 * 80, 80, _text + 187416 /* "FRAME_INSTID_NAME                = 'CK_INSTID'" */, 46);
-            Assign(deftxt + 2 * 80, 80, _text + 187464 /* "FRAME_INSTID_CLASS               =  3" */, 37);
-            Assign(deftxt + 3 * 80, 80, _text + 187504 /* "FRAME_INSTID_CLASS_ID            =  INSTID" */, 42);
-            Assign(deftxt + 4 * 80, 80, _text + 187552 /* "FRAME_INSTID_CENTER              =  XCENT" */, 41);
-            Assign(deftxt + 5 * 80, 80, _text + 187600 /* "FRAME_INSTID_RELATIVE            =  XPCT" */, 40);
+            Assign(deftxt, 80, __text + 187368 /* "FRAME_CK_INSTID                  =  INSTID" */, 42);
+            Assign(deftxt + 1 * 80, 80, __text + 187416 /* "FRAME_INSTID_NAME                = 'CK_INSTID'" */, 46);
+            Assign(deftxt + 2 * 80, 80, __text + 187464 /* "FRAME_INSTID_CLASS               =  3" */, 37);
+            Assign(deftxt + 3 * 80, 80, __text + 187504 /* "FRAME_INSTID_CLASS_ID            =  INSTID" */, 42);
+            Assign(deftxt + 4 * 80, 80, __text + 187552 /* "FRAME_INSTID_CENTER              =  XCENT" */, 41);
+            Assign(deftxt + 5 * 80, 80, __text + 187600 /* "FRAME_INSTID_RELATIVE            =  XPCT" */, 40);
 
             ntext = 6;
 
-            int _last10 = ntext;
-            for (j = 1; j <= _last10; j += 1)
+            int __last10 = ntext;
+            for (j = 1; j <= __last10; j += 1)
             {
                 //
                 // Do two replacements for the ID code; if the second
                 // replacement is unnecessary, no harm's done.
                 //
-                _SpiceLib.REPMI(deftxt + (j - 1) * 80, 80, _text + 187648 /* "INSTID" */, 6, &id, deftxt + (j - 1) * 80, 80);
-                _SpiceLib.REPMI(deftxt + (j - 1) * 80, 80, _text + 187648 /* "INSTID" */, 6, &id, deftxt + (j - 1) * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(deftxt + (j - 1) * 80, 80, __text + 187648 /* "INSTID" */, 6, &id, deftxt + (j - 1) * 80, 80);
+                _SpiceLib.REPMI(deftxt + (j - 1) * 80, 80, __text + 187648 /* "INSTID" */, 6, &id, deftxt + (j - 1) * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Replace the center ID when it comes up.
                 //
-                _SpiceLib.REPMI(deftxt + (j - 1) * 80, 80, _text + 187656 /* "XCENT" */, 5, &xcent, deftxt + (j - 1) * 80, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(deftxt + (j - 1) * 80, 80, __text + 187656 /* "XCENT" */, 5, &xcent, deftxt + (j - 1) * 80, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             //
             // Insert the base frame ID.
             //
-            _SpiceLib.REPMI(deftxt + (ntext - 1) * 80, 80, _text + 187664 /* "XPCT" */, 4, &xpctd[i - 1], deftxt + (ntext - 1) * 80, 80);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.REPMI(deftxt + (ntext - 1) * 80, 80, __text + 187664 /* "XPCT" */, 4, &xpctd[i - 1], deftxt + (ntext - 1) * 80, 80);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Load the CK_-10001 frame definition.
             //
-            _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 6));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 6));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 187136 /* "Subcase: Frame ID = # " */, 22);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 187136 /* "Subcase: Frame ID = # " */, 22);
             _TestUtil.TSTMSI(&id);
-            _SpiceLib.FRMCHG(&id, Arg(&_i1, 1), &et, xform);
+            _SpiceLib.FRMCHG(&id, Arg(&__i1, 1), &et, xform);
 
             //
             // Construct the expected transfromation from the C-kernel
             // native frame to J2000. And then construct the transformation
             // from the C-kernel frame to J2000.
             //
-            _SpiceLib.FRMCHG(&xpctd[i - 1], Arg(&_i1, 1), &et, modify);
-            _SpiceLib.MXMG(modify, txform, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), expect);
+            _SpiceLib.FRMCHG(&xpctd[i - 1], Arg(&__i1, 1), &et, modify);
+            _SpiceLib.MXMG(modify, txform, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), expect);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, expect, Arg(&_i1, 36), Arg(&_d1, 1E-12), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, expect, Arg(&__i1, 36), Arg(&__d1, 1E-12), ok);
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 187672 /* "Verify that we can perform a complete transformation from an instrument frame to a body fixed frame. TK -> CK ->INERTIAL ->PCK " */, 127);
+        _TestUtil.TCASE(__text + 187672 /* "Verify that we can perform a complete transformation from an instrument frame to a body fixed frame. TK -> CK ->INERTIAL ->PCK " */, 127);
 
-        _SpiceLib.NAMFRM(_text + 4456 /* "IAU_EARTH" */, 9, &earth);
-        _SpiceLib.FRMCHG(Arg(&_i1, -111111), &earth, &et, xform);
+        _SpiceLib.NAMFRM(__text + 4456 /* "IAU_EARTH" */, 9, &earth);
+        _SpiceLib.FRMCHG(Arg(&__i1, -111111), &earth, &et, xform);
 
         //
         // Construct the expected output state transformation matrix.
@@ -472,7 +472,7 @@ public unsafe partial class TSpiceMain
         tk2ck[34] = -0.8;
         tk2ck[35] = 0.48;
 
-        _SpiceLib.FRMCHG(&xpctd[2], Arg(&_i1, 1), &et, modify);
+        _SpiceLib.FRMCHG(&xpctd[2], Arg(&__i1, 1), &et, modify);
 
         //
         // TSTATD can reproduce the attitude in the C-kernel so we
@@ -482,22 +482,22 @@ public unsafe partial class TSpiceMain
         _SpiceLib.RAV2XF(rot, av, tmpxfm);
         _SpiceLib.INVSTM(tmpxfm, ck2in);
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, Arg(&_i1, 399), &et, tsipm);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, Arg(&__i1, 399), &et, tsipm);
 
-        _SpiceLib.MXMG(ck2in, tk2ck, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), tk2in);
-        _SpiceLib.MXMG(modify, tk2in, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), tk2j2);
-        _SpiceLib.MXMG(tsipm, tk2j2, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), txform);
+        _SpiceLib.MXMG(ck2in, tk2ck, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), tk2in);
+        _SpiceLib.MXMG(modify, tk2in, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), tk2j2);
+        _SpiceLib.MXMG(tsipm, tk2j2, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), txform);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, txform, Arg(&_i1, 36), Arg(&_d1, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, txform, Arg(&__i1, 36), Arg(&__d1, 1E-13), ok);
 
-        _TestUtil.TCASE(_text + 187800 /* "Perform test a long chain of transformations on both ends. TK -> CK -> INERTIAL -> PCK -> TK " */, 93);
+        _TestUtil.TCASE(__text + 187800 /* "Perform test a long chain of transformations on both ends. TK -> CK -> INERTIAL -> PCK -> TK " */, 93);
 
         //
         // Get the transformation from frame -399999 to the
         // underlying bodyfixed frame.
         //
-        _SpiceLib.TKFRAM(Arg(&_i1, -399999), rot, &frame, &found);
+        _SpiceLib.TKFRAM(Arg(&__i1, -399999), rot, &frame, &found);
         _SpiceLib.XPOSE(rot, rott);
 
         for (i = 1; i <= 3; i += 1)
@@ -511,20 +511,20 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.MXMG(modify, txform, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), expect);
+        _SpiceLib.MXMG(modify, txform, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), expect);
 
-        _SpiceLib.FRMCHG(Arg(&_i1, -111111), Arg(&_i2, -399999), &et, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 98024 /* "FRAME" */, 5, &frame, _text + 1192 /* "=" */, 1, &earth, Arg(&_i1, 0), ok);
+        _SpiceLib.FRMCHG(Arg(&__i1, -111111), Arg(&__i2, -399999), &et, xform);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 98024 /* "FRAME" */, 5, &frame, __text + 1192 /* "=" */, 1, &earth, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, expect, Arg(&_i1, 36), Arg(&_d1, 1E-13), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, expect, Arg(&__i1, 36), Arg(&__d1, 1E-13), ok);
 
         //
         // Finally clean up the loaded data.
         //
         _SpiceLib.CKUPF(&handle);
-        _TestUtil.KILFIL(_text + 98520 /* "phoenix.bc" */, 10);
-        _TestUtil.KILFIL(_text + 186568 /* "phoenix2.tk" */, 11);
+        _TestUtil.KILFIL(__text + 98520 /* "phoenix.bc" */, 10);
+        _TestUtil.KILFIL(__text + 186568 /* "phoenix2.tk" */, 11);
         _SpiceLib.CLPOOL();
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -534,14 +534,14 @@ public unsafe partial class TSpiceMain
     private void _F_FRMCHG_scoped(int* ok)
     {
         // F_FRMCHG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_FRMCHG_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -317,7 +317,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eqimin = 27869;
         const int maxqnm = 100;
         const int tkkey = 1;
@@ -356,36 +356,36 @@ public unsafe partial class SpiceLib
         const int eqdsnd = 1;
         const int ordcol = 9;
         const int itrue = 1;
-        byte* _locals = _region.Start + 131152;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[184];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[184];
+            __locals = __onStack;
         }
-        byte* errtyp = _locals + 120;
-        byte* expkey = _locals + 152;
-        int* alsdsc = (int*)_locals;
+        byte* errtyp = __locals + 120;
+        byte* expkey = __locals + 152;
+        int* alsdsc = (int*)__locals;
         int b = 0;
-        int* coldsc = (int*)(_locals + 24);
+        int* coldsc = (int*)(__locals + 24);
         int e = 0;
         int i = 0;
         int j = 0;
         int l = 0;
         int lxb = 0;
         int lxe = 0;
-        int* namdsc = (int*)(_locals + 48);
+        int* namdsc = (int*)(__locals + 48);
         int ncnstr = 0;
         int norder = 0;
         int nsel = 0;
         int ntabs = 0;
         int state = 0;
-        int* tabdsc = (int*)(_locals + 72);
+        int* tabdsc = (int*)(__locals + 72);
         int token = 0;
         int toknum = 0;
-        int* valdsc = (int*)(_locals + 96);
+        int* valdsc = (int*)(__locals + 96);
         int fnd = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ntoken_value = *ntoken;
         int error_value = *error;
@@ -400,19 +400,19 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 185528 /* "ZZEKPARS" */, 8);
+            _CHKIN_core(__text + 185528 /* "ZZEKPARS" */, 8);
         }
 
         //
         // Initialize the encoded query each time, for safety.
         //
-        ZZEKQINI(Arg(&_i1, eqimin), Arg(&_i2, maxqnm), eqryi, eqryc, eqryc_len, eqryd);
+        ZZEKQINI(Arg(&__i1, eqimin), Arg(&__i2, maxqnm), eqryi, eqryc, eqryc_len, eqryd);
 
         if (FAILED())
         {
             error_value = 1;
-            Assign(prserr, prserr_len, _text + 185544 /* "SPICE(BUG):  encoded query init failed." */, 39);
-            _CHKOUT_core(_text + 185528 /* "ZZEKPARS" */, 8);
+            Assign(prserr, prserr_len, __text + 185544 /* "SPICE(BUG):  encoded query init failed." */, 39);
+            _CHKOUT_core(__text + 185528 /* "ZZEKPARS" */, 8);
             *error = error_value;
             return;
         }
@@ -465,13 +465,13 @@ public unsafe partial class SpiceLib
         //    SELECT
         //
         //
-        ZZEKTLOC(Arg(&_i1, tkkey), Arg(&_i2, kwfrom), ntoken, tokens, values, &toknum, &fnd);
+        ZZEKTLOC(Arg(&__i1, tkkey), Arg(&__i2, kwfrom), ntoken, tokens, values, &toknum, &fnd);
         ntoken_value = *ntoken;
 
         if (!(fnd != 0))
         {
             error_value = 1;
-            Assign(errtyp, 32, _text + 185584 /* "FROM_NOT_FOUND" */, 14);
+            Assign(errtyp, 32, __text + 185584 /* "FROM_NOT_FOUND" */, 14);
             state = term;
         }
         else
@@ -482,8 +482,8 @@ public unsafe partial class SpiceLib
             ncnstr = 0;
             norder = 0;
             error_value = 0;
-            Assign(prserr, prserr_len, _text + 488 /* " " */, 1);
-            Assign(errtyp, 32, _text + 488 /* " " */, 1);
+            Assign(prserr, prserr_len, __text + 488 /* " " */, 1);
+            Assign(errtyp, 32, __text + 488 /* " " */, 1);
         }
 
         while (state != term)
@@ -528,7 +528,7 @@ public unsafe partial class SpiceLib
                     if (ntabs > maxtab)
                     {
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185600 /* "TOO_MANY_TABLES" */, 15);
+                        Assign(errtyp, 32, __text + 185600 /* "TOO_MANY_TABLES" */, 15);
                         state = term;
                     }
                     else
@@ -557,7 +557,7 @@ public unsafe partial class SpiceLib
                         // actual alias is supplied, we'll update this
                         // descriptor.
                         //
-                        CLEARI(Arg(&_i1, eqvdsz), alsdsc);
+                        CLEARI(Arg(&__i1, eqvdsz), alsdsc);
                         alsdsc[0] = chr;
 
                         for (j = 1; j <= eqvdsz; j += 1)
@@ -568,7 +568,7 @@ public unsafe partial class SpiceLib
                         //
                         // Update the table count in the encoded query.
                         //
-                        ZZEKWEQI(_text + 52192 /* "NUM_TABLES" */, 10, &ntabs, eqryi);
+                        ZZEKWEQI(__text + 52192 /* "NUM_TABLES" */, 10, &ntabs, eqryi);
 
                         state = frmtab;
                     }
@@ -576,7 +576,7 @@ public unsafe partial class SpiceLib
                 else if (token == tkeoq)
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185616 /* "MORE_TOKENS_EXP" */, 15);
+                    Assign(errtyp, 32, __text + 185616 /* "MORE_TOKENS_EXP" */, 15);
                     state = term;
                 }
                 else
@@ -585,7 +585,7 @@ public unsafe partial class SpiceLib
                     // We've got the wrong kind of token here.
                     //
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185632 /* "TABLE_EXP" */, 9);
+                    Assign(errtyp, 32, __text + 185632 /* "TABLE_EXP" */, 9);
                     state = term;
                 }
             }
@@ -633,7 +633,7 @@ public unsafe partial class SpiceLib
                     // Update the place-holder alias descriptor in the integer
                     // part of the query.
                     //
-                    MOVEI(alsdsc, Arg(&_i1, eqvdsz), &eqryi[CARDI(eqryi) - eqvdsz + 1 + 5]);
+                    MOVEI(alsdsc, Arg(&__i1, eqvdsz), &eqryi[CARDI(eqryi) - eqvdsz + 1 + 5]);
 
                     state = frmals;
                 }
@@ -650,7 +650,7 @@ public unsafe partial class SpiceLib
                         // We've got a keyword we don't want here.
                         //
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11);
+                        Assign(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11);
                         state = term;
                     }
                     else
@@ -667,7 +667,7 @@ public unsafe partial class SpiceLib
                     // We've got the wrong kind of token altogether.
                     //
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185664 /* "ALIAS_EXP" */, 9);
+                    Assign(errtyp, 32, __text + 185664 /* "ALIAS_EXP" */, 9);
                     state = term;
                 }
             }
@@ -709,7 +709,7 @@ public unsafe partial class SpiceLib
                         // We've got a keyword we don't want here.
                         //
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11);
+                        Assign(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11);
                         state = term;
                     }
                     else
@@ -726,7 +726,7 @@ public unsafe partial class SpiceLib
                     // We've got the wrong kind of token altogether.
                     //
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185680 /* "COMMA_OR_KEY_EXP" */, 16);
+                    Assign(errtyp, 32, __text + 185680 /* "COMMA_OR_KEY_EXP" */, 16);
                     state = term;
                 }
             }
@@ -740,13 +740,13 @@ public unsafe partial class SpiceLib
                 // It's time to parse the SELECT clause.  We'll need to
                 // locate the SELECT keyword.
                 //
-                ZZEKTLOC(Arg(&_i1, tkkey), Arg(&_i2, kwsel), ntoken, tokens, values, &toknum, &fnd);
+                ZZEKTLOC(Arg(&__i1, tkkey), Arg(&__i2, kwsel), ntoken, tokens, values, &toknum, &fnd);
                 ntoken_value = *ntoken;
 
                 if (!(fnd != 0))
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185704 /* "SELECT_NOT_FOUND" */, 16);
+                    Assign(errtyp, 32, __text + 185704 /* "SELECT_NOT_FOUND" */, 16);
                     state = term;
                 }
                 else
@@ -779,7 +779,7 @@ public unsafe partial class SpiceLib
                     if (nsel > maxsel)
                     {
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185728 /* "TOO_MANY_SEL_COLS" */, 17);
+                        Assign(errtyp, 32, __text + 185728 /* "TOO_MANY_SEL_COLS" */, 17);
                         state = term;
                     }
                     else
@@ -799,7 +799,7 @@ public unsafe partial class SpiceLib
                         // turns out that the current name is a table name, we'll
                         // update this descriptor.
                         //
-                        CLEARI(Arg(&_i1, eqvdsz), valdsc);
+                        CLEARI(Arg(&__i1, eqvdsz), valdsc);
                         valdsc[0] = chr;
 
                         for (j = 1; j <= eqvdsz; j += 1)
@@ -810,7 +810,7 @@ public unsafe partial class SpiceLib
                         //
                         // Update the SELECT column count in the encoded query.
                         //
-                        ZZEKWEQI(_text + 50080 /* "NUM_SELECT_COLS" */, 15, &nsel, eqryi);
+                        ZZEKWEQI(__text + 50080 /* "NUM_SELECT_COLS" */, 15, &nsel, eqryi);
 
                         state = selnam;
                     }
@@ -818,7 +818,7 @@ public unsafe partial class SpiceLib
                 else if (token == tkeoq)
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185616 /* "MORE_TOKENS_EXP" */, 15);
+                    Assign(errtyp, 32, __text + 185616 /* "MORE_TOKENS_EXP" */, 15);
                     state = term;
                 }
                 else
@@ -827,7 +827,7 @@ public unsafe partial class SpiceLib
                     // We've got the wrong kind of token here.
                     //
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185752 /* "TABLE_OR_COLUMN_EXP" */, 19);
+                    Assign(errtyp, 32, __text + 185752 /* "TABLE_OR_COLUMN_EXP" */, 19);
                     state = term;
                 }
             }
@@ -908,7 +908,7 @@ public unsafe partial class SpiceLib
                         // We've got a keyword we don't want here.
                         //
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11);
+                        Assign(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11);
                         state = term;
                     }
                 }
@@ -918,7 +918,7 @@ public unsafe partial class SpiceLib
                     // We've got the wrong kind of token here.
                     //
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185776 /* "BAD_TOKEN" */, 9);
+                    Assign(errtyp, 32, __text + 185776 /* "BAD_TOKEN" */, 9);
                     state = term;
                 }
             }
@@ -938,7 +938,7 @@ public unsafe partial class SpiceLib
                     // Update the place-holder table name descriptor in the
                     // encoded query.
                     //
-                    MOVEI(namdsc, Arg(&_i1, eqvdsz), &eqryi[CARDI(eqryi) - eqvdsz + 1 + 5]);
+                    MOVEI(namdsc, Arg(&__i1, eqvdsz), &eqryi[CARDI(eqryi) - eqvdsz + 1 + 5]);
 
                     //
                     // Add the column name to the character part of the
@@ -967,13 +967,13 @@ public unsafe partial class SpiceLib
                 else if (token == tkeoq)
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185616 /* "MORE_TOKENS_EXP" */, 15);
+                    Assign(errtyp, 32, __text + 185616 /* "MORE_TOKENS_EXP" */, 15);
                     state = term;
                 }
                 else
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185792 /* "COLUMN_EXP" */, 10);
+                    Assign(errtyp, 32, __text + 185792 /* "COLUMN_EXP" */, 10);
                     state = term;
                 }
             }
@@ -1008,7 +1008,7 @@ public unsafe partial class SpiceLib
                         // We've got a keyword we don't want here.
                         //
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11);
+                        Assign(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11);
                         state = term;
                     }
                 }
@@ -1029,7 +1029,7 @@ public unsafe partial class SpiceLib
                 else
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185680 /* "COMMA_OR_KEY_EXP" */, 16);
+                    Assign(errtyp, 32, __text + 185680 /* "COMMA_OR_KEY_EXP" */, 16);
                     state = term;
                 }
             }
@@ -1043,7 +1043,7 @@ public unsafe partial class SpiceLib
                 // The WHERE clause is optional.  See whether we have one.  The
                 // clause is started by a WHERE keyword.
                 //
-                ZZEKTLOC(Arg(&_i1, tkkey), Arg(&_i2, kwwher), ntoken, tokens, values, &toknum, &fnd);
+                ZZEKTLOC(Arg(&__i1, tkkey), Arg(&__i2, kwwher), ntoken, tokens, values, &toknum, &fnd);
                 ntoken_value = *ntoken;
 
                 if (fnd != 0)
@@ -1063,7 +1063,7 @@ public unsafe partial class SpiceLib
 
                     if (error_value != 0)
                     {
-                        Assign(errtyp, 32, _text + 185808 /* "WHERE_ERROR" */, 11);
+                        Assign(errtyp, 32, __text + 185808 /* "WHERE_ERROR" */, 11);
                         state = term;
                     }
                     else
@@ -1092,7 +1092,7 @@ public unsafe partial class SpiceLib
                 // The ORDER BY clause is optional.  See whether we have one.
                 // The clause is started by an ORDER keyword.
                 //
-                ZZEKTLOC(Arg(&_i1, tkkey), Arg(&_i2, kwordr), ntoken, tokens, values, &toknum, &fnd);
+                ZZEKTLOC(Arg(&__i1, tkkey), Arg(&__i2, kwordr), ntoken, tokens, values, &toknum, &fnd);
                 ntoken_value = *ntoken;
 
                 if (fnd != 0)
@@ -1117,7 +1117,7 @@ public unsafe partial class SpiceLib
                             // No BY keyword followed the ORDER keyword.
                             //
                             error_value = 1;
-                            Assign(errtyp, 32, _text + 185824 /* "BY_EXPECTED" */, 11);
+                            Assign(errtyp, 32, __text + 185824 /* "BY_EXPECTED" */, 11);
                             state = term;
                         }
                     }
@@ -1127,7 +1127,7 @@ public unsafe partial class SpiceLib
                         // We're out of tokens where we shouldn't be.
                         //
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185824 /* "BY_EXPECTED" */, 11);
+                        Assign(errtyp, 32, __text + 185824 /* "BY_EXPECTED" */, 11);
                         state = term;
                     }
                 }
@@ -1165,7 +1165,7 @@ public unsafe partial class SpiceLib
                     if (norder > maxord)
                     {
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185840 /* "TOO_MANY_ORD_COLS" */, 17);
+                        Assign(errtyp, 32, __text + 185840 /* "TOO_MANY_ORD_COLS" */, 17);
                         state = term;
                     }
                     else
@@ -1185,7 +1185,7 @@ public unsafe partial class SpiceLib
                         // turns out that the current name is a table name, we'll
                         // update this descriptor.
                         //
-                        CLEARI(Arg(&_i1, eqvdsz), valdsc);
+                        CLEARI(Arg(&__i1, eqvdsz), valdsc);
                         valdsc[0] = chr;
 
                         for (j = 1; j <= eqvdsz; j += 1)
@@ -1196,7 +1196,7 @@ public unsafe partial class SpiceLib
                         //
                         // Update the order-by column count in the encoded query.
                         //
-                        ZZEKWEQI(_text + 52208 /* "NUM_ORDERBY_COLS" */, 16, &norder, eqryi);
+                        ZZEKWEQI(__text + 52208 /* "NUM_ORDERBY_COLS" */, 16, &norder, eqryi);
 
                         state = ordnam;
                     }
@@ -1204,7 +1204,7 @@ public unsafe partial class SpiceLib
                 else if (token == tkeoq)
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185616 /* "MORE_TOKENS_EXP" */, 15);
+                    Assign(errtyp, 32, __text + 185616 /* "MORE_TOKENS_EXP" */, 15);
                     state = term;
                 }
                 else
@@ -1213,7 +1213,7 @@ public unsafe partial class SpiceLib
                     // We've got the wrong kind of token here.
                     //
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185752 /* "TABLE_OR_COLUMN_EXP" */, 19);
+                    Assign(errtyp, 32, __text + 185752 /* "TABLE_OR_COLUMN_EXP" */, 19);
                     state = term;
                 }
             }
@@ -1244,7 +1244,7 @@ public unsafe partial class SpiceLib
                     // supplied, append the default value ASCENDING to the
                     // order-by column descriptor in the encoded query.
                     //
-                    APPNDI(Arg(&_i1, eqasnd), eqryi);
+                    APPNDI(Arg(&__i1, eqasnd), eqryi);
 
                     //
                     // We're done with the ORDER BY clause; go on to parse the
@@ -1269,7 +1269,7 @@ public unsafe partial class SpiceLib
                     // supplied, append the default value ASCENDING to the
                     // order-by column descriptor in the encoded query.
                     //
-                    APPNDI(Arg(&_i1, eqasnd), eqryi);
+                    APPNDI(Arg(&__i1, eqasnd), eqryi);
 
                     state = ordrby;
                 }
@@ -1303,13 +1303,13 @@ public unsafe partial class SpiceLib
                     //
                     if (values[toknum - 1] == kwasnd)
                     {
-                        APPNDI(Arg(&_i1, eqasnd), eqryi);
+                        APPNDI(Arg(&__i1, eqasnd), eqryi);
 
                         state = ordsns;
                     }
                     else if (values[toknum - 1] == kwdsnd)
                     {
-                        APPNDI(Arg(&_i1, eqdsnd), eqryi);
+                        APPNDI(Arg(&__i1, eqdsnd), eqryi);
 
                         state = ordsns;
                     }
@@ -1320,7 +1320,7 @@ public unsafe partial class SpiceLib
                         // supplied, append the default value ASCENDING to the
                         // order-by column descriptor in the encoded query.
                         //
-                        APPNDI(Arg(&_i1, eqasnd), eqryi);
+                        APPNDI(Arg(&__i1, eqasnd), eqryi);
 
                         //
                         // We're done with the ORDER BY clause.  Go on to
@@ -1334,7 +1334,7 @@ public unsafe partial class SpiceLib
                         // We've got a keyword we don't want here.
                         //
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11);
+                        Assign(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11);
                         state = term;
                     }
                 }
@@ -1344,7 +1344,7 @@ public unsafe partial class SpiceLib
                     // We've got the wrong kind of token here.
                     //
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185776 /* "BAD_TOKEN" */, 9);
+                    Assign(errtyp, 32, __text + 185776 /* "BAD_TOKEN" */, 9);
                     state = term;
                 }
             }
@@ -1364,7 +1364,7 @@ public unsafe partial class SpiceLib
                     // Update the place-holder table name descriptor in the
                     // encoded query.
                     //
-                    MOVEI(namdsc, Arg(&_i1, eqvdsz), &eqryi[CARDI(eqryi) - eqvdsz + 1 + 5]);
+                    MOVEI(namdsc, Arg(&__i1, eqvdsz), &eqryi[CARDI(eqryi) - eqvdsz + 1 + 5]);
 
                     //
                     // Add the column name to the character part of the
@@ -1393,13 +1393,13 @@ public unsafe partial class SpiceLib
                 else if (token == tkeoq)
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185616 /* "MORE_TOKENS_EXP" */, 15);
+                    Assign(errtyp, 32, __text + 185616 /* "MORE_TOKENS_EXP" */, 15);
                     state = term;
                 }
                 else
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185792 /* "COLUMN_EXP" */, 10);
+                    Assign(errtyp, 32, __text + 185792 /* "COLUMN_EXP" */, 10);
                     state = term;
                 }
             }
@@ -1422,7 +1422,7 @@ public unsafe partial class SpiceLib
                         // The ASCENDING keyword has been supplied.  After this,
                         // look for another column.
                         //
-                        APPNDI(Arg(&_i1, eqasnd), eqryi);
+                        APPNDI(Arg(&__i1, eqasnd), eqryi);
 
                         state = ordsns;
                     }
@@ -1432,7 +1432,7 @@ public unsafe partial class SpiceLib
                         // The DESCENDING keyword has been supplied.  After this,
                         // look for another column.
                         //
-                        APPNDI(Arg(&_i1, eqdsnd), eqryi);
+                        APPNDI(Arg(&__i1, eqdsnd), eqryi);
 
                         state = ordsns;
                     }
@@ -1447,7 +1447,7 @@ public unsafe partial class SpiceLib
                     else
                     {
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11);
+                        Assign(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11);
                         state = term;
                     }
                 }
@@ -1456,7 +1456,7 @@ public unsafe partial class SpiceLib
                     //
                     // The ASCENDING keyword is implied.
                     //
-                    APPNDI(Arg(&_i1, eqasnd), eqryi);
+                    APPNDI(Arg(&__i1, eqasnd), eqryi);
 
                     state = ordrby;
                 }
@@ -1465,7 +1465,7 @@ public unsafe partial class SpiceLib
                     //
                     // The ASCENDING keyword is implied.
                     //
-                    APPNDI(Arg(&_i1, eqasnd), eqryi);
+                    APPNDI(Arg(&__i1, eqasnd), eqryi);
 
                     //
                     // We're done with the ORDER BY clause.  Parse the SELECT
@@ -1476,7 +1476,7 @@ public unsafe partial class SpiceLib
                 else
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185680 /* "COMMA_OR_KEY_EXP" */, 16);
+                    Assign(errtyp, 32, __text + 185680 /* "COMMA_OR_KEY_EXP" */, 16);
                     state = term;
                 }
             }
@@ -1519,14 +1519,14 @@ public unsafe partial class SpiceLib
                     else
                     {
                         error_value = 1;
-                        Assign(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11);
+                        Assign(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11);
                         state = term;
                     }
                 }
                 else
                 {
                     error_value = 1;
-                    Assign(errtyp, 32, _text + 185864 /* "COMMA_EXP" */, 9);
+                    Assign(errtyp, 32, __text + 185864 /* "COMMA_EXP" */, 9);
                     state = term;
                 }
             }
@@ -1540,7 +1540,7 @@ public unsafe partial class SpiceLib
                 // Somehow, we've reached an invalid state.
                 //
                 error_value = 1;
-                Assign(prserr, prserr_len, _text + 185880 /* "SPICE(BUG) -- Invalid state reached in EK parser." */, 49);
+                Assign(prserr, prserr_len, __text + 185880 /* "SPICE(BUG) -- Invalid state reached in EK parser." */, 49);
                 state = term;
             }
 
@@ -1561,112 +1561,112 @@ public unsafe partial class SpiceLib
         //
         if (error_value != 0)
         {
-            if (IsEqual(errtyp, 32, _text + 185584 /* "FROM_NOT_FOUND" */, 14))
+            if (IsEqual(errtyp, 32, __text + 185584 /* "FROM_NOT_FOUND" */, 14))
             {
-                Assign(prserr, prserr_len, _text + 185936 /* "Every query must contain a FROM clause. The FROM keyword was not found." */, 71);
+                Assign(prserr, prserr_len, __text + 185936 /* "Every query must contain a FROM clause. The FROM keyword was not found." */, 71);
             }
-            else if (IsEqual(errtyp, 32, _text + 185704 /* "SELECT_NOT_FOUND" */, 16))
+            else if (IsEqual(errtyp, 32, __text + 185704 /* "SELECT_NOT_FOUND" */, 16))
             {
-                Assign(prserr, prserr_len, _text + 186008 /* "Every query must contain a SELECT clause. The SELECT keyword was not found." */, 75);
+                Assign(prserr, prserr_len, __text + 186008 /* "Every query must contain a SELECT clause. The SELECT keyword was not found." */, 75);
             }
-            else if (IsEqual(errtyp, 32, _text + 185824 /* "BY_EXPECTED" */, 11))
+            else if (IsEqual(errtyp, 32, __text + 185824 /* "BY_EXPECTED" */, 11))
             {
-                Assign(prserr, prserr_len, _text + 186088 /* "The BY keyword was not found following the ORDER keyword." */, 57);
+                Assign(prserr, prserr_len, __text + 186088 /* "The BY keyword was not found following the ORDER keyword." */, 57);
             }
-            else if (IsEqual(errtyp, 32, _text + 185648 /* "BAD_KEYWORD" */, 11))
+            else if (IsEqual(errtyp, 32, __text + 185648 /* "BAD_KEYWORD" */, 11))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186152 /* "Invalid keyword at location #. Actual token was: #" */, 50);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186152 /* "Invalid keyword at location #. Actual token was: #" */, 50);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185752 /* "TABLE_OR_COLUMN_EXP" */, 19))
+            else if (IsEqual(errtyp, 32, __text + 185752 /* "TABLE_OR_COLUMN_EXP" */, 19))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186208 /* "Table or column name expected at location #. Actual token was: #" */, 64);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186208 /* "Table or column name expected at location #. Actual token was: #" */, 64);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185632 /* "TABLE_EXP" */, 9))
+            else if (IsEqual(errtyp, 32, __text + 185632 /* "TABLE_EXP" */, 9))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186280 /* "Table name expected at location #. Actual token was: #" */, 54);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186280 /* "Table name expected at location #. Actual token was: #" */, 54);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185792 /* "COLUMN_EXP" */, 10))
+            else if (IsEqual(errtyp, 32, __text + 185792 /* "COLUMN_EXP" */, 10))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186336 /* "Column name expected at location #. Actual token was: #" */, 55);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186336 /* "Column name expected at location #. Actual token was: #" */, 55);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185664 /* "ALIAS_EXP" */, 9))
+            else if (IsEqual(errtyp, 32, __text + 185664 /* "ALIAS_EXP" */, 9))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186392 /* "Table alias, comma, or keyword expected at location #. Actual token was: #" */, 74);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186392 /* "Table alias, comma, or keyword expected at location #. Actual token was: #" */, 74);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185680 /* "COMMA_OR_KEY_EXP" */, 16))
+            else if (IsEqual(errtyp, 32, __text + 185680 /* "COMMA_OR_KEY_EXP" */, 16))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186472 /* "Comma or keyword expected at location #. Actual token was: #" */, 60);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186472 /* "Comma or keyword expected at location #. Actual token was: #" */, 60);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185864 /* "COMMA_EXP" */, 9))
+            else if (IsEqual(errtyp, 32, __text + 185864 /* "COMMA_EXP" */, 9))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186536 /* "Comma expected at location #. Actual token was: #" */, 49);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186536 /* "Comma expected at location #. Actual token was: #" */, 49);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185616 /* "MORE_TOKENS_EXP" */, 15))
+            else if (IsEqual(errtyp, 32, __text + 185616 /* "MORE_TOKENS_EXP" */, 15))
             {
-                Assign(prserr, prserr_len, _text + 186592 /* "More tokens were expected in query." */, 35);
+                Assign(prserr, prserr_len, __text + 186592 /* "More tokens were expected in query." */, 35);
             }
-            else if (IsEqual(errtyp, 32, _text + 186632 /* "KEYWORD_EXP" */, 11))
+            else if (IsEqual(errtyp, 32, __text + 186632 /* "KEYWORD_EXP" */, 11))
             {
-                Assign(prserr, prserr_len, _text + 186648 /* "The keyword # was expected at location #. Actual token was: #" */, 61);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, expkey, 32, prserr, prserr_len);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186648 /* "The keyword # was expected at location #. Actual token was: #" */, 61);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, expkey, 32, prserr, prserr_len);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185776 /* "BAD_TOKEN" */, 9))
+            else if (IsEqual(errtyp, 32, __text + 185776 /* "BAD_TOKEN" */, 9))
             {
                 lxb = lxbegs[toknum - 1];
                 lxe = lxends[toknum - 1];
-                Assign(prserr, prserr_len, _text + 186712 /* "Invalid token at location #. Token was: #" */, 41);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186712 /* "Invalid token at location #. Token was: #" */, 41);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, &lxb, prserr, prserr_len);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185600 /* "TOO_MANY_TABLES" */, 15))
+            else if (IsEqual(errtyp, 32, __text + 185600 /* "TOO_MANY_TABLES" */, 15))
             {
-                Assign(prserr, prserr_len, _text + 186760 /* "Number of tables in \"FROM\" clause exceeds allowed maximum of #." */, 63);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, Arg(&_i1, maxtab), prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186760 /* "Number of tables in \"FROM\" clause exceeds allowed maximum of #." */, 63);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, Arg(&__i1, maxtab), prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185840 /* "TOO_MANY_ORD_COLS" */, 17))
+            else if (IsEqual(errtyp, 32, __text + 185840 /* "TOO_MANY_ORD_COLS" */, 17))
             {
-                Assign(prserr, prserr_len, _text + 186824 /* "Number of order-by columns exceeds allowed maximum of #." */, 56);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, Arg(&_i1, maxtab), prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186824 /* "Number of order-by columns exceeds allowed maximum of #." */, 56);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, Arg(&__i1, maxtab), prserr, prserr_len);
             }
-            else if (IsEqual(errtyp, 32, _text + 185728 /* "TOO_MANY_SEL_COLS" */, 17))
+            else if (IsEqual(errtyp, 32, __text + 185728 /* "TOO_MANY_SEL_COLS" */, 17))
             {
-                Assign(prserr, prserr_len, _text + 186888 /* "Number of SELECT columns exceeds allowed maximum of #." */, 54);
-                _REPMI_core(prserr, prserr_len, _text + 992 /* "#" */, 1, Arg(&_i1, maxsel), prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186888 /* "Number of SELECT columns exceeds allowed maximum of #." */, 54);
+                _REPMI_core(prserr, prserr_len, __text + 992 /* "#" */, 1, Arg(&__i1, maxsel), prserr, prserr_len);
             }
-            else if (!IsEqual(errtyp, 32, _text + 185808 /* "WHERE_ERROR" */, 11))
+            else if (!IsEqual(errtyp, 32, __text + 185808 /* "WHERE_ERROR" */, 11))
             {
-                Assign(prserr, prserr_len, _text + 186944 /* "SPICE(BUG)--Unrecognized error type.  Type was #." */, 49);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, errtyp, 32, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 186944 /* "SPICE(BUG)--Unrecognized error type.  Type was #." */, 49);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, errtyp, 32, prserr, prserr_len);
             }
         }
         else
@@ -1674,10 +1674,10 @@ public unsafe partial class SpiceLib
             //
             // Indicate that parsing is complete.
             //
-            ZZEKWEQI(_text + 179704 /* "PARSED" */, 6, Arg(&_i1, itrue), eqryi);
+            ZZEKWEQI(__text + 179704 /* "PARSED" */, 6, Arg(&__i1, itrue), eqryi);
         }
 
-        _CHKOUT_core(_text + 185528 /* "ZZEKPARS" */, 8);
+        _CHKOUT_core(__text + 185528 /* "ZZEKPARS" */, 8);
         *error = error_value;
         return;
     }
@@ -1686,14 +1686,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKPARS_scoped(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
     {
         // ZZEKPARS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKPARS_core(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

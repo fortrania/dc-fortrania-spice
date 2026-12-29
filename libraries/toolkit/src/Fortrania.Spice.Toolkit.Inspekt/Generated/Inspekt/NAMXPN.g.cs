@@ -218,19 +218,19 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[520];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[520];
+            __locals = __onStack;
         }
-        byte* period = _locals;
-        byte* item = _locals + 1;
-        byte* name = _locals + 129;
-        byte* part = _locals + 193;
-        byte* sub = _locals + 321;
-        byte* word = _locals + 449;
+        byte* period = __locals;
+        byte* item = __locals + 1;
+        byte* name = __locals + 129;
+        byte* part = __locals + 193;
+        byte* sub = __locals + 321;
+        byte* word = __locals + 449;
         int b = 0;
         int comp = 0;
         int e = 0;
@@ -245,7 +245,7 @@ public unsafe partial class InspektMain
         int start = 0;
         int found = 0;
         int subst = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Look up the number of columns that are currently
@@ -260,9 +260,9 @@ public unsafe partial class InspektMain
         //
 
         i = 1;
-        _Support.NTHUQT(commnd, commnd_len, &i, _text + 16 /* " " */, 1, word, 64, &loc);
+        _Support.NTHUQT(commnd, commnd_len, &i, __text + 16 /* " " */, 1, word, 64, &loc);
 
-        while (!IsEqual(word, 64, _text + 16 /* " " */, 1))
+        while (!IsEqual(word, 64, __text + 16 /* " " */, 1))
         {
             //
             // Get the last non-blank character.
@@ -280,7 +280,7 @@ public unsafe partial class InspektMain
                 // user decide if we need to look in the columns, tables
                 // or both for resolution of the pattern match.
                 //
-                start = _SpiceLib.POS(word, 64, _text + 1360 /* "." */, 1, Arg(&_i1, 1));
+                start = _SpiceLib.POS(word, 64, __text + 1360 /* "." */, 1, Arg(&__i1, 1));
                 b = loc;
                 e = loc + r - 1;
 
@@ -294,33 +294,33 @@ public unsafe partial class InspektMain
                 {
                     Assign(part, 64, word, 64);
                     *period = (byte)' ';
-                    Assign(part + 1 * 64, 64, _text + 16 /* " " */, 1);
+                    Assign(part + 1 * 64, 64, __text + 16 /* " " */, 1);
                     _SpiceLib.UCASE(pref, pref_len, item, 64);
                     _SpiceLib.UCASE(pref, pref_len, item + 1 * 64, 64);
                 }
                 else if (start == 1)
                 {
-                    Assign(part, 64, _text + 16 /* " " */, 1);
+                    Assign(part, 64, __text + 16 /* " " */, 1);
                     *period = (byte)'.';
                     Assign(part + 1 * 64, 64, word + start + 1 - 1, 64 - (start + 1) + 1);
-                    Assign(item, 64, _text + 6464 /* "TABLE " */, 6);
-                    Assign(item + 1 * 64, 64, _text + 6472 /* "COLUMN" */, 6);
+                    Assign(item, 64, __text + 6464 /* "TABLE " */, 6);
+                    Assign(item + 1 * 64, 64, __text + 6472 /* "COLUMN" */, 6);
                 }
                 else if (start < r)
                 {
                     Assign(part, 64, word, start - 1);
                     *period = (byte)'.';
                     Assign(part + 1 * 64, 64, word + start + 1 - 1, 64 - (start + 1) + 1);
-                    Assign(item, 64, _text + 6464 /* "TABLE " */, 6);
-                    Assign(item + 1 * 64, 64, _text + 6472 /* "COLUMN" */, 6);
+                    Assign(item, 64, __text + 6464 /* "TABLE " */, 6);
+                    Assign(item + 1 * 64, 64, __text + 6472 /* "COLUMN" */, 6);
                 }
                 else
                 {
                     Assign(part, 64, word, start - 1);
                     *period = (byte)'.';
-                    Assign(part + 1 * 64, 64, _text + 16 /* " " */, 1);
-                    Assign(item, 64, _text + 6464 /* "TABLE " */, 6);
-                    Assign(item + 1 * 64, 64, _text + 6472 /* "COLUMN" */, 6);
+                    Assign(part + 1 * 64, 64, __text + 16 /* " " */, 1);
+                    Assign(item, 64, __text + 6464 /* "TABLE " */, 6);
+                    Assign(item + 1 * 64, 64, __text + 6472 /* "COLUMN" */, 6);
                 }
 
                 //
@@ -334,7 +334,7 @@ public unsafe partial class InspektMain
                     Assign(sub + (comp - 1) * 64, 64, part + (comp - 1) * 64, 64);
                     matchs = 0;
 
-                    if (_SpiceLib.CPOS(part + (comp - 1) * 64, 64, _text + 6480 /* "%*" */, 2, Arg(&_i1, 1)) > 0)
+                    if (_SpiceLib.CPOS(part + (comp - 1) * 64, 64, __text + 6480 /* "%*" */, 2, Arg(&__i1, 1)) > 0)
                     {
                         //
                         // Wildcards are present in this component so we
@@ -344,15 +344,15 @@ public unsafe partial class InspektMain
                         // should be regarded as a table name, we look in
                         // the columns to see if we have a match there.
                         //
-                        if (!IsEqual(item + (comp - 1) * 64, 64, _text + 904 /* "TABLE" */, 5))
+                        if (!IsEqual(item + (comp - 1) * 64, 64, __text + 904 /* "TABLE" */, 5))
                         {
-                            int _last2 = n;
-                            for (j = 1; j <= _last2; j += 1)
+                            int __last2 = n;
+                            for (j = 1; j <= __last2; j += 1)
                             {
                                 CLNID(&j, &nid, &found);
-                                CLGAC(&nid, _text + 928 /* "COLNAM" */, 6, name, 64);
+                                CLGAC(&nid, __text + 928 /* "COLNAM" */, 6, name, 64);
 
-                                if (_SpiceLib.MATCHI(name, 64, part + (comp - 1) * 64, 64, _text + 880 /* "*" */, 1, _text + 6488 /* "%" */, 1))
+                                if (_SpiceLib.MATCHI(name, 64, part + (comp - 1) * 64, 64, __text + 880 /* "*" */, 1, __text + 6488 /* "%" */, 1))
                                 {
                                     if (!IsEqual(name, 64, sub + (comp - 1) * 64, 64))
                                     {
@@ -368,15 +368,15 @@ public unsafe partial class InspektMain
                         // Unless we specifically ask for just columns
                         // we look up possible matching taable names.
                         //
-                        if (!IsEqual(item + (comp - 1) * 64, 64, _text + 6472 /* "COLUMN" */, 6))
+                        if (!IsEqual(item + (comp - 1) * 64, 64, __text + 6472 /* "COLUMN" */, 6))
                         {
-                            int _last3 = n;
-                            for (j = 1; j <= _last3; j += 1)
+                            int __last3 = n;
+                            for (j = 1; j <= __last3; j += 1)
                             {
                                 CLNID(&j, &nid, &found);
-                                CLGAC(&nid, _text + 904 /* "TABLE" */, 5, name, 64);
+                                CLGAC(&nid, __text + 904 /* "TABLE" */, 5, name, 64);
 
-                                if (_SpiceLib.MATCHI(name, 64, part + (comp - 1) * 64, 64, _text + 880 /* "*" */, 1, _text + 6488 /* "%" */, 1))
+                                if (_SpiceLib.MATCHI(name, 64, part + (comp - 1) * 64, 64, __text + 880 /* "*" */, 1, __text + 6488 /* "%" */, 1))
                                 {
                                     if (!IsEqual(name, 64, sub + (comp - 1) * 64, 64))
                                     {
@@ -397,18 +397,18 @@ public unsafe partial class InspektMain
                         //
                         if (matchs == 0)
                         {
-                            Assign(error, error_len, _text + 6496 /* "The pattern '#' does not match the name of any currently available @s. " */, 71);
+                            Assign(error, error_len, __text + 6496 /* "The pattern '#' does not match the name of any currently available @s. " */, 71);
                         }
                         else if (matchs > 1)
                         {
-                            Assign(error, error_len, _text + 6568 /* "The pattern '#' matches more than one @ name.  The pattern needs to be more specific. " */, 86);
+                            Assign(error, error_len, __text + 6568 /* "The pattern '#' matches more than one @ name.  The pattern needs to be more specific. " */, 86);
                         }
 
                         if (matchs != 1)
                         {
                             _SpiceLib.LCASE(item + (comp - 1) * 64, 64, item + (comp - 1) * 64, 64);
-                            _SpiceLib.REPMC(error, error_len, _text + 6656 /* "@" */, 1, item + (comp - 1) * 64, 64, error, error_len);
-                            _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, part + (comp - 1) * 64, 64, error, error_len);
+                            _SpiceLib.REPMC(error, error_len, __text + 6656 /* "@" */, 1, item + (comp - 1) * 64, 64, error, error_len);
+                            _SpiceLib.REPMC(error, error_len, __text + 704 /* "#" */, 1, part + (comp - 1) * 64, 64, error, error_len);
                             return;
                         }
                         else
@@ -425,8 +425,8 @@ public unsafe partial class InspektMain
                 if (subst != 0)
                 {
                     Assign(word, 64, sub, 64);
-                    _SpiceLib.SUFFIX(period, 1, Arg(&_i1, 0), word, 64);
-                    _SpiceLib.SUFFIX(sub + 1 * 64, 64, Arg(&_i1, 0), word, 64);
+                    _SpiceLib.SUFFIX(period, 1, Arg(&__i1, 0), word, 64);
+                    _SpiceLib.SUFFIX(sub + 1 * 64, 64, Arg(&__i1, 0), word, 64);
 
                     q = _SpiceLib.RTRIM(word, 64);
 
@@ -438,7 +438,7 @@ public unsafe partial class InspektMain
             // Now fetch the next word in the command.
             //
             i = i + 1;
-            _Support.NTHUQT(commnd, commnd_len, &i, _text + 16 /* " " */, 1, word, 64, &loc);
+            _Support.NTHUQT(commnd, commnd_len, &i, __text + 16 /* " " */, 1, word, 64, &loc);
         }
 
         //
@@ -452,14 +452,14 @@ public unsafe partial class InspektMain
     private void _NAMXPN_scoped(byte* commnd, int commnd_len, byte* pref, int pref_len, byte* error, int error_len)
     {
         // NAMXPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NAMXPN_core(commnd, commnd_len, pref, pref_len, error, error_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -289,7 +289,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
 
         //
@@ -301,17 +301,17 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 61160 /* "ZZTXTOPN" */, 8);
+            _SpiceLib.CHKIN(__text + 61160 /* "ZZTXTOPN" */, 8);
         }
 
         *succss = 1;
 
-        if (IsEqual(fname, fname_len, _text + 48 /* " " */, 1))
+        if (IsEqual(fname, fname_len, __text + 48 /* " " */, 1))
         {
             *succss = 0;
-            _SpiceLib.SETMSG(_text + 61176 /* "A blank string is unacceptable as a file name" */, 45);
-            _SpiceLib.SIGERR(_text + 36944 /* "SPICE(BLANKFILENAME)" */, 20);
-            _SpiceLib.CHKOUT(_text + 61160 /* "ZZTXTOPN" */, 8);
+            _SpiceLib.SETMSG(__text + 61176 /* "A blank string is unacceptable as a file name" */, 45);
+            _SpiceLib.SIGERR(__text + 36944 /* "SPICE(BLANKFILENAME)" */, 20);
+            _SpiceLib.CHKOUT(__text + 61160 /* "ZZTXTOPN" */, 8);
             return;
         }
 
@@ -322,11 +322,11 @@ public unsafe partial class Support
         if (iostat != 0)
         {
             *succss = 0;
-            _SpiceLib.CHKOUT(_text + 61160 /* "ZZTXTOPN" */, 8);
+            _SpiceLib.CHKOUT(__text + 61160 /* "ZZTXTOPN" */, 8);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 61160 /* "ZZTXTOPN" */, 8);
+        _SpiceLib.CHKOUT(__text + 61160 /* "ZZTXTOPN" */, 8);
         return;
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HLPTXT()
     {
-        byte* _state = _stateMemory.Allocate(245104);
-        int* first = (int*)(_state + 245100);
+        byte* __state = _stateMemory.Allocate(245104);
+        int* first = (int*)(__state + 245100);
         first[0] = 1;
-        _state_HLPTXT = _state;
-        return _state;
+        _state_HLPTXT = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -166,18 +166,18 @@ public unsafe partial class InspektMain
 
 
         const int ntxt = 76;
-        byte* _state = _state_HLPTXT;
-        if (_state == null)
+        byte* __state = _state_HLPTXT;
+        if (__state == null)
         {
-            _state = _load_HLPTXT();
+            __state = _load_HLPTXT();
         }
-        byte* text = _state + 0;
-        int* i = (int*)(_state + 244480);
-        int* j = (int*)(_state + 244484);
-        int* size = (int*)(_state + 244488);
-        int* begin = (int*)(_state + 244492);
-        int* finish = (int*)(_state + 244796);
-        int* first = (int*)(_state + 245100);
+        byte* text = __state + 0;
+        int* i = (int*)(__state + 244480);
+        int* j = (int*)(__state + 244484);
+        int* size = (int*)(__state + 244488);
+        int* begin = (int*)(__state + 244492);
+        int* finish = (int*)(__state + 244796);
+        int* first = (int*)(__state + 245100);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -210,8 +210,8 @@ public unsafe partial class InspektMain
             //
             j_value = 0;
 
-            int _last1 = finish[n_value - 1];
-            for (i_value = begin[n_value - 1]; i_value <= _last1; i_value += 1)
+            int __last1 = finish[n_value - 1];
+            for (i_value = begin[n_value - 1]; i_value <= __last1; i_value += 1)
             {
                 j_value = j_value + 1;
                 Assign(buffer + (j_value + 5) * buffer_len, buffer_len, text + (i_value - 1) * 80, 80);
@@ -266,8 +266,8 @@ public unsafe partial class InspektMain
 
         j_value = 0;
 
-        int _last2 = finish[n_value - 1];
-        for (i_value = begin[n_value - 1]; i_value <= _last2; i_value += 1)
+        int __last2 = finish[n_value - 1];
+        for (i_value = begin[n_value - 1]; i_value <= __last2; i_value += 1)
         {
             j_value = j_value + 1;
             Assign(buffer + (j_value + 5) * buffer_len, buffer_len, text + (i_value - 1) * 80, 80);

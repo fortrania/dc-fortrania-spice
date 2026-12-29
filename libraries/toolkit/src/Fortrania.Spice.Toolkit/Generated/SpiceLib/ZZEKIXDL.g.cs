@@ -161,7 +161,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         int idx = 0;
         int idxtyp = 0;
@@ -176,7 +176,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 182352 /* "ZZEKIXDL" */, 8);
+        CHKIN(__text + 182352 /* "ZZEKIXDL" */, 8);
 
         idxtyp = coldsc[5];
 
@@ -205,10 +205,10 @@ public unsafe partial class SpiceLib
                 //
                 // Sorry, no other types of indexes are supported.
                 //
-                SETMSG(_text + 182368 /* "The index type # is not supported." */, 34);
-                ERRINT(_text + 992 /* "#" */, 1, &idxtyp);
-                SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-                CHKOUT(_text + 182352 /* "ZZEKIXDL" */, 8);
+                SETMSG(__text + 182368 /* "The index type # is not supported." */, 34);
+                ERRINT(__text + 992 /* "#" */, 1, &idxtyp);
+                SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+                CHKOUT(__text + 182352 /* "ZZEKIXDL" */, 8);
                 return;
             }
         }
@@ -220,16 +220,16 @@ public unsafe partial class SpiceLib
             //
             recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            SETMSG(_text + 182408 /* "Column was not indexed. File = #; RECNO = #; COLIDX = #." */, 56);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRINT(_text + 992 /* "#" */, 1, &coldsc[8]);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 182352 /* "ZZEKIXDL" */, 8);
+            SETMSG(__text + 182408 /* "Column was not indexed. File = #; RECNO = #; COLIDX = #." */, 56);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRINT(__text + 992 /* "#" */, 1, &coldsc[8]);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 182352 /* "ZZEKIXDL" */, 8);
             return;
         }
 
-        CHKOUT(_text + 182352 /* "ZZEKIXDL" */, 8);
+        CHKOUT(__text + 182352 /* "ZZEKIXDL" */, 8);
         return;
     }
 }

@@ -175,17 +175,17 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int j = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1296];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1296];
+            __locals = __onStack;
         }
-        double* av1 = (double*)_locals;
-        double* av2 = (double*)(_locals + 24);
+        double* av1 = (double*)__locals;
+        double* av2 = (double*)(__locals + 24);
         double dlat = 0;
         double dlong = 0;
         double dmag = 0;
@@ -193,28 +193,28 @@ public unsafe partial class TSpiceMain
         double @long = 0;
         double mag = 0;
         double r = 0;
-        double* rot1 = (double*)(_locals + 48);
-        double* rot2 = (double*)(_locals + 120);
-        double* state = (double*)(_locals + 192);
-        double* state1 = (double*)(_locals + 240);
-        double* state2 = (double*)(_locals + 288);
-        double* v1 = (double*)(_locals + 336);
-        double* v2 = (double*)(_locals + 360);
-        double* vtemp = (double*)(_locals + 384);
-        double* x = (double*)(_locals + 408);
-        double* xform = (double*)(_locals + 432);
-        double* xform1 = (double*)(_locals + 720);
-        double* xform2 = (double*)(_locals + 1008);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        double* rot1 = (double*)(__locals + 48);
+        double* rot2 = (double*)(__locals + 120);
+        double* state = (double*)(__locals + 192);
+        double* state1 = (double*)(__locals + 240);
+        double* state2 = (double*)(__locals + 288);
+        double* v1 = (double*)(__locals + 336);
+        double* v2 = (double*)(__locals + 360);
+        double* vtemp = (double*)(__locals + 384);
+        double* x = (double*)(__locals + 408);
+        double* xform = (double*)(__locals + 432);
+        double* xform1 = (double*)(__locals + 720);
+        double* xform2 = (double*)(__locals + 1008);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 468608 /* "F_XFRAV" */, 7);
+        _TestUtil.TOPEN(__text + 468608 /* "F_XFRAV" */, 7);
 
-        _TestUtil.TCASE(_text + 468616 /* "This case tests that converting from a rotation and angular velocity to a state transformation and then back to rotation and angular velocity is very nearly the identity. 200 different sub-cases are examined." */, 208);
+        _TestUtil.TCASE(__text + 468616 /* "This case tests that converting from a rotation and angular velocity to a state transformation and then back to rotation and angular velocity is very nearly the identity. 200 different sub-cases are examined." */, 208);
 
         r = 1.0;
         lat = -_SpiceLib.HALFPI();
@@ -232,7 +232,7 @@ public unsafe partial class TSpiceMain
 
             for (j = 1; j <= 20; j += 1)
             {
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 468832 /* "The values of I and J are # and # respectively. " */, 48);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 468832 /* "The values of I and J are # and # respectively. " */, 48);
                 _TestUtil.TSTMSI(&i);
                 _TestUtil.TSTMSI(&j);
 
@@ -245,26 +245,26 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.RAV2XF(rot1, av1, xform);
                 _SpiceLib.XF2RAV(xform, rot2, av2);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKAD_core(_text + 468888 /* "ROT2" */, 4, rot2, _text + 3432 /* "~" */, 1, rot1, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
-                _TestUtil._CHCKAD_core(_text + 468896 /* "AV2" */, 3, av2, _text + 3432 /* "~" */, 1, av1, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKAD_core(__text + 468888 /* "ROT2" */, 4, rot2, __text + 3432 /* "~" */, 1, rot1, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
+                _TestUtil._CHCKAD_core(__text + 468896 /* "AV2" */, 3, av2, __text + 3432 /* "~" */, 1, av1, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
                 _SpiceLib.XPOSE(rot1, rot2);
                 _SpiceLib.MXV(rot1, av1, av2);
-                _SpiceLib.VSCLIP(Arg(&_d1, -1.0), av2);
+                _SpiceLib.VSCLIP(Arg(&__d1, -1.0), av2);
                 _SpiceLib.RAV2XF(rot2, av2, xform2);
                 _SpiceLib.INVSTM(xform, xform1);
 
-                _TestUtil._CHCKAD_core(_text + 468904 /* "XFORM1" */, 6, xform1, _text + 3432 /* "~" */, 1, xform2, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+                _TestUtil._CHCKAD_core(__text + 468904 /* "XFORM1" */, 6, xform1, __text + 3432 /* "~" */, 1, xform2, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
                 @long = @long + dlong;
                 mag = mag + dmag;
             }
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 468912 /* "In this case we construct a rotation, angular velocity and state transformation matrix.  We use these to compute velocities in two different ways and compare the results. 200 sub-cases are examined." */, 198);
+        _TestUtil.TCASE(__text + 468912 /* "In this case we construct a rotation, angular velocity and state transformation matrix.  We use these to compute velocities in two different ways and compare the results. 200 sub-cases are examined." */, 198);
 
         r = 1.0;
         lat = -_SpiceLib.HALFPI();
@@ -289,7 +289,7 @@ public unsafe partial class TSpiceMain
 
             for (j = 1; j <= 20; j += 1)
             {
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 468832 /* "The values of I and J are # and # respectively. " */, 48);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 468832 /* "The values of I and J are # and # respectively. " */, 48);
                 _TestUtil.TSTMSI(&i);
                 _TestUtil.TSTMSI(&j);
 
@@ -306,7 +306,7 @@ public unsafe partial class TSpiceMain
                 // matrix.
                 //
 
-                _SpiceLib.MXVG(xform, state, Arg(&_i1, 6), Arg(&_i2, 6), state1);
+                _SpiceLib.MXVG(xform, state, Arg(&__i1, 6), Arg(&__i2, 6), state1);
 
                 //
                 // Now transform states using the rotation and angular
@@ -336,18 +336,18 @@ public unsafe partial class TSpiceMain
                 //
                 _SpiceLib.VADD(v1, v2, &state2[3]);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKAD_core(_text + 173832 /* "POSITION" */, 8, state1, _text + 3584 /* "~~/" */, 3, state2, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
-                _TestUtil._CHCKAD_core(_text + 173848 /* "VELOCITY" */, 8, &state1[3], _text + 3584 /* "~~/" */, 3, &state2[3], Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKAD_core(__text + 173832 /* "POSITION" */, 8, state1, __text + 3584 /* "~~/" */, 3, state2, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
+                _TestUtil._CHCKAD_core(__text + 173848 /* "VELOCITY" */, 8, &state1[3], __text + 3584 /* "~~/" */, 3, &state2[3], Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
-                _SpiceLib.MOVED(state2, Arg(&_i1, 6), state);
+                _SpiceLib.MOVED(state2, Arg(&__i1, 6), state);
 
                 @long = @long + dlong;
                 mag = mag + dmag;
             }
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -357,14 +357,14 @@ public unsafe partial class TSpiceMain
     private void _F_XFRAV_scoped(int* ok)
     {
         // F_XFRAV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_XFRAV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

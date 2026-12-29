@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STRAN()
     {
-        byte* _state = _stateMemory.Allocate(26544);
-        int* first = (int*)(_state + 26532);
+        byte* __state = _stateMemory.Allocate(26544);
+        int* first = (int*)(__state + 26532);
         first[0] = 1;
-        _state_STRAN = _state;
-        return _state;
+        _state_STRAN = __state;
+        return __state;
     }
 
     // $Procedure     STRAN
@@ -269,48 +269,48 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 51;
         const int ptrsiz = 804;
         const int maxn = 200;
         const int nres = 12;
-        byte* _state = _state_STRAN;
-        if (_state == null)
+        byte* __state = _state_STRAN;
+        if (__state == null)
         {
-            _state = _load_STRAN();
+            __state = _load_STRAN();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 6592);
-        byte* buffer = _state + 9832;
-        byte* delim = _state + 23144;
-        byte* resvrd = _state + 23152;
-        byte* symbl = _state + 23536;
-        byte* symbol = _state + 23576;
-        byte* key = _state + 23616;
-        byte* myprmt = _state + 23728;
-        byte* alphab = _state + 23808;
-        byte* def = _state + 23840;
-        byte* equote = _state + 24864;
-        int* i = (int*)(_state + 24868);
-        int* j = (int*)(_state + 24872);
-        int* l = (int*)(_state + 24876);
-        int* ldef = (int*)(_state + 24880);
-        int* leno = (int*)(_state + 24884);
-        int* loc = (int*)(_state + 24888);
-        int* lout = (int*)(_state + 24892);
-        int* lsym = (int*)(_state + 24900);
-        int* n = (int*)(_state + 24904);
-        int* nname = (int*)(_state + 24908);
-        int* nxtchr = (int*)(_state + 24912);
-        int* place = (int*)(_state + 24916);
-        int* psize = (int*)(_state + 24920);
-        int* slot = (int*)(_state + 24924);
-        int* vdim = (int*)(_state + 24928);
-        int* check = (int*)(_state + 24932);
-        int* checkd = (int*)(_state + 25732);
-        int* first = (int*)(_state + 26532);
-        int* @new = (int*)(_state + 26540);
-        int _i1 = 0;
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 6592);
+        byte* buffer = __state + 9832;
+        byte* delim = __state + 23144;
+        byte* resvrd = __state + 23152;
+        byte* symbl = __state + 23536;
+        byte* symbol = __state + 23576;
+        byte* key = __state + 23616;
+        byte* myprmt = __state + 23728;
+        byte* alphab = __state + 23808;
+        byte* def = __state + 23840;
+        byte* equote = __state + 24864;
+        int* i = (int*)(__state + 24868);
+        int* j = (int*)(__state + 24872);
+        int* l = (int*)(__state + 24876);
+        int* ldef = (int*)(__state + 24880);
+        int* leno = (int*)(__state + 24884);
+        int* loc = (int*)(__state + 24888);
+        int* lout = (int*)(__state + 24892);
+        int* lsym = (int*)(__state + 24900);
+        int* n = (int*)(__state + 24904);
+        int* nname = (int*)(__state + 24908);
+        int* nxtchr = (int*)(__state + 24912);
+        int* place = (int*)(__state + 24916);
+        int* psize = (int*)(__state + 24920);
+        int* slot = (int*)(__state + 24924);
+        int* vdim = (int*)(__state + 24928);
+        int* check = (int*)(__state + 24932);
+        int* checkd = (int*)(__state + 25732);
+        int* first = (int*)(__state + 26532);
+        int* @new = (int*)(__state + 26540);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int tran_value = *tran;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -350,7 +350,7 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 55000 /* "STRAN" */, 5);
+        _SpiceLib.CHKIN(__text + 55000 /* "STRAN" */, 5);
 
         if (first_value != 0)
         {
@@ -362,20 +362,20 @@ public unsafe partial class Support
 
             SBINIT_1(nname, psize, vdim, names, 32, ptrs, buffer, 256);
 
-            Assign(resvrd, 32, _text + 3000 /* "START" */, 5);
-            Assign(resvrd + 1 * 32, 32, _text + 2992 /* "STOP" */, 4);
-            Assign(resvrd + 2 * 32, 32, _text + 2984 /* "EXIT" */, 4);
-            Assign(resvrd + 3 * 32, 32, _text + 53504 /* "INQUIRE" */, 7);
-            Assign(resvrd + 4 * 32, 32, _text + 53496 /* "SHOW" */, 4);
-            Assign(resvrd + 5 * 32, 32, _text + 54784 /* "DEFINE" */, 6);
-            Assign(resvrd + 6 * 32, 32, _text + 53496 /* "SHOW" */, 4);
-            Assign(resvrd + 7 * 32, 32, _text + 54792 /* "UNDEFINE" */, 8);
-            Assign(resvrd + 8 * 32, 32, _text + 55008 /* "HELP" */, 4);
-            Assign(resvrd + 9 * 32, 32, _text + 3008 /* "RECALL" */, 6);
-            Assign(resvrd + 10 * 32, 32, _text + 3048 /* "DO" */, 2);
-            Assign(resvrd + 11 * 32, 32, _text + 3040 /* "EDIT" */, 4);
+            Assign(resvrd, 32, __text + 3000 /* "START" */, 5);
+            Assign(resvrd + 1 * 32, 32, __text + 2992 /* "STOP" */, 4);
+            Assign(resvrd + 2 * 32, 32, __text + 2984 /* "EXIT" */, 4);
+            Assign(resvrd + 3 * 32, 32, __text + 53504 /* "INQUIRE" */, 7);
+            Assign(resvrd + 4 * 32, 32, __text + 53496 /* "SHOW" */, 4);
+            Assign(resvrd + 5 * 32, 32, __text + 54784 /* "DEFINE" */, 6);
+            Assign(resvrd + 6 * 32, 32, __text + 53496 /* "SHOW" */, 4);
+            Assign(resvrd + 7 * 32, 32, __text + 54792 /* "UNDEFINE" */, 8);
+            Assign(resvrd + 8 * 32, 32, __text + 55008 /* "HELP" */, 4);
+            Assign(resvrd + 9 * 32, 32, __text + 3008 /* "RECALL" */, 6);
+            Assign(resvrd + 10 * 32, 32, __text + 3048 /* "DO" */, 2);
+            Assign(resvrd + 11 * 32, 32, __text + 3040 /* "EDIT" */, 4);
 
-            Assign(alphab, 32, _text + 55016 /* "ABCDEFGHIJKLMNOPQRSTUVWXYZ" */, 26);
+            Assign(alphab, 32, __text + 55016 /* "ABCDEFGHIJKLMNOPQRSTUVWXYZ" */, 26);
         }
 
         //
@@ -388,28 +388,28 @@ public unsafe partial class Support
         // Is this a definition statement? The presence of DEFINE, INQUIRE or
         // UNDEFINE at the beginning of the string will confirm this.
         //
-        _SpiceLib.NTHWD(input, input_len, Arg(&_i1, 1), key, 32, loc);
+        _SpiceLib.NTHWD(input, input_len, Arg(&__i1, 1), key, 32, loc);
         _SpiceLib.UCASE(key, 32, key, 32);
 
         //
         // The keyword must be followed by a valid symbol name.
         //
-        if (IsEqual(key, 32, _text + 54784 /* "DEFINE" */, 6) || IsEqual(key, 32, _text + 53504 /* "INQUIRE" */, 7) || IsEqual(key, 32, _text + 54792 /* "UNDEFINE" */, 8))
+        if (IsEqual(key, 32, __text + 54784 /* "DEFINE" */, 6) || IsEqual(key, 32, __text + 53504 /* "INQUIRE" */, 7) || IsEqual(key, 32, __text + 54792 /* "UNDEFINE" */, 8))
         {
-            _SpiceLib.NTHWD(input, input_len, Arg(&_i1, 2), symbl, 33, loc);
+            _SpiceLib.NTHWD(input, input_len, Arg(&__i1, 2), symbl, 33, loc);
             _SpiceLib.UCASE(symbl, 33, symbol, 33);
             l_value = _SpiceLib.RTRIM(symbol, 33);
 
-            if (IsEqual(symbol, 33, _text + 48 /* " " */, 1))
+            if (IsEqual(symbol, 33, __text + 48 /* " " */, 1))
             {
-                Assign(output, output_len, _text + 48 /* " " */, 1);
+                Assign(output, output_len, __text + 48 /* " " */, 1);
                 tran_value = 0;
-                _SpiceLib.SETMSG(_text + 55048 /* "The \"#\" command must be followed by the name of the symbol that you want to #. " */, 79);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, key, 32);
+                _SpiceLib.SETMSG(__text + 55048 /* "The \"#\" command must be followed by the name of the symbol that you want to #. " */, 79);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, key, 32);
                 _SpiceLib.LCASE(key, 32, key, 32);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, key, 32);
-                _SpiceLib.SIGERR(_text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
-                _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, key, 32);
+                _SpiceLib.SIGERR(__text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
+                _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                 *tran = tran_value;
                 *j = j_value;
                 *l = l_value;
@@ -427,15 +427,15 @@ public unsafe partial class Support
             }
             else if (Index(alphab, 32, symbol, 1) == 0)
             {
-                Assign(output, output_len, _text + 48 /* " " */, 1);
+                Assign(output, output_len, __text + 48 /* " " */, 1);
                 tran_value = 0;
                 _SpiceLib.LCASE(key, 32, key, 32);
 
-                _SpiceLib.SETMSG(_text + 55144 /* "You cannot # \"#\".  Symbols must begin with a letter (A-Z) " */, 58);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, key, 32);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, symbol, 33);
-                _SpiceLib.SIGERR(_text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
-                _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                _SpiceLib.SETMSG(__text + 55144 /* "You cannot # \"#\".  Symbols must begin with a letter (A-Z) " */, 58);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, key, 32);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, symbol, 33);
+                _SpiceLib.SIGERR(__text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
+                _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                 *tran = tran_value;
                 *j = j_value;
                 *l = l_value;
@@ -453,14 +453,14 @@ public unsafe partial class Support
             }
             else if (l_value > 32)
             {
-                Assign(output, output_len, _text + 48 /* " " */, 1);
+                Assign(output, output_len, __text + 48 /* " " */, 1);
                 tran_value = 0;
                 _SpiceLib.LCASE(key, 32, key, 32);
-                _SpiceLib.SETMSG(_text + 55208 /* "You cannot # \"#...\".  Symbols may not be longer than 32 characters in length." */, 77);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, key, 32);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, symbol, 33);
-                _SpiceLib.SIGERR(_text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
-                _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                _SpiceLib.SETMSG(__text + 55208 /* "You cannot # \"#...\".  Symbols may not be longer than 32 characters in length." */, 77);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, key, 32);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, symbol, 33);
+                _SpiceLib.SIGERR(__text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
+                _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                 *tran = tran_value;
                 *j = j_value;
                 *l = l_value;
@@ -478,15 +478,15 @@ public unsafe partial class Support
             }
             else if (*(symbol + l_value - 1) == '?')
             {
-                Assign(output, output_len, _text + 48 /* " " */, 1);
+                Assign(output, output_len, __text + 48 /* " " */, 1);
                 tran_value = 0;
                 _SpiceLib.LCASE(key, 32, key, 32);
 
-                _SpiceLib.SETMSG(_text + 55288 /* "You cannot # \"#\".  Symbols may not end with a question mark '?'. " */, 65);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, key, 32);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, symbol, 33);
-                _SpiceLib.SIGERR(_text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
-                _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                _SpiceLib.SETMSG(__text + 55288 /* "You cannot # \"#\".  Symbols may not end with a question mark '?'. " */, 65);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, key, 32);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, symbol, 33);
+                _SpiceLib.SIGERR(__text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
+                _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                 *tran = tran_value;
                 *j = j_value;
                 *l = l_value;
@@ -502,15 +502,15 @@ public unsafe partial class Support
                 *@new = @new_value;
                 return;
             }
-            else if ((IsEqual(key, 32, _text + 54784 /* "DEFINE" */, 6) || IsEqual(key, 32, _text + 53504 /* "INQUIRE" */, 7)) && _SpiceLib.ISRCHC(symbol, 33, Arg(&_i1, nres), resvrd, 32) > 0)
+            else if ((IsEqual(key, 32, __text + 54784 /* "DEFINE" */, 6) || IsEqual(key, 32, __text + 53504 /* "INQUIRE" */, 7)) && _SpiceLib.ISRCHC(symbol, 33, Arg(&__i1, nres), resvrd, 32) > 0)
             {
-                Assign(output, output_len, _text + 48 /* " " */, 1);
+                Assign(output, output_len, __text + 48 /* " " */, 1);
                 tran_value = 0;
 
-                _SpiceLib.SETMSG(_text + 55360 /* "The word '#' is a reserved word. You may not redefine it. " */, 58);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, symbol, 33);
-                _SpiceLib.SIGERR(_text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
-                _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                _SpiceLib.SETMSG(__text + 55360 /* "The word '#' is a reserved word. You may not redefine it. " */, 58);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, symbol, 33);
+                _SpiceLib.SIGERR(__text + 55128 /* "BAD_SYMBOL_SPEC" */, 15);
+                _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                 *tran = tran_value;
                 *j = j_value;
                 *l = l_value;
@@ -528,7 +528,7 @@ public unsafe partial class Support
             }
         }
 
-        if (IsEqual(key, 32, _text + 53504 /* "INQUIRE" */, 7))
+        if (IsEqual(key, 32, __text + 53504 /* "INQUIRE" */, 7))
         {
             //
             // First of all we, can only INQUIRE for symbol definitions
@@ -536,9 +536,9 @@ public unsafe partial class Support
             //
             if (BATCH())
             {
-                _SpiceLib.SETMSG(_text + 55424 /* "You've attempted to INQUIRE for the value of a symbol while the program is running in \"batch\" mode. You can INQUIRE for a symbol value only if you are running in INTERACTIVE mode. " */, 180);
-                _SpiceLib.SIGERR(_text + 55608 /* "WRONG_MODE" */, 10);
-                _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                _SpiceLib.SETMSG(__text + 55424 /* "You've attempted to INQUIRE for the value of a symbol while the program is running in \"batch\" mode. You can INQUIRE for a symbol value only if you are running in INTERACTIVE mode. " */, 180);
+                _SpiceLib.SIGERR(__text + 55608 /* "WRONG_MODE" */, 10);
+                _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                 *tran = tran_value;
                 *j = j_value;
                 *l = l_value;
@@ -559,17 +559,17 @@ public unsafe partial class Support
             // See if there is anything following the symbol that is
             // to be defined.  This will be used as our prompt value.
             //
-            nxtchr_value = Math.Max(*loc + l_value, _SpiceLib.NCPOS(input, input_len, _text + 48 /* " " */, 1, Arg(&_i1, *loc + l_value)));
+            nxtchr_value = Math.Max(*loc + l_value, _SpiceLib.NCPOS(input, input_len, __text + 48 /* " " */, 1, Arg(&__i1, *loc + l_value)));
 
-            if (!IsEqual(input + nxtchr_value - 1, input_len - nxtchr_value + 1, _text + 48 /* " " */, 1))
+            if (!IsEqual(input + nxtchr_value - 1, input_len - nxtchr_value + 1, __text + 48 /* " " */, 1))
             {
                 Assign(myprmt, 80, input + nxtchr_value - 1, input_len - nxtchr_value + 1);
             }
             else
             {
-                Assign(myprmt, 80, _text + 55624 /* "Enter definition for" */, 20);
-                _SpiceLib.SUFFIX(symbol, 33, Arg(&_i1, 1), myprmt, 80);
-                _SpiceLib.SUFFIX(_text + 55648 /* ">" */, 1, Arg(&_i1, 1), myprmt, 80);
+                Assign(myprmt, 80, __text + 55624 /* "Enter definition for" */, 20);
+                _SpiceLib.SUFFIX(symbol, 33, Arg(&__i1, 1), myprmt, 80);
+                _SpiceLib.SUFFIX(__text + 55648 /* ">" */, 1, Arg(&__i1, 1), myprmt, 80);
             }
 
             GETDEL(delim, 1);
@@ -586,18 +586,18 @@ public unsafe partial class Support
         // one. Move the rest of the symbols back, and insert the new one
         // at this point.
         //
-        if (IsEqual(key, 32, _text + 54784 /* "DEFINE" */, 6))
+        if (IsEqual(key, 32, __text + 54784 /* "DEFINE" */, 6))
         {
-            nxtchr_value = Math.Max(*loc + l_value, _SpiceLib.NCPOS(input, input_len, _text + 48 /* " " */, 1, Arg(&_i1, *loc + l_value)));
+            nxtchr_value = Math.Max(*loc + l_value, _SpiceLib.NCPOS(input, input_len, __text + 48 /* " " */, 1, Arg(&__i1, *loc + l_value)));
 
             SBSET_1(symbol, 33, input + nxtchr_value - 1, input_len - nxtchr_value + 1, names, 32, ptrs, buffer, 256);
         }
 
-        if (IsEqual(key, 32, _text + 54784 /* "DEFINE" */, 6) || IsEqual(key, 32, _text + 53504 /* "INQUIRE" */, 7))
+        if (IsEqual(key, 32, __text + 54784 /* "DEFINE" */, 6) || IsEqual(key, 32, __text + 53504 /* "INQUIRE" */, 7))
         {
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                 *tran = tran_value;
                 *j = j_value;
                 *l = l_value;
@@ -628,8 +628,8 @@ public unsafe partial class Support
             //
             n_value = _SpiceLib.CARDC(names, 32);
 
-            int _last1 = n_value;
-            for (j_value = 1; j_value <= _last1; j_value += 1)
+            int __last1 = n_value;
+            for (j_value = 1; j_value <= __last1; j_value += 1)
             {
                 check[j_value - 1] = 0;
                 checkd[j_value - 1] = 0;
@@ -674,16 +674,16 @@ public unsafe partial class Support
                     //
                     if (slot_value == place_value)
                     {
-                        Assign(output, output_len, _text + 48 /* " " */, 1);
+                        Assign(output, output_len, __text + 48 /* " " */, 1);
                         tran_value = 0;
                         Assign(symbol, 33, names + (place_value + 5) * 32, 32);
                         SBREM_1(symbol, 33, names, 32, ptrs, buffer, 256);
 
-                        _SpiceLib.SETMSG(_text + 55656 /* "The definition of '#' is recursive.  Recursively defined symbol definitions are not allowed. " */, 93);
+                        _SpiceLib.SETMSG(__text + 55656 /* "The definition of '#' is recursive.  Recursively defined symbol definitions are not allowed. " */, 93);
 
-                        _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, symbol, 33);
-                        _SpiceLib.SIGERR(_text + 55752 /* "RECURSIVE_SYMBOL" */, 16);
-                        _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                        _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, symbol, 33);
+                        _SpiceLib.SIGERR(__text + 55752 /* "RECURSIVE_SYMBOL" */, 16);
+                        _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                         *tran = tran_value;
                         *j = j_value;
                         *l = l_value;
@@ -732,8 +732,8 @@ public unsafe partial class Support
                 //
                 @new_value = 0;
 
-                int _last2 = n_value;
-                for (j_value = 1; j_value <= _last2; j_value += 1)
+                int __last2 = n_value;
+                for (j_value = 1; j_value <= __last2; j_value += 1)
                 {
                     if (check[j_value - 1] != 0 && !(@new_value != 0))
                     {
@@ -749,9 +749,9 @@ public unsafe partial class Support
             // If we get to this point, we have a new non-recursively
             // defined symbol.
             //
-            Assign(output, output_len, _text + 48 /* " " */, 1);
+            Assign(output, output_len, __text + 48 /* " " */, 1);
             tran_value = 0;
-            _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+            _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
             *tran = tran_value;
             *j = j_value;
             *l = l_value;
@@ -773,12 +773,12 @@ public unsafe partial class Support
         // symbol table, simply move the symbols that follow toward the
         // front of the table.
         //
-        if (IsEqual(key, 32, _text + 54792 /* "UNDEFINE" */, 8))
+        if (IsEqual(key, 32, __text + 54792 /* "UNDEFINE" */, 8))
         {
             SBREM_1(symbol, 33, names, 32, ptrs, buffer, 256);
-            Assign(output, output_len, _text + 48 /* " " */, 1);
+            Assign(output, output_len, __text + 48 /* " " */, 1);
             tran_value = 0;
-            _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+            _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
             *tran = tran_value;
             *j = j_value;
             *l = l_value;
@@ -808,7 +808,7 @@ public unsafe partial class Support
         NTHUQW(output, output_len, j, equote, 1, symbol, 33, loc);
         j_value = *j;
 
-        while ((!(tran_value != 0)) && (!IsEqual(symbol, 33, _text + 48 /* " " */, 1)))
+        while ((!(tran_value != 0)) && (!IsEqual(symbol, 33, __text + 48 /* " " */, 1)))
         {
             _SpiceLib.UCASE(symbol, 33, symbol, 33);
             SBGET_1(symbol, 33, names, 32, ptrs, buffer, 256, def, 1024, i);
@@ -825,13 +825,13 @@ public unsafe partial class Support
                 {
                     tran_value = 0;
 
-                    _SpiceLib.SETMSG(_text + 55776 /* "As a result of attempting to resolve the symbols in the input command, the command has overflowed the allocated memory. This is may be due to unintentionally using symbols that you had not intended to use.  You may protect portions of your string from symbol evaluation by enclosing that portion of your string between the character # as in 'DO #THIS PART WITHOUT SYMBOLS#' . " */, 376);
+                    _SpiceLib.SETMSG(__text + 55776 /* "As a result of attempting to resolve the symbols in the input command, the command has overflowed the allocated memory. This is may be due to unintentionally using symbols that you had not intended to use.  You may protect portions of your string from symbol evaluation by enclosing that portion of your string between the character # as in 'DO #THIS PART WITHOUT SYMBOLS#' . " */, 376);
 
-                    _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, equote, 1);
-                    _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, equote, 1);
-                    _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, equote, 1);
-                    _SpiceLib.SIGERR(_text + 56160 /* "SYMBOL_OVERFLOW" */, 15);
-                    _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+                    _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, equote, 1);
+                    _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, equote, 1);
+                    _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, equote, 1);
+                    _SpiceLib.SIGERR(__text + 56160 /* "SYMBOL_OVERFLOW" */, 15);
+                    _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
                     *tran = tran_value;
                     *j = j_value;
                     *l = l_value;
@@ -848,7 +848,7 @@ public unsafe partial class Support
                     return;
                 }
 
-                _SpiceLib.REPSUB(output, output_len, loc, Arg(&_i1, *loc + lsym_value - 1), def, ldef_value, output, output_len);
+                _SpiceLib.REPSUB(output, output_len, loc, Arg(&__i1, *loc + lsym_value - 1), def, ldef_value, output, output_len);
 
                 tran_value = 1;
             }
@@ -862,7 +862,7 @@ public unsafe partial class Support
             j_value = *j;
         }
 
-        _SpiceLib.CHKOUT(_text + 55000 /* "STRAN" */, 5);
+        _SpiceLib.CHKOUT(__text + 55000 /* "STRAN" */, 5);
         *tran = tran_value;
         *j = j_value;
         *l = l_value;
@@ -886,13 +886,13 @@ public unsafe partial class Support
     //
     public void SYMPAT(byte* input, int input_len)
     {
-        byte* _state = _state_STRAN;
-        if (_state == null)
+        byte* __state = _state_STRAN;
+        if (__state == null)
         {
-            _state = _load_STRAN();
+            __state = _load_STRAN();
         }
-        byte* pattrn = _state + 23648;
-        int* lsttry = (int*)(_state + 24896);
+        byte* pattrn = __state + 23648;
+        int* lsttry = (int*)(__state + 24896);
         *lsttry = 0;
         Assign(pattrn, 80, input, input_len);
         return;
@@ -909,32 +909,32 @@ public unsafe partial class Support
     //
     public void SYMGET(byte* input, int input_len, byte* output, int output_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_STRAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_STRAN;
+        if (__state == null)
         {
-            _state = _load_STRAN();
+            __state = _load_STRAN();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 6592);
-        byte* buffer = _state + 9832;
-        byte* symbol = _state + 23576;
-        byte* pattrn = _state + 23648;
-        int* i = (int*)(_state + 24868);
-        int* lsttry = (int*)(_state + 24896);
-        int* n = (int*)(_state + 24904);
-        int* gotone = (int*)(_state + 26536);
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 6592);
+        byte* buffer = __state + 9832;
+        byte* symbol = __state + 23576;
+        byte* pattrn = __state + 23648;
+        int* i = (int*)(__state + 24868);
+        int* lsttry = (int*)(__state + 24896);
+        int* n = (int*)(__state + 24904);
+        int* gotone = (int*)(__state + 26536);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int lsttry_value = *lsttry;
         int n_value = *n;
         int gotone_value = *gotone;
-        Assign(input, input_len, _text + 48 /* " " */, 1);
-        Assign(output, output_len, _text + 48 /* " " */, 1);
+        Assign(input, input_len, __text + 48 /* " " */, 1);
+        Assign(output, output_len, __text + 48 /* " " */, 1);
         n_value = _SpiceLib.CARDC(names, 32);
         while (lsttry_value < n_value)
         {
             lsttry_value = lsttry_value + 1;
-            gotone_value = MATCHM(names + (lsttry_value + 5) * 32, 32, pattrn, 80, _text + 1744 /* "*" */, 1, _text + 48552 /* "%" */, 1, _text + 4872 /* "~" */, 1, _text + 46592 /* "|" */, 1) ? 1 : 0;
+            gotone_value = MATCHM(names + (lsttry_value + 5) * 32, 32, pattrn, 80, __text + 1744 /* "*" */, 1, __text + 48552 /* "%" */, 1, __text + 4872 /* "~" */, 1, __text + 46592 /* "|" */, 1) ? 1 : 0;
 
             if (gotone_value != 0)
             {

@@ -457,23 +457,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int swtch = 6;
         const int all = -1;
         const int bufsiz = 100;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3392];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3392];
+            __locals = __onStack;
         }
-        byte* frname = _locals;
-        byte* kvbuff = _locals + 32;
-        byte* kvname = _locals + 3232;
-        byte* kvtemp = _locals + 3264;
-        byte* kvcode = _locals + 3296;
-        byte* kvclas = _locals + 3328;
-        byte* tmpnam = _locals + 3360;
+        byte* frname = __locals;
+        byte* kvbuff = __locals + 32;
+        byte* kvname = __locals + 3232;
+        byte* kvtemp = __locals + 3264;
+        byte* kvcode = __locals + 3296;
+        byte* kvclas = __locals + 3328;
+        byte* tmpnam = __locals + 3360;
         int fclass = 0;
         int i = 0;
         int idcode = 0;
@@ -484,8 +484,8 @@ public unsafe partial class SpiceLib
         int total = 0;
         int w = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frmcls_value = *frmcls;
         if (RETURN())
@@ -493,12 +493,12 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 78168 /* "KPLFRM" */, 6);
+        _CHKIN_core(__text + 78168 /* "KPLFRM" */, 6);
 
         //
         // The output set starts out empty.
         //
-        SCARDI(Arg(&_i1, 0), idset);
+        SCARDI(Arg(&__i1, 0), idset);
 
         //
         // Check the input frame class.
@@ -507,11 +507,11 @@ public unsafe partial class SpiceLib
         //
         if ((frmcls_value > swtch) || (frmcls_value == 0) || (frmcls_value < all))
         {
-            SETMSG(_text + 2720 /* "Frame class specifier FRMCLS was #; this value is not supported." */, 64);
-            _ERRINT_core(_text + 992 /* "#" */, 1, frmcls);
+            SETMSG(__text + 2720 /* "Frame class specifier FRMCLS was #; this value is not supported." */, 64);
+            _ERRINT_core(__text + 992 /* "#" */, 1, frmcls);
             frmcls_value = *frmcls;
-            SIGERR(_text + 2792 /* "SPICE(BADFRAMECLASS)" */, 20);
-            _CHKOUT_core(_text + 78168 /* "KPLFRM" */, 6);
+            SIGERR(__text + 2792 /* "SPICE(BADFRAMECLASS)" */, 20);
+            _CHKOUT_core(__text + 78168 /* "KPLFRM" */, 6);
             return;
         }
 
@@ -536,9 +536,9 @@ public unsafe partial class SpiceLib
         // by looking the corresponding frame ID and frame class
         // assignments.
         //
-        Assign(kvtemp, 32, _text + 78176 /* "FRAME_*_NAME" */, 12);
+        Assign(kvtemp, 32, __text + 78176 /* "FRAME_*_NAME" */, 12);
 
-        GNPOOL(kvtemp, 32, Arg(&_i1, 1), Arg(&_i2, bufsiz), &n, kvbuff, 32, &found);
+        GNPOOL(kvtemp, 32, Arg(&__i1, 1), Arg(&__i2, bufsiz), &n, kvbuff, 32, &found);
 
         total = 0;
 
@@ -551,15 +551,15 @@ public unsafe partial class SpiceLib
             // GNPOOL call. Each of these variables is a possible
             // frame name. Look up each of these candidate names.
             //
-            int _last1 = n;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = n;
+            for (i = 1; i <= __last1; i += 1)
             {
                 //
                 // Attempt to fetch the right hand side value for
                 // the Ith kernel variable found on the previous
                 // GNPOOL call.
                 //
-                GCPOOL(kvbuff + (i - 1) * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), &m, frname, 32, &found);
+                GCPOOL(kvbuff + (i - 1) * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), &m, frname, 32, &found);
 
                 if (found != 0)
                 {
@@ -573,14 +573,14 @@ public unsafe partial class SpiceLib
                     // Create the kernel variable name on the left hand
                     // side of the assignment.
                     //
-                    Assign(kvcode, 32, _text + 78192 /* "FRAME_<name>" */, 12);
+                    Assign(kvcode, 32, __text + 78192 /* "FRAME_<name>" */, 12);
 
-                    REPMC(kvcode, 32, _text + 78208 /* "<name>" */, 6, frname, 32, kvcode, 32);
+                    REPMC(kvcode, 32, __text + 78208 /* "<name>" */, 6, frname, 32, kvcode, 32);
 
                     //
                     // Try to fetch the ID code.
                     //
-                    GIPOOL(kvcode, 32, Arg(&_i1, 1), Arg(&_i2, 1), &l, &idcode, &found);
+                    GIPOOL(kvcode, 32, Arg(&__i1, 1), Arg(&__i2, 1), &l, &idcode, &found);
 
                     if (found != 0)
                     {
@@ -595,11 +595,11 @@ public unsafe partial class SpiceLib
                         // is present in the kernel pool and maps to
                         // the name FRNAME.
                         //
-                        Assign(kvname, 32, _text + 78216 /* "FRAME_<code>_NAME" */, 17);
+                        Assign(kvname, 32, __text + 78216 /* "FRAME_<code>_NAME" */, 17);
 
-                        _REPMI_core(kvname, 32, _text + 78240 /* "<code>" */, 6, &idcode, kvname, 32);
+                        _REPMI_core(kvname, 32, __text + 78240 /* "<code>" */, 6, &idcode, kvname, 32);
 
-                        GCPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 1), &w, tmpnam, 32, &found);
+                        GCPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 1), &w, tmpnam, 32, &found);
 
                         if (found != 0)
                         {
@@ -612,14 +612,14 @@ public unsafe partial class SpiceLib
                             // Create the kernel variable name on the left
                             // hand side of the frame class assignment.
                             //
-                            Assign(kvclas, 32, _text + 78248 /* "FRAME_<integer>_CLASS" */, 21);
+                            Assign(kvclas, 32, __text + 78248 /* "FRAME_<integer>_CLASS" */, 21);
 
-                            _REPMI_core(kvclas, 32, _text + 78272 /* "<integer>" */, 9, &idcode, kvclas, 32);
+                            _REPMI_core(kvclas, 32, __text + 78272 /* "<integer>" */, 9, &idcode, kvclas, 32);
 
                             //
                             // Look for the frame class.
                             //
-                            GIPOOL(kvclas, 32, Arg(&_i1, 1), Arg(&_i2, 1), &w, &fclass, &found);
+                            GIPOOL(kvclas, 32, Arg(&__i1, 1), Arg(&__i2, 1), &w, &fclass, &found);
 
                             if (!(found != 0))
                             {
@@ -629,11 +629,11 @@ public unsafe partial class SpiceLib
                                 //
                                 //    FRAME_<frame name>_CLASS
                                 //
-                                Assign(kvclas, 32, _text + 78288 /* "FRAME_<name>_CLASS" */, 18);
+                                Assign(kvclas, 32, __text + 78288 /* "FRAME_<name>_CLASS" */, 18);
 
-                                REPMC(kvclas, 32, _text + 78208 /* "<name>" */, 6, frname, 32, kvclas, 32);
+                                REPMC(kvclas, 32, __text + 78208 /* "<name>" */, 6, frname, 32, kvclas, 32);
 
-                                GIPOOL(kvclas, 32, Arg(&_i1, 1), Arg(&_i2, 1), &w, &fclass, &found);
+                                GIPOOL(kvclas, 32, Arg(&__i1, 1), Arg(&__i2, 1), &w, &fclass, &found);
                             }
 
                             //
@@ -656,11 +656,11 @@ public unsafe partial class SpiceLib
                                     //
                                     if (to == SIZEI(idset))
                                     {
-                                        SETMSG(_text + 78312 /* "Frame ID set argument IDSET has size #; required size is at least #. Make sure that the caller of this routine has initialized IDSET via SSIZEI." */, 144);
-                                        _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZEI(idset)));
-                                        _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, to + 1));
-                                        SIGERR(_text + 2888 /* "SPICE(SETTOOSMALL)" */, 18);
-                                        _CHKOUT_core(_text + 78168 /* "KPLFRM" */, 6);
+                                        SETMSG(__text + 78312 /* "Frame ID set argument IDSET has size #; required size is at least #. Make sure that the caller of this routine has initialized IDSET via SSIZEI." */, 144);
+                                        _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZEI(idset)));
+                                        _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, to + 1));
+                                        SIGERR(__text + 2888 /* "SPICE(SETTOOSMALL)" */, 18);
+                                        _CHKOUT_core(__text + 78168 /* "KPLFRM" */, 6);
                                         return;
                                     }
 
@@ -701,7 +701,7 @@ public unsafe partial class SpiceLib
             //
             // Fetch next batch of potential frame names.
             //
-            GNPOOL(kvtemp, 32, Arg(&_i1, total + 1), Arg(&_i2, bufsiz), &n, kvbuff, 32, &found);
+            GNPOOL(kvtemp, 32, Arg(&__i1, total + 1), Arg(&__i2, bufsiz), &n, kvbuff, 32, &found);
         }
 
         //
@@ -713,9 +713,9 @@ public unsafe partial class SpiceLib
         //
         // Turn IDSET into a set. VALIDI sorts and removes duplicates.
         //
-        VALIDI(Arg(&_i1, SIZEI(idset)), &to, idset);
+        VALIDI(Arg(&__i1, SIZEI(idset)), &to, idset);
 
-        _CHKOUT_core(_text + 78168 /* "KPLFRM" */, 6);
+        _CHKOUT_core(__text + 78168 /* "KPLFRM" */, 6);
         return;
     }
 
@@ -723,14 +723,14 @@ public unsafe partial class SpiceLib
     private void _KPLFRM_scoped(int* frmcls, int* idset)
     {
         // KPLFRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _KPLFRM_core(frmcls, idset);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

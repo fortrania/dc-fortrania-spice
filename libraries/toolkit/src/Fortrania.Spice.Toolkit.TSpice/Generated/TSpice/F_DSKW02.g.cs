@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DSKW02()
     {
-        byte* _state = _stateMemory.Allocate(29841064);
-        _state_F_DSKW02 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(29841064);
+        _state_F_DSKW02 = __state;
+        return __state;
     }
 
     // $Procedure      F_DSKW02 ( Test DSK type 2 writer )
@@ -162,7 +162,7 @@ public unsafe partial class TSpiceMain
         // Save everything to avoid stack problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 10000;
         const int maxp = 20000;
         const int voxpsz = 100000;
@@ -201,97 +201,97 @@ public unsafe partial class TSpiceMain
         const int maxvrt = 16000002;
         const int maxplt = 32000000;
         const int maxvox = 100000000;
-        byte* _state = _state_F_DSKW02;
-        if (_state == null)
+        byte* __state = _state_F_DSKW02;
+        if (__state == null)
         {
-            _state = _load_F_DSKW02();
+            __state = _load_F_DSKW02();
         }
-        byte* frame = _state + 0;
-        double* a = (double*)(_state + 32);
-        double* altlim = (double*)(_state + 40);
-        double* b = (double*)(_state + 48);
-        double* c = (double*)(_state + 56);
-        double* corpar = (double*)(_state + 64);
-        double* dbuff = (double*)(_state + 144);
-        double* delta = (double*)(_state + 240144);
-        double* dskdsc = (double*)(_state + 240152);
-        double* f = (double*)(_state + 240344);
-        double* finscl = (double*)(_state + 240352);
-        double* first = (double*)(_state + 240360);
-        double* last = (double*)(_state + 240368);
-        double* maxlon = (double*)(_state + 240376);
-        double* minlon = (double*)(_state + 240384);
-        double* mn32 = (double*)(_state + 240392);
-        double* mn33 = (double*)(_state + 240400);
-        double* mncor1 = (double*)(_state + 240408);
-        double* mncor2 = (double*)(_state + 240416);
-        double* mncor3 = (double*)(_state + 240424);
-        double* mx32 = (double*)(_state + 240432);
-        double* mx33 = (double*)(_state + 240440);
-        double* mxcor1 = (double*)(_state + 240448);
-        double* mxcor2 = (double*)(_state + 240456);
-        double* mxcor3 = (double*)(_state + 240464);
-        double* re = (double*)(_state + 240472);
-        double* rp = (double*)(_state + 240480);
-        double* spaixd = (double*)(_state + 240488);
-        double* spaxd2 = (double*)(_state + 240568);
-        double* spaxd3 = (double*)(_state + 240648);
-        double* tol = (double*)(_state + 240728);
-        double* vrtces = (double*)(_state + 240736);
-        double* vrtcs2 = (double*)(_state + 480736);
-        double* vrtcs3 = (double*)(_state + 720736);
-        double* x = (double*)(_state + 960736);
-        double* xform = (double*)(_state + 960744);
-        double* work = (double*)(_state + 960816);
-        int* addr = (int*)(_state + 16960816);
-        int* bodyid = (int*)(_state + 16960820);
-        int* corix = (int*)(_state + 16960824);
-        int* corscl = (int*)(_state + 16960828);
-        int* corsys = (int*)(_state + 16960832);
-        int* dclass = (int*)(_state + 16960836);
-        int* dlads2 = (int*)(_state + 16960840);
-        int* dladsc = (int*)(_state + 16960872);
-        int* framid = (int*)(_state + 16960904);
-        int* handle = (int*)(_state + 16960908);
-        int* han1 = (int*)(_state + 16960912);
-        int* han2 = (int*)(_state + 16960916);
-        int* han3 = (int*)(_state + 16960920);
-        int* i = (int*)(_state + 16960924);
-        int* ibuff = (int*)(_state + 16960928);
-        int* j = (int*)(_state + 17360928);
-        int* k = (int*)(_state + 17360932);
-        int* n = (int*)(_state + 17360936);
-        int* nlat = (int*)(_state + 17360940);
-        int* nlon = (int*)(_state + 17360944);
-        int* np = (int*)(_state + 17360948);
-        int* np2 = (int*)(_state + 17360952);
-        int* nv = (int*)(_state + 17360956);
-        int* nv2 = (int*)(_state + 17360960);
-        int* nvxtot = (int*)(_state + 17360964);
-        int* nxtdsc = (int*)(_state + 17360968);
-        int* plates = (int*)(_state + 17361000);
-        int* plats2 = (int*)(_state + 17601000);
-        int* spaixi = (int*)(_state + 17841000);
-        int* spaxi2 = (int*)(_state + 21841000);
-        int* spaxi3 = (int*)(_state + 25841000);
-        int* spxisz = (int*)(_state + 29841000);
-        int* surfid = (int*)(_state + 29841004);
-        int* surf2 = (int*)(_state + 29841008);
-        int* vgrext = (int*)(_state + 29841012);
-        int* vpsiz3 = (int*)(_state + 29841024);
-        int* vpsize = (int*)(_state + 29841028);
-        int* vlsize = (int*)(_state + 29841032);
-        int* vlsiz3 = (int*)(_state + 29841036);
-        int* vtxlsz = (int*)(_state + 29841040);
-        int* w = (int*)(_state + 29841044);
-        int* xncgr = (int*)(_state + 29841048);
-        int* xnp = (int*)(_state + 29841052);
-        int* xnv = (int*)(_state + 29841056);
-        int* found = (int*)(_state + 29841060);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* frame = __state + 0;
+        double* a = (double*)(__state + 32);
+        double* altlim = (double*)(__state + 40);
+        double* b = (double*)(__state + 48);
+        double* c = (double*)(__state + 56);
+        double* corpar = (double*)(__state + 64);
+        double* dbuff = (double*)(__state + 144);
+        double* delta = (double*)(__state + 240144);
+        double* dskdsc = (double*)(__state + 240152);
+        double* f = (double*)(__state + 240344);
+        double* finscl = (double*)(__state + 240352);
+        double* first = (double*)(__state + 240360);
+        double* last = (double*)(__state + 240368);
+        double* maxlon = (double*)(__state + 240376);
+        double* minlon = (double*)(__state + 240384);
+        double* mn32 = (double*)(__state + 240392);
+        double* mn33 = (double*)(__state + 240400);
+        double* mncor1 = (double*)(__state + 240408);
+        double* mncor2 = (double*)(__state + 240416);
+        double* mncor3 = (double*)(__state + 240424);
+        double* mx32 = (double*)(__state + 240432);
+        double* mx33 = (double*)(__state + 240440);
+        double* mxcor1 = (double*)(__state + 240448);
+        double* mxcor2 = (double*)(__state + 240456);
+        double* mxcor3 = (double*)(__state + 240464);
+        double* re = (double*)(__state + 240472);
+        double* rp = (double*)(__state + 240480);
+        double* spaixd = (double*)(__state + 240488);
+        double* spaxd2 = (double*)(__state + 240568);
+        double* spaxd3 = (double*)(__state + 240648);
+        double* tol = (double*)(__state + 240728);
+        double* vrtces = (double*)(__state + 240736);
+        double* vrtcs2 = (double*)(__state + 480736);
+        double* vrtcs3 = (double*)(__state + 720736);
+        double* x = (double*)(__state + 960736);
+        double* xform = (double*)(__state + 960744);
+        double* work = (double*)(__state + 960816);
+        int* addr = (int*)(__state + 16960816);
+        int* bodyid = (int*)(__state + 16960820);
+        int* corix = (int*)(__state + 16960824);
+        int* corscl = (int*)(__state + 16960828);
+        int* corsys = (int*)(__state + 16960832);
+        int* dclass = (int*)(__state + 16960836);
+        int* dlads2 = (int*)(__state + 16960840);
+        int* dladsc = (int*)(__state + 16960872);
+        int* framid = (int*)(__state + 16960904);
+        int* handle = (int*)(__state + 16960908);
+        int* han1 = (int*)(__state + 16960912);
+        int* han2 = (int*)(__state + 16960916);
+        int* han3 = (int*)(__state + 16960920);
+        int* i = (int*)(__state + 16960924);
+        int* ibuff = (int*)(__state + 16960928);
+        int* j = (int*)(__state + 17360928);
+        int* k = (int*)(__state + 17360932);
+        int* n = (int*)(__state + 17360936);
+        int* nlat = (int*)(__state + 17360940);
+        int* nlon = (int*)(__state + 17360944);
+        int* np = (int*)(__state + 17360948);
+        int* np2 = (int*)(__state + 17360952);
+        int* nv = (int*)(__state + 17360956);
+        int* nv2 = (int*)(__state + 17360960);
+        int* nvxtot = (int*)(__state + 17360964);
+        int* nxtdsc = (int*)(__state + 17360968);
+        int* plates = (int*)(__state + 17361000);
+        int* plats2 = (int*)(__state + 17601000);
+        int* spaixi = (int*)(__state + 17841000);
+        int* spaxi2 = (int*)(__state + 21841000);
+        int* spaxi3 = (int*)(__state + 25841000);
+        int* spxisz = (int*)(__state + 29841000);
+        int* surfid = (int*)(__state + 29841004);
+        int* surf2 = (int*)(__state + 29841008);
+        int* vgrext = (int*)(__state + 29841012);
+        int* vpsiz3 = (int*)(__state + 29841024);
+        int* vpsize = (int*)(__state + 29841028);
+        int* vlsize = (int*)(__state + 29841032);
+        int* vlsiz3 = (int*)(__state + 29841036);
+        int* vtxlsz = (int*)(__state + 29841040);
+        int* w = (int*)(__state + 29841044);
+        int* xncgr = (int*)(__state + 29841048);
+        int* xnp = (int*)(__state + 29841052);
+        int* xnv = (int*)(__state + 29841056);
+        int* found = (int*)(__state + 29841060);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -315,7 +315,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TOPEN(_text + 133392 /* "F_DSKW02" */, 8);
+        _TestUtil.TOPEN(__text + 133392 /* "F_DSKW02" */, 8);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 126824 /* "Create new Mars DSK files." */, 26);
+        _TestUtil.TCASE(__text + 126824 /* "Create new Mars DSK files." */, 26);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -346,9 +346,9 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        if (_SpiceLib.EXISTS(_text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16))
+        if (_SpiceLib.EXISTS(__text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -357,7 +357,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -369,9 +369,9 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        if (_SpiceLib.EXISTS(_text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16))
+        if (_SpiceLib.EXISTS(__text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -380,7 +380,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv, vrtces, np, plates);
+        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv, vrtces, np, plates);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -419,7 +419,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -454,7 +454,7 @@ public unsafe partial class TSpiceMain
             //
             // Create a spatial index that includes a vertex-plate mapping.
             //
-            _SpiceLib.DSKMI2(nv, vrtces, np, plates, finscl, corscl, Arg(&_i1, worksz), vpsize, vlsize, Arg(&_i2, 1), spxisz, (int*)work, spaixd, spaixi);
+            _SpiceLib.DSKMI2(nv, vrtces, np, plates, finscl, corscl, Arg(&__i1, worksz), vpsize, vlsize, Arg(&__i2, 1), spxisz, (int*)work, spaixd, spaixi);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -463,7 +463,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -480,7 +480,7 @@ public unsafe partial class TSpiceMain
         //
         if (ok_value != 0)
         {
-            _SpiceLib.DSKRB2(nv, vrtces, np, plates, Arg(&_i1, latsys), corpar, mncor3, mxcor3);
+            _SpiceLib.DSKRB2(nv, vrtces, np, plates, Arg(&__i1, latsys), corpar, mncor3, mxcor3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -489,7 +489,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -512,12 +512,12 @@ public unsafe partial class TSpiceMain
         *first = -(_SpiceLib.JYEAR() * 100);
         *last = _SpiceLib.JYEAR() * 100;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *dclass = 2;
         *bodyid = 499;
         *surfid = 1;
-        Assign(frame, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frame, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
         _SpiceLib.NAMFRM(frame, 32, framid);
         *a = a_value;
@@ -528,7 +528,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
         //
         // Write the file.
         //
-        _SpiceLib.DSKOPN(_text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16, _text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16, Arg(&_i1, 0), handle);
+        _SpiceLib.DSKOPN(__text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16, __text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16, Arg(&__i1, 0), handle);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -565,7 +565,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(handle, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(handle, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -575,7 +575,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv2, vrtcs2, np2, plats2);
+        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv2, vrtcs2, np2, plats2);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -606,7 +606,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
             //
             // Create a spatial index that includes a vertex-plate mapping.
             //
-            _SpiceLib.DSKMI2(nv2, vrtcs2, np2, plats2, finscl, corscl, Arg(&_i1, worksz), vpsize, vlsize, Arg(&_i2, 1), spxisz, (int*)work, spaxd2, spaxi2);
+            _SpiceLib.DSKMI2(nv2, vrtcs2, np2, plats2, finscl, corscl, Arg(&__i1, worksz), vpsize, vlsize, Arg(&__i2, 1), spxisz, (int*)work, spaxd2, spaxi2);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -649,7 +649,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -666,7 +666,7 @@ public unsafe partial class TSpiceMain
         //
         if (ok_value != 0)
         {
-            _SpiceLib.DSKRB2(nv2, vrtcs2, np2, plats2, Arg(&_i1, latsys), corpar, mn32, mx32);
+            _SpiceLib.DSKRB2(nv2, vrtcs2, np2, plats2, Arg(&__i1, latsys), corpar, mn32, mx32);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -675,7 +675,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -695,7 +695,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(handle, bodyid, surf2, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mn32, mx32, first, last, nv2, vrtcs2, np2, plats2, spaxd2, spaxi2);
+            _SpiceLib.DSKW02(handle, bodyid, surf2, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mn32, mx32, first, last, nv2, vrtcs2, np2, plats2, spaxd2, spaxi2);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -722,7 +722,7 @@ public unsafe partial class TSpiceMain
         //
         if (ok_value != 0)
         {
-            _SpiceLib.DSKCLS(handle, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(handle, Arg(&__i1, 1));
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -731,7 +731,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -755,14 +755,14 @@ public unsafe partial class TSpiceMain
         // Let XFORM be a matrix that permutes the standard basis
         // vectors.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 9), xform);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), xform);
 
         xform[3] = 1.0;
         xform[7] = 1.0;
         xform[2] = 1.0;
 
-        int _last1 = *nv;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nv;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             k_value = 3 * (i_value - 1) + 1;
 
@@ -784,7 +784,7 @@ public unsafe partial class TSpiceMain
             //
             // Create a spatial index that includes a vertex-plate mapping.
             //
-            _SpiceLib.DSKMI2(nv, vrtcs3, np, plates, finscl, corscl, Arg(&_i1, worksz), vpsize, vlsize, Arg(&_i2, 1), spxisz, (int*)work, spaxd3, spaxi3);
+            _SpiceLib.DSKMI2(nv, vrtcs3, np, plates, finscl, corscl, Arg(&__i1, worksz), vpsize, vlsize, Arg(&__i2, 1), spxisz, (int*)work, spaxd3, spaxi3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -793,7 +793,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -810,7 +810,7 @@ public unsafe partial class TSpiceMain
         //
         if (ok_value != 0)
         {
-            _SpiceLib.DSKRB2(nv, vrtcs3, np, plates, Arg(&_i1, latsys), corpar, mn33, mx33);
+            _SpiceLib.DSKRB2(nv, vrtcs3, np, plates, Arg(&__i1, latsys), corpar, mn33, mx33);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -819,7 +819,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -831,7 +831,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKOPN(_text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16, _text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16, Arg(&_i1, 0), han1);
+        _SpiceLib.DSKOPN(__text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16, __text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16, Arg(&__i1, 0), han1);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -840,7 +840,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -854,7 +854,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han1, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mn33, mx33, first, last, nv, vrtcs3, np, plates, spaxd3, spaxi3);
+            _SpiceLib.DSKW02(han1, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mn33, mx33, first, last, nv, vrtcs3, np, plates, spaxd3, spaxi3);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -864,7 +864,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -878,7 +878,7 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            _SpiceLib.DSKCLS(han1, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han1, Arg(&__i1, 1));
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -887,7 +887,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -918,7 +918,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133456 /* "Check DSK segment's vertex and plate counts." */, 44);
+        _TestUtil.TCASE(__text + 133456 /* "Check DSK segment's vertex and plate counts." */, 44);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -928,7 +928,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DASOPR(_text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16, handle);
+        _SpiceLib.DASOPR(__text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16, handle);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -979,7 +979,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -990,7 +990,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwnv), Arg(&_i2, 1), Arg(&_i3, 1), n, nv);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwnv), Arg(&__i2, 1), Arg(&__i3, 1), n, nv);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -999,46 +999,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSI(_text + 126960 /* "NV" */, 2, nv, _text + 1192 /* "=" */, 1, xnv, Arg(&_i1, 0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwnp), Arg(&_i2, 1), Arg(&_i3, 1), n, np);
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1057,7 +1018,46 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 126968 /* "NP" */, 2, np, _text + 1192 /* "=" */, 1, xnp, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 126960 /* "NV" */, 2, nv, __text + 1192 /* "=" */, 1, xnv, Arg(&__i1, 0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwnp), Arg(&__i2, 1), Arg(&__i3, 1), n, np);
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSI(__text + 126968 /* "NP" */, 2, np, __text + 1192 /* "=" */, 1, xnp, Arg(&__i1, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1079,7 +1079,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133504 /* "Check voxel grid extents." */, 25);
+        _TestUtil.TCASE(__text + 133504 /* "Check voxel grid extents." */, 25);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1089,7 +1089,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvgrx), Arg(&_i2, 1), Arg(&_i3, 3), n, vgrext);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvgrx), Arg(&__i2, 1), Arg(&__i3, 3), n, vgrext);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1098,7 +1098,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1121,7 +1121,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAI(_text + 127016 /* "VGREXT" */, 6, vgrext, _text + 1192 /* "=" */, 1, &spaixi[0], Arg(&_i1, 3), ok);
+        _TestUtil.CHCKAI(__text + 127016 /* "VGREXT" */, 6, vgrext, __text + 1192 /* "=" */, 1, &spaixi[0], Arg(&__i1, 3), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1148,7 +1148,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133536 /* "Check coarse voxel grid scale." */, 30);
+        _TestUtil.TCASE(__text + 133536 /* "Check coarse voxel grid scale." */, 30);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1158,7 +1158,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwcgsc), Arg(&_i2, 1), Arg(&_i3, 1), n, corscl);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwcgsc), Arg(&__i2, 1), Arg(&__i3, 1), n, corscl);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1167,7 +1167,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1190,7 +1190,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127064 /* "CORSCL" */, 6, corscl, _text + 1192 /* "=" */, 1, &spaixi[3], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 127064 /* "CORSCL" */, 6, corscl, __text + 1192 /* "=" */, 1, &spaixi[3], Arg(&__i1, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1212,7 +1212,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133568 /* "Check voxel pointer count." */, 26);
+        _TestUtil.TCASE(__text + 133568 /* "Check voxel pointer count." */, 26);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1222,7 +1222,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvxps), Arg(&_i2, 1), Arg(&_i3, 1), n, vpsize);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvxps), Arg(&__i2, 1), Arg(&__i3, 1), n, vpsize);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1231,7 +1231,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1254,7 +1254,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127112 /* "VOXNPT" */, 6, vpsize, _text + 1192 /* "=" */, 1, &spaixi[4], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 127112 /* "VOXNPT" */, 6, vpsize, __text + 1192 /* "=" */, 1, &spaixi[4], Arg(&__i1, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1276,7 +1276,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133600 /* "Check voxel-plate correspondence list size." */, 43);
+        _TestUtil.TCASE(__text + 133600 /* "Check voxel-plate correspondence list size." */, 43);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1286,7 +1286,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvxls), Arg(&_i2, 1), Arg(&_i3, 1), n, vlsize);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvxls), Arg(&__i2, 1), Arg(&__i3, 1), n, vlsize);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1295,7 +1295,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1318,7 +1318,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127176 /* "VOXNPL" */, 6, vlsize, _text + 1192 /* "=" */, 1, &spaixi[5], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 127176 /* "VOXNPL" */, 6, vlsize, __text + 1192 /* "=" */, 1, &spaixi[5], Arg(&__i1, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1340,7 +1340,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133648 /* "Check vertex-plate correspondence list size." */, 44);
+        _TestUtil.TCASE(__text + 133648 /* "Check vertex-plate correspondence list size." */, 44);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1350,7 +1350,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvtls), Arg(&_i2, 1), Arg(&_i3, 1), n, vtxlsz);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvtls), Arg(&__i2, 1), Arg(&__i3, 1), n, vtxlsz);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1359,7 +1359,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1382,7 +1382,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127240 /* "VTXNPL" */, 6, vtxlsz, _text + 1192 /* "=" */, 1, &spaixi[6], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 127240 /* "VTXNPL" */, 6, vtxlsz, __text + 1192 /* "=" */, 1, &spaixi[6], Arg(&__i1, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1404,7 +1404,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133696 /* "Check coarse grid" */, 17);
+        _TestUtil.TCASE(__text + 133696 /* "Check coarse grid" */, 17);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1414,7 +1414,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwcgpt), Arg(&_i2, 1), Arg(&_i3, maxcgr), n, ibuff);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwcgpt), Arg(&__i2, 1), Arg(&__i3, maxcgr), n, ibuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1423,7 +1423,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1447,7 +1447,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127280 /* "NCGR" */, 4, n, _text + 1192 /* "=" */, 1, xncgr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 127280 /* "NCGR" */, 4, n, __text + 1192 /* "=" */, 1, xncgr, Arg(&__i1, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1468,7 +1468,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKAI(_text + 127288 /* "CGRPTR" */, 6, ibuff, _text + 1192 /* "=" */, 1, &spaixi[7], n, ok);
+            _TestUtil.CHCKAI(__text + 127288 /* "CGRPTR" */, 6, ibuff, __text + 1192 /* "=" */, 1, &spaixi[7], n, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -1491,7 +1491,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133720 /* "Check plates." */, 13);
+        _TestUtil.TCASE(__text + 133720 /* "Check plates." */, 13);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1501,7 +1501,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwplat), Arg(&_i2, 1), Arg(&_i3, 3 * *np), n, ibuff);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwplat), Arg(&__i2, 1), Arg(&__i3, 3 * *np), n, ibuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1510,7 +1510,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1529,7 +1529,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAI(_text + 127320 /* "PLATES" */, 6, &ibuff[0], _text + 1192 /* "=" */, 1, plates, Arg(&_i1, 3 * *np), ok);
+        _TestUtil.CHCKAI(__text + 127320 /* "PLATES" */, 6, &ibuff[0], __text + 1192 /* "=" */, 1, plates, Arg(&__i1, 3 * *np), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1551,7 +1551,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133736 /* "Check voxel-plate pointer array." */, 32);
+        _TestUtil.TCASE(__text + 133736 /* "Check voxel-plate pointer array." */, 32);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1561,7 +1561,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvxpt), Arg(&_i2, 1), vpsize, n, ibuff);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvxpt), Arg(&__i2, 1), vpsize, n, ibuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1570,7 +1570,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1595,7 +1595,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAI(_text + 127376 /* "VOXPTR" */, 6, &ibuff[0], _text + 1192 /* "=" */, 1, &spaixi[*addr - 1], vpsize, ok);
+        _TestUtil.CHCKAI(__text + 127376 /* "VOXPTR" */, 6, &ibuff[0], __text + 1192 /* "=" */, 1, &spaixi[*addr - 1], vpsize, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1617,7 +1617,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133776 /* "Check voxel-plate correspondence list." */, 38);
+        _TestUtil.TCASE(__text + 133776 /* "Check voxel-plate correspondence list." */, 38);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1627,7 +1627,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvxpl), Arg(&_i2, 1), vlsize, n, ibuff);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvxpl), Arg(&__i2, 1), vlsize, n, ibuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1636,7 +1636,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1661,7 +1661,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAI(_text + 127432 /* "VOXLST" */, 6, &ibuff[0], _text + 1192 /* "=" */, 1, &spaixi[*addr - 1], vlsize, ok);
+        _TestUtil.CHCKAI(__text + 127432 /* "VOXLST" */, 6, &ibuff[0], __text + 1192 /* "=" */, 1, &spaixi[*addr - 1], vlsize, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1683,7 +1683,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133816 /* "Check vertex-plate pointer array." */, 33);
+        _TestUtil.TCASE(__text + 133816 /* "Check vertex-plate pointer array." */, 33);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1693,7 +1693,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvtpt), Arg(&_i2, 1), nv, n, ibuff);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvtpt), Arg(&__i2, 1), nv, n, ibuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1702,7 +1702,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1727,7 +1727,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAI(_text + 127488 /* "VRTPTR" */, 6, &ibuff[0], _text + 1192 /* "=" */, 1, &spaixi[*addr - 1], nv, ok);
+        _TestUtil.CHCKAI(__text + 127488 /* "VRTPTR" */, 6, &ibuff[0], __text + 1192 /* "=" */, 1, &spaixi[*addr - 1], nv, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1749,7 +1749,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133856 /* "Check vertex-plate correspondence list." */, 39);
+        _TestUtil.TCASE(__text + 133856 /* "Check vertex-plate correspondence list." */, 39);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1759,7 +1759,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwvtpl), Arg(&_i2, 1), vtxlsz, n, ibuff);
+        _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwvtpl), Arg(&__i2, 1), vtxlsz, n, ibuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -1768,7 +1768,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1793,7 +1793,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAI(_text + 127544 /* "VRTLST" */, 6, &ibuff[0], _text + 1192 /* "=" */, 1, &spaixi[*addr - 1], vtxlsz, ok);
+        _TestUtil.CHCKAI(__text + 127544 /* "VRTLST" */, 6, &ibuff[0], __text + 1192 /* "=" */, 1, &spaixi[*addr - 1], vtxlsz, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1818,7 +1818,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133896 /* "Read from second segment." */, 25);
+        _TestUtil.TCASE(__text + 133896 /* "Read from second segment." */, 25);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1837,7 +1837,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1856,7 +1856,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -1869,7 +1869,7 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            _SpiceLib.DSKI02(handle, nxtdsc, Arg(&_i1, kwnv), Arg(&_i2, 1), Arg(&_i3, 1), n, ibuff);
+            _SpiceLib.DSKI02(handle, nxtdsc, Arg(&__i1, kwnv), Arg(&__i2, 1), Arg(&__i3, 1), n, ibuff);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -1878,7 +1878,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -1897,7 +1897,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSI(_text + 127592 /* "NV2" */, 3, &ibuff[0], _text + 1192 /* "=" */, 1, nv2, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 127592 /* "NV2" */, 3, &ibuff[0], __text + 1192 /* "=" */, 1, nv2, Arg(&__i1, 0), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -1920,7 +1920,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133928 /* "Read from first segment of first file again." */, 44);
+        _TestUtil.TCASE(__text + 133928 /* "Read from first segment of first file again." */, 44);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -1939,7 +1939,7 @@ public unsafe partial class TSpiceMain
         //
         if (ok_value != 0)
         {
-            _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwnv), Arg(&_i2, 1), Arg(&_i3, 1), n, ibuff);
+            _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwnv), Arg(&__i2, 1), Arg(&__i3, 1), n, ibuff);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -1948,7 +1948,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -1967,7 +1967,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSI(_text + 126960 /* "NV" */, 2, &ibuff[0], _text + 1192 /* "=" */, 1, nv, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 126960 /* "NV" */, 2, &ibuff[0], __text + 1192 /* "=" */, 1, nv, Arg(&__i1, 0), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -1990,7 +1990,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133976 /* "Read from first segment of second file." */, 39);
+        _TestUtil.TCASE(__text + 133976 /* "Read from first segment of second file." */, 39);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2000,7 +2000,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DASOPR(_text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16, han1);
+        _SpiceLib.DASOPR(__text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16, han1);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -2009,7 +2009,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2029,7 +2029,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2048,7 +2048,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2069,7 +2069,7 @@ public unsafe partial class TSpiceMain
             // this point because this is an integer structure that
             // differs depending on which file we're reading.
             //
-            _SpiceLib.DSKI02(han1, dlads2, Arg(&_i1, kwvxpl), Arg(&_i2, 1), Arg(&_i3, ibufsz), n, ibuff);
+            _SpiceLib.DSKI02(han1, dlads2, Arg(&__i1, kwvxpl), Arg(&__i2, 1), Arg(&__i3, ibufsz), n, ibuff);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -2078,7 +2078,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2094,7 +2094,7 @@ public unsafe partial class TSpiceMain
             // array in order to get the correct index of the voxel-plate
             // list in the spatial index.
             //
-            _SpiceLib.DSKI02(han1, dlads2, Arg(&_i1, kwvxps), Arg(&_i2, 1), Arg(&_i3, 1), n, vpsiz3);
+            _SpiceLib.DSKI02(han1, dlads2, Arg(&__i1, kwvxps), Arg(&__i2, 1), Arg(&__i3, 1), n, vpsiz3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -2103,7 +2103,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2117,7 +2117,7 @@ public unsafe partial class TSpiceMain
             //
             // Get the voxel-plate list size as well.
             //
-            _SpiceLib.DSKI02(han1, dlads2, Arg(&_i1, kwvxls), Arg(&_i2, 1), Arg(&_i3, 1), n, vlsiz3);
+            _SpiceLib.DSKI02(han1, dlads2, Arg(&__i1, kwvxls), Arg(&__i2, 1), Arg(&__i3, 1), n, vlsiz3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -2126,7 +2126,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2151,7 +2151,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKAI(_text + 127432 /* "VOXLST" */, 6, &ibuff[0], _text + 1192 /* "=" */, 1, &spaxi3[*addr - 1], vlsiz3, ok);
+            _TestUtil.CHCKAI(__text + 127432 /* "VOXLST" */, 6, &ibuff[0], __text + 1192 /* "=" */, 1, &spaxi3[*addr - 1], vlsiz3, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2174,7 +2174,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133928 /* "Read from first segment of first file again." */, 44);
+        _TestUtil.TCASE(__text + 133928 /* "Read from first segment of first file again." */, 44);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2186,7 +2186,7 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            _SpiceLib.DSKI02(handle, dladsc, Arg(&_i1, kwnv), Arg(&_i2, 1), Arg(&_i3, 1), n, ibuff);
+            _SpiceLib.DSKI02(handle, dladsc, Arg(&__i1, kwnv), Arg(&__i2, 1), Arg(&__i3, 1), n, ibuff);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -2195,7 +2195,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2214,7 +2214,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSI(_text + 126960 /* "NV" */, 2, &ibuff[0], _text + 1192 /* "=" */, 1, nv, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 126960 /* "NV" */, 2, &ibuff[0], __text + 1192 /* "=" */, 1, nv, Arg(&__i1, 0), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2237,7 +2237,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 134016 /* "Check DSK descriptor" */, 20);
+        _TestUtil.TCASE(__text + 134016 /* "Check DSK descriptor" */, 20);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2247,7 +2247,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKD02(handle, dladsc, Arg(&_i1, kwdsc), Arg(&_i2, 1), Arg(&_i3, dskdsz), n, dbuff);
+        _SpiceLib.DSKD02(handle, dladsc, Arg(&__i1, kwdsc), Arg(&__i2, 1), Arg(&__i3, dskdsz), n, dbuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -2256,7 +2256,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2278,7 +2278,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127848 /* "BODYID" */, 6, Arg(&_i1, Nint(dbuff[1])), _text + 1192 /* "=" */, 1, bodyid, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 127848 /* "BODYID" */, 6, Arg(&__i1, Nint(dbuff[1])), __text + 1192 /* "=" */, 1, bodyid, Arg(&__i2, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2296,7 +2296,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127856 /* "SURFID" */, 6, Arg(&_i1, Nint(dbuff[0])), _text + 1192 /* "=" */, 1, surfid, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 127856 /* "SURFID" */, 6, Arg(&__i1, Nint(dbuff[0])), __text + 1192 /* "=" */, 1, surfid, Arg(&__i2, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2314,7 +2314,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127864 /* "FRAMID" */, 6, Arg(&_i1, Nint(dbuff[4])), _text + 1192 /* "=" */, 1, framid, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 127864 /* "FRAMID" */, 6, Arg(&__i1, Nint(dbuff[4])), __text + 1192 /* "=" */, 1, framid, Arg(&__i2, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2332,7 +2332,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127872 /* "DCLASS" */, 6, Arg(&_i1, Nint(dbuff[2])), _text + 1192 /* "=" */, 1, dclass, Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 127872 /* "DCLASS" */, 6, Arg(&__i1, Nint(dbuff[2])), __text + 1192 /* "=" */, 1, dclass, Arg(&__i2, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2350,7 +2350,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127880 /* "DTYPE" */, 5, Arg(&_i1, Nint(dbuff[3])), _text + 1192 /* "=" */, 1, Arg(&_i2, dtype), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 127880 /* "DTYPE" */, 5, Arg(&__i1, Nint(dbuff[3])), __text + 1192 /* "=" */, 1, Arg(&__i2, dtype), Arg(&__i3, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2368,116 +2368,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSI(_text + 127888 /* "CORSYS" */, 6, Arg(&_i1, Nint(dbuff[5])), _text + 1192 /* "=" */, 1, Arg(&_i2, latsys), Arg(&_i3, 0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSD(_text + 127896 /* "MNCOR1" */, 6, &dbuff[16], _text + 1192 /* "=" */, 1, mncor1, Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSD(_text + 127904 /* "MXCOR1" */, 6, &dbuff[17], _text + 1192 /* "=" */, 1, mxcor1, Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSD(_text + 127912 /* "MNCOR2" */, 6, &dbuff[18], _text + 1192 /* "=" */, 1, mncor2, Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSD(_text + 127920 /* "MXCOR2" */, 6, &dbuff[19], _text + 1192 /* "=" */, 1, mxcor2, Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSD(_text + 127928 /* "MNCOR3" */, 6, &dbuff[20], _text + 1192 /* "=" */, 1, mncor3, Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSD(_text + 127936 /* "MXCOR3" */, 6, &dbuff[21], _text + 1192 /* "=" */, 1, mxcor3, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSI(__text + 127888 /* "CORSYS" */, 6, Arg(&__i1, Nint(dbuff[5])), __text + 1192 /* "=" */, 1, Arg(&__i2, latsys), Arg(&__i3, 0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2496,7 +2387,97 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAD(_text + 127944 /* "CORPAR" */, 6, &dbuff[6], _text + 1192 /* "=" */, 1, corpar, Arg(&_i1, nsypar), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 127896 /* "MNCOR1" */, 6, &dbuff[16], __text + 1192 /* "=" */, 1, mncor1, Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSD(__text + 127904 /* "MXCOR1" */, 6, &dbuff[17], __text + 1192 /* "=" */, 1, mxcor1, Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSD(__text + 127912 /* "MNCOR2" */, 6, &dbuff[18], __text + 1192 /* "=" */, 1, mncor2, Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSD(__text + 127920 /* "MXCOR2" */, 6, &dbuff[19], __text + 1192 /* "=" */, 1, mxcor2, Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSD(__text + 127928 /* "MNCOR3" */, 6, &dbuff[20], __text + 1192 /* "=" */, 1, mncor3, Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSD(__text + 127936 /* "MXCOR3" */, 6, &dbuff[21], __text + 1192 /* "=" */, 1, mxcor3, Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2515,66 +2496,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSD(_text + 127952 /* "FIRST" */, 5, &dbuff[22], _text + 1192 /* "=" */, 1, first, Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKSD(_text + 127960 /* "LAST" */, 4, &dbuff[23], _text + 1192 /* "=" */, 1, last, Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.TCASE(_text + 134040 /* "Check vertex bounds" */, 19);
-        a_value = *a;
-        c_value = *c;
-        delta_value = *delta;
-        mxcor1_value = *mxcor1;
-        corix_value = *corix;
-        i_value = *i;
-        k_value = *k;
-        w_value = *w;
-
-        _SpiceLib.DSKD02(handle, dladsc, Arg(&_i1, kwvtbd), Arg(&_i2, 1), Arg(&_i3, 6), n, dbuff);
-        *a = a_value;
-        *c = c_value;
-        *delta = delta_value;
-        *mxcor1 = mxcor1_value;
-        *corix = corix_value;
-        *i = i_value;
-        *k = k_value;
-        *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKAD(__text + 127944 /* "CORPAR" */, 6, &dbuff[6], __text + 1192 /* "=" */, 1, corpar, Arg(&__i1, nsypar), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2593,7 +2515,25 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAD(_text + 128000 /* "VTXBDS" */, 6, dbuff, _text + 1192 /* "=" */, 1, &spaixd[0], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 127952 /* "FIRST" */, 5, &dbuff[22], __text + 1192 /* "=" */, 1, first, Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSD(__text + 127960 /* "LAST" */, 4, &dbuff[23], __text + 1192 /* "=" */, 1, last, Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2615,7 +2555,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 134064 /* "Check voxel origin" */, 18);
+        _TestUtil.TCASE(__text + 134040 /* "Check vertex bounds" */, 19);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2625,7 +2565,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKD02(handle, dladsc, Arg(&_i1, kwvxor), Arg(&_i2, 1), Arg(&_i3, 3), n, dbuff);
+        _SpiceLib.DSKD02(handle, dladsc, Arg(&__i1, kwvtbd), Arg(&__i2, 1), Arg(&__i3, 6), n, dbuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -2634,7 +2574,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2653,7 +2593,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKAD(_text + 128040 /* "VOXORI" */, 6, dbuff, _text + 1192 /* "=" */, 1, &spaixd[6], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 128000 /* "VTXBDS" */, 6, dbuff, __text + 1192 /* "=" */, 1, &spaixd[0], Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2675,7 +2615,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 134088 /* "Check voxel size" */, 16);
+        _TestUtil.TCASE(__text + 134064 /* "Check voxel origin" */, 18);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2685,7 +2625,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKD02(handle, dladsc, Arg(&_i1, kwvxsz), Arg(&_i2, 1), Arg(&_i3, 1), n, dbuff);
+        _SpiceLib.DSKD02(handle, dladsc, Arg(&__i1, kwvxor), Arg(&__i2, 1), Arg(&__i3, 3), n, dbuff);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -2694,7 +2634,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2713,7 +2653,67 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSD(_text + 128080 /* "VOXSIZ" */, 6, dbuff, _text + 1192 /* "=" */, 1, &spaixd[9], Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 128040 /* "VOXORI" */, 6, dbuff, __text + 1192 /* "=" */, 1, &spaixd[6], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.TCASE(__text + 134088 /* "Check voxel size" */, 16);
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+
+        _SpiceLib.DSKD02(handle, dladsc, Arg(&__i1, kwvxsz), Arg(&__i2, 1), Arg(&__i3, 1), n, dbuff);
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        a_value = *a;
+        c_value = *c;
+        delta_value = *delta;
+        mxcor1_value = *mxcor1;
+        corix_value = *corix;
+        i_value = *i;
+        k_value = *k;
+        w_value = *w;
+
+        *a = a_value;
+        *c = c_value;
+        *delta = delta_value;
+        *mxcor1 = mxcor1_value;
+        *corix = corix_value;
+        *i = i_value;
+        *k = k_value;
+        *w = w_value;
+        _TestUtil.CHCKSD(__text + 128080 /* "VOXSIZ" */, 6, dbuff, __text + 1192 /* "=" */, 1, &spaixd[9], Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2738,7 +2738,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133896 /* "Read from second segment." */, 25);
+        _TestUtil.TCASE(__text + 133896 /* "Read from second segment." */, 25);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2757,7 +2757,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2776,7 +2776,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2789,7 +2789,7 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            _SpiceLib.DSKD02(handle, nxtdsc, Arg(&_i1, kwvxsz), Arg(&_i2, 1), Arg(&_i3, 1), n, dbuff);
+            _SpiceLib.DSKD02(handle, nxtdsc, Arg(&__i1, kwvxsz), Arg(&__i2, 1), Arg(&__i3, 1), n, dbuff);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -2798,7 +2798,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2817,7 +2817,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 128080 /* "VOXSIZ" */, 6, &dbuff[0], _text + 1192 /* "=" */, 1, &spaxd2[9], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 128080 /* "VOXSIZ" */, 6, &dbuff[0], __text + 1192 /* "=" */, 1, &spaxd2[9], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2840,7 +2840,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 128128 /* "DSKD02: read from first segment of second file." */, 47);
+        _TestUtil.TCASE(__text + 128128 /* "DSKD02: read from first segment of second file." */, 47);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2858,7 +2858,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -2871,7 +2871,7 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            _SpiceLib.DSKD02(han1, dlads2, Arg(&_i1, kwvxsz), Arg(&_i2, 1), Arg(&_i3, 1), n, dbuff);
+            _SpiceLib.DSKD02(han1, dlads2, Arg(&__i1, kwvxsz), Arg(&__i2, 1), Arg(&__i3, 1), n, dbuff);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -2880,7 +2880,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2899,7 +2899,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 128080 /* "VOXSIZ" */, 6, &dbuff[0], _text + 1192 /* "=" */, 1, &spaxd3[9], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 128080 /* "VOXSIZ" */, 6, &dbuff[0], __text + 1192 /* "=" */, 1, &spaxd3[9], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2922,7 +2922,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 133928 /* "Read from first segment of first file again." */, 44);
+        _TestUtil.TCASE(__text + 133928 /* "Read from first segment of first file again." */, 44);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -2934,7 +2934,7 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            _SpiceLib.DSKD02(handle, dladsc, Arg(&_i1, kwvxsz), Arg(&_i2, 1), Arg(&_i3, 1), n, dbuff);
+            _SpiceLib.DSKD02(handle, dladsc, Arg(&__i1, kwvxsz), Arg(&__i2, 1), Arg(&__i3, 1), n, dbuff);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -2943,7 +2943,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2962,7 +2962,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 128080 /* "VOXSIZ" */, 6, &dbuff[0], _text + 1192 /* "=" */, 1, &spaixd[9], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 128080 /* "VOXSIZ" */, 6, &dbuff[0], __text + 1192 /* "=" */, 1, &spaixd[9], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -2994,7 +2994,7 @@ public unsafe partial class TSpiceMain
             if (corix_value == 1)
             {
                 *corsys = latsys;
-                _SpiceLib.CLEARD(Arg(&_i1, 3), corpar);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), corpar);
             }
             else
             {
@@ -3015,7 +3015,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134112 /* "Create a segment with longitude bounds slightly beyond -pi:pi." */, 62);
+            _TestUtil.TCASE(__text + 134112 /* "Create a segment with longitude bounds slightly beyond -pi:pi." */, 62);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -3028,9 +3028,9 @@ public unsafe partial class TSpiceMain
             //
             // Prepare to write a normal one-segment file.
             //
-            if (_SpiceLib.EXISTS(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16))
+            if (_SpiceLib.EXISTS(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16))
             {
-                _SpiceLib.DELFIL(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16);
+                _SpiceLib.DELFIL(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16);
                 *a = a_value;
                 *c = c_value;
                 *delta = delta_value;
@@ -3039,7 +3039,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -3066,7 +3066,7 @@ public unsafe partial class TSpiceMain
 
             *a = a_value;
             *c = c_value;
-            _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv, vrtces, np, plates);
+            _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv, vrtces, np, plates);
             a_value = *a;
             c_value = *c;
             *a = a_value;
@@ -3077,7 +3077,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3112,7 +3112,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Create a spatial index that includes a vertex-plate mapping.
                 //
-                _SpiceLib.DSKMI2(nv, vrtces, np, plates, finscl, corscl, Arg(&_i1, worksz), vpsize, vlsize, Arg(&_i2, 1), spxisz, (int*)work, spaixd, spaixi);
+                _SpiceLib.DSKMI2(nv, vrtces, np, plates, finscl, corscl, Arg(&__i1, worksz), vpsize, vlsize, Arg(&__i2, 1), spxisz, (int*)work, spaixd, spaixi);
                 *a = a_value;
                 *c = c_value;
                 *delta = delta_value;
@@ -3121,7 +3121,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -3138,7 +3138,7 @@ public unsafe partial class TSpiceMain
             //
             if (ok_value != 0)
             {
-                _SpiceLib.DSKRB2(nv, vrtces, np, plates, Arg(&_i1, latsys), corpar, mncor3, mxcor3);
+                _SpiceLib.DSKRB2(nv, vrtces, np, plates, Arg(&__i1, latsys), corpar, mncor3, mxcor3);
                 *a = a_value;
                 *c = c_value;
                 *delta = delta_value;
@@ -3147,7 +3147,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -3172,12 +3172,12 @@ public unsafe partial class TSpiceMain
             *first = -(_SpiceLib.JYEAR() * 100);
             *last = _SpiceLib.JYEAR() * 100;
 
-            _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+            _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
             *dclass = 2;
             *bodyid = 499;
             *surfid = 1;
-            Assign(frame, 32, _text + 126888 /* "IAU_MARS" */, 8);
+            Assign(frame, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
             _SpiceLib.NAMFRM(frame, 32, framid);
             *a = a_value;
@@ -3188,7 +3188,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3202,7 +3202,7 @@ public unsafe partial class TSpiceMain
             //
             // Write the file.
             //
-            _SpiceLib.DSKOPN(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, _text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, Arg(&_i1, 0), han3);
+            _SpiceLib.DSKOPN(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, __text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, Arg(&__i1, 0), han3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -3211,7 +3211,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3225,7 +3225,7 @@ public unsafe partial class TSpiceMain
             if (ok_value != 0)
             {
                 *mxcor1 = mxcor1_value;
-                _SpiceLib.DSKW02(han3, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+                _SpiceLib.DSKW02(han3, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
                 mxcor1_value = *mxcor1;
                 *a = a_value;
                 *c = c_value;
@@ -3235,7 +3235,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -3250,7 +3250,7 @@ public unsafe partial class TSpiceMain
             //
             // Close the file.
             //
-            _SpiceLib.DSKCLS(han3, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han3, Arg(&__i1, 1));
 
             *a = a_value;
             *c = c_value;
@@ -3260,7 +3260,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3275,7 +3275,7 @@ public unsafe partial class TSpiceMain
             // Examine the longitude bounds in the DSK descriptor of the
             // file's first and only segment.
             //
-            _SpiceLib.DASOPR(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
+            _SpiceLib.DASOPR(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -3284,7 +3284,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3304,7 +3304,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3323,7 +3323,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSL(_text + 132408 /* "DLABFS found" */, 12, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 132408 /* "DLABFS found" */, 12, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3343,7 +3343,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3371,7 +3371,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, mncor1, tol, ok);
+            _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, mncor1, tol, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3396,7 +3396,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, x, tol, ok);
+            _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, x, tol, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3419,7 +3419,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3441,7 +3441,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134216 /* "Create a segment with the lower longitude bound slightly beyond -2*pi." */, 70);
+            _TestUtil.TCASE(__text + 134216 /* "Create a segment with the lower longitude bound slightly beyond -2*pi." */, 70);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -3462,9 +3462,9 @@ public unsafe partial class TSpiceMain
             //
             // Prepare to write a normal one-segment file.
             //
-            if (_SpiceLib.EXISTS(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16))
+            if (_SpiceLib.EXISTS(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16))
             {
-                _SpiceLib.DELFIL(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16);
+                _SpiceLib.DELFIL(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16);
                 *a = a_value;
                 *c = c_value;
                 *delta = delta_value;
@@ -3473,7 +3473,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -3485,7 +3485,7 @@ public unsafe partial class TSpiceMain
                 w_value = *w;
             }
 
-            _SpiceLib.DSKOPN(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, _text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, Arg(&_i1, 0), han3);
+            _SpiceLib.DSKOPN(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, __text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, Arg(&__i1, 0), han3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -3494,7 +3494,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3512,7 +3512,7 @@ public unsafe partial class TSpiceMain
                 //
 
                 *mxcor1 = mxcor1_value;
-                _SpiceLib.DSKW02(han3, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+                _SpiceLib.DSKW02(han3, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
                 mxcor1_value = *mxcor1;
                 *a = a_value;
                 *c = c_value;
@@ -3522,7 +3522,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -3537,7 +3537,7 @@ public unsafe partial class TSpiceMain
             //
             // Close the file.
             //
-            _SpiceLib.DSKCLS(han3, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han3, Arg(&__i1, 1));
 
             *a = a_value;
             *c = c_value;
@@ -3547,7 +3547,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3562,7 +3562,7 @@ public unsafe partial class TSpiceMain
             // Examine the longitude bounds in the DSK descriptor of the
             // file's first segment.
             //
-            _SpiceLib.DASOPR(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
+            _SpiceLib.DASOPR(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -3571,7 +3571,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3591,7 +3591,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3610,7 +3610,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSL(_text + 132408 /* "DLABFS found" */, 12, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 132408 /* "DLABFS found" */, 12, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3630,7 +3630,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3662,7 +3662,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -(2 * _SpiceLib.PI())), tol, ok);
+            _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -(2 * _SpiceLib.PI())), tol, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3681,7 +3681,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, mxcor1, tol, ok);
+            _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, mxcor1, tol, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3704,7 +3704,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3726,7 +3726,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134288 /* "Create a segment with the upper longitude bound slightly beyond 2*pi." */, 69);
+            _TestUtil.TCASE(__text + 134288 /* "Create a segment with the upper longitude bound slightly beyond 2*pi." */, 69);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -3744,7 +3744,7 @@ public unsafe partial class TSpiceMain
             //
             // Prepare to write to an existing file.
             //
-            _SpiceLib.DASOPW(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
+            _SpiceLib.DASOPW(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -3753,7 +3753,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3771,7 +3771,7 @@ public unsafe partial class TSpiceMain
                 //
 
                 *mxcor1 = mxcor1_value;
-                _SpiceLib.DSKW02(han3, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+                _SpiceLib.DSKW02(han3, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
                 mxcor1_value = *mxcor1;
                 *a = a_value;
                 *c = c_value;
@@ -3781,7 +3781,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -3796,7 +3796,7 @@ public unsafe partial class TSpiceMain
             //
             // Close the file.
             //
-            _SpiceLib.DSKCLS(han3, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han3, Arg(&__i1, 1));
 
             *a = a_value;
             *c = c_value;
@@ -3806,7 +3806,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3821,7 +3821,7 @@ public unsafe partial class TSpiceMain
             // Examine the longitude bounds in the DSK descriptor of the
             // file's second segment.
             //
-            _SpiceLib.DASOPR(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
+            _SpiceLib.DASOPR(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16, han3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -3830,7 +3830,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3850,7 +3850,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3869,7 +3869,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSL(_text + 132408 /* "DLABFS found" */, 12, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 132408 /* "DLABFS found" */, 12, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3889,7 +3889,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3908,7 +3908,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSL(_text + 134360 /* "DLAFNS found" */, 12, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 134360 /* "DLAFNS found" */, 12, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3919,7 +3919,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.MOVEI(nxtdsc, Arg(&_i1, dladsz), dladsc);
+            _SpiceLib.MOVEI(nxtdsc, Arg(&__i1, dladsz), dladsc);
 
             _SpiceLib.DSKGD(han3, dladsc, dskdsc);
             *a = a_value;
@@ -3930,7 +3930,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3962,7 +3962,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, mncor1, tol, ok);
+            _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, mncor1, tol, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -3981,7 +3981,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 2 * _SpiceLib.PI()), tol, ok);
+            _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 2 * _SpiceLib.PI()), tol, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4004,7 +4004,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4042,7 +4042,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 134376 /* "DSKW02 error: frame cannot be mapped to ID code." */, 48);
+        _TestUtil.TCASE(__text + 134376 /* "DSKW02 error: frame cannot be mapped to ID code." */, 48);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -4055,9 +4055,9 @@ public unsafe partial class TSpiceMain
         //
         // Prepare to write a normal one-segment file.
         //
-        if (_SpiceLib.EXISTS(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16))
+        if (_SpiceLib.EXISTS(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4066,7 +4066,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4093,7 +4093,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv, vrtces, np, plates);
+        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv, vrtces, np, plates);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -4104,7 +4104,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4139,7 +4139,7 @@ public unsafe partial class TSpiceMain
             //
             // Create a spatial index that includes a vertex-plate mapping.
             //
-            _SpiceLib.DSKMI2(nv, vrtces, np, plates, finscl, corscl, Arg(&_i1, worksz), vpsize, vlsize, Arg(&_i2, 1), spxisz, (int*)work, spaixd, spaixi);
+            _SpiceLib.DSKMI2(nv, vrtces, np, plates, finscl, corscl, Arg(&__i1, worksz), vpsize, vlsize, Arg(&__i2, 1), spxisz, (int*)work, spaixd, spaixi);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4148,7 +4148,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4165,7 +4165,7 @@ public unsafe partial class TSpiceMain
         //
         if (ok_value != 0)
         {
-            _SpiceLib.DSKRB2(nv, vrtces, np, plates, Arg(&_i1, latsys), corpar, mncor3, mxcor3);
+            _SpiceLib.DSKRB2(nv, vrtces, np, plates, Arg(&__i1, latsys), corpar, mncor3, mxcor3);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4174,7 +4174,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4197,12 +4197,12 @@ public unsafe partial class TSpiceMain
         *first = -(_SpiceLib.JYEAR() * 100);
         *last = _SpiceLib.JYEAR() * 100;
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *dclass = 2;
         *bodyid = 499;
         *surfid = 1;
-        Assign(frame, 32, _text + 134456 /* "IAU_XXX" */, 7);
+        Assign(frame, 32, __text + 134456 /* "IAU_XXX" */, 7);
 
         _SpiceLib.NAMFRM(frame, 32, framid);
         *a = a_value;
@@ -4213,7 +4213,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4227,7 +4227,7 @@ public unsafe partial class TSpiceMain
         //
         // Write the file.
         //
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -4236,7 +4236,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4250,7 +4250,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -4260,7 +4260,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134464 /* "SPICE(FRAMEIDNOTFOUND)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134464 /* "SPICE(FRAMEIDNOTFOUND)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4272,7 +4272,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -4281,7 +4281,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4292,7 +4292,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -4301,7 +4301,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4315,7 +4315,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the frame name.
         //
-        Assign(frame, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frame, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
         //
         // --- Case --------------------------------------------------------
@@ -4328,7 +4328,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 134488 /* "DSKW02 error: time bounds are out of order." */, 43);
+        _TestUtil.TCASE(__text + 134488 /* "DSKW02 error: time bounds are out of order." */, 43);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -4338,7 +4338,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -4347,7 +4347,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4361,7 +4361,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, last, first, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, last, first, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -4371,7 +4371,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4383,7 +4383,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -4392,7 +4392,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4403,7 +4403,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -4412,7 +4412,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -4437,7 +4437,7 @@ public unsafe partial class TSpiceMain
             if (corix_value == 1)
             {
                 *corsys = latsys;
-                _SpiceLib.CLEARD(Arg(&_i1, 3), corpar);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), corpar);
             }
             else
             {
@@ -4457,7 +4457,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134536 /* "DSKW02 error: longitude bounds out of bounds." */, 45);
+            _TestUtil.TCASE(__text + 134536 /* "DSKW02 error: longitude bounds out of bounds." */, 45);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -4469,7 +4469,7 @@ public unsafe partial class TSpiceMain
 
             *mncor1 = -_SpiceLib.TWOPI() - 2 * angmrg;
 
-            _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+            _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4478,7 +4478,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4502,7 +4502,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -4528,7 +4528,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4539,7 +4539,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4548,7 +4548,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4559,7 +4559,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4568,7 +4568,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4596,7 +4596,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134584 /* "DSKW02 error: maximum longitude bound exceeds minimum longitude by an excessive amount." */, 87);
+            _TestUtil.TCASE(__text + 134584 /* "DSKW02 error: maximum longitude bound exceeds minimum longitude by an excessive amount." */, 87);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -4609,7 +4609,7 @@ public unsafe partial class TSpiceMain
             *mncor1 = -_SpiceLib.PI();
             mxcor1_value = _SpiceLib.PI() + 2 * angmrg;
 
-            _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+            _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4618,7 +4618,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4642,7 +4642,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134672 /* "SPICE(INVALIDLONEXTENT)" */, 23, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134672 /* "SPICE(INVALIDLONEXTENT)" */, 23, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -4654,7 +4654,7 @@ public unsafe partial class TSpiceMain
                 w_value = *w;
             }
 
-            _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4663,7 +4663,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4674,7 +4674,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4683,7 +4683,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4705,7 +4705,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134696 /* "DSKW02 error: minimum longitude bound exceeds maximum longitude by an excessive amount." */, 87);
+            _TestUtil.TCASE(__text + 134696 /* "DSKW02 error: minimum longitude bound exceeds maximum longitude by an excessive amount." */, 87);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -4724,7 +4724,7 @@ public unsafe partial class TSpiceMain
             *mncor1 = _SpiceLib.PI();
             mxcor1_value = -_SpiceLib.PI() - 2 * angmrg;
 
-            _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+            _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4733,7 +4733,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4757,7 +4757,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134672 /* "SPICE(INVALIDLONEXTENT)" */, 23, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134672 /* "SPICE(INVALIDLONEXTENT)" */, 23, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -4769,7 +4769,7 @@ public unsafe partial class TSpiceMain
                 w_value = *w;
             }
 
-            _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4778,7 +4778,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4789,7 +4789,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4798,7 +4798,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4826,7 +4826,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134784 /* "DSKW02 error: latitude bounds out of range." */, 43);
+            _TestUtil.TCASE(__text + 134784 /* "DSKW02 error: latitude bounds out of range." */, 43);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -4836,7 +4836,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+            _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4845,7 +4845,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4874,7 +4874,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -4902,7 +4902,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -4930,7 +4930,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -4958,7 +4958,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -4970,7 +4970,7 @@ public unsafe partial class TSpiceMain
                 w_value = *w;
             }
 
-            _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4979,7 +4979,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -4990,7 +4990,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -4999,7 +4999,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5021,7 +5021,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.TCASE(_text + 134832 /* "DSKW02 error: latitude bounds out of order." */, 43);
+            _TestUtil.TCASE(__text + 134832 /* "DSKW02 error: latitude bounds out of order." */, 43);
             a_value = *a;
             c_value = *c;
             delta_value = *delta;
@@ -5034,7 +5034,7 @@ public unsafe partial class TSpiceMain
             *mncor2 = _SpiceLib.PI() / 4;
             *mxcor2 = -(_SpiceLib.PI() / 4);
 
-            _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+            _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -5043,7 +5043,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5067,7 +5067,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -5079,7 +5079,7 @@ public unsafe partial class TSpiceMain
                 w_value = *w;
             }
 
-            _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+            _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -5088,7 +5088,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5099,7 +5099,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
             w_value = *w;
 
-            _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -5108,7 +5108,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5142,7 +5142,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 134880 /* "DSKW02 error: radius bounds out of range." */, 41);
+        _TestUtil.TCASE(__text + 134880 /* "DSKW02 error: radius bounds out of range." */, 41);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -5156,7 +5156,7 @@ public unsafe partial class TSpiceMain
 
         *mncor3 = -1E-16;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5165,7 +5165,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5189,7 +5189,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5217,7 +5217,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5241,7 +5241,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5252,7 +5252,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5261,7 +5261,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5272,7 +5272,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5281,7 +5281,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5308,7 +5308,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 134928 /* "DSKW02 error: longitude bounds are equal." */, 41);
+        _TestUtil.TCASE(__text + 134928 /* "DSKW02 error: longitude bounds are equal." */, 41);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -5318,7 +5318,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5327,7 +5327,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5340,7 +5340,7 @@ public unsafe partial class TSpiceMain
 
         if (ok_value != 0)
         {
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mncor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mncor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -5349,7 +5349,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5361,7 +5361,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5370,7 +5370,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5381,7 +5381,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5390,7 +5390,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5412,7 +5412,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135000 /* "DSKW02 error: radius bounds out of order." */, 41);
+        _TestUtil.TCASE(__text + 135000 /* "DSKW02 error: radius bounds out of order." */, 41);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -5425,7 +5425,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 10000.0;
         *mxcor3 = 1000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5434,7 +5434,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5448,7 +5448,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -5458,7 +5458,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5470,7 +5470,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5479,7 +5479,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5490,7 +5490,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5499,7 +5499,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5524,7 +5524,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135048 /* "DSKW02 error: radius bounds are equal." */, 38);
+        _TestUtil.TCASE(__text + 135048 /* "DSKW02 error: radius bounds are equal." */, 38);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -5537,7 +5537,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 10000.0;
         *mxcor3 = *mncor3;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5546,7 +5546,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5560,7 +5560,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -5570,7 +5570,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5582,7 +5582,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5591,7 +5591,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5602,7 +5602,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5611,7 +5611,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5636,7 +5636,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135088 /* "DSKW02 error: altitude bounds out of order." */, 43);
+        _TestUtil.TCASE(__text + 135088 /* "DSKW02 error: altitude bounds out of order." */, 43);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -5656,7 +5656,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 10.0;
         *mxcor3 = -10.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5665,7 +5665,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5679,7 +5679,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -5689,7 +5689,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5701,7 +5701,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5710,7 +5710,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5721,7 +5721,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5730,7 +5730,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5755,7 +5755,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135136 /* "DSKW02 error: altitude bounds are equal." */, 40);
+        _TestUtil.TCASE(__text + 135136 /* "DSKW02 error: altitude bounds are equal." */, 40);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -5775,7 +5775,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 10.0;
         *mxcor3 = *mncor3;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5784,7 +5784,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5798,7 +5798,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -5808,7 +5808,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5820,7 +5820,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5829,7 +5829,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5840,7 +5840,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5849,7 +5849,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5874,7 +5874,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135184 /* "DSKW02 error: lower altitude bound less than or equal to min{ -a**2/b, -b**2/a }. Oblate case." */, 94);
+        _TestUtil.TCASE(__text + 135184 /* "DSKW02 error: lower altitude bound less than or equal to min{ -a**2/b, -b**2/a }. Oblate case." */, 94);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -5895,7 +5895,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = *altlim - 1E-06;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5904,7 +5904,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5918,7 +5918,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -5928,7 +5928,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 135280 /* "SPICE(DEGENERATESURFACE)" */, 24, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 135280 /* "SPICE(DEGENERATESURFACE)" */, 24, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -5940,7 +5940,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5949,7 +5949,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5960,7 +5960,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -5969,7 +5969,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -5994,7 +5994,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135312 /* "DSKW02 error: lower altitude bound less than or equal to min{ -a**2/b, -b**2/a }. Prolate case." */, 95);
+        _TestUtil.TCASE(__text + 135312 /* "DSKW02 error: lower altitude bound less than or equal to min{ -a**2/b, -b**2/a }. Prolate case." */, 95);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6015,7 +6015,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = *altlim - 1E-06;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6024,7 +6024,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6038,7 +6038,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6048,7 +6048,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 135280 /* "SPICE(DEGENERATESURFACE)" */, 24, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 135280 /* "SPICE(DEGENERATESURFACE)" */, 24, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6060,7 +6060,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6069,7 +6069,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6080,7 +6080,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6089,7 +6089,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6114,7 +6114,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135408 /* "DSKW02 error: invalid equatorial radius." */, 40);
+        _TestUtil.TCASE(__text + 135408 /* "DSKW02 error: invalid equatorial radius." */, 40);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6133,7 +6133,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = -10.0;
         *mxcor3 = 10.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6142,7 +6142,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6156,7 +6156,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6166,7 +6166,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6182,7 +6182,7 @@ public unsafe partial class TSpiceMain
         corpar[0] = *re;
 
         *mxcor1 = mxcor1_value;
-        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
         mxcor1_value = *mxcor1;
         *a = a_value;
         *c = c_value;
@@ -6192,7 +6192,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6203,7 +6203,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6212,7 +6212,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6223,7 +6223,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6232,7 +6232,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6257,7 +6257,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135456 /* "DSKW02 error: invalid flattening coefficient." */, 45);
+        _TestUtil.TCASE(__text + 135456 /* "DSKW02 error: invalid flattening coefficient." */, 45);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6276,7 +6276,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = -10.0;
         *mxcor3 = 10.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6285,7 +6285,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6299,7 +6299,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, pdtsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6309,7 +6309,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6321,7 +6321,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6330,7 +6330,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6341,7 +6341,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6350,7 +6350,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6375,7 +6375,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135504 /* "DSKW02 error: bounds are equal. Rectangular coordinate case." */, 60);
+        _TestUtil.TCASE(__text + 135504 /* "DSKW02 error: bounds are equal. Rectangular coordinate case." */, 60);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6394,7 +6394,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = -30.0;
         *mxcor3 = 30.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6403,7 +6403,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6419,7 +6419,7 @@ public unsafe partial class TSpiceMain
             //
             // Set X bounds equal.
             //
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, recsys), corpar, mncor1, mncor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, recsys), corpar, mncor1, mncor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             *a = a_value;
             *c = c_value;
             *delta = delta_value;
@@ -6428,7 +6428,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6444,7 +6444,7 @@ public unsafe partial class TSpiceMain
         // Set Y bounds equal.
         //
         *mxcor1 = mxcor1_value;
-        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, recsys), corpar, mncor1, mxcor1, mxcor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, recsys), corpar, mncor1, mxcor1, mxcor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
         mxcor1_value = *mxcor1;
         *a = a_value;
         *c = c_value;
@@ -6454,7 +6454,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6469,7 +6469,7 @@ public unsafe partial class TSpiceMain
         // Set Z bounds equal.
         //
         *mxcor1 = mxcor1_value;
-        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, recsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mncor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, recsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mncor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
         mxcor1_value = *mxcor1;
         *a = a_value;
         *c = c_value;
@@ -6479,7 +6479,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6490,7 +6490,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6499,7 +6499,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6510,7 +6510,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6519,7 +6519,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6541,7 +6541,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135568 /* "DSKW02 error: bad coordinate system." */, 36);
+        _TestUtil.TCASE(__text + 135568 /* "DSKW02 error: bad coordinate system." */, 36);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6551,7 +6551,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6560,7 +6560,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6586,7 +6586,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6598,7 +6598,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6607,7 +6607,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6618,7 +6618,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6627,7 +6627,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6649,7 +6649,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135608 /* "DSKW02 error: bad vertex index within plate." */, 44);
+        _TestUtil.TCASE(__text + 135608 /* "DSKW02 error: bad vertex index within plate." */, 44);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6666,7 +6666,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6675,7 +6675,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6699,7 +6699,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6709,7 +6709,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 135656 /* "SPICE(BADVERTEXINDEX)" */, 21, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 135656 /* "SPICE(BADVERTEXINDEX)" */, 21, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6726,7 +6726,7 @@ public unsafe partial class TSpiceMain
         //
         plates[*j - 1] = k_value;
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6735,7 +6735,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6746,7 +6746,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6755,7 +6755,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6777,7 +6777,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135680 /* "DSKW02 error: bad vertex count." */, 31);
+        _TestUtil.TCASE(__text + 135680 /* "DSKW02 error: bad vertex count." */, 31);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6794,7 +6794,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6803,7 +6803,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6817,7 +6817,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, Arg(&_i2, 0), vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, Arg(&__i2, 0), vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6827,7 +6827,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6839,7 +6839,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, Arg(&_i2, -1), vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, Arg(&__i2, -1), vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6849,7 +6849,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6861,7 +6861,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, Arg(&_i2, maxvrt + 1), vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, Arg(&__i2, maxvrt + 1), vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6871,7 +6871,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6883,7 +6883,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6892,7 +6892,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6903,7 +6903,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6912,7 +6912,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6934,7 +6934,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135712 /* "DSKW02 error: bad plate count" */, 29);
+        _TestUtil.TCASE(__text + 135712 /* "DSKW02 error: bad plate count" */, 29);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -6951,7 +6951,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -6960,7 +6960,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -6974,7 +6974,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, Arg(&_i2, 0), plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, Arg(&__i2, 0), plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -6984,7 +6984,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -6996,7 +6996,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, Arg(&_i2, -1), plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, Arg(&__i2, -1), plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7006,7 +7006,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7018,7 +7018,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, Arg(&_i2, maxplt + 1), plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, Arg(&__i2, maxplt + 1), plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7028,7 +7028,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7040,7 +7040,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7049,7 +7049,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7060,7 +7060,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7069,7 +7069,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7091,7 +7091,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135744 /* "DSKW02 error: bad voxel grid extents." */, 37);
+        _TestUtil.TCASE(__text + 135744 /* "DSKW02 error: bad voxel grid extents." */, 37);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -7108,7 +7108,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7117,7 +7117,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7140,7 +7140,7 @@ public unsafe partial class TSpiceMain
                 spaixi[i_value - 1] = 0;
 
                 *mxcor1 = mxcor1_value;
-                _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+                _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
                 mxcor1_value = *mxcor1;
                 *a = a_value;
                 *c = c_value;
@@ -7150,7 +7150,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -7164,7 +7164,7 @@ public unsafe partial class TSpiceMain
                 spaixi[i_value - 1] = maxvox + 1;
 
                 *mxcor1 = mxcor1_value;
-                _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+                _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
                 mxcor1_value = *mxcor1;
                 *a = a_value;
                 *c = c_value;
@@ -7174,7 +7174,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *k = k_value;
                 *w = w_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
                 ok_value = *ok;
                 a_value = *a;
                 c_value = *c;
@@ -7192,7 +7192,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7201,7 +7201,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7212,7 +7212,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7221,7 +7221,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7243,7 +7243,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135784 /* "DSKW02 error: fine voxel count too large." */, 41);
+        _TestUtil.TCASE(__text + 135784 /* "DSKW02 error: fine voxel count too large." */, 41);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -7260,7 +7260,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7269,7 +7269,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7285,14 +7285,14 @@ public unsafe partial class TSpiceMain
         //
         if (ok_value != 0)
         {
-            _SpiceLib.MOVEI(spaixi, Arg(&_i1, 3), ibuff);
+            _SpiceLib.MOVEI(spaixi, Arg(&__i1, 3), ibuff);
 
             spaixi[0] = 100000;
             spaixi[1] = 1000000;
             spaixi[2] = 1;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7302,7 +7302,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7314,7 +7314,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7323,7 +7323,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7334,7 +7334,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7343,7 +7343,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7357,7 +7357,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the voxel grid extents.
         //
-        _SpiceLib.MOVEI(ibuff, Arg(&_i1, 3), spaixi);
+        _SpiceLib.MOVEI(ibuff, Arg(&__i1, 3), spaixi);
 
         //
         // --- Case --------------------------------------------------------
@@ -7370,7 +7370,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135832 /* "DSKW02 error: coarse voxel scale out of range." */, 46);
+        _TestUtil.TCASE(__text + 135832 /* "DSKW02 error: coarse voxel scale out of range." */, 46);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -7387,7 +7387,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7396,7 +7396,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7417,7 +7417,7 @@ public unsafe partial class TSpiceMain
             //
             w_value = spaixi[3];
 
-            _SpiceLib.MOVEI(spaixi, Arg(&_i1, 3), ibuff);
+            _SpiceLib.MOVEI(spaixi, Arg(&__i1, 3), ibuff);
 
             spaixi[3] = 2;
 
@@ -7426,7 +7426,7 @@ public unsafe partial class TSpiceMain
             spaixi[2] = 100;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7436,7 +7436,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7450,7 +7450,7 @@ public unsafe partial class TSpiceMain
             spaixi[3] = 0;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7460,7 +7460,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7474,7 +7474,7 @@ public unsafe partial class TSpiceMain
             spaixi[3] = -1;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7484,7 +7484,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7502,7 +7502,7 @@ public unsafe partial class TSpiceMain
             spaixi[3] = 101;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7512,7 +7512,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7524,7 +7524,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7533,7 +7533,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7544,7 +7544,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7553,7 +7553,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7567,7 +7567,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the voxel grid extents and the coarse scale.
         //
-        _SpiceLib.MOVEI(ibuff, Arg(&_i1, 3), spaixi);
+        _SpiceLib.MOVEI(ibuff, Arg(&__i1, 3), spaixi);
 
         spaixi[3] = w_value;
 
@@ -7582,7 +7582,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 135880 /* "DSKW02 error: cube of coarse voxel scale does not evenly divide fine voxel count." */, 81);
+        _TestUtil.TCASE(__text + 135880 /* "DSKW02 error: cube of coarse voxel scale does not evenly divide fine voxel count." */, 81);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -7599,7 +7599,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7608,7 +7608,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7629,7 +7629,7 @@ public unsafe partial class TSpiceMain
             //
             w_value = spaixi[3];
 
-            _SpiceLib.MOVEI(spaixi, Arg(&_i1, 3), ibuff);
+            _SpiceLib.MOVEI(spaixi, Arg(&__i1, 3), ibuff);
 
             spaixi[3] = 3;
 
@@ -7638,7 +7638,7 @@ public unsafe partial class TSpiceMain
             spaixi[2] = 10;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7648,7 +7648,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 135968 /* "SPICE(INCOMPATIBLESCALE)" */, 24, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 135968 /* "SPICE(INCOMPATIBLESCALE)" */, 24, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7660,7 +7660,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7669,7 +7669,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7680,7 +7680,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7689,7 +7689,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7703,7 +7703,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the voxel grid extents and the coarse scale.
         //
-        _SpiceLib.MOVEI(ibuff, Arg(&_i1, 3), spaixi);
+        _SpiceLib.MOVEI(ibuff, Arg(&__i1, 3), spaixi);
 
         spaixi[3] = w_value;
 
@@ -7717,7 +7717,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 136000 /* "DSKW02 error: coarse voxel count too large." */, 43);
+        _TestUtil.TCASE(__text + 136000 /* "DSKW02 error: coarse voxel count too large." */, 43);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -7734,7 +7734,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7743,7 +7743,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7764,7 +7764,7 @@ public unsafe partial class TSpiceMain
             //
             w_value = spaixi[3];
 
-            _SpiceLib.MOVEI(spaixi, Arg(&_i1, 3), ibuff);
+            _SpiceLib.MOVEI(spaixi, Arg(&__i1, 3), ibuff);
 
             spaixi[3] = 1;
 
@@ -7773,7 +7773,7 @@ public unsafe partial class TSpiceMain
             spaixi[2] = 100;
 
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7783,7 +7783,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7795,7 +7795,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7804,7 +7804,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7815,7 +7815,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7824,7 +7824,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7838,7 +7838,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the voxel grid extents and the coarse scale.
         //
-        _SpiceLib.MOVEI(ibuff, Arg(&_i1, 3), spaixi);
+        _SpiceLib.MOVEI(ibuff, Arg(&__i1, 3), spaixi);
 
         spaixi[3] = w_value;
 
@@ -7853,7 +7853,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 136048 /* "DSKW02 error: bad data class." */, 29);
+        _TestUtil.TCASE(__text + 136048 /* "DSKW02 error: bad data class." */, 29);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -7870,7 +7870,7 @@ public unsafe partial class TSpiceMain
         *mncor3 = 0.0;
         *mxcor3 = 10000.0;
 
-        _SpiceLib.DSKOPN(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, _text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&_i1, 0), han2);
+        _SpiceLib.DSKOPN(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, __text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16, Arg(&__i1, 0), han2);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7879,7 +7879,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7893,7 +7893,7 @@ public unsafe partial class TSpiceMain
         if (ok_value != 0)
         {
             *mxcor1 = mxcor1_value;
-            _SpiceLib.DSKW02(han2, bodyid, surfid, Arg(&_i1, -1), frame, 32, Arg(&_i2, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _SpiceLib.DSKW02(han2, bodyid, surfid, Arg(&__i1, -1), frame, 32, Arg(&__i2, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             mxcor1_value = *mxcor1;
             *a = a_value;
             *c = c_value;
@@ -7903,7 +7903,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *k = k_value;
             *w = w_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
             ok_value = *ok;
             a_value = *a;
             c_value = *c;
@@ -7915,7 +7915,7 @@ public unsafe partial class TSpiceMain
             w_value = *w;
         }
 
-        _SpiceLib.DSKCLS(han2, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han2, Arg(&__i1, 1));
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7924,7 +7924,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7935,7 +7935,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134432 /* DSK2 = "dskw02_test2.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -7944,7 +7944,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -7966,7 +7966,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 136080 /* "DSKW02 error: write to closed file." */, 35);
+        _TestUtil.TCASE(__text + 136080 /* "DSKW02 error: write to closed file." */, 35);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -7984,7 +7984,7 @@ public unsafe partial class TSpiceMain
         *mxcor3 = 10000.0;
 
         *mxcor1 = mxcor1_value;
-        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&_i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+        _SpiceLib.DSKW02(han2, bodyid, surfid, dclass, frame, 32, Arg(&__i1, latsys), corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
         mxcor1_value = *mxcor1;
         *a = a_value;
         *c = c_value;
@@ -7994,7 +7994,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -8020,7 +8020,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.TCASE(_text + 129056 /* "Unload and delete DSK files." */, 28);
+        _TestUtil.TCASE(__text + 129056 /* "Unload and delete DSK files." */, 28);
         a_value = *a;
         c_value = *c;
         delta_value = *delta;
@@ -8039,7 +8039,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -8059,7 +8059,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -8070,7 +8070,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 133408 /* DSK0 = "dskw02_test0.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -8079,7 +8079,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -8099,7 +8099,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -8110,7 +8110,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 133432 /* DSK1 = "dskw02_test1.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -8119,7 +8119,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -8139,7 +8139,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;
@@ -8150,7 +8150,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         w_value = *w;
 
-        _SpiceLib.DELFIL(_text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 134176 /* DSK3 = "dskw02_test3.bds" */, 16);
         *a = a_value;
         *c = c_value;
         *delta = delta_value;
@@ -8159,7 +8159,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *k = k_value;
         *w = w_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         a_value = *a;
         c_value = *c;

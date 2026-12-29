@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2BEGR()
     {
-        byte* _state = _stateMemory.Allocate(1136);
-        int* first = (int*)(_state + 1132);
+        byte* __state = _stateMemory.Allocate(1136);
+        int* first = (int*)(__state + 1132);
         first[0] = 1;
-        _state_M2BEGR = _state;
-        return _state;
+        _state_M2BEGR = __state;
+        return __state;
     }
 
     // $Procedure      M2BEGR ( See if a word begins with a range template )
@@ -208,21 +208,21 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2BEGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2BEGR;
+        if (__state == null)
         {
-            _state = _load_M2BEGR();
+            __state = _load_M2BEGR();
         }
-        int* start = (int*)(_state + 0);
-        int* i = (int*)(_state + 4);
-        int* lparen = (int*)(_state + 8);
-        int* rparen = (int*)(_state + 12);
-        int* colon = (int*)(_state + 16);
-        int* digit = (int*)(_state + 20);
-        byte* error = _state + 1048;
-        int* pointr = (int*)(_state + 1128);
-        int* first = (int*)(_state + 1132);
+        int* start = (int*)(__state + 0);
+        int* i = (int*)(__state + 4);
+        int* lparen = (int*)(__state + 8);
+        int* rparen = (int*)(__state + 12);
+        int* colon = (int*)(__state + 16);
+        int* digit = (int*)(__state + 20);
+        byte* error = __state + 1048;
+        int* pointr = (int*)(__state + 1128);
+        int* first = (int*)(__state + 1132);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int beg_value = *beg;
         int end_value = *end;
@@ -242,20 +242,20 @@ public unsafe partial class Support
                 digit[i_value] = 0;
             }
 
-            digit[(int)(_text + 4968 /* "0" */)[0]] = 1;
-            digit[(int)(_text + 1768 /* "1" */)[0]] = 1;
-            digit[(int)(_text + 38152 /* "2" */)[0]] = 1;
-            digit[(int)(_text + 38160 /* "3" */)[0]] = 1;
-            digit[(int)(_text + 38168 /* "4" */)[0]] = 1;
-            digit[(int)(_text + 38176 /* "5" */)[0]] = 1;
-            digit[(int)(_text + 38184 /* "6" */)[0]] = 1;
-            digit[(int)(_text + 38192 /* "7" */)[0]] = 1;
-            digit[(int)(_text + 38200 /* "8" */)[0]] = 1;
-            digit[(int)(_text + 37296 /* "9" */)[0]] = 1;
+            digit[(int)(__text + 4968 /* "0" */)[0]] = 1;
+            digit[(int)(__text + 1768 /* "1" */)[0]] = 1;
+            digit[(int)(__text + 38152 /* "2" */)[0]] = 1;
+            digit[(int)(__text + 38160 /* "3" */)[0]] = 1;
+            digit[(int)(__text + 38168 /* "4" */)[0]] = 1;
+            digit[(int)(__text + 38176 /* "5" */)[0]] = 1;
+            digit[(int)(__text + 38184 /* "6" */)[0]] = 1;
+            digit[(int)(__text + 38192 /* "7" */)[0]] = 1;
+            digit[(int)(__text + 38200 /* "8" */)[0]] = 1;
+            digit[(int)(__text + 37296 /* "9" */)[0]] = 1;
 
-            lparen_value = (int)(_text + 1728 /* "(" */)[0];
-            rparen_value = (int)(_text + 1736 /* ")" */)[0];
-            colon_value = (int)(_text + 4984 /* ":" */)[0];
+            lparen_value = (int)(__text + 1728 /* "(" */)[0];
+            rparen_value = (int)(__text + 1736 /* ")" */)[0];
+            colon_value = (int)(__text + 4984 /* ":" */)[0];
         }
 
         //

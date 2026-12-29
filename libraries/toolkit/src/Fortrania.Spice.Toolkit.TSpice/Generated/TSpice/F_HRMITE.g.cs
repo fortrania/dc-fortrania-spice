@@ -189,7 +189,7 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
         const double medium = 1E-12;
         const double loose = 1E-11;
@@ -197,23 +197,23 @@ public unsafe partial class TSpiceMain
         double df = 0;
         double start = 0;
         double step = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[840];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[840];
+            __locals = __onStack;
         }
-        double* work = (double*)_locals;
-        double* xvals = (double*)(_locals + 480);
-        double* yvals = (double*)(_locals + 600);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double* work = (double*)__locals;
+        double* xvals = (double*)(__locals + 480);
+        double* yvals = (double*)(__locals + 600);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 233432 /* "F_HRMITE" */, 8);
+        _TestUtil.TOPEN(__text + 233432 /* "F_HRMITE" */, 8);
 
         //
         // *****************************************************************
@@ -224,7 +224,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 233448 /* "HRMINT test:  interpolate the constant function y == 1.  The function satisfies y(0) = 1, y'(0) = 0, y(1) = 1, y'(1) = 0.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 184);
+        _TestUtil.TCASE(__text + 233448 /* "HRMINT test:  interpolate the constant function y == 1.  The function satisfies y(0) = 1, y'(0) = 0, y(1) = 1, y'(1) = 0.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 184);
 
         xvals[0] = 0.0;
         xvals[1] = 1.0;
@@ -234,35 +234,35 @@ public unsafe partial class TSpiceMain
         yvals[2] = 1.0;
         yvals[3] = 0.0;
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, -5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233640 /* "y(-5)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233648 /* "y'(-5)" */, 6, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, -5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233640 /* "y(-5)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233648 /* "y'(-5)" */, 6, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233656 /* "y(-1)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233656 /* "y(-1)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, 0.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233672 /* "y(0)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233680 /* "y'(0)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, 0.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233672 /* "y(0)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233680 /* "y'(0)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, 1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233688 /* "y(1)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233696 /* "y'(1)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, 1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233688 /* "y(1)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233696 /* "y'(1)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233704 /* "y(5)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233712 /* "y'(5)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233704 /* "y(5)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233712 /* "y'(5)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 233720 /* "HRMINT test:  interpolate the linear function y == 1.  The function satisfies y(0) = 0, y'(0) = 1, y(1) = 1, y'(1) = 1.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 182);
+        _TestUtil.TCASE(__text + 233720 /* "HRMINT test:  interpolate the linear function y == 1.  The function satisfies y(0) = 0, y'(0) = 1, y(1) = 1, y'(1) = 1.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 182);
 
         xvals[0] = 0.0;
         xvals[1] = 1.0;
@@ -272,35 +272,35 @@ public unsafe partial class TSpiceMain
         yvals[2] = 1.0;
         yvals[3] = 1.0;
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, -5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233640 /* "y(-5)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -5.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233648 /* "y'(-5)" */, 6, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, -5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233640 /* "y(-5)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -5.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233648 /* "y'(-5)" */, 6, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233656 /* "y(-1)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233656 /* "y(-1)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, 0.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233672 /* "y(0)" */, 4, &f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233680 /* "y'(0)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, 0.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233672 /* "y(0)" */, 4, &f, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233680 /* "y'(0)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, 1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233688 /* "y(1)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233696 /* "y'(1)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, 1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233688 /* "y(1)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233696 /* "y'(1)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233704 /* "y(5)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233712 /* "y'(5)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233704 /* "y(5)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233712 /* "y'(5)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 233904 /* "HRMINT test:  interpolate the 3rd degree polynomial y == -x**3 + 12*x**2 -7*x -6. The function y and its derivative take the values y(-6) = 684, y'(-6) = -259, values y(-1) = 14,  y'(-1) = -34." */, 193);
+        _TestUtil.TCASE(__text + 233904 /* "HRMINT test:  interpolate the 3rd degree polynomial y == -x**3 + 12*x**2 -7*x -6. The function y and its derivative take the values y(-6) = 684, y'(-6) = -259, values y(-1) = 14,  y'(-1) = -34." */, 193);
 
         xvals[0] = -6.0;
         xvals[1] = -1.0;
@@ -310,25 +310,25 @@ public unsafe partial class TSpiceMain
         yvals[2] = 14.0;
         yvals[3] = -34.0;
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, -6.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234104 /* "y(-6)" */, 5, &f, _text + 3440 /* "~/" */, 2, &yvals[0], Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234112 /* "y'(-6)" */, 6, &df, _text + 3440 /* "~/" */, 2, &yvals[1], Arg(&_d1, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, -6.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234104 /* "y(-6)" */, 5, &f, __text + 3440 /* "~/" */, 2, &yvals[0], Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234112 /* "y'(-6)" */, 6, &df, __text + 3440 /* "~/" */, 2, &yvals[1], Arg(&__d1, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233656 /* "y(-1)" */, 5, &f, _text + 3440 /* "~/" */, 2, &yvals[2], Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3440 /* "~/" */, 2, &yvals[3], Arg(&_d1, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233656 /* "y(-1)" */, 5, &f, __text + 3440 /* "~/" */, 2, &yvals[2], Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3440 /* "~/" */, 2, &yvals[3], Arg(&__d1, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 2), xvals, yvals, Arg(&_d1, 6.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234120 /* "y(6)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 168.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234128 /* "y'(6)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 29.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 2), xvals, yvals, Arg(&__d1, 6.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234120 /* "y(6)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 168.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234128 /* "y'(6)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 29.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 234136 /* "HRMINT test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5.  The function y(-1) = 6, y'(-1) = 3, y(0) = 5, y'(0) = 0, y(3) = 2210, y'(3) = 5115, y(5) = 78180, y'(5) = 109395." */, 189);
+        _TestUtil.TCASE(__text + 234136 /* "HRMINT test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5.  The function y(-1) = 6, y'(-1) = 3, y(0) = 5, y'(0) = 0, y(3) = 2210, y'(3) = 5115, y(5) = 78180, y'(5) = 109395." */, 189);
 
         xvals[0] = -1.0;
         xvals[1] = 0.0;
@@ -344,60 +344,60 @@ public unsafe partial class TSpiceMain
         yvals[6] = 78180.0;
         yvals[7] = 109395.0;
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233656 /* "y(-1)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 6.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 3.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233656 /* "y(-1)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 6.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 3.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 0.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233672 /* "y(0)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233680 /* "y'(0)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 0.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233672 /* "y(0)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233680 /* "y'(0)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 2.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 141.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234336 /* "y'(2)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 456.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 2.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 141.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234336 /* "y'(2)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 456.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 3.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234344 /* "y(3)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 2210.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234352 /* "y'(3)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5115.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 3.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234344 /* "y(3)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 2210.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234352 /* "y'(3)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5115.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233704 /* "y(5)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 78180.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233712 /* "y'(5)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 109395.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233704 /* "y(5)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 78180.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233712 /* "y'(5)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 109395.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 234360 /* "HRMINT test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5 at a variety of abscissa values." */, 106);
+        _TestUtil.TCASE(__text + 234360 /* "HRMINT test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5 at a variety of abscissa values." */, 106);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, -15.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234472 /* "y(-15)" */, 6, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -170858920.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234480 /* "y'(-15)" */, 7, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 79734315.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, -15.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234472 /* "y(-15)" */, 6, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -170858920.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234480 /* "y'(-15)" */, 7, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 79734315.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 100.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234488 /* "y(100)" */, 6, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 100000000020005.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234496 /* "y'(100)" */, 7, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 7000000000400.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 100.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234488 /* "y(100)" */, 6, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 100000000020005.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234496 /* "y'(100)" */, 7, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 7000000000400.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, -1000.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234504 /* "y(-1000)" */, 8, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -9.99999999999998E+20), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234520 /* "y'(-1000)" */, 9, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 6.999999999999996E+18), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, -1000.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234504 /* "y(-1000)" */, 8, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -9.99999999999998E+20), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234520 /* "y'(-1000)" */, 9, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 6.999999999999996E+18), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 2000.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234536 /* "y(2000)" */, 7, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.28E+23), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234544 /* "y'(2000)" */, 8, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 4.48E+20), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 2000.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234536 /* "y(2000)" */, 7, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.28E+23), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234544 /* "y'(2000)" */, 8, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 4.48E+20), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 0.001), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234560 /* "y(1.D-3)" */, 8, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5.000002), Arg(&_d2, medium), ok);
-        _TestUtil._CHCKSD_core(_text + 234576 /* "y'(1.D-3)" */, 9, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 0.004000000000000007), Arg(&_d2, medium), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 0.001), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234560 /* "y(1.D-3)" */, 8, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5.000002), Arg(&__d2, medium), ok);
+        _TestUtil._CHCKSD_core(__text + 234576 /* "y'(1.D-3)" */, 9, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 0.004000000000000007), Arg(&__d2, medium), ok);
 
         //
         // *****************************************************************
@@ -408,22 +408,22 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 234592 /* "HRMINT error case:  equal abscissa values." */, 42);
+        _TestUtil.TCASE(__text + 234592 /* "HRMINT error case:  equal abscissa values." */, 42);
 
         xvals[1] = -1.0;
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 3.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 3.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 234664 /* "HRMINT error case:  number of points = 0." */, 41);
+        _TestUtil.TCASE(__text + 234664 /* "HRMINT error case:  number of points = 0." */, 41);
 
         xvals[1] = 0.0;
 
-        _SpiceLib.HRMINT(Arg(&_i1, 0), xvals, yvals, Arg(&_d1, 3.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 0), xvals, yvals, Arg(&__d1, 3.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
 
         //
         // --- Case: -------------------------------------------------------
@@ -439,7 +439,7 @@ public unsafe partial class TSpiceMain
         // define the polynomial on a set of abscissa values having
         // spacing of widely varying magnitudes.
         //
-        _TestUtil.TCASE(_text + 234712 /* "HRMINT test:  interpolate the 7th degree polynomial y = x**7 + 2*x**2 +5.  Use  abscissa points -1000, 0, 1, 1.000001." */, 118);
+        _TestUtil.TCASE(__text + 234712 /* "HRMINT test:  interpolate the 7th degree polynomial y = x**7 + 2*x**2 +5.  Use  abscissa points -1000, 0, 1, 1.000001." */, 118);
 
         xvals[0] = -100.0;
         xvals[1] = 0.0;
@@ -458,53 +458,53 @@ public unsafe partial class TSpiceMain
         //
         // Make sure we can recover the interpolated values.
         //
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, &xvals[0], work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234832 /* "y(-100)" */, 7, &f, _text + 3440 /* "~/" */, 2, &yvals[0], Arg(&_d1, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 234840 /* "y'(-100)" */, 8, &df, _text + 3440 /* "~/" */, 2, &yvals[1], Arg(&_d1, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, &xvals[0], work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234832 /* "y(-100)" */, 7, &f, __text + 3440 /* "~/" */, 2, &yvals[0], Arg(&__d1, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 234840 /* "y'(-100)" */, 8, &df, __text + 3440 /* "~/" */, 2, &yvals[1], Arg(&__d1, loose), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, &xvals[1], work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233672 /* "y(0)" */, 4, &f, _text + 3440 /* "~/" */, 2, &yvals[2], Arg(&_d1, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 233680 /* "y'(0)" */, 5, &df, _text + 3432 /* "~" */, 1, &yvals[3], Arg(&_d1, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, &xvals[1], work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233672 /* "y(0)" */, 4, &f, __text + 3440 /* "~/" */, 2, &yvals[2], Arg(&__d1, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 233680 /* "y'(0)" */, 5, &df, __text + 3432 /* "~" */, 1, &yvals[3], Arg(&__d1, loose), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, &xvals[2], work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233688 /* "y(1)" */, 4, &f, _text + 3440 /* "~/" */, 2, &yvals[4], Arg(&_d1, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 233696 /* "y'(1)" */, 5, &df, _text + 3440 /* "~/" */, 2, &yvals[5], Arg(&_d1, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, &xvals[2], work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233688 /* "y(1)" */, 4, &f, __text + 3440 /* "~/" */, 2, &yvals[4], Arg(&__d1, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 233696 /* "y'(1)" */, 5, &df, __text + 3440 /* "~/" */, 2, &yvals[5], Arg(&__d1, loose), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, &xvals[3], work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234856 /* "y(1.1)" */, 6, &f, _text + 3440 /* "~/" */, 2, &yvals[6], Arg(&_d1, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 234864 /* "y'(1.1)" */, 7, &df, _text + 3440 /* "~/" */, 2, &yvals[7], Arg(&_d1, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, &xvals[3], work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234856 /* "y(1.1)" */, 6, &f, __text + 3440 /* "~/" */, 2, &yvals[6], Arg(&__d1, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 234864 /* "y'(1.1)" */, 7, &df, __text + 3440 /* "~/" */, 2, &yvals[7], Arg(&__d1, loose), ok);
 
         //
         // Try a variety of abscissa values.
         //
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, -15.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234472 /* "y(-15)" */, 6, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -170858920.0), Arg(&_d2, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 234480 /* "y'(-15)" */, 7, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 79734315.0), Arg(&_d2, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, -15.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234472 /* "y(-15)" */, 6, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -170858920.0), Arg(&__d2, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 234480 /* "y'(-15)" */, 7, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 79734315.0), Arg(&__d2, loose), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 100.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234488 /* "y(100)" */, 6, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 100000000020005.0), Arg(&_d2, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 234496 /* "y'(100)" */, 7, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 7000000000400.0), Arg(&_d2, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 100.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234488 /* "y(100)" */, 6, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 100000000020005.0), Arg(&__d2, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 234496 /* "y'(100)" */, 7, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 7000000000400.0), Arg(&__d2, loose), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, -1000.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234504 /* "y(-1000)" */, 8, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -9.99999999999998E+20), Arg(&_d2, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 234520 /* "y'(-1000)" */, 9, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 6.999999999999996E+18), Arg(&_d2, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, -1000.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234504 /* "y(-1000)" */, 8, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -9.99999999999998E+20), Arg(&__d2, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 234520 /* "y'(-1000)" */, 9, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 6.999999999999996E+18), Arg(&__d2, loose), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 2000.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234536 /* "y(2000)" */, 7, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.28E+23), Arg(&_d2, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 234544 /* "y'(2000)" */, 8, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 4.48E+20), Arg(&_d2, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 2000.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234536 /* "y(2000)" */, 7, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.28E+23), Arg(&__d2, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 234544 /* "y'(2000)" */, 8, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 4.48E+20), Arg(&__d2, loose), ok);
 
-        _SpiceLib.HRMINT(Arg(&_i1, 4), xvals, yvals, Arg(&_d1, 0.001), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234560 /* "y(1.D-3)" */, 8, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5.000002), Arg(&_d2, loose), ok);
-        _TestUtil._CHCKSD_core(_text + 234576 /* "y'(1.D-3)" */, 9, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 0.004000000000000007), Arg(&_d2, loose), ok);
+        _SpiceLib.HRMINT(Arg(&__i1, 4), xvals, yvals, Arg(&__d1, 0.001), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234560 /* "y(1.D-3)" */, 8, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5.000002), Arg(&__d2, loose), ok);
+        _TestUtil._CHCKSD_core(__text + 234576 /* "y'(1.D-3)" */, 9, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 0.004000000000000007), Arg(&__d2, loose), ok);
 
         //
         // *****************************************************************
@@ -515,7 +515,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 234872 /* "HRMESP test:  interpolate the constant function y == 1.  The function satisfies y(0) = 1, y'(0) = 0, y(1) = 1, y'(1) = 0.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 184);
+        _TestUtil.TCASE(__text + 234872 /* "HRMESP test:  interpolate the constant function y == 1.  The function satisfies y(0) = 1, y'(0) = 0, y(1) = 1, y'(1) = 0.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 184);
 
         start = 0.0;
         step = 1.0;
@@ -525,35 +525,35 @@ public unsafe partial class TSpiceMain
         yvals[2] = 1.0;
         yvals[3] = 0.0;
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, -5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233640 /* "y(-5)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233648 /* "y'(-5)" */, 6, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, -5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233640 /* "y(-5)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233648 /* "y'(-5)" */, 6, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 235064 /* "y(1-)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 235064 /* "y(1-)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, 0.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233672 /* "y(0)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233680 /* "y'(0)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, 0.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233672 /* "y(0)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233680 /* "y'(0)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, 1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233688 /* "y(1)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233696 /* "y'(1)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, 1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233688 /* "y(1)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233696 /* "y'(1)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233704 /* "y(5)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233712 /* "y'(5)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233704 /* "y(5)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233712 /* "y'(5)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 235072 /* "HRMESP test:  interpolate the linear function y == 1.  The function satisfies y(0) = 0, y'(0) = 1, y(1) = 1, y'(1) = 1.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 182);
+        _TestUtil.TCASE(__text + 235072 /* "HRMESP test:  interpolate the linear function y == 1.  The function satisfies y(0) = 0, y'(0) = 1, y(1) = 1, y'(1) = 1.  Evaluate the function at x = -5, x = -1, x = 0, x = 1, x = 5." */, 182);
 
         start = 0.0;
         step = 1.0;
@@ -563,35 +563,35 @@ public unsafe partial class TSpiceMain
         yvals[2] = 1.0;
         yvals[3] = 1.0;
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, -5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233640 /* "y(-5)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -5.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233648 /* "y'(-5)" */, 6, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, -5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233640 /* "y(-5)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -5.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233648 /* "y'(-5)" */, 6, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233656 /* "y(-1)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, -1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233656 /* "y(-1)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, -1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, 0.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233672 /* "y(0)" */, 4, &f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233680 /* "y'(0)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, 0.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233672 /* "y(0)" */, 4, &f, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233680 /* "y'(0)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, 1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233688 /* "y(1)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233696 /* "y'(1)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, 1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233688 /* "y(1)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233696 /* "y'(1)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 2), &start, &step, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233704 /* "y(5)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233712 /* "y'(5)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 2), &start, &step, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233704 /* "y(5)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233712 /* "y'(5)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 235256 /* "HRMESP test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5.  The function y(-1) = 6, y'(-1) = 3, y(1) = 8, y'(1) = 11, y(3) = 2210, y'(3) = 5115, y(5) = 78180, y'(5) = 109395." */, 190);
+        _TestUtil.TCASE(__text + 235256 /* "HRMESP test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5.  The function y(-1) = 6, y'(-1) = 3, y(1) = 8, y'(1) = 11, y(3) = 2210, y'(3) = 5115, y(5) = 78180, y'(5) = 109395." */, 190);
 
         start = -1.0;
         step = 2.0;
@@ -605,35 +605,35 @@ public unsafe partial class TSpiceMain
         yvals[6] = 78180.0;
         yvals[7] = 109395.0;
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233656 /* "y(-1)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 6.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 3.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233656 /* "y(-1)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 6.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 3.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233688 /* "y(1)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 8.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233696 /* "y'(1)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 11.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233688 /* "y(1)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 8.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233696 /* "y'(1)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 11.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 2.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 141.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234336 /* "y'(2)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 456.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 2.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 141.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234336 /* "y'(2)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 456.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 3.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234344 /* "y(3)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 2210.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234352 /* "y'(3)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5115.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 3.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234344 /* "y(3)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 2210.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234352 /* "y'(3)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5115.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233704 /* "y(5)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 78180.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233712 /* "y'(5)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 109395.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233704 /* "y(5)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 78180.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233712 /* "y'(5)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 109395.0), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 235448 /* "HRMESP test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5.  The function y(-1) = 6, y'(-1) = 3, y(1) = 8, y'(1) = 11, y(3) = 2210, y'(3) = 5115, y(5) = 78180, y'(5) = 109395.  This time use a NEGATIVE step." */, 222);
+        _TestUtil.TCASE(__text + 235448 /* "HRMESP test:  interpolate the 7th degree polynomial y == x**7 + 2*x**2 +5.  The function y(-1) = 6, y'(-1) = 3, y(1) = 8, y'(1) = 11, y(3) = 2210, y'(3) = 5115, y(5) = 78180, y'(5) = 109395.  This time use a NEGATIVE step." */, 222);
 
         start = 5.0;
         step = -2.0;
@@ -647,30 +647,30 @@ public unsafe partial class TSpiceMain
         yvals[0] = 78180.0;
         yvals[1] = 109395.0;
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, -1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233656 /* "y(-1)" */, 5, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 6.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233664 /* "y'(-1)" */, 6, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 3.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, -1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233656 /* "y(-1)" */, 5, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 6.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233664 /* "y'(-1)" */, 6, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 3.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 1.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233688 /* "y(1)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 8.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233696 /* "y'(1)" */, 5, &df, _text + 3432 /* "~" */, 1, Arg(&_d1, 11.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 1.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233688 /* "y(1)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 8.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233696 /* "y'(1)" */, 5, &df, __text + 3432 /* "~" */, 1, Arg(&__d1, 11.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 2.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234328 /* "y(2)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 141.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234336 /* "y'(2)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 456.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 2.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234328 /* "y(2)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 141.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234336 /* "y'(2)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 456.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 3.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 234344 /* "y(3)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 2210.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 234352 /* "y'(3)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 5115.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 3.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 234344 /* "y(3)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 2210.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 234352 /* "y'(3)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 5115.0), Arg(&__d2, tight), ok);
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 233704 /* "y(5)" */, 4, &f, _text + 3440 /* "~/" */, 2, Arg(&_d1, 78180.0), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 233712 /* "y'(5)" */, 5, &df, _text + 3440 /* "~/" */, 2, Arg(&_d1, 109395.0), Arg(&_d2, tight), ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 233704 /* "y(5)" */, 4, &f, __text + 3440 /* "~/" */, 2, Arg(&__d1, 78180.0), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 233712 /* "y'(5)" */, 5, &df, __text + 3440 /* "~/" */, 2, Arg(&__d1, 109395.0), Arg(&__d2, tight), ok);
 
         //
         // *****************************************************************
@@ -681,24 +681,24 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 235672 /* "HRMESP error case:  step size zero." */, 35);
+        _TestUtil.TCASE(__text + 235672 /* "HRMESP error case:  step size zero." */, 35);
 
         start = -1.0;
         step = 0.0;
 
-        _SpiceLib.HRMESP(Arg(&_i1, 4), &start, &step, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 235712 /* "SPICE(INVALIDSTEPSIZE)" */, 22, ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 4), &start, &step, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 235712 /* "SPICE(INVALIDSTEPSIZE)" */, 22, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 235736 /* "HRMESP error case:  number of points = 0." */, 41);
+        _TestUtil.TCASE(__text + 235736 /* "HRMESP error case:  number of points = 0." */, 41);
 
         start = -1.0;
         step = 2.0;
 
-        _SpiceLib.HRMESP(Arg(&_i1, 0), &start, &step, yvals, Arg(&_d1, 5.0), work, &f, &df);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _SpiceLib.HRMESP(Arg(&__i1, 0), &start, &step, yvals, Arg(&__d1, 5.0), work, &f, &df);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -708,14 +708,14 @@ public unsafe partial class TSpiceMain
     private void _F_HRMITE_scoped(int* ok)
     {
         // F_HRMITE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_HRMITE_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

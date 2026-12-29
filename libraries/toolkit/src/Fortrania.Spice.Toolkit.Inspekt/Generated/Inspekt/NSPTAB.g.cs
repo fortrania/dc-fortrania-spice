@@ -131,32 +131,32 @@ public unsafe partial class InspektMain
         // are applied).
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int most = 60;
         const int off = 0;
         const int ask = 1;
         const int maxlen = 132;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2400];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2400];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2400;
+        byte* __large = _region.Start + 2400;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[3872];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[3872];
+            __large = __largeOnStack;
         }
-        byte* line = _locals + 1732;
-        byte* myline = _locals + 1902;
-        byte* title = _locals + 2034;
-        byte* style = _locals + 2166;
-        byte* lr = _locals + 2298;
-        byte* name = _locals + 2330;
-        byte* spcial = _large;
-        byte* type = _locals + 2362;
-        byte* text = _large + 1952;
+        byte* line = __locals + 1732;
+        byte* myline = __locals + 1902;
+        byte* title = __locals + 2034;
+        byte* style = __locals + 2166;
+        byte* lr = __locals + 2298;
+        byte* name = __locals + 2330;
+        byte* spcial = __large;
+        byte* type = __locals + 2362;
+        byte* text = __large + 1952;
         int adjval = 0;
         int count = 0;
         int freqf = 0;
@@ -165,19 +165,19 @@ public unsafe partial class InspektMain
         int i = 0;
         int id = 0;
         int myid = 0;
-        int* iorder = (int*)_locals;
+        int* iorder = (int*)__locals;
         int k = 0;
         int last = 0;
         int m = 0;
         int lmarge = 0;
-        int* mwidth = (int*)(_locals + 240);
+        int* mwidth = (int*)(__locals + 240);
         int nitems = 0;
         int pageht = 0;
         int pagewd = 0;
         int r = 0;
-        int* reqw = (int*)(_locals + 480);
+        int* reqw = (int*)(__locals + 480);
         int shift = 0;
-        int* size = (int*)(_locals + 492);
+        int* size = (int*)(__locals + 492);
         int skip = 0;
         int space = 0;
         int start = 0;
@@ -186,18 +186,18 @@ public unsafe partial class InspektMain
         int w1 = 0;
         int w2 = 0;
         int w3 = 0;
-        int* width = (int*)(_locals + 736);
-        int* wmods = (int*)(_locals + 980);
+        int* width = (int*)(__locals + 736);
+        int* wmods = (int*)(__locals + 980);
         int adjust = 0;
         int dotitl = 0;
         int found = 0;
-        int* justr = (int*)(_locals + 1220);
-        int* lstat = (int*)(_locals + 1464);
+        int* justr = (int*)(__locals + 1220);
+        int* lstat = (int*)(__locals + 1464);
         int marked = 0;
-        int* presrv = (int*)(_locals + 1476);
+        int* presrv = (int*)(__locals + 1476);
         int spaced = 0;
-        int* sstat = (int*)(_locals + 1720);
-        int _i1 = 0;
+        int* sstat = (int*)(__locals + 1720);
+        int __i1 = 0;
         static int rscale(int w) => Math.Max(6, Math.Min(40, Nint((0.78333334 - ((double)w / 240.0)) * (double)w)));
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
@@ -209,16 +209,16 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 13152 /* RNAME = "NSPTAB" */, 6);
+        _SpiceLib.CHKIN(__text + 13152 /* RNAME = "NSPTAB" */, 6);
 
-        Assign(line, 170, _text + 13160 /* "========================================================================================================================================================================" */, 168);
+        Assign(line, 170, __text + 13160 /* "========================================================================================================================================================================" */, 168);
 
         if (n_value >= most)
         {
-            _SpiceLib.SETMSG(_text + 13336 /* "You have requested # or more columns for in the current report. You must keep the total number of columns requested to less than # columns. " */, 140);
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, most));
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, most));
-            _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
+            _SpiceLib.SETMSG(__text + 13336 /* "You have requested # or more columns for in the current report. You must keep the total number of columns requested to less than # columns. " */, 140);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, most));
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, most));
+            _SpiceLib.CHKOUT(__text + 13152 /* RNAME = "NSPTAB" */, 6);
             return;
         }
 
@@ -242,19 +242,19 @@ public unsafe partial class InspektMain
         width[0] = 1;
         justr[0] = 0;
         size[0] = 1;
-        Assign(spcial, 32, _text + 16 /* " " */, 1);
+        Assign(spcial, 32, __text + 16 /* " " */, 1);
 
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             CLQ2ID(&idlist[i], &myid);
 
-            CLGAI(&myid, _text + 936 /* "WIDTH" */, 5, &m, &width[i]);
-            CLGAC(&myid, _text + 912 /* "JUSTIFICATION" */, 13, lr, 32);
+            CLGAI(&myid, __text + 936 /* "WIDTH" */, 5, &m, &width[i]);
+            CLGAC(&myid, __text + 912 /* "JUSTIFICATION" */, 13, lr, 32);
 
-            justr[i] = IsEqual(lr, 32, _text + 1368 /* "RIGHT" */, 5) ? 1 : 0;
+            justr[i] = IsEqual(lr, 32, __text + 1368 /* "RIGHT" */, 5) ? 1 : 0;
             size[i] = 1;
-            Assign(spcial + i * 32, 32, _text + 16 /* " " */, 1);
+            Assign(spcial + i * 32, 32, __text + 16 /* " " */, 1);
         }
 
         //
@@ -262,26 +262,26 @@ public unsafe partial class InspektMain
         // out here than somewhere else.  See if any of the WIDTHS
         // are non-positive
         //
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             CLQ2ID(&idlist[i], &myid);
 
             if (width[i] <= 0)
             {
-                _SpiceLib.SETMSG(_text + 13480 /* "The column, #, has a non-positive width. The width reported by the column manager was: #" */, 88);
+                _SpiceLib.SETMSG(__text + 13480 /* "The column, #, has a non-positive width. The width reported by the column manager was: #" */, 88);
 
-                CLGAC(&myid, _text + 1016 /* "NAME" */, 4, name, 32);
+                CLGAC(&myid, __text + 1016 /* "NAME" */, 4, name, 32);
 
-                _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, name, 32);
-                _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, &width[i]);
-                _SpiceLib.SIGERR(_text + 13576 /* "INSPEKT(BADWIDTH)" */, 17);
-                _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
+                _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, name, 32);
+                _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, &width[i]);
+                _SpiceLib.SIGERR(__text + 13576 /* "INSPEKT(BADWIDTH)" */, 17);
+                _SpiceLib.CHKOUT(__text + 13152 /* RNAME = "NSPTAB" */, 6);
                 return;
             }
         }
 
-        if (IsEqual(format, format_len, _text + 13600 /* "MARKED TABULAR" */, 14))
+        if (IsEqual(format, format_len, __text + 13600 /* "MARKED TABULAR" */, 14))
         {
             marked = 1;
             start = 0;
@@ -290,13 +290,13 @@ public unsafe partial class InspektMain
             spaced = 0;
             lmarge = 4;
 
-            int _last3 = n_value;
-            for (i = start; i <= _last3; i += 1)
+            int __last3 = n_value;
+            for (i = start; i <= __last3; i += 1)
             {
                 presrv[i] = 0;
             }
         }
-        else if (IsEqual(format, format_len, _text + 13616 /* "MARKED TABULAR PRESERVED" */, 24))
+        else if (IsEqual(format, format_len, __text + 13616 /* "MARKED TABULAR PRESERVED" */, 24))
         {
             marked = 1;
             start = 0;
@@ -305,13 +305,13 @@ public unsafe partial class InspektMain
             spaced = 0;
             lmarge = 4;
 
-            int _last4 = n_value;
-            for (i = start; i <= _last4; i += 1)
+            int __last4 = n_value;
+            for (i = start; i <= __last4; i += 1)
             {
                 presrv[i] = 1;
             }
         }
-        else if (IsEqual(format, format_len, _text + 13648 /* "TABULAR PRESERVED" */, 17))
+        else if (IsEqual(format, format_len, __text + 13648 /* "TABULAR PRESERVED" */, 17))
         {
             marked = 0;
             start = 1;
@@ -320,13 +320,13 @@ public unsafe partial class InspektMain
             spaced = 0;
             lmarge = 1;
 
-            int _last5 = n_value;
-            for (i = start; i <= _last5; i += 1)
+            int __last5 = n_value;
+            for (i = start; i <= __last5; i += 1)
             {
                 presrv[i] = 1;
             }
         }
-        else if (IsEqual(format, format_len, _text + 9480 /* "TABULAR" */, 7))
+        else if (IsEqual(format, format_len, __text + 9480 /* "TABULAR" */, 7))
         {
             marked = 0;
             start = 1;
@@ -335,13 +335,13 @@ public unsafe partial class InspektMain
             spaced = 0;
             lmarge = 1;
 
-            int _last6 = n_value;
-            for (i = start; i <= _last6; i += 1)
+            int __last6 = n_value;
+            for (i = start; i <= __last6; i += 1)
             {
                 presrv[i] = 0;
             }
         }
-        else if (IsEqual(format, format_len, _text + 13672 /* "SPACED TABULAR" */, 14))
+        else if (IsEqual(format, format_len, __text + 13672 /* "SPACED TABULAR" */, 14))
         {
             marked = 0;
             start = 1;
@@ -350,13 +350,13 @@ public unsafe partial class InspektMain
             spaced = 1;
             lmarge = 1;
 
-            int _last7 = n_value;
-            for (i = start; i <= _last7; i += 1)
+            int __last7 = n_value;
+            for (i = start; i <= __last7; i += 1)
             {
                 presrv[i] = 0;
             }
         }
-        else if (IsEqual(format, format_len, _text + 13688 /* "SPACED TABULAR PRESERVED" */, 24))
+        else if (IsEqual(format, format_len, __text + 13688 /* "SPACED TABULAR PRESERVED" */, 24))
         {
             marked = 0;
             start = 1;
@@ -365,37 +365,37 @@ public unsafe partial class InspektMain
             spaced = 1;
             lmarge = 1;
 
-            int _last8 = n_value;
-            for (i = start; i <= _last8; i += 1)
+            int __last8 = n_value;
+            for (i = start; i <= __last8; i += 1)
             {
                 presrv[i] = 1;
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 13720 /* "The format supplied to NSPTAB was not one that it is prepared to accept. The format requested was: \"#\"." */, 103);
-            _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, format, format_len);
-            _SpiceLib.SIGERR(_text + 13824 /* "INSPEKT(UNKNOWNFORMAT)" */, 22);
-            _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
+            _SpiceLib.SETMSG(__text + 13720 /* "The format supplied to NSPTAB was not one that it is prepared to accept. The format requested was: \"#\"." */, 103);
+            _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, format, format_len);
+            _SpiceLib.SIGERR(__text + 13824 /* "INSPEKT(UNKNOWNFORMAT)" */, 22);
+            _SpiceLib.CHKOUT(__text + 13152 /* RNAME = "NSPTAB" */, 6);
             return;
         }
 
         //
         // See if the page is wide enough to hold all of the columns.
         //
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3752 /* "PAGEWIDTH" */, 9, &k, &pagewd);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3752 /* "PAGEWIDTH" */, 9, &k, &pagewd);
 
         total = -space;
 
-        int _last9 = n_value;
-        for (i = start; i <= _last9; i += 1)
+        int __last9 = n_value;
+        for (i = start; i <= __last9; i += 1)
         {
             total = total + width[i] + space;
         }
 
         if (total > pagewd)
         {
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 9224 /* "AUTOADJUST" */, 10, &k, &adjval);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 9224 /* "AUTOADJUST" */, 10, &k, &adjval);
 
             //
             // First see if we can adjust anything so that everything
@@ -416,8 +416,8 @@ public unsafe partial class InspektMain
                 reqw[2] = width[0] + space;
             }
 
-            int _last10 = n_value;
-            for (i = 1; i <= _last10; i += 1)
+            int __last10 = n_value;
+            for (i = 1; i <= __last10; i += 1)
             {
                 reqw[0] = reqw[0] + space;
                 reqw[1] = reqw[1] + space;
@@ -425,9 +425,9 @@ public unsafe partial class InspektMain
 
                 CLQ2ID(&idlist[i], &myid);
 
-                CLGAC(&myid, _text + 872 /* "TYPE" */, 4, type, 32);
+                CLGAC(&myid, __text + 872 /* "TYPE" */, 4, type, 32);
 
-                if (!IsEqual(type, 4, _text + 13848 /* "CHAR" */, 4))
+                if (!IsEqual(type, 4, __text + 13848 /* "CHAR" */, 4))
                 {
                     reqw[0] = reqw[0] + width[i];
                     reqw[1] = reqw[1] + width[i];
@@ -448,40 +448,40 @@ public unsafe partial class InspektMain
 
             if (reqw[2] > pagewd || adjval == off || (_Support.BATCH() && adjval == ask))
             {
-                _SpiceLib.SETMSG(_text + 13856 /* "The data requested will not fit within the space available on a page.  The page width is set at #.  The report specified would require a width of #. You will need to adjust some combination of column selection, column widths, and page width.  Alternatively, you can set report format to FLAGGED or VERBATIM. " */, 308);
+                _SpiceLib.SETMSG(__text + 13856 /* "The data requested will not fit within the space available on a page.  The page width is set at #.  The report specified would require a width of #. You will need to adjust some combination of column selection, column widths, and page width.  Alternatively, you can set report format to FLAGGED or VERBATIM. " */, 308);
 
-                _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, &pagewd);
-                _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, &total);
-                _SpiceLib.SIGERR(_text + 14168 /* "INSPEKT(REPORTTOOWIDE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
+                _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, &pagewd);
+                _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, &total);
+                _SpiceLib.SIGERR(__text + 14168 /* "INSPEKT(REPORTTOOWIDE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 13152 /* RNAME = "NSPTAB" */, 6);
                 return;
             }
             else if (adjval == ask)
             {
-                _Support.NSPGST(_text + 4000 /* "SAVE" */, 4, sstat);
-                _Support.NSPGST(_text + 3992 /* "LOG" */, 3, lstat);
-                _Support.NSPIOH(_text + 4000 /* "SAVE" */, 4);
-                _Support.NSPIOH(_text + 3992 /* "LOG" */, 3);
+                _Support.NSPGST(__text + 4000 /* "SAVE" */, 4, sstat);
+                _Support.NSPGST(__text + 3992 /* "LOG" */, 3, lstat);
+                _Support.NSPIOH(__text + 4000 /* "SAVE" */, 4);
+                _Support.NSPIOH(__text + 3992 /* "LOG" */, 3);
 
-                Assign(text, 1920, _text + 14192 /* "The data requested will not fit within the current page width. The page width is set at #.  The report specified would require a width of #. /cr/cr However, by temporarily adjusting the column widths for character columns (for this report only) I can fit all of the data on the page. /cr/cr" */, 290);
+                Assign(text, 1920, __text + 14192 /* "The data requested will not fit within the current page width. The page width is set at #.  The report specified would require a width of #. /cr/cr However, by temporarily adjusting the column widths for character columns (for this report only) I can fit all of the data on the page. /cr/cr" */, 290);
 
-                _SpiceLib.REPMI(text, 1920, _text + 704 /* "#" */, 1, &pagewd, text, 1920);
-                _SpiceLib.REPMI(text, 1920, _text + 704 /* "#" */, 1, &total, text, 1920);
+                _SpiceLib.REPMI(text, 1920, __text + 704 /* "#" */, 1, &pagewd, text, 1920);
+                _SpiceLib.REPMI(text, 1920, __text + 704 /* "#" */, 1, &total, text, 1920);
 
                 _Support.NSPMRG(style, 132);
-                _SpiceLib.SUFFIX(_text + 14488 /* "NEWLINE /cr" */, 11, Arg(&_i1, 1), style, 132);
+                _SpiceLib.SUFFIX(__text + 14488 /* "NEWLINE /cr" */, 11, Arg(&__i1, 1), style, 132);
 
-                _Support.NSPWLN(_text + 16 /* " " */, 1);
+                _Support.NSPWLN(__text + 16 /* " " */, 1);
                 _Support.NICEPR_1(text, 1920, style, 132, &_NSPTAB_passes_NSPWLN, _Support);
-                _Support.NSPWLN(_text + 16 /* " " */, 1);
-                _Support.CNFIRM_1(_text + 14504 /* "Should I adjust columns widths (Y/N)? :" */, 39, &adjust);
+                _Support.NSPWLN(__text + 16 /* " " */, 1);
+                _Support.CNFIRM_1(__text + 14504 /* "Should I adjust columns widths (Y/N)? :" */, 39, &adjust);
 
-                _Support.NSPPST(_text + 4000 /* "SAVE" */, 4, sstat);
-                _Support.NSPPST(_text + 3992 /* "LOG" */, 3, lstat);
+                _Support.NSPPST(__text + 4000 /* "SAVE" */, 4, sstat);
+                _Support.NSPPST(__text + 3992 /* "LOG" */, 3, lstat);
 
                 if (!(adjust != 0))
                 {
-                    _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
+                    _SpiceLib.CHKOUT(__text + 13152 /* RNAME = "NSPTAB" */, 6);
                     return;
                 }
             }
@@ -504,8 +504,8 @@ public unsafe partial class InspektMain
             // will be adjusted a third time.  No column will be adjusted
             // more than three times.
             //
-            int _last11 = n_value;
-            for (i = 1; i <= _last11; i += 1)
+            int __last11 = n_value;
+            for (i = 1; i <= __last11; i += 1)
             {
                 wmods[i - 1] = 0;
                 mwidth[i - 1] = width[i];
@@ -520,14 +520,14 @@ public unsafe partial class InspektMain
                 id = iorder[last - 1];
 
                 CLQ2ID(&idlist[id], &myid);
-                CLGAC(&myid, _text + 872 /* "TYPE" */, 4, type, 32);
+                CLGAC(&myid, __text + 872 /* "TYPE" */, 4, type, 32);
 
-                while (!IsEqual(type, 4, _text + 13848 /* "CHAR" */, 4) || wmods[id - 1] >= 3)
+                while (!IsEqual(type, 4, __text + 13848 /* "CHAR" */, 4) || wmods[id - 1] >= 3)
                 {
                     last = last - 1;
                     id = iorder[last - 1];
                     CLQ2ID(&idlist[id], &myid);
-                    CLGAC(&myid, _text + 872 /* "TYPE" */, 4, type, 32);
+                    CLGAC(&myid, __text + 872 /* "TYPE" */, 4, type, 32);
                 }
 
                 w = width[id];
@@ -546,54 +546,54 @@ public unsafe partial class InspektMain
         // If still, here, the page is wide enough to hold everything.
         // It is time to fetch and set all of the page attributes.
         //
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3768 /* "PAGEHEIGHT" */, 10, &k, &pageht);
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3896 /* "TITLEFREQUENCY" */, 14, &k, &freqt);
-        _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 5408 /* "HEADERFREQUENCY" */, 15, &k, &freqh);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3768 /* "PAGEHEIGHT" */, 10, &k, &pageht);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3896 /* "TITLEFREQUENCY" */, 14, &k, &freqt);
+        _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 5408 /* "HEADERFREQUENCY" */, 15, &k, &freqh);
 
         freqf = -1;
 
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6920 /* "PAGETITLE" */, 9, &k, title, 132);
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6936 /* "TITLEJUSTIFICATION" */, 18, &k, lr, 32);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6920 /* "PAGETITLE" */, 9, &k, title, 132);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6936 /* "TITLEJUSTIFICATION" */, 18, &k, lr, 32);
 
         r = _SpiceLib.RTRIM(title, 132);
-        dotitl = !IsEqual(title, 132, _text + 16 /* " " */, 1) ? 1 : 0;
+        dotitl = !IsEqual(title, 132, __text + 16 /* " " */, 1) ? 1 : 0;
 
-        if (IsEqual(lr, 32, _text + 1376 /* "LEFT" */, 4))
+        if (IsEqual(lr, 32, __text + 1376 /* "LEFT" */, 4))
         {
             shift = 0;
         }
-        else if (IsEqual(lr, 32, _text + 1368 /* "RIGHT" */, 5))
+        else if (IsEqual(lr, 32, __text + 1368 /* "RIGHT" */, 5))
         {
             shift = total - r;
         }
-        else if (IsEqual(lr, 32, _text + 6960 /* "CENTER" */, 6))
+        else if (IsEqual(lr, 32, __text + 6960 /* "CENTER" */, 6))
         {
             shift = (total - r) / 2;
         }
 
-        _SpiceLib.SHIFTR(title, 132, &shift, _text + 16 /* " " */, 1, title, 132);
+        _SpiceLib.SHIFTR(title, 132, &shift, __text + 16 /* " " */, 1, title, 132);
 
         _Support.PAGRST();
 
-        _Support.PAGSET(_text + 3896 /* "TITLEFREQUENCY" */, 14, &freqt);
-        _Support.PAGSET(_text + 5408 /* "HEADERFREQUENCY" */, 15, &freqh);
-        _Support.PAGSET(_text + 5424 /* "FOOTERFREQUENCY" */, 15, &freqt);
-        _Support.PAGSET(_text + 3752 /* "PAGEWIDTH" */, 9, &pagewd);
-        _Support.PAGSET(_text + 3768 /* "PAGEHEIGHT" */, 10, &pageht);
+        _Support.PAGSET(__text + 3896 /* "TITLEFREQUENCY" */, 14, &freqt);
+        _Support.PAGSET(__text + 5408 /* "HEADERFREQUENCY" */, 15, &freqh);
+        _Support.PAGSET(__text + 5424 /* "FOOTERFREQUENCY" */, 15, &freqt);
+        _Support.PAGSET(__text + 3752 /* "PAGEWIDTH" */, 9, &pagewd);
+        _Support.PAGSET(__text + 3768 /* "PAGEHEIGHT" */, 10, &pageht);
 
         if (dotitl != 0)
         {
-            _Support.PAGSCN(_text + 3976 /* "TITLE" */, 5);
-            _Support.PAGPUT(_text + 16 /* " " */, 1);
-            _Support.PAGPUT(_text + 16 /* " " */, 1);
+            _Support.PAGSCN(__text + 3976 /* "TITLE" */, 5);
+            _Support.PAGPUT(__text + 16 /* " " */, 1);
+            _Support.PAGPUT(__text + 16 /* " " */, 1);
             _Support.PAGPUT(title, 132);
         }
 
         //
         // Now set up the header.
         //
-        _Support.PAGSCN(_text + 5488 /* "HEADER" */, 6);
-        _Support.PAGPUT(_text + 16 /* " " */, 1);
+        _Support.PAGSCN(__text + 5488 /* "HEADER" */, 6);
+        _Support.PAGPUT(__text + 16 /* " " */, 1);
         _Support.TABRPT(n, &idlist[1], &size[1], &width[1], &justr[1], &presrv[1], spcial + 1 * 32, 32, &lmarge, &space, &_NSPTAB_passes_FETCHA, this);
         n_value = *n;
 
@@ -601,7 +601,7 @@ public unsafe partial class InspektMain
 
         if (total < maxlen)
         {
-            Assign(myline + 1 + total - 1, 132 - (1 + total) + 1, _text + 16 /* " " */, 1);
+            Assign(myline + 1 + total - 1, 132 - (1 + total) + 1, __text + 16 /* " " */, 1);
         }
 
         _Support.PAGPUT(myline, 132);
@@ -616,10 +616,10 @@ public unsafe partial class InspektMain
         // Finally, begin fetching and printing output from the
         // E-kernel.
         //
-        _Support.PAGSCN(_text + 3984 /* "BODY" */, 4);
+        _Support.PAGSCN(__text + 3984 /* "BODY" */, 4);
 
-        int _last12 = from_value;
-        for (i = 1; i <= _last12; i += 1)
+        int __last12 = from_value;
+        for (i = 1; i <= __last12; i += 1)
         {
             CLADV(&found);
         }
@@ -634,8 +634,8 @@ public unsafe partial class InspektMain
             // it since it is used only for the report marker and has
             // a fixed size of 1.)
             //
-            int _last13 = n_value;
-            for (i = 1; i <= _last13; i += 1)
+            int __last13 = n_value;
+            for (i = 1; i <= __last13; i += 1)
             {
                 CLNCMP(&idlist[i], &size[i]);
             }
@@ -644,7 +644,7 @@ public unsafe partial class InspektMain
 
             if (spaced != 0)
             {
-                _Support.PAGPUT(_text + 16 /* " " */, 1);
+                _Support.PAGPUT(__text + 16 /* " " */, 1);
             }
 
             //
@@ -667,13 +667,13 @@ public unsafe partial class InspektMain
         //
         // Finally fill out the rest of the page.
         //
-        _Support.PAGSET(_text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&_i1, 0));
-        _Support.PAGSET(_text + 5408 /* "HEADERFREQUENCY" */, 15, Arg(&_i1, 0));
+        _Support.PAGSET(__text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&__i1, 0));
+        _Support.PAGSET(__text + 5408 /* "HEADERFREQUENCY" */, 15, Arg(&__i1, 0));
 
-        _Support.PAGPUT(_text + 16 /* " " */, 1);
-        _Support.PAGPUT(_text + 16 /* " " */, 1);
+        _Support.PAGPUT(__text + 16 /* " " */, 1);
+        _Support.PAGPUT(__text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
+        _SpiceLib.CHKOUT(__text + 13152 /* RNAME = "NSPTAB" */, 6);
         return;
     }
 
@@ -681,14 +681,14 @@ public unsafe partial class InspektMain
     private void _NSPTAB_scoped(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
         // NSPTAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPTAB_core(idlist, n, from, to, every, format, format_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

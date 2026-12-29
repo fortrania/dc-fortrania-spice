@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2YEAR()
     {
-        byte* _state = _stateMemory.Allocate(1056);
-        int* first = (int*)(_state + 1052);
+        byte* __state = _stateMemory.Allocate(1056);
+        int* first = (int*)(__state + 1052);
         first[0] = 1;
-        _state_M2YEAR = _state;
-        return _state;
+        _state_M2YEAR = __state;
+        return __state;
     }
 
     // $Procedure      M2YEAR ( Determine whether or not a word is a year )
@@ -190,21 +190,21 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2YEAR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2YEAR;
+        if (__state == null)
         {
-            _state = _load_M2YEAR();
+            __state = _load_M2YEAR();
         }
-        int* length = (int*)(_state + 0);
-        int* i = (int*)(_state + 4);
-        int* i1 = (int*)(_state + 8);
-        int* i2 = (int*)(_state + 12);
-        int* i3 = (int*)(_state + 16);
-        int* i4 = (int*)(_state + 20);
-        int* value = (int*)(_state + 24);
-        int* values = (int*)(_state + 28);
-        int* first = (int*)(_state + 1052);
+        int* length = (int*)(__state + 0);
+        int* i = (int*)(__state + 4);
+        int* i1 = (int*)(__state + 8);
+        int* i2 = (int*)(__state + 12);
+        int* i3 = (int*)(__state + 16);
+        int* i4 = (int*)(__state + 20);
+        int* value = (int*)(__state + 24);
+        int* values = (int*)(__state + 28);
+        int* first = (int*)(__state + 1052);
         int m2year = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int length_value = *length;
@@ -232,16 +232,16 @@ public unsafe partial class Support
                 values[i_value] = 10000;
             }
 
-            values[(int)(_text + 4968 /* "0" */)[0]] = 0;
-            values[(int)(_text + 1768 /* "1" */)[0]] = 1;
-            values[(int)(_text + 38152 /* "2" */)[0]] = 2;
-            values[(int)(_text + 38160 /* "3" */)[0]] = 3;
-            values[(int)(_text + 38168 /* "4" */)[0]] = 4;
-            values[(int)(_text + 38176 /* "5" */)[0]] = 5;
-            values[(int)(_text + 38184 /* "6" */)[0]] = 6;
-            values[(int)(_text + 38192 /* "7" */)[0]] = 7;
-            values[(int)(_text + 38200 /* "8" */)[0]] = 8;
-            values[(int)(_text + 37296 /* "9" */)[0]] = 9;
+            values[(int)(__text + 4968 /* "0" */)[0]] = 0;
+            values[(int)(__text + 1768 /* "1" */)[0]] = 1;
+            values[(int)(__text + 38152 /* "2" */)[0]] = 2;
+            values[(int)(__text + 38160 /* "3" */)[0]] = 3;
+            values[(int)(__text + 38168 /* "4" */)[0]] = 4;
+            values[(int)(__text + 38176 /* "5" */)[0]] = 5;
+            values[(int)(__text + 38184 /* "6" */)[0]] = 6;
+            values[(int)(__text + 38192 /* "7" */)[0]] = 7;
+            values[(int)(__text + 38200 /* "8" */)[0]] = 8;
+            values[(int)(__text + 37296 /* "9" */)[0]] = 9;
         }
 
         //

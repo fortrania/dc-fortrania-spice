@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFRPWK()
     {
-        byte* _state = _stateMemory.Allocate(552);
-        _state_F_ZZGFRPWK = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(552);
+        _state_F_ZZGFRPWK = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZGFRPWK ( Test ZZGFRPWK entry points )
@@ -182,42 +182,42 @@ public unsafe partial class TSpiceMain
         // Saved everything
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 400;
         const double vtight = 1E-12;
-        byte* _state = _state_F_ZZGFRPWK;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFRPWK;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFRPWK();
+            __state = _load_F_ZZGFRPWK();
         }
-        byte* begmsg = _state + 0;
-        byte* endmsg = _state + 56;
-        byte* line = _state + 72;
-        byte* pctstr = _state + 152;
-        byte* qname = _state + 232;
-        byte* xbegms = _state + 312;
-        byte* xendms = _state + 368;
-        byte* xline = _state + 384;
-        double* frac = (double*)(_state + 464);
-        double* incr = (double*)(_state + 472);
-        double* total = (double*)(_state + 480);
-        double* wait = (double*)(_state + 488);
-        double* xincr = (double*)(_state + 496);
-        double* xtotal = (double*)(_state + 504);
-        double* xwait = (double*)(_state + 512);
-        int* i = (int*)(_state + 520);
-        int* iostat = (int*)(_state + 524);
-        int* nrport = (int*)(_state + 528);
-        int* tcheck = (int*)(_state + 532);
-        int* unit = (int*)(_state + 536);
-        int* xcheck = (int*)(_state + 540);
-        int* xnl = (int*)(_state + 544);
-        int* xunit = (int*)(_state + 548);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* begmsg = __state + 0;
+        byte* endmsg = __state + 56;
+        byte* line = __state + 72;
+        byte* pctstr = __state + 152;
+        byte* qname = __state + 232;
+        byte* xbegms = __state + 312;
+        byte* xendms = __state + 368;
+        byte* xline = __state + 384;
+        double* frac = (double*)(__state + 464);
+        double* incr = (double*)(__state + 472);
+        double* total = (double*)(__state + 480);
+        double* wait = (double*)(__state + 488);
+        double* xincr = (double*)(__state + 496);
+        double* xtotal = (double*)(__state + 504);
+        double* xwait = (double*)(__state + 512);
+        int* i = (int*)(__state + 520);
+        int* iostat = (int*)(__state + 524);
+        int* nrport = (int*)(__state + 528);
+        int* tcheck = (int*)(__state + 532);
+        int* unit = (int*)(__state + 536);
+        int* xcheck = (int*)(__state + 540);
+        int* xnl = (int*)(__state + 544);
+        int* xunit = (int*)(__state + 548);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double frac_value = *frac;
         int i_value = *i;
@@ -234,7 +234,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TOPEN(_text + 526616 /* "F_ZZGFRPWK" */, 10);
+        _TestUtil.TOPEN(__text + 526616 /* "F_ZZGFRPWK" */, 10);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -252,7 +252,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 526632 /* "Test ZZGFTSWK parameter storage." */, 32);
+        _TestUtil.TCASE(__text + 526632 /* "Test ZZGFTSWK parameter storage." */, 32);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -261,25 +261,25 @@ public unsafe partial class TSpiceMain
         //
         // Open a text file to capture the progress report.
         //
-        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
             xunit_value = *xunit;
         }
 
-        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -290,7 +290,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -298,8 +298,8 @@ public unsafe partial class TSpiceMain
 
         *xtotal = maxwin / 2.0;
 
-        Assign(xbegms, 55, _text + 526672 /* "@-------------------Message prefix--------------------@" */, 55);
-        Assign(xendms, 13, _text + 526728 /* "@***suffix**@" */, 13);
+        Assign(xbegms, 55, __text + 526672 /* "@-------------------Message prefix--------------------@" */, 55);
+        Assign(xendms, 13, __text + 526728 /* "@***suffix**@" */, 13);
 
         *xwait = 2.0;
         *xcheck = 10;
@@ -311,7 +311,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -324,7 +324,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -337,7 +337,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSI(_text + 103656 /* "UNIT" */, 4, unit, _text + 1192 /* "=" */, 1, xunit, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 103656 /* "UNIT" */, 4, unit, __text + 1192 /* "=" */, 1, xunit, Arg(&__i1, 0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -345,7 +345,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSD(_text + 117008 /* "TOTAL" */, 5, total, _text + 3432 /* "~" */, 1, xtotal, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 117008 /* "TOTAL" */, 5, total, __text + 3432 /* "~" */, 1, xtotal, Arg(&__d1, vtight), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSD(_text + 526744 /* "WAIT" */, 4, wait, _text + 1192 /* "=" */, 1, xwait, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 526744 /* "WAIT" */, 4, wait, __text + 1192 /* "=" */, 1, xwait, Arg(&__d1, 0.0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSI(_text + 228000 /* "TCHECK" */, 6, tcheck, _text + 1192 /* "=" */, 1, xcheck, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 228000 /* "TCHECK" */, 6, tcheck, __text + 1192 /* "=" */, 1, xcheck, Arg(&__i1, 0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSC(_text + 228008 /* "BEGMSG" */, 6, begmsg, 55, _text + 1192 /* "=" */, 1, xbegms, 55, ok);
+        _TestUtil.CHCKSC(__text + 228008 /* "BEGMSG" */, 6, begmsg, 55, __text + 1192 /* "=" */, 1, xbegms, 55, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -377,7 +377,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSC(_text + 228016 /* "ENDMSG" */, 6, endmsg, 13, _text + 1192 /* "=" */, 1, xendms, 13, ok);
+        _TestUtil.CHCKSC(__text + 228016 /* "ENDMSG" */, 6, endmsg, 13, __text + 1192 /* "=" */, 1, xendms, 13, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 526752 /* "Test the report file created by a call to ZZGFTSWK" */, 50);
+        _TestUtil.TCASE(__text + 526752 /* "Test the report file created by a call to ZZGFTSWK" */, 50);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -399,11 +399,11 @@ public unsafe partial class TSpiceMain
         // Close and delete the existing log.
         //
         _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
-        _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
+        _SpiceLib.DELFIL(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -412,12 +412,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new log file.
         //
-        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -428,7 +428,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -439,8 +439,8 @@ public unsafe partial class TSpiceMain
         //
         *xtotal = maxwin / 2.0;
 
-        Assign(xbegms, 55, _text + 526672 /* "@-------------------Message prefix--------------------@" */, 55);
-        Assign(xendms, 13, _text + 526728 /* "@***suffix**@" */, 13);
+        Assign(xbegms, 55, __text + 526672 /* "@-------------------Message prefix--------------------@" */, 55);
+        Assign(xendms, 13, __text + 526728 /* "@***suffix**@" */, 13);
 
         *xwait = 2.0;
         *xcheck = 10;
@@ -452,7 +452,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -466,7 +466,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSI(_text + 526808 /* "REWIND IOSTAT" */, 13, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 526808 /* "REWIND IOSTAT" */, 13, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -479,26 +479,26 @@ public unsafe partial class TSpiceMain
             //
             for (i_value = 1; i_value <= 2; i_value += 1)
             {
-                Assign(qname, 80, _text + 526824 /* "Read IOSTAT no. *" */, 17);
+                Assign(qname, 80, __text + 526824 /* "Read IOSTAT no. *" */, 17);
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                 i_value = *i;
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
                 xunit_value = *xunit;
 
-                var _reader1 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
-                _reader1.Read(line, 80);
-                iostat_value = _reader1.End();
+                var __reader1 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
+                __reader1.Read(line, 80);
+                iostat_value = __reader1.End();
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKSI(qname, 80, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(qname, 80, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
@@ -506,14 +506,14 @@ public unsafe partial class TSpiceMain
 
                 if (iostat_value == 0)
                 {
-                    Assign(qname, 80, _text + 526848 /* "Log file line no. *" */, 19);
+                    Assign(qname, 80, __text + 526848 /* "Log file line no. *" */, 19);
                     *i = i_value;
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     i_value = *i;
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -521,7 +521,7 @@ public unsafe partial class TSpiceMain
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKSC(qname, 80, line, 80, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKSC(qname, 80, line, 80, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -535,13 +535,13 @@ public unsafe partial class TSpiceMain
         //
         if (iostat_value == 0)
         {
-            var _reader2 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
-            _reader2.Read(line, 80);
-            iostat_value = _reader2.End();
+            var __reader2 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
+            __reader2.Read(line, 80);
+            iostat_value = __reader2.End();
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKSI(qname, 80, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(qname, 80, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -553,13 +553,13 @@ public unsafe partial class TSpiceMain
                 // Check the report line.
                 //
                 Assign(xline, 80, xbegms, 55);
-                _SpiceLib.SUFFIX(_text + 526872 /* "  0.00%" */, 7, Arg(&_i1, 1), xline, 80);
-                _SpiceLib.SUFFIX(xendms, 13, Arg(&_i1, 1), xline, 80);
+                _SpiceLib.SUFFIX(__text + 526872 /* "  0.00%" */, 7, Arg(&__i1, 1), xline, 80);
+                _SpiceLib.SUFFIX(xendms, 13, Arg(&__i1, 1), xline, 80);
 
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKSC(_text + 526880 /* "LINE" */, 4, line, 80, _text + 1192 /* "=" */, 1, xline, 80, ok);
+                _TestUtil.CHCKSC(__text + 526880 /* "LINE" */, 4, line, 80, __text + 1192 /* "=" */, 1, xline, 80, ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
@@ -573,7 +573,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 526888 /* "Test ZZGFKIN parameter storage." */, 31);
+        _TestUtil.TCASE(__text + 526888 /* "Test ZZGFKIN parameter storage." */, 31);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -587,7 +587,7 @@ public unsafe partial class TSpiceMain
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -597,7 +597,7 @@ public unsafe partial class TSpiceMain
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -607,15 +607,15 @@ public unsafe partial class TSpiceMain
             // We expect the last work increment to be I.
             //
 
-            Assign(qname, 80, _text + 526920 /* "INCR I=1" */, 8);
+            Assign(qname, 80, __text + 526920 /* "INCR I=1" */, 8);
 
             *i = i_value;
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             i_value = *i;
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -624,7 +624,7 @@ public unsafe partial class TSpiceMain
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKSD(qname, 80, incr, _text + 3432 /* "~" */, 1, xincr, Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKSD(qname, 80, incr, __text + 3432 /* "~" */, 1, xincr, Arg(&__d1, vtight), ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -637,7 +637,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 526936 /* "Test ZZGFWKAD parameter storage." */, 32);
+        _TestUtil.TCASE(__text + 526936 /* "Test ZZGFWKAD parameter storage." */, 32);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -645,14 +645,14 @@ public unsafe partial class TSpiceMain
 
         *xwait = 17.0;
         *xcheck = 32;
-        Assign(xbegms, 55, _text + 526976 /* "$-------Message prefix--------------------------------$" */, 55);
-        Assign(xendms, 13, _text + 527032 /* "#***suffix**#" */, 13);
+        Assign(xbegms, 55, __text + 526976 /* "$-------Message prefix--------------------------------$" */, 55);
+        Assign(xendms, 13, __text + 527032 /* "#***suffix**#" */, 13);
 
         _SpiceLib.ZZGFWKAD(xwait, xcheck, xbegms, 55, xendms, 13);
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -664,7 +664,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -681,7 +681,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSI(_text + 103656 /* "UNIT" */, 4, unit, _text + 1192 /* "=" */, 1, xunit, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 103656 /* "UNIT" */, 4, unit, __text + 1192 /* "=" */, 1, xunit, Arg(&__i1, 0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -689,7 +689,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSD(_text + 117008 /* "TOTAL" */, 5, total, _text + 3432 /* "~" */, 1, xtotal, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 117008 /* "TOTAL" */, 5, total, __text + 3432 /* "~" */, 1, xtotal, Arg(&__d1, vtight), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -697,7 +697,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSD(_text + 526744 /* "WAIT" */, 4, wait, _text + 1192 /* "=" */, 1, xwait, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 526744 /* "WAIT" */, 4, wait, __text + 1192 /* "=" */, 1, xwait, Arg(&__d1, 0.0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSI(_text + 228000 /* "TCHECK" */, 6, tcheck, _text + 1192 /* "=" */, 1, xcheck, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 228000 /* "TCHECK" */, 6, tcheck, __text + 1192 /* "=" */, 1, xcheck, Arg(&__i1, 0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -713,7 +713,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSC(_text + 228008 /* "BEGMSG" */, 6, begmsg, 55, _text + 1192 /* "=" */, 1, xbegms, 55, ok);
+        _TestUtil.CHCKSC(__text + 228008 /* "BEGMSG" */, 6, begmsg, 55, __text + 1192 /* "=" */, 1, xbegms, 55, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -721,7 +721,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSC(_text + 228016 /* "ENDMSG" */, 6, endmsg, 13, _text + 1192 /* "=" */, 1, xendms, 13, ok);
+        _TestUtil.CHCKSC(__text + 228016 /* "ENDMSG" */, 6, endmsg, 13, __text + 1192 /* "=" */, 1, xendms, 13, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -733,7 +733,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 527048 /* "Test a report with multiple status lines." */, 41);
+        _TestUtil.TCASE(__text + 527048 /* "Test a report with multiple status lines." */, 41);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -743,11 +743,11 @@ public unsafe partial class TSpiceMain
         // Close and delete the existing log.
         //
         _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
-        _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
+        _SpiceLib.DELFIL(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -756,12 +756,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new log file.
         //
-        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -772,7 +772,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -783,8 +783,8 @@ public unsafe partial class TSpiceMain
         //
         *xtotal = 100.0;
 
-        Assign(xbegms, 55, _text + 527096 /* "@-----------------------------------Message prefix----@" */, 55);
-        Assign(xendms, 13, _text + 527152 /* "@*****suffix@" */, 13);
+        Assign(xbegms, 55, __text + 527096 /* "@-----------------------------------Message prefix----@" */, 55);
+        Assign(xendms, 13, __text + 527152 /* "@*****suffix@" */, 13);
 
         //
         // Check the system time every 10 increment calls.
@@ -803,7 +803,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -814,11 +814,11 @@ public unsafe partial class TSpiceMain
         //
         for (i_value = 1; i_value <= 100; i_value += 1)
         {
-            _SpiceLib.ZZGFWKIN(Arg(&_d1, 1.0));
+            _SpiceLib.ZZGFWKIN(Arg(&__d1, 1.0));
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -833,7 +833,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSI(_text + 526808 /* "REWIND IOSTAT" */, 13, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 526808 /* "REWIND IOSTAT" */, 13, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -846,26 +846,26 @@ public unsafe partial class TSpiceMain
             //
             for (i_value = 1; i_value <= 2; i_value += 1)
             {
-                Assign(qname, 80, _text + 526824 /* "Read IOSTAT no. *" */, 17);
+                Assign(qname, 80, __text + 526824 /* "Read IOSTAT no. *" */, 17);
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                 i_value = *i;
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
                 xunit_value = *xunit;
 
-                var _reader3 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
-                _reader3.Read(line, 80);
-                iostat_value = _reader3.End();
+                var __reader3 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
+                __reader3.Read(line, 80);
+                iostat_value = __reader3.End();
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKSI(qname, 80, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(qname, 80, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
@@ -873,14 +873,14 @@ public unsafe partial class TSpiceMain
 
                 if (iostat_value == 0)
                 {
-                    Assign(qname, 80, _text + 526848 /* "Log file line no. *" */, 19);
+                    Assign(qname, 80, __text + 526848 /* "Log file line no. *" */, 19);
                     *i = i_value;
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     i_value = *i;
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -888,7 +888,7 @@ public unsafe partial class TSpiceMain
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKSC(qname, 80, line, 80, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKSC(qname, 80, line, 80, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -902,19 +902,19 @@ public unsafe partial class TSpiceMain
         //
         if (iostat_value == 0)
         {
-            int _last5 = Nint(*xtotal / *xcheck) + 1;
-            for (i_value = 1; i_value <= _last5; i_value += 1)
+            int __last5 = Nint(*xtotal / *xcheck) + 1;
+            for (i_value = 1; i_value <= __last5; i_value += 1)
             {
-                Assign(qname, 80, _text + 527168 /* "Log file line no. * IOSTAT" */, 26);
-                _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, i_value + 2), qname, 80);
+                Assign(qname, 80, __text + 527168 /* "Log file line no. * IOSTAT" */, 26);
+                _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, i_value + 2), qname, 80);
 
-                var _reader4 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
-                _reader4.Read(line, 80);
-                iostat_value = _reader4.End();
+                var __reader4 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
+                __reader4.Read(line, 80);
+                iostat_value = __reader4.End();
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKSI(qname, 80, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(qname, 80, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
@@ -925,17 +925,17 @@ public unsafe partial class TSpiceMain
                     //
                     // Check the report line.
                     //
-                    _SpiceLib.DPFMT(Arg(&_d1, (double)(10 * (i_value - 1))), _text + 527200 /* "XXX.XX" */, 6, pctstr, 80);
+                    _SpiceLib.DPFMT(Arg(&__d1, (double)(10 * (i_value - 1))), __text + 527200 /* "XXX.XX" */, 6, pctstr, 80);
 
                     Assign(xline, 80, xbegms, 55);
-                    _SpiceLib.SUFFIX(pctstr, 80, Arg(&_i1, 1), xline, 80);
-                    _SpiceLib.SUFFIX(_text + 527208 /* "%" */, 1, Arg(&_i1, 0), xline, 80);
-                    _SpiceLib.SUFFIX(xendms, 13, Arg(&_i1, 1), xline, 80);
+                    _SpiceLib.SUFFIX(pctstr, 80, Arg(&__i1, 1), xline, 80);
+                    _SpiceLib.SUFFIX(__text + 527208 /* "%" */, 1, Arg(&__i1, 0), xline, 80);
+                    _SpiceLib.SUFFIX(xendms, 13, Arg(&__i1, 1), xline, 80);
 
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKSC(_text + 526880 /* "LINE" */, 4, line, 80, _text + 1192 /* "=" */, 1, xline, 80, ok);
+                    _TestUtil.CHCKSC(__text + 526880 /* "LINE" */, 4, line, 80, __text + 1192 /* "=" */, 1, xline, 80, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -950,7 +950,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 527216 /* "Test a report with multiple status lines, this time using a positive time delay." */, 80);
+        _TestUtil.TCASE(__text + 527216 /* "Test a report with multiple status lines, this time using a positive time delay." */, 80);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -960,11 +960,11 @@ public unsafe partial class TSpiceMain
         // Close and delete the existing log.
         //
         _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
-        _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
+        _SpiceLib.DELFIL(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -973,12 +973,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new log file.
         //
-        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -989,7 +989,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -1002,8 +1002,8 @@ public unsafe partial class TSpiceMain
         //
         *xtotal = 250000000.0;
 
-        Assign(xbegms, 55, _text + 527304 /* "@-Message prefix--------------------------------------@" */, 55);
-        Assign(xendms, 13, _text + 527360 /* "@****Suffix*@" */, 13);
+        Assign(xbegms, 55, __text + 527304 /* "@-Message prefix--------------------------------------@" */, 55);
+        Assign(xendms, 13, __text + 527360 /* "@****Suffix*@" */, 13);
 
         //
         // Check the system time once every XTOTAL/20 increment calls.
@@ -1028,7 +1028,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -1056,14 +1056,14 @@ public unsafe partial class TSpiceMain
 
         *nrport = Nint(*xtotal / *incr);
 
-        int _last6 = *nrport;
-        for (i_value = 1; i_value <= _last6; i_value += 1)
+        int __last6 = *nrport;
+        for (i_value = 1; i_value <= __last6; i_value += 1)
         {
             _SpiceLib.ZZGFWKIN(incr);
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -1078,7 +1078,7 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKSI(_text + 526808 /* "REWIND IOSTAT" */, 13, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 526808 /* "REWIND IOSTAT" */, 13, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -1091,26 +1091,26 @@ public unsafe partial class TSpiceMain
             //
             for (i_value = 1; i_value <= 2; i_value += 1)
             {
-                Assign(qname, 80, _text + 526824 /* "Read IOSTAT no. *" */, 17);
+                Assign(qname, 80, __text + 526824 /* "Read IOSTAT no. *" */, 17);
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                 i_value = *i;
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
                 xunit_value = *xunit;
 
-                var _reader5 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
-                _reader5.Read(line, 80);
-                iostat_value = _reader5.End();
+                var __reader5 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
+                __reader5.Read(line, 80);
+                iostat_value = __reader5.End();
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKSI(qname, 80, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(qname, 80, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
@@ -1118,14 +1118,14 @@ public unsafe partial class TSpiceMain
 
                 if (iostat_value == 0)
                 {
-                    Assign(qname, 80, _text + 526848 /* "Log file line no. *" */, 19);
+                    Assign(qname, 80, __text + 526848 /* "Log file line no. *" */, 19);
                     *i = i_value;
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     i_value = *i;
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -1133,7 +1133,7 @@ public unsafe partial class TSpiceMain
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKSC(qname, 80, line, 80, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKSC(qname, 80, line, 80, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -1153,19 +1153,19 @@ public unsafe partial class TSpiceMain
 
         if (iostat_value == 0)
         {
-            int _last8 = *xnl;
-            for (i_value = 1; i_value <= _last8; i_value += 1)
+            int __last8 = *xnl;
+            for (i_value = 1; i_value <= __last8; i_value += 1)
             {
-                Assign(qname, 80, _text + 527168 /* "Log file line no. * IOSTAT" */, 26);
-                _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, Arg(&_i1, i_value + 2), qname, 80);
+                Assign(qname, 80, __text + 527168 /* "Log file line no. * IOSTAT" */, 26);
+                _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, i_value + 2), qname, 80);
 
-                var _reader6 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
-                _reader6.Read(line, 80);
-                iostat_value = _reader6.End();
+                var __reader6 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, "(A)"u8);
+                __reader6.Read(line, 80);
+                iostat_value = __reader6.End();
                 *frac = frac_value;
                 *i = i_value;
                 *iostat = iostat_value;
-                _TestUtil.CHCKSI(qname, 80, iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(qname, 80, iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 frac_value = *frac;
                 i_value = *i;
                 iostat_value = *iostat;
@@ -1176,17 +1176,17 @@ public unsafe partial class TSpiceMain
                     //
                     // Check the report line.
                     //
-                    _SpiceLib.DPFMT(Arg(&_d1, (i_value - 1) * 100 * frac_value), _text + 527200 /* "XXX.XX" */, 6, pctstr, 80);
+                    _SpiceLib.DPFMT(Arg(&__d1, (i_value - 1) * 100 * frac_value), __text + 527200 /* "XXX.XX" */, 6, pctstr, 80);
 
                     Assign(xline, 80, xbegms, 55);
-                    _SpiceLib.SUFFIX(pctstr, 80, Arg(&_i1, 1), xline, 80);
-                    _SpiceLib.SUFFIX(_text + 527208 /* "%" */, 1, Arg(&_i1, 0), xline, 80);
-                    _SpiceLib.SUFFIX(xendms, 13, Arg(&_i1, 1), xline, 80);
+                    _SpiceLib.SUFFIX(pctstr, 80, Arg(&__i1, 1), xline, 80);
+                    _SpiceLib.SUFFIX(__text + 527208 /* "%" */, 1, Arg(&__i1, 0), xline, 80);
+                    _SpiceLib.SUFFIX(xendms, 13, Arg(&__i1, 1), xline, 80);
 
                     *frac = frac_value;
                     *i = i_value;
                     *iostat = iostat_value;
-                    _TestUtil.CHCKSC(_text + 526880 /* "LINE" */, 4, line, 80, _text + 1192 /* "=" */, 1, xline, 80, ok);
+                    _TestUtil.CHCKSC(__text + 526880 /* "LINE" */, 4, line, 80, __text + 1192 /* "=" */, 1, xline, 80, ok);
                     frac_value = *frac;
                     i_value = *i;
                     iostat_value = *iostat;
@@ -1201,21 +1201,21 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 228192 /* "Clean up: delete log file." */, 26);
+        _TestUtil.TCASE(__text + 228192 /* "Clean up: delete log file." */, 26);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
         xunit_value = *xunit;
 
-        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
             _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
 
-            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(__text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             frac_value = *frac;
             i_value = *i;
             iostat_value = *iostat;
@@ -1234,18 +1234,18 @@ public unsafe partial class TSpiceMain
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.TCASE(_text + 228224 /* "Call to umbrella routine" */, 24);
+        _TestUtil.TCASE(__text + 228224 /* "Call to umbrella routine" */, 24);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
         xunit_value = *xunit;
 
-        _SpiceLib.ZZGFRPWK(Arg(&_i1, 1), Arg(&_d1, 2.0), Arg(&_d2, 3.0), Arg(&_i2, 7), _text + 1072 /* " " */, 1, _text + 1072 /* " " */, 1, Arg(&_d3, 0.5));
+        _SpiceLib.ZZGFRPWK(Arg(&__i1, 1), Arg(&__d1, 2.0), Arg(&__d2, 3.0), Arg(&__i2, 7), __text + 1072 /* " " */, 1, __text + 1072 /* " " */, 1, Arg(&__d3, 0.5));
 
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
         frac_value = *frac;
         i_value = *i;
         iostat_value = *iostat;
@@ -1262,14 +1262,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFRPWK_scoped(int* ok)
     {
         // F_ZZGFRPWK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _F_ZZGFRPWK_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

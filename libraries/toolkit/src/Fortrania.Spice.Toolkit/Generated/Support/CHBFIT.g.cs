@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CHBFIT()
     {
-        byte* _state = _stateMemory.Allocate(130008);
-        int* pass1 = (int*)(_state + 130000);
+        byte* __state = _stateMemory.Allocate(130008);
+        int* pass1 = (int*)(__state + 130000);
         pass1[0] = 1;
-        _state_CHBFIT = _state;
-        return _state;
+        _state_CHBFIT = __state;
+        return __state;
     }
 
     // $Procedure      CHBFIT ( Chebyshev fit )
@@ -373,18 +373,18 @@ public unsafe partial class Support
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsiz = 25;
         const int max2 = 625;
         const int max3 = 15625;
-        byte* _state = _state_CHBFIT;
-        if (_state == null)
+        byte* __state = _state_CHBFIT;
+        if (__state == null)
         {
-            _state = _load_CHBFIT();
+            __state = _load_CHBFIT();
         }
-        double* rtab = (double*)(_state + 0);
-        double* ttab = (double*)(_state + 5000);
-        int* pass1 = (int*)(_state + 130000);
+        double* rtab = (double*)(__state + 0);
+        double* ttab = (double*)(__state + 5000);
+        int* pass1 = (int*)(__state + 130000);
         double arg = 0;
         double midpt = 0;
         double radius = 0;
@@ -392,7 +392,7 @@ public unsafe partial class Support
         int i = 0;
         int j = 0;
         int k = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double left_value = *left;
         double right_value = *right;
@@ -411,15 +411,15 @@ public unsafe partial class Support
         //
         if (n_value > maxsiz)
         {
-            _SpiceLib.CHKIN(_text + 1856 /* "CHBFIT" */, 6);
-            _SpiceLib.SETMSG(_text + 1864 /* "The requested expansion order # exceeds the maximum supported order #." */, 70);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, n);
+            _SpiceLib.CHKIN(__text + 1856 /* "CHBFIT" */, 6);
+            _SpiceLib.SETMSG(__text + 1864 /* "The requested expansion order # exceeds the maximum supported order #." */, 70);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, n);
             n_value = *n;
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, Arg(&_i1, maxsiz));
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, n);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, Arg(&__i1, maxsiz));
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, n);
             n_value = *n;
-            _SpiceLib.SIGERR(_text + 1936 /* "SPICE(INVALIDSIZE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 1856 /* "CHBFIT" */, 6);
+            _SpiceLib.SIGERR(__text + 1936 /* "SPICE(INVALIDSIZE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 1856 /* "CHBFIT" */, 6);
             return;
         }
 
@@ -428,12 +428,12 @@ public unsafe partial class Support
         //
         if (n_value < 1)
         {
-            _SpiceLib.CHKIN(_text + 1856 /* "CHBFIT" */, 6);
-            _SpiceLib.SETMSG(_text + 1960 /* "Array size must be positive; was #." */, 35);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, n);
+            _SpiceLib.CHKIN(__text + 1856 /* "CHBFIT" */, 6);
+            _SpiceLib.SETMSG(__text + 1960 /* "Array size must be positive; was #." */, 35);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, n);
             n_value = *n;
-            _SpiceLib.SIGERR(_text + 1936 /* "SPICE(INVALIDSIZE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 1856 /* "CHBFIT" */, 6);
+            _SpiceLib.SIGERR(__text + 1936 /* "SPICE(INVALIDSIZE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 1856 /* "CHBFIT" */, 6);
             return;
         }
 
@@ -442,14 +442,14 @@ public unsafe partial class Support
         //
         if (left_value >= right_value)
         {
-            _SpiceLib.CHKIN(_text + 1856 /* "CHBFIT" */, 6);
-            _SpiceLib.SETMSG(_text + 2000 /* "Left endpoint = #; right endpoint = #." */, 38);
-            _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, left);
+            _SpiceLib.CHKIN(__text + 1856 /* "CHBFIT" */, 6);
+            _SpiceLib.SETMSG(__text + 2000 /* "Left endpoint = #; right endpoint = #." */, 38);
+            _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, left);
             left_value = *left;
-            _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, right);
+            _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, right);
             right_value = *right;
-            _SpiceLib.SIGERR(_text + 2040 /* "SPICE(INVALIDENDPTS)" */, 20);
-            _SpiceLib.CHKOUT(_text + 1856 /* "CHBFIT" */, 6);
+            _SpiceLib.SIGERR(__text + 2040 /* "SPICE(INVALIDENDPTS)" */, 20);
+            _SpiceLib.CHKOUT(__text + 1856 /* "CHBFIT" */, 6);
             return;
         }
 
@@ -460,12 +460,12 @@ public unsafe partial class Support
             // Cheby polynomials from degree 1 to degree N.  The Ith
             // column of the table contains roots of the Ith polynomial.
             //
-            _SpiceLib.CLEARD(Arg(&_i1, max2), rtab);
+            _SpiceLib.CLEARD(Arg(&__i1, max2), rtab);
 
             for (i = 1; i <= maxsiz; i += 1)
             {
-                int _last2 = i;
-                for (k = 1; k <= _last2; k += 1)
+                int __last2 = i;
+                for (k = 1; k <= __last2; k += 1)
                 {
                     rtab[k + i * 25 - 26] = Math.Cos(_SpiceLib.PI() * (k - 0.5) / i);
                 }
@@ -513,7 +513,7 @@ public unsafe partial class Support
             //     J
             //
 
-            _SpiceLib.CLEARD(Arg(&_i1, max3), ttab);
+            _SpiceLib.CLEARD(Arg(&__i1, max3), ttab);
 
             for (j = 1; j <= maxsiz; j += 1)
             {
@@ -521,8 +521,8 @@ public unsafe partial class Support
                 // Compute Cheby values needed to implement an expansion
                 // of size J.
                 //
-                int _last4 = j;
-                for (i = 1; i <= _last4; i += 1)
+                int __last4 = j;
+                for (i = 1; i <= __last4; i += 1)
                 {
                     //
                     // Compute values of
@@ -536,8 +536,8 @@ public unsafe partial class Support
                     //     J
                     //
                     //
-                    int _last5 = j;
-                    for (k = 1; k <= _last5; k += 1)
+                    int __last5 = j;
+                    for (k = 1; k <= __last5; k += 1)
                     {
                         //
                         // Evaluate
@@ -570,8 +570,8 @@ public unsafe partial class Support
         // Compute the input function values at the transformed Chebyshev
         // roots.
         //
-        int _last6 = n_value;
-        for (k = 1; k <= _last6; k += 1)
+        int __last6 = n_value;
+        for (k = 1; k <= __last6; k += 1)
         {
             x = radius * rtab[k + n_value * 25 - 26] + midpt;
             work[k - 1] = _context.ResumeCallScope(func(_context.SuspendCallScope(func_target), &x));
@@ -580,13 +580,13 @@ public unsafe partial class Support
         //
         // Compute the coefficients.
         //
-        int _last7 = n_value;
-        for (j = 1; j <= _last7; j += 1)
+        int __last7 = n_value;
+        for (j = 1; j <= __last7; j += 1)
         {
             coeffs[j - 1] = 0.0;
 
-            int _last8 = n_value;
-            for (k = 1; k <= _last8; k += 1)
+            int __last8 = n_value;
+            for (k = 1; k <= __last8; k += 1)
             {
                 coeffs[j - 1] = work[k - 1] * ttab[k + j * 25 + n_value * 625 - 651] + coeffs[j - 1];
             }

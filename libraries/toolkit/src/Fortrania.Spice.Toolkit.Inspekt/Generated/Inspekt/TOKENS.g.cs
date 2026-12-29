@@ -33,9 +33,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TOKENS()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_TOKENS = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_TOKENS = __state;
+        return __state;
     }
 
     // $Procedure      TOKENS ( Find tokens in SUBTeX input )
@@ -231,21 +231,21 @@ public unsafe partial class InspektMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TOKENS;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TOKENS;
+        if (__state == null)
         {
-            _state = _load_TOKENS();
+            __state = _load_TOKENS();
         }
-        int* line = (int*)(_state + 0);
-        int* col = (int*)(_state + 4);
-        byte* _locals = _region.Start + 2944;
+        int* line = (int*)(__state + 0);
+        int* col = (int*)(__state + 4);
+        byte* __locals = _region.Start + 2944;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* what = _locals;
+        byte* what = __locals;
         int begin = 0;
         int end = 0;
         int maxlen = 0;
@@ -265,7 +265,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 15416 /* "TOKENS" */, 6);
+            _SpiceLib.CHKIN(__text + 15416 /* "TOKENS" */, 6);
         }
 
         //
@@ -273,25 +273,25 @@ public unsafe partial class InspektMain
         //
         _SpiceLib.UCASE(action, action_len, what, 5);
 
-        if (IsEqual(what, 5, _text + 6072 /* "NEW" */, 3))
+        if (IsEqual(what, 5, __text + 6072 /* "NEW" */, 3))
         {
             line_value = 1;
             *col = 1;
         }
-        else if (!IsEqual(what, 5, _text + 6168 /* "NEXT" */, 4))
+        else if (!IsEqual(what, 5, __text + 6168 /* "NEXT" */, 4))
         {
-            _SpiceLib.SIGERR(_text + 15424 /* "SUBTeX(BADTOKENACTION)" */, 22);
+            _SpiceLib.SIGERR(__text + 15424 /* "SUBTeX(BADTOKENACTION)" */, 22);
 
-            _SpiceLib.CHKOUT(_text + 15416 /* "TOKENS" */, 6);
+            _SpiceLib.CHKOUT(__text + 15416 /* "TOKENS" */, 6);
             *line = line_value;
             return;
         }
         else if (line_value > n_value)
         {
-            Assign(token, token_len, _text + 16 /* " " */, 1);
+            Assign(token, token_len, __text + 16 /* " " */, 1);
             *length = 0;
 
-            _SpiceLib.CHKOUT(_text + 15416 /* "TOKENS" */, 6);
+            _SpiceLib.CHKOUT(__text + 15416 /* "TOKENS" */, 6);
             *line = line_value;
             return;
         }
@@ -299,7 +299,7 @@ public unsafe partial class InspektMain
         //
         // Anything left in the current line?
         //
-        begin = _SpiceLib.NCPOS(source + (line_value - 1) * source_len, source_len, _text + 16 /* " " */, 1, col);
+        begin = _SpiceLib.NCPOS(source + (line_value - 1) * source_len, source_len, __text + 16 /* " " */, 1, col);
 
         //
         // If not, try the next one (or two, or three...).
@@ -311,14 +311,14 @@ public unsafe partial class InspektMain
 
             if (line_value <= n_value)
             {
-                begin = _SpiceLib.NCPOS(source + (line_value - 1) * source_len, source_len, _text + 16 /* " " */, 1, col);
+                begin = _SpiceLib.NCPOS(source + (line_value - 1) * source_len, source_len, __text + 16 /* " " */, 1, col);
             }
             else
             {
-                Assign(token, token_len, _text + 16 /* " " */, 1);
+                Assign(token, token_len, __text + 16 /* " " */, 1);
                 *length = 0;
 
-                _SpiceLib.CHKOUT(_text + 15416 /* "TOKENS" */, 6);
+                _SpiceLib.CHKOUT(__text + 15416 /* "TOKENS" */, 6);
                 *line = line_value;
                 return;
             }
@@ -327,7 +327,7 @@ public unsafe partial class InspektMain
         //
         // We must have found something, or we wouldn't be here.
         //
-        end = _SpiceLib.CPOS(source + (line_value - 1) * source_len, source_len, _text + 16 /* " " */, 1, &begin) - 1;
+        end = _SpiceLib.CPOS(source + (line_value - 1) * source_len, source_len, __text + 16 /* " " */, 1, &begin) - 1;
 
         if (end < 0)
         {
@@ -343,7 +343,7 @@ public unsafe partial class InspektMain
 
         if (maxlen < wrdlen)
         {
-            _Support.CUTSTR(source + (line_value - 1) * source_len, source_len, &begin, &maxlen, _text + 16 /* " " */, 1, &begin, &end);
+            _Support.CUTSTR(source + (line_value - 1) * source_len, source_len, &begin, &maxlen, __text + 16 /* " " */, 1, &begin, &end);
         }
 
         Assign(token, token_len, source + (line_value - 1) * source_len + begin - 1, end - begin + 1);
@@ -362,7 +362,7 @@ public unsafe partial class InspektMain
             *col = end + 1;
         }
 
-        _SpiceLib.CHKOUT(_text + 15416 /* "TOKENS" */, 6);
+        _SpiceLib.CHKOUT(__text + 15416 /* "TOKENS" */, 6);
         *line = line_value;
         return;
     }
@@ -371,14 +371,14 @@ public unsafe partial class InspektMain
     private void _TOKENS_scoped(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
     {
         // TOKENS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TOKENS_core(action, action_len, source, source_len, n, token, token_len, length);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

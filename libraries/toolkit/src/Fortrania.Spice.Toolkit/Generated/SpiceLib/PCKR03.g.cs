@@ -213,14 +213,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nconst = 1;
         double value = 0;
         int ends = 0;
         int indx = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -231,7 +231,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 89880 /* "PCKR03" */, 6);
+            CHKIN(__text + 89880 /* "PCKR03" */, 6);
         }
 
         //
@@ -245,12 +245,12 @@ public unsafe partial class SpiceLib
         //
         if ((*et < descr[0]) || (*et > descr[1]))
         {
-            SETMSG(_text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
-            ERRDP(_text + 992 /* "#" */, 1, et);
-            ERRDP(_text + 992 /* "#" */, 1, &descr[0]);
-            ERRDP(_text + 992 /* "#" */, 1, &descr[1]);
-            SIGERR(_text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
-            CHKOUT(_text + 89880 /* "PCKR03" */, 6);
+            SETMSG(__text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
+            ERRDP(__text + 992 /* "#" */, 1, et);
+            ERRDP(__text + 992 /* "#" */, 1, &descr[0]);
+            ERRDP(__text + 992 /* "#" */, 1, &descr[1]);
+            SIGERR(__text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
+            CHKOUT(__text + 89880 /* "PCKR03" */, 6);
             return;
         }
 
@@ -258,7 +258,7 @@ public unsafe partial class SpiceLib
         // Fetch the constants and store them in the first part of
         // the output RECORD.
         //
-        SGFCON(handle, descr, Arg(&_i1, 1), Arg(&_i2, nconst), &record[0]);
+        SGFCON(handle, descr, Arg(&__i1, 1), Arg(&__i2, nconst), &record[0]);
 
         //
         // Locate the time in the file less than or equal to the input ET.
@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
         //
         SGFPKT(handle, descr, &indx, &indx, &record[1], &ends);
 
-        CHKOUT(_text + 89880 /* "PCKR03" */, 6);
+        CHKOUT(__text + 89880 /* "PCKR03" */, 6);
         return;
     }
 }

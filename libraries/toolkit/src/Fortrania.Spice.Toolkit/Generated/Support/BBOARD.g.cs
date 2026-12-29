@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BBOARD()
     {
-        byte* _state = _stateMemory.Allocate(159768);
-        _state_BBOARD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(159768);
+        _state_BBOARD = __state;
+        return __state;
     }
 
     // $Procedure BBOARD ( Bulletin board )
@@ -543,7 +543,7 @@ public unsafe partial class Support
         // Save everything between calls.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -554,31 +554,31 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text /* "BBOARD" */, 6);
+            _SpiceLib.CHKIN(__text /* "BBOARD" */, 6);
         }
 
-        _SpiceLib.SIGERR(_text + 8 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.SIGERR(__text + 8 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        _SpiceLib.CHKOUT(_text /* "BBOARD" */, 6);
+        _SpiceLib.CHKOUT(__text /* "BBOARD" */, 6);
         return;
     }
 
     // $Procedure BBPUTI ( Bulletin board, put, integer )
     public void BBPUTI_1(byte* action, int action_len, byte* item, int item_len, int* n, int* ivals)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* intab = _state + 0;
-        int* iptab = (int*)(_state + 3392);
-        int* ivtab = (int*)(_state + 3816);
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* i = (int*)(_state + 159756);
-        int _i1 = 0;
+        byte* intab = __state + 0;
+        int* iptab = (int*)(__state + 3392);
+        int* ivtab = (int*)(__state + 3816);
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* i = (int*)(__state + 159756);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -715,49 +715,49 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 32 /* "BBPUTI_1" */, 8);
+            _SpiceLib.CHKIN(__text + 32 /* "BBPUTI_1" */, 8);
         }
 
         //
         // Compress spaces, change cases, as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by the symbol table routines. (Later,
         // it will be done by the card catalog routines.) Note that
         // items must be pushed and appended one at a time.
         //
-        if (IsEqual(what, 32, _text + 56 /* "POST" */, 4))
+        if (IsEqual(what, 32, __text + 56 /* "POST" */, 4))
         {
             _SpiceLib.SYPUTI(which, 32, ivals, n, intab, 32, iptab, ivtab);
         }
-        else if (IsEqual(what, 32, _text + 64 /* "PUSH" */, 4))
+        else if (IsEqual(what, 32, __text + 64 /* "PUSH" */, 4))
         {
             for (i_value = *n; i_value >= 1; i_value -= 1)
             {
                 _SpiceLib.SYPSHI(which, 32, &ivals[i_value - 1], intab, 32, iptab, ivtab);
             }
         }
-        else if (IsEqual(what, 32, _text + 72 /* "APPEND" */, 6))
+        else if (IsEqual(what, 32, __text + 72 /* "APPEND" */, 6))
         {
-            int _last2 = *n;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = *n;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 _SpiceLib.SYENQI(which, 32, &ivals[i_value - 1], intab, 32, iptab, ivtab);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 32 /* "BBPUTI_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 32 /* "BBPUTI_1" */, 8);
         *i = i_value;
         return;
     }
@@ -765,19 +765,19 @@ public unsafe partial class Support
     // $Procedure BBPUTD ( Bulletin board, put, DP )
     public void BBPUTD_1(byte* action, int action_len, byte* item, int item_len, int* n, double* dvals)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* dntab = _state + 23840;
-        int* dptab = (int*)(_state + 27232);
-        double* dvtab = (double*)(_state + 27656);
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* i = (int*)(_state + 159756);
-        int _i1 = 0;
+        byte* dntab = __state + 23840;
+        int* dptab = (int*)(__state + 27232);
+        double* dvtab = (double*)(__state + 27656);
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* i = (int*)(__state + 159756);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -914,49 +914,49 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 144 /* "BBPUTD_1" */, 8);
+            _SpiceLib.CHKIN(__text + 144 /* "BBPUTD_1" */, 8);
         }
 
         //
         // Compress spaces, change cases, as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by the symbol table routines. (Later,
         // it will be done by the card catalog routines.) Note that
         // items must be pushed and appended one at a time.
         //
-        if (IsEqual(what, 32, _text + 56 /* "POST" */, 4))
+        if (IsEqual(what, 32, __text + 56 /* "POST" */, 4))
         {
             _SpiceLib.SYPUTD(which, 32, dvals, n, dntab, 32, dptab, dvtab);
         }
-        else if (IsEqual(what, 32, _text + 64 /* "PUSH" */, 4))
+        else if (IsEqual(what, 32, __text + 64 /* "PUSH" */, 4))
         {
             for (i_value = *n; i_value >= 1; i_value -= 1)
             {
                 _SpiceLib.SYPSHD(which, 32, &dvals[i_value - 1], dntab, 32, dptab, dvtab);
             }
         }
-        else if (IsEqual(what, 32, _text + 72 /* "APPEND" */, 6))
+        else if (IsEqual(what, 32, __text + 72 /* "APPEND" */, 6))
         {
-            int _last2 = *n;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = *n;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 _SpiceLib.SYENQD(which, 32, &dvals[i_value - 1], dntab, 32, dptab, dvtab);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 144 /* "BBPUTD_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 144 /* "BBPUTD_1" */, 8);
         *i = i_value;
         return;
     }
@@ -964,19 +964,19 @@ public unsafe partial class Support
     // $Procedure BBPUTC ( Bulletin board, put, character )
     public void BBPUTC_1(byte* action, int action_len, byte* item, int item_len, int* n, byte* cvals, int cvals_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* cntab = _state + 67704;
-        int* cptab = (int*)(_state + 71096);
-        byte* cvtab = _state + 71520;
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* i = (int*)(_state + 159756);
-        int _i1 = 0;
+        byte* cntab = __state + 67704;
+        int* cptab = (int*)(__state + 71096);
+        byte* cvtab = __state + 71520;
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* i = (int*)(__state + 159756);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -1113,49 +1113,49 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 160 /* "BBPUTC_1" */, 8);
+            _SpiceLib.CHKIN(__text + 160 /* "BBPUTC_1" */, 8);
         }
 
         //
         // Compress spaces, change cases, as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by the symbol table routines. (Later,
         // it will be done by the card catalog routines.) Note that
         // items must be pushed and appended one at a time.
         //
-        if (IsEqual(what, 32, _text + 56 /* "POST" */, 4))
+        if (IsEqual(what, 32, __text + 56 /* "POST" */, 4))
         {
             _SpiceLib.SYPUTC(which, 32, cvals, cvals_len, n, cntab, 32, cptab, cvtab, 255);
         }
-        else if (IsEqual(what, 32, _text + 64 /* "PUSH" */, 4))
+        else if (IsEqual(what, 32, __text + 64 /* "PUSH" */, 4))
         {
             for (i_value = *n; i_value >= 1; i_value -= 1)
             {
                 _SpiceLib.SYPSHC(which, 32, cvals + (i_value - 1) * cvals_len, cvals_len, cntab, 32, cptab, cvtab, 255);
             }
         }
-        else if (IsEqual(what, 32, _text + 72 /* "APPEND" */, 6))
+        else if (IsEqual(what, 32, __text + 72 /* "APPEND" */, 6))
         {
-            int _last2 = *n;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = *n;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 _SpiceLib.SYENQC(which, 32, cvals + (i_value - 1) * cvals_len, cvals_len, cntab, 32, cptab, cvtab, 255);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 160 /* "BBPUTC_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 160 /* "BBPUTC_1" */, 8);
         *i = i_value;
         return;
     }
@@ -1163,18 +1163,18 @@ public unsafe partial class Support
     // $Procedure BBPUTS ( Bulletin board, put, string )
     public void BBPUTS_1(byte* action, int action_len, byte* item, int item_len, byte* sval, int sval_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* nbuf = _state + 149552;
-        int* pbuf = (int*)(_state + 152944);
-        byte* vbuf = _state + 154584;
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* nbuf = __state + 149552;
+        int* pbuf = (int*)(__state + 152944);
+        byte* vbuf = __state + 154584;
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -1292,46 +1292,46 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 176 /* "BBPUTS_1" */, 8);
+            _SpiceLib.CHKIN(__text + 176 /* "BBPUTS_1" */, 8);
         }
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
-        if (IsEqual(what, 32, _text + 56 /* "POST" */, 4))
+        if (IsEqual(what, 32, __text + 56 /* "POST" */, 4))
         {
             SBSET_1(which, 32, sval, sval_len, nbuf, 32, pbuf, vbuf, 100);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 176 /* "BBPUTS_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 176 /* "BBPUTS_1" */, 8);
         return;
     }
 
     // $Procedure BBGETI ( Bulletin board, get, integer )
     public void BBGETI_1(byte* action, int action_len, byte* item, int item_len, int* n, int* ivals)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* intab = _state + 0;
-        int* iptab = (int*)(_state + 3392);
-        int* ivtab = (int*)(_state + 3816);
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* i = (int*)(_state + 159756);
-        int* fnd = (int*)(_state + 159760);
-        int _i1 = 0;
+        byte* intab = __state + 0;
+        int* iptab = (int*)(__state + 3392);
+        int* ivtab = (int*)(__state + 3816);
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* i = (int*)(__state + 159756);
+        int* fnd = (int*)(__state + 159760);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -1472,60 +1472,60 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 192 /* "BBGETI_1" */, 8);
+            _SpiceLib.CHKIN(__text + 192 /* "BBGETI_1" */, 8);
         }
 
         //
         // Compress spaces, change cases, as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by the symbol table routines. (Later,
         // it will be done by the card catalog routines.) Note that
         // items must be popped one at a time.
         //
-        if (IsEqual(what, 32, _text + 208 /* "COPY" */, 4) || IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+        if (IsEqual(what, 32, __text + 208 /* "COPY" */, 4) || IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
         {
             _SpiceLib.SYGETI(which, 32, intab, 32, iptab, ivtab, n, ivals, fnd);
 
             if (!(*fnd != 0))
             {
-                _SpiceLib.SETMSG(_text + 224 /* "Could not find item #." */, 22);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, which, 32);
-                _SpiceLib.SIGERR(_text + 248 /* "SPICE(ALLGONE)" */, 14);
+                _SpiceLib.SETMSG(__text + 224 /* "Could not find item #." */, 22);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, which, 32);
+                _SpiceLib.SIGERR(__text + 248 /* "SPICE(ALLGONE)" */, 14);
             }
-            else if (IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+            else if (IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
             {
                 _SpiceLib.SYDELI(which, 32, intab, 32, iptab, ivtab);
             }
         }
-        else if (IsEqual(what, 32, _text + 264 /* "POP" */, 3))
+        else if (IsEqual(what, 32, __text + 264 /* "POP" */, 3))
         {
-            int _last1 = *n;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = *n;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 _SpiceLib.SYPOPI(which, 32, intab, 32, iptab, ivtab, &ivals[i_value - 1], fnd);
             }
 
             if (!(*fnd != 0))
             {
-                _SpiceLib.SETMSG(_text + 224 /* "Could not find item #." */, 22);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, which, 32);
-                _SpiceLib.SIGERR(_text + 248 /* "SPICE(ALLGONE)" */, 14);
+                _SpiceLib.SETMSG(__text + 224 /* "Could not find item #." */, 22);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, which, 32);
+                _SpiceLib.SIGERR(__text + 248 /* "SPICE(ALLGONE)" */, 14);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 192 /* "BBGETI_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 192 /* "BBGETI_1" */, 8);
         *i = i_value;
         return;
     }
@@ -1533,20 +1533,20 @@ public unsafe partial class Support
     // $Procedure BBGETD ( Bulletin board, get, DP )
     public void BBGETD_1(byte* action, int action_len, byte* item, int item_len, int* n, double* dvals)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* dntab = _state + 23840;
-        int* dptab = (int*)(_state + 27232);
-        double* dvtab = (double*)(_state + 27656);
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* i = (int*)(_state + 159756);
-        int* fnd = (int*)(_state + 159760);
-        int _i1 = 0;
+        byte* dntab = __state + 23840;
+        int* dptab = (int*)(__state + 27232);
+        double* dvtab = (double*)(__state + 27656);
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* i = (int*)(__state + 159756);
+        int* fnd = (int*)(__state + 159760);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -1687,60 +1687,60 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 272 /* "BBGETD_1" */, 8);
+            _SpiceLib.CHKIN(__text + 272 /* "BBGETD_1" */, 8);
         }
 
         //
         // Compress spaces, change cases, as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by the symbol table routines. (Later,
         // it will be done by the card catalog routines.) Note that
         // items must be popped one at a time.
         //
-        if (IsEqual(what, 32, _text + 208 /* "COPY" */, 4) || IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+        if (IsEqual(what, 32, __text + 208 /* "COPY" */, 4) || IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
         {
             _SpiceLib.SYGETD(which, 32, dntab, 32, dptab, dvtab, n, dvals, fnd);
 
             if (!(*fnd != 0))
             {
-                _SpiceLib.SETMSG(_text + 224 /* "Could not find item #." */, 22);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, which, 32);
-                _SpiceLib.SIGERR(_text + 248 /* "SPICE(ALLGONE)" */, 14);
+                _SpiceLib.SETMSG(__text + 224 /* "Could not find item #." */, 22);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, which, 32);
+                _SpiceLib.SIGERR(__text + 248 /* "SPICE(ALLGONE)" */, 14);
             }
-            else if (IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+            else if (IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
             {
                 _SpiceLib.SYDELD(which, 32, dntab, 32, dptab, dvtab);
             }
         }
-        else if (IsEqual(what, 32, _text + 264 /* "POP" */, 3))
+        else if (IsEqual(what, 32, __text + 264 /* "POP" */, 3))
         {
-            int _last1 = *n;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = *n;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 _SpiceLib.SYPOPD(which, 32, dntab, 32, dptab, dvtab, &dvals[i_value - 1], fnd);
             }
 
             if (!(*fnd != 0))
             {
-                _SpiceLib.SETMSG(_text + 224 /* "Could not find item #." */, 22);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, which, 32);
-                _SpiceLib.SIGERR(_text + 248 /* "SPICE(ALLGONE)" */, 14);
+                _SpiceLib.SETMSG(__text + 224 /* "Could not find item #." */, 22);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, which, 32);
+                _SpiceLib.SIGERR(__text + 248 /* "SPICE(ALLGONE)" */, 14);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 272 /* "BBGETD_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 272 /* "BBGETD_1" */, 8);
         *i = i_value;
         return;
     }
@@ -1748,20 +1748,20 @@ public unsafe partial class Support
     // $Procedure BBGETC ( Bulletin board, get, character )
     public void BBGETC_1(byte* action, int action_len, byte* item, int item_len, int* n, byte* cvals, int cvals_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* cntab = _state + 67704;
-        int* cptab = (int*)(_state + 71096);
-        byte* cvtab = _state + 71520;
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* i = (int*)(_state + 159756);
-        int* fnd = (int*)(_state + 159760);
-        int _i1 = 0;
+        byte* cntab = __state + 67704;
+        int* cptab = (int*)(__state + 71096);
+        byte* cvtab = __state + 71520;
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* i = (int*)(__state + 159756);
+        int* fnd = (int*)(__state + 159760);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -1902,60 +1902,60 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 288 /* "BBGETC_1" */, 8);
+            _SpiceLib.CHKIN(__text + 288 /* "BBGETC_1" */, 8);
         }
 
         //
         // Compress spaces, change cases, as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by the symbol table routines. (Later,
         // it will be done by the card catalog routines.) Note that
         // items must be popped one at a time.
         //
-        if (IsEqual(what, 32, _text + 208 /* "COPY" */, 4) || IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+        if (IsEqual(what, 32, __text + 208 /* "COPY" */, 4) || IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
         {
             _SpiceLib.SYGETC(which, 32, cntab, 32, cptab, cvtab, 255, n, cvals, cvals_len, fnd);
 
             if (!(*fnd != 0))
             {
-                _SpiceLib.SETMSG(_text + 224 /* "Could not find item #." */, 22);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, which, 32);
-                _SpiceLib.SIGERR(_text + 248 /* "SPICE(ALLGONE)" */, 14);
+                _SpiceLib.SETMSG(__text + 224 /* "Could not find item #." */, 22);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, which, 32);
+                _SpiceLib.SIGERR(__text + 248 /* "SPICE(ALLGONE)" */, 14);
             }
-            else if (IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+            else if (IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
             {
                 _SpiceLib.SYDELC(which, 32, cntab, 32, cptab, cvtab, 255);
             }
         }
-        else if (IsEqual(what, 32, _text + 264 /* "POP" */, 3))
+        else if (IsEqual(what, 32, __text + 264 /* "POP" */, 3))
         {
-            int _last1 = *n;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = *n;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 _SpiceLib.SYPOPC(which, 32, cntab, 32, cptab, cvtab, 255, cvals + (i_value - 1) * cvals_len, cvals_len, fnd);
             }
 
             if (!(*fnd != 0))
             {
-                _SpiceLib.SETMSG(_text + 224 /* "Could not find item #." */, 22);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, which, 32);
-                _SpiceLib.SIGERR(_text + 248 /* "SPICE(ALLGONE)" */, 14);
+                _SpiceLib.SETMSG(__text + 224 /* "Could not find item #." */, 22);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, which, 32);
+                _SpiceLib.SIGERR(__text + 248 /* "SPICE(ALLGONE)" */, 14);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 288 /* "BBGETC_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 288 /* "BBGETC_1" */, 8);
         *i = i_value;
         return;
     }
@@ -1963,19 +1963,19 @@ public unsafe partial class Support
     // $Procedure BBGETS ( Bulletin board, get, string )
     public void BBGETS_1(byte* action, int action_len, byte* item, int item_len, byte* sval, int sval_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* nbuf = _state + 149552;
-        int* pbuf = (int*)(_state + 152944);
-        byte* vbuf = _state + 154584;
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* pos = (int*)(_state + 159752);
-        int _i1 = 0;
+        byte* nbuf = __state + 149552;
+        int* pbuf = (int*)(__state + 152944);
+        byte* vbuf = __state + 154584;
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* pos = (int*)(__state + 159752);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2094,54 +2094,54 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 304 /* "BBGETS_1" */, 8);
+            _SpiceLib.CHKIN(__text + 304 /* "BBGETS_1" */, 8);
         }
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), action, action_len, what, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), action, action_len, what, 32);
         _SpiceLib.UCASE(what, 32, what, 32);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
-        if (IsEqual(what, 32, _text + 208 /* "COPY" */, 4) || IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+        if (IsEqual(what, 32, __text + 208 /* "COPY" */, 4) || IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
         {
             SBGET_1(which, 32, nbuf, 32, pbuf, vbuf, 100, sval, sval_len, pos);
 
             if (*pos == 0)
             {
-                _SpiceLib.SETMSG(_text + 224 /* "Could not find item #." */, 22);
-                _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, which, 32);
-                _SpiceLib.SIGERR(_text + 248 /* "SPICE(ALLGONE)" */, 14);
+                _SpiceLib.SETMSG(__text + 224 /* "Could not find item #." */, 22);
+                _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, which, 32);
+                _SpiceLib.SIGERR(__text + 248 /* "SPICE(ALLGONE)" */, 14);
             }
-            else if (IsEqual(what, 32, _text + 216 /* "TAKE" */, 4))
+            else if (IsEqual(what, 32, __text + 216 /* "TAKE" */, 4))
             {
                 SBREM_1(which, 32, nbuf, 32, pbuf, vbuf, 100);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 80 /* "Sorry, # is not a legal action." */, 31);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, what, 32);
-            _SpiceLib.SIGERR(_text + 120 /* "SPICE(UNNATURALACT)" */, 19);
+            _SpiceLib.SETMSG(__text + 80 /* "Sorry, # is not a legal action." */, 31);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, what, 32);
+            _SpiceLib.SIGERR(__text + 120 /* "SPICE(UNNATURALACT)" */, 19);
         }
 
-        _SpiceLib.CHKOUT(_text + 304 /* "BBGETS_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 304 /* "BBGETS_1" */, 8);
         return;
     }
 
     // $Procedure BBREMI ( Bulletin board, remove, integer )
     public void BBREMI_1(byte* item, int item_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* intab = _state + 0;
-        int* iptab = (int*)(_state + 3392);
-        int* ivtab = (int*)(_state + 3816);
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* intab = __state + 0;
+        int* iptab = (int*)(__state + 3392);
+        int* ivtab = (int*)(__state + 3816);
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2250,13 +2250,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 320 /* "BBREMI_1" */, 8);
+            _SpiceLib.CHKIN(__text + 320 /* "BBREMI_1" */, 8);
         }
 
         //
         // Compress spaces as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by a symbol table routine. (Later,
@@ -2264,24 +2264,24 @@ public unsafe partial class Support
         //
         _SpiceLib.SYDELI(which, 32, intab, 32, iptab, ivtab);
 
-        _SpiceLib.CHKOUT(_text + 320 /* "BBREMI_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 320 /* "BBREMI_1" */, 8);
         return;
     }
 
     // $Procedure BBREMD ( Bulletin board, remove, DP )
     public void BBREMD_1(byte* item, int item_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* dntab = _state + 23840;
-        int* dptab = (int*)(_state + 27232);
-        double* dvtab = (double*)(_state + 27656);
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* dntab = __state + 23840;
+        int* dptab = (int*)(__state + 27232);
+        double* dvtab = (double*)(__state + 27656);
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2390,13 +2390,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 336 /* "BBREMD_1" */, 8);
+            _SpiceLib.CHKIN(__text + 336 /* "BBREMD_1" */, 8);
         }
 
         //
         // Compress spaces as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by a symbol table routine. (Later,
@@ -2404,24 +2404,24 @@ public unsafe partial class Support
         //
         _SpiceLib.SYDELD(which, 32, dntab, 32, dptab, dvtab);
 
-        _SpiceLib.CHKOUT(_text + 336 /* "BBREMD_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 336 /* "BBREMD_1" */, 8);
         return;
     }
 
     // $Procedure BBREMC ( Bulletin board, remove, character )
     public void BBREMC_1(byte* item, int item_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* cntab = _state + 67704;
-        int* cptab = (int*)(_state + 71096);
-        byte* cvtab = _state + 71520;
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* cntab = __state + 67704;
+        int* cptab = (int*)(__state + 71096);
+        byte* cvtab = __state + 71520;
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2530,13 +2530,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 352 /* "BBREMC_1" */, 8);
+            _SpiceLib.CHKIN(__text + 352 /* "BBREMC_1" */, 8);
         }
 
         //
         // Compress spaces as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by a symbol table routine. (Later,
@@ -2544,24 +2544,24 @@ public unsafe partial class Support
         //
         _SpiceLib.SYDELC(which, 32, cntab, 32, cptab, cvtab, 255);
 
-        _SpiceLib.CHKOUT(_text + 352 /* "BBREMC_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 352 /* "BBREMC_1" */, 8);
         return;
     }
 
     // $Procedure BBREMS ( Bulletin board, remove, string )
     public void BBREMS_1(byte* item, int item_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* nbuf = _state + 149552;
-        int* pbuf = (int*)(_state + 152944);
-        byte* vbuf = _state + 154584;
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* nbuf = __state + 149552;
+        int* pbuf = (int*)(__state + 152944);
+        byte* vbuf = __state + 154584;
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2670,30 +2670,30 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 368 /* "BBREMS_1" */, 8);
+            _SpiceLib.CHKIN(__text + 368 /* "BBREMS_1" */, 8);
         }
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
         SBREM_1(which, 32, nbuf, 32, pbuf, vbuf, 100);
 
-        _SpiceLib.CHKOUT(_text + 368 /* "BBREMS_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 368 /* "BBREMS_1" */, 8);
         return;
     }
 
     // $Procedure BBFNDI ( Bulletin board, find, integer )
     public void BBFNDI_1(byte* item, int item_len, int* n)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* intab = _state + 0;
-        int* iptab = (int*)(_state + 3392);
-        int* ivtab = (int*)(_state + 3816);
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* intab = __state + 0;
+        int* iptab = (int*)(__state + 3392);
+        int* ivtab = (int*)(__state + 3816);
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2807,13 +2807,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 384 /* "BBFNDI_1" */, 8);
+            _SpiceLib.CHKIN(__text + 384 /* "BBFNDI_1" */, 8);
         }
 
         //
         // Compress spaces as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by a symbol table routine. (Later,
@@ -2821,24 +2821,24 @@ public unsafe partial class Support
         //
         *n = _SpiceLib.SYDIMI(which, 32, intab, 32, iptab, ivtab);
 
-        _SpiceLib.CHKOUT(_text + 384 /* "BBFNDI_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 384 /* "BBFNDI_1" */, 8);
         return;
     }
 
     // $Procedure BBFNDD ( Bulletin board, find, DP )
     public void BBFNDD_1(byte* item, int item_len, int* n)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* dntab = _state + 23840;
-        int* dptab = (int*)(_state + 27232);
-        double* dvtab = (double*)(_state + 27656);
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* dntab = __state + 23840;
+        int* dptab = (int*)(__state + 27232);
+        double* dvtab = (double*)(__state + 27656);
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2952,13 +2952,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 400 /* "BBFNDD_1" */, 8);
+            _SpiceLib.CHKIN(__text + 400 /* "BBFNDD_1" */, 8);
         }
 
         //
         // Compress spaces as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by a symbol table routine. (Later,
@@ -2966,24 +2966,24 @@ public unsafe partial class Support
         //
         *n = _SpiceLib.SYDIMD(which, 32, dntab, 32, dptab, dvtab);
 
-        _SpiceLib.CHKOUT(_text + 400 /* "BBFNDD_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 400 /* "BBFNDD_1" */, 8);
         return;
     }
 
     // $Procedure BBFNDC ( Bulletin board, find, character )
     public void BBFNDC_1(byte* item, int item_len, int* n)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* cntab = _state + 67704;
-        int* cptab = (int*)(_state + 71096);
-        byte* cvtab = _state + 71520;
-        byte* which = _state + 159720;
-        int _i1 = 0;
+        byte* cntab = __state + 67704;
+        int* cptab = (int*)(__state + 71096);
+        byte* cvtab = __state + 71520;
+        byte* which = __state + 159720;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -3097,13 +3097,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 416 /* "BBFNDC_1" */, 8);
+            _SpiceLib.CHKIN(__text + 416 /* "BBFNDC_1" */, 8);
         }
 
         //
         // Compress spaces as needed.
         //
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
 
         //
         // The real work is done by a symbol table routine. (Later,
@@ -3111,26 +3111,26 @@ public unsafe partial class Support
         //
         *n = _SpiceLib.SYDIMC(which, 32, cntab, 32, cptab, cvtab, 255);
 
-        _SpiceLib.CHKOUT(_text + 416 /* "BBFNDC_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 416 /* "BBFNDC_1" */, 8);
         return;
     }
 
     // $Procedure BBFNDS ( Bulletin board, find, string )
     public void BBFNDS_1(byte* item, int item_len, int* n)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* nbuf = _state + 149552;
-        int* pbuf = (int*)(_state + 152944);
-        byte* vbuf = _state + 154584;
-        byte* what = _state + 159688;
-        byte* which = _state + 159720;
-        int* pos = (int*)(_state + 159752);
-        int _i1 = 0;
+        byte* nbuf = __state + 149552;
+        int* pbuf = (int*)(__state + 152944);
+        byte* vbuf = __state + 154584;
+        byte* what = __state + 159688;
+        byte* which = __state + 159720;
+        int* pos = (int*)(__state + 159752);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -3241,10 +3241,10 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 432 /* "BBFNDS_1" */, 8);
+            _SpiceLib.CHKIN(__text + 432 /* "BBFNDS_1" */, 8);
         }
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 0), item, item_len, which, 32);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 0), item, item_len, which, 32);
         SBGET_1(which, 32, nbuf, 32, pbuf, vbuf, 100, what, 32, pos);
 
         if (*pos > 0)
@@ -3256,14 +3256,14 @@ public unsafe partial class Support
             *n = 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 432 /* "BBFNDS_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 432 /* "BBFNDS_1" */, 8);
         return;
     }
 
     // $Procedure BBCLR ( Bulletin board, clear )
     public void BBCLR_1()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxi = 100;
         const int maxiv = 5000;
         const int maxd = 100;
@@ -3272,26 +3272,26 @@ public unsafe partial class Support
         const int maxcv = 300;
         const int maxs = 100;
         const int maxchr = 5000;
-        byte* _state = _state_BBOARD;
-        if (_state == null)
+        byte* __state = _state_BBOARD;
+        if (__state == null)
         {
-            _state = _load_BBOARD();
+            __state = _load_BBOARD();
         }
-        byte* intab = _state + 0;
-        int* iptab = (int*)(_state + 3392);
-        int* ivtab = (int*)(_state + 3816);
-        byte* dntab = _state + 23840;
-        int* dptab = (int*)(_state + 27232);
-        double* dvtab = (double*)(_state + 27656);
-        byte* cntab = _state + 67704;
-        int* cptab = (int*)(_state + 71096);
-        byte* cvtab = _state + 71520;
-        byte* nbuf = _state + 149552;
-        int* pbuf = (int*)(_state + 152944);
-        byte* vbuf = _state + 154584;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* intab = __state + 0;
+        int* iptab = (int*)(__state + 3392);
+        int* ivtab = (int*)(__state + 3816);
+        byte* dntab = __state + 23840;
+        int* dptab = (int*)(__state + 27232);
+        double* dvtab = (double*)(__state + 27656);
+        byte* cntab = __state + 67704;
+        int* cptab = (int*)(__state + 71096);
+        byte* cvtab = __state + 71520;
+        byte* nbuf = __state + 149552;
+        int* pbuf = (int*)(__state + 152944);
+        byte* vbuf = __state + 154584;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         // $ Abstract
         //
@@ -3396,30 +3396,30 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 448 /* "BBCLR_1" */, 7);
+            _SpiceLib.CHKIN(__text + 448 /* "BBCLR_1" */, 7);
         }
 
         //
         // Wipe out all three symbol tables.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxi), intab, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxi), iptab);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxiv), ivtab);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxi), intab, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxi), iptab);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxiv), ivtab);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, maxd), dntab, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxd), dptab);
-        _SpiceLib.SSIZED(Arg(&_i1, maxdv), dvtab);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxd), dntab, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxd), dptab);
+        _SpiceLib.SSIZED(Arg(&__i1, maxdv), dvtab);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, maxc), cntab, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxc), cptab);
-        _SpiceLib.SSIZEC(Arg(&_i1, maxcv), cvtab, 255);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxc), cntab, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxc), cptab);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxcv), cvtab, 255);
 
         //
         // Re-initialize the string buffer.
         //
-        SBINIT_1(Arg(&_i1, maxs), Arg(&_i2, maxs * 4 + 4), Arg(&_i3, maxchr / 100), nbuf, 32, pbuf, vbuf, 100);
+        SBINIT_1(Arg(&__i1, maxs), Arg(&__i2, maxs * 4 + 4), Arg(&__i3, maxchr / 100), nbuf, 32, pbuf, vbuf, 100);
 
-        _SpiceLib.CHKOUT(_text + 448 /* "BBCLR_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 448 /* "BBCLR_1" */, 7);
         return;
     }
 }

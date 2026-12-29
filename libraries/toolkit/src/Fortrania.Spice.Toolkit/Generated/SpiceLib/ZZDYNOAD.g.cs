@@ -265,24 +265,24 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int templn = 7;
         const int kvnmln = 32;
-        byte* _locals = _region.Start + 139464;
+        byte* __locals = _region.Start + 139464;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* cdestr = _locals;
-        byte* dtype = _locals + 32;
-        byte* kvname = _locals + 33;
+        byte* cdestr = __locals;
+        byte* dtype = __locals + 32;
+        byte* kvname = __locals + 33;
         int codeln = 0;
         int itemln = 0;
         int nameln = 0;
         int reqnam = 0;
         int reqnum = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
 
@@ -295,7 +295,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+        _CHKIN_core(__text + 176128 /* "ZZDYNOAD" */, 8);
 
         //
         // Nothing found yet.
@@ -312,7 +312,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+            _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
             *found = found_value;
             return;
         }
@@ -340,8 +340,8 @@ public unsafe partial class SpiceLib
             //
             //     'FRAME_#_#'
             //
-            _REPMI_core(_text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frcode, kvname, 32);
-            REPMC(kvname, 32, _text + 992 /* "#" */, 1, item, item_len, kvname, 32);
+            _REPMI_core(__text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, __text + 992 /* "#" */, 1, frcode, kvname, 32);
+            REPMC(kvname, 32, __text + 992 /* "#" */, 1, item, item_len, kvname, 32);
             *found = found_value;
             DTPOOL(kvname, 32, found, n, dtype, 1);
             found_value = *found;
@@ -369,16 +369,16 @@ public unsafe partial class SpiceLib
                 //
                 // Both forms of the name are too long.
                 //
-                SETMSG(_text + 166536 /* "Kernel variable FRAME_#_# has length #; kernel variable FRAME_#_# has length #; maximum allowed length is #.  Neither variable could be searched for in the kernel pool due to these name length errors." */, 200);
-                _ERRINT_core(_text + 992 /* "#" */, 1, frcode);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &reqnum);
-                _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &reqnam);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, kvnmln));
-                SIGERR(_text + 166744 /* "SPICE(VARNAMETOOLONG)" */, 21);
-                _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+                SETMSG(__text + 166536 /* "Kernel variable FRAME_#_# has length #; kernel variable FRAME_#_# has length #; maximum allowed length is #.  Neither variable could be searched for in the kernel pool due to these name length errors." */, 200);
+                _ERRINT_core(__text + 992 /* "#" */, 1, frcode);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &reqnum);
+                _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &reqnam);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, kvnmln));
+                SIGERR(__text + 166744 /* "SPICE(VARNAMETOOLONG)" */, 21);
+                _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
                 *found = found_value;
                 return;
             }
@@ -389,7 +389,7 @@ public unsafe partial class SpiceLib
                 // and the frame name-based variable name is too long to
                 // look up.
                 //
-                _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+                _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
                 *found = found_value;
                 return;
             }
@@ -398,8 +398,8 @@ public unsafe partial class SpiceLib
             // Now try looking for a kernel variable including the frame
             // name.
             //
-            REPMC(_text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frname, frname_len, kvname, 32);
-            REPMC(kvname, 32, _text + 992 /* "#" */, 1, item, item_len, kvname, 32);
+            REPMC(__text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, __text + 992 /* "#" */, 1, frname, frname_len, kvname, 32);
+            REPMC(kvname, 32, __text + 992 /* "#" */, 1, item, item_len, kvname, 32);
             *found = found_value;
             DTPOOL(kvname, 32, found, n, dtype, 1);
             found_value = *found;
@@ -409,7 +409,7 @@ public unsafe partial class SpiceLib
                 //
                 // The FOUND flag is set appropriately.
                 //
-                _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+                _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
                 *found = found_value;
                 return;
             }
@@ -426,24 +426,24 @@ public unsafe partial class SpiceLib
         //
         if (*dtype == 'C')
         {
-            SETMSG(_text + 176144 /* "The kernel variable # has used to define frame # was expected to have double precision data type but in fact has  character type.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 228);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-            SIGERR(_text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
-            _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+            SETMSG(__text + 176144 /* "The kernel variable # has used to define frame # was expected to have double precision data type but in fact has  character type.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 228);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+            SIGERR(__text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
+            _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
             *found = found_value;
             return;
         }
 
         if (*n > *maxn)
         {
-            SETMSG(_text + 175912 /* "The kernel variable # has used to define frame # was expected to have size not exceeding # but in fact has size #. Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 212);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
-            _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+            SETMSG(__text + 175912 /* "The kernel variable # has used to define frame # was expected to have size not exceeding # but in fact has size #. Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 212);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxn);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
+            _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
             *found = found_value;
             return;
         }
@@ -452,20 +452,20 @@ public unsafe partial class SpiceLib
         // Look up the kernel variable.
         //
         *found = found_value;
-        GDPOOL(kvname, 32, Arg(&_i1, 1), maxn, n, values, found);
+        GDPOOL(kvname, 32, Arg(&__i1, 1), maxn, n, values, found);
         found_value = *found;
 
         if (!(found_value != 0))
         {
-            SETMSG(_text + 167984 /* "Variable # not found after DTPOOL indicated it was present in pool." */, 67);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+            SETMSG(__text + 167984 /* "Variable # not found after DTPOOL indicated it was present in pool." */, 67);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
             *found = found_value;
             return;
         }
 
-        _CHKOUT_core(_text + 176128 /* "ZZDYNOAD" */, 8);
+        _CHKOUT_core(__text + 176128 /* "ZZDYNOAD" */, 8);
         *found = found_value;
         return;
     }
@@ -474,14 +474,14 @@ public unsafe partial class SpiceLib
     private void _ZZDYNOAD_scoped(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, double* values, int* found)
     {
         // ZZDYNOAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNOAD_core(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -297,14 +297,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 131152;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* chr = _locals;
+        byte* chr = __locals;
         int first = 0;
         int ipos = 0;
         int inlen = 0;
@@ -319,7 +319,7 @@ public unsafe partial class SpiceLib
         // No characters in the parsed string to start with.
         //
         *error = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         *ptr = 0;
         length_value = 0;
 
@@ -329,7 +329,7 @@ public unsafe partial class SpiceLib
         if (*qchar == ' ')
         {
             *error = 1;
-            Assign(errmsg, errmsg_len, _text + 87528 /* "The quote character must be non-blank, but isn't" */, 48);
+            Assign(errmsg, errmsg_len, __text + 87528 /* "The quote character must be non-blank, but isn't" */, 48);
             *ptr = 1;
         }
 
@@ -349,7 +349,7 @@ public unsafe partial class SpiceLib
         if (first == 0)
         {
             *error = 1;
-            Assign(errmsg, errmsg_len, _text + 87584 /* "Blank input string" */, 18);
+            Assign(errmsg, errmsg_len, __text + 87584 /* "Blank input string" */, 18);
             *ptr = inlen;
             *length = length_value;
             return;
@@ -361,7 +361,7 @@ public unsafe partial class SpiceLib
         if (*(@string + first - 1) != *qchar)
         {
             *error = 1;
-            Assign(errmsg, errmsg_len, _text + 87608 /* "String token does not start with quote character" */, 48);
+            Assign(errmsg, errmsg_len, __text + 87608 /* "String token does not start with quote character" */, 48);
             *ptr = first;
             *length = length_value;
             return;
@@ -369,7 +369,7 @@ public unsafe partial class SpiceLib
         else if (*(@string + last - 1) != *qchar)
         {
             *error = 1;
-            Assign(errmsg, errmsg_len, _text + 87664 /* "String token does not end with quote character" */, 46);
+            Assign(errmsg, errmsg_len, __text + 87664 /* "String token does not end with quote character" */, 46);
             *ptr = last;
             *length = length_value;
             return;
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
         if (first == last - 1)
         {
             *error = 1;
-            Assign(errmsg, errmsg_len, _text + 87712 /* "Null (zero length) string token" */, 31);
+            Assign(errmsg, errmsg_len, __text + 87712 /* "Null (zero length) string token" */, 31);
             *ptr = last;
             *length = length_value;
             return;
@@ -432,7 +432,7 @@ public unsafe partial class SpiceLib
                     // character.
                     //
                     *error = 1;
-                    Assign(errmsg, errmsg_len, _text + 87744 /* "Quote character is unmatched or else string ends without final quote; take your pick" */, 84);
+                    Assign(errmsg, errmsg_len, __text + 87744 /* "Quote character is unmatched or else string ends without final quote; take your pick" */, 84);
                     *ptr = ipos;
                     *length = length_value;
                     return;
@@ -440,7 +440,7 @@ public unsafe partial class SpiceLib
                 else if (*(@string + ipos + 1 - 1) != *qchar)
                 {
                     *error = 1;
-                    Assign(errmsg, errmsg_len, _text + 87832 /* "Interior quote character is not doubled" */, 39);
+                    Assign(errmsg, errmsg_len, __text + 87832 /* "Interior quote character is not doubled" */, 39);
                     *ptr = ipos;
                     *length = length_value;
                     return;
@@ -467,7 +467,7 @@ public unsafe partial class SpiceLib
             // because we ran out of room.
             //
             *error = 1;
-            Assign(errmsg, errmsg_len, _text + 87872 /* "Output string too short, truncated on right" */, 43);
+            Assign(errmsg, errmsg_len, __text + 87872 /* "Output string too short, truncated on right" */, 43);
             *ptr = ipos;
             *length = length_value;
             return;
@@ -478,7 +478,7 @@ public unsafe partial class SpiceLib
             //
             // Blank-pad the trailing portion of the output string.
             //
-            Assign(value + opos - 1, value_len - opos + 1, _text + 488 /* " " */, 1);
+            Assign(value + opos - 1, value_len - opos + 1, __text + 488 /* " " */, 1);
         }
 
         *length = length_value;
@@ -489,14 +489,14 @@ public unsafe partial class SpiceLib
     private void _PARSQS_scoped(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
     {
         // PARSQS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARSQS_core(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

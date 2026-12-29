@@ -33,23 +33,23 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EKQMGR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(811992);
-        int* lelts = (int*)(_state + 685184);
-        int* oelts = (int*)(_state + 737280);
-        int* relts = (int*)(_state + 789412);
-        byte* chtype = _state + 596096;
-        int* first = (int*)(_state + 811960);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(811992);
+        int* lelts = (int*)(__state + 685184);
+        int* oelts = (int*)(__state + 737280);
+        int* relts = (int*)(__state + 789412);
+        byte* chtype = __state + 596096;
+        int* first = (int*)(__state + 811960);
         new Span<int>(lelts, 1000).Fill(1);
         new Span<int>(oelts, 10).Fill(1);
         new Span<int>(relts, 1000).Fill(1);
-        Assign(chtype, 4, _text + 50048 /* "CHR" */, 3);
-        Assign(chtype + 4, 4, _text + 50056 /* "DP" */, 2);
-        Assign(chtype + 8, 4, _text + 50064 /* "INT" */, 3);
-        Assign(chtype + 12, 4, _text + 18352 /* "TIME" */, 4);
+        Assign(chtype, 4, __text + 50048 /* "CHR" */, 3);
+        Assign(chtype + 4, 4, __text + 50056 /* "DP" */, 2);
+        Assign(chtype + 8, 4, __text + 50064 /* "INT" */, 3);
+        Assign(chtype + 12, 4, __text + 18352 /* "TIME" */, 4);
         first[0] = 1;
-        _state_EKQMGR = _state;
-        return _state;
+        _state_EKQMGR = __state;
+        return __state;
     }
 
     // $Procedure EKQMGR  ( EK, query manager )
@@ -842,7 +842,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -853,22 +853,22 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 50104 /* "EKQMGR" */, 6);
+            CHKIN(__text + 50104 /* "EKQMGR" */, 6);
         }
 
         //
         // Never come here.
         //
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 50104 /* "EKQMGR" */, 6);
+        CHKOUT(__text + 50104 /* "EKQMGR" */, 6);
         return;
     }
 
     // $Procedure EKLEF ( EK, load event file )
     public void EKLEF(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
         const int dtsize = 10000;
@@ -878,69 +878,69 @@ public unsafe partial class SpiceLib
         const int sdscsz = 24;
         const int ifalse = -1;
         const int cdscsz = 11;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* ftpool = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 208);
-        int* fthead = (int*)(_state + 288);
-        int* tbpool = (int*)(_state + 292);
-        int* tbstpt = (int*)(_state + 1140);
-        int* tbncol = (int*)(_state + 1540);
-        byte* tbnams = _state + 1944;
-        int* tbctpt = (int*)(_state + 8344);
-        int* tbfils = (int*)(_state + 8744);
-        int* tbflsz = (int*)(_state + 16744);
-        int* tbhead = (int*)(_state + 17144);
-        int* stpool = (int*)(_state + 17148);
-        int* sthan = (int*)(_state + 18796);
-        int* stsidx = (int*)(_state + 19596);
-        int* stdscs = (int*)(_state + 20396);
-        int* stnrow = (int*)(_state + 39596);
-        int* stncol = (int*)(_state + 40396);
-        int* stdtpt = (int*)(_state + 41196);
-        int* dtpool = (int*)(_state + 41996);
-        int* dtdscs = (int*)(_state + 122044);
-        int* ctpool = (int*)(_state + 562044);
-        byte* ctnams = _state + 566096;
-        int* ctclas = (int*)(_state + 582096);
-        int* cttyps = (int*)(_state + 584096);
-        int* ctlens = (int*)(_state + 586096);
-        int* ctfixd = (int*)(_state + 588096);
-        int* ctsizs = (int*)(_state + 590096);
-        int* ctindx = (int*)(_state + 592096);
-        int* ctnull = (int*)(_state + 594096);
-        byte* cnams = _state + 596112;
-        byte* cnmset = _state + 612112;
-        byte* colnam = _state + 628304;
-        byte* problm = _state + 629712;
-        byte* state = _state + 629888;
-        byte* tabnam = _state + 629968;
-        int* cdscrs = (int*)(_state + 643060);
-        int* ctnew = (int*)(_state + 673092);
-        int* delseg = (int*)(_state + 673096);
-        int* dtnew = (int*)(_state + 673100);
-        int* i = (int*)(_state + 677108);
-        int* j = (int*)(_state + 681112);
-        int* k = (int*)(_state + 681128);
-        int* ncols = (int*)(_state + 737196);
-        int* @new = (int*)(_state + 737204);
-        int* next = (int*)(_state + 737208);
-        int* npcol = (int*)(_state + 737220);
-        int* nseg = (int*)(_state + 737224);
-        int* seg = (int*)(_state + 798868);
-        int* segdsc = (int*)(_state + 798872);
-        int* stnew = (int*)(_state + 803052);
-        int* tbcurr = (int*)(_state + 803068);
-        int* attmch = (int*)(_state + 811948);
-        int* first = (int*)(_state + 811960);
-        int* fnd = (int*)(_state + 811964);
-        int* indexd = (int*)(_state + 811968);
-        int* nulsok = (int*)(_state + 811976);
-        int* presnt = (int*)(_state + 811980);
-        int _i1 = 0;
+        int* ftpool = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 208);
+        int* fthead = (int*)(__state + 288);
+        int* tbpool = (int*)(__state + 292);
+        int* tbstpt = (int*)(__state + 1140);
+        int* tbncol = (int*)(__state + 1540);
+        byte* tbnams = __state + 1944;
+        int* tbctpt = (int*)(__state + 8344);
+        int* tbfils = (int*)(__state + 8744);
+        int* tbflsz = (int*)(__state + 16744);
+        int* tbhead = (int*)(__state + 17144);
+        int* stpool = (int*)(__state + 17148);
+        int* sthan = (int*)(__state + 18796);
+        int* stsidx = (int*)(__state + 19596);
+        int* stdscs = (int*)(__state + 20396);
+        int* stnrow = (int*)(__state + 39596);
+        int* stncol = (int*)(__state + 40396);
+        int* stdtpt = (int*)(__state + 41196);
+        int* dtpool = (int*)(__state + 41996);
+        int* dtdscs = (int*)(__state + 122044);
+        int* ctpool = (int*)(__state + 562044);
+        byte* ctnams = __state + 566096;
+        int* ctclas = (int*)(__state + 582096);
+        int* cttyps = (int*)(__state + 584096);
+        int* ctlens = (int*)(__state + 586096);
+        int* ctfixd = (int*)(__state + 588096);
+        int* ctsizs = (int*)(__state + 590096);
+        int* ctindx = (int*)(__state + 592096);
+        int* ctnull = (int*)(__state + 594096);
+        byte* cnams = __state + 596112;
+        byte* cnmset = __state + 612112;
+        byte* colnam = __state + 628304;
+        byte* problm = __state + 629712;
+        byte* state = __state + 629888;
+        byte* tabnam = __state + 629968;
+        int* cdscrs = (int*)(__state + 643060);
+        int* ctnew = (int*)(__state + 673092);
+        int* delseg = (int*)(__state + 673096);
+        int* dtnew = (int*)(__state + 673100);
+        int* i = (int*)(__state + 677108);
+        int* j = (int*)(__state + 681112);
+        int* k = (int*)(__state + 681128);
+        int* ncols = (int*)(__state + 737196);
+        int* @new = (int*)(__state + 737204);
+        int* next = (int*)(__state + 737208);
+        int* npcol = (int*)(__state + 737220);
+        int* nseg = (int*)(__state + 737224);
+        int* seg = (int*)(__state + 798868);
+        int* segdsc = (int*)(__state + 798872);
+        int* stnew = (int*)(__state + 803052);
+        int* tbcurr = (int*)(__state + 803068);
+        int* attmch = (int*)(__state + 811948);
+        int* first = (int*)(__state + 811960);
+        int* fnd = (int*)(__state + 811964);
+        int* indexd = (int*)(__state + 811968);
+        int* nulsok = (int*)(__state + 811976);
+        int* presnt = (int*)(__state + 811980);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1425,7 +1425,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 50112 /* "EKLEF" */, 5);
+            CHKIN(__text + 50112 /* "EKLEF" */, 5);
         }
 
         //
@@ -1482,11 +1482,11 @@ public unsafe partial class SpiceLib
             // Initialize the file table pool, segment table pool, column
             // descriptor pool, column table pool, and table list pool.
             //
-            LNKINI(Arg(&_i1, ftsize), ftpool);
-            LNKINI(Arg(&_i1, stsize), stpool);
-            LNKINI(Arg(&_i1, dtsize), dtpool);
-            LNKINI(Arg(&_i1, ctsize), ctpool);
-            LNKINI(Arg(&_i1, mxtbld), tbpool);
+            LNKINI(Arg(&__i1, ftsize), ftpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
+            LNKINI(Arg(&__i1, dtsize), dtpool);
+            LNKINI(Arg(&__i1, ctsize), ctpool);
+            LNKINI(Arg(&__i1, mxtbld), tbpool);
 
             fthead_value = 0;
             tbhead_value = 0;
@@ -1504,7 +1504,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 50112 /* "EKLEF" */, 5);
+            CHKOUT(__text + 50112 /* "EKLEF" */, 5);
             *fthead = fthead_value;
             *tbhead = tbhead_value;
             *delseg = delseg_value;
@@ -1543,7 +1543,7 @@ public unsafe partial class SpiceLib
                 DASCLS(handle);
                 handle_value = *handle;
 
-                CHKOUT(_text + 50112 /* "EKLEF" */, 5);
+                CHKOUT(__text + 50112 /* "EKLEF" */, 5);
                 *fthead = fthead_value;
                 *tbhead = tbhead_value;
                 *delseg = delseg_value;
@@ -1572,7 +1572,7 @@ public unsafe partial class SpiceLib
         // Nothing doing unless the architecture is correct.  This file
         // should be a paged DAS EK.
         //
-        ZZEKPGCH(handle, _text + 6952 /* "READ" */, 4);
+        ZZEKPGCH(handle, __text + 6952 /* "READ" */, 4);
         handle_value = *handle;
 
         //
@@ -1590,13 +1590,13 @@ public unsafe partial class SpiceLib
             //
             // We close the EK AFTER setting the long error message.
             //
-            SETMSG(_text + 50120 /* "The EK file # could not be loaded; the maximum number of loaded EKs has already been reached." */, 93);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            SETMSG(__text + 50120 /* "The EK file # could not be loaded; the maximum number of loaded EKs has already been reached." */, 93);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
             EKCLS(handle);
             handle_value = *handle;
-            SIGERR(_text + 50216 /* "SPICE(EKFILETABLEFULL)" */, 22);
-            CHKOUT(_text + 50112 /* "EKLEF" */, 5);
+            SIGERR(__text + 50216 /* "SPICE(EKFILETABLEFULL)" */, 22);
+            CHKOUT(__text + 50112 /* "EKLEF" */, 5);
             *fthead = fthead_value;
             *tbhead = tbhead_value;
             *delseg = delseg_value;
@@ -1632,13 +1632,13 @@ public unsafe partial class SpiceLib
             //
             // We close the EK AFTER setting the long error message.
             //
-            SETMSG(_text + 50240 /* "The EK file # could not be loaded; the maximum number of loaded segments has already been reached." */, 98);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            SETMSG(__text + 50240 /* "The EK file # could not be loaded; the maximum number of loaded segments has already been reached." */, 98);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
             EKCLS(handle);
             handle_value = *handle;
-            SIGERR(_text + 50344 /* "SPICE(EKSEGTABLEFULL)" */, 21);
-            CHKOUT(_text + 50112 /* "EKLEF" */, 5);
+            SIGERR(__text + 50344 /* "SPICE(EKSEGTABLEFULL)" */, 21);
+            CHKOUT(__text + 50112 /* "EKLEF" */, 5);
             *fthead = fthead_value;
             *tbhead = tbhead_value;
             *delseg = delseg_value;
@@ -1660,13 +1660,13 @@ public unsafe partial class SpiceLib
         }
         else if (nseg_value < 1)
         {
-            SETMSG(_text + 50368 /* "The EK file # contains no segments." */, 35);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            SETMSG(__text + 50368 /* "The EK file # contains no segments." */, 35);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
             EKCLS(handle);
             handle_value = *handle;
-            SIGERR(_text + 50408 /* "SPICE(EKNOSEGMENTS)" */, 19);
-            CHKOUT(_text + 50112 /* "EKLEF" */, 5);
+            SIGERR(__text + 50408 /* "SPICE(EKNOSEGMENTS)" */, 19);
+            CHKOUT(__text + 50112 /* "EKLEF" */, 5);
             *fthead = fthead_value;
             *tbhead = tbhead_value;
             *delseg = delseg_value;
@@ -1694,11 +1694,11 @@ public unsafe partial class SpiceLib
         // introduced in this file.
         //
         seg_value = 1;
-        Assign(state, 80, _text + 50432 /* "LOAD_FILE_TABLE" */, 15);
+        Assign(state, 80, __text + 50432 /* "LOAD_FILE_TABLE" */, 15);
 
-        while (!IsEqual(state, 80, _text + 50448 /* "DONE" */, 4))
+        while (!IsEqual(state, 80, __text + 50448 /* "DONE" */, 4))
         {
-            if (IsEqual(state, 80, _text + 50432 /* "LOAD_FILE_TABLE" */, 15))
+            if (IsEqual(state, 80, __text + 50432 /* "LOAD_FILE_TABLE" */, 15))
             {
                 //
                 // Allocate a file table entry and link the new entry in before
@@ -1715,9 +1715,9 @@ public unsafe partial class SpiceLib
                 fthead_value = @new_value;
                 fthan[@new_value - 1] = handle_value;
 
-                Assign(state, 80, _text + 50456 /* "SUMMARIZE_SEGMENT" */, 17);
+                Assign(state, 80, __text + 50456 /* "SUMMARIZE_SEGMENT" */, 17);
             }
-            else if (IsEqual(state, 80, _text + 50456 /* "SUMMARIZE_SEGMENT" */, 17))
+            else if (IsEqual(state, 80, __text + 50456 /* "SUMMARIZE_SEGMENT" */, 17))
             {
                 //
                 // Get the summary information for this segment.
@@ -1733,25 +1733,25 @@ public unsafe partial class SpiceLib
                 // Before going further, check the segment for duplicate
                 // column names.  Bail out if we find any.
                 //
-                SSIZEC(Arg(&_i1, mxclld), cnmset, 32);
+                SSIZEC(Arg(&__i1, mxclld), cnmset, 32);
                 *ncols = ncols_value;
                 MOVEC(cnams, 32, ncols, cnmset + 6 * 32, 32);
                 ncols_value = *ncols;
                 *ncols = ncols_value;
-                VALIDC(Arg(&_i1, mxclld), ncols, cnmset, 32);
+                VALIDC(Arg(&__i1, mxclld), ncols, cnmset, 32);
                 ncols_value = *ncols;
 
                 if (CARDC(cnmset, 32) < ncols_value)
                 {
-                    Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                    Assign(problm, 80, _text + 50488 /* "DUPLICATE_COLUMN_NAMES" */, 22);
+                    Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                    Assign(problm, 80, __text + 50488 /* "DUPLICATE_COLUMN_NAMES" */, 22);
                 }
                 else
                 {
-                    Assign(state, 80, _text + 50512 /* "FIND_TABLE" */, 10);
+                    Assign(state, 80, __text + 50512 /* "FIND_TABLE" */, 10);
                 }
             }
-            else if (IsEqual(state, 80, _text + 50512 /* "FIND_TABLE" */, 10))
+            else if (IsEqual(state, 80, __text + 50512 /* "FIND_TABLE" */, 10))
             {
                 //
                 // Traverse the table list, checking for a match.
@@ -1788,8 +1788,8 @@ public unsafe partial class SpiceLib
                     if (ncols_value != tbncol[tbcurr_value - 1])
                     {
                         *npcol = tbncol[tbcurr_value - 1];
-                        Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                        Assign(problm, 80, _text + 50528 /* "COLUMN_NUMBER_MISMATCH" */, 22);
+                        Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                        Assign(problm, 80, __text + 50528 /* "COLUMN_NUMBER_MISMATCH" */, 22);
                     }
                     else
                     {
@@ -1800,7 +1800,7 @@ public unsafe partial class SpiceLib
                         tbfils[tbcurr_value * 20 - 20] = handle_value;
                         tbflsz[tbcurr_value - 1] = tbflsz[tbcurr_value - 1] + 1;
 
-                        Assign(state, 80, _text + 50552 /* "MAKE_SEGMENT_TABLE_ENTRY" */, 24);
+                        Assign(state, 80, __text + 50552 /* "MAKE_SEGMENT_TABLE_ENTRY" */, 24);
                     }
                 }
                 else
@@ -1808,10 +1808,10 @@ public unsafe partial class SpiceLib
                     //
                     // This segment belongs to a new table.
                     //
-                    Assign(state, 80, _text + 50584 /* "MAKE_TABLE_LIST_ENTRY" */, 21);
+                    Assign(state, 80, __text + 50584 /* "MAKE_TABLE_LIST_ENTRY" */, 21);
                 }
             }
-            else if (IsEqual(state, 80, _text + 50584 /* "MAKE_TABLE_LIST_ENTRY" */, 21))
+            else if (IsEqual(state, 80, __text + 50584 /* "MAKE_TABLE_LIST_ENTRY" */, 21))
             {
                 //
                 // Allocate a table list entry, if we can.
@@ -1822,8 +1822,8 @@ public unsafe partial class SpiceLib
                     //
                     // Oops, we're out of room.
                     //
-                    Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                    Assign(problm, 80, _text + 50608 /* "TABLE_LIST_FULL" */, 15);
+                    Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                    Assign(problm, 80, __text + 50608 /* "TABLE_LIST_FULL" */, 15);
                 }
                 else
                 {
@@ -1876,10 +1876,10 @@ public unsafe partial class SpiceLib
                     // Go on to add a segment table entry for the current
                     // segment.
                     //
-                    Assign(state, 80, _text + 50552 /* "MAKE_SEGMENT_TABLE_ENTRY" */, 24);
+                    Assign(state, 80, __text + 50552 /* "MAKE_SEGMENT_TABLE_ENTRY" */, 24);
                 }
             }
-            else if (IsEqual(state, 80, _text + 50552 /* "MAKE_SEGMENT_TABLE_ENTRY" */, 24))
+            else if (IsEqual(state, 80, __text + 50552 /* "MAKE_SEGMENT_TABLE_ENTRY" */, 24))
             {
                 //
                 // Add the data for the current segment to the segment
@@ -1917,15 +1917,15 @@ public unsafe partial class SpiceLib
                 stncol[stnew_value - 1] = segdsc[4];
                 stdtpt[stnew_value - 1] = 0;
 
-                MOVEI(segdsc, Arg(&_i1, sdscsz), &stdscs[stnew_value * 24 - 24]);
+                MOVEI(segdsc, Arg(&__i1, sdscsz), &stdscs[stnew_value * 24 - 24]);
 
                 //
                 // The next step is to set up the column attributes and
                 // descriptors.
                 //
-                Assign(state, 80, _text + 50624 /* "MAKE_COLUMN_TABLE_ENTRIES" */, 25);
+                Assign(state, 80, __text + 50624 /* "MAKE_COLUMN_TABLE_ENTRIES" */, 25);
             }
-            else if (IsEqual(state, 80, _text + 50624 /* "MAKE_COLUMN_TABLE_ENTRIES" */, 25))
+            else if (IsEqual(state, 80, __text + 50624 /* "MAKE_COLUMN_TABLE_ENTRIES" */, 25))
             {
                 if (presnt_value != 0)
                 {
@@ -1946,7 +1946,7 @@ public unsafe partial class SpiceLib
                     //
                     j_value = tbctpt[tbcurr_value - 1];
 
-                    while ((j_value > 0) && (!IsEqual(state, 80, _text + 50480 /* "ABORT" */, 5)))
+                    while ((j_value > 0) && (!IsEqual(state, 80, __text + 50480 /* "ABORT" */, 5)))
                     {
                         *ncols = ncols_value;
                         k_value = ISRCHC(ctnams + (j_value - 1) * 32, 32, ncols, cnams, 32);
@@ -1985,8 +1985,8 @@ public unsafe partial class SpiceLib
                                     //
                                     // No free nodes left in the descriptor table.
                                     //
-                                    Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                                    Assign(problm, 80, _text + 50656 /* "DESCRIPTOR_TABLE_FULL" */, 21);
+                                    Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                                    Assign(problm, 80, __text + 50656 /* "DESCRIPTOR_TABLE_FULL" */, 21);
                                 }
                                 else
                                 {
@@ -2011,7 +2011,7 @@ public unsafe partial class SpiceLib
                                     //
                                     // Fill in the descriptor.
                                     //
-                                    MOVEI(&cdscrs[k_value * 11 - 11], Arg(&_i1, cdscsz), &dtdscs[dtnew_value * 11 - 11]);
+                                    MOVEI(&cdscrs[k_value * 11 - 11], Arg(&__i1, cdscsz), &dtdscs[dtnew_value * 11 - 11]);
                                 }
                             }
                             else
@@ -2029,8 +2029,8 @@ public unsafe partial class SpiceLib
                                 // current table.
                                 //
                                 Assign(colnam, 32, ctnams + (j_value - 1) * 32, 32);
-                                Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                                Assign(problm, 80, _text + 50680 /* "MISMATCHED_COLUMN_ATTRIBUTES" */, 28);
+                                Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                                Assign(problm, 80, __text + 50680 /* "MISMATCHED_COLUMN_ATTRIBUTES" */, 28);
                             }
                         }
                         else
@@ -2041,8 +2041,8 @@ public unsafe partial class SpiceLib
                             // at.
                             //
                             Assign(colnam, 32, ctnams + (j_value - 1) * 32, 32);
-                            Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                            Assign(problm, 80, _text + 50712 /* "MISSING_COLUMN" */, 14);
+                            Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                            Assign(problm, 80, __text + 50712 /* "MISSING_COLUMN" */, 14);
                         }
 
                         //
@@ -2051,7 +2051,7 @@ public unsafe partial class SpiceLib
                         //
                         // Advance to the next column in the table's column list.
                         //
-                        if (!IsEqual(state, 80, _text + 50480 /* "ABORT" */, 5))
+                        if (!IsEqual(state, 80, __text + 50480 /* "ABORT" */, 5))
                         {
                             *j = j_value;
                             j_value = LNKNXT(j, ctpool);
@@ -2074,7 +2074,7 @@ public unsafe partial class SpiceLib
                     //
                     k_value = 1;
 
-                    while ((k_value <= ncols_value) && (!IsEqual(state, 80, _text + 50480 /* "ABORT" */, 5)))
+                    while ((k_value <= ncols_value) && (!IsEqual(state, 80, __text + 50480 /* "ABORT" */, 5)))
                     {
                         //
                         // Allocate a new entry in the column attribute table and
@@ -2088,8 +2088,8 @@ public unsafe partial class SpiceLib
                             // There's no more space to store attribute
                             // descriptors.
                             //
-                            Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                            Assign(problm, 80, _text + 50728 /* "ATTRIBUTE_TABLE_FULL" */, 20);
+                            Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                            Assign(problm, 80, __text + 50728 /* "ATTRIBUTE_TABLE_FULL" */, 20);
                         }
                         else
                         {
@@ -2129,8 +2129,8 @@ public unsafe partial class SpiceLib
                                 //
                                 // No free nodes left in the descriptor table.
                                 //
-                                Assign(state, 80, _text + 50480 /* "ABORT" */, 5);
-                                Assign(problm, 80, _text + 50656 /* "DESCRIPTOR_TABLE_FULL" */, 21);
+                                Assign(state, 80, __text + 50480 /* "ABORT" */, 5);
+                                Assign(problm, 80, __text + 50656 /* "DESCRIPTOR_TABLE_FULL" */, 21);
                             }
                             else
                             {
@@ -2155,7 +2155,7 @@ public unsafe partial class SpiceLib
                                 //
                                 // Fill in the descriptor.
                                 //
-                                MOVEI(&cdscrs[k_value * 11 - 11], Arg(&_i1, cdscsz), &dtdscs[dtnew_value * 11 - 11]);
+                                MOVEI(&cdscrs[k_value * 11 - 11], Arg(&__i1, cdscsz), &dtdscs[dtnew_value * 11 - 11]);
                             }
                         }
 
@@ -2163,7 +2163,7 @@ public unsafe partial class SpiceLib
                         // We created attribute and descriptor entries for the
                         // current column, or we encountered an error.
                         //
-                        if (!IsEqual(state, 80, _text + 50480 /* "ABORT" */, 5))
+                        if (!IsEqual(state, 80, __text + 50480 /* "ABORT" */, 5))
                         {
                             //
                             // Consider the next column.
@@ -2184,30 +2184,30 @@ public unsafe partial class SpiceLib
                 // else we have an error condition.
                 //
 
-                if (!IsEqual(state, 80, _text + 50480 /* "ABORT" */, 5))
+                if (!IsEqual(state, 80, __text + 50480 /* "ABORT" */, 5))
                 {
                     //
                     // We're ready to look at the next segment in the new file.
                     //
-                    Assign(state, 80, _text + 50752 /* "NEXT_SEGMENT" */, 12);
+                    Assign(state, 80, __text + 50752 /* "NEXT_SEGMENT" */, 12);
                 }
             }
-            else if (IsEqual(state, 80, _text + 50752 /* "NEXT_SEGMENT" */, 12))
+            else if (IsEqual(state, 80, __text + 50752 /* "NEXT_SEGMENT" */, 12))
             {
                 if (seg_value < nseg_value)
                 {
                     seg_value = seg_value + 1;
-                    Assign(state, 80, _text + 50456 /* "SUMMARIZE_SEGMENT" */, 17);
+                    Assign(state, 80, __text + 50456 /* "SUMMARIZE_SEGMENT" */, 17);
                 }
                 else
                 {
                     //
                     // We're done with all of the segments.
                     //
-                    Assign(state, 80, _text + 50448 /* "DONE" */, 4);
+                    Assign(state, 80, __text + 50448 /* "DONE" */, 4);
                 }
             }
-            else if (IsEqual(state, 80, _text + 50480 /* "ABORT" */, 5))
+            else if (IsEqual(state, 80, __text + 50480 /* "ABORT" */, 5))
             {
                 //
                 // We must clean up all the data structure additions we made to
@@ -2229,11 +2229,11 @@ public unsafe partial class SpiceLib
                     //
                     // There are no files left.  Clean up the whole shebang.
                     //
-                    LNKINI(Arg(&_i1, ftsize), ftpool);
-                    LNKINI(Arg(&_i1, stsize), stpool);
-                    LNKINI(Arg(&_i1, dtsize), dtpool);
-                    LNKINI(Arg(&_i1, ctsize), ctpool);
-                    LNKINI(Arg(&_i1, mxtbld), tbpool);
+                    LNKINI(Arg(&__i1, ftsize), ftpool);
+                    LNKINI(Arg(&__i1, stsize), stpool);
+                    LNKINI(Arg(&__i1, dtsize), dtpool);
+                    LNKINI(Arg(&__i1, ctsize), ctpool);
+                    LNKINI(Arg(&__i1, mxtbld), tbpool);
 
                     fthead_value = 0;
                     tbhead_value = 0;
@@ -2300,8 +2300,8 @@ public unsafe partial class SpiceLib
                             // the list of file handles associated with this
                             // table.  Compress this handle out of the list.
                             //
-                            int _last1 = tbflsz[tbcurr_value - 1] - 1;
-                            for (j_value = i_value; j_value <= _last1; j_value += 1)
+                            int __last1 = tbflsz[tbcurr_value - 1] - 1;
+                            for (j_value = i_value; j_value <= __last1; j_value += 1)
                             {
                                 tbfils[j_value + tbcurr_value * 20 - 21] = tbfils[j_value + 1 + tbcurr_value * 20 - 21];
                             }
@@ -2484,89 +2484,89 @@ public unsafe partial class SpiceLib
                 // Now that the mess has been arranged, tell the user what the
                 // problem was.
                 //
-                if (IsEqual(problm, 80, _text + 50608 /* "TABLE_LIST_FULL" */, 15))
+                if (IsEqual(problm, 80, __text + 50608 /* "TABLE_LIST_FULL" */, 15))
                 {
-                    SETMSG(_text + 50768 /* "The EK file # could not be loaded; the maximum number of distinct tables has already been reached." */, 98);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 50768 /* "The EK file # could not be loaded; the maximum number of distinct tables has already been reached." */, 98);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
-                    SIGERR(_text + 50872 /* "SPICE(EKTABLELISTFULL)" */, 22);
+                    SIGERR(__text + 50872 /* "SPICE(EKTABLELISTFULL)" */, 22);
                 }
-                else if (IsEqual(problm, 80, _text + 50488 /* "DUPLICATE_COLUMN_NAMES" */, 22))
+                else if (IsEqual(problm, 80, __text + 50488 /* "DUPLICATE_COLUMN_NAMES" */, 22))
                 {
-                    SETMSG(_text + 50896 /* "The EK file # could not be loaded; the segment # contains duplicate column names in table #." */, 92);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 50896 /* "The EK file # could not be loaded; the segment # contains duplicate column names in table #." */, 92);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
                     *seg = seg_value;
-                    ERRINT(_text + 992 /* "#" */, 1, seg);
+                    ERRINT(__text + 992 /* "#" */, 1, seg);
                     seg_value = *seg;
-                    ERRCH(_text + 992 /* "#" */, 1, tabnam, 64);
-                    SIGERR(_text + 50992 /* "SPICE(EKCOLNUMMISMATCH)" */, 23);
+                    ERRCH(__text + 992 /* "#" */, 1, tabnam, 64);
+                    SIGERR(__text + 50992 /* "SPICE(EKCOLNUMMISMATCH)" */, 23);
                 }
-                else if (IsEqual(problm, 80, _text + 50528 /* "COLUMN_NUMBER_MISMATCH" */, 22))
+                else if (IsEqual(problm, 80, __text + 50528 /* "COLUMN_NUMBER_MISMATCH" */, 22))
                 {
-                    SETMSG(_text + 51016 /* "The EK file # could not be loaded; the number of columns (#) in segment # does not match the number of columns (#) in the parent table #." */, 137);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 51016 /* "The EK file # could not be loaded; the number of columns (#) in segment # does not match the number of columns (#) in the parent table #." */, 137);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
                     *ncols = ncols_value;
-                    ERRINT(_text + 992 /* "#" */, 1, ncols);
+                    ERRINT(__text + 992 /* "#" */, 1, ncols);
                     ncols_value = *ncols;
                     *seg = seg_value;
-                    ERRINT(_text + 992 /* "#" */, 1, seg);
+                    ERRINT(__text + 992 /* "#" */, 1, seg);
                     seg_value = *seg;
-                    ERRINT(_text + 992 /* "#" */, 1, npcol);
-                    ERRCH(_text + 992 /* "#" */, 1, tabnam, 64);
-                    SIGERR(_text + 50992 /* "SPICE(EKCOLNUMMISMATCH)" */, 23);
+                    ERRINT(__text + 992 /* "#" */, 1, npcol);
+                    ERRCH(__text + 992 /* "#" */, 1, tabnam, 64);
+                    SIGERR(__text + 50992 /* "SPICE(EKCOLNUMMISMATCH)" */, 23);
                 }
-                else if (IsEqual(problm, 80, _text + 50680 /* "MISMATCHED_COLUMN_ATTRIBUTES" */, 28))
+                else if (IsEqual(problm, 80, __text + 50680 /* "MISMATCHED_COLUMN_ATTRIBUTES" */, 28))
                 {
-                    SETMSG(_text + 51160 /* "EK file # contains a column whose attributes conflict with a loaded column.  The offending column name is #; the column is in segment #* of the file." */, 149);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 51160 /* "EK file # contains a column whose attributes conflict with a loaded column.  The offending column name is #; the column is in segment #* of the file." */, 149);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
-                    ERRCH(_text + 992 /* "#" */, 1, colnam, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, colnam, 32);
                     *seg = seg_value;
-                    ERRINT(_text + 600 /* "*" */, 1, seg);
+                    ERRINT(__text + 600 /* "*" */, 1, seg);
                     seg_value = *seg;
-                    SIGERR(_text + 51312 /* "SPICE(BADATTRIBUTES)" */, 20);
+                    SIGERR(__text + 51312 /* "SPICE(BADATTRIBUTES)" */, 20);
                 }
-                else if (IsEqual(problm, 80, _text + 50656 /* "DESCRIPTOR_TABLE_FULL" */, 21))
+                else if (IsEqual(problm, 80, __text + 50656 /* "DESCRIPTOR_TABLE_FULL" */, 21))
                 {
-                    SETMSG(_text + 51336 /* "The EK file # could not be loaded; themaximum allowed number of loaded columns already been reached." */, 100);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 51336 /* "The EK file # could not be loaded; themaximum allowed number of loaded columns already been reached." */, 100);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
-                    SIGERR(_text + 51440 /* "SPICE(COLDESCTABLEFULL)" */, 23);
+                    SIGERR(__text + 51440 /* "SPICE(COLDESCTABLEFULL)" */, 23);
                 }
-                else if (IsEqual(problm, 80, _text + 50728 /* "ATTRIBUTE_TABLE_FULL" */, 20))
+                else if (IsEqual(problm, 80, __text + 50728 /* "ATTRIBUTE_TABLE_FULL" */, 20))
                 {
-                    SETMSG(_text + 51464 /* "The EK file # could not be loaded; the maximum number of columns havingdistinct attributes has already been reached." */, 116);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 51464 /* "The EK file # could not be loaded; the maximum number of columns havingdistinct attributes has already been reached." */, 116);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
-                    SIGERR(_text + 51584 /* "SPICE(EKCOLATTRTABLEFULL)" */, 25);
+                    SIGERR(__text + 51584 /* "SPICE(EKCOLATTRTABLEFULL)" */, 25);
                 }
-                else if (IsEqual(problm, 80, _text + 50712 /* "MISSING_COLUMN" */, 14))
+                else if (IsEqual(problm, 80, __text + 50712 /* "MISSING_COLUMN" */, 14))
                 {
-                    SETMSG(_text + 51616 /* "The EK file # could not be loaded; the column # in already loaded table # is not present in segment # in the EK file." */, 117);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 51616 /* "The EK file # could not be loaded; the column # in already loaded table # is not present in segment # in the EK file." */, 117);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
-                    ERRCH(_text + 992 /* "#" */, 1, colnam, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, tabnam, 64);
+                    ERRCH(__text + 992 /* "#" */, 1, colnam, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, tabnam, 64);
                     *seg = seg_value;
-                    ERRINT(_text + 992 /* "#" */, 1, seg);
+                    ERRINT(__text + 992 /* "#" */, 1, seg);
                     seg_value = *seg;
-                    SIGERR(_text + 51736 /* "SPICE(EKMISSINGCOLUMN)" */, 22);
+                    SIGERR(__text + 51736 /* "SPICE(EKMISSINGCOLUMN)" */, 22);
                 }
                 else
                 {
-                    SETMSG(_text + 51760 /* "The EK file # could not be loaded; the problem \"#\" occurred while attempting to load the file.  By way, there is a bug in EKLEF if you see this message." */, 152);
-                    ERRHAN(_text + 992 /* "#" */, 1, handle);
+                    SETMSG(__text + 51760 /* "The EK file # could not be loaded; the problem \"#\" occurred while attempting to load the file.  By way, there is a bug in EKLEF if you see this message." */, 152);
+                    ERRHAN(__text + 992 /* "#" */, 1, handle);
                     handle_value = *handle;
-                    ERRCH(_text + 992 /* "#" */, 1, problm, 80);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
+                    ERRCH(__text + 992 /* "#" */, 1, problm, 80);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
                 }
 
                 EKCLS(handle);
                 handle_value = *handle;
 
-                CHKOUT(_text + 50112 /* "EKLEF" */, 5);
+                CHKOUT(__text + 50112 /* "EKLEF" */, 5);
                 *fthead = fthead_value;
                 *tbhead = tbhead_value;
                 *delseg = delseg_value;
@@ -2594,7 +2594,7 @@ public unsafe partial class SpiceLib
         // necessary to reflect the presence of the new file.
         //
 
-        CHKOUT(_text + 50112 /* "EKLEF" */, 5);
+        CHKOUT(__text + 50112 /* "EKLEF" */, 5);
         *fthead = fthead_value;
         *tbhead = tbhead_value;
         *delseg = delseg_value;
@@ -2618,40 +2618,40 @@ public unsafe partial class SpiceLib
     // $Procedure EKUEF  ( EK, unload event file )
     public void EKUEF(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
         const int dtsize = 10000;
         const int ctsize = 500;
         const int mxtbld = 100;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* ftpool = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 208);
-        int* fthead = (int*)(_state + 288);
-        int* tbpool = (int*)(_state + 292);
-        int* tbstpt = (int*)(_state + 1140);
-        int* tbctpt = (int*)(_state + 8344);
-        int* tbfils = (int*)(_state + 8744);
-        int* tbflsz = (int*)(_state + 16744);
-        int* tbhead = (int*)(_state + 17144);
-        int* stpool = (int*)(_state + 17148);
-        int* sthan = (int*)(_state + 18796);
-        int* stdtpt = (int*)(_state + 41196);
-        int* dtpool = (int*)(_state + 41996);
-        int* ctpool = (int*)(_state + 562044);
-        int* i = (int*)(_state + 677108);
-        int* j = (int*)(_state + 681112);
-        int* k = (int*)(_state + 681128);
-        int* next = (int*)(_state + 737208);
-        int* seg = (int*)(_state + 798868);
-        int* tbcurr = (int*)(_state + 803068);
-        int* first = (int*)(_state + 811960);
-        int* fnd = (int*)(_state + 811964);
-        int _i1 = 0;
+        int* ftpool = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 208);
+        int* fthead = (int*)(__state + 288);
+        int* tbpool = (int*)(__state + 292);
+        int* tbstpt = (int*)(__state + 1140);
+        int* tbctpt = (int*)(__state + 8344);
+        int* tbfils = (int*)(__state + 8744);
+        int* tbflsz = (int*)(__state + 16744);
+        int* tbhead = (int*)(__state + 17144);
+        int* stpool = (int*)(__state + 17148);
+        int* sthan = (int*)(__state + 18796);
+        int* stdtpt = (int*)(__state + 41196);
+        int* dtpool = (int*)(__state + 41996);
+        int* ctpool = (int*)(__state + 562044);
+        int* i = (int*)(__state + 677108);
+        int* j = (int*)(__state + 681112);
+        int* k = (int*)(__state + 681128);
+        int* next = (int*)(__state + 737208);
+        int* seg = (int*)(__state + 798868);
+        int* tbcurr = (int*)(__state + 803068);
+        int* first = (int*)(__state + 811960);
+        int* fnd = (int*)(__state + 811964);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2945,7 +2945,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 51920 /* "EKUEF" */, 5);
+            CHKIN(__text + 51920 /* "EKUEF" */, 5);
         }
 
         //
@@ -2958,11 +2958,11 @@ public unsafe partial class SpiceLib
             // Initialize the file table pool, segment table pool, column
             // descriptor pool, column table pool, and table list pool.
             //
-            LNKINI(Arg(&_i1, ftsize), ftpool);
-            LNKINI(Arg(&_i1, stsize), stpool);
-            LNKINI(Arg(&_i1, dtsize), dtpool);
-            LNKINI(Arg(&_i1, ctsize), ctpool);
-            LNKINI(Arg(&_i1, mxtbld), tbpool);
+            LNKINI(Arg(&__i1, ftsize), ftpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
+            LNKINI(Arg(&__i1, dtsize), dtpool);
+            LNKINI(Arg(&__i1, ctsize), ctpool);
+            LNKINI(Arg(&__i1, mxtbld), tbpool);
 
             fthead_value = 0;
             tbhead_value = 0;
@@ -2992,7 +2992,7 @@ public unsafe partial class SpiceLib
 
         if (!(fnd_value != 0))
         {
-            CHKOUT(_text + 51920 /* "EKUEF" */, 5);
+            CHKOUT(__text + 51920 /* "EKUEF" */, 5);
             *fthead = fthead_value;
             *tbhead = tbhead_value;
             *i = i_value;
@@ -3027,11 +3027,11 @@ public unsafe partial class SpiceLib
                 //
                 // There are no files left.  Clean up the whole shebang.
                 //
-                LNKINI(Arg(&_i1, ftsize), ftpool);
-                LNKINI(Arg(&_i1, stsize), stpool);
-                LNKINI(Arg(&_i1, dtsize), dtpool);
-                LNKINI(Arg(&_i1, ctsize), ctpool);
-                LNKINI(Arg(&_i1, mxtbld), tbpool);
+                LNKINI(Arg(&__i1, ftsize), ftpool);
+                LNKINI(Arg(&__i1, stsize), stpool);
+                LNKINI(Arg(&__i1, dtsize), dtpool);
+                LNKINI(Arg(&__i1, ctsize), ctpool);
+                LNKINI(Arg(&__i1, mxtbld), tbpool);
 
                 fthead_value = 0;
                 tbhead_value = 0;
@@ -3043,7 +3043,7 @@ public unsafe partial class SpiceLib
                 EKCLS(handle);
                 handle_value = *handle;
 
-                CHKOUT(_text + 51920 /* "EKUEF" */, 5);
+                CHKOUT(__text + 51920 /* "EKUEF" */, 5);
                 *fthead = fthead_value;
                 *tbhead = tbhead_value;
                 *i = i_value;
@@ -3115,8 +3115,8 @@ public unsafe partial class SpiceLib
                 // list of file handles associated with this table.  Compress
                 // this handle out of the list.
                 //
-                int _last1 = tbflsz[tbcurr_value - 1] - 1;
-                for (j_value = i_value; j_value <= _last1; j_value += 1)
+                int __last1 = tbflsz[tbcurr_value - 1] - 1;
+                for (j_value = i_value; j_value <= __last1; j_value += 1)
                 {
                     tbfils[j_value + tbcurr_value * 20 - 21] = tbfils[j_value + 1 + tbcurr_value * 20 - 21];
                 }
@@ -3283,7 +3283,7 @@ public unsafe partial class SpiceLib
         EKCLS(handle);
         handle_value = *handle;
 
-        CHKOUT(_text + 51920 /* "EKUEF" */, 5);
+        CHKOUT(__text + 51920 /* "EKUEF" */, 5);
         *fthead = fthead_value;
         *tbhead = tbhead_value;
         *i = i_value;
@@ -3304,20 +3304,20 @@ public unsafe partial class SpiceLib
         const int dtsize = 10000;
         const int ctsize = 500;
         const int mxtbld = 100;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* ftpool = (int*)(_state + 0);
-        int* fthead = (int*)(_state + 288);
-        int* tbpool = (int*)(_state + 292);
-        int* tbhead = (int*)(_state + 17144);
-        int* stpool = (int*)(_state + 17148);
-        int* dtpool = (int*)(_state + 41996);
-        int* ctpool = (int*)(_state + 562044);
-        int* first = (int*)(_state + 811960);
-        int _i1 = 0;
+        int* ftpool = (int*)(__state + 0);
+        int* fthead = (int*)(__state + 288);
+        int* tbpool = (int*)(__state + 292);
+        int* tbhead = (int*)(__state + 17144);
+        int* stpool = (int*)(__state + 17148);
+        int* dtpool = (int*)(__state + 41996);
+        int* ctpool = (int*)(__state + 562044);
+        int* first = (int*)(__state + 811960);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -3520,11 +3520,11 @@ public unsafe partial class SpiceLib
             // Initialize the file table pool, segment table pool, column
             // descriptor pool, column table pool, and table list pool.
             //
-            LNKINI(Arg(&_i1, ftsize), ftpool);
-            LNKINI(Arg(&_i1, stsize), stpool);
-            LNKINI(Arg(&_i1, dtsize), dtpool);
-            LNKINI(Arg(&_i1, ctsize), ctpool);
-            LNKINI(Arg(&_i1, mxtbld), tbpool);
+            LNKINI(Arg(&__i1, ftsize), ftpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
+            LNKINI(Arg(&__i1, dtsize), dtpool);
+            LNKINI(Arg(&__i1, ctsize), ctpool);
+            LNKINI(Arg(&__i1, mxtbld), tbpool);
 
             *fthead = 0;
             *tbhead = 0;
@@ -3543,30 +3543,30 @@ public unsafe partial class SpiceLib
     // $Procedure EKTNAM  ( EK, return name of loaded table )
     public void EKTNAM(int* n, byte* table, int table_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
         const int dtsize = 10000;
         const int ctsize = 500;
         const int mxtbld = 100;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* ftpool = (int*)(_state + 0);
-        int* fthead = (int*)(_state + 288);
-        int* tbpool = (int*)(_state + 292);
-        byte* tbnams = _state + 1944;
-        int* tbhead = (int*)(_state + 17144);
-        int* stpool = (int*)(_state + 17148);
-        int* dtpool = (int*)(_state + 41996);
-        int* ctpool = (int*)(_state + 562044);
-        int* i = (int*)(_state + 677108);
-        int* tbcurr = (int*)(_state + 803068);
-        int* first = (int*)(_state + 811960);
-        int* fnd = (int*)(_state + 811964);
-        int _i1 = 0;
+        int* ftpool = (int*)(__state + 0);
+        int* fthead = (int*)(__state + 288);
+        int* tbpool = (int*)(__state + 292);
+        byte* tbnams = __state + 1944;
+        int* tbhead = (int*)(__state + 17144);
+        int* stpool = (int*)(__state + 17148);
+        int* dtpool = (int*)(__state + 41996);
+        int* ctpool = (int*)(__state + 562044);
+        int* i = (int*)(__state + 677108);
+        int* tbcurr = (int*)(__state + 803068);
+        int* first = (int*)(__state + 811960);
+        int* fnd = (int*)(__state + 811964);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -3838,7 +3838,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 51928 /* "EKTNAM" */, 6);
+            CHKIN(__text + 51928 /* "EKTNAM" */, 6);
         }
 
         if (first_value != 0)
@@ -3847,11 +3847,11 @@ public unsafe partial class SpiceLib
             // Initialize the file table pool, segment table pool, column
             // descriptor pool, column table pool, and table list pool.
             //
-            LNKINI(Arg(&_i1, ftsize), ftpool);
-            LNKINI(Arg(&_i1, stsize), stpool);
-            LNKINI(Arg(&_i1, dtsize), dtpool);
-            LNKINI(Arg(&_i1, ctsize), ctpool);
-            LNKINI(Arg(&_i1, mxtbld), tbpool);
+            LNKINI(Arg(&__i1, ftsize), ftpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
+            LNKINI(Arg(&__i1, dtsize), dtpool);
+            LNKINI(Arg(&__i1, ctsize), ctpool);
+            LNKINI(Arg(&__i1, mxtbld), tbpool);
 
             fthead_value = 0;
             tbhead_value = 0;
@@ -3865,9 +3865,9 @@ public unsafe partial class SpiceLib
         //
         if (fthead_value <= 0)
         {
-            SETMSG(_text + 51936 /* "No E-kernels are currently loaded." */, 34);
-            SIGERR(_text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
-            CHKOUT(_text + 51928 /* "EKTNAM" */, 6);
+            SETMSG(__text + 51936 /* "No E-kernels are currently loaded." */, 34);
+            SIGERR(__text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
+            CHKOUT(__text + 51928 /* "EKTNAM" */, 6);
             *fthead = fthead_value;
             *tbhead = tbhead_value;
             *i = i_value;
@@ -3899,13 +3899,13 @@ public unsafe partial class SpiceLib
 
         if (!(fnd_value != 0))
         {
-            SETMSG(_text + 51976 /* "The index # does not correspond to a loaded table." */, 50);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 51976 /* "The index # does not correspond to a loaded table." */, 50);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
         }
 
-        CHKOUT(_text + 51928 /* "EKTNAM" */, 6);
+        CHKOUT(__text + 51928 /* "EKTNAM" */, 6);
         *fthead = fthead_value;
         *tbhead = tbhead_value;
         *i = i_value;
@@ -3918,31 +3918,31 @@ public unsafe partial class SpiceLib
     // $Procedure EKCCNT ( EK, column count )
     public void EKCCNT(byte* table, int table_len, int* ccount)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
         const int dtsize = 10000;
         const int ctsize = 500;
         const int mxtbld = 100;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* ftpool = (int*)(_state + 0);
-        int* fthead = (int*)(_state + 288);
-        int* tbpool = (int*)(_state + 292);
-        byte* tbnams = _state + 1944;
-        int* tbctpt = (int*)(_state + 8344);
-        int* tbhead = (int*)(_state + 17144);
-        int* stpool = (int*)(_state + 17148);
-        int* dtpool = (int*)(_state + 41996);
-        int* ctpool = (int*)(_state + 562044);
-        int* col = (int*)(_state + 673076);
-        int* tbcurr = (int*)(_state + 803068);
-        int* first = (int*)(_state + 811960);
-        int* fnd = (int*)(_state + 811964);
-        int _i1 = 0;
+        int* ftpool = (int*)(__state + 0);
+        int* fthead = (int*)(__state + 288);
+        int* tbpool = (int*)(__state + 292);
+        byte* tbnams = __state + 1944;
+        int* tbctpt = (int*)(__state + 8344);
+        int* tbhead = (int*)(__state + 17144);
+        int* stpool = (int*)(__state + 17148);
+        int* dtpool = (int*)(__state + 41996);
+        int* ctpool = (int*)(__state + 562044);
+        int* col = (int*)(__state + 673076);
+        int* tbcurr = (int*)(__state + 803068);
+        int* first = (int*)(__state + 811960);
+        int* fnd = (int*)(__state + 811964);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ccount_value = *ccount;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -4353,7 +4353,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 52032 /* "EKCCNT" */, 6);
+            CHKIN(__text + 52032 /* "EKCCNT" */, 6);
         }
 
         //
@@ -4366,11 +4366,11 @@ public unsafe partial class SpiceLib
             // Initialize the file table pool, segment table pool, column
             // descriptor pool, column table pool, and table list pool.
             //
-            LNKINI(Arg(&_i1, ftsize), ftpool);
-            LNKINI(Arg(&_i1, stsize), stpool);
-            LNKINI(Arg(&_i1, dtsize), dtpool);
-            LNKINI(Arg(&_i1, ctsize), ctpool);
-            LNKINI(Arg(&_i1, mxtbld), tbpool);
+            LNKINI(Arg(&__i1, ftsize), ftpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
+            LNKINI(Arg(&__i1, dtsize), dtpool);
+            LNKINI(Arg(&__i1, ctsize), ctpool);
+            LNKINI(Arg(&__i1, mxtbld), tbpool);
 
             *fthead = 0;
             tbhead_value = 0;
@@ -4401,10 +4401,10 @@ public unsafe partial class SpiceLib
         if (!(fnd_value != 0))
         {
             ccount_value = 0;
-            SETMSG(_text + 52040 /* "The table # is not currently loaded." */, 36);
-            ERRCH(_text + 992 /* "#" */, 1, table, table_len);
-            SIGERR(_text + 52080 /* "SPICE(TABLENOTLOADED)" */, 21);
-            CHKOUT(_text + 52032 /* "EKCCNT" */, 6);
+            SETMSG(__text + 52040 /* "The table # is not currently loaded." */, 36);
+            ERRCH(__text + 992 /* "#" */, 1, table, table_len);
+            SIGERR(__text + 52080 /* "SPICE(TABLENOTLOADED)" */, 21);
+            CHKOUT(__text + 52032 /* "EKCCNT" */, 6);
             *ccount = ccount_value;
             *tbhead = tbhead_value;
             *col = col_value;
@@ -4429,7 +4429,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 52032 /* "EKCCNT" */, 6);
+        CHKOUT(__text + 52032 /* "EKCCNT" */, 6);
         *ccount = ccount_value;
         *tbhead = tbhead_value;
         *col = col_value;
@@ -4442,7 +4442,7 @@ public unsafe partial class SpiceLib
     // $Procedure EKCII  ( EK, column info by index )
     public void EKCII(byte* table, int table_len, int* cindex, byte* column, int column_len, int* attdsc)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
         const int dtsize = 10000;
@@ -4450,34 +4450,34 @@ public unsafe partial class SpiceLib
         const int mxtbld = 100;
         const int itrue = 1;
         const int ifalse = -1;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* ftpool = (int*)(_state + 0);
-        int* fthead = (int*)(_state + 288);
-        int* tbpool = (int*)(_state + 292);
-        byte* tbnams = _state + 1944;
-        int* tbctpt = (int*)(_state + 8344);
-        int* tbhead = (int*)(_state + 17144);
-        int* stpool = (int*)(_state + 17148);
-        int* dtpool = (int*)(_state + 41996);
-        int* ctpool = (int*)(_state + 562044);
-        byte* ctnams = _state + 566096;
-        int* ctclas = (int*)(_state + 582096);
-        int* cttyps = (int*)(_state + 584096);
-        int* ctlens = (int*)(_state + 586096);
-        int* ctsizs = (int*)(_state + 590096);
-        int* ctindx = (int*)(_state + 592096);
-        int* ctnull = (int*)(_state + 594096);
-        byte* tabnam = _state + 629968;
-        int* col = (int*)(_state + 673076);
-        int* i = (int*)(_state + 677108);
-        int* tbcurr = (int*)(_state + 803068);
-        int* first = (int*)(_state + 811960);
-        int* fnd = (int*)(_state + 811964);
-        int _i1 = 0;
+        int* ftpool = (int*)(__state + 0);
+        int* fthead = (int*)(__state + 288);
+        int* tbpool = (int*)(__state + 292);
+        byte* tbnams = __state + 1944;
+        int* tbctpt = (int*)(__state + 8344);
+        int* tbhead = (int*)(__state + 17144);
+        int* stpool = (int*)(__state + 17148);
+        int* dtpool = (int*)(__state + 41996);
+        int* ctpool = (int*)(__state + 562044);
+        byte* ctnams = __state + 566096;
+        int* ctclas = (int*)(__state + 582096);
+        int* cttyps = (int*)(__state + 584096);
+        int* ctlens = (int*)(__state + 586096);
+        int* ctsizs = (int*)(__state + 590096);
+        int* ctindx = (int*)(__state + 592096);
+        int* ctnull = (int*)(__state + 594096);
+        byte* tabnam = __state + 629968;
+        int* col = (int*)(__state + 673076);
+        int* i = (int*)(__state + 677108);
+        int* tbcurr = (int*)(__state + 803068);
+        int* first = (int*)(__state + 811960);
+        int* fnd = (int*)(__state + 811964);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int cindex_value = *cindex;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -4919,7 +4919,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 52104 /* "EKCII" */, 5);
+            CHKIN(__text + 52104 /* "EKCII" */, 5);
         }
 
         //
@@ -4932,11 +4932,11 @@ public unsafe partial class SpiceLib
             // Initialize the file table pool, segment table pool, column
             // descriptor pool, column table pool, and table list pool.
             //
-            LNKINI(Arg(&_i1, ftsize), ftpool);
-            LNKINI(Arg(&_i1, stsize), stpool);
-            LNKINI(Arg(&_i1, dtsize), dtpool);
-            LNKINI(Arg(&_i1, ctsize), ctpool);
-            LNKINI(Arg(&_i1, mxtbld), tbpool);
+            LNKINI(Arg(&__i1, ftsize), ftpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
+            LNKINI(Arg(&__i1, dtsize), dtpool);
+            LNKINI(Arg(&__i1, ctsize), ctpool);
+            LNKINI(Arg(&__i1, mxtbld), tbpool);
 
             *fthead = 0;
             tbhead_value = 0;
@@ -4966,10 +4966,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd_value != 0))
         {
-            SETMSG(_text + 52040 /* "The table # is not currently loaded." */, 36);
-            ERRCH(_text + 992 /* "#" */, 1, table, table_len);
-            SIGERR(_text + 52080 /* "SPICE(TABLENOTLOADED)" */, 21);
-            CHKOUT(_text + 52104 /* "EKCII" */, 5);
+            SETMSG(__text + 52040 /* "The table # is not currently loaded." */, 36);
+            ERRCH(__text + 992 /* "#" */, 1, table, table_len);
+            SIGERR(__text + 52080 /* "SPICE(TABLENOTLOADED)" */, 21);
+            CHKOUT(__text + 52104 /* "EKCII" */, 5);
             *tbhead = tbhead_value;
             *col = col_value;
             *i = i_value;
@@ -5020,7 +5020,7 @@ public unsafe partial class SpiceLib
                     attdsc[5] = ifalse;
                 }
 
-                CHKOUT(_text + 52104 /* "EKCII" */, 5);
+                CHKOUT(__text + 52104 /* "EKCII" */, 5);
                 *tbhead = tbhead_value;
                 *col = col_value;
                 *i = i_value;
@@ -5040,17 +5040,17 @@ public unsafe partial class SpiceLib
         // We end up here if we ran out of columns before finding the
         // CINDEXth one, or if CINDEX was non-positive.
         //
-        SETMSG(_text + 52112 /* "Column indices for table # range from # to #; requested index was #." */, 68);
-        ERRCH(_text + 992 /* "#" */, 1, tabnam, 64);
-        ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, Math.Max(1, i_value)));
+        SETMSG(__text + 52112 /* "Column indices for table # range from # to #; requested index was #." */, 68);
+        ERRCH(__text + 992 /* "#" */, 1, tabnam, 64);
+        ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, Math.Max(1, i_value)));
         *i = i_value;
-        ERRINT(_text + 992 /* "#" */, 1, i);
+        ERRINT(__text + 992 /* "#" */, 1, i);
         i_value = *i;
-        ERRINT(_text + 992 /* "#" */, 1, cindex);
+        ERRINT(__text + 992 /* "#" */, 1, cindex);
         cindex_value = *cindex;
-        SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+        SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
 
-        CHKOUT(_text + 52104 /* "EKCII" */, 5);
+        CHKOUT(__text + 52104 /* "EKCII" */, 5);
         *tbhead = tbhead_value;
         *col = col_value;
         *i = i_value;
@@ -5063,7 +5063,7 @@ public unsafe partial class SpiceLib
     // $Procedure EKSRCH ( EK, search for events )
     public void EKSRCH(int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* nmrows, int* semerr, byte* errmsg, int errmsg_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
         const int dtsize = 10000;
@@ -5079,117 +5079,117 @@ public unsafe partial class SpiceLib
         const int cdscsz = 11;
         const int jszidx = 1;
         const int jrcidx = 2;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* ftpool = (int*)(_state + 0);
-        int* fthead = (int*)(_state + 288);
-        int* tbpool = (int*)(_state + 292);
-        int* tbstpt = (int*)(_state + 1140);
-        byte* tbnams = _state + 1944;
-        int* tbctpt = (int*)(_state + 8344);
-        int* tbhead = (int*)(_state + 17144);
-        int* stpool = (int*)(_state + 17148);
-        int* sthan = (int*)(_state + 18796);
-        int* stdscs = (int*)(_state + 20396);
-        int* stnrow = (int*)(_state + 39596);
-        int* stdtpt = (int*)(_state + 41196);
-        int* dtpool = (int*)(_state + 41996);
-        int* dtdscs = (int*)(_state + 122044);
-        int* ctpool = (int*)(_state + 562044);
-        byte* ctnams = _state + 566096;
-        byte* colnam = _state + 628304;
-        byte* frmals = _state + 628336;
-        byte* frmtab = _state + 628976;
-        byte* lcname = _state + 629616;
-        byte* ltname = _state + 629648;
-        byte* rcname = _state + 629792;
-        byte* rtname = _state + 629824;
-        byte* tabnam = _state + 629968;
-        byte* tabvec = _state + 630032;
-        double* dvals = (double*)(_state + 631056);
-        int* begidx = (int*)(_state + 639056);
-        int* cbegs = (int*)(_state + 639060);
-        int* cends = (int*)(_state + 665060);
-        int* cjbeg = (int*)(_state + 669060);
-        int* cjend = (int*)(_state + 669064);
-        int* cjrows = (int*)(_state + 669068);
-        int* cjsize = (int*)(_state + 669072);
-        int* cnstyp = (int*)(_state + 669076);
-        int* col = (int*)(_state + 673076);
-        int* conj = (int*)(_state + 673084);
-        int* dtype = (int*)(_state + 673104);
-        int* endidx = (int*)(_state + 677104);
-        int* i = (int*)(_state + 677108);
-        int* ivals = (int*)(_state + 677112);
-        int* j = (int*)(_state + 681112);
-        int* jbase1 = (int*)(_state + 681116);
-        int* jbase2 = (int*)(_state + 681120);
-        int* jsize = (int*)(_state + 681124);
-        int* k = (int*)(_state + 681128);
-        int* key = (int*)(_state + 681132);
-        int* keydsc = (int*)(_state + 681136);
-        int* l = (int*)(_state + 681180);
-        int* lcidx = (int*)(_state + 681184);
-        int* lelts = (int*)(_state + 685184);
-        int* ldscrs = (int*)(_state + 689184);
-        int* ltbidx = (int*)(_state + 733184);
-        int* lxbeg = (int*)(_state + 737184);
-        int* lxend = (int*)(_state + 737188);
-        int* nact = (int*)(_state + 737192);
-        int* nconj = (int*)(_state + 737200);
-        int* nmatch = (int*)(_state + 737212);
-        int* norder = (int*)(_state + 737216);
-        int* nseg = (int*)(_state + 737224);
-        int* nsel = (int*)(_state + 737228);
-        int* nsv = (int*)(_state + 737232);
-        int* ntab = (int*)(_state + 737236);
-        int* ocols = (int*)(_state + 737240);
-        int* ops = (int*)(_state + 737320);
-        int* otabs = (int*)(_state + 741324);
-        int* ptroff = (int*)(_state + 741364);
-        int* r = (int*)(_state + 741368);
-        int* rbas = (int*)(_state + 741372);
-        int* rcidx = (int*)(_state + 741412);
-        int* rdscrs = (int*)(_state + 745412);
-        int* relts = (int*)(_state + 789412);
-        int* resbas = (int*)(_state + 793412);
-        int* rowidx = (int*)(_state + 793416);
-        int* rsize = (int*)(_state + 793460);
-        int* rtbidx = (int*)(_state + 794260);
-        int* rtotal = (int*)(_state + 798260);
-        int* rwvbas = (int*)(_state + 798264);
-        int* selcol = (int*)(_state + 798268);
-        int* selctp = (int*)(_state + 798468);
-        int* seltab = (int*)(_state + 798668);
-        int* seg = (int*)(_state + 798868);
-        int* sense = (int*)(_state + 799008);
-        int* sgvbas = (int*)(_state + 799048);
-        int* sizes = (int*)(_state + 799052);
-        int* t = (int*)(_state + 803056);
-        int* tab = (int*)(_state + 803060);
-        int* tabidx = (int*)(_state + 803064);
-        int* tbcurr = (int*)(_state + 803068);
-        int* top = (int*)(_state + 803072);
-        int* tptvec = (int*)(_state + 803076);
-        int* ubase = (int*)(_state + 803140);
-        int* unrows = (int*)(_state + 803940);
-        int* usize = (int*)(_state + 803944);
-        int* activc = (int*)(_state + 803948);
-        int* activv = (int*)(_state + 807948);
-        int* cmtch = (int*)(_state + 811952);
-        int* dosort = (int*)(_state + 811956);
-        int* first = (int*)(_state + 811960);
-        int* fnd = (int*)(_state + 811964);
-        int* indexd = (int*)(_state + 811968);
-        int* keyfnd = (int*)(_state + 811972);
-        int* sorted = (int*)(_state + 811984);
-        int* vmtch = (int*)(_state + 811988);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int* ftpool = (int*)(__state + 0);
+        int* fthead = (int*)(__state + 288);
+        int* tbpool = (int*)(__state + 292);
+        int* tbstpt = (int*)(__state + 1140);
+        byte* tbnams = __state + 1944;
+        int* tbctpt = (int*)(__state + 8344);
+        int* tbhead = (int*)(__state + 17144);
+        int* stpool = (int*)(__state + 17148);
+        int* sthan = (int*)(__state + 18796);
+        int* stdscs = (int*)(__state + 20396);
+        int* stnrow = (int*)(__state + 39596);
+        int* stdtpt = (int*)(__state + 41196);
+        int* dtpool = (int*)(__state + 41996);
+        int* dtdscs = (int*)(__state + 122044);
+        int* ctpool = (int*)(__state + 562044);
+        byte* ctnams = __state + 566096;
+        byte* colnam = __state + 628304;
+        byte* frmals = __state + 628336;
+        byte* frmtab = __state + 628976;
+        byte* lcname = __state + 629616;
+        byte* ltname = __state + 629648;
+        byte* rcname = __state + 629792;
+        byte* rtname = __state + 629824;
+        byte* tabnam = __state + 629968;
+        byte* tabvec = __state + 630032;
+        double* dvals = (double*)(__state + 631056);
+        int* begidx = (int*)(__state + 639056);
+        int* cbegs = (int*)(__state + 639060);
+        int* cends = (int*)(__state + 665060);
+        int* cjbeg = (int*)(__state + 669060);
+        int* cjend = (int*)(__state + 669064);
+        int* cjrows = (int*)(__state + 669068);
+        int* cjsize = (int*)(__state + 669072);
+        int* cnstyp = (int*)(__state + 669076);
+        int* col = (int*)(__state + 673076);
+        int* conj = (int*)(__state + 673084);
+        int* dtype = (int*)(__state + 673104);
+        int* endidx = (int*)(__state + 677104);
+        int* i = (int*)(__state + 677108);
+        int* ivals = (int*)(__state + 677112);
+        int* j = (int*)(__state + 681112);
+        int* jbase1 = (int*)(__state + 681116);
+        int* jbase2 = (int*)(__state + 681120);
+        int* jsize = (int*)(__state + 681124);
+        int* k = (int*)(__state + 681128);
+        int* key = (int*)(__state + 681132);
+        int* keydsc = (int*)(__state + 681136);
+        int* l = (int*)(__state + 681180);
+        int* lcidx = (int*)(__state + 681184);
+        int* lelts = (int*)(__state + 685184);
+        int* ldscrs = (int*)(__state + 689184);
+        int* ltbidx = (int*)(__state + 733184);
+        int* lxbeg = (int*)(__state + 737184);
+        int* lxend = (int*)(__state + 737188);
+        int* nact = (int*)(__state + 737192);
+        int* nconj = (int*)(__state + 737200);
+        int* nmatch = (int*)(__state + 737212);
+        int* norder = (int*)(__state + 737216);
+        int* nseg = (int*)(__state + 737224);
+        int* nsel = (int*)(__state + 737228);
+        int* nsv = (int*)(__state + 737232);
+        int* ntab = (int*)(__state + 737236);
+        int* ocols = (int*)(__state + 737240);
+        int* ops = (int*)(__state + 737320);
+        int* otabs = (int*)(__state + 741324);
+        int* ptroff = (int*)(__state + 741364);
+        int* r = (int*)(__state + 741368);
+        int* rbas = (int*)(__state + 741372);
+        int* rcidx = (int*)(__state + 741412);
+        int* rdscrs = (int*)(__state + 745412);
+        int* relts = (int*)(__state + 789412);
+        int* resbas = (int*)(__state + 793412);
+        int* rowidx = (int*)(__state + 793416);
+        int* rsize = (int*)(__state + 793460);
+        int* rtbidx = (int*)(__state + 794260);
+        int* rtotal = (int*)(__state + 798260);
+        int* rwvbas = (int*)(__state + 798264);
+        int* selcol = (int*)(__state + 798268);
+        int* selctp = (int*)(__state + 798468);
+        int* seltab = (int*)(__state + 798668);
+        int* seg = (int*)(__state + 798868);
+        int* sense = (int*)(__state + 799008);
+        int* sgvbas = (int*)(__state + 799048);
+        int* sizes = (int*)(__state + 799052);
+        int* t = (int*)(__state + 803056);
+        int* tab = (int*)(__state + 803060);
+        int* tabidx = (int*)(__state + 803064);
+        int* tbcurr = (int*)(__state + 803068);
+        int* top = (int*)(__state + 803072);
+        int* tptvec = (int*)(__state + 803076);
+        int* ubase = (int*)(__state + 803140);
+        int* unrows = (int*)(__state + 803940);
+        int* usize = (int*)(__state + 803944);
+        int* activc = (int*)(__state + 803948);
+        int* activv = (int*)(__state + 807948);
+        int* cmtch = (int*)(__state + 811952);
+        int* dosort = (int*)(__state + 811956);
+        int* first = (int*)(__state + 811960);
+        int* fnd = (int*)(__state + 811964);
+        int* indexd = (int*)(__state + 811968);
+        int* keyfnd = (int*)(__state + 811972);
+        int* sorted = (int*)(__state + 811984);
+        int* vmtch = (int*)(__state + 811988);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nmrows_value = *nmrows;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -5453,7 +5453,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 52184 /* "EKSRCH" */, 6);
+            CHKIN(__text + 52184 /* "EKSRCH" */, 6);
         }
 
         //
@@ -5462,9 +5462,9 @@ public unsafe partial class SpiceLib
         //
         if (fthead_value <= 0)
         {
-            SETMSG(_text + 51936 /* "No E-kernels are currently loaded." */, 34);
-            SIGERR(_text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
-            CHKOUT(_text + 52184 /* "EKSRCH" */, 6);
+            SETMSG(__text + 51936 /* "No E-kernels are currently loaded." */, 34);
+            SIGERR(__text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
+            CHKOUT(__text + 52184 /* "EKSRCH" */, 6);
             *nmrows = nmrows_value;
             *fthead = fthead_value;
             *tbhead = tbhead_value;
@@ -5506,7 +5506,7 @@ public unsafe partial class SpiceLib
         // No error to begin with.
         //
         *semerr = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         nmrows_value = 0;
 
         if (first_value != 0)
@@ -5515,11 +5515,11 @@ public unsafe partial class SpiceLib
             // Initialize the file table pool, segment table pool, column
             // descriptor pool, column table pool, and table list pool.
             //
-            LNKINI(Arg(&_i1, ftsize), ftpool);
-            LNKINI(Arg(&_i1, stsize), stpool);
-            LNKINI(Arg(&_i1, dtsize), dtpool);
-            LNKINI(Arg(&_i1, ctsize), ctpool);
-            LNKINI(Arg(&_i1, mxtbld), tbpool);
+            LNKINI(Arg(&__i1, ftsize), ftpool);
+            LNKINI(Arg(&__i1, stsize), stpool);
+            LNKINI(Arg(&__i1, dtsize), dtpool);
+            LNKINI(Arg(&__i1, ctsize), ctpool);
+            LNKINI(Arg(&__i1, mxtbld), tbpool);
 
             fthead_value = 0;
             tbhead_value = 0;
@@ -5535,13 +5535,13 @@ public unsafe partial class SpiceLib
         //    - the order-by column count
         //    - the table and alias list
         //
-        ZZEKREQI(eqryi, _text + 52192 /* "NUM_TABLES" */, 10, ntab);
+        ZZEKREQI(eqryi, __text + 52192 /* "NUM_TABLES" */, 10, ntab);
         ntab_value = *ntab;
-        ZZEKREQI(eqryi, _text + 50080 /* "NUM_SELECT_COLS" */, 15, nsel);
-        ZZEKREQI(eqryi, _text + 52208 /* "NUM_ORDERBY_COLS" */, 16, norder);
+        ZZEKREQI(eqryi, __text + 50080 /* "NUM_SELECT_COLS" */, 15, nsel);
+        ZZEKREQI(eqryi, __text + 52208 /* "NUM_ORDERBY_COLS" */, 16, norder);
 
-        int _last1 = ntab_value;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = ntab_value;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             ZZEKQTAB(eqryi, eqryc, eqryc_len, i, frmtab + (*i - 1) * 64, 64, frmals + (*i - 1) * 64, 64);
         }
@@ -5550,16 +5550,16 @@ public unsafe partial class SpiceLib
         // Initialize the table vectors.  Also initialize a vector of column
         // list pointers.
         //
-        SSIZEC(Arg(&_i1, maxtab), tabvec, 64);
-        SSIZEI(Arg(&_i1, maxtab), tptvec);
+        SSIZEC(Arg(&__i1, maxtab), tabvec, 64);
+        SSIZEI(Arg(&__i1, maxtab), tptvec);
 
         //
         // Fill in the FROM table vector and corresponding column pointer
         // vector.  It's an error if a table referenced in the FROM clause
         // can't be found.
         //
-        int _last2 = ntab_value;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = ntab_value;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             //
             // Find the table list entry for this table name.
@@ -5589,10 +5589,10 @@ public unsafe partial class SpiceLib
 
             if (!(fnd_value != 0))
             {
-                SETMSG(_text + 52040 /* "The table # is not currently loaded." */, 36);
-                ERRCH(_text + 992 /* "#" */, 1, frmtab + (*i - 1) * 64, 64);
-                SIGERR(_text + 52232 /* "SPICE(INVALIDTABLENAME)" */, 23);
-                CHKOUT(_text + 52184 /* "EKSRCH" */, 6);
+                SETMSG(__text + 52040 /* "The table # is not currently loaded." */, 36);
+                ERRCH(__text + 992 /* "#" */, 1, frmtab + (*i - 1) * 64, 64);
+                SIGERR(__text + 52232 /* "SPICE(INVALIDTABLENAME)" */, 23);
+                CHKOUT(__text + 52184 /* "EKSRCH" */, 6);
                 *nmrows = nmrows_value;
                 *fthead = fthead_value;
                 *tbhead = tbhead_value;
@@ -5650,12 +5650,12 @@ public unsafe partial class SpiceLib
         //
         // Get the number of conjunctions and the sizes of the conjunctions.
         //
-        ZZEKREQI(eqryi, _text + 52256 /* "NUM_CONJUNCTIONS" */, 16, nconj);
+        ZZEKREQI(eqryi, __text + 52256 /* "NUM_CONJUNCTIONS" */, 16, nconj);
         nconj_value = *nconj;
-        CLEARI(Arg(&_i1, maxcon), sizes);
+        CLEARI(Arg(&__i1, maxcon), sizes);
 
-        int _last3 = nconj_value;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = nconj_value;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             ZZEKQCNJ(eqryi, i, &sizes[*i - 1]);
         }
@@ -5672,8 +5672,8 @@ public unsafe partial class SpiceLib
         //
         cjend_value = 0;
 
-        int _last4 = Math.Max(1, nconj_value);
-        for (conj_value = 1; conj_value <= _last4; conj_value += 1)
+        int __last4 = Math.Max(1, nconj_value);
+        for (conj_value = 1; conj_value <= __last4; conj_value += 1)
         {
             //
             // Our objective is to build a join row set representing the table
@@ -5700,14 +5700,14 @@ public unsafe partial class SpiceLib
             cjbeg_value = cjend_value + 1;
             cjend_value = cjend_value + cjsize_value;
 
-            int _last5 = cjsize_value;
-            for (*i = 1; *i <= _last5; *i += 1)
+            int __last5 = cjsize_value;
+            for (*i = 1; *i <= __last5; *i += 1)
             {
-                ZZEKQCON(eqryi, eqryc, eqryc_len, eqryd, Arg(&_i1, cjbeg_value + *i - 1), &cnstyp[*i - 1], ltname, 64, &ltbidx[*i - 1], lcname, 32, &lcidx[*i - 1], &ops[*i - 1], rtname, 64, &rtbidx[*i - 1], rcname, 32, &rcidx[*i - 1], &dtype[*i - 1], &cbegs[*i - 1], &cends[*i - 1], &dvals[*i - 1], &ivals[*i - 1]);
+                ZZEKQCON(eqryi, eqryc, eqryc_len, eqryd, Arg(&__i1, cjbeg_value + *i - 1), &cnstyp[*i - 1], ltname, 64, &ltbidx[*i - 1], lcname, 32, &lcidx[*i - 1], &ops[*i - 1], rtname, 64, &rtbidx[*i - 1], rcname, 32, &rcidx[*i - 1], &dtype[*i - 1], &cbegs[*i - 1], &cends[*i - 1], &dvals[*i - 1], &ivals[*i - 1]);
             }
 
-            int _last6 = ntab_value;
-            for (t_value = 1; t_value <= _last6; t_value += 1)
+            int __last6 = ntab_value;
+            for (t_value = 1; t_value <= __last6; t_value += 1)
             {
                 //
                 // We will build a trivial (one-table) join row set for the
@@ -5720,10 +5720,10 @@ public unsafe partial class SpiceLib
 
                 for (*i = 1; *i <= jscidx; *i += 1)
                 {
-                    ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 0));
+                    ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 0));
                 }
 
-                ZZEKSUPD(Arg(&_i1, rbas[t_value - 1] + jtcidx), Arg(&_i2, rbas[t_value - 1] + jtcidx), Arg(&_i3, 1));
+                ZZEKSUPD(Arg(&__i1, rbas[t_value - 1] + jtcidx), Arg(&__i2, rbas[t_value - 1] + jtcidx), Arg(&__i3, 1));
 
                 //
                 // Count the loaded segments for the current table.  We'll
@@ -5735,7 +5735,7 @@ public unsafe partial class SpiceLib
 
                 while (*i > 0)
                 {
-                    ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 0));
+                    ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 0));
 
                     nsv_value = nsv_value + 1;
                     *i = LNKNXT(i, stpool);
@@ -5744,10 +5744,10 @@ public unsafe partial class SpiceLib
                 //
                 // Save room for the row vector base addresses and counts.
                 //
-                int _last8 = 2 * nsv_value;
-                for (*i = 1; *i <= _last8; *i += 1)
+                int __last8 = 2 * nsv_value;
+                for (*i = 1; *i <= __last8; *i += 1)
                 {
-                    ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 0));
+                    ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 0));
                 }
 
                 //
@@ -5755,7 +5755,7 @@ public unsafe partial class SpiceLib
                 // join row set.
                 //
                 *nsv = nsv_value;
-                ZZEKSUPD(Arg(&_i1, rbas[t_value - 1] + jscidx), Arg(&_i2, rbas[t_value - 1] + jscidx), nsv);
+                ZZEKSUPD(Arg(&__i1, rbas[t_value - 1] + jscidx), Arg(&__i2, rbas[t_value - 1] + jscidx), nsv);
                 nsv_value = *nsv;
 
                 //
@@ -5777,7 +5777,7 @@ public unsafe partial class SpiceLib
                     sgvbas_value = rbas[t_value - 1] + jsvbas + (nseg_value - 1);
 
                     *seg = seg_value;
-                    ZZEKSUPD(Arg(&_i1, sgvbas_value + 1), Arg(&_i2, sgvbas_value + 1), seg);
+                    ZZEKSUPD(Arg(&__i1, sgvbas_value + 1), Arg(&__i2, sgvbas_value + 1), seg);
                     seg_value = *seg;
 
                     //
@@ -5787,8 +5787,8 @@ public unsafe partial class SpiceLib
                     // We'll keep track of column and value constraints
                     // separately.
                     //
-                    int _last9 = cjsize_value;
-                    for (*i = 1; *i <= _last9; *i += 1)
+                    int __last9 = cjsize_value;
+                    for (*i = 1; *i <= __last9; *i += 1)
                     {
                         //
                         // Each constraint is active to start with.
@@ -5832,10 +5832,10 @@ public unsafe partial class SpiceLib
                     // constraint will be placed in elements LDSCRS(*,I), if
                     // the Ith constraint is active.
                     //
-                    CLEARI(Arg(&_i1, cdscsz * maxcon), ldscrs);
+                    CLEARI(Arg(&__i1, cdscsz * maxcon), ldscrs);
 
-                    int _last10 = cjsize_value;
-                    for (*i = 1; *i <= _last10; *i += 1)
+                    int __last10 = cjsize_value;
+                    for (*i = 1; *i <= __last10; *i += 1)
                     {
                         if (activv[*i - 1] != 0)
                         {
@@ -5845,14 +5845,14 @@ public unsafe partial class SpiceLib
                             //
                             j_value = stdtpt[seg_value - 1];
 
-                            int _last11 = lcidx[*i - 1];
-                            for (k_value = 2; k_value <= _last11; k_value += 1)
+                            int __last11 = lcidx[*i - 1];
+                            for (k_value = 2; k_value <= __last11; k_value += 1)
                             {
                                 *j = j_value;
                                 j_value = LNKNXT(j, dtpool);
                             }
 
-                            MOVEI(&dtdscs[j_value * 11 - 11], Arg(&_i1, cdscsz), &ldscrs[*i * 11 - 11]);
+                            MOVEI(&dtdscs[j_value * 11 - 11], Arg(&__i1, cdscsz), &ldscrs[*i * 11 - 11]);
                         }
                     }
 
@@ -5908,7 +5908,7 @@ public unsafe partial class SpiceLib
                         ZZEKSTOP(rwvbas);
                         rwvbas_value = *rwvbas;
 
-                        ZZEKSUPD(Arg(&_i1, rbas[t_value - 1] + ptroff_value), Arg(&_i2, rbas[t_value - 1] + ptroff_value), Arg(&_i3, rwvbas_value - rbas[t_value - 1]));
+                        ZZEKSUPD(Arg(&__i1, rbas[t_value - 1] + ptroff_value), Arg(&__i2, rbas[t_value - 1] + ptroff_value), Arg(&__i3, rwvbas_value - rbas[t_value - 1]));
 
                         //
                         // Count the active constraints.  While we're at it,
@@ -5917,12 +5917,12 @@ public unsafe partial class SpiceLib
                         // on the left hand sides and right hand sides of
                         // these constraints.
                         //
-                        CLEARI(Arg(&_i1, cdscsz * maxcon), ldscrs);
-                        CLEARI(Arg(&_i1, cdscsz * maxcon), rdscrs);
+                        CLEARI(Arg(&__i1, cdscsz * maxcon), ldscrs);
+                        CLEARI(Arg(&__i1, cdscsz * maxcon), rdscrs);
                         nact_value = 0;
 
-                        int _last12 = cjsize_value;
-                        for (*i = 1; *i <= _last12; *i += 1)
+                        int __last12 = cjsize_value;
+                        for (*i = 1; *i <= __last12; *i += 1)
                         {
                             if (activc[*i - 1] != 0 || activv[*i - 1] != 0)
                             {
@@ -5934,25 +5934,25 @@ public unsafe partial class SpiceLib
 
                                 j_value = stdtpt[seg_value - 1];
 
-                                int _last13 = lcidx[*i - 1];
-                                for (k_value = 2; k_value <= _last13; k_value += 1)
+                                int __last13 = lcidx[*i - 1];
+                                for (k_value = 2; k_value <= __last13; k_value += 1)
                                 {
                                     *j = j_value;
                                     j_value = LNKNXT(j, dtpool);
                                 }
 
-                                MOVEI(&dtdscs[j_value * 11 - 11], Arg(&_i1, cdscsz), &ldscrs[*i * 11 - 11]);
+                                MOVEI(&dtdscs[j_value * 11 - 11], Arg(&__i1, cdscsz), &ldscrs[*i * 11 - 11]);
 
                                 j_value = stdtpt[seg_value - 1];
 
-                                int _last14 = rcidx[*i - 1];
-                                for (k_value = 2; k_value <= _last14; k_value += 1)
+                                int __last14 = rcidx[*i - 1];
+                                for (k_value = 2; k_value <= __last14; k_value += 1)
                                 {
                                     *j = j_value;
                                     j_value = LNKNXT(j, dtpool);
                                 }
 
-                                MOVEI(&dtdscs[j_value * 11 - 11], Arg(&_i1, cdscsz), &rdscrs[*i * 11 - 11]);
+                                MOVEI(&dtdscs[j_value * 11 - 11], Arg(&__i1, cdscsz), &rdscrs[*i * 11 - 11]);
                             }
                         }
 
@@ -5964,8 +5964,8 @@ public unsafe partial class SpiceLib
                             // testing each one against these constraints. Add
                             // matching rows to the current join row set.
                             //
-                            int _last15 = endidx_value;
-                            for (r_value = begidx_value; r_value <= _last15; r_value += 1)
+                            int __last15 = endidx_value;
+                            for (r_value = begidx_value; r_value <= __last15; r_value += 1)
                             {
                                 if (indexd_value != 0)
                                 {
@@ -6001,10 +6001,10 @@ public unsafe partial class SpiceLib
                                 // column comparison constraints to ZZEKVMCH
                                 // one at a time.
                                 //
-                                int _last16 = cjsize_value;
-                                for (j_value = 1; j_value <= _last16; j_value += 1)
+                                int __last16 = cjsize_value;
+                                for (j_value = 1; j_value <= __last16; j_value += 1)
                                 {
-                                    cmtch_value = cmtch_value != 0 && ZZEKVMCH(Arg(&_i1, 1), &activc[j_value - 1], &sthan[seg_value - 1], &stdscs[seg_value * 24 - 24], &ldscrs[j_value * 11 - 11], rowidx, Arg(&_i2, 1), &ops[j_value - 1], &sthan[seg_value - 1], &stdscs[seg_value * 24 - 24], &rdscrs[j_value * 11 - 11], rowidx, Arg(&_i3, 1)) ? 1 : 0;
+                                    cmtch_value = cmtch_value != 0 && ZZEKVMCH(Arg(&__i1, 1), &activc[j_value - 1], &sthan[seg_value - 1], &stdscs[seg_value * 24 - 24], &ldscrs[j_value * 11 - 11], rowidx, Arg(&__i2, 1), &ops[j_value - 1], &sthan[seg_value - 1], &stdscs[seg_value * 24 - 24], &rdscrs[j_value * 11 - 11], rowidx, Arg(&__i3, 1)) ? 1 : 0;
                                 }
 
                                 if (cmtch_value != 0 && vmtch_value != 0)
@@ -6019,8 +6019,8 @@ public unsafe partial class SpiceLib
                                     //
                                     nmatch_value = nmatch_value + 1;
 
-                                    ZZEKSPSH(Arg(&_i1, 1), rowidx);
-                                    ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, sgvbas_value - rbas[t_value - 1]));
+                                    ZZEKSPSH(Arg(&__i1, 1), rowidx);
+                                    ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, sgvbas_value - rbas[t_value - 1]));
                                 }
                             }
                         }
@@ -6034,8 +6034,8 @@ public unsafe partial class SpiceLib
                             //
                             nmatch_value = endidx_value - begidx_value + 1;
 
-                            int _last17 = endidx_value;
-                            for (r_value = begidx_value; r_value <= _last17; r_value += 1)
+                            int __last17 = endidx_value;
+                            for (r_value = begidx_value; r_value <= __last17; r_value += 1)
                             {
                                 if (indexd_value != 0)
                                 {
@@ -6057,8 +6057,8 @@ public unsafe partial class SpiceLib
                                     r_value = *r;
                                 }
 
-                                ZZEKSPSH(Arg(&_i1, 1), rowidx);
-                                ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, sgvbas_value - rbas[t_value - 1]));
+                                ZZEKSPSH(Arg(&__i1, 1), rowidx);
+                                ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, sgvbas_value - rbas[t_value - 1]));
                             }
                         }
 
@@ -6067,7 +6067,7 @@ public unsafe partial class SpiceLib
                         // set.
                         //
                         *nmatch = nmatch_value;
-                        ZZEKSUPD(Arg(&_i1, rbas[t_value - 1] + ptroff_value + 1), Arg(&_i2, rbas[t_value - 1] + ptroff_value + 1), nmatch);
+                        ZZEKSUPD(Arg(&__i1, rbas[t_value - 1] + ptroff_value + 1), Arg(&__i2, rbas[t_value - 1] + ptroff_value + 1), nmatch);
                         nmatch_value = *nmatch;
                     }
 
@@ -6087,9 +6087,9 @@ public unsafe partial class SpiceLib
                 top_value = *top;
                 rsize[t_value - 1] = top_value - rbas[t_value - 1];
 
-                ZZEKSUPD(Arg(&_i1, rbas[t_value - 1] + jszidx), Arg(&_i2, rbas[t_value - 1] + jszidx), &rsize[t_value - 1]);
+                ZZEKSUPD(Arg(&__i1, rbas[t_value - 1] + jszidx), Arg(&__i2, rbas[t_value - 1] + jszidx), &rsize[t_value - 1]);
                 *rtotal = rtotal_value;
-                ZZEKSUPD(Arg(&_i1, rbas[t_value - 1] + jrcidx), Arg(&_i2, rbas[t_value - 1] + jrcidx), rtotal);
+                ZZEKSUPD(Arg(&__i1, rbas[t_value - 1] + jrcidx), Arg(&__i2, rbas[t_value - 1] + jrcidx), rtotal);
                 rtotal_value = *rtotal;
 
                 //
@@ -6113,16 +6113,16 @@ public unsafe partial class SpiceLib
             //
             resbas_value = rbas[0];
 
-            int _last18 = ntab_value;
-            for (t_value = 2; t_value <= _last18; t_value += 1)
+            int __last18 = ntab_value;
+            for (t_value = 2; t_value <= __last18; t_value += 1)
             {
                 //
                 // Arm the join constraints!  Turn on the constraints that
                 // have the Tth table on the one side, and tables
                 // 1, 2, ... , T on the other.
                 //
-                int _last19 = cjsize_value;
-                for (*i = 1; *i <= _last19; *i += 1)
+                int __last19 = cjsize_value;
+                for (*i = 1; *i <= __last19; *i += 1)
                 {
                     activc[*i - 1] = 0;
 
@@ -6175,7 +6175,7 @@ public unsafe partial class SpiceLib
             usize_value = usize_value + 1;
             ubase[usize_value - 1] = resbas_value;
 
-            ZZEKSRD(Arg(&_i1, resbas_value + jrcidx), Arg(&_i2, resbas_value + jrcidx), cjrows);
+            ZZEKSRD(Arg(&__i1, resbas_value + jrcidx), Arg(&__i2, resbas_value + jrcidx), cjrows);
             cjrows_value = *cjrows;
 
             unrows_value = unrows_value + cjrows_value;
@@ -6215,8 +6215,8 @@ public unsafe partial class SpiceLib
         // of that table.  For each column, we need the column table
         // index.
         //
-        int _last20 = *nsel;
-        for (*i = 1; *i <= _last20; *i += 1)
+        int __last20 = *nsel;
+        for (*i = 1; *i <= __last20; *i += 1)
         {
             *k = k_value;
             ZZEKQSEL(eqryi, eqryc, eqryc_len, i, lxbeg, lxend, tabnam, 64, tabidx, colnam, 32, k);
@@ -6249,12 +6249,12 @@ public unsafe partial class SpiceLib
 
             if (!(fnd_value != 0))
             {
-                SETMSG(_text + 52280 /* "# is not name of a column in FROM table #." */, 42);
-                ERRCH(_text + 992 /* "#" */, 1, colnam, 32);
-                ERRINT(_text + 992 /* "#" */, 1, tabidx);
+                SETMSG(__text + 52280 /* "# is not name of a column in FROM table #." */, 42);
+                ERRCH(__text + 992 /* "#" */, 1, colnam, 32);
+                ERRINT(__text + 992 /* "#" */, 1, tabidx);
                 tabidx_value = *tabidx;
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                CHKOUT(_text + 52184 /* "EKSRCH" */, 6);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                CHKOUT(__text + 52184 /* "EKSRCH" */, 6);
                 *nmrows = nmrows_value;
                 *fthead = fthead_value;
                 *tbhead = tbhead_value;
@@ -6306,14 +6306,14 @@ public unsafe partial class SpiceLib
 
         if (dosort_value != 0)
         {
-            int _last21 = *norder;
-            for (*i = 1; *i <= _last21; *i += 1)
+            int __last21 = *norder;
+            for (*i = 1; *i <= __last21; *i += 1)
             {
                 ZZEKQORD(eqryi, eqryc, eqryc_len, i, tabnam, 64, &otabs[*i - 1], colnam, 32, &ocols[*i - 1], &sense[*i - 1]);
             }
         }
 
-        CHKOUT(_text + 52184 /* "EKSRCH" */, 6);
+        CHKOUT(__text + 52184 /* "EKSRCH" */, 6);
         *nmrows = nmrows_value;
         *fthead = fthead_value;
         *tbhead = tbhead_value;
@@ -6354,45 +6354,45 @@ public unsafe partial class SpiceLib
     // $Procedure EKNELT  ( EK, get number of elements in column entry )
     public void EKNELT(int* selidx, int* row, int* nelt)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* fthead = (int*)(_state + 288);
-        int* sthan = (int*)(_state + 18796);
-        int* stdscs = (int*)(_state + 20396);
-        int* stdtpt = (int*)(_state + 41196);
-        int* dtpool = (int*)(_state + 41996);
-        int* dtdscs = (int*)(_state + 122044);
-        int* col = (int*)(_state + 673076);
-        int* colptr = (int*)(_state + 673080);
-        int* i = (int*)(_state + 677108);
-        int* norder = (int*)(_state + 737216);
-        int* nsel = (int*)(_state + 737228);
-        int* ntab = (int*)(_state + 737236);
-        int* ocols = (int*)(_state + 737240);
-        int* oelts = (int*)(_state + 737280);
-        int* ordbas = (int*)(_state + 741320);
-        int* otabs = (int*)(_state + 741324);
-        int* rowidx = (int*)(_state + 793416);
-        int* rowvec = (int*)(_state + 793420);
-        int* rwvbas = (int*)(_state + 798264);
-        int* selcol = (int*)(_state + 798268);
-        int* seltab = (int*)(_state + 798668);
-        int* seg = (int*)(_state + 798868);
-        int* segvec = (int*)(_state + 798968);
-        int* sense = (int*)(_state + 799008);
-        int* sgvbas = (int*)(_state + 799048);
-        int* tabidx = (int*)(_state + 803064);
-        int* ubase = (int*)(_state + 803140);
-        int* unrows = (int*)(_state + 803940);
-        int* usize = (int*)(_state + 803944);
-        int* dosort = (int*)(_state + 811956);
-        int* sorted = (int*)(_state + 811984);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* fthead = (int*)(__state + 288);
+        int* sthan = (int*)(__state + 18796);
+        int* stdscs = (int*)(__state + 20396);
+        int* stdtpt = (int*)(__state + 41196);
+        int* dtpool = (int*)(__state + 41996);
+        int* dtdscs = (int*)(__state + 122044);
+        int* col = (int*)(__state + 673076);
+        int* colptr = (int*)(__state + 673080);
+        int* i = (int*)(__state + 677108);
+        int* norder = (int*)(__state + 737216);
+        int* nsel = (int*)(__state + 737228);
+        int* ntab = (int*)(__state + 737236);
+        int* ocols = (int*)(__state + 737240);
+        int* oelts = (int*)(__state + 737280);
+        int* ordbas = (int*)(__state + 741320);
+        int* otabs = (int*)(__state + 741324);
+        int* rowidx = (int*)(__state + 793416);
+        int* rowvec = (int*)(__state + 793420);
+        int* rwvbas = (int*)(__state + 798264);
+        int* selcol = (int*)(__state + 798268);
+        int* seltab = (int*)(__state + 798668);
+        int* seg = (int*)(__state + 798868);
+        int* segvec = (int*)(__state + 798968);
+        int* sense = (int*)(__state + 799008);
+        int* sgvbas = (int*)(__state + 799048);
+        int* tabidx = (int*)(__state + 803064);
+        int* ubase = (int*)(__state + 803140);
+        int* unrows = (int*)(__state + 803940);
+        int* usize = (int*)(__state + 803944);
+        int* dosort = (int*)(__state + 811956);
+        int* sorted = (int*)(__state + 811984);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int selidx_value = *selidx;
         int row_value = *row;
@@ -6946,10 +6946,10 @@ public unsafe partial class SpiceLib
         //
         if (*fthead <= 0)
         {
-            CHKIN(_text + 52328 /* "EKNELT" */, 6);
-            SETMSG(_text + 51936 /* "No E-kernels are currently loaded." */, 34);
-            SIGERR(_text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
-            CHKOUT(_text + 52328 /* "EKNELT" */, 6);
+            CHKIN(__text + 52328 /* "EKNELT" */, 6);
+            SETMSG(__text + 51936 /* "No E-kernels are currently loaded." */, 34);
+            SIGERR(__text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
+            CHKOUT(__text + 52328 /* "EKNELT" */, 6);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -6965,13 +6965,13 @@ public unsafe partial class SpiceLib
         //
         if ((row_value < 1) || (row_value > *unrows))
         {
-            CHKIN(_text + 52328 /* "EKNELT" */, 6);
-            SETMSG(_text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
-            ERRINT(_text + 992 /* "#" */, 1, unrows);
-            ERRINT(_text + 992 /* "#" */, 1, row);
+            CHKIN(__text + 52328 /* "EKNELT" */, 6);
+            SETMSG(__text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
+            ERRINT(__text + 992 /* "#" */, 1, unrows);
+            ERRINT(__text + 992 /* "#" */, 1, row);
             row_value = *row;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52328 /* "EKNELT" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52328 /* "EKNELT" */, 6);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -6987,13 +6987,13 @@ public unsafe partial class SpiceLib
         //
         if ((selidx_value < 1) || (selidx_value > *nsel))
         {
-            CHKIN(_text + 52328 /* "EKNELT" */, 6);
-            SETMSG(_text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
-            ERRINT(_text + 992 /* "#" */, 1, selidx);
+            CHKIN(__text + 52328 /* "EKNELT" */, 6);
+            SETMSG(__text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
+            ERRINT(__text + 992 /* "#" */, 1, selidx);
             selidx_value = *selidx;
-            ERRINT(_text + 992 /* "#" */, 1, ntab);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52328 /* "EKNELT" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, ntab);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52328 /* "EKNELT" */, 6);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -7022,7 +7022,7 @@ public unsafe partial class SpiceLib
         if (sorted_value != 0)
         {
             *i = i_value;
-            ZZEKSRD(Arg(&_i1, *ordbas + row_value), Arg(&_i2, *ordbas + row_value), i);
+            ZZEKSRD(Arg(&__i1, *ordbas + row_value), Arg(&__i2, *ordbas + row_value), i);
             i_value = *i;
             *i = i_value;
             ZZEKVCAL(i, rwvbas, sgvbas);
@@ -7034,8 +7034,8 @@ public unsafe partial class SpiceLib
             row_value = *row;
         }
 
-        ZZEKSRD(Arg(&_i1, *rwvbas + 1), Arg(&_i2, *rwvbas + *ntab), rowvec);
-        ZZEKSRD(Arg(&_i1, *sgvbas + 1), Arg(&_i2, *sgvbas + *ntab), segvec);
+        ZZEKSRD(Arg(&__i1, *rwvbas + 1), Arg(&__i2, *rwvbas + *ntab), rowvec);
+        ZZEKSRD(Arg(&__i1, *sgvbas + 1), Arg(&__i2, *sgvbas + *ntab), segvec);
 
         tabidx_value = seltab[selidx_value - 1];
         *rowidx = rowvec[tabidx_value - 1];
@@ -7044,8 +7044,8 @@ public unsafe partial class SpiceLib
 
         colptr_value = stdtpt[seg_value - 1];
 
-        int _last1 = col_value;
-        for (i_value = 2; i_value <= _last1; i_value += 1)
+        int __last1 = col_value;
+        for (i_value = 2; i_value <= __last1; i_value += 1)
         {
             *colptr = colptr_value;
             colptr_value = LNKNXT(colptr, dtpool);
@@ -7066,54 +7066,54 @@ public unsafe partial class SpiceLib
     // $Procedure EKGC  ( EK, get event data, character )
     public void EKGC(int* selidx, int* row, int* elment, byte* cdata, int cdata_len, int* @null, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* fthead = (int*)(_state + 288);
-        int* sthan = (int*)(_state + 18796);
-        int* stdscs = (int*)(_state + 20396);
-        int* stdtpt = (int*)(_state + 41196);
-        int* dtpool = (int*)(_state + 41996);
-        int* dtdscs = (int*)(_state + 122044);
-        byte* ctnams = _state + 566096;
-        int* cttyps = (int*)(_state + 584096);
-        byte* chtype = _state + 596096;
-        int* col = (int*)(_state + 673076);
-        int* colptr = (int*)(_state + 673080);
-        int* cvlen = (int*)(_state + 673088);
-        int* i = (int*)(_state + 677108);
-        int* j = (int*)(_state + 681112);
-        int* norder = (int*)(_state + 737216);
-        int* nsel = (int*)(_state + 737228);
-        int* ntab = (int*)(_state + 737236);
-        int* ocols = (int*)(_state + 737240);
-        int* oelts = (int*)(_state + 737280);
-        int* ordbas = (int*)(_state + 741320);
-        int* otabs = (int*)(_state + 741324);
-        int* rowidx = (int*)(_state + 793416);
-        int* rowvec = (int*)(_state + 793420);
-        int* rwvbas = (int*)(_state + 798264);
-        int* selcol = (int*)(_state + 798268);
-        int* selctp = (int*)(_state + 798468);
-        int* seltab = (int*)(_state + 798668);
-        int* seg = (int*)(_state + 798868);
-        int* segvec = (int*)(_state + 798968);
-        int* sense = (int*)(_state + 799008);
-        int* sgvbas = (int*)(_state + 799048);
-        int* tab = (int*)(_state + 803060);
-        int* tabidx = (int*)(_state + 803064);
-        int* tptvec = (int*)(_state + 803076);
-        int* ubase = (int*)(_state + 803140);
-        int* unrows = (int*)(_state + 803940);
-        int* usize = (int*)(_state + 803944);
-        int* dosort = (int*)(_state + 811956);
-        int* sorted = (int*)(_state + 811984);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* fthead = (int*)(__state + 288);
+        int* sthan = (int*)(__state + 18796);
+        int* stdscs = (int*)(__state + 20396);
+        int* stdtpt = (int*)(__state + 41196);
+        int* dtpool = (int*)(__state + 41996);
+        int* dtdscs = (int*)(__state + 122044);
+        byte* ctnams = __state + 566096;
+        int* cttyps = (int*)(__state + 584096);
+        byte* chtype = __state + 596096;
+        int* col = (int*)(__state + 673076);
+        int* colptr = (int*)(__state + 673080);
+        int* cvlen = (int*)(__state + 673088);
+        int* i = (int*)(__state + 677108);
+        int* j = (int*)(__state + 681112);
+        int* norder = (int*)(__state + 737216);
+        int* nsel = (int*)(__state + 737228);
+        int* ntab = (int*)(__state + 737236);
+        int* ocols = (int*)(__state + 737240);
+        int* oelts = (int*)(__state + 737280);
+        int* ordbas = (int*)(__state + 741320);
+        int* otabs = (int*)(__state + 741324);
+        int* rowidx = (int*)(__state + 793416);
+        int* rowvec = (int*)(__state + 793420);
+        int* rwvbas = (int*)(__state + 798264);
+        int* selcol = (int*)(__state + 798268);
+        int* selctp = (int*)(__state + 798468);
+        int* seltab = (int*)(__state + 798668);
+        int* seg = (int*)(__state + 798868);
+        int* segvec = (int*)(__state + 798968);
+        int* sense = (int*)(__state + 799008);
+        int* sgvbas = (int*)(__state + 799048);
+        int* tab = (int*)(__state + 803060);
+        int* tabidx = (int*)(__state + 803064);
+        int* tptvec = (int*)(__state + 803076);
+        int* ubase = (int*)(__state + 803140);
+        int* unrows = (int*)(__state + 803940);
+        int* usize = (int*)(__state + 803944);
+        int* dosort = (int*)(__state + 811956);
+        int* sorted = (int*)(__state + 811984);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int selidx_value = *selidx;
         int row_value = *row;
@@ -7831,7 +7831,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 52472 /* "EKGC" */, 4);
+            CHKIN(__text + 52472 /* "EKGC" */, 4);
         }
 
         //
@@ -7845,9 +7845,9 @@ public unsafe partial class SpiceLib
         //
         if (*fthead <= 0)
         {
-            SETMSG(_text + 51936 /* "No E-kernels are currently loaded." */, 34);
-            SIGERR(_text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
-            CHKOUT(_text + 52472 /* "EKGC" */, 4);
+            SETMSG(__text + 51936 /* "No E-kernels are currently loaded." */, 34);
+            SIGERR(__text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
+            CHKOUT(__text + 52472 /* "EKGC" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -7864,12 +7864,12 @@ public unsafe partial class SpiceLib
         //
         if ((row_value < 1) || (row_value > *unrows))
         {
-            SETMSG(_text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
-            ERRINT(_text + 992 /* "#" */, 1, unrows);
-            ERRINT(_text + 992 /* "#" */, 1, row);
+            SETMSG(__text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
+            ERRINT(__text + 992 /* "#" */, 1, unrows);
+            ERRINT(__text + 992 /* "#" */, 1, row);
             row_value = *row;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52472 /* "EKGC" */, 4);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52472 /* "EKGC" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -7886,10 +7886,10 @@ public unsafe partial class SpiceLib
         //
         if (*elment < 1)
         {
-            SETMSG(_text + 52480 /* "ELMENT must be positive but was #." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, elment);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52472 /* "EKGC" */, 4);
+            SETMSG(__text + 52480 /* "ELMENT must be positive but was #." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, elment);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52472 /* "EKGC" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -7906,12 +7906,12 @@ public unsafe partial class SpiceLib
         //
         if ((selidx_value < 1) || (selidx_value > *nsel))
         {
-            SETMSG(_text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
-            ERRINT(_text + 992 /* "#" */, 1, selidx);
+            SETMSG(__text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
+            ERRINT(__text + 992 /* "#" */, 1, selidx);
             selidx_value = *selidx;
-            ERRINT(_text + 992 /* "#" */, 1, ntab);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52472 /* "EKGC" */, 4);
+            ERRINT(__text + 992 /* "#" */, 1, ntab);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52472 /* "EKGC" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -7937,11 +7937,11 @@ public unsafe partial class SpiceLib
         //
         if (cttyps[colptr_value - 1] != chr)
         {
-            SETMSG(_text + 52520 /* "Column # has data type #." */, 25);
-            ERRCH(_text + 992 /* "#" */, 1, ctnams + (colptr_value - 1) * 32, 32);
-            ERRCH(_text + 992 /* "#" */, 1, chtype + (cttyps[colptr_value - 1] - 1) * 4, 4);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 52472 /* "EKGC" */, 4);
+            SETMSG(__text + 52520 /* "Column # has data type #." */, 25);
+            ERRCH(__text + 992 /* "#" */, 1, ctnams + (colptr_value - 1) * 32, 32);
+            ERRCH(__text + 992 /* "#" */, 1, chtype + (cttyps[colptr_value - 1] - 1) * 4, 4);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 52472 /* "EKGC" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -7971,7 +7971,7 @@ public unsafe partial class SpiceLib
         if (sorted_value != 0)
         {
             *i = i_value;
-            ZZEKSRD(Arg(&_i1, *ordbas + row_value), Arg(&_i2, *ordbas + row_value), i);
+            ZZEKSRD(Arg(&__i1, *ordbas + row_value), Arg(&__i2, *ordbas + row_value), i);
             i_value = *i;
             *i = i_value;
             ZZEKVCAL(i, rwvbas, sgvbas);
@@ -7983,8 +7983,8 @@ public unsafe partial class SpiceLib
             row_value = *row;
         }
 
-        ZZEKSRD(Arg(&_i1, *rwvbas + 1), Arg(&_i2, *rwvbas + *ntab), rowvec);
-        ZZEKSRD(Arg(&_i1, *sgvbas + 1), Arg(&_i2, *sgvbas + *ntab), segvec);
+        ZZEKSRD(Arg(&__i1, *rwvbas + 1), Arg(&__i2, *rwvbas + *ntab), rowvec);
+        ZZEKSRD(Arg(&__i1, *sgvbas + 1), Arg(&__i2, *sgvbas + *ntab), segvec);
 
         //
         // Identify the segment containing the column entry of interest.
@@ -7995,8 +7995,8 @@ public unsafe partial class SpiceLib
 
         j_value = stdtpt[seg_value - 1];
 
-        int _last1 = col_value;
-        for (i_value = 2; i_value <= _last1; i_value += 1)
+        int __last1 = col_value;
+        for (i_value = 2; i_value <= __last1; i_value += 1)
         {
             *j = j_value;
             j_value = LNKNXT(j, dtpool);
@@ -8007,7 +8007,7 @@ public unsafe partial class SpiceLib
         //
         ZZEKRSC(&sthan[seg_value - 1], &stdscs[seg_value * 24 - 24], &dtdscs[j_value * 11 - 11], rowidx, elment, cvlen, cdata, cdata_len, @null, found);
 
-        CHKOUT(_text + 52472 /* "EKGC" */, 4);
+        CHKOUT(__text + 52472 /* "EKGC" */, 4);
         *col = col_value;
         *colptr = colptr_value;
         *i = i_value;
@@ -8022,54 +8022,54 @@ public unsafe partial class SpiceLib
     // $Procedure EKGD  ( EK, get event data, double precision )
     public void EKGD(int* selidx, int* row, int* elment, double* ddata, int* @null, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dp = 2;
         const int time = 4;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* fthead = (int*)(_state + 288);
-        int* sthan = (int*)(_state + 18796);
-        int* stdscs = (int*)(_state + 20396);
-        int* stdtpt = (int*)(_state + 41196);
-        int* dtpool = (int*)(_state + 41996);
-        int* dtdscs = (int*)(_state + 122044);
-        byte* ctnams = _state + 566096;
-        int* cttyps = (int*)(_state + 584096);
-        byte* chtype = _state + 596096;
-        int* col = (int*)(_state + 673076);
-        int* colptr = (int*)(_state + 673080);
-        int* i = (int*)(_state + 677108);
-        int* j = (int*)(_state + 681112);
-        int* norder = (int*)(_state + 737216);
-        int* nsel = (int*)(_state + 737228);
-        int* ntab = (int*)(_state + 737236);
-        int* ocols = (int*)(_state + 737240);
-        int* oelts = (int*)(_state + 737280);
-        int* ordbas = (int*)(_state + 741320);
-        int* otabs = (int*)(_state + 741324);
-        int* rowidx = (int*)(_state + 793416);
-        int* rowvec = (int*)(_state + 793420);
-        int* rwvbas = (int*)(_state + 798264);
-        int* selcol = (int*)(_state + 798268);
-        int* selctp = (int*)(_state + 798468);
-        int* seltab = (int*)(_state + 798668);
-        int* seg = (int*)(_state + 798868);
-        int* segvec = (int*)(_state + 798968);
-        int* sense = (int*)(_state + 799008);
-        int* sgvbas = (int*)(_state + 799048);
-        int* tab = (int*)(_state + 803060);
-        int* tabidx = (int*)(_state + 803064);
-        int* tptvec = (int*)(_state + 803076);
-        int* ubase = (int*)(_state + 803140);
-        int* unrows = (int*)(_state + 803940);
-        int* usize = (int*)(_state + 803944);
-        int* dosort = (int*)(_state + 811956);
-        int* sorted = (int*)(_state + 811984);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* fthead = (int*)(__state + 288);
+        int* sthan = (int*)(__state + 18796);
+        int* stdscs = (int*)(__state + 20396);
+        int* stdtpt = (int*)(__state + 41196);
+        int* dtpool = (int*)(__state + 41996);
+        int* dtdscs = (int*)(__state + 122044);
+        byte* ctnams = __state + 566096;
+        int* cttyps = (int*)(__state + 584096);
+        byte* chtype = __state + 596096;
+        int* col = (int*)(__state + 673076);
+        int* colptr = (int*)(__state + 673080);
+        int* i = (int*)(__state + 677108);
+        int* j = (int*)(__state + 681112);
+        int* norder = (int*)(__state + 737216);
+        int* nsel = (int*)(__state + 737228);
+        int* ntab = (int*)(__state + 737236);
+        int* ocols = (int*)(__state + 737240);
+        int* oelts = (int*)(__state + 737280);
+        int* ordbas = (int*)(__state + 741320);
+        int* otabs = (int*)(__state + 741324);
+        int* rowidx = (int*)(__state + 793416);
+        int* rowvec = (int*)(__state + 793420);
+        int* rwvbas = (int*)(__state + 798264);
+        int* selcol = (int*)(__state + 798268);
+        int* selctp = (int*)(__state + 798468);
+        int* seltab = (int*)(__state + 798668);
+        int* seg = (int*)(__state + 798868);
+        int* segvec = (int*)(__state + 798968);
+        int* sense = (int*)(__state + 799008);
+        int* sgvbas = (int*)(__state + 799048);
+        int* tab = (int*)(__state + 803060);
+        int* tabidx = (int*)(__state + 803064);
+        int* tptvec = (int*)(__state + 803076);
+        int* ubase = (int*)(__state + 803140);
+        int* unrows = (int*)(__state + 803940);
+        int* usize = (int*)(__state + 803944);
+        int* dosort = (int*)(__state + 811956);
+        int* sorted = (int*)(__state + 811984);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int selidx_value = *selidx;
         int row_value = *row;
@@ -8954,7 +8954,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 52552 /* "EKGD" */, 4);
+            CHKIN(__text + 52552 /* "EKGD" */, 4);
         }
 
         //
@@ -8968,9 +8968,9 @@ public unsafe partial class SpiceLib
         //
         if (*fthead <= 0)
         {
-            SETMSG(_text + 51936 /* "No E-kernels are currently loaded." */, 34);
-            SIGERR(_text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
-            CHKOUT(_text + 52552 /* "EKGD" */, 4);
+            SETMSG(__text + 51936 /* "No E-kernels are currently loaded." */, 34);
+            SIGERR(__text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
+            CHKOUT(__text + 52552 /* "EKGD" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -8987,12 +8987,12 @@ public unsafe partial class SpiceLib
         //
         if ((row_value < 1) || (row_value > *unrows))
         {
-            SETMSG(_text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
-            ERRINT(_text + 992 /* "#" */, 1, unrows);
-            ERRINT(_text + 992 /* "#" */, 1, row);
+            SETMSG(__text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
+            ERRINT(__text + 992 /* "#" */, 1, unrows);
+            ERRINT(__text + 992 /* "#" */, 1, row);
             row_value = *row;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52552 /* "EKGD" */, 4);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52552 /* "EKGD" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -9009,10 +9009,10 @@ public unsafe partial class SpiceLib
         //
         if (*elment < 1)
         {
-            SETMSG(_text + 52480 /* "ELMENT must be positive but was #." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, elment);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52552 /* "EKGD" */, 4);
+            SETMSG(__text + 52480 /* "ELMENT must be positive but was #." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, elment);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52552 /* "EKGD" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -9029,12 +9029,12 @@ public unsafe partial class SpiceLib
         //
         if ((selidx_value < 1) || (selidx_value > *nsel))
         {
-            SETMSG(_text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
-            ERRINT(_text + 992 /* "#" */, 1, selidx);
+            SETMSG(__text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
+            ERRINT(__text + 992 /* "#" */, 1, selidx);
             selidx_value = *selidx;
-            ERRINT(_text + 992 /* "#" */, 1, ntab);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52552 /* "EKGD" */, 4);
+            ERRINT(__text + 992 /* "#" */, 1, ntab);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52552 /* "EKGD" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -9060,11 +9060,11 @@ public unsafe partial class SpiceLib
         //
         if ((cttyps[colptr_value - 1] != dp) && (cttyps[colptr_value - 1] != time))
         {
-            SETMSG(_text + 52520 /* "Column # has data type #." */, 25);
-            ERRCH(_text + 992 /* "#" */, 1, ctnams + (colptr_value - 1) * 32, 32);
-            ERRCH(_text + 992 /* "#" */, 1, chtype + (cttyps[colptr_value - 1] - 1) * 4, 4);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 52552 /* "EKGD" */, 4);
+            SETMSG(__text + 52520 /* "Column # has data type #." */, 25);
+            ERRCH(__text + 992 /* "#" */, 1, ctnams + (colptr_value - 1) * 32, 32);
+            ERRCH(__text + 992 /* "#" */, 1, chtype + (cttyps[colptr_value - 1] - 1) * 4, 4);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 52552 /* "EKGD" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -9094,7 +9094,7 @@ public unsafe partial class SpiceLib
         if (sorted_value != 0)
         {
             *i = i_value;
-            ZZEKSRD(Arg(&_i1, *ordbas + row_value), Arg(&_i2, *ordbas + row_value), i);
+            ZZEKSRD(Arg(&__i1, *ordbas + row_value), Arg(&__i2, *ordbas + row_value), i);
             i_value = *i;
             *i = i_value;
             ZZEKVCAL(i, rwvbas, sgvbas);
@@ -9106,8 +9106,8 @@ public unsafe partial class SpiceLib
             row_value = *row;
         }
 
-        ZZEKSRD(Arg(&_i1, *rwvbas + 1), Arg(&_i2, *rwvbas + *ntab), rowvec);
-        ZZEKSRD(Arg(&_i1, *sgvbas + 1), Arg(&_i2, *sgvbas + *ntab), segvec);
+        ZZEKSRD(Arg(&__i1, *rwvbas + 1), Arg(&__i2, *rwvbas + *ntab), rowvec);
+        ZZEKSRD(Arg(&__i1, *sgvbas + 1), Arg(&__i2, *sgvbas + *ntab), segvec);
 
         //
         // Identify the segment containing the column entry of interest.
@@ -9118,8 +9118,8 @@ public unsafe partial class SpiceLib
 
         j_value = stdtpt[seg_value - 1];
 
-        int _last1 = col_value;
-        for (i_value = 2; i_value <= _last1; i_value += 1)
+        int __last1 = col_value;
+        for (i_value = 2; i_value <= __last1; i_value += 1)
         {
             *j = j_value;
             j_value = LNKNXT(j, dtpool);
@@ -9130,7 +9130,7 @@ public unsafe partial class SpiceLib
         //
         ZZEKRSD(&sthan[seg_value - 1], &stdscs[seg_value * 24 - 24], &dtdscs[j_value * 11 - 11], rowidx, elment, ddata, @null, found);
 
-        CHKOUT(_text + 52552 /* "EKGD" */, 4);
+        CHKOUT(__text + 52552 /* "EKGD" */, 4);
         *col = col_value;
         *colptr = colptr_value;
         *i = i_value;
@@ -9145,53 +9145,53 @@ public unsafe partial class SpiceLib
     // $Procedure EKGI  ( EK, get event data, integer )
     public void EKGI(int* selidx, int* row, int* elment, int* idata, int* @null, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
-        byte* _state = _state_EKQMGR;
-        if (_state == null)
+        byte* __state = _state_EKQMGR;
+        if (__state == null)
         {
-            _state = _load_EKQMGR();
+            __state = _load_EKQMGR();
         }
-        int* fthead = (int*)(_state + 288);
-        int* sthan = (int*)(_state + 18796);
-        int* stdscs = (int*)(_state + 20396);
-        int* stdtpt = (int*)(_state + 41196);
-        int* dtpool = (int*)(_state + 41996);
-        int* dtdscs = (int*)(_state + 122044);
-        byte* ctnams = _state + 566096;
-        int* cttyps = (int*)(_state + 584096);
-        byte* chtype = _state + 596096;
-        int* col = (int*)(_state + 673076);
-        int* colptr = (int*)(_state + 673080);
-        int* i = (int*)(_state + 677108);
-        int* j = (int*)(_state + 681112);
-        int* norder = (int*)(_state + 737216);
-        int* nsel = (int*)(_state + 737228);
-        int* ntab = (int*)(_state + 737236);
-        int* ocols = (int*)(_state + 737240);
-        int* oelts = (int*)(_state + 737280);
-        int* ordbas = (int*)(_state + 741320);
-        int* otabs = (int*)(_state + 741324);
-        int* rowidx = (int*)(_state + 793416);
-        int* rowvec = (int*)(_state + 793420);
-        int* rwvbas = (int*)(_state + 798264);
-        int* selcol = (int*)(_state + 798268);
-        int* selctp = (int*)(_state + 798468);
-        int* seltab = (int*)(_state + 798668);
-        int* seg = (int*)(_state + 798868);
-        int* segvec = (int*)(_state + 798968);
-        int* sense = (int*)(_state + 799008);
-        int* sgvbas = (int*)(_state + 799048);
-        int* tab = (int*)(_state + 803060);
-        int* tabidx = (int*)(_state + 803064);
-        int* tptvec = (int*)(_state + 803076);
-        int* ubase = (int*)(_state + 803140);
-        int* unrows = (int*)(_state + 803940);
-        int* usize = (int*)(_state + 803944);
-        int* dosort = (int*)(_state + 811956);
-        int* sorted = (int*)(_state + 811984);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* fthead = (int*)(__state + 288);
+        int* sthan = (int*)(__state + 18796);
+        int* stdscs = (int*)(__state + 20396);
+        int* stdtpt = (int*)(__state + 41196);
+        int* dtpool = (int*)(__state + 41996);
+        int* dtdscs = (int*)(__state + 122044);
+        byte* ctnams = __state + 566096;
+        int* cttyps = (int*)(__state + 584096);
+        byte* chtype = __state + 596096;
+        int* col = (int*)(__state + 673076);
+        int* colptr = (int*)(__state + 673080);
+        int* i = (int*)(__state + 677108);
+        int* j = (int*)(__state + 681112);
+        int* norder = (int*)(__state + 737216);
+        int* nsel = (int*)(__state + 737228);
+        int* ntab = (int*)(__state + 737236);
+        int* ocols = (int*)(__state + 737240);
+        int* oelts = (int*)(__state + 737280);
+        int* ordbas = (int*)(__state + 741320);
+        int* otabs = (int*)(__state + 741324);
+        int* rowidx = (int*)(__state + 793416);
+        int* rowvec = (int*)(__state + 793420);
+        int* rwvbas = (int*)(__state + 798264);
+        int* selcol = (int*)(__state + 798268);
+        int* selctp = (int*)(__state + 798468);
+        int* seltab = (int*)(__state + 798668);
+        int* seg = (int*)(__state + 798868);
+        int* segvec = (int*)(__state + 798968);
+        int* sense = (int*)(__state + 799008);
+        int* sgvbas = (int*)(__state + 799048);
+        int* tab = (int*)(__state + 803060);
+        int* tabidx = (int*)(__state + 803064);
+        int* tptvec = (int*)(__state + 803076);
+        int* ubase = (int*)(__state + 803140);
+        int* unrows = (int*)(__state + 803940);
+        int* usize = (int*)(__state + 803944);
+        int* dosort = (int*)(__state + 811956);
+        int* sorted = (int*)(__state + 811984);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int selidx_value = *selidx;
         int row_value = *row;
@@ -9899,7 +9899,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 52560 /* "EKGI" */, 4);
+            CHKIN(__text + 52560 /* "EKGI" */, 4);
         }
 
         //
@@ -9913,9 +9913,9 @@ public unsafe partial class SpiceLib
         //
         if (*fthead <= 0)
         {
-            SETMSG(_text + 51936 /* "No E-kernels are currently loaded." */, 34);
-            SIGERR(_text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
-            CHKOUT(_text + 52560 /* "EKGI" */, 4);
+            SETMSG(__text + 51936 /* "No E-kernels are currently loaded." */, 34);
+            SIGERR(__text + 6584 /* "SPICE(NOLOADEDFILES)" */, 20);
+            CHKOUT(__text + 52560 /* "EKGI" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -9932,12 +9932,12 @@ public unsafe partial class SpiceLib
         //
         if ((row_value < 1) || (row_value > *unrows))
         {
-            SETMSG(_text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
-            ERRINT(_text + 992 /* "#" */, 1, unrows);
-            ERRINT(_text + 992 /* "#" */, 1, row);
+            SETMSG(__text + 52336 /* "Row indices for query result range from 1 to #; requested row index was #." */, 74);
+            ERRINT(__text + 992 /* "#" */, 1, unrows);
+            ERRINT(__text + 992 /* "#" */, 1, row);
             row_value = *row;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52560 /* "EKGI" */, 4);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52560 /* "EKGI" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -9954,10 +9954,10 @@ public unsafe partial class SpiceLib
         //
         if (*elment < 1)
         {
-            SETMSG(_text + 52480 /* "ELMENT must be positive but was #." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, elment);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52560 /* "EKGI" */, 4);
+            SETMSG(__text + 52480 /* "ELMENT must be positive but was #." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, elment);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52560 /* "EKGI" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -9974,12 +9974,12 @@ public unsafe partial class SpiceLib
         //
         if ((selidx_value < 1) || (selidx_value > *nsel))
         {
-            SETMSG(_text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
-            ERRINT(_text + 992 /* "#" */, 1, selidx);
+            SETMSG(__text + 52416 /* "The SELECT column index # is out of the valid range 1:#" */, 55);
+            ERRINT(__text + 992 /* "#" */, 1, selidx);
             selidx_value = *selidx;
-            ERRINT(_text + 992 /* "#" */, 1, ntab);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 52560 /* "EKGI" */, 4);
+            ERRINT(__text + 992 /* "#" */, 1, ntab);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 52560 /* "EKGI" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -10005,11 +10005,11 @@ public unsafe partial class SpiceLib
         //
         if (cttyps[colptr_value - 1] != @int)
         {
-            SETMSG(_text + 52520 /* "Column # has data type #." */, 25);
-            ERRCH(_text + 992 /* "#" */, 1, ctnams + (colptr_value - 1) * 32, 32);
-            ERRCH(_text + 992 /* "#" */, 1, chtype + (cttyps[colptr_value - 1] - 1) * 4, 4);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 52560 /* "EKGI" */, 4);
+            SETMSG(__text + 52520 /* "Column # has data type #." */, 25);
+            ERRCH(__text + 992 /* "#" */, 1, ctnams + (colptr_value - 1) * 32, 32);
+            ERRCH(__text + 992 /* "#" */, 1, chtype + (cttyps[colptr_value - 1] - 1) * 4, 4);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 52560 /* "EKGI" */, 4);
             *col = col_value;
             *colptr = colptr_value;
             *i = i_value;
@@ -10039,7 +10039,7 @@ public unsafe partial class SpiceLib
         if (sorted_value != 0)
         {
             *i = i_value;
-            ZZEKSRD(Arg(&_i1, *ordbas + row_value), Arg(&_i2, *ordbas + row_value), i);
+            ZZEKSRD(Arg(&__i1, *ordbas + row_value), Arg(&__i2, *ordbas + row_value), i);
             i_value = *i;
             *i = i_value;
             ZZEKVCAL(i, rwvbas, sgvbas);
@@ -10051,8 +10051,8 @@ public unsafe partial class SpiceLib
             row_value = *row;
         }
 
-        ZZEKSRD(Arg(&_i1, *rwvbas + 1), Arg(&_i2, *rwvbas + *ntab), rowvec);
-        ZZEKSRD(Arg(&_i1, *sgvbas + 1), Arg(&_i2, *sgvbas + *ntab), segvec);
+        ZZEKSRD(Arg(&__i1, *rwvbas + 1), Arg(&__i2, *rwvbas + *ntab), rowvec);
+        ZZEKSRD(Arg(&__i1, *sgvbas + 1), Arg(&__i2, *sgvbas + *ntab), segvec);
 
         //
         // Identify the segment containing the column entry of interest.
@@ -10063,8 +10063,8 @@ public unsafe partial class SpiceLib
 
         j_value = stdtpt[seg_value - 1];
 
-        int _last1 = col_value;
-        for (i_value = 2; i_value <= _last1; i_value += 1)
+        int __last1 = col_value;
+        for (i_value = 2; i_value <= __last1; i_value += 1)
         {
             *j = j_value;
             j_value = LNKNXT(j, dtpool);
@@ -10075,7 +10075,7 @@ public unsafe partial class SpiceLib
         //
         ZZEKRSI(&sthan[seg_value - 1], &stdscs[seg_value * 24 - 24], &dtdscs[j_value * 11 - 11], rowidx, elment, idata, @null, found);
 
-        CHKOUT(_text + 52560 /* "EKGI" */, 4);
+        CHKOUT(__text + 52560 /* "EKGI" */, 4);
         *col = col_value;
         *colptr = colptr_value;
         *i = i_value;

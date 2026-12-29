@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZCVSTAT()
     {
-        byte* _state = _stateMemory.Allocate(96);
-        _state_ZZCVSTAT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(96);
+        _state_ZZCVSTAT = __state;
+        return __state;
     }
 
     // $Procedure ZZCVSTAT ( Constant velocity state )
@@ -177,14 +177,14 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // This routine should never be called.
         //
-        CHKIN(_text + 156920 /* "ZZCVSTAT" */, 8);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 156920 /* "ZZCVSTAT" */, 8);
+        CHKIN(__text + 156920 /* "ZZCVSTAT" */, 8);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 156920 /* "ZZCVSTAT" */, 8);
         return;
     }
 
@@ -203,28 +203,28 @@ public unsafe partial class SpiceLib
     // What ZZCVXSTA does, reached from its entry and from the cores of the project that call it.
     internal void _ZZCVXSTA_core(double* et, byte* @ref, int ref_len, int* center, double* state)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZCVSTAT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZCVSTAT;
+        if (__state == null)
         {
-            _state = _load_ZZCVSTAT();
+            __state = _load_ZZCVSTAT();
         }
-        byte* svref = _state + 0;
-        double* svet = (double*)(_state + 32);
-        double* svstat = (double*)(_state + 40);
-        int* svctr = (int*)(_state + 88);
+        byte* svref = __state + 0;
+        double* svet = (double*)(__state + 32);
+        double* svstat = (double*)(__state + 40);
+        int* svctr = (int*)(__state + 88);
         double delta = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        double* xstate = (double*)_locals;
-        double* xf = (double*)(_locals + 48);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        double* xstate = (double*)__locals;
+        double* xf = (double*)(__locals + 48);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         // $ Abstract
         //
@@ -404,14 +404,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 156936 /* "ZZCVXSTA" */, 8);
+        _CHKIN_core(__text + 156936 /* "ZZCVXSTA" */, 8);
 
         //
         // Extrapolate the saved state to the input time.
         //
         delta = *et - *svet;
 
-        VLCOM(Arg(&_d1, 1.0), &svstat[0], &delta, &svstat[3], xstate);
+        VLCOM(Arg(&__d1, 1.0), &svstat[0], &delta, &svstat[3], xstate);
 
         VEQU(&svstat[3], &xstate[3]);
 
@@ -423,18 +423,18 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 156936 /* "ZZCVXSTA" */, 8);
+            _CHKOUT_core(__text + 156936 /* "ZZCVXSTA" */, 8);
             return;
         }
 
-        MXVG(xf, xstate, Arg(&_i1, 6), Arg(&_i2, 6), state);
+        MXVG(xf, xstate, Arg(&__i1, 6), Arg(&__i2, 6), state);
 
         //
         // Set the output center of motion argument as well.
         //
         *center = *svctr;
 
-        _CHKOUT_core(_text + 156936 /* "ZZCVXSTA" */, 8);
+        _CHKOUT_core(__text + 156936 /* "ZZCVXSTA" */, 8);
         return;
     }
 
@@ -442,30 +442,30 @@ public unsafe partial class SpiceLib
     private void _ZZCVXSTA_scoped(double* et, byte* @ref, int ref_len, int* center, double* state)
     {
         // ZZCVXSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCVXSTA_core(et, @ref, ref_len, center, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZCVSSTA ( Constant velocity state, store parameters )
     public void ZZCVSSTA(double* state, int* center, double* et, byte* @ref, int ref_len)
     {
-        byte* _state = _state_ZZCVSTAT;
-        if (_state == null)
+        byte* __state = _state_ZZCVSTAT;
+        if (__state == null)
         {
-            _state = _load_ZZCVSTAT();
+            __state = _load_ZZCVSTAT();
         }
-        byte* svref = _state + 0;
-        double* svet = (double*)(_state + 32);
-        double* svstat = (double*)(_state + 40);
-        int* svctr = (int*)(_state + 88);
-        int _i1 = 0;
+        byte* svref = __state + 0;
+        double* svet = (double*)(__state + 32);
+        double* svstat = (double*)(__state + 40);
+        int* svctr = (int*)(__state + 88);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -603,7 +603,7 @@ public unsafe partial class SpiceLib
         //
         // Save all inputs.
         //
-        MOVED(state, Arg(&_i1, 6), svstat);
+        MOVED(state, Arg(&__i1, 6), svstat);
 
         *svctr = *center;
         *svet = *et;

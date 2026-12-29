@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSPKFLT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(24);
-        int* pass1 = (int*)(_state + 8);
-        byte* prvcor = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(24);
+        int* pass1 = (int*)(__state + 8);
+        byte* prvcor = __state + 0;
         pass1[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        _state_ZZSPKFLT = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        _state_ZZSPKFLT = __state;
+        return __state;
     }
 
     // $Procedure ZZSPKFLT ( SPK function, light time and rate )
@@ -440,46 +440,46 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxitr = 5;
         const double cnvlim = 1E-17;
         const double tol = 1E-10;
-        byte* _state = _state_ZZSPKFLT;
-        if (_state == null)
+        byte* __state = _state_ZZSPKFLT;
+        if (__state == null)
         {
-            _state = _load_ZZSPKFLT();
+            __state = _load_ZZSPKFLT();
         }
-        byte* prvcor = _state + 0;
-        int* pass1 = (int*)(_state + 8);
-        int* usecn = (int*)(_state + 12);
-        int* uselt = (int*)(_state + 16);
-        int* xmit = (int*)(_state + 20);
+        byte* prvcor = __state + 0;
+        int* pass1 = (int*)(__state + 8);
+        int* usecn = (int*)(__state + 12);
+        int* uselt = (int*)(__state + 16);
+        int* xmit = (int*)(__state + 20);
         double a = 0;
         double b = 0;
         double c = 0;
-        byte* _locals = _region.Start + 2000;
+        byte* __locals = _region.Start + 2000;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[208];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[208];
+            __locals = __onStack;
         }
-        double* ctrssb = (double*)_locals;
+        double* ctrssb = (double*)__locals;
         double dist = 0;
         double epoch = 0;
         double prvlt = 0;
         double lterr = 0;
-        double* ssbtrg = (double*)(_locals + 48);
-        double* sttctr = (double*)(_locals + 96);
+        double* ssbtrg = (double*)(__locals + 48);
+        double* sttctr = (double*)(__locals + 96);
         int i = 0;
         int ltsign = 0;
         int numitr = 0;
         int refid = 0;
         int trgctr = 0;
-        int* attblk = (int*)(_locals + 144);
+        int* attblk = (int*)(__locals + 144);
         int usestl = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double lt_value = *lt;
@@ -495,7 +495,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+        _CHKIN_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
 
         if (*pass1 != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -507,7 +507,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+                _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
                 *lt = lt_value;
                 *dlt = dlt_value;
                 return;
@@ -548,10 +548,10 @@ public unsafe partial class SpiceLib
 
         if (refid == 0)
         {
-            SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+            SETMSG(__text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             return;
@@ -571,14 +571,14 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+            _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             return;
         }
 
-        VADDG(ctrssb, sttctr, Arg(&_i1, 6), ssbtrg);
-        VSUBG(ssbtrg, stobs, Arg(&_i1, 6), starg);
+        VADDG(ctrssb, sttctr, Arg(&__i1, 6), ssbtrg);
+        VSUBG(ssbtrg, stobs, Arg(&__i1, 6), starg);
 
         dist = VNORM(starg);
         lt_value = dist / CLIGHT();
@@ -592,7 +592,7 @@ public unsafe partial class SpiceLib
             //
             dlt_value = 0;
 
-            _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+            _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             return;
@@ -612,7 +612,7 @@ public unsafe partial class SpiceLib
             //
             // LT and DLT are both set, so we can return.
             //
-            _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+            _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             return;
@@ -656,7 +656,7 @@ public unsafe partial class SpiceLib
             // LT was set either prior to this loop or
             // during the previous loop iteration.
             //
-            epoch = TOUCHD(Arg(&_d1, et_value + (ltsign * lt_value)));
+            epoch = TOUCHD(Arg(&__d1, et_value + (ltsign * lt_value)));
 
             trgsub(_context.SuspendCallScope(trgsub_target), &epoch, @ref, ref_len, &trgctr, sttctr);
             _context.ResumeCallScope();
@@ -664,24 +664,24 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+                _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
                 *lt = lt_value;
                 *dlt = dlt_value;
                 return;
             }
 
-            VADDG(ctrssb, sttctr, Arg(&_i1, 6), ssbtrg);
-            VSUBG(ssbtrg, stobs, Arg(&_i1, 6), starg);
+            VADDG(ctrssb, sttctr, Arg(&__i1, 6), ssbtrg);
+            VSUBG(ssbtrg, stobs, Arg(&__i1, 6), starg);
 
             prvlt = lt_value;
-            lt_value = TOUCHD(Arg(&_d1, VNORM(starg) / CLIGHT()));
+            lt_value = TOUCHD(Arg(&__d1, VNORM(starg) / CLIGHT()));
 
             //
             // LTERR is the magnitude of the change between the current
             // estimate of light time and the previous estimate, relative to
             // the previous light time corrected epoch.
             //
-            lterr = TOUCHD(Arg(&_d1, Math.Abs(lt_value - prvlt) / Math.Max(1.0, Math.Abs(epoch))));
+            lterr = TOUCHD(Arg(&__d1, Math.Abs(lt_value - prvlt) / Math.Max(1.0, Math.Abs(epoch))));
             i = i + 1;
         }
 
@@ -780,9 +780,9 @@ public unsafe partial class SpiceLib
         //
         if (ltsign * c * a > 1.0 - tol)
         {
-            SETMSG(_text + 115680 /* "Target range rate magnitude is approximately the speed of light. The light time derivative cannot be computed." */, 110);
-            SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-            _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+            SETMSG(__text + 115680 /* "Target range rate magnitude is approximately the speed of light. The light time derivative cannot be computed." */, 110);
+            SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+            _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             return;
@@ -797,9 +797,9 @@ public unsafe partial class SpiceLib
         // Overwrite the velocity portion of the output state
         // with the light-time corrected velocity.
         //
-        VLCOM(Arg(&_d1, 1.0 + ltsign * dlt_value), &ssbtrg[3], Arg(&_d2, -1.0), &stobs[3], &starg[3]);
+        VLCOM(Arg(&__d1, 1.0 + ltsign * dlt_value), &ssbtrg[3], Arg(&__d2, -1.0), &stobs[3], &starg[3]);
 
-        _CHKOUT_core(_text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
+        _CHKOUT_core(__text + 243872 /* RNAME = "ZZSPKFLT" */, 8);
         *lt = lt_value;
         *dlt = dlt_value;
         return;
@@ -809,14 +809,14 @@ public unsafe partial class SpiceLib
     private void _ZZSPKFLT_scoped(delegate*<object, double*, byte*, int, int*, double*, void> trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* starg, double* lt, double* dlt)
     {
         // ZZSPKFLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKFLT_core(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

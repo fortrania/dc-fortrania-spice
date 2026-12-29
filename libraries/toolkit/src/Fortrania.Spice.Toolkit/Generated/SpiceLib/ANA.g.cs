@@ -33,77 +33,77 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ANA()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(728);
-        byte* a = _state + 712;
-        byte* an = _state + 718;
-        byte* anword = _state + 0;
-        byte* aword = _state + 176;
-        for (var _k = 0; _k < 2; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(728);
+        byte* a = __state + 712;
+        byte* an = __state + 718;
+        byte* anword = __state + 0;
+        byte* aword = __state + 176;
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(a + _k * 2, 2, _text /* "A" */, 1);
+            Assign(a + __k * 2, 2, __text /* "A" */, 1);
         }
-        Assign(a + 4, 2, _text + 8 /* "a" */, 1);
-        Assign(an, 2, _text + 16 /* "AN" */, 2);
-        Assign(an + 2, 2, _text + 24 /* "An" */, 2);
-        Assign(an + 4, 2, _text + 32 /* "an" */, 2);
-        Assign(anword, 8, _text + 40 /* "HEIR" */, 4);
-        Assign(anword + 8, 8, _text + 48 /* "HONEST" */, 6);
-        Assign(anword + 16, 8, _text + 56 /* "HONOR" */, 5);
-        Assign(anword + 24, 8, _text + 64 /* "H" */, 1);
-        Assign(anword + 32, 8, _text + 72 /* "HOUR" */, 4);
-        Assign(anword + 40, 8, _text + 80 /* "HORS " */, 5);
-        Assign(anword + 48, 8, _text + 88 /* "HOMBRE" */, 6);
-        Assign(anword + 56, 8, _text + 96 /* "F" */, 1);
-        Assign(anword + 64, 8, _text + 104 /* "L" */, 1);
-        Assign(anword + 72, 8, _text + 112 /* "M" */, 1);
-        Assign(anword + 80, 8, _text + 120 /* "N" */, 1);
-        Assign(anword + 88, 8, _text + 128 /* "R" */, 1);
-        Assign(anword + 96, 8, _text + 136 /* "S" */, 1);
-        Assign(anword + 104, 8, _text + 144 /* "X" */, 1);
-        Assign(anword + 112, 8, _text + 152 /* "UNIN" */, 4);
-        Assign(anword + 120, 8, _text + 160 /* "UNIM" */, 4);
-        Assign(anword + 128, 8, _text + 168 /* "ONEI" */, 4);
-        Assign(anword + 136, 8, _text + 176 /* "ONER" */, 4);
-        Assign(anword + 144, 8, _text + 184 /* "SPK" */, 3);
-        Assign(anword + 152, 8, _text + 192 /* "EK" */, 2);
-        Assign(anword + 160, 8, _text + 200 /* "IK" */, 2);
-        Assign(anword + 168, 8, _text + 208 /* "SCLK" */, 4);
-        Assign(aword, 8, _text + 216 /* "HORSE" */, 5);
-        Assign(aword + 8, 8, _text + 224 /* "ONE" */, 3);
-        Assign(aword + 16, 8, _text + 232 /* "ONE-" */, 4);
-        Assign(aword + 24, 8, _text + 240 /* "ONCE" */, 4);
-        Assign(aword + 32, 8, _text + 248 /* "ONENESS" */, 7);
-        Assign(aword + 40, 8, _text + 256 /* "UIG" */, 3);
-        Assign(aword + 48, 8, _text + 264 /* "UIN" */, 3);
-        Assign(aword + 56, 8, _text + 272 /* "UKA" */, 3);
-        Assign(aword + 64, 8, _text + 280 /* "UKE" */, 3);
-        Assign(aword + 72, 8, _text + 288 /* "UKO" */, 3);
-        Assign(aword + 80, 8, _text + 296 /* "UKI" */, 3);
-        Assign(aword + 88, 8, _text + 304 /* "UKU" */, 3);
-        Assign(aword + 96, 8, _text + 312 /* "ULOT" */, 4);
-        Assign(aword + 104, 8, _text + 320 /* "UNANI" */, 5);
-        Assign(aword + 112, 8, _text + 328 /* "UNI" */, 3);
-        Assign(aword + 120, 8, _text + 336 /* "UNINU" */, 5);
-        Assign(aword + 128, 8, _text + 344 /* "UPA" */, 3);
-        Assign(aword + 136, 8, _text + 352 /* "URA" */, 3);
-        Assign(aword + 144, 8, _text + 360 /* "URE" */, 3);
-        Assign(aword + 152, 8, _text + 368 /* "URO" */, 3);
-        Assign(aword + 160, 8, _text + 376 /* "USA" */, 3);
-        Assign(aword + 168, 8, _text + 384 /* "USE" */, 3);
-        Assign(aword + 176, 8, _text + 392 /* "USU" */, 3);
-        Assign(aword + 184, 8, _text + 400 /* "UTE" */, 3);
-        Assign(aword + 192, 8, _text + 408 /* "UTI" */, 3);
-        Assign(aword + 200, 8, _text + 416 /* "UTO" */, 3);
-        Assign(aword + 208, 8, _text + 424 /* "UVA" */, 3);
-        Assign(aword + 216, 8, _text + 432 /* "UVE" */, 3);
-        Assign(aword + 224, 8, _text + 440 /* "UVU" */, 3);
-        Assign(aword + 232, 8, _text + 448 /* "EU" */, 2);
-        Assign(aword + 240, 8, _text + 456 /* "EWE" */, 3);
-        Assign(aword + 248, 8, _text + 464 /* "UTRI" */, 4);
-        Assign(aword + 256, 8, _text + 472 /* "U" */, 1);
-        _state_ANA = _state;
-        return _state;
+        Assign(a + 4, 2, __text + 8 /* "a" */, 1);
+        Assign(an, 2, __text + 16 /* "AN" */, 2);
+        Assign(an + 2, 2, __text + 24 /* "An" */, 2);
+        Assign(an + 4, 2, __text + 32 /* "an" */, 2);
+        Assign(anword, 8, __text + 40 /* "HEIR" */, 4);
+        Assign(anword + 8, 8, __text + 48 /* "HONEST" */, 6);
+        Assign(anword + 16, 8, __text + 56 /* "HONOR" */, 5);
+        Assign(anword + 24, 8, __text + 64 /* "H" */, 1);
+        Assign(anword + 32, 8, __text + 72 /* "HOUR" */, 4);
+        Assign(anword + 40, 8, __text + 80 /* "HORS " */, 5);
+        Assign(anword + 48, 8, __text + 88 /* "HOMBRE" */, 6);
+        Assign(anword + 56, 8, __text + 96 /* "F" */, 1);
+        Assign(anword + 64, 8, __text + 104 /* "L" */, 1);
+        Assign(anword + 72, 8, __text + 112 /* "M" */, 1);
+        Assign(anword + 80, 8, __text + 120 /* "N" */, 1);
+        Assign(anword + 88, 8, __text + 128 /* "R" */, 1);
+        Assign(anword + 96, 8, __text + 136 /* "S" */, 1);
+        Assign(anword + 104, 8, __text + 144 /* "X" */, 1);
+        Assign(anword + 112, 8, __text + 152 /* "UNIN" */, 4);
+        Assign(anword + 120, 8, __text + 160 /* "UNIM" */, 4);
+        Assign(anword + 128, 8, __text + 168 /* "ONEI" */, 4);
+        Assign(anword + 136, 8, __text + 176 /* "ONER" */, 4);
+        Assign(anword + 144, 8, __text + 184 /* "SPK" */, 3);
+        Assign(anword + 152, 8, __text + 192 /* "EK" */, 2);
+        Assign(anword + 160, 8, __text + 200 /* "IK" */, 2);
+        Assign(anword + 168, 8, __text + 208 /* "SCLK" */, 4);
+        Assign(aword, 8, __text + 216 /* "HORSE" */, 5);
+        Assign(aword + 8, 8, __text + 224 /* "ONE" */, 3);
+        Assign(aword + 16, 8, __text + 232 /* "ONE-" */, 4);
+        Assign(aword + 24, 8, __text + 240 /* "ONCE" */, 4);
+        Assign(aword + 32, 8, __text + 248 /* "ONENESS" */, 7);
+        Assign(aword + 40, 8, __text + 256 /* "UIG" */, 3);
+        Assign(aword + 48, 8, __text + 264 /* "UIN" */, 3);
+        Assign(aword + 56, 8, __text + 272 /* "UKA" */, 3);
+        Assign(aword + 64, 8, __text + 280 /* "UKE" */, 3);
+        Assign(aword + 72, 8, __text + 288 /* "UKO" */, 3);
+        Assign(aword + 80, 8, __text + 296 /* "UKI" */, 3);
+        Assign(aword + 88, 8, __text + 304 /* "UKU" */, 3);
+        Assign(aword + 96, 8, __text + 312 /* "ULOT" */, 4);
+        Assign(aword + 104, 8, __text + 320 /* "UNANI" */, 5);
+        Assign(aword + 112, 8, __text + 328 /* "UNI" */, 3);
+        Assign(aword + 120, 8, __text + 336 /* "UNINU" */, 5);
+        Assign(aword + 128, 8, __text + 344 /* "UPA" */, 3);
+        Assign(aword + 136, 8, __text + 352 /* "URA" */, 3);
+        Assign(aword + 144, 8, __text + 360 /* "URE" */, 3);
+        Assign(aword + 152, 8, __text + 368 /* "URO" */, 3);
+        Assign(aword + 160, 8, __text + 376 /* "USA" */, 3);
+        Assign(aword + 168, 8, __text + 384 /* "USE" */, 3);
+        Assign(aword + 176, 8, __text + 392 /* "USU" */, 3);
+        Assign(aword + 184, 8, __text + 400 /* "UTE" */, 3);
+        Assign(aword + 192, 8, __text + 408 /* "UTI" */, 3);
+        Assign(aword + 200, 8, __text + 416 /* "UTO" */, 3);
+        Assign(aword + 208, 8, __text + 424 /* "UVA" */, 3);
+        Assign(aword + 216, 8, __text + 432 /* "UVE" */, 3);
+        Assign(aword + 224, 8, __text + 440 /* "UVU" */, 3);
+        Assign(aword + 232, 8, __text + 448 /* "EU" */, 2);
+        Assign(aword + 240, 8, __text + 456 /* "EWE" */, 3);
+        Assign(aword + 248, 8, __text + 464 /* "UTRI" */, 4);
+        Assign(aword + 256, 8, __text + 472 /* "U" */, 1);
+        _state_ANA = __state;
+        return __state;
     }
 
     // $Procedure ANA ( AN or A ? )
@@ -277,35 +277,35 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int awrds = 33;
         const int anwrds = 22;
-        byte* _state = _state_ANA;
-        if (_state == null)
+        byte* __state = _state_ANA;
+        if (__state == null)
         {
-            _state = _load_ANA();
+            __state = _load_ANA();
         }
-        byte* anword = _state + 0;
-        byte* aword = _state + 176;
-        byte* myword = _state + 440;
-        byte* mycase = _state + 472;
-        byte* begin = _state + 473;
-        int* i = (int*)(_state + 476);
-        int* caps = (int*)(_state + 480);
-        byte* start = _state + 488;
-        byte* a = _state + 712;
-        byte* an = _state + 718;
-        int _i1 = 0;
+        byte* anword = __state + 0;
+        byte* aword = __state + 176;
+        byte* myword = __state + 440;
+        byte* mycase = __state + 472;
+        byte* begin = __state + 473;
+        int* i = (int*)(__state + 476);
+        int* caps = (int*)(__state + 480);
+        byte* start = __state + 488;
+        byte* a = __state + 712;
+        byte* an = __state + 718;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int caps_value = *caps;
         UCASE(word, word_len, myword, 32);
-        REPLCH(myword, 32, _text + 480 /* "'" */, 1, _text + 488 /* " " */, 1, myword, 32);
-        REPLCH(myword, 32, _text + 496 /* "\"" */, 1, _text + 488 /* " " */, 1, myword, 32);
+        REPLCH(myword, 32, __text + 480 /* "'" */, 1, __text + 488 /* " " */, 1, myword, 32);
+        REPLCH(myword, 32, __text + 496 /* "\"" */, 1, __text + 488 /* " " */, 1, myword, 32);
         LJUST(myword, 32, myword, 32);
         UCASE(@case, case_len, mycase, 1);
 
-        Assign(ana, ana_len, _text + 488 /* " " */, 1);
+        Assign(ana, ana_len, __text + 488 /* " " */, 1);
 
         if (*mycase == 'U')
         {
@@ -325,14 +325,14 @@ public unsafe partial class SpiceLib
         //
         *begin = *myword;
 
-        if (Index(_text + 504 /* "AI" */, 2, begin, 1) > 0)
+        if (Index(__text + 504 /* "AI" */, 2, begin, 1) > 0)
         {
             Assign(ana, ana_len, an + (caps_value - 1) * 2, 2);
             *i = i_value;
             *caps = caps_value;
             return ana;
         }
-        else if (Index(_text + 512 /* "BCDGJKPQTVWYZ" */, 13, begin, 1) > 0)
+        else if (Index(__text + 512 /* "BCDGJKPQTVWYZ" */, 13, begin, 1) > 0)
         {
             Assign(ana, ana_len, a + (caps_value - 1) * 2, 2);
             *i = i_value;
@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
         //
         for (i_value = 7; i_value >= 2; i_value -= 1)
         {
-            if (ISRCHC(start + (i_value - 1) * 32, 32, Arg(&_i1, awrds), aword, 8) != 0)
+            if (ISRCHC(start + (i_value - 1) * 32, 32, Arg(&__i1, awrds), aword, 8) != 0)
             {
                 Assign(ana, ana_len, a + (caps_value - 1) * 2, 2);
                 *i = i_value;
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
                 return ana;
             }
 
-            if (ISRCHC(start + (i_value - 1) * 32, 32, Arg(&_i1, anwrds), anword, 8) != 0)
+            if (ISRCHC(start + (i_value - 1) * 32, 32, Arg(&__i1, anwrds), anword, 8) != 0)
             {
                 Assign(ana, ana_len, an + (caps_value - 1) * 2, 2);
                 *i = i_value;
@@ -378,7 +378,7 @@ public unsafe partial class SpiceLib
         // If we got this far we can determine the ANA by
         // just looking at the beginning of the string.
         //
-        if (Index(_text + 528 /* "AEIOU" */, 5, myword, 1) > 0)
+        if (Index(__text + 528 /* "AEIOU" */, 5, myword, 1) > 0)
         {
             Assign(ana, ana_len, an + (caps_value - 1) * 2, 2);
         }

@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFILU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(640);
-        byte* angnms = _state + 0;
-        Assign(angnms, 50, _text + 207576 /* "PHASE" */, 5);
-        Assign(angnms + 50, 50, _text + 207584 /* "INCIDENCE" */, 9);
-        Assign(angnms + 100, 50, _text + 207600 /* "EMISSION" */, 8);
-        _state_ZZGFILU = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(640);
+        byte* angnms = __state + 0;
+        Assign(angnms, 50, __text + 207576 /* "PHASE" */, 5);
+        Assign(angnms + 50, 50, __text + 207584 /* "INCIDENCE" */, 9);
+        Assign(angnms + 100, 50, __text + 207600 /* "EMISSION" */, 8);
+        _state_ZZGFILU = __state;
+        return __state;
     }
 
     // $Procedure ZZGFILU ( GF, illumination angle utilities )
@@ -245,14 +245,14 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // This routine should never be called directly.
         //
-        CHKIN(_text + 207616 /* "ZZGFILU" */, 7);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 207616 /* "ZZGFILU" */, 7);
+        CHKIN(__text + 207616 /* "ZZGFILU" */, 7);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 207616 /* "ZZGFILU" */, 7);
         return;
     }
 
@@ -271,41 +271,41 @@ public unsafe partial class SpiceLib
     // What ZZGFILIN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFILIN_core(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illum, int illum_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFILU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFILU;
+        if (__state == null)
         {
-            _state = _load_ZZGFILU();
+            __state = _load_ZZGFILU();
         }
-        byte* angnms = _state + 0;
-        byte* svcorr = _state + 150;
-        byte* svinam = _state + 160;
-        byte* svmeth = _state + 200;
-        byte* svonam = _state + 400;
-        byte* svref = _state + 440;
-        byte* svtnam = _state + 472;
-        double* svnrml = (double*)(_state + 512);
-        double* svsspt = (double*)(_state + 536);
-        int* svaidx = (int*)(_state + 560);
-        int* svobs = (int*)(_state + 564);
-        int* svilum = (int*)(_state + 568);
-        int* svtarg = (int*)(_state + 572);
-        int* svablk = (int*)(_state + 576);
-        byte* _locals = _region.Start + 4888;
+        byte* angnms = __state + 0;
+        byte* svcorr = __state + 150;
+        byte* svinam = __state + 160;
+        byte* svmeth = __state + 200;
+        byte* svonam = __state + 400;
+        byte* svref = __state + 440;
+        byte* svtnam = __state + 472;
+        double* svnrml = (double*)(__state + 512);
+        double* svsspt = (double*)(__state + 536);
+        int* svaidx = (int*)(__state + 560);
+        int* svobs = (int*)(__state + 564);
+        int* svilum = (int*)(__state + 568);
+        int* svtarg = (int*)(__state + 572);
+        int* svablk = (int*)(__state + 576);
+        byte* __locals = _region.Start + 4888;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* normal = (double*)_locals;
-        double* radii = (double*)(_locals + 24);
+        double* normal = (double*)__locals;
+        double* radii = (double*)(__locals + 24);
         int n = 0;
         int fxfcde = 0;
         int fxclss = 0;
         int fxtyid = 0;
         int fxcent = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int svaidx_value = *svaidx;
         int svtarg_value = *svtarg;
@@ -573,7 +573,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 207624 /* "ZZGFILIN" */, 8);
+        _CHKIN_core(__text + 207624 /* "ZZGFILIN" */, 8);
 
         //
         // Find NAIF IDs for TARGET, OBSRVR, and ILLUM.
@@ -583,17 +583,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -602,17 +602,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -621,17 +621,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 207640 /* "The illumination source, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 168);
-            _ERRCH_core(_text + 992 /* "#" */, 1, illum, illum_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 207640 /* "The illumination source, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 168);
+            _ERRCH_core(__text + 992 /* "#" */, 1, illum, illum_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -641,11 +641,11 @@ public unsafe partial class SpiceLib
         //
         if (svtarg_value == *svobs)
         {
-            SETMSG(_text + 204304 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #." */, 86);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 204304 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #." */, 86);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -655,11 +655,11 @@ public unsafe partial class SpiceLib
         //
         if (svtarg_value == *svilum)
         {
-            SETMSG(_text + 207816 /* "The target and illumination source must be distinct objects, but are not: TARGET = #; ILLUM = #." */, 96);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, illum, illum_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 207816 /* "The target and illumination source must be distinct objects, but are not: TARGET = #; ILLUM = #." */, 96);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, illum, illum_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -675,7 +675,7 @@ public unsafe partial class SpiceLib
         // Squeeze all blanks out of the aberration correction
         // string; ensure the string is in upper case.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), abcorr, abcorr_len, svcorr, 5);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), abcorr, abcorr_len, svcorr, 5);
         UCASE(svcorr, 5, svcorr, 5);
 
         //
@@ -686,7 +686,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -696,10 +696,10 @@ public unsafe partial class SpiceLib
         //
         if (svablk[4] != 0)
         {
-            SETMSG(_text + 207920 /* "Aberration correction was #; transmission corrections are not allowed by this routine." */, 86);
-            _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 207920 /* "Aberration correction was #; transmission corrections are not allowed by this routine." */, 86);
+            _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -707,11 +707,11 @@ public unsafe partial class SpiceLib
         //
         // Look up the radii for the target body.
         //
-        _BODVRD_core(target, target_len, _text + 78800 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
+        _BODVRD_core(target, target_len, __text + 78800 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -724,7 +724,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -743,12 +743,12 @@ public unsafe partial class SpiceLib
         LJUST(method, method_len, svmeth, 200);
         UCASE(svmeth, 200, svmeth, 200);
 
-        if (!IsEqual(svmeth, 200, _text + 1320 /* "ELLIPSOID" */, 9))
+        if (!IsEqual(svmeth, 200, __text + 1320 /* "ELLIPSOID" */, 9))
         {
-            SETMSG(_text + 208008 /* "The only supported computation method is ELLIPSOID; the input method was #." */, 75);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 208008 /* "The only supported computation method is ELLIPSOID; the input method was #." */, 75);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -773,17 +773,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -793,12 +793,12 @@ public unsafe partial class SpiceLib
         //
         if (fxcent != svtarg_value)
         {
-            SETMSG(_text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &fxcent);
-            SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &fxcent);
+            SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
@@ -806,19 +806,19 @@ public unsafe partial class SpiceLib
         //
         // Save the index of the angle type.
         //
-        svaidx_value = ESRCHC(angtyp, angtyp_len, Arg(&_i1, 3), angnms, 50);
+        svaidx_value = ESRCHC(angtyp, angtyp_len, Arg(&__i1, 3), angnms, 50);
 
         if (svaidx_value == 0)
         {
-            SETMSG(_text + 208088 /* "Illumination angle type # is not recognized." */, 44);
-            _ERRCH_core(_text + 992 /* "#" */, 1, angtyp, angtyp_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+            SETMSG(__text + 208088 /* "Illumination angle type # is not recognized." */, 44);
+            _ERRCH_core(__text + 992 /* "#" */, 1, angtyp, angtyp_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
             *svaidx = svaidx_value;
             return;
         }
 
-        _CHKOUT_core(_text + 207624 /* "ZZGFILIN" */, 8);
+        _CHKOUT_core(__text + 207624 /* "ZZGFILIN" */, 8);
         *svaidx = svaidx_value;
         return;
     }
@@ -827,14 +827,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFILIN_scoped(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illum, int illum_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
         // ZZGFILIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFILIN_core(method, method_len, angtyp, angtyp_len, target, target_len, illum, illum_len, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -853,33 +853,33 @@ public unsafe partial class SpiceLib
     // What ZZGFILDC does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFILDC_core(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int phsidx = 1;
         const int incidx = 2;
         const int emtidx = 3;
-        byte* _state = _state_ZZGFILU;
-        if (_state == null)
+        byte* __state = _state_ZZGFILU;
+        if (__state == null)
         {
-            _state = _load_ZZGFILU();
+            __state = _load_ZZGFILU();
         }
-        byte* svcorr = _state + 150;
-        byte* svinam = _state + 160;
-        byte* svmeth = _state + 200;
-        byte* svonam = _state + 400;
-        byte* svref = _state + 440;
-        byte* svtnam = _state + 472;
-        double* svnrml = (double*)(_state + 512);
-        double* svsspt = (double*)(_state + 536);
-        int* svaidx = (int*)(_state + 560);
-        byte* _locals = _region.Start;
+        byte* svcorr = __state + 150;
+        byte* svinam = __state + 160;
+        byte* svmeth = __state + 200;
+        byte* svonam = __state + 400;
+        byte* svref = __state + 440;
+        byte* svtnam = __state + 472;
+        double* svnrml = (double*)(__state + 512);
+        double* svsspt = (double*)(__state + 536);
+        int* svaidx = (int*)(__state + 560);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* emista = (double*)_locals;
-        double* incsta = (double*)(_locals + 16);
-        double* phssta = (double*)(_locals + 32);
+        double* emista = (double*)__locals;
+        double* incsta = (double*)(__locals + 16);
+        double* phssta = (double*)(__locals + 32);
         double rate = 0;
 
         // $ Abstract
@@ -1031,7 +1031,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 208136 /* "ZZGFILDC" */, 8);
+        _CHKIN_core(__text + 208136 /* "ZZGFILDC" */, 8);
 
         //
         // Compute the rates of change of all of the illumination angles.
@@ -1040,7 +1040,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 208136 /* "ZZGFILDC" */, 8);
+            _CHKOUT_core(__text + 208136 /* "ZZGFILDC" */, 8);
             return;
         }
 
@@ -1061,9 +1061,9 @@ public unsafe partial class SpiceLib
             //
             // We should never get here.
             //
-            SETMSG(_text + 208152 /* "Unexpected value of SVAIDX: #." */, 30);
-            _ERRINT_core(_text + 992 /* "#" */, 1, svaidx);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
+            SETMSG(__text + 208152 /* "Unexpected value of SVAIDX: #." */, 30);
+            _ERRINT_core(__text + 992 /* "#" */, 1, svaidx);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
         }
 
         //
@@ -1072,7 +1072,7 @@ public unsafe partial class SpiceLib
         //
         *decres = rate < 0.0 ? 1 : 0;
 
-        _CHKOUT_core(_text + 208136 /* "ZZGFILDC" */, 8);
+        _CHKOUT_core(__text + 208136 /* "ZZGFILDC" */, 8);
         return;
     }
 
@@ -1080,14 +1080,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFILDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFILDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFILDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1106,29 +1106,29 @@ public unsafe partial class SpiceLib
     // What ZZGFILGQ does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFILGQ_core(double* et, double* angle)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFILU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFILU;
+        if (__state == null)
         {
-            _state = _load_ZZGFILU();
+            __state = _load_ZZGFILU();
         }
-        byte* svcorr = _state + 150;
-        byte* svinam = _state + 160;
-        byte* svmeth = _state + 200;
-        byte* svonam = _state + 400;
-        byte* svref = _state + 440;
-        byte* svtnam = _state + 472;
-        double* svsspt = (double*)(_state + 536);
-        int* svaidx = (int*)(_state + 560);
-        byte* _locals = _region.Start;
+        byte* svcorr = __state + 150;
+        byte* svinam = __state + 160;
+        byte* svmeth = __state + 200;
+        byte* svonam = __state + 400;
+        byte* svref = __state + 440;
+        byte* svtnam = __state + 472;
+        double* svsspt = (double*)(__state + 536);
+        int* svaidx = (int*)(__state + 560);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* angles = (double*)_locals;
+        double* angles = (double*)__locals;
         double ettarg = 0;
-        double* srfvec = (double*)(_locals + 24);
+        double* srfvec = (double*)(__locals + 24);
 
         // $ Abstract
         //
@@ -1265,19 +1265,19 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 208184 /* "ZZGFILGQ" */, 8);
+        _CHKIN_core(__text + 208184 /* "ZZGFILGQ" */, 8);
 
         _ILLUMG_core(svmeth, 200, svtnam, 36, svinam, 36, et, svref, 32, svcorr, 5, svonam, 36, svsspt, &ettarg, srfvec, &angles[0], &angles[1], &angles[2]);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 208184 /* "ZZGFILGQ" */, 8);
+            _CHKOUT_core(__text + 208184 /* "ZZGFILGQ" */, 8);
             return;
         }
 
         *angle = angles[*svaidx - 1];
 
-        _CHKOUT_core(_text + 208184 /* "ZZGFILGQ" */, 8);
+        _CHKOUT_core(__text + 208184 /* "ZZGFILGQ" */, 8);
         return;
     }
 
@@ -1285,14 +1285,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFILGQ_scoped(double* et, double* angle)
     {
         // ZZGFILGQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFILGQ_core(et, angle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

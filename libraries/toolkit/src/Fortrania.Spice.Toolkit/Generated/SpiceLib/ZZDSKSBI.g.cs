@@ -262,25 +262,25 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dskdsz = 24;
         const int dladsz = 8;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 165144 /* "ZZDSKSBI" */, 8);
+        CHKIN(__text + 165144 /* "ZZDSKSBI" */, 8);
 
         //
         // Clear the body table.
         //
         *btnbod = 0;
 
-        int _last1 = *maxbod;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *maxbod;
+        for (i = 1; i <= __last1; i += 1)
         {
             btbody[i - 1] = 0;
             btsegp[i - 1] = 0;
@@ -290,23 +290,23 @@ public unsafe partial class SpiceLib
         //
         // Clear the segment table.
         //
-        int _last2 = *stsize;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = *stsize;
+        for (i = 1; i <= __last2; i += 1)
         {
             sthan[i - 1] = 0;
 
-            CLEARD(Arg(&_i1, dskdsz), &stdscr[i * 24 - 24]);
-            CLEARI(Arg(&_i1, dladsz), &stdlad[i * 8 - 8]);
+            CLEARD(Arg(&__i1, dskdsz), &stdscr[i * 24 - 24]);
+            CLEARI(Arg(&__i1, dladsz), &stdlad[i * 8 - 8]);
 
-            CLEARD(Arg(&_i1, 3), &stoff[i * 3 - 3]);
-            CLEARD(Arg(&_i1, 3), &stctr[i * 3 - 3]);
+            CLEARD(Arg(&__i1, 3), &stoff[i * 3 - 3]);
+            CLEARD(Arg(&__i1, 3), &stctr[i * 3 - 3]);
 
             strad[i - 1] = 0.0;
         }
 
         *stfree = 1;
 
-        CHKOUT(_text + 165144 /* "ZZDSKSBI" */, 8);
+        CHKOUT(__text + 165144 /* "ZZDSKSBI" */, 8);
         return;
     }
 }

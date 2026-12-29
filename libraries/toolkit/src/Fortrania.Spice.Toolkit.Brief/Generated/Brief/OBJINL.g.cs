@@ -97,8 +97,8 @@ public unsafe partial class BriefMain
         //
         // Set each object to have a NULL ID code.
         //
-        int _last1 = nobj_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nobj_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             j = (i - 1) * mtasiz + 1;
             objlis[j + 5] = @null;

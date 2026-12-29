@@ -33,21 +33,21 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASRWR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(31512);
-        int* pass1 = (int*)(_state + 31504);
-        byte* rcbufc = _state + 0;
-        int* unit = (int*)(_state + 31496);
-        int* wrunit = (int*)(_state + 31500);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(31512);
+        int* pass1 = (int*)(__state + 31504);
+        byte* rcbufc = __state + 0;
+        int* unit = (int*)(__state + 31496);
+        int* wrunit = (int*)(__state + 31500);
         pass1[0] = 1;
-        for (var _k = 0; _k < 10; _k++)
+        for (var __k = 0; __k < 10; __k++)
         {
-            Assign(rcbufc + _k * 1024, 1024, _text + 488 /* " " */, 1);
+            Assign(rcbufc + __k * 1024, 1024, __text + 488 /* " " */, 1);
         }
         unit[0] = -1;
         wrunit[0] = -1;
-        _state_DASRWR = _state;
-        return _state;
+        _state_DASRWR = __state;
+        return __state;
     }
 
     // $Procedure DASRWR ( DAS, read/write records )
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -376,44 +376,44 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 30912 /* "DASRWR" */, 6);
+            CHKIN(__text + 30912 /* "DASRWR" */, 6);
         }
 
         //
         // Never come here.
         //
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 30912 /* "DASRWR" */, 6);
+        CHKOUT(__text + 30912 /* "DASRWR" */, 6);
         return;
     }
 
     // $Procedure DASRRD ( DAS, read record, double precision )
     public void DASRRD(int* handle, int* recno, int* first, int* last, double* datad)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwd = 128;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        double* rcbufd = (double*)(_state + 10240);
-        int* rnbufd = (int*)(_state + 30760);
-        int* hnbufd = (int*)(_state + 30880);
-        int* upbufd = (int*)(_state + 31000);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headd = (int*)(_state + 31468);
-        int* usedd = (int*)(_state + 31480);
-        int* node = (int*)(_state + 31492);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        double* rcbufd = (double*)(__state + 10240);
+        int* rnbufd = (int*)(__state + 30760);
+        int* hnbufd = (int*)(__state + 30880);
+        int* upbufd = (int*)(__state + 31000);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headd = (int*)(__state + 31468);
+        int* usedd = (int*)(__state + 31480);
+        int* node = (int*)(__state + 31492);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -647,9 +647,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -659,20 +659,20 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > nwd) || (last_value < 1) || (last_value > nwd))
         {
-            CHKIN(_text + 30920 /* "DASRRD" */, 6);
-            SETMSG(_text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            CHKIN(__text + 30920 /* "DASRRD" */, 6);
+            SETMSG(__text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nwd));
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nwd));
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            ERRINT(_text + 992 /* "#" */, 1, recno);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 30920 /* "DASRRD" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 30920 /* "DASRRD" */, 6);
             *headd = headd_value;
             *usedd = usedd_value;
             *node = node_value;
@@ -732,7 +732,7 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    MOVED(&rcbufd[first_value + node_value * 128 - 129], Arg(&_i1, last_value - first_value + 1), datad);
+                    MOVED(&rcbufd[first_value + node_value * 128 - 129], Arg(&__i1, last_value - first_value + 1), datad);
                 }
 
                 //
@@ -757,7 +757,7 @@ public unsafe partial class SpiceLib
         // Since we're now going to do a file read, it doesn't slow
         // us down much to check in, comparatively speaking.
         //
-        CHKIN(_text + 30920 /* "DASRRD" */, 6);
+        CHKIN(__text + 30920 /* "DASRRD" */, 6);
 
         if (usedd_value == bufszd)
         {
@@ -780,11 +780,11 @@ public unsafe partial class SpiceLib
                 //
                 // We'll need a logical unit in order to write to the file.
                 //
-                ZZDDHHLU(&hnbufd[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufd[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 30920 /* "DASRRD" */, 6);
+                    CHKOUT(__text + 30920 /* "DASRRD" */, 6);
                     *headd = headd_value;
                     *usedd = usedd_value;
                     *node = node_value;
@@ -792,11 +792,11 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                DASIOD(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
+                DASIOD(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 30920 /* "DASRRD" */, 6);
+                    CHKOUT(__text + 30920 /* "DASRRD" */, 6);
                     *headd = headd_value;
                     *usedd = usedd_value;
                     *node = node_value;
@@ -826,7 +826,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 30920 /* "DASRRD" */, 6);
+            CHKOUT(__text + 30920 /* "DASRRD" */, 6);
             *headd = headd_value;
             *usedd = usedd_value;
             *node = node_value;
@@ -856,9 +856,9 @@ public unsafe partial class SpiceLib
         //
         // Don't forget to return the requested data.
         //
-        MOVED(&rcbufd[first_value + node_value * 128 - 129], Arg(&_i1, last_value - first_value + 1), datad);
+        MOVED(&rcbufd[first_value + node_value * 128 - 129], Arg(&__i1, last_value - first_value + 1), datad);
 
-        CHKOUT(_text + 30920 /* "DASRRD" */, 6);
+        CHKOUT(__text + 30920 /* "DASRRD" */, 6);
         *headd = headd_value;
         *usedd = usedd_value;
         *node = node_value;
@@ -869,29 +869,29 @@ public unsafe partial class SpiceLib
     // $Procedure DASRRI ( DAS, read record, integer )
     public void DASRRI(int* handle, int* recno, int* first, int* last, int* datai)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwi = 256;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        int* rcbufi = (int*)(_state + 20480);
-        int* rnbufi = (int*)(_state + 30800);
-        int* hnbufi = (int*)(_state + 30920);
-        int* upbufi = (int*)(_state + 31040);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headi = (int*)(_state + 31472);
-        int* usedi = (int*)(_state + 31484);
-        int* node = (int*)(_state + 31492);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        int* rcbufi = (int*)(__state + 20480);
+        int* rnbufi = (int*)(__state + 30800);
+        int* hnbufi = (int*)(__state + 30920);
+        int* upbufi = (int*)(__state + 31040);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headi = (int*)(__state + 31472);
+        int* usedi = (int*)(__state + 31484);
+        int* node = (int*)(__state + 31492);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -1122,9 +1122,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -1134,20 +1134,20 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > nwi) || (last_value < 1) || (last_value > nwi))
         {
-            CHKIN(_text + 31040 /* "DASRRI" */, 6);
-            SETMSG(_text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            CHKIN(__text + 31040 /* "DASRRI" */, 6);
+            SETMSG(__text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nwi));
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nwi));
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            ERRINT(_text + 992 /* "#" */, 1, recno);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 31040 /* "DASRRI" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 31040 /* "DASRRI" */, 6);
             *headi = headi_value;
             *usedi = usedi_value;
             *node = node_value;
@@ -1208,7 +1208,7 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    MOVEI(&rcbufi[first_value + node_value * 256 - 257], Arg(&_i1, last_value - first_value + 1), datai);
+                    MOVEI(&rcbufi[first_value + node_value * 256 - 257], Arg(&__i1, last_value - first_value + 1), datai);
                 }
 
                 //
@@ -1233,7 +1233,7 @@ public unsafe partial class SpiceLib
         // Since we're now going to do a file read, it doesn't slow
         // us down much to check in, comparatively speaking.
         //
-        CHKIN(_text + 31040 /* "DASRRI" */, 6);
+        CHKIN(__text + 31040 /* "DASRRI" */, 6);
 
         if (usedi_value == bufszi)
         {
@@ -1253,13 +1253,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufi[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufi[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufi[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOI(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
+                DASIOI(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31040 /* "DASRRI" */, 6);
+                    CHKOUT(__text + 31040 /* "DASRRI" */, 6);
                     *headi = headi_value;
                     *usedi = usedi_value;
                     *node = node_value;
@@ -1289,7 +1289,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 31040 /* "DASRRI" */, 6);
+            CHKOUT(__text + 31040 /* "DASRRI" */, 6);
             *headi = headi_value;
             *usedi = usedi_value;
             *node = node_value;
@@ -1319,9 +1319,9 @@ public unsafe partial class SpiceLib
         //
         // Don't forget to return the requested data.
         //
-        MOVEI(&rcbufi[first_value + node_value * 256 - 257], Arg(&_i1, last_value - first_value + 1), datai);
+        MOVEI(&rcbufi[first_value + node_value * 256 - 257], Arg(&__i1, last_value - first_value + 1), datai);
 
-        CHKOUT(_text + 31040 /* "DASRRI" */, 6);
+        CHKOUT(__text + 31040 /* "DASRRI" */, 6);
         *headi = headi_value;
         *usedi = usedi_value;
         *node = node_value;
@@ -1332,30 +1332,30 @@ public unsafe partial class SpiceLib
     // $Procedure DASRRC ( DAS, read record, character )
     public void DASRRC(int* handle, int* recno, int* first, int* last, byte* datac, int datac_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwc = 1024;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        byte* rcbufc = _state + 0;
-        int* rnbufc = (int*)(_state + 30720);
-        int* hnbufc = (int*)(_state + 30840);
-        int* upbufc = (int*)(_state + 30960);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headc = (int*)(_state + 31464);
-        int* usedc = (int*)(_state + 31476);
-        int* node = (int*)(_state + 31492);
-        int* unit = (int*)(_state + 31496);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        byte* rcbufc = __state + 0;
+        int* rnbufc = (int*)(__state + 30720);
+        int* hnbufc = (int*)(__state + 30840);
+        int* upbufc = (int*)(__state + 30960);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headc = (int*)(__state + 31464);
+        int* usedc = (int*)(__state + 31476);
+        int* node = (int*)(__state + 31492);
+        int* unit = (int*)(__state + 31496);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -1581,9 +1581,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -1593,20 +1593,20 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > nwc) || (last_value < 1) || (last_value > nwc))
         {
-            CHKIN(_text + 31048 /* "DASRRC" */, 6);
-            SETMSG(_text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            CHKIN(__text + 31048 /* "DASRRC" */, 6);
+            SETMSG(__text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nwc));
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nwc));
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            ERRINT(_text + 992 /* "#" */, 1, recno);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 31048 /* "DASRRC" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 31048 /* "DASRRC" */, 6);
             *headc = headc_value;
             *usedc = usedc_value;
             *node = node_value;
@@ -1685,7 +1685,7 @@ public unsafe partial class SpiceLib
         // Since we're now going to do a file read, it doesn't slow
         // us down much to check in, comparatively speaking.
         //
-        CHKIN(_text + 31048 /* "DASRRC" */, 6);
+        CHKIN(__text + 31048 /* "DASRRC" */, 6);
 
         if (usedc_value == bufszc)
         {
@@ -1705,13 +1705,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufc[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufc[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufc[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOC(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
+                DASIOC(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31048 /* "DASRRC" */, 6);
+                    CHKOUT(__text + 31048 /* "DASRRC" */, 6);
                     *headc = headc_value;
                     *usedc = usedc_value;
                     *node = node_value;
@@ -1735,15 +1735,15 @@ public unsafe partial class SpiceLib
         //
         // Try to read the record.
         //
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), unit);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), unit);
         handle_value = *handle;
 
-        DASIOC(_text + 6952 /* "READ" */, 4, unit, recno, rcbufc + (node_value - 1) * 1024, 1024);
+        DASIOC(__text + 6952 /* "READ" */, 4, unit, recno, rcbufc + (node_value - 1) * 1024, 1024);
         recno_value = *recno;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31048 /* "DASRRC" */, 6);
+            CHKOUT(__text + 31048 /* "DASRRC" */, 6);
             *headc = headc_value;
             *usedc = usedc_value;
             *node = node_value;
@@ -1775,7 +1775,7 @@ public unsafe partial class SpiceLib
         //
         Assign(datac, datac_len, rcbufc + (node_value - 1) * 1024 + first_value - 1, last_value - first_value + 1);
 
-        CHKOUT(_text + 31048 /* "DASRRC" */, 6);
+        CHKOUT(__text + 31048 /* "DASRRC" */, 6);
         *headc = headc_value;
         *usedc = usedc_value;
         *node = node_value;
@@ -1786,29 +1786,29 @@ public unsafe partial class SpiceLib
     // $Procedure DASWRD ( DAS, write record, double precision )
     public void DASWRD(int* handle, int* recno, double* recd)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwd = 128;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        double* rcbufd = (double*)(_state + 10240);
-        int* rnbufd = (int*)(_state + 30760);
-        int* hnbufd = (int*)(_state + 30880);
-        int* upbufd = (int*)(_state + 31000);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headd = (int*)(_state + 31468);
-        int* usedd = (int*)(_state + 31480);
-        int* node = (int*)(_state + 31492);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        double* rcbufd = (double*)(__state + 10240);
+        int* rnbufd = (int*)(__state + 30760);
+        int* hnbufd = (int*)(__state + 30880);
+        int* upbufd = (int*)(__state + 31000);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headd = (int*)(__state + 31468);
+        int* usedd = (int*)(__state + 31480);
+        int* node = (int*)(__state + 31492);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -2024,17 +2024,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 31056 /* "DASWRD" */, 6);
+        CHKIN(__text + 31056 /* "DASWRD" */, 6);
 
         //
         // Check that the file is open for writing.  Signal an error if not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31056 /* "DASWRD" */, 6);
+            CHKOUT(__text + 31056 /* "DASWRD" */, 6);
             *headd = headd_value;
             *usedd = usedd_value;
             *node = node_value;
@@ -2047,9 +2047,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -2071,7 +2071,7 @@ public unsafe partial class SpiceLib
                 //
                 // Found it.  Update the buffered record.
                 //
-                MOVED(recd, Arg(&_i1, nwd), &rcbufd[node_value * 128 - 128]);
+                MOVED(recd, Arg(&__i1, nwd), &rcbufd[node_value * 128 - 128]);
 
                 //
                 // Set the update flag, indicating that this buffer entry
@@ -2096,7 +2096,7 @@ public unsafe partial class SpiceLib
                     headd_value = node_value;
                 }
 
-                CHKOUT(_text + 31056 /* "DASWRD" */, 6);
+                CHKOUT(__text + 31056 /* "DASWRD" */, 6);
                 *headd = headd_value;
                 *usedd = usedd_value;
                 *node = node_value;
@@ -2143,13 +2143,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufd[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufd[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufd[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOD(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
+                DASIOD(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31056 /* "DASWRD" */, 6);
+                    CHKOUT(__text + 31056 /* "DASWRD" */, 6);
                     *headd = headd_value;
                     *usedd = usedd_value;
                     *node = node_value;
@@ -2162,7 +2162,7 @@ public unsafe partial class SpiceLib
         //
         // Now update the allocated buffer entry with the input data.
         //
-        MOVED(recd, Arg(&_i1, nwd), &rcbufd[node_value * 128 - 128]);
+        MOVED(recd, Arg(&__i1, nwd), &rcbufd[node_value * 128 - 128]);
 
         //
         // Set the update flag, indicating that this buffer entry
@@ -2184,7 +2184,7 @@ public unsafe partial class SpiceLib
 
         headd_value = node_value;
 
-        CHKOUT(_text + 31056 /* "DASWRD" */, 6);
+        CHKOUT(__text + 31056 /* "DASWRD" */, 6);
         *headd = headd_value;
         *usedd = usedd_value;
         *node = node_value;
@@ -2195,30 +2195,30 @@ public unsafe partial class SpiceLib
     // $Procedure DASWRI ( DAS, write record, integer )
     public void DASWRI(int* handle, int* recno, int* reci)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwi = 256;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        int* rcbufi = (int*)(_state + 20480);
-        int* rnbufi = (int*)(_state + 30800);
-        int* hnbufi = (int*)(_state + 30920);
-        int* upbufi = (int*)(_state + 31040);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headi = (int*)(_state + 31472);
-        int* usedi = (int*)(_state + 31484);
-        int* node = (int*)(_state + 31492);
-        int* unit = (int*)(_state + 31496);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        int* rcbufi = (int*)(__state + 20480);
+        int* rnbufi = (int*)(__state + 30800);
+        int* hnbufi = (int*)(__state + 30920);
+        int* upbufi = (int*)(__state + 31040);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headi = (int*)(__state + 31472);
+        int* usedi = (int*)(__state + 31484);
+        int* node = (int*)(__state + 31492);
+        int* unit = (int*)(__state + 31496);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -2433,17 +2433,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 31064 /* "DASWRI" */, 6);
+        CHKIN(__text + 31064 /* "DASWRI" */, 6);
 
         //
         // Check that the file is open for writing.  Signal an error if not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31064 /* "DASWRI" */, 6);
+            CHKOUT(__text + 31064 /* "DASWRI" */, 6);
             *headi = headi_value;
             *usedi = usedi_value;
             *node = node_value;
@@ -2456,9 +2456,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -2480,7 +2480,7 @@ public unsafe partial class SpiceLib
                 //
                 // Found it.  Update the buffered record.
                 //
-                MOVEI(reci, Arg(&_i1, nwi), &rcbufi[node_value * 256 - 256]);
+                MOVEI(reci, Arg(&__i1, nwi), &rcbufi[node_value * 256 - 256]);
 
                 //
                 // Set the update flag, indicating that this buffer entry
@@ -2505,7 +2505,7 @@ public unsafe partial class SpiceLib
                     headi_value = node_value;
                 }
 
-                CHKOUT(_text + 31064 /* "DASWRI" */, 6);
+                CHKOUT(__text + 31064 /* "DASWRI" */, 6);
                 *headi = headi_value;
                 *usedi = usedi_value;
                 *node = node_value;
@@ -2551,13 +2551,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufi[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufi[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufi[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOI(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
+                DASIOI(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31064 /* "DASWRI" */, 6);
+                    CHKOUT(__text + 31064 /* "DASWRI" */, 6);
                     *headi = headi_value;
                     *usedi = usedi_value;
                     *node = node_value;
@@ -2570,14 +2570,14 @@ public unsafe partial class SpiceLib
         //
         // Now update the allocated buffer entry with the input data.
         //
-        MOVEI(reci, Arg(&_i1, nwi), &rcbufi[node_value * 256 - 256]);
+        MOVEI(reci, Arg(&__i1, nwi), &rcbufi[node_value * 256 - 256]);
 
         //
         // Set the update flag, indicating that this buffer entry
         // has been modified.  Also set the handle and record number
         // entries.
         //
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), unit);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), unit);
         handle_value = *handle;
 
         upbufi[node_value - 1] = 1;
@@ -2595,7 +2595,7 @@ public unsafe partial class SpiceLib
 
         headi_value = node_value;
 
-        CHKOUT(_text + 31064 /* "DASWRI" */, 6);
+        CHKOUT(__text + 31064 /* "DASWRI" */, 6);
         *headi = headi_value;
         *usedi = usedi_value;
         *node = node_value;
@@ -2606,28 +2606,28 @@ public unsafe partial class SpiceLib
     // $Procedure DASWRC ( DAS, write record, character )
     public void DASWRC(int* handle, int* recno, byte* recc, int recc_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        byte* rcbufc = _state + 0;
-        int* rnbufc = (int*)(_state + 30720);
-        int* hnbufc = (int*)(_state + 30840);
-        int* upbufc = (int*)(_state + 30960);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headc = (int*)(_state + 31464);
-        int* usedc = (int*)(_state + 31476);
-        int* node = (int*)(_state + 31492);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        byte* rcbufc = __state + 0;
+        int* rnbufc = (int*)(__state + 30720);
+        int* hnbufc = (int*)(__state + 30840);
+        int* upbufc = (int*)(__state + 30960);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headc = (int*)(__state + 31464);
+        int* usedc = (int*)(__state + 31476);
+        int* node = (int*)(__state + 31492);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -2843,17 +2843,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 31072 /* "DASWRC" */, 6);
+        CHKIN(__text + 31072 /* "DASWRC" */, 6);
 
         //
         // Check that the file is open for writing.  Signal an error if not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31072 /* "DASWRC" */, 6);
+            CHKOUT(__text + 31072 /* "DASWRC" */, 6);
             *headc = headc_value;
             *usedc = usedc_value;
             *node = node_value;
@@ -2866,9 +2866,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -2915,7 +2915,7 @@ public unsafe partial class SpiceLib
                     headc_value = node_value;
                 }
 
-                CHKOUT(_text + 31072 /* "DASWRC" */, 6);
+                CHKOUT(__text + 31072 /* "DASWRC" */, 6);
                 *headc = headc_value;
                 *usedc = usedc_value;
                 *node = node_value;
@@ -2961,13 +2961,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufc[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufc[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufc[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOC(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
+                DASIOC(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31072 /* "DASWRC" */, 6);
+                    CHKOUT(__text + 31072 /* "DASWRC" */, 6);
                     *headc = headc_value;
                     *usedc = usedc_value;
                     *node = node_value;
@@ -3002,7 +3002,7 @@ public unsafe partial class SpiceLib
 
         headc_value = node_value;
 
-        CHKOUT(_text + 31072 /* "DASWRC" */, 6);
+        CHKOUT(__text + 31072 /* "DASWRC" */, 6);
         *headc = headc_value;
         *usedc = usedc_value;
         *node = node_value;
@@ -3013,29 +3013,29 @@ public unsafe partial class SpiceLib
     // $Procedure DASURD ( DAS, update record, double precision )
     public void DASURD(int* handle, int* recno, int* first, int* last, double* datad)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwd = 128;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        double* rcbufd = (double*)(_state + 10240);
-        int* rnbufd = (int*)(_state + 30760);
-        int* hnbufd = (int*)(_state + 30880);
-        int* upbufd = (int*)(_state + 31000);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headd = (int*)(_state + 31468);
-        int* usedd = (int*)(_state + 31480);
-        int* node = (int*)(_state + 31492);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        double* rcbufd = (double*)(__state + 10240);
+        int* rnbufd = (int*)(__state + 30760);
+        int* hnbufd = (int*)(__state + 30880);
+        int* upbufd = (int*)(__state + 31000);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headd = (int*)(__state + 31468);
+        int* usedd = (int*)(__state + 31480);
+        int* node = (int*)(__state + 31492);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -3286,17 +3286,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 31080 /* "DASURD" */, 6);
+        CHKIN(__text + 31080 /* "DASURD" */, 6);
 
         //
         // Check that the file is open for writing.  Signal an error if not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31080 /* "DASURD" */, 6);
+            CHKOUT(__text + 31080 /* "DASURD" */, 6);
             *headd = headd_value;
             *usedd = usedd_value;
             *node = node_value;
@@ -3309,9 +3309,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -3321,19 +3321,19 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > nwd) || (last_value < 1) || (last_value > nwd))
         {
-            SETMSG(_text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            SETMSG(__text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nwd));
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nwd));
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            ERRINT(_text + 992 /* "#" */, 1, recno);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 31080 /* "DASURD" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 31080 /* "DASURD" */, 6);
             *headd = headd_value;
             *usedd = usedd_value;
             *node = node_value;
@@ -3346,7 +3346,7 @@ public unsafe partial class SpiceLib
         //
         if (last_value < first_value)
         {
-            CHKOUT(_text + 31080 /* "DASURD" */, 6);
+            CHKOUT(__text + 31080 /* "DASURD" */, 6);
             *headd = headd_value;
             *usedd = usedd_value;
             *node = node_value;
@@ -3371,7 +3371,7 @@ public unsafe partial class SpiceLib
                 //
                 // Found it.  Update the buffered record.
                 //
-                MOVED(datad, Arg(&_i1, last_value - first_value + 1), &rcbufd[first_value + node_value * 128 - 129]);
+                MOVED(datad, Arg(&__i1, last_value - first_value + 1), &rcbufd[first_value + node_value * 128 - 129]);
 
                 //
                 // Set the update flag, indicating that this buffer entry
@@ -3396,7 +3396,7 @@ public unsafe partial class SpiceLib
                     headd_value = node_value;
                 }
 
-                CHKOUT(_text + 31080 /* "DASURD" */, 6);
+                CHKOUT(__text + 31080 /* "DASURD" */, 6);
                 *headd = headd_value;
                 *usedd = usedd_value;
                 *node = node_value;
@@ -3444,13 +3444,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufd[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufd[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufd[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOD(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
+                DASIOD(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31080 /* "DASURD" */, 6);
+                    CHKOUT(__text + 31080 /* "DASURD" */, 6);
                     *headd = headd_value;
                     *usedd = usedd_value;
                     *node = node_value;
@@ -3469,7 +3469,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 31080 /* "DASURD" */, 6);
+            CHKOUT(__text + 31080 /* "DASURD" */, 6);
             *headd = headd_value;
             *usedd = usedd_value;
             *node = node_value;
@@ -3501,9 +3501,9 @@ public unsafe partial class SpiceLib
         // have to write the record back to the file; that will get done
         // automatically before or at the time the file is closed.
         //
-        MOVED(datad, Arg(&_i1, last_value - first_value + 1), &rcbufd[first_value + node_value * 128 - 129]);
+        MOVED(datad, Arg(&__i1, last_value - first_value + 1), &rcbufd[first_value + node_value * 128 - 129]);
 
-        CHKOUT(_text + 31080 /* "DASURD" */, 6);
+        CHKOUT(__text + 31080 /* "DASURD" */, 6);
         *headd = headd_value;
         *usedd = usedd_value;
         *node = node_value;
@@ -3514,29 +3514,29 @@ public unsafe partial class SpiceLib
     // $Procedure DASURI ( DAS, update record, integer )
     public void DASURI(int* handle, int* recno, int* first, int* last, int* datai)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwi = 256;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        int* rcbufi = (int*)(_state + 20480);
-        int* rnbufi = (int*)(_state + 30800);
-        int* hnbufi = (int*)(_state + 30920);
-        int* upbufi = (int*)(_state + 31040);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headi = (int*)(_state + 31472);
-        int* usedi = (int*)(_state + 31484);
-        int* node = (int*)(_state + 31492);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        int* rcbufi = (int*)(__state + 20480);
+        int* rnbufi = (int*)(__state + 30800);
+        int* hnbufi = (int*)(__state + 30920);
+        int* upbufi = (int*)(__state + 31040);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headi = (int*)(__state + 31472);
+        int* usedi = (int*)(__state + 31484);
+        int* node = (int*)(__state + 31492);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -3787,17 +3787,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 31088 /* "DASURI" */, 6);
+        CHKIN(__text + 31088 /* "DASURI" */, 6);
 
         //
         // Check that the file is open for writing.  Signal an error if not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31088 /* "DASURI" */, 6);
+            CHKOUT(__text + 31088 /* "DASURI" */, 6);
             *headi = headi_value;
             *usedi = usedi_value;
             *node = node_value;
@@ -3810,9 +3810,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -3822,19 +3822,19 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > nwi) || (last_value < 1) || (last_value > nwi))
         {
-            SETMSG(_text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            SETMSG(__text + 30928 /* "Array indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 107);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nwi));
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nwi));
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            ERRINT(_text + 992 /* "#" */, 1, recno);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 31088 /* "DASURI" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 31088 /* "DASURI" */, 6);
             *headi = headi_value;
             *usedi = usedi_value;
             *node = node_value;
@@ -3847,7 +3847,7 @@ public unsafe partial class SpiceLib
         //
         if (last_value < first_value)
         {
-            CHKOUT(_text + 31088 /* "DASURI" */, 6);
+            CHKOUT(__text + 31088 /* "DASURI" */, 6);
             *headi = headi_value;
             *usedi = usedi_value;
             *node = node_value;
@@ -3872,7 +3872,7 @@ public unsafe partial class SpiceLib
                 //
                 // Found it.  Update the buffered record.
                 //
-                MOVEI(datai, Arg(&_i1, last_value - first_value + 1), &rcbufi[first_value + node_value * 256 - 257]);
+                MOVEI(datai, Arg(&__i1, last_value - first_value + 1), &rcbufi[first_value + node_value * 256 - 257]);
 
                 //
                 // Set the update flag, indicating that this buffer entry
@@ -3897,7 +3897,7 @@ public unsafe partial class SpiceLib
                     headi_value = node_value;
                 }
 
-                CHKOUT(_text + 31088 /* "DASURI" */, 6);
+                CHKOUT(__text + 31088 /* "DASURI" */, 6);
                 *headi = headi_value;
                 *usedi = usedi_value;
                 *node = node_value;
@@ -3943,13 +3943,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufi[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufi[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufi[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOI(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
+                DASIOI(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31088 /* "DASURI" */, 6);
+                    CHKOUT(__text + 31088 /* "DASURI" */, 6);
                     *headi = headi_value;
                     *usedi = usedi_value;
                     *node = node_value;
@@ -3968,7 +3968,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 31088 /* "DASURI" */, 6);
+            CHKOUT(__text + 31088 /* "DASURI" */, 6);
             *headi = headi_value;
             *usedi = usedi_value;
             *node = node_value;
@@ -4000,9 +4000,9 @@ public unsafe partial class SpiceLib
         // have to write the record back to the file; that will get done
         // automatically before or at the time the file is closed.
         //
-        MOVEI(datai, Arg(&_i1, last_value - first_value + 1), &rcbufi[first_value + node_value * 256 - 257]);
+        MOVEI(datai, Arg(&__i1, last_value - first_value + 1), &rcbufi[first_value + node_value * 256 - 257]);
 
-        CHKOUT(_text + 31088 /* "DASURI" */, 6);
+        CHKOUT(__text + 31088 /* "DASURI" */, 6);
         *headi = headi_value;
         *usedi = usedi_value;
         *node = node_value;
@@ -4013,30 +4013,30 @@ public unsafe partial class SpiceLib
     // $Procedure DASURC ( DAS, update record, character )
     public void DASURC(int* handle, int* recno, int* first, int* last, byte* datac, int datac_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
         const int nwc = 1024;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        byte* rcbufc = _state + 0;
-        int* rnbufc = (int*)(_state + 30720);
-        int* hnbufc = (int*)(_state + 30840);
-        int* upbufc = (int*)(_state + 30960);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headc = (int*)(_state + 31464);
-        int* usedc = (int*)(_state + 31476);
-        int* node = (int*)(_state + 31492);
-        int* unit = (int*)(_state + 31496);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        byte* rcbufc = __state + 0;
+        int* rnbufc = (int*)(__state + 30720);
+        int* hnbufc = (int*)(__state + 30840);
+        int* upbufc = (int*)(__state + 30960);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headc = (int*)(__state + 31464);
+        int* usedc = (int*)(__state + 31476);
+        int* node = (int*)(__state + 31492);
+        int* unit = (int*)(__state + 31496);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -4292,17 +4292,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 31096 /* "DASURC" */, 6);
+        CHKIN(__text + 31096 /* "DASURC" */, 6);
 
         //
         // Check that the file is open for writing.  Signal an error if not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31096 /* "DASURC" */, 6);
+            CHKOUT(__text + 31096 /* "DASURC" */, 6);
             *headc = headc_value;
             *usedc = usedc_value;
             *node = node_value;
@@ -4315,9 +4315,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -4327,19 +4327,19 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > nwc) || (last_value < 1) || (last_value > nwc))
         {
-            SETMSG(_text + 31104 /* "String indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 108);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            SETMSG(__text + 31104 /* "String indices FIRST and LAST were #,  #; allowed range for both is [#, #]. File was #, record number was #." */, 108);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nwc));
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nwc));
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            ERRINT(_text + 992 /* "#" */, 1, recno);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 31096 /* "DASURC" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 31096 /* "DASURC" */, 6);
             *headc = headc_value;
             *usedc = usedc_value;
             *node = node_value;
@@ -4352,7 +4352,7 @@ public unsafe partial class SpiceLib
         //
         if (last_value < first_value)
         {
-            CHKOUT(_text + 31096 /* "DASURC" */, 6);
+            CHKOUT(__text + 31096 /* "DASURC" */, 6);
             *headc = headc_value;
             *usedc = usedc_value;
             *node = node_value;
@@ -4402,7 +4402,7 @@ public unsafe partial class SpiceLib
                     headc_value = node_value;
                 }
 
-                CHKOUT(_text + 31096 /* "DASURC" */, 6);
+                CHKOUT(__text + 31096 /* "DASURC" */, 6);
                 *headc = headc_value;
                 *usedc = usedc_value;
                 *node = node_value;
@@ -4448,13 +4448,13 @@ public unsafe partial class SpiceLib
             //
             if (upbufc[node_value - 1] != 0)
             {
-                ZZDDHHLU(&hnbufc[node_value - 1], _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+                ZZDDHHLU(&hnbufc[node_value - 1], __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
 
-                DASIOC(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
+                DASIOC(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31096 /* "DASURC" */, 6);
+                    CHKOUT(__text + 31096 /* "DASURC" */, 6);
                     *headc = headc_value;
                     *usedc = usedc_value;
                     *node = node_value;
@@ -4467,15 +4467,15 @@ public unsafe partial class SpiceLib
         //
         // Now try to read the record we're going to update.
         //
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), unit);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), unit);
         handle_value = *handle;
 
-        DASIOC(_text + 6952 /* "READ" */, 4, unit, recno, rcbufc + (node_value - 1) * 1024, 1024);
+        DASIOC(__text + 6952 /* "READ" */, 4, unit, recno, rcbufc + (node_value - 1) * 1024, 1024);
         recno_value = *recno;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31096 /* "DASURC" */, 6);
+            CHKOUT(__text + 31096 /* "DASURC" */, 6);
             *headc = headc_value;
             *usedc = usedc_value;
             *node = node_value;
@@ -4509,7 +4509,7 @@ public unsafe partial class SpiceLib
         //
         Assign(rcbufc + (node_value - 1) * 1024 + first_value - 1, last_value - first_value + 1, datac, datac_len);
 
-        CHKOUT(_text + 31096 /* "DASURC" */, 6);
+        CHKOUT(__text + 31096 /* "DASURC" */, 6);
         *headc = headc_value;
         *usedc = usedc_value;
         *node = node_value;
@@ -4520,38 +4520,38 @@ public unsafe partial class SpiceLib
     // $Procedure DASWBR ( DAS, write buffered records )
     public void DASWBR(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufszd = 10;
         const int bufszi = 10;
         const int bufszc = 10;
-        byte* _state = _state_DASRWR;
-        if (_state == null)
+        byte* __state = _state_DASRWR;
+        if (__state == null)
         {
-            _state = _load_DASRWR();
+            __state = _load_DASRWR();
         }
-        byte* rcbufc = _state + 0;
-        double* rcbufd = (double*)(_state + 10240);
-        int* rcbufi = (int*)(_state + 20480);
-        int* rnbufc = (int*)(_state + 30720);
-        int* rnbufd = (int*)(_state + 30760);
-        int* rnbufi = (int*)(_state + 30800);
-        int* hnbufc = (int*)(_state + 30840);
-        int* hnbufd = (int*)(_state + 30880);
-        int* hnbufi = (int*)(_state + 30920);
-        int* poolc = (int*)(_state + 31080);
-        int* poold = (int*)(_state + 31208);
-        int* pooli = (int*)(_state + 31336);
-        int* headc = (int*)(_state + 31464);
-        int* headd = (int*)(_state + 31468);
-        int* headi = (int*)(_state + 31472);
-        int* usedc = (int*)(_state + 31476);
-        int* usedd = (int*)(_state + 31480);
-        int* usedi = (int*)(_state + 31484);
-        int* next = (int*)(_state + 31488);
-        int* node = (int*)(_state + 31492);
-        int* wrunit = (int*)(_state + 31500);
-        int* pass1 = (int*)(_state + 31504);
-        int _i1 = 0;
+        byte* rcbufc = __state + 0;
+        double* rcbufd = (double*)(__state + 10240);
+        int* rcbufi = (int*)(__state + 20480);
+        int* rnbufc = (int*)(__state + 30720);
+        int* rnbufd = (int*)(__state + 30760);
+        int* rnbufi = (int*)(__state + 30800);
+        int* hnbufc = (int*)(__state + 30840);
+        int* hnbufd = (int*)(__state + 30880);
+        int* hnbufi = (int*)(__state + 30920);
+        int* poolc = (int*)(__state + 31080);
+        int* poold = (int*)(__state + 31208);
+        int* pooli = (int*)(__state + 31336);
+        int* headc = (int*)(__state + 31464);
+        int* headd = (int*)(__state + 31468);
+        int* headi = (int*)(__state + 31472);
+        int* usedc = (int*)(__state + 31476);
+        int* usedd = (int*)(__state + 31480);
+        int* usedi = (int*)(__state + 31484);
+        int* next = (int*)(__state + 31488);
+        int* node = (int*)(__state + 31492);
+        int* wrunit = (int*)(__state + 31500);
+        int* pass1 = (int*)(__state + 31504);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -5041,17 +5041,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 31216 /* "DASWBR" */, 6);
+        CHKIN(__text + 31216 /* "DASWBR" */, 6);
 
         //
         // Check that the file is open for writing.  Signal an error if not.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31216 /* "DASWBR" */, 6);
+            CHKOUT(__text + 31216 /* "DASWBR" */, 6);
             *headc = headc_value;
             *headd = headd_value;
             *headi = headi_value;
@@ -5069,9 +5069,9 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, bufszd), poold);
-            LNKINI(Arg(&_i1, bufszi), pooli);
-            LNKINI(Arg(&_i1, bufszc), poolc);
+            LNKINI(Arg(&__i1, bufszd), poold);
+            LNKINI(Arg(&__i1, bufszi), pooli);
+            LNKINI(Arg(&__i1, bufszc), poolc);
 
             pass1_value = 0;
         }
@@ -5079,12 +5079,12 @@ public unsafe partial class SpiceLib
         //
         // Obtain a logical unit for HANDLE.
         //
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), wrunit);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), wrunit);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 31216 /* "DASWBR" */, 6);
+            CHKOUT(__text + 31216 /* "DASWBR" */, 6);
             *headc = headc_value;
             *headd = headd_value;
             *headi = headi_value;
@@ -5113,11 +5113,11 @@ public unsafe partial class SpiceLib
                 // This record belongs to the file of interest, so write the
                 // the record out.
                 //
-                DASIOD(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
+                DASIOD(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufd[node_value - 1], &rcbufd[node_value * 128 - 128]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31216 /* "DASWBR" */, 6);
+                    CHKOUT(__text + 31216 /* "DASWBR" */, 6);
                     *headc = headc_value;
                     *headd = headd_value;
                     *headi = headi_value;
@@ -5173,11 +5173,11 @@ public unsafe partial class SpiceLib
                 // This record belongs to the file of interest, so write the
                 // the record out.
                 //
-                DASIOI(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
+                DASIOI(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufi[node_value - 1], &rcbufi[node_value * 256 - 256]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31216 /* "DASWBR" */, 6);
+                    CHKOUT(__text + 31216 /* "DASWBR" */, 6);
                     *headc = headc_value;
                     *headd = headd_value;
                     *headi = headi_value;
@@ -5233,11 +5233,11 @@ public unsafe partial class SpiceLib
                 // This record belongs to the file of interest, so write the
                 // the record out.
                 //
-                DASIOC(_text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
+                DASIOC(__text + 6944 /* "WRITE" */, 5, wrunit, &rnbufc[node_value - 1], rcbufc + (node_value - 1) * 1024, 1024);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 31216 /* "DASWBR" */, 6);
+                    CHKOUT(__text + 31216 /* "DASWBR" */, 6);
                     *headc = headc_value;
                     *headd = headd_value;
                     *headi = headi_value;
@@ -5280,7 +5280,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 31216 /* "DASWBR" */, 6);
+        CHKOUT(__text + 31216 /* "DASWBR" */, 6);
         *headc = headc_value;
         *headd = headd_value;
         *headi = headi_value;

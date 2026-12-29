@@ -411,8 +411,8 @@ public unsafe partial class SpiceLib
         s2 = 2.0 * s;
         j = *degp + 1;
 
-        int _last1 = nderiv_value;
-        for (i = 0; i <= _last1; i += 1)
+        int __last1 = nderiv_value;
+        for (i = 0; i <= __last1; i += 1)
         {
             partdp[i * 3] = 0.0;
             partdp[i * 3 + 1] = 0.0;
@@ -432,8 +432,8 @@ public unsafe partial class SpiceLib
             //
             scale = 2.0;
 
-            int _last2 = nderiv_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nderiv_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 partdp[i * 3 + 2] = partdp[i * 3 + 1];
                 partdp[i * 3 + 1] = partdp[i * 3];
@@ -450,8 +450,8 @@ public unsafe partial class SpiceLib
 
         scale = 1.0;
 
-        int _last3 = nderiv_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nderiv_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             dpdxs[i] = partdp[(i - 1) * 3] * scale + partdp[i * 3] * s - partdp[i * 3 + 1];
 
@@ -478,8 +478,8 @@ public unsafe partial class SpiceLib
         //
         scale = x2s[1];
 
-        int _last4 = nderiv_value;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = nderiv_value;
+        for (i = 1; i <= __last4; i += 1)
         {
             dpdxs[i] = dpdxs[i] / scale;
             scale = x2s[1] * scale;

@@ -125,7 +125,7 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tab = 9;
         const int nul = 0;
         const int us = 31;
@@ -142,7 +142,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 15040 /* "PREP" */, 4);
+            _SpiceLib.CHKIN(__text + 15040 /* "PREP" */, 4);
         }
 
         //
@@ -151,30 +151,30 @@ public unsafe partial class InspektMain
         //
         card = _SpiceLib.CARDC(buffer, buffer_len);
 
-        int _last1 = card;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = card;
+        for (i = 1; i <= __last1; i += 1)
         {
-            _SpiceLib.REPLCH(buffer + (i + 5) * buffer_len, buffer_len, ToCharacter(tab), 1, _text + 16 /* " " */, 1, buffer + (i + 5) * buffer_len, buffer_len);
+            _SpiceLib.REPLCH(buffer + (i + 5) * buffer_len, buffer_len, ToCharacter(tab), 1, __text + 16 /* " " */, 1, buffer + (i + 5) * buffer_len, buffer_len);
             _SpiceLib.ASTRIP(buffer + (i + 5) * buffer_len, buffer_len, ToCharacter(nul), 1, ToCharacter(us), 1, buffer + (i + 5) * buffer_len, buffer_len);
             _SpiceLib.ASTRIP(buffer + (i + 5) * buffer_len, buffer_len, ToCharacter(del), 1, ToCharacter(del), 1, buffer + (i + 5) * buffer_len, buffer_len);
 
-            if (_SpiceLib.MATCHW(buffer + (i + 5) * buffer_len, buffer_len, _text + 15048 /* "@Index*" */, 7, _text + 880 /* "*" */, 1, _text + 6488 /* "%" */, 1))
+            if (_SpiceLib.MATCHW(buffer + (i + 5) * buffer_len, buffer_len, __text + 15048 /* "@Index*" */, 7, __text + 880 /* "*" */, 1, __text + 6488 /* "%" */, 1))
             {
-                Assign(buffer + (i + 5) * buffer_len, buffer_len, _text + 16 /* " " */, 1);
+                Assign(buffer + (i + 5) * buffer_len, buffer_len, __text + 16 /* " " */, 1);
             }
         }
 
         //
         // Remove trailing blank lines.
         //
-        while (IsEqual(buffer + (card + 5) * buffer_len, buffer_len, _text + 16 /* " " */, 1))
+        while (IsEqual(buffer + (card + 5) * buffer_len, buffer_len, __text + 16 /* " " */, 1))
         {
             card = card - 1;
         }
 
         _SpiceLib.SCARDC(&card, buffer, buffer_len);
 
-        _SpiceLib.CHKOUT(_text + 15040 /* "PREP" */, 4);
+        _SpiceLib.CHKOUT(__text + 15040 /* "PREP" */, 4);
         return;
     }
 }

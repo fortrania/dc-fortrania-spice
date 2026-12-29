@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_EDNMPT()
     {
-        byte* _state = _stateMemory.Allocate(320);
-        _state_F_EDNMPT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(320);
+        _state_F_EDNMPT = __state;
+        return __state;
     }
 
     // $Procedure F_EDNMPT ( EDNMPT tests )
@@ -152,33 +152,33 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_EDNMPT;
-        if (_state == null)
+        byte* __state = _state_F_EDNMPT;
+        if (__state == null)
         {
-            _state = _load_F_EDNMPT();
+            __state = _load_F_EDNMPT();
         }
-        byte* title = _state + 0;
-        double* a = (double*)(_state + 160);
-        double* b = (double*)(_state + 168);
-        double* c = (double*)(_state + 176);
-        double* dlat = (double*)(_state + 184);
-        double* dlon = (double*)(_state + 192);
-        double* lat = (double*)(_state + 200);
-        double* lon = (double*)(_state + 208);
-        double* normal = (double*)(_state + 216);
-        double* p = (double*)(_state + 240);
-        double* r = (double*)(_state + 264);
-        double* tol = (double*)(_state + 272);
-        double* xnorml = (double*)(_state + 280);
-        int* i = (int*)(_state + 304);
-        int* j = (int*)(_state + 308);
-        int* nstep = (int*)(_state + 312);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* a = (double*)(__state + 160);
+        double* b = (double*)(__state + 168);
+        double* c = (double*)(__state + 176);
+        double* dlat = (double*)(__state + 184);
+        double* dlon = (double*)(__state + 192);
+        double* lat = (double*)(__state + 200);
+        double* lon = (double*)(__state + 208);
+        double* normal = (double*)(__state + 216);
+        double* p = (double*)(__state + 240);
+        double* r = (double*)(__state + 264);
+        double* tol = (double*)(__state + 272);
+        double* xnorml = (double*)(__state + 280);
+        int* i = (int*)(__state + 304);
+        int* j = (int*)(__state + 308);
+        int* nstep = (int*)(__state + 312);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double dlat_value = *dlat;
         double dlon_value = *dlon;
@@ -198,7 +198,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.TOPEN(_text + 167168 /* "F_EDNMPT" */, 8);
+        _TestUtil.TOPEN(__text + 167168 /* "F_EDNMPT" */, 8);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -219,7 +219,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.TCASE(_text + 167184 /* "Sphere tests" */, 12);
+        _TestUtil.TCASE(__text + 167184 /* "Sphere tests" */, 12);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -235,31 +235,31 @@ public unsafe partial class TSpiceMain
         dlon_value = 2 * _SpiceLib.PI() / nstep_value;
         dlat_value = _SpiceLib.PI() / nstep_value;
 
-        int _last1 = nstep_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = nstep_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             *lon = i_value * dlon_value;
 
-            int _last2 = nstep_value;
-            for (j_value = 0; j_value <= _last2; j_value += 1)
+            int __last2 = nstep_value;
+            for (j_value = 0; j_value <= __last2; j_value += 1)
             {
                 *lat = (_SpiceLib.PI() / 2) - j_value * dlat_value;
 
-                _SpiceLib.LATREC(Arg(&_d1, 1.0), lon, lat, xnorml);
+                _SpiceLib.LATREC(Arg(&__d1, 1.0), lon, lat, xnorml);
 
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 160, _text + 167200 /* "Sphere: normal = (#,#,#)" */, 24);
-                _SpiceLib.REPMD(title, 160, _text + 1000 /* "#" */, 1, &xnorml[0], Arg(&_i1, 14), title, 160);
-                _SpiceLib.REPMD(title, 160, _text + 1000 /* "#" */, 1, &xnorml[1], Arg(&_i1, 14), title, 160);
-                _SpiceLib.REPMD(title, 160, _text + 1000 /* "#" */, 1, &xnorml[2], Arg(&_i1, 14), title, 160);
+                Assign(title, 160, __text + 167200 /* "Sphere: normal = (#,#,#)" */, 24);
+                _SpiceLib.REPMD(title, 160, __text + 1000 /* "#" */, 1, &xnorml[0], Arg(&__i1, 14), title, 160);
+                _SpiceLib.REPMD(title, 160, __text + 1000 /* "#" */, 1, &xnorml[1], Arg(&__i1, 14), title, 160);
+                _SpiceLib.REPMD(title, 160, __text + 1000 /* "#" */, 1, &xnorml[2], Arg(&__i1, 14), title, 160);
                 *dlat = dlat_value;
                 *dlon = dlon_value;
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -284,7 +284,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -301,7 +301,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -315,7 +315,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKAD(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), tol, ok);
+                _TestUtil.CHCKAD(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), tol, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -332,7 +332,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.TCASE(_text + 167240 /* "Triaxial ellipsoid tests" */, 24);
+        _TestUtil.TCASE(__text + 167240 /* "Triaxial ellipsoid tests" */, 24);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -347,31 +347,31 @@ public unsafe partial class TSpiceMain
         dlon_value = 2 * _SpiceLib.PI() / nstep_value;
         dlat_value = _SpiceLib.PI() / nstep_value;
 
-        int _last3 = nstep_value;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = nstep_value;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             *lon = i_value * dlon_value;
 
-            int _last4 = nstep_value;
-            for (j_value = 0; j_value <= _last4; j_value += 1)
+            int __last4 = nstep_value;
+            for (j_value = 0; j_value <= __last4; j_value += 1)
             {
                 *lat = (_SpiceLib.PI() / 2) - j_value * dlat_value;
 
-                _SpiceLib.LATREC(Arg(&_d1, 1.0), lon, lat, xnorml);
+                _SpiceLib.LATREC(Arg(&__d1, 1.0), lon, lat, xnorml);
 
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 160, _text + 167272 /* "Ellipsoid: normal = (#,#,#)" */, 27);
-                _SpiceLib.REPMD(title, 160, _text + 1000 /* "#" */, 1, &xnorml[0], Arg(&_i1, 14), title, 160);
-                _SpiceLib.REPMD(title, 160, _text + 1000 /* "#" */, 1, &xnorml[1], Arg(&_i1, 14), title, 160);
-                _SpiceLib.REPMD(title, 160, _text + 1000 /* "#" */, 1, &xnorml[2], Arg(&_i1, 14), title, 160);
+                Assign(title, 160, __text + 167272 /* "Ellipsoid: normal = (#,#,#)" */, 27);
+                _SpiceLib.REPMD(title, 160, __text + 1000 /* "#" */, 1, &xnorml[0], Arg(&__i1, 14), title, 160);
+                _SpiceLib.REPMD(title, 160, __text + 1000 /* "#" */, 1, &xnorml[1], Arg(&__i1, 14), title, 160);
+                _SpiceLib.REPMD(title, 160, __text + 1000 /* "#" */, 1, &xnorml[2], Arg(&__i1, 14), title, 160);
                 *dlat = dlat_value;
                 *dlon = dlon_value;
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -396,7 +396,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -413,7 +413,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -427,7 +427,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *nstep = nstep_value;
-                _TestUtil.CHCKAD(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), tol, ok);
+                _TestUtil.CHCKAD(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), tol, ok);
                 dlat_value = *dlat;
                 dlon_value = *dlon;
                 i_value = *i;
@@ -450,7 +450,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.TCASE(_text + 167304 /* "Invalid semi-axis lengths." */, 26);
+        _TestUtil.TCASE(__text + 167304 /* "Invalid semi-axis lengths." */, 26);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -461,80 +461,80 @@ public unsafe partial class TSpiceMain
         *b = 50.0;
         *c = 3.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xnorml);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xnorml);
 
-        _SpiceLib.EDNMPT(Arg(&_d1, -*a), b, c, xnorml, p);
+        _SpiceLib.EDNMPT(Arg(&__d1, -*a), b, c, xnorml, p);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
         j_value = *j;
         nstep_value = *nstep;
 
-        _SpiceLib.EDNMPT(a, Arg(&_d1, -*b), c, xnorml, p);
+        _SpiceLib.EDNMPT(a, Arg(&__d1, -*b), c, xnorml, p);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
         j_value = *j;
         nstep_value = *nstep;
 
-        _SpiceLib.EDNMPT(a, b, Arg(&_d1, -*c), xnorml, p);
+        _SpiceLib.EDNMPT(a, b, Arg(&__d1, -*c), xnorml, p);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
         j_value = *j;
         nstep_value = *nstep;
 
-        _SpiceLib.EDNMPT(Arg(&_d1, 0.0), b, c, xnorml, p);
+        _SpiceLib.EDNMPT(Arg(&__d1, 0.0), b, c, xnorml, p);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
         j_value = *j;
         nstep_value = *nstep;
 
-        _SpiceLib.EDNMPT(a, Arg(&_d1, 0.0), c, xnorml, p);
+        _SpiceLib.EDNMPT(a, Arg(&__d1, 0.0), c, xnorml, p);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
         j_value = *j;
         nstep_value = *nstep;
 
-        _SpiceLib.EDNMPT(a, b, Arg(&_d1, 0.0), xnorml, p);
+        _SpiceLib.EDNMPT(a, b, Arg(&__d1, 0.0), xnorml, p);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -549,7 +549,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.TCASE(_text + 167336 /* "Invalid semi-axis length after scaling." */, 39);
+        _TestUtil.TCASE(__text + 167336 /* "Invalid semi-axis length after scaling." */, 39);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -560,7 +560,7 @@ public unsafe partial class TSpiceMain
         *b = 1E-300;
         *c = 3.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xnorml);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xnorml);
 
         _SpiceLib.EDNMPT(a, b, c, xnorml, p);
         *dlat = dlat_value;
@@ -568,7 +568,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167376 /* "SPICE(AXISUNDERFLOW)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167376 /* "SPICE(AXISUNDERFLOW)" */, 20, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -583,7 +583,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.TCASE(_text + 167400 /* "Zero normal vector." */, 19);
+        _TestUtil.TCASE(__text + 167400 /* "Zero normal vector." */, 19);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -594,7 +594,7 @@ public unsafe partial class TSpiceMain
         *b = *a;
         *c = *a;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xnorml);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xnorml);
 
         _SpiceLib.EDNMPT(a, b, c, xnorml, p);
         *dlat = dlat_value;
@@ -602,7 +602,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *nstep = nstep_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;

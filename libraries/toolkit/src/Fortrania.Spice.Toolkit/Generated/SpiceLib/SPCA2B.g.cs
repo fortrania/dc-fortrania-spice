@@ -222,7 +222,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int unit = 0;
 
         //
@@ -234,7 +234,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 108184 /* "SPCA2B" */, 6);
+            CHKIN(__text + 108184 /* "SPCA2B" */, 6);
         }
 
         //
@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
 
         _io.Require(_io.Close(ProgramUnits.SPCA2B.Value, unit));
 
-        CHKOUT(_text + 108184 /* "SPCA2B" */, 6);
+        CHKOUT(__text + 108184 /* "SPCA2B" */, 6);
         return;
     }
 }

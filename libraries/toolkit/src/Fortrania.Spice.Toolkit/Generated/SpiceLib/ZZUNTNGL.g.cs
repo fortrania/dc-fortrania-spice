@@ -243,12 +243,12 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int aval = 0;
         int ptrdex = 0;
         int nfound = 0;
         int room = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int maxb_value = *maxb;
 
@@ -261,15 +261,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 256824 /* "ZZUNTNGL" */, 8);
+        CHKIN(__text + 256824 /* "ZZUNTNGL" */, 8);
 
         if (*nptr > *maxcel)
         {
-            SETMSG(_text + 256840 /* "Input pointer array is larger than cell array. Pointer array size = #1. Cell array size = #2." */, 93);
-            ERRINT(_text + 24184 /* "#1" */, 2, nptr);
-            ERRINT(_text + 24192 /* "#2" */, 2, maxcel);
-            SIGERR(_text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
-            CHKOUT(_text + 256824 /* "ZZUNTNGL" */, 8);
+            SETMSG(__text + 256840 /* "Input pointer array is larger than cell array. Pointer array size = #1. Cell array size = #2." */, 93);
+            ERRINT(__text + 24184 /* "#1" */, 2, nptr);
+            ERRINT(__text + 24192 /* "#2" */, 2, maxcel);
+            SIGERR(__text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
+            CHKOUT(__text + 256824 /* "ZZUNTNGL" */, 8);
             return;
         }
 
@@ -286,8 +286,8 @@ public unsafe partial class SpiceLib
         //
         // Loop over all A-values.
         //
-        int _last1 = *nptr;
-        for (aval = 1; aval <= _last1; aval += 1)
+        int __last1 = *nptr;
+        for (aval = 1; aval <= __last1; aval += 1)
         {
             //
             // Traverse the chained list for a particular A-value
@@ -300,25 +300,25 @@ public unsafe partial class SpiceLib
             //
             if (ptrdex + 2 > maxb_value)
             {
-                SETMSG(_text + 256936 /* "Index larger than output array. Index = #1. Array size = #2." */, 60);
-                ERRINT(_text + 24184 /* "#1" */, 2, Arg(&_i1, ptrdex + 2));
-                ERRINT(_text + 24192 /* "#2" */, 2, maxb);
+                SETMSG(__text + 256936 /* "Index larger than output array. Index = #1. Array size = #2." */, 60);
+                ERRINT(__text + 24184 /* "#1" */, 2, Arg(&__i1, ptrdex + 2));
+                ERRINT(__text + 24192 /* "#2" */, 2, maxb);
                 maxb_value = *maxb;
-                SIGERR(_text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
-                CHKOUT(_text + 256824 /* "ZZUNTNGL" */, 8);
+                SIGERR(__text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
+                CHKOUT(__text + 256824 /* "ZZUNTNGL" */, 8);
                 return;
             }
 
             if (room <= 0)
             {
-                SETMSG(_text + 257000 /* "Remaining room in output array is #1. Current input pointer index = #2. Output array size = #3. Output pointer index is #4." */, 123);
-                ERRINT(_text + 24184 /* "#1" */, 2, &room);
-                ERRINT(_text + 24192 /* "#2" */, 2, &aval);
-                ERRINT(_text + 93712 /* "#3" */, 2, maxb);
+                SETMSG(__text + 257000 /* "Remaining room in output array is #1. Current input pointer index = #2. Output array size = #3. Output pointer index is #4." */, 123);
+                ERRINT(__text + 24184 /* "#1" */, 2, &room);
+                ERRINT(__text + 24192 /* "#2" */, 2, &aval);
+                ERRINT(__text + 93712 /* "#3" */, 2, maxb);
                 maxb_value = *maxb;
-                ERRINT(_text + 236528 /* "#4" */, 2, &ptrdex);
-                SIGERR(_text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
-                CHKOUT(_text + 256824 /* "ZZUNTNGL" */, 8);
+                ERRINT(__text + 236528 /* "#4" */, 2, &ptrdex);
+                SIGERR(__text + 256576 /* "SPICE(BARRAYTOOSMALL)" */, 21);
+                CHKOUT(__text + 256824 /* "ZZUNTNGL" */, 8);
                 return;
             }
 
@@ -326,7 +326,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 256824 /* "ZZUNTNGL" */, 8);
+                CHKOUT(__text + 256824 /* "ZZUNTNGL" */, 8);
                 return;
             }
 
@@ -375,7 +375,7 @@ public unsafe partial class SpiceLib
         //
         // Standard SPICE error handling.
         //
-        CHKOUT(_text + 256824 /* "ZZUNTNGL" */, 8);
+        CHKOUT(__text + 256824 /* "ZZUNTNGL" */, 8);
         return;
     }
 }

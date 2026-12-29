@@ -415,14 +415,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[288];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[288];
+            __locals = __onStack;
         }
-        double* tsipm = (double*)_locals;
+        double* tsipm = (double*)__locals;
         int i = 0;
         int j = 0;
 
@@ -435,18 +435,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 3624 /* "BODMAT" */, 6);
+            _CHKIN_core(__text + 3624 /* "BODMAT" */, 6);
         }
 
         //
         // Get 6x6 state transformation from TISBOD. If succeeded, pull out
         // left-top 3x3 matrix.
         //
-        TISBOD(_text + 2944 /* "J2000" */, 5, body, et, tsipm);
+        TISBOD(__text + 2944 /* "J2000" */, 5, body, et, tsipm);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 3624 /* "BODMAT" */, 6);
+            _CHKOUT_core(__text + 3624 /* "BODMAT" */, 6);
             return;
         }
 
@@ -458,7 +458,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 3624 /* "BODMAT" */, 6);
+        _CHKOUT_core(__text + 3624 /* "BODMAT" */, 6);
         return;
     }
 
@@ -466,14 +466,14 @@ public unsafe partial class SpiceLib
     private void _BODMAT_scoped(int* body, double* et, double* tipm)
     {
         // BODMAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BODMAT_core(body, et, tipm);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

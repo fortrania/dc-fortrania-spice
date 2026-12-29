@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFRWD()
     {
-        byte* _state = _stateMemory.Allocate(103616);
-        int* rbnbr = (int*)(_state + 103600);
+        byte* __state = _stateMemory.Allocate(103616);
+        int* rbnbr = (int*)(__state + 103600);
         rbnbr[0] = 1;
-        _state_DAFRWD = _state;
-        return _state;
+        _state_DAFRWD = __state;
+        return __state;
     }
 
     // $Procedure DAFRWD ( DAF, read, write double precision )
@@ -332,7 +332,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // As double precision records are processed, they are stored in a
@@ -374,9 +374,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 24344 /* "DAFRWD" */, 6);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 24344 /* "DAFRWD" */, 6);
+            CHKIN(__text + 24344 /* "DAFRWD" */, 6);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 24344 /* "DAFRWD" */, 6);
         }
 
         return;
@@ -386,18 +386,18 @@ public unsafe partial class SpiceLib
     public void DAFGDR(int* handle, int* recno, int* begin, int* end, double* data, int* found)
     {
         const int rbsize = 100;
-        byte* _state = _state_DAFRWD;
-        if (_state == null)
+        byte* __state = _state_DAFRWD;
+        if (__state == null)
         {
-            _state = _load_DAFRWD();
+            __state = _load_DAFRWD();
         }
-        int* rbhan = (int*)(_state + 0);
-        int* rbrec = (int*)(_state + 400);
-        int* rbreq = (int*)(_state + 800);
-        double* rbdat = (double*)(_state + 1200);
-        int* rbnbr = (int*)(_state + 103600);
-        int* nread = (int*)(_state + 103604);
-        int* nreq = (int*)(_state + 103608);
+        int* rbhan = (int*)(__state + 0);
+        int* rbrec = (int*)(__state + 400);
+        int* rbreq = (int*)(__state + 800);
+        double* rbdat = (double*)(__state + 1200);
+        int* rbnbr = (int*)(__state + 103600);
+        int* nread = (int*)(__state + 103604);
+        int* nreq = (int*)(__state + 103608);
         int bufloc = 0;
         int done = 0;
         int stored = 0;
@@ -712,18 +712,18 @@ public unsafe partial class SpiceLib
     public void DAFGSR(int* handle, int* recno, int* begin, int* end, double* data, int* found)
     {
         const int rbsize = 100;
-        byte* _state = _state_DAFRWD;
-        if (_state == null)
+        byte* __state = _state_DAFRWD;
+        if (__state == null)
         {
-            _state = _load_DAFRWD();
+            __state = _load_DAFRWD();
         }
-        int* rbhan = (int*)(_state + 0);
-        int* rbrec = (int*)(_state + 400);
-        int* rbreq = (int*)(_state + 800);
-        double* rbdat = (double*)(_state + 1200);
-        int* rbnbr = (int*)(_state + 103600);
-        int* nread = (int*)(_state + 103604);
-        int* nreq = (int*)(_state + 103608);
+        int* rbhan = (int*)(__state + 0);
+        int* rbrec = (int*)(__state + 400);
+        int* rbreq = (int*)(__state + 800);
+        double* rbdat = (double*)(__state + 1200);
+        int* rbnbr = (int*)(__state + 103600);
+        int* nread = (int*)(__state + 103604);
+        int* nreq = (int*)(__state + 103608);
         int bufloc = 0;
         int done = 0;
         int stored = 0;
@@ -1053,20 +1053,20 @@ public unsafe partial class SpiceLib
     // $Procedure DAFRDR ( DAF, read double precision record )
     public void DAFRDR(int* handle, int* recno, int* begin, int* end, double* data, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int rbsize = 100;
-        byte* _state = _state_DAFRWD;
-        if (_state == null)
+        byte* __state = _state_DAFRWD;
+        if (__state == null)
         {
-            _state = _load_DAFRWD();
+            __state = _load_DAFRWD();
         }
-        int* rbhan = (int*)(_state + 0);
-        int* rbrec = (int*)(_state + 400);
-        int* rbreq = (int*)(_state + 800);
-        double* rbdat = (double*)(_state + 1200);
-        int* rbnbr = (int*)(_state + 103600);
-        int* nread = (int*)(_state + 103604);
-        int* nreq = (int*)(_state + 103608);
+        int* rbhan = (int*)(__state + 0);
+        int* rbrec = (int*)(__state + 400);
+        int* rbreq = (int*)(__state + 800);
+        double* rbdat = (double*)(__state + 1200);
+        int* rbnbr = (int*)(__state + 103600);
+        int* nread = (int*)(__state + 103604);
+        int* nreq = (int*)(__state + 103608);
         int bufloc = 0;
         int done = 0;
         int stored = 0;
@@ -1403,12 +1403,12 @@ public unsafe partial class SpiceLib
         {
             found_value = 0;
 
-            CHKIN(_text + 24352 /* "DAFRDR" */, 6);
-            SETMSG(_text + 23888 /* "The binary file format for file '#' is not native. This routine operates only on files of the native format." */, 108);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
+            CHKIN(__text + 24352 /* "DAFRDR" */, 6);
+            SETMSG(__text + 23888 /* "The binary file format for file '#' is not native. This routine operates only on files of the native format." */, 108);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
-            CHKOUT(_text + 24352 /* "DAFRDR" */, 6);
+            SIGERR(__text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
+            CHKOUT(__text + 24352 /* "DAFRDR" */, 6);
             *found = found_value;
             *rbnbr = rbnbr_value;
             *nread = nread_value;
@@ -1528,23 +1528,23 @@ public unsafe partial class SpiceLib
     // What DAFWDR does, reached in its call scope.
     private void _DAFWDR_core(int* handle, int* recno, double* drec)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int rbsize = 100;
-        byte* _state = _state_DAFRWD;
-        if (_state == null)
+        byte* __state = _state_DAFRWD;
+        if (__state == null)
         {
-            _state = _load_DAFRWD();
+            __state = _load_DAFRWD();
         }
-        int* rbhan = (int*)(_state + 0);
-        int* rbrec = (int*)(_state + 400);
-        int* rbreq = (int*)(_state + 800);
-        double* rbdat = (double*)(_state + 1200);
+        int* rbhan = (int*)(__state + 0);
+        int* rbrec = (int*)(__state + 400);
+        int* rbreq = (int*)(__state + 800);
+        double* rbdat = (double*)(__state + 1200);
         int unit = 0;
         int iostat = 0;
         int bufloc = 0;
         int done = 0;
         int stored = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         int recno_value = *recno;
@@ -1728,7 +1728,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 24360 /* "DAFWDR" */, 6);
+            CHKIN(__text + 24360 /* "DAFWDR" */, 6);
         }
 
         //
@@ -1736,10 +1736,10 @@ public unsafe partial class SpiceLib
         //
         if (handle_value >= 0)
         {
-            SETMSG(_text + 24368 /* "Attempt was made to write to a read-only file." */, 46);
-            SIGERR(_text + 24416 /* "SPICE(DAFILLEGWRITE)" */, 20);
+            SETMSG(__text + 24368 /* "Attempt was made to write to a read-only file." */, 46);
+            SIGERR(__text + 24416 /* "SPICE(DAFILLEGWRITE)" */, 20);
 
-            CHKOUT(_text + 24360 /* "DAFWDR" */, 6);
+            CHKOUT(__text + 24360 /* "DAFWDR" */, 6);
             return;
         }
 
@@ -1764,12 +1764,12 @@ public unsafe partial class SpiceLib
         //
         // Get the unit number for the file, and write the record.
         //
-        ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &unit);
+        ZZDDHHLU(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &unit);
         handle_value = *handle;
 
-        var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFRWD.Value, unit, record: recno_value);
-        _writer1.Write(drec, 1024, 8);
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFRWD.Value, unit, record: recno_value);
+        __writer1.Write(drec, 1024, 8);
+        iostat = __writer1.End();
 
         //
         // If the record was buffered, replace it---with the input
@@ -1780,7 +1780,7 @@ public unsafe partial class SpiceLib
         {
             if (iostat == 0)
             {
-                MOVED(drec, Arg(&_i1, 128), &rbdat[bufloc * 128 - 128]);
+                MOVED(drec, Arg(&__i1, 128), &rbdat[bufloc * 128 - 128]);
             }
             else
             {
@@ -1795,12 +1795,12 @@ public unsafe partial class SpiceLib
         //
         if (iostat != 0)
         {
-            SETMSG(_text + 24440 /* "Double precision write failed. Value of IOSTAT was #" */, 52);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 24496 /* "SPICE(DAFDPWRITEFAIL)" */, 21);
+            SETMSG(__text + 24440 /* "Double precision write failed. Value of IOSTAT was #" */, 52);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 24496 /* "SPICE(DAFDPWRITEFAIL)" */, 21);
         }
 
-        CHKOUT(_text + 24360 /* "DAFWDR" */, 6);
+        CHKOUT(__text + 24360 /* "DAFWDR" */, 6);
         return;
     }
 
@@ -1808,27 +1808,27 @@ public unsafe partial class SpiceLib
     private void _DAFWDR_scoped(int* handle, int* recno, double* drec)
     {
         // DAFWDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFWDR_core(handle, recno, drec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure DAFNRR ( DAF number of reads, requests )
     public void DAFNRR(int* reads, int* reqs)
     {
-        byte* _state = _state_DAFRWD;
-        if (_state == null)
+        byte* __state = _state_DAFRWD;
+        if (__state == null)
         {
-            _state = _load_DAFRWD();
+            __state = _load_DAFRWD();
         }
-        int* nread = (int*)(_state + 103604);
-        int* nreq = (int*)(_state + 103608);
+        int* nread = (int*)(__state + 103604);
+        int* nreq = (int*)(__state + 103608);
 
         // $ Abstract
         //

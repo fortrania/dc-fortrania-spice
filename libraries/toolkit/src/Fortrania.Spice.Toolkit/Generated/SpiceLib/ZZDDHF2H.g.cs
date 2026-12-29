@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recl = 1024;
         const int read = 1;
         int i = 0;
@@ -321,7 +321,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 158088 /* "ZZDDHF2H" */, 8);
+            CHKIN(__text + 158088 /* "ZZDDHF2H" */, 8);
         }
 
         //
@@ -329,13 +329,13 @@ public unsafe partial class SpiceLib
         // and return.  ZZDDHOPN prevents any blank filenames from being
         // loaded into the file table.
         //
-        if (IsEqual(fname, fname_len, _text + 488 /* " " */, 1))
+        if (IsEqual(fname, fname_len, __text + 488 /* " " */, 1))
         {
             found_value = 0;
             handle_value = 0;
             opened_value = 0;
             exists_value = 0;
-            CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+            CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
             *exists = exists_value;
             *opened = opened_value;
             *handle = handle_value;
@@ -361,10 +361,10 @@ public unsafe partial class SpiceLib
         {
             found_value = 0;
             handle_value = 0;
-            SETMSG(_text + 158104 /* "INQUIRE failed. Value of IOSTAT was #." */, 38);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+            SETMSG(__text + 158104 /* "INQUIRE failed. Value of IOSTAT was #." */, 38);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
             *exists = exists_value;
             *opened = opened_value;
             *handle = handle_value;
@@ -390,7 +390,7 @@ public unsafe partial class SpiceLib
         {
             found_value = 0;
             handle_value = 0;
-            CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+            CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
             *exists = exists_value;
             *opened = opened_value;
             *handle = handle_value;
@@ -421,7 +421,7 @@ public unsafe partial class SpiceLib
             {
                 handle_value = 0;
                 found_value = 0;
-                CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+                CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
                 *exists = exists_value;
                 *opened = opened_value;
                 *handle = handle_value;
@@ -437,7 +437,7 @@ public unsafe partial class SpiceLib
             //
             handle_value = uthan[uindex - 1];
             found_value = handle_value != 0 ? 1 : 0;
-            CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+            CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
             *exists = exists_value;
             *opened = opened_value;
             *handle = handle_value;
@@ -459,7 +459,7 @@ public unsafe partial class SpiceLib
         {
             handle_value = 0;
             found_value = 0;
-            CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+            CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
             *exists = exists_value;
             *opened = opened_value;
             *handle = handle_value;
@@ -498,11 +498,11 @@ public unsafe partial class SpiceLib
             //
             // Signal the error and return.
             //
-            SETMSG(_text + 158144 /* "Attempt to open file '#' failed. Value of IOSTAT was #." */, 55);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-            CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+            SETMSG(__text + 158144 /* "Attempt to open file '#' failed. Value of IOSTAT was #." */, 55);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+            CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
             *exists = exists_value;
             *opened = opened_value;
             *handle = handle_value;
@@ -573,10 +573,10 @@ public unsafe partial class SpiceLib
                 //
                 // Signal the error and return.
                 //
-                SETMSG(_text + 158104 /* "INQUIRE failed. Value of IOSTAT was #." */, 38);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-                CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+                SETMSG(__text + 158104 /* "INQUIRE failed. Value of IOSTAT was #." */, 38);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+                CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
                 *exists = exists_value;
                 *opened = opened_value;
                 *handle = handle_value;
@@ -619,7 +619,7 @@ public unsafe partial class SpiceLib
         ZZDDHRMU(&uindex, nft, utcst, uthan, utlck, utlun, nut);
         nft_value = *nft;
 
-        CHKOUT(_text + 158088 /* "ZZDDHF2H" */, 8);
+        CHKOUT(__text + 158088 /* "ZZDDHF2H" */, 8);
         *exists = exists_value;
         *opened = opened_value;
         *handle = handle_value;

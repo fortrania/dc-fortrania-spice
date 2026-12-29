@@ -33,9 +33,9 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LDKLST()
     {
-        byte* _state = _stateMemory.Allocate(6144);
-        _state_LDKLST = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(6144);
+        _state_LDKLST = __state;
+        return __state;
     }
 
     // $Procedure      LDKLST ( Loads Kernels Listed In a String)
@@ -151,25 +151,25 @@ public unsafe partial class FrmDiffMain
         // version.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_LDKLST;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_LDKLST;
+        if (__state == null)
         {
-            _state = _load_LDKLST();
+            __state = _load_LDKLST();
         }
-        byte* hline = _state + 0;
-        byte* hname = _state + 5120;
+        byte* hline = __state + 0;
+        byte* hname = __state + 5120;
 
         //
         // Check in.
         //
-        _SpiceLib.CHKIN(_text + 19192 /* "LDKLST" */, 6);
+        _SpiceLib.CHKIN(__text + 19192 /* "LDKLST" */, 6);
 
         //
         // Load kernel one by one in a loop.
         //
         Assign(hline, 5120, klist, klist_len);
-        while (!IsEqual(hline, 5120, _text + 216 /* " " */, 1))
+        while (!IsEqual(hline, 5120, __text + 216 /* " " */, 1))
         {
             _SpiceLib.NEXTWD(hline, 5120, hname, 1024, hline, 5120);
             _SpiceLib.FURNSH(hname, 1024);
@@ -178,6 +178,6 @@ public unsafe partial class FrmDiffMain
         //
         // Check out.
         //
-        _SpiceLib.CHKOUT(_text + 19192 /* "LDKLST" */, 6);
+        _SpiceLib.CHKOUT(__text + 19192 /* "LDKLST" */, 6);
     }
 }

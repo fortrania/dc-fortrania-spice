@@ -27,9 +27,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZWSEG02_windows()
     {
-        byte* _state = _stateMemory.Allocate(1090401016);
-        _state_ZZWSEG02_windows = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1090401016);
+        _state_ZZWSEG02_windows = __state;
+        return __state;
     }
 
     // $Procedure    ZZWSEG02 ( MKDSK, write type 2 DSK segment )
@@ -269,7 +269,7 @@ public unsafe partial class MkDskMain
         // Save all variables to minimize stack overflow problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int svfcls = 1;
         const int gencls = 2;
         const int grid5 = 5;
@@ -283,54 +283,54 @@ public unsafe partial class MkDskMain
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
-        byte* _state = _state_ZZWSEG02_windows;
-        if (_state == null)
+        byte* __state = _state_ZZWSEG02_windows;
+        if (__state == null)
         {
-            _state = _load_ZZWSEG02_windows();
+            __state = _load_ZZWSEG02_windows();
         }
-        byte* aunits = _state + 0;
-        byte* dunits = _state + 256;
-        byte* frame = _state + 512;
-        double* avplex = (double*)(_state + 544);
-        double* corpar = (double*)(_state + 552);
-        double* dval = (double*)(_state + 632);
-        double* extent = (double*)(_state + 640);
-        double* first = (double*)(_state + 688);
-        double* last = (double*)(_state + 696);
-        double* mncor1 = (double*)(_state + 704);
-        double* mncor2 = (double*)(_state + 712);
-        double* mncor3 = (double*)(_state + 720);
-        double* mxcor1 = (double*)(_state + 728);
-        double* mxcor2 = (double*)(_state + 736);
-        double* mxcor3 = (double*)(_state + 744);
-        double* scale = (double*)(_state + 752);
-        double* spaixd = (double*)(_state + 760);
-        double* voxscl = (double*)(_state + 840);
-        double* vrtces = (double*)(_state + 848);
-        int* cells = (int*)(_state + 120000896);
-        int* centid = (int*)(_state + 600000896);
-        int* cgrscl = (int*)(_state + 600000900);
-        int* corsys = (int*)(_state + 600000904);
-        int* dclass = (int*)(_state + 600000908);
-        int* dtype = (int*)(_state + 600000912);
-        int* i = (int*)(_state + 600000916);
-        int* np = (int*)(_state + 600000920);
-        int* nv = (int*)(_state + 600000924);
-        int* nvxptr = (int*)(_state + 600000928);
-        int* nvxtot = (int*)(_state + 600000932);
-        int* plates = (int*)(_state + 600000936);
-        int* plttyp = (int*)(_state + 720000936);
-        int* spaixi = (int*)(_state + 720000940);
-        int* surfid = (int*)(_state + 1090400988);
-        int* trgcor = (int*)(_state + 1090400992);
-        int* trgfin = (int*)(_state + 1090400996);
-        int* vgrext = (int*)(_state + 1090401000);
-        int* makvpm = (int*)(_state + 1090401012);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        double _d1 = 0;
+        byte* aunits = __state + 0;
+        byte* dunits = __state + 256;
+        byte* frame = __state + 512;
+        double* avplex = (double*)(__state + 544);
+        double* corpar = (double*)(__state + 552);
+        double* dval = (double*)(__state + 632);
+        double* extent = (double*)(__state + 640);
+        double* first = (double*)(__state + 688);
+        double* last = (double*)(__state + 696);
+        double* mncor1 = (double*)(__state + 704);
+        double* mncor2 = (double*)(__state + 712);
+        double* mncor3 = (double*)(__state + 720);
+        double* mxcor1 = (double*)(__state + 728);
+        double* mxcor2 = (double*)(__state + 736);
+        double* mxcor3 = (double*)(__state + 744);
+        double* scale = (double*)(__state + 752);
+        double* spaixd = (double*)(__state + 760);
+        double* voxscl = (double*)(__state + 840);
+        double* vrtces = (double*)(__state + 848);
+        int* cells = (int*)(__state + 120000896);
+        int* centid = (int*)(__state + 600000896);
+        int* cgrscl = (int*)(__state + 600000900);
+        int* corsys = (int*)(__state + 600000904);
+        int* dclass = (int*)(__state + 600000908);
+        int* dtype = (int*)(__state + 600000912);
+        int* i = (int*)(__state + 600000916);
+        int* np = (int*)(__state + 600000920);
+        int* nv = (int*)(__state + 600000924);
+        int* nvxptr = (int*)(__state + 600000928);
+        int* nvxtot = (int*)(__state + 600000932);
+        int* plates = (int*)(__state + 600000936);
+        int* plttyp = (int*)(__state + 720000936);
+        int* spaixi = (int*)(__state + 720000940);
+        int* surfid = (int*)(__state + 1090400988);
+        int* trgcor = (int*)(__state + 1090400992);
+        int* trgfin = (int*)(__state + 1090400996);
+        int* vgrext = (int*)(__state + 1090401000);
+        int* makvpm = (int*)(__state + 1090401012);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         if (_SpiceLib.RETURN())
@@ -339,7 +339,7 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 20592 /* "ZZWSEG02" */, 8);
+        _SpiceLib.CHKIN(__text + 20592 /* "ZZWSEG02" */, 8);
 
         //
         // Extract general DSK parameters from the setup file.
@@ -348,7 +348,7 @@ public unsafe partial class MkDskMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -358,10 +358,10 @@ public unsafe partial class MkDskMain
         //
         if ((*dclass < svfcls) || (*dclass > gencls))
         {
-            _SpiceLib.SETMSG(_text + 20608 /* "Data class was #. The only supported values are 1 and 2." */, 56);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, dclass);
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.SETMSG(__text + 20608 /* "Data class was #. The only supported values are 1 and 2." */, 56);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, dclass);
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -371,10 +371,10 @@ public unsafe partial class MkDskMain
         //
         if (*dtype != 2)
         {
-            _SpiceLib.SETMSG(_text + 20672 /* "Segment type must be 2 but actually was #." */, 42);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, dtype);
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.SETMSG(__text + 20672 /* "Segment type must be 2 but actually was #." */, 42);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, dtype);
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -387,7 +387,7 @@ public unsafe partial class MkDskMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -395,7 +395,7 @@ public unsafe partial class MkDskMain
         //
         // Read the plate model input file.
         //
-        _SpiceLib.TOSTDO(_text + 20720 /* "Reading plate model input file..." */, 33);
+        _SpiceLib.TOSTDO(__text + 20720 /* "Reading plate model input file..." */, 33);
 
         if (*plttyp < grid5)
         {
@@ -406,7 +406,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+                _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
                 *i = i_value;
                 return;
             }
@@ -414,22 +414,22 @@ public unsafe partial class MkDskMain
             //
             // Convert vertices to have units of km, if necessary.
             //
-            if ((!_SpiceLib.EQSTR(dunits, 255, _text + 2248 /* "KM" */, 2)) && (!_SpiceLib.EQSTR(dunits, 255, _text + 11856 /* "KILOMETERS" */, 10)))
+            if ((!_SpiceLib.EQSTR(dunits, 255, __text + 2248 /* "KM" */, 2)) && (!_SpiceLib.EQSTR(dunits, 255, __text + 11856 /* "KILOMETERS" */, 10)))
             {
                 //
                 // Let SCALE be the number of km equivalent to one input unit.
                 //
-                _SpiceLib.CONVRT(Arg(&_d1, 1.0), dunits, 255, _text + 2248 /* "KM" */, 2, scale);
+                _SpiceLib.CONVRT(Arg(&__d1, 1.0), dunits, 255, __text + 2248 /* "KM" */, 2, scale);
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+                    _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
                     *i = i_value;
                     return;
                 }
 
-                int _last1 = *nv;
-                for (i_value = 1; i_value <= _last1; i_value += 1)
+                int __last1 = *nv;
+                for (i_value = 1; i_value <= __last1; i_value += 1)
                 {
                     _SpiceLib.VSCLIP(scale, &vrtces[i_value * 3 - 3]);
                 }
@@ -440,7 +440,7 @@ public unsafe partial class MkDskMain
             //
             // The input file contains a height grid.
             //
-            MKGRID(infile, infile_len, plttyp, aunits, 255, dunits, 255, corsys, corpar, Arg(&_i1, maxvrt), Arg(&_i2, maxplt), nv, vrtces, np, plates);
+            MKGRID(infile, infile_len, plttyp, aunits, 255, dunits, 255, corsys, corpar, Arg(&__i1, maxvrt), Arg(&__i2, maxplt), nv, vrtces, np, plates);
 
             //
             // The vertices output from MKGRID always have units of km.
@@ -449,7 +449,7 @@ public unsafe partial class MkDskMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -468,7 +468,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+                _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
                 *i = i_value;
                 return;
             }
@@ -480,9 +480,9 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.TOSTDO(_text + 20760 /* "Could not generate voxel scales. Set voxel scales in setup file." */, 64);
+                _SpiceLib.TOSTDO(__text + 20760 /* "Could not generate voxel scales. Set voxel scales in setup file." */, 64);
 
-                _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+                _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
                 *i = i_value;
                 return;
             }
@@ -491,28 +491,28 @@ public unsafe partial class MkDskMain
         //
         // Generate the spatial index.
         //
-        _SpiceLib.TOSTDO(_text + 20832 /* "Generating Spatial Index..." */, 27);
+        _SpiceLib.TOSTDO(__text + 20832 /* "Generating Spatial Index..." */, 27);
 
-        _SpiceLib.DSKMI2(nv, vrtces, np, plates, voxscl, cgrscl, Arg(&_i1, maxcel), Arg(&_i2, maxvxp), Arg(&_i3, mxnvls), makvpm, Arg(&_i4, spxisz), cells, spaixd, spaixi);
+        _SpiceLib.DSKMI2(nv, vrtces, np, plates, voxscl, cgrscl, Arg(&__i1, maxcel), Arg(&__i2, maxvxp), Arg(&__i3, mxnvls), makvpm, Arg(&__i4, spxisz), cells, spaixd, spaixi);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
 
-        _SpiceLib.MOVEI(&spaixi[0], Arg(&_i1, 3), vgrext);
+        _SpiceLib.MOVEI(&spaixi[0], Arg(&__i1, 3), vgrext);
 
         *nvxtot = vgrext[0] * vgrext[1] * vgrext[2];
 
         if (*nvxtot > maxvox)
         {
-            _SpiceLib.SETMSG(_text + 20864 /* "NVXTOT (#) should be smaller than MAXVOX (#)." */, 45);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nvxtot);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxvox));
-            _SpiceLib.SIGERR(_text + 20912 /* "SPICE(VOXELGRIDTOOBIG)" */, 22);
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.SETMSG(__text + 20864 /* "NVXTOT (#) should be smaller than MAXVOX (#)." */, 45);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nvxtot);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxvox));
+            _SpiceLib.SIGERR(__text + 20912 /* "SPICE(VOXELGRIDTOOBIG)" */, 22);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -521,11 +521,11 @@ public unsafe partial class MkDskMain
 
         if (*nvxptr > maxvox)
         {
-            _SpiceLib.SETMSG(_text + 20936 /* "NVXPTR (#) should be smaller than MAXVXP (#)." */, 45);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nvxptr);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxvxp));
-            _SpiceLib.SIGERR(_text + 20984 /* "SPICE(POINTERSETTOOBIG)" */, 23);
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.SETMSG(__text + 20936 /* "NVXPTR (#) should be smaller than MAXVXP (#)." */, 45);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nvxptr);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxvxp));
+            _SpiceLib.SIGERR(__text + 20984 /* "SPICE(POINTERSETTOOBIG)" */, 23);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -538,16 +538,16 @@ public unsafe partial class MkDskMain
             //
             // Convert input coordinate bounds to radians and km.
             //
-            _SpiceLib.CONVRT(mncor1, aunits, 255, _text + 1368 /* "RADIANS" */, 7, dval);
+            _SpiceLib.CONVRT(mncor1, aunits, 255, __text + 1368 /* "RADIANS" */, 7, dval);
             *mncor1 = *dval;
 
-            _SpiceLib.CONVRT(mxcor1, aunits, 255, _text + 1368 /* "RADIANS" */, 7, dval);
+            _SpiceLib.CONVRT(mxcor1, aunits, 255, __text + 1368 /* "RADIANS" */, 7, dval);
             *mxcor1 = *dval;
 
-            _SpiceLib.CONVRT(mncor2, aunits, 255, _text + 1368 /* "RADIANS" */, 7, dval);
+            _SpiceLib.CONVRT(mncor2, aunits, 255, __text + 1368 /* "RADIANS" */, 7, dval);
             *mncor2 = *dval;
 
-            _SpiceLib.CONVRT(mxcor2, aunits, 255, _text + 1368 /* "RADIANS" */, 7, dval);
+            _SpiceLib.CONVRT(mxcor2, aunits, 255, __text + 1368 /* "RADIANS" */, 7, dval);
             *mxcor2 = *dval;
 
             if (*corsys == pdtsys)
@@ -555,30 +555,30 @@ public unsafe partial class MkDskMain
                 //
                 // Convert equatorial radius to km.
                 //
-                _SpiceLib.CONVRT(&corpar[6], dunits, 255, _text + 2248 /* "KM" */, 2, dval);
+                _SpiceLib.CONVRT(&corpar[6], dunits, 255, __text + 2248 /* "KM" */, 2, dval);
                 corpar[6] = *dval;
             }
         }
         else if (*corsys == recsys)
         {
-            _SpiceLib.CONVRT(mncor1, dunits, 255, _text + 2248 /* "KM" */, 2, dval);
+            _SpiceLib.CONVRT(mncor1, dunits, 255, __text + 2248 /* "KM" */, 2, dval);
             *mncor1 = *dval;
 
-            _SpiceLib.CONVRT(mxcor1, dunits, 255, _text + 2248 /* "KM" */, 2, dval);
+            _SpiceLib.CONVRT(mxcor1, dunits, 255, __text + 2248 /* "KM" */, 2, dval);
             *mxcor1 = *dval;
 
-            _SpiceLib.CONVRT(mncor2, dunits, 255, _text + 2248 /* "KM" */, 2, dval);
+            _SpiceLib.CONVRT(mncor2, dunits, 255, __text + 2248 /* "KM" */, 2, dval);
             *mncor2 = *dval;
 
-            _SpiceLib.CONVRT(mxcor2, dunits, 255, _text + 2248 /* "KM" */, 2, dval);
+            _SpiceLib.CONVRT(mxcor2, dunits, 255, __text + 2248 /* "KM" */, 2, dval);
             *mxcor2 = *dval;
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 21008 /* "Coordinate system # is not supported." */, 37);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, corsys);
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+            _SpiceLib.SETMSG(__text + 21008 /* "Coordinate system # is not supported." */, 37);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, corsys);
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
             *i = i_value;
             return;
         }
@@ -593,7 +593,7 @@ public unsafe partial class MkDskMain
         //
         _SpiceLib.DSKW02(handle, centid, surfid, dclass, frame, 32, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
 
-        _SpiceLib.CHKOUT(_text + 20592 /* "ZZWSEG02" */, 8);
+        _SpiceLib.CHKOUT(__text + 20592 /* "ZZWSEG02" */, 8);
         *i = i_value;
         return;
     }

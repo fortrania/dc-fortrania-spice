@@ -208,15 +208,15 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lt = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* pos = (double*)_locals;
+        double* pos = (double*)__locals;
 
         //
         // Standard SPICE error handling.
@@ -226,22 +226,22 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 206064 /* "ZZGFDIQ" */, 7);
+        _CHKIN_core(__text + 206064 /* "ZZGFDIQ" */, 7);
 
         //
         // Get the position of the target relative to the observer.
         //
-        SPKEZP(targid, et, _text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, obsid, pos, &lt);
+        SPKEZP(targid, et, __text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, obsid, pos, &lt);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 206064 /* "ZZGFDIQ" */, 7);
+            _CHKOUT_core(__text + 206064 /* "ZZGFDIQ" */, 7);
             return;
         }
 
         *dist = VNORM(pos);
 
-        _CHKOUT_core(_text + 206064 /* "ZZGFDIQ" */, 7);
+        _CHKOUT_core(__text + 206064 /* "ZZGFDIQ" */, 7);
         return;
     }
 
@@ -249,14 +249,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFDIQ_scoped(int* targid, double* et, byte* abcorr, int abcorr_len, int* obsid, double* dist)
     {
         // ZZGFDIQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFDIQ_core(targid, et, abcorr, abcorr_len, obsid, dist);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

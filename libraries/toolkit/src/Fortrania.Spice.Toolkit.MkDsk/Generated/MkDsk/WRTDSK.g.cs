@@ -214,22 +214,22 @@ public unsafe partial class MkDskMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 3056;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 3056;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* ifname = _locals;
+        byte* ifname = __locals;
         int dtype = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 20064 /* "WRTDSK" */, 6);
+        _SpiceLib.CHKIN(__text + 20064 /* "WRTDSK" */, 6);
 
         //
         // Use the trailing IFNLEN characters of the DSK file
@@ -241,12 +241,12 @@ public unsafe partial class MkDskMain
         //
         // Open the DSK file for write access.
         //
-        _SpiceLib.DSKOPN(output, output_len, ifname, 60, Arg(&_i1, 10000), handle);
+        _SpiceLib.DSKOPN(output, output_len, ifname, 60, Arg(&__i1, 10000), handle);
 
         //
         // Write comments to the file.
         //
-        ADDCOM(handle, setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, Arg(&_i1, 0));
+        ADDCOM(handle, setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, Arg(&__i1, 0));
 
         //
         // Fetch segment data type.
@@ -262,35 +262,35 @@ public unsafe partial class MkDskMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 20072 /* "Segment type # is not supported." */, 32);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &dtype);
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 20064 /* "WRTDSK" */, 6);
+            _SpiceLib.SETMSG(__text + 20072 /* "Segment type # is not supported." */, 32);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &dtype);
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 20064 /* "WRTDSK" */, 6);
             return;
         }
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 20064 /* "WRTDSK" */, 6);
+            _SpiceLib.CHKOUT(__text + 20064 /* "WRTDSK" */, 6);
             return;
         }
 
         //
         // Close DSK file.
         //
-        _SpiceLib.TOSTDO(_text + 20112 /* "Segregating and closing DSK file..." */, 35);
+        _SpiceLib.TOSTDO(__text + 20112 /* "Segregating and closing DSK file..." */, 35);
 
-        _SpiceLib.DSKCLS(handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(handle, Arg(&__i1, 1));
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 20064 /* "WRTDSK" */, 6);
+            _SpiceLib.CHKOUT(__text + 20064 /* "WRTDSK" */, 6);
             return;
         }
 
-        _SpiceLib.TOSTDO(_text + 20152 /* "DSK file was created." */, 21);
+        _SpiceLib.TOSTDO(__text + 20152 /* "DSK file was created." */, 21);
 
-        _SpiceLib.CHKOUT(_text + 20064 /* "WRTDSK" */, 6);
+        _SpiceLib.CHKOUT(__text + 20064 /* "WRTDSK" */, 6);
         return;
     }
 
@@ -298,14 +298,14 @@ public unsafe partial class MkDskMain
     private void _WRTDSK_scoped(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len, int* handle)
     {
         // WRTDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _WRTDSK_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

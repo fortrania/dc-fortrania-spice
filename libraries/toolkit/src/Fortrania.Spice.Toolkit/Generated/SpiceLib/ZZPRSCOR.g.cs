@@ -33,70 +33,70 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZPRSCOR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(440);
-        byte* corlst = _state + 0;
-        int* lt = (int*)(_state + 200);
-        int* conv = (int*)(_state + 76);
-        int* stl = (int*)(_state + 320);
-        int* geo = (int*)(_state + 140);
-        int* rel = (int*)(_state + 260);
-        int* xmit = (int*)(_state + 380);
-        int* first = (int*)(_state + 136);
-        Assign(corlst, 5, _text + 110080 /* "CN" */, 2);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(440);
+        byte* corlst = __state + 0;
+        int* lt = (int*)(__state + 200);
+        int* conv = (int*)(__state + 76);
+        int* stl = (int*)(__state + 320);
+        int* geo = (int*)(__state + 140);
+        int* rel = (int*)(__state + 260);
+        int* xmit = (int*)(__state + 380);
+        int* first = (int*)(__state + 136);
+        Assign(corlst, 5, __text + 110080 /* "CN" */, 2);
         lt[0] = 1;
         conv[0] = 1;
-        Assign(corlst + 5, 5, _text + 110088 /* "CN+S" */, 4);
+        Assign(corlst + 5, 5, __text + 110088 /* "CN+S" */, 4);
         lt[1] = 1;
         stl[1] = 1;
         conv[1] = 1;
-        Assign(corlst + 10, 5, _text + 110072 /* "LT" */, 2);
+        Assign(corlst + 10, 5, __text + 110072 /* "LT" */, 2);
         lt[2] = 1;
-        Assign(corlst + 15, 5, _text + 55424 /* "LT+S" */, 4);
+        Assign(corlst + 15, 5, __text + 55424 /* "LT+S" */, 4);
         lt[3] = 1;
         stl[3] = 1;
-        Assign(corlst + 20, 5, _text + 54808 /* "NONE" */, 4);
+        Assign(corlst + 20, 5, __text + 54808 /* "NONE" */, 4);
         geo[4] = 1;
-        Assign(corlst + 25, 5, _text + 232656 /* "RL" */, 2);
+        Assign(corlst + 25, 5, __text + 232656 /* "RL" */, 2);
         lt[5] = 1;
         rel[5] = 1;
-        Assign(corlst + 30, 5, _text + 232664 /* "RL+S" */, 4);
+        Assign(corlst + 30, 5, __text + 232664 /* "RL+S" */, 4);
         lt[6] = 1;
         stl[6] = 1;
         rel[6] = 1;
-        Assign(corlst + 35, 5, _text + 136 /* "S" */, 1);
+        Assign(corlst + 35, 5, __text + 136 /* "S" */, 1);
         stl[7] = 1;
-        Assign(corlst + 40, 5, _text + 110112 /* "XCN" */, 3);
+        Assign(corlst + 40, 5, __text + 110112 /* "XCN" */, 3);
         lt[8] = 1;
         conv[8] = 1;
         xmit[8] = 1;
-        Assign(corlst + 45, 5, _text + 110120 /* "XCN+S" */, 5);
+        Assign(corlst + 45, 5, __text + 110120 /* "XCN+S" */, 5);
         lt[9] = 1;
         stl[9] = 1;
         conv[9] = 1;
         xmit[9] = 1;
-        Assign(corlst + 50, 5, _text + 110096 /* "XLT" */, 3);
+        Assign(corlst + 50, 5, __text + 110096 /* "XLT" */, 3);
         lt[10] = 1;
         xmit[10] = 1;
-        Assign(corlst + 55, 5, _text + 110104 /* "XLT+S" */, 5);
+        Assign(corlst + 55, 5, __text + 110104 /* "XLT+S" */, 5);
         lt[11] = 1;
         stl[11] = 1;
         xmit[11] = 1;
-        Assign(corlst + 60, 5, _text + 232672 /* "XRL" */, 3);
+        Assign(corlst + 60, 5, __text + 232672 /* "XRL" */, 3);
         lt[12] = 1;
         xmit[12] = 1;
         rel[12] = 1;
-        Assign(corlst + 65, 5, _text + 232680 /* "XRL+S" */, 5);
+        Assign(corlst + 65, 5, __text + 232680 /* "XRL+S" */, 5);
         lt[13] = 1;
         stl[13] = 1;
         xmit[13] = 1;
         rel[13] = 1;
-        Assign(corlst + 70, 5, _text + 232688 /* "XS" */, 2);
+        Assign(corlst + 70, 5, __text + 232688 /* "XS" */, 2);
         stl[14] = 1;
         xmit[14] = 1;
         first[0] = 1;
-        _state_ZZPRSCOR = _state;
-        return _state;
+        _state_ZZPRSCOR = __state;
+        return __state;
     }
 
     // $Procedure ZZPRSCOR ( Parse aberration correction )
@@ -314,31 +314,31 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nabcor = 15;
-        byte* _state = _state_ZZPRSCOR;
-        if (_state == null)
+        byte* __state = _state_ZZPRSCOR;
+        if (__state == null)
         {
-            _state = _load_ZZPRSCOR();
+            __state = _load_ZZPRSCOR();
         }
-        byte* corlst = _state + 0;
-        int* conv = (int*)(_state + 76);
-        int* first = (int*)(_state + 136);
-        int* geo = (int*)(_state + 140);
-        int* lt = (int*)(_state + 200);
-        int* rel = (int*)(_state + 260);
-        int* stl = (int*)(_state + 320);
-        int* xmit = (int*)(_state + 380);
-        byte* _locals = _region.Start + 139968;
+        byte* corlst = __state + 0;
+        int* conv = (int*)(__state + 76);
+        int* first = (int*)(__state + 136);
+        int* geo = (int*)(__state + 140);
+        int* lt = (int*)(__state + 200);
+        int* rel = (int*)(__state + 260);
+        int* stl = (int*)(__state + 320);
+        int* xmit = (int*)(__state + 380);
+        byte* __locals = _region.Start + 139968;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* tmpcor = _locals + 60;
+        byte* tmpcor = __locals + 60;
         int loc = 0;
-        int* ordvec = (int*)_locals;
-        int _i1 = 0;
+        int* ordvec = (int*)__locals;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         if (RETURN())
@@ -357,20 +357,20 @@ public unsafe partial class SpiceLib
             //
             // Find the sorted order of the aberration correction strings.
             //
-            ORDERC(corlst, 5, Arg(&_i1, nabcor), ordvec);
+            ORDERC(corlst, 5, Arg(&__i1, nabcor), ordvec);
 
             //
             // Put the aberration correction strings and the associated
             // arrays into increasing order.
             //
-            _REORDC_core(ordvec, Arg(&_i1, nabcor), corlst, 5);
+            _REORDC_core(ordvec, Arg(&__i1, nabcor), corlst, 5);
 
-            REORDL(ordvec, Arg(&_i1, nabcor), geo);
-            REORDL(ordvec, Arg(&_i1, nabcor), lt);
-            REORDL(ordvec, Arg(&_i1, nabcor), stl);
-            REORDL(ordvec, Arg(&_i1, nabcor), conv);
-            REORDL(ordvec, Arg(&_i1, nabcor), xmit);
-            REORDL(ordvec, Arg(&_i1, nabcor), rel);
+            REORDL(ordvec, Arg(&__i1, nabcor), geo);
+            REORDL(ordvec, Arg(&__i1, nabcor), lt);
+            REORDL(ordvec, Arg(&__i1, nabcor), stl);
+            REORDL(ordvec, Arg(&__i1, nabcor), conv);
+            REORDL(ordvec, Arg(&__i1, nabcor), xmit);
+            REORDL(ordvec, Arg(&__i1, nabcor), rel);
 
             first_value = 0;
         }
@@ -379,20 +379,20 @@ public unsafe partial class SpiceLib
         // Obtain a blank-free, upper-case copy of the aberration
         // correction string.
         //
-        LJUCRS(Arg(&_i1, 0), abcorr, abcorr_len, tmpcor, 5);
+        LJUCRS(Arg(&__i1, 0), abcorr, abcorr_len, tmpcor, 5);
 
         //
         // Search the list for the aberration correction string.
         //
-        loc = BSRCHC(tmpcor, 5, Arg(&_i1, nabcor), corlst, 5);
+        loc = BSRCHC(tmpcor, 5, Arg(&__i1, nabcor), corlst, 5);
 
         if (loc == 0)
         {
-            _CHKIN_core(_text + 232696 /* "ZZPRSCOR" */, 8);
-            SETMSG(_text + 232712 /* "Aberration correction specification # is not recognized." */, 56);
-            _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            _CHKOUT_core(_text + 232696 /* "ZZPRSCOR" */, 8);
+            _CHKIN_core(__text + 232696 /* "ZZPRSCOR" */, 8);
+            SETMSG(__text + 232712 /* "Aberration correction specification # is not recognized." */, 56);
+            _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            _CHKOUT_core(__text + 232696 /* "ZZPRSCOR" */, 8);
             *first = first_value;
             return;
         }
@@ -415,14 +415,14 @@ public unsafe partial class SpiceLib
     private void _ZZPRSCOR_scoped(byte* abcorr, int abcorr_len, int* attblk)
     {
         // ZZPRSCOR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPRSCOR_core(abcorr, abcorr_len, attblk);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

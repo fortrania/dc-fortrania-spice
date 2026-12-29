@@ -33,21 +33,21 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PGR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1536);
-        byte* body = _state + 0;
-        double* rectan = (double*)(_state + 672);
-        double* xlon = (double*)(_state + 1392);
-        double* xalt = (double*)(_state + 1104);
-        double* xlat = (double*)(_state + 1248);
-        byte* spcial = _state + 576;
-        for (var _k = 0; _k < 9; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1536);
+        byte* body = __state + 0;
+        double* rectan = (double*)(__state + 672);
+        double* xlon = (double*)(__state + 1392);
+        double* xalt = (double*)(__state + 1104);
+        double* xlat = (double*)(__state + 1248);
+        byte* spcial = __state + 576;
+        for (var __k = 0; __k < 9; __k++)
         {
-            Assign(body + _k * 32, 32, _text + 5064 /* "EARTH" */, 5);
+            Assign(body + __k * 32, 32, __text + 5064 /* "EARTH" */, 5);
         }
-        for (var _k = 9; _k < 18; _k++)
+        for (var __k = 9; __k < 18; __k++)
         {
-            Assign(body + _k * 32, 32, _text + 5176 /* "MARS" */, 4);
+            Assign(body + __k * 32, 32, __text + 5176 /* "MARS" */, 4);
         }
         rectan[0] = 6378.14;
         rectan[3] = -6378.14;
@@ -87,11 +87,11 @@ public unsafe partial class TSpiceMain
         xlat[16] = -90.0;
         xlat[17] = 90.0;
         xalt[17] = -3375.0;
-        Assign(spcial, 32, _text + 5064 /* "EARTH" */, 5);
-        Assign(spcial + 32, 32, _text + 5056 /* "MOON" */, 4);
-        Assign(spcial + 64, 32, _text + 138264 /* "SUN" */, 3);
-        _state_F_PGR = _state;
-        return _state;
+        Assign(spcial, 32, __text + 5064 /* "EARTH" */, 5);
+        Assign(spcial + 32, 32, __text + 5056 /* "MOON" */, 4);
+        Assign(spcial + 64, 32, __text + 138264 /* "SUN" */, 3);
+        _state_F_PGR = __state;
+        return __state;
     }
 
     // $Procedure      F_PGR ( Planetographic coordinate tests )
@@ -237,85 +237,85 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncase = 18;
         const double vtight = 1E-14;
         const double tight = 1E-11;
         const int nspec = 3;
-        byte* _state = _state_F_PGR;
-        if (_state == null)
+        byte* __state = _state_F_PGR;
+        if (__state == null)
         {
-            _state = _load_F_PGR();
+            __state = _load_F_PGR();
         }
-        byte* body = _state + 0;
-        byte* spcial = _state + 576;
-        double* rectan = (double*)(_state + 672);
-        double* xalt = (double*)(_state + 1104);
-        double* xlat = (double*)(_state + 1248);
-        double* xlon = (double*)(_state + 1392);
-        byte* _locals = _region.Start + 1024;
+        byte* body = __state + 0;
+        byte* spcial = __state + 576;
+        double* rectan = (double*)(__state + 672);
+        double* xalt = (double*)(__state + 1104);
+        double* xlat = (double*)(__state + 1248);
+        double* xlon = (double*)(__state + 1392);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* title = _locals + 240;
+        byte* title = __locals + 240;
         double alt = 0;
-        double* coeffs = (double*)_locals;
+        double* coeffs = (double*)__locals;
         double f = 0;
         double galt = 0;
         double glat = 0;
         double glon = 0;
-        double* jac2 = (double*)(_locals + 24);
-        double* jacobi = (double*)(_locals + 96);
+        double* jac2 = (double*)(__locals + 24);
+        double* jacobi = (double*)(__locals + 96);
         double lat = 0;
         double lon = 0;
-        double* radii = (double*)(_locals + 168);
+        double* radii = (double*)(__locals + 168);
         double re = 0;
-        double* rec = (double*)(_locals + 192);
+        double* rec = (double*)(__locals + 192);
         double rp = 0;
-        double* xrec = (double*)(_locals + 216);
+        double* xrec = (double*)(__locals + 216);
         double xtemp = 0;
         int i = 0;
         int j = 0;
         int n = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 270304 /* "F_PGR" */, 5);
+        _TestUtil.TOPEN(__text + 270304 /* "F_PGR" */, 5);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 11728 /* "Setup:  create full text PCK file." */, 34);
+        _TestUtil.TCASE(__text + 11728 /* "Setup:  create full text PCK file." */, 34);
 
         //
         // Create, load, and delete a PCK kernel.
         //
-        _TestUtil.TSTPCK(_text + 270312 /* PCK = "f_recpgr.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 270312 /* PCK = "f_recpgr.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Loop through the canned cases.
         //
         for (i = 1; i <= ncase; i += 1)
         {
-            Assign(title, 80, _text + 270328 /* "Canned case #; BODY = #." */, 24);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &i, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, body + (i - 1) * 32, 32, title, 80);
+            Assign(title, 80, __text + 270328 /* "Canned case #; BODY = #." */, 24);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &i, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, body + (i - 1) * 32, 32, title, 80);
 
             //
             // --- Case: ------------------------------------------------------
             //
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.BODVRD(body + (i - 1) * 32, 32, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
+            _SpiceLib.BODVRD(body + (i - 1) * 32, 32, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
 
             re = radii[0];
             rp = radii[2];
@@ -326,20 +326,20 @@ public unsafe partial class TSpiceMain
             // Test RECPGR.
             //
             _SpiceLib.RECPGR(body + (i - 1) * 32, 32, &rectan[i * 3 - 3], &re, &f, &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             lon = _SpiceLib.DPR() * lon;
             lat = _SpiceLib.DPR() * lat;
 
-            _TestUtil._CHCKSD_core(_text + 102240 /* "LON" */, 3, &lon, _text + 3432 /* "~" */, 1, &xlon[i - 1], Arg(&_d1, vtight), ok);
-            _TestUtil._CHCKSD_core(_text + 270360 /* "LAT" */, 3, &lat, _text + 3432 /* "~" */, 1, &xlat[i - 1], Arg(&_d1, vtight), ok);
-            _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, &xalt[i - 1], Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 102240 /* "LON" */, 3, &lon, __text + 3432 /* "~" */, 1, &xlon[i - 1], Arg(&__d1, vtight), ok);
+            _TestUtil._CHCKSD_core(__text + 270360 /* "LAT" */, 3, &lat, __text + 3432 /* "~" */, 1, &xlat[i - 1], Arg(&__d1, vtight), ok);
+            _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, &xalt[i - 1], Arg(&__d1, tight), ok);
 
             //
             // Test PGRREC.
             //
-            _SpiceLib.PGRREC(body + (i - 1) * 32, 32, Arg(&_d1, _SpiceLib.RPD() * xlon[i - 1]), Arg(&_d2, _SpiceLib.RPD() * xlat[i - 1]), &xalt[i - 1], &re, &f, rec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.PGRREC(body + (i - 1) * 32, 32, Arg(&__d1, _SpiceLib.RPD() * xlon[i - 1]), Arg(&__d2, _SpiceLib.RPD() * xlat[i - 1]), &xalt[i - 1], &re, &f, rec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Test the vector relative error if the test point is not
@@ -347,14 +347,14 @@ public unsafe partial class TSpiceMain
             //
             if (!_SpiceLib.VZERO(&rectan[i * 3 - 3]))
             {
-                _TestUtil._CHCKAD_core(_text + 3576 /* "REC" */, 3, rec, _text + 3584 /* "~~/" */, 3, &rectan[i * 3 - 3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 3576 /* "REC" */, 3, rec, __text + 3584 /* "~~/" */, 3, &rectan[i * 3 - 3], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             }
             else
             {
                 //
                 // Check component-wise differences.
                 //
-                _TestUtil._CHCKAD_core(_text + 3576 /* "REC" */, 3, rec, _text + 3432 /* "~" */, 1, &rectan[i * 3 - 3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 3576 /* "REC" */, 3, rec, __text + 3432 /* "~" */, 1, &rectan[i * 3 - 3], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             }
         }
 
@@ -364,12 +364,12 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270368 /* "Test non-axis case against RECGEO for oblate body." */, 50);
+        _TestUtil.TCASE(__text + 270368 /* "Test non-axis case against RECGEO for oblate body." */, 50);
 
-        _SpiceLib.VPACK(Arg(&_d1, 100000.0), Arg(&_d2, 100000.0), Arg(&_d3, 100000.0), xrec);
+        _SpiceLib.VPACK(Arg(&__d1, 100000.0), Arg(&__d2, 100000.0), Arg(&__d3, 100000.0), xrec);
 
-        _SpiceLib.BODVRD(_text + 136856 /* "Mars" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 136856 /* "Mars" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         re = radii[0];
         rp = radii[2];
@@ -379,11 +379,11 @@ public unsafe partial class TSpiceMain
         //
         // Test RECPGR.
         //
-        _SpiceLib.RECPGR(_text + 5176 /* "MARS" */, 4, xrec, &re, &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.RECPGR(__text + 5176 /* "MARS" */, 4, xrec, &re, &f, &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECGEO(xrec, &re, &f, &glon, &glat, &galt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Mars is prograde, so flip the sign of the longitude.
@@ -395,117 +395,117 @@ public unsafe partial class TSpiceMain
             glon = glon + _SpiceLib.TWOPI();
         }
 
-        _TestUtil._CHCKSD_core(_text + 102240 /* "LON" */, 3, &lon, _text + 3432 /* "~" */, 1, &glon, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 270360 /* "LAT" */, 3, &lat, _text + 3432 /* "~" */, 1, &glat, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, &galt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 102240 /* "LON" */, 3, &lon, __text + 3432 /* "~" */, 1, &glon, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 270360 /* "LAT" */, 3, &lat, __text + 3432 /* "~" */, 1, &glat, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, &galt, Arg(&__d1, tight), ok);
 
         //
         // Now test PGRREC.
         //
-        _SpiceLib.PGRREC(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, rec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PGRREC(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, rec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 3576 /* "REC" */, 3, rec, _text + 3584 /* "~~/" */, 3, xrec, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(__text + 3576 /* "REC" */, 3, rec, __text + 3584 /* "~~/" */, 3, xrec, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270424 /* "Repeat previous test with Mars longitude set to positive east." */, 62);
+        _TestUtil.TCASE(__text + 270424 /* "Repeat previous test with Mars longitude set to positive east." */, 62);
 
-        _SpiceLib.PCPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 270520 /* "EAST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test RECPGR.
         //
-        _SpiceLib.RECPGR(_text + 5176 /* "MARS" */, 4, xrec, &re, &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.RECPGR(__text + 5176 /* "MARS" */, 4, xrec, &re, &f, &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECGEO(xrec, &re, &f, &glon, &glat, &galt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         if (glon < 0.0)
         {
             glon = glon + _SpiceLib.TWOPI();
         }
 
-        _TestUtil._CHCKSD_core(_text + 102240 /* "LON" */, 3, &lon, _text + 3432 /* "~" */, 1, &glon, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 270360 /* "LAT" */, 3, &lat, _text + 3432 /* "~" */, 1, &glat, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, &galt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 102240 /* "LON" */, 3, &lon, __text + 3432 /* "~" */, 1, &glon, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 270360 /* "LAT" */, 3, &lat, __text + 3432 /* "~" */, 1, &glat, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, &galt, Arg(&__d1, tight), ok);
 
         //
         // Now test PGRREC.
         //
-        _SpiceLib.PGRREC(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, rec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PGRREC(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, rec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 3576 /* "REC" */, 3, rec, _text + 3584 /* "~~/" */, 3, xrec, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(__text + 3576 /* "REC" */, 3, rec, __text + 3584 /* "~~/" */, 3, xrec, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
 
         //
         // Clear the override value from the pool.
         //
-        _SpiceLib.DVPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270528 /* "Repeat previous test with Mars PM values absent from the kernel pool." */, 69);
+        _TestUtil.TCASE(__text + 270528 /* "Repeat previous test with Mars PM values absent from the kernel pool." */, 69);
 
         //
         // Capture the correct values before starting.
         //
-        _SpiceLib.BODVRD(_text + 136856 /* "Mars" */, 4, _text + 251712 /* "PM" */, 2, Arg(&_i1, 3), &n, coeffs);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 136856 /* "Mars" */, 4, __text + 251712 /* "PM" */, 2, Arg(&__i1, 3), &n, coeffs);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DVPOOL(_text + 251720 /* "BODY499_PM" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 251720 /* "BODY499_PM" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 270520 /* "EAST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test RECPGR.
         //
-        _SpiceLib.RECPGR(_text + 5176 /* "MARS" */, 4, xrec, &re, &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.RECPGR(__text + 5176 /* "MARS" */, 4, xrec, &re, &f, &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.RECGEO(xrec, &re, &f, &glon, &glat, &galt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         if (glon < 0.0)
         {
             glon = glon + _SpiceLib.TWOPI();
         }
 
-        _TestUtil._CHCKSD_core(_text + 102240 /* "LON" */, 3, &lon, _text + 3432 /* "~" */, 1, &glon, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 270360 /* "LAT" */, 3, &lat, _text + 3432 /* "~" */, 1, &glat, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, &galt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 102240 /* "LON" */, 3, &lon, __text + 3432 /* "~" */, 1, &glon, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 270360 /* "LAT" */, 3, &lat, __text + 3432 /* "~" */, 1, &glat, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, &galt, Arg(&__d1, tight), ok);
 
         //
         // Now test PGRREC.
         //
-        _SpiceLib.PGRREC(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, rec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PGRREC(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, rec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 3576 /* "REC" */, 3, rec, _text + 3584 /* "~~/" */, 3, xrec, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(__text + 3576 /* "REC" */, 3, rec, __text + 3584 /* "~~/" */, 3, xrec, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
 
         //
         // Clear the override value from the pool.
         //
-        _SpiceLib.DVPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Restore the Mars PM coefficients.
         //
-        _SpiceLib.PDPOOL(_text + 251720 /* "BODY499_PM" */, 10, Arg(&_i1, 3), coeffs);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 251720 /* "BODY499_PM" */, 10, Arg(&__i1, 3), coeffs);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270600 /* "Check longitude sense for earth, moon, and sun." */, 47);
+        _TestUtil.TCASE(__text + 270600 /* "Check longitude sense for earth, moon, and sun." */, 47);
 
         for (i = 1; i <= nspec; i += 1)
         {
@@ -513,42 +513,42 @@ public unsafe partial class TSpiceMain
             // Test RECPGR.
             //
             _SpiceLib.RECPGR(spcial + (i - 1) * 32, 32, xrec, &re, &f, &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.RECGEO(xrec, &re, &f, &glon, &glat, &galt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (glon < 0.0)
             {
                 glon = glon + _SpiceLib.TWOPI();
             }
 
-            _TestUtil._CHCKSD_core(_text + 102240 /* "LON" */, 3, &lon, _text + 3432 /* "~" */, 1, &glon, Arg(&_d1, vtight), ok);
-            _TestUtil._CHCKSD_core(_text + 270360 /* "LAT" */, 3, &lat, _text + 3432 /* "~" */, 1, &glat, Arg(&_d1, vtight), ok);
-            _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, &galt, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 102240 /* "LON" */, 3, &lon, __text + 3432 /* "~" */, 1, &glon, Arg(&__d1, vtight), ok);
+            _TestUtil._CHCKSD_core(__text + 270360 /* "LAT" */, 3, &lat, __text + 3432 /* "~" */, 1, &glat, Arg(&__d1, vtight), ok);
+            _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, &galt, Arg(&__d1, tight), ok);
 
             //
             // Now test PGRREC.
             //
             _SpiceLib.PGRREC(spcial + (i - 1) * 32, 32, &lon, &lat, &alt, &re, &f, rec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 3576 /* "REC" */, 3, rec, _text + 3584 /* "~~/" */, 3, xrec, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(__text + 3576 /* "REC" */, 3, rec, __text + 3584 /* "~~/" */, 3, xrec, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270648 /* "Repeat tests with longitudes set to positive west." */, 50);
+        _TestUtil.TCASE(__text + 270648 /* "Repeat tests with longitudes set to positive west." */, 50);
 
-        _SpiceLib.PCPOOL(_text + 270704 /* "BODY399_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270704 /* "BODY399_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 270736 /* "WEST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCPOOL(_text + 270744 /* "BODY301_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270744 /* "BODY301_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 270736 /* "WEST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCPOOL(_text + 270776 /* "BODY10_PGR_POSITIVE_LON" */, 23, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270776 /* "BODY10_PGR_POSITIVE_LON" */, 23, Arg(&__i1, 1), __text + 270736 /* "WEST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (i = 1; i <= nspec; i += 1)
         {
@@ -556,10 +556,10 @@ public unsafe partial class TSpiceMain
             // Test RECPGR.
             //
             _SpiceLib.RECPGR(spcial + (i - 1) * 32, 32, xrec, &re, &f, &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.RECGEO(xrec, &re, &f, &glon, &glat, &galt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             glon = -glon;
 
@@ -568,27 +568,27 @@ public unsafe partial class TSpiceMain
                 glon = glon + _SpiceLib.TWOPI();
             }
 
-            _TestUtil._CHCKSD_core(_text + 102240 /* "LON" */, 3, &lon, _text + 3432 /* "~" */, 1, &glon, Arg(&_d1, vtight), ok);
-            _TestUtil._CHCKSD_core(_text + 270360 /* "LAT" */, 3, &lat, _text + 3432 /* "~" */, 1, &glat, Arg(&_d1, vtight), ok);
-            _TestUtil._CHCKSD_core(_text + 257888 /* "ALT" */, 3, &alt, _text + 3432 /* "~" */, 1, &galt, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 102240 /* "LON" */, 3, &lon, __text + 3432 /* "~" */, 1, &glon, Arg(&__d1, vtight), ok);
+            _TestUtil._CHCKSD_core(__text + 270360 /* "LAT" */, 3, &lat, __text + 3432 /* "~" */, 1, &glat, Arg(&__d1, vtight), ok);
+            _TestUtil._CHCKSD_core(__text + 257888 /* "ALT" */, 3, &alt, __text + 3432 /* "~" */, 1, &galt, Arg(&__d1, tight), ok);
 
             //
             // Now test PGRREC.
             //
             _SpiceLib.PGRREC(spcial + (i - 1) * 32, 32, &lon, &lat, &alt, &re, &f, rec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 3576 /* "REC" */, 3, rec, _text + 3584 /* "~~/" */, 3, xrec, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(__text + 3576 /* "REC" */, 3, rec, __text + 3584 /* "~~/" */, 3, xrec, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
         }
 
-        _SpiceLib.DVPOOL(_text + 270704 /* "BODY399_PGR_POSITIVE_LON" */, 24);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 270704 /* "BODY399_PGR_POSITIVE_LON" */, 24);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DVPOOL(_text + 270744 /* "BODY301_PGR_POSITIVE_LON" */, 24);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 270744 /* "BODY301_PGR_POSITIVE_LON" */, 24);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DVPOOL(_text + 270776 /* "BODY10_PGR_POSITIVE_LON" */, 23);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 270776 /* "BODY10_PGR_POSITIVE_LON" */, 23);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         //     Error cases.
@@ -596,130 +596,130 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270800 /* "Error case: equatorial radius is zero." */, 38);
+        _TestUtil.TCASE(__text + 270800 /* "Error case: equatorial radius is zero." */, 38);
 
         //
         // Capture the correct values before starting.
         //
-        _SpiceLib.BODVRD(_text + 6032 /* "Earth" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 6032 /* "Earth" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         re = radii[0];
         rp = radii[2];
 
         f = (re - rp) / re;
 
-        _SpiceLib.RECPGR(_text + 5064 /* "EARTH" */, 5, &rectan[0], Arg(&_d1, 0.0), &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.RECPGR(__text + 5064 /* "EARTH" */, 5, &rectan[0], Arg(&__d1, 0.0), &f, &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.PGRREC(_text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, Arg(&_d1, 0.0), &f, &rectan[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.PGRREC(__text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, Arg(&__d1, 0.0), &f, &rectan[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270840 /* "Error case: flattening factor is 1." */, 35);
+        _TestUtil.TCASE(__text + 270840 /* "Error case: flattening factor is 1." */, 35);
 
-        _SpiceLib.RECPGR(_text + 5064 /* "EARTH" */, 5, &rectan[0], &re, Arg(&_d1, 1.0), &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.RECPGR(__text + 5064 /* "EARTH" */, 5, &rectan[0], &re, Arg(&__d1, 1.0), &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.PGRREC(_text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&_d1, 1.0), &rectan[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.PGRREC(__text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&__d1, 1.0), &rectan[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270880 /* "Error case: flattening factor is > 1." */, 37);
+        _TestUtil.TCASE(__text + 270880 /* "Error case: flattening factor is > 1." */, 37);
 
-        _SpiceLib.RECPGR(_text + 5064 /* "EARTH" */, 5, &rectan[0], &re, Arg(&_d1, 2.0), &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.RECPGR(__text + 5064 /* "EARTH" */, 5, &rectan[0], &re, Arg(&__d1, 2.0), &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.PGRREC(_text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&_d1, 2.0), &rectan[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.PGRREC(__text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&__d1, 2.0), &rectan[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270920 /* "Error case: no Mars PM terms in pool." */, 37);
+        _TestUtil.TCASE(__text + 270920 /* "Error case: no Mars PM terms in pool." */, 37);
 
         //
         // Capture the correct values before starting.
         //
-        _SpiceLib.BODVRD(_text + 136856 /* "Mars" */, 4, _text + 251712 /* "PM" */, 2, Arg(&_i1, 3), &n, coeffs);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 136856 /* "Mars" */, 4, __text + 251712 /* "PM" */, 2, Arg(&__i1, 3), &n, coeffs);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Delete Mars' PM coefficients from the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 251720 /* "BODY499_PM" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 251720 /* "BODY499_PM" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.RECPGR(_text + 5176 /* "MARS" */, 4, &rectan[0], &re, &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.RECPGR(__text + 5176 /* "MARS" */, 4, &rectan[0], &re, &f, &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.PGRREC(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, &rectan[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.PGRREC(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, &rectan[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270984 /* "Error case: no rate term for Mars PM." */, 37);
+        _TestUtil.TCASE(__text + 270984 /* "Error case: no rate term for Mars PM." */, 37);
 
         //
         // Overwrite Mars' PM coefficients in the kernel pool.
         //
-        _SpiceLib.PDPOOL(_text + 251720 /* "BODY499_PM" */, 10, Arg(&_i1, 1), Arg(&_d1, 0.0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 251720 /* "BODY499_PM" */, 10, Arg(&__i1, 1), Arg(&__d1, 0.0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.RECPGR(_text + 5176 /* "MARS" */, 4, &rectan[0], &re, &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.RECPGR(__text + 5176 /* "MARS" */, 4, &rectan[0], &re, &f, &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.PGRREC(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, &rectan[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.PGRREC(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, &rectan[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         //
         // Restore the good PM coefficients.
         //
-        _SpiceLib.PDPOOL(_text + 251720 /* "BODY499_PM" */, 10, Arg(&_i1, 3), coeffs);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 251720 /* "BODY499_PM" */, 10, Arg(&__i1, 3), coeffs);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 271024 /* "Error case: invalid override spec." */, 34);
+        _TestUtil.TCASE(__text + 271024 /* "Error case: invalid override spec." */, 34);
 
-        _SpiceLib.PCPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 271064 /* "EST" */, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 271064 /* "EST" */, 3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.RECPGR(_text + 5176 /* "MARS" */, 4, &rectan[0], &re, &f, &lon, &lat, &alt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.RECPGR(__text + 5176 /* "MARS" */, 4, &rectan[0], &re, &f, &lon, &lat, &alt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.PGRREC(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, &rectan[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.PGRREC(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, &rectan[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.DVPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // *****************************************************************
         // *****************************************************************
@@ -734,17 +734,17 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= ncase; i += 1)
         {
-            Assign(title, 80, _text + 271072 /* "Canned DPGRDR case #; BODY = #." */, 31);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &i, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, body + (i - 1) * 32, 32, title, 80);
+            Assign(title, 80, __text + 271072 /* "Canned DPGRDR case #; BODY = #." */, 31);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &i, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, body + (i - 1) * 32, 32, title, 80);
 
             //
             // --- Case: ------------------------------------------------------
             //
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.BODVRD(body + (i - 1) * 32, 32, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.BODVRD(body + (i - 1) * 32, 32, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             re = radii[0];
             rp = radii[2];
@@ -753,9 +753,9 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.DRDPGR(body + (i - 1) * 32, 32, &xlon[i - 1], &xlat[i - 1], &xalt[i - 1], &re, &f, jacobi);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            if (_SpiceLib.EQSTR(body + (i - 1) * 32, 32, _text + 136856 /* "Mars" */, 4))
+            if (_SpiceLib.EQSTR(body + (i - 1) * 32, 32, __text + 136856 /* "Mars" */, 4))
             {
                 xtemp = -xlon[i - 1];
             }
@@ -765,13 +765,13 @@ public unsafe partial class TSpiceMain
             }
 
             _SpiceLib.DRDGEO(&xtemp, &xlat[i - 1], &xalt[i - 1], &re, &f, jac2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // For comparison, negate the partials w.r.t. geodetic longitude
             // for Mars.
             //
-            if (_SpiceLib.EQSTR(body + (i - 1) * 32, 32, _text + 136856 /* "Mars" */, 4))
+            if (_SpiceLib.EQSTR(body + (i - 1) * 32, 32, __text + 136856 /* "Mars" */, 4))
             {
                 for (j = 1; j <= 3; j += 1)
                 {
@@ -779,7 +779,7 @@ public unsafe partial class TSpiceMain
                 }
             }
 
-            _TestUtil._CHCKAD_core(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
         }
 
         //
@@ -787,17 +787,17 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= ncase; i += 1)
         {
-            Assign(title, 80, _text + 271104 /* "Canned DRDPGR case #; BODY = #." */, 31);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &i, title, 80);
-            _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, body + (i - 1) * 32, 32, title, 80);
+            Assign(title, 80, __text + 271104 /* "Canned DRDPGR case #; BODY = #." */, 31);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &i, title, 80);
+            _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, body + (i - 1) * 32, 32, title, 80);
 
             //
             // --- Case: ------------------------------------------------------
             //
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.BODVRD(body + (i - 1) * 32, 32, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.BODVRD(body + (i - 1) * 32, 32, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             re = radii[0];
             rp = radii[2];
@@ -806,22 +806,22 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.DPGRDR(body + (i - 1) * 32, 32, &rectan[i * 3 - 3], &rectan[i * 3 - 2], &rectan[i * 3 - 1], &re, &f, jacobi);
 
-            if (_SpiceLib.VZEROG(&rectan[i * 3 - 3], Arg(&_i1, 2)))
+            if (_SpiceLib.VZEROG(&rectan[i * 3 - 3], Arg(&__i1, 2)))
             {
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
             }
             else
             {
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.DGEODR(&rectan[i * 3 - 3], &rectan[i * 3 - 2], &rectan[i * 3 - 1], &re, &f, jac2);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // For comparison, negate the gradient of geodetic longitude
                 // for Mars.
 
-                if (_SpiceLib.EQSTR(body + (i - 1) * 32, 32, _text + 136856 /* "Mars" */, 4))
+                if (_SpiceLib.EQSTR(body + (i - 1) * 32, 32, __text + 136856 /* "Mars" */, 4))
                 {
                     for (j = 1; j <= 3; j += 1)
                     {
@@ -829,16 +829,16 @@ public unsafe partial class TSpiceMain
                     }
                 }
 
-                _TestUtil._CHCKAD_core(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270600 /* "Check longitude sense for earth, moon, and sun." */, 47);
+        _TestUtil.TCASE(__text + 270600 /* "Check longitude sense for earth, moon, and sun." */, 47);
 
-        _SpiceLib.VPACK(Arg(&_d1, 100000.0), Arg(&_d2, 100000.0), Arg(&_d3, 100000.0), xrec);
+        _SpiceLib.VPACK(Arg(&__d1, 100000.0), Arg(&__d2, 100000.0), Arg(&__d3, 100000.0), xrec);
 
         for (i = 1; i <= nspec; i += 1)
         {
@@ -846,38 +846,38 @@ public unsafe partial class TSpiceMain
             // Test DPGRDR.
             //
             _SpiceLib.DPGRDR(spcial + (i - 1) * 32, 32, &xrec[0], &xrec[1], &xrec[2], &re, &f, jacobi);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.DGEODR(&xrec[0], &xrec[1], &xrec[2], &re, &f, jac2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
             //
             // Now test DRDPGR.
             //
             _SpiceLib.DRDPGR(spcial + (i - 1) * 32, 32, &lon, &lat, &alt, &re, &f, jacobi);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.DRDGEO(&lon, &lat, &alt, &re, &f, jac2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270648 /* "Repeat tests with longitudes set to positive west." */, 50);
+        _TestUtil.TCASE(__text + 270648 /* "Repeat tests with longitudes set to positive west." */, 50);
 
-        _SpiceLib.PCPOOL(_text + 270704 /* "BODY399_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270704 /* "BODY399_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 270736 /* "WEST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCPOOL(_text + 270744 /* "BODY301_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270744 /* "BODY301_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 270736 /* "WEST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCPOOL(_text + 270776 /* "BODY10_PGR_POSITIVE_LON" */, 23, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270776 /* "BODY10_PGR_POSITIVE_LON" */, 23, Arg(&__i1, 1), __text + 270736 /* "WEST" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (i = 1; i <= nspec; i += 1)
         {
@@ -885,10 +885,10 @@ public unsafe partial class TSpiceMain
             // Test DPGRDR.
             //
             _SpiceLib.DPGRDR(spcial + (i - 1) * 32, 32, &xrec[0], &xrec[1], &xrec[2], &re, &f, jacobi);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.DGEODR(&xrec[0], &xrec[1], &xrec[2], &re, &f, jac2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Negate the gradient of geodetic longitude.
@@ -898,16 +898,16 @@ public unsafe partial class TSpiceMain
                 jac2[j * 3 - 3] = -jac2[j * 3 - 3];
             }
 
-            _TestUtil._CHCKAD_core(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
             //
             // Now test DRDPGR.
             //
             _SpiceLib.DRDPGR(spcial + (i - 1) * 32, 32, &lon, &lat, &alt, &re, &f, jacobi);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.DRDGEO(&lon, &lat, &alt, &re, &f, jac2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Negate all partials with respect to geodetic longitude.
@@ -917,7 +917,7 @@ public unsafe partial class TSpiceMain
                 jac2[j - 1] = -jac2[j - 1];
             }
 
-            _TestUtil._CHCKAD_core(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
         }
 
         //
@@ -926,130 +926,130 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270800 /* "Error case: equatorial radius is zero." */, 38);
+        _TestUtil.TCASE(__text + 270800 /* "Error case: equatorial radius is zero." */, 38);
 
         //
         // Capture the correct values before starting.
         //
-        _SpiceLib.BODVRD(_text + 6032 /* "Earth" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 6032 /* "Earth" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         re = radii[0];
         rp = radii[2];
 
         f = (re - rp) / re;
 
-        _SpiceLib.DPGRDR(_text + 5064 /* "EARTH" */, 5, &rectan[0], &rectan[1], &rectan[2], Arg(&_d1, 0.0), &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DPGRDR(__text + 5064 /* "EARTH" */, 5, &rectan[0], &rectan[1], &rectan[2], Arg(&__d1, 0.0), &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.DRDPGR(_text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, Arg(&_d1, 0.0), &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DRDPGR(__text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, Arg(&__d1, 0.0), &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270840 /* "Error case: flattening factor is 1." */, 35);
+        _TestUtil.TCASE(__text + 270840 /* "Error case: flattening factor is 1." */, 35);
 
-        _SpiceLib.DPGRDR(_text + 5064 /* "EARTH" */, 5, &rectan[0], &rectan[1], &rectan[2], &re, Arg(&_d1, 1.0), jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DPGRDR(__text + 5064 /* "EARTH" */, 5, &rectan[0], &rectan[1], &rectan[2], &re, Arg(&__d1, 1.0), jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.DRDPGR(_text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&_d1, 1.0), jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DRDPGR(__text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&__d1, 1.0), jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270880 /* "Error case: flattening factor is > 1." */, 37);
+        _TestUtil.TCASE(__text + 270880 /* "Error case: flattening factor is > 1." */, 37);
 
-        _SpiceLib.DPGRDR(_text + 5064 /* "EARTH" */, 5, &rectan[0], &rectan[1], &rectan[2], &re, Arg(&_d1, 2.0), jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DPGRDR(__text + 5064 /* "EARTH" */, 5, &rectan[0], &rectan[1], &rectan[2], &re, Arg(&__d1, 2.0), jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.DRDPGR(_text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&_d1, 2.0), jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _SpiceLib.DRDPGR(__text + 5064 /* "EARTH" */, 5, &lon, &lat, &alt, &re, Arg(&__d1, 2.0), jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270920 /* "Error case: no Mars PM terms in pool." */, 37);
+        _TestUtil.TCASE(__text + 270920 /* "Error case: no Mars PM terms in pool." */, 37);
 
         //
         // Capture the correct values before starting.
         //
-        _SpiceLib.BODVRD(_text + 136856 /* "Mars" */, 4, _text + 251712 /* "PM" */, 2, Arg(&_i1, 3), &n, coeffs);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 136856 /* "Mars" */, 4, __text + 251712 /* "PM" */, 2, Arg(&__i1, 3), &n, coeffs);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Delete Mars' PM coefficients from the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 251720 /* "BODY499_PM" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 251720 /* "BODY499_PM" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DPGRDR(_text + 5176 /* "MARS" */, 4, &rectan[0], &rectan[1], &rectan[2], &re, &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.DPGRDR(__text + 5176 /* "MARS" */, 4, &rectan[0], &rectan[1], &rectan[2], &re, &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.DRDPGR(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.DRDPGR(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270984 /* "Error case: no rate term for Mars PM." */, 37);
+        _TestUtil.TCASE(__text + 270984 /* "Error case: no rate term for Mars PM." */, 37);
 
         //
         // Overwrite Mars' PM coefficients in the kernel pool.
         //
-        _SpiceLib.PDPOOL(_text + 251720 /* "BODY499_PM" */, 10, Arg(&_i1, 1), Arg(&_d1, 0.0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 251720 /* "BODY499_PM" */, 10, Arg(&__i1, 1), Arg(&__d1, 0.0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DPGRDR(_text + 5176 /* "MARS" */, 4, &rectan[0], &rectan[1], &rectan[2], &re, &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.DPGRDR(__text + 5176 /* "MARS" */, 4, &rectan[0], &rectan[1], &rectan[2], &re, &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.DRDPGR(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
+        _SpiceLib.DRDPGR(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 270960 /* "SPICE(MISSINGDATA)" */, 18, ok);
 
         //
         // Restore the good PM coefficients.
         //
-        _SpiceLib.PDPOOL(_text + 251720 /* "BODY499_PM" */, 10, Arg(&_i1, 3), coeffs);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 251720 /* "BODY499_PM" */, 10, Arg(&__i1, 3), coeffs);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 271024 /* "Error case: invalid override spec." */, 34);
+        _TestUtil.TCASE(__text + 271024 /* "Error case: invalid override spec." */, 34);
 
-        _SpiceLib.PCPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&_i1, 1), _text + 271064 /* "EST" */, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24, Arg(&__i1, 1), __text + 271064 /* "EST" */, 3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DPGRDR(_text + 5176 /* "MARS" */, 4, &rectan[0], &rectan[1], &rectan[2], &re, &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.DPGRDR(__text + 5176 /* "MARS" */, 4, &rectan[0], &rectan[1], &rectan[2], &re, &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         lon = 0.0;
         lat = 0.0;
         alt = 100000.0;
-        _SpiceLib.DRDPGR(_text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, jacobi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.DRDPGR(__text + 5176 /* "MARS" */, 4, &lon, &lat, &alt, &re, &f, jacobi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.DVPOOL(_text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 270488 /* "BODY499_PGR_POSITIVE_LON" */, 24);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -1059,14 +1059,14 @@ public unsafe partial class TSpiceMain
     private void _F_PGR_scoped(int* ok)
     {
         // F_PGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_PGR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

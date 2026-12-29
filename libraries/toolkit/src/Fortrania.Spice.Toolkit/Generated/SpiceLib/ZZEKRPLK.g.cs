@@ -151,7 +151,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int stype = 0;
         int tree = 0;
 
@@ -183,11 +183,11 @@ public unsafe partial class SpiceLib
             //
             // Sorry, no other types of segments are supported.
             //
-            CHKIN(_text + 191008 /* "ZZEKRPLK" */, 8);
-            SETMSG(_text + 191024 /* "The segment type # is not supported." */, 36);
-            ERRINT(_text + 992 /* "#" */, 1, &stype);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 191008 /* "ZZEKRPLK" */, 8);
+            CHKIN(__text + 191008 /* "ZZEKRPLK" */, 8);
+            SETMSG(__text + 191024 /* "The segment type # is not supported." */, 36);
+            ERRINT(__text + 992 /* "#" */, 1, &stype);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 191008 /* "ZZEKRPLK" */, 8);
             return;
         }
     }

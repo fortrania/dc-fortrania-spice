@@ -162,8 +162,8 @@ public unsafe partial class SpiceLib
         const int ifpidx = 255;
         double dpptr = 0;
         int @base = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Use discovery check-in.
@@ -182,7 +182,7 @@ public unsafe partial class SpiceLib
             //
             // Set the encoded count.
             //
-            ZZEKSEI(handle, Arg(&_i1, @base + cfpidx), fward);
+            ZZEKSEI(handle, Arg(&__i1, @base + cfpidx), fward);
         }
         else if (*type == dp)
         {
@@ -191,7 +191,7 @@ public unsafe partial class SpiceLib
             //
             dpptr = *fward;
 
-            DASUDD(handle, Arg(&_i1, @base + dfpidx), Arg(&_i2, @base + dfpidx), &dpptr);
+            DASUDD(handle, Arg(&__i1, @base + dfpidx), Arg(&__i2, @base + dfpidx), &dpptr);
         }
         else
         {
@@ -199,7 +199,7 @@ public unsafe partial class SpiceLib
             // The remaining possibility is that TYPE is INT.  If we had had
             // an unrecognized type, ZZEKPGBS would have complained.
             //
-            DASUDI(handle, Arg(&_i1, @base + ifpidx), Arg(&_i2, @base + ifpidx), fward);
+            DASUDI(handle, Arg(&__i1, @base + ifpidx), Arg(&__i2, @base + ifpidx), fward);
         }
 
         return;

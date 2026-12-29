@@ -349,19 +349,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int dtype = 2;
         const int dirsiz = 100;
         const int psiz = 8;
-        byte* _locals = _region.Start + 152592;
+        byte* __locals = _region.Start + 152592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[904];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[904];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 880);
+        int* icd = (int*)(__locals + 880);
         int beg = 0;
         int end = 0;
         int nrec = 0;
@@ -376,17 +376,17 @@ public unsafe partial class SpiceLib
         int arrsiz = 0;
         int i = 0;
         int n = 0;
-        double* dcd = (double*)_locals;
-        double* buffer = (double*)(_locals + 16);
-        double* prec = (double*)(_locals + 816);
+        double* dcd = (double*)__locals;
+        double* buffer = (double*)(__locals + 16);
+        double* prec = (double*)(__locals + 816);
         double start = 0;
         double clkout = 0;
         double stopi = 0;
         double diff1 = 0;
         double diff2 = 0;
         int fnd = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double sclkdp_value = *sclkdp;
         double tol_value = *tol;
@@ -400,7 +400,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 10488 /* "CKR02" */, 5);
+            _CHKIN_core(__text + 10488 /* "CKR02" */, 5);
         }
 
         //
@@ -438,17 +438,17 @@ public unsafe partial class SpiceLib
         //    ICD(6)  Final address of segment data
         //
 
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         //
         // Check to make sure that the segment is type 2.
         //
         if (icd[2] != dtype)
         {
-            SETMSG(_text + 10496 /* "The segment is not a type 2 segment.  Type is #" */, 47);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
-            _CHKOUT_core(_text + 10488 /* "CKR02" */, 5);
+            SETMSG(__text + 10496 /* "The segment is not a type 2 segment.  Type is #" */, 47);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
+            _CHKOUT_core(__text + 10488 /* "CKR02" */, 5);
             return;
         }
 
@@ -541,7 +541,7 @@ public unsafe partial class SpiceLib
                 //
                 n = Math.Min(remain, dirsiz);
 
-                DAFGDA(handle, &dirloc, Arg(&_i1, dirloc + n - 1), buffer);
+                DAFGDA(handle, &dirloc, Arg(&__i1, dirloc + n - 1), buffer);
 
                 remain = remain - n;
 
@@ -598,7 +598,7 @@ public unsafe partial class SpiceLib
         //
         n = Math.Min(dirsiz, nrec - skip);
 
-        DAFGDA(handle, &grpndx, Arg(&_i1, grpndx + n - 1), buffer);
+        DAFGDA(handle, &grpndx, Arg(&__i1, grpndx + n - 1), buffer);
 
         //
         // Find the largest time in the group less than or equal to the input
@@ -647,7 +647,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                _CHKOUT_core(_text + 10488 /* "CKR02" */, 5);
+                _CHKOUT_core(__text + 10488 /* "CKR02" */, 5);
                 return;
             }
         }
@@ -689,7 +689,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        _CHKOUT_core(_text + 10488 /* "CKR02" */, 5);
+                        _CHKOUT_core(__text + 10488 /* "CKR02" */, 5);
                         return;
                     }
                 }
@@ -725,7 +725,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        _CHKOUT_core(_text + 10488 /* "CKR02" */, 5);
+                        _CHKOUT_core(__text + 10488 /* "CKR02" */, 5);
                         return;
                     }
                 }
@@ -750,16 +750,16 @@ public unsafe partial class SpiceLib
         //
         n = beg + psiz * (skip + index - 1);
 
-        DAFGDA(handle, &n, Arg(&_i1, n + psiz - 1), prec);
+        DAFGDA(handle, &n, Arg(&__i1, n + psiz - 1), prec);
 
         record[2] = prec[7];
 
-        VEQUG(prec, Arg(&_i1, 7), &record[3]);
+        VEQUG(prec, Arg(&__i1, 7), &record[3]);
 
         //
         // That is all.
         //
-        _CHKOUT_core(_text + 10488 /* "CKR02" */, 5);
+        _CHKOUT_core(__text + 10488 /* "CKR02" */, 5);
         return;
     }
 
@@ -767,14 +767,14 @@ public unsafe partial class SpiceLib
     private void _CKR02_scoped(int* handle, double* descr, double* sclkdp, double* tol, double* record, int* found)
     {
         // CKR02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKR02_core(handle, descr, sclkdp, tol, record, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

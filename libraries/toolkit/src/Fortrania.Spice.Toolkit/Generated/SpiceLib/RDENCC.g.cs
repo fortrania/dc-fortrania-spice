@@ -342,19 +342,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxenc = 64;
         const int mxescd = 2;
-        byte* _locals = _region.Start + 18848;
+        byte* __locals = _region.Start + 18848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[152];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[152];
+            __locals = __onStack;
         }
-        byte* ch = _locals;
-        byte* encchr = _locals + 1;
-        byte* errmsg = _locals + 65;
-        byte* hexnum = _locals + 145;
+        byte* ch = __locals;
+        byte* encchr = __locals + 1;
+        byte* errmsg = __locals + 65;
+        byte* hexnum = __locals + 145;
         int dtalen = 0;
         int dtalin = 0;
         int dtapos = 0;
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
         int nescd = 0;
         int error = 0;
         int escape = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         int n_value = *n;
@@ -379,7 +379,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 96016 /* "RDENCC" */, 6);
+            _CHKIN_core(__text + 96016 /* "RDENCC" */, 6);
         }
 
         //
@@ -388,11 +388,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 1)
         {
-            SETMSG(_text + 96024 /* "The number of data items to be read was not positive: #." */, 56);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 96024 /* "The number of data items to be read was not positive: #." */, 56);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 96016 /* "RDENCC" */, 6);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 96016 /* "RDENCC" */, 6);
             return;
         }
 
@@ -402,7 +402,7 @@ public unsafe partial class SpiceLib
         // Make sure that the encoding character string is empty when we
         // start.
         //
-        Assign(encchr, 64, _text + 488 /* " " */, 1);
+        Assign(encchr, 64, __text + 488 /* " " */, 1);
 
         //
         // We have not encountered any errors yet, so set the error indicator
@@ -451,17 +451,17 @@ public unsafe partial class SpiceLib
             //
             if (encpos > maxenc)
             {
-                var _reader1 = _io.BeginListRead(ProgramUnits.RDENCC.Value, unit_value);
-                _reader1.Read(encchr, 64);
-                iostat = _reader1.End();
+                var __reader1 = _io.BeginListRead(ProgramUnits.RDENCC.Value, unit_value);
+                __reader1.Read(encchr, 64);
+                iostat = __reader1.End();
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 96088 /* "Error reading from logical unit #, IOSTAT = #." */, 46);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, unit);
+                    SETMSG(__text + 96088 /* "Error reading from logical unit #, IOSTAT = #." */, 46);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, unit);
                     unit_value = *unit;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 96016 /* "RDENCC" */, 6);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 96016 /* "RDENCC" */, 6);
                     return;
                 }
 
@@ -493,12 +493,12 @@ public unsafe partial class SpiceLib
 
                     if (error != 0)
                     {
-                        SETMSG(_text + 96136 /* "Decoding error occurred while attempting to decode item #: @#. #" */, 64);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nchars + 1));
-                        _ERRCH_core(_text + 992 /* "#" */, 1, hexnum, 2);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 80);
-                        SIGERR(_text + 96208 /* "SPICE(DECODINGERROR)" */, 20);
-                        _CHKOUT_core(_text + 96016 /* "RDENCC" */, 6);
+                        SETMSG(__text + 96136 /* "Decoding error occurred while attempting to decode item #: @#. #" */, 64);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nchars + 1));
+                        _ERRCH_core(__text + 992 /* "#" */, 1, hexnum, 2);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 80);
+                        SIGERR(__text + 96208 /* "SPICE(DECODINGERROR)" */, 20);
+                        _CHKOUT_core(__text + 96016 /* "RDENCC" */, 6);
                         return;
                     }
 
@@ -594,7 +594,7 @@ public unsafe partial class SpiceLib
             //
         }
 
-        _CHKOUT_core(_text + 96016 /* "RDENCC" */, 6);
+        _CHKOUT_core(__text + 96016 /* "RDENCC" */, 6);
         return;
     }
 
@@ -602,14 +602,14 @@ public unsafe partial class SpiceLib
     private void _RDENCC_scoped(int* unit, int* n, byte* data, int data_len)
     {
         // RDENCC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDENCC_core(unit, n, data, data_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -249,7 +249,7 @@ public unsafe partial class TestUtil
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int m = 0;
         int maxidx = 0;
@@ -268,24 +268,24 @@ public unsafe partial class TestUtil
             // If N is less than 1, this routine may crash before
             // reaching these lines.  In case it doesn't....
             //
-            _SpiceLib.CHKIN(_text + 6744 /* "MULTIX" */, 6);
-            _SpiceLib.SETMSG(_text + 6752 /* "N must be at least 1;  N = #" */, 28);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, n);
+            _SpiceLib.CHKIN(__text + 6744 /* "MULTIX" */, 6);
+            _SpiceLib.SETMSG(__text + 6752 /* "N must be at least 1;  N = #" */, 28);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, n);
             n_value = *n;
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 6744 /* "MULTIX" */, 6);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 6744 /* "MULTIX" */, 6);
             return;
         }
 
         if (*offset < basidx_value)
         {
-            _SpiceLib.CHKIN(_text + 6744 /* "MULTIX" */, 6);
-            _SpiceLib.SETMSG(_text + 6808 /* "OFFSET must not be less than BASIDX, which is #;  OFFSET = #" */, 60);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, basidx);
+            _SpiceLib.CHKIN(__text + 6744 /* "MULTIX" */, 6);
+            _SpiceLib.SETMSG(__text + 6808 /* "OFFSET must not be less than BASIDX, which is #;  OFFSET = #" */, 60);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, basidx);
             basidx_value = *basidx;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, offset);
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 6744 /* "MULTIX" */, 6);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, offset);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 6744 /* "MULTIX" */, 6);
             return;
         }
 
@@ -298,8 +298,8 @@ public unsafe partial class TestUtil
         //
         coords[0] = 1;
 
-        int _last1 = n_value;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 2; i <= __last1; i += 1)
         {
             coords[i - 1] = dims[i - 1 - 1] * coords[i - 1 - 1];
         }
@@ -319,12 +319,12 @@ public unsafe partial class TestUtil
 
         if (*offset > maxidx)
         {
-            _SpiceLib.CHKIN(_text + 6744 /* "MULTIX" */, 6);
-            _SpiceLib.SETMSG(_text + 6872 /* "OFFSET must not exceed #;  OFFSET = #" */, 37);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &maxidx);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, offset);
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 6744 /* "MULTIX" */, 6);
+            _SpiceLib.CHKIN(__text + 6744 /* "MULTIX" */, 6);
+            _SpiceLib.SETMSG(__text + 6872 /* "OFFSET must not exceed #;  OFFSET = #" */, 37);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &maxidx);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, offset);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 6744 /* "MULTIX" */, 6);
             return;
         }
 
@@ -352,8 +352,8 @@ public unsafe partial class TestUtil
         //
         if (basidx_value != 0)
         {
-            int _last3 = n_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = n_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 coords[i - 1] = coords[i - 1] + basidx_value;
             }

@@ -222,16 +222,16 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1928;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1928;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[200];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[200];
+            __locals = __onStack;
         }
-        byte* copy = _locals;
-        byte* templ = _locals + 65;
-        byte* mygues = _locals + 130;
+        byte* copy = __locals;
+        byte* templ = __locals + 65;
+        byte* mygues = __locals + 130;
         int clen = 0;
         int i = 0;
 
@@ -239,7 +239,7 @@ public unsafe partial class Support
         // Save a copy of the first 64 significant characters in a buffer,
         // from which we may construct templates.
         //
-        Assign(copy, 65, _text + 48 /* " " */, 1);
+        Assign(copy, 65, __text + 48 /* " " */, 1);
 
         _SpiceLib.LJUST(word, word_len, copy, 64);
         _SpiceLib.LJUST(guess, guess_len, mygues, 65);
@@ -264,7 +264,7 @@ public unsafe partial class Support
         //
         if (_SpiceLib.EQSTR(word, word_len, mygues, 65))
         {
-            Assign(transf, transf_len, _text + 49632 /* "IDENTITY" */, 8);
+            Assign(transf, transf_len, __text + 49632 /* "IDENTITY" */, 8);
             *loc = 0;
             return;
         }
@@ -275,14 +275,14 @@ public unsafe partial class Support
         //
         // Remove the character at each location, and check against MYGUES.
         //
-        int _last1 = clen;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = clen;
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.REMSUB(copy, 65, &i, &i, templ, 65);
 
             if (_SpiceLib.EQSTR(templ, 65, mygues, 65))
             {
-                Assign(transf, transf_len, _text + 49648 /* "REMOVE" */, 6);
+                Assign(transf, transf_len, __text + 49648 /* "REMOVE" */, 6);
                 *loc = i;
                 return;
             }
@@ -294,8 +294,8 @@ public unsafe partial class Support
         //
         // Transpose each pair of characters, and check against MYGUES.
         //
-        int _last2 = clen - 1;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = clen - 1;
+        for (i = 1; i <= __last2; i += 1)
         {
             Assign(templ, 65, copy, 65);
             *(templ + i - 1) = *(copy + i + 1 - 1);
@@ -303,7 +303,7 @@ public unsafe partial class Support
 
             if (_SpiceLib.EQSTR(templ, 65, mygues, 65))
             {
-                Assign(transf, transf_len, _text + 49656 /* "TRANSPOSE" */, 9);
+                Assign(transf, transf_len, __text + 49656 /* "TRANSPOSE" */, 9);
                 *loc = i;
                 return;
             }
@@ -316,15 +316,15 @@ public unsafe partial class Support
         // Replace each character with a wild character, and check
         // against MYGUES.
         //
-        int _last3 = clen;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = clen;
+        for (i = 1; i <= __last3; i += 1)
         {
             Assign(templ, 65, copy, 65);
             *(templ + i - 1) = *(mygues + i - 1);
 
             if (_SpiceLib.EQSTR(templ, 65, mygues, 65))
             {
-                Assign(transf, transf_len, _text + 49672 /* "REPLACE" */, 7);
+                Assign(transf, transf_len, __text + 49672 /* "REPLACE" */, 7);
                 *loc = i;
                 return;
             }
@@ -337,8 +337,8 @@ public unsafe partial class Support
         // Insert a wild character at each location, and check against
         // MYGUES.
         //
-        int _last4 = clen + 1;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = clen + 1;
+        for (i = 1; i <= __last4; i += 1)
         {
             if (i == 1)
             {
@@ -359,7 +359,7 @@ public unsafe partial class Support
 
             if (_SpiceLib.EQSTR(templ, 65, mygues, 65))
             {
-                Assign(transf, transf_len, _text + 49680 /* "INSERT" */, 6);
+                Assign(transf, transf_len, __text + 49680 /* "INSERT" */, 6);
                 *loc = i;
                 return;
             }
@@ -368,7 +368,7 @@ public unsafe partial class Support
         //
         // None of these transformations work.
         //
-        Assign(transf, transf_len, _text + 496 /* "NONE" */, 4);
+        Assign(transf, transf_len, __text + 496 /* "NONE" */, 4);
         *loc = 0;
 
         return;
@@ -378,14 +378,14 @@ public unsafe partial class Support
     private void _MATCHE_scoped(byte* word, int word_len, byte* guess, int guess_len, byte* transf, int transf_len, int* loc)
     {
         // MATCHE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MATCHE_core(word, word_len, guess, guess_len, transf, transf_len, loc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

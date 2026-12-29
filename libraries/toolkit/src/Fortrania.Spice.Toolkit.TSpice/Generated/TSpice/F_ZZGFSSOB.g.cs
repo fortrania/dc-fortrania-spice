@@ -33,23 +33,23 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFSSOB()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1592);
-        byte* corr = _state + 80;
-        byte* meth = _state + 1048;
-        Assign(corr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 80, 80, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 160, 80, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 240, 80, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 320, 80, _text + 215432 /* " cn + s" */, 7);
-        Assign(corr + 400, 80, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 480, 80, _text + 215440 /* "XLT + S" */, 7);
-        Assign(corr + 560, 80, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 640, 80, _text + 141680 /* "XCN+S" */, 5);
-        Assign(meth, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
-        Assign(meth + 80, 80, _text + 528744 /* "Intercept:  ellipsoid" */, 21);
-        _state_F_ZZGFSSOB = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1592);
+        byte* corr = __state + 80;
+        byte* meth = __state + 1048;
+        Assign(corr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 80, 80, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 160, 80, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 240, 80, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 320, 80, __text + 215432 /* " cn + s" */, 7);
+        Assign(corr + 400, 80, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 480, 80, __text + 215440 /* "XLT + S" */, 7);
+        Assign(corr + 560, 80, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 640, 80, __text + 141680 /* "XCN+S" */, 5);
+        Assign(meth, 80, __text + 231944 /* "Near point: ellipsoid" */, 21);
+        Assign(meth + 80, 80, __text + 528744 /* "Intercept:  ellipsoid" */, 21);
+        _state_F_ZZGFSSOB = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZGFSSOB ( Test sub-observer state computation )
@@ -189,7 +189,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncorr = 9;
         const int nmeth = 2;
         const int nsamp = 10;
@@ -197,45 +197,45 @@ public unsafe partial class TSpiceMain
         const double medabs = 5E-05;
         const double tight = 1E-10;
         const double medrel = 1E-08;
-        byte* _state = _state_F_ZZGFSSOB;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFSSOB;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFSSOB();
+            __state = _load_F_ZZGFSSOB();
         }
-        byte* abcorr = _state + 0;
-        byte* corr = _state + 80;
-        byte* fixref = _state + 800;
-        byte* obsrvr = _state + 832;
-        byte* target = _state + 872;
-        byte* timstr = _state + 912;
-        byte* title = _state + 968;
-        byte* meth = _state + 1048;
-        byte* method = _state + 1208;
-        double* delta = (double*)(_state + 1288);
-        double* et = (double*)(_state + 1296);
-        double* et0 = (double*)(_state + 1304);
-        double* radii = (double*)(_state + 1312);
-        double* spnt = (double*)(_state + 1336);
-        double* srfvec = (double*)(_state + 1384);
-        double* state = (double*)(_state + 1408);
-        double* t = (double*)(_state + 1456);
-        double* tol = (double*)(_state + 1464);
-        double* trgepc = (double*)(_state + 1472);
-        double* xpnt = (double*)(_state + 1480);
-        double* xvel = (double*)(_state + 1504);
-        int* nc = (int*)(_state + 1528);
-        int* nm = (int*)(_state + 1532);
-        int* ns = (int*)(_state + 1536);
-        int* handle = (int*)(_state + 1540);
-        int* i = (int*)(_state + 1544);
-        int* n = (int*)(_state + 1548);
-        int* trgid = (int*)(_state + 1552);
-        int* obsid = (int*)(_state + 1556);
-        int* attblk = (int*)(_state + 1560);
-        int* found = (int*)(_state + 1584);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* abcorr = __state + 0;
+        byte* corr = __state + 80;
+        byte* fixref = __state + 800;
+        byte* obsrvr = __state + 832;
+        byte* target = __state + 872;
+        byte* timstr = __state + 912;
+        byte* title = __state + 968;
+        byte* meth = __state + 1048;
+        byte* method = __state + 1208;
+        double* delta = (double*)(__state + 1288);
+        double* et = (double*)(__state + 1296);
+        double* et0 = (double*)(__state + 1304);
+        double* radii = (double*)(__state + 1312);
+        double* spnt = (double*)(__state + 1336);
+        double* srfvec = (double*)(__state + 1384);
+        double* state = (double*)(__state + 1408);
+        double* t = (double*)(__state + 1456);
+        double* tol = (double*)(__state + 1464);
+        double* trgepc = (double*)(__state + 1472);
+        double* xpnt = (double*)(__state + 1480);
+        double* xvel = (double*)(__state + 1504);
+        int* nc = (int*)(__state + 1528);
+        int* nm = (int*)(__state + 1532);
+        int* ns = (int*)(__state + 1536);
+        int* handle = (int*)(__state + 1540);
+        int* i = (int*)(__state + 1544);
+        int* n = (int*)(__state + 1548);
+        int* trgid = (int*)(__state + 1552);
+        int* obsid = (int*)(__state + 1556);
+        int* attblk = (int*)(__state + 1560);
+        int* found = (int*)(__state + 1584);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double et_value = *et;
@@ -254,7 +254,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TOPEN(_text + 528768 /* "F_ZZGFSSOB" */, 10);
+        _TestUtil.TOPEN(__text + 528768 /* "F_ZZGFSSOB" */, 10);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -272,7 +272,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -291,7 +291,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -303,19 +303,19 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 512560 /* PCK = "zzgfssob.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 512560 /* PCK = "zzgfssob.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 512576 /* SPK = "zzgfssob.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 512576 /* SPK = "zzgfssob.bsp" */, 12, Arg(&__i1, 1), handle);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -348,7 +348,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 512728 /* "Bad aberration correction" */, 25);
+        _TestUtil.TCASE(__text + 512728 /* "Bad aberration correction" */, 25);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -357,13 +357,13 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        Assign(abcorr, 80, _text + 512760 /* "None." */, 5);
-        Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 80, __text + 512760 /* "None." */, 5);
+        Assign(method, 80, __text + 231944 /* "Near point: ellipsoid" */, 21);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
         *et = et_value;
         _SpiceLib.STR2ET(timstr, 50, et);
@@ -374,7 +374,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -383,14 +383,14 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -412,7 +412,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -430,7 +430,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 512768 /* "Bad computation method" */, 22);
+        _TestUtil.TCASE(__text + 512768 /* "Bad computation method" */, 22);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -439,13 +439,13 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        Assign(abcorr, 80, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 80, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 487040 /* "Near point" */, 10);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
         *et = et_value;
         _SpiceLib.STR2ET(timstr, 50, et);
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -465,14 +465,14 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -494,7 +494,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 179992 /* "No target orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 179992 /* "No target orientation data available" */, 36);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -521,13 +521,13 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        Assign(abcorr, 80, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(fixref, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(abcorr, 80, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 231944 /* "Near point: ellipsoid" */, 21);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(fixref, 32, __text + 179304 /* "ITRF93" */, 6);
 
-        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
         *et = et_value;
         _SpiceLib.STR2ET(timstr, 50, et);
@@ -538,7 +538,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -547,14 +547,14 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -576,7 +576,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -594,7 +594,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 512792 /* "Reference frame not centered on target" */, 38);
+        _TestUtil.TCASE(__text + 512792 /* "Reference frame not centered on target" */, 38);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -603,13 +603,13 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        Assign(abcorr, 80, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
-        Assign(target, 36, _text + 136856 /* "Mars" */, 4);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 80, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 231944 /* "Near point: ellipsoid" */, 21);
+        Assign(target, 36, __text + 136856 /* "Mars" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
         *et = et_value;
         _SpiceLib.STR2ET(timstr, 50, et);
@@ -620,7 +620,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -629,14 +629,14 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -658,7 +658,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -676,7 +676,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 180032 /* "No target ephemeris data available" */, 34);
+        _TestUtil.TCASE(__text + 180032 /* "No target ephemeris data available" */, 34);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -685,13 +685,13 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        Assign(abcorr, 80, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
-        Assign(target, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(fixref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
+        Assign(abcorr, 80, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 231944 /* "Near point: ellipsoid" */, 21);
+        Assign(target, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(fixref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
 
-        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
         *et = et_value;
         _SpiceLib.STR2ET(timstr, 50, et);
@@ -702,7 +702,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -711,14 +711,14 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -740,7 +740,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -758,7 +758,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 179208 /* "No observer ephemeris data available" */, 36);
+        _TestUtil.TCASE(__text + 179208 /* "No observer ephemeris data available" */, 36);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -767,13 +767,13 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        Assign(abcorr, 80, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(obsrvr, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 80, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 231944 /* "Near point: ellipsoid" */, 21);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
-        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
         *et = et_value;
         _SpiceLib.STR2ET(timstr, 50, et);
@@ -784,7 +784,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -793,14 +793,14 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -822,7 +822,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -848,7 +848,7 @@ public unsafe partial class TSpiceMain
             {
                 // Loop over the set of sample times.
                 //
-                Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+                Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
                 _SpiceLib.STR2ET(timstr, 50, et0);
                 et0_value = *et0;
@@ -858,7 +858,7 @@ public unsafe partial class TSpiceMain
                 *nm = nm_value;
                 *ns = ns_value;
                 *i = i_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 et_value = *et;
                 et0_value = *et0;
@@ -876,22 +876,22 @@ public unsafe partial class TSpiceMain
                     //
                     Assign(abcorr, 80, corr + (nc_value - 1) * 80, 80);
                     Assign(method, 80, meth + (nm_value - 1) * 80, 80);
-                    Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-                    Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-                    Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+                    Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+                    Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+                    Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-                    Assign(title, 80, _text + 528784 /* "sub-# point on #. #; #; #." */, 26);
+                    Assign(title, 80, __text + 528784 /* "sub-# point on #. #; #; #." */, 26);
 
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, method, 80, title, 80);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, method, 80, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
                     et_value = et0_value + (ns_value - 1) * delta_value;
                     *et = et_value;
                     _SpiceLib.ETCAL(et, timstr, 50);
                     et_value = *et;
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 50, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 50, title, 80);
 
                     *delta = delta_value;
                     *et = et_value;
@@ -908,14 +908,14 @@ public unsafe partial class TSpiceMain
                     ns_value = *ns;
                     i_value = *i;
 
-                    _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+                    _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
                     *delta = delta_value;
                     *et = et_value;
                     *nc = nc_value;
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
                         *nm = nm_value;
                         *ns = ns_value;
                         *i = i_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         et_value = *et;
                         et0_value = *et0;
@@ -970,14 +970,14 @@ public unsafe partial class TSpiceMain
                         i_value = *i;
                     }
 
-                    _SpiceLib.QDERIV(Arg(&_i1, 3), &spnt[0], &spnt[3], Arg(&_d1, tdelta), xvel);
+                    _SpiceLib.QDERIV(Arg(&__i1, 3), &spnt[0], &spnt[3], Arg(&__d1, tdelta), xvel);
                     *delta = delta_value;
                     *et = et_value;
                     *nc = nc_value;
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -996,7 +996,7 @@ public unsafe partial class TSpiceMain
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKAD(_text + 528816 /* "Sub-point vel" */, 13, &state[3], _text + 252000 /* "~~" */, 2, xvel, Arg(&_i1, 3), Arg(&_d1, medabs), ok);
+                    _TestUtil.CHCKAD(__text + 528816 /* "Sub-point vel" */, 13, &state[3], __text + 252000 /* "~~" */, 2, xvel, Arg(&__i1, 3), Arg(&__d1, medabs), ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1033,7 +1033,7 @@ public unsafe partial class TSpiceMain
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKAD(_text + 528832 /* "Sub-point" */, 9, state, _text + 3584 /* "~~/" */, 3, xpnt, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(__text + 528832 /* "Sub-point" */, 9, state, __text + 3584 /* "~~/" */, 3, xpnt, Arg(&__i1, 3), tol, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1047,22 +1047,22 @@ public unsafe partial class TSpiceMain
                     //
                     Assign(abcorr, 80, corr + (nc_value - 1) * 80, 80);
                     Assign(method, 80, meth + (nm_value - 1) * 80, 80);
-                    Assign(target, 36, _text + 11184 /* "JUPITER" */, 7);
-                    Assign(obsrvr, 36, _text + 181816 /* "IO" */, 2);
-                    Assign(fixref, 32, _text + 136560 /* "IAU_JUPITER" */, 11);
+                    Assign(target, 36, __text + 11184 /* "JUPITER" */, 7);
+                    Assign(obsrvr, 36, __text + 181816 /* "IO" */, 2);
+                    Assign(fixref, 32, __text + 136560 /* "IAU_JUPITER" */, 11);
 
-                    Assign(title, 80, _text + 528784 /* "sub-# point on #. #; #; #." */, 26);
+                    Assign(title, 80, __text + 528784 /* "sub-# point on #. #; #; #." */, 26);
 
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, method, 80, title, 80);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, target, 36, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, method, 80, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
 
                     et_value = et0_value + (ns_value - 1) * delta_value;
                     *et = et_value;
                     _SpiceLib.ETCAL(et, timstr, 50);
                     et_value = *et;
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 50, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 50, title, 80);
 
                     *delta = delta_value;
                     *et = et_value;
@@ -1088,7 +1088,7 @@ public unsafe partial class TSpiceMain
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1097,14 +1097,14 @@ public unsafe partial class TSpiceMain
                     ns_value = *ns;
                     i_value = *i;
 
-                    _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+                    _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
                     *delta = delta_value;
                     *et = et_value;
                     *nc = nc_value;
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1126,7 +1126,7 @@ public unsafe partial class TSpiceMain
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1149,7 +1149,7 @@ public unsafe partial class TSpiceMain
                         *nm = nm_value;
                         *ns = ns_value;
                         *i = i_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         et_value = *et;
                         et0_value = *et0;
@@ -1159,14 +1159,14 @@ public unsafe partial class TSpiceMain
                         i_value = *i;
                     }
 
-                    _SpiceLib.QDERIV(Arg(&_i1, 3), &spnt[0], &spnt[3], Arg(&_d1, tdelta), xvel);
+                    _SpiceLib.QDERIV(Arg(&__i1, 3), &spnt[0], &spnt[3], Arg(&__d1, tdelta), xvel);
                     *delta = delta_value;
                     *et = et_value;
                     *nc = nc_value;
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1185,7 +1185,7 @@ public unsafe partial class TSpiceMain
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKAD(_text + 528816 /* "Sub-point vel" */, 13, &state[3], _text + 252000 /* "~~" */, 2, xvel, Arg(&_i1, 3), Arg(&_d1, medabs), ok);
+                    _TestUtil.CHCKAD(__text + 528816 /* "Sub-point vel" */, 13, &state[3], __text + 252000 /* "~~" */, 2, xvel, Arg(&__i1, 3), Arg(&__d1, medabs), ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1226,7 +1226,7 @@ public unsafe partial class TSpiceMain
                     *nm = nm_value;
                     *ns = ns_value;
                     *i = i_value;
-                    _TestUtil.CHCKAD(_text + 528832 /* "Sub-point" */, 9, state, _text + 3584 /* "~~/" */, 3, xpnt, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(__text + 528832 /* "Sub-point" */, 9, state, __text + 3584 /* "~~/" */, 3, xpnt, Arg(&__i1, 3), tol, ok);
                     delta_value = *delta;
                     et_value = *et;
                     et0_value = *et0;
@@ -1259,7 +1259,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1275,7 +1275,7 @@ public unsafe partial class TSpiceMain
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1284,14 +1284,14 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 512576 /* SPK = "zzgfssob.bsp" */, 12);
+        _SpiceLib.DELFIL(__text + 512576 /* SPK = "zzgfssob.bsp" */, 12);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
         *nm = nm_value;
         *ns = ns_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;

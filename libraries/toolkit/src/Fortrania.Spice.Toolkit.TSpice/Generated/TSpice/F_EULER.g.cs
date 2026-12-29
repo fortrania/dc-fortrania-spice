@@ -33,14 +33,14 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_EULER()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* next = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* next = (int*)(__state + 0);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
         next[3] = 2;
-        _state_F_EULER = _state;
-        return _state;
+        _state_F_EULER = __state;
+        return __state;
     }
 
     // $Procedure F_EULER ( Test the SPICELIB Euler angle routines )
@@ -190,36 +190,36 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numcas = 300;
         const double dtol = 1E-14;
         const double ntol = 1E-14;
         const double mtol = 1E-14;
         const double angtol = 2E-12;
-        byte* _state = _state_F_EULER;
-        if (_state == null)
+        byte* __state = _state_F_EULER;
+        if (__state == null)
         {
-            _state = _load_F_EULER();
+            __state = _load_F_EULER();
         }
-        int* next = (int*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        int* next = (int*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[592];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[592];
+            __locals = __onStack;
         }
-        byte* title = _locals + 352;
-        double* angle = (double*)_locals;
+        byte* title = __locals + 352;
+        double* angle = (double*)__locals;
         double lb = 0;
-        double* q = (double*)(_locals + 24);
-        double* q1 = (double*)(_locals + 56);
-        double* q2 = (double*)(_locals + 88);
-        double* q3 = (double*)(_locals + 120);
-        double* qtemp = (double*)(_locals + 152);
-        double* r = (double*)(_locals + 184);
+        double* q = (double*)(__locals + 24);
+        double* q1 = (double*)(__locals + 56);
+        double* q2 = (double*)(__locals + 88);
+        double* q3 = (double*)(__locals + 120);
+        double* qtemp = (double*)(__locals + 152);
+        double* r = (double*)(__locals + 184);
         double ub = 0;
-        double* xangle = (double*)(_locals + 256);
-        double* xr = (double*)(_locals + 280);
+        double* xangle = (double*)(__locals + 256);
+        double* xr = (double*)(__locals + 280);
         int axis1 = 0;
         int axis2 = 0;
         int axis3 = 0;
@@ -228,11 +228,11 @@ public unsafe partial class TSpiceMain
         int abc = 0;
         int @is = 0;
         int rhand = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // The principal test approach is as follows: we'll construct
@@ -260,7 +260,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 177096 /* "F_EULER" */, 7);
+        _TestUtil.TOPEN(__text + 177096 /* "F_EULER" */, 7);
 
         seed = -1;
 
@@ -282,7 +282,7 @@ public unsafe partial class TSpiceMain
                         //                 Test EUL2M.  Select random Euler angles; construct
                         //                 a rotation matrix.
                         //
-                        xangle[0] = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+                        xangle[0] = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
                         //
                         // The range of the middle angle depends on
@@ -302,17 +302,17 @@ public unsafe partial class TSpiceMain
 
                         xangle[1] = _TestUtil.T_RANDD(&lb, &ub, &seed);
 
-                        xangle[2] = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+                        xangle[2] = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
-                        Assign(title, 240, _text + 177104 /* "Test EUL2M: Create a rotation matrix from a random sequence of Euler angles; case = #.  Axis sequence = # # #. Angle sequence = # # #." */, 134);
+                        Assign(title, 240, __text + 177104 /* "Test EUL2M: Create a rotation matrix from a random sequence of Euler angles; case = #.  Axis sequence = # # #. Angle sequence = # # #." */, 134);
 
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &@case, title, 240);
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis3, title, 240);
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis2, title, 240);
-                        _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis1, title, 240);
-                        _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[2], Arg(&_i1, 14), title, 240);
-                        _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[1], Arg(&_i1, 14), title, 240);
-                        _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[0], Arg(&_i1, 14), title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &@case, title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis3, title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis2, title, 240);
+                        _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis1, title, 240);
+                        _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[2], Arg(&__i1, 14), title, 240);
+                        _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[1], Arg(&__i1, 14), title, 240);
+                        _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[0], Arg(&__i1, 14), title, 240);
 
                         _TestUtil.TCASE(title, 240);
 
@@ -320,31 +320,31 @@ public unsafe partial class TSpiceMain
                         // Build the rotation matrix R.
                         //
                         _SpiceLib.EUL2M(&xangle[2], &xangle[1], &xangle[0], &axis3, &axis2, &axis1, r);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Verify that EUL2M created a rotation matrix.
                         //
-                        @is = _SpiceLib.ISROT(r, Arg(&_d1, dtol), Arg(&_d2, ntol)) ? 1 : 0;
+                        @is = _SpiceLib.ISROT(r, Arg(&__d1, dtol), Arg(&__d2, ntol)) ? 1 : 0;
 
-                        _TestUtil._CHCKSL_core(_text + 177240 /* "Is R a rotation?" */, 16, &@is, Arg(&_i1, 1), ok);
+                        _TestUtil._CHCKSL_core(__text + 177240 /* "Is R a rotation?" */, 16, &@is, Arg(&__i1, 1), ok);
 
                         //
                         // Validate the rotation by building the same
                         // matrix using quaternions.  Construct a
                         // quaternion corresponding to each factor rotation.
                         //
-                        _SpiceLib.CLEARD(Arg(&_i1, 4), q1);
+                        _SpiceLib.CLEARD(Arg(&__i1, 4), q1);
 
                         q1[0] = Math.Cos(-(xangle[0] / 2.0));
                         q1[axis1] = Math.Sin(-(xangle[0] / 2.0));
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 4), q2);
+                        _SpiceLib.CLEARD(Arg(&__i1, 4), q2);
 
                         q2[0] = Math.Cos(-(xangle[1] / 2.0));
                         q2[axis2] = Math.Sin(-(xangle[1] / 2.0));
 
-                        _SpiceLib.CLEARD(Arg(&_i1, 4), q3);
+                        _SpiceLib.CLEARD(Arg(&__i1, 4), q3);
 
                         q3[0] = Math.Cos(-(xangle[2] / 2.0));
                         q3[axis3] = Math.Sin(-(xangle[2] / 2.0));
@@ -365,7 +365,7 @@ public unsafe partial class TSpiceMain
                         //
                         // How close is R to XR?
                         //
-                        _TestUtil._CHCKAD_core(_text + 102304 /* "R" */, 1, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 3), Arg(&_d1, mtol), ok);
+                        _TestUtil._CHCKAD_core(__text + 102304 /* "R" */, 1, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 3), Arg(&__d1, mtol), ok);
 
                         //
                         // --- Case: ------------------------------------------------------
@@ -378,15 +378,15 @@ public unsafe partial class TSpiceMain
                         //
                         if ((axis2 != axis1) && (axis2 != axis3))
                         {
-                            Assign(title, 240, _text + 177264 /* "Test M2EUL: Factor a rotation matrix from a random sequence of Euler angles; case = #.  Axis sequence = # # #. Angle sequence = # # #." */, 134);
+                            Assign(title, 240, __text + 177264 /* "Test M2EUL: Factor a rotation matrix from a random sequence of Euler angles; case = #.  Axis sequence = # # #. Angle sequence = # # #." */, 134);
 
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &@case, title, 240);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis3, title, 240);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis2, title, 240);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis1, title, 240);
-                            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[2], Arg(&_i1, 14), title, 240);
-                            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[1], Arg(&_i1, 14), title, 240);
-                            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[0], Arg(&_i1, 14), title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &@case, title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis3, title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis2, title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis1, title, 240);
+                            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[2], Arg(&__i1, 14), title, 240);
+                            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[1], Arg(&__i1, 14), title, 240);
+                            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[0], Arg(&__i1, 14), title, 240);
 
                             _TestUtil.TCASE(title, 240);
 
@@ -395,12 +395,12 @@ public unsafe partial class TSpiceMain
                             //
                             _SpiceLib.M2EUL(r, &axis3, &axis2, &axis1, &angle[2], &angle[1], &angle[0]);
 
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             //
                             // Test the recovered Euler angles.
                             //
-                            _TestUtil._CHCKAD_core(_text + 177400 /* "Euler angles" */, 12, angle, _text + 3432 /* "~" */, 1, xangle, Arg(&_i1, 3), Arg(&_d1, angtol), ok);
+                            _TestUtil._CHCKAD_core(__text + 177400 /* "Euler angles" */, 12, angle, __text + 3432 /* "~" */, 1, xangle, Arg(&__i1, 3), Arg(&__d1, angtol), ok);
                         }
                     }
                 }
@@ -476,15 +476,15 @@ public unsafe partial class TSpiceMain
                                 }
                             }
 
-                            Assign(title, 240, _text + 177416 /* "Test M2EUL: Factor a rotation matrix from a sequence of Euler angles; special case = #.  Axis sequence = # # #. Angle sequence = # # #." */, 135);
+                            Assign(title, 240, __text + 177416 /* "Test M2EUL: Factor a rotation matrix from a sequence of Euler angles; special case = #.  Axis sequence = # # #. Angle sequence = # # #." */, 135);
 
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &@case, title, 240);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis3, title, 240);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis2, title, 240);
-                            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &axis1, title, 240);
-                            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[2], Arg(&_i1, 14), title, 240);
-                            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[1], Arg(&_i1, 14), title, 240);
-                            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &xangle[0], Arg(&_i1, 14), title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &@case, title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis3, title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis2, title, 240);
+                            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &axis1, title, 240);
+                            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[2], Arg(&__i1, 14), title, 240);
+                            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[1], Arg(&__i1, 14), title, 240);
+                            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &xangle[0], Arg(&__i1, 14), title, 240);
 
                             _TestUtil.TCASE(title, 240);
 
@@ -492,14 +492,14 @@ public unsafe partial class TSpiceMain
                             // Create the rotation matrix.
                             //
                             _SpiceLib.EUL2M(&xangle[2], &xangle[1], &xangle[0], &axis3, &axis2, &axis1, xr);
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             //
                             // Now decompose the matrix.
                             //
                             _SpiceLib.M2EUL(xr, &axis3, &axis2, &axis1, &angle[2], &angle[1], &angle[0]);
 
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                             //
                             // Due to round-off error, we might not have
@@ -590,7 +590,7 @@ public unsafe partial class TSpiceMain
 
                                 xangle[2] = 0.0;
 
-                                _TestUtil._CHCKAD_core(_text + 177400 /* "Euler angles" */, 12, angle, _text + 3432 /* "~" */, 1, xangle, Arg(&_i1, 3), Arg(&_d1, angtol), ok);
+                                _TestUtil._CHCKAD_core(__text + 177400 /* "Euler angles" */, 12, angle, __text + 3432 /* "~" */, 1, xangle, Arg(&__i1, 3), Arg(&__d1, angtol), ok);
                             }
 
                             //
@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
                             //
                             _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], &axis3, &axis2, &axis1, r);
 
-                            _TestUtil._CHCKAD_core(_text + 177552 /* "Recovered matrix" */, 16, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, mtol), ok);
+                            _TestUtil._CHCKAD_core(__text + 177552 /* "Recovered matrix" */, 16, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, mtol), ok);
                         }
                     }
                 }
@@ -620,25 +620,25 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 177576 /* "EUL2M: axis numbers out of range." */, 33);
+        _TestUtil.TCASE(__text + 177576 /* "EUL2M: axis numbers out of range." */, 33);
 
-        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 3), r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 3), r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 4), Arg(&_i2, 1), Arg(&_i3, 3), r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 4), Arg(&__i2, 1), Arg(&__i3, 3), r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 3), Arg(&_i2, 0), Arg(&_i3, 3), r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 3), Arg(&__i2, 0), Arg(&__i3, 3), r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 3), Arg(&_i2, 4), Arg(&_i3, 3), r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 3), Arg(&__i2, 4), Arg(&__i3, 3), r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0), r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 0), r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 4), r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 4), r);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
         //
         //     Error cases for M2EUL:
@@ -646,58 +646,58 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 177616 /* "M2EUL: axis numbers out of range." */, 33);
+        _TestUtil.TCASE(__text + 177616 /* "M2EUL: axis numbers out of range." */, 33);
 
-        _SpiceLib.M2EUL(r, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 3), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 3), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.M2EUL(r, Arg(&_i1, 4), Arg(&_i2, 1), Arg(&_i3, 3), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 4), Arg(&__i2, 1), Arg(&__i3, 3), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.M2EUL(r, Arg(&_i1, 3), Arg(&_i2, 0), Arg(&_i3, 3), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 3), Arg(&__i2, 0), Arg(&__i3, 3), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.M2EUL(r, Arg(&_i1, 3), Arg(&_i2, 4), Arg(&_i3, 3), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 3), Arg(&__i2, 4), Arg(&__i3, 3), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.M2EUL(r, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 0), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.M2EUL(r, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 4), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 177656 /* "M2EUL: middle axis matches first or third axis." */, 47);
-
-        _SpiceLib.M2EUL(r, Arg(&_i1, 3), Arg(&_i2, 3), Arg(&_i3, 1), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
-
-        _SpiceLib.M2EUL(r, Arg(&_i1, 1), Arg(&_i2, 3), Arg(&_i3, 3), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
-
-        _SpiceLib.M2EUL(r, Arg(&_i1, 2), Arg(&_i2, 2), Arg(&_i3, 1), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
-
-        _SpiceLib.M2EUL(r, Arg(&_i1, 1), Arg(&_i2, 2), Arg(&_i3, 2), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
-
-        _SpiceLib.M2EUL(r, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 3), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
-
-        _SpiceLib.M2EUL(r, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 1), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 4), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 177704 /* "M2EUL:  input matrix is not a rotation." */, 39);
+        _TestUtil.TCASE(__text + 177656 /* "M2EUL: middle axis matches first or third axis." */, 47);
 
-        _SpiceLib.FILLD(Arg(&_d1, 1.0), Arg(&_i1, 9), r);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 3), Arg(&__i2, 3), Arg(&__i3, 1), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
 
-        _SpiceLib.M2EUL(r, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), &angle[2], &angle[1], &angle[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 177744 /* "SPICE(NOTAROTATION)" */, 19, ok);
+        _SpiceLib.M2EUL(r, Arg(&__i1, 1), Arg(&__i2, 3), Arg(&__i3, 3), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+
+        _SpiceLib.M2EUL(r, Arg(&__i1, 2), Arg(&__i2, 2), Arg(&__i3, 1), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+
+        _SpiceLib.M2EUL(r, Arg(&__i1, 1), Arg(&__i2, 2), Arg(&__i3, 2), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+
+        _SpiceLib.M2EUL(r, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__i3, 3), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+
+        _SpiceLib.M2EUL(r, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 1), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 177704 /* "M2EUL:  input matrix is not a rotation." */, 39);
+
+        _SpiceLib.FILLD(Arg(&__d1, 1.0), Arg(&__i1, 9), r);
+
+        _SpiceLib.M2EUL(r, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), &angle[2], &angle[1], &angle[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 177744 /* "SPICE(NOTAROTATION)" */, 19, ok);
 
         //
         // Close out the test family.
@@ -710,14 +710,14 @@ public unsafe partial class TSpiceMain
     private void _F_EULER_scoped(int* ok)
     {
         // F_EULER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_EULER_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

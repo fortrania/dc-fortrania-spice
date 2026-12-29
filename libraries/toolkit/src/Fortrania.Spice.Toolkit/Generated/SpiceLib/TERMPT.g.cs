@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TERMPT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(49336);
-        int* first = (int*)(_state + 49020);
-        byte* prvcor = _state + 0;
-        byte* prvloc = _state + 8;
-        byte* prvmth = _state + 40;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(49336);
+        int* first = (int*)(__state + 49020);
+        byte* prvcor = __state + 0;
+        byte* prvloc = __state + 8;
+        byte* prvmth = __state + 40;
         first[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        Assign(prvloc, 25, _text + 488 /* " " */, 1);
-        Assign(prvmth, 500, _text + 488 /* " " */, 1);
-        _state_TERMPT = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        Assign(prvloc, 25, __text + 488 /* " " */, 1);
+        Assign(prvmth, 500, __text + 488 /* " " */, 1);
+        _state_TERMPT = __state;
+        return __state;
     }
 
     // $Procedure TERMPT ( Terminator points on an extended object )
@@ -2026,7 +2026,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsrf = 100;
         const int ellshp = 1;
         const int dskshp = 2;
@@ -2040,97 +2040,97 @@ public unsafe partial class SpiceLib
         const int maxitr = 5;
         const double cnvlim = 1E-17;
         const int ssb = 0;
-        byte* _state = _state_TERMPT;
-        if (_state == null)
+        byte* __state = _state_TERMPT;
+        if (__state == null)
         {
-            _state = _load_TERMPT();
+            __state = _load_TERMPT();
         }
-        byte* prvcor = _state + 0;
-        byte* prvloc = _state + 8;
-        byte* prvmth = _state + 40;
-        byte* subtyp = _state + 544;
-        double* maxrad = (double*)(_state + 568);
-        double* pntbuf = (double*)(_state + 576);
-        int* ilucde = (int*)(_state + 48576);
-        int* loccde = (int*)(_state + 48580);
-        int* nrad = (int*)(_state + 48584);
-        int* nsurf = (int*)(_state + 48588);
-        int* prvilu = (int*)(_state + 48592);
-        int* prvtrg = (int*)(_state + 48596);
-        int* shadow = (int*)(_state + 48600);
-        int* shape = (int*)(_state + 48604);
-        int* srflst = (int*)(_state + 48608);
-        int* svlcod = (int*)(_state + 49008);
-        int* trgcde = (int*)(_state + 49012);
-        int* trmtyp = (int*)(_state + 49016);
-        int* first = (int*)(_state + 49020);
-        int* pri = (int*)(_state + 49024);
-        int* uflag = (int*)(_state + 49028);
-        int* usecn = (int*)(_state + 49032);
-        int* uselt = (int*)(_state + 49036);
-        int* usestl = (int*)(_state + 49040);
-        int* svctr1 = (int*)(_state + 49044);
-        byte* svtarg = _state + 49056;
-        int* svtcde = (int*)(_state + 49092);
-        int* svfnd1 = (int*)(_state + 49096);
-        int* svctr2 = (int*)(_state + 49100);
-        byte* svobsr = _state + 49112;
-        int* svobsc = (int*)(_state + 49148);
-        int* svfnd2 = (int*)(_state + 49152);
-        int* svctr3 = (int*)(_state + 49156);
-        byte* svilum = _state + 49168;
-        int* svicde = (int*)(_state + 49204);
-        int* svfnd3 = (int*)(_state + 49208);
-        int* svctr4 = (int*)(_state + 49212);
-        byte* svfref = _state + 49224;
-        int* svfxfc = (int*)(_state + 49256);
-        int* svctr5 = (int*)(_state + 49260);
-        int* svctr6 = (int*)(_state + 49268);
-        double* svtrad = (double*)(_state + 49280);
-        int* svctr7 = (int*)(_state + 49304);
-        double* svsrad = (double*)(_state + 49312);
-        byte* _locals = _region.Start;
+        byte* prvcor = __state + 0;
+        byte* prvloc = __state + 8;
+        byte* prvmth = __state + 40;
+        byte* subtyp = __state + 544;
+        double* maxrad = (double*)(__state + 568);
+        double* pntbuf = (double*)(__state + 576);
+        int* ilucde = (int*)(__state + 48576);
+        int* loccde = (int*)(__state + 48580);
+        int* nrad = (int*)(__state + 48584);
+        int* nsurf = (int*)(__state + 48588);
+        int* prvilu = (int*)(__state + 48592);
+        int* prvtrg = (int*)(__state + 48596);
+        int* shadow = (int*)(__state + 48600);
+        int* shape = (int*)(__state + 48604);
+        int* srflst = (int*)(__state + 48608);
+        int* svlcod = (int*)(__state + 49008);
+        int* trgcde = (int*)(__state + 49012);
+        int* trmtyp = (int*)(__state + 49016);
+        int* first = (int*)(__state + 49020);
+        int* pri = (int*)(__state + 49024);
+        int* uflag = (int*)(__state + 49028);
+        int* usecn = (int*)(__state + 49032);
+        int* uselt = (int*)(__state + 49036);
+        int* usestl = (int*)(__state + 49040);
+        int* svctr1 = (int*)(__state + 49044);
+        byte* svtarg = __state + 49056;
+        int* svtcde = (int*)(__state + 49092);
+        int* svfnd1 = (int*)(__state + 49096);
+        int* svctr2 = (int*)(__state + 49100);
+        byte* svobsr = __state + 49112;
+        int* svobsc = (int*)(__state + 49148);
+        int* svfnd2 = (int*)(__state + 49152);
+        int* svctr3 = (int*)(__state + 49156);
+        byte* svilum = __state + 49168;
+        int* svicde = (int*)(__state + 49204);
+        int* svfnd3 = (int*)(__state + 49208);
+        int* svctr4 = (int*)(__state + 49212);
+        byte* svfref = __state + 49224;
+        int* svfxfc = (int*)(__state + 49256);
+        int* svctr5 = (int*)(__state + 49260);
+        int* svctr6 = (int*)(__state + 49268);
+        double* svtrad = (double*)(__state + 49280);
+        int* svctr7 = (int*)(__state + 49304);
+        double* svsrad = (double*)(__state + 49312);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[592];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[592];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 592;
+        byte* __large = _region.Start + 592;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[16048];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[16048];
+            __large = __largeOnStack;
         }
-        byte* pntdef = _locals + 516;
-        byte* nrmloc = _locals + 536;
-        byte* shpstr = _locals + 561;
-        byte* trmstr = _locals + 570;
-        double* axis = (double*)_locals;
-        double* cp = (double*)(_locals + 24);
-        double* edir = (double*)(_locals + 48);
+        byte* pntdef = __locals + 516;
+        byte* nrmloc = __locals + 536;
+        byte* shpstr = __locals + 561;
+        byte* trmstr = __locals + 570;
+        double* axis = (double*)__locals;
+        double* cp = (double*)(__locals + 24);
+        double* edir = (double*)(__locals + 48);
         double epoch = 0;
-        double* icorvc = (double*)(_locals + 72);
+        double* icorvc = (double*)(__locals + 72);
         double ilumlt = 0;
         double ilurad = 0;
-        double* itrmvc = (double*)(_locals + 96);
+        double* itrmvc = (double*)(__locals + 96);
         double lt = 0;
         double lterr = 0;
-        double* plnvec = (double*)(_locals + 120);
+        double* plnvec = (double*)(__locals + 120);
         double prvlt = 0;
-        double* ptarg = (double*)(_locals + 144);
-        double* raydir = (double*)(_locals + 168);
-        double* rayvtx = (double*)(_locals + 192);
-        double* result = (double*)_large;
+        double* ptarg = (double*)(__locals + 144);
+        double* raydir = (double*)(__locals + 168);
+        double* rayvtx = (double*)(__locals + 192);
+        double* result = (double*)__large;
         double roll = 0;
-        double* srfvec = (double*)(_locals + 216);
+        double* srfvec = (double*)(__locals + 216);
         double ssblt = 0;
-        double* ssbtrg = (double*)(_locals + 240);
-        double* stloff = (double*)(_locals + 264);
-        double* stobs = (double*)(_locals + 288);
-        double* tmpvec = (double*)(_locals + 336);
+        double* ssbtrg = (double*)(__locals + 240);
+        double* stloff = (double*)(__locals + 264);
+        double* stobs = (double*)(__locals + 288);
+        double* tmpvec = (double*)(__locals + 336);
         double trgepc = 0;
-        double* trgpos = (double*)(_locals + 360);
-        double* xform = (double*)(_locals + 384);
+        double* trgpos = (double*)(__locals + 360);
+        double* xform = (double*)(__locals + 384);
         int fxcent = 0;
         int fxclss = 0;
         int fxfcde = 0;
@@ -2142,11 +2142,11 @@ public unsafe partial class SpiceLib
         int room = 0;
         int to = 0;
         int total = 0;
-        int* attblk = (int*)(_locals + 456);
+        int* attblk = (int*)(__locals + 456);
         int fnd = 0;
         int surfup = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double rolstp_value = *rolstp;
@@ -2168,7 +2168,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+        _CHKIN_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -2196,7 +2196,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2210,10 +2210,10 @@ public unsafe partial class SpiceLib
             //
             if (attblk[4] != 0)
             {
-                SETMSG(_text + 137840 /* "Aberration correction # calls for transmission-style corrections. These are not supported for terminator finding." */, 113);
-                _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-                SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 137840 /* "Aberration correction # calls for transmission-style corrections. These are not supported for terminator finding." */, 113);
+                _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+                SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2254,10 +2254,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2270,10 +2270,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2289,10 +2289,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 137960 /* "The illumination source, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 247);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ilusrc, ilusrc_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 137960 /* "The illumination source, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 247);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ilusrc, ilusrc_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2308,10 +2308,10 @@ public unsafe partial class SpiceLib
         //
         if (obscde == *trgcde)
         {
-            SETMSG(_text + 138208 /* "In computing the terminator, the observing body and target body are the same. Both are #." */, 89);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 138208 /* "In computing the terminator, the observing body and target body are the same. Both are #." */, 89);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2322,10 +2322,10 @@ public unsafe partial class SpiceLib
 
         if (*ilucde == *trgcde)
         {
-            SETMSG(_text + 138304 /* "In computing the terminator, the observing body and illumination source are the same. Both are #." */, 97);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 138304 /* "In computing the terminator, the observing body and illumination source are the same. Both are #." */, 97);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2343,7 +2343,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2354,10 +2354,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2371,12 +2371,12 @@ public unsafe partial class SpiceLib
         //
         if (fxcent != *trgcde)
         {
-            SETMSG(_text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &fxcent);
-            SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &fxcent);
+            SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2404,7 +2404,7 @@ public unsafe partial class SpiceLib
             // failure occurs in this branch. Once success is assured, we can
             // record the current method in the previous method string.
             //
-            Assign(prvmth, 500, _text + 488 /* " " */, 1);
+            Assign(prvmth, 500, __text + 488 /* " " */, 1);
 
             //
             // Parse the method string. If the string is valid, the
@@ -2414,11 +2414,11 @@ public unsafe partial class SpiceLib
             // For DSK shapes, the surface list array and count will be set
             // if the method string contains a surface list.
             //
-            _ZZPRSMET_core(trgcde, method, method_len, Arg(&_i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, pntdef, 20, trmstr, 20);
+            _ZZPRSMET_core(trgcde, method, method_len, Arg(&__i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, pntdef, 20, trmstr, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2427,11 +2427,11 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            if (EQSTR(shpstr, 9, _text + 1320 /* "ELLIPSOID" */, 9))
+            if (EQSTR(shpstr, 9, __text + 1320 /* "ELLIPSOID" */, 9))
             {
                 shape_value = ellshp;
             }
-            else if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
+            else if (EQSTR(shpstr, 9, __text + 41848 /* "DSK" */, 3))
             {
                 shape_value = dskshp;
             }
@@ -2440,10 +2440,10 @@ public unsafe partial class SpiceLib
                 //
                 // This is a backstop check.
                 //
-                SETMSG(_text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
-                _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
+                _ERRCH_core(__text + 992 /* "#" */, 1, shpstr, 9);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2454,7 +2454,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2463,20 +2463,20 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            if (EQSTR(pntdef, 20, _text + 79720 /* "TANGENT" */, 7))
+            if (EQSTR(pntdef, 20, __text + 79720 /* "TANGENT" */, 7))
             {
                 trmtyp_value = tangnt;
             }
-            else if (EQSTR(pntdef, 20, _text + 79728 /* "GUIDED" */, 6))
+            else if (EQSTR(pntdef, 20, __text + 79728 /* "GUIDED" */, 6))
             {
                 trmtyp_value = guided;
             }
             else
             {
-                SETMSG(_text + 138408 /* "Returned point definition from method string was <#>. Value must be TANGENT or GUIDED." */, 86);
-                _ERRCH_core(_text + 992 /* "#" */, 1, pntdef, 20);
-                SIGERR(_text + 138496 /* "SPICE(INVALIDTERMTYPE)" */, 22);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 138408 /* "Returned point definition from method string was <#>. Value must be TANGENT or GUIDED." */, 86);
+                _ERRCH_core(__text + 992 /* "#" */, 1, pntdef, 20);
+                SIGERR(__text + 138496 /* "SPICE(INVALIDTERMTYPE)" */, 22);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2485,22 +2485,22 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            if (EQSTR(trmstr, 20, _text + 138520 /* "UMBRAL" */, 6))
+            if (EQSTR(trmstr, 20, __text + 138520 /* "UMBRAL" */, 6))
             {
                 *shadow = umbral;
                 *uflag = 1;
             }
-            else if (EQSTR(trmstr, 20, _text + 138528 /* "PENUMBRAL" */, 9))
+            else if (EQSTR(trmstr, 20, __text + 138528 /* "PENUMBRAL" */, 9))
             {
                 *shadow = pnmbrl;
                 *uflag = 0;
             }
             else
             {
-                SETMSG(_text + 138544 /* "Returned shadow type from method string was <#>. Value must be UMBRAL or PENUMBRAL." */, 83);
-                _ERRCH_core(_text + 992 /* "#" */, 1, trmstr, 20);
-                SIGERR(_text + 138632 /* "SPICE(INVALIDSHADOW)" */, 20);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 138544 /* "Returned shadow type from method string was <#>. Value must be UMBRAL or PENUMBRAL." */, 83);
+                _ERRCH_core(__text + 992 /* "#" */, 1, trmstr, 20);
+                SIGERR(__text + 138632 /* "SPICE(INVALIDSHADOW)" */, 20);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2513,13 +2513,13 @@ public unsafe partial class SpiceLib
             // There should be no subtype specification in the method
             // string.
             //
-            if (!IsEqual(subtyp, 20, _text + 488 /* " " */, 1))
+            if (!IsEqual(subtyp, 20, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 138656 /* "Spurious sub-observer point type <#> was present in the method string #. The sub-observer type is valid in the method strings for SUBPNT and SUBSLR, but is not applicable for TERMPT." */, 182);
-                _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
-                _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 138656 /* "Spurious sub-observer point type <#> was present in the method string #. The sub-observer type is valid in the method strings for SUBPNT and SUBSLR, but is not applicable for TERMPT." */, 182);
+                _ERRCH_core(__text + 992 /* "#" */, 1, subtyp, 20);
+                _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2540,22 +2540,22 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0 || (!IsEqual(corloc, corloc_len, prvloc, 25)))
         {
-            LJUCRS(Arg(&_i1, 1), corloc, corloc_len, nrmloc, 25);
+            LJUCRS(Arg(&__i1, 1), corloc, corloc_len, nrmloc, 25);
 
-            if (IsEqual(nrmloc, 25, _text + 60800 /* "CENTER" */, 6))
+            if (IsEqual(nrmloc, 25, __text + 60800 /* "CENTER" */, 6))
             {
                 *loccde = ctrcor;
             }
-            else if (IsEqual(nrmloc, 25, _text + 138840 /* "ELLIPSOID TERMINATOR" */, 20))
+            else if (IsEqual(nrmloc, 25, __text + 138840 /* "ELLIPSOID TERMINATOR" */, 20))
             {
                 *loccde = ellcor;
             }
             else
             {
-                SETMSG(_text + 80216 /* "Aberration correction locus <#> was not recognized." */, 51);
-                _ERRCH_core(_text + 992 /* "#" */, 1, corloc, corloc_len);
-                SIGERR(_text + 80272 /* "SPICE(INVALIDLOCUS)" */, 19);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 80216 /* "Aberration correction locus <#> was not recognized." */, 51);
+                _ERRCH_core(__text + 992 /* "#" */, 1, corloc, corloc_len);
+                SIGERR(__text + 80272 /* "SPICE(INVALIDLOCUS)" */, 19);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2578,9 +2578,9 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(refvec))
         {
-            SETMSG(_text + 80296 /* "The reference vector was the zero vector." */, 41);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 80296 /* "The reference vector was the zero vector." */, 41);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2599,11 +2599,11 @@ public unsafe partial class SpiceLib
         //
         if (maxn_value < 1)
         {
-            SETMSG(_text + 80344 /* "MAXN = #; MAXN is required to be at least 1." */, 44);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
+            SETMSG(__text + 80344 /* "MAXN = #; MAXN is required to be at least 1." */, 44);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxn);
             maxn_value = *maxn;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2618,12 +2618,12 @@ public unsafe partial class SpiceLib
         //
         if ((*ncuts < 0) || (*ncuts > maxn_value))
         {
-            SETMSG(_text + 80392 /* "NCUTS = #; MAXN = #; NCUTS is required to be non-negative and no larger than MAXN." */, 82);
-            _ERRINT_core(_text + 992 /* "#" */, 1, ncuts);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
+            SETMSG(__text + 80392 /* "NCUTS = #; MAXN = #; NCUTS is required to be non-negative and no larger than MAXN." */, 82);
+            _ERRINT_core(__text + 992 /* "#" */, 1, ncuts);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxn);
             maxn_value = *maxn;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2639,10 +2639,10 @@ public unsafe partial class SpiceLib
         {
             if (rolstp_value == 0.0)
             {
-                SETMSG(_text + 138864 /* "ROLSTP is zero; NCUTS = #; the roll step is required to be non-zero when more than one cutting half-plane is used." */, 114);
-                _ERRINT_core(_text + 992 /* "#" */, 1, ncuts);
-                SIGERR(_text + 80776 /* "SPICE(INVALIDROLLSTEP)" */, 22);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 138864 /* "ROLSTP is zero; NCUTS = #; the roll step is required to be non-zero when more than one cutting half-plane is used." */, 114);
+                _ERRINT_core(__text + 992 /* "#" */, 1, ncuts);
+                SIGERR(__text + 80776 /* "SPICE(INVALIDROLLSTEP)" */, 22);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2682,10 +2682,10 @@ public unsafe partial class SpiceLib
         }
         else if (shape_value != ellshp)
         {
-            SETMSG(_text + 138984 /* "Computation method argument was <#>; this string must specify a supported shape model and computation type. See the description of METHOD in the header of TERMPT for details." */, 174);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 138984 /* "Computation method argument was <#>; this string must specify a supported shape model and computation type. See the description of METHOD in the header of TERMPT for details." */, 174);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2696,7 +2696,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2719,7 +2719,7 @@ public unsafe partial class SpiceLib
         //
         // Look up illumination source radii using counter.
         //
-        ZZBODVCD(ilucde, _text + 78800 /* "RADII" */, 5, Arg(&_i1, 3), svctr7, nrad, svsrad);
+        ZZBODVCD(ilucde, __text + 78800 /* "RADII" */, 5, Arg(&__i1, 3), svctr7, nrad, svsrad);
 
         if (FAILED())
         {
@@ -2728,7 +2728,7 @@ public unsafe partial class SpiceLib
             //
             *prvilu = 0;
 
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2739,10 +2739,10 @@ public unsafe partial class SpiceLib
 
         if (*nrad != 3)
         {
-            SETMSG(_text + 139160 /* "Number of illumination source radii must be 3 but was #." */, 56);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nrad);
-            SIGERR(_text + 81024 /* "SPICE(BADRADIUSCOUNT)" */, 21);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 139160 /* "Number of illumination source radii must be 3 but was #." */, 56);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nrad);
+            SIGERR(__text + 81024 /* "SPICE(BADRADIUSCOUNT)" */, 21);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2774,11 +2774,11 @@ public unsafe partial class SpiceLib
             //
             // Look up target radii using counter.
             //
-            ZZBODVCD(trgcde, _text + 78800 /* "RADII" */, 5, Arg(&_i1, 3), svctr6, nrad, svtrad);
+            ZZBODVCD(trgcde, __text + 78800 /* "RADII" */, 5, Arg(&__i1, 3), svctr6, nrad, svtrad);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2789,10 +2789,10 @@ public unsafe partial class SpiceLib
 
             if (*nrad != 3)
             {
-                SETMSG(_text + 80976 /* "Number of target radii must be 3 but was #." */, 43);
-                _ERRINT_core(_text + 992 /* "#" */, 1, nrad);
-                SIGERR(_text + 81024 /* "SPICE(BADRADIUSCOUNT)" */, 21);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 80976 /* "Number of target radii must be 3 but was #." */, 43);
+                _ERRINT_core(__text + 992 /* "#" */, 1, nrad);
+                SIGERR(__text + 81024 /* "SPICE(BADRADIUSCOUNT)" */, 21);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2811,7 +2811,7 @@ public unsafe partial class SpiceLib
         // Find terminator points on the target.
         //
         CLEARI(ncuts, npts);
-        SSIZED(Arg(&_i1, maxwin), result);
+        SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Get initial observer-target vector, expressed in the target
@@ -2823,7 +2823,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2834,11 +2834,11 @@ public unsafe partial class SpiceLib
 
         if (VZERO(trgpos))
         {
-            SETMSG(_text + 81048 /* "The distance between the observer and target at ET # is zero." */, 61);
-            _ERRDP_core(_text + 992 /* "#" */, 1, et);
+            SETMSG(__text + 81048 /* "The distance between the observer and target at ET # is zero." */, 61);
+            _ERRDP_core(__text + 992 /* "#" */, 1, et);
             et_value = *et;
-            SIGERR(_text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SIGERR(__text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -2871,7 +2871,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2890,9 +2890,9 @@ public unsafe partial class SpiceLib
 
             if (VZERO(cp))
             {
-                SETMSG(_text + 139224 /* "Input reference vector and illumination source-target vector are linearly  dependent." */, 85);
-                SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 139224 /* "Input reference vector and illumination source-target vector are linearly  dependent." */, 85);
+                SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -2909,8 +2909,8 @@ public unsafe partial class SpiceLib
             // Loop over the half planes, collecting terminator points for
             // each one.
             //
-            int _last1 = *ncuts;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = *ncuts;
+            for (i = 1; i <= __last1; i += 1)
             {
                 roll = (i - 1) * rolstp_value;
 
@@ -2936,7 +2936,7 @@ public unsafe partial class SpiceLib
                         //
                         // Note that RESULT is a cell, not a window.
                         //
-                        SCARDD(Arg(&_i1, 0), result);
+                        SCARDD(Arg(&__i1, 0), result);
 
                         //
                         // Note that the evaluation epoch for the surface is
@@ -2962,7 +2962,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                             *shape = shape_value;
                             *trmtyp = trmtyp_value;
                             *usecn = usecn_value;
@@ -2993,7 +2993,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                             *shape = shape_value;
                             *trmtyp = trmtyp_value;
                             *usecn = usecn_value;
@@ -3013,7 +3013,7 @@ public unsafe partial class SpiceLib
                         // to perform this computation, since the surface may be
                         // invisible from the interior of the target.
                         //
-                        VSCL(Arg(&_d1, 3.0 * maxrad_value), edir, rayvtx);
+                        VSCL(Arg(&__d1, 3.0 * maxrad_value), edir, rayvtx);
                         VMINUS(edir, raydir);
 
                         *shape = shape_value;
@@ -3044,7 +3044,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                             *shape = shape_value;
                             *trmtyp = trmtyp_value;
                             *usecn = usecn_value;
@@ -3067,12 +3067,12 @@ public unsafe partial class SpiceLib
                         //
                         // This is a backstop case; it should never be reached.
                         //
-                        SETMSG(_text + 139312 /* "Invalid terminator type code: #" */, 31);
+                        SETMSG(__text + 139312 /* "Invalid terminator type code: #" */, 31);
                         *trmtyp = trmtyp_value;
-                        _ERRINT_core(_text + 992 /* "#" */, 1, trmtyp);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, trmtyp);
                         trmtyp_value = *trmtyp;
-                        SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3093,7 +3093,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3102,7 +3102,7 @@ public unsafe partial class SpiceLib
                         return;
                     }
 
-                    SCARDD(Arg(&_i1, 0), result);
+                    SCARDD(Arg(&__i1, 0), result);
 
                     npts[i - 1] = 1;
                 }
@@ -3111,12 +3111,12 @@ public unsafe partial class SpiceLib
                     //
                     // This is a backstop case; it should never be reached.
                     //
-                    SETMSG(_text + 81464 /* "Invalid shape code: #" */, 21);
+                    SETMSG(__text + 81464 /* "Invalid shape code: #" */, 21);
                     *shape = shape_value;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, shape);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, shape);
                     shape_value = *shape;
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                     *shape = shape_value;
                     *trmtyp = trmtyp_value;
                     *usecn = usecn_value;
@@ -3129,13 +3129,13 @@ public unsafe partial class SpiceLib
 
                 if (npts[i - 1] > room)
                 {
-                    SETMSG(_text + 139344 /* "Out of room in output arrays. Index of cutting half-plane is # out of #. Number of terminator points collected so far is #. Available room is #." */, 144);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, ncuts);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &total);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &room);
-                    SIGERR(_text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
-                    _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                    SETMSG(__text + 139344 /* "Out of room in output arrays. Index of cutting half-plane is # out of #. Number of terminator points collected so far is #. Available room is #." */, 144);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, ncuts);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &total);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &room);
+                    SIGERR(__text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
+                    _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                     *shape = shape_value;
                     *trmtyp = trmtyp_value;
                     *usecn = usecn_value;
@@ -3150,8 +3150,8 @@ public unsafe partial class SpiceLib
                 // vector array as we go. Store in each element of the output
                 // array the epoch associated with the target center.
                 //
-                int _last2 = npts[i - 1];
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = npts[i - 1];
+                for (j = 1; j <= __last2; j += 1)
                 {
                     VEQU(&pntbuf[j * 3 - 3], &points[to * 3 - 3]);
                     VADD(&pntbuf[j * 3 - 3], trgpos, &trmvcs[to * 3 - 3]);
@@ -3176,11 +3176,11 @@ public unsafe partial class SpiceLib
             //
             if (trmtyp_value != tangnt)
             {
-                SETMSG(_text + 139496 /* "Terminator point definition type <#> is not supported for the # aberration correction locus." */, 92);
-                _ERRCH_core(_text + 992 /* "#" */, 1, pntdef, 20);
-                _ERRCH_core(_text + 992 /* "#" */, 1, corloc, corloc_len);
-                SIGERR(_text + 139592 /* "SPICE(BADTERMLOCUSMIX)" */, 22);
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                SETMSG(__text + 139496 /* "Terminator point definition type <#> is not supported for the # aberration correction locus." */, 92);
+                _ERRCH_core(__text + 992 /* "#" */, 1, pntdef, 20);
+                _ERRCH_core(__text + 992 /* "#" */, 1, corloc, corloc_len);
+                SIGERR(__text + 139592 /* "SPICE(BADTERMLOCUSMIX)" */, 22);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -3194,12 +3194,12 @@ public unsafe partial class SpiceLib
             // system barycenter. This state is expressed relative to
             // an inertial reference frame. This state is computed once.
             //
-            SPKSSB(&obscde, et, _text + 2944 /* IREF = "J2000" */, 5, stobs);
+            SPKSSB(&obscde, et, __text + 2944 /* IREF = "J2000" */, 5, stobs);
             et_value = *et;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                 *shape = shape_value;
                 *trmtyp = trmtyp_value;
                 *usecn = usecn_value;
@@ -3216,8 +3216,8 @@ public unsafe partial class SpiceLib
             // Loop over the half planes, collecting terminator points for
             // each one.
             //
-            int _last3 = *ncuts;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = *ncuts;
+            for (i = 1; i <= __last3; i += 1)
             {
                 roll = (i - 1) * rolstp_value;
 
@@ -3250,11 +3250,11 @@ public unsafe partial class SpiceLib
                         //
                         epoch = et_value - lt;
 
-                        _SPKGPS_core(trgcde, &epoch, _text + 2944 /* IREF = "J2000" */, 5, Arg(&_i1, ssb), ssbtrg, &ssblt);
+                        _SPKGPS_core(trgcde, &epoch, __text + 2944 /* IREF = "J2000" */, 5, Arg(&__i1, ssb), ssbtrg, &ssblt);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                             *shape = shape_value;
                             *trmtyp = trmtyp_value;
                             *usecn = usecn_value;
@@ -3277,7 +3277,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                             *shape = shape_value;
                             *trmtyp = trmtyp_value;
                             *usecn = usecn_value;
@@ -3304,7 +3304,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                             *shape = shape_value;
                             *trmtyp = trmtyp_value;
                             *usecn = usecn_value;
@@ -3320,11 +3320,11 @@ public unsafe partial class SpiceLib
                         // Compute the vector from the observer to the terminator
                         // point.
                         //
-                        PXFORM(_text + 2944 /* IREF = "J2000" */, 5, fixref, fixref_len, &epoch, xform);
+                        PXFORM(__text + 2944 /* IREF = "J2000" */, 5, fixref, fixref_len, &epoch, xform);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                             *shape = shape_value;
                             *trmtyp = trmtyp_value;
                             *usecn = usecn_value;
@@ -3340,7 +3340,7 @@ public unsafe partial class SpiceLib
                         // Compute the light time to the terminator point.
                         //
                         prvlt = lt;
-                        lt = TOUCHD(Arg(&_d1, VNORM(srfvec) / CLIGHT()));
+                        lt = TOUCHD(Arg(&__d1, VNORM(srfvec) / CLIGHT()));
 
                         //
                         // LTERR is the magnitude of the change between the
@@ -3348,7 +3348,7 @@ public unsafe partial class SpiceLib
                         // estimate, relative to the previous light time
                         // corrected epoch.
                         //
-                        lterr = TOUCHD(Arg(&_d1, Math.Abs(lt - prvlt) / Math.Max(1.0, Math.Abs(epoch))));
+                        lterr = TOUCHD(Arg(&__d1, Math.Abs(lt - prvlt) / Math.Max(1.0, Math.Abs(epoch))));
                         j = j + 1;
                     }
 
@@ -3366,11 +3366,11 @@ public unsafe partial class SpiceLib
                     // to the observer at ET. This vector is computed in
                     // an inertial frame.
                     //
-                    _SPKGPS_core(trgcde, &epoch, _text + 2944 /* IREF = "J2000" */, 5, Arg(&_i1, ssb), ssbtrg, &ssblt);
+                    _SPKGPS_core(trgcde, &epoch, __text + 2944 /* IREF = "J2000" */, 5, Arg(&__i1, ssb), ssbtrg, &ssblt);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3389,11 +3389,11 @@ public unsafe partial class SpiceLib
                     // Transform the observer-target position to the body-fixed
                     // frame at EPOCH.
                     //
-                    PXFORM(_text + 2944 /* IREF = "J2000" */, 5, fixref, fixref_len, &epoch, xform);
+                    PXFORM(__text + 2944 /* IREF = "J2000" */, 5, fixref, fixref_len, &epoch, xform);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3432,7 +3432,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3454,7 +3454,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3492,7 +3492,7 @@ public unsafe partial class SpiceLib
                     // Find the terminator points on the target surface as
                     // modeled by DSK data.
                     //
-                    SCARDD(Arg(&_i1, 0), result);
+                    SCARDD(Arg(&__i1, 0), result);
 
                     //
                     // Note that the evaluation epoch for the surface is
@@ -3513,7 +3513,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3542,7 +3542,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                         *shape = shape_value;
                         *trmtyp = trmtyp_value;
                         *usecn = usecn_value;
@@ -3558,13 +3558,13 @@ public unsafe partial class SpiceLib
 
                 if (npts[i - 1] > room)
                 {
-                    SETMSG(_text + 139344 /* "Out of room in output arrays. Index of cutting half-plane is # out of #. Number of terminator points collected so far is #. Available room is #." */, 144);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, ncuts);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &total);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &room);
-                    SIGERR(_text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
-                    _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+                    SETMSG(__text + 139344 /* "Out of room in output arrays. Index of cutting half-plane is # out of #. Number of terminator points collected so far is #. Available room is #." */, 144);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, ncuts);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &total);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &room);
+                    SIGERR(__text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
+                    _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
                     *shape = shape_value;
                     *trmtyp = trmtyp_value;
                     *usecn = usecn_value;
@@ -3579,8 +3579,8 @@ public unsafe partial class SpiceLib
                 // vector array as we go. In this case, we set the elements of
                 // the output target epoch array as well.
                 //
-                int _last4 = npts[i - 1];
-                for (j = 1; j <= _last4; j += 1)
+                int __last4 = npts[i - 1];
+                for (j = 1; j <= __last4; j += 1)
                 {
                     VEQU(&pntbuf[j * 3 - 3], &points[to * 3 - 3]);
                     VADD(&pntbuf[j * 3 - 3], trgpos, &trmvcs[to * 3 - 3]);
@@ -3611,10 +3611,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 82216 /* "Aberration correction locus # is not recognized." */, 48);
-            _ERRCH_core(_text + 992 /* "#" */, 1, corloc, corloc_len);
-            SIGERR(_text + 80272 /* "SPICE(INVALIDLOCUS)" */, 19);
-            _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+            SETMSG(__text + 82216 /* "Aberration correction locus # is not recognized." */, 48);
+            _ERRCH_core(__text + 992 /* "#" */, 1, corloc, corloc_len);
+            SIGERR(__text + 80272 /* "SPICE(INVALIDLOCUS)" */, 19);
+            _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
             *shape = shape_value;
             *trmtyp = trmtyp_value;
             *usecn = usecn_value;
@@ -3623,7 +3623,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKOUT_core(_text + 137832 /* RNAME = "TERMPT" */, 6);
+        _CHKOUT_core(__text + 137832 /* RNAME = "TERMPT" */, 6);
         *shape = shape_value;
         *trmtyp = trmtyp_value;
         *usecn = usecn_value;
@@ -3636,14 +3636,14 @@ public unsafe partial class SpiceLib
     private void _TERMPT_scoped(byte* method, int method_len, byte* ilusrc, int ilusrc_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, double* refvec, double* rolstp, int* ncuts, double* schstp, double* soltol, int* maxn, int* npts, double* points, double* epochs, double* trmvcs)
     {
         // TERMPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TERMPT_core(method, method_len, ilusrc, ilusrc_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, trmvcs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

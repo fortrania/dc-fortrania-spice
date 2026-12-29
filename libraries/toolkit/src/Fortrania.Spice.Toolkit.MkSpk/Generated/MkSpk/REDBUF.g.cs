@@ -33,9 +33,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_REDBUF()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_REDBUF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_REDBUF = __state;
+        return __state;
     }
 
     // $Procedure      REDBUF ( Read input data into the buffer line )
@@ -235,22 +235,22 @@ public unsafe partial class MkSpkMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int buflen = 1024;
-        byte* _state = _state_REDBUF;
-        if (_state == null)
+        byte* __state = _state_REDBUF;
+        if (__state == null)
         {
-            _state = _load_REDBUF();
+            __state = _load_REDBUF();
         }
-        int* nl = (int*)(_state + 0);
-        byte* _locals = _region.Start + 696;
+        int* nl = (int*)(__state + 0);
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1032];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1032];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* wrkchr = _locals + 513;
+        byte* line = __locals;
+        byte* wrkchr = __locals + 513;
         int first = 0;
         int last = 0;
         int n1 = 0;
@@ -276,7 +276,7 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 13920 /* "REDBUF" */, 6);
+            _SpiceLib.CHKIN(__text + 13920 /* "REDBUF" */, 6);
         }
 
         //
@@ -300,20 +300,20 @@ public unsafe partial class MkSpkMain
 
                 if (eof_value != 0)
                 {
-                    Assign(line, 513, _text + 784 /* " " */, 1);
+                    Assign(line, 513, __text + 784 /* " " */, 1);
                 }
-                else if (IsEqual(line, 513, _text + 784 /* " " */, 1))
+                else if (IsEqual(line, 513, __text + 784 /* " " */, 1))
                 {
-                    Assign(wrkchr, 513, _text + 784 /* " " */, 1);
+                    Assign(wrkchr, 513, __text + 784 /* " " */, 1);
 
-                    while (IsEqual(wrkchr, 513, _text + 784 /* " " */, 1) && !(eof_value != 0))
+                    while (IsEqual(wrkchr, 513, __text + 784 /* " " */, 1) && !(eof_value != 0))
                     {
                         _SpiceLib.READLN(inpunt, wrkchr, 513, eof);
                         eof_value = *eof;
 
                         if (eof_value != 0)
                         {
-                            Assign(line, 513, _text + 784 /* " " */, 1);
+                            Assign(line, 513, __text + 784 /* " " */, 1);
                         }
                         else
                         {
@@ -377,7 +377,7 @@ public unsafe partial class MkSpkMain
                     //
                     Assign(buffer + first - 1, (first + last - 1) - first + 1, line, last);
                     first = first + last;
-                    Assign(bufaux, bufaux_len, _text + 784 /* " " */, 1);
+                    Assign(bufaux, bufaux_len, __text + 784 /* " " */, 1);
                 }
                 else
                 {
@@ -407,13 +407,13 @@ public unsafe partial class MkSpkMain
         if (epocfl_value == 3)
         {
             n2 = first - 1;
-            n1 = _SpiceLib.POSR(buffer, buffer_len, _text + 11536 /* EORMRK = "$" */, 1, &n2);
+            n1 = _SpiceLib.POSR(buffer, buffer_len, __text + 11536 /* EORMRK = "$" */, 1, &n2);
             lstbuf_value = last + n2 - n1;
 
             if (n1 != n2)
             {
                 Concat(bufaux, lstbuf_value).Add(buffer + n1 + 1 - 1, n2 - (n1 + 1) + 1).Add(line, last).Pad();
-                Assign(buffer + n1 + 1 - 1, buffer_len - (n1 + 1) + 1, _text + 784 /* " " */, 1);
+                Assign(buffer + n1 + 1 - 1, buffer_len - (n1 + 1) + 1, __text + 784 /* " " */, 1);
             }
             else
             {
@@ -426,7 +426,7 @@ public unsafe partial class MkSpkMain
             Assign(bufaux, lstbuf_value, line, last);
         }
 
-        _SpiceLib.CHKOUT(_text + 13920 /* "REDBUF" */, 6);
+        _SpiceLib.CHKOUT(__text + 13920 /* "REDBUF" */, 6);
 
         *lstbuf = lstbuf_value;
         *nl = nl_value;
@@ -437,14 +437,14 @@ public unsafe partial class MkSpkMain
     private void _REDBUF_scoped(int* inpunt, byte* endlin, int endlin_len, int* nlnrec, int* epocfl, byte* buffer, int buffer_len, int* lstbuf, byte* bufaux, int bufaux_len, int* eof)
     {
         // REDBUF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REDBUF_core(inpunt, endlin, endlin_len, nlnrec, epocfl, buffer, buffer_len, lstbuf, bufaux, bufaux_len, eof);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

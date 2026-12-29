@@ -279,24 +279,24 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double alpha = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* ndscr = (double*)(_locals + 16);
+        double* dc = (double*)__locals;
+        double* ndscr = (double*)(__locals + 16);
         double omega = 0;
         int baddr = 0;
         int eaddr = 0;
-        int* ic = (int*)(_locals + 56);
+        int* ic = (int*)(__locals + 56);
         int type = 0;
         int okay = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -307,13 +307,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 120680 /* "SPKSUB" */, 6);
+            _CHKIN_core(__text + 120680 /* "SPKSUB" */, 6);
         }
 
         //
         // Unpack the descriptor.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         alpha = dc[0];
         omega = dc[1];
@@ -328,14 +328,14 @@ public unsafe partial class SpiceLib
 
         if (!(okay != 0))
         {
-            SETMSG(_text + 120688 /* "Specified interval [#, #] is not a subset of segment interval [#, #]." */, 69);
-            _ERRDP_core(_text + 992 /* "#" */, 1, begin);
-            _ERRDP_core(_text + 992 /* "#" */, 1, end);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &alpha);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &omega);
-            SIGERR(_text + 120760 /* "SPICE(SPKNOTASUBSET)" */, 20);
+            SETMSG(__text + 120688 /* "Specified interval [#, #] is not a subset of segment interval [#, #]." */, 69);
+            _ERRDP_core(__text + 992 /* "#" */, 1, begin);
+            _ERRDP_core(__text + 992 /* "#" */, 1, end);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &alpha);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &omega);
+            SIGERR(__text + 120760 /* "SPICE(SPKNOTASUBSET)" */, 20);
 
-            _CHKOUT_core(_text + 120680 /* "SPKSUB" */, 6);
+            _CHKOUT_core(__text + 120680 /* "SPKSUB" */, 6);
             return;
         }
 
@@ -345,7 +345,7 @@ public unsafe partial class SpiceLib
         //
         dc[0] = *begin;
         dc[1] = *end;
-        _DAFPS_core(Arg(&_i1, 2), Arg(&_i2, 6), dc, ic, ndscr);
+        _DAFPS_core(Arg(&__i1, 2), Arg(&__i2, 6), dc, ic, ndscr);
 
         //
         // Let the type-specific (SPKSnn) routines decide what to move.
@@ -452,15 +452,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 120784 /* "SPK data type # is not supported." */, 33);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            SIGERR(_text + 117464 /* "SPICE(SPKTYPENOTSUPP)" */, 21);
+            SETMSG(__text + 120784 /* "SPK data type # is not supported." */, 33);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            SIGERR(__text + 117464 /* "SPICE(SPKTYPENOTSUPP)" */, 21);
 
-            _CHKOUT_core(_text + 120680 /* "SPKSUB" */, 6);
+            _CHKOUT_core(__text + 120680 /* "SPKSUB" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 120680 /* "SPKSUB" */, 6);
+        _CHKOUT_core(__text + 120680 /* "SPKSUB" */, 6);
         return;
     }
 
@@ -468,14 +468,14 @@ public unsafe partial class SpiceLib
     private void _SPKSUB_scoped(int* handle, double* descr, byte* ident, int ident_len, double* begin, double* end, int* newh)
     {
         // SPKSUB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKSUB_core(handle, descr, ident, ident_len, begin, end, newh);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

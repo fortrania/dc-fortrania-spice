@@ -62,33 +62,33 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int npt = 4;
         const double lvltol = 5E-14;
         const double plntol = 5E-14;
         int t_ispxed = 0;
-        byte* _locals = _region.Start + 1712;
+        byte* __locals = _region.Start + 1712;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* elpt = (double*)_locals;
+        double* elpt = (double*)__locals;
         double level = 0;
         double scla = 0;
         double sclb = 0;
         double sclc = 0;
         double scale = 0;
-        double* center = (double*)(_locals + 96);
-        double* smajor = (double*)(_locals + 120);
-        double* sminor = (double*)(_locals + 144);
-        double* normal = (double*)(_locals + 168);
+        double* center = (double*)(__locals + 96);
+        double* smajor = (double*)(__locals + 120);
+        double* sminor = (double*)(__locals + 144);
+        double* normal = (double*)(__locals + 168);
         double @const = 0;
         double pc = 0;
         int i = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -105,12 +105,12 @@ public unsafe partial class TSpiceMain
         sclc = c_value / scale;
 
         _SpiceLib.EL2CGV(ellips, center, smajor, sminor);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), center);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), smajor);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), sminor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), center);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), smajor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), sminor);
 
         //
         // Construct the endpoints of the major and minor axes.
@@ -127,7 +127,7 @@ public unsafe partial class TSpiceMain
         {
             level = (Pow(elpt[i * 3 - 3], 2) / (scla * scla)) + (Pow(elpt[i * 3 - 2], 2) / (sclb * sclb)) + (Pow(elpt[i * 3 - 1], 2) / (sclc * sclc));
 
-            _TestUtil._CHCKSD_core(_text + 633248 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
+            _TestUtil._CHCKSD_core(__text + 633248 /* "LEVEL" */, 5, &level, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, lvltol), ok);
             ok_value = *ok;
 
             if (!(ok_value != 0))
@@ -141,7 +141,7 @@ public unsafe partial class TSpiceMain
         // Check each point to see if it's in the plane.
         //
         _SpiceLib.PL2NVC(plane, normal, &@const);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         @const = @const / scale;
@@ -150,7 +150,7 @@ public unsafe partial class TSpiceMain
         {
             pc = _SpiceLib.VDOT(&elpt[i * 3 - 3], normal);
 
-            _TestUtil._CHCKSD_core(_text + 633320 /* "PC" */, 2, &pc, _text + 3440 /* "~/" */, 2, &@const, Arg(&_d1, plntol), ok);
+            _TestUtil._CHCKSD_core(__text + 633320 /* "PC" */, 2, &pc, __text + 3440 /* "~/" */, 2, &@const, Arg(&__d1, plntol), ok);
             ok_value = *ok;
 
             if (!(ok_value != 0))
@@ -169,14 +169,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISPXED_scoped(double* ellips, double* a, double* b, double* c, double* plane, int* ok)
     {
         // T_ISPXED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISPXED_core(ellips, a, b, c, plane, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

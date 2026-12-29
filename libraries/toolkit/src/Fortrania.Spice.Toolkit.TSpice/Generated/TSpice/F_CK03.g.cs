@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CK03()
     {
-        byte* _state = _stateMemory.Allocate(752);
-        _state_F_CK03 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(752);
+        _state_F_CK03 = __state;
+        return __state;
     }
 
     // $Procedure F_CK03 ( CK data type 03 tests )
@@ -187,45 +187,45 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
         const int count = 4;
-        byte* _state = _state_F_CK03;
-        if (_state == null)
+        byte* __state = _state_F_CK03;
+        if (__state == null)
         {
-            _state = _load_F_CK03();
+            __state = _load_F_CK03();
         }
-        byte* segid = _state + 0;
-        byte* @ref = _state + 64;
-        double* av = (double*)(_state + 96);
-        double* avvs = (double*)(_state + 120);
-        double* begtim = (double*)(_state + 216);
-        double* clkout = (double*)(_state + 224);
-        double* cmat = (double*)(_state + 232);
-        double* descr = (double*)(_state + 304);
-        double* dsctmp = (double*)(_state + 344);
-        double* emat = (double*)(_state + 384);
-        double* endtim = (double*)(_state + 456);
-        double* quats = (double*)(_state + 464);
-        double* recrd = (double*)(_state + 592);
-        double* sclkdp = (double*)(_state + 656);
-        double* starts = (double*)(_state + 688);
-        int* handle = (int*)(_state + 720);
-        int* i = (int*)(_state + 724);
-        int* inst = (int*)(_state + 728);
-        int* nints = (int*)(_state + 732);
-        int* nrec = (int*)(_state + 736);
-        int* avflag = (int*)(_state + 740);
-        int* found = (int*)(_state + 744);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* segid = __state + 0;
+        byte* @ref = __state + 64;
+        double* av = (double*)(__state + 96);
+        double* avvs = (double*)(__state + 120);
+        double* begtim = (double*)(__state + 216);
+        double* clkout = (double*)(__state + 224);
+        double* cmat = (double*)(__state + 232);
+        double* descr = (double*)(__state + 304);
+        double* dsctmp = (double*)(__state + 344);
+        double* emat = (double*)(__state + 384);
+        double* endtim = (double*)(__state + 456);
+        double* quats = (double*)(__state + 464);
+        double* recrd = (double*)(__state + 592);
+        double* sclkdp = (double*)(__state + 656);
+        double* starts = (double*)(__state + 688);
+        int* handle = (int*)(__state + 720);
+        int* i = (int*)(__state + 724);
+        int* inst = (int*)(__state + 728);
+        int* nints = (int*)(__state + 732);
+        int* nrec = (int*)(__state + 736);
+        int* avflag = (int*)(__state + 740);
+        int* found = (int*)(__state + 744);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 80360 /* "F_CK03" */, 6);
+        _TestUtil.TOPEN(__text + 80360 /* "F_CK03" */, 6);
 
         //
         // *****************************************************************
@@ -238,24 +238,24 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80368 /* "CKW03 setup" */, 11);
+        _TestUtil.TCASE(__text + 80368 /* "CKW03 setup" */, 11);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 80384 /* "CK type 03 test segment" */, 23);
+        Assign(segid, 60, __text + 80384 /* "CK type 03 test segment" */, 23);
 
         //
         // Open a new CK file.
         //
-        if (_SpiceLib.EXISTS(_text + 80408 /* CK03E = "test03err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 80408 /* CK03E = "test03err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 80408 /* CK03E = "test03err.bc" */, 12);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 80408 /* CK03E = "test03err.bc" */, 12);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.CKOPN(_text + 80408 /* CK03E = "test03err.bc" */, 12, _text + 80424 /* "Type 03 CK error file" */, 21, Arg(&_i1, 4), handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CKOPN(__text + 80408 /* CK03E = "test03err.bc" */, 12, __text + 80424 /* "Type 03 CK error file" */, 21, Arg(&__i1, 4), handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *begtim = 2.0;
         *endtim = 10.0;
@@ -266,7 +266,7 @@ public unsafe partial class TSpiceMain
         sclkdp[3] = 10.0;
 
         *inst = -1003;
-        Assign(@ref, 32, _text /* "J2000" */, 5);
+        Assign(@ref, 32, __text /* "J2000" */, 5);
         *avflag = 1;
         *nints = 1;
         starts[0] = *begtim;
@@ -311,131 +311,131 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80448 /* "CKW03 error case: case 1 with invalid number of records." */, 56);
+        _TestUtil.TCASE(__text + 80448 /* "CKW03 error case: case 1 with invalid number of records." */, 56);
 
         *nrec = 0;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 78728 /* "SPICE(INVALIDNUMREC)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 78728 /* "SPICE(INVALIDNUMREC)" */, 20, ok);
 
         *nrec = 4;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80512 /* "CKW03 error case: case 2 with invalid number of records." */, 56);
+        _TestUtil.TCASE(__text + 80512 /* "CKW03 error case: case 2 with invalid number of records." */, 56);
 
         *nrec = -1;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 78728 /* "SPICE(INVALIDNUMREC)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 78728 /* "SPICE(INVALIDNUMREC)" */, 20, ok);
 
         *nrec = 4;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80576 /* "CKW03 error case: case 1 with invalid number of intervals." */, 58);
+        _TestUtil.TCASE(__text + 80576 /* "CKW03 error case: case 1 with invalid number of intervals." */, 58);
 
         *nints = 0;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 80640 /* "SPICE(INVALIDNUMINT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 80640 /* "SPICE(INVALIDNUMINT)" */, 20, ok);
 
         *nints = 1;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80664 /* "CKW03 error case: case 2 with invalid number of intervals." */, 58);
+        _TestUtil.TCASE(__text + 80664 /* "CKW03 error case: case 2 with invalid number of intervals." */, 58);
 
         *nints = -1;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 80640 /* "SPICE(INVALIDNUMINT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 80640 /* "SPICE(INVALIDNUMINT)" */, 20, ok);
 
         *nints = 1;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80728 /* "CKW03 error case: invalid descriptor begin time." */, 48);
+        _TestUtil.TCASE(__text + 80728 /* "CKW03 error case: invalid descriptor begin time." */, 48);
 
         *begtim = 3.0;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 78880 /* "SPICE(INVALIDDESCRTIME)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 78880 /* "SPICE(INVALIDDESCRTIME)" */, 23, ok);
 
         *begtim = 2.0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80784 /* "CKW03 error case: invalid descriptor end time." */, 46);
+        _TestUtil.TCASE(__text + 80784 /* "CKW03 error case: invalid descriptor end time." */, 46);
 
         *endtim = 9.0;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 78880 /* "SPICE(INVALIDDESCRTIME)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 78880 /* "SPICE(INVALIDDESCRTIME)" */, 23, ok);
 
         *endtim = 10.0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80832 /* "CKW03 error case: invalid reference frame name." */, 47);
+        _TestUtil.TCASE(__text + 80832 /* "CKW03 error case: invalid reference frame name." */, 47);
 
-        Assign(@ref, 32, _text + 79032 /* "MY_FRAME" */, 8);
+        Assign(@ref, 32, __text + 79032 /* "MY_FRAME" */, 8);
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
 
-        Assign(@ref, 32, _text /* "J2000" */, 5);
+        Assign(@ref, 32, __text /* "J2000" */, 5);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80880 /* "CKW03 error case: non-printing characters in SEGID." */, 51);
+        _TestUtil.TCASE(__text + 80880 /* "CKW03 error case: non-printing characters in SEGID." */, 51);
 
         *(segid + 2) = *ToCharacter(7);
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
 
         *(segid + 2) = (byte)' ';
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80936 /* "CKW03 error case: SEGID that is too long." */, 41);
+        _TestUtil.TCASE(__text + 80936 /* "CKW03 error case: SEGID that is too long." */, 41);
 
-        Assign(segid, 60, _text + 79224 /* "12345678901234567890123456789012345678901" */, 41);
+        Assign(segid, 60, __text + 79224 /* "12345678901234567890123456789012345678901" */, 41);
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
 
-        Assign(segid, 60, _text + 80384 /* "CK type 03 test segment" */, 23);
+        Assign(segid, 60, __text + 80384 /* "CK type 03 test segment" */, 23);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 80984 /* "CKW03 error case: negative first SCLK time." */, 43);
+        _TestUtil.TCASE(__text + 80984 /* "CKW03 error case: negative first SCLK time." */, 43);
 
         sclkdp[0] = -2.0;
         *begtim = -2.0;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79352 /* "SPICE(INVALIDSCLKTIME)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79352 /* "SPICE(INVALIDSCLKTIME)" */, 22, ok);
 
         sclkdp[0] = 2.0;
         *begtim = 2.0;
@@ -443,46 +443,46 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81032 /* "CKW03 error case: case 1 with SCLK times out of order." */, 54);
+        _TestUtil.TCASE(__text + 81032 /* "CKW03 error case: case 1 with SCLK times out of order." */, 54);
 
         sclkdp[1] = 8.0;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
 
         sclkdp[1] = 4.0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81088 /* "CKW03 error case: case 2 with SCLK times out of order." */, 54);
+        _TestUtil.TCASE(__text + 81088 /* "CKW03 error case: case 2 with SCLK times out of order." */, 54);
 
         sclkdp[1] = 9.0;
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
 
         sclkdp[1] = 4.0;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81144 /* "CKW03 error case: mismatching first times." */, 42);
+        _TestUtil.TCASE(__text + 81144 /* "CKW03 error case: mismatching first times." */, 42);
 
         starts[0] = sclkdp[1];
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 81192 /* "SPICE(TIMESDONTMATCH)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 81192 /* "SPICE(TIMESDONTMATCH)" */, 21, ok);
 
         starts[0] = *begtim;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81216 /* "CKW03 error case: case 1 with interval starts out of order." */, 59);
+        _TestUtil.TCASE(__text + 81216 /* "CKW03 error case: case 1 with interval starts out of order." */, 59);
 
         *nints = 3;
         starts[0] = *begtim;
@@ -491,7 +491,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
 
         *nints = 1;
         starts[0] = *begtim;
@@ -499,7 +499,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81280 /* "CKW03 error case: case 2 with interval starts out of order." */, 59);
+        _TestUtil.TCASE(__text + 81280 /* "CKW03 error case: case 2 with interval starts out of order." */, 59);
 
         *nints = 3;
         starts[0] = *begtim;
@@ -508,7 +508,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
 
         *nints = 1;
         starts[0] = *begtim;
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81344 /* "CKW03 error case: invalid interval start times." */, 47);
+        _TestUtil.TCASE(__text + 81344 /* "CKW03 error case: invalid interval start times." */, 47);
 
         *nints = 2;
         starts[0] = *begtim;
@@ -524,7 +524,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 81392 /* "SPICE(INVALIDSTARTTIME)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 81392 /* "SPICE(INVALIDSTARTTIME)" */, 23, ok);
 
         *nints = 1;
         starts[0] = *begtim;
@@ -532,13 +532,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81416 /* "CKW03 error case: zero quaternion." */, 34);
+        _TestUtil.TCASE(__text + 81416 /* "CKW03 error case: zero quaternion." */, 34);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 4), &quats[12]);
+        _SpiceLib.CLEARD(Arg(&__i1, 4), &quats[12]);
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79904 /* "SPICE(ZEROQUATERNION)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79904 /* "SPICE(ZEROQUATERNION)" */, 21, ok);
 
         quats[12] = Math.Cos(0.25);
 
@@ -553,7 +553,7 @@ public unsafe partial class TSpiceMain
         // a file without segments.
         //
         _SpiceLib.DAFCLS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // *****************************************************************
@@ -567,19 +567,19 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81456 /* "Test CKW03: All quaternions unit length." */, 40);
+        _TestUtil.TCASE(__text + 81456 /* "Test CKW03: All quaternions unit length." */, 40);
 
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.CKOPN(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, _text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, Arg(&_i1, 0), handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CKOPN(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, __text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, Arg(&__i1, 0), handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Write segment.
@@ -590,26 +590,26 @@ public unsafe partial class TSpiceMain
         // Close kernel.
         //
         _SpiceLib.CKCLS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the kernel.
         //
-        _SpiceLib.FURNSH(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
+        _SpiceLib.FURNSH(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
 
-        _SpiceLib.CKGPAV(inst, Arg(&_d1, 4.0), Arg(&_d2, 1.0), _text /* "J2000" */, 5, cmat, av, clkout, found);
+        _SpiceLib.CKGPAV(inst, Arg(&__d1, 4.0), Arg(&__d2, 1.0), __text /* "J2000" */, 5, cmat, av, clkout, found);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 1192 /* "=" */, 1, Arg(&_d1, 4.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 1192 /* "=" */, 1, Arg(&__d1, 4.0), Arg(&__d2, 0.0), ok);
 
         _SpiceLib.Q2M(&quats[4], emat);
-        _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3432 /* "~" */, 1, emat, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
-        _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3432 /* "~" */, 1, &avvs[3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3432 /* "~" */, 1, emat, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3432 /* "~" */, 1, &avvs[3], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.UNLOAD(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.UNLOAD(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // *****************************************************************
@@ -620,38 +620,38 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81520 /* "CKNR03 error case: segment not of data type 3." */, 46);
+        _TestUtil.TCASE(__text + 81520 /* "CKNR03 error case: segment not of data type 3." */, 46);
 
         //
         // Load the a CK file and get the handle.
         //
-        _SpiceLib.DAFOPR(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFOPR(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the first segment.
         //
         _SpiceLib.DAFBFS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFFNA(found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
 
         _SpiceLib.DAFGS(descr);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set the data type to anything other than 3, e.g. 0
         // Data type and angular velocity flag are given by DESCR(4).
         // Save the value in order to restore it.
         //
-        _SpiceLib.MOVED(descr, Arg(&_i1, 5), dsctmp);
+        _SpiceLib.MOVED(descr, Arg(&__i1, 5), dsctmp);
         dsctmp[3] = 0.0;
 
         _SpiceLib.CKNR03(handle, dsctmp, nrec);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 80048 /* "SPICE(CKWRONGDATATYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 80048 /* "SPICE(CKWRONGDATATYPE)" */, 22, ok);
 
         //
         // *****************************************************************
@@ -662,37 +662,37 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81568 /* "CKGR03 error case: segment not of data type 3." */, 46);
+        _TestUtil.TCASE(__text + 81568 /* "CKGR03 error case: segment not of data type 3." */, 46);
 
         //
         // Call CKGR03 using the "corrupted" DESCR from previous test.
         // Note that the CK file we are using has one segment with 4
         // records.
         //
-        _SpiceLib.CKGR03(handle, dsctmp, Arg(&_i1, 1), recrd);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 80048 /* "SPICE(CKWRONGDATATYPE)" */, 22, ok);
+        _SpiceLib.CKGR03(handle, dsctmp, Arg(&__i1, 1), recrd);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 80048 /* "SPICE(CKWRONGDATATYPE)" */, 22, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81616 /* "CKGR03 error case: case 1 with record which does not exist." */, 59);
+        _TestUtil.TCASE(__text + 81616 /* "CKGR03 error case: case 1 with record which does not exist." */, 59);
 
-        _SpiceLib.CKGR03(handle, descr, Arg(&_i1, 0), recrd);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 80184 /* "SPICE(CKNONEXISTREC)" */, 20, ok);
+        _SpiceLib.CKGR03(handle, descr, Arg(&__i1, 0), recrd);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 80184 /* "SPICE(CKNONEXISTREC)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81680 /* "CKGR03 error case: case 2 with record which does not exist." */, 59);
+        _TestUtil.TCASE(__text + 81680 /* "CKGR03 error case: case 2 with record which does not exist." */, 59);
 
-        _SpiceLib.CKGR03(handle, descr, Arg(&_i1, 10), recrd);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 80184 /* "SPICE(CKNONEXISTREC)" */, 20, ok);
+        _SpiceLib.CKGR03(handle, descr, Arg(&__i1, 10), recrd);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 80184 /* "SPICE(CKNONEXISTREC)" */, 20, ok);
 
         //
         // Close the CK file.
         //
         _SpiceLib.CKCLS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // *****************************************************************
@@ -703,63 +703,63 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81744 /* "Examine the segment in the file CK03T1." */, 39);
+        _TestUtil.TCASE(__text + 81744 /* "Examine the segment in the file CK03T1." */, 39);
 
         //
         // Load the a CK file and get the handle.
         //
-        _SpiceLib.DAFOPR(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFOPR(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the first (only) segment.
         //
         _SpiceLib.DAFBFS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFFNA(found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
 
         _SpiceLib.DAFGS(descr);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // How many records does this segment contain?
         //
         _SpiceLib.CKNR03(handle, descr, nrec);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check that CKNR03 returns the expected number of records.
         //
-        _TestUtil.CHCKSI(_text + 80312 /* "NREC" */, 4, nrec, _text + 1192 /* "=" */, 1, Arg(&_i1, count), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 80312 /* "NREC" */, 4, nrec, __text + 1192 /* "=" */, 1, Arg(&__i1, count), Arg(&__i2, 0), ok);
 
-        int _last1 = *nrec;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = *nrec;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             //
             // Get the Ith pointing instance in the segment.
             //
             _SpiceLib.CKGR03(handle, descr, i, recrd);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Check the time, quaternion and av.
             //
-            _TestUtil.CHCKSD(_text + 81784 /* "SCLKDP" */, 6, &recrd[0], _text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(__text + 81784 /* "SCLKDP" */, 6, &recrd[0], __text + 1192 /* "=" */, 1, &sclkdp[*i - 1], Arg(&__d1, 0.0), ok);
 
-            _TestUtil.CHCKAD(_text + 80344 /* "QUATS" */, 5, &recrd[1], _text + 1192 /* "=" */, 1, &quats[*i * 4 - 4], Arg(&_i1, 4), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(__text + 80344 /* "QUATS" */, 5, &recrd[1], __text + 1192 /* "=" */, 1, &quats[*i * 4 - 4], Arg(&__i1, 4), Arg(&__d1, 0.0), ok);
 
-            _TestUtil.CHCKAD(_text + 80352 /* "AVVS" */, 4, &recrd[5], _text + 1192 /* "=" */, 1, &avvs[*i * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(__text + 80352 /* "AVVS" */, 4, &recrd[5], __text + 1192 /* "=" */, 1, &avvs[*i * 3 - 3], Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         }
 
         //
         // Close the CK file.
         //
         _SpiceLib.CKCLS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // *****************************************************************
@@ -770,21 +770,21 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 81792 /* "Clean up:  delete CK files." */, 27);
+        _TestUtil.TCASE(__text + 81792 /* "Clean up:  delete CK files." */, 27);
 
         _SpiceLib.DAFCLS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        if (_SpiceLib.EXISTS(_text + 80408 /* CK03E = "test03err.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 80408 /* CK03E = "test03err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 80408 /* CK03E = "test03err.bc" */, 12);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 80408 /* CK03E = "test03err.bc" */, 12);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        if (_SpiceLib.EXISTS(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //

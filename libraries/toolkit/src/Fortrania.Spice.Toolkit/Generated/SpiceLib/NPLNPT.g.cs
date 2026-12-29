@@ -218,15 +218,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 105112;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 105112;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* proj = (double*)_locals;
-        double* trans = (double*)(_locals + 24);
+        double* proj = (double*)__locals;
+        double* trans = (double*)(__locals + 24);
 
         //
         // Use discovery check-in.
@@ -241,10 +241,10 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(lindir))
         {
-            _CHKIN_core(_text + 86256 /* "NPLNPT" */, 6);
-            SETMSG(_text + 86264 /* "Direction vector must be non-zero." */, 34);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 86256 /* "NPLNPT" */, 6);
+            _CHKIN_core(__text + 86256 /* "NPLNPT" */, 6);
+            SETMSG(__text + 86264 /* "Direction vector must be non-zero." */, 34);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 86256 /* "NPLNPT" */, 6);
             return;
         }
 
@@ -266,14 +266,14 @@ public unsafe partial class SpiceLib
     private void _NPLNPT_scoped(double* linpt, double* lindir, double* point, double* pnear, double* dist)
     {
         // NPLNPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NPLNPT_core(linpt, lindir, point, pnear, dist);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

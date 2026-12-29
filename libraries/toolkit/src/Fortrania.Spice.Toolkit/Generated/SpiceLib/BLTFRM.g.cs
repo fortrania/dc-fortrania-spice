@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BLTFRM()
     {
-        byte* _state = _stateMemory.Allocate(16944);
-        int* pass1 = (int*)(_state + 8132);
+        byte* __state = _stateMemory.Allocate(16944);
+        int* pass1 = (int*)(__state + 8132);
         pass1[0] = 1;
-        _state_BLTFRM = _state;
-        return _state;
+        _state_BLTFRM = __state;
+        return __state;
     }
 
     // $Procedure BLTFRM ( Built-in frame IDs )
@@ -382,37 +382,37 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nframe = 145;
         const int maxbfr = 146;
         const int swtch = 6;
         const int all = -1;
-        byte* _state = _state_BLTFRM;
-        if (_state == null)
+        byte* __state = _state_BLTFRM;
+        if (__state == null)
         {
-            _state = _load_BLTFRM();
+            __state = _load_BLTFRM();
         }
-        byte* frname = _state + 0;
-        int* ctrord = (int*)(_state + 4640);
-        int* center = (int*)(_state + 5220);
-        int* corder = (int*)(_state + 5800);
-        int* fclass = (int*)(_state + 6380);
-        int* fclsid = (int*)(_state + 6960);
-        int* fcode = (int*)(_state + 7540);
-        int* i = (int*)(_state + 8120);
-        int* j = (int*)(_state + 8124);
-        int* to = (int*)(_state + 8128);
-        int* pass1 = (int*)(_state + 8132);
-        int* bnmlst = (int*)(_state + 8136);
-        int* bnmpol = (int*)(_state + 8720);
-        byte* bnmnms = _state + 9328;
-        int* bnmidx = (int*)(_state + 14000);
-        int* bidlst = (int*)(_state + 14584);
-        int* bidpol = (int*)(_state + 15168);
-        int* bidids = (int*)(_state + 15776);
-        int* bididx = (int*)(_state + 16360);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* frname = __state + 0;
+        int* ctrord = (int*)(__state + 4640);
+        int* center = (int*)(__state + 5220);
+        int* corder = (int*)(__state + 5800);
+        int* fclass = (int*)(__state + 6380);
+        int* fclsid = (int*)(__state + 6960);
+        int* fcode = (int*)(__state + 7540);
+        int* i = (int*)(__state + 8120);
+        int* j = (int*)(__state + 8124);
+        int* to = (int*)(__state + 8128);
+        int* pass1 = (int*)(__state + 8132);
+        int* bnmlst = (int*)(__state + 8136);
+        int* bnmpol = (int*)(__state + 8720);
+        byte* bnmnms = __state + 9328;
+        int* bnmidx = (int*)(__state + 14000);
+        int* bidlst = (int*)(__state + 14584);
+        int* bidpol = (int*)(__state + 15168);
+        int* bidids = (int*)(__state + 15776);
+        int* bididx = (int*)(__state + 16360);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frmcls_value = *frmcls;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -429,12 +429,12 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 2712 /* "BLTFRM" */, 6);
+        CHKIN(__text + 2712 /* "BLTFRM" */, 6);
 
         //
         // The output set starts out empty.
         //
-        SCARDI(Arg(&_i1, 0), idset);
+        SCARDI(Arg(&__i1, 0), idset);
 
         //
         // On the first pass, fetch all data for the
@@ -442,11 +442,11 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            ZZFDAT(Arg(&_i1, nframe), Arg(&_i2, maxbfr), frname, 32, fcode, center, fclass, fclsid, ctrord, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+            ZZFDAT(Arg(&__i1, nframe), Arg(&__i2, maxbfr), frname, 32, fcode, center, fclass, fclsid, ctrord, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 2712 /* "BLTFRM" */, 6);
+                CHKOUT(__text + 2712 /* "BLTFRM" */, 6);
                 *i = i_value;
                 *j = j_value;
                 *to = to_value;
@@ -464,11 +464,11 @@ public unsafe partial class SpiceLib
         //
         if ((frmcls_value > swtch) || (frmcls_value == 0) || (frmcls_value < all))
         {
-            SETMSG(_text + 2720 /* "Frame class specifier FRMCLS was #; this value is not supported." */, 64);
-            ERRINT(_text + 992 /* "#" */, 1, frmcls);
+            SETMSG(__text + 2720 /* "Frame class specifier FRMCLS was #; this value is not supported." */, 64);
+            ERRINT(__text + 992 /* "#" */, 1, frmcls);
             frmcls_value = *frmcls;
-            SIGERR(_text + 2792 /* "SPICE(BADFRAMECLASS)" */, 20);
-            CHKOUT(_text + 2712 /* "BLTFRM" */, 6);
+            SIGERR(__text + 2792 /* "SPICE(BADFRAMECLASS)" */, 20);
+            CHKOUT(__text + 2712 /* "BLTFRM" */, 6);
             *i = i_value;
             *j = j_value;
             *to = to_value;
@@ -482,11 +482,11 @@ public unsafe partial class SpiceLib
         //
         if (SIZEI(idset) < nframe)
         {
-            SETMSG(_text + 2816 /* "Frame ID set argument IDSET has size #; required size is at least #." */, 68);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, SIZEI(idset)));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nframe));
-            SIGERR(_text + 2888 /* "SPICE(SETTOOSMALL)" */, 18);
-            CHKOUT(_text + 2712 /* "BLTFRM" */, 6);
+            SETMSG(__text + 2816 /* "Frame ID set argument IDSET has size #; required size is at least #." */, 68);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, SIZEI(idset)));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nframe));
+            SIGERR(__text + 2888 /* "SPICE(SETTOOSMALL)" */, 18);
+            CHKOUT(__text + 2712 /* "BLTFRM" */, 6);
             *i = i_value;
             *j = j_value;
             *to = to_value;
@@ -499,7 +499,7 @@ public unsafe partial class SpiceLib
         // to the output set. First, generate an order vector for
         // the ID codes.
         //
-        ORDERI(fcode, Arg(&_i1, nframe), corder);
+        ORDERI(fcode, Arg(&__i1, nframe), corder);
 
         to_value = 0;
 
@@ -534,7 +534,7 @@ public unsafe partial class SpiceLib
         SCARDI(to, idset);
         to_value = *to;
 
-        CHKOUT(_text + 2712 /* "BLTFRM" */, 6);
+        CHKOUT(__text + 2712 /* "BLTFRM" */, 6);
         *i = i_value;
         *j = j_value;
         *to = to_value;

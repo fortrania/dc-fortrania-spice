@@ -187,7 +187,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mnisiz = 27869;
         const int maxqnm = 100;
         const int maxcln = 2000;
@@ -195,7 +195,7 @@ public unsafe partial class SpiceLib
         const int ifalse = -1;
         const int itrue = 1;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -206,7 +206,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 189536 /* "ZZEKQINI" */, 8);
+            CHKIN(__text + 189536 /* "ZZEKQINI" */, 8);
         }
 
         //
@@ -214,31 +214,31 @@ public unsafe partial class SpiceLib
         //
         if (*isize < mnisiz)
         {
-            SETMSG(_text + 189552 /* "Size of integer component of encoded query is #; at least # elements are required." */, 82);
-            ERRINT(_text + 992 /* "#" */, 1, isize);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, mnisiz));
-            SIGERR(_text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
-            CHKOUT(_text + 189536 /* "ZZEKQINI" */, 8);
+            SETMSG(__text + 189552 /* "Size of integer component of encoded query is #; at least # elements are required." */, 82);
+            ERRINT(__text + 992 /* "#" */, 1, isize);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, mnisiz));
+            SIGERR(__text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
+            CHKOUT(__text + 189536 /* "ZZEKQINI" */, 8);
             return;
         }
 
         if (*dsize < maxqnm)
         {
-            SETMSG(_text + 189640 /* "Size of d.p. component of encoded query is #; at least # elements are required." */, 79);
-            ERRINT(_text + 992 /* "#" */, 1, dsize);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxqnm));
-            SIGERR(_text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
-            CHKOUT(_text + 189536 /* "ZZEKQINI" */, 8);
+            SETMSG(__text + 189640 /* "Size of d.p. component of encoded query is #; at least # elements are required." */, 79);
+            ERRINT(__text + 992 /* "#" */, 1, dsize);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxqnm));
+            SIGERR(__text + 608 /* "SPICE(CELLTOOSMALL)" */, 19);
+            CHKOUT(__text + 189536 /* "ZZEKQINI" */, 8);
             return;
         }
 
         if (eqryc_len < maxcln)
         {
-            SETMSG(_text + 189720 /* "Size of character component of encoded query is #; a length of at least # characters is required." */, 97);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, eqryc_len));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxcln));
-            SIGERR(_text + 152728 /* "SPICE(STRINGTOOSHORT)" */, 21);
-            CHKOUT(_text + 189536 /* "ZZEKQINI" */, 8);
+            SETMSG(__text + 189720 /* "Size of character component of encoded query is #; a length of at least # characters is required." */, 97);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, eqryc_len));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxcln));
+            SIGERR(__text + 152728 /* "SPICE(STRINGTOOSHORT)" */, 21);
+            CHKOUT(__text + 189536 /* "ZZEKQINI" */, 8);
             return;
         }
 
@@ -247,7 +247,7 @@ public unsafe partial class SpiceLib
         //
         SSIZEI(isize, eqryi);
         CLEARD(dsize, eqryd);
-        Assign(eqryc, eqryc_len, _text + 488 /* " " */, 1);
+        Assign(eqryc, eqryc_len, __text + 488 /* " " */, 1);
 
         //
         // Append enough elements to the integer cell to contain the
@@ -255,13 +255,13 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= eqvbas; i += 1)
         {
-            APPNDI(Arg(&_i1, 0), eqryi);
+            APPNDI(Arg(&__i1, 0), eqryi);
         }
 
         //
         // Clear out the fixed-size portion of the integer cell.
         //
-        CLEARI(Arg(&_i1, eqvbas), &eqryi[6]);
+        CLEARI(Arg(&__i1, eqvbas), &eqryi[6]);
 
         //
         // Fill in the architecture version.
@@ -293,7 +293,7 @@ public unsafe partial class SpiceLib
         //
         eqryi[8] = itrue;
 
-        CHKOUT(_text + 189536 /* "ZZEKQINI" */, 8);
+        CHKOUT(__text + 189536 /* "ZZEKQINI" */, 8);
         return;
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_INVORT()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
         first[0] = 1;
-        _state_INVORT = _state;
-        return _state;
+        _state_INVORT = __state;
+        return __state;
     }
 
     // $Procedure INVORT ( Invert nearly orthogonal matrices )
@@ -316,23 +316,23 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_INVORT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_INVORT;
+        if (__state == null)
         {
-            _state = _load_INVORT();
+            __state = _load_INVORT();
         }
-        double* bound = (double*)(_state + 0);
-        int* first = (int*)(_state + 8);
+        double* bound = (double*)(__state + 0);
+        int* first = (int*)(__state + 8);
         double length = 0;
         double scale = 0;
-        byte* _locals = _region.Start + 480;
+        byte* __locals = _region.Start + 480;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* temp = (double*)_locals;
+        double* temp = (double*)__locals;
         int i = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double bound_value = *bound;
@@ -361,11 +361,11 @@ public unsafe partial class SpiceLib
 
             if (length == 0.0)
             {
-                _CHKIN_core(_text + 75160 /* "INVORT" */, 6);
-                SETMSG(_text + 75168 /* "Column # of the input matrix has a norm of zero. " */, 49);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 75224 /* "SPICE(ZEROLENGTHCOLUMN)" */, 23);
-                _CHKOUT_core(_text + 75160 /* "INVORT" */, 6);
+                _CHKIN_core(__text + 75160 /* "INVORT" */, 6);
+                SETMSG(__text + 75168 /* "Column # of the input matrix has a norm of zero. " */, 49);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 75224 /* "SPICE(ZEROLENGTHCOLUMN)" */, 23);
+                _CHKOUT_core(__text + 75160 /* "INVORT" */, 6);
                 *bound = bound_value;
                 *first = first_value;
                 return;
@@ -378,12 +378,12 @@ public unsafe partial class SpiceLib
             {
                 if ((length * bound_value) < 1.0)
                 {
-                    _CHKIN_core(_text + 75160 /* "INVORT" */, 6);
-                    SETMSG(_text + 75248 /* "The length of column # is #. This number cannot be inverted.  For this reason, the scaled transpose of the input matrix cannot be formed. " */, 138);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &length);
-                    SIGERR(_text + 75392 /* "SPICE(COLUMNTOOSMALL)" */, 21);
-                    _CHKOUT_core(_text + 75160 /* "INVORT" */, 6);
+                    _CHKIN_core(__text + 75160 /* "INVORT" */, 6);
+                    SETMSG(__text + 75248 /* "The length of column # is #. This number cannot be inverted.  For this reason, the scaled transpose of the input matrix cannot be formed. " */, 138);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &length);
+                    SIGERR(__text + 75392 /* "SPICE(COLUMNTOOSMALL)" */, 21);
+                    _CHKOUT_core(__text + 75160 /* "INVORT" */, 6);
                     *bound = bound_value;
                     *first = first_value;
                     return;
@@ -408,14 +408,14 @@ public unsafe partial class SpiceLib
     private void _INVORT_scoped(double* m, double* mit)
     {
         // INVORT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INVORT_core(m, mit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

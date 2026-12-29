@@ -417,7 +417,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nnames = 145;
         const int ninert = 21;
         const int inertl = 1;
@@ -426,26 +426,26 @@ public unsafe partial class SpiceLib
         int i = 0;
         int item = 0;
         int @new = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Perform the consistency checks first.
         //
         if (*ncount != nnames)
         {
-            CHKIN(_text + 198592 /* "ZZFDAT" */, 6);
-            SETMSG(_text + 198600 /* "There is an inconsistency between the version of the routine calling ZZFDAT and the current version of ZZFDAT. Check to make sure that you have the most current versions of ZZFDAT and the routines that make use of it." */, 217);
-            SIGERR(_text + 198824 /* "SPICE(VERSIONMISMATCH1)" */, 23);
-            CHKOUT(_text + 198592 /* "ZZFDAT" */, 6);
+            CHKIN(__text + 198592 /* "ZZFDAT" */, 6);
+            SETMSG(__text + 198600 /* "There is an inconsistency between the version of the routine calling ZZFDAT and the current version of ZZFDAT. Check to make sure that you have the most current versions of ZZFDAT and the routines that make use of it." */, 217);
+            SIGERR(__text + 198824 /* "SPICE(VERSIONMISMATCH1)" */, 23);
+            CHKOUT(__text + 198592 /* "ZZFDAT" */, 6);
             return;
         }
 
         if (*maxbfr < nnames)
         {
-            CHKIN(_text + 198592 /* "ZZFDAT" */, 6);
-            SETMSG(_text + 198600 /* "There is an inconsistency between the version of the routine calling ZZFDAT and the current version of ZZFDAT. Check to make sure that you have the most current versions of ZZFDAT and the routines that make use of it." */, 217);
-            SIGERR(_text + 198848 /* "SPICE(VERSIONMISMATCH2)" */, 23);
-            CHKOUT(_text + 198592 /* "ZZFDAT" */, 6);
+            CHKIN(__text + 198592 /* "ZZFDAT" */, 6);
+            SETMSG(__text + 198600 /* "There is an inconsistency between the version of the routine calling ZZFDAT and the current version of ZZFDAT. Check to make sure that you have the most current versions of ZZFDAT and the routines that make use of it." */, 217);
+            SIGERR(__text + 198848 /* "SPICE(VERSIONMISMATCH2)" */, 23);
+            CHKOUT(__text + 198592 /* "ZZFDAT" */, 6);
             return;
         }
 
@@ -466,475 +466,475 @@ public unsafe partial class SpiceLib
         //
         // Non-Inertial Frames Section.
         //
-        Assign(name + 21 * name_len, name_len, _text + 198872 /* "IAU_MERCURY_BARYCENTER" */, 22);
+        Assign(name + 21 * name_len, name_len, __text + 198872 /* "IAU_MERCURY_BARYCENTER" */, 22);
         idcode[21] = 10001;
         center[21] = 1;
         typid[21] = 1;
         type[21] = pck;
 
-        Assign(name + 22 * name_len, name_len, _text + 198896 /* "IAU_VENUS_BARYCENTER" */, 20);
+        Assign(name + 22 * name_len, name_len, __text + 198896 /* "IAU_VENUS_BARYCENTER" */, 20);
         idcode[22] = 10002;
         center[22] = 2;
         typid[22] = 2;
         type[22] = pck;
 
-        Assign(name + 23 * name_len, name_len, _text + 198920 /* "IAU_EARTH_BARYCENTER" */, 20);
+        Assign(name + 23 * name_len, name_len, __text + 198920 /* "IAU_EARTH_BARYCENTER" */, 20);
         idcode[23] = 10003;
         center[23] = 3;
         typid[23] = 3;
         type[23] = pck;
 
-        Assign(name + 24 * name_len, name_len, _text + 198944 /* "IAU_MARS_BARYCENTER" */, 19);
+        Assign(name + 24 * name_len, name_len, __text + 198944 /* "IAU_MARS_BARYCENTER" */, 19);
         idcode[24] = 10004;
         center[24] = 4;
         typid[24] = 4;
         type[24] = pck;
 
-        Assign(name + 25 * name_len, name_len, _text + 198968 /* "IAU_JUPITER_BARYCENTER" */, 22);
+        Assign(name + 25 * name_len, name_len, __text + 198968 /* "IAU_JUPITER_BARYCENTER" */, 22);
         idcode[25] = 10005;
         center[25] = 5;
         typid[25] = 5;
         type[25] = pck;
 
-        Assign(name + 26 * name_len, name_len, _text + 198992 /* "IAU_SATURN_BARYCENTER" */, 21);
+        Assign(name + 26 * name_len, name_len, __text + 198992 /* "IAU_SATURN_BARYCENTER" */, 21);
         idcode[26] = 10006;
         center[26] = 6;
         typid[26] = 6;
         type[26] = pck;
 
-        Assign(name + 27 * name_len, name_len, _text + 199016 /* "IAU_URANUS_BARYCENTER" */, 21);
+        Assign(name + 27 * name_len, name_len, __text + 199016 /* "IAU_URANUS_BARYCENTER" */, 21);
         idcode[27] = 10007;
         center[27] = 7;
         typid[27] = 7;
         type[27] = pck;
 
-        Assign(name + 28 * name_len, name_len, _text + 199040 /* "IAU_NEPTUNE_BARYCENTER" */, 22);
+        Assign(name + 28 * name_len, name_len, __text + 199040 /* "IAU_NEPTUNE_BARYCENTER" */, 22);
         idcode[28] = 10008;
         center[28] = 8;
         typid[28] = 8;
         type[28] = pck;
 
-        Assign(name + 29 * name_len, name_len, _text + 199064 /* "IAU_PLUTO_BARYCENTER" */, 20);
+        Assign(name + 29 * name_len, name_len, __text + 199064 /* "IAU_PLUTO_BARYCENTER" */, 20);
         idcode[29] = 10009;
         center[29] = 9;
         typid[29] = 9;
         type[29] = pck;
 
-        Assign(name + 30 * name_len, name_len, _text + 199088 /* "IAU_SUN" */, 7);
+        Assign(name + 30 * name_len, name_len, __text + 199088 /* "IAU_SUN" */, 7);
         idcode[30] = 10010;
         center[30] = 10;
         typid[30] = 10;
         type[30] = pck;
 
-        Assign(name + 31 * name_len, name_len, _text + 199096 /* "IAU_MERCURY" */, 11);
+        Assign(name + 31 * name_len, name_len, __text + 199096 /* "IAU_MERCURY" */, 11);
         idcode[31] = 10011;
         center[31] = 199;
         typid[31] = 199;
         type[31] = pck;
 
-        Assign(name + 32 * name_len, name_len, _text + 199112 /* "IAU_VENUS" */, 9);
+        Assign(name + 32 * name_len, name_len, __text + 199112 /* "IAU_VENUS" */, 9);
         idcode[32] = 10012;
         center[32] = 299;
         typid[32] = 299;
         type[32] = pck;
 
-        Assign(name + 33 * name_len, name_len, _text + 60856 /* "IAU_EARTH" */, 9);
+        Assign(name + 33 * name_len, name_len, __text + 60856 /* "IAU_EARTH" */, 9);
         idcode[33] = 10013;
         center[33] = 399;
         typid[33] = 399;
         type[33] = pck;
 
-        Assign(name + 34 * name_len, name_len, _text + 199128 /* "IAU_MARS" */, 8);
+        Assign(name + 34 * name_len, name_len, __text + 199128 /* "IAU_MARS" */, 8);
         idcode[34] = 10014;
         center[34] = 499;
         typid[34] = 499;
         type[34] = pck;
 
-        Assign(name + 35 * name_len, name_len, _text + 199144 /* "IAU_JUPITER" */, 11);
+        Assign(name + 35 * name_len, name_len, __text + 199144 /* "IAU_JUPITER" */, 11);
         idcode[35] = 10015;
         center[35] = 599;
         typid[35] = 599;
         type[35] = pck;
 
-        Assign(name + 36 * name_len, name_len, _text + 199160 /* "IAU_SATURN" */, 10);
+        Assign(name + 36 * name_len, name_len, __text + 199160 /* "IAU_SATURN" */, 10);
         idcode[36] = 10016;
         center[36] = 699;
         typid[36] = 699;
         type[36] = pck;
 
-        Assign(name + 37 * name_len, name_len, _text + 199176 /* "IAU_URANUS" */, 10);
+        Assign(name + 37 * name_len, name_len, __text + 199176 /* "IAU_URANUS" */, 10);
         idcode[37] = 10017;
         center[37] = 799;
         typid[37] = 799;
         type[37] = pck;
 
-        Assign(name + 38 * name_len, name_len, _text + 199192 /* "IAU_NEPTUNE" */, 11);
+        Assign(name + 38 * name_len, name_len, __text + 199192 /* "IAU_NEPTUNE" */, 11);
         idcode[38] = 10018;
         center[38] = 899;
         typid[38] = 899;
         type[38] = pck;
 
-        Assign(name + 39 * name_len, name_len, _text + 199208 /* "IAU_PLUTO" */, 9);
+        Assign(name + 39 * name_len, name_len, __text + 199208 /* "IAU_PLUTO" */, 9);
         idcode[39] = 10019;
         center[39] = 999;
         typid[39] = 999;
         type[39] = pck;
 
-        Assign(name + 40 * name_len, name_len, _text + 199224 /* "IAU_MOON" */, 8);
+        Assign(name + 40 * name_len, name_len, __text + 199224 /* "IAU_MOON" */, 8);
         idcode[40] = 10020;
         center[40] = 301;
         typid[40] = 301;
         type[40] = pck;
 
-        Assign(name + 41 * name_len, name_len, _text + 199240 /* "IAU_PHOBOS" */, 10);
+        Assign(name + 41 * name_len, name_len, __text + 199240 /* "IAU_PHOBOS" */, 10);
         idcode[41] = 10021;
         center[41] = 401;
         typid[41] = 401;
         type[41] = pck;
 
-        Assign(name + 42 * name_len, name_len, _text + 199256 /* "IAU_DEIMOS" */, 10);
+        Assign(name + 42 * name_len, name_len, __text + 199256 /* "IAU_DEIMOS" */, 10);
         idcode[42] = 10022;
         center[42] = 402;
         typid[42] = 402;
         type[42] = pck;
 
-        Assign(name + 43 * name_len, name_len, _text + 199272 /* "IAU_IO" */, 6);
+        Assign(name + 43 * name_len, name_len, __text + 199272 /* "IAU_IO" */, 6);
         idcode[43] = 10023;
         center[43] = 501;
         typid[43] = 501;
         type[43] = pck;
 
-        Assign(name + 44 * name_len, name_len, _text + 199280 /* "IAU_EUROPA" */, 10);
+        Assign(name + 44 * name_len, name_len, __text + 199280 /* "IAU_EUROPA" */, 10);
         idcode[44] = 10024;
         center[44] = 502;
         typid[44] = 502;
         type[44] = pck;
 
-        Assign(name + 45 * name_len, name_len, _text + 199296 /* "IAU_GANYMEDE" */, 12);
+        Assign(name + 45 * name_len, name_len, __text + 199296 /* "IAU_GANYMEDE" */, 12);
         idcode[45] = 10025;
         center[45] = 503;
         typid[45] = 503;
         type[45] = pck;
 
-        Assign(name + 46 * name_len, name_len, _text + 199312 /* "IAU_CALLISTO" */, 12);
+        Assign(name + 46 * name_len, name_len, __text + 199312 /* "IAU_CALLISTO" */, 12);
         idcode[46] = 10026;
         center[46] = 504;
         typid[46] = 504;
         type[46] = pck;
 
-        Assign(name + 47 * name_len, name_len, _text + 199328 /* "IAU_AMALTHEA" */, 12);
+        Assign(name + 47 * name_len, name_len, __text + 199328 /* "IAU_AMALTHEA" */, 12);
         idcode[47] = 10027;
         center[47] = 505;
         typid[47] = 505;
         type[47] = pck;
 
-        Assign(name + 48 * name_len, name_len, _text + 199344 /* "IAU_HIMALIA" */, 11);
+        Assign(name + 48 * name_len, name_len, __text + 199344 /* "IAU_HIMALIA" */, 11);
         idcode[48] = 10028;
         center[48] = 506;
         typid[48] = 506;
         type[48] = pck;
 
-        Assign(name + 49 * name_len, name_len, _text + 199360 /* "IAU_ELARA" */, 9);
+        Assign(name + 49 * name_len, name_len, __text + 199360 /* "IAU_ELARA" */, 9);
         idcode[49] = 10029;
         center[49] = 507;
         typid[49] = 507;
         type[49] = pck;
 
-        Assign(name + 50 * name_len, name_len, _text + 199376 /* "IAU_PASIPHAE" */, 12);
+        Assign(name + 50 * name_len, name_len, __text + 199376 /* "IAU_PASIPHAE" */, 12);
         idcode[50] = 10030;
         center[50] = 508;
         typid[50] = 508;
         type[50] = pck;
 
-        Assign(name + 51 * name_len, name_len, _text + 199392 /* "IAU_SINOPE" */, 10);
+        Assign(name + 51 * name_len, name_len, __text + 199392 /* "IAU_SINOPE" */, 10);
         idcode[51] = 10031;
         center[51] = 509;
         typid[51] = 509;
         type[51] = pck;
 
-        Assign(name + 52 * name_len, name_len, _text + 199408 /* "IAU_LYSITHEA" */, 12);
+        Assign(name + 52 * name_len, name_len, __text + 199408 /* "IAU_LYSITHEA" */, 12);
         idcode[52] = 10032;
         center[52] = 510;
         typid[52] = 510;
         type[52] = pck;
 
-        Assign(name + 53 * name_len, name_len, _text + 199424 /* "IAU_CARME" */, 9);
+        Assign(name + 53 * name_len, name_len, __text + 199424 /* "IAU_CARME" */, 9);
         idcode[53] = 10033;
         center[53] = 511;
         typid[53] = 511;
         type[53] = pck;
 
-        Assign(name + 54 * name_len, name_len, _text + 199440 /* "IAU_ANANKE" */, 10);
+        Assign(name + 54 * name_len, name_len, __text + 199440 /* "IAU_ANANKE" */, 10);
         idcode[54] = 10034;
         center[54] = 512;
         typid[54] = 512;
         type[54] = pck;
 
-        Assign(name + 55 * name_len, name_len, _text + 199456 /* "IAU_LEDA" */, 8);
+        Assign(name + 55 * name_len, name_len, __text + 199456 /* "IAU_LEDA" */, 8);
         idcode[55] = 10035;
         center[55] = 513;
         typid[55] = 513;
         type[55] = pck;
 
-        Assign(name + 56 * name_len, name_len, _text + 199472 /* "IAU_THEBE" */, 9);
+        Assign(name + 56 * name_len, name_len, __text + 199472 /* "IAU_THEBE" */, 9);
         idcode[56] = 10036;
         center[56] = 514;
         typid[56] = 514;
         type[56] = pck;
 
-        Assign(name + 57 * name_len, name_len, _text + 199488 /* "IAU_ADRASTEA" */, 12);
+        Assign(name + 57 * name_len, name_len, __text + 199488 /* "IAU_ADRASTEA" */, 12);
         idcode[57] = 10037;
         center[57] = 515;
         typid[57] = 515;
         type[57] = pck;
 
-        Assign(name + 58 * name_len, name_len, _text + 199504 /* "IAU_METIS" */, 9);
+        Assign(name + 58 * name_len, name_len, __text + 199504 /* "IAU_METIS" */, 9);
         idcode[58] = 10038;
         center[58] = 516;
         typid[58] = 516;
         type[58] = pck;
 
-        Assign(name + 59 * name_len, name_len, _text + 199520 /* "IAU_MIMAS" */, 9);
+        Assign(name + 59 * name_len, name_len, __text + 199520 /* "IAU_MIMAS" */, 9);
         idcode[59] = 10039;
         center[59] = 601;
         typid[59] = 601;
         type[59] = pck;
 
-        Assign(name + 60 * name_len, name_len, _text + 199536 /* "IAU_ENCELADUS" */, 13);
+        Assign(name + 60 * name_len, name_len, __text + 199536 /* "IAU_ENCELADUS" */, 13);
         idcode[60] = 10040;
         center[60] = 602;
         typid[60] = 602;
         type[60] = pck;
 
-        Assign(name + 61 * name_len, name_len, _text + 199552 /* "IAU_TETHYS" */, 10);
+        Assign(name + 61 * name_len, name_len, __text + 199552 /* "IAU_TETHYS" */, 10);
         idcode[61] = 10041;
         center[61] = 603;
         typid[61] = 603;
         type[61] = pck;
 
-        Assign(name + 62 * name_len, name_len, _text + 199568 /* "IAU_DIONE" */, 9);
+        Assign(name + 62 * name_len, name_len, __text + 199568 /* "IAU_DIONE" */, 9);
         idcode[62] = 10042;
         center[62] = 604;
         typid[62] = 604;
         type[62] = pck;
 
-        Assign(name + 63 * name_len, name_len, _text + 199584 /* "IAU_RHEA" */, 8);
+        Assign(name + 63 * name_len, name_len, __text + 199584 /* "IAU_RHEA" */, 8);
         idcode[63] = 10043;
         center[63] = 605;
         typid[63] = 605;
         type[63] = pck;
 
-        Assign(name + 64 * name_len, name_len, _text + 199600 /* "IAU_TITAN" */, 9);
+        Assign(name + 64 * name_len, name_len, __text + 199600 /* "IAU_TITAN" */, 9);
         idcode[64] = 10044;
         center[64] = 606;
         typid[64] = 606;
         type[64] = pck;
 
-        Assign(name + 65 * name_len, name_len, _text + 199616 /* "IAU_HYPERION" */, 12);
+        Assign(name + 65 * name_len, name_len, __text + 199616 /* "IAU_HYPERION" */, 12);
         idcode[65] = 10045;
         center[65] = 607;
         typid[65] = 607;
         type[65] = pck;
 
-        Assign(name + 66 * name_len, name_len, _text + 199632 /* "IAU_IAPETUS" */, 11);
+        Assign(name + 66 * name_len, name_len, __text + 199632 /* "IAU_IAPETUS" */, 11);
         idcode[66] = 10046;
         center[66] = 608;
         typid[66] = 608;
         type[66] = pck;
 
-        Assign(name + 67 * name_len, name_len, _text + 199648 /* "IAU_PHOEBE" */, 10);
+        Assign(name + 67 * name_len, name_len, __text + 199648 /* "IAU_PHOEBE" */, 10);
         idcode[67] = 10047;
         center[67] = 609;
         typid[67] = 609;
         type[67] = pck;
 
-        Assign(name + 68 * name_len, name_len, _text + 199664 /* "IAU_JANUS" */, 9);
+        Assign(name + 68 * name_len, name_len, __text + 199664 /* "IAU_JANUS" */, 9);
         idcode[68] = 10048;
         center[68] = 610;
         typid[68] = 610;
         type[68] = pck;
 
-        Assign(name + 69 * name_len, name_len, _text + 199680 /* "IAU_EPIMETHEUS" */, 14);
+        Assign(name + 69 * name_len, name_len, __text + 199680 /* "IAU_EPIMETHEUS" */, 14);
         idcode[69] = 10049;
         center[69] = 611;
         typid[69] = 611;
         type[69] = pck;
 
-        Assign(name + 70 * name_len, name_len, _text + 199696 /* "IAU_HELENE" */, 10);
+        Assign(name + 70 * name_len, name_len, __text + 199696 /* "IAU_HELENE" */, 10);
         idcode[70] = 10050;
         center[70] = 612;
         typid[70] = 612;
         type[70] = pck;
 
-        Assign(name + 71 * name_len, name_len, _text + 199712 /* "IAU_TELESTO" */, 11);
+        Assign(name + 71 * name_len, name_len, __text + 199712 /* "IAU_TELESTO" */, 11);
         idcode[71] = 10051;
         center[71] = 613;
         typid[71] = 613;
         type[71] = pck;
 
-        Assign(name + 72 * name_len, name_len, _text + 199728 /* "IAU_CALYPSO" */, 11);
+        Assign(name + 72 * name_len, name_len, __text + 199728 /* "IAU_CALYPSO" */, 11);
         idcode[72] = 10052;
         center[72] = 614;
         typid[72] = 614;
         type[72] = pck;
 
-        Assign(name + 73 * name_len, name_len, _text + 199744 /* "IAU_ATLAS" */, 9);
+        Assign(name + 73 * name_len, name_len, __text + 199744 /* "IAU_ATLAS" */, 9);
         idcode[73] = 10053;
         center[73] = 615;
         typid[73] = 615;
         type[73] = pck;
 
-        Assign(name + 74 * name_len, name_len, _text + 199760 /* "IAU_PROMETHEUS" */, 14);
+        Assign(name + 74 * name_len, name_len, __text + 199760 /* "IAU_PROMETHEUS" */, 14);
         idcode[74] = 10054;
         center[74] = 616;
         typid[74] = 616;
         type[74] = pck;
 
-        Assign(name + 75 * name_len, name_len, _text + 199776 /* "IAU_PANDORA" */, 11);
+        Assign(name + 75 * name_len, name_len, __text + 199776 /* "IAU_PANDORA" */, 11);
         idcode[75] = 10055;
         center[75] = 617;
         typid[75] = 617;
         type[75] = pck;
 
-        Assign(name + 76 * name_len, name_len, _text + 199792 /* "IAU_ARIEL" */, 9);
+        Assign(name + 76 * name_len, name_len, __text + 199792 /* "IAU_ARIEL" */, 9);
         idcode[76] = 10056;
         center[76] = 701;
         typid[76] = 701;
         type[76] = pck;
 
-        Assign(name + 77 * name_len, name_len, _text + 199808 /* "IAU_UMBRIEL" */, 11);
+        Assign(name + 77 * name_len, name_len, __text + 199808 /* "IAU_UMBRIEL" */, 11);
         idcode[77] = 10057;
         center[77] = 702;
         typid[77] = 702;
         type[77] = pck;
 
-        Assign(name + 78 * name_len, name_len, _text + 199824 /* "IAU_TITANIA" */, 11);
+        Assign(name + 78 * name_len, name_len, __text + 199824 /* "IAU_TITANIA" */, 11);
         idcode[78] = 10058;
         center[78] = 703;
         typid[78] = 703;
         type[78] = pck;
 
-        Assign(name + 79 * name_len, name_len, _text + 199840 /* "IAU_OBERON" */, 10);
+        Assign(name + 79 * name_len, name_len, __text + 199840 /* "IAU_OBERON" */, 10);
         idcode[79] = 10059;
         center[79] = 704;
         typid[79] = 704;
         type[79] = pck;
 
-        Assign(name + 80 * name_len, name_len, _text + 199856 /* "IAU_MIRANDA" */, 11);
+        Assign(name + 80 * name_len, name_len, __text + 199856 /* "IAU_MIRANDA" */, 11);
         idcode[80] = 10060;
         center[80] = 705;
         typid[80] = 705;
         type[80] = pck;
 
-        Assign(name + 81 * name_len, name_len, _text + 199872 /* "IAU_CORDELIA" */, 12);
+        Assign(name + 81 * name_len, name_len, __text + 199872 /* "IAU_CORDELIA" */, 12);
         idcode[81] = 10061;
         center[81] = 706;
         typid[81] = 706;
         type[81] = pck;
 
-        Assign(name + 82 * name_len, name_len, _text + 199888 /* "IAU_OPHELIA" */, 11);
+        Assign(name + 82 * name_len, name_len, __text + 199888 /* "IAU_OPHELIA" */, 11);
         idcode[82] = 10062;
         center[82] = 707;
         typid[82] = 707;
         type[82] = pck;
 
-        Assign(name + 83 * name_len, name_len, _text + 199904 /* "IAU_BIANCA" */, 10);
+        Assign(name + 83 * name_len, name_len, __text + 199904 /* "IAU_BIANCA" */, 10);
         idcode[83] = 10063;
         center[83] = 708;
         typid[83] = 708;
         type[83] = pck;
 
-        Assign(name + 84 * name_len, name_len, _text + 199920 /* "IAU_CRESSIDA" */, 12);
+        Assign(name + 84 * name_len, name_len, __text + 199920 /* "IAU_CRESSIDA" */, 12);
         idcode[84] = 10064;
         center[84] = 709;
         typid[84] = 709;
         type[84] = pck;
 
-        Assign(name + 85 * name_len, name_len, _text + 199936 /* "IAU_DESDEMONA" */, 13);
+        Assign(name + 85 * name_len, name_len, __text + 199936 /* "IAU_DESDEMONA" */, 13);
         idcode[85] = 10065;
         center[85] = 710;
         typid[85] = 710;
         type[85] = pck;
 
-        Assign(name + 86 * name_len, name_len, _text + 199952 /* "IAU_JULIET" */, 10);
+        Assign(name + 86 * name_len, name_len, __text + 199952 /* "IAU_JULIET" */, 10);
         idcode[86] = 10066;
         center[86] = 711;
         typid[86] = 711;
         type[86] = pck;
 
-        Assign(name + 87 * name_len, name_len, _text + 199968 /* "IAU_PORTIA" */, 10);
+        Assign(name + 87 * name_len, name_len, __text + 199968 /* "IAU_PORTIA" */, 10);
         idcode[87] = 10067;
         center[87] = 712;
         typid[87] = 712;
         type[87] = pck;
 
-        Assign(name + 88 * name_len, name_len, _text + 199984 /* "IAU_ROSALIND" */, 12);
+        Assign(name + 88 * name_len, name_len, __text + 199984 /* "IAU_ROSALIND" */, 12);
         idcode[88] = 10068;
         center[88] = 713;
         typid[88] = 713;
         type[88] = pck;
 
-        Assign(name + 89 * name_len, name_len, _text + 200000 /* "IAU_BELINDA" */, 11);
+        Assign(name + 89 * name_len, name_len, __text + 200000 /* "IAU_BELINDA" */, 11);
         idcode[89] = 10069;
         center[89] = 714;
         typid[89] = 714;
         type[89] = pck;
 
-        Assign(name + 90 * name_len, name_len, _text + 200016 /* "IAU_PUCK" */, 8);
+        Assign(name + 90 * name_len, name_len, __text + 200016 /* "IAU_PUCK" */, 8);
         idcode[90] = 10070;
         center[90] = 715;
         typid[90] = 715;
         type[90] = pck;
 
-        Assign(name + 91 * name_len, name_len, _text + 200032 /* "IAU_TRITON" */, 10);
+        Assign(name + 91 * name_len, name_len, __text + 200032 /* "IAU_TRITON" */, 10);
         idcode[91] = 10071;
         center[91] = 801;
         typid[91] = 801;
         type[91] = pck;
 
-        Assign(name + 92 * name_len, name_len, _text + 200048 /* "IAU_NEREID" */, 10);
+        Assign(name + 92 * name_len, name_len, __text + 200048 /* "IAU_NEREID" */, 10);
         idcode[92] = 10072;
         center[92] = 802;
         typid[92] = 802;
         type[92] = pck;
 
-        Assign(name + 93 * name_len, name_len, _text + 200064 /* "IAU_NAIAD" */, 9);
+        Assign(name + 93 * name_len, name_len, __text + 200064 /* "IAU_NAIAD" */, 9);
         idcode[93] = 10073;
         center[93] = 803;
         typid[93] = 803;
         type[93] = pck;
 
-        Assign(name + 94 * name_len, name_len, _text + 200080 /* "IAU_THALASSA" */, 12);
+        Assign(name + 94 * name_len, name_len, __text + 200080 /* "IAU_THALASSA" */, 12);
         idcode[94] = 10074;
         center[94] = 804;
         typid[94] = 804;
         type[94] = pck;
 
-        Assign(name + 95 * name_len, name_len, _text + 200096 /* "IAU_DESPINA" */, 11);
+        Assign(name + 95 * name_len, name_len, __text + 200096 /* "IAU_DESPINA" */, 11);
         idcode[95] = 10075;
         center[95] = 805;
         typid[95] = 805;
         type[95] = pck;
 
-        Assign(name + 96 * name_len, name_len, _text + 200112 /* "IAU_GALATEA" */, 11);
+        Assign(name + 96 * name_len, name_len, __text + 200112 /* "IAU_GALATEA" */, 11);
         idcode[96] = 10076;
         center[96] = 806;
         typid[96] = 806;
         type[96] = pck;
 
-        Assign(name + 97 * name_len, name_len, _text + 200128 /* "IAU_LARISSA" */, 11);
+        Assign(name + 97 * name_len, name_len, __text + 200128 /* "IAU_LARISSA" */, 11);
         idcode[97] = 10077;
         center[97] = 807;
         typid[97] = 807;
         type[97] = pck;
 
-        Assign(name + 98 * name_len, name_len, _text + 200144 /* "IAU_PROTEUS" */, 11);
+        Assign(name + 98 * name_len, name_len, __text + 200144 /* "IAU_PROTEUS" */, 11);
         idcode[98] = 10078;
         center[98] = 808;
         typid[98] = 808;
         type[98] = pck;
 
-        Assign(name + 99 * name_len, name_len, _text + 200160 /* "IAU_CHARON" */, 10);
+        Assign(name + 99 * name_len, name_len, __text + 200160 /* "IAU_CHARON" */, 10);
         idcode[99] = 10079;
         center[99] = 901;
         typid[99] = 901;
@@ -944,7 +944,7 @@ public unsafe partial class SpiceLib
         // This is for the first new PCK frame---the high precision earth
         // frame ITRF93.
         //
-        Assign(name + 100 * name_len, name_len, _text + 200176 /* "ITRF93" */, 6);
+        Assign(name + 100 * name_len, name_len, __text + 200176 /* "ITRF93" */, 6);
         idcode[100] = 13000;
         center[100] = 399;
         typid[100] = 3000;
@@ -955,7 +955,7 @@ public unsafe partial class SpiceLib
         // class frame.  To use it a FRAME kernel must be loaded via
         // FURNSH.
         //
-        Assign(name + 101 * name_len, name_len, _text + 200184 /* "EARTH_FIXED" */, 11);
+        Assign(name + 101 * name_len, name_len, __text + 200184 /* "EARTH_FIXED" */, 11);
         idcode[101] = 10081;
         center[101] = 399;
         typid[101] = 10081;
@@ -965,19 +965,19 @@ public unsafe partial class SpiceLib
         // Frames introduced into the generic NAIF PCK
         // system as referenced from the 1997 IAU report.
         //
-        Assign(name + 102 * name_len, name_len, _text + 200200 /* "IAU_PAN" */, 7);
+        Assign(name + 102 * name_len, name_len, __text + 200200 /* "IAU_PAN" */, 7);
         idcode[102] = 10082;
         center[102] = 618;
         typid[102] = 618;
         type[102] = pck;
 
-        Assign(name + 103 * name_len, name_len, _text + 200208 /* "IAU_GASPRA" */, 10);
+        Assign(name + 103 * name_len, name_len, __text + 200208 /* "IAU_GASPRA" */, 10);
         idcode[103] = 10083;
         center[103] = 9511010;
         typid[103] = 9511010;
         type[103] = pck;
 
-        Assign(name + 104 * name_len, name_len, _text + 200224 /* "IAU_IDA" */, 7);
+        Assign(name + 104 * name_len, name_len, __text + 200224 /* "IAU_IDA" */, 7);
         idcode[104] = 10084;
         center[104] = 2431010;
         typid[104] = 2431010;
@@ -987,7 +987,7 @@ public unsafe partial class SpiceLib
         // Frame referenced from the Eros orientation model in the 2000 IAU
         // report.
         //
-        Assign(name + 105 * name_len, name_len, _text + 200232 /* "IAU_EROS" */, 8);
+        Assign(name + 105 * name_len, name_len, __text + 200232 /* "IAU_EROS" */, 8);
         idcode[105] = 10085;
         center[105] = 2000433;
         typid[105] = 2000433;
@@ -996,67 +996,67 @@ public unsafe partial class SpiceLib
         //
         // Frames for Jovian satellites approved by IAU in late 2002.
         //
-        Assign(name + 106 * name_len, name_len, _text + 200248 /* "IAU_CALLIRRHOE" */, 14);
+        Assign(name + 106 * name_len, name_len, __text + 200248 /* "IAU_CALLIRRHOE" */, 14);
         idcode[106] = 10086;
         center[106] = 517;
         typid[106] = 517;
         type[106] = pck;
 
-        Assign(name + 107 * name_len, name_len, _text + 200264 /* "IAU_THEMISTO" */, 12);
+        Assign(name + 107 * name_len, name_len, __text + 200264 /* "IAU_THEMISTO" */, 12);
         idcode[107] = 10087;
         center[107] = 518;
         typid[107] = 518;
         type[107] = pck;
 
-        Assign(name + 108 * name_len, name_len, _text + 200280 /* "IAU_MEGACLITE" */, 13);
+        Assign(name + 108 * name_len, name_len, __text + 200280 /* "IAU_MEGACLITE" */, 13);
         idcode[108] = 10088;
         center[108] = 519;
         typid[108] = 519;
         type[108] = pck;
 
-        Assign(name + 109 * name_len, name_len, _text + 200296 /* "IAU_TAYGETE" */, 11);
+        Assign(name + 109 * name_len, name_len, __text + 200296 /* "IAU_TAYGETE" */, 11);
         idcode[109] = 10089;
         center[109] = 520;
         typid[109] = 520;
         type[109] = pck;
 
-        Assign(name + 110 * name_len, name_len, _text + 200312 /* "IAU_CHALDENE" */, 12);
+        Assign(name + 110 * name_len, name_len, __text + 200312 /* "IAU_CHALDENE" */, 12);
         idcode[110] = 10090;
         center[110] = 521;
         typid[110] = 521;
         type[110] = pck;
 
-        Assign(name + 111 * name_len, name_len, _text + 200328 /* "IAU_HARPALYKE" */, 13);
+        Assign(name + 111 * name_len, name_len, __text + 200328 /* "IAU_HARPALYKE" */, 13);
         idcode[111] = 10091;
         center[111] = 522;
         typid[111] = 522;
         type[111] = pck;
 
-        Assign(name + 112 * name_len, name_len, _text + 200344 /* "IAU_KALYKE" */, 10);
+        Assign(name + 112 * name_len, name_len, __text + 200344 /* "IAU_KALYKE" */, 10);
         idcode[112] = 10092;
         center[112] = 523;
         typid[112] = 523;
         type[112] = pck;
 
-        Assign(name + 113 * name_len, name_len, _text + 200360 /* "IAU_IOCASTE" */, 11);
+        Assign(name + 113 * name_len, name_len, __text + 200360 /* "IAU_IOCASTE" */, 11);
         idcode[113] = 10093;
         center[113] = 524;
         typid[113] = 524;
         type[113] = pck;
 
-        Assign(name + 114 * name_len, name_len, _text + 200376 /* "IAU_ERINOME" */, 11);
+        Assign(name + 114 * name_len, name_len, __text + 200376 /* "IAU_ERINOME" */, 11);
         idcode[114] = 10094;
         center[114] = 525;
         typid[114] = 525;
         type[114] = pck;
 
-        Assign(name + 115 * name_len, name_len, _text + 200392 /* "IAU_ISONOE" */, 10);
+        Assign(name + 115 * name_len, name_len, __text + 200392 /* "IAU_ISONOE" */, 10);
         idcode[115] = 10095;
         center[115] = 526;
         typid[115] = 526;
         type[115] = pck;
 
-        Assign(name + 116 * name_len, name_len, _text + 200408 /* "IAU_PRAXIDIKE" */, 13);
+        Assign(name + 116 * name_len, name_len, __text + 200408 /* "IAU_PRAXIDIKE" */, 13);
         idcode[116] = 10096;
         center[116] = 527;
         typid[116] = 527;
@@ -1066,25 +1066,25 @@ public unsafe partial class SpiceLib
         // Frames for comets and asteroids, for which rotation constants
         // were added in 2006 IAU Report.
         //
-        Assign(name + 117 * name_len, name_len, _text + 200424 /* "IAU_BORRELLY" */, 12);
+        Assign(name + 117 * name_len, name_len, __text + 200424 /* "IAU_BORRELLY" */, 12);
         idcode[117] = 10097;
         center[117] = 1000005;
         typid[117] = 1000005;
         type[117] = pck;
 
-        Assign(name + 118 * name_len, name_len, _text + 200440 /* "IAU_TEMPEL_1" */, 12);
+        Assign(name + 118 * name_len, name_len, __text + 200440 /* "IAU_TEMPEL_1" */, 12);
         idcode[118] = 10098;
         center[118] = 1000093;
         typid[118] = 1000093;
         type[118] = pck;
 
-        Assign(name + 119 * name_len, name_len, _text + 200456 /* "IAU_VESTA" */, 9);
+        Assign(name + 119 * name_len, name_len, __text + 200456 /* "IAU_VESTA" */, 9);
         idcode[119] = 10099;
         center[119] = 2000004;
         typid[119] = 2000004;
         type[119] = pck;
 
-        Assign(name + 120 * name_len, name_len, _text + 200472 /* "IAU_ITOKAWA" */, 11);
+        Assign(name + 120 * name_len, name_len, __text + 200472 /* "IAU_ITOKAWA" */, 11);
         idcode[120] = 10100;
         center[120] = 2025143;
         typid[120] = 2025143;
@@ -1094,31 +1094,31 @@ public unsafe partial class SpiceLib
         // Frames for asteroids, for which rotation constants were added in
         // 2009 IAU Report.
         //
-        Assign(name + 121 * name_len, name_len, _text + 200488 /* "IAU_CERES" */, 9);
+        Assign(name + 121 * name_len, name_len, __text + 200488 /* "IAU_CERES" */, 9);
         idcode[121] = 10101;
         center[121] = 2000001;
         typid[121] = 2000001;
         type[121] = pck;
 
-        Assign(name + 122 * name_len, name_len, _text + 200504 /* "IAU_PALLAS" */, 10);
+        Assign(name + 122 * name_len, name_len, __text + 200504 /* "IAU_PALLAS" */, 10);
         idcode[122] = 10102;
         center[122] = 2000002;
         typid[122] = 2000002;
         type[122] = pck;
 
-        Assign(name + 123 * name_len, name_len, _text + 200520 /* "IAU_LUTETIA" */, 11);
+        Assign(name + 123 * name_len, name_len, __text + 200520 /* "IAU_LUTETIA" */, 11);
         idcode[123] = 10103;
         center[123] = 2000021;
         typid[123] = 2000021;
         type[123] = pck;
 
-        Assign(name + 124 * name_len, name_len, _text + 200536 /* "IAU_DAVIDA" */, 10);
+        Assign(name + 124 * name_len, name_len, __text + 200536 /* "IAU_DAVIDA" */, 10);
         idcode[124] = 10104;
         center[124] = 2000511;
         typid[124] = 2000511;
         type[124] = pck;
 
-        Assign(name + 125 * name_len, name_len, _text + 200552 /* "IAU_STEINS" */, 10);
+        Assign(name + 125 * name_len, name_len, __text + 200552 /* "IAU_STEINS" */, 10);
         idcode[125] = 10105;
         center[125] = 2002867;
         typid[125] = 2002867;
@@ -1127,7 +1127,7 @@ public unsafe partial class SpiceLib
         //
         // Frame for Bennu asteroid, for OSIRIS-Rex project.
         //
-        Assign(name + 126 * name_len, name_len, _text + 200568 /* "IAU_BENNU" */, 9);
+        Assign(name + 126 * name_len, name_len, __text + 200568 /* "IAU_BENNU" */, 9);
         idcode[126] = 10106;
         center[126] = 2101955;
         typid[126] = 2101955;
@@ -1137,109 +1137,109 @@ public unsafe partial class SpiceLib
         // Frames for asteroid 52 Europa, Nix, Hydra, and Hayabusa 2,
         // New Horizons, DART, and Lucy mission targets.
         //
-        Assign(name + 127 * name_len, name_len, _text + 200584 /* "IAU_52_EUROPA" */, 13);
+        Assign(name + 127 * name_len, name_len, __text + 200584 /* "IAU_52_EUROPA" */, 13);
         idcode[127] = 10107;
         center[127] = 2000052;
         typid[127] = 2000052;
         type[127] = pck;
 
-        Assign(name + 128 * name_len, name_len, _text + 200600 /* "IAU_NIX" */, 7);
+        Assign(name + 128 * name_len, name_len, __text + 200600 /* "IAU_NIX" */, 7);
         idcode[128] = 10108;
         center[128] = 902;
         typid[128] = 902;
         type[128] = pck;
 
-        Assign(name + 129 * name_len, name_len, _text + 200608 /* "IAU_HYDRA" */, 9);
+        Assign(name + 129 * name_len, name_len, __text + 200608 /* "IAU_HYDRA" */, 9);
         idcode[129] = 10109;
         center[129] = 903;
         typid[129] = 903;
         type[129] = pck;
 
-        Assign(name + 130 * name_len, name_len, _text + 200624 /* "IAU_RYUGU" */, 9);
+        Assign(name + 130 * name_len, name_len, __text + 200624 /* "IAU_RYUGU" */, 9);
         idcode[130] = 10110;
         center[130] = 2162173;
         typid[130] = 2162173;
         type[130] = pck;
 
-        Assign(name + 131 * name_len, name_len, _text + 200640 /* "IAU_ARROKOTH" */, 12);
+        Assign(name + 131 * name_len, name_len, __text + 200640 /* "IAU_ARROKOTH" */, 12);
         idcode[131] = 10111;
         center[131] = 2486958;
         typid[131] = 2486958;
         type[131] = pck;
 
-        Assign(name + 132 * name_len, name_len, _text + 200656 /* "IAU_DIDYMOS_BARYCENTER" */, 22);
+        Assign(name + 132 * name_len, name_len, __text + 200656 /* "IAU_DIDYMOS_BARYCENTER" */, 22);
         idcode[132] = 10112;
         center[132] = 20065803;
         typid[132] = 20065803;
         type[132] = pck;
 
-        Assign(name + 133 * name_len, name_len, _text + 200680 /* "IAU_DIDYMOS" */, 11);
+        Assign(name + 133 * name_len, name_len, __text + 200680 /* "IAU_DIDYMOS" */, 11);
         idcode[133] = 10113;
         center[133] = 920065803;
         typid[133] = 920065803;
         type[133] = pck;
 
-        Assign(name + 134 * name_len, name_len, _text + 200696 /* "IAU_DIMORPHOS" */, 13);
+        Assign(name + 134 * name_len, name_len, __text + 200696 /* "IAU_DIMORPHOS" */, 13);
         idcode[134] = 10114;
         center[134] = 120065803;
         typid[134] = 120065803;
         type[134] = pck;
 
-        Assign(name + 135 * name_len, name_len, _text + 200712 /* "IAU_DONALDJOHANSON" */, 18);
+        Assign(name + 135 * name_len, name_len, __text + 200712 /* "IAU_DONALDJOHANSON" */, 18);
         idcode[135] = 10115;
         center[135] = 20052246;
         typid[135] = 20052246;
         type[135] = pck;
 
-        Assign(name + 136 * name_len, name_len, _text + 200736 /* "IAU_EURYBATES" */, 13);
+        Assign(name + 136 * name_len, name_len, __text + 200736 /* "IAU_EURYBATES" */, 13);
         idcode[136] = 10116;
         center[136] = 920003548;
         typid[136] = 920003548;
         type[136] = pck;
 
-        Assign(name + 137 * name_len, name_len, _text + 200752 /* "IAU_EURYBATES_BARYCENTER" */, 24);
+        Assign(name + 137 * name_len, name_len, __text + 200752 /* "IAU_EURYBATES_BARYCENTER" */, 24);
         idcode[137] = 10117;
         center[137] = 20003548;
         typid[137] = 20003548;
         type[137] = pck;
 
-        Assign(name + 138 * name_len, name_len, _text + 200784 /* "IAU_QUETA" */, 9);
+        Assign(name + 138 * name_len, name_len, __text + 200784 /* "IAU_QUETA" */, 9);
         idcode[138] = 10118;
         center[138] = 120003548;
         typid[138] = 120003548;
         type[138] = pck;
 
-        Assign(name + 139 * name_len, name_len, _text + 200800 /* "IAU_POLYMELE" */, 12);
+        Assign(name + 139 * name_len, name_len, __text + 200800 /* "IAU_POLYMELE" */, 12);
         idcode[139] = 10119;
         center[139] = 20015094;
         typid[139] = 20015094;
         type[139] = pck;
 
-        Assign(name + 140 * name_len, name_len, _text + 200816 /* "IAU_LEUCUS" */, 10);
+        Assign(name + 140 * name_len, name_len, __text + 200816 /* "IAU_LEUCUS" */, 10);
         idcode[140] = 10120;
         center[140] = 20011351;
         typid[140] = 20011351;
         type[140] = pck;
 
-        Assign(name + 141 * name_len, name_len, _text + 200832 /* "IAU_ORUS" */, 8);
+        Assign(name + 141 * name_len, name_len, __text + 200832 /* "IAU_ORUS" */, 8);
         idcode[141] = 10121;
         center[141] = 20021900;
         typid[141] = 20021900;
         type[141] = pck;
 
-        Assign(name + 142 * name_len, name_len, _text + 200848 /* "IAU_PATROCLUS_BARYCENTER" */, 24);
+        Assign(name + 142 * name_len, name_len, __text + 200848 /* "IAU_PATROCLUS_BARYCENTER" */, 24);
         idcode[142] = 10122;
         center[142] = 20000617;
         typid[142] = 20000617;
         type[142] = pck;
 
-        Assign(name + 143 * name_len, name_len, _text + 200880 /* "IAU_PATROCLUS" */, 13);
+        Assign(name + 143 * name_len, name_len, __text + 200880 /* "IAU_PATROCLUS" */, 13);
         idcode[143] = 10123;
         center[143] = 920000617;
         typid[143] = 920000617;
         type[143] = pck;
 
-        Assign(name + 144 * name_len, name_len, _text + 200896 /* "IAU_MENOETIUS" */, 13);
+        Assign(name + 144 * name_len, name_len, __text + 200896 /* "IAU_MENOETIUS" */, 13);
         idcode[144] = 10124;
         center[144] = 120000617;
         typid[144] = 120000617;
@@ -1261,7 +1261,7 @@ public unsafe partial class SpiceLib
         //
         // Generate order vector for centers (used by CIDFRM).
         //
-        ORDERI(center, Arg(&_i1, nnames), centrd);
+        ORDERI(center, Arg(&__i1, nnames), centrd);
 
         //
         // Initialize build-in frame name- and ID-based hashes.

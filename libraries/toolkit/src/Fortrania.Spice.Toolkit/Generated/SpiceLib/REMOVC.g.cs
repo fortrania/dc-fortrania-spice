@@ -270,12 +270,12 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int loc = 0;
         int @in = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard error handling:
@@ -286,7 +286,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 97080 /* "REMOVC" */, 6);
+            CHKIN(__text + 97080 /* "REMOVC" */, 6);
         }
 
         //
@@ -311,16 +311,16 @@ public unsafe partial class SpiceLib
             // by the departing element. And update the cardinality for
             // future reference.
             //
-            int _last1 = card - 1;
-            for (i = loc; i <= _last1; i += 1)
+            int __last1 = card - 1;
+            for (i = loc; i <= __last1; i += 1)
             {
                 Assign(a + (i + 5) * a_len, a_len, a + (i + 1 + 5) * a_len, a_len);
             }
 
-            SCARDC(Arg(&_i1, card - 1), a, a_len);
+            SCARDC(Arg(&__i1, card - 1), a, a_len);
         }
 
-        CHKOUT(_text + 97080 /* "REMOVC" */, 6);
+        CHKOUT(__text + 97080 /* "REMOVC" */, 6);
         return;
     }
 }

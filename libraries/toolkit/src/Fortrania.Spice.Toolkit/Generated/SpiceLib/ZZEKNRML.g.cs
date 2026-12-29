@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKNRML()
     {
-        byte* _state = _stateMemory.Allocate(436616);
-        int* logops = (int*)(_state + 436592);
-        int* logcde = (int*)(_state + 436580);
-        int* cmpops = (int*)(_state + 436552);
-        int* cmpcde = (int*)(_state + 436488);
-        int* cmpneg = (int*)(_state + 436520);
-        int* endkw = (int*)(_state + 412292);
+        byte* __state = _stateMemory.Allocate(436616);
+        int* logops = (int*)(__state + 436592);
+        int* logcde = (int*)(__state + 436580);
+        int* cmpops = (int*)(__state + 436552);
+        int* cmpcde = (int*)(__state + 436488);
+        int* cmpneg = (int*)(__state + 436520);
+        int* endkw = (int*)(__state + 412292);
         logops[0] = 2;
         logcde[0] = -10;
         logops[1] = 25;
@@ -72,8 +72,8 @@ public unsafe partial class SpiceLib
         endkw[0] = 11;
         endkw[1] = 26;
         endkw[2] = 27;
-        _state_ZZEKNRML = _state;
-        return _state;
+        _state_ZZEKNRML = __state;
+        return __state;
     }
 
     // $Procedure      ZZEKNRML ( EK, normalize WHERE clause )
@@ -547,7 +547,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxtok = 500;
         const int tkkey = 1;
         const int kwwher = 29;
@@ -605,83 +605,83 @@ public unsafe partial class SpiceLib
         const int notnul = 10;
         const int eqval = 2;
         const int eqcol = 1;
-        byte* _state = _state_ZZEKNRML;
-        if (_state == null)
+        byte* __state = _state_ZZEKNRML;
+        if (__state == null)
         {
-            _state = _load_ZZEKNRML();
+            __state = _load_ZZEKNRML();
         }
-        int* rels = (int*)(_state + 0);
-        int* rlpool = (int*)(_state + 60000);
-        int* cjpool = (int*)(_state + 100048);
-        int* cjptrs = (int*)(_state + 140096);
-        int* djpool = (int*)(_state + 160096);
-        int* djptrs = (int*)(_state + 200144);
-        int* mtpool = (int*)(_state + 220144);
-        int* mtcode = (int*)(_state + 224192);
-        int* mtexpr = (int*)(_state + 226192);
-        int* mstart = (int*)(_state + 228192);
-        int* popcnd = (int*)(_state + 230192);
-        int* nmeta = (int*)(_state + 232192);
-        int* b = (int*)(_state + 232196);
-        int* cj = (int*)(_state + 232200);
-        int* cjnode = (int*)(_state + 232216);
-        int* colptr = (int*)(_state + 232220);
-        int* dj = (int*)(_state + 232224);
-        int* djnode = (int*)(_state + 232232);
-        int* djtail = (int*)(_state + 232236);
-        int* dspool = (int*)(_state + 232240);
-        int* dscbuf = (int*)(_state + 272288);
-        int* e = (int*)(_state + 412288);
-        int* endkw = (int*)(_state + 412292);
-        int* endloc = (int*)(_state + 412304);
-        int* exprhd = (int*)(_state + 412308);
-        int* first = (int*)(_state + 412312);
-        int* fourth = (int*)(_state + 412316);
-        int* head1 = (int*)(_state + 412320);
-        int* head2 = (int*)(_state + 412324);
-        int* i = (int*)(_state + 412328);
-        int* j = (int*)(_state + 412332);
-        int* k = (int*)(_state + 412336);
-        int* level = (int*)(_state + 412340);
-        int* lxb = (int*)(_state + 412344);
-        int* lxe = (int*)(_state + 412348);
-        int* metahd = (int*)(_state + 412352);
-        int* nconj = (int*)(_state + 412356);
-        int* newcj = (int*)(_state + 412360);
-        int* newdj = (int*)(_state + 412364);
-        int* newrel = (int*)(_state + 412368);
-        int* next = (int*)(_state + 412372);
-        int* node = (int*)(_state + 412376);
-        int* nrels = (int*)(_state + 412380);
-        int* op = (int*)(_state + 412384);
-        int* prev = (int*)(_state + 412388);
-        int* rel = (int*)(_state + 412392);
-        int* relptr = (int*)(_state + 412408);
-        int* relset = (int*)(_state + 412412);
-        int* retcnd = (int*)(_state + 432436);
-        int* rhsptr = (int*)(_state + 432440);
-        int* second = (int*)(_state + 432444);
-        int* skip = (int*)(_state + 432448);
-        int* sizes = (int*)(_state + 432452);
-        int* start = (int*)(_state + 436452);
-        int* state = (int*)(_state + 436456);
-        int* tabptr = (int*)(_state + 436460);
-        int* tail = (int*)(_state + 436464);
-        int* third = (int*)(_state + 436468);
-        int* type = (int*)(_state + 436472);
-        int* whrbeg = (int*)(_state + 436476);
-        int* whrend = (int*)(_state + 436480);
-        int* whrsiz = (int*)(_state + 436484);
-        int* cmpcde = (int*)(_state + 436488);
-        int* cmpneg = (int*)(_state + 436520);
-        int* cmpops = (int*)(_state + 436552);
-        int* logcde = (int*)(_state + 436580);
-        int* logops = (int*)(_state + 436592);
-        int* donow = (int*)(_state + 436604);
-        int* fnd = (int*)(_state + 436608);
-        int* qual = (int*)(_state + 436612);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* rels = (int*)(__state + 0);
+        int* rlpool = (int*)(__state + 60000);
+        int* cjpool = (int*)(__state + 100048);
+        int* cjptrs = (int*)(__state + 140096);
+        int* djpool = (int*)(__state + 160096);
+        int* djptrs = (int*)(__state + 200144);
+        int* mtpool = (int*)(__state + 220144);
+        int* mtcode = (int*)(__state + 224192);
+        int* mtexpr = (int*)(__state + 226192);
+        int* mstart = (int*)(__state + 228192);
+        int* popcnd = (int*)(__state + 230192);
+        int* nmeta = (int*)(__state + 232192);
+        int* b = (int*)(__state + 232196);
+        int* cj = (int*)(__state + 232200);
+        int* cjnode = (int*)(__state + 232216);
+        int* colptr = (int*)(__state + 232220);
+        int* dj = (int*)(__state + 232224);
+        int* djnode = (int*)(__state + 232232);
+        int* djtail = (int*)(__state + 232236);
+        int* dspool = (int*)(__state + 232240);
+        int* dscbuf = (int*)(__state + 272288);
+        int* e = (int*)(__state + 412288);
+        int* endkw = (int*)(__state + 412292);
+        int* endloc = (int*)(__state + 412304);
+        int* exprhd = (int*)(__state + 412308);
+        int* first = (int*)(__state + 412312);
+        int* fourth = (int*)(__state + 412316);
+        int* head1 = (int*)(__state + 412320);
+        int* head2 = (int*)(__state + 412324);
+        int* i = (int*)(__state + 412328);
+        int* j = (int*)(__state + 412332);
+        int* k = (int*)(__state + 412336);
+        int* level = (int*)(__state + 412340);
+        int* lxb = (int*)(__state + 412344);
+        int* lxe = (int*)(__state + 412348);
+        int* metahd = (int*)(__state + 412352);
+        int* nconj = (int*)(__state + 412356);
+        int* newcj = (int*)(__state + 412360);
+        int* newdj = (int*)(__state + 412364);
+        int* newrel = (int*)(__state + 412368);
+        int* next = (int*)(__state + 412372);
+        int* node = (int*)(__state + 412376);
+        int* nrels = (int*)(__state + 412380);
+        int* op = (int*)(__state + 412384);
+        int* prev = (int*)(__state + 412388);
+        int* rel = (int*)(__state + 412392);
+        int* relptr = (int*)(__state + 412408);
+        int* relset = (int*)(__state + 412412);
+        int* retcnd = (int*)(__state + 432436);
+        int* rhsptr = (int*)(__state + 432440);
+        int* second = (int*)(__state + 432444);
+        int* skip = (int*)(__state + 432448);
+        int* sizes = (int*)(__state + 432452);
+        int* start = (int*)(__state + 436452);
+        int* state = (int*)(__state + 436456);
+        int* tabptr = (int*)(__state + 436460);
+        int* tail = (int*)(__state + 436464);
+        int* third = (int*)(__state + 436468);
+        int* type = (int*)(__state + 436472);
+        int* whrbeg = (int*)(__state + 436476);
+        int* whrend = (int*)(__state + 436480);
+        int* whrsiz = (int*)(__state + 436484);
+        int* cmpcde = (int*)(__state + 436488);
+        int* cmpneg = (int*)(__state + 436520);
+        int* cmpops = (int*)(__state + 436552);
+        int* logcde = (int*)(__state + 436580);
+        int* logops = (int*)(__state + 436592);
+        int* donow = (int*)(__state + 436604);
+        int* fnd = (int*)(__state + 436608);
+        int* qual = (int*)(__state + 436612);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nmeta_value = *nmeta;
         int b_value = *b;
@@ -775,21 +775,21 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 183584 /* "ZZEKNRML" */, 8);
+            CHKIN(__text + 183584 /* "ZZEKNRML" */, 8);
         }
 
         //
         // No error at this point.
         //
         *error = 0;
-        Assign(prserr, prserr_len, _text + 488 /* " " */, 1);
+        Assign(prserr, prserr_len, __text + 488 /* " " */, 1);
 
         if (*ntoken > maxtok)
         {
             *error = 1;
-            Assign(prserr, prserr_len, _text + 183600 /* "Too many tokens in query; max allowed is #." */, 43);
-            REPMI(prserr, prserr_len, _text + 992 /* "#" */, 1, Arg(&_i1, maxtok), prserr, prserr_len);
-            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+            Assign(prserr, prserr_len, __text + 183600 /* "Too many tokens in query; max allowed is #." */, 43);
+            REPMI(prserr, prserr_len, __text + 992 /* "#" */, 1, Arg(&__i1, maxtok), prserr, prserr_len);
+            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
             *nmeta = nmeta_value;
             *b = b_value;
             *cjnode = cjnode_value;
@@ -837,7 +837,7 @@ public unsafe partial class SpiceLib
         // as well go home.
         //
         *whrbeg = whrbeg_value;
-        ZZEKTLOC(Arg(&_i1, tkkey), Arg(&_i2, kwwher), ntoken, tokens, values, whrbeg, fnd);
+        ZZEKTLOC(Arg(&__i1, tkkey), Arg(&__i2, kwwher), ntoken, tokens, values, whrbeg, fnd);
         whrbeg_value = *whrbeg;
         fnd_value = *fnd;
 
@@ -846,8 +846,8 @@ public unsafe partial class SpiceLib
         if (!(fnd_value != 0))
         {
             *error = 1;
-            Assign(prserr, prserr_len, _text + 183648 /* "Missing WHERE keyword." */, 22);
-            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+            Assign(prserr, prserr_len, __text + 183648 /* "Missing WHERE keyword." */, 22);
+            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
             *nmeta = nmeta_value;
             *b = b_value;
             *cjnode = cjnode_value;
@@ -898,7 +898,7 @@ public unsafe partial class SpiceLib
 
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
-            ZZEKTLOC(Arg(&_i1, tkkey), &endkw[i_value - 1], ntoken, tokens, values, endloc, fnd);
+            ZZEKTLOC(Arg(&__i1, tkkey), &endkw[i_value - 1], ntoken, tokens, values, endloc, fnd);
             endloc_value = *endloc;
             fnd_value = *fnd;
 
@@ -916,8 +916,8 @@ public unsafe partial class SpiceLib
         if (whrsiz_value == 0)
         {
             *error = 1;
-            Assign(prserr, prserr_len, _text + 183672 /* "Empty WHERE clause." */, 19);
-            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+            Assign(prserr, prserr_len, __text + 183672 /* "Empty WHERE clause." */, 19);
+            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
             *nmeta = nmeta_value;
             *b = b_value;
             *cjnode = cjnode_value;
@@ -962,11 +962,11 @@ public unsafe partial class SpiceLib
         //
         // Initialize the pools.
         //
-        LNKINI(Arg(&_i1, maxrel), rlpool);
-        LNKINI(Arg(&_i1, maxrel), cjpool);
-        LNKINI(Arg(&_i1, maxrel), djpool);
-        LNKINI(Arg(&_i1, maxtok), mtpool);
-        LNKINI(Arg(&_i1, maxrel), dspool);
+        LNKINI(Arg(&__i1, maxrel), rlpool);
+        LNKINI(Arg(&__i1, maxrel), cjpool);
+        LNKINI(Arg(&__i1, maxrel), djpool);
+        LNKINI(Arg(&__i1, maxtok), mtpool);
+        LNKINI(Arg(&__i1, maxrel), dspool);
 
         //
         // Loop through our token list and classify the tokens.  Initialize
@@ -1049,7 +1049,7 @@ public unsafe partial class SpiceLib
                 b_value = chbegs[values[i_value - 1] - 1];
                 e_value = chends[values[i_value - 1] - 1];
 
-                ZZEKINQC(chrbuf + b_value - 1, e_value - b_value + 1, Arg(&_i1, e_value - b_value + 1), &lxbegs[i_value - 1], &lxends[i_value - 1], eqryi, eqryc, eqryc_len, &dscbuf[mtexpr[node_value - 1] * 7 - 7]);
+                ZZEKINQC(chrbuf + b_value - 1, e_value - b_value + 1, Arg(&__i1, e_value - b_value + 1), &lxbegs[i_value - 1], &lxends[i_value - 1], eqryi, eqryc, eqryc_len, &dscbuf[mtexpr[node_value - 1] * 7 - 7]);
 
                 //
                 // Set the descriptor to indicate that it represents a value.
@@ -1071,7 +1071,7 @@ public unsafe partial class SpiceLib
                 b_value = chbegs[values[i_value - 1] - 1];
                 e_value = chends[values[i_value - 1] - 1];
 
-                ZZEKINQC(chrbuf + b_value - 1, e_value - b_value + 1, Arg(&_i1, e_value - b_value + 1), &lxbegs[i_value - 1], &lxends[i_value - 1], eqryi, eqryc, eqryc_len, &dscbuf[mtexpr[node_value - 1] * 7 - 7]);
+                ZZEKINQC(chrbuf + b_value - 1, e_value - b_value + 1, Arg(&__i1, e_value - b_value + 1), &lxbegs[i_value - 1], &lxends[i_value - 1], eqryi, eqryc, eqryc_len, &dscbuf[mtexpr[node_value - 1] * 7 - 7]);
 
                 //
                 // Set the descriptor to indicate that it represents an
@@ -1089,8 +1089,8 @@ public unsafe partial class SpiceLib
                 // We have a keyword.  Identify it and locate the corresponding
                 // code.
                 //
-                j_value = ISRCHI(&values[i_value - 1], Arg(&_i1, nlogop), logops);
-                k_value = ISRCHI(&values[i_value - 1], Arg(&_i1, nrelop - 1), cmpops);
+                j_value = ISRCHI(&values[i_value - 1], Arg(&__i1, nlogop), logops);
+                k_value = ISRCHI(&values[i_value - 1], Arg(&__i1, nrelop - 1), cmpops);
 
                 if (j_value > 0)
                 {
@@ -1187,12 +1187,12 @@ public unsafe partial class SpiceLib
                     lxb_value = lxbegs[i_value - 1];
                     lxe_value = lxends[i_value - 1];
                     *error = 1;
-                    Assign(prserr, prserr_len, _text + 183696 /* "Unexpected keyword # found at location #." */, 41);
-                    REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb_value - 1, lxe_value - lxb_value + 1, prserr, prserr_len);
+                    Assign(prserr, prserr_len, __text + 183696 /* "Unexpected keyword # found at location #." */, 41);
+                    REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb_value - 1, lxe_value - lxb_value + 1, prserr, prserr_len);
                     *lxb = lxb_value;
-                    REPMI(prserr, prserr_len, _text + 992 /* "#" */, 1, lxb, prserr, prserr_len);
+                    REPMI(prserr, prserr_len, __text + 992 /* "#" */, 1, lxb, prserr, prserr_len);
                     lxb_value = *lxb;
-                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                     *nmeta = nmeta_value;
                     *b = b_value;
                     *cjnode = cjnode_value;
@@ -1242,12 +1242,12 @@ public unsafe partial class SpiceLib
                 lxb_value = lxbegs[i_value - 1];
                 lxe_value = lxends[i_value - 1];
                 *error = 1;
-                Assign(prserr, prserr_len, _text + 183744 /* "Unexpected token # found at location #." */, 39);
-                REPMC(prserr, prserr_len, _text + 992 /* "#" */, 1, query + lxb_value - 1, lxe_value - lxb_value + 1, prserr, prserr_len);
+                Assign(prserr, prserr_len, __text + 183744 /* "Unexpected token # found at location #." */, 39);
+                REPMC(prserr, prserr_len, __text + 992 /* "#" */, 1, query + lxb_value - 1, lxe_value - lxb_value + 1, prserr, prserr_len);
                 *lxb = lxb_value;
-                REPMI(prserr, prserr_len, _text + 992 /* "#" */, 1, lxb, prserr, prserr_len);
+                REPMI(prserr, prserr_len, __text + 992 /* "#" */, 1, lxb, prserr, prserr_len);
                 lxb_value = *lxb;
-                CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                 *nmeta = nmeta_value;
                 *b = b_value;
                 *cjnode = cjnode_value;
@@ -1403,8 +1403,8 @@ public unsafe partial class SpiceLib
         if (whrsiz_value < 3)
         {
             *error = 1;
-            Assign(prserr, prserr_len, _text + 183784 /* "Too few tokens in WHERE clause." */, 31);
-            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+            Assign(prserr, prserr_len, __text + 183784 /* "Too few tokens in WHERE clause." */, 31);
+            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
             *nmeta = nmeta_value;
             *b = b_value;
             *cjnode = cjnode_value;
@@ -1520,8 +1520,8 @@ public unsafe partial class SpiceLib
                     // This never happens to good commands.
                     //
                     *error = 1;
-                    Assign(prserr, prserr_len, _text + 183816 /* "WHERE clause ran out of tokens unexpectedly.  This may be due to an extra left parenthesis." */, 91);
-                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                    Assign(prserr, prserr_len, __text + 183816 /* "WHERE clause ran out of tokens unexpectedly.  This may be due to an extra left parenthesis." */, 91);
+                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                     *nmeta = nmeta_value;
                     *b = b_value;
                     *cjnode = cjnode_value;
@@ -1653,7 +1653,7 @@ public unsafe partial class SpiceLib
                         LNKAN(dspool, tabptr);
                         tabptr_value = *tabptr;
 
-                        CLEARI(Arg(&_i1, dscsiz), &dscbuf[tabptr_value * 7 - 7]);
+                        CLEARI(Arg(&__i1, dscsiz), &dscbuf[tabptr_value * 7 - 7]);
                         dscbuf[tabptr_value * 7 - 7] = chr;
                         dscbuf[tabptr_value * 7 - 1] = ident;
 
@@ -1693,8 +1693,8 @@ public unsafe partial class SpiceLib
                     if (third_value <= 0)
                     {
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 183912 /* "Tokens were missing from comparison relation." */, 45);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 183912 /* "Tokens were missing from comparison relation." */, 45);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -1742,8 +1742,8 @@ public unsafe partial class SpiceLib
                     if ((mtexpr[first_value - 1] == nil) || (mtexpr[third_value - 1] == nil))
                     {
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 183960 /* "NULL values are not allowed in BETWEEN or NOT BETWEEN clauses." */, 62);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 183960 /* "NULL values are not allowed in BETWEEN or NOT BETWEEN clauses." */, 62);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -1839,9 +1839,9 @@ public unsafe partial class SpiceLib
                         // wrong time.
                         //
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184024 /* "Token sequence must be followed by a value." */, 43);
+                        Assign(prserr, prserr_len, __text + 184024 /* "Token sequence must be followed by a value." */, 43);
 
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -1889,9 +1889,9 @@ public unsafe partial class SpiceLib
                         // but it's actually something else.
                         //
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184072 /* "Token must be followed by the AND operator." */, 43);
+                        Assign(prserr, prserr_len, __text + 184072 /* "Token must be followed by the AND operator." */, 43);
 
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -1969,8 +1969,8 @@ public unsafe partial class SpiceLib
                     if (third_value <= 0)
                     {
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 183912 /* "Tokens were missing from comparison relation." */, 45);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 183912 /* "Tokens were missing from comparison relation." */, 45);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -2045,8 +2045,8 @@ public unsafe partial class SpiceLib
                         if ((mtexpr[first_value - 1] == nil) || (mtexpr[third_value - 1] == nil))
                         {
                             *error = 1;
-                            Assign(prserr, prserr_len, _text + 183960 /* "NULL values are not allowed in BETWEEN or NOT BETWEEN clauses." */, 62);
-                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                            Assign(prserr, prserr_len, __text + 183960 /* "NULL values are not allowed in BETWEEN or NOT BETWEEN clauses." */, 62);
+                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                             *nmeta = nmeta_value;
                             *b = b_value;
                             *cjnode = cjnode_value;
@@ -2123,8 +2123,8 @@ public unsafe partial class SpiceLib
                         if (LNKNFN(rlpool) < 1)
                         {
                             *error = 1;
-                            Assign(prserr, prserr_len, _text + 184120 /* "Relation table is full." */, 23);
-                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                            Assign(prserr, prserr_len, __text + 184120 /* "Relation table is full." */, 23);
+                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                             *nmeta = nmeta_value;
                             *b = b_value;
                             *cjnode = cjnode_value;
@@ -2188,8 +2188,8 @@ public unsafe partial class SpiceLib
                         if (LNKNFN(cjpool) < 1)
                         {
                             *error = 1;
-                            Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                            Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                             *nmeta = nmeta_value;
                             *b = b_value;
                             *cjnode = cjnode_value;
@@ -2244,8 +2244,8 @@ public unsafe partial class SpiceLib
                         if (LNKNFN(djpool) < 1)
                         {
                             *error = 1;
-                            Assign(prserr, prserr_len, _text + 184176 /* "Disjunction table is full." */, 26);
-                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                            Assign(prserr, prserr_len, __text + 184176 /* "Disjunction table is full." */, 26);
+                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                             *nmeta = nmeta_value;
                             *b = b_value;
                             *cjnode = cjnode_value;
@@ -2361,8 +2361,8 @@ public unsafe partial class SpiceLib
                                         skip_value = 0;
                                     }
 
-                                    int _last3 = skip_value + 1;
-                                    for (j_value = 1; j_value <= _last3; j_value += 1)
+                                    int __last3 = skip_value + 1;
+                                    for (j_value = 1; j_value <= __last3; j_value += 1)
                                     {
                                         *k = k_value;
                                         k_value = LNKNXT(k, dspool);
@@ -2372,8 +2372,8 @@ public unsafe partial class SpiceLib
                                 if (LNKNFN(rlpool) < 1)
                                 {
                                     *error = 1;
-                                    Assign(prserr, prserr_len, _text + 184120 /* "Relation table is full." */, 23);
-                                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                    Assign(prserr, prserr_len, __text + 184120 /* "Relation table is full." */, 23);
+                                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                     *nmeta = nmeta_value;
                                     *b = b_value;
                                     *cjnode = cjnode_value;
@@ -2433,8 +2433,8 @@ public unsafe partial class SpiceLib
                                 if (LNKNFN(cjpool) < 1)
                                 {
                                     *error = 1;
-                                    Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                    Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                     *nmeta = nmeta_value;
                                     *b = b_value;
                                     *cjnode = cjnode_value;
@@ -2497,8 +2497,8 @@ public unsafe partial class SpiceLib
                                 if (LNKNFN(djpool) < 1)
                                 {
                                     *error = 1;
-                                    Assign(prserr, prserr_len, _text + 184176 /* "Disjunction table is full." */, 26);
-                                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                    Assign(prserr, prserr_len, __text + 184176 /* "Disjunction table is full." */, 26);
+                                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                     *nmeta = nmeta_value;
                                     *b = b_value;
                                     *cjnode = cjnode_value;
@@ -2612,8 +2612,8 @@ public unsafe partial class SpiceLib
                                         skip_value = 0;
                                     }
 
-                                    int _last6 = skip_value + 1;
-                                    for (j_value = 1; j_value <= _last6; j_value += 1)
+                                    int __last6 = skip_value + 1;
+                                    for (j_value = 1; j_value <= __last6; j_value += 1)
                                     {
                                         *k = k_value;
                                         k_value = LNKNXT(k, dspool);
@@ -2623,8 +2623,8 @@ public unsafe partial class SpiceLib
                                 if (LNKNFN(rlpool) < 1)
                                 {
                                     *error = 1;
-                                    Assign(prserr, prserr_len, _text + 184120 /* "Relation table is full." */, 23);
-                                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                    Assign(prserr, prserr_len, __text + 184120 /* "Relation table is full." */, 23);
+                                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                     *nmeta = nmeta_value;
                                     *b = b_value;
                                     *cjnode = cjnode_value;
@@ -2684,8 +2684,8 @@ public unsafe partial class SpiceLib
                                 if (LNKNFN(cjpool) < 1)
                                 {
                                     *error = 1;
-                                    Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                    Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                     *nmeta = nmeta_value;
                                     *b = b_value;
                                     *cjnode = cjnode_value;
@@ -2748,8 +2748,8 @@ public unsafe partial class SpiceLib
                                 if (LNKNFN(djpool) < 1)
                                 {
                                     *error = 1;
-                                    Assign(prserr, prserr_len, _text + 184176 /* "Disjunction table is full." */, 26);
-                                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                    Assign(prserr, prserr_len, __text + 184176 /* "Disjunction table is full." */, 26);
+                                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                     *nmeta = nmeta_value;
                                     *b = b_value;
                                     *cjnode = cjnode_value;
@@ -2832,8 +2832,8 @@ public unsafe partial class SpiceLib
                         else
                         {
                             *error = 1;
-                            Assign(prserr, prserr_len, _text + 184208 /* "Token following BETWEEN operator is invalid." */, 44);
-                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                            Assign(prserr, prserr_len, __text + 184208 /* "Token following BETWEEN operator is invalid." */, 44);
+                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                             *nmeta = nmeta_value;
                             *b = b_value;
                             *cjnode = cjnode_value;
@@ -2882,9 +2882,9 @@ public unsafe partial class SpiceLib
                         // wrong time.
                         //
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184024 /* "Token sequence must be followed by a value." */, 43);
+                        Assign(prserr, prserr_len, __text + 184024 /* "Token sequence must be followed by a value." */, 43);
 
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -2932,9 +2932,9 @@ public unsafe partial class SpiceLib
                         // operator, but it's actually something else.
                         //
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184256 /* "Token must be followed by a comparison operator." */, 48);
+                        Assign(prserr, prserr_len, __text + 184256 /* "Token must be followed by a comparison operator." */, 48);
 
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -3005,8 +3005,8 @@ public unsafe partial class SpiceLib
                         if ((level_value > 1) || (nmeta_value > 1))
                         {
                             *error = 1;
-                            Assign(prserr, prserr_len, _text + 184312 /* "More tokens expected." */, 21);
-                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                            Assign(prserr, prserr_len, __text + 184312 /* "More tokens expected." */, 21);
+                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                             *nmeta = nmeta_value;
                             *b = b_value;
                             *cjnode = cjnode_value;
@@ -3069,8 +3069,8 @@ public unsafe partial class SpiceLib
                             // There should not be a right grouper here.
                             //
                             *error = 1;
-                            Assign(prserr, prserr_len, _text + 184336 /* "Unexpected right parenthesis found." */, 35);
-                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                            Assign(prserr, prserr_len, __text + 184336 /* "Unexpected right parenthesis found." */, 35);
+                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                             *nmeta = nmeta_value;
                             *b = b_value;
                             *cjnode = cjnode_value;
@@ -3120,8 +3120,8 @@ public unsafe partial class SpiceLib
                         //
 
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184312 /* "More tokens expected." */, 21);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 184312 /* "More tokens expected." */, 21);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -3331,8 +3331,8 @@ public unsafe partial class SpiceLib
                                 if (LNKNFN(djpool) < 1)
                                 {
                                     *error = 1;
-                                    Assign(prserr, prserr_len, _text + 184176 /* "Disjunction table is full." */, 26);
-                                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                    Assign(prserr, prserr_len, __text + 184176 /* "Disjunction table is full." */, 26);
+                                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                     *nmeta = nmeta_value;
                                     *b = b_value;
                                     *cjnode = cjnode_value;
@@ -3389,8 +3389,8 @@ public unsafe partial class SpiceLib
                                     if (LNKNFN(cjpool) < 1)
                                     {
                                         *error = 1;
-                                        Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                        Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                         *nmeta = nmeta_value;
                                         *b = b_value;
                                         *cjnode = cjnode_value;
@@ -3456,8 +3456,8 @@ public unsafe partial class SpiceLib
                                     if (LNKNFN(cjpool) < 1)
                                     {
                                         *error = 1;
-                                        Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                        Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                         *nmeta = nmeta_value;
                                         *b = b_value;
                                         *cjnode = cjnode_value;
@@ -3561,7 +3561,7 @@ public unsafe partial class SpiceLib
                             cjnode_value = djptrs[djnode_value - 1];
 
                             *cjnode = cjnode_value;
-                            LNKFSL(cjnode, Arg(&_i1, LNKTL(cjnode, cjpool)), cjpool);
+                            LNKFSL(cjnode, Arg(&__i1, LNKTL(cjnode, cjpool)), cjpool);
                             cjnode_value = *cjnode;
 
                             *djnode = djnode_value;
@@ -3572,7 +3572,7 @@ public unsafe partial class SpiceLib
                         // Free the disjunction list that starts with
                         // MTEXPR(FIRST).
                         //
-                        LNKFSL(&mtexpr[first_value - 1], Arg(&_i1, LNKTL(&mtexpr[first_value - 1], djpool)), djpool);
+                        LNKFSL(&mtexpr[first_value - 1], Arg(&__i1, LNKTL(&mtexpr[first_value - 1], djpool)), djpool);
 
                         //
                         // NEWDJ is the tail node of the list of disjunctions
@@ -3604,8 +3604,8 @@ public unsafe partial class SpiceLib
                         // meta-token is an expression.
                         //
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184376 /* "Unexpected token found following valid expression." */, 50);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 184376 /* "Unexpected token found following valid expression." */, 50);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -3662,8 +3662,8 @@ public unsafe partial class SpiceLib
                     if (second_value <= 0)
                     {
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184432 /* "Tokens were missing from logical expression." */, 44);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 184432 /* "Tokens were missing from logical expression." */, 44);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -3781,8 +3781,8 @@ public unsafe partial class SpiceLib
                             if (LNKNFN(djpool) < 1)
                             {
                                 *error = 1;
-                                Assign(prserr, prserr_len, _text + 184176 /* "Disjunction table is full." */, 26);
-                                CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                Assign(prserr, prserr_len, __text + 184176 /* "Disjunction table is full." */, 26);
+                                CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                 *nmeta = nmeta_value;
                                 *b = b_value;
                                 *cjnode = cjnode_value;
@@ -3830,8 +3830,8 @@ public unsafe partial class SpiceLib
                             if (LNKNFN(cjpool) < 1)
                             {
                                 *error = 1;
-                                Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                                CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                                CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                 *nmeta = nmeta_value;
                                 *b = b_value;
                                 *cjnode = cjnode_value;
@@ -3943,8 +3943,8 @@ public unsafe partial class SpiceLib
                                         if (LNKNFN(cjpool) < 1)
                                         {
                                             *error = 1;
-                                            Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                                            CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                            Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                                            CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                             *nmeta = nmeta_value;
                                             *b = b_value;
                                             *cjnode = cjnode_value;
@@ -4013,8 +4013,8 @@ public unsafe partial class SpiceLib
                                     if (LNKNFN(cjpool) < 1)
                                     {
                                         *error = 1;
-                                        Assign(prserr, prserr_len, _text + 184144 /* "Conjunction table is full." */, 26);
-                                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                        Assign(prserr, prserr_len, __text + 184144 /* "Conjunction table is full." */, 26);
+                                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                         *nmeta = nmeta_value;
                                         *b = b_value;
                                         *cjnode = cjnode_value;
@@ -4063,8 +4063,8 @@ public unsafe partial class SpiceLib
                                     if (LNKNFN(djpool) < 1)
                                     {
                                         *error = 1;
-                                        Assign(prserr, prserr_len, _text + 184176 /* "Disjunction table is full." */, 26);
-                                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                                        Assign(prserr, prserr_len, __text + 184176 /* "Disjunction table is full." */, 26);
+                                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                                         *nmeta = nmeta_value;
                                         *b = b_value;
                                         *cjnode = cjnode_value;
@@ -4145,7 +4145,7 @@ public unsafe partial class SpiceLib
                             }
 
                             *exprhd = exprhd_value;
-                            LNKFSL(exprhd, Arg(&_i1, LNKTL(exprhd, djpool)), djpool);
+                            LNKFSL(exprhd, Arg(&__i1, LNKTL(exprhd, djpool)), djpool);
                             exprhd_value = *exprhd;
 
                             //
@@ -4168,7 +4168,7 @@ public unsafe partial class SpiceLib
                         // of relations to be negated, then negate each relation
                         // in the set.
                         //
-                        SSIZEI(Arg(&_i1, maxrel), relset);
+                        SSIZEI(Arg(&__i1, maxrel), relset);
 
                         djnode_value = mtexpr[second_value - 1];
 
@@ -4191,11 +4191,11 @@ public unsafe partial class SpiceLib
                             djnode_value = LNKNXT(djnode, djpool);
                         }
 
-                        int _last8 = CARDI(relset);
-                        for (i_value = 1; i_value <= _last8; i_value += 1)
+                        int __last8 = CARDI(relset);
+                        for (i_value = 1; i_value <= __last8; i_value += 1)
                         {
                             relptr_value = relset[i_value + 5];
-                            j_value = ISRCHI(&rels[relptr_value * 3 - 2], Arg(&_i1, nrelop), cmpcde);
+                            j_value = ISRCHI(&rels[relptr_value * 3 - 2], Arg(&__i1, nrelop), cmpcde);
                             rels[relptr_value * 3 - 2] = cmpneg[j_value - 1];
                         }
 
@@ -4224,8 +4224,8 @@ public unsafe partial class SpiceLib
                         // The second token is invalid in this context.
                         //
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184480 /* "Token following NOT operator was invalid." */, 41);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 184480 /* "Token following NOT operator was invalid." */, 41);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -4291,8 +4291,8 @@ public unsafe partial class SpiceLib
                     // Only a syntax error could get us here.
                     //
                     *error = 1;
-                    Assign(prserr, prserr_len, _text + 184528 /* "Unexpected token found." */, 23);
-                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                    Assign(prserr, prserr_len, __text + 184528 /* "Unexpected token found." */, 23);
+                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                     *nmeta = nmeta_value;
                     *b = b_value;
                     *cjnode = cjnode_value;
@@ -4367,7 +4367,7 @@ public unsafe partial class SpiceLib
                 if (level_value > maxstk)
                 {
                     *error = 1;
-                    Assign(prserr, prserr_len, _text + 184552 /* "Stack is full" */, 13);
+                    Assign(prserr, prserr_len, __text + 184552 /* "Stack is full" */, 13);
                     state_value = term;
                 }
                 else
@@ -4430,8 +4430,8 @@ public unsafe partial class SpiceLib
                 else
                 {
                     *error = 1;
-                    Assign(prserr, prserr_len, _text + 184568 /* "Syntax error:  badly formed WHERE clause." */, 41);
-                    CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                    Assign(prserr, prserr_len, __text + 184568 /* "Syntax error:  badly formed WHERE clause." */, 41);
+                    CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                     *nmeta = nmeta_value;
                     *b = b_value;
                     *cjnode = cjnode_value;
@@ -4515,7 +4515,7 @@ public unsafe partial class SpiceLib
                 // First, save space for the constraint type.  We'll fill this
                 // in after finding out what's on the right hand side.
                 //
-                APPNDI(Arg(&_i1, 0), eqryi);
+                APPNDI(Arg(&__i1, 0), eqryi);
                 k_value = CARDI(eqryi);
 
                 //
@@ -4559,8 +4559,8 @@ public unsafe partial class SpiceLib
                     else
                     {
                         *error = 1;
-                        Assign(prserr, prserr_len, _text + 184616 /* "NULL values can only be used with the operators \"IS NULL\", \"NOT NULL\", or equivalents." */, 86);
-                        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+                        Assign(prserr, prserr_len, __text + 184616 /* "NULL values can only be used with the operators \"IS NULL\", \"NOT NULL\", or equivalents." */, 86);
+                        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
                         *nmeta = nmeta_value;
                         *b = b_value;
                         *cjnode = cjnode_value;
@@ -4614,7 +4614,7 @@ public unsafe partial class SpiceLib
                     //
                     for (i_value = 1; i_value <= 2 * eqvdsz; i_value += 1)
                     {
-                        APPNDI(Arg(&_i1, 0), eqryi);
+                        APPNDI(Arg(&__i1, 0), eqryi);
                     }
 
                     //
@@ -4648,7 +4648,7 @@ public unsafe partial class SpiceLib
 
                         for (i_value = 1; i_value <= eqvdsz; i_value += 1)
                         {
-                            APPNDI(Arg(&_i1, 0), eqryi);
+                            APPNDI(Arg(&__i1, 0), eqryi);
                         }
 
                         //
@@ -4705,22 +4705,22 @@ public unsafe partial class SpiceLib
         // query.
         //
         *nrels = nrels_value;
-        ZZEKWEQI(_text + 183432 /* "NUM_CONSTRAINTS" */, 15, nrels, eqryi);
+        ZZEKWEQI(__text + 183432 /* "NUM_CONSTRAINTS" */, 15, nrels, eqryi);
         nrels_value = *nrels;
         *nconj = nconj_value;
-        ZZEKWEQI(_text + 52256 /* "NUM_CONJUNCTIONS" */, 16, nconj, eqryi);
+        ZZEKWEQI(__text + 52256 /* "NUM_CONJUNCTIONS" */, 16, nconj, eqryi);
         nconj_value = *nconj;
 
         //
         // Add the conjunction size list to the encoded query.
         //
-        int _last16 = nconj_value;
-        for (i_value = 1; i_value <= _last16; i_value += 1)
+        int __last16 = nconj_value;
+        for (i_value = 1; i_value <= __last16; i_value += 1)
         {
             APPNDI(&sizes[i_value - 1], eqryi);
         }
 
-        CHKOUT(_text + 183584 /* "ZZEKNRML" */, 8);
+        CHKOUT(__text + 183584 /* "ZZEKNRML" */, 8);
         *nmeta = nmeta_value;
         *b = b_value;
         *cjnode = cjnode_value;

@@ -33,26 +33,26 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_TANGPT2()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2760);
-        byte* corarr = _state + 5;
-        int* dims = (int*)(_state + 2604);
-        double* elevs = (double*)(_state + 1200);
-        byte* fixarr = _state + 80;
-        byte* locarr = _state + 240;
-        byte* obsarr = _state + 280;
-        byte* rayarr = _state + 432;
-        byte* shapnm = _state + 536;
-        byte* trgarr = _state + 992;
-        Assign(corarr, 5, _text + 5248 /* "NONE" */, 4);
-        Assign(corarr + 5, 5, _text + 141656 /* "CN" */, 2);
-        Assign(corarr + 10, 5, _text + 141672 /* "XCN" */, 3);
-        Assign(corarr + 15, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corarr + 20, 5, _text + 141680 /* "XCN+S" */, 5);
-        Assign(corarr + 25, 5, _text + 141624 /* "LT" */, 2);
-        Assign(corarr + 30, 5, _text + 141640 /* "XLT" */, 3);
-        Assign(corarr + 35, 5, _text + 141632 /* "LT+S" */, 4);
-        Assign(corarr + 40, 5, _text + 141648 /* "XLT+S" */, 5);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2760);
+        byte* corarr = __state + 5;
+        int* dims = (int*)(__state + 2604);
+        double* elevs = (double*)(__state + 1200);
+        byte* fixarr = __state + 80;
+        byte* locarr = __state + 240;
+        byte* obsarr = __state + 280;
+        byte* rayarr = __state + 432;
+        byte* shapnm = __state + 536;
+        byte* trgarr = __state + 992;
+        Assign(corarr, 5, __text + 5248 /* "NONE" */, 4);
+        Assign(corarr + 5, 5, __text + 141656 /* "CN" */, 2);
+        Assign(corarr + 10, 5, __text + 141672 /* "XCN" */, 3);
+        Assign(corarr + 15, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corarr + 20, 5, __text + 141680 /* "XCN+S" */, 5);
+        Assign(corarr + 25, 5, __text + 141624 /* "LT" */, 2);
+        Assign(corarr + 30, 5, __text + 141640 /* "XLT" */, 3);
+        Assign(corarr + 35, 5, __text + 141632 /* "LT+S" */, 4);
+        Assign(corarr + 40, 5, __text + 141648 /* "XLT+S" */, 5);
         dims[0] = 3;
         dims[1] = 1;
         dims[2] = 9;
@@ -65,29 +65,29 @@ public unsafe partial class TSpiceMain
         elevs[3] = 1.0;
         elevs[4] = -5E-08;
         elevs[5] = 1.6;
-        for (var _k = 0; _k < 2; _k++)
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(fixarr + _k * 32, 32, _text + 126888 /* "IAU_MARS" */, 8);
+            Assign(fixarr + __k * 32, 32, __text + 126888 /* "IAU_MARS" */, 8);
         }
-        Assign(fixarr + 64, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(locarr, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(locarr + 20, 20, _text + 397624 /* "SURFACE POINT" */, 13);
-        Assign(obsarr, 36, _text + 398592 /* "MARS_LOW_ORBITER" */, 16);
-        Assign(obsarr + 36, 36, _text + 136864 /* "PHOBOS" */, 6);
-        Assign(obsarr + 72, 36, _text + 5176 /* "MARS" */, 4);
-        Assign(rayarr, 32, _text /* "J2000" */, 5);
-        Assign(shapnm, 25, _text + 398616 /* "Normal" */, 6);
-        Assign(shapnm + 25, 25, _text + 398624 /* "Oblate" */, 6);
-        Assign(shapnm + 50, 25, _text + 398632 /* "Prolate" */, 7);
-        Assign(shapnm + 75, 25, _text + 398640 /* "Plate" */, 5);
-        Assign(shapnm + 100, 25, _text + 398648 /* "Needle" */, 6);
-        for (var _k = 0; _k < 2; _k++)
+        Assign(fixarr + 64, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(locarr, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(locarr + 20, 20, __text + 397624 /* "SURFACE POINT" */, 13);
+        Assign(obsarr, 36, __text + 398592 /* "MARS_LOW_ORBITER" */, 16);
+        Assign(obsarr + 36, 36, __text + 136864 /* "PHOBOS" */, 6);
+        Assign(obsarr + 72, 36, __text + 5176 /* "MARS" */, 4);
+        Assign(rayarr, 32, __text /* "J2000" */, 5);
+        Assign(shapnm, 25, __text + 398616 /* "Normal" */, 6);
+        Assign(shapnm + 25, 25, __text + 398624 /* "Oblate" */, 6);
+        Assign(shapnm + 50, 25, __text + 398632 /* "Prolate" */, 7);
+        Assign(shapnm + 75, 25, __text + 398640 /* "Plate" */, 5);
+        Assign(shapnm + 100, 25, __text + 398648 /* "Needle" */, 6);
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(trgarr + _k * 36, 36, _text + 5176 /* "MARS" */, 4);
+            Assign(trgarr + __k * 36, 36, __text + 5176 /* "MARS" */, 4);
         }
-        Assign(trgarr + 72, 36, _text + 5064 /* "EARTH" */, 5);
-        _state_F_TANGPT2 = _state;
-        return _state;
+        Assign(trgarr + 72, 36, __text + 5064 /* "EARTH" */, 5);
+        _state_F_TANGPT2 = __state;
+        return __state;
     }
 
     // $Procedure F_TANGPT2 ( Test tangent point routine TANGPT, part 2 )
@@ -233,7 +233,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int scid = -499001;
         const int ntimes = 5;
         const int npairs = 3;
@@ -246,121 +246,121 @@ public unsafe partial class TSpiceMain
         const int nel = 6;
         const double vtight = 1E-14;
         const double tight = 1E-12;
-        byte* _state = _state_F_TANGPT2;
-        if (_state == null)
+        byte* __state = _state_F_TANGPT2;
+        if (__state == null)
         {
-            _state = _load_F_TANGPT2();
+            __state = _load_F_TANGPT2();
         }
-        byte* abcorr = _state + 0;
-        byte* corarr = _state + 5;
-        byte* corloc = _state + 56;
-        byte* fixarr = _state + 80;
-        byte* fixref = _state + 176;
-        byte* kvname = _state + 208;
-        byte* locarr = _state + 240;
-        byte* obsarr = _state + 280;
-        byte* obsrvr = _state + 392;
-        byte* rayarr = _state + 432;
-        byte* rayfrm = _state + 464;
-        byte* rfcnam = _state + 496;
-        byte* shapnm = _state + 536;
-        byte* shpnam = _state + 664;
-        byte* target = _state + 696;
-        byte* title = _state + 736;
-        byte* trgarr = _state + 992;
-        byte* utc = _state + 1104;
-        double* alt = (double*)(_state + 1144);
-        double* az = (double*)(_state + 1152);
-        double* azdelt = (double*)(_state + 1160);
-        double* cp = (double*)(_state + 1168);
-        double* el = (double*)(_state + 1192);
-        double* elevs = (double*)(_state + 1200);
-        double* elts = (double*)(_state + 1248);
-        double* epochs = (double*)(_state + 1312);
-        double* et = (double*)(_state + 1344);
-        double* et0 = (double*)(_state + 1352);
-        double* fixdir = (double*)(_state + 1360);
-        double* lnorml = (double*)(_state + 1384);
-        double* lt = (double*)(_state + 1408);
-        double* normal = (double*)(_state + 1416);
-        double* pnear = (double*)(_state + 1440);
-        double* points = (double*)(_state + 1464);
-        double* pos = (double*)(_state + 1560);
-        double* radii = (double*)(_state + 1584);
-        double* range = (double*)(_state + 1608);
-        double* raydir = (double*)(_state + 1616);
-        double* rayepc = (double*)(_state + 1640);
-        double* raymat = (double*)(_state + 1648);
-        double* refvec = (double*)(_state + 1720);
-        double* rfmat = (double*)(_state + 1744);
-        double* savrad = (double*)(_state + 1816);
-        double* schstp = (double*)(_state + 1840);
-        double* sep = (double*)(_state + 1848);
-        double* soltol = (double*)(_state + 1856);
-        double* srfpt = (double*)(_state + 1864);
-        double* srfsta = (double*)(_state + 1888);
-        double* srftan = (double*)(_state + 1936);
-        double* srfvec = (double*)(_state + 1960);
-        double* state0 = (double*)(_state + 1984);
-        double* stlobs = (double*)(_state + 2032);
-        double* subalt = (double*)(_state + 2056);
-        double* subp = (double*)(_state + 2064);
-        double* subzen = (double*)(_state + 2088);
-        double* tangts = (double*)(_state + 2112);
-        double* tanpt = (double*)(_state + 2208);
-        double* tansta = (double*)(_state + 2232);
-        double* tdelta = (double*)(_state + 2280);
-        double* theta = (double*)(_state + 2288);
-        double* tol = (double*)(_state + 2296);
-        double* trgepc = (double*)(_state + 2304);
-        double* xalt = (double*)(_state + 2312);
-        double* xepoch = (double*)(_state + 2320);
-        double* xform = (double*)(_state + 2328);
-        double* xlt = (double*)(_state + 2400);
-        double* xpt = (double*)(_state + 2408);
-        double* xptepc = (double*)(_state + 2432);
-        double* xptvec = (double*)(_state + 2440);
-        double* xrange = (double*)(_state + 2464);
-        double* xraydr = (double*)(_state + 2472);
-        double* xsrfpt = (double*)(_state + 2496);
-        double* xsrfvc = (double*)(_state + 2520);
-        double* xtanpt = (double*)(_state + 2544);
-        int* azix = (int*)(_state + 2568);
-        int* @case = (int*)(_state + 2572);
-        int* cix = (int*)(_state + 2576);
-        int* coords = (int*)(_state + 2580);
-        int* dims = (int*)(_state + 2604);
-        int* elix = (int*)(_state + 2628);
-        int* fix = (int*)(_state + 2632);
-        int* han0 = (int*)(_state + 2636);
-        int* han1 = (int*)(_state + 2640);
-        int* lix = (int*)(_state + 2644);
-        int* maxn = (int*)(_state + 2648);
-        int* ncases = (int*)(_state + 2652);
-        int* npts = (int*)(_state + 2656);
-        int* nrad = (int*)(_state + 2672);
-        int* pix = (int*)(_state + 2676);
-        int* rayfid = (int*)(_state + 2680);
-        int* rfcent = (int*)(_state + 2684);
-        int* rfclas = (int*)(_state + 2688);
-        int* rfclid = (int*)(_state + 2692);
-        int* shpix = (int*)(_state + 2696);
-        int* tix = (int*)(_state + 2700);
-        int* trgcde = (int*)(_state + 2704);
-        int* attblk = (int*)(_state + 2708);
-        int* found = (int*)(_state + 2732);
-        int* geom = (int*)(_state + 2736);
-        int* usecn = (int*)(_state + 2740);
-        int* uselt = (int*)(_state + 2744);
-        int* usestl = (int*)(_state + 2748);
-        int* xmit = (int*)(_state + 2752);
-        int* xptfnd = (int*)(_state + 2756);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* corarr = __state + 5;
+        byte* corloc = __state + 56;
+        byte* fixarr = __state + 80;
+        byte* fixref = __state + 176;
+        byte* kvname = __state + 208;
+        byte* locarr = __state + 240;
+        byte* obsarr = __state + 280;
+        byte* obsrvr = __state + 392;
+        byte* rayarr = __state + 432;
+        byte* rayfrm = __state + 464;
+        byte* rfcnam = __state + 496;
+        byte* shapnm = __state + 536;
+        byte* shpnam = __state + 664;
+        byte* target = __state + 696;
+        byte* title = __state + 736;
+        byte* trgarr = __state + 992;
+        byte* utc = __state + 1104;
+        double* alt = (double*)(__state + 1144);
+        double* az = (double*)(__state + 1152);
+        double* azdelt = (double*)(__state + 1160);
+        double* cp = (double*)(__state + 1168);
+        double* el = (double*)(__state + 1192);
+        double* elevs = (double*)(__state + 1200);
+        double* elts = (double*)(__state + 1248);
+        double* epochs = (double*)(__state + 1312);
+        double* et = (double*)(__state + 1344);
+        double* et0 = (double*)(__state + 1352);
+        double* fixdir = (double*)(__state + 1360);
+        double* lnorml = (double*)(__state + 1384);
+        double* lt = (double*)(__state + 1408);
+        double* normal = (double*)(__state + 1416);
+        double* pnear = (double*)(__state + 1440);
+        double* points = (double*)(__state + 1464);
+        double* pos = (double*)(__state + 1560);
+        double* radii = (double*)(__state + 1584);
+        double* range = (double*)(__state + 1608);
+        double* raydir = (double*)(__state + 1616);
+        double* rayepc = (double*)(__state + 1640);
+        double* raymat = (double*)(__state + 1648);
+        double* refvec = (double*)(__state + 1720);
+        double* rfmat = (double*)(__state + 1744);
+        double* savrad = (double*)(__state + 1816);
+        double* schstp = (double*)(__state + 1840);
+        double* sep = (double*)(__state + 1848);
+        double* soltol = (double*)(__state + 1856);
+        double* srfpt = (double*)(__state + 1864);
+        double* srfsta = (double*)(__state + 1888);
+        double* srftan = (double*)(__state + 1936);
+        double* srfvec = (double*)(__state + 1960);
+        double* state0 = (double*)(__state + 1984);
+        double* stlobs = (double*)(__state + 2032);
+        double* subalt = (double*)(__state + 2056);
+        double* subp = (double*)(__state + 2064);
+        double* subzen = (double*)(__state + 2088);
+        double* tangts = (double*)(__state + 2112);
+        double* tanpt = (double*)(__state + 2208);
+        double* tansta = (double*)(__state + 2232);
+        double* tdelta = (double*)(__state + 2280);
+        double* theta = (double*)(__state + 2288);
+        double* tol = (double*)(__state + 2296);
+        double* trgepc = (double*)(__state + 2304);
+        double* xalt = (double*)(__state + 2312);
+        double* xepoch = (double*)(__state + 2320);
+        double* xform = (double*)(__state + 2328);
+        double* xlt = (double*)(__state + 2400);
+        double* xpt = (double*)(__state + 2408);
+        double* xptepc = (double*)(__state + 2432);
+        double* xptvec = (double*)(__state + 2440);
+        double* xrange = (double*)(__state + 2464);
+        double* xraydr = (double*)(__state + 2472);
+        double* xsrfpt = (double*)(__state + 2496);
+        double* xsrfvc = (double*)(__state + 2520);
+        double* xtanpt = (double*)(__state + 2544);
+        int* azix = (int*)(__state + 2568);
+        int* @case = (int*)(__state + 2572);
+        int* cix = (int*)(__state + 2576);
+        int* coords = (int*)(__state + 2580);
+        int* dims = (int*)(__state + 2604);
+        int* elix = (int*)(__state + 2628);
+        int* fix = (int*)(__state + 2632);
+        int* han0 = (int*)(__state + 2636);
+        int* han1 = (int*)(__state + 2640);
+        int* lix = (int*)(__state + 2644);
+        int* maxn = (int*)(__state + 2648);
+        int* ncases = (int*)(__state + 2652);
+        int* npts = (int*)(__state + 2656);
+        int* nrad = (int*)(__state + 2672);
+        int* pix = (int*)(__state + 2676);
+        int* rayfid = (int*)(__state + 2680);
+        int* rfcent = (int*)(__state + 2684);
+        int* rfclas = (int*)(__state + 2688);
+        int* rfclid = (int*)(__state + 2692);
+        int* shpix = (int*)(__state + 2696);
+        int* tix = (int*)(__state + 2700);
+        int* trgcde = (int*)(__state + 2704);
+        int* attblk = (int*)(__state + 2708);
+        int* found = (int*)(__state + 2732);
+        int* geom = (int*)(__state + 2736);
+        int* usecn = (int*)(__state + 2740);
+        int* uselt = (int*)(__state + 2744);
+        int* usestl = (int*)(__state + 2748);
+        int* xmit = (int*)(__state + 2752);
+        int* xptfnd = (int*)(__state + 2756);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double alt_value = *alt;
         double az_value = *az;
@@ -416,7 +416,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.TOPEN(_text + 398656 /* "F_TANGPT2" */, 9);
+        _TestUtil.TOPEN(__text + 398656 /* "F_TANGPT2" */, 9);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -486,7 +486,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 100784 /* "Setup" */, 5);
+        _TestUtil.TCASE(__text + 100784 /* "Setup" */, 5);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -523,9 +523,9 @@ public unsafe partial class TSpiceMain
         //
         // Create default test PCK.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -549,7 +549,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -579,7 +579,7 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        _TestUtil.T_PCK10(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK10(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&__i1, 1), Arg(&__i2, 1));
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -635,9 +635,9 @@ public unsafe partial class TSpiceMain
         //
         // Create test SPK.
         //
-        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -661,7 +661,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -691,7 +691,7 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        _TestUtil.TSTSPK(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), han0);
+        _TestUtil.TSTSPK(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&__i1, 1), han0);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -715,7 +715,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -747,9 +747,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a Mars orbiter SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -773,7 +773,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -803,7 +803,7 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        _SpiceLib.SPKOPN(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, _text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, Arg(&_i1, 0), han1);
+        _SpiceLib.SPKOPN(__text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, __text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, Arg(&__i1, 0), han1);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -827,7 +827,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -859,7 +859,7 @@ public unsafe partial class TSpiceMain
         //
         // Set initial time.
         //
-        Assign(utc, 40, _text + 398696 /* "2020 JAN 1" */, 10);
+        Assign(utc, 40, __text + 398696 /* "2020 JAN 1" */, 10);
         *et0 = et0_value;
         _SpiceLib.STR2ET(utc, 40, et0);
         et0_value = *et0;
@@ -886,7 +886,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -963,7 +963,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -993,7 +993,7 @@ public unsafe partial class TSpiceMain
         xptfnd_value = *xptfnd;
 
         *et0 = et0_value;
-        _SpiceLib.SPKW05(han1, Arg(&_i1, scid), Arg(&_i2, 499), _text + 408 /* "MARSIAU" */, 7, Arg(&_d1, -(20 * _SpiceLib.JYEAR())), Arg(&_d2, 20 * _SpiceLib.JYEAR()), _text + 236008 /* "Mars orbiter" */, 12, &elts[7], Arg(&_i3, 1), state0, et0);
+        _SpiceLib.SPKW05(han1, Arg(&__i1, scid), Arg(&__i2, 499), __text + 408 /* "MARSIAU" */, 7, Arg(&__d1, -(20 * _SpiceLib.JYEAR())), Arg(&__d2, 20 * _SpiceLib.JYEAR()), __text + 236008 /* "Mars orbiter" */, 12, &elts[7], Arg(&__i3, 1), state0, et0);
         et0_value = *et0;
         *az = az_value;
         *azdelt = azdelt_value;
@@ -1018,7 +1018,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -1071,7 +1071,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -1103,7 +1103,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the new spacecraft SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, han1);
+        _SpiceLib.SPKLEF(__text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, han1);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -1127,7 +1127,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -1159,7 +1159,7 @@ public unsafe partial class TSpiceMain
         //
         // Add the orbiter's name/ID mapping to the kernel pool.
         //
-        _SpiceLib.PCPOOL(_text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&_i1, 1), _text + 398592 /* SCNAME = "MARS_LOW_ORBITER" */, 16);
+        _SpiceLib.PCPOOL(__text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&__i1, 1), __text + 398592 /* SCNAME = "MARS_LOW_ORBITER" */, 16);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -1183,7 +1183,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -1211,7 +1211,7 @@ public unsafe partial class TSpiceMain
         usestl_value = *usestl;
         xmit_value = *xmit;
         xptfnd_value = *xptfnd;
-        _SpiceLib.PIPOOL(_text + 236040 /* "NAIF_BODY_CODE" */, 14, Arg(&_i1, 1), Arg(&_i2, scid));
+        _SpiceLib.PIPOOL(__text + 236040 /* "NAIF_BODY_CODE" */, 14, Arg(&__i1, 1), Arg(&__i2, scid));
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -1235,7 +1235,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -1301,7 +1301,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 398712 /* "Setup for Mars-Phobos tests" */, 27);
+        _TestUtil.TCASE(__text + 398712 /* "Setup for Mars-Phobos tests" */, 27);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -1357,8 +1357,8 @@ public unsafe partial class TSpiceMain
         //
         *ncases = npairs * nframe * ncorr * nloc * nshape * ntimes;
 
-        int _last1 = *ncases;
-        for (@case_value = 1; @case_value <= _last1; @case_value += 1)
+        int __last1 = *ncases;
+        for (@case_value = 1; @case_value <= __last1; @case_value += 1)
         {
             //
             // --- Case: ------------------------------------------------------
@@ -1368,7 +1368,7 @@ public unsafe partial class TSpiceMain
             // Compute the indices of each input from the case number.
             //
             *@case = @case_value;
-            _TestUtil.MULTIX(Arg(&_i1, 1), Arg(&_i2, ndims), dims, @case, coords);
+            _TestUtil.MULTIX(Arg(&__i1, 1), Arg(&__i2, ndims), dims, @case, coords);
             @case_value = *@case;
             *az = az_value;
             *azdelt = azdelt_value;
@@ -1393,7 +1393,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -1456,9 +1456,9 @@ public unsafe partial class TSpiceMain
             // We announce a case here so we can locate errors in the
             // setup, if any.
             //
-            Assign(title, 255, _text + 398744 /* "Cartesian product setup case number #" */, 37);
+            Assign(title, 255, __text + 398744 /* "Cartesian product setup case number #" */, 37);
             *@case = @case_value;
-            _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, @case, title, 255);
+            _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, @case, title, 255);
             @case_value = *@case;
 
             *az = az_value;
@@ -1517,7 +1517,7 @@ public unsafe partial class TSpiceMain
             // Get the radii of the target body. Save the original radii
             // so they can be restored at the end of the test case.
             //
-            _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), nrad, radii);
+            _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), nrad, radii);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -1541,7 +1541,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -1642,7 +1642,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -1673,9 +1673,9 @@ public unsafe partial class TSpiceMain
 
             if (!(found_value != 0))
             {
-                _SpiceLib.SETMSG(_text + 398784 /* "No translation for body name #." */, 31);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, target, 36);
-                _SpiceLib.SIGERR(_text + 398816 /* "SPICE(NOTRANSLATION) " */, 21);
+                _SpiceLib.SETMSG(__text + 398784 /* "No translation for body name #." */, 31);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, target, 36);
+                _SpiceLib.SIGERR(__text + 398816 /* "SPICE(NOTRANSLATION) " */, 21);
                 *az = az_value;
                 *azdelt = azdelt_value;
                 *el = el_value;
@@ -1699,7 +1699,7 @@ public unsafe partial class TSpiceMain
                 *uselt = uselt_value;
                 *usestl = usestl_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 alt_value = *alt;
                 az_value = *az;
                 azdelt_value = *azdelt;
@@ -1732,8 +1732,8 @@ public unsafe partial class TSpiceMain
             //
             // Insert modified target radii into the kernel pool.
             //
-            Assign(kvname, 32, _text + 303472 /* "BODY#_RADII" */, 11);
-            _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, trgcde, kvname, 32);
+            Assign(kvname, 32, __text + 303472 /* "BODY#_RADII" */, 11);
+            _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, trgcde, kvname, 32);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -1757,7 +1757,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -1786,7 +1786,7 @@ public unsafe partial class TSpiceMain
             xmit_value = *xmit;
             xptfnd_value = *xptfnd;
 
-            _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), radii);
+            _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), radii);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -1810,7 +1810,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -1857,11 +1857,11 @@ public unsafe partial class TSpiceMain
             *soltol = 0.0;
             *maxn = naz;
 
-            _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), refvec);
+            _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), refvec);
 
             *azdelt = azdelt_value;
             *et = et_value;
-            _SpiceLib.LIMBPT(_text + 398840 /* "TANGENT/ELLIPSOID" */, 17, target, 36, et, fixref, 32, abcorr, 5, _text + 251400 /* "ELLIPSOID LIMB" */, 14, obsrvr, 36, refvec, azdelt, Arg(&_i1, naz), schstp, soltol, maxn, npts, points, epochs, tangts);
+            _SpiceLib.LIMBPT(__text + 398840 /* "TANGENT/ELLIPSOID" */, 17, target, 36, et, fixref, 32, abcorr, 5, __text + 251400 /* "ELLIPSOID LIMB" */, 14, obsrvr, 36, refvec, azdelt, Arg(&__i1, naz), schstp, soltol, maxn, npts, points, epochs, tangts);
             azdelt_value = *azdelt;
             et_value = *et;
 
@@ -1888,7 +1888,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -1948,7 +1948,7 @@ public unsafe partial class TSpiceMain
                 *uselt = uselt_value;
                 *usestl = usestl_value;
                 *xmit = xmit_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 alt_value = *alt;
                 az_value = *az;
                 azdelt_value = *azdelt;
@@ -1990,19 +1990,19 @@ public unsafe partial class TSpiceMain
                 {
                     el_value = elevs[elix_value - 1];
 
-                    Assign(title, 255, _text + 398864 /* "Target: #; Observer: #; Body-fixed frame: #; Correction #; Locus: #; Ray frame: #; Az (deg): #; El (deg): #; Shape type: #; Time (TDB): #" */, 137);
+                    Assign(title, 255, __text + 398864 /* "Target: #; Observer: #; Body-fixed frame: #; Correction #; Locus: #; Ray frame: #; Az (deg): #; El (deg): #; Shape type: #; Time (TDB): #" */, 137);
 
-                    _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, target, 36, title, 255);
-                    _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 255);
-                    _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, fixref, 32, title, 255);
-                    _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, abcorr, 5, title, 255);
-                    _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, corloc, 20, title, 255);
-                    _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, rayfrm, 32, title, 255);
-                    _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, Arg(&_d1, az_value * _SpiceLib.DPR()), Arg(&_i1, 9), title, 255);
-                    _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, Arg(&_d1, el_value * _SpiceLib.DPR()), Arg(&_i1, 9), title, 255);
-                    _SpiceLib.REPMC(title, 255, _text + 1000 /* "#" */, 1, shpnam, 25, title, 255);
+                    _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, target, 36, title, 255);
+                    _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 255);
+                    _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, fixref, 32, title, 255);
+                    _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, abcorr, 5, title, 255);
+                    _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, corloc, 20, title, 255);
+                    _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, rayfrm, 32, title, 255);
+                    _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, Arg(&__d1, az_value * _SpiceLib.DPR()), Arg(&__i1, 9), title, 255);
+                    _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, Arg(&__d1, el_value * _SpiceLib.DPR()), Arg(&__i1, 9), title, 255);
+                    _SpiceLib.REPMC(title, 255, __text + 1000 /* "#" */, 1, shpnam, 25, title, 255);
                     *et = et_value;
-                    _SpiceLib.REPMD(title, 255, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 9), title, 255);
+                    _SpiceLib.REPMD(title, 255, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 9), title, 255);
                     et_value = *et;
 
                     //
@@ -2081,7 +2081,7 @@ public unsafe partial class TSpiceMain
                     // frame, compute the light time to the frame's center if
                     // the frame is non-inertial.
                     //
-                    if (IsEqual(rayfrm, 32, _text /* "J2000" */, 5))
+                    if (IsEqual(rayfrm, 32, __text /* "J2000" */, 5))
                     {
                         *rayepc = et_value;
                     }
@@ -2111,7 +2111,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2165,7 +2165,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2217,7 +2217,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2248,7 +2248,7 @@ public unsafe partial class TSpiceMain
 
                         _SpiceLib.BODC2S(rfcent, rfcnam, 36);
                         *et = et_value;
-                        _SpiceLib.SPKPOS(rfcnam, 36, et, _text /* "J2000" */, 5, abcorr, 5, obsrvr, 36, pos, lt);
+                        _SpiceLib.SPKPOS(rfcnam, 36, et, __text /* "J2000" */, 5, abcorr, 5, obsrvr, 36, pos, lt);
                         et_value = *et;
 
                         *et = et_value;
@@ -2277,7 +2277,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2336,7 +2336,7 @@ public unsafe partial class TSpiceMain
                     *uselt = uselt_value;
                     *usestl = usestl_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     alt_value = *alt;
                     az_value = *az;
                     azdelt_value = *azdelt;
@@ -2371,7 +2371,7 @@ public unsafe partial class TSpiceMain
                     // Get the tangent point and related outputs.
                     //
                     *et = et_value;
-                    _SpiceLib.TANGPT(_text + 5024 /* "ELLIPSOID" */, 9, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, rayfrm, 32, raydir, tanpt, alt, range, srfpt, trgepc, srfvec);
+                    _SpiceLib.TANGPT(__text + 5024 /* "ELLIPSOID" */, 9, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, rayfrm, 32, raydir, tanpt, alt, range, srfpt, trgepc, srfvec);
                     alt_value = *alt;
                     et_value = *et;
                     range_value = *range;
@@ -2399,7 +2399,7 @@ public unsafe partial class TSpiceMain
                     *uselt = uselt_value;
                     *usestl = usestl_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     alt_value = *alt;
                     az_value = *az;
                     azdelt_value = *azdelt;
@@ -2480,7 +2480,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2537,7 +2537,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2671,7 +2671,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKAD(_text + 399008 /* "SRFPT (npedln)" */, 14, srfpt, _text + 3584 /* "~~/" */, 3, xsrfpt, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 399008 /* "SRFPT (npedln)" */, 14, srfpt, __text + 3584 /* "~~/" */, 3, xsrfpt, Arg(&__i1, 3), tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2729,7 +2729,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2840,7 +2840,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKAD(_text + 399024 /* "TANPT (npedln)" */, 14, tanpt, _text + 3584 /* "~~/" */, 3, xtanpt, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 399024 /* "TANPT (npedln)" */, 14, tanpt, __text + 3584 /* "~~/" */, 3, xtanpt, Arg(&__i1, 3), tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -2939,7 +2939,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399040 /* "ALT (npedln)" */, 12, alt, _text + 3440 /* "~/" */, 2, xalt, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399040 /* "ALT (npedln)" */, 12, alt, __text + 3440 /* "~/" */, 2, xalt, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -3017,7 +3017,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399040 /* "ALT (npedln)" */, 12, alt, _text + 3432 /* "~" */, 1, xalt, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399040 /* "ALT (npedln)" */, 12, alt, __text + 3432 /* "~" */, 1, xalt, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -3083,7 +3083,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399056 /* "RANGE (npedln)" */, 14, range, _text + 3440 /* "~/" */, 2, xrange, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399056 /* "RANGE (npedln)" */, 14, range, __text + 3440 /* "~/" */, 2, xrange, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -3142,7 +3142,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399056 /* "RANGE (npedln)" */, 14, range, _text + 3432 /* "~" */, 1, xrange, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399056 /* "RANGE (npedln)" */, 14, range, __text + 3432 /* "~" */, 1, xrange, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -3224,7 +3224,7 @@ public unsafe partial class TSpiceMain
                     *uselt = uselt_value;
                     *usestl = usestl_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     alt_value = *alt;
                     az_value = *az;
                     azdelt_value = *azdelt;
@@ -3281,7 +3281,7 @@ public unsafe partial class TSpiceMain
                     *uselt = uselt_value;
                     *usestl = usestl_value;
                     *xmit = xmit_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     alt_value = *alt;
                     az_value = *az;
                     azdelt_value = *azdelt;
@@ -3367,7 +3367,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3425,7 +3425,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399072 /* "TRGEPC A" */, 8, trgepc, _text + 1192 /* "=" */, 1, et, Arg(&_d1, 0.0), ok);
+                            _TestUtil.CHCKSD(__text + 399072 /* "TRGEPC A" */, 8, trgepc, __text + 1192 /* "=" */, 1, et, Arg(&__d1, 0.0), ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -3464,7 +3464,7 @@ public unsafe partial class TSpiceMain
                             // NEARPT.
                             //
                             *et = et_value;
-                            _SpiceLib.ZZCOREPC(abcorr, 5, et, Arg(&_d1, xalt_value / _SpiceLib.CLIGHT()), xepoch);
+                            _SpiceLib.ZZCOREPC(abcorr, 5, et, Arg(&__d1, xalt_value / _SpiceLib.CLIGHT()), xepoch);
                             et_value = *et;
                             *tol = tight;
 
@@ -3491,7 +3491,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399088 /* "TRGEPC B" */, 8, trgepc, _text + 3440 /* "~/" */, 2, xepoch, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399088 /* "TRGEPC B" */, 8, trgepc, __text + 3440 /* "~/" */, 2, xepoch, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -3547,7 +3547,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3605,7 +3605,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKAD(_text + 397176 /* "TANPT" */, 5, tanpt, _text + 3584 /* "~~/" */, 3, stlobs, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 397176 /* "TANPT" */, 5, tanpt, __text + 3584 /* "~~/" */, 3, stlobs, Arg(&__i1, 3), tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3663,7 +3663,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKAD(_text + 397184 /* "SRFPT" */, 5, srfpt, _text + 3584 /* "~~/" */, 3, pnear, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 397184 /* "SRFPT" */, 5, srfpt, __text + 3584 /* "~~/" */, 3, pnear, Arg(&__i1, 3), tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3721,7 +3721,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(_text + 257888 /* "ALT" */, 3, alt, _text + 3440 /* "~/" */, 2, xalt, tol, ok);
+                        _TestUtil.CHCKSD(__text + 257888 /* "ALT" */, 3, alt, __text + 3440 /* "~/" */, 2, xalt, tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3788,7 +3788,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(_text + 257888 /* "ALT" */, 3, alt, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+                        _TestUtil.CHCKSD(__text + 257888 /* "ALT" */, 3, alt, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3842,7 +3842,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKAD(_text + 397176 /* "TANPT" */, 5, tanpt, _text + 1192 /* "=" */, 1, srfpt, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 397176 /* "TANPT" */, 5, tanpt, __text + 1192 /* "=" */, 1, srfpt, Arg(&__i1, 3), tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3898,7 +3898,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 1192 /* "=" */, 1, xrange, tol, ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 1192 /* "=" */, 1, xrange, tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3928,7 +3928,7 @@ public unsafe partial class TSpiceMain
                         xptfnd_value = *xptfnd;
 
                         *et = et_value;
-                        _SpiceLib.ZZCOREPC(abcorr, 5, et, Arg(&_d1, range_value / _SpiceLib.CLIGHT()), xepoch);
+                        _SpiceLib.ZZCOREPC(abcorr, 5, et, Arg(&__d1, range_value / _SpiceLib.CLIGHT()), xepoch);
                         et_value = *et;
 
                         *tol = tight;
@@ -3956,7 +3956,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(_text + 236264 /* "TRGEPC" */, 6, trgepc, _text + 3440 /* "~/" */, 2, xepoch, tol, ok);
+                        _TestUtil.CHCKSD(__text + 236264 /* "TRGEPC" */, 6, trgepc, __text + 3440 /* "~/" */, 2, xepoch, tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -3985,7 +3985,7 @@ public unsafe partial class TSpiceMain
                         xmit_value = *xmit;
                         xptfnd_value = *xptfnd;
 
-                        if ((IsEqual(corloc, 20, _text + 397624 /* "SURFACE POINT" */, 13)) && (shpix_value <= 3))
+                        if ((IsEqual(corloc, 20, __text + 397624 /* "SURFACE POINT" */, 13)) && (shpix_value <= 3))
                         {
                             //
                             // Compare the surface point against that produced
@@ -3998,7 +3998,7 @@ public unsafe partial class TSpiceMain
                             // or non-converged light time corrections are used.
                             //
                             *et = et_value;
-                            _SpiceLib.SINCPT(_text + 5024 /* "ELLIPSOID" */, 9, target, 36, et, fixref, 32, abcorr, 5, obsrvr, 36, rayfrm, 32, raydir, xpt, xptepc, xptvec, xptfnd);
+                            _SpiceLib.SINCPT(__text + 5024 /* "ELLIPSOID" */, 9, target, 36, et, fixref, 32, abcorr, 5, obsrvr, 36, rayfrm, 32, raydir, xpt, xptepc, xptvec, xptfnd);
                             et_value = *et;
                             xptfnd_value = *xptfnd;
                             *az = az_value;
@@ -4024,7 +4024,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -4081,7 +4081,7 @@ public unsafe partial class TSpiceMain
                                 *uselt = uselt_value;
                                 *usestl = usestl_value;
                                 *xmit = xmit_value;
-                                _TestUtil.CHCKSL(_text + 399104 /* "XPTFND" */, 6, xptfnd, Arg(&_i1, 1), ok);
+                                _TestUtil.CHCKSL(__text + 399104 /* "XPTFND" */, 6, xptfnd, Arg(&__i1, 1), ok);
                                 alt_value = *alt;
                                 az_value = *az;
                                 azdelt_value = *azdelt;
@@ -4141,7 +4141,7 @@ public unsafe partial class TSpiceMain
                                     *uselt = uselt_value;
                                     *usestl = usestl_value;
                                     *xmit = xmit_value;
-                                    _TestUtil.CHCKSD(_text + 236264 /* "TRGEPC" */, 6, trgepc, _text + 3432 /* "~" */, 1, xptepc, tol, ok);
+                                    _TestUtil.CHCKSD(__text + 236264 /* "TRGEPC" */, 6, trgepc, __text + 3432 /* "~" */, 1, xptepc, tol, ok);
                                     alt_value = *alt;
                                     az_value = *az;
                                     azdelt_value = *azdelt;
@@ -4211,7 +4211,7 @@ public unsafe partial class TSpiceMain
                                     *uselt = uselt_value;
                                     *usestl = usestl_value;
                                     *xmit = xmit_value;
-                                    _TestUtil.CHCKAD(_text + 397184 /* "SRFPT" */, 5, srfpt, _text + 252000 /* "~~" */, 2, xpt, Arg(&_i1, 3), tol, ok);
+                                    _TestUtil.CHCKAD(__text + 397184 /* "SRFPT" */, 5, srfpt, __text + 252000 /* "~~" */, 2, xpt, Arg(&__i1, 3), tol, ok);
                                     alt_value = *alt;
                                     az_value = *az;
                                     azdelt_value = *azdelt;
@@ -4250,7 +4250,7 @@ public unsafe partial class TSpiceMain
                         //
                         // Check target epoch.
                         //
-                        if (IsEqual(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13))
+                        if (IsEqual(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13))
                         {
                             *xlt = range_value / _SpiceLib.CLIGHT();
                         }
@@ -4285,7 +4285,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -4342,7 +4342,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKSD(_text + 236264 /* "TRGEPC" */, 6, trgepc, _text + 3432 /* "~" */, 1, xepoch, tol, ok);
+                        _TestUtil.CHCKSD(__text + 236264 /* "TRGEPC" */, 6, trgepc, __text + 3432 /* "~" */, 1, xepoch, tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -4400,7 +4400,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -4464,7 +4464,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399112 /* "ALT (A)" */, 7, alt, _text + 3440 /* "~/" */, 2, xalt, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399112 /* "ALT (A)" */, 7, alt, __text + 3440 /* "~/" */, 2, xalt, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -4524,7 +4524,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399120 /* "ALT (B)" */, 7, alt, _text + 3432 /* "~" */, 1, xalt, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399120 /* "ALT (B)" */, 7, alt, __text + 3432 /* "~" */, 1, xalt, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -4589,7 +4589,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 3440 /* "~/" */, 2, xrange, tol, ok);
+                            _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 3440 /* "~/" */, 2, xrange, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -4649,7 +4649,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 3432 /* "~" */, 1, xrange, tol, ok);
+                            _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 3432 /* "~" */, 1, xrange, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -4719,7 +4719,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKAD(_text + 399128 /* "SRFPT (abs)" */, 11, srfpt, _text + 252000 /* "~~" */, 2, pnear, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 399128 /* "SRFPT (abs)" */, 11, srfpt, __text + 252000 /* "~~" */, 2, pnear, Arg(&__i1, 3), tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -4783,7 +4783,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKAD(_text + 399144 /* "SRFPT (rel)" */, 11, srfpt, _text + 3584 /* "~~/" */, 3, pnear, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 399144 /* "SRFPT (rel)" */, 11, srfpt, __text + 3584 /* "~~/" */, 3, pnear, Arg(&__i1, 3), tol, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -4840,7 +4840,7 @@ public unsafe partial class TSpiceMain
                         *uselt = uselt_value;
                         *usestl = usestl_value;
                         *xmit = xmit_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         alt_value = *alt;
                         az_value = *az;
                         azdelt_value = *azdelt;
@@ -4909,7 +4909,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                            _TestUtil.CHCKSD(__text + 397440 /* "SRFPT-TANPT ZENITH SEP" */, 22, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -4970,7 +4970,7 @@ public unsafe partial class TSpiceMain
                                 *uselt = uselt_value;
                                 *usestl = usestl_value;
                                 *xmit = xmit_value;
-                                _TestUtil.CHCKSD(_text + 399160 /* "ALT (C)" */, 7, alt, _text + 3440 /* "~/" */, 2, xalt, tol, ok);
+                                _TestUtil.CHCKSD(__text + 399160 /* "ALT (C)" */, 7, alt, __text + 3440 /* "~/" */, 2, xalt, tol, ok);
                                 alt_value = *alt;
                                 az_value = *az;
                                 azdelt_value = *azdelt;
@@ -5026,7 +5026,7 @@ public unsafe partial class TSpiceMain
                                 *uselt = uselt_value;
                                 *usestl = usestl_value;
                                 *xmit = xmit_value;
-                                _TestUtil.CHCKSD(_text + 399160 /* "ALT (C)" */, 7, alt, _text + 3432 /* "~" */, 1, xalt, tol, ok);
+                                _TestUtil.CHCKSD(__text + 399160 /* "ALT (C)" */, 7, alt, __text + 3432 /* "~" */, 1, xalt, tol, ok);
                                 alt_value = *alt;
                                 az_value = *az;
                                 azdelt_value = *azdelt;
@@ -5057,7 +5057,7 @@ public unsafe partial class TSpiceMain
                             }
                         }
 
-                        if ((IsEqual(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13)) && (range_value != 0))
+                        if ((IsEqual(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13)) && (range_value != 0))
                         {
                             //
                             // We'll treat the tangent point as an ephemeris
@@ -5071,7 +5071,7 @@ public unsafe partial class TSpiceMain
                             // frame.
                             //
                             *et = et_value;
-                            _SpiceLib.SPKCPT(tanpt, target, 36, fixref, 32, et, _text /* "J2000" */, 5, _text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, tansta, lt);
+                            _SpiceLib.SPKCPT(tanpt, target, 36, fixref, 32, et, __text /* "J2000" */, 5, __text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, tansta, lt);
                             et_value = *et;
                             *az = az_value;
                             *azdelt = azdelt_value;
@@ -5096,7 +5096,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -5125,7 +5125,7 @@ public unsafe partial class TSpiceMain
                             xmit_value = *xmit;
                             xptfnd_value = *xptfnd;
 
-                            _SpiceLib.PXFORM(_text /* "J2000" */, 5, rayfrm, 32, rayepc, raymat);
+                            _SpiceLib.PXFORM(__text /* "J2000" */, 5, rayfrm, 32, rayepc, raymat);
                             *az = az_value;
                             *azdelt = azdelt_value;
                             *el = el_value;
@@ -5149,7 +5149,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -5363,7 +5363,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                            _TestUtil.CHCKSD(__text + 397416 /* "RAY-OBS-TO-TANPT SEP" */, 20, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -5422,7 +5422,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399168 /* "RANGE (vs TANSTA)" */, 17, range, _text + 3440 /* "~/" */, 2, xrange, tol, ok);
+                            _TestUtil.CHCKSD(__text + 399168 /* "RANGE (vs TANSTA)" */, 17, range, __text + 3440 /* "~/" */, 2, xrange, tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -5451,7 +5451,7 @@ public unsafe partial class TSpiceMain
                             xmit_value = *xmit;
                             xptfnd_value = *xptfnd;
                         }
-                        else if ((IsEqual(corloc, 20, _text + 397624 /* "SURFACE POINT" */, 13)) && (alt_value != 0))
+                        else if ((IsEqual(corloc, 20, __text + 397624 /* "SURFACE POINT" */, 13)) && (alt_value != 0))
                         {
                             //
                             // End of TANGENT POINT locus case.
@@ -5470,7 +5470,7 @@ public unsafe partial class TSpiceMain
                             // in the target body-fixed frame.
                             //
                             *et = et_value;
-                            _SpiceLib.SPKCPT(srfpt, target, 36, fixref, 32, et, fixref, 32, _text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, srfsta, lt);
+                            _SpiceLib.SPKCPT(srfpt, target, 36, fixref, 32, et, fixref, 32, __text + 158376 /* "TARGET" */, 6, abcorr, 5, obsrvr, 36, srfsta, lt);
                             et_value = *et;
                             *az = az_value;
                             *azdelt = azdelt_value;
@@ -5495,7 +5495,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -5581,7 +5581,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKSD(_text + 399192 /* "SRFPT SEP" */, 9, sep, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+                            _TestUtil.CHCKSD(__text + 399192 /* "SRFPT SEP" */, 9, sep, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -5637,7 +5637,7 @@ public unsafe partial class TSpiceMain
                             *uselt = uselt_value;
                             *usestl = usestl_value;
                             *xmit = xmit_value;
-                            _TestUtil.CHCKAD(_text + 236272 /* "SRFVEC" */, 6, srfvec, _text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 236272 /* "SRFVEC" */, 6, srfvec, __text + 3584 /* "~~/" */, 3, xsrfvc, Arg(&__i1, 3), tol, ok);
                             alt_value = *alt;
                             az_value = *az;
                             azdelt_value = *azdelt;
@@ -5684,7 +5684,7 @@ public unsafe partial class TSpiceMain
             //
             // Restore original target radii.
             //
-            _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), savrad);
+            _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), savrad);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -5708,7 +5708,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -5768,7 +5768,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -5821,7 +5821,7 @@ public unsafe partial class TSpiceMain
         *uselt = uselt_value;
         *usestl = usestl_value;
         *xmit = xmit_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alt_value = *alt;
         az_value = *az;
         azdelt_value = *azdelt;
@@ -5850,9 +5850,9 @@ public unsafe partial class TSpiceMain
         xmit_value = *xmit;
         xptfnd_value = *xptfnd;
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -5876,7 +5876,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -5906,9 +5906,9 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -5932,7 +5932,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -5962,10 +5962,10 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(han0);
-            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -5989,7 +5989,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;
@@ -6019,10 +6019,10 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        if (_SpiceLib.EXISTS(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(han1);
-            _SpiceLib.DELFIL(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -6046,7 +6046,7 @@ public unsafe partial class TSpiceMain
             *uselt = uselt_value;
             *usestl = usestl_value;
             *xmit = xmit_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alt_value = *alt;
             az_value = *az;
             azdelt_value = *azdelt;

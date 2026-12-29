@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETEQ()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        byte* equote = _state + 0;
+        byte* __state = _stateMemory.Allocate(8);
+        byte* equote = __state + 0;
         *equote = (byte)'@';
-        _state_GETEQ = _state;
-        return _state;
+        _state_GETEQ = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -76,24 +76,24 @@ public unsafe partial class Support
         // the special marker is '@'.
         //
 
-        byte* _state = _state_GETEQ;
-        if (_state == null)
+        byte* __state = _state_GETEQ;
+        if (__state == null)
         {
-            _state = _load_GETEQ();
+            __state = _load_GETEQ();
         }
-        byte* equote = _state + 0;
+        byte* equote = __state + 0;
         *letter = *equote;
         return;
     }
 
     public void SETEQ(byte* letter, int letter_len)
     {
-        byte* _state = _state_GETEQ;
-        if (_state == null)
+        byte* __state = _state_GETEQ;
+        if (__state == null)
         {
-            _state = _load_GETEQ();
+            __state = _load_GETEQ();
         }
-        byte* equote = _state + 0;
+        byte* equote = __state + 0;
         *equote = *letter;
         return;
     }

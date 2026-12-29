@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_AZLCPO()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        double* z = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        double* z = (double*)(__state + 0);
         z[2] = 1.0;
-        _state_AZLCPO = _state;
-        return _state;
+        _state_AZLCPO = __state;
+        return __state;
     }
 
     // $Procedure AZLCPO ( AZ/EL, constant position observer state )
@@ -870,37 +870,37 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_AZLCPO;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_AZLCPO;
+        if (__state == null)
         {
-            _state = _load_AZLCPO();
+            __state = _load_AZLCPO();
         }
-        double* z = (double*)(_state + 0);
+        double* z = (double*)(__state + 0);
         double alt = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[384];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[384];
+            __locals = __onStack;
         }
-        double* jacobi = (double*)_locals;
-        double* lhsta = (double*)(_locals + 72);
-        double* normal = (double*)(_locals + 120);
-        double* obsspt = (double*)(_locals + 144);
-        double* radii = (double*)(_locals + 168);
-        double* state = (double*)(_locals + 192);
-        double* tmpmat = (double*)(_locals + 240);
-        double* xftopo = (double*)(_locals + 312);
+        double* jacobi = (double*)__locals;
+        double* lhsta = (double*)(__locals + 72);
+        double* normal = (double*)(__locals + 120);
+        double* obsspt = (double*)(__locals + 144);
+        double* radii = (double*)(__locals + 168);
+        double* state = (double*)(__locals + 192);
+        double* tmpmat = (double*)(__locals + 240);
+        double* xftopo = (double*)(__locals + 312);
         int center = 0;
         int clssid = 0;
         int frclss = 0;
         int fxfcde = 0;
         int obscde = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -910,7 +910,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 712 /* "AZLCPO" */, 6);
+        _CHKIN_core(__text + 712 /* "AZLCPO" */, 6);
 
         //
         // Get the center of motion ID code here, since it will be
@@ -920,10 +920,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 720 /* "The observer's center of motion, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you did not load a text kernel containing body-name mapping assignments for this name, or that you need an updated version of the SPICE Toolkit." */, 270);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsctr, obsctr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+            SETMSG(__text + 720 /* "The observer's center of motion, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you did not load a text kernel containing body-name mapping assignments for this name, or that you need an updated version of the SPICE Toolkit." */, 270);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsctr, obsctr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
             return;
         }
 
@@ -935,16 +935,16 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+            _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsref, obsref_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsref, obsref_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
             return;
         }
 
@@ -954,12 +954,12 @@ public unsafe partial class SpiceLib
         //
         if (center != obscde)
         {
-            SETMSG(_text + 1184 /* "Reference frame # is not centered at the observer's center of motion #. The ID code of the frame center is #." */, 109);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsref, obsref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsctr, obsctr_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &center);
-            SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+            SETMSG(__text + 1184 /* "Reference frame # is not centered at the observer's center of motion #. The ID code of the frame center is #." */, 109);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsref, obsref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsctr, obsctr_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &center);
+            SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+            _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
             return;
         }
 
@@ -967,7 +967,7 @@ public unsafe partial class SpiceLib
         // Construct the local topocentric reference frame. Check
         // first the method to be used.
         //
-        if (EQSTR(method, method_len, _text + 1320 /* "ELLIPSOID" */, 9))
+        if (EQSTR(method, method_len, __text + 1320 /* "ELLIPSOID" */, 9))
         {
             //
             // If the input observer position is on the Z-axis of the
@@ -998,8 +998,8 @@ public unsafe partial class SpiceLib
 
                 if (obspos[2] < 0.0)
                 {
-                    _ROTMAT_core(xftopo, Arg(&_d1, PI()), Arg(&_i1, 1), tmpmat);
-                    MOVED(tmpmat, Arg(&_i1, 9), xftopo);
+                    _ROTMAT_core(xftopo, Arg(&__d1, PI()), Arg(&__i1, 1), tmpmat);
+                    MOVED(tmpmat, Arg(&__i1, 9), xftopo);
                 }
             }
             else
@@ -1012,7 +1012,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+                    _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
                     return;
                 }
 
@@ -1035,15 +1035,15 @@ public unsafe partial class SpiceLib
                 // motion and the local topocentric frame at the observer's
                 // location.
                 //
-                _TWOVEC_core(normal, Arg(&_i1, 3), z, Arg(&_i2, 1), xftopo);
+                _TWOVEC_core(normal, Arg(&__i1, 3), z, Arg(&__i2, 1), xftopo);
             }
         }
         else
         {
-            SETMSG(_text + 1336 /* "The computation method # was not recognized. " */, 45);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+            SETMSG(__text + 1336 /* "The computation method # was not recognized. " */, 45);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
             return;
         }
 
@@ -1052,11 +1052,11 @@ public unsafe partial class SpiceLib
         // same reference frame used for expressing the OBSPOS vector
         // (OBSREF).
         //
-        _SPKCPO_core(target, target_len, et, obsref, obsref_len, _text + 1408 /* REFLOC = "OBSERVER" */, 8, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
+        _SPKCPO_core(target, target_len, et, obsref, obsref_len, __text + 1408 /* REFLOC = "OBSERVER" */, 8, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+            _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
             return;
         }
 
@@ -1077,13 +1077,13 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+            _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
             return;
         }
 
         _MXV_core(jacobi, &lhsta[3], &azlsta[3]);
 
-        _CHKOUT_core(_text + 712 /* "AZLCPO" */, 6);
+        _CHKOUT_core(__text + 712 /* "AZLCPO" */, 6);
         return;
     }
 
@@ -1091,14 +1091,14 @@ public unsafe partial class SpiceLib
     private void _AZLCPO_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, int* azccw, int* elplsz, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* azlsta, double* lt)
     {
         // AZLCPO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _AZLCPO_core(method, method_len, target, target_len, et, abcorr, abcorr_len, azccw, elplsz, obspos, obsctr, obsctr_len, obsref, obsref_len, azlsta, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

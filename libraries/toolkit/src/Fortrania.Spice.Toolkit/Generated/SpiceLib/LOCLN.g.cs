@@ -472,7 +472,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int bltemp = 0;
         int eltemp = 0;
         int iostat = 0;
@@ -493,7 +493,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 83552 /* "LOCLN" */, 5);
+            CHKIN(__text + 83552 /* "LOCLN" */, 5);
         }
 
         //
@@ -517,9 +517,9 @@ public unsafe partial class SpiceLib
 
         while ((!(bfound != 0)) && (!(eof != 0)))
         {
-            var _reader1 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
-            _reader1.Read(line, line_len);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
+            __reader1.Read(line, line_len);
+            iostat = __reader1.End();
 
             //
             // An end-of-file condition is indicated by a negative value
@@ -528,13 +528,13 @@ public unsafe partial class SpiceLib
             //
             if (iostat > 0)
             {
-                SETMSG(_text + 83560 /* "While searching for BMARK = #, an attempt to read the file named FILENAME failed.  The value of IOSTAT is #." */, 108);
-                ERRCH(_text + 992 /* "#" */, 1, bmark, bmark_len);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                ERRFNM(_text + 18960 /* "FILENAME" */, 8, unit);
+                SETMSG(__text + 83560 /* "While searching for BMARK = #, an attempt to read the file named FILENAME failed.  The value of IOSTAT is #." */, 108);
+                ERRCH(__text + 992 /* "#" */, 1, bmark, bmark_len);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                ERRFNM(__text + 18960 /* "FILENAME" */, 8, unit);
                 unit_value = *unit;
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                CHKOUT(_text + 83552 /* "LOCLN" */, 5);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                CHKOUT(__text + 83552 /* "LOCLN" */, 5);
                 *found = found_value;
                 return;
             }
@@ -558,7 +558,7 @@ public unsafe partial class SpiceLib
                 // compare it to the line just read, ignoring leading
                 // and trailing blanks.
                 //
-                if (IsEqual(bmark, bmark_len, _text + 488 /* " " */, 1))
+                if (IsEqual(bmark, bmark_len, __text + 488 /* " " */, 1))
                 {
                     bfound = 1;
                 }
@@ -579,9 +579,9 @@ public unsafe partial class SpiceLib
 
         while ((!(efound != 0)) && (!(eof != 0)))
         {
-            var _reader2 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
-            _reader2.Read(line, line_len);
-            iostat = _reader2.End();
+            var __reader2 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
+            __reader2.Read(line, line_len);
+            iostat = __reader2.End();
 
             //
             // An end-of-file condition is indicated by a negative value
@@ -590,13 +590,13 @@ public unsafe partial class SpiceLib
             //
             if (iostat > 0)
             {
-                SETMSG(_text + 83672 /* "While searching for EMARK = #, an attempt to read the file named FILENAME failed.  The value of IOSTAT is #." */, 108);
-                ERRCH(_text + 992 /* "#" */, 1, emark, emark_len);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                ERRFNM(_text + 18960 /* "FILENAME" */, 8, unit);
+                SETMSG(__text + 83672 /* "While searching for EMARK = #, an attempt to read the file named FILENAME failed.  The value of IOSTAT is #." */, 108);
+                ERRCH(__text + 992 /* "#" */, 1, emark, emark_len);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                ERRFNM(__text + 18960 /* "FILENAME" */, 8, unit);
                 unit_value = *unit;
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                CHKOUT(_text + 83552 /* "LOCLN" */, 5);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                CHKOUT(__text + 83552 /* "LOCLN" */, 5);
                 *found = found_value;
                 return;
             }
@@ -608,7 +608,7 @@ public unsafe partial class SpiceLib
                 // By convention, if EMARK is blank, it matches the
                 // last line in the file.
                 //
-                if (IsEqual(emark, emark_len, _text + 488 /* " " */, 1))
+                if (IsEqual(emark, emark_len, __text + 488 /* " " */, 1))
                 {
                     efound = 1;
                 }
@@ -623,7 +623,7 @@ public unsafe partial class SpiceLib
 
                 LJUST(line, line_len, line, line_len);
 
-                if (!IsEqual(emark, emark_len, _text + 488 /* " " */, 1))
+                if (!IsEqual(emark, emark_len, __text + 488 /* " " */, 1))
                 {
                     if (IsEqual(emark + LTRIM(emark, emark_len) - 1, emark_len - LTRIM(emark, emark_len) + 1, line, line_len))
                     {
@@ -645,7 +645,7 @@ public unsafe partial class SpiceLib
             *eline = eltemp;
         }
 
-        CHKOUT(_text + 83552 /* "LOCLN" */, 5);
+        CHKOUT(__text + 83552 /* "LOCLN" */, 5);
         *found = found_value;
         return;
     }
@@ -654,14 +654,14 @@ public unsafe partial class SpiceLib
     private void _LOCLN_scoped(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
     {
         // LOCLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _LOCLN_core(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

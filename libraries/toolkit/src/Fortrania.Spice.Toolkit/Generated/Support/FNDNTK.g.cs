@@ -285,7 +285,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int space = 0;
         int last = 0;
         int eol = 0;
@@ -306,7 +306,7 @@ public unsafe partial class Support
         // First we gather some data regarding the input string and
         // delimiters
         //
-        space = Index(delims, delims_len, _text + 48 /* " " */, 1) != 0 ? 1 : 0;
+        space = Index(delims, delims_len, __text + 48 /* " " */, 1) != 0 ? 1 : 0;
         last = string_len;
         eol = last + 1;
         b = Math.Max(1, *start);

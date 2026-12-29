@@ -270,29 +270,29 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double arg = 0;
         double dargdt = 0;
         double denom = 0;
         double dwdt = 0;
         double gm = 0;
         double numer = 0;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        double* pv = (double*)_locals;
-        double* s1 = (double*)(_locals + 96);
-        double* s2 = (double*)(_locals + 144);
+        double* pv = (double*)__locals;
+        double* s1 = (double*)(__locals + 96);
+        double* s2 = (double*)(__locals + 144);
         double t1 = 0;
         double t2 = 0;
-        double* vcomp = (double*)(_locals + 192);
-        double* vel = (double*)(_locals + 216);
+        double* vcomp = (double*)(__locals + 192);
+        double* vel = (double*)(__locals + 216);
         double w = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
 
@@ -305,13 +305,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 111904 /* "SPKE05" */, 6);
+            _CHKIN_core(__text + 111904 /* "SPKE05" */, 6);
         }
 
         //
         // Unpack the record, for easier reading.
         //
-        MOVED(record, Arg(&_i1, 12), pv);
+        MOVED(record, Arg(&__i1, 12), pv);
 
         t1 = record[12];
         t2 = record[13];
@@ -349,8 +349,8 @@ public unsafe partial class SpiceLib
         //
         if (t1 != t2)
         {
-            PROP2B(&gm, &pv[0], Arg(&_d1, et_value - t1), s1);
-            PROP2B(&gm, &pv[6], Arg(&_d1, et_value - t2), s2);
+            PROP2B(&gm, &pv[0], Arg(&__d1, et_value - t1), s1);
+            PROP2B(&gm, &pv[6], Arg(&__d1, et_value - t2), s2);
 
             numer = et_value - t1;
             denom = t2 - t1;
@@ -360,17 +360,17 @@ public unsafe partial class SpiceLib
             w = 0.5 + 0.5 * Math.Cos(arg);
             dwdt = -(0.5 * Math.Sin(arg) * dargdt);
 
-            VLCOMG(Arg(&_i1, 6), &w, s1, Arg(&_d1, 1.0 - w), s2, state);
-            VLCOM(&dwdt, s1, Arg(&_d1, -dwdt), s2, vcomp);
+            VLCOMG(Arg(&__i1, 6), &w, s1, Arg(&__d1, 1.0 - w), s2, state);
+            VLCOM(&dwdt, s1, Arg(&__d1, -dwdt), s2, vcomp);
             VADD(&state[3], vcomp, vel);
             VEQU(vel, &state[3]);
         }
         else
         {
-            PROP2B(&gm, &pv[0], Arg(&_d1, et_value - t1), state);
+            PROP2B(&gm, &pv[0], Arg(&__d1, et_value - t1), state);
         }
 
-        _CHKOUT_core(_text + 111904 /* "SPKE05" */, 6);
+        _CHKOUT_core(__text + 111904 /* "SPKE05" */, 6);
         return;
     }
 
@@ -378,14 +378,14 @@ public unsafe partial class SpiceLib
     private void _SPKE05_scoped(double* et, double* record, double* state)
     {
         // SPKE05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKE05_core(et, record, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

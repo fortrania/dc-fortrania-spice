@@ -257,24 +257,24 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double atol = 1E-12;
         double ang1 = 0;
         double ang2 = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* pv1 = (double*)_locals;
-        double* pv2 = (double*)(_locals + 24);
+        double* pv1 = (double*)__locals;
+        double* pv2 = (double*)(__locals + 24);
         double range1 = 0;
         double range2 = 0;
         double theta = 0;
         double lt = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double r1_value = *r1;
         double r2_value = *r2;
@@ -287,23 +287,23 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 212312 /* "ZZGFSPQ" */, 7);
+        _CHKIN_core(__text + 212312 /* "ZZGFSPQ" */, 7);
 
         //
         // First check for bad inputs.
         //
         if (r1_value < 0.0 || r2_value < 0.0)
         {
-            SETMSG(_text + 212320 /* "A negative radius for a body was encountered. The radius for body # was given as #, the radius of body # was given as #. " */, 121);
+            SETMSG(__text + 212320 /* "A negative radius for a body was encountered. The radius for body # was given as #, the radius of body # was given as #. " */, 121);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, targ1);
-            _ERRDP_core(_text + 992 /* "#" */, 1, r1);
+            _ERRINT_core(__text + 992 /* "#" */, 1, targ1);
+            _ERRDP_core(__text + 992 /* "#" */, 1, r1);
             r1_value = *r1;
-            _ERRINT_core(_text + 992 /* "#" */, 1, targ2);
-            _ERRDP_core(_text + 992 /* "#" */, 1, r2);
+            _ERRINT_core(__text + 992 /* "#" */, 1, targ2);
+            _ERRDP_core(__text + 992 /* "#" */, 1, r2);
             r2_value = *r2;
-            SIGERR(_text + 37240 /* "SPICE(BADRADIUS)" */, 16);
-            _CHKOUT_core(_text + 212312 /* "ZZGFSPQ" */, 7);
+            SIGERR(__text + 37240 /* "SPICE(BADRADIUS)" */, 16);
+            _CHKOUT_core(__text + 212312 /* "ZZGFSPQ" */, 7);
             return;
         }
 
@@ -314,7 +314,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 212312 /* "ZZGFSPQ" */, 7);
+            _CHKOUT_core(__text + 212312 /* "ZZGFSPQ" */, 7);
             return;
         }
 
@@ -322,7 +322,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 212312 /* "ZZGFSPQ" */, 7);
+            _CHKOUT_core(__text + 212312 /* "ZZGFSPQ" */, 7);
             return;
         }
 
@@ -337,11 +337,11 @@ public unsafe partial class SpiceLib
         //
         if (range1 > r1_value)
         {
-            ang1 = DASINE(Arg(&_d1, r1_value / range1), Arg(&_d2, atol));
+            ang1 = DASINE(Arg(&__d1, r1_value / range1), Arg(&__d2, atol));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 212312 /* "ZZGFSPQ" */, 7);
+                _CHKOUT_core(__text + 212312 /* "ZZGFSPQ" */, 7);
                 return;
             }
         }
@@ -352,11 +352,11 @@ public unsafe partial class SpiceLib
 
         if (range2 > r2_value)
         {
-            ang2 = DASINE(Arg(&_d1, r2_value / range2), Arg(&_d2, atol));
+            ang2 = DASINE(Arg(&__d1, r2_value / range2), Arg(&__d2, atol));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 212312 /* "ZZGFSPQ" */, 7);
+                _CHKOUT_core(__text + 212312 /* "ZZGFSPQ" */, 7);
                 return;
             }
         }
@@ -371,7 +371,7 @@ public unsafe partial class SpiceLib
         theta = _VSEP_core(pv1, pv2);
         *value = theta - ang1 - ang2;
 
-        _CHKOUT_core(_text + 212312 /* "ZZGFSPQ" */, 7);
+        _CHKOUT_core(__text + 212312 /* "ZZGFSPQ" */, 7);
         return;
     }
 
@@ -379,14 +379,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFSPQ_scoped(double* et, int* targ1, int* targ2, double* r1, double* r2, int* obs, byte* abcorr, int abcorr_len, byte* @ref, int ref_len, double* value)
     {
         // ZZGFSPQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFSPQ_core(et, targ1, targ2, r1, r2, obs, abcorr, abcorr_len, @ref, ref_len, value);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

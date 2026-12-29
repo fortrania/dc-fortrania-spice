@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFFVU()
     {
-        byte* _state = _stateMemory.Allocate(400600);
-        _state_ZZGFFVU = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(400600);
+        _state_ZZGFFVU = __state;
+        return __state;
     }
 
     // $Procedure ZZGFFVU ( GF, instrument FOV utilities )
@@ -287,7 +287,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Below we initialize the list of visibility types.
@@ -296,11 +296,11 @@ public unsafe partial class SpiceLib
         //
         // This routine should never be called directly.
         //
-        CHKIN(_text + 206208 /* "ZZGFFVU" */, 7);
+        CHKIN(__text + 206208 /* "ZZGFFVU" */, 7);
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 206208 /* "ZZGFFVU" */, 7);
+        CHKOUT(__text + 206208 /* "ZZGFFVU" */, 7);
         return;
     }
 
@@ -319,72 +319,72 @@ public unsafe partial class SpiceLib
     // What ZZGFFVIN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFFVIN_core(byte* inst, int inst_len, byte* tshape, int tshape_len, double* raydir, byte* target, int target_len, byte* tframe, int tframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvrt = 10000;
         const int ubpl = 4;
         const double atol = 1E-06;
         const double fvemax = 1E-05;
-        byte* _state = _state_ZZGFFVU;
-        if (_state == null)
+        byte* __state = _state_ZZGFFVU;
+        if (__state == null)
         {
-            _state = _load_ZZGFFVU();
+            __state = _load_ZZGFFVU();
         }
-        byte* svifrm = _state + 0;
-        byte* svinam = _state + 32;
-        byte* svishp = _state + 72;
-        byte* svtfrm = _state + 88;
-        byte* svtnam = _state + 120;
-        byte* svtshp = _state + 160;
-        byte* svcorr = _state + 170;
-        double* svarad = (double*)(_state + 176);
-        double* svbnds = (double*)(_state + 184);
-        double* svedct = (double*)(_state + 240184);
-        double* svfaxi = (double*)(_state + 240208);
-        double* svfovm = (double*)(_state + 240232);
-        double* svfpol = (double*)(_state + 240304);
-        double* svfsmx = (double*)(_state + 400304);
-        double* svfvct = (double*)(_state + 400376);
-        double* svorig = (double*)(_state + 400400);
-        double* svplan = (double*)(_state + 400424);
-        double* svrdir = (double*)(_state + 400456);
-        double* svsemi = (double*)(_state + 400480);
-        double* svtrad = (double*)(_state + 400528);
-        double* svxmag = (double*)(_state + 400552);
-        int* svinst = (int*)(_state + 400568);
-        int* svnvrt = (int*)(_state + 400572);
-        int* svobs = (int*)(_state + 400576);
-        int* svtarg = (int*)(_state + 400580);
-        int* svetrg = (int*)(_state + 400584);
-        int* svuray = (int*)(_state + 400588);
-        int* svustl = (int*)(_state + 400592);
-        int* svxmit = (int*)(_state + 400596);
-        byte* _locals = _region.Start;
+        byte* svifrm = __state + 0;
+        byte* svinam = __state + 32;
+        byte* svishp = __state + 72;
+        byte* svtfrm = __state + 88;
+        byte* svtnam = __state + 120;
+        byte* svtshp = __state + 160;
+        byte* svcorr = __state + 170;
+        double* svarad = (double*)(__state + 176);
+        double* svbnds = (double*)(__state + 184);
+        double* svedct = (double*)(__state + 240184);
+        double* svfaxi = (double*)(__state + 240208);
+        double* svfovm = (double*)(__state + 240232);
+        double* svfpol = (double*)(__state + 240304);
+        double* svfsmx = (double*)(__state + 400304);
+        double* svfvct = (double*)(__state + 400376);
+        double* svorig = (double*)(__state + 400400);
+        double* svplan = (double*)(__state + 400424);
+        double* svrdir = (double*)(__state + 400456);
+        double* svsemi = (double*)(__state + 400480);
+        double* svtrad = (double*)(__state + 400528);
+        double* svxmag = (double*)(__state + 400552);
+        int* svinst = (int*)(__state + 400568);
+        int* svnvrt = (int*)(__state + 400572);
+        int* svobs = (int*)(__state + 400576);
+        int* svtarg = (int*)(__state + 400580);
+        int* svetrg = (int*)(__state + 400584);
+        int* svuray = (int*)(__state + 400588);
+        int* svustl = (int*)(__state + 400592);
+        int* svxmit = (int*)(__state + 400596);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[304];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[304];
+            __locals = __onStack;
         }
-        double* bsite = (double*)_locals;
+        double* bsite = (double*)__locals;
         double ctrext = 0;
-        double* ellrad = (double*)(_locals + 24);
+        double* ellrad = (double*)(__locals + 24);
         double escale = 0;
-        double* semipt = (double*)(_locals + 48);
-        double* vtemp = (double*)(_locals + 96);
-        double* vtemp2 = (double*)(_locals + 120);
-        double* x = (double*)(_locals + 144);
-        double* xpt = (double*)(_locals + 168);
-        double* y = (double*)(_locals + 192);
-        double* z = (double*)(_locals + 216);
+        double* semipt = (double*)(__locals + 48);
+        double* vtemp = (double*)(__locals + 96);
+        double* vtemp2 = (double*)(__locals + 120);
+        double* x = (double*)(__locals + 144);
+        double* xpt = (double*)(__locals + 168);
+        double* y = (double*)(__locals + 192);
+        double* z = (double*)(__locals + 216);
         int clssid = 0;
         int framid = 0;
         int frcent = 0;
         int frclss = 0;
         int i = 0;
         int nxpts = 0;
-        int* attblk = (int*)(_locals + 240);
+        int* attblk = (int*)(__locals + 240);
         int found = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double svarad_value = *svarad;
         int svetrg_value = *svetrg;
@@ -837,7 +837,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+        _CHKIN_core(__text + 206216 /* "ZZGFFVIN" */, 8);
 
         //
         // To avoid portability problems, initialize all
@@ -845,17 +845,17 @@ public unsafe partial class SpiceLib
         // statements and aren't guaranteed to be initialized
         // for all cases.
         //
-        CLEARD(Arg(&_i1, 3 * maxvrt), svbnds);
-        CLEARD(Arg(&_i1, 3), svedct);
-        CLEARD(Arg(&_i1, 3), svfaxi);
-        CLEARD(Arg(&_i1, 2 * maxvrt), svfpol);
-        CLEARD(Arg(&_i1, 9), svfsmx);
-        CLEARD(Arg(&_i1, ubpl), svplan);
-        CLEARD(Arg(&_i1, 3), svrdir);
+        CLEARD(Arg(&__i1, 3 * maxvrt), svbnds);
+        CLEARD(Arg(&__i1, 3), svedct);
+        CLEARD(Arg(&__i1, 3), svfaxi);
+        CLEARD(Arg(&__i1, 2 * maxvrt), svfpol);
+        CLEARD(Arg(&__i1, 9), svfsmx);
+        CLEARD(Arg(&__i1, ubpl), svplan);
+        CLEARD(Arg(&__i1, 3), svrdir);
         *svtarg = 0;
-        Assign(svtfrm, 32, _text + 488 /* " " */, 1);
-        Assign(svtnam, 36, _text + 488 /* " " */, 1);
-        CLEARD(Arg(&_i1, 3), svtrad);
+        Assign(svtfrm, 32, __text + 488 /* " " */, 1);
+        Assign(svtnam, 36, __text + 488 /* " " */, 1);
+        CLEARD(Arg(&__i1, 3), svtrad);
         *svustl = 0;
         *svxmit = 0;
 
@@ -866,10 +866,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+            SETMSG(__text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
             *svarad = svarad_value;
             *svetrg = svetrg_value;
             *svuray = svuray_value;
@@ -889,12 +889,12 @@ public unsafe partial class SpiceLib
         // Note for maintenance programmer: these checks will
         // require modification to handle DSK-based shapes.
         //
-        if ((!IsEqual(svtshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (!IsEqual(svtshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (!IsEqual(svtshp, 9, _text + 60320 /* RYSHAP = "RAY" */, 3)))
+        if ((!IsEqual(svtshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5)) && (!IsEqual(svtshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (!IsEqual(svtshp, 9, __text + 60320 /* RYSHAP = "RAY" */, 3)))
         {
-            SETMSG(_text + 206232 /* "The target shape specification, '#', is not recognized." */, 55);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tshape, tshape_len);
-            SIGERR(_text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
-            _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+            SETMSG(__text + 206232 /* "The target shape specification, '#', is not recognized." */, 55);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tshape, tshape_len);
+            SIGERR(__text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
+            _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
             *svarad = svarad_value;
             *svetrg = svetrg_value;
             *svuray = svuray_value;
@@ -905,13 +905,13 @@ public unsafe partial class SpiceLib
         // We'll use the logical variable USERAY to indicate that the
         // target is modeled as ray.
         //
-        svuray_value = IsEqual(svtshp, 9, _text + 60320 /* RYSHAP = "RAY" */, 3) ? 1 : 0;
+        svuray_value = IsEqual(svtshp, 9, __text + 60320 /* RYSHAP = "RAY" */, 3) ? 1 : 0;
 
         //
         // Indicate whether we have an ellipsoidal target. SVETRG is .TRUE.
         // if and only we have one.
         //
-        svetrg_value = IsEqual(svtshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9) ? 1 : 0;
+        svetrg_value = IsEqual(svtshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9) ? 1 : 0;
 
         //
         // If the target is an ephemeris object, obtain its ID code.
@@ -923,10 +923,10 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                SETMSG(_text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
-                _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                SETMSG(__text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
+                _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -943,11 +943,11 @@ public unsafe partial class SpiceLib
             //
             if (*svtarg == *svobs)
             {
-                SETMSG(_text + 206312 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #;" */, 86);
-                _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                SETMSG(__text + 206312 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #;" */, 86);
+                _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -966,11 +966,11 @@ public unsafe partial class SpiceLib
             // frame's ID code. But first, check for a blank frame name,
             // since this may be a common problem for the GF FOV system.
             //
-            if (IsEqual(tframe, tframe_len, _text + 488 /* " " */, 1))
+            if (IsEqual(tframe, tframe_len, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 206400 /* "The target is not modeled as a point, but the associated frame name is blank." */, 77);
-                SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                SETMSG(__text + 206400 /* "The target is not modeled as a point, but the associated frame name is blank." */, 77);
+                SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -981,10 +981,10 @@ public unsafe partial class SpiceLib
 
             if (framid == 0)
             {
-                SETMSG(_text + 206480 /* "The target frame name # is not recognized." */, 42);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tframe, tframe_len);
-                SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                SETMSG(__text + 206480 /* "The target frame name # is not recognized." */, 42);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tframe, tframe_len);
+                SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1010,10 +1010,10 @@ public unsafe partial class SpiceLib
                 // find the frame info. Getting here may be a sign of an
                 // invalid frame kernel.
                 //
-                SETMSG(_text + 206528 /* "Frame ID found for # body-fixed frame # but FRINFO couldn't find frame info. This may be due to a frame kernel error." */, 117);
-                _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                SIGERR(_text + 206648 /* "SPICE(FRAMEINFONOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                SETMSG(__text + 206528 /* "Frame ID found for # body-fixed frame # but FRINFO couldn't find frame info. This may be due to a frame kernel error." */, 117);
+                _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                SIGERR(__text + 206648 /* "SPICE(FRAMEINFONOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1032,12 +1032,12 @@ public unsafe partial class SpiceLib
                     // The supposed body-fixed frame for the target isn't
                     // actually centered on the target.
                     //
-                    SETMSG(_text + 206680 /* "Supposed body-fixed frame # for target # is actually centered on body #." */, 72);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, tframe, tframe_len);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &frcent);
-                    SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                    _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                    SETMSG(__text + 206680 /* "Supposed body-fixed frame # for target # is actually centered on body #." */, 72);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, tframe, tframe_len);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &frcent);
+                    SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                    _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                     *svarad = svarad_value;
                     *svetrg = svetrg_value;
                     *svuray = svuray_value;
@@ -1059,7 +1059,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1076,10 +1076,10 @@ public unsafe partial class SpiceLib
             //
             if (attblk[1] != 0)
             {
-                SETMSG(_text + 206760 /* "Aberration correction flag # calls for light time corrections; these are not supported for targets represented by rays." */, 119);
-                _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-                SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                SETMSG(__text + 206760 /* "Aberration correction flag # calls for light time corrections; these are not supported for targets represented by rays." */, 119);
+                _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+                SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1105,7 +1105,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1117,7 +1117,7 @@ public unsafe partial class SpiceLib
         // Remove all spaces from ABCORR then convert to uppercase. Save
         // this version of the aberration correction specifier.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), abcorr, abcorr_len, svcorr, 5);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), abcorr, abcorr_len, svcorr, 5);
         UCASE(svcorr, 5, svcorr, 5);
 
         //
@@ -1132,7 +1132,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1148,7 +1148,7 @@ public unsafe partial class SpiceLib
             // We don't have an ellipsoidal target body: zero out radius
             // values for this target.
             //
-            CLEARD(Arg(&_i1, 3), svtrad);
+            CLEARD(Arg(&__i1, 3), svtrad);
         }
 
         //
@@ -1162,9 +1162,9 @@ public unsafe partial class SpiceLib
             //
             if (VZERO(raydir))
             {
-                SETMSG(_text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
-                SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                SETMSG(__text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
+                SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1181,10 +1181,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 68144 /* "'#' is not a recognized name for an instrument. The cause of this problem may be that you have not loaded a required frame kernel or instrument kernel." */, 151);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+            SETMSG(__text + 68144 /* "'#' is not a recognized name for an instrument. The cause of this problem may be that you have not loaded a required frame kernel or instrument kernel." */, 151);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
             *svarad = svarad_value;
             *svetrg = svetrg_value;
             *svuray = svuray_value;
@@ -1200,11 +1200,11 @@ public unsafe partial class SpiceLib
         //
         // Look up the instrument parameters.
         //
-        _GETFOV_core(svinst, Arg(&_i1, maxvrt), svishp, 9, svifrm, 32, bsite, svnvrt, svbnds);
+        _GETFOV_core(svinst, Arg(&__i1, maxvrt), svishp, 9, svifrm, 32, bsite, svnvrt, svbnds);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+            _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
             *svarad = svarad_value;
             *svetrg = svetrg_value;
             *svuray = svuray_value;
@@ -1227,9 +1227,9 @@ public unsafe partial class SpiceLib
         // If the instrument's shape is 'RECTANGLE', map it to
         // 'POLYGON'
         //
-        if (IsEqual(svishp, 9, _text + 62464 /* RECFOV = "RECTANGLE" */, 9))
+        if (IsEqual(svishp, 9, __text + 62464 /* RECFOV = "RECTANGLE" */, 9))
         {
-            Assign(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7);
+            Assign(svishp, 9, __text + 62456 /* POLFOV = "POLYGON" */, 7);
         }
 
         //
@@ -1237,13 +1237,13 @@ public unsafe partial class SpiceLib
         // FOVs, the boresight serves as this axis. For polygonal FOVs
         // (rectangular FOVs are included), we'll generate an axis vector.
         //
-        if (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7))
+        if (IsEqual(svishp, 9, __text + 62456 /* POLFOV = "POLYGON" */, 7))
         {
             _ZZFOVAXI_core(inst, inst_len, svnvrt, svbnds, svfaxi);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                 *svarad = svarad_value;
                 *svetrg = svetrg_value;
                 *svuray = svuray_value;
@@ -1265,8 +1265,8 @@ public unsafe partial class SpiceLib
         //
         svarad_value = 0.0;
 
-        int _last1 = *svnvrt;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *svnvrt;
+        for (i = 1; i <= __last1; i += 1)
         {
             svarad_value = Math.Max(svarad_value, _VSEP_core(&svbnds[i * 3 - 3], svfaxi));
         }
@@ -1277,11 +1277,11 @@ public unsafe partial class SpiceLib
         //
         if (svarad_value > (HALFPI() - atol))
         {
-            SETMSG(_text + 206880 /* "FOV angular radius of # degrees exceeds limit of # degrees." */, 59);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, svarad_value * DPR()));
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, (HALFPI() - atol) * DPR()));
-            SIGERR(_text + 206944 /* "SPICE(FOVTOOWIDE)" */, 17);
-            _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+            SETMSG(__text + 206880 /* "FOV angular radius of # degrees exceeds limit of # degrees." */, 59);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, svarad_value * DPR()));
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, (HALFPI() - atol) * DPR()));
+            SIGERR(__text + 206944 /* "SPICE(FOVTOOWIDE)" */, 17);
+            _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
             *svarad = svarad_value;
             *svetrg = svetrg_value;
             *svuray = svuray_value;
@@ -1305,7 +1305,7 @@ public unsafe partial class SpiceLib
         // the observer. The plane is normal to the FOV axis, at distance 1
         // unit from the observer.
         //
-        _NVC2PL_core(svfaxi, Arg(&_d1, 1.0), svplan);
+        _NVC2PL_core(svfaxi, Arg(&__d1, 1.0), svplan);
 
         //
         // Find the point on the plane closest to the origin. This is
@@ -1320,21 +1320,21 @@ public unsafe partial class SpiceLib
         // these computations are not needed for the combination of a
         // circular FOV and a point or ray target.
         //
-        if ((IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7)) || ((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) && svetrg_value != 0))
+        if ((IsEqual(svishp, 9, __text + 62448 /* ELLFOV = "ELLIPSE" */, 7)) || ((IsEqual(svishp, 9, __text + 62440 /* CIRFOV = "CIRCLE" */, 6)) && svetrg_value != 0))
         {
             //
             // Also compute the center, semi-axis vectors, and semi-axis
             // lengths of the FOV. If the FOV is circular, we create an
             // artificial, second semi-axis vector.
             //
-            if (IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6))
+            if (IsEqual(svishp, 9, __text + 62440 /* CIRFOV = "CIRCLE" */, 6))
             {
                 //
                 // We have a circular FOV. We'll create an artificial, second
                 // boundary vector, which will give rise to a second
                 // semi-axis.
                 //
-                _VROTV_core(&svbnds[0], svfaxi, Arg(&_d1, HALFPI()), &svbnds[3]);
+                _VROTV_core(&svbnds[0], svfaxi, Arg(&__d1, HALFPI()), &svbnds[3]);
             }
 
             //
@@ -1346,11 +1346,11 @@ public unsafe partial class SpiceLib
 
                 if (nxpts != 1)
                 {
-                    SETMSG(_text + 206968 /* "Error creating FOV semi-axis vectors, NXPTS = #. This may indicate an error in the IK parameters for #." */, 103);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &nxpts);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-                    SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                    SETMSG(__text + 206968 /* "Error creating FOV semi-axis vectors, NXPTS = #. This may indicate an error in the IK parameters for #." */, 103);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &nxpts);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+                    SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                    _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                     *svarad = svarad_value;
                     *svetrg = svetrg_value;
                     *svuray = svuray_value;
@@ -1366,11 +1366,11 @@ public unsafe partial class SpiceLib
 
                 if (svxmag[i - 1] == 0.0)
                 {
-                    SETMSG(_text + 207072 /* "FOV semi-axis #* for @ has zero length." */, 39);
-                    _ERRINT_core(_text + 600 /* "*" */, 1, &i);
-                    _ERRCH_core(_text + 76384 /* "@" */, 1, inst, inst_len);
-                    SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                    SETMSG(__text + 207072 /* "FOV semi-axis #* for @ has zero length." */, 39);
+                    _ERRINT_core(__text + 600 /* "*" */, 1, &i);
+                    _ERRCH_core(__text + 76384 /* "@" */, 1, inst, inst_len);
+                    SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                    _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                     *svarad = svarad_value;
                     *svetrg = svetrg_value;
                     *svuray = svuray_value;
@@ -1385,7 +1385,7 @@ public unsafe partial class SpiceLib
         // the FOV. This allows use to later use ZZOCCED to determine the
         // target's visibility.
         //
-        if (((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) || (IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7))) && svetrg_value != 0)
+        if (((IsEqual(svishp, 9, __text + 62440 /* CIRFOV = "CIRCLE" */, 6)) || (IsEqual(svishp, 9, __text + 62448 /* ELLFOV = "ELLIPSE" */, 7))) && svetrg_value != 0)
         {
             //
             //
@@ -1414,7 +1414,7 @@ public unsafe partial class SpiceLib
             //
             // The ellipsoid's center is SVEDCT.
             //
-            VSCL(Arg(&_d1, 1.0 + ctrext), svfvct, svedct);
+            VSCL(Arg(&__d1, 1.0 + ctrext), svfvct, svedct);
 
             //
             // NOTE: in the code and discussion that follow, there are
@@ -1482,7 +1482,7 @@ public unsafe partial class SpiceLib
             VSCLIP(&escale, svedct);
         }
 
-        if ((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) && (!(svetrg_value != 0)))
+        if ((IsEqual(svishp, 9, __text + 62440 /* CIRFOV = "CIRCLE" */, 6)) && (!(svetrg_value != 0)))
         {
             //
             // We have a circular FOV and a point or ray target model.
@@ -1493,7 +1493,7 @@ public unsafe partial class SpiceLib
             //
             svarad_value = _VSEP_core(svfaxi, &svbnds[0]);
         }
-        else if (((IsEqual(svishp, 9, _text + 62464 /* RECFOV = "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7))) && (!(svetrg_value != 0)))
+        else if (((IsEqual(svishp, 9, __text + 62464 /* RECFOV = "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, __text + 62456 /* POLFOV = "POLYGON" */, 7))) && (!(svetrg_value != 0)))
         {
             //
             // We have a rectangular or polygonal FOV and a ray or point
@@ -1527,19 +1527,19 @@ public unsafe partial class SpiceLib
             // difference vector into the FOV frame. Save the projection onto
             // the FOV frame's X-Y plane.
             //
-            int _last5 = *svnvrt;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = *svnvrt;
+            for (i = 1; i <= __last5; i += 1)
             {
                 _INRYPL_core(svorig, &svbnds[i * 3 - 3], svplan, &nxpts, xpt);
 
                 if (nxpts != 1)
                 {
-                    SETMSG(_text + 207112 /* "Error finding FOV plane intercept of FOV boundary vector #, NXPTS = #. This may indicate an error in the IK parameters for #." */, 125);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &nxpts);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-                    SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+                    SETMSG(__text + 207112 /* "Error finding FOV plane intercept of FOV boundary vector #, NXPTS = #. This may indicate an error in the IK parameters for #." */, 125);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &nxpts);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+                    SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                    _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
                     *svarad = svarad_value;
                     *svetrg = svetrg_value;
                     *svuray = svuray_value;
@@ -1554,7 +1554,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 206216 /* "ZZGFFVIN" */, 8);
+        _CHKOUT_core(__text + 206216 /* "ZZGFFVIN" */, 8);
         *svarad = svarad_value;
         *svetrg = svetrg_value;
         *svuray = svuray_value;
@@ -1565,14 +1565,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFFVIN_scoped(byte* inst, int inst_len, byte* tshape, int tshape_len, double* raydir, byte* target, int target_len, byte* tframe, int tframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
         // ZZGFFVIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFFVIN_core(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1591,66 +1591,66 @@ public unsafe partial class SpiceLib
     // What ZZGFFVST does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFFVST_core(double* time, int* vistat)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFFVU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFFVU;
+        if (__state == null)
         {
-            _state = _load_ZZGFFVU();
+            __state = _load_ZZGFFVU();
         }
-        byte* svifrm = _state + 0;
-        byte* svinam = _state + 32;
-        byte* svishp = _state + 72;
-        byte* svtfrm = _state + 88;
-        byte* svtnam = _state + 120;
-        byte* svcorr = _state + 170;
-        double* svarad = (double*)(_state + 176);
-        double* svbnds = (double*)(_state + 184);
-        double* svedct = (double*)(_state + 240184);
-        double* svfaxi = (double*)(_state + 240208);
-        double* svfovm = (double*)(_state + 240232);
-        double* svfpol = (double*)(_state + 240304);
-        double* svfsmx = (double*)(_state + 400304);
-        double* svfvct = (double*)(_state + 400376);
-        double* svorig = (double*)(_state + 400400);
-        double* svplan = (double*)(_state + 400424);
-        double* svrdir = (double*)(_state + 400456);
-        double* svsemi = (double*)(_state + 400480);
-        double* svtrad = (double*)(_state + 400528);
-        double* svxmag = (double*)(_state + 400552);
-        int* svnvrt = (int*)(_state + 400572);
-        int* svobs = (int*)(_state + 400576);
-        int* svtarg = (int*)(_state + 400580);
-        int* svetrg = (int*)(_state + 400584);
-        int* svuray = (int*)(_state + 400588);
-        int* svustl = (int*)(_state + 400592);
-        int* svxmit = (int*)(_state + 400596);
-        byte* _locals = _region.Start;
+        byte* svifrm = __state + 0;
+        byte* svinam = __state + 32;
+        byte* svishp = __state + 72;
+        byte* svtfrm = __state + 88;
+        byte* svtnam = __state + 120;
+        byte* svcorr = __state + 170;
+        double* svarad = (double*)(__state + 176);
+        double* svbnds = (double*)(__state + 184);
+        double* svedct = (double*)(__state + 240184);
+        double* svfaxi = (double*)(__state + 240208);
+        double* svfovm = (double*)(__state + 240232);
+        double* svfpol = (double*)(__state + 240304);
+        double* svfsmx = (double*)(__state + 400304);
+        double* svfvct = (double*)(__state + 400376);
+        double* svorig = (double*)(__state + 400400);
+        double* svplan = (double*)(__state + 400424);
+        double* svrdir = (double*)(__state + 400456);
+        double* svsemi = (double*)(__state + 400480);
+        double* svtrad = (double*)(__state + 400528);
+        double* svxmag = (double*)(__state + 400552);
+        int* svnvrt = (int*)(__state + 400572);
+        int* svobs = (int*)(__state + 400576);
+        int* svtarg = (int*)(__state + 400580);
+        int* svetrg = (int*)(__state + 400584);
+        int* svuray = (int*)(__state + 400588);
+        int* svustl = (int*)(__state + 400592);
+        int* svxmit = (int*)(__state + 400596);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[712];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[712];
+            __locals = __onStack;
         }
-        double* coord = (double*)_locals;
-        double* dir = (double*)(_locals + 16);
+        double* coord = (double*)__locals;
+        double* dir = (double*)(__locals + 16);
         double ettarg = 0;
-        double* fovpt = (double*)(_locals + 40);
-        double* fvlimb = (double*)(_locals + 64);
-        double* insmat = (double*)(_locals + 136);
+        double* fovpt = (double*)(__locals + 40);
+        double* fvlimb = (double*)(__locals + 64);
+        double* insmat = (double*)(__locals + 136);
         double l = 0;
-        double* limb = (double*)(_locals + 208);
+        double* limb = (double*)(__locals + 208);
         double lt = 0;
-        double* m1 = (double*)(_locals + 280);
-        double* m2 = (double*)(_locals + 352);
-        double* obspos = (double*)(_locals + 424);
-        double* pnt2d = (double*)(_locals + 448);
-        double* pos = (double*)(_locals + 472);
+        double* m1 = (double*)(__locals + 280);
+        double* m2 = (double*)(__locals + 352);
+        double* obspos = (double*)(__locals + 424);
+        double* pnt2d = (double*)(__locals + 448);
+        double* pos = (double*)(__locals + 472);
         double sep = 0;
-        double* stobs = (double*)(_locals + 496);
-        double* trgctr = (double*)(_locals + 544);
-        double* trgsmx = (double*)(_locals + 568);
-        double* vtemp = (double*)(_locals + 640);
-        double* vtemp2 = (double*)(_locals + 664);
-        double* xpt = (double*)(_locals + 688);
+        double* stobs = (double*)(__locals + 496);
+        double* trgctr = (double*)(__locals + 544);
+        double* trgsmx = (double*)(__locals + 568);
+        double* vtemp = (double*)(__locals + 640);
+        double* vtemp2 = (double*)(__locals + 664);
+        double* xpt = (double*)(__locals + 688);
         int i = 0;
         int nxpts = 0;
         int ocstat = 0;
@@ -1802,7 +1802,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 207240 /* "ZZGFFVST" */, 8);
+        _CHKIN_core(__text + 207240 /* "ZZGFFVST" */, 8);
 
         //
         // Initialize the state output.
@@ -1835,18 +1835,18 @@ public unsafe partial class SpiceLib
             // instrument frame at TIME. We'll need to use J2000 as an
             // intermediate frame.
             //
-            PXFORM(svtfrm, 32, _text + 2944 /* "J2000" */, 5, &ettarg, m1);
-            PXFORM(_text + 2944 /* "J2000" */, 5, svifrm, 32, time, m2);
+            PXFORM(svtfrm, 32, __text + 2944 /* "J2000" */, 5, &ettarg, m1);
+            PXFORM(__text + 2944 /* "J2000" */, 5, svifrm, 32, time, m2);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                 return;
             }
 
             _MXM_core(m2, m1, insmat);
 
-            if ((IsEqual(svishp, 9, _text + 62464 /* RECFOV = "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7)))
+            if ((IsEqual(svishp, 9, __text + 62464 /* RECFOV = "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, __text + 62456 /* POLFOV = "POLYGON" */, 7)))
             {
                 //
                 // The FOV is a rectangle or other polygon; we treat both
@@ -1898,7 +1898,7 @@ public unsafe partial class SpiceLib
                 //
                 _ZZELVUPY_core(fvlimb, svorig, svfaxi, svnvrt, svbnds, vistat);
             }
-            else if ((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) || (IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7)))
+            else if ((IsEqual(svishp, 9, __text + 62440 /* CIRFOV = "CIRCLE" */, 6)) || (IsEqual(svishp, 9, __text + 62448 /* ELLFOV = "ELLIPSE" */, 7)))
             {
                 //
                 // The FOV is a circle or ellipse. For both FOV shapes,
@@ -1940,11 +1940,11 @@ public unsafe partial class SpiceLib
                 // this problem in the initialization step, but we repeat the
                 // check here for safety.
                 //
-                SETMSG(_text + 207256 /* "The target body # has shape #; the only supported shapes are ELLIPSOID, POINT, and RAY." */, 87);
-                _ERRCH_core(_text + 992 /* "#" */, 1, svtnam, 36);
-                _ERRCH_core(_text + 992 /* "#" */, 1, svishp, 9);
-                SIGERR(_text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
-                _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                SETMSG(__text + 207256 /* "The target body # has shape #; the only supported shapes are ELLIPSOID, POINT, and RAY." */, 87);
+                _ERRCH_core(__text + 992 /* "#" */, 1, svtnam, 36);
+                _ERRCH_core(__text + 992 /* "#" */, 1, svishp, 9);
+                SIGERR(__text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
+                _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                 return;
             }
         }
@@ -1976,7 +1976,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                    _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                     return;
                 }
 
@@ -1996,16 +1996,16 @@ public unsafe partial class SpiceLib
                     // Find the state of the observer relative to the
                     // solar system barycenter in the J2000 frame.
                     //
-                    SPKSSB(svobs, time, _text + 2944 /* "J2000" */, 5, stobs);
+                    SPKSSB(svobs, time, __text + 2944 /* "J2000" */, 5, stobs);
 
                     //
                     // Convert the direction vector to the J2000 frame.
                     //
-                    PXFORM(svifrm, 32, _text + 2944 /* "J2000" */, 5, time, m1);
+                    PXFORM(svifrm, 32, __text + 2944 /* "J2000" */, 5, time, m1);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                        _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                         return;
                     }
 
@@ -2053,13 +2053,13 @@ public unsafe partial class SpiceLib
                 // time, we look up the direction vector in the J2000 frame
                 // and then map it to the instrument frame.
                 //
-                SPKEZP(svtarg, time, _text + 2944 /* "J2000" */, 5, svcorr, 5, svobs, vtemp, &lt);
+                SPKEZP(svtarg, time, __text + 2944 /* "J2000" */, 5, svcorr, 5, svobs, vtemp, &lt);
 
-                PXFORM(_text + 2944 /* "J2000" */, 5, svifrm, 32, time, m1);
+                PXFORM(__text + 2944 /* "J2000" */, 5, svifrm, 32, time, m1);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                    _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                     return;
                 }
 
@@ -2068,7 +2068,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                 return;
             }
 
@@ -2080,7 +2080,7 @@ public unsafe partial class SpiceLib
             //
             sep = _VSEP_core(dir, svfaxi);
 
-            if (IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6))
+            if (IsEqual(svishp, 9, __text + 62440 /* CIRFOV = "CIRCLE" */, 6))
             {
                 //
                 // Just compare the angular separation of POS with the
@@ -2126,9 +2126,9 @@ public unsafe partial class SpiceLib
                     //
                     // "This can't happen." :)
                     //
-                    SETMSG(_text + 207344 /* "By construction, the vertex of the observer-target ray can't lie in the FOV plane. If somehow it does, we have a serious problem." */, 129);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                    SETMSG(__text + 207344 /* "By construction, the vertex of the observer-target ray can't lie in the FOV plane. If somehow it does, we have a serious problem." */, 129);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                     return;
                 }
                 else
@@ -2141,7 +2141,7 @@ public unsafe partial class SpiceLib
                     //
                     VSUB(xpt, svfvct, fovpt);
 
-                    if (IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7))
+                    if (IsEqual(svishp, 9, __text + 62448 /* ELLFOV = "ELLIPSE" */, 7))
                     {
                         //
                         // The FOV shape is elliptical. To decide whether FOVPT
@@ -2170,7 +2170,7 @@ public unsafe partial class SpiceLib
                         //
                         *vistat = l <= 1.0 ? 1 : 0;
                     }
-                    else if (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7))
+                    else if (IsEqual(svishp, 9, __text + 62456 /* POLFOV = "POLYGON" */, 7))
                     {
                         //
                         // The FOV is a polygon. Convert FOVPT to the FOV frame,
@@ -2199,11 +2199,11 @@ public unsafe partial class SpiceLib
                         // prevented this problem in the initialization step,
                         // but we repeat the check here for safety.
                         //
-                        SETMSG(_text + 207480 /* "Instrument #'s FOV has shape #; the only supported shapes are ELLIPSE, CIRCLE, and POLYGON." */, 91);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, svinam, 36);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, svishp, 9);
-                        SIGERR(_text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
-                        _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+                        SETMSG(__text + 207480 /* "Instrument #'s FOV has shape #; the only supported shapes are ELLIPSE, CIRCLE, and POLYGON." */, 91);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, svinam, 36);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, svishp, 9);
+                        SIGERR(__text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
+                        _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
                         return;
                     }
 
@@ -2230,7 +2230,7 @@ public unsafe partial class SpiceLib
         // We've processed all target representation/FOV shape cases.
         //
 
-        _CHKOUT_core(_text + 207240 /* "ZZGFFVST" */, 8);
+        _CHKOUT_core(__text + 207240 /* "ZZGFFVST" */, 8);
         return;
     }
 
@@ -2238,14 +2238,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFFVST_scoped(double* time, int* vistat)
     {
         // ZZGFFVST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFFVST_core(time, vistat);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

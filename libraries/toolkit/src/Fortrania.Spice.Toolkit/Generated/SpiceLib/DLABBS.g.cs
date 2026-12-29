@@ -337,13 +337,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lleidx = 3;
         const int nulptr = -1;
         const int dladsz = 8;
         int @this = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 37736 /* "DLABBS" */, 6);
+        CHKIN(__text + 37736 /* "DLABBS" */, 6);
 
         //
         // Nothing found yet.
@@ -364,7 +364,7 @@ public unsafe partial class SpiceLib
         // Look up the pointer to the last DLA segment descriptor in the
         // file.  Then look up the segment descriptor itself.
         //
-        DASRDI(handle, Arg(&_i1, lleidx), Arg(&_i2, lleidx), &@this);
+        DASRDI(handle, Arg(&__i1, lleidx), Arg(&__i2, lleidx), &@this);
 
         if (FAILED() || (@this == nulptr))
         {
@@ -372,18 +372,18 @@ public unsafe partial class SpiceLib
             // If the pointer THIS is null, there are no segments in the
             // file.
             //
-            CHKOUT(_text + 37736 /* "DLABBS" */, 6);
+            CHKOUT(__text + 37736 /* "DLABBS" */, 6);
             return;
         }
 
         //
         // Return the last descriptor.
         //
-        DASRDI(handle, &@this, Arg(&_i1, @this + dladsz - 1), dladsc);
+        DASRDI(handle, &@this, Arg(&__i1, @this + dladsz - 1), dladsc);
 
         *found = 1;
 
-        CHKOUT(_text + 37736 /* "DLABBS" */, 6);
+        CHKOUT(__text + 37736 /* "DLABBS" */, 6);
         return;
     }
 }

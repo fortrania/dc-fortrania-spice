@@ -33,20 +33,20 @@ public unsafe partial class ToXfrMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TOXFR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(600);
-        byte* binext = _state + 0;
-        byte* xfrext = _state + 411;
-        Assign(binext, 3, _text /* "BSP" */, 3);
-        Assign(binext + 3, 3, _text + 8 /* "BC" */, 2);
-        Assign(binext + 6, 3, _text + 16 /* "BEE" */, 3);
-        Assign(binext + 9, 3, _text + 24 /* "BPC" */, 3);
-        Assign(xfrext, 3, _text + 32 /* "XSP" */, 3);
-        Assign(xfrext + 3, 3, _text + 40 /* "XC" */, 2);
-        Assign(xfrext + 6, 3, _text + 48 /* "XEE" */, 3);
-        Assign(xfrext + 9, 3, _text + 56 /* "XPC" */, 3);
-        _state_TOXFR = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(600);
+        byte* binext = __state + 0;
+        byte* xfrext = __state + 411;
+        Assign(binext, 3, __text /* "BSP" */, 3);
+        Assign(binext + 3, 3, __text + 8 /* "BC" */, 2);
+        Assign(binext + 6, 3, __text + 16 /* "BEE" */, 3);
+        Assign(binext + 9, 3, __text + 24 /* "BPC" */, 3);
+        Assign(xfrext, 3, __text + 32 /* "XSP" */, 3);
+        Assign(xfrext + 3, 3, __text + 40 /* "XC" */, 2);
+        Assign(xfrext + 6, 3, __text + 48 /* "XEE" */, 3);
+        Assign(xfrext + 9, 3, __text + 56 /* "XPC" */, 3);
+        _state_TOXFR = __state;
+        return __state;
     }
 
     // $Procedure   TOXFR (Create a transfer file for porting data)
@@ -224,30 +224,30 @@ public unsafe partial class ToXfrMain
         // Save all.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ibslsh = 92;
         const int maxtyp = 4;
         const int maxopn = 1;
-        byte* _state = _state_TOXFR;
-        if (_state == null)
+        byte* __state = _state_TOXFR;
+        if (__state == null)
         {
-            _state = _load_TOXFR();
+            __state = _load_TOXFR();
         }
-        byte* binext = _state + 0;
-        byte* binfnm = _state + 16;
-        byte* bslash = _state + 144;
-        byte* extnsn = _state + 147;
-        byte* line = _state + 152;
-        byte* pthchr = _state + 408;
-        byte* xfrext = _state + 411;
-        byte* xfrfnm = _state + 424;
-        int* basbeg = (int*)(_state + 552);
-        int* dotpos = (int*)(_state + 556);
-        int* i = (int*)(_state + 560);
-        int* idxext = (int*)(_state + 564);
-        int* numopn = (int*)(_state + 568);
-        int* opnset = (int*)(_state + 572);
-        int _i1 = 0;
+        byte* binext = __state + 0;
+        byte* binfnm = __state + 16;
+        byte* bslash = __state + 144;
+        byte* extnsn = __state + 147;
+        byte* line = __state + 152;
+        byte* pthchr = __state + 408;
+        byte* xfrext = __state + 411;
+        byte* xfrfnm = __state + 424;
+        int* basbeg = (int*)(__state + 552);
+        int* dotpos = (int*)(__state + 556);
+        int* i = (int*)(__state + 560);
+        int* idxext = (int*)(__state + 564);
+        int* numopn = (int*)(__state + 568);
+        int* opnset = (int*)(__state + 572);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int basbeg_value = *basbeg;
         int dotpos_value = *dotpos;
@@ -258,7 +258,7 @@ public unsafe partial class ToXfrMain
         //
         // Check into the error handling.
         //
-        _SpiceLib.CHKIN(_text + 64 /* "TOXFR" */, 5);
+        _SpiceLib.CHKIN(__text + 64 /* "TOXFR" */, 5);
 
         //
         // Set the error action to ABORT mode. For the first part of the
@@ -266,12 +266,12 @@ public unsafe partial class ToXfrMain
         // conversion, we set the error action to RETURN mode so that we can
         // clean up if the conversion failed.
         //
-        _SpiceLib.ERRACT(_text + 72 /* "SET" */, 3, _text + 80 /* "ABORT" */, 5);
+        _SpiceLib.ERRACT(__text + 72 /* "SET" */, 3, __text + 80 /* "ABORT" */, 5);
 
         //
         // Set the error messages that are printed.
         //
-        _SpiceLib.ERRPRT(_text + 72 /* "SET" */, 3, _text + 88 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
+        _SpiceLib.ERRPRT(__text + 72 /* "SET" */, 3, __text + 88 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
 
         //
         // Set the value of the backslash character.
@@ -289,10 +289,10 @@ public unsafe partial class ToXfrMain
         // extension for the output file from the extension of the input
         // file. If an output file name is provided that is used instead.
         //
-        if (IsEqual(line, 256, _text + 120 /* " " */, 1))
+        if (IsEqual(line, 256, __text + 120 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 128 /* "Usage: toxfr file.b* [file.x*]" */, 30);
-            _SpiceLib.SIGERR(_text + 160 /* "SPICE(USAGEERROR)" */, 17);
+            _SpiceLib.SETMSG(__text + 128 /* "Usage: toxfr file.b* [file.x*]" */, 30);
+            _SpiceLib.SIGERR(__text + 160 /* "SPICE(USAGEERROR)" */, 17);
         }
 
         //
@@ -308,20 +308,20 @@ public unsafe partial class ToXfrMain
         // extension is not recognized, or there is no extension, the
         // extension '.xfr' will be used.
         //
-        if (IsEqual(xfrfnm, 128, _text + 120 /* " " */, 1))
+        if (IsEqual(xfrfnm, 128, __text + 120 /* " " */, 1))
         {
-            Concat(pthchr, 3).Add(_text + 184 /* "/]" */, 2).Add(bslash, 1).Pad();
+            Concat(pthchr, 3).Add(__text + 184 /* "/]" */, 2).Add(bslash, 1).Pad();
 
-            basbeg_value = _SpiceLib.CPOSR(binfnm, 128, pthchr, 3, Arg(&_i1, _SpiceLib.RTRIM(binfnm, 128))) + 1;
+            basbeg_value = _SpiceLib.CPOSR(binfnm, 128, pthchr, 3, Arg(&__i1, _SpiceLib.RTRIM(binfnm, 128))) + 1;
 
-            dotpos_value = _SpiceLib.CPOSR(binfnm + basbeg_value - 1, 128 - basbeg_value + 1, _text + 192 /* "." */, 1, Arg(&_i1, _SpiceLib.RTRIM(binfnm + basbeg_value - 1, 128 - basbeg_value + 1)));
+            dotpos_value = _SpiceLib.CPOSR(binfnm + basbeg_value - 1, 128 - basbeg_value + 1, __text + 192 /* "." */, 1, Arg(&__i1, _SpiceLib.RTRIM(binfnm + basbeg_value - 1, 128 - basbeg_value + 1)));
 
             if (dotpos_value > 0)
             {
                 dotpos_value = dotpos_value + basbeg_value - 1;
                 Assign(extnsn, 3, binfnm + dotpos_value + 1 - 1, dotpos_value + 3 - (dotpos_value + 1) + 1);
                 _SpiceLib.UCASE(extnsn, 3, extnsn, 3);
-                idxext_value = _SpiceLib.ISRCHC(extnsn, 3, Arg(&_i1, maxtyp), binext, 3);
+                idxext_value = _SpiceLib.ISRCHC(extnsn, 3, Arg(&__i1, maxtyp), binext, 3);
 
                 if (idxext_value > 0)
                 {
@@ -331,12 +331,12 @@ public unsafe partial class ToXfrMain
                 }
                 else
                 {
-                    Concat(xfrfnm, 128).Add(binfnm, dotpos_value).Add(_text + 200 /* "xfr" */, 3).Pad();
+                    Concat(xfrfnm, 128).Add(binfnm, dotpos_value).Add(__text + 200 /* "xfr" */, 3).Pad();
                 }
             }
             else
             {
-                Concat(xfrfnm, 128).Add(binfnm, _SpiceLib.RTRIM(binfnm, 128)).Add(_text + 208 /* ".xfr" */, 4).Pad();
+                Concat(xfrfnm, 128).Add(binfnm, _SpiceLib.RTRIM(binfnm, 128)).Add(__text + 208 /* ".xfr" */, 4).Pad();
             }
         }
         else
@@ -350,21 +350,21 @@ public unsafe partial class ToXfrMain
         //
         if (_SpiceLib.EXISTS(xfrfnm, 128))
         {
-            _SpiceLib.SETMSG(_text + 216 /* "The output file '#' already exists." */, 35);
-            _SpiceLib.ERRCH(_text + 256 /* "#" */, 1, xfrfnm, 128);
-            _SpiceLib.SIGERR(_text + 264 /* "SPICE(FILEALREADYEXISTS)" */, 24);
+            _SpiceLib.SETMSG(__text + 216 /* "The output file '#' already exists." */, 35);
+            _SpiceLib.ERRCH(__text + 256 /* "#" */, 1, xfrfnm, 128);
+            _SpiceLib.SIGERR(__text + 264 /* "SPICE(FILEALREADYEXISTS)" */, 24);
         }
 
-        _SpiceLib.REPMC(_text + 296 /* "Converting: #" */, 13, _text + 256 /* "#" */, 1, binfnm, 128, line, 256);
-        _SpiceLib.WRITLN(line, 256, Arg(&_i1, 6));
-        _SpiceLib.REPMC(_text + 312 /* "        To: #" */, 13, _text + 256 /* "#" */, 1, xfrfnm, 128, line, 256);
-        _SpiceLib.WRITLN(line, 256, Arg(&_i1, 6));
+        _SpiceLib.REPMC(__text + 296 /* "Converting: #" */, 13, __text + 256 /* "#" */, 1, binfnm, 128, line, 256);
+        _SpiceLib.WRITLN(line, 256, Arg(&__i1, 6));
+        _SpiceLib.REPMC(__text + 312 /* "        To: #" */, 13, __text + 256 /* "#" */, 1, xfrfnm, 128, line, 256);
+        _SpiceLib.WRITLN(line, 256, Arg(&__i1, 6));
 
         //
         // Set the error action to return mode so that we can clean up if
         // there is an error.
         //
-        _SpiceLib.ERRACT(_text + 72 /* "SET" */, 3, _text + 328 /* "RETURN" */, 6);
+        _SpiceLib.ERRACT(__text + 72 /* "SET" */, 3, __text + 328 /* "RETURN" */, 6);
 
         //
         // Convert the file.
@@ -378,8 +378,8 @@ public unsafe partial class ToXfrMain
             // file that we were creating, provided it exists.
             //
             _SpiceLib.RESET();
-            _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-            _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+            _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
             //
             // Get the handles for any DAF files which may still be
@@ -390,8 +390,8 @@ public unsafe partial class ToXfrMain
 
             if (numopn_value > 0)
             {
-                int _last1 = numopn_value;
-                for (i_value = 1; i_value <= _last1; i_value += 1)
+                int __last1 = numopn_value;
+                for (i_value = 1; i_value <= __last1; i_value += 1)
                 {
                     _SpiceLib.DAFCLS(&opnset[i_value + 5]);
                 }
@@ -401,8 +401,8 @@ public unsafe partial class ToXfrMain
             // Clear out any binary file handles in the open set,
             // OPNSET.
             //
-            _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-            _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+            _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
             //
             // Get the handles for any DAS files which may still be
@@ -413,8 +413,8 @@ public unsafe partial class ToXfrMain
 
             if (numopn_value > 0)
             {
-                int _last2 = numopn_value;
-                for (i_value = 1; i_value <= _last2; i_value += 1)
+                int __last2 = numopn_value;
+                for (i_value = 1; i_value <= __last2; i_value += 1)
                 {
                     _SpiceLib.DASCLS(&opnset[i_value + 5]);
                 }
@@ -434,15 +434,15 @@ public unsafe partial class ToXfrMain
             //
             // Stop with failure status.
             //
-            _SpiceLib.BYEBYE(_text + 336 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 336 /* "FAILURE" */, 7);
         }
 
-        _SpiceLib.CHKOUT(_text + 64 /* "TOXFR" */, 5);
+        _SpiceLib.CHKOUT(__text + 64 /* "TOXFR" */, 5);
 
         //
         // Stop with success status.
         //
-        _SpiceLib.BYEBYE(_text + 344 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 344 /* "SUCCESS" */, 7);
         *basbeg = basbeg_value;
         *dotpos = dotpos_value;
         *i = i_value;

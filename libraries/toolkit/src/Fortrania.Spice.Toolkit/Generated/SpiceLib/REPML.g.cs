@@ -33,21 +33,21 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_REPML()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(40);
-        byte* casstr = _state + 30;
-        byte* valstr = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(40);
+        byte* casstr = __state + 30;
+        byte* valstr = __state + 0;
         *casstr = (byte)'U';
         *(casstr + 1) = (byte)'L';
         *(casstr + 2) = (byte)'C';
-        Assign(valstr, 5, _text + 97224 /* "TRUE" */, 4);
-        Assign(valstr + 5, 5, _text + 97232 /* "true" */, 4);
-        Assign(valstr + 10, 5, _text + 97240 /* "True" */, 4);
-        Assign(valstr + 15, 5, _text + 97248 /* "FALSE" */, 5);
-        Assign(valstr + 20, 5, _text + 97256 /* "false" */, 5);
-        Assign(valstr + 25, 5, _text + 97264 /* "False" */, 5);
-        _state_REPML = _state;
-        return _state;
+        Assign(valstr, 5, __text + 97224 /* "TRUE" */, 4);
+        Assign(valstr + 5, 5, __text + 97232 /* "true" */, 4);
+        Assign(valstr + 10, 5, __text + 97240 /* "True" */, 4);
+        Assign(valstr + 15, 5, __text + 97248 /* "FALSE" */, 5);
+        Assign(valstr + 20, 5, __text + 97256 /* "false" */, 5);
+        Assign(valstr + 25, 5, __text + 97264 /* "False" */, 5);
+        _state_REPML = __state;
+        return __state;
     }
 
     // $Procedure REPML ( Replace marker with logical value text )
@@ -339,30 +339,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncase = 3;
-        byte* _state = _state_REPML;
-        if (_state == null)
+        byte* __state = _state_REPML;
+        if (__state == null)
         {
-            _state = _load_REPML();
+            __state = _load_REPML();
         }
-        byte* valstr = _state + 0;
-        byte* casstr = _state + 30;
-        byte* _locals = _region.Start;
+        byte* valstr = __state + 0;
+        byte* casstr = __state + 30;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* lvalue = _locals;
-        byte* tmpcas = _locals + 5;
+        byte* lvalue = __locals;
+        byte* tmpcas = __locals + 5;
         int casidx = 0;
         int mrknbf = 0;
         int mrknbl = 0;
         int mrkpsb = 0;
         int mrkpse = 0;
         int validx = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -372,7 +372,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 97272 /* "REPML" */, 5);
+        _CHKIN_core(__text + 97272 /* "REPML" */, 5);
 
         //
         // Identify the case string and find its index in the
@@ -384,25 +384,25 @@ public unsafe partial class SpiceLib
         //
         UCASE(rtcase, 1, tmpcas, 1);
 
-        casidx = ISRCHC(tmpcas, 1, Arg(&_i1, ncase), casstr, 1);
+        casidx = ISRCHC(tmpcas, 1, Arg(&__i1, ncase), casstr, 1);
 
         if (casidx == 0)
         {
-            SETMSG(_text + 97168 /* "Case (#) must be U, L, or C." */, 28);
-            _ERRCH_core(_text + 992 /* "#" */, 1, rtcase, 1);
-            SIGERR(_text + 97200 /* "SPICE(INVALIDCASE)" */, 18);
-            _CHKOUT_core(_text + 97272 /* "REPML" */, 5);
+            SETMSG(__text + 97168 /* "Case (#) must be U, L, or C." */, 28);
+            _ERRCH_core(__text + 992 /* "#" */, 1, rtcase, 1);
+            SIGERR(__text + 97200 /* "SPICE(INVALIDCASE)" */, 18);
+            _CHKOUT_core(__text + 97272 /* "REPML" */, 5);
             return;
         }
 
         //
         // If MARKER is blank, no substitution is possible.
         //
-        if (IsEqual(marker, marker_len, _text + 488 /* " " */, 1))
+        if (IsEqual(marker, marker_len, __text + 488 /* " " */, 1))
         {
             Assign(@out, out_len, @in, in_len);
 
-            _CHKOUT_core(_text + 97272 /* "REPML" */, 5);
+            _CHKOUT_core(__text + 97272 /* "REPML" */, 5);
             return;
         }
 
@@ -423,7 +423,7 @@ public unsafe partial class SpiceLib
         {
             Assign(@out, out_len, @in, in_len);
 
-            _CHKOUT_core(_text + 97272 /* "REPML" */, 5);
+            _CHKOUT_core(__text + 97272 /* "REPML" */, 5);
             return;
         }
 
@@ -452,7 +452,7 @@ public unsafe partial class SpiceLib
         //
         _REPSUB_core(@in, in_len, &mrkpsb, &mrkpse, lvalue, LASTNB(lvalue, 5), @out, out_len);
 
-        _CHKOUT_core(_text + 97272 /* "REPML" */, 5);
+        _CHKOUT_core(__text + 97272 /* "REPML" */, 5);
         return;
     }
 
@@ -460,14 +460,14 @@ public unsafe partial class SpiceLib
     private void _REPML_scoped(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
         // REPML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPML_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

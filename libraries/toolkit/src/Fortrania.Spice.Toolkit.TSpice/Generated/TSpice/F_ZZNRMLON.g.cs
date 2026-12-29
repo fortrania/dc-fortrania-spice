@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZNRMLON()
     {
-        byte* _state = _stateMemory.Allocate(72);
-        _state_F_ZZNRMLON = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(72);
+        _state_F_ZZNRMLON = __state;
+        return __state;
     }
 
     // $Procedure F_ZZNRMLON ( ZZNRMLON tests )
@@ -161,28 +161,28 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_ZZNRMLON;
-        if (_state == null)
+        byte* __state = _state_F_ZZNRMLON;
+        if (__state == null)
         {
-            _state = _load_F_ZZNRMLON();
+            __state = _load_F_ZZNRMLON();
         }
-        double* atol = (double*)(_state + 0);
-        double* inmax = (double*)(_state + 8);
-        double* inmin = (double*)(_state + 16);
-        double* outmax = (double*)(_state + 24);
-        double* outmin = (double*)(_state + 32);
-        double* small = (double*)(_state + 40);
-        double* tol = (double*)(_state + 48);
-        double* xomax = (double*)(_state + 56);
-        double* xomin = (double*)(_state + 64);
-        int _i1 = 0;
+        double* atol = (double*)(__state + 0);
+        double* inmax = (double*)(__state + 8);
+        double* inmin = (double*)(__state + 16);
+        double* outmax = (double*)(__state + 24);
+        double* outmin = (double*)(__state + 32);
+        double* small = (double*)(__state + 40);
+        double* tol = (double*)(__state + 48);
+        double* xomax = (double*)(__state + 56);
+        double* xomin = (double*)(__state + 64);
+        int __i1 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 545832 /* "F_ZZNRMLON" */, 10);
+        _TestUtil.TOPEN(__text + 545832 /* "F_ZZNRMLON" */, 10);
 
         // ***********************************************************************
         //
@@ -193,7 +193,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 545848 /* "INMIN = INMAX + <small>  < 0; ATOL = 0" */, 38);
+        _TestUtil.TCASE(__text + 545848 /* "INMIN = INMAX + <small>  < 0; ATOL = 0" */, 38);
 
         *small = 1E-14;
 
@@ -205,20 +205,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax - *small + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 545904 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL = 0" */, 41);
+        _TestUtil.TCASE(__text + 545904 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL = 0" */, 41);
 
         *atol = 0.0;
         *inmin = -(1.7 * _SpiceLib.PI());
@@ -228,20 +228,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect equality.
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 545952 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL > 0" */, 41);
+        _TestUtil.TCASE(__text + 545952 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL > 0" */, 41);
 
         *atol = 1E-13;
         *inmin = -(1.7 * _SpiceLib.PI());
@@ -251,20 +251,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect equality.
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546000 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL = 0" */, 38);
+        _TestUtil.TCASE(__text + 546000 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL = 0" */, 38);
 
         *atol = 0.0;
         *inmin = 1.6 * _SpiceLib.PI();
@@ -274,20 +274,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect equality.
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546040 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL > 0" */, 38);
+        _TestUtil.TCASE(__text + 546040 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL > 0" */, 38);
 
         *atol = 0.0;
         *inmin = 1.6 * _SpiceLib.PI();
@@ -297,20 +297,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect equality.
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546080 /* "1.5 pi < INMIN = INMAX - <small>  < 2 pi; ATOL = 0" */, 50);
+        _TestUtil.TCASE(__text + 546080 /* "1.5 pi < INMIN = INMAX - <small>  < 2 pi; ATOL = 0" */, 50);
 
         *small = 1E-14;
 
@@ -322,20 +322,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546136 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
+        _TestUtil.TCASE(__text + 546136 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
 
         //
         // The upper bound exceeds the lower bound by less than
@@ -350,20 +350,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546200 /* "0 < INMIN < INMAX < INMIN + ATOL < 1.5 pi; ATOL > 0" */, 51);
+        _TestUtil.TCASE(__text + 546200 /* "0 < INMIN < INMAX < INMIN + ATOL < 1.5 pi; ATOL > 0" */, 51);
 
         //
         // The upper bound exceeds the lower bound by less than
@@ -378,20 +378,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546136 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
+        _TestUtil.TCASE(__text + 546136 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
 
         //
         // The upper bound exceeds the lower bound by a little more than
@@ -405,20 +405,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect exact agreement.
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546256 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL = 0" */, 55);
+        _TestUtil.TCASE(__text + 546256 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL = 0" */, 55);
 
         //
         // The bounds are out of order. The magnitude of the difference
@@ -432,20 +432,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546312 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
+        _TestUtil.TCASE(__text + 546312 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
 
         //
         // The bounds are out of order. The upper bound is negative. The
@@ -460,20 +460,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546368 /* "INMAX < INMIN; INMAX > 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
+        _TestUtil.TCASE(__text + 546368 /* "INMAX < INMIN; INMAX > 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
 
         //
         // The bounds are out of order. The upper bound is positive. The
@@ -489,20 +489,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546424 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| > 2pi; ATOL = 0." */, 56);
+        _TestUtil.TCASE(__text + 546424 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| > 2pi; ATOL = 0." */, 56);
 
         //
         // This case requires both bounds to be shifted.
@@ -515,20 +515,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546488 /* "INMIN + 2*pi < INMAX; ATOL = 0" */, 30);
+        _TestUtil.TCASE(__text + 546488 /* "INMIN + 2*pi < INMAX; ATOL = 0" */, 30);
 
         //
         // This case requires the upper bound to be shifted.
@@ -541,20 +541,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax - _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546520 /* "INMIN + 2*pi + ATOL < INMAX; ATOL > 0" */, 37);
+        _TestUtil.TCASE(__text + 546520 /* "INMIN + 2*pi + ATOL < INMAX; ATOL > 0" */, 37);
 
         //
         // This case requires the upper bound to be shifted.
@@ -567,20 +567,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax - _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546560 /* "INMIN + 2*pi < INMAX < INMIN + 2*pi + ATOL; ATOL > 0" */, 52);
+        _TestUtil.TCASE(__text + 546560 /* "INMIN + 2*pi < INMAX < INMIN + 2*pi + ATOL; ATOL > 0" */, 52);
 
         //
         // This case requires the upper bound to be left as is.
@@ -593,20 +593,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546616 /* "-2pi - ATOL < INMIN; ATOL > 0." */, 30);
+        _TestUtil.TCASE(__text + 546616 /* "-2pi - ATOL < INMIN; ATOL > 0." */, 30);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -622,20 +622,20 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546648 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
+        _TestUtil.TCASE(__text + 546648 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -651,20 +651,20 @@ public unsafe partial class TSpiceMain
         *xomax = _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546680 /* "-2pi - ATOL < INMIN; INMAX < INMIN; ATOL > 0." */, 45);
+        _TestUtil.TCASE(__text + 546680 /* "-2pi - ATOL < INMIN; INMAX < INMIN; ATOL > 0." */, 45);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -680,20 +680,20 @@ public unsafe partial class TSpiceMain
         *xomax = *xomin + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546648 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
+        _TestUtil.TCASE(__text + 546648 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -709,15 +709,15 @@ public unsafe partial class TSpiceMain
         *xomin = *xomax - _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect tight agreement.
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(__text + 545888 /* "OUTMIN" */, 6, outmin, __text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(__text + 545896 /* "OUTMAX" */, 6, outmax, __text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         // ***********************************************************************
         //
@@ -728,7 +728,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546728 /* "Negative tolerance." */, 19);
+        _TestUtil.TCASE(__text + 546728 /* "Negative tolerance." */, 19);
 
         *atol = -1E-13;
         *inmin = -(1.0 * _SpiceLib.PI());
@@ -738,60 +738,60 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax;
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546752 /* "INMIN < -2pi - ATOL" */, 19);
+        _TestUtil.TCASE(__text + 546752 /* "INMIN < -2pi - ATOL" */, 19);
 
         *atol = 1E-13;
         *inmin = -_SpiceLib.TWOPI() - 1.1 * *atol;
         *inmax = *inmin + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546776 /* "INMIN >  2pi + ATOL" */, 19);
+        _TestUtil.TCASE(__text + 546776 /* "INMIN >  2pi + ATOL" */, 19);
 
         *atol = 1E-13;
         *inmin = _SpiceLib.TWOPI() + 1.1 * *atol;
         *inmax = _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546800 /* "INMAX < -2pi - ATOL" */, 19);
+        _TestUtil.TCASE(__text + 546800 /* "INMAX < -2pi - ATOL" */, 19);
 
         *atol = 1E-13;
         *inmax = -_SpiceLib.TWOPI() - 1.1 * *atol;
         *inmax = *inmin + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546824 /* "INMAX >  2pi + ATOL" */, 19);
+        _TestUtil.TCASE(__text + 546824 /* "INMAX >  2pi + ATOL" */, 19);
 
         *atol = 1E-13;
         *inmax = _SpiceLib.TWOPI() + 1.1 * *atol;
         *inmin = _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546848 /* "INMIN = INMAX < 0; ATOL = 0" */, 27);
+        _TestUtil.TCASE(__text + 546848 /* "INMIN = INMAX < 0; ATOL = 0" */, 27);
 
         *atol = 0.0;
         *inmin = -(1.7 * _SpiceLib.PI());
@@ -801,12 +801,12 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546880 /* "-2 pi < INMIN = INMAX < -1.5 pi; ATOL = 0" */, 41);
+        _TestUtil.TCASE(__text + 546880 /* "-2 pi < INMIN = INMAX < -1.5 pi; ATOL = 0" */, 41);
 
         *atol = 0.0;
         *inmin = -(1.7 * _SpiceLib.PI());
@@ -816,7 +816,7 @@ public unsafe partial class TSpiceMain
         *xomax = *inmax + _SpiceLib.TWOPI();
 
         _SpiceLib.ZZNRMLON(inmin, inmax, atol, outmin, outmax);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------

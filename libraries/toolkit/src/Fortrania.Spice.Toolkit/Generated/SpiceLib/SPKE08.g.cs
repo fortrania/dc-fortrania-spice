@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKE08()
     {
-        byte* _state = _stateMemory.Allocate(3168);
-        _state_SPKE08 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(3168);
+        _state_SPKE08 = __state;
+        return __state;
     }
 
     // $Procedure SPKE08 ( S/P Kernel, evaluate, type 8 )
@@ -276,17 +276,17 @@ public unsafe partial class SpiceLib
         //
 
         const int statsz = 6;
-        byte* _state = _state_SPKE08;
-        if (_state == null)
+        byte* __state = _state_SPKE08;
+        if (__state == null)
         {
-            _state = _load_SPKE08();
+            __state = _load_SPKE08();
         }
-        double* locrec = (double*)(_state + 0);
-        double* work = (double*)(_state + 1584);
+        double* locrec = (double*)(__state + 0);
+        double* work = (double*)(__state + 1584);
         int i = 0;
         int n = 0;
         int ystart = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in.
@@ -303,7 +303,7 @@ public unsafe partial class SpiceLib
         //
         n = Nint(record[0]);
 
-        XPOSEG(&record[3], Arg(&_i1, statsz), &n, locrec);
+        XPOSEG(&record[3], Arg(&__i1, statsz), &n, locrec);
 
         //
         // We interpolate each state component in turn.

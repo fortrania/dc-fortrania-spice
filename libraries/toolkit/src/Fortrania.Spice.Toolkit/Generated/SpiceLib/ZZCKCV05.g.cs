@@ -245,7 +245,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int c05tp0 = 0;
         const int c05ps0 = 8;
         const int c05tp1 = 1;
@@ -255,13 +255,13 @@ public unsafe partial class SpiceLib
         const int c05tp3 = 3;
         const int c05ps3 = 7;
         double begin = 0;
-        byte* _locals = _region.Start + 256;
+        byte* __locals = _region.Start + 256;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
+        double* buffer = (double*)__locals;
         double et = 0;
         double finish = 0;
         double start = 0;
@@ -278,7 +278,7 @@ public unsafe partial class SpiceLib
         int tickat = 0;
         int bail = 0;
         int istdb = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int arrbeg_value = *arrbeg;
         double tol_value = *tol;
@@ -292,7 +292,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 156360 /* "ZZCKCV05" */, 8);
+            _CHKIN_core(__text + 156360 /* "ZZCKCV05" */, 8);
         }
 
         //
@@ -300,30 +300,30 @@ public unsafe partial class SpiceLib
         //
         if (tol_value < 0.0)
         {
-            SETMSG(_text + 7120 /* "Tolerance must be non-negative; actual value was #." */, 51);
-            _ERRDP_core(_text + 992 /* "#" */, 1, tol);
+            SETMSG(__text + 7120 /* "Tolerance must be non-negative; actual value was #." */, 51);
+            _ERRDP_core(__text + 992 /* "#" */, 1, tol);
             tol_value = *tol;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 156360 /* "ZZCKCV05" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 156360 /* "ZZCKCV05" */, 8);
             return;
         }
 
         //
         // Set a logical flag indicating whether the time systm is SCLK.
         //
-        istdb = EQSTR(timsys, timsys_len, _text + 8264 /* "TDB" */, 3) ? 1 : 0;
+        istdb = EQSTR(timsys, timsys_len, __text + 8264 /* "TDB" */, 3) ? 1 : 0;
 
         //
         // Check time system.
         //
         if (!(istdb != 0))
         {
-            if (!EQSTR(timsys, timsys_len, _text + 208 /* "SCLK" */, 4))
+            if (!EQSTR(timsys, timsys_len, __text + 208 /* "SCLK" */, 4))
             {
-                SETMSG(_text + 8272 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
-                _ERRCH_core(_text + 992 /* "#" */, 1, timsys, timsys_len);
-                SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-                _CHKOUT_core(_text + 156360 /* "ZZCKCV05" */, 8);
+                SETMSG(__text + 8272 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
+                _ERRCH_core(__text + 992 /* "#" */, 1, timsys, timsys_len);
+                SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+                _CHKOUT_core(__text + 156360 /* "ZZCKCV05" */, 8);
                 return;
             }
         }
@@ -337,7 +337,7 @@ public unsafe partial class SpiceLib
         // BUFFER(3) = Number of Interpolation Intervals
         // BUFFER(4) = Number of Packets
         //
-        DAFGDA(handle, Arg(&_i1, *arrend - 3), arrend, buffer);
+        DAFGDA(handle, Arg(&__i1, *arrend - 3), arrend, buffer);
 
         subtyp = Nint(buffer[0]);
         invls = Nint(buffer[2]);
@@ -366,10 +366,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 15088 /* "CK type 5 subtype <#> is not supported." */, 39);
-            _ERRINT_core(_text + 992 /* "#" */, 1, (int*)&buffer[0]);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 156360 /* "ZZCKCV05" */, 8);
+            SETMSG(__text + 15088 /* "CK type 5 subtype <#> is not supported." */, 39);
+            _ERRINT_core(__text + 992 /* "#" */, 1, (int*)&buffer[0]);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 156360 /* "ZZCKCV05" */, 8);
             return;
         }
 
@@ -436,7 +436,7 @@ public unsafe partial class SpiceLib
         //
         if (tick < start)
         {
-            _CHKOUT_core(_text + 156360 /* "ZZCKCV05" */, 8);
+            _CHKOUT_core(__text + 156360 /* "ZZCKCV05" */, 8);
             return;
         }
 
@@ -543,7 +543,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 156360 /* "ZZCKCV05" */, 8);
+        _CHKOUT_core(__text + 156360 /* "ZZCKCV05" */, 8);
         return;
     }
 
@@ -551,14 +551,14 @@ public unsafe partial class SpiceLib
     private void _ZZCKCV05_scoped(int* handle, int* arrbeg, int* arrend, int* sclkid, double* dc, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
         // ZZCKCV05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKCV05_core(handle, arrbeg, arrend, sclkid, dc, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

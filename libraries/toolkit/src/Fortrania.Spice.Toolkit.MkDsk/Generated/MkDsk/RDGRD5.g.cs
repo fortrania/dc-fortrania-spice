@@ -33,11 +33,11 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDGRD5()
     {
-        byte* _state = _stateMemory.Allocate(3528);
-        int* newfil = (int*)(_state + 3520);
+        byte* __state = _stateMemory.Allocate(3528);
+        int* newfil = (int*)(__state + 3520);
         newfil[0] = 1;
-        _state_RDGRD5 = _state;
-        return _state;
+        _state_RDGRD5 = __state;
+        return __state;
     }
 
     // $Procedure RDGRD5 ( MKDSK: read from a type 5 height grid file )
@@ -208,34 +208,34 @@ public unsafe partial class MkDskMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxtokn = 100;
-        byte* _state = _state_RDGRD5;
-        if (_state == null)
+        byte* __state = _state_RDGRD5;
+        if (__state == null)
         {
-            _state = _load_RDGRD5();
+            __state = _load_RDGRD5();
         }
-        byte* tokens = _state + 0;
-        int* from = (int*)(_state + 3500);
-        int* lineno = (int*)(_state + 3504);
-        int* ntk = (int*)(_state + 3508);
-        int* remain = (int*)(_state + 3512);
-        int* eof = (int*)(_state + 3516);
-        int* newfil = (int*)(_state + 3520);
-        byte* _locals = _region.Start + 3136;
+        byte* tokens = __state + 0;
+        int* from = (int*)(__state + 3500);
+        int* lineno = (int*)(__state + 3504);
+        int* ntk = (int*)(__state + 3508);
+        int* remain = (int*)(__state + 3512);
+        int* eof = (int*)(__state + 3516);
+        int* newfil = (int*)(__state + 3520);
+        byte* __locals = _region.Start + 3136;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[576];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[576];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
-        byte* line = _locals + 320;
+        byte* errmsg = __locals;
+        byte* line = __locals + 320;
         int i = 0;
         int nxfr = 0;
         int ptr = 0;
         int room = 0;
         int to = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nmax_value = *nmax;
         int n_value = *n;
@@ -260,18 +260,18 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 19896 /* "RDGRD5" */, 6);
+        _SpiceLib.CHKIN(__text + 19896 /* "RDGRD5" */, 6);
 
         //
         // Check NMAX.
         //
         if (nmax_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 19904 /* "Buffer size NMAX = #; must be strictly positive." */, 48);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nmax);
+            _SpiceLib.SETMSG(__text + 19904 /* "Buffer size NMAX = #; must be strictly positive." */, 48);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nmax);
             nmax_value = *nmax;
-            _SpiceLib.SIGERR(_text + 19960 /* "SPICE(INVALIDSIZE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+            _SpiceLib.SIGERR(__text + 19960 /* "SPICE(INVALIDSIZE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
             *n = n_value;
             *done = done_value;
             *from = from_value;
@@ -324,7 +324,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+                    _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
                     *n = n_value;
                     *done = done_value;
                     *from = from_value;
@@ -344,12 +344,12 @@ public unsafe partial class MkDskMain
                     lineno_value = lineno_value + 1;
 
                     *ntk = ntk_value;
-                    _SpiceLib.LPARSM(line, 255, _text + 19280 /* DELIMS = " ," */, 2, Arg(&_i1, mxtokn), ntk, tokens, 35);
+                    _SpiceLib.LPARSM(line, 255, __text + 19280 /* DELIMS = " ," */, 2, Arg(&__i1, mxtokn), ntk, tokens, 35);
                     ntk_value = *ntk;
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+                        _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
                         *n = n_value;
                         *done = done_value;
                         *from = from_value;
@@ -369,8 +369,8 @@ public unsafe partial class MkDskMain
 
                     nxfr = Math.Min(room, ntk_value);
 
-                    int _last1 = nxfr;
-                    for (i = 1; i <= _last1; i += 1)
+                    int __last1 = nxfr;
+                    for (i = 1; i <= __last1; i += 1)
                     {
                         to = to + 1;
 
@@ -378,7 +378,7 @@ public unsafe partial class MkDskMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+                            _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
                             *n = n_value;
                             *done = done_value;
                             *from = from_value;
@@ -390,17 +390,17 @@ public unsafe partial class MkDskMain
                             return;
                         }
 
-                        if (!IsEqual(errmsg, 320, _text + 96 /* " " */, 1))
+                        if (!IsEqual(errmsg, 320, __text + 96 /* " " */, 1))
                         {
-                            _SpiceLib.SETMSG(_text + 19984 /* "Token number # on non-blank line # of data file <#>: #" */, 54);
-                            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &i);
+                            _SpiceLib.SETMSG(__text + 19984 /* "Token number # on non-blank line # of data file <#>: #" */, 54);
+                            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &i);
                             *lineno = lineno_value;
-                            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, lineno);
+                            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, lineno);
                             lineno_value = *lineno;
-                            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, infile, infile_len);
-                            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, errmsg, 320);
-                            _SpiceLib.SIGERR(_text + 20040 /* "SPICE(INVALIDDATA)" */, 18);
-                            _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+                            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, infile, infile_len);
+                            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, errmsg, 320);
+                            _SpiceLib.SIGERR(__text + 20040 /* "SPICE(INVALIDDATA)" */, 18);
+                            _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
                             *n = n_value;
                             *done = done_value;
                             *from = from_value;
@@ -425,7 +425,7 @@ public unsafe partial class MkDskMain
                         //
                         from_value = nxfr + 1;
 
-                        _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+                        _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
                         *n = n_value;
                         *done = done_value;
                         *from = from_value;
@@ -461,8 +461,8 @@ public unsafe partial class MkDskMain
 
                 nxfr = Math.Min(room, remain_value);
 
-                int _last2 = from_value - 1 + nxfr;
-                for (i = from_value; i <= _last2; i += 1)
+                int __last2 = from_value - 1 + nxfr;
+                for (i = from_value; i <= __last2; i += 1)
                 {
                     to = to + 1;
 
@@ -470,7 +470,7 @@ public unsafe partial class MkDskMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+                        _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
                         *n = n_value;
                         *done = done_value;
                         *from = from_value;
@@ -482,17 +482,17 @@ public unsafe partial class MkDskMain
                         return;
                     }
 
-                    if (!IsEqual(errmsg, 320, _text + 96 /* " " */, 1))
+                    if (!IsEqual(errmsg, 320, __text + 96 /* " " */, 1))
                     {
-                        _SpiceLib.SETMSG(_text + 19984 /* "Token number # on non-blank line # of data file <#>: #" */, 54);
-                        _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, &i);
+                        _SpiceLib.SETMSG(__text + 19984 /* "Token number # on non-blank line # of data file <#>: #" */, 54);
+                        _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, &i);
                         *lineno = lineno_value;
-                        _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, lineno);
+                        _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, lineno);
                         lineno_value = *lineno;
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, infile, infile_len);
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, errmsg, 320);
-                        _SpiceLib.SIGERR(_text + 20040 /* "SPICE(INVALIDDATA)" */, 18);
-                        _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, infile, infile_len);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, errmsg, 320);
+                        _SpiceLib.SIGERR(__text + 20040 /* "SPICE(INVALIDDATA)" */, 18);
+                        _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
                         *n = n_value;
                         *done = done_value;
                         *from = from_value;
@@ -522,7 +522,7 @@ public unsafe partial class MkDskMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 19896 /* "RDGRD5" */, 6);
+        _SpiceLib.CHKOUT(__text + 19896 /* "RDGRD5" */, 6);
         *n = n_value;
         *done = done_value;
         *from = from_value;
@@ -538,14 +538,14 @@ public unsafe partial class MkDskMain
     private void _RDGRD5_scoped(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
     {
         // RDGRD5 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RDGRD5_core(infile, infile_len, nmax, n, values, done);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

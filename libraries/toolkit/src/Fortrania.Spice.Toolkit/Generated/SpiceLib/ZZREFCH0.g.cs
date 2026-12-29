@@ -238,25 +238,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int rootf = 1;
         const int maxnod = 10;
-        byte* _locals = _region.Start + 117656;
+        byte* __locals = _region.Start + 117656;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3104];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals + 1264;
-        double* rot = (double*)_locals;
-        double* rot2 = (double*)(_locals + 1008);
-        double* tmprot = (double*)(_locals + 1152);
+        byte* errmsg = __locals + 1264;
+        double* rot = (double*)__locals;
+        double* rot2 = (double*)(__locals + 1008);
+        double* tmprot = (double*)(__locals + 1152);
         int cent = 0;
         int @class = 0;
         int clssid = 0;
         int cmnode = 0;
         int get = 0;
-        int* frame = (int*)(_locals + 1224);
+        int* frame = (int*)(__locals + 1224);
         int i = 0;
         int inc = 0;
         int j = 0;
@@ -267,7 +267,7 @@ public unsafe partial class SpiceLib
         int done = 0;
         int found = 0;
         int gotone = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frame2_value = *frame2;
 
@@ -279,7 +279,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 235328 /* "ZZREFCH0" */, 8);
+        _CHKIN_core(__text + 235328 /* "ZZREFCH0" */, 8);
 
         //
         // Do the obvious thing first.  If FRAME1 and FRAME2 are the
@@ -288,7 +288,7 @@ public unsafe partial class SpiceLib
         if (*frame1 == frame2_value)
         {
             IDENT(rotate);
-            _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+            _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
             return;
         }
 
@@ -300,16 +300,16 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+            _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
-            _ERRINT_core(_text + 992 /* "#" */, 1, frame1);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+            SETMSG(__text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
+            _ERRINT_core(__text + 992 /* "#" */, 1, frame1);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
             return;
         }
 
@@ -318,17 +318,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+            _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
-            _ERRINT_core(_text + 992 /* "#" */, 1, frame2);
+            SETMSG(__text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
+            _ERRINT_core(__text + 992 /* "#" */, 1, frame2);
             frame2_value = *frame2;
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
             return;
         }
 
@@ -350,7 +350,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+                _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
                 return;
             }
 
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+                _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
                 return;
             }
 
@@ -396,7 +396,7 @@ public unsafe partial class SpiceLib
                 // rotation from FRAME(NODE) to RELTO.
                 //
                 frame[node - 1] = relto;
-                _ZZRXR_core(&rot[(node - 1) * 9 - 9], Arg(&_i1, 2), tmprot);
+                _ZZRXR_core(&rot[(node - 1) * 9 - 9], Arg(&__i1, 2), tmprot);
 
                 for (i = 1; i <= 3; i += 1)
                 {
@@ -453,8 +453,8 @@ public unsafe partial class SpiceLib
             // We can handle this one immediately with the private routine
             // ZZRXR which multiplies a series of matrices.
             //
-            _ZZRXR_core(rot, Arg(&_i1, node - 1), rotate);
-            _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+            _ZZRXR_core(rot, Arg(&__i1, node - 1), rotate);
+            _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
             return;
         }
 
@@ -509,7 +509,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+                    _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
                     return;
                 }
 
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+                    _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
                     return;
                 }
 
@@ -593,7 +593,7 @@ public unsafe partial class SpiceLib
                 // unfortunate situation could arise if a frame kernel
                 // is corrupted.
                 //
-                _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+                _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
                 return;
             }
 
@@ -602,8 +602,8 @@ public unsafe partial class SpiceLib
             // error message.
             //
             SETMSG(errmsg, 1840);
-            SIGERR(_text + 61560 /* "SPICE(NOFRAMECONNECT)" */, 21);
-            _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+            SIGERR(__text + 61560 /* "SPICE(NOFRAMECONNECT)" */, 21);
+            _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
             return;
         }
 
@@ -630,7 +630,7 @@ public unsafe partial class SpiceLib
         XPOSE(&rot2[get * 9 - 9], &rot[cmnode * 9 - 9]);
         _ZZRXR_core(rot, &cmnode, rotate);
 
-        _CHKOUT_core(_text + 235328 /* "ZZREFCH0" */, 8);
+        _CHKOUT_core(__text + 235328 /* "ZZREFCH0" */, 8);
         return;
     }
 
@@ -638,14 +638,14 @@ public unsafe partial class SpiceLib
     private void _ZZREFCH0_scoped(int* frame1, int* frame2, double* et, double* rotate)
     {
         // ZZREFCH0 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZREFCH0_core(frame1, frame2, et, rotate);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

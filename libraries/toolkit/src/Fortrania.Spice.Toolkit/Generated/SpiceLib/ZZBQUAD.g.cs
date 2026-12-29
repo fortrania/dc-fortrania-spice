@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZBQUAD()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
         first[0] = 1;
-        _state_ZZBQUAD = _state;
-        return _state;
+        _state_ZZBQUAD = __state;
+        return __state;
     }
 
     // $Procedure  ZZBQUAD ( Solve quadratic equation with bounds )
@@ -235,20 +235,20 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZBQUAD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZBQUAD;
+        if (__state == null)
         {
-            _state = _load_ZZBQUAD();
+            __state = _load_ZZBQUAD();
         }
-        double* big = (double*)(_state + 0);
-        int* first = (int*)(_state + 8);
+        double* big = (double*)(__state + 0);
+        int* first = (int*)(__state + 8);
         double denom = 0;
         double dscrim = 0;
         double num1 = 0;
         double num2 = 0;
         double sqdisc = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -291,19 +291,19 @@ public unsafe partial class SpiceLib
         //
         if ((Math.Abs(a_value) > big_value) || (Math.Abs(b_value) > big_value) || (Math.Abs(c_value) > big_value))
         {
-            CHKIN(_text + 155400 /* "ZZBQUAD" */, 7);
-            SETMSG(_text + 155408 /* "Coefficients must have magnitude less than or equal to #, but were A = #; B = #; C = #." */, 87);
+            CHKIN(__text + 155400 /* "ZZBQUAD" */, 7);
+            SETMSG(__text + 155408 /* "Coefficients must have magnitude less than or equal to #, but were A = #; B = #; C = #." */, 87);
             *big = big_value;
-            ERRDP(_text + 992 /* "#" */, 1, big);
+            ERRDP(__text + 992 /* "#" */, 1, big);
             big_value = *big;
-            ERRDP(_text + 992 /* "#" */, 1, a);
+            ERRDP(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            ERRDP(_text + 992 /* "#" */, 1, b);
+            ERRDP(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            ERRDP(_text + 992 /* "#" */, 1, c);
+            ERRDP(__text + 992 /* "#" */, 1, c);
             c_value = *c;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 155400 /* "ZZBQUAD" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 155400 /* "ZZBQUAD" */, 7);
             *r1 = r1_value;
             *r2 = r2_value;
             *big = big_value;
@@ -316,15 +316,15 @@ public unsafe partial class SpiceLib
         //
         if (Math.Abs(ub_value) > big_value)
         {
-            CHKIN(_text + 155400 /* "ZZBQUAD" */, 7);
-            SETMSG(_text + 155496 /* "Upper bounds must have magnitude less than or equal to #, but was #." */, 68);
+            CHKIN(__text + 155400 /* "ZZBQUAD" */, 7);
+            SETMSG(__text + 155496 /* "Upper bounds must have magnitude less than or equal to #, but was #." */, 68);
             *big = big_value;
-            ERRDP(_text + 992 /* "#" */, 1, big);
+            ERRDP(__text + 992 /* "#" */, 1, big);
             big_value = *big;
-            ERRDP(_text + 992 /* "#" */, 1, ub);
+            ERRDP(__text + 992 /* "#" */, 1, ub);
             ub_value = *ub;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 155400 /* "ZZBQUAD" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 155400 /* "ZZBQUAD" */, 7);
             *r1 = r1_value;
             *r2 = r2_value;
             *big = big_value;
@@ -337,12 +337,12 @@ public unsafe partial class SpiceLib
         //
         if (ub_value <= 0.0)
         {
-            CHKIN(_text + 155400 /* "ZZBQUAD" */, 7);
-            SETMSG(_text + 155568 /* "Upper bound must be positive but was #." */, 39);
-            ERRDP(_text + 992 /* "#" */, 1, ub);
+            CHKIN(__text + 155400 /* "ZZBQUAD" */, 7);
+            SETMSG(__text + 155568 /* "Upper bound must be positive but was #." */, 39);
+            ERRDP(__text + 992 /* "#" */, 1, ub);
             ub_value = *ub;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 155400 /* "ZZBQUAD" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 155400 /* "ZZBQUAD" */, 7);
             *r1 = r1_value;
             *r2 = r2_value;
             *big = big_value;
@@ -414,7 +414,7 @@ public unsafe partial class SpiceLib
             // We can safely compute the discriminant now, due the
             // check we've already performed.
             //
-            dscrim = TOUCHD(Arg(&_d1, (b_value * b_value) - (4 * a_value * c_value)));
+            dscrim = TOUCHD(Arg(&__d1, (b_value * b_value) - (4 * a_value * c_value)));
 
             if (dscrim < 0.0)
             {

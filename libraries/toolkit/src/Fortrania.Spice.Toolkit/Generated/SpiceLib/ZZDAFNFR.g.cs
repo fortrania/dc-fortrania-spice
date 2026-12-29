@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDAFNFR()
     {
-        byte* _state = _stateMemory.Allocate(944);
-        int* first = (int*)(_state + 940);
+        byte* __state = _stateMemory.Allocate(944);
+        int* first = (int*)(__state + 940);
         first[0] = 1;
-        _state_ZZDAFNFR = _state;
-        return _state;
+        _state_ZZDAFNFR = __state;
+        return __state;
     }
 
     // $Procedure ZZDAFNFR ( Private --- DAF write New File Record )
@@ -241,32 +241,32 @@ public unsafe partial class SpiceLib
         // Data Statements
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int preftp = 603;
         const int pstftp = 297;
-        byte* _state = _state_ZZDAFNFR;
-        if (_state == null)
+        byte* __state = _state_ZZDAFNFR;
+        if (__state == null)
         {
-            _state = _load_ZZDAFNFR();
+            __state = _load_ZZDAFNFR();
         }
-        byte* prenul = _state + 0;
-        byte* pstnul = _state + 608;
-        byte* ftpstr = _state + 912;
-        int* first = (int*)(_state + 940);
-        byte* _locals = _region.Start + 14336;
+        byte* prenul = __state + 0;
+        byte* pstnul = __state + 608;
+        byte* ftpstr = __state + 912;
+        int* first = (int*)(__state + 940);
+        byte* __locals = _region.Start + 14336;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[112];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[112];
+            __locals = __onStack;
         }
-        byte* nullch = _locals;
-        byte* locfmt = _locals + 1;
-        byte* locidw = _locals + 9;
-        byte* locifn = _locals + 17;
-        byte* delim = _locals + 77;
-        byte* lftbkt = _locals + 78;
-        byte* rgtbkt = _locals + 84;
-        byte* tststr = _locals + 90;
+        byte* nullch = __locals;
+        byte* locfmt = __locals + 1;
+        byte* locidw = __locals + 9;
+        byte* locifn = __locals + 17;
+        byte* delim = __locals + 77;
+        byte* lftbkt = __locals + 78;
+        byte* rgtbkt = __locals + 84;
+        byte* tststr = __locals + 90;
         int i = 0;
         int iostat = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -282,7 +282,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 157344 /* "ZZDAFNFR" */, 8);
+            _CHKIN_core(__text + 157344 /* "ZZDAFNFR" */, 8);
         }
 
         //
@@ -351,19 +351,19 @@ public unsafe partial class SpiceLib
         // Write the file record components out to the first record of the
         // file.
         //
-        var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.ZZDAFNFR.Value, *lun, record: 1);
-        _writer1.Write(locidw, 8, 1);
-        _writer1.Write(nd, 4, 4);
-        _writer1.Write(ni, 4, 4);
-        _writer1.Write(locifn, 60, 1);
-        _writer1.Write(fward, 4, 4);
-        _writer1.Write(bward, 4, 4);
-        _writer1.Write(free, 4, 4);
-        _writer1.Write(locfmt, 8, 1);
-        _writer1.Write(prenul, 603, 1);
-        _writer1.Write(ftpstr, 28, 1);
-        _writer1.Write(pstnul, 297, 1);
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginUnformattedWrite(ProgramUnits.ZZDAFNFR.Value, *lun, record: 1);
+        __writer1.Write(locidw, 8, 1);
+        __writer1.Write(nd, 4, 4);
+        __writer1.Write(ni, 4, 4);
+        __writer1.Write(locifn, 60, 1);
+        __writer1.Write(fward, 4, 4);
+        __writer1.Write(bward, 4, 4);
+        __writer1.Write(free, 4, 4);
+        __writer1.Write(locfmt, 8, 1);
+        __writer1.Write(prenul, 603, 1);
+        __writer1.Write(ftpstr, 28, 1);
+        __writer1.Write(pstnul, 297, 1);
+        iostat = __writer1.End();
 
         //
         // Check IOSTAT for errors.
@@ -374,19 +374,19 @@ public unsafe partial class SpiceLib
             // Since we are unable to write to the file record, make
             // certain the output file is destroyed.
             //
-            SETMSG(_text + 157360 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, lun);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
+            SETMSG(__text + 157360 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, lun);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
 
             _io.Require(_io.Close(ProgramUnits.ZZDAFNFR.Value, *lun, status: "DELETE"u8));
 
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            _CHKOUT_core(_text + 157344 /* "ZZDAFNFR" */, 8);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            _CHKOUT_core(__text + 157344 /* "ZZDAFNFR" */, 8);
             *first = first_value;
             return;
         }
 
-        _CHKOUT_core(_text + 157344 /* "ZZDAFNFR" */, 8);
+        _CHKOUT_core(__text + 157344 /* "ZZDAFNFR" */, 8);
 
         *first = first_value;
         return;
@@ -396,14 +396,14 @@ public unsafe partial class SpiceLib
     private void _ZZDAFNFR_scoped(int* lun, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, byte* format, int format_len)
     {
         // ZZDAFNFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDAFNFR_core(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

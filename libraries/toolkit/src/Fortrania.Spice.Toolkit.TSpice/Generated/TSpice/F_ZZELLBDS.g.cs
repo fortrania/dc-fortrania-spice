@@ -162,16 +162,16 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-15;
         const double tight = 1E-13;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        byte* casnam = _locals + 24;
+        byte* casnam = __locals + 24;
         double a = 0;
         double alt = 0;
         double amax = 0;
@@ -190,17 +190,17 @@ public unsafe partial class TSpiceMain
         double xbmin = 0;
         double xlat = 0;
         double xlon = 0;
-        double* p = (double*)_locals;
+        double* p = (double*)__locals;
         int i = 0;
         int n = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 506912 /* "F_ZZELLBDS" */, 10);
+        _TestUtil.TOPEN(__text + 506912 /* "F_ZZELLBDS" */, 10);
 
         //
         // ZZELLBDS error cases:
@@ -209,7 +209,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 506928 /* "Error case: B is non-positive." */, 30);
+        _TestUtil.TCASE(__text + 506928 /* "Error case: B is non-positive." */, 30);
 
         a = 5.0;
         b = 0.0;
@@ -217,17 +217,17 @@ public unsafe partial class TSpiceMain
         hmin = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
 
         b = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 506992 /* "Error case: B > A." */, 18);
+        _TestUtil.TCASE(__text + 506992 /* "Error case: B > A." */, 18);
 
         a = 5.0;
         b = 5.1;
@@ -235,17 +235,17 @@ public unsafe partial class TSpiceMain
         hmin = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507016 /* "SPICE(RADIIOUTOFORDER)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 507016 /* "SPICE(RADIIOUTOFORDER)" */, 22, ok);
 
         b = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507040 /* "Error case: HMIN > HMAX." */, 24);
+        _TestUtil.TCASE(__text + 507040 /* "Error case: HMIN > HMAX." */, 24);
 
         a = 5.0;
         b = 4.0;
@@ -253,12 +253,12 @@ public unsafe partial class TSpiceMain
         hmin = 1.1;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507072 /* "Error case: HMIN <= -B." */, 23);
+        _TestUtil.TCASE(__text + 507072 /* "Error case: HMIN <= -B." */, 23);
 
         a = 5.0;
         b = 4.0;
@@ -266,12 +266,12 @@ public unsafe partial class TSpiceMain
         hmin = -b;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507096 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 507096 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507120 /* "Error case: B + (A/B)*HMIN <= 0" */, 31);
+        _TestUtil.TCASE(__text + 507120 /* "Error case: B + (A/B)*HMIN <= 0" */, 31);
 
         a = 5.0;
         b = 4.0;
@@ -279,7 +279,7 @@ public unsafe partial class TSpiceMain
         hmin = -(0.9 * b);
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507096 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 507096 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
 
         // **********************************************************************
         //
@@ -290,7 +290,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507152 /* "Normal case: HMAX > 0, HMIN < 0" */, 31);
+        _TestUtil.TCASE(__text + 507152 /* "Normal case: HMAX > 0, HMIN < 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -304,13 +304,13 @@ public unsafe partial class TSpiceMain
         xbmin = b + hmin * (a / b);
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507184 /* "AMAX" */, 4, &amax, __text + 3432 /* "~" */, 1, &xamax, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507192 /* "BMAX" */, 4, &bmax, __text + 3432 /* "~" */, 1, &xbmax, Arg(&__d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507200 /* "AMIN" */, 4, &amin, __text + 3432 /* "~" */, 1, &xamin, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507208 /* "BMIN" */, 4, &bmin, __text + 3432 /* "~" */, 1, &xbmin, Arg(&__d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -319,8 +319,8 @@ public unsafe partial class TSpiceMain
         n = 10001;
         delta = 2 * _SpiceLib.PI() / (n - 1);
 
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -330,29 +330,29 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the outer bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amax, Arg(&_d2, (amax - bmax) / amax), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amax, Arg(&__d2, (amax - bmax) / amax), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no smaller than HMAX.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 104224 /* ">=" */, 2, Arg(&_d1, hmax - tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 104224 /* ">=" */, 2, Arg(&__d1, hmax - tight), Arg(&__d2, 0.0), ok);
             }
         }
 
-        int _last2 = n;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n;
+        for (i = 1; i <= __last2; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -362,31 +362,31 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the inner bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amin, Arg(&_d2, (amin - bmin) / amin), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amin, Arg(&__d2, (amin - bmin) / amin), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no greater than HMIN.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 7568 /* "<=" */, 2, Arg(&_d1, hmin + tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 7568 /* "<=" */, 2, Arg(&__d1, hmin + tight), Arg(&__d2, 0.0), ok);
             }
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507232 /* "Normal case: HMAX = 0, HMIN = 0" */, 31);
+        _TestUtil.TCASE(__text + 507232 /* "Normal case: HMAX = 0, HMIN = 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -400,13 +400,13 @@ public unsafe partial class TSpiceMain
         xbmin = b + hmin * (a / b);
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507184 /* "AMAX" */, 4, &amax, __text + 3432 /* "~" */, 1, &xamax, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507192 /* "BMAX" */, 4, &bmax, __text + 3432 /* "~" */, 1, &xbmax, Arg(&__d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507200 /* "AMIN" */, 4, &amin, __text + 3432 /* "~" */, 1, &xamin, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507208 /* "BMIN" */, 4, &bmin, __text + 3432 /* "~" */, 1, &xbmin, Arg(&__d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -415,8 +415,8 @@ public unsafe partial class TSpiceMain
         n = 10001;
         delta = 2 * _SpiceLib.PI() / (n - 1);
 
-        int _last3 = n;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n;
+        for (i = 1; i <= __last3; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -426,29 +426,29 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the outer bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amax, Arg(&_d2, (amax - bmax) / amax), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amax, Arg(&__d2, (amax - bmax) / amax), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no smaller than HMAX.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 104224 /* ">=" */, 2, Arg(&_d1, hmax - tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 104224 /* ">=" */, 2, Arg(&__d1, hmax - tight), Arg(&__d2, 0.0), ok);
             }
         }
 
-        int _last4 = n;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = n;
+        for (i = 1; i <= __last4; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -458,31 +458,31 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the inner bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amin, Arg(&_d2, (amin - bmin) / amin), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amin, Arg(&__d2, (amin - bmin) / amin), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no greater than HMIN.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 7568 /* "<=" */, 2, Arg(&_d1, hmin + tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 7568 /* "<=" */, 2, Arg(&__d1, hmin + tight), Arg(&__d2, 0.0), ok);
             }
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507264 /* "Normal case: HMAX > 0, HMIN > 0" */, 31);
+        _TestUtil.TCASE(__text + 507264 /* "Normal case: HMAX > 0, HMIN > 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -496,13 +496,13 @@ public unsafe partial class TSpiceMain
         xbmin = b + hmin;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507184 /* "AMAX" */, 4, &amax, __text + 3432 /* "~" */, 1, &xamax, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507192 /* "BMAX" */, 4, &bmax, __text + 3432 /* "~" */, 1, &xbmax, Arg(&__d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507200 /* "AMIN" */, 4, &amin, __text + 3432 /* "~" */, 1, &xamin, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507208 /* "BMIN" */, 4, &bmin, __text + 3432 /* "~" */, 1, &xbmin, Arg(&__d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -511,8 +511,8 @@ public unsafe partial class TSpiceMain
         n = 10001;
         delta = 2 * _SpiceLib.PI() / (n - 1);
 
-        int _last5 = n;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = n;
+        for (i = 1; i <= __last5; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -522,29 +522,29 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the outer bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amax, Arg(&_d2, (amax - bmax) / amax), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amax, Arg(&__d2, (amax - bmax) / amax), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no smaller than HMAX.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 104224 /* ">=" */, 2, Arg(&_d1, hmax - tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 104224 /* ">=" */, 2, Arg(&__d1, hmax - tight), Arg(&__d2, 0.0), ok);
             }
         }
 
-        int _last6 = n;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = n;
+        for (i = 1; i <= __last6; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -554,31 +554,31 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the inner bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amin, Arg(&_d2, (amin - bmin) / amin), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amin, Arg(&__d2, (amin - bmin) / amin), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no greater than HMIN.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 7568 /* "<=" */, 2, Arg(&_d1, hmin + tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 7568 /* "<=" */, 2, Arg(&__d1, hmin + tight), Arg(&__d2, 0.0), ok);
             }
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507296 /* "Normal case: HMAX < 0, HMIN < 0" */, 31);
+        _TestUtil.TCASE(__text + 507296 /* "Normal case: HMAX < 0, HMIN < 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -592,13 +592,13 @@ public unsafe partial class TSpiceMain
         xbmin = b + hmin * (a / b);
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507184 /* "AMAX" */, 4, &amax, __text + 3432 /* "~" */, 1, &xamax, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507192 /* "BMAX" */, 4, &bmax, __text + 3432 /* "~" */, 1, &xbmax, Arg(&__d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507200 /* "AMIN" */, 4, &amin, __text + 3432 /* "~" */, 1, &xamin, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 507208 /* "BMIN" */, 4, &bmin, __text + 3432 /* "~" */, 1, &xbmin, Arg(&__d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -607,8 +607,8 @@ public unsafe partial class TSpiceMain
         n = 10001;
         delta = 2 * _SpiceLib.PI() / (n - 1);
 
-        int _last7 = n;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = n;
+        for (i = 1; i <= __last7; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -618,29 +618,29 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the outer bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amax, Arg(&_d2, (amax - bmax) / amax), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amax, Arg(&__d2, (amax - bmax) / amax), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no smaller than HMAX.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 104224 /* ">=" */, 2, Arg(&_d1, hmax - tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 104224 /* ">=" */, 2, Arg(&__d1, hmax - tight), Arg(&__d2, 0.0), ok);
             }
         }
 
-        int _last8 = n;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = n;
+        for (i = 1; i <= __last8; i += 1)
         {
             xlat = (i - 1) * delta;
 
@@ -650,24 +650,24 @@ public unsafe partial class TSpiceMain
             // Generate the cartesian coordinates of a point P on
             // the inner bounding ellipsoid at geodetic latitude LAT.
             //
-            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&_d1, 0.0), &amin, Arg(&_d2, (amin - bmin) / amin), p);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.GEOREC(&xlon, &xlat, Arg(&__d1, 0.0), &amin, Arg(&__d2, (amin - bmin) / amin), p);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the altitude of P relative to the spheroid with
             // radii A, B. The altitude should be no greater than HMIN.
             //
-            _SpiceLib.RECGEO(p, &a, Arg(&_d1, (a - b) / a), &lon, &lat, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.RECGEO(p, &a, Arg(&__d1, (a - b) / a), &lon, &lat, &alt);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, __text + 507216 /* "ALT for I = #" */, 13);
 
-                _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(casnam, 80, __text + 1000 /* "#" */, 1, &i, casnam, 80);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSD_core(casnam, 80, &alt, _text + 7568 /* "<=" */, 2, Arg(&_d1, hmin + tight), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(casnam, 80, &alt, __text + 7568 /* "<=" */, 2, Arg(&__d1, hmin + tight), Arg(&__d2, 0.0), ok);
             }
         }
 
@@ -679,14 +679,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZELLBDS_scoped(int* ok)
     {
         // F_ZZELLBDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZELLBDS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

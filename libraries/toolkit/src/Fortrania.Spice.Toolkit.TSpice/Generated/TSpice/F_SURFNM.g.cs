@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SURFNM()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_F_SURFNM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_F_SURFNM = __state;
+        return __state;
     }
 
     // $Procedure F_SURFNM ( SURFNM tests )
@@ -174,41 +174,41 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
-        byte* _state = _state_F_SURFNM;
-        if (_state == null)
+        byte* __state = _state_F_SURFNM;
+        if (__state == null)
         {
-            _state = _load_F_SURFNM();
+            __state = _load_F_SURFNM();
         }
-        double* origin = (double*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        double* origin = (double*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        byte* title = _locals + 96;
+        byte* title = __locals + 96;
         double a = 0;
         double b = 0;
         double c = 0;
-        double* srfpt = (double*)_locals;
-        double* normal = (double*)(_locals + 24);
-        double* xnorml = (double*)(_locals + 48);
+        double* srfpt = (double*)__locals;
+        double* normal = (double*)(__locals + 24);
+        double* xnorml = (double*)(__locals + 48);
         double scale = 0;
-        double* u = (double*)(_locals + 72);
+        double* u = (double*)(__locals + 72);
         double x = 0;
         double y = 0;
         int found = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 385352 /* "F_SURFNM" */, 8);
+        _TestUtil.TOPEN(__text + 385352 /* "F_SURFNM" */, 8);
 
         //
         //     Run some simple tests where the correct results can be
@@ -217,25 +217,25 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 385368 /* "SURFNM simple case:  point is at top of unit sphere" */, 51);
+        Assign(title, 240, __text + 385368 /* "SURFNM simple case:  point is at top of unit sphere" */, 51);
         _TestUtil.TCASE(title, 240);
 
         a = 1.0;
         b = 1.0;
         c = 1.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), srfpt);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xnorml);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), srfpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xnorml);
 
         _SpiceLib.SURFNM(&a, &b, &c, srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 385424 /* "SURFNM simple case:  point is (sqrt(3)/3,sqrt(3)/3,sqrt(3)/3) on unit sphere" */, 76);
+        Assign(title, 240, __text + 385424 /* "SURFNM simple case:  point is (sqrt(3)/3,sqrt(3)/3,sqrt(3)/3) on unit sphere" */, 76);
         _TestUtil.TCASE(title, 240);
 
         a = 1.0;
@@ -248,14 +248,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(&x, &x, &x, xnorml);
 
         _SpiceLib.SURFNM(&a, &b, &c, srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 385504 /* "SURFNM simple case: repeat previous case, but scale down sphere by 1.D-200" */, 74);
+        Assign(title, 240, __text + 385504 /* "SURFNM simple case: repeat previous case, but scale down sphere by 1.D-200" */, 74);
         _TestUtil.TCASE(title, 240);
 
         scale = 1E-200;
@@ -272,14 +272,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(&x, &x, &x, xnorml);
 
         _SpiceLib.SURFNM(&a, &b, &c, srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 385584 /* "SURFNM simple case: repeat previous case, but scale up sphere by 1.D200" */, 71);
+        Assign(title, 240, __text + 385584 /* "SURFNM simple case: repeat previous case, but scale up sphere by 1.D200" */, 71);
         _TestUtil.TCASE(title, 240);
 
         scale = 1E+200;
@@ -296,14 +296,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(&x, &x, &x, xnorml);
 
         _SpiceLib.SURFNM(&a, &b, &c, srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 385656 /* "Triaxial case: axis lengths are 1, 2, 3.  Point lies along direction vector (1, 0.3, 0.5)" */, 89);
+        Assign(title, 240, __text + 385656 /* "Triaxial case: axis lengths are 1, 2, 3.  Point lies along direction vector (1, 0.3, 0.5)" */, 89);
 
         _TestUtil.TCASE(title, 240);
 
@@ -311,18 +311,18 @@ public unsafe partial class TSpiceMain
         b = 2.0;
         c = 3.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.3), Arg(&_d3, 0.5), u);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.3), Arg(&__d3, 0.5), u);
 
         //
         // Find the surface point on the specified line.
         //
         _SpiceLib.SURFPT(origin, u, &a, &b, &c, srfpt, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Compute the normal direction; unitize the expected normal vector.
         //
-        _SpiceLib.VPACK(Arg(&_d1, srfpt[0] / (a * a)), Arg(&_d2, srfpt[1] / (b * b)), Arg(&_d3, srfpt[2] / (c * c)), xnorml);
+        _SpiceLib.VPACK(Arg(&__d1, srfpt[0] / (a * a)), Arg(&__d2, srfpt[1] / (b * b)), Arg(&__d3, srfpt[2] / (c * c)), xnorml);
 
         _SpiceLib.VHATIP(xnorml);
 
@@ -330,9 +330,9 @@ public unsafe partial class TSpiceMain
         // See whether SURFNM agrees.
         //
         _SpiceLib.SURFNM(&a, &b, &c, srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // SURFNM error cases:
@@ -341,32 +341,32 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 327936 /* "INEDPL: ellipsoid has one zero-length axis." */, 43);
+        _TestUtil.TCASE(__text + 327936 /* "INEDPL: ellipsoid has one zero-length axis." */, 43);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), srfpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), srfpt);
 
-        _SpiceLib.SURFNM(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.SURFNM(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), srfpt, normal);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.SURFNM(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.SURFNM(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), srfpt, normal);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.SURFNM(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.SURFNM(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), srfpt, normal);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 385752 /* "SURFNM: ellipsoid has one negative-length axis." */, 47);
+        _TestUtil.TCASE(__text + 385752 /* "SURFNM: ellipsoid has one negative-length axis." */, 47);
 
-        _SpiceLib.SURFNM(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.SURFNM(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), srfpt, normal);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.SURFNM(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.SURFNM(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), srfpt, normal);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.SURFNM(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), srfpt, normal);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.SURFNM(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), srfpt, normal);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // Close out the test family.
@@ -379,14 +379,14 @@ public unsafe partial class TSpiceMain
     private void _F_SURFNM_scoped(int* ok)
     {
         // F_SURFNM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SURFNM_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

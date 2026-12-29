@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SIGERR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(88);
-        byte* defmsg = _state + 0;
-        byte* errmsg = _state + 40;
-        Assign(defmsg, 40, _text + 107752 /* "SHORT, EXPLAIN, LONG, TRACEBACK, DEFAULT" */, 40);
-        Assign(errmsg, 40, _text + 107800 /* "SHORT, EXPLAIN, LONG, TRACEBACK" */, 31);
-        _state_SIGERR = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(88);
+        byte* defmsg = __state + 0;
+        byte* errmsg = __state + 40;
+        Assign(defmsg, 40, __text + 107752 /* "SHORT, EXPLAIN, LONG, TRACEBACK, DEFAULT" */, 40);
+        Assign(errmsg, 40, __text + 107800 /* "SHORT, EXPLAIN, LONG, TRACEBACK" */, 31);
+        _state_SIGERR = __state;
+        return __state;
     }
 
     // $Procedure SIGERR ( Signal Error Condition )
@@ -398,21 +398,21 @@ public unsafe partial class SpiceLib
         // Define the default error message strings for OUTMSG.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int iignor = 4;
         const int iretrn = 3;
         const int ideflt = 5;
         const int iabrt = 1;
-        byte* _state = _state_SIGERR;
-        if (_state == null)
+        byte* __state = _state_SIGERR;
+        if (__state == null)
         {
-            _state = _load_SIGERR();
+            __state = _load_SIGERR();
         }
-        byte* defmsg = _state + 0;
-        byte* errmsg = _state + 40;
-        int* action = (int*)(_state + 80);
-        int* stat = (int*)(_state + 84);
-        int _i1 = 0;
+        byte* defmsg = __state + 0;
+        byte* errmsg = __state + 40;
+        int* action = (int*)(__state + 80);
+        int* stat = (int*)(__state + 84);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int action_value = *action;
 
@@ -448,7 +448,7 @@ public unsafe partial class SpiceLib
                 // reference sets the toolkit error status.  STAT
                 // doesn't have any meaning.
                 //
-                *stat = SETERR(Arg(&_i1, 1)) ? 1 : 0;
+                *stat = SETERR(Arg(&__i1, 1)) ? 1 : 0;
 
                 PUTSMS(msg, msg_len);
 
@@ -489,16 +489,16 @@ public unsafe partial class SpiceLib
                     // to current long error message:
                     // (STAT has no meaning).
                     //
-                    *stat = ACCEPT(Arg(&_i1, 0)) ? 1 : 0;
+                    *stat = ACCEPT(Arg(&__i1, 0)) ? 1 : 0;
                 }
                 else
                 {
-                    *stat = ACCEPT(Arg(&_i1, 1)) ? 1 : 0;
+                    *stat = ACCEPT(Arg(&__i1, 1)) ? 1 : 0;
                 }
             }
             else
             {
-                *stat = ACCEPT(Arg(&_i1, 0)) ? 1 : 0;
+                *stat = ACCEPT(Arg(&__i1, 0)) ? 1 : 0;
             }
         }
 
@@ -508,7 +508,7 @@ public unsafe partial class SpiceLib
 
         if ((action_value == ideflt) || (action_value == iabrt))
         {
-            BYEBYE(_text + 107832 /* "FAILURE" */, 7);
+            BYEBYE(__text + 107832 /* "FAILURE" */, 7);
         }
 
         //

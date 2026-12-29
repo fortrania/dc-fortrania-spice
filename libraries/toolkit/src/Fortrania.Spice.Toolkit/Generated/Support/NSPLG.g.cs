@@ -33,18 +33,18 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPLG()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1280);
-        byte* mystr = _state + 0;
-        byte* seen = _state + 1032;
-        byte* hide = _state + 1152;
-        byte* delim = _state + 1272;
-        Assign(mystr, 1025, _text + 48 /* " " */, 1);
-        Assign(seen, 120, _text + 52128 /* "LEFT 1 RIGHT 78" */, 15);
-        Assign(hide, 120, _text + 52144 /* "LEADER ;^ LEFT 1 RIGHT 78 HARDSPACE ^" */, 37);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1280);
+        byte* mystr = __state + 0;
+        byte* seen = __state + 1032;
+        byte* hide = __state + 1152;
+        byte* delim = __state + 1272;
+        Assign(mystr, 1025, __text + 48 /* " " */, 1);
+        Assign(seen, 120, __text + 52128 /* "LEFT 1 RIGHT 78" */, 15);
+        Assign(hide, 120, __text + 52144 /* "LEADER ;^ LEFT 1 RIGHT 78 HARDSPACE ^" */, 37);
         *delim = (byte)';';
-        _state_NSPLG = _state;
-        return _state;
+        _state_NSPLG = __state;
+        return __state;
     }
 
     private static void _NSPLG_passes_NSPWLN(object target, byte* a1, int a1_len)
@@ -107,17 +107,17 @@ public unsafe partial class Support
     //
     public void NSPLOG(byte* commnd, int commnd_len, int* hidden)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_NSPLG;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_NSPLG;
+        if (__state == null)
         {
-            _state = _load_NSPLG();
+            __state = _load_NSPLG();
         }
-        byte* mystr = _state + 0;
-        byte* seen = _state + 1032;
-        byte* hide = _state + 1152;
-        byte* delim = _state + 1272;
-        int _i1 = 0;
+        byte* mystr = __state + 0;
+        byte* seen = __state + 1032;
+        byte* hide = __state + 1152;
+        byte* delim = __state + 1272;
+        int __i1 = 0;
 
         //
         // $ Version
@@ -133,8 +133,8 @@ public unsafe partial class Support
         //
         // Inhibit writing to the screen.
         //
-        NSPIOH(_text + 34336 /* "SCREEN" */, 6);
-        NSPIOA(_text + 33976 /* "LOG" */, 3);
+        NSPIOH(__text + 34336 /* "SCREEN" */, 6);
+        NSPIOA(__text + 33976 /* "LOG" */, 3);
 
         if (*hidden != 0)
         {
@@ -143,15 +143,15 @@ public unsafe partial class Support
         else
         {
             Assign(mystr, 1025, commnd, commnd_len);
-            _SpiceLib.SUFFIX(delim, 1, Arg(&_i1, 0), mystr, 1025);
+            _SpiceLib.SUFFIX(delim, 1, Arg(&__i1, 0), mystr, 1025);
             NICEPR_1(mystr, 1025, seen, 120, &_NSPLG_passes_NSPWLN, this);
         }
 
         //
         // Re-activate the screen for writing output.
         //
-        NSPIOA(_text + 34336 /* "SCREEN" */, 6);
-        NSPIOH(_text + 33976 /* "LOG" */, 3);
+        NSPIOA(__text + 34336 /* "SCREEN" */, 6);
+        NSPIOH(__text + 33976 /* "LOG" */, 3);
 
         return;
     }
@@ -162,14 +162,14 @@ public unsafe partial class Support
     //
     public void NSPLGS(byte* vstyle, int vstyle_len, byte* hstyle, int hstyle_len, byte* cdelim, int cdelim_len)
     {
-        byte* _state = _state_NSPLG;
-        if (_state == null)
+        byte* __state = _state_NSPLG;
+        if (__state == null)
         {
-            _state = _load_NSPLG();
+            __state = _load_NSPLG();
         }
-        byte* seen = _state + 1032;
-        byte* hide = _state + 1152;
-        byte* delim = _state + 1272;
+        byte* seen = __state + 1032;
+        byte* hide = __state + 1152;
+        byte* delim = __state + 1272;
 
         //
         // $ Version
@@ -193,14 +193,14 @@ public unsafe partial class Support
     //
     public void NSPGLS(byte* vstyle, int vstyle_len, byte* hstyle, int hstyle_len, byte* cdelim, int cdelim_len)
     {
-        byte* _state = _state_NSPLG;
-        if (_state == null)
+        byte* __state = _state_NSPLG;
+        if (__state == null)
         {
-            _state = _load_NSPLG();
+            __state = _load_NSPLG();
         }
-        byte* seen = _state + 1032;
-        byte* hide = _state + 1152;
-        byte* delim = _state + 1272;
+        byte* seen = __state + 1032;
+        byte* hide = __state + 1152;
+        byte* delim = __state + 1272;
         Assign(vstyle, vstyle_len, seen, 120);
         Assign(hstyle, hstyle_len, hide, 120);
         Assign(cdelim, cdelim_len, delim, 1);

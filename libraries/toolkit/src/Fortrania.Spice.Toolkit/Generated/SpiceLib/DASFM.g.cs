@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASFM()
     {
-        byte* _state = _stateMemory.Allocate(402552);
-        int* ftacc = (int*)(_state + 20000);
-        int* ftlnk = (int*)(_state + 40000);
-        int* pass1 = (int*)(_state + 402548);
-        int* next = (int*)(_state + 380052);
-        int* prev = (int*)(_state + 380064);
-        int* nw = (int*)(_state + 402512);
+        byte* __state = _stateMemory.Allocate(402552);
+        int* ftacc = (int*)(__state + 20000);
+        int* ftlnk = (int*)(__state + 40000);
+        int* pass1 = (int*)(__state + 402548);
+        int* next = (int*)(__state + 380052);
+        int* prev = (int*)(__state + 380064);
+        int* nw = (int*)(__state + 402512);
         new Span<int>(ftacc, 5000).Fill(-1);
         new Span<int>(ftlnk, 5000).Fill(-1);
         pass1[0] = 1;
@@ -52,8 +52,8 @@ public unsafe partial class SpiceLib
         nw[0] = 1024;
         nw[1] = 128;
         nw[2] = 256;
-        _state_DASFM = _state;
-        return _state;
+        _state_DASFM = __state;
+        return __state;
     }
 
     // $Procedure DASFM ( DAS, file manager )
@@ -970,7 +970,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -981,9 +981,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 28768 /* "DASFM" */, 5);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 28768 /* "DASFM" */, 5);
+            CHKIN(__text + 28768 /* "DASFM" */, 5);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 28768 /* "DASFM" */, 5);
         }
 
         return;
@@ -992,7 +992,7 @@ public unsafe partial class SpiceLib
     // $Procedure DASOPR ( DAS, open for read )
     public void DASOPR(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int read = 1;
         const int sumsiz = 14;
@@ -1001,47 +1001,47 @@ public unsafe partial class SpiceLib
         const int lrcbas = 8;
         const int begdsc = 9;
         const int lwdbas = 11;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* ftlnk = (int*)(_state + 40000);
-        int* ftsum = (int*)(_state + 60000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        int* next = (int*)(_state + 380052);
-        int* prev = (int*)(_state + 380064);
-        byte* idword = _state + 380104;
-        byte* locifn = _state + 380368;
-        int* curtyp = (int*)(_state + 381376);
-        int* dirrec = (int*)(_state + 381380);
-        int* dsctyp = (int*)(_state + 382404);
-        int* endrec = (int*)(_state + 382408);
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* last = (int*)(_state + 402456);
-        int* ldrec = (int*)(_state + 402460);
-        int* ldrmax = (int*)(_state + 402472);
-        int* loc = (int*)(_state + 402476);
-        int* loccch = (int*)(_state + 402480);
-        int* loccrc = (int*)(_state + 402484);
-        int* locrrc = (int*)(_state + 402488);
-        int* locrch = (int*)(_state + 402492);
-        int* maxadr = (int*)(_state + 402496);
-        int* @new = (int*)(_state + 402500);
-        int* nrec = (int*)(_state + 402504);
-        int* nw = (int*)(_state + 402512);
-        int* nxtdir = (int*)(_state + 402524);
-        int* nxtrec = (int*)(_state + 402528);
-        int* pos = (int*)(_state + 402532);
-        int* prvtyp = (int*)(_state + 402536);
-        int* type = (int*)(_state + 402540);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* ftlnk = (int*)(__state + 40000);
+        int* ftsum = (int*)(__state + 60000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        int* next = (int*)(__state + 380052);
+        int* prev = (int*)(__state + 380064);
+        byte* idword = __state + 380104;
+        byte* locifn = __state + 380368;
+        int* curtyp = (int*)(__state + 381376);
+        int* dirrec = (int*)(__state + 381380);
+        int* dsctyp = (int*)(__state + 382404);
+        int* endrec = (int*)(__state + 382408);
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* last = (int*)(__state + 402456);
+        int* ldrec = (int*)(__state + 402460);
+        int* ldrmax = (int*)(__state + 402472);
+        int* loc = (int*)(__state + 402476);
+        int* loccch = (int*)(__state + 402480);
+        int* loccrc = (int*)(__state + 402484);
+        int* locrrc = (int*)(__state + 402488);
+        int* locrch = (int*)(__state + 402492);
+        int* maxadr = (int*)(__state + 402496);
+        int* @new = (int*)(__state + 402500);
+        int* nrec = (int*)(__state + 402504);
+        int* nw = (int*)(__state + 402512);
+        int* nxtdir = (int*)(__state + 402524);
+        int* nxtrec = (int*)(__state + 402528);
+        int* pos = (int*)(__state + 402532);
+        int* prvtyp = (int*)(__state + 402536);
+        int* type = (int*)(__state + 402540);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1492,15 +1492,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 28776 /* "DASOPR" */, 6);
+        CHKIN(__text + 28776 /* "DASOPR" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -1515,12 +1515,12 @@ public unsafe partial class SpiceLib
         //    return the handle.
         //
         *handle = handle_value;
-        ZZDDHOPN(fname, fname_len, _text + 6952 /* "READ" */, 4, _text + 26792 /* "DAS" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 6952 /* "READ" */, 4, __text + 26792 /* "DAS" */, 3, handle);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 28776 /* "DASOPR" */, 6);
+            CHKOUT(__text + 28776 /* "DASOPR" */, 6);
             *handle = handle_value;
             *fthead = fthead_value;
             *curtyp = curtyp_value;
@@ -1572,7 +1572,7 @@ public unsafe partial class SpiceLib
             //
             // There's nothing else to do.
             //
-            CHKOUT(_text + 28776 /* "DASOPR" */, 6);
+            CHKOUT(__text + 28776 /* "DASOPR" */, 6);
             *handle = handle_value;
             *fthead = fthead_value;
             *curtyp = curtyp_value;
@@ -1598,11 +1598,11 @@ public unsafe partial class SpiceLib
         //
         if (LNKNFN(pool) == 0)
         {
-            SETMSG(_text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 28784 /* "SPICE(DASFTFULL)" */, 16);
-            CHKOUT(_text + 28776 /* "DASOPR" */, 6);
+            SETMSG(__text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 28784 /* "SPICE(DASFTFULL)" */, 16);
+            CHKOUT(__text + 28776 /* "DASOPR" */, 6);
             *handle = handle_value;
             *fthead = fthead_value;
             *curtyp = curtyp_value;
@@ -1633,7 +1633,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 28776 /* "DASOPR" */, 6);
+            CHKOUT(__text + 28776 /* "DASOPR" */, 6);
             *handle = handle_value;
             *fthead = fthead_value;
             *curtyp = curtyp_value;
@@ -1676,7 +1676,7 @@ public unsafe partial class SpiceLib
         // the directory records. We do not assume that the data records in
         // the DAS file have been segregated.
         //
-        CLEARI(Arg(&_i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
+        CLEARI(Arg(&__i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
 
         ftsum[fthead_value * 14 - 14] = locrrc_value;
         ftsum[fthead_value * 14 - 13] = *locrch;
@@ -1728,7 +1728,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 28776 /* "DASOPR" */, 6);
+                    CHKOUT(__text + 28776 /* "DASOPR" */, 6);
                     *handle = handle_value;
                     *fthead = fthead_value;
                     *curtyp = curtyp_value;
@@ -1793,7 +1793,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 28776 /* "DASOPR" */, 6);
+                    CHKOUT(__text + 28776 /* "DASOPR" */, 6);
                     *handle = handle_value;
                     *fthead = fthead_value;
                     *curtyp = curtyp_value;
@@ -1875,7 +1875,7 @@ public unsafe partial class SpiceLib
         // the directory records. It may happen that the last record in use
         // is an empty directory.
         //
-        MAXAI(ldrec, Arg(&_i1, 3), ldrmax, loc);
+        MAXAI(ldrec, Arg(&__i1, 3), ldrmax, loc);
 
         nrec_value = locrrc_value + loccrc_value + 2;
 
@@ -1912,7 +1912,7 @@ public unsafe partial class SpiceLib
         INSRTI(handle, fhlist);
         handle_value = *handle;
 
-        CHKOUT(_text + 28776 /* "DASOPR" */, 6);
+        CHKOUT(__text + 28776 /* "DASOPR" */, 6);
         *handle = handle_value;
         *fthead = fthead_value;
         *curtyp = curtyp_value;
@@ -1935,7 +1935,7 @@ public unsafe partial class SpiceLib
     // $Procedure DASOPW ( DAS, open for write )
     public void DASOPW(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int write = 2;
         const int sumsiz = 14;
@@ -1944,46 +1944,46 @@ public unsafe partial class SpiceLib
         const int lrcbas = 8;
         const int begdsc = 9;
         const int lwdbas = 11;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* ftlnk = (int*)(_state + 40000);
-        int* ftsum = (int*)(_state + 60000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        int* next = (int*)(_state + 380052);
-        int* prev = (int*)(_state + 380064);
-        byte* idword = _state + 380104;
-        byte* locifn = _state + 380368;
-        int* curtyp = (int*)(_state + 381376);
-        int* dirrec = (int*)(_state + 381380);
-        int* dsctyp = (int*)(_state + 382404);
-        int* endrec = (int*)(_state + 382408);
-        int* fhlist = (int*)(_state + 382416);
-        int* last = (int*)(_state + 402456);
-        int* ldrec = (int*)(_state + 402460);
-        int* ldrmax = (int*)(_state + 402472);
-        int* loc = (int*)(_state + 402476);
-        int* loccch = (int*)(_state + 402480);
-        int* loccrc = (int*)(_state + 402484);
-        int* locrrc = (int*)(_state + 402488);
-        int* locrch = (int*)(_state + 402492);
-        int* maxadr = (int*)(_state + 402496);
-        int* @new = (int*)(_state + 402500);
-        int* nrec = (int*)(_state + 402504);
-        int* number = (int*)(_state + 402508);
-        int* nw = (int*)(_state + 402512);
-        int* nxtdir = (int*)(_state + 402524);
-        int* nxtrec = (int*)(_state + 402528);
-        int* pos = (int*)(_state + 402532);
-        int* prvtyp = (int*)(_state + 402536);
-        int* type = (int*)(_state + 402540);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* ftlnk = (int*)(__state + 40000);
+        int* ftsum = (int*)(__state + 60000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        int* next = (int*)(__state + 380052);
+        int* prev = (int*)(__state + 380064);
+        byte* idword = __state + 380104;
+        byte* locifn = __state + 380368;
+        int* curtyp = (int*)(__state + 381376);
+        int* dirrec = (int*)(__state + 381380);
+        int* dsctyp = (int*)(__state + 382404);
+        int* endrec = (int*)(__state + 382408);
+        int* fhlist = (int*)(__state + 382416);
+        int* last = (int*)(__state + 402456);
+        int* ldrec = (int*)(__state + 402460);
+        int* ldrmax = (int*)(__state + 402472);
+        int* loc = (int*)(__state + 402476);
+        int* loccch = (int*)(__state + 402480);
+        int* loccrc = (int*)(__state + 402484);
+        int* locrrc = (int*)(__state + 402488);
+        int* locrch = (int*)(__state + 402492);
+        int* maxadr = (int*)(__state + 402496);
+        int* @new = (int*)(__state + 402500);
+        int* nrec = (int*)(__state + 402504);
+        int* number = (int*)(__state + 402508);
+        int* nw = (int*)(__state + 402512);
+        int* nxtdir = (int*)(__state + 402524);
+        int* nxtrec = (int*)(__state + 402528);
+        int* pos = (int*)(__state + 402532);
+        int* prvtyp = (int*)(__state + 402536);
+        int* type = (int*)(__state + 402540);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int fthead_value = *fthead;
         int curtyp_value = *curtyp;
@@ -2424,26 +2424,26 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 28808 /* "DASOPW" */, 6);
+        CHKIN(__text + 28808 /* "DASOPW" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
 
         if (LNKNFN(pool) == 0)
         {
-            SETMSG(_text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 28784 /* "SPICE(DASFTFULL)" */, 16);
-            CHKOUT(_text + 28808 /* "DASOPW" */, 6);
+            SETMSG(__text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 28784 /* "SPICE(DASFTFULL)" */, 16);
+            CHKOUT(__text + 28808 /* "DASOPW" */, 6);
             *fthead = fthead_value;
             *curtyp = curtyp_value;
             *dsctyp = dsctyp_value;
@@ -2464,7 +2464,7 @@ public unsafe partial class SpiceLib
         // Open the file for writing:   open the file, get the
         // internal file name, and set the number of links to one.
         //
-        ZZDDHOPN(fname, fname_len, _text + 6944 /* "WRITE" */, 5, _text + 26792 /* "DAS" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 6944 /* "WRITE" */, 5, __text + 26792 /* "DAS" */, 3, handle);
 
         //
         // Read the file record.
@@ -2475,7 +2475,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 28808 /* "DASOPW" */, 6);
+            CHKOUT(__text + 28808 /* "DASOPW" */, 6);
             *fthead = fthead_value;
             *curtyp = curtyp_value;
             *dsctyp = dsctyp_value;
@@ -2520,7 +2520,7 @@ public unsafe partial class SpiceLib
         // the directory records. We do not assume that the data records in
         // the DAS file have been segregated.
         //
-        CLEARI(Arg(&_i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
+        CLEARI(Arg(&__i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
 
         ftsum[fthead_value * 14 - 14] = locrrc_value;
         ftsum[fthead_value * 14 - 13] = *locrch;
@@ -2531,11 +2531,11 @@ public unsafe partial class SpiceLib
         // We'll need the logical unit connected to the file, so
         // we can read the file's directory records.
         //
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), number);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), number);
 
         if (FAILED())
         {
-            CHKOUT(_text + 28808 /* "DASOPW" */, 6);
+            CHKOUT(__text + 28808 /* "DASOPW" */, 6);
             *fthead = fthead_value;
             *curtyp = curtyp_value;
             *dsctyp = dsctyp_value;
@@ -2593,7 +2593,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 28808 /* "DASOPW" */, 6);
+                    CHKOUT(__text + 28808 /* "DASOPW" */, 6);
                     *fthead = fthead_value;
                     *curtyp = curtyp_value;
                     *dsctyp = dsctyp_value;
@@ -2653,7 +2653,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 28808 /* "DASOPW" */, 6);
+                    CHKOUT(__text + 28808 /* "DASOPW" */, 6);
                     *fthead = fthead_value;
                     *curtyp = curtyp_value;
                     *dsctyp = dsctyp_value;
@@ -2732,12 +2732,12 @@ public unsafe partial class SpiceLib
         // the directory records. It may happen that the last record in use
         // is an empty directory.
         //
-        MAXAI(ldrec, Arg(&_i1, 3), ldrmax, loc);
+        MAXAI(ldrec, Arg(&__i1, 3), ldrmax, loc);
 
         nrec_value = locrrc_value + loccrc_value + 2;
 
         *nrec = nrec_value;
-        DASIOI(_text + 6952 /* "READ" */, 4, number, nrec, dirrec);
+        DASIOI(__text + 6952 /* "READ" */, 4, number, nrec, dirrec);
         nrec_value = *nrec;
 
         nxtrec_value = dirrec[1];
@@ -2747,7 +2747,7 @@ public unsafe partial class SpiceLib
             nrec_value = nxtrec_value;
 
             *nrec = nrec_value;
-            DASIOI(_text + 6952 /* "READ" */, 4, number, nrec, dirrec);
+            DASIOI(__text + 6952 /* "READ" */, 4, number, nrec, dirrec);
             nrec_value = *nrec;
 
             nxtrec_value = dirrec[1];
@@ -2763,7 +2763,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 28808 /* "DASOPW" */, 6);
+        CHKOUT(__text + 28808 /* "DASOPW" */, 6);
         *fthead = fthead_value;
         *curtyp = curtyp_value;
         *dsctyp = dsctyp_value;
@@ -2795,39 +2795,39 @@ public unsafe partial class SpiceLib
     // What DASONW does, reached in its call scope.
     private void _DASONW_core(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int maxpc = 126;
         const int minpc = 32;
         const int nwi = 256;
         const int sumsiz = 14;
         const int write = 2;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* ftlnk = (int*)(_state + 40000);
-        int* ftsum = (int*)(_state + 60000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        byte* format = _state + 380096;
-        byte* idword = _state + 380104;
-        byte* locifn = _state + 380368;
-        byte* ttype = _state + 381372;
-        int* dirrec = (int*)(_state + 381380);
-        int* fnb = (int*)(_state + 382412);
-        int* fhlist = (int*)(_state + 382416);
-        int* i = (int*)(_state + 402444);
-        int* iostat = (int*)(_state + 402452);
-        int* @new = (int*)(_state + 402500);
-        int* number = (int*)(_state + 402508);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* ftlnk = (int*)(__state + 40000);
+        int* ftsum = (int*)(__state + 60000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        byte* format = __state + 380096;
+        byte* idword = __state + 380104;
+        byte* locifn = __state + 380368;
+        byte* ttype = __state + 381372;
+        int* dirrec = (int*)(__state + 381380);
+        int* fnb = (int*)(__state + 382412);
+        int* fhlist = (int*)(__state + 382416);
+        int* i = (int*)(__state + 402444);
+        int* iostat = (int*)(__state + 402452);
+        int* @new = (int*)(__state + 402500);
+        int* number = (int*)(__state + 402508);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ncomr_value = *ncomr;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -3195,15 +3195,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 28816 /* "DASONW" */, 6);
+        CHKIN(__text + 28816 /* "DASONW" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -3212,11 +3212,11 @@ public unsafe partial class SpiceLib
         // Check to see whether the filename is blank. If it is, signal an
         // error, check out, and return.
         //
-        if (IsEqual(fname, fname_len, _text + 488 /* " " */, 1))
+        if (IsEqual(fname, fname_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 28824 /* "The file name is blank. " */, 24);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            CHKOUT(_text + 28816 /* "DASONW" */, 6);
+            SETMSG(__text + 28824 /* "The file name is blank. " */, 24);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            CHKOUT(__text + 28816 /* "DASONW" */, 6);
             *fthead = fthead_value;
             *fnb = fnb_value;
             *i = i_value;
@@ -3228,11 +3228,11 @@ public unsafe partial class SpiceLib
         //
         // Check if the file type is blank.
         //
-        if (IsEqual(ftype, ftype_len, _text + 488 /* " " */, 1))
+        if (IsEqual(ftype, ftype_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 28880 /* "The file type is blank. " */, 24);
-            SIGERR(_text + 20352 /* "SPICE(BLANKFILETYPE)" */, 20);
-            CHKOUT(_text + 28816 /* "DASONW" */, 6);
+            SETMSG(__text + 28880 /* "The file type is blank. " */, 24);
+            SIGERR(__text + 20352 /* "SPICE(BLANKFILETYPE)" */, 20);
+            CHKOUT(__text + 28816 /* "DASONW" */, 6);
             *fthead = fthead_value;
             *fnb = fnb_value;
             *i = i_value;
@@ -3246,14 +3246,14 @@ public unsafe partial class SpiceLib
         //
         fnb_value = LTRIM(ftype, ftype_len);
 
-        int _last1 = RTRIM(ftype, ftype_len);
-        for (i_value = fnb_value; i_value <= _last1; i_value += 1)
+        int __last1 = RTRIM(ftype, ftype_len);
+        for (i_value = fnb_value; i_value <= __last1; i_value += 1)
         {
             if (((int)(ftype + i_value - 1)[0] > maxpc) || ((int)(ftype + i_value - 1)[0] < minpc))
             {
-                SETMSG(_text + 28912 /* "The file type contains nonprinting characters. " */, 47);
-                SIGERR(_text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
-                CHKOUT(_text + 28816 /* "DASONW" */, 6);
+                SETMSG(__text + 28912 /* "The file type contains nonprinting characters. " */, 47);
+                SIGERR(__text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                CHKOUT(__text + 28816 /* "DASONW" */, 6);
                 *fthead = fthead_value;
                 *fnb = fnb_value;
                 *i = i_value;
@@ -3268,11 +3268,11 @@ public unsafe partial class SpiceLib
         //
         if (ncomr_value < 0)
         {
-            SETMSG(_text + 28960 /* "The number of comment records allocated must be non-negative but was #." */, 71);
-            ERRINT(_text + 992 /* "#" */, 1, ncomr);
+            SETMSG(__text + 28960 /* "The number of comment records allocated must be non-negative but was #." */, 71);
+            ERRINT(__text + 992 /* "#" */, 1, ncomr);
             ncomr_value = *ncomr;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 28816 /* "DASONW" */, 6);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 28816 /* "DASONW" */, 6);
             *fthead = fthead_value;
             *fnb = fnb_value;
             *i = i_value;
@@ -3289,18 +3289,18 @@ public unsafe partial class SpiceLib
         // input string FTYPE.
         //
         Assign(ttype, 4, ftype + fnb_value - 1, ftype_len - fnb_value + 1);
-        Concat(idword, 8).Add(_text + 29032 /* "DAS/" */, 4).Add(ttype, 4).Pad();
+        Concat(idword, 8).Add(__text + 29032 /* "DAS/" */, 4).Add(ttype, 4).Pad();
 
         //
         // The file can be opened only if there is room for another file.
         //
         if (LNKNFN(pool) == 0)
         {
-            SETMSG(_text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 28784 /* "SPICE(DASFTFULL)" */, 16);
-            CHKOUT(_text + 28816 /* "DASONW" */, 6);
+            SETMSG(__text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 28784 /* "SPICE(DASFTFULL)" */, 16);
+            CHKOUT(__text + 28816 /* "DASONW" */, 6);
             *fthead = fthead_value;
             *fnb = fnb_value;
             *i = i_value;
@@ -3312,17 +3312,17 @@ public unsafe partial class SpiceLib
         //
         // Open a new file.
         //
-        ZZDDHOPN(fname, fname_len, _text + 20680 /* "NEW" */, 3, _text + 26792 /* "DAS" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 20680 /* "NEW" */, 3, __text + 26792 /* "DAS" */, 3, handle);
 
         //
         // Get a logical unit for the file.
         //
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), number);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), number);
 
         //
         // Fetch the system file format.
         //
-        ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
+        ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
 
         //
         // Prepare to write the file record.
@@ -3345,7 +3345,7 @@ public unsafe partial class SpiceLib
         //
         Assign(locifn, 60, ifname, ifname_len);
 
-        ZZDASNFR(number, idword, 8, locifn, 60, Arg(&_i1, 0), Arg(&_i2, 0), ncomr, Arg(&_i3, 0), format, 8);
+        ZZDASNFR(number, idword, 8, locifn, 60, Arg(&__i1, 0), Arg(&__i2, 0), ncomr, Arg(&__i3, 0), format, 8);
         ncomr_value = *ncomr;
 
         //
@@ -3355,7 +3355,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            CHKOUT(_text + 28816 /* "DASONW" */, 6);
+            CHKOUT(__text + 28816 /* "DASONW" */, 6);
             *fthead = fthead_value;
             *fnb = fnb_value;
             *i = i_value;
@@ -3372,11 +3372,11 @@ public unsafe partial class SpiceLib
         // are no reserved records, so the directory occupies record
         // NCOMR+2.
         //
-        CLEARI(Arg(&_i1, nwi), dirrec);
+        CLEARI(Arg(&__i1, nwi), dirrec);
 
-        var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DASFM.Value, *number, record: ncomr_value + 2);
-        _writer1.Write(dirrec, 1024, 4);
-        iostat_value = _writer1.End();
+        var __writer1 = _io.BeginUnformattedWrite(ProgramUnits.DASFM.Value, *number, record: ncomr_value + 2);
+        __writer1.Write(dirrec, 1024, 4);
+        iostat_value = __writer1.End();
 
         if (iostat_value != 0)
         {
@@ -3384,9 +3384,9 @@ public unsafe partial class SpiceLib
             // We had a write error. Ask the handle manager to
             // close and delete the new file.
             //
-            ZZDDHCLS(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 1));
+            ZZDDHCLS(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 1));
 
-            CHKOUT(_text + 28816 /* "DASONW" */, 6);
+            CHKOUT(__text + 28816 /* "DASONW" */, 6);
             *fthead = fthead_value;
             *fnb = fnb_value;
             *i = i_value;
@@ -3414,7 +3414,7 @@ public unsafe partial class SpiceLib
         //
         fthead_value = *@new;
 
-        CLEARI(Arg(&_i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
+        CLEARI(Arg(&__i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
 
         fthan[fthead_value - 1] = *handle;
         ftacc[fthead_value - 1] = write;
@@ -3427,7 +3427,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 28816 /* "DASONW" */, 6);
+        CHKOUT(__text + 28816 /* "DASONW" */, 6);
         *fthead = fthead_value;
         *fnb = fnb_value;
         *i = i_value;
@@ -3440,48 +3440,48 @@ public unsafe partial class SpiceLib
     private void _DASONW_scoped(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
     {
         // DASONW called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASONW_core(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure DASOPN ( DAS, open new )
     public void DASOPN(byte* fname, int fname_len, byte* ifname, int ifname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int nwi = 256;
         const int sumsiz = 14;
         const int write = 2;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* ftlnk = (int*)(_state + 40000);
-        int* ftsum = (int*)(_state + 60000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        byte* format = _state + 380096;
-        byte* idword = _state + 380104;
-        byte* locifn = _state + 380368;
-        int* dirrec = (int*)(_state + 381380);
-        int* fhlist = (int*)(_state + 382416);
-        int* @new = (int*)(_state + 402500);
-        int* number = (int*)(_state + 402508);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* ftlnk = (int*)(__state + 40000);
+        int* ftsum = (int*)(__state + 60000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        byte* format = __state + 380096;
+        byte* idword = __state + 380104;
+        byte* locifn = __state + 380368;
+        int* dirrec = (int*)(__state + 381380);
+        int* fhlist = (int*)(__state + 382416);
+        int* @new = (int*)(__state + 402500);
+        int* number = (int*)(__state + 402508);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int fthead_value = *fthead;
         int pass1_value = *pass1;
@@ -3827,15 +3827,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 29040 /* "DASOPN" */, 6);
+        CHKIN(__text + 29040 /* "DASOPN" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -3844,11 +3844,11 @@ public unsafe partial class SpiceLib
         // Check to see whether the filename is blank. If it is, signal an
         // error, check out, and return.
         //
-        if (IsEqual(fname, fname_len, _text + 488 /* " " */, 1))
+        if (IsEqual(fname, fname_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 28824 /* "The file name is blank. " */, 24);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            CHKOUT(_text + 29040 /* "DASOPN" */, 6);
+            SETMSG(__text + 28824 /* "The file name is blank. " */, 24);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            CHKOUT(__text + 29040 /* "DASOPN" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -3859,11 +3859,11 @@ public unsafe partial class SpiceLib
         //
         if (LNKNFN(pool) == 0)
         {
-            SETMSG(_text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 28784 /* "SPICE(DASFTFULL)" */, 16);
-            CHKOUT(_text + 29040 /* "DASOPN" */, 6);
+            SETMSG(__text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 28784 /* "SPICE(DASFTFULL)" */, 16);
+            CHKOUT(__text + 29040 /* "DASOPN" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -3885,13 +3885,13 @@ public unsafe partial class SpiceLib
         // the file.
         //
         //
-        ZZDDHOPN(fname, fname_len, _text + 20680 /* "NEW" */, 3, _text + 26792 /* "DAS" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 20680 /* "NEW" */, 3, __text + 26792 /* "DAS" */, 3, handle);
 
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), number);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), number);
 
         if (FAILED())
         {
-            CHKOUT(_text + 29040 /* "DASOPN" */, 6);
+            CHKOUT(__text + 29040 /* "DASOPN" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -3900,7 +3900,7 @@ public unsafe partial class SpiceLib
         //
         // Fetch the system file format.
         //
-        ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
+        ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
 
         //
         // Prepare to write the file record.
@@ -3922,13 +3922,13 @@ public unsafe partial class SpiceLib
         //
         //
         Assign(locifn, 60, ifname, ifname_len);
-        Assign(idword, 8, _text + 29048 /* "NAIF/DAS" */, 8);
+        Assign(idword, 8, __text + 29048 /* "NAIF/DAS" */, 8);
 
-        ZZDASNFR(number, idword, 8, locifn, 60, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), Arg(&_i4, 0), format, 8);
+        ZZDASNFR(number, idword, 8, locifn, 60, Arg(&__i1, 0), Arg(&__i2, 0), Arg(&__i3, 0), Arg(&__i4, 0), format, 8);
 
         if (FAILED())
         {
-            CHKOUT(_text + 29040 /* "DASOPN" */, 6);
+            CHKOUT(__text + 29040 /* "DASOPN" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -3943,13 +3943,13 @@ public unsafe partial class SpiceLib
         //
         // NOTE: re-write this using ZZDDHCLS.
         //
-        CLEARI(Arg(&_i1, nwi), dirrec);
-        DASIOI(_text + 6944 /* "WRITE" */, 5, number, Arg(&_i1, 2), dirrec);
+        CLEARI(Arg(&__i1, nwi), dirrec);
+        DASIOI(__text + 6944 /* "WRITE" */, 5, number, Arg(&__i1, 2), dirrec);
 
         if (FAILED())
         {
             _io.Require(_io.Close(ProgramUnits.DASFM.Value, *number, status: "DELETE"u8));
-            CHKOUT(_text + 29040 /* "DASOPN" */, 6);
+            CHKOUT(__text + 29040 /* "DASOPN" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -3974,7 +3974,7 @@ public unsafe partial class SpiceLib
         //
         fthead_value = *@new;
 
-        CLEARI(Arg(&_i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
+        CLEARI(Arg(&__i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
 
         fthan[fthead_value - 1] = *handle;
         ftacc[fthead_value - 1] = write;
@@ -3986,7 +3986,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 29040 /* "DASOPN" */, 6);
+        CHKOUT(__text + 29040 /* "DASOPN" */, 6);
         *fthead = fthead_value;
         *pass1 = pass1_value;
         return;
@@ -3995,34 +3995,34 @@ public unsafe partial class SpiceLib
     // $Procedure DASOPS ( DAS, open scratch )
     public void DASOPS(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int ifnlen = 60;
         const int sumsiz = 14;
         const int write = 2;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* ftlnk = (int*)(_state + 40000);
-        int* ftsum = (int*)(_state + 60000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        byte* format = _state + 380096;
-        byte* idword = _state + 380104;
-        byte* locdas = _state + 380112;
-        byte* locifn = _state + 380368;
-        int* fhlist = (int*)(_state + 382416);
-        int* @new = (int*)(_state + 402500);
-        int* number = (int*)(_state + 402508);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* ftlnk = (int*)(__state + 40000);
+        int* ftsum = (int*)(__state + 60000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        byte* format = __state + 380096;
+        byte* idword = __state + 380104;
+        byte* locdas = __state + 380112;
+        byte* locifn = __state + 380368;
+        int* fhlist = (int*)(__state + 382416);
+        int* @new = (int*)(__state + 402500);
+        int* number = (int*)(__state + 402508);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int fthead_value = *fthead;
         int pass1_value = *pass1;
@@ -4359,15 +4359,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 29064 /* "DASOPS" */, 6);
+        CHKIN(__text + 29064 /* "DASOPS" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -4377,10 +4377,10 @@ public unsafe partial class SpiceLib
         //
         if (LNKNFN(pool) == 0)
         {
-            SETMSG(_text + 29072 /* "The file table is full, with # entries. Could not open a scratch file. If a call to DASOPS was not made and this error occurred, it is likely that the DAS file table was full and an attempt to close a file opened with write access was made. See the DAS required reading and DASFM for details." */, 292);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            SIGERR(_text + 28784 /* "SPICE(DASFTFULL)" */, 16);
-            CHKOUT(_text + 29064 /* "DASOPS" */, 6);
+            SETMSG(__text + 29072 /* "The file table is full, with # entries. Could not open a scratch file. If a call to DASOPS was not made and this error occurred, it is likely that the DAS file table was full and an attempt to close a file opened with write access was made. See the DAS required reading and DASFM for details." */, 292);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            SIGERR(__text + 28784 /* "SPICE(DASFTFULL)" */, 16);
+            CHKOUT(__text + 29064 /* "DASOPS" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -4390,16 +4390,16 @@ public unsafe partial class SpiceLib
         // Assign a name to the scratch file. This name is required
         // by the DDH subsystem.
         //
-        Assign(locdas, 255, _text + 29368 /* "DAS SCRATCH FILE" */, 16);
+        Assign(locdas, 255, __text + 29368 /* "DAS SCRATCH FILE" */, 16);
 
         //
         // Open a DAS file for scratch access.
         //
-        ZZDDHOPN(locdas, 255, _text + 29392 /* "SCRATCH" */, 7, _text + 26792 /* "DAS" */, 3, handle);
+        ZZDDHOPN(locdas, 255, __text + 29392 /* "SCRATCH" */, 7, __text + 26792 /* "DAS" */, 3, handle);
 
         if (FAILED())
         {
-            CHKOUT(_text + 29064 /* "DASOPS" */, 6);
+            CHKOUT(__text + 29064 /* "DASOPS" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -4408,12 +4408,12 @@ public unsafe partial class SpiceLib
         //
         // Get a logical unit for the file.
         //
-        ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), number);
+        ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), number);
 
         //
         // Fetch the system file format.
         //
-        ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
+        ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
 
         //
         // Prepare to write the file record.
@@ -4436,7 +4436,7 @@ public unsafe partial class SpiceLib
         //
         Assign(locifn, 60, locdas, 60);
 
-        ZZDASNFR(number, idword, 8, locifn, 60, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), Arg(&_i4, 0), format, 8);
+        ZZDASNFR(number, idword, 8, locifn, 60, Arg(&__i1, 0), Arg(&__i2, 0), Arg(&__i3, 0), Arg(&__i4, 0), format, 8);
 
         //
         // Check to see whether or not ZZDASNFR generated an error
@@ -4445,7 +4445,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            CHKOUT(_text + 29064 /* "DASOPS" */, 6);
+            CHKOUT(__text + 29064 /* "DASOPS" */, 6);
             *fthead = fthead_value;
             *pass1 = pass1_value;
             return;
@@ -4470,7 +4470,7 @@ public unsafe partial class SpiceLib
         // The free record pointer should point to the first record AFTER
         // the first directory.
         //
-        CLEARI(Arg(&_i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
+        CLEARI(Arg(&__i1, sumsiz), &ftsum[fthead_value * 14 - 14]);
 
         fthan[fthead_value - 1] = *handle;
         ftacc[fthead_value - 1] = write;
@@ -4482,7 +4482,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 29064 /* "DASOPS" */, 6);
+        CHKOUT(__text + 29064 /* "DASOPS" */, 6);
         *fthead = fthead_value;
         *pass1 = pass1_value;
         return;
@@ -4491,22 +4491,22 @@ public unsafe partial class SpiceLib
     // $Procedure DASLLC ( DAS, low-level close )
     public void DASLLC(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftlnk = (int*)(_state + 40000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftlnk = (int*)(__state + 40000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -5008,15 +5008,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 29400 /* "DASLLC" */, 6);
+        CHKIN(__text + 29400 /* "DASLLC" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -5059,12 +5059,12 @@ public unsafe partial class SpiceLib
                 // becomes the successor of this node (which may be NIL).
                 // Delete the handle from our handle set.
                 //
-                ZZDDHCLS(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0));
+                ZZDDHCLS(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0));
                 handle_value = *handle;
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 29400 /* "DASLLC" */, 6);
+                    CHKOUT(__text + 29400 /* "DASLLC" */, 6);
                     *fthead = fthead_value;
                     *findex = findex_value;
                     *found = found_value;
@@ -5088,7 +5088,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 29400 /* "DASLLC" */, 6);
+        CHKOUT(__text + 29400 /* "DASLLC" */, 6);
         *fthead = fthead_value;
         *findex = findex_value;
         *found = found_value;
@@ -5099,26 +5099,26 @@ public unsafe partial class SpiceLib
     // $Procedure DASHFS ( DAS, handle to file summary )
     public void DASHFS(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int llabas = 5;
         const int lrcbas = 8;
         const int lwdbas = 11;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftsum = (int*)(_state + 60000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* i = (int*)(_state + 402444);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftsum = (int*)(__state + 60000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* i = (int*)(__state + 402444);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -5642,7 +5642,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 29408 /* "DASHFS" */, 6);
+            CHKIN(__text + 29408 /* "DASHFS" */, 6);
         }
 
         //
@@ -5650,8 +5650,8 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -5692,13 +5692,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 29416 /* "There is no DAS file open with handle = #" */, 41);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
+            SETMSG(__text + 29416 /* "There is no DAS file open with handle = #" */, 41);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
+            SIGERR(__text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
         }
 
-        CHKOUT(_text + 29408 /* "DASHFS" */, 6);
+        CHKOUT(__text + 29408 /* "DASHFS" */, 6);
         *findex = findex_value;
         *i = i_value;
         *found = found_value;
@@ -5721,40 +5721,40 @@ public unsafe partial class SpiceLib
     // What DASUFS does, reached in its call scope.
     private void _DASUFS_core(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int write = 2;
         const int llabas = 5;
         const int lrcbas = 8;
         const int lwdbas = 11;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* ftsum = (int*)(_state + 60000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        byte* idword = _state + 380104;
-        byte* locdas = _state + 380112;
-        byte* locifn = _state + 380368;
-        byte* locfmt = _state + 380432;
-        byte* tail = _state + 380440;
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* i = (int*)(_state + 402444);
-        int* inqsta = (int*)(_state + 402448);
-        int* iostat = (int*)(_state + 402452);
-        int* loccch = (int*)(_state + 402480);
-        int* loccrc = (int*)(_state + 402484);
-        int* locrrc = (int*)(_state + 402488);
-        int* locrch = (int*)(_state + 402492);
-        int* number = (int*)(_state + 402508);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* ftsum = (int*)(__state + 60000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        byte* idword = __state + 380104;
+        byte* locdas = __state + 380112;
+        byte* locifn = __state + 380368;
+        byte* locfmt = __state + 380432;
+        byte* tail = __state + 380440;
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* i = (int*)(__state + 402444);
+        int* inqsta = (int*)(__state + 402448);
+        int* iostat = (int*)(__state + 402452);
+        int* loccch = (int*)(__state + 402480);
+        int* loccrc = (int*)(__state + 402484);
+        int* locrrc = (int*)(__state + 402488);
+        int* locrch = (int*)(__state + 402492);
+        int* number = (int*)(__state + 402508);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -6073,15 +6073,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 29488 /* "DASUFS" */, 6);
+        CHKIN(__text + 29488 /* "DASUFS" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -6110,12 +6110,12 @@ public unsafe partial class SpiceLib
             //
             // Obtain a logical unit for this file.
             //
-            ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), number);
+            ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), number);
             handle_value = *handle;
 
             if (FAILED())
             {
-                CHKOUT(_text + 29488 /* "DASUFS" */, 6);
+                CHKOUT(__text + 29488 /* "DASUFS" */, 6);
                 *findex = findex_value;
                 *i = i_value;
                 *iostat = iostat_value;
@@ -6131,12 +6131,12 @@ public unsafe partial class SpiceLib
             //
             if (ftacc[findex_value - 1] != write)
             {
-                SETMSG(_text + 29496 /* "DAS file not open for writing. Handle = #, file = '#'." */, 54);
-                ERRINT(_text + 992 /* "#" */, 1, handle);
+                SETMSG(__text + 29496 /* "DAS file not open for writing. Handle = #, file = '#'." */, 54);
+                ERRINT(__text + 992 /* "#" */, 1, handle);
                 handle_value = *handle;
-                ERRFNM(_text + 992 /* "#" */, 1, number);
-                SIGERR(_text + 29552 /* "SPICE(DASINVALIDACCESS)" */, 23);
-                CHKOUT(_text + 29488 /* "DASUFS" */, 6);
+                ERRFNM(__text + 992 /* "#" */, 1, number);
+                SIGERR(__text + 29552 /* "SPICE(DASINVALIDACCESS)" */, 23);
+                CHKOUT(__text + 29488 /* "DASUFS" */, 6);
                 *findex = findex_value;
                 *i = i_value;
                 *iostat = iostat_value;
@@ -6155,26 +6155,26 @@ public unsafe partial class SpiceLib
                 //
                 // Read the file record.
                 //
-                var _reader2 = _io.BeginUnformattedRead(ProgramUnits.DASFM.Value, *number, record: 1);
-                _reader2.Read(idword, 8, 1);
-                _reader2.Read(locifn, 60, 1);
-                _reader2.Read(locrrc, 4, 4);
-                _reader2.Read(locrch, 4, 4);
-                _reader2.Read(loccrc, 4, 4);
-                _reader2.Read(loccch, 4, 4);
-                _reader2.Read(locfmt, 8, 1);
-                _reader2.Read(tail, 932, 1);
-                iostat_value = _reader2.End();
+                var __reader2 = _io.BeginUnformattedRead(ProgramUnits.DASFM.Value, *number, record: 1);
+                __reader2.Read(idword, 8, 1);
+                __reader2.Read(locifn, 60, 1);
+                __reader2.Read(locrrc, 4, 4);
+                __reader2.Read(locrch, 4, 4);
+                __reader2.Read(loccrc, 4, 4);
+                __reader2.Read(loccch, 4, 4);
+                __reader2.Read(locfmt, 8, 1);
+                __reader2.Read(tail, 932, 1);
+                iostat_value = __reader2.End();
 
                 if (iostat_value != 0)
                 {
-                    SETMSG(_text + 29576 /* "Attempt to read file record failed. File was '#'.  Value of IOSTAT was '#'." */, 75);
-                    ERRFNM(_text + 992 /* "#" */, 1, number);
+                    SETMSG(__text + 29576 /* "Attempt to read file record failed. File was '#'.  Value of IOSTAT was '#'." */, 75);
+                    ERRFNM(__text + 992 /* "#" */, 1, number);
                     *iostat = iostat_value;
-                    ERRINT(_text + 992 /* "#" */, 1, iostat);
+                    ERRINT(__text + 992 /* "#" */, 1, iostat);
                     iostat_value = *iostat;
-                    SIGERR(_text + 29656 /* "SPICE(DASREADFAIL)" */, 18);
-                    CHKOUT(_text + 29488 /* "DASUFS" */, 6);
+                    SIGERR(__text + 29656 /* "SPICE(DASREADFAIL)" */, 18);
+                    CHKOUT(__text + 29488 /* "DASUFS" */, 6);
                     *findex = findex_value;
                     *i = i_value;
                     *iostat = iostat_value;
@@ -6183,16 +6183,16 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.DASFM.Value, *number, record: 1);
-                _writer3.Write(idword, 8, 1);
-                _writer3.Write(locifn, 60, 1);
-                _writer3.Write(nresvr, 4, 4);
-                _writer3.Write(nresvc, 4, 4);
-                _writer3.Write(ncomr, 4, 4);
-                _writer3.Write(ncomc, 4, 4);
-                _writer3.Write(locfmt, 8, 1);
-                _writer3.Write(tail, 932, 1);
-                iostat_value = _writer3.End();
+                var __writer3 = _io.BeginUnformattedWrite(ProgramUnits.DASFM.Value, *number, record: 1);
+                __writer3.Write(idword, 8, 1);
+                __writer3.Write(locifn, 60, 1);
+                __writer3.Write(nresvr, 4, 4);
+                __writer3.Write(nresvc, 4, 4);
+                __writer3.Write(ncomr, 4, 4);
+                __writer3.Write(ncomc, 4, 4);
+                __writer3.Write(locfmt, 8, 1);
+                __writer3.Write(tail, 932, 1);
+                iostat_value = __writer3.End();
 
                 if (iostat_value != 0)
                 {
@@ -6201,12 +6201,12 @@ public unsafe partial class SpiceLib
                     //
                     *inqsta = _io.InquireUnit(ProgramUnits.DASFM.Value, *number, name: locdas, nameLength: 255);
 
-                    ZZDDHCLS(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0));
+                    ZZDDHCLS(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0));
                     handle_value = *handle;
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 29488 /* "DASUFS" */, 6);
+                        CHKOUT(__text + 29488 /* "DASUFS" */, 6);
                         *findex = findex_value;
                         *i = i_value;
                         *iostat = iostat_value;
@@ -6215,13 +6215,13 @@ public unsafe partial class SpiceLib
                         return;
                     }
 
-                    SETMSG(_text + 29680 /* "Attempt to update file record failed. File was '#'.  Value of IOSTAT was '#'." */, 77);
-                    ERRCH(_text + 992 /* "#" */, 1, locdas, 255);
+                    SETMSG(__text + 29680 /* "Attempt to update file record failed. File was '#'.  Value of IOSTAT was '#'." */, 77);
+                    ERRCH(__text + 992 /* "#" */, 1, locdas, 255);
                     *iostat = iostat_value;
-                    ERRINT(_text + 992 /* "#" */, 1, iostat);
+                    ERRINT(__text + 992 /* "#" */, 1, iostat);
                     iostat_value = *iostat;
-                    SIGERR(_text + 29760 /* "SPICE(DASWRITEFAIL)" */, 19);
-                    CHKOUT(_text + 29488 /* "DASUFS" */, 6);
+                    SIGERR(__text + 29760 /* "SPICE(DASWRITEFAIL)" */, 19);
+                    CHKOUT(__text + 29488 /* "DASUFS" */, 6);
                     *findex = findex_value;
                     *i = i_value;
                     *iostat = iostat_value;
@@ -6249,11 +6249,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 21040 /* "There is no file open with handle = #" */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
+            SETMSG(__text + 21040 /* "There is no file open with handle = #" */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
-            CHKOUT(_text + 29488 /* "DASUFS" */, 6);
+            SIGERR(__text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
+            CHKOUT(__text + 29488 /* "DASUFS" */, 6);
             *findex = findex_value;
             *i = i_value;
             *iostat = iostat_value;
@@ -6262,7 +6262,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKOUT(_text + 29488 /* "DASUFS" */, 6);
+        CHKOUT(__text + 29488 /* "DASUFS" */, 6);
         *findex = findex_value;
         *i = i_value;
         *iostat = iostat_value;
@@ -6275,35 +6275,35 @@ public unsafe partial class SpiceLib
     private void _DASUFS_scoped(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
         // DASUFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASUFS_core(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure DASHLU ( DAS, handle to logical unit )
     public void DASHLU(int* handle, int* unit)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -6516,12 +6516,12 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            CHKIN(_text + 29784 /* "DASHLU" */, 6);
+            CHKIN(__text + 29784 /* "DASHLU" */, 6);
 
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
-            CHKOUT(_text + 29784 /* "DASHLU" */, 6);
+            CHKOUT(__text + 29784 /* "DASHLU" */, 6);
 
             pass1_value = 0;
         }
@@ -6551,17 +6551,17 @@ public unsafe partial class SpiceLib
             // For backward compatibility, the logical unit must be
             // locked to the file.
             //
-            ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 1), unit);
+            ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 1), unit);
             handle_value = *handle;
         }
         else
         {
-            CHKIN(_text + 29784 /* "DASHLU" */, 6);
-            SETMSG(_text + 21040 /* "There is no file open with handle = #" */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
+            CHKIN(__text + 29784 /* "DASHLU" */, 6);
+            SETMSG(__text + 21040 /* "There is no file open with handle = #" */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
-            CHKOUT(_text + 29784 /* "DASHLU" */, 6);
+            SIGERR(__text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
+            CHKOUT(__text + 29784 /* "DASHLU" */, 6);
         }
 
         *findex = findex_value;
@@ -6573,18 +6573,18 @@ public unsafe partial class SpiceLib
     // $Procedure DASLUH ( DAS, logical unit to handle )
     public void DASLUH(int* unit, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* pool = (int*)(_state + 340000);
-        int* fhlist = (int*)(_state + 382416);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* pool = (int*)(__state + 340000);
+        int* fhlist = (int*)(__state + 382416);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
 
@@ -6773,15 +6773,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 29792 /* "DASLUH" */, 6);
+        CHKIN(__text + 29792 /* "DASLUH" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -6793,12 +6793,12 @@ public unsafe partial class SpiceLib
 
         if (!(*found != 0))
         {
-            SETMSG(_text + 29800 /* "There is no DAS file open with unit = #" */, 39);
-            ERRINT(_text + 992 /* "#" */, 1, unit);
-            SIGERR(_text + 29840 /* "SPICE(DASNOSUCHUNIT)" */, 20);
+            SETMSG(__text + 29800 /* "There is no DAS file open with unit = #" */, 39);
+            ERRINT(__text + 992 /* "#" */, 1, unit);
+            SIGERR(__text + 29840 /* "SPICE(DASNOSUCHUNIT)" */, 20);
         }
 
-        CHKOUT(_text + 29792 /* "DASLUH" */, 6);
+        CHKOUT(__text + 29792 /* "DASLUH" */, 6);
         *pass1 = pass1_value;
         return;
     }
@@ -6806,22 +6806,22 @@ public unsafe partial class SpiceLib
     // $Procedure DASHFN ( DAS, handle to file name )
     public void DASHFN(int* handle, byte* fname, int fname_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* number = (int*)(_state + 402508);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* number = (int*)(__state + 402508);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -7080,7 +7080,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 29864 /* "DASHFN" */, 6);
+            CHKIN(__text + 29864 /* "DASHFN" */, 6);
         }
 
         //
@@ -7088,8 +7088,8 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -7115,20 +7115,20 @@ public unsafe partial class SpiceLib
 
         if (found_value != 0)
         {
-            ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), number);
+            ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), number);
             handle_value = *handle;
 
             _io.Require(_io.InquireUnit(ProgramUnits.DASFM.Value, *number, name: fname, nameLength: fname_len));
         }
         else
         {
-            SETMSG(_text + 29416 /* "There is no DAS file open with handle = #" */, 41);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
+            SETMSG(__text + 29416 /* "There is no DAS file open with handle = #" */, 41);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
+            SIGERR(__text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
         }
 
-        CHKOUT(_text + 29864 /* "DASHFN" */, 6);
+        CHKOUT(__text + 29864 /* "DASHFN" */, 6);
         *findex = findex_value;
         *found = found_value;
         *pass1 = pass1_value;
@@ -7138,18 +7138,18 @@ public unsafe partial class SpiceLib
     // $Procedure DASFNH ( DAS, file name to handle )
     public void DASFNH(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* pool = (int*)(_state + 340000);
-        int* fhlist = (int*)(_state + 382416);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* pool = (int*)(__state + 340000);
+        int* fhlist = (int*)(__state + 382416);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
 
@@ -7339,15 +7339,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 29872 /* "DASFNH" */, 6);
+        CHKIN(__text + 29872 /* "DASFNH" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -7356,12 +7356,12 @@ public unsafe partial class SpiceLib
 
         if (!(*found != 0))
         {
-            SETMSG(_text + 29880 /* "There is no DAS file in the table with file name = '#'" */, 54);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 29936 /* "SPICE(DASNOSUCHFILE)" */, 20);
+            SETMSG(__text + 29880 /* "There is no DAS file in the table with file name = '#'" */, 54);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 29936 /* "SPICE(DASNOSUCHFILE)" */, 20);
         }
 
-        CHKOUT(_text + 29872 /* "DASFNH" */, 6);
+        CHKOUT(__text + 29872 /* "DASFNH" */, 6);
         *pass1 = pass1_value;
         return;
     }
@@ -7369,17 +7369,17 @@ public unsafe partial class SpiceLib
     // $Procedure DASHOF ( DAS, handles of open files )
     public void DASHOF(int* fhset)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* pool = (int*)(_state + 340000);
-        int* fhlist = (int*)(_state + 382416);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* pool = (int*)(__state + 340000);
+        int* fhlist = (int*)(__state + 382416);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
 
@@ -7563,7 +7563,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 29960 /* "DASHOF" */, 6);
+            CHKIN(__text + 29960 /* "DASHOF" */, 6);
         }
 
         //
@@ -7571,8 +7571,8 @@ public unsafe partial class SpiceLib
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -7582,7 +7582,7 @@ public unsafe partial class SpiceLib
         //
         COPYI(fhlist, fhset);
 
-        CHKOUT(_text + 29960 /* "DASHOF" */, 6);
+        CHKOUT(__text + 29960 /* "DASHOF" */, 6);
         *pass1 = pass1_value;
         return;
     }
@@ -7590,25 +7590,25 @@ public unsafe partial class SpiceLib
     // $Procedure DASSIH ( DAS, signal invalid handles )
     public void DASSIH(int* handle, byte* access, int access_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int write = 2;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        byte* acc = _state + 380080;
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* number = (int*)(_state + 402508);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        byte* acc = __state + 380080;
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* number = (int*)(__state + 402508);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int findex_value = *findex;
         int found_value = *found;
@@ -7850,15 +7850,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 29968 /* "DASSIH" */, 6);
+        CHKIN(__text + 29968 /* "DASSIH" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -7872,12 +7872,12 @@ public unsafe partial class SpiceLib
         //
         // Make sure we recognize the access type specified by the caller.
         //
-        if ((!IsEqual(acc, 10, _text + 6952 /* "READ" */, 4)) && (!IsEqual(acc, 10, _text + 6944 /* "WRITE" */, 5)))
+        if ((!IsEqual(acc, 10, __text + 6952 /* "READ" */, 4)) && (!IsEqual(acc, 10, __text + 6944 /* "WRITE" */, 5)))
         {
-            SETMSG(_text + 21216 /* "Unrecognized access type.  Type was #. " */, 39);
-            ERRCH(_text + 992 /* "#" */, 1, access, access_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 29968 /* "DASSIH" */, 6);
+            SETMSG(__text + 21216 /* "Unrecognized access type.  Type was #. " */, 39);
+            ERRCH(__text + 992 /* "#" */, 1, access, access_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 29968 /* "DASSIH" */, 6);
             *findex = findex_value;
             *found = found_value;
             *pass1 = pass1_value;
@@ -7890,10 +7890,10 @@ public unsafe partial class SpiceLib
         //
         if (!ELEMI(handle, fhlist))
         {
-            SETMSG(_text + 29976 /* "Handle # is not attached to an open DAS file." */, 45);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
-            CHKOUT(_text + 29968 /* "DASSIH" */, 6);
+            SETMSG(__text + 29976 /* "Handle # is not attached to an open DAS file." */, 45);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 29464 /* "SPICE(DASNOSUCHHANDLE)" */, 22);
+            CHKOUT(__text + 29968 /* "DASSIH" */, 6);
             *findex = findex_value;
             *found = found_value;
             *pass1 = pass1_value;
@@ -7926,19 +7926,19 @@ public unsafe partial class SpiceLib
             // for this file.
             //
 
-            if ((IsEqual(acc, 10, _text + 6944 /* "WRITE" */, 5)) && (ftacc[findex_value - 1] != write))
+            if ((IsEqual(acc, 10, __text + 6944 /* "WRITE" */, 5)) && (ftacc[findex_value - 1] != write))
             {
                 //
                 // If the access type is 'WRITE', the DAS file must be open
                 // for writing.
                 //
-                ZZDDHHLU(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), number);
+                ZZDDHHLU(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), number);
 
-                SETMSG(_text + 29496 /* "DAS file not open for writing. Handle = #, file = '#'." */, 54);
-                ERRINT(_text + 992 /* "#" */, 1, handle);
-                ERRFNM(_text + 992 /* "#" */, 1, number);
-                SIGERR(_text + 29552 /* "SPICE(DASINVALIDACCESS)" */, 23);
-                CHKOUT(_text + 29968 /* "DASSIH" */, 6);
+                SETMSG(__text + 29496 /* "DAS file not open for writing. Handle = #, file = '#'." */, 54);
+                ERRINT(__text + 992 /* "#" */, 1, handle);
+                ERRFNM(__text + 992 /* "#" */, 1, number);
+                SIGERR(__text + 29552 /* "SPICE(DASINVALIDACCESS)" */, 23);
+                CHKOUT(__text + 29968 /* "DASSIH" */, 6);
                 *findex = findex_value;
                 *found = found_value;
                 *pass1 = pass1_value;
@@ -7949,7 +7949,7 @@ public unsafe partial class SpiceLib
         //
         // The DAS file's handle is o.k.
         //
-        CHKOUT(_text + 29968 /* "DASSIH" */, 6);
+        CHKOUT(__text + 29968 /* "DASSIH" */, 6);
         *findex = findex_value;
         *found = found_value;
         *pass1 = pass1_value;
@@ -7959,23 +7959,23 @@ public unsafe partial class SpiceLib
     // $Procedure DASHAM ( DAS, handle to access method )
     public void DASHAM(int* handle, byte* access, int access_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int read = 1;
-        byte* _state = _state_DASFM;
-        if (_state == null)
+        byte* __state = _state_DASFM;
+        if (__state == null)
         {
-            _state = _load_DASFM();
+            __state = _load_DASFM();
         }
-        int* fthan = (int*)(_state + 0);
-        int* ftacc = (int*)(_state + 20000);
-        int* pool = (int*)(_state + 340000);
-        int* fthead = (int*)(_state + 380048);
-        int* fhlist = (int*)(_state + 382416);
-        int* findex = (int*)(_state + 402440);
-        int* found = (int*)(_state + 402544);
-        int* pass1 = (int*)(_state + 402548);
-        int _i1 = 0;
+        int* fthan = (int*)(__state + 0);
+        int* ftacc = (int*)(__state + 20000);
+        int* pool = (int*)(__state + 340000);
+        int* fthead = (int*)(__state + 380048);
+        int* fhlist = (int*)(__state + 382416);
+        int* findex = (int*)(__state + 402440);
+        int* found = (int*)(__state + 402544);
+        int* pass1 = (int*)(__state + 402548);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -8177,15 +8177,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 30024 /* "DASHAM" */, 6);
+        CHKIN(__text + 30024 /* "DASHAM" */, 6);
 
         //
         // Initialize the file table pool and handle list, if necessary.
         //
         if (pass1_value != 0)
         {
-            LNKINI(Arg(&_i1, ftsize), pool);
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            LNKINI(Arg(&__i1, ftsize), pool);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
 
             pass1_value = 0;
         }
@@ -8212,11 +8212,11 @@ public unsafe partial class SpiceLib
 
         if (!(found_value != 0))
         {
-            SETMSG(_text + 30032 /* "The handle # does not designate a known DAS file " */, 49);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
+            SETMSG(__text + 30032 /* "The handle # does not designate a known DAS file " */, 49);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
             handle_value = *handle;
-            SIGERR(_text + 30088 /* "SPICE(INVALIDHANDLE)" */, 20);
-            CHKOUT(_text + 30024 /* "DASHAM" */, 6);
+            SIGERR(__text + 30088 /* "SPICE(INVALIDHANDLE)" */, 20);
+            CHKOUT(__text + 30024 /* "DASHAM" */, 6);
             *findex = findex_value;
             *found = found_value;
             *pass1 = pass1_value;
@@ -8229,14 +8229,14 @@ public unsafe partial class SpiceLib
         //
         if (ftacc[findex_value - 1] == read)
         {
-            Assign(access, access_len, _text + 6952 /* "READ" */, 4);
+            Assign(access, access_len, __text + 6952 /* "READ" */, 4);
         }
         else
         {
-            Assign(access, access_len, _text + 6944 /* "WRITE" */, 5);
+            Assign(access, access_len, __text + 6944 /* "WRITE" */, 5);
         }
 
-        CHKOUT(_text + 30024 /* "DASHAM" */, 6);
+        CHKOUT(__text + 30024 /* "DASHAM" */, 6);
         *findex = findex_value;
         *found = found_value;
         *pass1 = pass1_value;

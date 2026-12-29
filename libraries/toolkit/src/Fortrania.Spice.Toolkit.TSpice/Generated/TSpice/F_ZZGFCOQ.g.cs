@@ -33,59 +33,59 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFCOQ()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(4056);
-        byte* corr = _state + 200;
-        byte* eframe = _state + 2768;
-        byte* sysnms = _state + 3048;
-        byte* crdnms = _state + 2000;
-        byte* vcdefs = _state + 3608;
-        Assign(corr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 200, 200, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 400, 200, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 600, 200, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 800, 200, _text + 215432 /* " cn + s" */, 7);
-        Assign(corr + 1000, 200, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 1200, 200, _text + 215440 /* "XLT + S" */, 7);
-        Assign(corr + 1400, 200, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 1600, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(eframe, 32, _text /* "J2000" */, 5);
-        Assign(eframe + 32, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(eframe + 64, 32, _text + 456 /* "ECLIPJ2000" */, 10);
-        Assign(eframe + 96, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(sysnms, 32, _text + 217800 /* "RECTANGULAR" */, 11);
-        Assign(sysnms + 32, 32, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(sysnms + 64, 32, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(sysnms + 96, 32, _text + 221232 /* "SPHERICAL" */, 9);
-        Assign(sysnms + 128, 32, _text + 466592 /* "CYLINDRICAL" */, 11);
-        Assign(sysnms + 160, 32, _text + 226920 /* "GEODETIC" */, 8);
-        Assign(sysnms + 192, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14);
-        Assign(crdnms, 32, _text + 102184 /* "X" */, 1);
-        Assign(crdnms + 32, 32, _text + 145664 /* "Y" */, 1);
-        Assign(crdnms + 64, 32, _text + 102152 /* "Z" */, 1);
-        Assign(crdnms + 96, 32, _text + 102360 /* "RADIUS" */, 6);
-        Assign(crdnms + 128, 32, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 160, 32, _text + 159352 /* "LATITUDE" */, 8);
-        Assign(crdnms + 192, 32, _text + 3424 /* "RANGE" */, 5);
-        Assign(crdnms + 224, 32, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(crdnms + 256, 32, _text + 512528 /* "DECLINATION" */, 11);
-        Assign(crdnms + 288, 32, _text + 102360 /* "RADIUS" */, 6);
-        Assign(crdnms + 320, 32, _text + 221248 /* "COLATITUDE" */, 10);
-        Assign(crdnms + 352, 32, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 384, 32, _text + 102360 /* "RADIUS" */, 6);
-        Assign(crdnms + 416, 32, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 448, 32, _text + 102152 /* "Z" */, 1);
-        Assign(crdnms + 480, 32, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 512, 32, _text + 159352 /* "LATITUDE" */, 8);
-        Assign(crdnms + 544, 32, _text + 226960 /* "ALTITUDE" */, 8);
-        Assign(crdnms + 576, 32, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 608, 32, _text + 159352 /* "LATITUDE" */, 8);
-        Assign(crdnms + 640, 32, _text + 226960 /* "ALTITUDE" */, 8);
-        Assign(vcdefs, 32, _text + 173832 /* "POSITION" */, 8);
-        Assign(vcdefs + 32, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
-        Assign(vcdefs + 64, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
-        _state_F_ZZGFCOQ = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(4056);
+        byte* corr = __state + 200;
+        byte* eframe = __state + 2768;
+        byte* sysnms = __state + 3048;
+        byte* crdnms = __state + 2000;
+        byte* vcdefs = __state + 3608;
+        Assign(corr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 200, 200, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 400, 200, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 600, 200, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 800, 200, __text + 215432 /* " cn + s" */, 7);
+        Assign(corr + 1000, 200, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 1200, 200, __text + 215440 /* "XLT + S" */, 7);
+        Assign(corr + 1400, 200, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 1600, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(eframe, 32, __text /* "J2000" */, 5);
+        Assign(eframe + 32, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(eframe + 64, 32, __text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(eframe + 96, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(sysnms, 32, __text + 217800 /* "RECTANGULAR" */, 11);
+        Assign(sysnms + 32, 32, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(sysnms + 64, 32, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(sysnms + 96, 32, __text + 221232 /* "SPHERICAL" */, 9);
+        Assign(sysnms + 128, 32, __text + 466592 /* "CYLINDRICAL" */, 11);
+        Assign(sysnms + 160, 32, __text + 226920 /* "GEODETIC" */, 8);
+        Assign(sysnms + 192, 32, __text + 174600 /* "PLANETOGRAPHIC" */, 14);
+        Assign(crdnms, 32, __text + 102184 /* "X" */, 1);
+        Assign(crdnms + 32, 32, __text + 145664 /* "Y" */, 1);
+        Assign(crdnms + 64, 32, __text + 102152 /* "Z" */, 1);
+        Assign(crdnms + 96, 32, __text + 102360 /* "RADIUS" */, 6);
+        Assign(crdnms + 128, 32, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 160, 32, __text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdnms + 192, 32, __text + 3424 /* "RANGE" */, 5);
+        Assign(crdnms + 224, 32, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(crdnms + 256, 32, __text + 512528 /* "DECLINATION" */, 11);
+        Assign(crdnms + 288, 32, __text + 102360 /* "RADIUS" */, 6);
+        Assign(crdnms + 320, 32, __text + 221248 /* "COLATITUDE" */, 10);
+        Assign(crdnms + 352, 32, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 384, 32, __text + 102360 /* "RADIUS" */, 6);
+        Assign(crdnms + 416, 32, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 448, 32, __text + 102152 /* "Z" */, 1);
+        Assign(crdnms + 480, 32, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 512, 32, __text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdnms + 544, 32, __text + 226960 /* "ALTITUDE" */, 8);
+        Assign(crdnms + 576, 32, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 608, 32, __text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdnms + 640, 32, __text + 226960 /* "ALTITUDE" */, 8);
+        Assign(vcdefs, 32, __text + 173832 /* "POSITION" */, 8);
+        Assign(vcdefs + 32, 32, __text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vcdefs + 64, 32, __text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        _state_F_ZZGFCOQ = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZGFCOQ ( Test GF coordinate quantity computation )
@@ -271,76 +271,76 @@ public unsafe partial class TSpiceMain
         // Vector definition methods:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nvdef = 3;
         const int ncorr = 9;
         const int nsys = 7;
         const int nsamp = 10;
         const double tight = 1E-16;
-        byte* _state = _state_F_ZZGFCOQ;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFCOQ;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFCOQ();
+            __state = _load_F_ZZGFCOQ();
         }
-        byte* abcorr = _state + 0;
-        byte* corr = _state + 200;
-        byte* crdnms = _state + 2000;
-        byte* crdnam = _state + 2672;
-        byte* crdsys = _state + 2704;
-        byte* dref = _state + 2736;
-        byte* eframe = _state + 2768;
-        byte* method = _state + 2896;
-        byte* obsrvr = _state + 2976;
-        byte* @ref = _state + 3016;
-        byte* sysnms = _state + 3048;
-        byte* target = _state + 3272;
-        byte* timstr = _state + 3312;
-        byte* title = _state + 3368;
-        byte* refctr = _state + 3568;
-        byte* vcdefs = _state + 3608;
-        byte* vecdef = _state + 3704;
-        double* delta = (double*)(_state + 3736);
-        double* dvec = (double*)(_state + 3744);
-        double* et = (double*)(_state + 3768);
-        double* et0 = (double*)(_state + 3776);
-        double* f = (double*)(_state + 3784);
-        double* lt = (double*)(_state + 3792);
-        double* negvec = (double*)(_state + 3800);
-        double* radii = (double*)(_state + 3824);
-        double* re = (double*)(_state + 3848);
-        double* srfvec = (double*)(_state + 3856);
-        double* trgepc = (double*)(_state + 3880);
-        double* value = (double*)(_state + 3888);
-        double* xcoord = (double*)(_state + 3896);
-        double* xpos = (double*)(_state + 3920);
-        int* ci = (int*)(_state + 3944);
-        int* ctrid = (int*)(_state + 3948);
-        int* dctr = (int*)(_state + 3952);
-        int* fi = (int*)(_state + 3956);
-        int* frclid = (int*)(_state + 3960);
-        int* frclss = (int*)(_state + 3964);
-        int* frcode = (int*)(_state + 3968);
-        int* fxcid = (int*)(_state + 3972);
-        int* fxclid = (int*)(_state + 3976);
-        int* fxclss = (int*)(_state + 3980);
-        int* fxcode = (int*)(_state + 3984);
-        int* handle = (int*)(_state + 3988);
-        int* n = (int*)(_state + 3992);
-        int* nc = (int*)(_state + 3996);
-        int* nd = (int*)(_state + 4000);
-        int* nf = (int*)(_state + 4004);
-        int* ns = (int*)(_state + 4008);
-        int* obsid = (int*)(_state + 4012);
-        int* si = (int*)(_state + 4016);
-        int* trgid = (int*)(_state + 4020);
-        int* attblk = (int*)(_state + 4024);
-        int* fnd = (int*)(_state + 4048);
-        int* found = (int*)(_state + 4052);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* corr = __state + 200;
+        byte* crdnms = __state + 2000;
+        byte* crdnam = __state + 2672;
+        byte* crdsys = __state + 2704;
+        byte* dref = __state + 2736;
+        byte* eframe = __state + 2768;
+        byte* method = __state + 2896;
+        byte* obsrvr = __state + 2976;
+        byte* @ref = __state + 3016;
+        byte* sysnms = __state + 3048;
+        byte* target = __state + 3272;
+        byte* timstr = __state + 3312;
+        byte* title = __state + 3368;
+        byte* refctr = __state + 3568;
+        byte* vcdefs = __state + 3608;
+        byte* vecdef = __state + 3704;
+        double* delta = (double*)(__state + 3736);
+        double* dvec = (double*)(__state + 3744);
+        double* et = (double*)(__state + 3768);
+        double* et0 = (double*)(__state + 3776);
+        double* f = (double*)(__state + 3784);
+        double* lt = (double*)(__state + 3792);
+        double* negvec = (double*)(__state + 3800);
+        double* radii = (double*)(__state + 3824);
+        double* re = (double*)(__state + 3848);
+        double* srfvec = (double*)(__state + 3856);
+        double* trgepc = (double*)(__state + 3880);
+        double* value = (double*)(__state + 3888);
+        double* xcoord = (double*)(__state + 3896);
+        double* xpos = (double*)(__state + 3920);
+        int* ci = (int*)(__state + 3944);
+        int* ctrid = (int*)(__state + 3948);
+        int* dctr = (int*)(__state + 3952);
+        int* fi = (int*)(__state + 3956);
+        int* frclid = (int*)(__state + 3960);
+        int* frclss = (int*)(__state + 3964);
+        int* frcode = (int*)(__state + 3968);
+        int* fxcid = (int*)(__state + 3972);
+        int* fxclid = (int*)(__state + 3976);
+        int* fxclss = (int*)(__state + 3980);
+        int* fxcode = (int*)(__state + 3984);
+        int* handle = (int*)(__state + 3988);
+        int* n = (int*)(__state + 3992);
+        int* nc = (int*)(__state + 3996);
+        int* nd = (int*)(__state + 4000);
+        int* nf = (int*)(__state + 4004);
+        int* ns = (int*)(__state + 4008);
+        int* obsid = (int*)(__state + 4012);
+        int* si = (int*)(__state + 4016);
+        int* trgid = (int*)(__state + 4020);
+        int* attblk = (int*)(__state + 4024);
+        int* fnd = (int*)(__state + 4048);
+        int* found = (int*)(__state + 4052);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double et0_value = *et0;
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TOPEN(_text + 512544 /* "F_ZZGFCOQ" */, 9);
+        _TestUtil.TOPEN(__text + 512544 /* "F_ZZGFCOQ" */, 9);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -381,7 +381,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -402,7 +402,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -415,12 +415,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 512560 /* PCK = "zzgfssob.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 512560 /* PCK = "zzgfssob.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 512576 /* SPK = "zzgfssob.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 512576 /* SPK = "zzgfssob.bsp" */, 12, Arg(&__i1, 1), handle);
         *delta = delta_value;
         *re = re_value;
         *fi = fi_value;
@@ -428,7 +428,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -463,7 +463,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512592 /* "Bad coordinate system" */, 21);
+        _TestUtil.TCASE(__text + 512592 /* "Bad coordinate system" */, 21);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -473,20 +473,20 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(abcorr, 200, _text + 141664 /* "CN+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 200, __text + 141664 /* "CN+S" */, 4);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, @ref, 32);
         *dctr = 399;
-        Assign(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdsys, 32, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(crdnam, 32, __text + 159352 /* "LATITUDE" */, 8);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
-        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
         _SpiceLib.STR2ET(timstr, 50, et);
         *delta = delta_value;
@@ -496,7 +496,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -506,7 +506,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
         *delta = delta_value;
         *re = re_value;
         *fi = fi_value;
@@ -514,7 +514,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -531,8 +531,8 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODN2C(obsrvr, 36, obsid, found);
 
         *ctrid = 399;
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(crdsys, 32, _text + 512632 /* "GAUSSIAN" */, 8);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+        Assign(crdsys, 32, __text + 512632 /* "GAUSSIAN" */, 8);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -545,7 +545,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -555,7 +555,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(crdsys, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11);
+        Assign(crdsys, 32, __text + 221776 /* LATSYS = "LATITUDINAL" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
@@ -567,7 +567,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512648 /* "Bad coordinate name" */, 19);
+        _TestUtil.TCASE(__text + 512648 /* "Bad coordinate name" */, 19);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -578,9 +578,9 @@ public unsafe partial class TSpiceMain
         si_value = *si;
 
         *ctrid = 399;
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(crdsys, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11);
-        Assign(crdnam, 32, _text + 512672 /* "latitude" */, 8);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+        Assign(crdsys, 32, __text + 221776 /* LATSYS = "LATITUDINAL" */, 11);
+        Assign(crdnam, 32, __text + 512672 /* "latitude" */, 8);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -593,7 +593,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(crdnam, 32, _text + 159352 /* LATCRD = "LATITUDE" */, 8);
+        Assign(crdnam, 32, __text + 159352 /* LATCRD = "LATITUDE" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
@@ -615,7 +615,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512688 /* "Bad vector definition" */, 21);
+        _TestUtil.TCASE(__text + 512688 /* "Bad vector definition" */, 21);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -626,8 +626,8 @@ public unsafe partial class TSpiceMain
         si_value = *si;
 
         *ctrid = 399;
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(vecdef, 32, _text + 512712 /* "velocity" */, 8);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+        Assign(vecdef, 32, __text + 512712 /* "velocity" */, 8);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -650,7 +650,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
 
         //
         // --- Case: ------------------------------------------------------
@@ -662,7 +662,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512728 /* "Bad aberration correction" */, 25);
+        _TestUtil.TCASE(__text + 512728 /* "Bad aberration correction" */, 25);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -673,7 +673,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
 
         *ctrid = 399;
-        Assign(abcorr, 200, _text + 512760 /* "None." */, 5);
+        Assign(abcorr, 200, __text + 512760 /* "None." */, 5);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -686,7 +686,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -706,7 +706,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512768 /* "Bad computation method" */, 22);
+        _TestUtil.TCASE(__text + 512768 /* "Bad computation method" */, 22);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -716,8 +716,8 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 487040 /* "Near point" */, 10);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -730,7 +730,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -750,7 +750,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 179992 /* "No target orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 179992 /* "No target orientation data available" */, 36);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -760,8 +760,8 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(@ref, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(method, 80, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(@ref, 32, __text + 179304 /* "ITRF93" */, 6);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -774,7 +774,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512792 /* "Reference frame not centered on target" */, 38);
+        _TestUtil.TCASE(__text + 512792 /* "Reference frame not centered on target" */, 38);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -804,11 +804,11 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
-        Assign(method, 80, _text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
-        Assign(target, 36, _text + 136856 /* "Mars" */, 4);
+        Assign(vecdef, 32, __text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
+        Assign(method, 80, __text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
+        Assign(target, 36, __text + 136856 /* "Mars" */, 4);
         *trgid = 499;
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -841,7 +841,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 180032 /* "No target ephemeris data available" */, 34);
+        _TestUtil.TCASE(__text + 180032 /* "No target ephemeris data available" */, 34);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -851,9 +851,9 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(target, 36, _text + 179256 /* "GASPRA" */, 6);
+        Assign(target, 36, __text + 179256 /* "GASPRA" */, 6);
         *trgid = 9511010;
-        Assign(@ref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
+        Assign(@ref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -866,7 +866,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -886,7 +886,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 179208 /* "No observer ephemeris data available" */, 36);
+        _TestUtil.TCASE(__text + 179208 /* "No observer ephemeris data available" */, 36);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -896,11 +896,11 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *trgid = 301;
-        Assign(obsrvr, 36, _text + 179256 /* "GASPRA" */, 6);
+        Assign(obsrvr, 36, __text + 179256 /* "GASPRA" */, 6);
         *obsid = 9511010;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -913,7 +913,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -933,7 +933,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512832 /* "No DREF ephemeris data available" */, 32);
+        _TestUtil.TCASE(__text + 512832 /* "No DREF ephemeris data available" */, 32);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -943,9 +943,9 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(dref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
+        Assign(dref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
         *dctr = 9511010;
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -958,7 +958,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -978,7 +978,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512872 /* "No DREF orientation data available" */, 34);
+        _TestUtil.TCASE(__text + 512872 /* "No DREF orientation data available" */, 34);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -988,17 +988,17 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
         *trgid = 399;
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
         *obsid = 301;
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         *ctrid = 399;
-        Assign(dref, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(dref, 32, __text + 179304 /* "ITRF93" */, 6);
         *dctr = 399;
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
         *re = re_value;
         _SpiceLib.ZZGFCOQ(vecdef, 32, method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, dref, 32, dvec, crdsys, 32, ctrid, re, f, crdnam, 32, value, found);
@@ -1011,7 +1011,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -1037,17 +1037,17 @@ public unsafe partial class TSpiceMain
         {
             Assign(vecdef, 32, vcdefs + (nd_value - 1) * 32, 32);
 
-            if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+            if (IsEqual(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
             {
-                Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
+                Assign(method, 80, __text + 218264 /* "Ellipsoid" */, 9);
             }
-            else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
+            else if (IsEqual(vecdef, 32, __text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
             {
-                Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
+                Assign(method, 80, __text + 231944 /* "Near point: ellipsoid" */, 21);
             }
             else
             {
-                Assign(method, 80, _text + 1072 /* " " */, 1);
+                Assign(method, 80, __text + 1072 /* " " */, 1);
             }
 
             for (nc_value = 1; nc_value <= ncorr; nc_value += 1)
@@ -1062,7 +1062,7 @@ public unsafe partial class TSpiceMain
                 *nd = nd_value;
                 *nf = nf_value;
                 *si = si_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 et0_value = *et0;
                 re_value = *re;
@@ -1079,7 +1079,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Loop over the set of sample times.
                     //
-                    Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
+                    Assign(timstr, 50, __text + 512616 /* "2008 MAY 1" */, 10);
 
                     _SpiceLib.STR2ET(timstr, 50, et0);
                     et0_value = *et0;
@@ -1090,7 +1090,7 @@ public unsafe partial class TSpiceMain
                     *nd = nd_value;
                     *nf = nf_value;
                     *si = si_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     et0_value = *et0;
                     re_value = *re;
@@ -1104,7 +1104,7 @@ public unsafe partial class TSpiceMain
 
                     for (*ns = 1; *ns <= nsamp; *ns += 1)
                     {
-                        if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
+                        if (IsEqual(vecdef, 32, __text + 173832 /* POSDEF = "POSITION" */, 8))
                         {
                             //
                             // For vectors defined by positions, we don't
@@ -1116,27 +1116,27 @@ public unsafe partial class TSpiceMain
 
                             if (fi_value == 1)
                             {
-                                Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-                                Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-                                Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+                                Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+                                Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+                                Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
                             }
                             else if (fi_value == 2)
                             {
-                                Assign(target, 36, _text + 11184 /* "JUPITER" */, 7);
-                                Assign(obsrvr, 36, _text + 181816 /* "IO" */, 2);
-                                Assign(@ref, 32, _text + 136560 /* "IAU_JUPITER" */, 11);
+                                Assign(target, 36, __text + 11184 /* "JUPITER" */, 7);
+                                Assign(obsrvr, 36, __text + 181816 /* "IO" */, 2);
+                                Assign(@ref, 32, __text + 136560 /* "IAU_JUPITER" */, 11);
                             }
                             else if (fi_value == 3)
                             {
-                                Assign(target, 36, _text + 11184 /* "JUPITER" */, 7);
-                                Assign(obsrvr, 36, _text + 181816 /* "IO" */, 2);
-                                Assign(@ref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+                                Assign(target, 36, __text + 11184 /* "JUPITER" */, 7);
+                                Assign(obsrvr, 36, __text + 181816 /* "IO" */, 2);
+                                Assign(@ref, 32, __text + 126888 /* "IAU_MARS" */, 8);
                             }
                             else if (fi_value == 4)
                             {
-                                Assign(target, 36, _text + 11184 /* "JUPITER" */, 7);
-                                Assign(obsrvr, 36, _text + 181816 /* "IO" */, 2);
-                                Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+                                Assign(target, 36, __text + 11184 /* "JUPITER" */, 7);
+                                Assign(obsrvr, 36, __text + 181816 /* "IO" */, 2);
+                                Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
                             }
                         }
                         else
@@ -1146,15 +1146,15 @@ public unsafe partial class TSpiceMain
                             //
                             if (_SpiceLib.ODD(ns))
                             {
-                                Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-                                Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-                                Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+                                Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+                                Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+                                Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
                             }
                             else
                             {
-                                Assign(target, 36, _text + 11184 /* "JUPITER" */, 7);
-                                Assign(obsrvr, 36, _text + 181816 /* "IO" */, 2);
-                                Assign(@ref, 32, _text + 136560 /* "IAU_JUPITER" */, 11);
+                                Assign(target, 36, __text + 11184 /* "JUPITER" */, 7);
+                                Assign(obsrvr, 36, __text + 181816 /* "IO" */, 2);
+                                Assign(@ref, 32, __text + 136560 /* "IAU_JUPITER" */, 11);
                             }
                         }
 
@@ -1167,7 +1167,7 @@ public unsafe partial class TSpiceMain
                         *nd = nd_value;
                         *nf = nf_value;
                         *si = si_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         et0_value = *et0;
                         re_value = *re;
@@ -1185,7 +1185,7 @@ public unsafe partial class TSpiceMain
                         *nd = nd_value;
                         *nf = nf_value;
                         *si = si_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         et0_value = *et0;
                         re_value = *re;
@@ -1195,7 +1195,7 @@ public unsafe partial class TSpiceMain
                         nf_value = *nf;
                         si_value = *si;
 
-                        _SpiceLib.BODVRD(refctr, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
+                        _SpiceLib.BODVRD(refctr, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
                         *delta = delta_value;
                         *re = re_value;
                         *fi = fi_value;
@@ -1203,7 +1203,7 @@ public unsafe partial class TSpiceMain
                         *nd = nd_value;
                         *nf = nf_value;
                         *si = si_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         et0_value = *et0;
                         re_value = *re;
@@ -1226,7 +1226,7 @@ public unsafe partial class TSpiceMain
                         *nd = nd_value;
                         *nf = nf_value;
                         *si = si_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         delta_value = *delta;
                         et0_value = *et0;
                         re_value = *re;
@@ -1239,43 +1239,43 @@ public unsafe partial class TSpiceMain
                         //
                         // --- Case: ------------------------------------------------------
                         //
-                        if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
+                        if (IsEqual(vecdef, 32, __text + 173832 /* POSDEF = "POSITION" */, 8))
                         {
-                            Assign(title, 200, _text + 512912 /* "#; #-# position; #; #" */, 21);
+                            Assign(title, 200, __text + 512912 /* "#; #-# position; #; #" */, 21);
 
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, target, 36, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
                         }
-                        else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
+                        else if (IsEqual(vecdef, 32, __text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                         {
-                            Assign(title, 200, _text + 512936 /* "#; # sub # point on #; #; #" */, 27);
+                            Assign(title, 200, __text + 512936 /* "#; # sub # point on #; #; #" */, 27);
 
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, method, 80, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, method, 80, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, target, 36, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
                         }
-                        else if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+                        else if (IsEqual(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                         {
                             nf_value = *ns % 4 + 1;
                             Assign(dref, 32, eframe + (nf_value - 1) * 32, 32);
 
-                            Assign(title, 200, _text + 512968 /* "#; # #-# intercept. #; DREF = #; #" */, 34);
+                            Assign(title, 200, __text + 512968 /* "#; # #-# intercept. #; DREF = #; #" */, 34);
 
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, method, 80, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
-                            _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, dref, 32, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, method, 80, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, obsrvr, 36, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, target, 36, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+                            _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, dref, 32, title, 200);
                         }
 
                         *et = et0_value + (*ns - 1) * delta_value;
                         _SpiceLib.ETCAL(et, timstr, 50);
-                        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, timstr, 50, title, 200);
+                        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, timstr, 50, title, 200);
 
                         *delta = delta_value;
                         *re = re_value;
@@ -1294,7 +1294,7 @@ public unsafe partial class TSpiceMain
                         nf_value = *nf;
                         si_value = *si;
 
-                        if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+                        if (IsEqual(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                         {
                             //
                             // Look up the direction vector.
@@ -1307,7 +1307,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1325,7 +1325,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSI(_text + 513008 /* "FRCODE " */, 7, frcode, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 513008 /* "FRCODE " */, 7, frcode, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1343,7 +1343,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1359,7 +1359,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSL(_text + 513016 /* "FRINFO FND" */, 10, fnd, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 513016 /* "FRINFO FND" */, 10, fnd, Arg(&__i1, 1), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1373,7 +1373,7 @@ public unsafe partial class TSpiceMain
                         //
                         // Look up the expected position vector.
                         //
-                        if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
+                        if (IsEqual(vecdef, 32, __text + 173832 /* POSDEF = "POSITION" */, 8))
                         {
                             _SpiceLib.SPKPOS(target, 36, et, @ref, 32, abcorr, 200, obsrvr, 36, xpos, lt);
                             *delta = delta_value;
@@ -1383,7 +1383,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1393,7 +1393,7 @@ public unsafe partial class TSpiceMain
                             nf_value = *nf;
                             si_value = *si;
                         }
-                        else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
+                        else if (IsEqual(vecdef, 32, __text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                         {
                             _SpiceLib.SUBPNT(method, 80, target, 36, et, @ref, 32, abcorr, 200, obsrvr, 36, xpos, trgepc, srfvec);
                             *delta = delta_value;
@@ -1403,7 +1403,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1423,7 +1423,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1443,7 +1443,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSL(_text + 513032 /* "intercept found" */, 15, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 513032 /* "intercept found" */, 15, found, Arg(&__i1, 1), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1457,33 +1457,33 @@ public unsafe partial class TSpiceMain
                         //
                         // Convert position vector to current coordinate system.
                         //
-                        if (IsEqual(crdsys, 32, _text + 217800 /* RECSYS = "RECTANGULAR" */, 11))
+                        if (IsEqual(crdsys, 32, __text + 217800 /* RECSYS = "RECTANGULAR" */, 11))
                         {
-                            _SpiceLib.MOVED(xpos, Arg(&_i1, 3), xcoord);
+                            _SpiceLib.MOVED(xpos, Arg(&__i1, 3), xcoord);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11))
+                        else if (IsEqual(crdsys, 32, __text + 221776 /* LATSYS = "LATITUDINAL" */, 11))
                         {
                             _SpiceLib.RECLAT(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
+                        else if (IsEqual(crdsys, 32, __text + 222512 /* RADSYS = "RA/DEC" */, 6))
                         {
                             _SpiceLib.RECRAD(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
+                        else if (IsEqual(crdsys, 32, __text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
                         {
                             _SpiceLib.RECSPH(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11))
+                        else if (IsEqual(crdsys, 32, __text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11))
                         {
                             _SpiceLib.RECCYL(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8))
+                        else if (IsEqual(crdsys, 32, __text + 226920 /* GEOSYS = "GEODETIC" */, 8))
                         {
                             *re = re_value;
                             _SpiceLib.RECGEO(xpos, re, f, &xcoord[0], &xcoord[1], &xcoord[2]);
                             re_value = *re;
                         }
-                        else if (IsEqual(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+                        else if (IsEqual(crdsys, 32, __text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                         {
                             *re = re_value;
                             _SpiceLib.RECPGR(refctr, 36, xpos, re, f, &xcoord[0], &xcoord[1], &xcoord[2]);
@@ -1491,9 +1491,9 @@ public unsafe partial class TSpiceMain
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 513048 /* "Unrecognized system #." */, 22);
-                            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, crdsys, 32);
-                            _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                            _SpiceLib.SETMSG(__text + 513048 /* "Unrecognized system #." */, 22);
+                            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, crdsys, 32);
+                            _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                             *delta = delta_value;
                             *re = re_value;
                             *fi = fi_value;
@@ -1501,7 +1501,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1533,7 +1533,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1550,7 +1550,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1567,7 +1567,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSD(crdnam, 32, value, _text + 3440 /* "~/" */, 2, &xcoord[*ci - 1], Arg(&_d1, tight), ok);
+                            _TestUtil.CHCKSD(crdnam, 32, value, __text + 3440 /* "~/" */, 2, &xcoord[*ci - 1], Arg(&__d1, tight), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1578,7 +1578,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                         }
 
-                        if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+                        if (IsEqual(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                         {
                             //
                             // --- Case: ------------------------------------------------------
@@ -1587,7 +1587,7 @@ public unsafe partial class TSpiceMain
                             // Given the inputs above, make sure we do not find
                             // the state if we reverse the ray's direction.'
                             //
-                            _SpiceLib.PREFIX(_text + 513072 /* "Earth non-intersection case:" */, 28, Arg(&_i1, 1), title, 200);
+                            _SpiceLib.PREFIX(__text + 513072 /* "Earth non-intersection case:" */, 28, Arg(&__i1, 1), title, 200);
                             *delta = delta_value;
                             *re = re_value;
                             *fi = fi_value;
@@ -1619,7 +1619,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1636,7 +1636,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1656,7 +1656,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSL(_text + 513104 /* "ZZGFSSIN found (1)" */, 18, found, Arg(&_i1, 0), ok);
+                            _TestUtil.CHCKSL(__text + 513104 /* "ZZGFSSIN found (1)" */, 18, found, Arg(&__i1, 0), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -1697,7 +1697,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -1715,7 +1715,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -1725,7 +1725,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         si_value = *si;
 
-        _SpiceLib.DELFIL(_text + 512576 /* SPK = "zzgfssob.bsp" */, 12);
+        _SpiceLib.DELFIL(__text + 512576 /* SPK = "zzgfssob.bsp" */, 12);
         *delta = delta_value;
         *re = re_value;
         *fi = fi_value;
@@ -1733,7 +1733,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;

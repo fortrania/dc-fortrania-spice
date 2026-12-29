@@ -1174,7 +1174,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwsep = 5;
         const int zzget = -1;
         const int gf_tol = 3;
@@ -1182,21 +1182,21 @@ public unsafe partial class SpiceLib
         const int qnpars = 8;
         double tol = 0;
         int ok = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1408];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1408];
+            __locals = __onStack;
         }
-        byte* qcpars = _locals + 128;
-        byte* qpnams = _locals + 768;
-        double* qdpars = (double*)_locals;
-        int* qipars = (int*)(_locals + 64);
-        int* qlpars = (int*)(_locals + 96);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        byte* qcpars = __locals + 128;
+        byte* qpnams = __locals + 768;
+        double* qdpars = (double*)__locals;
+        int* qipars = (int*)(__locals + 64);
+        int* qlpars = (int*)(__locals + 96);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1206,67 +1206,67 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 71144 /* "GFSEP" */, 5);
+        _CHKIN_core(__text + 71144 /* "GFSEP" */, 5);
 
         if (*mw < 2 || !EVEN(mw))
         {
-            SETMSG(_text + 70456 /* "Workspace window size was #; size must be at least 2 and an even value." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, mw);
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 71144 /* "GFSEP" */, 5);
+            SETMSG(__text + 70456 /* "Workspace window size was #; size must be at least 2 and an even value." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, mw);
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 71144 /* "GFSEP" */, 5);
             return;
         }
 
         if (*nw < nwsep)
         {
-            SETMSG(_text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nw);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nwsep));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 71144 /* "GFSEP" */, 5);
+            SETMSG(__text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nw);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nwsep));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 71144 /* "GFSEP" */, 5);
             return;
         }
 
-        if (SIZED(result) < 2 || !EVEN(Arg(&_i1, SIZED(result))))
+        if (SIZED(result) < 2 || !EVEN(Arg(&__i1, SIZED(result))))
         {
-            SETMSG(_text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 71144 /* "GFSEP" */, 5);
+            SETMSG(__text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 71144 /* "GFSEP" */, 5);
             return;
         }
 
         //
         // Set the TARGET1 body-fixed frame name and shape model identifier.
         //
-        Assign(qpnams, 80, _text + 68824 /* "TARGET1" */, 7);
+        Assign(qpnams, 80, __text + 68824 /* "TARGET1" */, 7);
         Assign(qcpars, 80, targ1, targ1_len);
 
-        Assign(qpnams + 1 * 80, 80, _text + 68832 /* "FRAME1" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 68832 /* "FRAME1" */, 6);
         Assign(qcpars + 1 * 80, 80, frame1, frame1_len);
 
-        Assign(qpnams + 2 * 80, 80, _text + 68840 /* "SHAPE1" */, 6);
+        Assign(qpnams + 2 * 80, 80, __text + 68840 /* "SHAPE1" */, 6);
         Assign(qcpars + 2 * 80, 80, shape1, shape1_len);
 
         //
         // Set the TARGET2 body-fixed frame name and shape model identifier.
         //
-        Assign(qpnams + 3 * 80, 80, _text + 68848 /* "TARGET2" */, 7);
+        Assign(qpnams + 3 * 80, 80, __text + 68848 /* "TARGET2" */, 7);
         Assign(qcpars + 3 * 80, 80, targ2, targ2_len);
 
-        Assign(qpnams + 4 * 80, 80, _text + 68856 /* "FRAME2" */, 6);
+        Assign(qpnams + 4 * 80, 80, __text + 68856 /* "FRAME2" */, 6);
         Assign(qcpars + 4 * 80, 80, frame2, frame2_len);
 
-        Assign(qpnams + 5 * 80, 80, _text + 68864 /* "SHAPE2" */, 6);
+        Assign(qpnams + 5 * 80, 80, __text + 68864 /* "SHAPE2" */, 6);
         Assign(qcpars + 5 * 80, 80, shape2, shape2_len);
 
         //
         // Observer, aberration and calculation reference frame settings.
         //
-        Assign(qpnams + 6 * 80, 80, _text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpnams + 6 * 80, 80, __text + 1408 /* "OBSERVER" */, 8);
         Assign(qcpars + 6 * 80, 80, obsrvr, obsrvr_len);
 
-        Assign(qpnams + 7 * 80, 80, _text + 68688 /* "ABCORR" */, 6);
+        Assign(qpnams + 7 * 80, 80, __text + 68688 /* "ABCORR" */, 6);
         Assign(qcpars + 7 * 80, 80, abcorr, abcorr_len);
 
         //
@@ -1277,7 +1277,7 @@ public unsafe partial class SpiceLib
         //
         // Retrieve the convergence tolerance, if set.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_tol), &ok, &tol);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_tol), &ok, &tol);
 
         //
         // Use the default value CNVTOL if no stored tolerance value.
@@ -1290,16 +1290,16 @@ public unsafe partial class SpiceLib
         //
         // Initialize the RESULT window to empty.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Look for solutions.
         //
         // Progress report and bail-out options are set to .FALSE.
         //
-        _GFEVNT_core((void*)(delegate*<object, double*, double*, void>)&_GFSEP_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFSEP_passes_GFREFN, this, _text + 68696 /* "ANGULAR SEPARATION" */, 18, Arg(&_i1, qnpars), qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, relate_len, refval, &tol, adjust, cnfine, Arg(&_i2, 0), (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_GFSEP_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFSEP_passes_GFREPU, this, (void*)(delegate*<object, void>)&_GFSEP_passes_GFREPF, this, mw, Arg(&_i3, nwsep), work, Arg(&_i4, 0), (void*)(delegate*<object, bool>)&_GFSEP_passes_GFBAIL, this, result);
+        _GFEVNT_core((void*)(delegate*<object, double*, double*, void>)&_GFSEP_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFSEP_passes_GFREFN, this, __text + 68696 /* "ANGULAR SEPARATION" */, 18, Arg(&__i1, qnpars), qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, relate_len, refval, &tol, adjust, cnfine, Arg(&__i2, 0), (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_GFSEP_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFSEP_passes_GFREPU, this, (void*)(delegate*<object, void>)&_GFSEP_passes_GFREPF, this, mw, Arg(&__i3, nwsep), work, Arg(&__i4, 0), (void*)(delegate*<object, bool>)&_GFSEP_passes_GFBAIL, this, result);
 
-        _CHKOUT_core(_text + 71144 /* "GFSEP" */, 5);
+        _CHKOUT_core(__text + 71144 /* "GFSEP" */, 5);
 
         return;
     }
@@ -1308,14 +1308,14 @@ public unsafe partial class SpiceLib
     private void _GFSEP_scoped(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
         // GFSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFSEP_core(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

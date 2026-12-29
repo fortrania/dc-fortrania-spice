@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SC01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2567152);
-        byte* bvlmsg = _state + 1624;
-        byte* del = _state + 2244;
-        int* pass1 = (int*)(_state + 2567136);
-        int* dpfree = (int*)(_state + 2563000);
-        int* ifree = (int*)(_state + 2563016);
-        Assign(bvlmsg, 320, _text + 97896 /* "Invalid value of #. Value was #." */, 32);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2567152);
+        byte* bvlmsg = __state + 1624;
+        byte* del = __state + 2244;
+        int* pass1 = (int*)(__state + 2567136);
+        int* dpfree = (int*)(__state + 2563000);
+        int* ifree = (int*)(__state + 2563016);
+        Assign(bvlmsg, 320, __text + 97896 /* "Invalid value of #. Value was #." */, 32);
         *del = (byte)'.';
         *(del + 1) = (byte)':';
         *(del + 2) = (byte)'-';
@@ -49,8 +49,8 @@ public unsafe partial class SpiceLib
         pass1[0] = 1;
         dpfree[0] = 1;
         ifree[0] = 1;
-        _state_SC01 = _state;
-        return _state;
+        _state_SC01 = __state;
+        return __state;
     }
 
     // $Procedure SC01 ( Spacecraft clock, type 1 )
@@ -458,7 +458,7 @@ public unsafe partial class SpiceLib
         // precision SCLK data buffer.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // For later implementation:
@@ -476,55 +476,55 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 97936 /* "SC01" */, 4);
+        CHKIN(__text + 97936 /* "SC01" */, 4);
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 97936 /* "SC01" */, 4);
+        CHKOUT(__text + 97936 /* "SC01" */, 4);
         return;
     }
 
     // $Procedure SCTK01 ( Convert type 1 SCLK string to ticks )
     public void SCTK01(int* sc, byte* clkstr, int clkstr_len, double* ticks)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxnfld = 10;
-        byte* _state = _state_SC01;
-        if (_state == null)
+        byte* __state = _state_SC01;
+        if (__state == null)
         {
-            _state = _load_SC01();
+            __state = _load_SC01();
         }
-        int* hdsclk = (int*)(_state + 0);
-        int* scpool = (int*)(_state + 400);
-        int* clklst = (int*)(_state + 824);
-        int* scbase = (int*)(_state + 1224);
-        byte* cmp = _state + 1944;
-        byte* error = _state + 2288;
-        double* cmptks = (double*)(_state + 2560);
-        double* cmpval = (double*)(_state + 2640);
-        double* dpbuff = (double*)(_state + 2728);
-        double* savcmp = (double*)(_state + 2562920);
-        int* cofbas = (int*)(_state + 2562992);
-        int* delcde = (int*)(_state + 2562996);
-        int* dpfree = (int*)(_state + 2563000);
-        int* endbas = (int*)(_state + 2563008);
-        int* i = (int*)(_state + 2563012);
-        int* ifree = (int*)(_state + 2563016);
-        int* intbuf = (int*)(_state + 2563020);
-        int* modbas = (int*)(_state + 2567072);
-        int* n = (int*)(_state + 2567076);
-        int* ncoeff = (int*)(_state + 2567080);
-        int* nfield = (int*)(_state + 2567088);
-        int* npart = (int*)(_state + 2567092);
-        int* offbas = (int*)(_state + 2567096);
-        int* pntr = (int*)(_state + 2567104);
-        int* polctr = (int*)(_state + 2567108);
-        int* prvsc = (int*)(_state + 2567116);
-        int* strbas = (int*)(_state + 2567120);
-        int* timsys = (int*)(_state + 2567124);
-        int* pass1 = (int*)(_state + 2567136);
-        int _i1 = 0;
-        double _d1 = 0;
+        int* hdsclk = (int*)(__state + 0);
+        int* scpool = (int*)(__state + 400);
+        int* clklst = (int*)(__state + 824);
+        int* scbase = (int*)(__state + 1224);
+        byte* cmp = __state + 1944;
+        byte* error = __state + 2288;
+        double* cmptks = (double*)(__state + 2560);
+        double* cmpval = (double*)(__state + 2640);
+        double* dpbuff = (double*)(__state + 2728);
+        double* savcmp = (double*)(__state + 2562920);
+        int* cofbas = (int*)(__state + 2562992);
+        int* delcde = (int*)(__state + 2562996);
+        int* dpfree = (int*)(__state + 2563000);
+        int* endbas = (int*)(__state + 2563008);
+        int* i = (int*)(__state + 2563012);
+        int* ifree = (int*)(__state + 2563016);
+        int* intbuf = (int*)(__state + 2563020);
+        int* modbas = (int*)(__state + 2567072);
+        int* n = (int*)(__state + 2567076);
+        int* ncoeff = (int*)(__state + 2567080);
+        int* nfield = (int*)(__state + 2567088);
+        int* npart = (int*)(__state + 2567092);
+        int* offbas = (int*)(__state + 2567096);
+        int* pntr = (int*)(__state + 2567104);
+        int* polctr = (int*)(__state + 2567108);
+        int* prvsc = (int*)(__state + 2567116);
+        int* strbas = (int*)(__state + 2567120);
+        int* timsys = (int*)(__state + 2567124);
+        int* pass1 = (int*)(__state + 2567136);
+        int __i1 = 0;
+        double __d1 = 0;
         static double moduli(int i, double* dpbuff, int* modbas) => dpbuff[*modbas + i - 1];
         static double offset(int i, double* dpbuff, int* offbas) => dpbuff[*offbas + i - 1];
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -907,7 +907,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 97944 /* "SCTK01" */, 6);
+        CHKIN(__text + 97944 /* "SCTK01" */, 6);
 
         if (pass1_value != 0)
         {
@@ -936,7 +936,7 @@ public unsafe partial class SpiceLib
             //
             pass1_value = 1;
 
-            CHKOUT(_text + 97944 /* "SCTK01" */, 6);
+            CHKOUT(__text + 97944 /* "SCTK01" */, 6);
             *ticks = ticks_value;
             *pass1 = pass1_value;
             return;
@@ -945,13 +945,13 @@ public unsafe partial class SpiceLib
         //
         // If our clock string is blank, we can stop now.
         //
-        if (IsEqual(clkstr, clkstr_len, _text + 488 /* " " */, 1))
+        if (IsEqual(clkstr, clkstr_len, __text + 488 /* " " */, 1))
         {
             pass1_value = 1;
 
-            SETMSG(_text + 97952 /* "CLKSTR is blank." */, 16);
-            SIGERR(_text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
-            CHKOUT(_text + 97944 /* "SCTK01" */, 6);
+            SETMSG(__text + 97952 /* "CLKSTR is blank." */, 16);
+            SIGERR(__text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
+            CHKOUT(__text + 97944 /* "SCTK01" */, 6);
             *ticks = ticks_value;
             *pass1 = pass1_value;
             return;
@@ -975,7 +975,7 @@ public unsafe partial class SpiceLib
         //
         // NOTE: LPARSM is error-free.
         //
-        LPARSM(clkstr, clkstr_len, _text + 98008 /* DELIMS = ".:-, " */, 5, Arg(&_i1, mxnfld), n, cmp, 30);
+        LPARSM(clkstr, clkstr_len, __text + 98008 /* DELIMS = ".:-, " */, 5, Arg(&__i1, mxnfld), n, cmp, 30);
 
         //
         // If the string has too many fields for the specified spacecraft
@@ -985,10 +985,10 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            SETMSG(_text + 98016 /* "CLKSTR has # fields, which is too many." */, 39);
-            ERRINT(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
-            CHKOUT(_text + 97944 /* "SCTK01" */, 6);
+            SETMSG(__text + 98016 /* "CLKSTR has # fields, which is too many." */, 39);
+            ERRINT(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
+            CHKOUT(__text + 97944 /* "SCTK01" */, 6);
             *ticks = ticks_value;
             *pass1 = pass1_value;
             return;
@@ -1000,10 +1000,10 @@ public unsafe partial class SpiceLib
         // to ' ', so assign the numeric value of the blank components
         // to be equal to the offset value.
         //
-        int _last2 = *n;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = *n;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
-            if (IsEqual(cmp + (*i - 1) * 30, 30, _text + 488 /* " " */, 1))
+            if (IsEqual(cmp + (*i - 1) * 30, 30, __text + 488 /* " " */, 1))
             {
                 cmpval[*i - 1] = offset(*i, dpbuff, offbas);
             }
@@ -1012,15 +1012,15 @@ public unsafe partial class SpiceLib
                 NPARSD(cmp + (*i - 1) * 30, 30, &cmpval[*i - 1], error, 240, pntr);
             }
 
-            if (!IsEqual(error, 240, _text + 488 /* " " */, 1))
+            if (!IsEqual(error, 240, __text + 488 /* " " */, 1))
             {
                 pass1_value = 1;
 
-                SETMSG(_text + 98056 /* "Could not parse SCLK component # from # as a number." */, 52);
-                ERRCH(_text + 992 /* "#" */, 1, cmp + (*i - 1) * 30, 30);
-                ERRCH(_text + 992 /* "#" */, 1, clkstr, clkstr_len);
-                SIGERR(_text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
-                CHKOUT(_text + 97944 /* "SCTK01" */, 6);
+                SETMSG(__text + 98056 /* "Could not parse SCLK component # from # as a number." */, 52);
+                ERRCH(__text + 992 /* "#" */, 1, cmp + (*i - 1) * 30, 30);
+                ERRCH(__text + 992 /* "#" */, 1, clkstr, clkstr_len);
+                SIGERR(__text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
+                CHKOUT(__text + 97944 /* "SCTK01" */, 6);
                 *ticks = ticks_value;
                 *pass1 = pass1_value;
                 return;
@@ -1039,12 +1039,12 @@ public unsafe partial class SpiceLib
             {
                 pass1_value = 1;
 
-                SETMSG(_text + 98112 /* "Component number # in the SCLK string, counting left to right, is invalid: component # is less than field offset #." */, 115);
-                ERRINT(_text + 992 /* "#" */, 1, i);
-                ERRDP(_text + 992 /* "#" */, 1, savcmp);
-                ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, offset(*i, dpbuff, offbas)));
-                SIGERR(_text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
-                CHKOUT(_text + 97944 /* "SCTK01" */, 6);
+                SETMSG(__text + 98112 /* "Component number # in the SCLK string, counting left to right, is invalid: component # is less than field offset #." */, 115);
+                ERRINT(__text + 992 /* "#" */, 1, i);
+                ERRDP(__text + 992 /* "#" */, 1, savcmp);
+                ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, offset(*i, dpbuff, offbas)));
+                SIGERR(__text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
+                CHKOUT(__text + 97944 /* "SCTK01" */, 6);
                 *ticks = ticks_value;
                 *pass1 = pass1_value;
                 return;
@@ -1058,8 +1058,8 @@ public unsafe partial class SpiceLib
         //
         ticks_value = 0.0;
 
-        int _last3 = *n;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *n;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             ticks_value = ticks_value + cmpval[*i - 1] * cmptks[*i - 1];
         }
@@ -1069,7 +1069,7 @@ public unsafe partial class SpiceLib
         //
         *prvsc = *sc;
 
-        CHKOUT(_text + 97944 /* "SCTK01" */, 6);
+        CHKOUT(__text + 97944 /* "SCTK01" */, 6);
         *ticks = ticks_value;
         *pass1 = pass1_value;
         return;
@@ -1078,49 +1078,49 @@ public unsafe partial class SpiceLib
     // $Procedure SCFM01 ( Convert ticks to a type 1 SCLK string. )
     public void SCFM01(int* sc, double* ticks, byte* clkstr, int clkstr_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dplen = 30;
-        byte* _state = _state_SC01;
-        if (_state == null)
+        byte* __state = _state_SC01;
+        if (__state == null)
         {
-            _state = _load_SC01();
+            __state = _load_SC01();
         }
-        int* hdsclk = (int*)(_state + 0);
-        int* scpool = (int*)(_state + 400);
-        int* clklst = (int*)(_state + 824);
-        int* scbase = (int*)(_state + 1224);
-        byte* cmp = _state + 1944;
-        byte* del = _state + 2244;
-        byte* dpchar = _state + 2256;
-        double* cmptks = (double*)(_state + 2560);
-        double* cmpval = (double*)(_state + 2640);
-        double* dpbuff = (double*)(_state + 2728);
-        double* maxwid = (double*)(_state + 2562880);
-        double* rem = (double*)(_state + 2562912);
-        int* cmpwid = (int*)(_state + 2562952);
-        int* cofbas = (int*)(_state + 2562992);
-        int* delcde = (int*)(_state + 2562996);
-        int* dpfree = (int*)(_state + 2563000);
-        int* end = (int*)(_state + 2563004);
-        int* endbas = (int*)(_state + 2563008);
-        int* i = (int*)(_state + 2563012);
-        int* ifree = (int*)(_state + 2563016);
-        int* intbuf = (int*)(_state + 2563020);
-        int* j = (int*)(_state + 2567020);
-        int* length = (int*)(_state + 2567024);
-        int* modbas = (int*)(_state + 2567072);
-        int* ncoeff = (int*)(_state + 2567080);
-        int* needed = (int*)(_state + 2567084);
-        int* nfield = (int*)(_state + 2567088);
-        int* npart = (int*)(_state + 2567092);
-        int* offbas = (int*)(_state + 2567096);
-        int* pad = (int*)(_state + 2567100);
-        int* polctr = (int*)(_state + 2567108);
-        int* prvsc = (int*)(_state + 2567116);
-        int* strbas = (int*)(_state + 2567120);
-        int* timsys = (int*)(_state + 2567124);
-        int* pass1 = (int*)(_state + 2567136);
-        int _i1 = 0;
+        int* hdsclk = (int*)(__state + 0);
+        int* scpool = (int*)(__state + 400);
+        int* clklst = (int*)(__state + 824);
+        int* scbase = (int*)(__state + 1224);
+        byte* cmp = __state + 1944;
+        byte* del = __state + 2244;
+        byte* dpchar = __state + 2256;
+        double* cmptks = (double*)(__state + 2560);
+        double* cmpval = (double*)(__state + 2640);
+        double* dpbuff = (double*)(__state + 2728);
+        double* maxwid = (double*)(__state + 2562880);
+        double* rem = (double*)(__state + 2562912);
+        int* cmpwid = (int*)(__state + 2562952);
+        int* cofbas = (int*)(__state + 2562992);
+        int* delcde = (int*)(__state + 2562996);
+        int* dpfree = (int*)(__state + 2563000);
+        int* end = (int*)(__state + 2563004);
+        int* endbas = (int*)(__state + 2563008);
+        int* i = (int*)(__state + 2563012);
+        int* ifree = (int*)(__state + 2563016);
+        int* intbuf = (int*)(__state + 2563020);
+        int* j = (int*)(__state + 2567020);
+        int* length = (int*)(__state + 2567024);
+        int* modbas = (int*)(__state + 2567072);
+        int* ncoeff = (int*)(__state + 2567080);
+        int* needed = (int*)(__state + 2567084);
+        int* nfield = (int*)(__state + 2567088);
+        int* npart = (int*)(__state + 2567092);
+        int* offbas = (int*)(__state + 2567096);
+        int* pad = (int*)(__state + 2567100);
+        int* polctr = (int*)(__state + 2567108);
+        int* prvsc = (int*)(__state + 2567116);
+        int* strbas = (int*)(__state + 2567120);
+        int* timsys = (int*)(__state + 2567124);
+        int* pass1 = (int*)(__state + 2567136);
+        int __i1 = 0;
         static double moduli(int i, double* dpbuff, int* modbas) => dpbuff[*modbas + i - 1];
         static double offset(int i, double* dpbuff, int* offbas) => dpbuff[*offbas + i - 1];
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1459,7 +1459,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 98232 /* "SCFM01" */, 6);
+        CHKIN(__text + 98232 /* "SCFM01" */, 6);
 
         //
         // On the first pass through the subroutine, or if the spacecraft
@@ -1493,7 +1493,7 @@ public unsafe partial class SpiceLib
             //
             pass1_value = 1;
 
-            CHKOUT(_text + 98232 /* "SCFM01" */, 6);
+            CHKOUT(__text + 98232 /* "SCFM01" */, 6);
             *maxwid = maxwid_value;
             *rem = rem_value;
             *end = end_value;
@@ -1516,8 +1516,8 @@ public unsafe partial class SpiceLib
         //
         // Determine the width of each field.
         //
-        int _last2 = *nfield;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = *nfield;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             maxwid_value = moduli(*i, dpbuff, modbas) + offset(*i, dpbuff, offbas) - 1.0;
 
@@ -1535,12 +1535,12 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            SETMSG(_text + 98240 /* "Output argument has declared length #; required length is #. Input tick value was #." */, 84);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, clkstr_len));
-            ERRINT(_text + 992 /* "#" */, 1, needed);
-            ERRDP(_text + 992 /* "#" */, 1, ticks);
-            SIGERR(_text + 98328 /* "SPICE(SCLKTRUNCATED)" */, 20);
-            CHKOUT(_text + 98232 /* "SCFM01" */, 6);
+            SETMSG(__text + 98240 /* "Output argument has declared length #; required length is #. Input tick value was #." */, 84);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, clkstr_len));
+            ERRINT(__text + 992 /* "#" */, 1, needed);
+            ERRDP(__text + 992 /* "#" */, 1, ticks);
+            SIGERR(__text + 98328 /* "SPICE(SCLKTRUNCATED)" */, 20);
+            CHKOUT(__text + 98232 /* "SCFM01" */, 6);
             *maxwid = maxwid_value;
             *rem = rem_value;
             *end = end_value;
@@ -1557,10 +1557,10 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            SETMSG(_text + 98352 /* "Negative value for SCLK ticks: #" */, 32);
-            ERRDP(_text + 992 /* "#" */, 1, ticks);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98232 /* "SCFM01" */, 6);
+            SETMSG(__text + 98352 /* "Negative value for SCLK ticks: #" */, 32);
+            ERRDP(__text + 992 /* "#" */, 1, ticks);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98232 /* "SCFM01" */, 6);
             *maxwid = maxwid_value;
             *rem = rem_value;
             *end = end_value;
@@ -1577,8 +1577,8 @@ public unsafe partial class SpiceLib
         //
         rem_value = Math.Round(*ticks, MidpointRounding.AwayFromZero);
 
-        int _last3 = *nfield - 1;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *nfield - 1;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             cmpval[*i - 1] = Math.Truncate(rem_value / cmptks[*i - 1]) + offset(*i, dpbuff, offbas);
             rem_value = rem_value % cmptks[*i - 1];
@@ -1590,15 +1590,15 @@ public unsafe partial class SpiceLib
         // Convert the values of each component from double precision
         // numbers to character strings.
         //
-        int _last4 = *nfield;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = *nfield;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             //
             // NOTE: DPSTRF is error-free.
             //
-            DPSTRF(&cmpval[*i - 1], Arg(&_i1, dplen), _text + 96 /* "F" */, 1, dpchar, 30);
+            DPSTRF(&cmpval[*i - 1], Arg(&__i1, dplen), __text + 96 /* "F" */, 1, dpchar, 30);
 
-            end_value = Index(dpchar, 30, _text + 2680 /* "." */, 1) - 1;
+            end_value = Index(dpchar, 30, __text + 2680 /* "." */, 1) - 1;
             length[*i - 1] = end_value - 1;
             Assign(cmp + (*i - 1) * 30, 30, dpchar + 1, end_value - 1);
         }
@@ -1606,17 +1606,17 @@ public unsafe partial class SpiceLib
         //
         // Pad on the left with zeros if necessary.
         //
-        int _last5 = *nfield;
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = *nfield;
+        for (*i = 1; *i <= __last5; *i += 1)
         {
             pad_value = cmpwid[*i - 1] - length[*i - 1];
 
             if (pad_value > 0)
             {
-                int _last6 = pad_value;
-                for (j_value = 1; j_value <= _last6; j_value += 1)
+                int __last6 = pad_value;
+                for (j_value = 1; j_value <= __last6; j_value += 1)
                 {
-                    PREFIX(_text + 22080 /* "0" */, 1, Arg(&_i1, 0), cmp + (*i - 1) * 30, 30);
+                    PREFIX(__text + 22080 /* "0" */, 1, Arg(&__i1, 0), cmp + (*i - 1) * 30, 30);
                 }
             }
         }
@@ -1627,17 +1627,17 @@ public unsafe partial class SpiceLib
         //
         Assign(clkstr, clkstr_len, cmp, 30);
 
-        int _last7 = *nfield;
-        for (*i = 2; *i <= _last7; *i += 1)
+        int __last7 = *nfield;
+        for (*i = 2; *i <= __last7; *i += 1)
         {
             if (*(del + (delcde_value - 1)) != ' ')
             {
-                PREFIX(del + (delcde_value - 1), 1, Arg(&_i1, 0), cmp + (*i - 1) * 30, 30);
-                SUFFIX(cmp + (*i - 1) * 30, 30, Arg(&_i1, 0), clkstr, clkstr_len);
+                PREFIX(del + (delcde_value - 1), 1, Arg(&__i1, 0), cmp + (*i - 1) * 30, 30);
+                SUFFIX(cmp + (*i - 1) * 30, 30, Arg(&__i1, 0), clkstr, clkstr_len);
             }
             else
             {
-                SUFFIX(cmp + (*i - 1) * 30, 30, Arg(&_i1, 1), clkstr, clkstr_len);
+                SUFFIX(cmp + (*i - 1) * 30, 30, Arg(&__i1, 1), clkstr, clkstr_len);
             }
         }
 
@@ -1646,7 +1646,7 @@ public unsafe partial class SpiceLib
         //
         *prvsc = *sc;
 
-        CHKOUT(_text + 98232 /* "SCFM01" */, 6);
+        CHKOUT(__text + 98232 /* "SCFM01" */, 6);
         *maxwid = maxwid_value;
         *rem = rem_value;
         *end = end_value;
@@ -1659,46 +1659,46 @@ public unsafe partial class SpiceLib
     // $Procedure SCTE01 ( Ticks to ET, type 01 )
     public void SCTE01(int* sc, double* sclkdp, double* et)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tdb = 1;
         const int tdt = 2;
-        byte* _state = _state_SC01;
-        if (_state == null)
+        byte* __state = _state_SC01;
+        if (__state == null)
         {
-            _state = _load_SC01();
+            __state = _load_SC01();
         }
-        int* hdsclk = (int*)(_state + 0);
-        int* scpool = (int*)(_state + 400);
-        int* clklst = (int*)(_state + 824);
-        int* scbase = (int*)(_state + 1224);
-        byte* bvlmsg = _state + 1624;
-        double* @const = (double*)(_state + 2720);
-        double* dpbuff = (double*)(_state + 2728);
-        double* mxtick = (double*)(_state + 2562888);
-        double* partim = (double*)(_state + 2562896);
-        double* rate = (double*)(_state + 2562904);
-        double* tikdif = (double*)(_state + 2562928);
-        double* tikmsc = (double*)(_state + 2562936);
-        int* cofbas = (int*)(_state + 2562992);
-        int* delcde = (int*)(_state + 2562996);
-        int* dpfree = (int*)(_state + 2563000);
-        int* endbas = (int*)(_state + 2563008);
-        int* i = (int*)(_state + 2563012);
-        int* ifree = (int*)(_state + 2563016);
-        int* intbuf = (int*)(_state + 2563020);
-        int* lower = (int*)(_state + 2567064);
-        int* middle = (int*)(_state + 2567068);
-        int* modbas = (int*)(_state + 2567072);
-        int* ncoeff = (int*)(_state + 2567080);
-        int* nfield = (int*)(_state + 2567088);
-        int* npart = (int*)(_state + 2567092);
-        int* offbas = (int*)(_state + 2567096);
-        int* polctr = (int*)(_state + 2567108);
-        int* prvsc = (int*)(_state + 2567116);
-        int* strbas = (int*)(_state + 2567120);
-        int* timsys = (int*)(_state + 2567124);
-        int* upper = (int*)(_state + 2567128);
-        int* pass1 = (int*)(_state + 2567136);
+        int* hdsclk = (int*)(__state + 0);
+        int* scpool = (int*)(__state + 400);
+        int* clklst = (int*)(__state + 824);
+        int* scbase = (int*)(__state + 1224);
+        byte* bvlmsg = __state + 1624;
+        double* @const = (double*)(__state + 2720);
+        double* dpbuff = (double*)(__state + 2728);
+        double* mxtick = (double*)(__state + 2562888);
+        double* partim = (double*)(__state + 2562896);
+        double* rate = (double*)(__state + 2562904);
+        double* tikdif = (double*)(__state + 2562928);
+        double* tikmsc = (double*)(__state + 2562936);
+        int* cofbas = (int*)(__state + 2562992);
+        int* delcde = (int*)(__state + 2562996);
+        int* dpfree = (int*)(__state + 2563000);
+        int* endbas = (int*)(__state + 2563008);
+        int* i = (int*)(__state + 2563012);
+        int* ifree = (int*)(__state + 2563016);
+        int* intbuf = (int*)(__state + 2563020);
+        int* lower = (int*)(__state + 2567064);
+        int* middle = (int*)(__state + 2567068);
+        int* modbas = (int*)(__state + 2567072);
+        int* ncoeff = (int*)(__state + 2567080);
+        int* nfield = (int*)(__state + 2567088);
+        int* npart = (int*)(__state + 2567092);
+        int* offbas = (int*)(__state + 2567096);
+        int* polctr = (int*)(__state + 2567108);
+        int* prvsc = (int*)(__state + 2567116);
+        int* strbas = (int*)(__state + 2567120);
+        int* timsys = (int*)(__state + 2567124);
+        int* upper = (int*)(__state + 2567128);
+        int* pass1 = (int*)(__state + 2567136);
         static double prend(int i, double* dpbuff, int* endbas) => dpbuff[*endbas + i - 1];
         static double prstrt(int i, double* dpbuff, int* strbas) => dpbuff[*strbas + i - 1];
         static double coeffs(int i, int j, double* dpbuff, int* cofbas) => dpbuff[*cofbas + i + (j - 1) * 3 - 1];
@@ -2043,7 +2043,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 98392 /* "SCTE01" */, 6);
+        CHKIN(__text + 98392 /* "SCTE01" */, 6);
 
         if (pass1_value != 0)
         {
@@ -2067,7 +2067,7 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            CHKOUT(_text + 98392 /* "SCTE01" */, 6);
+            CHKOUT(__text + 98392 /* "SCTE01" */, 6);
             *@const = @const_value;
             *mxtick = mxtick_value;
             *rate = rate_value;
@@ -2087,8 +2087,8 @@ public unsafe partial class SpiceLib
         //
         mxtick_value = 0.0;
 
-        int _last1 = *npart;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = *npart;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             mxtick_value = Math.Round(prend(*i, dpbuff, endbas) - prstrt(*i, dpbuff, strbas) + mxtick_value, MidpointRounding.AwayFromZero);
         }
@@ -2103,11 +2103,11 @@ public unsafe partial class SpiceLib
             pass1_value = 1;
 
             SETMSG(bvlmsg, 320);
-            ERRCH(_text + 992 /* "#" */, 1, _text + 98400 /* "SCLKDP" */, 6);
-            ERRDP(_text + 992 /* "#" */, 1, sclkdp);
+            ERRCH(__text + 992 /* "#" */, 1, __text + 98400 /* "SCLKDP" */, 6);
+            ERRDP(__text + 992 /* "#" */, 1, sclkdp);
             sclkdp_value = *sclkdp;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98392 /* "SCTE01" */, 6);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98392 /* "SCTE01" */, 6);
             *@const = @const_value;
             *mxtick = mxtick_value;
             *rate = rate_value;
@@ -2223,9 +2223,9 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            SETMSG(_text + 98408 /* "Invalid SCLK rate." */, 18);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98392 /* "SCTE01" */, 6);
+            SETMSG(__text + 98408 /* "Invalid SCLK rate." */, 18);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98392 /* "SCTE01" */, 6);
             *@const = @const_value;
             *mxtick = mxtick_value;
             *rate = rate_value;
@@ -2255,11 +2255,11 @@ public unsafe partial class SpiceLib
         }
         else if (*timsys == tdt)
         {
-            *et = UNITIM(partim, _text + 98432 /* "TDT" */, 3, _text + 8264 /* "TDB" */, 3);
+            *et = UNITIM(partim, __text + 98432 /* "TDT" */, 3, __text + 8264 /* "TDB" */, 3);
 
             if (FAILED())
             {
-                CHKOUT(_text + 98392 /* "SCTE01" */, 6);
+                CHKOUT(__text + 98392 /* "SCTE01" */, 6);
                 *@const = @const_value;
                 *mxtick = mxtick_value;
                 *rate = rate_value;
@@ -2279,11 +2279,11 @@ public unsafe partial class SpiceLib
             //
             pass1_value = 1;
 
-            SETMSG(_text + 98440 /* "Invalid time system code # was found for SCLK #." */, 48);
-            ERRINT(_text + 992 /* "#" */, 1, timsys);
-            ERRINT(_text + 992 /* "#" */, 1, sc);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98392 /* "SCTE01" */, 6);
+            SETMSG(__text + 98440 /* "Invalid time system code # was found for SCLK #." */, 48);
+            ERRINT(__text + 992 /* "#" */, 1, timsys);
+            ERRINT(__text + 992 /* "#" */, 1, sc);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98392 /* "SCTE01" */, 6);
             *@const = @const_value;
             *mxtick = mxtick_value;
             *rate = rate_value;
@@ -2301,7 +2301,7 @@ public unsafe partial class SpiceLib
         //
         *prvsc = *sc;
 
-        CHKOUT(_text + 98392 /* "SCTE01" */, 6);
+        CHKOUT(__text + 98392 /* "SCTE01" */, 6);
         *@const = @const_value;
         *mxtick = mxtick_value;
         *rate = rate_value;
@@ -2317,47 +2317,47 @@ public unsafe partial class SpiceLib
     // $Procedure SCET01 ( ET to discrete ticks, type 1 )
     public void SCET01(int* sc, double* et, double* sclkdp)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tdb = 1;
         const int tdt = 2;
-        byte* _state = _state_SC01;
-        if (_state == null)
+        byte* __state = _state_SC01;
+        if (__state == null)
         {
-            _state = _load_SC01();
+            __state = _load_SC01();
         }
-        int* hdsclk = (int*)(_state + 0);
-        int* scpool = (int*)(_state + 400);
-        int* clklst = (int*)(_state + 824);
-        int* scbase = (int*)(_state + 1224);
-        byte* bvlmsg = _state + 1624;
-        double* @const = (double*)(_state + 2720);
-        double* dpbuff = (double*)(_state + 2728);
-        double* dval = (double*)(_state + 2562872);
-        double* mxtick = (double*)(_state + 2562888);
-        double* partim = (double*)(_state + 2562896);
-        double* rate = (double*)(_state + 2562904);
-        double* tikmsc = (double*)(_state + 2562936);
-        double* timdif = (double*)(_state + 2562944);
-        int* cofbas = (int*)(_state + 2562992);
-        int* delcde = (int*)(_state + 2562996);
-        int* dpfree = (int*)(_state + 2563000);
-        int* endbas = (int*)(_state + 2563008);
-        int* i = (int*)(_state + 2563012);
-        int* ifree = (int*)(_state + 2563016);
-        int* intbuf = (int*)(_state + 2563020);
-        int* lower = (int*)(_state + 2567064);
-        int* middle = (int*)(_state + 2567068);
-        int* modbas = (int*)(_state + 2567072);
-        int* ncoeff = (int*)(_state + 2567080);
-        int* nfield = (int*)(_state + 2567088);
-        int* npart = (int*)(_state + 2567092);
-        int* offbas = (int*)(_state + 2567096);
-        int* polctr = (int*)(_state + 2567108);
-        int* prvsc = (int*)(_state + 2567116);
-        int* strbas = (int*)(_state + 2567120);
-        int* timsys = (int*)(_state + 2567124);
-        int* upper = (int*)(_state + 2567128);
-        int* pass1 = (int*)(_state + 2567136);
+        int* hdsclk = (int*)(__state + 0);
+        int* scpool = (int*)(__state + 400);
+        int* clklst = (int*)(__state + 824);
+        int* scbase = (int*)(__state + 1224);
+        byte* bvlmsg = __state + 1624;
+        double* @const = (double*)(__state + 2720);
+        double* dpbuff = (double*)(__state + 2728);
+        double* dval = (double*)(__state + 2562872);
+        double* mxtick = (double*)(__state + 2562888);
+        double* partim = (double*)(__state + 2562896);
+        double* rate = (double*)(__state + 2562904);
+        double* tikmsc = (double*)(__state + 2562936);
+        double* timdif = (double*)(__state + 2562944);
+        int* cofbas = (int*)(__state + 2562992);
+        int* delcde = (int*)(__state + 2562996);
+        int* dpfree = (int*)(__state + 2563000);
+        int* endbas = (int*)(__state + 2563008);
+        int* i = (int*)(__state + 2563012);
+        int* ifree = (int*)(__state + 2563016);
+        int* intbuf = (int*)(__state + 2563020);
+        int* lower = (int*)(__state + 2567064);
+        int* middle = (int*)(__state + 2567068);
+        int* modbas = (int*)(__state + 2567072);
+        int* ncoeff = (int*)(__state + 2567080);
+        int* nfield = (int*)(__state + 2567088);
+        int* npart = (int*)(__state + 2567092);
+        int* offbas = (int*)(__state + 2567096);
+        int* polctr = (int*)(__state + 2567108);
+        int* prvsc = (int*)(__state + 2567116);
+        int* strbas = (int*)(__state + 2567120);
+        int* timsys = (int*)(__state + 2567124);
+        int* upper = (int*)(__state + 2567128);
+        int* pass1 = (int*)(__state + 2567136);
         static double coeffs(int i, int j, double* dpbuff, int* cofbas) => dpbuff[*cofbas + i + (j - 1) * 3 - 1];
         static double moduli(int i, double* dpbuff, int* modbas) => dpbuff[*modbas + i - 1];
         static double prend(int i, double* dpbuff, int* endbas) => dpbuff[*endbas + i - 1];
@@ -2717,7 +2717,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 98496 /* "SCET01" */, 6);
+        CHKIN(__text + 98496 /* "SCET01" */, 6);
 
         if (pass1_value != 0)
         {
@@ -2741,7 +2741,7 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            CHKOUT(_text + 98496 /* "SCET01" */, 6);
+            CHKOUT(__text + 98496 /* "SCET01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *dval = dval_value;
@@ -2770,11 +2770,11 @@ public unsafe partial class SpiceLib
         }
         else if (*timsys == tdt)
         {
-            partim_value = UNITIM(et, _text + 8264 /* "TDB" */, 3, _text + 98432 /* "TDT" */, 3);
+            partim_value = UNITIM(et, __text + 8264 /* "TDB" */, 3, __text + 98432 /* "TDT" */, 3);
 
             if (FAILED())
             {
-                CHKOUT(_text + 98496 /* "SCET01" */, 6);
+                CHKOUT(__text + 98496 /* "SCET01" */, 6);
                 *sclkdp = sclkdp_value;
                 *@const = @const_value;
                 *dval = dval_value;
@@ -2797,11 +2797,11 @@ public unsafe partial class SpiceLib
             //
             pass1_value = 1;
 
-            SETMSG(_text + 98440 /* "Invalid time system code # was found for SCLK #." */, 48);
-            ERRINT(_text + 992 /* "#" */, 1, timsys);
-            ERRINT(_text + 992 /* "#" */, 1, sc);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98496 /* "SCET01" */, 6);
+            SETMSG(__text + 98440 /* "Invalid time system code # was found for SCLK #." */, 48);
+            ERRINT(__text + 992 /* "#" */, 1, timsys);
+            ERRINT(__text + 992 /* "#" */, 1, sc);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98496 /* "SCET01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *dval = dval_value;
@@ -2942,9 +2942,9 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            SETMSG(_text + 98408 /* "Invalid SCLK rate." */, 18);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98496 /* "SCET01" */, 6);
+            SETMSG(__text + 98408 /* "Invalid SCLK rate." */, 18);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98496 /* "SCET01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *dval = dval_value;
@@ -2980,8 +2980,8 @@ public unsafe partial class SpiceLib
         //
         mxtick_value = Math.Round(prend(1, dpbuff, endbas) - prstrt(1, dpbuff, strbas), MidpointRounding.AwayFromZero);
 
-        int _last2 = *npart;
-        for (*i = 2; *i <= _last2; *i += 1)
+        int __last2 = *npart;
+        for (*i = 2; *i <= __last2; *i += 1)
         {
             mxtick_value = Math.Round(prend(*i, dpbuff, endbas) - prstrt(*i, dpbuff, strbas) + mxtick_value, MidpointRounding.AwayFromZero);
         }
@@ -3004,10 +3004,10 @@ public unsafe partial class SpiceLib
             pass1_value = 1;
 
             SETMSG(bvlmsg, 320);
-            ERRCH(_text + 992 /* "#" */, 1, _text + 37104 /* "ET" */, 2);
-            ERRDP(_text + 992 /* "#" */, 1, et);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98496 /* "SCET01" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, __text + 37104 /* "ET" */, 2);
+            ERRDP(__text + 992 /* "#" */, 1, et);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98496 /* "SCET01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *dval = dval_value;
@@ -3028,7 +3028,7 @@ public unsafe partial class SpiceLib
         //
         *prvsc = *sc;
 
-        CHKOUT(_text + 98496 /* "SCET01" */, 6);
+        CHKOUT(__text + 98496 /* "SCET01" */, 6);
         *sclkdp = sclkdp_value;
         *@const = @const_value;
         *dval = dval_value;
@@ -3047,47 +3047,47 @@ public unsafe partial class SpiceLib
     // $Procedure SCEC01 ( ET to continuous ticks, type 1 )
     public void SCEC01(int* sc, double* et, double* sclkdp)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tdb = 1;
         const int tdt = 2;
-        byte* _state = _state_SC01;
-        if (_state == null)
+        byte* __state = _state_SC01;
+        if (__state == null)
         {
-            _state = _load_SC01();
+            __state = _load_SC01();
         }
-        int* hdsclk = (int*)(_state + 0);
-        int* scpool = (int*)(_state + 400);
-        int* clklst = (int*)(_state + 824);
-        int* scbase = (int*)(_state + 1224);
-        byte* bvlmsg = _state + 1624;
-        double* @const = (double*)(_state + 2720);
-        double* dpbuff = (double*)(_state + 2728);
-        double* mxtick = (double*)(_state + 2562888);
-        double* partim = (double*)(_state + 2562896);
-        double* rate = (double*)(_state + 2562904);
-        double* tikmsc = (double*)(_state + 2562936);
-        double* timdif = (double*)(_state + 2562944);
-        int* cofbas = (int*)(_state + 2562992);
-        int* delcde = (int*)(_state + 2562996);
-        int* dpfree = (int*)(_state + 2563000);
-        int* endbas = (int*)(_state + 2563008);
-        int* i = (int*)(_state + 2563012);
-        int* ifree = (int*)(_state + 2563016);
-        int* intbuf = (int*)(_state + 2563020);
-        int* lower = (int*)(_state + 2567064);
-        int* middle = (int*)(_state + 2567068);
-        int* modbas = (int*)(_state + 2567072);
-        int* ncoeff = (int*)(_state + 2567080);
-        int* nfield = (int*)(_state + 2567088);
-        int* npart = (int*)(_state + 2567092);
-        int* offbas = (int*)(_state + 2567096);
-        int* polctr = (int*)(_state + 2567108);
-        int* prvsc = (int*)(_state + 2567116);
-        int* strbas = (int*)(_state + 2567120);
-        int* timsys = (int*)(_state + 2567124);
-        int* upper = (int*)(_state + 2567128);
-        int* pass1 = (int*)(_state + 2567136);
-        double _d1 = 0;
+        int* hdsclk = (int*)(__state + 0);
+        int* scpool = (int*)(__state + 400);
+        int* clklst = (int*)(__state + 824);
+        int* scbase = (int*)(__state + 1224);
+        byte* bvlmsg = __state + 1624;
+        double* @const = (double*)(__state + 2720);
+        double* dpbuff = (double*)(__state + 2728);
+        double* mxtick = (double*)(__state + 2562888);
+        double* partim = (double*)(__state + 2562896);
+        double* rate = (double*)(__state + 2562904);
+        double* tikmsc = (double*)(__state + 2562936);
+        double* timdif = (double*)(__state + 2562944);
+        int* cofbas = (int*)(__state + 2562992);
+        int* delcde = (int*)(__state + 2562996);
+        int* dpfree = (int*)(__state + 2563000);
+        int* endbas = (int*)(__state + 2563008);
+        int* i = (int*)(__state + 2563012);
+        int* ifree = (int*)(__state + 2563016);
+        int* intbuf = (int*)(__state + 2563020);
+        int* lower = (int*)(__state + 2567064);
+        int* middle = (int*)(__state + 2567068);
+        int* modbas = (int*)(__state + 2567072);
+        int* ncoeff = (int*)(__state + 2567080);
+        int* nfield = (int*)(__state + 2567088);
+        int* npart = (int*)(__state + 2567092);
+        int* offbas = (int*)(__state + 2567096);
+        int* polctr = (int*)(__state + 2567108);
+        int* prvsc = (int*)(__state + 2567116);
+        int* strbas = (int*)(__state + 2567120);
+        int* timsys = (int*)(__state + 2567124);
+        int* upper = (int*)(__state + 2567128);
+        int* pass1 = (int*)(__state + 2567136);
+        double __d1 = 0;
         static double coeffs(int i, int j, double* dpbuff, int* cofbas) => dpbuff[*cofbas + i + (j - 1) * 3 - 1];
         static double moduli(int i, double* dpbuff, int* modbas) => dpbuff[*modbas + i - 1];
         static double prend(int i, double* dpbuff, int* endbas) => dpbuff[*endbas + i - 1];
@@ -3389,7 +3389,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 98504 /* "SCEC01" */, 6);
+        CHKIN(__text + 98504 /* "SCEC01" */, 6);
 
         if (pass1_value != 0)
         {
@@ -3413,7 +3413,7 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            CHKOUT(_text + 98504 /* "SCEC01" */, 6);
+            CHKOUT(__text + 98504 /* "SCEC01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *mxtick = mxtick_value;
@@ -3441,11 +3441,11 @@ public unsafe partial class SpiceLib
         }
         else if (*timsys == tdt)
         {
-            partim_value = UNITIM(et, _text + 8264 /* "TDB" */, 3, _text + 98432 /* "TDT" */, 3);
+            partim_value = UNITIM(et, __text + 8264 /* "TDB" */, 3, __text + 98432 /* "TDT" */, 3);
 
             if (FAILED())
             {
-                CHKOUT(_text + 98504 /* "SCEC01" */, 6);
+                CHKOUT(__text + 98504 /* "SCEC01" */, 6);
                 *sclkdp = sclkdp_value;
                 *@const = @const_value;
                 *mxtick = mxtick_value;
@@ -3467,11 +3467,11 @@ public unsafe partial class SpiceLib
             //
             pass1_value = 1;
 
-            SETMSG(_text + 98440 /* "Invalid time system code # was found for SCLK #." */, 48);
-            ERRINT(_text + 992 /* "#" */, 1, timsys);
-            ERRINT(_text + 992 /* "#" */, 1, sc);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98504 /* "SCEC01" */, 6);
+            SETMSG(__text + 98440 /* "Invalid time system code # was found for SCLK #." */, 48);
+            ERRINT(__text + 992 /* "#" */, 1, timsys);
+            ERRINT(__text + 992 /* "#" */, 1, sc);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98504 /* "SCEC01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *mxtick = mxtick_value;
@@ -3525,10 +3525,10 @@ public unsafe partial class SpiceLib
             pass1_value = 1;
 
             SETMSG(bvlmsg, 320);
-            ERRCH(_text + 992 /* "#" */, 1, _text + 37104 /* "ET" */, 2);
-            ERRDP(_text + 992 /* "#" */, 1, et);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98504 /* "SCEC01" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, __text + 37104 /* "ET" */, 2);
+            ERRDP(__text + 992 /* "#" */, 1, et);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98504 /* "SCEC01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *mxtick = mxtick_value;
@@ -3619,10 +3619,10 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            SETMSG(_text + 98512 /* "Invalid SCLK rate #." */, 20);
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, coeffs(3, lower_value, dpbuff, cofbas)));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98504 /* "SCEC01" */, 6);
+            SETMSG(__text + 98512 /* "Invalid SCLK rate #." */, 20);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, coeffs(3, lower_value, dpbuff, cofbas)));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98504 /* "SCEC01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *mxtick = mxtick_value;
@@ -3657,8 +3657,8 @@ public unsafe partial class SpiceLib
         //
         mxtick_value = Math.Round(prend(1, dpbuff, endbas) - prstrt(1, dpbuff, strbas), MidpointRounding.AwayFromZero);
 
-        int _last2 = *npart;
-        for (*i = 2; *i <= _last2; *i += 1)
+        int __last2 = *npart;
+        for (*i = 2; *i <= __last2; *i += 1)
         {
             mxtick_value = Math.Round(prend(*i, dpbuff, endbas) - prstrt(*i, dpbuff, strbas) + mxtick_value, MidpointRounding.AwayFromZero);
         }
@@ -3674,10 +3674,10 @@ public unsafe partial class SpiceLib
             pass1_value = 1;
 
             SETMSG(bvlmsg, 320);
-            ERRCH(_text + 992 /* "#" */, 1, _text + 37104 /* "ET" */, 2);
-            ERRDP(_text + 992 /* "#" */, 1, et);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 98504 /* "SCEC01" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, __text + 37104 /* "ET" */, 2);
+            ERRDP(__text + 992 /* "#" */, 1, et);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 98504 /* "SCEC01" */, 6);
             *sclkdp = sclkdp_value;
             *@const = @const_value;
             *mxtick = mxtick_value;
@@ -3697,7 +3697,7 @@ public unsafe partial class SpiceLib
         //
         *prvsc = *sc;
 
-        CHKOUT(_text + 98504 /* "SCEC01" */, 6);
+        CHKOUT(__text + 98504 /* "SCEC01" */, 6);
         *sclkdp = sclkdp_value;
         *@const = @const_value;
         *mxtick = mxtick_value;
@@ -3715,40 +3715,40 @@ public unsafe partial class SpiceLib
     // $Procedure SCTY01 ( SCLK type, using type 1 SCLK database )
     public void SCTY01(int* sc, int* clktyp)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SC01;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SC01;
+        if (__state == null)
         {
-            _state = _load_SC01();
+            __state = _load_SC01();
         }
-        int* hdsclk = (int*)(_state + 0);
-        int* scpool = (int*)(_state + 400);
-        int* clklst = (int*)(_state + 824);
-        int* scbase = (int*)(_state + 1224);
-        byte* kvname = _state + 2528;
-        double* dpbuff = (double*)(_state + 2728);
-        int* cofbas = (int*)(_state + 2562992);
-        int* delcde = (int*)(_state + 2562996);
-        int* dpfree = (int*)(_state + 2563000);
-        int* endbas = (int*)(_state + 2563008);
-        int* ifree = (int*)(_state + 2563016);
-        int* intbuf = (int*)(_state + 2563020);
-        int* modbas = (int*)(_state + 2567072);
-        int* n = (int*)(_state + 2567076);
-        int* ncoeff = (int*)(_state + 2567080);
-        int* nfield = (int*)(_state + 2567088);
-        int* npart = (int*)(_state + 2567092);
-        int* offbas = (int*)(_state + 2567096);
-        int* polctr = (int*)(_state + 2567108);
-        int* prvsc = (int*)(_state + 2567116);
-        int* strbas = (int*)(_state + 2567120);
-        int* timsys = (int*)(_state + 2567124);
-        int* found = (int*)(_state + 2567132);
-        int* pass1 = (int*)(_state + 2567136);
-        int* samclk = (int*)(_state + 2567140);
-        int* update = (int*)(_state + 2567144);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* hdsclk = (int*)(__state + 0);
+        int* scpool = (int*)(__state + 400);
+        int* clklst = (int*)(__state + 824);
+        int* scbase = (int*)(__state + 1224);
+        byte* kvname = __state + 2528;
+        double* dpbuff = (double*)(__state + 2728);
+        int* cofbas = (int*)(__state + 2562992);
+        int* delcde = (int*)(__state + 2562996);
+        int* dpfree = (int*)(__state + 2563000);
+        int* endbas = (int*)(__state + 2563008);
+        int* ifree = (int*)(__state + 2563016);
+        int* intbuf = (int*)(__state + 2563020);
+        int* modbas = (int*)(__state + 2567072);
+        int* n = (int*)(__state + 2567076);
+        int* ncoeff = (int*)(__state + 2567080);
+        int* nfield = (int*)(__state + 2567088);
+        int* npart = (int*)(__state + 2567092);
+        int* offbas = (int*)(__state + 2567096);
+        int* polctr = (int*)(__state + 2567108);
+        int* prvsc = (int*)(__state + 2567116);
+        int* strbas = (int*)(__state + 2567120);
+        int* timsys = (int*)(__state + 2567124);
+        int* found = (int*)(__state + 2567132);
+        int* pass1 = (int*)(__state + 2567136);
+        int* samclk = (int*)(__state + 2567140);
+        int* update = (int*)(__state + 2567144);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int sc_value = *sc;
         int clktyp_value = *clktyp;
@@ -3903,7 +3903,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 98536 /* "SCTY01" */, 6);
+        CHKIN(__text + 98536 /* "SCTY01" */, 6);
 
         //
         // At this point, PRVSC is either 0 or the ID of the last type 1
@@ -3956,11 +3956,11 @@ public unsafe partial class SpiceLib
             //
             // Get the SCLK type of the input SCLK.
             //
-            Assign(kvname, 32, _text + 98544 /* "SCLK_DATA_TYPE_#" */, 16);
-            REPMI(kvname, 32, _text + 992 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
+            Assign(kvname, 32, __text + 98544 /* "SCLK_DATA_TYPE_#" */, 16);
+            REPMI(kvname, 32, __text + 992 /* "#" */, 1, Arg(&__i1, -sc_value), kvname, 32);
 
             *clktyp = clktyp_value;
-            GIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, clktyp, found);
+            GIPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, clktyp, found);
             clktyp_value = *clktyp;
 
             if (FAILED() || !(*found != 0))
@@ -3969,7 +3969,7 @@ public unsafe partial class SpiceLib
                 {
                     pass1_value = 1;
 
-                    CHKOUT(_text + 98536 /* "SCTY01" */, 6);
+                    CHKOUT(__text + 98536 /* "SCTY01" */, 6);
                     *clktyp = clktyp_value;
                     *pass1 = pass1_value;
                     *samclk = samclk_value;
@@ -3984,11 +3984,11 @@ public unsafe partial class SpiceLib
                     //
                     pass1_value = 1;
 
-                    SETMSG(_text + 98568 /* "Kernel variable # was not found in the kernel pool." */, 51);
-                    ERRCH(_text + 992 /* "#" */, 1, kvname, 32);
-                    SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+                    SETMSG(__text + 98568 /* "Kernel variable # was not found in the kernel pool." */, 51);
+                    ERRCH(__text + 992 /* "#" */, 1, kvname, 32);
+                    SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
 
-                    CHKOUT(_text + 98536 /* "SCTY01" */, 6);
+                    CHKOUT(__text + 98536 /* "SCTY01" */, 6);
                     *clktyp = clktyp_value;
                     *pass1 = pass1_value;
                     *samclk = samclk_value;
@@ -4007,7 +4007,7 @@ public unsafe partial class SpiceLib
                 //
                 *prvsc = 0;
 
-                CHKOUT(_text + 98536 /* "SCTY01" */, 6);
+                CHKOUT(__text + 98536 /* "SCTY01" */, 6);
                 *clktyp = clktyp_value;
                 *pass1 = pass1_value;
                 *samclk = samclk_value;
@@ -4027,7 +4027,7 @@ public unsafe partial class SpiceLib
             {
                 pass1_value = 1;
 
-                CHKOUT(_text + 98536 /* "SCTY01" */, 6);
+                CHKOUT(__text + 98536 /* "SCTY01" */, 6);
                 *clktyp = clktyp_value;
                 *pass1 = pass1_value;
                 *samclk = samclk_value;
@@ -4041,7 +4041,7 @@ public unsafe partial class SpiceLib
         clktyp_value = 1;
         *prvsc = sc_value;
 
-        CHKOUT(_text + 98536 /* "SCTY01" */, 6);
+        CHKOUT(__text + 98536 /* "SCTY01" */, 6);
         *clktyp = clktyp_value;
         *pass1 = pass1_value;
         *samclk = samclk_value;
@@ -4051,33 +4051,33 @@ public unsafe partial class SpiceLib
     // $Procedure SCPR01 ( SCLK partition bounds, type 1  )
     public void SCPR01(int* sc, int* npartn, double* parbeg, double* parend)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SC01;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SC01;
+        if (__state == null)
         {
-            _state = _load_SC01();
+            __state = _load_SC01();
         }
-        int* hdsclk = (int*)(_state + 0);
-        int* scpool = (int*)(_state + 400);
-        int* clklst = (int*)(_state + 824);
-        int* scbase = (int*)(_state + 1224);
-        double* dpbuff = (double*)(_state + 2728);
-        int* cofbas = (int*)(_state + 2562992);
-        int* delcde = (int*)(_state + 2562996);
-        int* dpfree = (int*)(_state + 2563000);
-        int* endbas = (int*)(_state + 2563008);
-        int* ifree = (int*)(_state + 2563016);
-        int* intbuf = (int*)(_state + 2563020);
-        int* modbas = (int*)(_state + 2567072);
-        int* ncoeff = (int*)(_state + 2567080);
-        int* nfield = (int*)(_state + 2567088);
-        int* npart = (int*)(_state + 2567092);
-        int* offbas = (int*)(_state + 2567096);
-        int* polctr = (int*)(_state + 2567108);
-        int* prvsc = (int*)(_state + 2567116);
-        int* strbas = (int*)(_state + 2567120);
-        int* timsys = (int*)(_state + 2567124);
-        int* pass1 = (int*)(_state + 2567136);
+        int* hdsclk = (int*)(__state + 0);
+        int* scpool = (int*)(__state + 400);
+        int* clklst = (int*)(__state + 824);
+        int* scbase = (int*)(__state + 1224);
+        double* dpbuff = (double*)(__state + 2728);
+        int* cofbas = (int*)(__state + 2562992);
+        int* delcde = (int*)(__state + 2562996);
+        int* dpfree = (int*)(__state + 2563000);
+        int* endbas = (int*)(__state + 2563008);
+        int* ifree = (int*)(__state + 2563016);
+        int* intbuf = (int*)(__state + 2563020);
+        int* modbas = (int*)(__state + 2567072);
+        int* ncoeff = (int*)(__state + 2567080);
+        int* nfield = (int*)(__state + 2567088);
+        int* npart = (int*)(__state + 2567092);
+        int* offbas = (int*)(__state + 2567096);
+        int* polctr = (int*)(__state + 2567108);
+        int* prvsc = (int*)(__state + 2567116);
+        int* strbas = (int*)(__state + 2567120);
+        int* timsys = (int*)(__state + 2567124);
+        int* pass1 = (int*)(__state + 2567136);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
 
@@ -4215,7 +4215,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 98624 /* "SCPR01" */, 6);
+        CHKIN(__text + 98624 /* "SCPR01" */, 6);
 
         if (pass1_value != 0)
         {
@@ -4238,7 +4238,7 @@ public unsafe partial class SpiceLib
         {
             pass1_value = 1;
 
-            CHKOUT(_text + 98624 /* "SCPR01" */, 6);
+            CHKOUT(__text + 98624 /* "SCPR01" */, 6);
             *pass1 = pass1_value;
             return;
         }
@@ -4253,7 +4253,7 @@ public unsafe partial class SpiceLib
 
         *prvsc = *sc;
 
-        CHKOUT(_text + 98624 /* "SCPR01" */, 6);
+        CHKOUT(__text + 98624 /* "SCPR01" */, 6);
         *pass1 = pass1_value;
         return;
     }

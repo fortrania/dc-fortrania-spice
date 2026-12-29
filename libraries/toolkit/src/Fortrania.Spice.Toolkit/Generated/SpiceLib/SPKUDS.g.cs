@@ -220,19 +220,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        double* dppart = (double*)_locals;
-        int* ipart = (int*)(_locals + 16);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* dppart = (double*)__locals;
+        int* ipart = (int*)(__locals + 16);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard introductory error handling preparations.
@@ -241,18 +241,18 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        _CHKIN_core(_text + 120824 /* "SPKUDS" */, 6);
+        _CHKIN_core(__text + 120824 /* "SPKUDS" */, 6);
 
         //
         // No judgments are made about the descriptor when we
         // unpack it.  If things were done right when the descriptor
         // was created, it should be fine now.
         //
-        _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dppart, ipart);
+        _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dppart, ipart);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 120824 /* "SPKUDS" */, 6);
+            _CHKOUT_core(__text + 120824 /* "SPKUDS" */, 6);
             return;
         }
 
@@ -266,7 +266,7 @@ public unsafe partial class SpiceLib
         *first = dppart[0];
         *last = dppart[1];
 
-        _CHKOUT_core(_text + 120824 /* "SPKUDS" */, 6);
+        _CHKOUT_core(__text + 120824 /* "SPKUDS" */, 6);
         return;
     }
 
@@ -274,14 +274,14 @@ public unsafe partial class SpiceLib
     private void _SPKUDS_scoped(double* descr, int* body, int* center, int* frame, int* type, double* first, double* last, int* baddrs, int* eaddrs)
     {
         // SPKUDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKUDS_core(descr, body, center, frame, type, first, last, baddrs, eaddrs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

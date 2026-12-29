@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZCKE06()
     {
-        byte* _state = _stateMemory.Allocate(1206368);
-        _state_F_ZZCKE06 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1206368);
+        _state_F_ZZCKE06 = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZCKE06 ( Family of tests for ZZCKE06 )
@@ -164,7 +164,7 @@ public unsafe partial class TSpiceMain
         // problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recsiz = 340;
         const int c06ps0 = 8;
         const int pbufsz = 140000;
@@ -173,57 +173,57 @@ public unsafe partial class TSpiceMain
         const int c06ps3 = 7;
         const double tight = 1E-12;
         const double vtight = 1E-14;
-        byte* _state = _state_F_ZZCKE06;
-        if (_state == null)
+        byte* __state = _state_F_ZZCKE06;
+        if (__state == null)
         {
-            _state = _load_F_ZZCKE06();
+            __state = _load_F_ZZCKE06();
         }
-        byte* title = _state + 0;
-        double* alpha = (double*)(_state + 240);
-        double* angle = (double*)(_state + 248);
-        double* angle0 = (double*)(_state + 256);
-        double* av = (double*)(_state + 264);
-        double* axis = (double*)(_state + 288);
-        double* c = (double*)(_state + 312);
-        double* clkbuf = (double*)(_state + 320);
-        double* clkout = (double*)(_state + 80320);
-        double* cmat = (double*)(_state + 80328);
-        double* dav = (double*)(_state + 80400);
-        double* delta = (double*)(_state + 80424);
-        double* dq = (double*)(_state + 80432);
-        double* packts = (double*)(_state + 80464);
-        double* prevq = (double*)(_state + 1200464);
-        double* qangle = (double*)(_state + 1200496);
-        double* qaxis = (double*)(_state + 1200504);
-        double* qmat = (double*)(_state + 1200528);
-        double* qqangl = (double*)(_state + 1200600);
-        double* qstate = (double*)(_state + 1200608);
-        double* quat = (double*)(_state + 1200672);
-        double* rate = (double*)(_state + 1200704);
-        double* rec2 = (double*)(_state + 1200712);
-        double* record = (double*)(_state + 1203432);
-        double* s = (double*)(_state + 1206152);
-        double* sclkdp = (double*)(_state + 1206160);
-        double* span = (double*)(_state + 1206168);
-        double* tdelta = (double*)(_state + 1206176);
-        double* tol = (double*)(_state + 1206184);
-        double* w = (double*)(_state + 1206192);
-        double* xav = (double*)(_state + 1206200);
-        double* xsclk = (double*)(_state + 1206224);
-        double* xcmat = (double*)(_state + 1206232);
-        double* xquat = (double*)(_state + 1206304);
-        int* degree = (int*)(_state + 1206336);
-        int* i = (int*)(_state + 1206340);
-        int* nsamp = (int*)(_state + 1206344);
-        int* pktsiz = (int*)(_state + 1206348);
-        int* ptr = (int*)(_state + 1206352);
-        int* size = (int*)(_state + 1206356);
-        int* subtyp = (int*)(_state + 1206360);
-        int* winsiz = (int*)(_state + 1206364);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* alpha = (double*)(__state + 240);
+        double* angle = (double*)(__state + 248);
+        double* angle0 = (double*)(__state + 256);
+        double* av = (double*)(__state + 264);
+        double* axis = (double*)(__state + 288);
+        double* c = (double*)(__state + 312);
+        double* clkbuf = (double*)(__state + 320);
+        double* clkout = (double*)(__state + 80320);
+        double* cmat = (double*)(__state + 80328);
+        double* dav = (double*)(__state + 80400);
+        double* delta = (double*)(__state + 80424);
+        double* dq = (double*)(__state + 80432);
+        double* packts = (double*)(__state + 80464);
+        double* prevq = (double*)(__state + 1200464);
+        double* qangle = (double*)(__state + 1200496);
+        double* qaxis = (double*)(__state + 1200504);
+        double* qmat = (double*)(__state + 1200528);
+        double* qqangl = (double*)(__state + 1200600);
+        double* qstate = (double*)(__state + 1200608);
+        double* quat = (double*)(__state + 1200672);
+        double* rate = (double*)(__state + 1200704);
+        double* rec2 = (double*)(__state + 1200712);
+        double* record = (double*)(__state + 1203432);
+        double* s = (double*)(__state + 1206152);
+        double* sclkdp = (double*)(__state + 1206160);
+        double* span = (double*)(__state + 1206168);
+        double* tdelta = (double*)(__state + 1206176);
+        double* tol = (double*)(__state + 1206184);
+        double* w = (double*)(__state + 1206192);
+        double* xav = (double*)(__state + 1206200);
+        double* xsclk = (double*)(__state + 1206224);
+        double* xcmat = (double*)(__state + 1206232);
+        double* xquat = (double*)(__state + 1206304);
+        int* degree = (int*)(__state + 1206336);
+        int* i = (int*)(__state + 1206340);
+        int* nsamp = (int*)(__state + 1206344);
+        int* pktsiz = (int*)(__state + 1206348);
+        int* ptr = (int*)(__state + 1206352);
+        int* size = (int*)(__state + 1206356);
+        int* subtyp = (int*)(__state + 1206360);
+        int* winsiz = (int*)(__state + 1206364);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double alpha_value = *alpha;
         double angle_value = *angle;
@@ -263,7 +263,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TOPEN(_text + 488904 /* "F_ZZCKE06" */, 9);
+        _TestUtil.TOPEN(__text + 488904 /* "F_ZZCKE06" */, 9);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -306,7 +306,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 488920 /* "Invalid subtype" */, 15);
+        _TestUtil.TCASE(__text + 488920 /* "Invalid subtype" */, 15);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -323,7 +323,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         winsiz_value = *winsiz;
 
-        _SpiceLib.CLEARD(Arg(&_i1, recsiz), record);
+        _SpiceLib.CLEARD(Arg(&__i1, recsiz), record);
         *alpha = alpha_value;
         *angle = angle_value;
         *angle0 = angle0_value;
@@ -339,7 +339,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -382,7 +382,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -417,7 +417,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 488936 /* "Hermite subtype with invalid quaternion sequence" */, 48);
+        _TestUtil.TCASE(__text + 488936 /* "Hermite subtype with invalid quaternion sequence" */, 48);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -448,14 +448,14 @@ public unsafe partial class TSpiceMain
         record[2] = (double)winsiz_value;
         record[3] = rate_value;
 
-        int _last1 = winsiz_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = winsiz_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2);
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
             c_value = Math.Cos(angle_value / 2);
             s_value = Math.Sin(angle_value / 2);
@@ -476,7 +476,7 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
 
             //
             // Compute the quaternion derivative with respect
@@ -489,12 +489,12 @@ public unsafe partial class TSpiceMain
 
             dq[0] = -(0.5 * s_value * w_value);
 
-            _SpiceLib.VSCL(Arg(&_d1, 0.5 * c_value * w_value), axis, &dq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, 0.5 * c_value * w_value), axis, &dq[1]);
 
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &packts[ptr_value + 4 - 1]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &packts[ptr_value + 4 - 1]);
         }
 
-        _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+        _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
         ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -518,7 +518,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83568 /* "SPICE(BADQUATSIGN)" */, 18, ok);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -553,7 +553,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 488992 /* "Subtype 0 divide-by zero case" */, 29);
+        _TestUtil.TCASE(__text + 488992 /* "Subtype 0 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -579,20 +579,20 @@ public unsafe partial class TSpiceMain
         winsiz_value = (*degree + 1) / 2;
         pktsiz_value = c06ps0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, recsiz), record);
-        _SpiceLib.CLEARD(Arg(&_i1, pbufsz), packts);
+        _SpiceLib.CLEARD(Arg(&__i1, recsiz), record);
+        _SpiceLib.CLEARD(Arg(&__i1, pbufsz), packts);
 
         record[0] = sclkdp_value;
         record[1] = (double)subtyp_value;
         record[2] = (double)winsiz_value;
         record[3] = rate_value;
 
-        _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+        _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
         ptr_value = pktsiz_value * winsiz_value + 5;
 
-        int _last2 = winsiz_value;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = winsiz_value;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             clkbuf[i_value - 1] = i_value * tdelta_value;
         }
@@ -617,7 +617,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -652,7 +652,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489024 /* "Subtype 1 divide-by zero case" */, 29);
+        _TestUtil.TCASE(__text + 489024 /* "Subtype 1 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -678,20 +678,20 @@ public unsafe partial class TSpiceMain
         winsiz_value = *degree + 1;
         pktsiz_value = c06ps1;
 
-        _SpiceLib.CLEARD(Arg(&_i1, recsiz), record);
-        _SpiceLib.CLEARD(Arg(&_i1, pbufsz), packts);
+        _SpiceLib.CLEARD(Arg(&__i1, recsiz), record);
+        _SpiceLib.CLEARD(Arg(&__i1, pbufsz), packts);
 
         record[0] = sclkdp_value;
         record[1] = (double)subtyp_value;
         record[2] = (double)winsiz_value;
         record[3] = rate_value;
 
-        _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+        _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
         ptr_value = pktsiz_value * winsiz_value + 5;
 
-        int _last3 = winsiz_value;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = winsiz_value;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             clkbuf[i_value - 1] = i_value * tdelta_value;
         }
@@ -716,7 +716,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -751,7 +751,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489056 /* "Subtype 2 divide-by zero case" */, 29);
+        _TestUtil.TCASE(__text + 489056 /* "Subtype 2 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -777,20 +777,20 @@ public unsafe partial class TSpiceMain
         winsiz_value = (*degree + 1) / 2;
         pktsiz_value = c06ps2;
 
-        _SpiceLib.CLEARD(Arg(&_i1, recsiz), record);
-        _SpiceLib.CLEARD(Arg(&_i1, pbufsz), packts);
+        _SpiceLib.CLEARD(Arg(&__i1, recsiz), record);
+        _SpiceLib.CLEARD(Arg(&__i1, pbufsz), packts);
 
         record[0] = sclkdp_value;
         record[1] = (double)subtyp_value;
         record[2] = (double)winsiz_value;
         record[3] = rate_value;
 
-        _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+        _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
         ptr_value = pktsiz_value * winsiz_value + 5;
 
-        int _last4 = winsiz_value;
-        for (i_value = 1; i_value <= _last4; i_value += 1)
+        int __last4 = winsiz_value;
+        for (i_value = 1; i_value <= __last4; i_value += 1)
         {
             clkbuf[i_value - 1] = i_value * tdelta_value;
         }
@@ -815,7 +815,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -850,7 +850,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489088 /* "Subtype 3 divide-by zero case" */, 29);
+        _TestUtil.TCASE(__text + 489088 /* "Subtype 3 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -876,20 +876,20 @@ public unsafe partial class TSpiceMain
         winsiz_value = *degree + 1;
         pktsiz_value = c06ps3;
 
-        _SpiceLib.CLEARD(Arg(&_i1, recsiz), record);
-        _SpiceLib.CLEARD(Arg(&_i1, pbufsz), packts);
+        _SpiceLib.CLEARD(Arg(&__i1, recsiz), record);
+        _SpiceLib.CLEARD(Arg(&__i1, pbufsz), packts);
 
         record[0] = sclkdp_value;
         record[1] = (double)subtyp_value;
         record[2] = (double)winsiz_value;
         record[3] = rate_value;
 
-        _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+        _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
         ptr_value = pktsiz_value * winsiz_value + 5;
 
-        int _last5 = winsiz_value;
-        for (i_value = 1; i_value <= _last5; i_value += 1)
+        int __last5 = winsiz_value;
+        for (i_value = 1; i_value <= __last5; i_value += 1)
         {
             clkbuf[i_value - 1] = i_value * tdelta_value;
         }
@@ -914,7 +914,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -957,7 +957,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489120 /* "Test using type 6, subtype 1 attitude record." */, 45);
+        _TestUtil.TCASE(__text + 489120 /* "Test using type 6, subtype 1 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -980,7 +980,7 @@ public unsafe partial class TSpiceMain
         //
         // Our time step will be 1 second (10000 ticks )
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), axis);
         _SpiceLib.VHATIP(axis);
 
         sclkdp_value = 0.0;
@@ -992,14 +992,14 @@ public unsafe partial class TSpiceMain
         winsiz_value = *degree + 1;
         pktsiz_value = c06ps1;
 
-        int _last6 = winsiz_value;
-        for (i_value = 1; i_value <= _last6; i_value += 1)
+        int __last6 = winsiz_value;
+        for (i_value = 1; i_value <= __last6; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2);
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
             c_value = Math.Cos(angle_value / 2);
             s_value = Math.Sin(angle_value / 2);
@@ -1012,15 +1012,15 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
         }
 
         *nsamp = 300;
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last7 = *nsamp;
-        for (i_value = 1; i_value <= _last7; i_value += 1)
+        int __last7 = *nsamp;
+        for (i_value = 1; i_value <= __last7; i_value += 1)
         {
             //
             // Set the sample time.
@@ -1030,12 +1030,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489168 /* "Subtype 1 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, __text + 489168 /* "Subtype 1 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -1079,7 +1079,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -1138,7 +1138,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1207,7 +1207,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1224,12 +1224,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -1245,7 +1245,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1282,7 +1282,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1320,7 +1320,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1353,7 +1353,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1389,7 +1389,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1424,7 +1424,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1460,7 +1460,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489224 /* "Test using type 6, subtype 0 attitude record." */, 45);
+        _TestUtil.TCASE(__text + 489224 /* "Test using type 6, subtype 0 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -1486,14 +1486,14 @@ public unsafe partial class TSpiceMain
         winsiz_value = (*degree + 1) / 2;
         pktsiz_value = c06ps0;
 
-        int _last8 = winsiz_value;
-        for (i_value = 1; i_value <= _last8; i_value += 1)
+        int __last8 = winsiz_value;
+        for (i_value = 1; i_value <= __last8; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2);
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
             c_value = Math.Cos(angle_value / 2);
             s_value = Math.Sin(angle_value / 2);
@@ -1506,7 +1506,7 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
 
             //
             // Compute the quaternion derivative with respect
@@ -1519,17 +1519,17 @@ public unsafe partial class TSpiceMain
 
             dq[0] = -(0.5 * s_value * w_value);
 
-            _SpiceLib.VSCL(Arg(&_d1, 0.5 * c_value * w_value), axis, &dq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, 0.5 * c_value * w_value), axis, &dq[1]);
 
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &packts[ptr_value + 4 - 1]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &packts[ptr_value + 4 - 1]);
         }
 
         *nsamp = 300;
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last9 = *nsamp;
-        for (i_value = 1; i_value <= _last9; i_value += 1)
+        int __last9 = *nsamp;
+        for (i_value = 1; i_value <= __last9; i_value += 1)
         {
             //
             // Set the sample time.
@@ -1539,12 +1539,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489272 /* "Subtype 0 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, __text + 489272 /* "Subtype 0 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -1588,7 +1588,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -1647,7 +1647,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1683,7 +1683,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1716,7 +1716,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1733,12 +1733,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -1754,7 +1754,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1791,7 +1791,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1829,7 +1829,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1862,7 +1862,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1898,7 +1898,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1933,7 +1933,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1969,7 +1969,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489312 /* "Test using type 6, subtype 2 attitude record." */, 45);
+        _TestUtil.TCASE(__text + 489312 /* "Test using type 6, subtype 2 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -1995,14 +1995,14 @@ public unsafe partial class TSpiceMain
         winsiz_value = (*degree + 1) / 2;
         pktsiz_value = c06ps2;
 
-        int _last10 = winsiz_value;
-        for (i_value = 1; i_value <= _last10; i_value += 1)
+        int __last10 = winsiz_value;
+        for (i_value = 1; i_value <= __last10; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2);
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -2018,7 +2018,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2046,7 +2046,7 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
 
             //
             // Compute the quaternion derivative with respect
@@ -2059,9 +2059,9 @@ public unsafe partial class TSpiceMain
 
             dq[0] = -(0.5 * s_value * w_value);
 
-            _SpiceLib.VSCL(Arg(&_d1, 0.5 * c_value * w_value), axis, &dq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, 0.5 * c_value * w_value), axis, &dq[1]);
 
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &packts[ptr_value + 4 - 1]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &packts[ptr_value + 4 - 1]);
 
             //
             // Next up is angular velocity.
@@ -2082,7 +2082,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2125,7 +2125,7 @@ public unsafe partial class TSpiceMain
             //       d**2(TDB)
             //
             //
-            _SpiceLib.VSCL(Arg(&_d1, alpha_value / Pow((rate_value * tdelta_value), 2)), axis, dav);
+            _SpiceLib.VSCL(Arg(&__d1, alpha_value / Pow((rate_value * tdelta_value), 2)), axis, dav);
 
             _SpiceLib.VEQU(dav, &packts[ptr_value + 11 - 1]);
         }
@@ -2134,8 +2134,8 @@ public unsafe partial class TSpiceMain
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last11 = *nsamp;
-        for (i_value = 1; i_value <= _last11; i_value += 1)
+        int __last11 = *nsamp;
+        for (i_value = 1; i_value <= __last11; i_value += 1)
         {
             //
             // Set the sample time.
@@ -2145,12 +2145,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489360 /* "Subtype 2 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, __text + 489360 /* "Subtype 2 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -2194,7 +2194,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -2253,7 +2253,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2289,7 +2289,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2322,7 +2322,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2339,12 +2339,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -2360,7 +2360,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2397,7 +2397,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2435,7 +2435,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2468,7 +2468,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2504,7 +2504,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2539,7 +2539,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2575,7 +2575,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489400 /* "Test using type 6, subtype 3 attitude record." */, 45);
+        _TestUtil.TCASE(__text + 489400 /* "Test using type 6, subtype 3 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -2601,14 +2601,14 @@ public unsafe partial class TSpiceMain
         winsiz_value = *degree + 1;
         pktsiz_value = c06ps3;
 
-        int _last12 = winsiz_value;
-        for (i_value = 1; i_value <= _last12; i_value += 1)
+        int __last12 = winsiz_value;
+        for (i_value = 1; i_value <= __last12; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2);
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -2624,7 +2624,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2652,7 +2652,7 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
 
             //
             // Compute the quaternion derivative with respect
@@ -2665,9 +2665,9 @@ public unsafe partial class TSpiceMain
 
             dq[0] = -(0.5 * s_value * w_value);
 
-            _SpiceLib.VSCL(Arg(&_d1, 0.5 * c_value * w_value), axis, &dq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, 0.5 * c_value * w_value), axis, &dq[1]);
 
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &packts[ptr_value + 4 - 1]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &packts[ptr_value + 4 - 1]);
 
             //
             // Next up is angular velocity.
@@ -2688,7 +2688,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2712,8 +2712,8 @@ public unsafe partial class TSpiceMain
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last13 = *nsamp;
-        for (i_value = 1; i_value <= _last13; i_value += 1)
+        int __last13 = *nsamp;
+        for (i_value = 1; i_value <= __last13; i_value += 1)
         {
             //
             // Set the sample time.
@@ -2723,12 +2723,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489448 /* "Subtype 3 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, __text + 489448 /* "Subtype 3 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -2772,7 +2772,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -2831,7 +2831,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2867,7 +2867,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2900,7 +2900,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2917,12 +2917,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -2938,7 +2938,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2975,7 +2975,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3013,7 +3013,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3046,7 +3046,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3082,7 +3082,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3117,7 +3117,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3173,7 +3173,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489488 /* "Continuity test using type 6, subtype 1 attitude record." */, 56);
+        _TestUtil.TCASE(__text + 489488 /* "Continuity test using type 6, subtype 1 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -3190,7 +3190,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         winsiz_value = *winsiz;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 4), prevq);
+        _SpiceLib.CLEARD(Arg(&__i1, 4), prevq);
 
         //
         // We'll use a fixed axis and a rotation angle that
@@ -3198,7 +3198,7 @@ public unsafe partial class TSpiceMain
         //
         // Our time step will be 1 second (10000 ticks )
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), axis);
         _SpiceLib.VHATIP(axis);
 
         sclkdp_value = 0.0;
@@ -3212,14 +3212,14 @@ public unsafe partial class TSpiceMain
 
         angle0_value = (180.0 - 0.6) * _SpiceLib.RPD();
 
-        int _last14 = winsiz_value;
-        for (i_value = 1; i_value <= _last14; i_value += 1)
+        int __last14 = winsiz_value;
+        for (i_value = 1; i_value <= __last14; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2) + angle0_value;
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
             c_value = Math.Cos(angle_value / 2);
             s_value = Math.Sin(angle_value / 2);
@@ -3232,15 +3232,15 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
         }
 
         *nsamp = 300;
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last15 = *nsamp;
-        for (i_value = 1; i_value <= _last15; i_value += 1)
+        int __last15 = *nsamp;
+        for (i_value = 1; i_value <= __last15; i_value += 1)
         {
             //
             // Set the sample time.
@@ -3250,12 +3250,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489552 /* "Subtype 1 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, __text + 489552 /* "Subtype 1 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -3299,7 +3299,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -3358,7 +3358,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3394,7 +3394,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3427,7 +3427,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3444,12 +3444,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -3465,7 +3465,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3502,7 +3502,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3535,7 +3535,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3573,7 +3573,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3606,7 +3606,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3642,7 +3642,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3677,7 +3677,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3702,7 +3702,7 @@ public unsafe partial class TSpiceMain
             //
             if (i_value > 1)
             {
-                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&_d1, _SpiceLib.VDOTG(quat, prevq, Arg(&_i1, 4))), Arg(&_d2, -1.0), Arg(&_d3, 1.0))) * _SpiceLib.DPR();
+                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&__d1, _SpiceLib.VDOTG(quat, prevq, Arg(&__i1, 4))), Arg(&__d2, -1.0), Arg(&__d3, 1.0))) * _SpiceLib.DPR();
 
                 *alpha = alpha_value;
                 *angle = angle_value;
@@ -3719,7 +3719,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 489600 /* "QQANGL" */, 6, qqangl, __text + 7688 /* "<" */, 1, Arg(&__d1, 2.0), Arg(&__d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;
@@ -3741,7 +3741,7 @@ public unsafe partial class TSpiceMain
             // Save the quaternion for the continuity check on the
             // next pass.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), prevq);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), prevq);
         }
 
         //
@@ -3763,7 +3763,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489608 /* "Continuity test using type 6, subtype 0 attitude record." */, 56);
+        _TestUtil.TCASE(__text + 489608 /* "Continuity test using type 6, subtype 0 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -3791,14 +3791,14 @@ public unsafe partial class TSpiceMain
 
         angle0_value = (180.0 - 0.6) * _SpiceLib.RPD();
 
-        int _last16 = winsiz_value;
-        for (i_value = 1; i_value <= _last16; i_value += 1)
+        int __last16 = winsiz_value;
+        for (i_value = 1; i_value <= __last16; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2) + angle0_value;
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
             c_value = Math.Cos(angle_value / 2);
             s_value = Math.Sin(angle_value / 2);
@@ -3811,7 +3811,7 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
 
             //
             // Compute the quaternion derivative with respect
@@ -3824,17 +3824,17 @@ public unsafe partial class TSpiceMain
 
             dq[0] = -(0.5 * s_value * w_value);
 
-            _SpiceLib.VSCL(Arg(&_d1, 0.5 * c_value * w_value), axis, &dq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, 0.5 * c_value * w_value), axis, &dq[1]);
 
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &packts[ptr_value + 4 - 1]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &packts[ptr_value + 4 - 1]);
         }
 
         *nsamp = 300;
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last17 = *nsamp;
-        for (i_value = 1; i_value <= _last17; i_value += 1)
+        int __last17 = *nsamp;
+        for (i_value = 1; i_value <= __last17; i_value += 1)
         {
             //
             // Set the sample time.
@@ -3844,12 +3844,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489672 /* "Subtype 0 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, __text + 489672 /* "Subtype 0 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -3893,7 +3893,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -3952,7 +3952,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3988,7 +3988,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4021,7 +4021,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4038,12 +4038,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -4059,7 +4059,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4096,7 +4096,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4134,7 +4134,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4167,7 +4167,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4203,7 +4203,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4238,7 +4238,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4263,7 +4263,7 @@ public unsafe partial class TSpiceMain
             //
             if (i_value > 1)
             {
-                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&_d1, _SpiceLib.VDOTG(quat, prevq, Arg(&_i1, 4))), Arg(&_d2, -1.0), Arg(&_d3, 1.0))) * _SpiceLib.DPR();
+                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&__d1, _SpiceLib.VDOTG(quat, prevq, Arg(&__i1, 4))), Arg(&__d2, -1.0), Arg(&__d3, 1.0))) * _SpiceLib.DPR();
 
                 *alpha = alpha_value;
                 *angle = angle_value;
@@ -4280,7 +4280,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 489600 /* "QQANGL" */, 6, qqangl, __text + 7688 /* "<" */, 1, Arg(&__d1, 2.0), Arg(&__d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;
@@ -4302,7 +4302,7 @@ public unsafe partial class TSpiceMain
             // Save the quaternion for the continuity check on the
             // next pass.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), prevq);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), prevq);
         }
 
         //
@@ -4323,7 +4323,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489720 /* "Continuity test using type 6, subtype 2 attitude record." */, 56);
+        _TestUtil.TCASE(__text + 489720 /* "Continuity test using type 6, subtype 2 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -4351,14 +4351,14 @@ public unsafe partial class TSpiceMain
 
         angle0_value = (180.0 - 0.6) * _SpiceLib.RPD();
 
-        int _last18 = winsiz_value;
-        for (i_value = 1; i_value <= _last18; i_value += 1)
+        int __last18 = winsiz_value;
+        for (i_value = 1; i_value <= __last18; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2) + angle0_value;
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -4374,7 +4374,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4402,7 +4402,7 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
 
             //
             // Compute the quaternion derivative with respect
@@ -4415,9 +4415,9 @@ public unsafe partial class TSpiceMain
 
             dq[0] = -(0.5 * s_value * w_value);
 
-            _SpiceLib.VSCL(Arg(&_d1, 0.5 * c_value * w_value), axis, &dq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, 0.5 * c_value * w_value), axis, &dq[1]);
 
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &packts[ptr_value + 4 - 1]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &packts[ptr_value + 4 - 1]);
 
             //
             // Next up is angular velocity.
@@ -4438,7 +4438,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4481,7 +4481,7 @@ public unsafe partial class TSpiceMain
             //       d**2(TDB)
             //
             //
-            _SpiceLib.VSCL(Arg(&_d1, alpha_value / Pow((rate_value * tdelta_value), 2)), axis, dav);
+            _SpiceLib.VSCL(Arg(&__d1, alpha_value / Pow((rate_value * tdelta_value), 2)), axis, dav);
 
             _SpiceLib.VEQU(dav, &packts[ptr_value + 11 - 1]);
         }
@@ -4490,8 +4490,8 @@ public unsafe partial class TSpiceMain
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last19 = *nsamp;
-        for (i_value = 1; i_value <= _last19; i_value += 1)
+        int __last19 = *nsamp;
+        for (i_value = 1; i_value <= __last19; i_value += 1)
         {
             //
             // Set the sample time.
@@ -4501,12 +4501,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489784 /* "Subtype 2 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, __text + 489784 /* "Subtype 2 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -4550,7 +4550,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -4609,7 +4609,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4645,7 +4645,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4678,7 +4678,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4695,12 +4695,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -4716,7 +4716,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4753,7 +4753,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4791,7 +4791,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4824,7 +4824,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4860,7 +4860,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4895,7 +4895,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4920,7 +4920,7 @@ public unsafe partial class TSpiceMain
             //
             if (i_value > 1)
             {
-                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&_d1, _SpiceLib.VDOTG(quat, prevq, Arg(&_i1, 4))), Arg(&_d2, -1.0), Arg(&_d3, 1.0))) * _SpiceLib.DPR();
+                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&__d1, _SpiceLib.VDOTG(quat, prevq, Arg(&__i1, 4))), Arg(&__d2, -1.0), Arg(&__d3, 1.0))) * _SpiceLib.DPR();
 
                 *alpha = alpha_value;
                 *angle = angle_value;
@@ -4937,7 +4937,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 489600 /* "QQANGL" */, 6, qqangl, __text + 7688 /* "<" */, 1, Arg(&__d1, 2.0), Arg(&__d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;
@@ -4959,7 +4959,7 @@ public unsafe partial class TSpiceMain
             // Save the quaternion for the continuity check on the
             // next pass.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), prevq);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), prevq);
         }
 
         //
@@ -4980,7 +4980,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489832 /* "Continuity test using type 6, subtype 3 attitude record." */, 56);
+        _TestUtil.TCASE(__text + 489832 /* "Continuity test using type 6, subtype 3 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -5008,14 +5008,14 @@ public unsafe partial class TSpiceMain
 
         angle0_value = (180.0 - 0.6) * _SpiceLib.RPD();
 
-        int _last20 = winsiz_value;
-        for (i_value = 1; i_value <= _last20; i_value += 1)
+        int __last20 = winsiz_value;
+        for (i_value = 1; i_value <= __last20; i_value += 1)
         {
             sclkdp_value = (i_value - 1) * tdelta_value;
             alpha_value = _SpiceLib.RPD() * 100 / tdelta_value;
             angle_value = alpha_value * Pow((i_value - 1), 2) + angle0_value;
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle_value), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -5031,7 +5031,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5059,7 +5059,7 @@ public unsafe partial class TSpiceMain
             clkbuf[i_value - 1] = sclkdp_value;
             ptr_value = (i_value - 1) * pktsiz_value + 1;
 
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), &packts[ptr_value - 1]);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), &packts[ptr_value - 1]);
 
             //
             // Compute the quaternion derivative with respect
@@ -5072,9 +5072,9 @@ public unsafe partial class TSpiceMain
 
             dq[0] = -(0.5 * s_value * w_value);
 
-            _SpiceLib.VSCL(Arg(&_d1, 0.5 * c_value * w_value), axis, &dq[1]);
+            _SpiceLib.VSCL(Arg(&__d1, 0.5 * c_value * w_value), axis, &dq[1]);
 
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &packts[ptr_value + 4 - 1]);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &packts[ptr_value + 4 - 1]);
 
             //
             // Next up is angular velocity.
@@ -5095,7 +5095,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5119,8 +5119,8 @@ public unsafe partial class TSpiceMain
         *span = clkbuf[winsiz_value - 1] - clkbuf[0];
         delta_value = *span / *nsamp;
 
-        int _last21 = *nsamp;
-        for (i_value = 1; i_value <= _last21; i_value += 1)
+        int __last21 = *nsamp;
+        for (i_value = 1; i_value <= __last21; i_value += 1)
         {
             //
             // Set the sample time.
@@ -5130,12 +5130,12 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489896 /* "Subtype 3 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, __text + 489896 /* "Subtype 3 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
             *sclkdp = sclkdp_value;
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, sclkdp, Arg(&_i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, sclkdp, Arg(&__i1, 14), title, 240);
             sclkdp_value = *sclkdp;
             *alpha = alpha_value;
             *angle = angle_value;
@@ -5179,7 +5179,7 @@ public unsafe partial class TSpiceMain
             record[2] = (double)winsiz_value;
             record[3] = rate_value;
 
-            _SpiceLib.MOVED(packts, Arg(&_i1, pktsiz_value * winsiz_value), &record[4]);
+            _SpiceLib.MOVED(packts, Arg(&__i1, pktsiz_value * winsiz_value), &record[4]);
 
             ptr_value = pktsiz_value * winsiz_value + 5;
 
@@ -5238,7 +5238,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5274,7 +5274,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5307,7 +5307,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5324,12 +5324,12 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            _SpiceLib.MOVED(qstate, Arg(&_i1, 4), quat);
+            _SpiceLib.MOVED(qstate, Arg(&__i1, 4), quat);
 
             //
             // Compute the expected C-matrix and angular velocity.
             //
-            _SpiceLib.CKE06(Arg(&_i1, 1), rec2, xcmat, xav, xsclk);
+            _SpiceLib.CKE06(Arg(&__i1, 1), rec2, xcmat, xav, xsclk);
             *alpha = alpha_value;
             *angle = angle_value;
             *angle0 = angle0_value;
@@ -5345,7 +5345,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5382,7 +5382,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3584 /* "~~/" */, 3, xcmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil.CHCKAD(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3584 /* "~~/" */, 3, xcmat, Arg(&__i1, 9), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5420,7 +5420,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5453,7 +5453,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(__text + 489208 /* "quotient angle" */, 14, qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5489,7 +5489,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3584 /* "~~/" */, 3, xav, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(__text + 79992 /* "AV" */, 2, av, __text + 3584 /* "~~/" */, 3, xav, Arg(&__i1, 3), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5524,7 +5524,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 79976 /* "CLKOUT" */, 6, clkout, _text + 3432 /* "~" */, 1, xsclk, tol, ok);
+            _TestUtil.CHCKSD(__text + 79976 /* "CLKOUT" */, 6, clkout, __text + 3432 /* "~" */, 1, xsclk, tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5549,7 +5549,7 @@ public unsafe partial class TSpiceMain
             //
             if (i_value > 1)
             {
-                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&_d1, _SpiceLib.VDOTG(quat, prevq, Arg(&_i1, 4))), Arg(&_d2, -1.0), Arg(&_d3, 1.0))) * _SpiceLib.DPR();
+                *qqangl = Math.Acos(_SpiceLib.BRCKTD(Arg(&__d1, _SpiceLib.VDOTG(quat, prevq, Arg(&__i1, 4))), Arg(&__d2, -1.0), Arg(&__d3, 1.0))) * _SpiceLib.DPR();
 
                 *alpha = alpha_value;
                 *angle = angle_value;
@@ -5566,7 +5566,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 489600 /* "QQANGL" */, 6, qqangl, __text + 7688 /* "<" */, 1, Arg(&__d1, 2.0), Arg(&__d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;
@@ -5588,7 +5588,7 @@ public unsafe partial class TSpiceMain
             // Save the quaternion for the continuity check on the
             // next pass.
             //
-            _SpiceLib.MOVED(quat, Arg(&_i1, 4), prevq);
+            _SpiceLib.MOVED(quat, Arg(&__i1, 4), prevq);
         }
 
         _TestUtil.T_SUCCESS(ok);

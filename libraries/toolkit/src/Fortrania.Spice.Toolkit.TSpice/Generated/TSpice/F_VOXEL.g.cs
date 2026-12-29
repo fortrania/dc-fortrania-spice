@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_VOXEL()
     {
-        byte* _state = _stateMemory.Allocate(264);
-        _state_F_VOXEL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(264);
+        _state_F_VOXEL = __state;
+        return __state;
     }
 
     // $Procedure F_VOXEL ( VOXEL utility tests )
@@ -163,44 +163,44 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_VOXEL;
-        if (_state == null)
+        byte* __state = _state_F_VOXEL;
+        if (__state == null)
         {
-            _state = _load_F_VOXEL();
+            __state = _load_F_VOXEL();
         }
-        double* grdcor = (double*)(_state + 0);
-        double* p = (double*)(_state + 24);
-        double* tol = (double*)(_state + 48);
-        double* voxori = (double*)(_state + 56);
-        double* voxsiz = (double*)(_state + 80);
-        double* xgrcor = (double*)(_state + 88);
-        int* cgnvox = (int*)(_state + 112);
-        int* cgof1d = (int*)(_state + 124);
-        int* cgoff = (int*)(_state + 128);
-        int* cgrcor = (int*)(_state + 140);
-        int* cgrscl = (int*)(_state + 152);
-        int* i = (int*)(_state + 156);
-        int* j = (int*)(_state + 160);
-        int* k = (int*)(_state + 164);
-        int* m = (int*)(_state + 168);
-        int* nvox = (int*)(_state + 172);
-        int* voxcor = (int*)(_state + 184);
-        int* voxel = (int*)(_state + 196);
-        int* voxid = (int*)(_state + 208);
-        int* xcgcor = (int*)(_state + 212);
-        int* xcgo1d = (int*)(_state + 224);
-        int* xcgoff = (int*)(_state + 228);
-        int* xvoxel = (int*)(_state + 240);
-        int* xvoxid = (int*)(_state + 252);
-        int* isin = (int*)(_state + 256);
-        int* xin = (int*)(_state + 260);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* grdcor = (double*)(__state + 0);
+        double* p = (double*)(__state + 24);
+        double* tol = (double*)(__state + 48);
+        double* voxori = (double*)(__state + 56);
+        double* voxsiz = (double*)(__state + 80);
+        double* xgrcor = (double*)(__state + 88);
+        int* cgnvox = (int*)(__state + 112);
+        int* cgof1d = (int*)(__state + 124);
+        int* cgoff = (int*)(__state + 128);
+        int* cgrcor = (int*)(__state + 140);
+        int* cgrscl = (int*)(__state + 152);
+        int* i = (int*)(__state + 156);
+        int* j = (int*)(__state + 160);
+        int* k = (int*)(__state + 164);
+        int* m = (int*)(__state + 168);
+        int* nvox = (int*)(__state + 172);
+        int* voxcor = (int*)(__state + 184);
+        int* voxel = (int*)(__state + 196);
+        int* voxid = (int*)(__state + 208);
+        int* xcgcor = (int*)(__state + 212);
+        int* xcgo1d = (int*)(__state + 224);
+        int* xcgoff = (int*)(__state + 228);
+        int* xvoxel = (int*)(__state + 240);
+        int* xvoxid = (int*)(__state + 252);
+        int* isin = (int*)(__state + 256);
+        int* xin = (int*)(__state + 260);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double voxsiz_value = *voxsiz;
         int cgrscl_value = *cgrscl;
@@ -222,7 +222,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TOPEN(_text + 463776 /* "F_VOXEL" */, 7);
+        _TestUtil.TOPEN(__text + 463776 /* "F_VOXEL" */, 7);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -251,7 +251,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 463784 /* "ZZINGRD: Point is inside grid." */, 30);
+        _TestUtil.TCASE(__text + 463784 /* "ZZINGRD: Point is inside grid." */, 30);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -263,18 +263,18 @@ public unsafe partial class TSpiceMain
         nvox[1] = 15;
         nvox[1] = 7;
 
-        int _last1 = nvox[0];
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = nvox[0];
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             voxel[0] = i_value;
 
-            int _last2 = nvox[1];
-            for (j_value = 1; j_value <= _last2; j_value += 1)
+            int __last2 = nvox[1];
+            for (j_value = 1; j_value <= __last2; j_value += 1)
             {
                 voxel[1] = j_value;
 
-                int _last3 = nvox[2];
-                for (k_value = 1; k_value <= _last3; k_value += 1)
+                int __last3 = nvox[2];
+                for (k_value = 1; k_value <= __last3; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -288,7 +288,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -302,7 +302,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -322,7 +322,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 463824 /* "Point is outside grid (all components)" */, 38);
+        _TestUtil.TCASE(__text + 463824 /* "Point is outside grid (all components)" */, 38);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -356,7 +356,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -370,7 +370,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -390,7 +390,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 463864 /* "Point is outside grid (X only" */, 29);
+        _TestUtil.TCASE(__text + 463864 /* "Point is outside grid (X only" */, 29);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -406,13 +406,13 @@ public unsafe partial class TSpiceMain
         {
             voxel[0] = (i_value - 1) * (nvox[0] + 1);
 
-            int _last8 = nvox[1];
-            for (j_value = 1; j_value <= _last8; j_value += 1)
+            int __last8 = nvox[1];
+            for (j_value = 1; j_value <= __last8; j_value += 1)
             {
                 voxel[1] = j_value;
 
-                int _last9 = nvox[2];
-                for (k_value = 1; k_value <= _last9; k_value += 1)
+                int __last9 = nvox[2];
+                for (k_value = 1; k_value <= __last9; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -426,7 +426,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -440,7 +440,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -460,7 +460,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 463896 /* "Point is outside grid (Y only" */, 29);
+        _TestUtil.TCASE(__text + 463896 /* "Point is outside grid (Y only" */, 29);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -472,8 +472,8 @@ public unsafe partial class TSpiceMain
         nvox[1] = 15;
         nvox[1] = 7;
 
-        int _last10 = nvox[0];
-        for (i_value = 1; i_value <= _last10; i_value += 1)
+        int __last10 = nvox[0];
+        for (i_value = 1; i_value <= __last10; i_value += 1)
         {
             voxel[0] = i_value;
 
@@ -481,8 +481,8 @@ public unsafe partial class TSpiceMain
             {
                 voxel[1] = (j_value - 1) * (nvox[1] + 1);
 
-                int _last12 = nvox[2];
-                for (k_value = 1; k_value <= _last12; k_value += 1)
+                int __last12 = nvox[2];
+                for (k_value = 1; k_value <= __last12; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -496,7 +496,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -510,7 +510,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -530,7 +530,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 463928 /* "Point is outside grid (Z only" */, 29);
+        _TestUtil.TCASE(__text + 463928 /* "Point is outside grid (Z only" */, 29);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -542,13 +542,13 @@ public unsafe partial class TSpiceMain
         nvox[1] = 15;
         nvox[1] = 7;
 
-        int _last13 = nvox[0];
-        for (i_value = 1; i_value <= _last13; i_value += 1)
+        int __last13 = nvox[0];
+        for (i_value = 1; i_value <= __last13; i_value += 1)
         {
             voxel[0] = i_value;
 
-            int _last14 = nvox[1];
-            for (j_value = 1; j_value <= _last14; j_value += 1)
+            int __last14 = nvox[1];
+            for (j_value = 1; j_value <= __last14; j_value += 1)
             {
                 voxel[1] = j_value;
 
@@ -566,7 +566,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -580,7 +580,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -605,7 +605,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 463960 /* "Grid dimensions are negative" */, 28);
+        _TestUtil.TCASE(__text + 463960 /* "Grid dimensions are negative" */, 28);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -631,7 +631,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -645,7 +645,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+        _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -674,7 +674,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 463992 /* "ZZTOGRID normal case" */, 20);
+        _TestUtil.TCASE(__text + 463992 /* "ZZTOGRID normal case" */, 20);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -682,8 +682,8 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         m_value = *m;
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 20.0), Arg(&_d3, -30.0), voxori);
-        _SpiceLib.VPACK(Arg(&_d1, -100.0), Arg(&_d2, 70.0), Arg(&_d3, 120.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 20.0), Arg(&__d3, -30.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, -100.0), Arg(&__d2, 70.0), Arg(&__d3, 120.0), p);
 
         voxsiz_value = 10.0;
 
@@ -696,7 +696,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -717,7 +717,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKAD(_text + 464016 /* "GDRCOR" */, 6, grdcor, _text + 3584 /* "~~/" */, 3, xgrcor, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 464016 /* "GDRCOR" */, 6, grdcor, __text + 3584 /* "~~/" */, 3, xgrcor, Arg(&__i1, 3), tol, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -740,7 +740,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464024 /* "ZZTOGRID non-positive voxel size." */, 33);
+        _TestUtil.TCASE(__text + 464024 /* "ZZTOGRID non-positive voxel size." */, 33);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -748,8 +748,8 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         m_value = *m;
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 20.0), Arg(&_d3, -30.0), voxori);
-        _SpiceLib.VPACK(Arg(&_d1, -100.0), Arg(&_d2, 70.0), Arg(&_d3, 120.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 20.0), Arg(&__d3, -30.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, -100.0), Arg(&__d2, 70.0), Arg(&__d3, 120.0), p);
 
         voxsiz_value = 0.0;
 
@@ -762,7 +762,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -781,7 +781,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -810,7 +810,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464088 /* "ZZGETVOX: Point is at voxel center." */, 35);
+        _TestUtil.TCASE(__text + 464088 /* "ZZGETVOX: Point is at voxel center." */, 35);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -820,24 +820,24 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 10.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, -50.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, -50.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
         nvox[2] = 7;
 
-        int _last17 = nvox[0];
-        for (i_value = 1; i_value <= _last17; i_value += 1)
+        int __last17 = nvox[0];
+        for (i_value = 1; i_value <= __last17; i_value += 1)
         {
             voxel[0] = i_value;
 
-            int _last18 = nvox[1];
-            for (j_value = 1; j_value <= _last18; j_value += 1)
+            int __last18 = nvox[1];
+            for (j_value = 1; j_value <= __last18; j_value += 1)
             {
                 voxel[1] = j_value;
 
-                int _last19 = nvox[2];
-                for (k_value = 1; k_value <= _last19; k_value += 1)
+                int __last19 = nvox[2];
+                for (k_value = 1; k_value <= __last19; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -855,7 +855,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -870,7 +870,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -884,7 +884,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKAI(_text + 464128 /* "VOXCOR" */, 6, voxcor, _text + 1192 /* "=" */, 1, voxel, Arg(&_i1, 3), ok);
+                    _TestUtil.CHCKAI(__text + 464128 /* "VOXCOR" */, 6, voxcor, __text + 1192 /* "=" */, 1, voxel, Arg(&__i1, 3), ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -904,7 +904,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464136 /* "ZZGETVOX: Point is at high-indexed corner of voxel." */, 51);
+        _TestUtil.TCASE(__text + 464136 /* "ZZGETVOX: Point is at high-indexed corner of voxel." */, 51);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -917,24 +917,24 @@ public unsafe partial class TSpiceMain
         //
         voxsiz_value = 10.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, -50.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, -50.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
         nvox[2] = 7;
 
-        int _last21 = nvox[0];
-        for (i_value = 1; i_value <= _last21; i_value += 1)
+        int __last21 = nvox[0];
+        for (i_value = 1; i_value <= __last21; i_value += 1)
         {
             voxel[0] = i_value;
 
-            int _last22 = nvox[1];
-            for (j_value = 1; j_value <= _last22; j_value += 1)
+            int __last22 = nvox[1];
+            for (j_value = 1; j_value <= __last22; j_value += 1)
             {
                 voxel[1] = j_value;
 
-                int _last23 = nvox[2];
-                for (k_value = 1; k_value <= _last23; k_value += 1)
+                int __last23 = nvox[2];
+                for (k_value = 1; k_value <= __last23; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -952,7 +952,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -967,7 +967,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -991,7 +991,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKAI(_text + 464128 /* "VOXCOR" */, 6, voxcor, _text + 1192 /* "=" */, 1, xvoxel, Arg(&_i1, 3), ok);
+                    _TestUtil.CHCKAI(__text + 464128 /* "VOXCOR" */, 6, voxcor, __text + 1192 /* "=" */, 1, xvoxel, Arg(&__i1, 3), ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1011,7 +1011,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464192 /* "ZZGETVOX: Point is at low-indexed corner of voxel." */, 50);
+        _TestUtil.TCASE(__text + 464192 /* "ZZGETVOX: Point is at low-indexed corner of voxel." */, 50);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1025,24 +1025,24 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 10.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, -50.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, -50.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
         nvox[2] = 7;
 
-        int _last26 = nvox[0];
-        for (i_value = 1; i_value <= _last26; i_value += 1)
+        int __last26 = nvox[0];
+        for (i_value = 1; i_value <= __last26; i_value += 1)
         {
             voxel[0] = i_value;
 
-            int _last27 = nvox[1];
-            for (j_value = 1; j_value <= _last27; j_value += 1)
+            int __last27 = nvox[1];
+            for (j_value = 1; j_value <= __last27; j_value += 1)
             {
                 voxel[1] = j_value;
 
-                int _last28 = nvox[2];
-                for (k_value = 1; k_value <= _last28; k_value += 1)
+                int __last28 = nvox[2];
+                for (k_value = 1; k_value <= __last28; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -1060,7 +1060,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1075,7 +1075,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+                    _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1099,7 +1099,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKAI(_text + 464128 /* "VOXCOR" */, 6, voxcor, _text + 1192 /* "=" */, 1, xvoxel, Arg(&_i1, 3), ok);
+                    _TestUtil.CHCKAI(__text + 464128 /* "VOXCOR" */, 6, voxcor, __text + 1192 /* "=" */, 1, xvoxel, Arg(&__i1, 3), ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1119,7 +1119,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464248 /* "ZZGETVOX: Point is outside grid; X < min X" */, 42);
+        _TestUtil.TCASE(__text + 464248 /* "ZZGETVOX: Point is outside grid; X < min X" */, 42);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1129,7 +1129,7 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 20.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 300.0), Arg(&_d2, 200.0), Arg(&_d3, -500.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 300.0), Arg(&__d2, 200.0), Arg(&__d3, -500.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
@@ -1148,7 +1148,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1163,7 +1163,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+        _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1180,7 +1180,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464296 /* "ZZGETVOX: Point is outside grid; X > max X" */, 42);
+        _TestUtil.TCASE(__text + 464296 /* "ZZGETVOX: Point is outside grid; X > max X" */, 42);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1190,7 +1190,7 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 20.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 300.0), Arg(&_d2, 200.0), Arg(&_d3, -500.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 300.0), Arg(&__d2, 200.0), Arg(&__d3, -500.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
@@ -1209,7 +1209,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1224,7 +1224,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+        _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1241,7 +1241,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464344 /* "ZZGETVOX: Point is outside grid; Y < min Y" */, 42);
+        _TestUtil.TCASE(__text + 464344 /* "ZZGETVOX: Point is outside grid; Y < min Y" */, 42);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1251,7 +1251,7 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 20.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 300.0), Arg(&_d2, 200.0), Arg(&_d3, -500.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 300.0), Arg(&__d2, 200.0), Arg(&__d3, -500.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
@@ -1270,7 +1270,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1285,7 +1285,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+        _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1302,7 +1302,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464392 /* "ZZGETVOX: Point is outside grid; Y > max Y" */, 42);
+        _TestUtil.TCASE(__text + 464392 /* "ZZGETVOX: Point is outside grid; Y > max Y" */, 42);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1312,7 +1312,7 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 20.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 300.0), Arg(&_d2, 200.0), Arg(&_d3, -500.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 300.0), Arg(&__d2, 200.0), Arg(&__d3, -500.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
@@ -1331,7 +1331,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1346,7 +1346,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+        _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1363,7 +1363,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464440 /* "ZZGETVOX: Point is outside grid; Z < min Z" */, 42);
+        _TestUtil.TCASE(__text + 464440 /* "ZZGETVOX: Point is outside grid; Z < min Z" */, 42);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1373,7 +1373,7 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 20.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 300.0), Arg(&_d2, 200.0), Arg(&_d3, -500.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 300.0), Arg(&__d2, 200.0), Arg(&__d3, -500.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
@@ -1392,7 +1392,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1407,7 +1407,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+        _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1424,7 +1424,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464488 /* "ZZGETVOX: Point is outside grid; Z > max Z" */, 42);
+        _TestUtil.TCASE(__text + 464488 /* "ZZGETVOX: Point is outside grid; Z > max Z" */, 42);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1434,7 +1434,7 @@ public unsafe partial class TSpiceMain
 
         voxsiz_value = 20.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 300.0), Arg(&_d2, 200.0), Arg(&_d3, -500.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, 300.0), Arg(&__d2, 200.0), Arg(&__d3, -500.0), voxori);
 
         nvox[0] = 10;
         nvox[1] = 15;
@@ -1453,7 +1453,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1468,7 +1468,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 463816 /* "ISIN" */, 4, isin, xin, ok);
+        _TestUtil.CHCKSL(__text + 463816 /* "ISIN" */, 4, isin, xin, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1491,7 +1491,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464536 /* "ZZGETVOX non-positive voxel size." */, 33);
+        _TestUtil.TCASE(__text + 464536 /* "ZZGETVOX non-positive voxel size." */, 33);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1503,8 +1503,8 @@ public unsafe partial class TSpiceMain
         nvox[1] = 15;
         nvox[2] = 7;
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 20.0), Arg(&_d3, -30.0), voxori);
-        _SpiceLib.VPACK(Arg(&_d1, -100.0), Arg(&_d2, 70.0), Arg(&_d3, 120.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 20.0), Arg(&__d3, -30.0), voxori);
+        _SpiceLib.VPACK(Arg(&__d1, -100.0), Arg(&__d2, 70.0), Arg(&__d3, 120.0), p);
 
         voxsiz_value = 0.0;
 
@@ -1517,7 +1517,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1536,7 +1536,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 464064 /* "SPICE(NONPOSITIVEVALUE)" */, 23, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1565,7 +1565,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464576 /* "ZZVOX2ID: point is inside grid." */, 31);
+        _TestUtil.TCASE(__text + 464576 /* "ZZVOX2ID: point is inside grid." */, 31);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1577,18 +1577,18 @@ public unsafe partial class TSpiceMain
         nvox[1] = 15;
         nvox[1] = 7;
 
-        int _last31 = nvox[0];
-        for (i_value = 1; i_value <= _last31; i_value += 1)
+        int __last31 = nvox[0];
+        for (i_value = 1; i_value <= __last31; i_value += 1)
         {
             voxel[0] = i_value;
 
-            int _last32 = nvox[1];
-            for (j_value = 1; j_value <= _last32; j_value += 1)
+            int __last32 = nvox[1];
+            for (j_value = 1; j_value <= __last32; j_value += 1)
             {
                 voxel[1] = j_value;
 
-                int _last33 = nvox[2];
-                for (k_value = 1; k_value <= _last33; k_value += 1)
+                int __last33 = nvox[2];
+                for (k_value = 1; k_value <= __last33; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -1600,7 +1600,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1620,7 +1620,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSI(_text + 464608 /* "VOXID" */, 5, voxid, _text + 1192 /* "=" */, 1, xvoxid, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 464608 /* "VOXID" */, 5, voxid, __text + 1192 /* "=" */, 1, xvoxid, Arg(&__i1, 0), ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1663,7 +1663,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464616 /* "ZZVOXCVO: point is inside grid." */, 31);
+        _TestUtil.TCASE(__text + 464616 /* "ZZVOXCVO: point is inside grid." */, 31);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1674,25 +1674,25 @@ public unsafe partial class TSpiceMain
         cgrscl_value = 3;
 
         *cgrscl = cgrscl_value;
-        _SpiceLib.FILLI(cgrscl, Arg(&_i1, 3), cgnvox);
+        _SpiceLib.FILLI(cgrscl, Arg(&__i1, 3), cgnvox);
         cgrscl_value = *cgrscl;
 
         nvox[0] = 10 * cgrscl_value;
         nvox[1] = 15 * cgrscl_value;
         nvox[1] = 7 * cgrscl_value;
 
-        int _last34 = nvox[0];
-        for (i_value = 1; i_value <= _last34; i_value += 1)
+        int __last34 = nvox[0];
+        for (i_value = 1; i_value <= __last34; i_value += 1)
         {
             voxel[0] = i_value;
 
-            int _last35 = nvox[1];
-            for (j_value = 1; j_value <= _last35; j_value += 1)
+            int __last35 = nvox[1];
+            for (j_value = 1; j_value <= __last35; j_value += 1)
             {
                 voxel[1] = j_value;
 
-                int _last36 = nvox[2];
-                for (k_value = 1; k_value <= _last36; k_value += 1)
+                int __last36 = nvox[2];
+                for (k_value = 1; k_value <= __last36; k_value += 1)
                 {
                     voxel[2] = k_value;
 
@@ -1705,7 +1705,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1729,7 +1729,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKAI(_text + 464648 /* "CGRCOR" */, 6, cgrcor, _text + 1192 /* "=" */, 1, xcgcor, Arg(&_i1, 3), ok);
+                    _TestUtil.CHCKAI(__text + 464648 /* "CGRCOR" */, 6, cgrcor, __text + 1192 /* "=" */, 1, xcgcor, Arg(&__i1, 3), ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1753,7 +1753,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKAI(_text + 464656 /* "XCGOFF" */, 6, xcgoff, _text + 1192 /* "=" */, 1, cgoff, Arg(&_i1, 3), ok);
+                    _TestUtil.CHCKAI(__text + 464656 /* "XCGOFF" */, 6, xcgoff, __text + 1192 /* "=" */, 1, cgoff, Arg(&__i1, 3), ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1772,7 +1772,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSI(_text + 464664 /* "CGOF1D" */, 6, cgof1d, _text + 1192 /* "=" */, 1, xcgo1d, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 464664 /* "CGOF1D" */, 6, cgof1d, __text + 1192 /* "=" */, 1, xcgo1d, Arg(&__i1, 0), ok);
                     voxsiz_value = *voxsiz;
                     cgrscl_value = *cgrscl;
                     i_value = *i;
@@ -1798,7 +1798,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464672 /* "ZZVOXCVO: non-positive fine grid dimensions." */, 44);
+        _TestUtil.TCASE(__text + 464672 /* "ZZVOXCVO: non-positive fine grid dimensions." */, 44);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1812,7 +1812,7 @@ public unsafe partial class TSpiceMain
         nvox[1] = 15 * cgrscl_value;
         nvox[2] = 7 * cgrscl_value;
 
-        _SpiceLib.FILLI(Arg(&_i1, 1), Arg(&_i2, 3), voxel);
+        _SpiceLib.FILLI(Arg(&__i1, 1), Arg(&__i2, 3), voxel);
 
         *cgrscl = cgrscl_value;
         _SpiceLib.ZZVOXCVO(voxel, nvox, cgrscl, cgrcor, cgoff, cgof1d);
@@ -1823,7 +1823,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1844,7 +1844,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1865,7 +1865,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1882,7 +1882,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464720 /* "ZZVOXCVO: fine voxel coordinates out of range." */, 46);
+        _TestUtil.TCASE(__text + 464720 /* "ZZVOXCVO: fine voxel coordinates out of range." */, 46);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1898,7 +1898,7 @@ public unsafe partial class TSpiceMain
 
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
-            _SpiceLib.FILLI(Arg(&_i1, 1), Arg(&_i2, 3), voxel);
+            _SpiceLib.FILLI(Arg(&__i1, 1), Arg(&__i2, 3), voxel);
 
             voxel[i_value - 1] = 0;
 
@@ -1911,7 +1911,7 @@ public unsafe partial class TSpiceMain
             *j = j_value;
             *k = k_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             voxsiz_value = *voxsiz;
             cgrscl_value = *cgrscl;
             i_value = *i;
@@ -1930,7 +1930,7 @@ public unsafe partial class TSpiceMain
             *j = j_value;
             *k = k_value;
             *m = m_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
             voxsiz_value = *voxsiz;
             cgrscl_value = *cgrscl;
             i_value = *i;
@@ -1948,7 +1948,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 464768 /* "ZZVOXCVO: non-positive coarse voxel scale." */, 42);
+        _TestUtil.TCASE(__text + 464768 /* "ZZVOXCVO: non-positive coarse voxel scale." */, 42);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1962,7 +1962,7 @@ public unsafe partial class TSpiceMain
         nvox[1] = 15 * cgrscl_value;
         nvox[2] = 7 * cgrscl_value;
 
-        _SpiceLib.FILLI(Arg(&_i1, 1), Arg(&_i2, 3), voxel);
+        _SpiceLib.FILLI(Arg(&__i1, 1), Arg(&__i2, 3), voxel);
 
         *cgrscl = cgrscl_value;
         _SpiceLib.ZZVOXCVO(voxel, nvox, cgrscl, cgrcor, cgoff, cgof1d);
@@ -1973,7 +1973,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;
@@ -1992,7 +1992,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         voxsiz_value = *voxsiz;
         cgrscl_value = *cgrscl;
         i_value = *i;

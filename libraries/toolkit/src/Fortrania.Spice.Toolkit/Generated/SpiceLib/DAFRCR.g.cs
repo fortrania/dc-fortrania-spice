@@ -218,10 +218,10 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int unit = 0;
         int iostat = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -232,18 +232,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23712 /* "DAFRCR" */, 6);
+            CHKIN(__text + 23712 /* "DAFRCR" */, 6);
         }
 
         //
         // Check to be sure that HANDLE is attached to a file that is open
         // with read access.  If the call fails, check out and return.
         //
-        DAFSIH(handle, _text + 6952 /* "READ" */, 4);
+        DAFSIH(handle, __text + 6952 /* "READ" */, 4);
 
         if (FAILED())
         {
-            CHKOUT(_text + 23712 /* "DAFRCR" */, 6);
+            CHKOUT(__text + 23712 /* "DAFRCR" */, 6);
             return;
         }
 
@@ -253,9 +253,9 @@ public unsafe partial class SpiceLib
         //
         if (crec_len != 1000)
         {
-            SETMSG(_text + 23720 /* "Expected length of character record is 1000. Passed string has length #" */, 71);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, crec_len));
-            SIGERR(_text + 23792 /* "SPICE(DAFBADCRECLEN)" */, 20);
+            SETMSG(__text + 23720 /* "Expected length of character record is 1000. Passed string has length #" */, 71);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, crec_len));
+            SIGERR(__text + 23792 /* "SPICE(DAFBADCRECLEN)" */, 20);
         }
         else
         {
@@ -263,28 +263,28 @@ public unsafe partial class SpiceLib
             // Retrieve a logical unit for this handle.  This has the
             // side-effect of locking this UNIT to HANDLE.
             //
-            ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &unit);
+            ZZDDHHLU(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &unit);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23712 /* "DAFRCR" */, 6);
+                CHKOUT(__text + 23712 /* "DAFRCR" */, 6);
                 return;
             }
 
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFRCR.Value, unit, record: *recno);
-            _reader1.Read(crec, crec_len, 1);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFRCR.Value, unit, record: *recno);
+            __reader1.Read(crec, crec_len, 1);
+            iostat = __reader1.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 23816 /* "Could not read record #. IOSTAT was #." */, 38);
-                ERRINT(_text + 992 /* "#" */, 1, recno);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 23856 /* "SPICE(DAFCRNOTFOUND)" */, 20);
+                SETMSG(__text + 23816 /* "Could not read record #. IOSTAT was #." */, 38);
+                ERRINT(__text + 992 /* "#" */, 1, recno);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 23856 /* "SPICE(DAFCRNOTFOUND)" */, 20);
             }
         }
 
-        CHKOUT(_text + 23712 /* "DAFRCR" */, 6);
+        CHKOUT(__text + 23712 /* "DAFRCR" */, 6);
         return;
     }
 
@@ -292,14 +292,14 @@ public unsafe partial class SpiceLib
     private void _DAFRCR_scoped(int* handle, int* recno, byte* crec, int crec_len)
     {
         // DAFRCR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFRCR_core(handle, recno, crec, crec_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

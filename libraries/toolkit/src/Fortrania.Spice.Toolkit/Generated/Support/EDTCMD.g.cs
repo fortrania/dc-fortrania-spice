@@ -364,15 +364,15 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* loccmd = _locals;
-        int _i1 = 0;
+        byte* loccmd = __locals;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -383,7 +383,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 34008 /* "EDTCMD" */, 6);
+            _SpiceLib._CHKIN_core(__text + 34008 /* "EDTCMD" */, 6);
         }
 
         //
@@ -418,21 +418,21 @@ public unsafe partial class Support
         // Build the edit command to be passed to the system.
         //
         Assign(loccmd, 255, cmd, cmd_len);
-        _SpiceLib.SUFFIX(file, file_len, Arg(&_i1, 1), loccmd, 255);
+        _SpiceLib.SUFFIX(file, file_len, Arg(&__i1, 1), loccmd, 255);
 
         //
         // For safety, append a null to the command.  If the user has
         // linked to a C version of the "system" function, this may
         // save us much grief.
         //
-        _SpiceLib.SUFFIX(ToCharacter(0), 1, Arg(&_i1, 0), loccmd, 255);
+        _SpiceLib.SUFFIX(ToCharacter(0), 1, Arg(&__i1, 0), loccmd, 255);
 
         //
         // Invoke the editor.
         //
         EXESYS(loccmd, _SpiceLib.RTRIM(loccmd, 255));
 
-        _SpiceLib._CHKOUT_core(_text + 34008 /* "EDTCMD" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 34008 /* "EDTCMD" */, 6);
         return;
     }
 
@@ -440,14 +440,14 @@ public unsafe partial class Support
     private void _EDTCMD_scoped(byte* cmd, int cmd_len, byte* file, int file_len)
     {
         // EDTCMD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EDTCMD_core(cmd, cmd_len, file, file_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

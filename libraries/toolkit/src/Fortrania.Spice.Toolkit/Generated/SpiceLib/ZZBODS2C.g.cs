@@ -291,7 +291,7 @@ public unsafe partial class SpiceLib
         // Local variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int update = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int savcde_value = *savcde;
@@ -331,7 +331,7 @@ public unsafe partial class SpiceLib
             //
             // Check in because BODS2C may fail.
             //
-            CHKIN(_text + 155072 /* "ZZBODS2C" */, 8);
+            CHKIN(__text + 155072 /* "ZZBODS2C" */, 8);
 
             //
             // Body-name mapping state changed, or the saved name was never
@@ -348,7 +348,7 @@ public unsafe partial class SpiceLib
             //
             // Check out.
             //
-            CHKOUT(_text + 155072 /* "ZZBODS2C" */, 8);
+            CHKOUT(__text + 155072 /* "ZZBODS2C" */, 8);
         }
 
         *savcde = savcde_value;

@@ -246,30 +246,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 136;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 136;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        byte* iochar = _locals;
-        byte* error = _locals + 10;
-        int _i1 = 0;
+        byte* iochar = __locals;
+        byte* error = __locals + 10;
+        int __i1 = 0;
 
         //
         // First comes some standard stuff.
         //
-        Assign(error, 320, _text + 75416 /* "An error occurred while" */, 23);
+        Assign(error, 320, __text + 75416 /* "An error occurred while" */, 23);
 
         //
         // Next comes the action that caused the error, and the file name.
         // There should be at least one space between each of these pieces,
         // but not more than one.
         //
-        SUFFIX(action, action_len, Arg(&_i1, 1), error, 320);
-        SUFFIX(file, file_len, Arg(&_i1, 1), error, 320);
-        SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 320);
+        SUFFIX(action, action_len, Arg(&__i1, 1), error, 320);
+        SUFFIX(file, file_len, Arg(&__i1, 1), error, 320);
+        SUFFIX(__text + 2680 /* "." */, 1, Arg(&__i1, 0), error, 320);
 
         //
         // More standard stuff. If IOSTAT is zero, there is no need for this
@@ -277,7 +277,7 @@ public unsafe partial class SpiceLib
         //
         if (*iostat != 0)
         {
-            SUFFIX(_text + 75440 /* "The value of IOSTAT returned was" */, 32, Arg(&_i1, 2), error, 320);
+            SUFFIX(__text + 75440 /* "The value of IOSTAT returned was" */, 32, Arg(&__i1, 2), error, 320);
 
             //
             // IOSTAT must be written to a character variable first.
@@ -286,8 +286,8 @@ public unsafe partial class SpiceLib
             //
             _INTSTR_core(iostat, iochar, 10);
 
-            SUFFIX(iochar, 10, Arg(&_i1, 1), error, 320);
-            SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 320);
+            SUFFIX(iochar, 10, Arg(&__i1, 1), error, 320);
+            SUFFIX(__text + 2680 /* "." */, 1, Arg(&__i1, 0), error, 320);
         }
 
         //
@@ -304,14 +304,14 @@ public unsafe partial class SpiceLib
     private void _IOERR_scoped(byte* action, int action_len, byte* file, int file_len, int* iostat)
     {
         // IOERR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _IOERR_core(action, action_len, file, file_len, iostat);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

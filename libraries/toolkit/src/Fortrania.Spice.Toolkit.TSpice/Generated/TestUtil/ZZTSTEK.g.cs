@@ -33,17 +33,17 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZTSTEK()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(8154096);
-        byte* tables = _state + 7071264;
-        Assign(tables, 64, _text + 27384 /* "SCALAR_1" */, 8);
-        Assign(tables + 64, 64, _text + 27400 /* "SCALAR_2" */, 8);
-        Assign(tables + 128, 64, _text + 27416 /* "SCALAR_3" */, 8);
-        Assign(tables + 192, 64, _text + 27432 /* "SCALAR_4" */, 8);
-        Assign(tables + 256, 64, _text + 27448 /* "VECTOR_1" */, 8);
-        Assign(tables + 320, 64, _text + 27464 /* "VECTOR_2" */, 8);
-        _state_ZZTSTEK = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(8154096);
+        byte* tables = __state + 7071264;
+        Assign(tables, 64, __text + 27384 /* "SCALAR_1" */, 8);
+        Assign(tables + 64, 64, __text + 27400 /* "SCALAR_2" */, 8);
+        Assign(tables + 128, 64, __text + 27416 /* "SCALAR_3" */, 8);
+        Assign(tables + 192, 64, __text + 27432 /* "SCALAR_4" */, 8);
+        Assign(tables + 256, 64, __text + 27448 /* "VECTOR_1" */, 8);
+        Assign(tables + 320, 64, __text + 27464 /* "VECTOR_2" */, 8);
+        _state_ZZTSTEK = __state;
+        return __state;
     }
 
     // $Procedure ZZTSTEK ( Private --- produce an EK for testing )
@@ -347,7 +347,7 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ntabs = 6;
         const int maxrow = 5000;
         const int maxfat = 100;
@@ -356,43 +356,43 @@ public unsafe partial class TestUtil
         const int chr = 1;
         const int dp = 2;
         const int @int = 3;
-        byte* _state = _state_ZZTSTEK;
-        if (_state == null)
+        byte* __state = _state_ZZTSTEK;
+        if (__state == null)
         {
-            _state = _load_ZZTSTEK();
+            __state = _load_ZZTSTEK();
         }
-        byte* cnames = _state + 0;
-        byte* cvals = _state + 3200;
-        byte* decls = _state + 5003200;
-        byte* fatbuf = _state + 5023200;
-        byte* ifname = _state + 7071200;
-        byte* tables = _state + 7071264;
-        double* dvals = (double*)(_state + 7071648);
-        double* tvals = (double*)(_state + 7471648);
-        int* cclass = (int*)(_state + 7871648);
-        int* colno = (int*)(_state + 7872048);
-        int* dims = (int*)(_state + 7872052);
-        int* dtypes = (int*)(_state + 7872452);
-        int* entszs = (int*)(_state + 7872852);
-        int* handle = (int*)(_state + 7892852);
-        int* i = (int*)(_state + 7892856);
-        int* ivals = (int*)(_state + 7892860);
-        int* loc = (int*)(_state + 8092860);
-        int* maxstl = (int*)(_state + 8092864);
-        int* ncols = (int*)(_state + 8092868);
-        int* ncomch = (int*)(_state + 8092872);
-        int* nrows = (int*)(_state + 8092876);
-        int* p = (int*)(_state + 8092880);
-        int* rcptrs = (int*)(_state + 8092884);
-        int* segno = (int*)(_state + 8112884);
-        int* segtyp = (int*)(_state + 8112888);
-        int* stlens = (int*)(_state + 8112892);
-        int* tabno = (int*)(_state + 8113292);
-        int* wkindx = (int*)(_state + 8113296);
-        int* indexd = (int*)(_state + 8133296);
-        int* nlflgs = (int*)(_state + 8133696);
-        int* nullok = (int*)(_state + 8153696);
-        int _i1 = 0;
+        byte* cnames = __state + 0;
+        byte* cvals = __state + 3200;
+        byte* decls = __state + 5003200;
+        byte* fatbuf = __state + 5023200;
+        byte* ifname = __state + 7071200;
+        byte* tables = __state + 7071264;
+        double* dvals = (double*)(__state + 7071648);
+        double* tvals = (double*)(__state + 7471648);
+        int* cclass = (int*)(__state + 7871648);
+        int* colno = (int*)(__state + 7872048);
+        int* dims = (int*)(__state + 7872052);
+        int* dtypes = (int*)(__state + 7872452);
+        int* entszs = (int*)(__state + 7872852);
+        int* handle = (int*)(__state + 7892852);
+        int* i = (int*)(__state + 7892856);
+        int* ivals = (int*)(__state + 7892860);
+        int* loc = (int*)(__state + 8092860);
+        int* maxstl = (int*)(__state + 8092864);
+        int* ncols = (int*)(__state + 8092868);
+        int* ncomch = (int*)(__state + 8092872);
+        int* nrows = (int*)(__state + 8092876);
+        int* p = (int*)(__state + 8092880);
+        int* rcptrs = (int*)(__state + 8092884);
+        int* segno = (int*)(__state + 8112884);
+        int* segtyp = (int*)(__state + 8112888);
+        int* stlens = (int*)(__state + 8112892);
+        int* tabno = (int*)(__state + 8113292);
+        int* wkindx = (int*)(__state + 8113296);
+        int* indexd = (int*)(__state + 8133296);
+        int* nlflgs = (int*)(__state + 8133696);
+        int* nullok = (int*)(__state + 8153696);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int colno_value = *colno;
         int maxstl_value = *maxstl;
@@ -418,8 +418,8 @@ public unsafe partial class TestUtil
         // file name.
         //
         *ncomch = 1024 * *fileno;
-        Assign(ifname, 60, _text + 27480 /* "EK TEST FILE #*" */, 15);
-        _SpiceLib.REPMI(ifname, 60, _text + 7312 /* "*" */, 1, fileno, ifname, 60);
+        Assign(ifname, 60, __text + 27480 /* "EK TEST FILE #*" */, 15);
+        _SpiceLib.REPMI(ifname, 60, __text + 7312 /* "*" */, 1, fileno, ifname, 60);
 
         //
         // Open a new E-kernel.
@@ -447,31 +447,31 @@ public unsafe partial class TestUtil
 
             if (nrows_value > maxrow)
             {
-                _SpiceLib.ERRACT(_text + 22552 /* "SET" */, 3, _text + 27496 /* "ABORT" */, 5);
-                _SpiceLib.ERRDEV(_text + 22552 /* "SET" */, 3, _text + 22560 /* "SCREEN" */, 6);
-                _SpiceLib.ERRPRT(_text + 22552 /* "SET" */, 3, _text + 27504 /* "ALL" */, 3);
+                _SpiceLib.ERRACT(__text + 22552 /* "SET" */, 3, __text + 27496 /* "ABORT" */, 5);
+                _SpiceLib.ERRDEV(__text + 22552 /* "SET" */, 3, __text + 22560 /* "SCREEN" */, 6);
+                _SpiceLib.ERRPRT(__text + 22552 /* "SET" */, 3, __text + 27504 /* "ALL" */, 3);
 
-                _SpiceLib.CHKIN(_text + 204192 /* "ZZTSTEK" */, 7);
-                _SpiceLib.SETMSG(_text + 27520 /* "Oops! Max number of rows that can be handled by this routine is #; number handed back by TSTSCH is #." */, 101);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxrow));
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nrows);
+                _SpiceLib.CHKIN(__text + 204192 /* "ZZTSTEK" */, 7);
+                _SpiceLib.SETMSG(__text + 27520 /* "Oops! Max number of rows that can be handled by this routine is #; number handed back by TSTSCH is #." */, 101);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxrow));
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nrows);
                 nrows_value = *nrows;
-                _SpiceLib.SIGERR(_text + 27624 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 204192 /* "ZZTSTEK" */, 7);
+                _SpiceLib.SIGERR(__text + 27624 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 204192 /* "ZZTSTEK" */, 7);
             }
             else if ((nrows_value > maxfat) && (maxstl_value > cvalsz))
             {
-                _SpiceLib.ERRACT(_text + 22552 /* "SET" */, 3, _text + 27496 /* "ABORT" */, 5);
-                _SpiceLib.ERRDEV(_text + 22552 /* "SET" */, 3, _text + 22560 /* "SCREEN" */, 6);
-                _SpiceLib.ERRPRT(_text + 22552 /* "SET" */, 3, _text + 27504 /* "ALL" */, 3);
+                _SpiceLib.ERRACT(__text + 22552 /* "SET" */, 3, __text + 27496 /* "ABORT" */, 5);
+                _SpiceLib.ERRDEV(__text + 22552 /* "SET" */, 3, __text + 22560 /* "SCREEN" */, 6);
+                _SpiceLib.ERRPRT(__text + 22552 /* "SET" */, 3, __text + 27504 /* "ALL" */, 3);
 
-                _SpiceLib.CHKIN(_text + 204192 /* "ZZTSTEK" */, 7);
-                _SpiceLib.SETMSG(_text + 27640 /* "Oops! Max number of long rows that can be handled by this routine is #; number handed back by TSTSCH is #." */, 106);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxfat));
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nrows);
+                _SpiceLib.CHKIN(__text + 204192 /* "ZZTSTEK" */, 7);
+                _SpiceLib.SETMSG(__text + 27640 /* "Oops! Max number of long rows that can be handled by this routine is #; number handed back by TSTSCH is #." */, 106);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxfat));
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nrows);
                 nrows_value = *nrows;
-                _SpiceLib.SIGERR(_text + 27624 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 204192 /* "ZZTSTEK" */, 7);
+                _SpiceLib.SIGERR(__text + 27624 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 204192 /* "ZZTSTEK" */, 7);
             }
 
             //
@@ -486,8 +486,8 @@ public unsafe partial class TestUtil
             // arrays must be filled in first.  Obtain data, entry sizes,
             // and null flags from TSTENT.
             //
-            int _last2 = ncols_value;
-            for (colno_value = 1; colno_value <= _last2; colno_value += 1)
+            int __last2 = ncols_value;
+            for (colno_value = 1; colno_value <= __last2; colno_value += 1)
             {
                 //
                 // Initialize the data pointer to point to the first free
@@ -495,8 +495,8 @@ public unsafe partial class TestUtil
                 //
                 p_value = 1;
 
-                int _last3 = nrows_value;
-                for (*i = 1; *i <= _last3; *i += 1)
+                int __last3 = nrows_value;
+                for (*i = 1; *i <= __last3; *i += 1)
                 {
                     if (stlens[colno_value - 1] > cvalsz)
                     {
@@ -504,14 +504,14 @@ public unsafe partial class TestUtil
                         // We're dealing with some very long strings.  Use
                         // the fat string buffer.
                         //
-                        TSTENT(fileno, tables + (tabno_value - 1) * 64, 64, segno, cnames + (colno_value - 1) * 32, 32, i, Arg(&_i1, maxent), &entszs[*i - 1], fatbuf + (p_value - 1) * 1024, 1024, &dvals[p_value - 1], &ivals[p_value - 1], &tvals[p_value - 1], &nlflgs[*i - 1]);
+                        TSTENT(fileno, tables + (tabno_value - 1) * 64, 64, segno, cnames + (colno_value - 1) * 32, 32, i, Arg(&__i1, maxent), &entszs[*i - 1], fatbuf + (p_value - 1) * 1024, 1024, &dvals[p_value - 1], &ivals[p_value - 1], &tvals[p_value - 1], &nlflgs[*i - 1]);
                     }
                     else
                     {
                         //
                         // Use the normal buffers.
                         //
-                        TSTENT(fileno, tables + (tabno_value - 1) * 64, 64, segno, cnames + (colno_value - 1) * 32, 32, i, Arg(&_i1, maxent), &entszs[*i - 1], cvals + (p_value - 1) * 100, 100, &dvals[p_value - 1], &ivals[p_value - 1], &tvals[p_value - 1], &nlflgs[*i - 1]);
+                        TSTENT(fileno, tables + (tabno_value - 1) * 64, 64, segno, cnames + (colno_value - 1) * 32, 32, i, Arg(&__i1, maxent), &entszs[*i - 1], cvals + (p_value - 1) * 100, 100, &dvals[p_value - 1], &ivals[p_value - 1], &tvals[p_value - 1], &nlflgs[*i - 1]);
                     }
 
                     //

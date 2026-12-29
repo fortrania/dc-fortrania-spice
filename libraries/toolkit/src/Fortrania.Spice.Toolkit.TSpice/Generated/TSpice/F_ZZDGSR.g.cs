@@ -156,39 +156,39 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3776];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3776];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4800;
+        byte* __large = _region.Start + 4800;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[5096];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[5096];
+            __large = __largeOnStack;
         }
-        byte* casenm = _locals + 3032;
-        byte* fname = _locals + 3112;
-        byte* fnmtmp = _locals + 3367;
-        byte* idword = _locals + 3622;
-        byte* ifname = _locals + 3630;
-        byte* stramh = _locals + 3690;
-        byte* strarc = _locals + 3722;
-        byte* strbff = _locals + 3738;
-        double* array = (double*)_large;
-        double* data = (double*)(_large + 1024);
-        double* dc = (double*)_locals;
-        double* paary = (double*)(_large + 2048);
-        double* rdrec = (double*)(_large + 3072);
-        double* tdc = (double*)(_locals + 1000);
+        byte* casenm = __locals + 3032;
+        byte* fname = __locals + 3112;
+        byte* fnmtmp = __locals + 3367;
+        byte* idword = __locals + 3622;
+        byte* ifname = __locals + 3630;
+        byte* stramh = __locals + 3690;
+        byte* strarc = __locals + 3722;
+        byte* strbff = __locals + 3738;
+        double* array = (double*)__large;
+        double* data = (double*)(__large + 1024);
+        double* dc = (double*)__locals;
+        double* paary = (double*)(__large + 2048);
+        double* rdrec = (double*)(__large + 3072);
+        double* tdc = (double*)(__locals + 1000);
         int bward = 0;
         int free = 0;
         int fward = 0;
-        int* hanlst = (int*)(_locals + 2000);
+        int* hanlst = (int*)(__locals + 2000);
         int i = 0;
-        int* ic = (int*)(_locals + 2016);
+        int* ic = (int*)(__locals + 2016);
         int j = 0;
         int k = 0;
         int l = 0;
@@ -200,26 +200,26 @@ public unsafe partial class TSpiceMain
         int numsup = 0;
         int prev = 0;
         int sumsiz = 0;
-        int* supbff = (int*)(_locals + 3016);
-        int* tic = (int*)(_large + 4096);
+        int* supbff = (int*)(__locals + 3016);
+        int* tic = (int*)(__large + 4096);
         int unit = 0;
         int addftp = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 493920 /* "F_ZZDGSR" */, 8);
+        _TestUtil.TOPEN(__text + 493920 /* "F_ZZDGSR" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493936 /* "F_ZZDGSR Initialization" */, 23);
+        _TestUtil.TCASE(__text + 493936 /* "F_ZZDGSR Initialization" */, 23);
 
         //
         // Retrieve the native format and other related information.
@@ -229,15 +229,15 @@ public unsafe partial class TSpiceMain
         //
         // Setup the filename template.
         //
-        Assign(fnmtmp, 255, _text + 493616 /* "daf#.daf" */, 8);
+        Assign(fnmtmp, 255, __text + 493616 /* "daf#.daf" */, 8);
 
         //
         // Construct the contents of the DAF to create.  These values
         // are just to satisfy the arguments of T_DAFWFR, as we are only
         // creating a test file to exercise ZZDAFGSR.
         //
-        Assign(idword, 8, _text + 493632 /* "DAF/TEST" */, 8);
-        Assign(ifname, 60, _text + 493648 /* "TSPICE Test DAF" */, 15);
+        Assign(idword, 8, __text + 493632 /* "DAF/TEST" */, 8);
+        Assign(ifname, 60, __text + 493648 /* "TSPICE Test DAF" */, 15);
         fward = 2;
         bward = 2;
         free = 128 * 125 + 1;
@@ -247,10 +247,10 @@ public unsafe partial class TSpiceMain
         // Construct the DAFs for each supported architecture, load them
         // into the handle manager and perform the necessary tests.
         //
-        int _last1 = numsup;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = numsup;
+        for (i = 1; i <= __last1; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
 
             //
             // Now loop over all possible combinations of ND and NI.
@@ -271,11 +271,11 @@ public unsafe partial class TSpiceMain
                     // Declare a new test case, since we are constructing them
                     // dynamically.
                     //
-                    Assign(casenm, 80, _text + 493960 /* "# reading # data. ND = #, NI = #." */, 33);
-                    _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (natbff - 1) * 8, 8, casenm, 80);
-                    _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (supbff[i - 1] - 1) * 8, 8, casenm, 80);
-                    _SpiceLib.REPMI(casenm, 80, _text + 1000 /* "#" */, 1, &j, casenm, 80);
-                    _SpiceLib.REPMI(casenm, 80, _text + 1000 /* "#" */, 1, &k, casenm, 80);
+                    Assign(casenm, 80, __text + 493960 /* "# reading # data. ND = #, NI = #." */, 33);
+                    _SpiceLib.REPMC(casenm, 80, __text + 1000 /* "#" */, 1, strbff + (natbff - 1) * 8, 8, casenm, 80);
+                    _SpiceLib.REPMC(casenm, 80, __text + 1000 /* "#" */, 1, strbff + (supbff[i - 1] - 1) * 8, 8, casenm, 80);
+                    _SpiceLib.REPMI(casenm, 80, __text + 1000 /* "#" */, 1, &j, casenm, 80);
+                    _SpiceLib.REPMI(casenm, 80, __text + 1000 /* "#" */, 1, &k, casenm, 80);
 
                     _TestUtil.TCASE(casenm, 80);
 
@@ -301,14 +301,14 @@ public unsafe partial class TSpiceMain
                     // in each summary record.  We will saturate ARRAY
                     // with a sequence of packed summaries.
                     //
-                    int _last4 = mxnsum;
-                    for (l = 1; l <= _last4; l += 1)
+                    int __last4 = mxnsum;
+                    for (l = 1; l <= __last4; l += 1)
                     {
                         //
                         // Construct the DP components.
                         //
-                        int _last5 = j;
-                        for (m = 1; m <= _last5; m += 1)
+                        int __last5 = j;
+                        for (m = 1; m <= __last5; m += 1)
                         {
                             dc[m - 1] = (double)l * (double)m;
                         }
@@ -316,8 +316,8 @@ public unsafe partial class TSpiceMain
                         //
                         // Construct the integer components
                         //
-                        int _last6 = k;
-                        for (m = 1; m <= _last6; m += 1)
+                        int __last6 = k;
+                        for (m = 1; m <= __last6; m += 1)
                         {
                             ic[m - 1] = l * m;
                         }
@@ -334,8 +334,8 @@ public unsafe partial class TSpiceMain
                     // for the safety of the reverse conversion module's
                     // sake.
                     //
-                    int _last7 = mxnsum;
-                    for (l = 0; l <= _last7; l += 1)
+                    int __last7 = mxnsum;
+                    for (l = 0; l <= __last7; l += 1)
                     {
                         //
                         // We are just going to assign bogus values to NEXT and
@@ -352,13 +352,13 @@ public unsafe partial class TSpiceMain
                         // the appropriate number of packed summaries into
                         // PAARY.
                         //
-                        _SpiceLib.CLEARD(Arg(&_i1, 128), paary);
-                        _SpiceLib.MOVED(array, Arg(&_i1, l * sumsiz), paary);
+                        _SpiceLib.CLEARD(Arg(&__i1, 128), paary);
+                        _SpiceLib.MOVED(array, Arg(&__i1, l * sumsiz), paary);
 
                         //
                         // Write the summary record to the new DAF.
                         //
-                        T_DAFWSR(&unit, Arg(&_i1, l + 2), &supbff[i - 1], &j, &k, &next, &prev, &nsum, paary);
+                        T_DAFWSR(&unit, Arg(&__i1, l + 2), &supbff[i - 1], &j, &k, &next, &prev, &nsum, paary);
                     }
 
                     //
@@ -369,51 +369,51 @@ public unsafe partial class TSpiceMain
                     //
                     // Open the DAF in the handle manager.
                     //
-                    _SpiceLib.ZZDDHOPN(fname, 255, _text + 103688 /* "READ" */, 4, _text + 114992 /* "DAF" */, 3, &hanlst[i - 1]);
+                    _SpiceLib.ZZDDHOPN(fname, 255, __text + 103688 /* "READ" */, 4, __text + 114992 /* "DAF" */, 3, &hanlst[i - 1]);
 
                     //
                     // Check for the absence of an exception.
                     //
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Now check each record in the file we just created.
                     //
-                    int _last8 = mxnsum;
-                    for (l = 0; l <= _last8; l += 1)
+                    int __last8 = mxnsum;
+                    for (l = 0; l <= __last8; l += 1)
                     {
                         //
                         // Setup the inputs and outputs.
                         //
-                        _SpiceLib.CLEARI(Arg(&_i1, 250), tic);
-                        _SpiceLib.CLEARD(Arg(&_i1, 125), tdc);
+                        _SpiceLib.CLEARI(Arg(&__i1, 250), tic);
+                        _SpiceLib.CLEARD(Arg(&__i1, 125), tdc);
 
                         found = 0;
 
                         //
                         // Invoke the module.
                         //
-                        _SpiceLib.ZZDAFGSR(&hanlst[i - 1], Arg(&_i1, l + 2), &j, &k, data, &found);
+                        _SpiceLib.ZZDAFGSR(&hanlst[i - 1], Arg(&__i1, l + 2), &j, &k, data, &found);
 
                         //
                         // Check for the absence of an exception.
                         //
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Now check the results. Start by examining the
                         // values stored in the record for NEXT, PREV,
                         // and NSUM.
                         //
-                        _TestUtil._CHCKSD_core(_text + 372096 /* "NEXT" */, 4, &data[0], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)next), Arg(&_d2, 0.0), ok);
-                        _TestUtil._CHCKSD_core(_text + 494000 /* "PREV" */, 4, &data[1], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)prev), Arg(&_d2, 0.0), ok);
-                        _TestUtil._CHCKSD_core(_text + 494008 /* "NSUM" */, 4, &data[2], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)l), Arg(&_d2, 0.0), ok);
+                        _TestUtil._CHCKSD_core(__text + 372096 /* "NEXT" */, 4, &data[0], __text + 1192 /* "=" */, 1, Arg(&__d1, (double)next), Arg(&__d2, 0.0), ok);
+                        _TestUtil._CHCKSD_core(__text + 494000 /* "PREV" */, 4, &data[1], __text + 1192 /* "=" */, 1, Arg(&__d1, (double)prev), Arg(&__d2, 0.0), ok);
+                        _TestUtil._CHCKSD_core(__text + 494008 /* "NSUM" */, 4, &data[2], __text + 1192 /* "=" */, 1, Arg(&__d1, (double)l), Arg(&__d2, 0.0), ok);
 
                         //
                         // Now verify the contents of each summary.
                         //
-                        int _last9 = l;
-                        for (m = 1; m <= _last9; m += 1)
+                        int __last9 = l;
+                        for (m = 1; m <= __last9; m += 1)
                         {
                             //
                             // Unpack the summary for the test array that was
@@ -429,15 +429,15 @@ public unsafe partial class TSpiceMain
                             //
                             // Compare the contents of the summaries.
                             //
-                            _TestUtil._CHCKAD_core(_text + 494016 /* "DC" */, 2, tdc, _text + 1192 /* "=" */, 1, dc, &j, Arg(&_d1, 0.0), ok);
-                            _TestUtil._CHCKAI_core(_text + 138040 /* "IC" */, 2, tic, _text + 1192 /* "=" */, 1, ic, &k, ok);
+                            _TestUtil._CHCKAD_core(__text + 494016 /* "DC" */, 2, tdc, __text + 1192 /* "=" */, 1, dc, &j, Arg(&__d1, 0.0), ok);
+                            _TestUtil._CHCKAI_core(__text + 138040 /* "IC" */, 2, tic, __text + 1192 /* "=" */, 1, ic, &k, ok);
                         }
                     }
 
                     //
                     // Close the file, removing it from the handle manager.
                     //
-                    _SpiceLib.ZZDDHCLS(&hanlst[i - 1], _text + 114992 /* "DAF" */, 3, Arg(&_i1, 0));
+                    _SpiceLib.ZZDDHCLS(&hanlst[i - 1], __text + 114992 /* "DAF" */, 3, Arg(&__i1, 0));
 
                     //
                     // Kill the file, so we can reuse the name safely.
@@ -450,34 +450,34 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493696 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
+        _TestUtil.TCASE(__text + 493696 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
 
         //
         // Setup outputs and expected values.
         //
         found = 1;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 128), data);
-        _SpiceLib.CLEARD(Arg(&_i1, 128), rdrec);
+        _SpiceLib.CLEARD(Arg(&__i1, 128), data);
+        _SpiceLib.CLEARD(Arg(&__i1, 128), rdrec);
 
         //
         // Since we know we just unloaded HANLST(NUMSUP), attempt to read
         // from that handle.
         //
-        _SpiceLib.ZZDAFGSR(&hanlst[numsup - 1], Arg(&_i1, 2), Arg(&_i2, 124), Arg(&_i3, 2), rdrec, &found);
+        _SpiceLib.ZZDAFGSR(&hanlst[numsup - 1], Arg(&__i1, 2), Arg(&__i2, 124), Arg(&__i3, 2), rdrec, &found);
 
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 493728 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 493728 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
 
         //
         // Check outputs. FOUND should be FALSE, and RDREC should be
         // untouched.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 493688 /* "RDREC" */, 5, rdrec, _text + 1192 /* "=" */, 1, data, Arg(&_i1, 128), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 493688 /* "RDREC" */, 5, rdrec, __text + 1192 /* "=" */, 1, data, Arg(&__i1, 128), Arg(&__d1, 0.0), ok);
 
         //
         // Close out the test family.
@@ -490,14 +490,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZDGSR_scoped(int* ok)
     {
         // F_ZZDGSR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZDGSR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

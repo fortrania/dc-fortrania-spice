@@ -69,8 +69,8 @@ public unsafe partial class TSpiceMain
         // Those rotations and corresponding angular velocities will be
         // transformed to the requested output frame.
         //
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             j = begrec_value - 1 + i;
 

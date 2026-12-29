@@ -33,9 +33,9 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKMERGE()
     {
-        byte* _state = _stateMemory.Allocate(7629080);
-        _state_SPKMERGE = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(7629080);
+        _state_SPKMERGE = __state;
+        return __state;
     }
 
     // $Program     SPKMERGE
@@ -606,7 +606,7 @@ public unsafe partial class SpkMergeMain
         // Save all.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsym = 6000;
         const int maxval = 6000;
         const int maxbod = 10000;
@@ -617,83 +617,83 @@ public unsafe partial class SpkMergeMain
         const int ni = 6;
         const int isused = 0;
         const int tolog = 1;
-        byte* _state = _state_SPKMERGE;
-        if (_state == null)
+        byte* __state = _state_SPKMERGE;
+        if (__state == null)
         {
-            _state = _load_SPKMERGE();
+            __state = _load_SPKMERGE();
         }
-        byte* begsym = _state + 0;
-        byte* bodch = _state + 104;
-        byte* cmdsym = _state + 120;
-        byte* cmdval = _state + 600720;
-        byte* err = _state + 2402520;
-        byte* line = _state + 2402600;
-        byte* locsym = _state + 2402952;
-        byte* name = _state + 2563048;
-        byte* segnam = _state + 2563352;
-        byte* srcsym = _state + 2563392;
-        byte* symbol = _state + 2563496;
-        byte* text = _state + 2563600;
-        byte* tkv = _state + 2563952;
-        byte* tstamp = _state + 2563960;
-        byte* val = _state + 2563984;
-        byte* value = _state + 4363984;
-        byte* winsym = _state + 4364288;
-        double* addwin = (double*)(_state + 4524384);
-        double* begtim = (double*)(_state + 4844432);
-        double* dc = (double*)(_state + 4844440);
-        double* endtim = (double*)(_state + 4844456);
-        double* gwind = (double*)(_state + 4844464);
-        double* locval = (double*)(_state + 5164512);
-        double* locwin = (double*)(_state + 5644560);
-        double* segsum = (double*)(_state + 5964608);
-        double* segwin = (double*)(_state + 5964648);
-        double* tmpwin = (double*)(_state + 6284696);
-        double* tvec = (double*)(_state + 6604744);
-        double* wind = (double*)(_state + 6604792);
-        double* winval = (double*)(_state + 6924840);
-        int* bod = (int*)(_state + 7404888);
-        int* body = (int*)(_state + 7404892);
-        int* cmdptr = (int*)(_state + 7444892);
-        int* cmtunt = (int*)(_state + 7468916);
-        int* gbody = (int*)(_state + 7468920);
-        int* i = (int*)(_state + 7508920);
-        int* ic = (int*)(_state + 7508924);
-        int* j = (int*)(_state + 7508948);
-        int* k = (int*)(_state + 7508952);
-        int* locptr = (int*)(_state + 7508956);
-        int* logunt = (int*)(_state + 7548980);
-        int* m = (int*)(_state + 7548984);
-        int* n = (int*)(_state + 7548988);
-        int* nbody = (int*)(_state + 7548992);
-        int* newhan = (int*)(_state + 7548996);
-        int* ngbody = (int*)(_state + 7549000);
-        int* nspk = (int*)(_state + 7549004);
-        int* nsrc = (int*)(_state + 7549008);
-        int* nval = (int*)(_state + 7549012);
-        int* oldhan = (int*)(_state + 7549016);
-        int* pnter = (int*)(_state + 7549020);
-        int* unit = (int*)(_state + 7549024);
-        int* winptr = (int*)(_state + 7549028);
-        int* work = (int*)(_state + 7589052);
-        int* all = (int*)(_state + 7629052);
-        int* commnt = (int*)(_state + 7629056);
-        int* data = (int*)(_state + 7629060);
-        int* fnd = (int*)(_state + 7629064);
-        int* log = (int*)(_state + 7629068);
-        int* same = (int*)(_state + 7629072);
-        int* used = (int*)(_state + 7629076);
-        byte* _locals = _region.Start;
+        byte* begsym = __state + 0;
+        byte* bodch = __state + 104;
+        byte* cmdsym = __state + 120;
+        byte* cmdval = __state + 600720;
+        byte* err = __state + 2402520;
+        byte* line = __state + 2402600;
+        byte* locsym = __state + 2402952;
+        byte* name = __state + 2563048;
+        byte* segnam = __state + 2563352;
+        byte* srcsym = __state + 2563392;
+        byte* symbol = __state + 2563496;
+        byte* text = __state + 2563600;
+        byte* tkv = __state + 2563952;
+        byte* tstamp = __state + 2563960;
+        byte* val = __state + 2563984;
+        byte* value = __state + 4363984;
+        byte* winsym = __state + 4364288;
+        double* addwin = (double*)(__state + 4524384);
+        double* begtim = (double*)(__state + 4844432);
+        double* dc = (double*)(__state + 4844440);
+        double* endtim = (double*)(__state + 4844456);
+        double* gwind = (double*)(__state + 4844464);
+        double* locval = (double*)(__state + 5164512);
+        double* locwin = (double*)(__state + 5644560);
+        double* segsum = (double*)(__state + 5964608);
+        double* segwin = (double*)(__state + 5964648);
+        double* tmpwin = (double*)(__state + 6284696);
+        double* tvec = (double*)(__state + 6604744);
+        double* wind = (double*)(__state + 6604792);
+        double* winval = (double*)(__state + 6924840);
+        int* bod = (int*)(__state + 7404888);
+        int* body = (int*)(__state + 7404892);
+        int* cmdptr = (int*)(__state + 7444892);
+        int* cmtunt = (int*)(__state + 7468916);
+        int* gbody = (int*)(__state + 7468920);
+        int* i = (int*)(__state + 7508920);
+        int* ic = (int*)(__state + 7508924);
+        int* j = (int*)(__state + 7508948);
+        int* k = (int*)(__state + 7508952);
+        int* locptr = (int*)(__state + 7508956);
+        int* logunt = (int*)(__state + 7548980);
+        int* m = (int*)(__state + 7548984);
+        int* n = (int*)(__state + 7548988);
+        int* nbody = (int*)(__state + 7548992);
+        int* newhan = (int*)(__state + 7548996);
+        int* ngbody = (int*)(__state + 7549000);
+        int* nspk = (int*)(__state + 7549004);
+        int* nsrc = (int*)(__state + 7549008);
+        int* nval = (int*)(__state + 7549012);
+        int* oldhan = (int*)(__state + 7549016);
+        int* pnter = (int*)(__state + 7549020);
+        int* unit = (int*)(__state + 7549024);
+        int* winptr = (int*)(__state + 7549028);
+        int* work = (int*)(__state + 7589052);
+        int* all = (int*)(__state + 7629052);
+        int* commnt = (int*)(__state + 7629056);
+        int* data = (int*)(__state + 7629060);
+        int* fnd = (int*)(__state + 7629064);
+        int* log = (int*)(__state + 7629068);
+        int* same = (int*)(__state + 7629072);
+        int* used = (int*)(__state + 7629076);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int bod_value = *bod;
         int cmtunt_value = *cmtunt;
@@ -721,29 +721,29 @@ public unsafe partial class SpkMergeMain
         // Set error handling mode.
         //
         _SpiceLib.TRCOFF();
-        _SpiceLib.ERRACT(_text + 1456 /* "SET" */, 3, _text + 1464 /* "ABORT" */, 5);
+        _SpiceLib.ERRACT(__text + 1456 /* "SET" */, 3, __text + 1464 /* "ABORT" */, 5);
 
         //
         // Initialize all cells.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxsym), cmdsym, 100);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsym), cmdptr);
-        _SpiceLib.SSIZEC(Arg(&_i1, maxval), cmdval, 300);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxsym), cmdsym, 100);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsym), cmdptr);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxval), cmdval, 300);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, maxbod), winsym, 16);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxbod), winptr);
-        _SpiceLib.SSIZED(Arg(&_i1, wnssiz), winval);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxbod), winsym, 16);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxbod), winptr);
+        _SpiceLib.SSIZED(Arg(&__i1, wnssiz), winval);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, maxbod), locsym, 16);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxbod), locptr);
-        _SpiceLib.SSIZED(Arg(&_i1, wnssiz), locval);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxbod), locsym, 16);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxbod), locptr);
+        _SpiceLib.SSIZED(Arg(&__i1, wnssiz), locval);
 
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), segwin);
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), addwin);
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), tmpwin);
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), locwin);
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), wind);
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), gwind);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), segwin);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), addwin);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), tmpwin);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), locwin);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), wind);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), gwind);
 
         //
         // Initialize the WORK array.  Set all the values to UNUSED.
@@ -758,25 +758,25 @@ public unsafe partial class SpkMergeMain
         // file.
         //
         //           1234567890123456789012
-        Assign(tstamp, 22, _text + 1472 /* "    -  -  /  :  :     " */, 22);
+        Assign(tstamp, 22, __text + 1472 /* "    -  -  /  :  :     " */, 22);
 
         _Support.CPUTIM(tvec);
 
-        _SpiceLib.DPFMT(&tvec[0], _text + 1496 /* "YYYY" */, 4, tstamp, 4);
-        _SpiceLib.DPFMT(&tvec[1], _text + 1504 /* "0M" */, 2, tstamp + 5, 2);
-        _SpiceLib.DPFMT(&tvec[2], _text + 1512 /* "0D" */, 2, tstamp + 8, 2);
-        _SpiceLib.DPFMT(&tvec[3], _text + 1520 /* "0h" */, 2, tstamp + 11, 2);
-        _SpiceLib.DPFMT(&tvec[4], _text + 1528 /* "0m" */, 2, tstamp + 14, 2);
-        _SpiceLib.DPFMT(&tvec[5], _text + 1536 /* "0s.tt" */, 5, tstamp + 17, 5);
+        _SpiceLib.DPFMT(&tvec[0], __text + 1496 /* "YYYY" */, 4, tstamp, 4);
+        _SpiceLib.DPFMT(&tvec[1], __text + 1504 /* "0M" */, 2, tstamp + 5, 2);
+        _SpiceLib.DPFMT(&tvec[2], __text + 1512 /* "0D" */, 2, tstamp + 8, 2);
+        _SpiceLib.DPFMT(&tvec[3], __text + 1520 /* "0h" */, 2, tstamp + 11, 2);
+        _SpiceLib.DPFMT(&tvec[4], __text + 1528 /* "0m" */, 2, tstamp + 14, 2);
+        _SpiceLib.DPFMT(&tvec[5], __text + 1536 /* "0s.tt" */, 5, tstamp + 17, 5);
 
-        Assign(text, 350, _text + 1544 /* "SPKMERGE -- SPK Merge Tool, Version #, SPICE Toolkit #" */, 54);
+        Assign(text, 350, __text + 1544 /* "SPKMERGE -- SPK Merge Tool, Version #, SPICE Toolkit #" */, 54);
 
-        _SpiceLib.TKVRSN(_text + 1600 /* "toolkit" */, 7, tkv, 8);
-        _SpiceLib.REPMC(text, 350, _text + 1416 /* "#" */, 1, _text + 1608 /* VER = "3.4" */, 3, text, 350);
-        _SpiceLib.REPMC(text, 350, _text + 1416 /* "#" */, 1, tkv, 8, text, 350);
+        _SpiceLib.TKVRSN(__text + 1600 /* "toolkit" */, 7, tkv, 8);
+        _SpiceLib.REPMC(text, 350, __text + 1416 /* "#" */, 1, __text + 1608 /* VER = "3.4" */, 3, text, 350);
+        _SpiceLib.REPMC(text, 350, __text + 1416 /* "#" */, 1, tkv, 8, text, 350);
 
         _SpiceLib.TOSTDO(text, 350);
-        _SpiceLib.TOSTDO(_text + 160 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 160 /* " " */, 1);
 
         //
         // Check the command line for the name of the command file.
@@ -787,12 +787,12 @@ public unsafe partial class SpkMergeMain
         // If the line is empty, then prompt the user for the name of the
         // command file to process.
         //
-        if (IsEqual(line, 350, _text + 160 /* " " */, 1))
+        if (IsEqual(line, 350, __text + 160 /* " " */, 1))
         {
-            _SpiceLib.TOSTDO(_text + 1616 /* "Enter the name of the command file" */, 34);
-            _SpiceLib.TOSTDO(_text + 160 /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 1656 /* "> " */, 2, line, 350);
-            _SpiceLib.TOSTDO(_text + 160 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 1616 /* "Enter the name of the command file" */, 34);
+            _SpiceLib.TOSTDO(__text + 160 /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 1656 /* "> " */, 2, line, 350);
+            _SpiceLib.TOSTDO(__text + 160 /* " " */, 1);
         }
 
         //
@@ -805,17 +805,17 @@ public unsafe partial class SpkMergeMain
         // Fetch the LSK file name from the command file symbol table.
         //
         *n = n_value;
-        _SpiceLib.SYGETC(_text + 1664 /* LSKNAM = "LEAPSECONDS_KERNEL" */, 18, cmdsym, 100, cmdptr, cmdval, 300, n, value, 300, fnd);
+        _SpiceLib.SYGETC(__text + 1664 /* LSKNAM = "LEAPSECONDS_KERNEL" */, 18, cmdsym, 100, cmdptr, cmdval, 300, n, value, 300, fnd);
         n_value = *n;
         fnd_value = *fnd;
 
         if (!(fnd_value != 0))
         {
-            _SpiceLib.CHKIN(_text + 1688 /* "SPKMERGE" */, 8);
-            _SpiceLib.SETMSG(_text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
-            _SpiceLib.SIGERR(_text + 1768 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 1688 /* "SPKMERGE" */, 8);
-            _SpiceLib.BYEBYE(_text + 1784 /* "FAILURE" */, 7);
+            _SpiceLib.CHKIN(__text + 1688 /* "SPKMERGE" */, 8);
+            _SpiceLib.SETMSG(__text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
+            _SpiceLib.SIGERR(__text + 1768 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 1688 /* "SPKMERGE" */, 8);
+            _SpiceLib.BYEBYE(__text + 1784 /* "FAILURE" */, 7);
         }
 
         //
@@ -832,17 +832,17 @@ public unsafe partial class SpkMergeMain
         // Fetch the name of the first SPK to create out of the
         // command file symbol table.
         //
-        _SpiceLib.SYGETC(_text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, cmdsym, 100, cmdptr, cmdval, 300, nval, val, 300, fnd);
+        _SpiceLib.SYGETC(__text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, cmdsym, 100, cmdptr, cmdval, 300, nval, val, 300, fnd);
         nval_value = *nval;
         fnd_value = *fnd;
 
         if (!(fnd_value != 0))
         {
-            _SpiceLib.CHKIN(_text + 1688 /* "SPKMERGE" */, 8);
-            _SpiceLib.SETMSG(_text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
-            _SpiceLib.SIGERR(_text + 1768 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 1688 /* "SPKMERGE" */, 8);
-            _SpiceLib.BYEBYE(_text + 1784 /* "FAILURE" */, 7);
+            _SpiceLib.CHKIN(__text + 1688 /* "SPKMERGE" */, 8);
+            _SpiceLib.SETMSG(__text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
+            _SpiceLib.SIGERR(__text + 1768 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 1688 /* "SPKMERGE" */, 8);
+            _SpiceLib.BYEBYE(__text + 1784 /* "FAILURE" */, 7);
         }
 
         //
@@ -860,7 +860,7 @@ public unsafe partial class SpkMergeMain
             //
             // Open the new file that we are about to create.
             //
-            _SpiceLib.SPKOPN(val + (nspk_value - 1) * 300, 300, _text + 1688 /* "SPKMERGE" */, 8, Arg(&_i1, 0), newhan);
+            _SpiceLib.SPKOPN(val + (nspk_value - 1) * 300, 300, __text + 1688 /* "SPKMERGE" */, 8, Arg(&__i1, 0), newhan);
 
             //
             // Set the DATA flag to .FALSE. for this new SPK file.
@@ -872,7 +872,7 @@ public unsafe partial class SpkMergeMain
             //
             // Let the user know which SPK file we are creating.
             //
-            Concat(text, 350).Add(_text + 1792 /* "Creating " */, 9).Add(val + (nspk_value - 1) * 300, _SpiceLib.RTRIM(val + (nspk_value - 1) * 300, 300)).Pad();
+            Concat(text, 350).Add(__text + 1792 /* "Creating " */, 9).Add(val + (nspk_value - 1) * 300, _SpiceLib.RTRIM(val + (nspk_value - 1) * 300, 300)).Pad();
             _SpiceLib.TOSTDO(text, 350);
 
             //
@@ -882,7 +882,7 @@ public unsafe partial class SpkMergeMain
             //
             //
             *nspk = nspk_value;
-            Assign(symbol, 100, _Support.CRTPTR(_s1, 100, _text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, _text + 1808 /* LOGNAM = "LOG_FILE" */, 8), 100);
+            Assign(symbol, 100, _Support.CRTPTR(__s1, 100, __text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, __text + 1808 /* LOGNAM = "LOG_FILE" */, 8), 100);
             nspk_value = *nspk;
 
             //
@@ -934,51 +934,51 @@ public unsafe partial class SpkMergeMain
             // Put a header on the log file. Include the name of the
             // SPK file we're creating: VAL(NSPK).
             //
-            Assign(line, 350, _text + 1824 /* "; $ LOG FILE" */, 12);
+            Assign(line, 350, __text + 1824 /* "; $ LOG FILE" */, 12);
 
-            _SpiceLib.REPMC(line, 350, _text + 1840 /* "$" */, 1, val + (nspk_value - 1) * 300, 300, line, 350);
+            _SpiceLib.REPMC(line, 350, __text + 1840 /* "$" */, 1, val + (nspk_value - 1) * 300, 300, line, 350);
 
             _SpiceLib.WRITLN(line, 350, logunt);
             logunt_value = *logunt;
-            _SpiceLib.WRITLN(_text + 160 /* " " */, 1, logunt);
+            _SpiceLib.WRITLN(__text + 160 /* " " */, 1, logunt);
             logunt_value = *logunt;
 
             //
             // Add the time and date of creation.
             //
-            Assign(line, 350, _text + 1848 /* "; Created $." */, 12);
+            Assign(line, 350, __text + 1848 /* "; Created $." */, 12);
 
-            _SpiceLib.REPMC(line, 350, _text + 1840 /* "$" */, 1, tstamp, 22, line, 350);
+            _SpiceLib.REPMC(line, 350, __text + 1840 /* "$" */, 1, tstamp, 22, line, 350);
 
             _SpiceLib.WRITLN(line, 350, logunt);
             logunt_value = *logunt;
-            _SpiceLib.WRITLN(_text + 240 /* ";" */, 1, logunt);
+            _SpiceLib.WRITLN(__text + 240 /* ";" */, 1, logunt);
             logunt_value = *logunt;
-            _SpiceLib.WRITLN(_text + 1864 /* BEGMKR = "; BEGIN SPKMERGE COMMANDS" */, 25, logunt);
+            _SpiceLib.WRITLN(__text + 1864 /* BEGMKR = "; BEGIN SPKMERGE COMMANDS" */, 25, logunt);
             logunt_value = *logunt;
-            _SpiceLib.WRITLN(_text + 160 /* " " */, 1, logunt);
+            _SpiceLib.WRITLN(__text + 160 /* " " */, 1, logunt);
             logunt_value = *logunt;
 
             //
             // Retrieve the name of the LSK used in the command file.
             //
             *n = n_value;
-            _SpiceLib.SYGETC(_text + 1664 /* LSKNAM = "LEAPSECONDS_KERNEL" */, 18, cmdsym, 100, cmdptr, cmdval, 300, n, value, 300, fnd);
+            _SpiceLib.SYGETC(__text + 1664 /* LSKNAM = "LEAPSECONDS_KERNEL" */, 18, cmdsym, 100, cmdptr, cmdval, 300, n, value, 300, fnd);
             n_value = *n;
             fnd_value = *fnd;
 
             //
             // Write out the leapseconds file name to the log file.
             //
-            WRDNLN(_text + 1664 /* LSKNAM = "LEAPSECONDS_KERNEL" */, 18, value, 300, Arg(&_i1, 1), logunt);
+            WRDNLN(__text + 1664 /* LSKNAM = "LEAPSECONDS_KERNEL" */, 18, value, 300, Arg(&__i1, 1), logunt);
             logunt_value = *logunt;
-            _SpiceLib.WRITLN(_text + 160 /* " " */, 1, logunt);
+            _SpiceLib.WRITLN(__text + 160 /* " " */, 1, logunt);
             logunt_value = *logunt;
 
             //
             // Write the name of the SPK file that is being created.
             //
-            WRDNLN(_text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, val + (nspk_value - 1) * 300, 300, Arg(&_i1, 1), logunt);
+            WRDNLN(__text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, val + (nspk_value - 1) * 300, 300, Arg(&__i1, 1), logunt);
             logunt_value = *logunt;
 
             //
@@ -986,7 +986,7 @@ public unsafe partial class SpkMergeMain
             //
             if (log_value != 0)
             {
-                WRDNLN(_text + 1808 /* LOGNAM = "LOG_FILE" */, 8, name, 300, Arg(&_i1, 3), logunt);
+                WRDNLN(__text + 1808 /* LOGNAM = "LOG_FILE" */, 8, name, 300, Arg(&__i1, 3), logunt);
                 logunt_value = *logunt;
             }
 
@@ -996,7 +996,7 @@ public unsafe partial class SpkMergeMain
             // all the include files for this SPK file.
             //
             *nspk = nspk_value;
-            Assign(symbol, 100, _Support.CRTPTR(_s1, 100, _text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, _text + 1896 /* INCNAM = "INCLUDE_TEXT_FILE" */, 17), 100);
+            Assign(symbol, 100, _Support.CRTPTR(__s1, 100, __text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, __text + 1896 /* INCNAM = "INCLUDE_TEXT_FILE" */, 17), 100);
             nspk_value = *nspk;
 
             //
@@ -1011,10 +1011,10 @@ public unsafe partial class SpkMergeMain
             //
             if (fnd_value != 0)
             {
-                int _last2 = nval_value;
-                for (i_value = 1; i_value <= _last2; i_value += 1)
+                int __last2 = nval_value;
+                for (i_value = 1; i_value <= __last2; i_value += 1)
                 {
-                    WRDNLN(_text + 1896 /* INCNAM = "INCLUDE_TEXT_FILE" */, 17, val + (i_value - 1) * 300, 300, Arg(&_i1, 3), logunt);
+                    WRDNLN(__text + 1896 /* INCNAM = "INCLUDE_TEXT_FILE" */, 17, val + (i_value - 1) * 300, 300, Arg(&__i1, 3), logunt);
                     logunt_value = *logunt;
                 }
             }
@@ -1029,16 +1029,16 @@ public unsafe partial class SpkMergeMain
             // Initialize the WIN symbol table and GWIND, as we are about to
             // retrieve the global bodies and times requested for this body.
             //
-            _SpiceLib.SCARDC(Arg(&_i1, 0), winsym, 16);
-            _SpiceLib.SCARDI(Arg(&_i1, 0), winptr);
-            _SpiceLib.SCARDD(Arg(&_i1, 0), winval);
-            _SpiceLib.SCARDD(Arg(&_i1, 0), gwind);
+            _SpiceLib.SCARDC(Arg(&__i1, 0), winsym, 16);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), winptr);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), winval);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), gwind);
 
             //
             // Construct the key for this SPK's global BEGIN_TIME value.
             //
             *nspk = nspk_value;
-            Assign(begsym, 100, _Support.CRTPTR(_s1, 100, _text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, _text + 1400 /* BEGNAM = "BEGIN_TIME" */, 10), 100);
+            Assign(begsym, 100, _Support.CRTPTR(__s1, 100, __text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, __text + 1400 /* BEGNAM = "BEGIN_TIME" */, 10), 100);
             nspk_value = *nspk;
 
             //
@@ -1057,8 +1057,8 @@ public unsafe partial class SpkMergeMain
                 // Loop over all the number of values in the BEGIN_TIME
                 // symbol.
                 //
-                int _last3 = nval_value;
-                for (i_value = 1; i_value <= _last3; i_value += 1)
+                int __last3 = nval_value;
+                for (i_value = 1; i_value <= __last3; i_value += 1)
                 {
                     //
                     // Convert the BEGIN_TIME value into ET.
@@ -1072,7 +1072,7 @@ public unsafe partial class SpkMergeMain
                     // to BEGTIM.
                     //
                     *i = i_value;
-                    Assign(symbol, 100, _Support.CRTPTR(_s1, 100, begsym, 100, i, _text + 1920 /* ENDNAM = "END_TIME" */, 8), 100);
+                    Assign(symbol, 100, _Support.CRTPTR(__s1, 100, begsym, 100, i, __text + 1920 /* ENDNAM = "END_TIME" */, 8), 100);
                     i_value = *i;
 
                     //
@@ -1085,11 +1085,11 @@ public unsafe partial class SpkMergeMain
 
                     if (!(fnd_value != 0))
                     {
-                        _SpiceLib.CHKIN(_text + 1688 /* "SPKMERGE" */, 8);
-                        _SpiceLib.SETMSG(_text + 1936 /* "This error is never supposed to occur Please contact NAIF." */, 58);
-                        _SpiceLib.SIGERR(_text + 1768 /* "SPICE(BUG)" */, 10);
-                        _SpiceLib.CHKOUT(_text + 1688 /* "SPKMERGE" */, 8);
-                        _SpiceLib.BYEBYE(_text + 1784 /* "FAILURE" */, 7);
+                        _SpiceLib.CHKIN(__text + 1688 /* "SPKMERGE" */, 8);
+                        _SpiceLib.SETMSG(__text + 1936 /* "This error is never supposed to occur Please contact NAIF." */, 58);
+                        _SpiceLib.SIGERR(__text + 1768 /* "SPICE(BUG)" */, 10);
+                        _SpiceLib.CHKOUT(__text + 1688 /* "SPKMERGE" */, 8);
+                        _SpiceLib.BYEBYE(__text + 1784 /* "FAILURE" */, 7);
                     }
 
                     //
@@ -1111,7 +1111,7 @@ public unsafe partial class SpkMergeMain
                 // times.
                 //
 
-                _SpiceLib.WNINSD(Arg(&_d1, _SpiceLib.DPMIN()), Arg(&_d2, _SpiceLib.DPMAX()), gwind);
+                _SpiceLib.WNINSD(Arg(&__d1, _SpiceLib.DPMIN()), Arg(&__d2, _SpiceLib.DPMAX()), gwind);
             }
 
             //
@@ -1120,7 +1120,7 @@ public unsafe partial class SpkMergeMain
             // destined for this SPK file.
             //
             *nspk = nspk_value;
-            Assign(symbol, 100, _Support.CRTPTR(_s1, 100, _text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, _text + 2000 /* BODNAM = "BODIES" */, 6), 100);
+            Assign(symbol, 100, _Support.CRTPTR(__s1, 100, __text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, __text + 2000 /* BODNAM = "BODIES" */, 6), 100);
             nspk_value = *nspk;
 
             //
@@ -1140,10 +1140,10 @@ public unsafe partial class SpkMergeMain
                 // Parse the bodies character string.
                 //
                 *ngbody = ngbody_value;
-                _SpiceLib.LPARSM(value, 300, _text + 2008 /* ", " */, 2, Arg(&_i1, maxbod), ngbody, val, 300);
+                _SpiceLib.LPARSM(value, 300, __text + 2008 /* ", " */, 2, Arg(&__i1, maxbod), ngbody, val, 300);
                 ngbody_value = *ngbody;
-                int _last4 = ngbody_value;
-                for (i_value = 1; i_value <= _last4; i_value += 1)
+                int __last4 = ngbody_value;
+                for (i_value = 1; i_value <= __last4; i_value += 1)
                 {
                     _SpiceLib.NPARSI(val + (i_value - 1) * 300, 300, &gbody[i_value - 1], err, 80, pnter);
                 }
@@ -1164,7 +1164,7 @@ public unsafe partial class SpkMergeMain
             // symbol table.
             //
             *nspk = nspk_value;
-            Assign(srcsym, 100, _Support.CRTPTR(_s1, 100, _text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, _text + 1376 /* SRCNAM = "SOURCE_SPK_KERNEL" */, 17), 100);
+            Assign(srcsym, 100, _Support.CRTPTR(__s1, 100, __text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, __text + 1376 /* SRCNAM = "SOURCE_SPK_KERNEL" */, 17), 100);
             nspk_value = *nspk;
             _SpiceLib.SYGETC(srcsym, 100, cmdsym, 100, cmdptr, cmdval, 300, nval, val, 300, fnd);
             nval_value = *nval;
@@ -1172,11 +1172,11 @@ public unsafe partial class SpkMergeMain
 
             if (!(fnd_value != 0))
             {
-                _SpiceLib.CHKIN(_text + 1688 /* "SPKMERGE" */, 8);
-                _SpiceLib.SETMSG(_text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
-                _SpiceLib.SIGERR(_text + 1768 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 1688 /* "SPKMERGE" */, 8);
-                _SpiceLib.BYEBYE(_text + 1784 /* "FAILURE" */, 7);
+                _SpiceLib.CHKIN(__text + 1688 /* "SPKMERGE" */, 8);
+                _SpiceLib.SETMSG(__text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
+                _SpiceLib.SIGERR(__text + 1768 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 1688 /* "SPKMERGE" */, 8);
+                _SpiceLib.BYEBYE(__text + 1784 /* "FAILURE" */, 7);
             }
 
             nsrc_value = 0;
@@ -1212,17 +1212,17 @@ public unsafe partial class SpkMergeMain
                 // source SPK from the command file.  Initialize the LOC symbol
                 // table and the WIND window structure.
                 //
-                _SpiceLib.SCARDC(Arg(&_i1, 0), locsym, 16);
-                _SpiceLib.SCARDI(Arg(&_i1, 0), locptr);
-                _SpiceLib.SCARDD(Arg(&_i1, 0), locval);
-                _SpiceLib.SCARDD(Arg(&_i1, 0), wind);
+                _SpiceLib.SCARDC(Arg(&__i1, 0), locsym, 16);
+                _SpiceLib.SCARDI(Arg(&__i1, 0), locptr);
+                _SpiceLib.SCARDD(Arg(&__i1, 0), locval);
+                _SpiceLib.SCARDD(Arg(&__i1, 0), wind);
 
                 //
                 // Start by extracting the local BEGIN_TIME. First build the
                 // keyword to go to the symbol table with.
                 //
                 *nsrc = nsrc_value;
-                Assign(begsym, 100, _Support.CRTPTR(_s1, 100, srcsym, 100, nsrc, _text + 1400 /* BEGNAM = "BEGIN_TIME" */, 10), 100);
+                Assign(begsym, 100, _Support.CRTPTR(__s1, 100, srcsym, 100, nsrc, __text + 1400 /* BEGNAM = "BEGIN_TIME" */, 10), 100);
                 nsrc_value = *nsrc;
 
                 //
@@ -1241,8 +1241,8 @@ public unsafe partial class SpkMergeMain
                     //
                     // Loop over all the retrieved 'BEGIN_TIME' strings.
                     //
-                    int _last5 = nval_value;
-                    for (i_value = 1; i_value <= _last5; i_value += 1)
+                    int __last5 = nval_value;
+                    for (i_value = 1; i_value <= __last5; i_value += 1)
                     {
                         //
                         // Convert the start time string into ET.
@@ -1254,7 +1254,7 @@ public unsafe partial class SpkMergeMain
                         // from the command file symbol table.
                         //
                         *i = i_value;
-                        Assign(symbol, 100, _Support.CRTPTR(_s1, 100, begsym, 100, i, _text + 1920 /* ENDNAM = "END_TIME" */, 8), 100);
+                        Assign(symbol, 100, _Support.CRTPTR(__s1, 100, begsym, 100, i, __text + 1920 /* ENDNAM = "END_TIME" */, 8), 100);
                         i_value = *i;
                         *n = n_value;
                         _SpiceLib.SYGETC(symbol, 100, cmdsym, 100, cmdptr, cmdval, 300, n, value, 300, fnd);
@@ -1263,11 +1263,11 @@ public unsafe partial class SpkMergeMain
 
                         if (!(fnd_value != 0))
                         {
-                            _SpiceLib.CHKIN(_text + 1688 /* "SPKMERGE" */, 8);
-                            _SpiceLib.SETMSG(_text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
-                            _SpiceLib.SIGERR(_text + 1768 /* "SPICE(BUG)" */, 10);
-                            _SpiceLib.CHKOUT(_text + 1688 /* "SPKMERGE" */, 8);
-                            _SpiceLib.BYEBYE(_text + 1784 /* "FAILURE" */, 7);
+                            _SpiceLib.CHKIN(__text + 1688 /* "SPKMERGE" */, 8);
+                            _SpiceLib.SETMSG(__text + 1704 /* "This error is never supposed to occur. Please contact NAIF." */, 59);
+                            _SpiceLib.SIGERR(__text + 1768 /* "SPICE(BUG)" */, 10);
+                            _SpiceLib.CHKOUT(__text + 1688 /* "SPKMERGE" */, 8);
+                            _SpiceLib.BYEBYE(__text + 1784 /* "FAILURE" */, 7);
                         }
 
                         //
@@ -1297,7 +1297,7 @@ public unsafe partial class SpkMergeMain
                 // the command file symbol table, then fetch the values.
                 //
                 *nsrc = nsrc_value;
-                Assign(symbol, 100, _Support.CRTPTR(_s1, 100, srcsym, 100, nsrc, _text + 2000 /* BODNAM = "BODIES" */, 6), 100);
+                Assign(symbol, 100, _Support.CRTPTR(__s1, 100, srcsym, 100, nsrc, __text + 2000 /* BODNAM = "BODIES" */, 6), 100);
                 nsrc_value = *nsrc;
                 *n = n_value;
                 _SpiceLib.SYGETC(symbol, 100, cmdsym, 100, cmdptr, cmdval, 300, n, value, 300, fnd);
@@ -1312,10 +1312,10 @@ public unsafe partial class SpkMergeMain
                 if (fnd_value != 0)
                 {
                     *nbody = nbody_value;
-                    _SpiceLib.LPARSM(value, 300, _text + 2008 /* ", " */, 2, Arg(&_i1, maxbod), nbody, val, 300);
+                    _SpiceLib.LPARSM(value, 300, __text + 2008 /* ", " */, 2, Arg(&__i1, maxbod), nbody, val, 300);
                     nbody_value = *nbody;
-                    int _last6 = nbody_value;
-                    for (i_value = 1; i_value <= _last6; i_value += 1)
+                    int __last6 = nbody_value;
+                    for (i_value = 1; i_value <= __last6; i_value += 1)
                     {
                         _SpiceLib.NPARSI(val + (i_value - 1) * 300, 300, &body[i_value - 1], err, 80, pnter);
                     }
@@ -1349,8 +1349,8 @@ public unsafe partial class SpkMergeMain
                 //
                 // Loop over all bodies listed and set WORK to UNUSED.
                 //
-                int _last7 = nbody_value;
-                for (i_value = 1; i_value <= _last7; i_value += 1)
+                int __last7 = nbody_value;
+                for (i_value = 1; i_value <= __last7; i_value += 1)
                 {
                     work[i_value - 1] = unused;
                 }
@@ -1375,10 +1375,10 @@ public unsafe partial class SpkMergeMain
                     //
                     // Initialize the windows we will be using.
                     //
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), segwin);
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), locwin);
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), addwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), segwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), locwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), addwin);
 
                     //
                     // Retrieve the segment name and descriptor. Unpack the
@@ -1386,7 +1386,7 @@ public unsafe partial class SpkMergeMain
                     //
                     _SpiceLib.DAFGN(segnam, 40);
                     _SpiceLib.DAFGS(segsum);
-                    _SpiceLib.DAFUS(segsum, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+                    _SpiceLib.DAFUS(segsum, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
                     //
                     // Put the segment time boundaries into the SEGWIN
@@ -1467,13 +1467,13 @@ public unsafe partial class SpkMergeMain
                                 // SPKMERGE can process.
                                 //
 
-                                _SpiceLib.CHKIN(_text + 1688 /* "SPKMERGE" */, 8);
-                                _SpiceLib.SETMSG(_text + 2016 /* "The number of bodies to subset from source SPK # exceeds #.  This is the maximum number of bodies SPKMERGE can handle." */, 118);
-                                _SpiceLib.ERRCH(_text + 1416 /* "#" */, 1, name, 300);
-                                _SpiceLib.ERRINT(_text + 1416 /* "#" */, 1, Arg(&_i1, maxbod));
-                                _SpiceLib.SIGERR(_text + 2136 /* "SPKMERGE(TOOMANYBODIES)" */, 23);
-                                _SpiceLib.CHKOUT(_text + 1688 /* "SPKMERGE" */, 8);
-                                _SpiceLib.BYEBYE(_text + 1784 /* "FAILURE" */, 7);
+                                _SpiceLib.CHKIN(__text + 1688 /* "SPKMERGE" */, 8);
+                                _SpiceLib.SETMSG(__text + 2016 /* "The number of bodies to subset from source SPK # exceeds #.  This is the maximum number of bodies SPKMERGE can handle." */, 118);
+                                _SpiceLib.ERRCH(__text + 1416 /* "#" */, 1, name, 300);
+                                _SpiceLib.ERRINT(__text + 1416 /* "#" */, 1, Arg(&__i1, maxbod));
+                                _SpiceLib.SIGERR(__text + 2136 /* "SPKMERGE(TOOMANYBODIES)" */, 23);
+                                _SpiceLib.CHKOUT(__text + 1688 /* "SPKMERGE" */, 8);
+                                _SpiceLib.BYEBYE(__text + 1784 /* "FAILURE" */, 7);
                             }
                         }
 
@@ -1558,8 +1558,8 @@ public unsafe partial class SpkMergeMain
                             // for the way intervals are stored in the ADDWIN
                             // window.
                             //
-                            int _last8 = n_value;
-                            for (i_value = 1; i_value <= _last8; i_value += 2)
+                            int __last8 = n_value;
+                            for (i_value = 1; i_value <= __last8; i_value += 2)
                             {
                                 _SpiceLib.SPKSUB(oldhan, segsum, segnam, 40, &addwin[i_value + 5], &addwin[i_value + 1 + 5], newhan);
                             }
@@ -1576,7 +1576,7 @@ public unsafe partial class SpkMergeMain
                             // Add the results into the symbol table, overwriting
                             // what was previously present.
                             //
-                            _SpiceLib.SYPUTD(bodch, 16, &segwin[6], Arg(&_i1, _SpiceLib.CARDD(segwin)), winsym, 16, winptr, winval);
+                            _SpiceLib.SYPUTD(bodch, 16, &segwin[6], Arg(&__i1, _SpiceLib.CARDD(segwin)), winsym, 16, winptr, winval);
 
                             //
                             // Fetch the windows from the LOC symbol table related
@@ -1620,7 +1620,7 @@ public unsafe partial class SpkMergeMain
                             // Place the new windows back into the LOC symbol
                             // table.
                             //
-                            _SpiceLib.SYPUTD(bodch, 16, &addwin[6], Arg(&_i1, _SpiceLib.CARDD(addwin)), locsym, 16, locptr, locval);
+                            _SpiceLib.SYPUTD(bodch, 16, &addwin[6], Arg(&__i1, _SpiceLib.CARDD(addwin)), locsym, 16, locptr, locval);
                         }
                     }
 
@@ -1652,7 +1652,7 @@ public unsafe partial class SpkMergeMain
                     // created SPK, then fetch the value.
                     //
                     *nsrc = nsrc_value;
-                    Assign(symbol, 100, _Support.CRTPTR(_s1, 100, srcsym, 100, nsrc, _text + 2160 /* CMTNAM = "INCLUDE_COMMENTS" */, 16), 100);
+                    Assign(symbol, 100, _Support.CRTPTR(__s1, 100, srcsym, 100, nsrc, __text + 2160 /* CMTNAM = "INCLUDE_COMMENTS" */, 16), 100);
                     nsrc_value = *nsrc;
                     *n = n_value;
                     _SpiceLib.SYGETC(symbol, 100, cmdsym, 100, cmdptr, cmdval, 300, n, value, 300, fnd);
@@ -1709,7 +1709,7 @@ public unsafe partial class SpkMergeMain
                         //
                         // Write the name of the source SPK file to the LOG file.
                         //
-                        WRDNLN(_text + 1376 /* SRCNAM = "SOURCE_SPK_KERNEL" */, 17, name, 300, Arg(&_i1, 3), logunt);
+                        WRDNLN(__text + 1376 /* SRCNAM = "SOURCE_SPK_KERNEL" */, 17, name, 300, Arg(&__i1, 3), logunt);
                         logunt_value = *logunt;
 
                         //
@@ -1718,14 +1718,14 @@ public unsafe partial class SpkMergeMain
                         //
                         if (commnt_value != 0)
                         {
-                            Assign(value, 300, _text + 2184 /* "YES" */, 3);
+                            Assign(value, 300, __text + 2184 /* "YES" */, 3);
                         }
                         else
                         {
-                            Assign(value, 300, _text + 2192 /* "NO" */, 2);
+                            Assign(value, 300, __text + 2192 /* "NO" */, 2);
                         }
 
-                        WRDNLN(_text + 2160 /* CMTNAM = "INCLUDE_COMMENTS" */, 16, value, 300, Arg(&_i1, 5), logunt);
+                        WRDNLN(__text + 2160 /* CMTNAM = "INCLUDE_COMMENTS" */, 16, value, 300, Arg(&__i1, 5), logunt);
                         logunt_value = *logunt;
 
                         //
@@ -1747,8 +1747,8 @@ public unsafe partial class SpkMergeMain
                         // Find any other remaining bodies that have the same
                         // time coverage as this one.
                         //
-                        int _last9 = nbody_value;
-                        for (j_value = i_value; j_value <= _last9; j_value += 1)
+                        int __last9 = nbody_value;
+                        for (j_value = i_value; j_value <= __last9; j_value += 1)
                         {
                             //
                             // Only consider the current body if included into the
@@ -1778,8 +1778,8 @@ public unsafe partial class SpkMergeMain
                                     // Now check to see if each entry in the
                                     // windows match.
                                     //
-                                    int _last10 = n_value;
-                                    for (k_value = 1; k_value <= _last10; k_value += 1)
+                                    int __last10 = n_value;
+                                    for (k_value = 1; k_value <= __last10; k_value += 1)
                                     {
                                         same_value = same_value != 0 && segwin[k_value + 5] == tmpwin[k_value + 5] ? 1 : 0;
                                     }
@@ -1803,14 +1803,14 @@ public unsafe partial class SpkMergeMain
                         //
                         // Build up the lines of text for the log file.
                         //
-                        Assign(value, 300, _text + 160 /* " " */, 1);
+                        Assign(value, 300, __text + 160 /* " " */, 1);
 
                         //
                         // Build the BODIES line as it will be written to the
                         // LOG file.
                         //
-                        int _last11 = nbody_value;
-                        for (j_value = i_value; j_value <= _last11; j_value += 1)
+                        int __last11 = nbody_value;
+                        for (j_value = i_value; j_value <= __last11; j_value += 1)
                         {
                             //
                             // We need only consider bodies whose WORK value
@@ -1824,8 +1824,8 @@ public unsafe partial class SpkMergeMain
                                 //
                                 work[j_value - 1] = unused;
 
-                                _SpiceLib.SUFFIX(_text + 2200 /* " #," */, 3, Arg(&_i1, 0), value, 300);
-                                _SpiceLib.REPMI(value, 300, _text + 1416 /* "#" */, 1, &body[j_value - 1], value, 300);
+                                _SpiceLib.SUFFIX(__text + 2200 /* " #," */, 3, Arg(&__i1, 0), value, 300);
+                                _SpiceLib.REPMI(value, 300, __text + 1416 /* "#" */, 1, &body[j_value - 1], value, 300);
                             }
                         }
 
@@ -1842,7 +1842,7 @@ public unsafe partial class SpkMergeMain
                         //
                         // Dump the keyword and value to the LOG file.
                         //
-                        WRDNLN(_text + 2000 /* BODNAM = "BODIES" */, 6, value, 300, Arg(&_i1, 5), logunt);
+                        WRDNLN(__text + 2000 /* BODNAM = "BODIES" */, 6, value, 300, Arg(&__i1, 5), logunt);
                         logunt_value = *logunt;
 
                         //
@@ -1850,15 +1850,15 @@ public unsafe partial class SpkMergeMain
                         // bodies to the LOG file.  The times stored in the
                         // LOG are in UTC.
                         //
-                        int _last12 = n_value;
-                        for (j_value = 1; j_value <= _last12; j_value += 2)
+                        int __last12 = n_value;
+                        for (j_value = 1; j_value <= __last12; j_value += 2)
                         {
-                            _SpiceLib.ET2UTC(&tmpwin[j_value + 5], _text + 2208 /* "C" */, 1, Arg(&_i1, 3), value, 300);
-                            WRDNLN(_text + 1400 /* BEGNAM = "BEGIN_TIME" */, 10, value, 300, Arg(&_i1, 5), logunt);
+                            _SpiceLib.ET2UTC(&tmpwin[j_value + 5], __text + 2208 /* "C" */, 1, Arg(&__i1, 3), value, 300);
+                            WRDNLN(__text + 1400 /* BEGNAM = "BEGIN_TIME" */, 10, value, 300, Arg(&__i1, 5), logunt);
                             logunt_value = *logunt;
 
-                            _SpiceLib.ET2UTC(&tmpwin[j_value + 1 + 5], _text + 2208 /* "C" */, 1, Arg(&_i1, 3), value, 300);
-                            WRDNLN(_text + 1920 /* ENDNAM = "END_TIME" */, 8, value, 300, Arg(&_i1, 5), logunt);
+                            _SpiceLib.ET2UTC(&tmpwin[j_value + 1 + 5], __text + 2208 /* "C" */, 1, Arg(&__i1, 3), value, 300);
+                            WRDNLN(__text + 1920 /* ENDNAM = "END_TIME" */, 8, value, 300, Arg(&__i1, 5), logunt);
                             logunt_value = *logunt;
                         }
 
@@ -1886,16 +1886,16 @@ public unsafe partial class SpkMergeMain
             //
             // Add the trailing end marker to the log file
             //
-            _SpiceLib.WRITLN(_text + 160 /* " " */, 1, logunt);
+            _SpiceLib.WRITLN(__text + 160 /* " " */, 1, logunt);
             logunt_value = *logunt;
-            _SpiceLib.WRITLN(_text + 2216 /* ENDMKR = "; END SPKMERGE COMMANDS" */, 23, logunt);
+            _SpiceLib.WRITLN(__text + 2216 /* ENDMKR = "; END SPKMERGE COMMANDS" */, 23, logunt);
             logunt_value = *logunt;
 
             //
             // Add the log file to the comment area.
             //
             _io.Require(_io.Rewind(ProgramUnits.SPKMERGE.Value, logunt_value));
-            _SpiceLib.SPCAC(newhan, logunt, _text + 160 /* " " */, 1, _text + 160 /* " " */, 1);
+            _SpiceLib.SPCAC(newhan, logunt, __text + 160 /* " " */, 1, __text + 160 /* " " */, 1);
             logunt_value = *logunt;
             _io.Require(_io.Close(ProgramUnits.SPKMERGE.Value, logunt_value));
 
@@ -1903,19 +1903,19 @@ public unsafe partial class SpkMergeMain
             // Add the include files to the comment area.
             //
             *nspk = nspk_value;
-            Assign(symbol, 100, _Support.CRTPTR(_s1, 100, _text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, _text + 1896 /* INCNAM = "INCLUDE_TEXT_FILE" */, 17), 100);
+            Assign(symbol, 100, _Support.CRTPTR(__s1, 100, __text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, nspk, __text + 1896 /* INCNAM = "INCLUDE_TEXT_FILE" */, 17), 100);
             nspk_value = *nspk;
             _SpiceLib.SYGETC(symbol, 100, cmdsym, 100, cmdptr, cmdval, 300, nval, val, 300, fnd);
             nval_value = *nval;
             fnd_value = *fnd;
             if (fnd_value != 0)
             {
-                int _last13 = nval_value;
-                for (i_value = 1; i_value <= _last13; i_value += 1)
+                int __last13 = nval_value;
+                for (i_value = 1; i_value <= __last13; i_value += 1)
                 {
                     _SpiceLib.TXTOPR(val + (i_value - 1) * 300, 300, unit);
                     unit_value = *unit;
-                    _SpiceLib.SPCAC(newhan, unit, _text + 160 /* " " */, 1, _text + 160 /* " " */, 1);
+                    _SpiceLib.SPCAC(newhan, unit, __text + 160 /* " " */, 1, __text + 160 /* " " */, 1);
                     unit_value = *unit;
                     _io.Require(_io.Close(ProgramUnits.SPKMERGE.Value, unit_value));
                 }
@@ -1925,7 +1925,7 @@ public unsafe partial class SpkMergeMain
             // Add any comments to the include file.
             //
             _io.Require(_io.Rewind(ProgramUnits.SPKMERGE.Value, cmtunt_value));
-            _SpiceLib.SPCAC(newhan, cmtunt, _text + 160 /* " " */, 1, _text + 160 /* " " */, 1);
+            _SpiceLib.SPCAC(newhan, cmtunt, __text + 160 /* " " */, 1, __text + 160 /* " " */, 1);
             cmtunt_value = *cmtunt;
             _io.Require(_io.Close(ProgramUnits.SPKMERGE.Value, cmtunt_value));
 
@@ -1934,21 +1934,21 @@ public unsafe partial class SpkMergeMain
             //
             if (!(data_value != 0))
             {
-                _SpiceLib.TOSTDO(_text + 2240 /* "New SPK file contains no data!" */, 30);
+                _SpiceLib.TOSTDO(__text + 2240 /* "New SPK file contains no data!" */, 30);
             }
 
-            _SpiceLib.TOSTDO(_text + 160 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 160 /* " " */, 1);
 
             //
             // Next SPK file.
             //
             _SpiceLib.DAFCLS(newhan);
-            _SpiceLib.SYGETC(_text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, cmdsym, 100, cmdptr, cmdval, 300, nval, val, 300, fnd);
+            _SpiceLib.SYGETC(__text + 1360 /* SPKNAM = "SPK_KERNEL" */, 10, cmdsym, 100, cmdptr, cmdval, 300, nval, val, 300, fnd);
             nval_value = *nval;
             fnd_value = *fnd;
         }
 
-        _SpiceLib.BYEBYE(_text + 2272 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 2272 /* "SUCCESS" */, 7);
         *bod = bod_value;
         *i = i_value;
         *j = j_value;
@@ -1970,14 +1970,14 @@ public unsafe partial class SpkMergeMain
     private void _SPKMERGE_scoped()
     {
         // SPKMERGE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKMERGE_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

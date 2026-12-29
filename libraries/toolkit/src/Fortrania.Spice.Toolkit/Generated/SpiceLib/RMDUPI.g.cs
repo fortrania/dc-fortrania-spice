@@ -203,8 +203,8 @@ public unsafe partial class SpiceLib
             //
             j = 1;
 
-            int _last1 = nelt_value;
-            for (i = 2; i <= _last1; i += 1)
+            int __last1 = nelt_value;
+            for (i = 2; i <= __last1; i += 1)
             {
                 if (array[i - 1] != array[i - 1 - 1])
                 {

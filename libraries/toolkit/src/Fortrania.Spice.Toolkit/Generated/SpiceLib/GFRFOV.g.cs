@@ -965,7 +965,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int zzget = -1;
         const int gf_tol = 3;
         const double cnvtol = 1E-06;
@@ -973,8 +973,8 @@ public unsafe partial class SpiceLib
         const bool bail = false;
         double tol = 0;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -984,7 +984,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 70624 /* "GFRFOV" */, 6);
+        CHKIN(__text + 70624 /* "GFRFOV" */, 6);
 
         //
         // Note to maintenance programmer: input exception checks
@@ -998,10 +998,10 @@ public unsafe partial class SpiceLib
         //
         if (SIZED(result) < 2)
         {
-            SETMSG(_text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
-            CHKOUT(_text + 70624 /* "GFRFOV" */, 6);
+            SETMSG(__text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
+            CHKOUT(__text + 70624 /* "GFRFOV" */, 6);
             return;
         }
 
@@ -1013,7 +1013,7 @@ public unsafe partial class SpiceLib
         //
         // Retrieve the convergence tolerance, if set.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_tol), &ok, &tol);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_tol), &ok, &tol);
 
         //
         // Use the default value CNVTOL if no stored tolerance value.
@@ -1026,9 +1026,9 @@ public unsafe partial class SpiceLib
         //
         // Look for solutions.
         //
-        GFFOVE(inst, inst_len, _text + 60320 /* RYSHAP = "RAY" */, 3, raydir, _text + 488 /* " " */, 1, rframe, rframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, &tol, (void*)(delegate*<object, double*, double*, void>)&_GFRFOV_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFRFOV_passes_GFREFN, this, Arg(&_i1, rpt ? 1 : 0), &_GFRFOV_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFRFOV_passes_GFREPU, this, &_GFRFOV_passes_GFREPF, this, Arg(&_i2, bail ? 1 : 0), &_GFRFOV_passes_GFBAIL, this, cnfine, result);
+        GFFOVE(inst, inst_len, __text + 60320 /* RYSHAP = "RAY" */, 3, raydir, __text + 488 /* " " */, 1, rframe, rframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, &tol, (void*)(delegate*<object, double*, double*, void>)&_GFRFOV_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFRFOV_passes_GFREFN, this, Arg(&__i1, rpt ? 1 : 0), &_GFRFOV_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFRFOV_passes_GFREPU, this, &_GFRFOV_passes_GFREPF, this, Arg(&__i2, bail ? 1 : 0), &_GFRFOV_passes_GFBAIL, this, cnfine, result);
 
-        CHKOUT(_text + 70624 /* "GFRFOV" */, 6);
+        CHKOUT(__text + 70624 /* "GFRFOV" */, 6);
         return;
     }
 }

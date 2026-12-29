@@ -187,19 +187,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int maxstr = 1024;
         const int dp = 2;
         const int time = 4;
         const int @int = 3;
-        byte* _locals = _region.Start + 176;
+        byte* __locals = _region.Start + 176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1024];
+            __locals = __onStack;
         }
-        byte* cval = _locals;
+        byte* cval = __locals;
         double dval = 0;
         int cmplen = 0;
         int cvlen = 0;
@@ -209,7 +209,7 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int found = 0;
         int isnull = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -219,7 +219,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 180992 /* "ZZEKFRX" */, 7);
+        _CHKIN_core(__text + 180992 /* "ZZEKFRX" */, 7);
 
         //
         // Determine the data type of the column, and look up the value
@@ -229,7 +229,7 @@ public unsafe partial class SpiceLib
 
         if (dtype == chr)
         {
-            _ZZEKRSC_core(handle, segdsc, coldsc, recptr, Arg(&_i1, 1), &cvlen, cval, 1024, &isnull, &found);
+            _ZZEKRSC_core(handle, segdsc, coldsc, recptr, Arg(&__i1, 1), &cvlen, cval, 1024, &isnull, &found);
 
             if (found != 0 && (!(isnull != 0)))
             {
@@ -242,20 +242,20 @@ public unsafe partial class SpiceLib
         }
         else if ((dtype == dp) || (dtype == time))
         {
-            _ZZEKRSD_core(handle, segdsc, coldsc, recptr, Arg(&_i1, 1), &dval, &isnull, &found);
+            _ZZEKRSD_core(handle, segdsc, coldsc, recptr, Arg(&__i1, 1), &dval, &isnull, &found);
         }
         else if (dtype == @int)
         {
-            _ZZEKRSI_core(handle, segdsc, coldsc, recptr, Arg(&_i1, 1), &ival, &isnull, &found);
+            _ZZEKRSI_core(handle, segdsc, coldsc, recptr, Arg(&__i1, 1), &ival, &isnull, &found);
         }
         else
         {
-            SETMSG(_text + 181000 /* "File = #; COLIDX = #. Unrecognized data type code # found in descriptor." */, 72);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &coldsc[8]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            SIGERR(_text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
-            _CHKOUT_core(_text + 180992 /* "ZZEKFRX" */, 7);
+            SETMSG(__text + 181000 /* "File = #; COLIDX = #. Unrecognized data type code # found in descriptor." */, 72);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &coldsc[8]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            SIGERR(__text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
+            _CHKOUT_core(__text + 180992 /* "ZZEKFRX" */, 7);
             return;
         }
 
@@ -267,12 +267,12 @@ public unsafe partial class SpiceLib
             //
             recno = _ZZEKRP2N_core(handle, &segdsc[1], recptr);
 
-            SETMSG(_text + 181104 /* "File = #; RECNO = #; COLIDX = #. Column entry was not found.  This probably indicates a corrupted file or a bug in the EK code." */, 127);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &coldsc[8]);
-            SIGERR(_text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
-            _CHKOUT_core(_text + 180992 /* "ZZEKFRX" */, 7);
+            SETMSG(__text + 181104 /* "File = #; RECNO = #; COLIDX = #. Column entry was not found.  This probably indicates a corrupted file or a bug in the EK code." */, 127);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &coldsc[8]);
+            SIGERR(__text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
+            _CHKOUT_core(__text + 180992 /* "ZZEKFRX" */, 7);
             return;
         }
 
@@ -309,16 +309,16 @@ public unsafe partial class SpiceLib
             //
             recno = _ZZEKRP2N_core(handle, &segdsc[1], recptr);
 
-            SETMSG(_text + 181232 /* "File = #; RECNO = #; COLIDX = #.  Record that was last less than or equal to RECNO was not equal to RECNO.  This probably indicates  a corrupted file or a bug in the EK code." */, 174);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &coldsc[8]);
-            SIGERR(_text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
-            _CHKOUT_core(_text + 180992 /* "ZZEKFRX" */, 7);
+            SETMSG(__text + 181232 /* "File = #; RECNO = #; COLIDX = #.  Record that was last less than or equal to RECNO was not equal to RECNO.  This probably indicates  a corrupted file or a bug in the EK code." */, 174);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &coldsc[8]);
+            SIGERR(__text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
+            _CHKOUT_core(__text + 180992 /* "ZZEKFRX" */, 7);
             return;
         }
 
-        _CHKOUT_core(_text + 180992 /* "ZZEKFRX" */, 7);
+        _CHKOUT_core(__text + 180992 /* "ZZEKFRX" */, 7);
         return;
     }
 
@@ -326,14 +326,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKFRX_scoped(int* handle, int* segdsc, int* coldsc, int* recptr, int* pos)
     {
         // ZZEKFRX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKFRX_core(handle, segdsc, coldsc, recptr, pos);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -301,7 +301,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double c1 = 0;
         double c2 = 0;
         double denom = 0;
@@ -331,12 +331,12 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 1)
         {
-            CHKIN(_text + 71536 /* "HRMESP" */, 6);
-            SETMSG(_text + 71544 /* "Array size must be positive; was #." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            CHKIN(__text + 71536 /* "HRMESP" */, 6);
+            SETMSG(__text + 71544 /* "Array size must be positive; was #." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 71536 /* "HRMESP" */, 6);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 71536 /* "HRMESP" */, 6);
             return;
         }
 
@@ -345,10 +345,10 @@ public unsafe partial class SpiceLib
         //
         if (step_value == 0.0)
         {
-            CHKIN(_text + 71536 /* "HRMESP" */, 6);
-            SETMSG(_text + 71584 /* "Step size was zero." */, 19);
-            SIGERR(_text + 71608 /* "SPICE(INVALIDSTEPSIZE)" */, 22);
-            CHKOUT(_text + 71536 /* "HRMESP" */, 6);
+            CHKIN(__text + 71536 /* "HRMESP" */, 6);
+            SETMSG(__text + 71584 /* "Step size was zero." */, 19);
+            SIGERR(__text + 71608 /* "SPICE(INVALIDSTEPSIZE)" */, 22);
+            CHKOUT(__text + 71536 /* "HRMESP" */, 6);
             return;
         }
 
@@ -369,14 +369,14 @@ public unsafe partial class SpiceLib
         // step. After this, the first column of WORK represents the first
         // column of our triangular interpolation table.
         //
-        int _last1 = 2 * n_value - 1;
-        for (i = 1; i <= _last1; i += 2)
+        int __last1 = 2 * n_value - 1;
+        for (i = 1; i <= __last1; i += 2)
         {
             work[i + (1 - 1) * (2 * n_value) - 1] = yvals[i - 1];
         }
 
-        int _last2 = 2 * n_value;
-        for (i = 2; i <= _last2; i += 2)
+        int __last2 = 2 * n_value;
+        for (i = 2; i <= __last2; i += 2)
         {
             work[i + (1 - 1) * (2 * n_value) - 1] = yvals[i - 1] * step_value;
         }
@@ -393,8 +393,8 @@ public unsafe partial class SpiceLib
         // we must evaluate the derivatives first.
         //
 
-        int _last3 = n_value - 1;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value - 1;
+        for (i = 1; i <= __last3; i += 1)
         {
             c1 = (double)(i + 1) - newx;
             c2 = newx - (double)i;
@@ -441,11 +441,11 @@ public unsafe partial class SpiceLib
         //
         // Compute columns 3 through 2*N of the table.
         //
-        int _last4 = 2 * n_value - 1;
-        for (j = 2; j <= _last4; j += 1)
+        int __last4 = 2 * n_value - 1;
+        for (j = 2; j <= __last4; j += 1)
         {
-            int _last5 = 2 * n_value - j;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = 2 * n_value - j;
+            for (i = 1; i <= __last5; i += 1)
             {
                 //
                 // In the theoretical construction of the interpolation table,

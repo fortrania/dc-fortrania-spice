@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDDHMNM()
     {
-        byte* _state = _stateMemory.Allocate(32);
-        int* first = (int*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(32);
+        int* first = (int*)(__state + 24);
         first[0] = 1;
-        _state_ZZDDHMNM = _state;
-        return _state;
+        _state_ZZDDHMNM = __state;
+        return __state;
     }
 
     // $Procedure ZZDDHMNM ( Return unique enough DP number for a file )
@@ -233,42 +233,42 @@ public unsafe partial class SpiceLib
         // Data statements.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int idlen = 8;
         const int minpch = 32;
         const int maxpch = 126;
         const int daf = 1;
         const int nints = 20;
-        byte* _state = _state_ZZDDHMNM;
-        if (_state == null)
+        byte* __state = _state_ZZDDHMNM;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMNM();
+            __state = _load_ZZDDHMNM();
         }
-        int* natbff = (int*)(_state + 0);
-        int* supbff = (int*)(_state + 4);
-        int* numsup = (int*)(_state + 20);
-        int* first = (int*)(_state + 24);
+        int* natbff = (int*)(__state + 0);
+        int* supbff = (int*)(__state + 4);
+        int* numsup = (int*)(__state + 20);
+        int* first = (int*)(__state + 24);
         double zzddhmnm = 0;
-        byte* _locals = _region.Start + 131760;
+        byte* __locals = _region.Start + 131760;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        byte* arch = _locals + 80;
-        byte* idword = _locals + 88;
-        byte* type = _locals + 96;
-        byte* strbuf = _locals + 104;
-        byte* stramh = _locals + 184;
-        byte* strarc = _locals + 216;
-        byte* strbff = _locals + 232;
+        byte* arch = __locals + 80;
+        byte* idword = __locals + 88;
+        byte* type = __locals + 96;
+        byte* strbuf = __locals + 104;
+        byte* stramh = __locals + 184;
+        byte* strarc = __locals + 216;
+        byte* strbff = __locals + 232;
         double mnm = 0;
         int bff = 0;
         int i = 0;
-        int* intarr = (int*)_locals;
+        int* intarr = (int*)__locals;
         int iostat = 0;
         int supidx = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -290,7 +290,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 161752 /* "ZZDDHMNM" */, 8);
+            _CHKIN_core(__text + 161752 /* "ZZDDHMNM" */, 8);
         }
 
         //
@@ -306,7 +306,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 161752 /* "ZZDDHMNM" */, 8);
+                _CHKOUT_core(__text + 161752 /* "ZZDDHMNM" */, 8);
                 *first = first_value;
                 return zzddhmnm;
             }
@@ -321,10 +321,10 @@ public unsafe partial class SpiceLib
         // Read ID word string followed by NINTS integers from the first
         // record of the file.
         //
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
-        _reader1.Read(idword, 8, 1);
-        _reader1.Read(intarr, 80, 4);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
+        __reader1.Read(idword, 8, 1);
+        __reader1.Read(intarr, 80, 4);
+        iostat = __reader1.End();
 
         if (iostat == 0)
         {
@@ -348,17 +348,17 @@ public unsafe partial class SpiceLib
             //
             // Compute the output value based on the file architecture.
             //
-            if (IsEqual(arch, 8, _text + 7552 /* "DAF" */, 3))
+            if (IsEqual(arch, 8, __text + 7552 /* "DAF" */, 3))
             {
                 //
                 // For DAF files, try to get the file's binary format.
                 //
-                ZZDDHPPF(unit, Arg(&_i1, daf), &bff);
+                ZZDDHPPF(unit, Arg(&__i1, daf), &bff);
                 unit_value = *unit;
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 161752 /* "ZZDDHMNM" */, 8);
+                    _CHKOUT_core(__text + 161752 /* "ZZDDHMNM" */, 8);
                     *first = first_value;
                     return zzddhmnm;
                 }
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
 
                     if (supidx == 0)
                     {
-                        _CHKOUT_core(_text + 161752 /* "ZZDDHMNM" */, 8);
+                        _CHKOUT_core(__text + 161752 /* "ZZDDHMNM" */, 8);
                         *first = first_value;
                         return zzddhmnm;
                     }
@@ -390,16 +390,16 @@ public unsafe partial class SpiceLib
                     //
                     // Read the first record as characters and do translation.
                     //
-                    var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
-                    _reader2.Read(idword, 8, 1);
-                    _reader2.Read(strbuf, 80, 1);
-                    iostat = _reader2.End();
+                    var __reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
+                    __reader2.Read(idword, 8, 1);
+                    __reader2.Read(strbuf, 80, 1);
+                    iostat = __reader2.End();
 
-                    _ZZXLATEI_core(&bff, strbuf, 80, Arg(&_i1, nints), intarr);
+                    _ZZXLATEI_core(&bff, strbuf, 80, Arg(&__i1, nints), intarr);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 161752 /* "ZZDDHMNM" */, 8);
+                        _CHKOUT_core(__text + 161752 /* "ZZDDHMNM" */, 8);
                         *first = first_value;
                         return zzddhmnm;
                     }
@@ -418,9 +418,9 @@ public unsafe partial class SpiceLib
                 // record without regard to the file's binary format and,
                 // if successful, add them to the total.
                 //
-                var _reader3 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: intarr[17]);
-                _reader3.Read(intarr, 80, 4);
-                iostat = _reader3.End();
+                var __reader3 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: intarr[17]);
+                __reader3.Read(intarr, 80, 4);
+                iostat = __reader3.End();
 
                 if (iostat == 0)
                 {
@@ -430,7 +430,7 @@ public unsafe partial class SpiceLib
                     }
                 }
             }
-            else if (IsEqual(arch, 8, _text + 26792 /* "DAS" */, 3))
+            else if (IsEqual(arch, 8, __text + 26792 /* "DAS" */, 3))
             {
                 //
                 // For DAS files, for now, add up integers from the first
@@ -463,7 +463,7 @@ public unsafe partial class SpiceLib
 
         zzddhmnm = mnm;
 
-        _CHKOUT_core(_text + 161752 /* "ZZDDHMNM" */, 8);
+        _CHKOUT_core(__text + 161752 /* "ZZDDHMNM" */, 8);
 
         *first = first_value;
         return zzddhmnm;
@@ -473,14 +473,14 @@ public unsafe partial class SpiceLib
     private double _ZZDDHMNM_scoped(int* unit)
     {
         // ZZDDHMNM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             return _ZZDDHMNM_core(unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

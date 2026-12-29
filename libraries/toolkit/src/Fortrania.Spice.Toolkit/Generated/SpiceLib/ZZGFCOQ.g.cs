@@ -33,46 +33,46 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFCOQ()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1032);
-        int* first = (int*)(_state + 1024);
-        byte* sysnms = _state + 752;
-        byte* crdnms = _state + 0;
-        byte* obsnam = _state + 712;
-        byte* trgnam = _state + 976;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1032);
+        int* first = (int*)(__state + 1024);
+        byte* sysnms = __state + 752;
+        byte* crdnms = __state + 0;
+        byte* obsnam = __state + 712;
+        byte* trgnam = __state + 976;
         first[0] = 1;
-        Assign(sysnms, 32, _text + 149944 /* "RECTANGULAR" */, 11);
-        Assign(sysnms + 32, 32, _text + 149976 /* "LATITUDINAL" */, 11);
-        Assign(sysnms + 64, 32, _text + 173992 /* "RA/DEC" */, 6);
-        Assign(sysnms + 96, 32, _text + 149992 /* "SPHERICAL" */, 9);
-        Assign(sysnms + 128, 32, _text + 149960 /* "CYLINDRICAL" */, 11);
-        Assign(sysnms + 160, 32, _text + 150008 /* "GEODETIC" */, 8);
-        Assign(sysnms + 192, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14);
-        Assign(crdnms, 32, _text + 144 /* "X" */, 1);
-        Assign(crdnms + 32, 32, _text + 53640 /* "Y" */, 1);
-        Assign(crdnms + 64, 32, _text + 53656 /* "Z" */, 1);
-        Assign(crdnms + 96, 32, _text + 203672 /* "RADIUS" */, 6);
-        Assign(crdnms + 128, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 160, 32, _text + 169616 /* "LATITUDE" */, 8);
-        Assign(crdnms + 192, 32, _text + 203680 /* "RANGE" */, 5);
-        Assign(crdnms + 224, 32, _text + 203688 /* "RIGHT ASCENSION" */, 15);
-        Assign(crdnms + 256, 32, _text + 203704 /* "DECLINATION" */, 11);
-        Assign(crdnms + 288, 32, _text + 203672 /* "RADIUS" */, 6);
-        Assign(crdnms + 320, 32, _text + 203720 /* "COLATITUDE" */, 10);
-        Assign(crdnms + 352, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 384, 32, _text + 203672 /* "RADIUS" */, 6);
-        Assign(crdnms + 416, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 448, 32, _text + 53656 /* "Z" */, 1);
-        Assign(crdnms + 480, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 512, 32, _text + 169616 /* "LATITUDE" */, 8);
-        Assign(crdnms + 544, 32, _text + 203736 /* "ALTITUDE" */, 8);
-        Assign(crdnms + 576, 32, _text + 169600 /* "LONGITUDE" */, 9);
-        Assign(crdnms + 608, 32, _text + 169616 /* "LATITUDE" */, 8);
-        Assign(crdnms + 640, 32, _text + 203736 /* "ALTITUDE" */, 8);
-        Assign(obsnam, 36, _text + 488 /* " " */, 1);
-        Assign(trgnam, 36, _text + 488 /* " " */, 1);
-        _state_ZZGFCOQ = _state;
-        return _state;
+        Assign(sysnms, 32, __text + 149944 /* "RECTANGULAR" */, 11);
+        Assign(sysnms + 32, 32, __text + 149976 /* "LATITUDINAL" */, 11);
+        Assign(sysnms + 64, 32, __text + 173992 /* "RA/DEC" */, 6);
+        Assign(sysnms + 96, 32, __text + 149992 /* "SPHERICAL" */, 9);
+        Assign(sysnms + 128, 32, __text + 149960 /* "CYLINDRICAL" */, 11);
+        Assign(sysnms + 160, 32, __text + 150008 /* "GEODETIC" */, 8);
+        Assign(sysnms + 192, 32, __text + 55000 /* "PLANETOGRAPHIC" */, 14);
+        Assign(crdnms, 32, __text + 144 /* "X" */, 1);
+        Assign(crdnms + 32, 32, __text + 53640 /* "Y" */, 1);
+        Assign(crdnms + 64, 32, __text + 53656 /* "Z" */, 1);
+        Assign(crdnms + 96, 32, __text + 203672 /* "RADIUS" */, 6);
+        Assign(crdnms + 128, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 160, 32, __text + 169616 /* "LATITUDE" */, 8);
+        Assign(crdnms + 192, 32, __text + 203680 /* "RANGE" */, 5);
+        Assign(crdnms + 224, 32, __text + 203688 /* "RIGHT ASCENSION" */, 15);
+        Assign(crdnms + 256, 32, __text + 203704 /* "DECLINATION" */, 11);
+        Assign(crdnms + 288, 32, __text + 203672 /* "RADIUS" */, 6);
+        Assign(crdnms + 320, 32, __text + 203720 /* "COLATITUDE" */, 10);
+        Assign(crdnms + 352, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 384, 32, __text + 203672 /* "RADIUS" */, 6);
+        Assign(crdnms + 416, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 448, 32, __text + 53656 /* "Z" */, 1);
+        Assign(crdnms + 480, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 512, 32, __text + 169616 /* "LATITUDE" */, 8);
+        Assign(crdnms + 544, 32, __text + 203736 /* "ALTITUDE" */, 8);
+        Assign(crdnms + 576, 32, __text + 169600 /* "LONGITUDE" */, 9);
+        Assign(crdnms + 608, 32, __text + 169616 /* "LATITUDE" */, 8);
+        Assign(crdnms + 640, 32, __text + 203736 /* "ALTITUDE" */, 8);
+        Assign(obsnam, 36, __text + 488 /* " " */, 1);
+        Assign(trgnam, 36, __text + 488 /* " " */, 1);
+        _state_ZZGFCOQ = __state;
+        return __state;
     }
 
     // $Procedure      ZZGFCOQ ( GF, return coordinate quantity )
@@ -525,37 +525,37 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsys = 7;
-        byte* _state = _state_ZZGFCOQ;
-        if (_state == null)
+        byte* __state = _state_ZZGFCOQ;
+        if (__state == null)
         {
-            _state = _load_ZZGFCOQ();
+            __state = _load_ZZGFCOQ();
         }
-        byte* crdnms = _state + 0;
-        byte* ctrnam = _state + 672;
-        byte* obsnam = _state + 712;
-        byte* sysnms = _state + 752;
-        byte* trgnam = _state + 976;
-        int* prvctr = (int*)(_state + 1012);
-        int* prvobs = (int*)(_state + 1016);
-        int* prvtrg = (int*)(_state + 1020);
-        int* first = (int*)(_state + 1024);
-        byte* _locals = _region.Start + 6312;
+        byte* crdnms = __state + 0;
+        byte* ctrnam = __state + 672;
+        byte* obsnam = __state + 712;
+        byte* sysnms = __state + 752;
+        byte* trgnam = __state + 976;
+        int* prvctr = (int*)(__state + 1012);
+        int* prvobs = (int*)(__state + 1016);
+        int* prvtrg = (int*)(__state + 1020);
+        int* first = (int*)(__state + 1024);
+        byte* __locals = _region.Start + 6312;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        byte* sysnam = _locals + 72;
-        double* coords = (double*)_locals;
+        byte* sysnam = __locals + 72;
+        double* coords = (double*)__locals;
         double lt = 0;
-        double* pos = (double*)(_locals + 24);
+        double* pos = (double*)(__locals + 24);
         double trgepc = 0;
-        double* srfvec = (double*)(_locals + 48);
+        double* srfvec = (double*)(__locals + 48);
         int crdidx = 0;
         int sysidx = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -571,7 +571,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+        _CHKIN_core(__text + 203752 /* "ZZGFCOQ" */, 7);
 
         //
         // No result was found yet.
@@ -582,17 +582,17 @@ public unsafe partial class SpiceLib
         // Find the index of the coordinate system name in the list of
         // supported names.
         //
-        sysidx = ISRCHC(crdsys, crdsys_len, Arg(&_i1, nsys), sysnms, 32);
+        sysidx = ISRCHC(crdsys, crdsys_len, Arg(&__i1, nsys), sysnms, 32);
 
         if (sysidx == 0)
         {
             //
             // We don't recognize this system name.
             //
-            SETMSG(_text + 203760 /* "The coordinate system # is not supported." */, 41);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+            SETMSG(__text + 203760 /* "The coordinate system # is not supported." */, 41);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 203752 /* "ZZGFCOQ" */, 7);
             *found = found_value;
             *first = first_value;
             return;
@@ -604,18 +604,18 @@ public unsafe partial class SpiceLib
         // Find the index of the coordinate name in the list of
         // supported names.
         //
-        crdidx = ISRCHC(crdnam, crdnam_len, Arg(&_i1, 3), crdnms + (sysidx * 3 - 3) * 32, 32);
+        crdidx = ISRCHC(crdnam, crdnam_len, Arg(&__i1, 3), crdnms + (sysidx * 3 - 3) * 32, 32);
 
         if (crdidx == 0)
         {
             //
             // We don't recognize this coordinate name.
             //
-            SETMSG(_text + 203808 /* "The coordinate name # belonging to the coordinate system # is not recognized." */, 77);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdnam, crdnam_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+            SETMSG(__text + 203808 /* "The coordinate name # belonging to the coordinate system # is not recognized." */, 77);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdnam, crdnam_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 203752 /* "ZZGFCOQ" */, 7);
             *found = found_value;
             *first = first_value;
             return;
@@ -627,7 +627,7 @@ public unsafe partial class SpiceLib
         // The RECPGR interface requires the frame center ID code
         // as well.
         //
-        if ((IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)) || (IsEqual(sysnam, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
+        if ((IsEqual(vecdef, vecdef_len, __text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)) || (IsEqual(sysnam, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
         {
             if (first_value != 0 || (*trgid != *prvtrg))
             {
@@ -653,14 +653,14 @@ public unsafe partial class SpiceLib
             first_value = 0;
         }
 
-        if (IsEqual(vecdef, vecdef_len, _text + 70608 /* POSDEF = "POSITION" */, 8))
+        if (IsEqual(vecdef, vecdef_len, __text + 70608 /* POSDEF = "POSITION" */, 8))
         {
             //
             // Find the observer-target position vector.
             //
             SPKEZP(trgid, et, @ref, ref_len, abcorr, abcorr_len, obsid, pos, &lt);
         }
-        else if (IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
+        else if (IsEqual(vecdef, vecdef_len, __text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
         {
             //
             // The caller has requested a sub-observer point coordinate
@@ -670,7 +670,7 @@ public unsafe partial class SpiceLib
             _SUBPNT_core(method, method_len, trgnam, 36, et, @ref, ref_len, abcorr, abcorr_len, obsnam, 36, pos, &trgepc, srfvec);
             first_value = *first;
         }
-        else if (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+        else if (IsEqual(vecdef, vecdef_len, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
         {
             //
             // The caller has requested a surface intercept point coordinate
@@ -687,7 +687,7 @@ public unsafe partial class SpiceLib
             //
             if (!(found_value != 0))
             {
-                _CHKOUT_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+                _CHKOUT_core(__text + 203752 /* "ZZGFCOQ" */, 7);
                 *found = found_value;
                 *first = first_value;
                 return;
@@ -695,10 +695,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 203888 /* "The coordinate quantity # is not recognized." */, 44);
-            _ERRCH_core(_text + 992 /* "#" */, 1, vecdef, vecdef_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+            SETMSG(__text + 203888 /* "The coordinate quantity # is not recognized." */, 44);
+            _ERRCH_core(__text + 992 /* "#" */, 1, vecdef, vecdef_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 203752 /* "ZZGFCOQ" */, 7);
             *found = found_value;
             *first = first_value;
             return;
@@ -710,7 +710,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+            _CHKOUT_core(__text + 203752 /* "ZZGFCOQ" */, 7);
             *found = found_value;
             *first = first_value;
             return;
@@ -721,34 +721,34 @@ public unsafe partial class SpiceLib
         // to be computed resides in POS. Convert POS to the
         // specified coordinate system.
         //
-        if (IsEqual(sysnam, 32, _text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
+        if (IsEqual(sysnam, 32, __text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
         {
             //
             // No conversion needed for rectangular coordinates.
             //
-            MOVED(pos, Arg(&_i1, 3), coords);
+            MOVED(pos, Arg(&__i1, 3), coords);
         }
-        else if (IsEqual(sysnam, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
+        else if (IsEqual(sysnam, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
         {
             RECLAT(pos, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(sysnam, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
+        else if (IsEqual(sysnam, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6))
         {
             RECRAD(pos, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(sysnam, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
+        else if (IsEqual(sysnam, 32, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
             RECSPH(pos, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(sysnam, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
+        else if (IsEqual(sysnam, 32, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             RECCYL(pos, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(sysnam, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
+        else if (IsEqual(sysnam, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8))
         {
             _RECGEO_core(pos, re, f, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(sysnam, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(sysnam, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             _RECPGR_core(ctrnam, 36, pos, re, f, &coords[0], &coords[1], &coords[2]);
         }
@@ -757,10 +757,10 @@ public unsafe partial class SpiceLib
             //
             // We should never arrive here.
             //
-            SETMSG(_text + 203760 /* "The coordinate system # is not supported." */, 41);
-            _ERRCH_core(_text + 992 /* "#" */, 1, crdsys, crdsys_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+            SETMSG(__text + 203760 /* "The coordinate system # is not supported." */, 41);
+            _ERRCH_core(__text + 992 /* "#" */, 1, crdsys, crdsys_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 203752 /* "ZZGFCOQ" */, 7);
             *found = found_value;
             *first = first_value;
             return;
@@ -779,7 +779,7 @@ public unsafe partial class SpiceLib
         //
         found_value = 1;
 
-        _CHKOUT_core(_text + 203752 /* "ZZGFCOQ" */, 7);
+        _CHKOUT_core(__text + 203752 /* "ZZGFCOQ" */, 7);
         *found = found_value;
         *first = first_value;
         return;
@@ -789,14 +789,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOQ_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, int* trgid, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, int* ctrid, double* re, double* f, byte* crdnam, int crdnam_len, double* value, int* found)
     {
         // ZZGFCOQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOQ_core(vecdef, vecdef_len, method, method_len, trgid, et, @ref, ref_len, abcorr, abcorr_len, obsid, dref, dref_len, dvec, crdsys, crdsys_len, ctrid, re, f, crdnam, crdnam_len, value, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

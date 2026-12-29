@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFAH()
     {
-        byte* _state = _stateMemory.Allocate(102464);
-        int* first = (int*)(_state + 102456);
+        byte* __state = _stateMemory.Allocate(102464);
+        int* first = (int*)(__state + 102456);
         first[0] = 1;
-        _state_DAFAH = _state;
-        return _state;
+        _state_DAFAH = __state;
+        return __state;
     }
 
     // $Procedure DAFAH ( DAF, assign handles )
@@ -823,7 +823,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -834,9 +834,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20144 /* "DAFAH" */, 5);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 20144 /* "DAFAH" */, 5);
+            CHKIN(__text + 20144 /* "DAFAH" */, 5);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 20144 /* "DAFAH" */, 5);
         }
 
         return;
@@ -845,30 +845,30 @@ public unsafe partial class SpiceLib
     // $Procedure DAFOPR ( DAF, open for read )
     public void DAFOPR(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        int* nft = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 4);
-        int* ftlnk = (int*)(_state + 20004);
-        int* ftnd = (int*)(_state + 40004);
-        int* ftni = (int*)(_state + 60004);
-        int* findex = (int*)(_state + 80004);
-        byte* idword = _state + 81288;
-        byte* ifn = _state + 81296;
-        int* bward = (int*)(_state + 82384);
-        int* fhlist = (int*)(_state + 82388);
-        int* fnd = (int*)(_state + 102412);
-        int* fni = (int*)(_state + 102416);
-        int* free = (int*)(_state + 102420);
-        int* fward = (int*)(_state + 102428);
-        int* first = (int*)(_state + 102456);
-        int* found = (int*)(_state + 102460);
-        int _i1 = 0;
+        int* nft = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 4);
+        int* ftlnk = (int*)(__state + 20004);
+        int* ftnd = (int*)(__state + 40004);
+        int* ftni = (int*)(__state + 60004);
+        int* findex = (int*)(__state + 80004);
+        byte* idword = __state + 81288;
+        byte* ifn = __state + 81296;
+        int* bward = (int*)(__state + 82384);
+        int* fhlist = (int*)(__state + 82388);
+        int* fnd = (int*)(__state + 102412);
+        int* fni = (int*)(__state + 102416);
+        int* free = (int*)(__state + 102420);
+        int* fward = (int*)(__state + 102428);
+        int* first = (int*)(__state + 102456);
+        int* found = (int*)(__state + 102460);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nft_value = *nft;
         int findex_value = *findex;
@@ -1321,7 +1321,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20152 /* "DAFOPR" */, 6);
+            CHKIN(__text + 20152 /* "DAFOPR" */, 6);
         }
 
         //
@@ -1329,21 +1329,21 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
             first_value = 0;
         }
 
         //
         // Attempt to open the file; perform any appropriate checks.
         //
-        ZZDDHOPN(fname, fname_len, _text + 6952 /* "READ" */, 4, _text + 7552 /* "DAF" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 6952 /* "READ" */, 4, __text + 7552 /* "DAF" */, 3, handle);
 
         //
         // Check FAILED(); return if an error has occurred.
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20152 /* "DAFOPR" */, 6);
+            CHKOUT(__text + 20152 /* "DAFOPR" */, 6);
             *nft = nft_value;
             *findex = findex_value;
             *first = first_value;
@@ -1362,7 +1362,7 @@ public unsafe partial class SpiceLib
         if (findex_value != 0)
         {
             ftlnk[findex_value - 1] = ftlnk[findex_value - 1] + 1;
-            CHKOUT(_text + 20152 /* "DAFOPR" */, 6);
+            CHKOUT(__text + 20152 /* "DAFOPR" */, 6);
             *nft = nft_value;
             *findex = findex_value;
             *first = first_value;
@@ -1376,11 +1376,11 @@ public unsafe partial class SpiceLib
 
         if (!(*found != 0))
         {
-            ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0));
-            SETMSG(_text + 20160 /* "Error reading the file record from the binary DAF file '#'." */, 59);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            CHKOUT(_text + 20152 /* "DAFOPR" */, 6);
+            ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0));
+            SETMSG(__text + 20160 /* "Error reading the file record from the binary DAF file '#'." */, 59);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            CHKOUT(__text + 20152 /* "DAFOPR" */, 6);
             *nft = nft_value;
             *findex = findex_value;
             *first = first_value;
@@ -1405,7 +1405,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 20152 /* "DAFOPR" */, 6);
+        CHKOUT(__text + 20152 /* "DAFOPR" */, 6);
         *nft = nft_value;
         *findex = findex_value;
         *first = first_value;
@@ -1415,30 +1415,30 @@ public unsafe partial class SpiceLib
     // $Procedure DAFOPW ( DAF, open for write )
     public void DAFOPW(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        int* nft = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 4);
-        int* ftlnk = (int*)(_state + 20004);
-        int* ftnd = (int*)(_state + 40004);
-        int* ftni = (int*)(_state + 60004);
-        byte* idword = _state + 81288;
-        byte* ifn = _state + 81296;
-        int* bward = (int*)(_state + 82384);
-        int* fhlist = (int*)(_state + 82388);
-        int* fnd = (int*)(_state + 102412);
-        int* fni = (int*)(_state + 102416);
-        int* free = (int*)(_state + 102420);
-        int* fward = (int*)(_state + 102428);
-        int* iostat = (int*)(_state + 102448);
-        int* first = (int*)(_state + 102456);
-        int* found = (int*)(_state + 102460);
-        int _i1 = 0;
+        int* nft = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 4);
+        int* ftlnk = (int*)(__state + 20004);
+        int* ftnd = (int*)(__state + 40004);
+        int* ftni = (int*)(__state + 60004);
+        byte* idword = __state + 81288;
+        byte* ifn = __state + 81296;
+        int* bward = (int*)(__state + 82384);
+        int* fhlist = (int*)(__state + 82388);
+        int* fnd = (int*)(__state + 102412);
+        int* fni = (int*)(__state + 102416);
+        int* free = (int*)(__state + 102420);
+        int* fward = (int*)(__state + 102428);
+        int* iostat = (int*)(__state + 102448);
+        int* first = (int*)(__state + 102456);
+        int* found = (int*)(__state + 102460);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nft_value = *nft;
         int first_value = *first;
@@ -1891,7 +1891,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20224 /* "DAFOPW" */, 6);
+            CHKIN(__text + 20224 /* "DAFOPW" */, 6);
         }
 
         //
@@ -1899,7 +1899,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
             first_value = 0;
         }
 
@@ -1908,11 +1908,11 @@ public unsafe partial class SpiceLib
         //
         if (nft_value == ftsize)
         {
-            SETMSG(_text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 20296 /* "SPICE(DAFFTFULL)" */, 16);
-            CHKOUT(_text + 20224 /* "DAFOPW" */, 6);
+            SETMSG(__text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 20296 /* "SPICE(DAFFTFULL)" */, 16);
+            CHKOUT(__text + 20224 /* "DAFOPW" */, 6);
             *nft = nft_value;
             *first = first_value;
             return;
@@ -1921,14 +1921,14 @@ public unsafe partial class SpiceLib
         //
         // Attempt to open the file; perform any appropriate checks.
         //
-        ZZDDHOPN(fname, fname_len, _text + 6944 /* "WRITE" */, 5, _text + 7552 /* "DAF" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 6944 /* "WRITE" */, 5, __text + 7552 /* "DAF" */, 3, handle);
 
         //
         // Check FAILED(); return if an error has occurred.
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20224 /* "DAFOPW" */, 6);
+            CHKOUT(__text + 20224 /* "DAFOPW" */, 6);
             *nft = nft_value;
             *first = first_value;
             return;
@@ -1941,12 +1941,12 @@ public unsafe partial class SpiceLib
 
         if (!(*found != 0))
         {
-            ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0));
-            SETMSG(_text + 20160 /* "Error reading the file record from the binary DAF file '#'." */, 59);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            ERRINT(_text + 992 /* "#" */, 1, iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            CHKOUT(_text + 20224 /* "DAFOPW" */, 6);
+            ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0));
+            SETMSG(__text + 20160 /* "Error reading the file record from the binary DAF file '#'." */, 59);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            ERRINT(__text + 992 /* "#" */, 1, iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            CHKOUT(__text + 20224 /* "DAFOPW" */, 6);
             *nft = nft_value;
             *first = first_value;
             return;
@@ -1970,7 +1970,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 20224 /* "DAFOPW" */, 6);
+        CHKOUT(__text + 20224 /* "DAFOPW" */, 6);
         *nft = nft_value;
         *first = first_value;
         return;
@@ -1991,7 +1991,7 @@ public unsafe partial class SpiceLib
     // What DAFONW does, reached in its call scope.
     private void _DAFONW_core(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int maxpc = 126;
         const int minpc = 32;
@@ -2000,35 +2000,35 @@ public unsafe partial class SpiceLib
         const int maxsum = 125;
         const int crlen = 1000;
         const int inteoc = 4;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        int* nft = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 4);
-        int* ftlnk = (int*)(_state + 20004);
-        int* ftnd = (int*)(_state + 40004);
-        int* ftni = (int*)(_state + 60004);
-        byte* crec = _state + 80024;
-        byte* format = _state + 81280;
-        byte* idword = _state + 81288;
-        byte* ifn = _state + 81296;
-        byte* ttype = _state + 81356;
-        double* drec = (double*)(_state + 81360);
-        int* bward = (int*)(_state + 82384);
-        int* fhlist = (int*)(_state + 82388);
-        int* fnd = (int*)(_state + 102412);
-        int* fni = (int*)(_state + 102416);
-        int* free = (int*)(_state + 102420);
-        int* fnb = (int*)(_state + 102424);
-        int* fward = (int*)(_state + 102428);
-        int* i = (int*)(_state + 102432);
-        int* iostat = (int*)(_state + 102448);
-        int* lun = (int*)(_state + 102452);
-        int* first = (int*)(_state + 102456);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* nft = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 4);
+        int* ftlnk = (int*)(__state + 20004);
+        int* ftnd = (int*)(__state + 40004);
+        int* ftni = (int*)(__state + 60004);
+        byte* crec = __state + 80024;
+        byte* format = __state + 81280;
+        byte* idword = __state + 81288;
+        byte* ifn = __state + 81296;
+        byte* ttype = __state + 81356;
+        double* drec = (double*)(__state + 81360);
+        int* bward = (int*)(__state + 82384);
+        int* fhlist = (int*)(__state + 82388);
+        int* fnd = (int*)(__state + 102412);
+        int* fni = (int*)(__state + 102416);
+        int* free = (int*)(__state + 102420);
+        int* fnb = (int*)(__state + 102424);
+        int* fward = (int*)(__state + 102428);
+        int* i = (int*)(__state + 102432);
+        int* iostat = (int*)(__state + 102448);
+        int* lun = (int*)(__state + 102452);
+        int* first = (int*)(__state + 102456);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nd_value = *nd;
         int ni_value = *ni;
@@ -2411,7 +2411,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20320 /* "DAFONW" */, 6);
+            CHKIN(__text + 20320 /* "DAFONW" */, 6);
         }
 
         //
@@ -2419,7 +2419,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
             first_value = 0;
         }
 
@@ -2428,11 +2428,11 @@ public unsafe partial class SpiceLib
         //
         if (nft_value == ftsize)
         {
-            SETMSG(_text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 20296 /* "SPICE(DAFFTFULL)" */, 16);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            SETMSG(__text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 20296 /* "SPICE(DAFFTFULL)" */, 16);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2445,11 +2445,11 @@ public unsafe partial class SpiceLib
         //
         // Check if the file type is blank.
         //
-        if (IsEqual(ftype, ftype_len, _text + 488 /* " " */, 1))
+        if (IsEqual(ftype, ftype_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 20328 /* "The file type is blank." */, 23);
-            SIGERR(_text + 20352 /* "SPICE(BLANKFILETYPE)" */, 20);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            SETMSG(__text + 20328 /* "The file type is blank." */, 23);
+            SIGERR(__text + 20352 /* "SPICE(BLANKFILETYPE)" */, 20);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2464,14 +2464,14 @@ public unsafe partial class SpiceLib
         //
         fnb_value = LTRIM(ftype, ftype_len);
 
-        int _last1 = RTRIM(ftype, ftype_len);
-        for (i_value = fnb_value; i_value <= _last1; i_value += 1)
+        int __last1 = RTRIM(ftype, ftype_len);
+        for (i_value = fnb_value; i_value <= __last1; i_value += 1)
         {
             if (((int)(ftype + i_value - 1)[0] > maxpc) || ((int)(ftype + i_value - 1)[0] < minpc))
             {
-                SETMSG(_text + 20376 /* "The file type contains nonprinting characters." */, 46);
-                SIGERR(_text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
-                CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+                SETMSG(__text + 20376 /* "The file type contains nonprinting characters." */, 46);
+                SIGERR(__text + 19824 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                CHKOUT(__text + 20320 /* "DAFONW" */, 6);
                 *nft = nft_value;
                 *fnb = fnb_value;
                 *fward = fward_value;
@@ -2490,19 +2490,19 @@ public unsafe partial class SpiceLib
         // successors in the input string FTYPE.
         //
         Assign(ttype, 4, ftype + fnb_value - 1, ftype_len - fnb_value + 1);
-        Concat(idword, 8).Add(_text + 20424 /* "DAF/" */, 4).Add(ttype, 4).Pad();
+        Concat(idword, 8).Add(__text + 20424 /* "DAF/" */, 4).Add(ttype, 4).Pad();
 
         //
         // Make sure ND and NI are in range.
         //
         if ((nd_value < 0) || (nd_value > maxnd))
         {
-            SETMSG(_text + 20432 /* "ND was #, should be in range [0,#]." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, nd);
+            SETMSG(__text + 20432 /* "ND was #, should be in range [0,#]." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, nd);
             nd_value = *nd;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxnd));
-            SIGERR(_text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxnd));
+            SIGERR(__text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2514,12 +2514,12 @@ public unsafe partial class SpiceLib
 
         if ((ni_value < 2) || (ni_value > maxni))
         {
-            SETMSG(_text + 20496 /* "NI was #, should be in range [2,#]." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, ni);
+            SETMSG(__text + 20496 /* "NI was #, should be in range [2,#]." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, ni);
             ni_value = *ni;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxni));
-            SIGERR(_text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxni));
+            SIGERR(__text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2531,11 +2531,11 @@ public unsafe partial class SpiceLib
 
         if ((nd_value + (ni_value + 1) / 2) > maxsum)
         {
-            SETMSG(_text + 20536 /* "Summary size was #, should not exceed #." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nd_value + (ni_value + 1) / 2));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxsum));
-            SIGERR(_text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            SETMSG(__text + 20536 /* "Summary size was #, should not exceed #." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nd_value + (ni_value + 1) / 2));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxsum));
+            SIGERR(__text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2550,11 +2550,11 @@ public unsafe partial class SpiceLib
         //
         if (resv_value < 0)
         {
-            SETMSG(_text + 20584 /* "An attempt was made to reserve a negative number (#) of records." */, 64);
-            ERRINT(_text + 992 /* "#" */, 1, resv);
+            SETMSG(__text + 20584 /* "An attempt was made to reserve a negative number (#) of records." */, 64);
+            ERRINT(__text + 992 /* "#" */, 1, resv);
             resv_value = *resv;
-            SIGERR(_text + 20656 /* "SPICE(DAFNORESV)" */, 16);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            SIGERR(__text + 20656 /* "SPICE(DAFNORESV)" */, 16);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2567,14 +2567,14 @@ public unsafe partial class SpiceLib
         //
         // Attempt to create the file; perform any appropriate checks.
         //
-        ZZDDHOPN(fname, fname_len, _text + 20680 /* "NEW" */, 3, _text + 7552 /* "DAF" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 20680 /* "NEW" */, 3, __text + 7552 /* "DAF" */, 3, handle);
 
         //
         // Check FAILED(); return if an error has occurred.
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2589,15 +2589,15 @@ public unsafe partial class SpiceLib
         *fni = ni_value;
         fward_value = resv_value + 2;
         *bward = fward_value;
-        Assign(crec, 1000, _text + 488 /* " " */, 1);
+        Assign(crec, 1000, __text + 488 /* " " */, 1);
 
-        CLEARD(Arg(&_i1, 128), drec);
-        DAFRWA(Arg(&_i1, fward_value + 2), Arg(&_i2, 1), free);
+        CLEARD(Arg(&__i1, 128), drec);
+        DAFRWA(Arg(&__i1, fward_value + 2), Arg(&__i2, 1), free);
 
         //
         // Fetch a logical unit for HANDLE.
         //
-        ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), lun);
+        ZZDDHHLU(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), lun);
         lun_value = *lun;
 
         //
@@ -2605,7 +2605,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2618,7 +2618,7 @@ public unsafe partial class SpiceLib
         //
         // Fetch the system file format.
         //
-        ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
+        ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
 
         //
         // Write the new file record to the logical unit, LUN.
@@ -2635,7 +2635,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2655,8 +2655,8 @@ public unsafe partial class SpiceLib
                 *(crec + i_value - 1) = *ToCharacter(0);
             }
 
-            int _last3 = resv_value + 1;
-            for (i_value = 2; i_value <= _last3; i_value += 1)
+            int __last3 = resv_value + 1;
+            for (i_value = 2; i_value <= __last3; i_value += 1)
             {
                 //
                 // Place an end-of-comments marker in the first byte
@@ -2671,20 +2671,20 @@ public unsafe partial class SpiceLib
                     *crec = *ToCharacter(0);
                 }
 
-                var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
-                _writer1.Write(crec, 1000, 1);
-                iostat_value = _writer1.End();
+                var __writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
+                __writer1.Write(crec, 1000, 1);
+                iostat_value = __writer1.End();
 
                 if (iostat_value != 0)
                 {
-                    ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 1));
-                    SETMSG(_text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
-                    ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
+                    ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 1));
+                    SETMSG(__text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
+                    ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
                     *iostat = iostat_value;
-                    ERRINT(_text + 992 /* "#" */, 1, iostat);
+                    ERRINT(__text + 992 /* "#" */, 1, iostat);
                     iostat_value = *iostat;
-                    SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                    CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+                    SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                    CHKOUT(__text + 20320 /* "DAFONW" */, 6);
                     *nft = nft_value;
                     *fnb = fnb_value;
                     *fward = fward_value;
@@ -2696,20 +2696,20 @@ public unsafe partial class SpiceLib
             }
         }
 
-        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
-        _writer2.Write(drec, 1024, 8);
-        iostat_value = _writer2.End();
+        var __writer2 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
+        __writer2.Write(drec, 1024, 8);
+        iostat_value = __writer2.End();
 
         if (iostat_value != 0)
         {
-            ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 1));
-            SETMSG(_text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
+            ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 1));
+            SETMSG(__text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
             *iostat = iostat_value;
-            ERRINT(_text + 992 /* "#" */, 1, iostat);
+            ERRINT(__text + 992 /* "#" */, 1, iostat);
             iostat_value = *iostat;
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2719,20 +2719,20 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
-        _writer3.Write(crec, 1000, 1);
-        iostat_value = _writer3.End();
+        var __writer3 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
+        __writer3.Write(crec, 1000, 1);
+        iostat_value = __writer3.End();
 
         if (iostat_value != 0)
         {
-            ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 1));
-            SETMSG(_text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
+            ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 1));
+            SETMSG(__text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
             *iostat = iostat_value;
-            ERRINT(_text + 992 /* "#" */, 1, iostat);
+            ERRINT(__text + 992 /* "#" */, 1, iostat);
             iostat_value = *iostat;
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            CHKOUT(__text + 20320 /* "DAFONW" */, 6);
             *nft = nft_value;
             *fnb = fnb_value;
             *fward = fward_value;
@@ -2757,7 +2757,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 20320 /* "DAFONW" */, 6);
+        CHKOUT(__text + 20320 /* "DAFONW" */, 6);
         *nft = nft_value;
         *fnb = fnb_value;
         *fward = fward_value;
@@ -2771,14 +2771,14 @@ public unsafe partial class SpiceLib
     private void _DAFONW_scoped(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         // DAFONW called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFONW_core(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2797,38 +2797,38 @@ public unsafe partial class SpiceLib
     // What DAFOPN does, reached in its call scope.
     private void _DAFOPN_core(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int maxnd = 124;
         const int maxni = 250;
         const int maxsum = 125;
         const int crlen = 1000;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        int* nft = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 4);
-        int* ftlnk = (int*)(_state + 20004);
-        int* ftnd = (int*)(_state + 40004);
-        int* ftni = (int*)(_state + 60004);
-        byte* crec = _state + 80024;
-        byte* format = _state + 81280;
-        byte* ifn = _state + 81296;
-        double* drec = (double*)(_state + 81360);
-        int* bward = (int*)(_state + 82384);
-        int* fhlist = (int*)(_state + 82388);
-        int* fnd = (int*)(_state + 102412);
-        int* fni = (int*)(_state + 102416);
-        int* free = (int*)(_state + 102420);
-        int* fward = (int*)(_state + 102428);
-        int* i = (int*)(_state + 102432);
-        int* iostat = (int*)(_state + 102448);
-        int* lun = (int*)(_state + 102452);
-        int* first = (int*)(_state + 102456);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* nft = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 4);
+        int* ftlnk = (int*)(__state + 20004);
+        int* ftnd = (int*)(__state + 40004);
+        int* ftni = (int*)(__state + 60004);
+        byte* crec = __state + 80024;
+        byte* format = __state + 81280;
+        byte* ifn = __state + 81296;
+        double* drec = (double*)(__state + 81360);
+        int* bward = (int*)(__state + 82384);
+        int* fhlist = (int*)(__state + 82388);
+        int* fnd = (int*)(__state + 102412);
+        int* fni = (int*)(__state + 102416);
+        int* free = (int*)(__state + 102420);
+        int* fward = (int*)(__state + 102428);
+        int* i = (int*)(__state + 102432);
+        int* iostat = (int*)(__state + 102448);
+        int* lun = (int*)(__state + 102452);
+        int* first = (int*)(__state + 102456);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nd_value = *nd;
         int ni_value = *ni;
@@ -3177,7 +3177,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20792 /* "DAFOPN" */, 6);
+            CHKIN(__text + 20792 /* "DAFOPN" */, 6);
         }
 
         //
@@ -3185,7 +3185,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
             first_value = 0;
         }
 
@@ -3194,11 +3194,11 @@ public unsafe partial class SpiceLib
         //
         if (nft_value == ftsize)
         {
-            SETMSG(_text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 20296 /* "SPICE(DAFFTFULL)" */, 16);
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            SETMSG(__text + 20232 /* "The file table is full, with # entries. Could not open '#'." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 20296 /* "SPICE(DAFFTFULL)" */, 16);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3212,12 +3212,12 @@ public unsafe partial class SpiceLib
         //
         if ((nd_value < 0) || (nd_value > maxnd))
         {
-            SETMSG(_text + 20432 /* "ND was #, should be in range [0,#]." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, nd);
+            SETMSG(__text + 20432 /* "ND was #, should be in range [0,#]." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, nd);
             nd_value = *nd;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxnd));
-            SIGERR(_text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxnd));
+            SIGERR(__text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3228,12 +3228,12 @@ public unsafe partial class SpiceLib
 
         if ((ni_value < 2) || (ni_value > maxni))
         {
-            SETMSG(_text + 20496 /* "NI was #, should be in range [2,#]." */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, ni);
+            SETMSG(__text + 20496 /* "NI was #, should be in range [2,#]." */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, ni);
             ni_value = *ni;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxni));
-            SIGERR(_text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxni));
+            SIGERR(__text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3244,11 +3244,11 @@ public unsafe partial class SpiceLib
 
         if ((nd_value + (ni_value + 1) / 2) > maxsum)
         {
-            SETMSG(_text + 20536 /* "Summary size was #, should not exceed #." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nd_value + (ni_value + 1) / 2));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxsum));
-            SIGERR(_text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            SETMSG(__text + 20536 /* "Summary size was #, should not exceed #." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nd_value + (ni_value + 1) / 2));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxsum));
+            SIGERR(__text + 20472 /* "SPICE(DAFINVALIDPARAMS)" */, 23);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3262,11 +3262,11 @@ public unsafe partial class SpiceLib
         //
         if (resv_value < 0)
         {
-            SETMSG(_text + 20584 /* "An attempt was made to reserve a negative number (#) of records." */, 64);
-            ERRINT(_text + 992 /* "#" */, 1, resv);
+            SETMSG(__text + 20584 /* "An attempt was made to reserve a negative number (#) of records." */, 64);
+            ERRINT(__text + 992 /* "#" */, 1, resv);
             resv_value = *resv;
-            SIGERR(_text + 20656 /* "SPICE(DAFNORESV)" */, 16);
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            SIGERR(__text + 20656 /* "SPICE(DAFNORESV)" */, 16);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3278,14 +3278,14 @@ public unsafe partial class SpiceLib
         //
         // Attempt to create the file; perform any appropriate checks.
         //
-        ZZDDHOPN(fname, fname_len, _text + 20680 /* "NEW" */, 3, _text + 7552 /* "DAF" */, 3, handle);
+        ZZDDHOPN(fname, fname_len, __text + 20680 /* "NEW" */, 3, __text + 7552 /* "DAF" */, 3, handle);
 
         //
         // Check FAILED(); return if an error has occurred.
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3299,15 +3299,15 @@ public unsafe partial class SpiceLib
         *fni = ni_value;
         fward_value = resv_value + 2;
         *bward = fward_value;
-        Assign(crec, 1000, _text + 488 /* " " */, 1);
+        Assign(crec, 1000, __text + 488 /* " " */, 1);
 
-        CLEARD(Arg(&_i1, 128), drec);
-        DAFRWA(Arg(&_i1, fward_value + 2), Arg(&_i2, 1), free);
+        CLEARD(Arg(&__i1, 128), drec);
+        DAFRWA(Arg(&__i1, fward_value + 2), Arg(&__i2, 1), free);
 
         //
         // Fetch a logical unit for HANDLE.
         //
-        ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), lun);
+        ZZDDHHLU(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), lun);
         lun_value = *lun;
 
         //
@@ -3315,7 +3315,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3327,13 +3327,13 @@ public unsafe partial class SpiceLib
         //
         // Fetch the system file format.
         //
-        ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
+        ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, format, 8);
 
         //
         // Write the new file record to the logical unit, LUN.
         //
         *fward = fward_value;
-        ZZDAFNFR(lun, _text + 20800 /* "NAIF/DAF" */, 8, fnd, fni, ifn, 60, fward, bward, free, format, 8);
+        ZZDAFNFR(lun, __text + 20800 /* "NAIF/DAF" */, 8, fnd, fni, ifn, 60, fward, bward, free, format, 8);
         fward_value = *fward;
         lun_value = *lun;
 
@@ -3344,7 +3344,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3363,24 +3363,24 @@ public unsafe partial class SpiceLib
                 *(crec + i_value - 1) = *ToCharacter(0);
             }
 
-            int _last2 = resv_value + 1;
-            for (i_value = 2; i_value <= _last2; i_value += 1)
+            int __last2 = resv_value + 1;
+            for (i_value = 2; i_value <= __last2; i_value += 1)
             {
-                var _writer4 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
-                _writer4.Write(crec, 1000, 1);
-                iostat_value = _writer4.End();
+                var __writer4 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
+                __writer4.Write(crec, 1000, 1);
+                iostat_value = __writer4.End();
 
                 if (iostat_value != 0)
                 {
-                    ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 1));
+                    ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 1));
 
-                    SETMSG(_text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
-                    ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
+                    SETMSG(__text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
+                    ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
                     *iostat = iostat_value;
-                    ERRINT(_text + 992 /* "#" */, 1, iostat);
+                    ERRINT(__text + 992 /* "#" */, 1, iostat);
                     iostat_value = *iostat;
-                    SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                    CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+                    SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                    CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
                     *nft = nft_value;
                     *fward = fward_value;
                     *i = i_value;
@@ -3391,21 +3391,21 @@ public unsafe partial class SpiceLib
             }
         }
 
-        var _writer5 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
-        _writer5.Write(drec, 1024, 8);
-        iostat_value = _writer5.End();
+        var __writer5 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
+        __writer5.Write(drec, 1024, 8);
+        iostat_value = __writer5.End();
 
         if (iostat_value != 0)
         {
-            ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 1));
+            ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 1));
 
-            SETMSG(_text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
+            SETMSG(__text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
             *iostat = iostat_value;
-            ERRINT(_text + 992 /* "#" */, 1, iostat);
+            ERRINT(__text + 992 /* "#" */, 1, iostat);
             iostat_value = *iostat;
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3414,21 +3414,21 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        var _writer6 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
-        _writer6.Write(crec, 1000, 1);
-        iostat_value = _writer6.End();
+        var __writer6 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
+        __writer6.Write(crec, 1000, 1);
+        iostat_value = __writer6.End();
 
         if (iostat_value != 0)
         {
-            ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 1));
+            ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 1));
 
-            SETMSG(_text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
+            SETMSG(__text + 20704 /* "Attempt to write file '#' failed. Value of IOSTAT was #." */, 56);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
             *iostat = iostat_value;
-            ERRINT(_text + 992 /* "#" */, 1, iostat);
+            ERRINT(__text + 992 /* "#" */, 1, iostat);
             iostat_value = *iostat;
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
             *nft = nft_value;
             *fward = fward_value;
             *i = i_value;
@@ -3452,7 +3452,7 @@ public unsafe partial class SpiceLib
         //
         INSRTI(handle, fhlist);
 
-        CHKOUT(_text + 20792 /* "DAFOPN" */, 6);
+        CHKOUT(__text + 20792 /* "DAFOPN" */, 6);
         *nft = nft_value;
         *fward = fward_value;
         *i = i_value;
@@ -3465,37 +3465,37 @@ public unsafe partial class SpiceLib
     private void _DAFOPN_scoped(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         // DAFOPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFOPN_core(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure DAFCLS ( DAF, close )
     public void DAFCLS(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        int* nft = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 4);
-        int* ftlnk = (int*)(_state + 20004);
-        int* ftnd = (int*)(_state + 40004);
-        int* ftni = (int*)(_state + 60004);
-        int* findex = (int*)(_state + 80004);
-        int* fhlist = (int*)(_state + 82388);
-        int* i = (int*)(_state + 102432);
-        int* first = (int*)(_state + 102456);
-        int _i1 = 0;
+        int* nft = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 4);
+        int* ftlnk = (int*)(__state + 20004);
+        int* ftnd = (int*)(__state + 40004);
+        int* ftni = (int*)(__state + 60004);
+        int* findex = (int*)(__state + 80004);
+        int* fhlist = (int*)(__state + 82388);
+        int* i = (int*)(__state + 102432);
+        int* first = (int*)(__state + 102456);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nft_value = *nft;
         int findex_value = *findex;
@@ -3883,7 +3883,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20816 /* "DAFCLS" */, 6);
+            CHKIN(__text + 20816 /* "DAFCLS" */, 6);
         }
 
         //
@@ -3891,7 +3891,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
             first_value = 0;
         }
 
@@ -3912,10 +3912,10 @@ public unsafe partial class SpiceLib
 
             if (ftlnk[findex_value - 1] == 0)
             {
-                ZZDDHCLS(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0));
+                ZZDDHCLS(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0));
 
-                int _last1 = nft_value - 1;
-                for (i_value = findex_value; i_value <= _last1; i_value += 1)
+                int __last1 = nft_value - 1;
+                for (i_value = findex_value; i_value <= __last1; i_value += 1)
                 {
                     fthan[i_value - 1] = fthan[i_value + 1 - 1];
                     ftlnk[i_value - 1] = ftlnk[i_value + 1 - 1];
@@ -3932,7 +3932,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 20816 /* "DAFCLS" */, 6);
+        CHKOUT(__text + 20816 /* "DAFCLS" */, 6);
         *nft = nft_value;
         *findex = findex_value;
         *i = i_value;
@@ -3943,17 +3943,17 @@ public unsafe partial class SpiceLib
     // $Procedure DAFHSF ( DAF, handle to summary format )
     public void DAFHSF(int* handle, int* nd, int* ni)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        int* nft = (int*)(_state + 0);
-        int* fthan = (int*)(_state + 4);
-        int* ftnd = (int*)(_state + 40004);
-        int* ftni = (int*)(_state + 60004);
-        int* findex = (int*)(_state + 80004);
+        int* nft = (int*)(__state + 0);
+        int* fthan = (int*)(__state + 4);
+        int* ftnd = (int*)(__state + 40004);
+        int* ftni = (int*)(__state + 60004);
+        int* findex = (int*)(__state + 80004);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int findex_value = *findex;
 
@@ -4248,7 +4248,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20824 /* "DAFHSF" */, 6);
+            CHKIN(__text + 20824 /* "DAFHSF" */, 6);
         }
 
         findex_value = ISRCHI(handle, nft, fthan);
@@ -4260,12 +4260,12 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 20832 /* "There is no DAF open with handle = #" */, 36);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 20872 /* "SPICE(DAFNOSUCHHANDLE)" */, 22);
+            SETMSG(__text + 20832 /* "There is no DAF open with handle = #" */, 36);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 20872 /* "SPICE(DAFNOSUCHHANDLE)" */, 22);
         }
 
-        CHKOUT(_text + 20824 /* "DAFHSF" */, 6);
+        CHKOUT(__text + 20824 /* "DAFHSF" */, 6);
         *findex = findex_value;
         return;
     }
@@ -4273,8 +4273,8 @@ public unsafe partial class SpiceLib
     // $Procedure DAFHLU ( DAF, handle to logical unit )
     public void DAFHLU(int* handle, int* unit)
     {
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -4504,30 +4504,30 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20896 /* "DAFHLU" */, 6);
+            CHKIN(__text + 20896 /* "DAFHLU" */, 6);
         }
 
-        ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 1), unit);
+        ZZDDHHLU(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 1), unit);
 
-        CHKOUT(_text + 20896 /* "DAFHLU" */, 6);
+        CHKOUT(__text + 20896 /* "DAFHLU" */, 6);
         return;
     }
 
     // $Procedure DAFLUH ( DAF, logical unit to handle )
     public void DAFLUH(int* unit, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int daf = 1;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        byte* dafnam = _state + 81024;
-        int* iarc = (int*)(_state + 102436);
-        int* ibff = (int*)(_state + 102440);
-        int* iamh = (int*)(_state + 102444);
-        int* found = (int*)(_state + 102460);
+        byte* dafnam = __state + 81024;
+        int* iarc = (int*)(__state + 102436);
+        int* ibff = (int*)(__state + 102440);
+        int* iamh = (int*)(__state + 102444);
+        int* found = (int*)(__state + 102460);
 
         // $ Abstract
         //
@@ -4721,7 +4721,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 20904 /* "DAFLUH" */, 6);
+            CHKIN(__text + 20904 /* "DAFLUH" */, 6);
         }
 
         ZZDDHLUH(unit, handle, found);
@@ -4729,10 +4729,10 @@ public unsafe partial class SpiceLib
         if (!(*found != 0))
         {
             *handle = 0;
-            SETMSG(_text + 20912 /* "There is no file open with unit = #" */, 35);
-            ERRINT(_text + 992 /* "#" */, 1, unit);
-            SIGERR(_text + 20952 /* "SPICE(DAFNOSUCHUNIT)" */, 20);
-            CHKOUT(_text + 20904 /* "DAFLUH" */, 6);
+            SETMSG(__text + 20912 /* "There is no file open with unit = #" */, 35);
+            ERRINT(__text + 992 /* "#" */, 1, unit);
+            SIGERR(__text + 20952 /* "SPICE(DAFNOSUCHUNIT)" */, 20);
+            CHKOUT(__text + 20904 /* "DAFLUH" */, 6);
             return;
         }
 
@@ -4744,33 +4744,33 @@ public unsafe partial class SpiceLib
         if (*iarc != daf)
         {
             *handle = 0;
-            SETMSG(_text + 20976 /* "The file, '#', connected to unit # is not a DAF." */, 48);
-            ERRFNM(_text + 992 /* "#" */, 1, unit);
-            ERRINT(_text + 992 /* "#" */, 1, unit);
-            SIGERR(_text + 20952 /* "SPICE(DAFNOSUCHUNIT)" */, 20);
-            CHKOUT(_text + 20904 /* "DAFLUH" */, 6);
+            SETMSG(__text + 20976 /* "The file, '#', connected to unit # is not a DAF." */, 48);
+            ERRFNM(__text + 992 /* "#" */, 1, unit);
+            ERRINT(__text + 992 /* "#" */, 1, unit);
+            SIGERR(__text + 20952 /* "SPICE(DAFNOSUCHUNIT)" */, 20);
+            CHKOUT(__text + 20904 /* "DAFLUH" */, 6);
             return;
         }
 
-        CHKOUT(_text + 20904 /* "DAFLUH" */, 6);
+        CHKOUT(__text + 20904 /* "DAFLUH" */, 6);
         return;
     }
 
     // $Procedure DAFHFN ( DAF, handle to file name )
     public void DAFHFN(int* handle, byte* fname, int fname_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int daf = 1;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        byte* dafnam = _state + 81024;
-        int* iarc = (int*)(_state + 102436);
-        int* ibff = (int*)(_state + 102440);
-        int* iamh = (int*)(_state + 102444);
-        int* found = (int*)(_state + 102460);
+        byte* dafnam = __state + 81024;
+        int* iarc = (int*)(__state + 102436);
+        int* ibff = (int*)(__state + 102440);
+        int* iamh = (int*)(__state + 102444);
+        int* found = (int*)(__state + 102460);
 
         // $ Abstract
         //
@@ -4983,41 +4983,41 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 21032 /* "DAFHFN" */, 6);
+            CHKIN(__text + 21032 /* "DAFHFN" */, 6);
         }
 
         ZZDDHNFO(handle, dafnam, 255, iarc, ibff, iamh, found);
 
         if ((!(*found != 0)) || (*iarc != daf))
         {
-            SETMSG(_text + 21040 /* "There is no file open with handle = #" */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 20872 /* "SPICE(DAFNOSUCHHANDLE)" */, 22);
-            CHKOUT(_text + 21032 /* "DAFHFN" */, 6);
+            SETMSG(__text + 21040 /* "There is no file open with handle = #" */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 20872 /* "SPICE(DAFNOSUCHHANDLE)" */, 22);
+            CHKOUT(__text + 21032 /* "DAFHFN" */, 6);
             return;
         }
 
         Assign(fname, fname_len, dafnam, 255);
 
-        CHKOUT(_text + 21032 /* "DAFHFN" */, 6);
+        CHKOUT(__text + 21032 /* "DAFHFN" */, 6);
         return;
     }
 
     // $Procedure DAFFNH ( DAF, file name to handle )
     public void DAFFNH(byte* fname, int fname_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int daf = 1;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        byte* dafnam = _state + 81024;
-        int* iarc = (int*)(_state + 102436);
-        int* ibff = (int*)(_state + 102440);
-        int* iamh = (int*)(_state + 102444);
-        int* found = (int*)(_state + 102460);
+        byte* dafnam = __state + 81024;
+        int* iarc = (int*)(__state + 102436);
+        int* ibff = (int*)(__state + 102440);
+        int* iamh = (int*)(__state + 102444);
+        int* found = (int*)(__state + 102460);
 
         // $ Abstract
         //
@@ -5262,7 +5262,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 21080 /* "DAFFNH" */, 6);
+            CHKIN(__text + 21080 /* "DAFFNH" */, 6);
         }
 
         ZZDDHFNH(fname, fname_len, handle, found);
@@ -5270,10 +5270,10 @@ public unsafe partial class SpiceLib
         if ((!(*found != 0)))
         {
             *handle = 0;
-            SETMSG(_text + 21088 /* "There is no file in the DAF table with file name = '#'" */, 54);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 21144 /* "SPICE(DAFNOSUCHFILE)" */, 20);
-            CHKOUT(_text + 21080 /* "DAFFNH" */, 6);
+            SETMSG(__text + 21088 /* "There is no file in the DAF table with file name = '#'" */, 54);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 21144 /* "SPICE(DAFNOSUCHFILE)" */, 20);
+            CHKOUT(__text + 21080 /* "DAFFNH" */, 6);
             return;
         }
 
@@ -5285,30 +5285,30 @@ public unsafe partial class SpiceLib
         if (*iarc != daf)
         {
             *handle = 0;
-            SETMSG(_text + 21168 /* "The file, '#', is not a DAF." */, 28);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            SIGERR(_text + 21144 /* "SPICE(DAFNOSUCHFILE)" */, 20);
-            CHKOUT(_text + 21080 /* "DAFFNH" */, 6);
+            SETMSG(__text + 21168 /* "The file, '#', is not a DAF." */, 28);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            SIGERR(__text + 21144 /* "SPICE(DAFNOSUCHFILE)" */, 20);
+            CHKOUT(__text + 21080 /* "DAFFNH" */, 6);
             return;
         }
 
-        CHKOUT(_text + 21080 /* "DAFFNH" */, 6);
+        CHKOUT(__text + 21080 /* "DAFFNH" */, 6);
         return;
     }
 
     // $Procedure DAFHOF ( DAF, handles of open files )
     public void DAFHOF(int* fhset)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        int* fhlist = (int*)(_state + 82388);
-        int* first = (int*)(_state + 102456);
-        int _i1 = 0;
+        int* fhlist = (int*)(__state + 82388);
+        int* first = (int*)(__state + 102456);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -5502,7 +5502,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 21200 /* "DAFHOF" */, 6);
+            CHKIN(__text + 21200 /* "DAFHOF" */, 6);
         }
 
         //
@@ -5510,7 +5510,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
             first_value = 0;
         }
 
@@ -5519,7 +5519,7 @@ public unsafe partial class SpiceLib
         //
         COPYI(fhlist, fhset);
 
-        CHKOUT(_text + 21200 /* "DAFHOF" */, 6);
+        CHKOUT(__text + 21200 /* "DAFHOF" */, 6);
         *first = first_value;
         return;
     }
@@ -5527,23 +5527,23 @@ public unsafe partial class SpiceLib
     // $Procedure DAFSIH ( DAF, signal invalid handles )
     public void DAFSIH(int* handle, byte* access, int access_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int read = 1;
-        byte* _state = _state_DAFAH;
-        if (_state == null)
+        byte* __state = _state_DAFAH;
+        if (__state == null)
         {
-            _state = _load_DAFAH();
+            __state = _load_DAFAH();
         }
-        byte* acc = _state + 80008;
-        byte* dafnam = _state + 81024;
-        int* fhlist = (int*)(_state + 82388);
-        int* iarc = (int*)(_state + 102436);
-        int* ibff = (int*)(_state + 102440);
-        int* iamh = (int*)(_state + 102444);
-        int* first = (int*)(_state + 102456);
-        int* found = (int*)(_state + 102460);
-        int _i1 = 0;
+        byte* acc = __state + 80008;
+        byte* dafnam = __state + 81024;
+        int* fhlist = (int*)(__state + 82388);
+        int* iarc = (int*)(__state + 102436);
+        int* ibff = (int*)(__state + 102440);
+        int* iamh = (int*)(__state + 102444);
+        int* first = (int*)(__state + 102456);
+        int* found = (int*)(__state + 102460);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -5821,7 +5821,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 21208 /* "DAFSIH" */, 6);
+            CHKIN(__text + 21208 /* "DAFSIH" */, 6);
         }
 
         //
@@ -5829,7 +5829,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), fhlist);
+            SSIZEI(Arg(&__i1, ftsize), fhlist);
             first_value = 0;
         }
 
@@ -5842,12 +5842,12 @@ public unsafe partial class SpiceLib
         //
         // Make sure we recognize the access type specified by the caller.
         //
-        if ((!IsEqual(acc, 10, _text + 6952 /* "READ" */, 4)) && (!IsEqual(acc, 10, _text + 6944 /* "WRITE" */, 5)))
+        if ((!IsEqual(acc, 10, __text + 6952 /* "READ" */, 4)) && (!IsEqual(acc, 10, __text + 6944 /* "WRITE" */, 5)))
         {
-            SETMSG(_text + 21216 /* "Unrecognized access type.  Type was #. " */, 39);
-            ERRCH(_text + 992 /* "#" */, 1, access, access_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 21208 /* "DAFSIH" */, 6);
+            SETMSG(__text + 21216 /* "Unrecognized access type.  Type was #. " */, 39);
+            ERRCH(__text + 992 /* "#" */, 1, access, access_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 21208 /* "DAFSIH" */, 6);
             *first = first_value;
             return;
         }
@@ -5865,14 +5865,14 @@ public unsafe partial class SpiceLib
         //
         if ((!(*found != 0)) || (!ELEMI(handle, fhlist)))
         {
-            SETMSG(_text + 21040 /* "There is no file open with handle = #" */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 20872 /* "SPICE(DAFNOSUCHHANDLE)" */, 22);
-            CHKOUT(_text + 21208 /* "DAFSIH" */, 6);
+            SETMSG(__text + 21040 /* "There is no file open with handle = #" */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 20872 /* "SPICE(DAFNOSUCHHANDLE)" */, 22);
+            CHKOUT(__text + 21208 /* "DAFSIH" */, 6);
             *first = first_value;
             return;
         }
-        else if ((IsEqual(acc, 10, _text + 6944 /* "WRITE" */, 5)) && (*iamh == read))
+        else if ((IsEqual(acc, 10, __text + 6944 /* "WRITE" */, 5)) && (*iamh == read))
         {
             //
             // If the access type is 'WRITE', the DAF must be open for writing.
@@ -5880,11 +5880,11 @@ public unsafe partial class SpiceLib
             // manager is not READ.
             //
 
-            SETMSG(_text + 21256 /* "DAF not open for write.  Handle = #, file = '#'" */, 47);
-            ERRINT(_text + 992 /* "#" */, 1, handle);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 21304 /* "SPICE(DAFINVALIDACCESS)" */, 23);
-            CHKOUT(_text + 21208 /* "DAFSIH" */, 6);
+            SETMSG(__text + 21256 /* "DAF not open for write.  Handle = #, file = '#'" */, 47);
+            ERRINT(__text + 992 /* "#" */, 1, handle);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 21304 /* "SPICE(DAFINVALIDACCESS)" */, 23);
+            CHKOUT(__text + 21208 /* "DAFSIH" */, 6);
             *first = first_value;
             return;
         }
@@ -5892,7 +5892,7 @@ public unsafe partial class SpiceLib
         //
         // The DAF's handle is o.k.
         //
-        CHKOUT(_text + 21208 /* "DAFSIH" */, 6);
+        CHKOUT(__text + 21208 /* "DAFSIH" */, 6);
         *first = first_value;
         return;
     }

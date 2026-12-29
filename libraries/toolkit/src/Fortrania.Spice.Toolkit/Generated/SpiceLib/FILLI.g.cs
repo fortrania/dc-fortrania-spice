@@ -211,15 +211,15 @@ public unsafe partial class SpiceLib
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int value_value = *value;
-        int _last1 = *ndim;
+        int __last1 = *ndim;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (_last1 >= LongRun)
+        if (__last1 >= LongRun)
         {
-            i = FillElements(array, _last1, value_value);
+            i = FillElements(array, __last1, value_value);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 array[i - 1] = value_value;
             }

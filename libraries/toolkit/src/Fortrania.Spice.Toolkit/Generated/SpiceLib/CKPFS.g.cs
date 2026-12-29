@@ -432,21 +432,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
-        byte* _locals = _region.Start + 149832;
+        byte* __locals = _region.Start + 149832;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2760];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2760];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 2736);
+        int* icd = (int*)(__locals + 2736);
         int type = 0;
-        double* dcd = (double*)_locals;
-        double* record = (double*)(_locals + 16);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* dcd = (double*)__locals;
+        double* record = (double*)(__locals + 16);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
 
@@ -460,7 +460,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 10256 /* "CKPFS" */, 5);
+            _CHKIN_core(__text + 10256 /* "CKPFS" */, 5);
         }
 
         //
@@ -488,7 +488,7 @@ public unsafe partial class SpiceLib
         // Unpack the descriptor to see what the data type of the segment is,
         // and call the appropriate read-and-evaluate routines.
         //
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         type = icd[2];
 
@@ -560,9 +560,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 10264 /* "The data type # is not currently supported." */, 43);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            SIGERR(_text + 10312 /* "SPICE(CKUNKNOWNDATATYPE)" */, 24);
+            SETMSG(__text + 10264 /* "The data type # is not currently supported." */, 43);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            SIGERR(__text + 10312 /* "SPICE(CKUNKNOWNDATATYPE)" */, 24);
         }
 
         //
@@ -575,7 +575,7 @@ public unsafe partial class SpiceLib
             found_value = 0;
         }
 
-        _CHKOUT_core(_text + 10256 /* "CKPFS" */, 5);
+        _CHKOUT_core(__text + 10256 /* "CKPFS" */, 5);
         *found = found_value;
         return;
     }
@@ -584,14 +584,14 @@ public unsafe partial class SpiceLib
     private void _CKPFS_scoped(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* cmat, double* av, double* clkout, int* found)
     {
         // CKPFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKPFS_core(handle, descr, sclkdp, tol, needav, cmat, av, clkout, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

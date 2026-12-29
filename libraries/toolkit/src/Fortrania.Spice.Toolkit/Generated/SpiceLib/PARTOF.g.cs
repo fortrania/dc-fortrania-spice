@@ -176,14 +176,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tol = 1E-13;
         double m = 0;
         double fn = 0;
         double deriv = 0;
         double deriv2 = 0;
         double change = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double ma_value = *ma;
         double d_value = *d;
@@ -198,7 +198,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 87920 /* "PARTOF" */, 6);
+            CHKIN(__text + 87920 /* "PARTOF" */, 6);
         }
 
         //
@@ -210,7 +210,7 @@ public unsafe partial class SpiceLib
         if (ma_value == 0.0)
         {
             d_value = 0.0;
-            CHKOUT(_text + 87920 /* "PARTOF" */, 6);
+            CHKOUT(__text + 87920 /* "PARTOF" */, 6);
             *d = d_value;
             return;
         }
@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
         // We need an initial guess for the eccentric anomaly D. The function
         // is well behaved, so just about any guess will do.
         //
-        d_value = DCBRT(Arg(&_d1, 3.0 * m));
+        d_value = DCBRT(Arg(&__d1, 3.0 * m));
 
         //
         // Use the Newton second-order method,
@@ -261,7 +261,7 @@ public unsafe partial class SpiceLib
             d_value = -d_value;
         }
 
-        CHKOUT(_text + 87920 /* "PARTOF" */, 6);
+        CHKOUT(__text + 87920 /* "PARTOF" */, 6);
         *d = d_value;
         return;
     }

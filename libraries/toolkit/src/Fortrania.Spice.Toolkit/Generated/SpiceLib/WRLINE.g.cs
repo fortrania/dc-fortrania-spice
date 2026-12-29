@@ -581,21 +581,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 379592;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 379592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* error = _locals;
-        byte* errstr = _locals + 240;
-        byte* tmpnam = _locals + 251;
+        byte* error = __locals;
+        byte* errstr = __locals + 240;
+        byte* tmpnam = __locals + 251;
         int iostat = 0;
         int unit = 0;
         int exists = 0;
         int opened = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Executable Code:
@@ -606,15 +606,15 @@ public unsafe partial class SpiceLib
         //
         // TMPNAM is now left justified and is in upper case.
         //
-        if (IsEqual(tmpnam, 255, _text + 54552 /* "NULL" */, 4))
+        if (IsEqual(tmpnam, 255, __text + 54552 /* "NULL" */, 4))
         {
             return;
         }
-        else if (IsEqual(tmpnam, 255, _text + 54544 /* "SCREEN" */, 6))
+        else if (IsEqual(tmpnam, 255, __text + 54544 /* "SCREEN" */, 6))
         {
-            var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, 6, "(A)"u8);
-            _writer1.Write(line, RTRIM(line, line_len));
-            iostat = _writer1.End();
+            var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, 6, "(A)"u8);
+            __writer1.Write(line, RTRIM(line, line_len));
+            iostat = __writer1.End();
             return;
         }
 
@@ -633,15 +633,15 @@ public unsafe partial class SpiceLib
             // This is weird.  How can an INQUIRE statement fail,
             // if the syntax is correct?  But just in case...
             //
-            var _writer2 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-            _writer2.Write(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            _io.Require(_writer2.End());
-            var _writer3 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-            _writer3.Write(_text + 149336 /* "WRLINE: File = " */, 15);
-            _writer3.Write(device, device_len);
-            _writer3.Write(_text + 149352 /* "IOSTAT = " */, 9);
-            _writer3.Write(iostat);
-            _io.Require(_writer3.End());
+            var __writer2 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            __writer2.Write(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            _io.Require(__writer2.End());
+            var __writer3 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            __writer3.Write(__text + 149336 /* "WRLINE: File = " */, 15);
+            __writer3.Write(device, device_len);
+            __writer3.Write(__text + 149352 /* "IOSTAT = " */, 9);
+            __writer3.Write(iostat);
+            _io.Require(__writer3.End());
             return;
         }
 
@@ -655,15 +655,15 @@ public unsafe partial class SpiceLib
 
             if (unit < 1)
             {
-                var _writer4 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-                _writer4.Write(_text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24);
-                _io.Require(_writer4.End());
-                var _writer5 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-                _writer5.Write(_text + 488 /* " " */, 1);
-                _io.Require(_writer5.End());
-                var _writer6 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-                _writer6.Write(_text + 149368 /* "WRLINE: Maximum number of logical units that can be allocated by SPICELIB has already been reached" */, 98);
-                _io.Require(_writer6.End());
+                var __writer4 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                __writer4.Write(__text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24);
+                _io.Require(__writer4.End());
+                var __writer5 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                __writer5.Write(__text + 488 /* " " */, 1);
+                _io.Require(__writer5.End());
+                var __writer6 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                __writer6.Write(__text + 149368 /* "WRLINE: Maximum number of logical units that can be allocated by SPICELIB has already been reached" */, 98);
+                _io.Require(__writer6.End());
                 return;
             }
 
@@ -680,26 +680,26 @@ public unsafe partial class SpiceLib
 
             if (iostat != 0)
             {
-                var _writer7 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-                _writer7.Write(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-                _io.Require(_writer7.End());
-                var _writer8 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-                _writer8.Write(_text + 488 /* " " */, 1);
-                _io.Require(_writer8.End());
+                var __writer7 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                __writer7.Write(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+                _io.Require(__writer7.End());
+                var __writer8 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                __writer8.Write(__text + 488 /* " " */, 1);
+                _io.Require(__writer8.End());
 
-                Assign(error, 240, _text + 149472 /* "WRLINE: An error occurred while attempting to open" */, 50);
+                Assign(error, 240, __text + 149472 /* "WRLINE: An error occurred while attempting to open" */, 50);
 
-                SUFFIX(device, device_len, Arg(&_i1, 1), error, 240);
-                SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 240);
-                SUFFIX(_text + 75440 /* "The value of IOSTAT returned was" */, 32, Arg(&_i1, 2), error, 240);
-                SUFFIX(_text + 55760 /* ":" */, 1, Arg(&_i1, 0), error, 240);
+                SUFFIX(device, device_len, Arg(&__i1, 1), error, 240);
+                SUFFIX(__text + 2680 /* "." */, 1, Arg(&__i1, 0), error, 240);
+                SUFFIX(__text + 75440 /* "The value of IOSTAT returned was" */, 32, Arg(&__i1, 2), error, 240);
+                SUFFIX(__text + 55760 /* ":" */, 1, Arg(&__i1, 0), error, 240);
                 _INTSTR_core(&iostat, errstr, 11);
-                SUFFIX(errstr, 11, Arg(&_i1, 1), error, 240);
-                SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 240);
+                SUFFIX(errstr, 11, Arg(&__i1, 1), error, 240);
+                SUFFIX(__text + 2680 /* "." */, 1, Arg(&__i1, 0), error, 240);
 
-                var _writer9 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-                _writer9.Write(error, 240);
-                _io.Require(_writer9.End());
+                var __writer9 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                __writer9.Write(error, 240);
+                _io.Require(__writer9.End());
                 return;
             }
 
@@ -714,9 +714,9 @@ public unsafe partial class SpiceLib
         //
         // This is the easy part. Write the next line to the file.
         //
-        var _writer10 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, unit, "(A)"u8);
-        _writer10.Write(line, RTRIM(line, line_len));
-        iostat = _writer10.End();
+        var __writer10 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, unit, "(A)"u8);
+        __writer10.Write(line, RTRIM(line, line_len));
+        iostat = __writer10.End();
 
         //
         // Well, what happened? Any non-zero value for IOSTAT indicates
@@ -724,19 +724,19 @@ public unsafe partial class SpiceLib
         //
         if (iostat != 0)
         {
-            Assign(error, 240, _text + 149528 /* "WRLINE: An error occurred while attempting to WRITE to " */, 55);
+            Assign(error, 240, __text + 149528 /* "WRLINE: An error occurred while attempting to WRITE to " */, 55);
 
-            SUFFIX(device, device_len, Arg(&_i1, 1), error, 240);
-            SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 240);
-            SUFFIX(_text + 75440 /* "The value of IOSTAT returned was" */, 32, Arg(&_i1, 2), error, 240);
-            SUFFIX(_text + 55760 /* ":" */, 1, Arg(&_i1, 0), error, 240);
+            SUFFIX(device, device_len, Arg(&__i1, 1), error, 240);
+            SUFFIX(__text + 2680 /* "." */, 1, Arg(&__i1, 0), error, 240);
+            SUFFIX(__text + 75440 /* "The value of IOSTAT returned was" */, 32, Arg(&__i1, 2), error, 240);
+            SUFFIX(__text + 55760 /* ":" */, 1, Arg(&__i1, 0), error, 240);
             _INTSTR_core(&iostat, errstr, 11);
-            SUFFIX(errstr, 11, Arg(&_i1, 1), error, 240);
-            SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 240);
+            SUFFIX(errstr, 11, Arg(&__i1, 1), error, 240);
+            SUFFIX(__text + 2680 /* "." */, 1, Arg(&__i1, 0), error, 240);
 
-            var _writer11 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-            _writer11.Write(error, 240);
-            _io.Require(_writer11.End());
+            var __writer11 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            __writer11.Write(error, 240);
+            _io.Require(__writer11.End());
 
             return;
         }
@@ -748,14 +748,14 @@ public unsafe partial class SpiceLib
     private void _WRLINE_scoped(byte* device, int device_len, byte* line, int line_len)
     {
         // WRLINE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRLINE_core(device, device_len, line, line_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -774,7 +774,7 @@ public unsafe partial class SpiceLib
     // What CLLINE does, reached in its call scope.
     private void _CLLINE_core(byte* device, int device_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
         int unit = 0;
 
@@ -972,15 +972,15 @@ public unsafe partial class SpiceLib
             // This is weird.  How can an INQUIRE statement fail,
             // if the syntax is correct?  But just in case...
             //
-            var _writer12 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-            _writer12.Write(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            _io.Require(_writer12.End());
-            var _writer13 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
-            _writer13.Write(_text + 149584 /* "CLLINE:  File = " */, 16);
-            _writer13.Write(device, device_len);
-            _writer13.Write(_text + 149352 /* "IOSTAT = " */, 9);
-            _writer13.Write(iostat);
-            _io.Require(_writer13.End());
+            var __writer12 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            __writer12.Write(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            _io.Require(__writer12.End());
+            var __writer13 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            __writer13.Write(__text + 149584 /* "CLLINE:  File = " */, 16);
+            __writer13.Write(device, device_len);
+            __writer13.Write(__text + 149352 /* "IOSTAT = " */, 9);
+            __writer13.Write(iostat);
+            _io.Require(__writer13.End());
             return;
         }
 
@@ -993,14 +993,14 @@ public unsafe partial class SpiceLib
     private void _CLLINE_scoped(byte* device, int device_len)
     {
         // CLLINE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _CLLINE_core(device, device_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

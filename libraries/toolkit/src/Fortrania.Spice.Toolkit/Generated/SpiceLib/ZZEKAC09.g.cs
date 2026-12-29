@@ -208,7 +208,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int cpsize = 1014;
         const int chr = 1;
@@ -218,14 +218,14 @@ public unsafe partial class SpiceLib
         const int ixpidx = 7;
         const int ixtidx = 6;
         const int nfix09 = 2;
-        byte* _locals = _region.Start + 144;
+        byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1056];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1056];
+            __locals = __onStack;
         }
-        byte* column = _locals;
-        byte* page = _locals + 32;
+        byte* column = __locals;
+        byte* page = __locals + 32;
         int @class = 0;
         int cmbase = 0;
         int colidx = 0;
@@ -248,9 +248,9 @@ public unsafe partial class SpiceLib
         int fixlen = 0;
         int indexd = 0;
         int nullok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -261,7 +261,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 178864 /* "ZZEKAC09" */, 8);
+            _CHKIN_core(__text + 178864 /* "ZZEKAC09" */, 8);
         }
 
         //
@@ -285,11 +285,11 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            SETMSG(_text + 178880 /* "Column class code # found in descriptor for column #.  Class should be 9." */, 73);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-            _CHKOUT_core(_text + 178864 /* "ZZEKAC09" */, 8);
+            SETMSG(__text + 178880 /* "Column class code # found in descriptor for column #.  Class should be 9." */, 73);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+            _CHKOUT_core(__text + 178864 /* "ZZEKAC09" */, 8);
             return;
         }
 
@@ -300,10 +300,10 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            SETMSG(_text + 178960 /* "Column # has variable string length; class 9 supports fixed-length strings only." */, 80);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 178864 /* "ZZEKAC09" */, 8);
+            SETMSG(__text + 178960 /* "Column # has variable string length; class 9 supports fixed-length strings only." */, 80);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 178864 /* "ZZEKAC09" */, 8);
             return;
         }
 
@@ -312,10 +312,10 @@ public unsafe partial class SpiceLib
         //
         if ((l < 0) || (l > cvals_len) || (l > cpsize))
         {
-            SETMSG(_text + 179048 /* "String length # is just plain wrong." */, 36);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &l);
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            _CHKOUT_core(_text + 178864 /* "ZZEKAC09" */, 8);
+            SETMSG(__text + 179048 /* "String length # is just plain wrong." */, 36);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &l);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            _CHKOUT_core(__text + 178864 /* "ZZEKAC09" */, 8);
             return;
         }
 
@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
         //
         npage = (nrows + spp - 1) / spp;
 
-        ZZEKACPS(handle, segdsc, Arg(&_i1, chr), &npage, &p, &datbas);
+        ZZEKACPS(handle, segdsc, Arg(&__i1, chr), &npage, &p, &datbas);
 
         //
         // We'll use FROM to indicate the element of CVALS we're
@@ -343,10 +343,10 @@ public unsafe partial class SpiceLib
         // to.
         //
         to = 1;
-        Assign(page, 1024, _text + 488 /* " " */, 1);
+        Assign(page, 1024, __text + 488 /* " " */, 1);
 
-        int _last1 = nrows;
-        for (from = 1; from <= _last1; from += 1)
+        int __last1 = nrows;
+        for (from = 1; from <= __last1; from += 1)
         {
             //
             // The Assignment.
@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
                 //
                 // Set the link count.
                 //
-                ZZEKSLNK(handle, Arg(&_i1, chr), &p, Arg(&_i2, (to - l) / l));
+                ZZEKSLNK(handle, Arg(&__i1, chr), &p, Arg(&__i2, (to - l) / l));
 
                 //
                 // Next page.
@@ -385,7 +385,7 @@ public unsafe partial class SpiceLib
         //
         cmbase = coldsc[9];
 
-        DASUDI(handle, Arg(&_i1, cmbase + dbix09), Arg(&_i2, cmbase + dbix09), &datbas);
+        DASUDI(handle, Arg(&__i1, cmbase + dbix09), Arg(&__i2, cmbase + dbix09), &datbas);
 
         //
         // If the column is supposed to have an index, now is the time to
@@ -411,8 +411,8 @@ public unsafe partial class SpiceLib
             mbase = segdsc[2];
             dscbas = mbase + sdscsz + (colidx - 1) * cdscsz;
 
-            DASUDI(handle, Arg(&_i1, dscbas + ixpidx), Arg(&_i2, dscbas + ixpidx), &idxbas);
-            DASUDI(handle, Arg(&_i1, dscbas + ixtidx), Arg(&_i2, dscbas + ixtidx), Arg(&_i3, 2));
+            DASUDI(handle, Arg(&__i1, dscbas + ixpidx), Arg(&__i2, dscbas + ixpidx), &idxbas);
+            DASUDI(handle, Arg(&__i1, dscbas + ixtidx), Arg(&__i2, dscbas + ixtidx), Arg(&__i3, 2));
         }
 
         if (nullok != 0)
@@ -426,10 +426,10 @@ public unsafe partial class SpiceLib
             // Update the column's metadata area to point to the null flag
             // array.
             //
-            DASUDI(handle, Arg(&_i1, cmbase + nfix09), Arg(&_i2, cmbase + nfix09), &nflbas);
+            DASUDI(handle, Arg(&__i1, cmbase + nfix09), Arg(&__i2, cmbase + nfix09), &nflbas);
         }
 
-        _CHKOUT_core(_text + 178864 /* "ZZEKAC09" */, 8);
+        _CHKOUT_core(__text + 178864 /* "ZZEKAC09" */, 8);
         return;
     }
 
@@ -437,14 +437,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKAC09_scoped(int* handle, int* segdsc, int* coldsc, byte* cvals, int cvals_len, int* nlflgs, int* wkindx)
     {
         // ZZEKAC09 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKAC09_core(handle, segdsc, coldsc, cvals, cvals_len, nlflgs, wkindx);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

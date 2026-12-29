@@ -334,29 +334,29 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int ck4dtp = 4;
         const int qavsiz = 7;
         const double ck4pcd = 128.0;
         const int shftad = 9;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* dcd = (double*)_locals;
-        int* ends = (int*)(_locals + 16);
-        int* icd = (int*)(_locals + 20);
+        double* dcd = (double*)__locals;
+        int* ends = (int*)(__locals + 16);
+        int* icd = (int*)(__locals + 20);
         int k = 0;
         int nrec = 0;
         int numall = 0;
-        int* numcft = (int*)(_locals + 44);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int* numcft = (int*)(__locals + 44);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -367,21 +367,21 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 9480 /* "CKGR04" */, 6);
+            _CHKIN_core(__text + 9480 /* "CKGR04" */, 6);
         }
 
         //
         // Unpack descriptor and check segment data type. Signal an error
         // if it's not 4.
         //
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         if (icd[2] != ck4dtp)
         {
-            SETMSG(_text + 9488 /* "Data type of the segment should be 4: Passed  descriptor shows type = #." */, 72);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 9480 /* "CKGR04" */, 6);
+            SETMSG(__text + 9488 /* "Data type of the segment should be 4: Passed  descriptor shows type = #." */, 72);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 9480 /* "CKGR04" */, 6);
             return;
         }
 
@@ -393,11 +393,11 @@ public unsafe partial class SpiceLib
 
         if ((*recno < 1) || (*recno > nrec))
         {
-            SETMSG(_text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrec);
-            SIGERR(_text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
-            _CHKOUT_core(_text + 9480 /* "CKGR04" */, 6);
+            SETMSG(__text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrec);
+            SIGERR(__text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
+            _CHKOUT_core(__text + 9480 /* "CKGR04" */, 6);
             return;
         }
 
@@ -409,7 +409,7 @@ public unsafe partial class SpiceLib
         //
         // Decode 7 numbers of coefficients from double precision value.
         //
-        ZZCK4D2I(&record[2], Arg(&_i1, qavsiz), Arg(&_d1, ck4pcd), numcft);
+        ZZCK4D2I(&record[2], Arg(&__i1, qavsiz), Arg(&__d1, ck4pcd), numcft);
 
         //
         // Compute total number of coefficients in the fetched packet.
@@ -439,7 +439,7 @@ public unsafe partial class SpiceLib
         //
         // All done.
         //
-        _CHKOUT_core(_text + 9480 /* "CKGR04" */, 6);
+        _CHKOUT_core(__text + 9480 /* "CKGR04" */, 6);
 
         return;
     }
@@ -448,14 +448,14 @@ public unsafe partial class SpiceLib
     private void _CKGR04_scoped(int* handle, double* descr, int* recno, double* record)
     {
         // CKGR04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGR04_core(handle, descr, recno, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

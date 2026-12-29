@@ -319,7 +319,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxjcon = 100;
         const int jtcidx = 3;
         const int jscidx = 4;
@@ -342,23 +342,23 @@ public unsafe partial class SpiceLib
         int rb1 = 0;
         int rb2 = 0;
         int rb3 = 0;
-        byte* _locals = _region.Start + 131152;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[88];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[88];
+            __locals = __onStack;
         }
-        int* rowvec = (int*)_locals;
+        int* rowvec = (int*)__locals;
         int s1 = 0;
         int s2 = 0;
         int s3 = 0;
-        int* segvec = (int*)(_locals + 44);
+        int* segvec = (int*)(__locals + 44);
         int sgvbas = 0;
         int top = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int jbase1_value = *jbase1;
         int jbase2_value = *jbase2;
@@ -374,12 +374,12 @@ public unsafe partial class SpiceLib
         //
         if ((*njcnst < 0) || (*njcnst > mxjcon))
         {
-            _CHKIN_core(_text + 182488 /* "ZZEKJOIN" */, 8);
-            SETMSG(_text + 182504 /* "Number of join constraints was #; valid range is 0:#" */, 52);
-            _ERRINT_core(_text + 992 /* "#" */, 1, njcnst);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxjcon));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 182488 /* "ZZEKJOIN" */, 8);
+            _CHKIN_core(__text + 182488 /* "ZZEKJOIN" */, 8);
+            SETMSG(__text + 182504 /* "Number of join constraints was #; valid range is 0:#" */, 52);
+            _ERRINT_core(__text + 992 /* "#" */, 1, njcnst);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxjcon));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 182488 /* "ZZEKJOIN" */, 8);
             *nrows = nrows_value;
             return;
         }
@@ -388,10 +388,10 @@ public unsafe partial class SpiceLib
         // Get the table count and segment vector count for each input join
         // row set.
         //
-        ZZEKSRD(Arg(&_i1, jbase1_value + jtcidx), Arg(&_i2, jbase1_value + jtcidx), &nt1);
-        ZZEKSRD(Arg(&_i1, jbase1_value + jscidx), Arg(&_i2, jbase1_value + jscidx), &nsv1);
-        ZZEKSRD(Arg(&_i1, jbase2_value + jtcidx), Arg(&_i2, jbase2_value + jtcidx), &nt2);
-        ZZEKSRD(Arg(&_i1, jbase2_value + jscidx), Arg(&_i2, jbase2_value + jscidx), &nsv2);
+        ZZEKSRD(Arg(&__i1, jbase1_value + jtcidx), Arg(&__i2, jbase1_value + jtcidx), &nt1);
+        ZZEKSRD(Arg(&__i1, jbase1_value + jscidx), Arg(&__i2, jbase1_value + jscidx), &nsv1);
+        ZZEKSRD(Arg(&__i1, jbase2_value + jtcidx), Arg(&__i2, jbase2_value + jtcidx), &nt2);
+        ZZEKSRD(Arg(&__i1, jbase2_value + jscidx), Arg(&__i2, jbase2_value + jscidx), &nsv2);
 
         //
         // Set the table count and segment vector count for the output join
@@ -402,34 +402,34 @@ public unsafe partial class SpiceLib
 
         if ((nt1 < 1) || (nt2 > mxjoin - 1))
         {
-            _CHKIN_core(_text + 182488 /* "ZZEKJOIN" */, 8);
-            SETMSG(_text + 182560 /* "Number tables in first join row set was #; valid range is 1:#" */, 61);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nt1);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxjoin - 1));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 182488 /* "ZZEKJOIN" */, 8);
+            _CHKIN_core(__text + 182488 /* "ZZEKJOIN" */, 8);
+            SETMSG(__text + 182560 /* "Number tables in first join row set was #; valid range is 1:#" */, 61);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nt1);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxjoin - 1));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 182488 /* "ZZEKJOIN" */, 8);
             *nrows = nrows_value;
             return;
         }
         else if ((nt2 < 1) || (nt2 > mxjoin - 1))
         {
-            _CHKIN_core(_text + 182488 /* "ZZEKJOIN" */, 8);
-            SETMSG(_text + 182624 /* "Number tables in second join row set was #; valid range is 1:#" */, 62);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nt2);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxjoin - 1));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 182488 /* "ZZEKJOIN" */, 8);
+            _CHKIN_core(__text + 182488 /* "ZZEKJOIN" */, 8);
+            SETMSG(__text + 182624 /* "Number tables in second join row set was #; valid range is 1:#" */, 62);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nt2);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxjoin - 1));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 182488 /* "ZZEKJOIN" */, 8);
             *nrows = nrows_value;
             return;
         }
         else if (nt3 > mxjoin)
         {
-            _CHKIN_core(_text + 182488 /* "ZZEKJOIN" */, 8);
-            SETMSG(_text + 182688 /* "Number of crossed tables was #; valid range is 0:#" */, 50);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nt3);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxjoin));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 182488 /* "ZZEKJOIN" */, 8);
+            _CHKIN_core(__text + 182488 /* "ZZEKJOIN" */, 8);
+            SETMSG(__text + 182688 /* "Number of crossed tables was #; valid range is 0:#" */, 50);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nt3);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxjoin));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 182488 /* "ZZEKJOIN" */, 8);
             *nrows = nrows_value;
             return;
         }
@@ -439,32 +439,32 @@ public unsafe partial class SpiceLib
         // themselves to such a convenient check; we'll check those as we
         // use them.
         //
-        int _last1 = *njcnst;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *njcnst;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (active[i - 1] != 0)
             {
                 if ((cpidx1[i - 1] < 1) || (cpidx1[i - 1] > nt3))
                 {
-                    _CHKIN_core(_text + 182488 /* "ZZEKJOIN" */, 8);
-                    SETMSG(_text + 182744 /* "Cross product table index for left hand side of constraint # was #; valid range is 1:#" */, 86);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cpidx1[i - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &nt3);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 182488 /* "ZZEKJOIN" */, 8);
+                    _CHKIN_core(__text + 182488 /* "ZZEKJOIN" */, 8);
+                    SETMSG(__text + 182744 /* "Cross product table index for left hand side of constraint # was #; valid range is 1:#" */, 86);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cpidx1[i - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &nt3);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 182488 /* "ZZEKJOIN" */, 8);
                     *nrows = nrows_value;
                     return;
                 }
                 else if ((cpidx2[i - 1] < 1) || (cpidx2[i - 1] > nt3))
                 {
-                    _CHKIN_core(_text + 182488 /* "ZZEKJOIN" */, 8);
-                    SETMSG(_text + 182832 /* "Cross product table index for right hand side of constraint # was #; valid range is 1:#" */, 87);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &cpidx2[i - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &nt3);
-                    SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                    _CHKOUT_core(_text + 182488 /* "ZZEKJOIN" */, 8);
+                    _CHKIN_core(__text + 182488 /* "ZZEKJOIN" */, 8);
+                    SETMSG(__text + 182832 /* "Cross product table index for right hand side of constraint # was #; valid range is 1:#" */, 87);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &cpidx2[i - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &nt3);
+                    SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                    _CHKOUT_core(__text + 182488 /* "ZZEKJOIN" */, 8);
                     *nrows = nrows_value;
                     return;
                 }
@@ -485,14 +485,14 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 2; i += 1)
         {
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 0));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 0));
         }
 
         //
         // The table count and segment vector count come next.
         //
-        ZZEKSPSH(Arg(&_i1, 1), &nt3);
-        ZZEKSPSH(Arg(&_i1, 1), &nsv3);
+        ZZEKSPSH(Arg(&__i1, 1), &nt3);
+        ZZEKSPSH(Arg(&__i1, 1), &nsv3);
 
         //
         // Just reserve room for the segment vectors and the segment vector
@@ -500,10 +500,10 @@ public unsafe partial class SpiceLib
         //
         nresv = nsv3 * (nt3 + 2);
 
-        int _last3 = nresv;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nresv;
+        for (i = 1; i <= __last3; i += 1)
         {
-            ZZEKSPSH(Arg(&_i1, 1), Arg(&_i2, 0));
+            ZZEKSPSH(Arg(&__i1, 1), Arg(&__i2, 0));
         }
 
         //
@@ -516,8 +516,8 @@ public unsafe partial class SpiceLib
         //
         // For every segment vector in the first join row set,
         //
-        int _last4 = nsv1;
-        for (s1 = 1; s1 <= _last4; s1 += 1)
+        int __last4 = nsv1;
+        for (s1 = 1; s1 <= __last4; s1 += 1)
         {
             //
             // Fill in the first NT1 elements of our composite segment vector
@@ -525,21 +525,21 @@ public unsafe partial class SpiceLib
             //
             offset = jsvbas + (s1 - 1) * nt1;
 
-            ZZEKSRD(Arg(&_i1, jbase1_value + offset + 1), Arg(&_i2, jbase1_value + offset + nt1), segvec);
+            ZZEKSRD(Arg(&__i1, jbase1_value + offset + 1), Arg(&__i2, jbase1_value + offset + nt1), segvec);
 
             //
             // Get the row set base address and count for this segment vector.
             //
             offset = jsvbas + nsv1 * nt1 + 2 * (s1 - 1) + 1;
 
-            ZZEKSRD(Arg(&_i1, jbase1_value + offset), Arg(&_i2, jbase1_value + offset), &rb1);
-            ZZEKSRD(Arg(&_i1, jbase1_value + offset + 1), Arg(&_i2, jbase1_value + offset + 1), &nr1);
+            ZZEKSRD(Arg(&__i1, jbase1_value + offset), Arg(&__i2, jbase1_value + offset), &rb1);
+            ZZEKSRD(Arg(&__i1, jbase1_value + offset + 1), Arg(&__i2, jbase1_value + offset + 1), &nr1);
 
             //
             // For every segment vector in the second join row set,
             //
-            int _last5 = nsv2;
-            for (s2 = 1; s2 <= _last5; s2 += 1)
+            int __last5 = nsv2;
+            for (s2 = 1; s2 <= __last5; s2 += 1)
             {
                 //
                 // Fill in the last NT2 elements of our composite segment
@@ -548,7 +548,7 @@ public unsafe partial class SpiceLib
                 //
                 offset = jsvbas + (s2 - 1) * nt2;
 
-                ZZEKSRD(Arg(&_i1, jbase2_value + offset + 1), Arg(&_i2, jbase2_value + offset + nt2), &segvec[nt1 + 1 - 1]);
+                ZZEKSRD(Arg(&__i1, jbase2_value + offset + 1), Arg(&__i2, jbase2_value + offset + nt2), &segvec[nt1 + 1 - 1]);
 
                 //
                 // Write this segment vector to the output join row set.
@@ -556,7 +556,7 @@ public unsafe partial class SpiceLib
                 s3 = s3 + 1;
                 sgvbas = jsvbas + (s3 - 1) * nt3;
 
-                ZZEKSUPD(Arg(&_i1, jbase3_value + sgvbas + 1), Arg(&_i2, jbase3_value + sgvbas + nt3), segvec);
+                ZZEKSUPD(Arg(&__i1, jbase3_value + sgvbas + 1), Arg(&__i2, jbase3_value + sgvbas + nt3), segvec);
 
                 //
                 // Get the row set base address and count for this segment
@@ -564,8 +564,8 @@ public unsafe partial class SpiceLib
                 //
                 offset = jsvbas + nsv2 * nt2 + 2 * (s2 - 1) + 1;
 
-                ZZEKSRD(Arg(&_i1, jbase2_value + offset), Arg(&_i2, jbase2_value + offset), &rb2);
-                ZZEKSRD(Arg(&_i1, jbase2_value + offset + 1), Arg(&_i2, jbase2_value + offset + 1), &nr2);
+                ZZEKSRD(Arg(&__i1, jbase2_value + offset), Arg(&__i2, jbase2_value + offset), &rb2);
+                ZZEKSRD(Arg(&__i1, jbase2_value + offset + 1), Arg(&__i2, jbase2_value + offset + 1), &nr2);
 
                 //
                 // It's time to decide which row vectors corresponding to
@@ -594,7 +594,7 @@ public unsafe partial class SpiceLib
                 rb3 = top - jbase3_value;
                 offset = jsvbas + nsv3 * nt3 + (s3 - 1) * 2 + 1;
 
-                ZZEKSUPD(Arg(&_i1, jbase3_value + offset), Arg(&_i2, jbase3_value + offset), &rb3);
+                ZZEKSUPD(Arg(&__i1, jbase3_value + offset), Arg(&__i2, jbase3_value + offset), &rb3);
 
                 //
                 // Fetch the row vectors that satisfy the join constraints.
@@ -616,7 +616,7 @@ public unsafe partial class SpiceLib
                     // Add this vector to the output join row set.  Get the
                     // next row vector.
                     //
-                    ZZEKSPSH(Arg(&_i1, nt3 + 1), rowvec);
+                    ZZEKSPSH(Arg(&__i1, nt3 + 1), rowvec);
                     ZZEKJNXT(&found, rowvec);
                 }
 
@@ -627,7 +627,7 @@ public unsafe partial class SpiceLib
                 //
                 offset = jsvbas + nsv3 * nt3 + (s3 - 1) * 2 + 2;
 
-                ZZEKSUPD(Arg(&_i1, jbase3_value + offset), Arg(&_i2, jbase3_value + offset), &nr3);
+                ZZEKSUPD(Arg(&__i1, jbase3_value + offset), Arg(&__i2, jbase3_value + offset), &nr3);
 
                 //
                 // Keep the overall row total up to date.
@@ -641,9 +641,9 @@ public unsafe partial class SpiceLib
         // set.
         //
         ZZEKSTOP(&top);
-        ZZEKSUPD(Arg(&_i1, jbase3_value + jszidx), Arg(&_i2, jbase3_value + jszidx), Arg(&_i3, top - jbase3_value));
+        ZZEKSUPD(Arg(&__i1, jbase3_value + jszidx), Arg(&__i2, jbase3_value + jszidx), Arg(&__i3, top - jbase3_value));
         *nrows = nrows_value;
-        ZZEKSUPD(Arg(&_i1, jbase3_value + jrcidx), Arg(&_i2, jbase3_value + jrcidx), nrows);
+        ZZEKSUPD(Arg(&__i1, jbase3_value + jrcidx), Arg(&__i2, jbase3_value + jrcidx), nrows);
         nrows_value = *nrows;
 
         //
@@ -659,14 +659,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKJOIN_scoped(int* jbase1, int* jbase2, int* njcnst, int* active, int* cpidx1, int* clidx1, int* elts1, int* ops, int* cpidx2, int* clidx2, int* elts2, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* jbase3, int* nrows)
     {
         // ZZEKJOIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKJOIN_core(jbase1, jbase2, njcnst, active, cpidx1, clidx1, elts1, ops, cpidx2, clidx2, elts2, sthan, stsdsc, stdtpt, dtpool, dtdscs, jbase3, nrows);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

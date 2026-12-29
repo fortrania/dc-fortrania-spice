@@ -419,28 +419,28 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kwplat = 9;
         const int kwvert = 19;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        double* dskdsc = (double*)_locals;
-        double* edge1 = (double*)(_locals + 192);
-        double* edge2 = (double*)(_locals + 216);
-        double* verts = (double*)(_locals + 240);
+        double* dskdsc = (double*)__locals;
+        double* edge1 = (double*)(__locals + 192);
+        double* edge2 = (double*)(__locals + 216);
+        double* verts = (double*)(__locals + 240);
         int i = 0;
         int n = 0;
         int np = 0;
         int nv = 0;
-        int* plate = (int*)(_locals + 312);
+        int* plate = (int*)(__locals + 312);
         int start = 0;
         int unit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int plid_value = *plid;
         if (RETURN())
@@ -448,7 +448,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 41136 /* "DSKN02" */, 6);
+        _CHKIN_core(__text + 41136 /* "DSKN02" */, 6);
 
         //
         // Look up the DSK descriptor for this segment.
@@ -467,19 +467,19 @@ public unsafe partial class SpiceLib
         //
         if ((plid_value < 1) || (plid_value > np))
         {
-            _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+            _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
-            SETMSG(_text + 41144 /* "Segment in DSK file # with DAS base addresses INT = #, DP = #, CHR = # contains # plates, so PLID must be in the range 1:#; actual value was #." */, 143);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dladsc[2]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dladsc[4]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dladsc[6]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &np);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &np);
-            _ERRINT_core(_text + 992 /* "#" */, 1, plid);
+            SETMSG(__text + 41144 /* "Segment in DSK file # with DAS base addresses INT = #, DP = #, CHR = # contains # plates, so PLID must be in the range 1:#; actual value was #." */, 143);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dladsc[2]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dladsc[4]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dladsc[6]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &np);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &np);
+            _ERRINT_core(__text + 992 /* "#" */, 1, plid);
             plid_value = *plid;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 41136 /* "DSKN02" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 41136 /* "DSKN02" */, 6);
             return;
         }
 
@@ -488,18 +488,18 @@ public unsafe partial class SpiceLib
         //
         start = (plid_value - 1) * 3 + 1;
 
-        _DSKI02_core(handle, dladsc, Arg(&_i1, kwplat), &start, Arg(&_i2, 3), &n, plate);
+        _DSKI02_core(handle, dladsc, Arg(&__i1, kwplat), &start, Arg(&__i2, 3), &n, plate);
 
         for (i = 1; i <= 3; i += 1)
         {
             start = (plate[i - 1] - 1) * 3 + 1;
 
-            DSKD02(handle, dladsc, Arg(&_i1, kwvert), &start, Arg(&_i2, 3), &n, &verts[i * 3 - 3]);
+            DSKD02(handle, dladsc, Arg(&__i1, kwvert), &start, Arg(&__i2, 3), &n, &verts[i * 3 - 3]);
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 41136 /* "DSKN02" */, 6);
+            _CHKOUT_core(__text + 41136 /* "DSKN02" */, 6);
             return;
         }
 
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
 
         _UCRSS_core(edge1, edge2, normal);
 
-        _CHKOUT_core(_text + 41136 /* "DSKN02" */, 6);
+        _CHKOUT_core(__text + 41136 /* "DSKN02" */, 6);
         return;
     }
 
@@ -520,14 +520,14 @@ public unsafe partial class SpiceLib
     private void _DSKN02_scoped(int* handle, int* dladsc, int* plid, double* normal)
     {
         // DSKN02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKN02_core(handle, dladsc, plid, normal);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

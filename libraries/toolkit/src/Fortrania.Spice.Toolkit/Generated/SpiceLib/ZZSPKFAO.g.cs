@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSPKFAO()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(16);
-        int* pass1 = (int*)(_state + 8);
-        byte* prvcor = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(16);
+        int* pass1 = (int*)(__state + 8);
+        byte* prvcor = __state + 0;
         pass1[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        _state_ZZSPKFAO = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        _state_ZZSPKFAO = __state;
+        return __state;
     }
 
     // $Procedure ZZSPKFAO (SPK func., aberration corrected state, observer)
@@ -430,34 +430,34 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double delta = 1.0;
-        byte* _state = _state_ZZSPKFAO;
-        if (_state == null)
+        byte* __state = _state_ZZSPKFAO;
+        if (__state == null)
         {
-            _state = _load_ZZSPKFAO();
+            __state = _load_ZZSPKFAO();
         }
-        byte* prvcor = _state + 0;
-        int* pass1 = (int*)(_state + 8);
-        int* usestl = (int*)(_state + 12);
-        byte* _locals = _region.Start + 2440;
+        byte* prvcor = __state + 0;
+        int* pass1 = (int*)(__state + 8);
+        int* usestl = (int*)(__state + 12);
+        byte* __locals = _region.Start + 2440;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        double* acc = (double*)_locals;
-        double* ssbobs = (double*)(_locals + 24);
-        double* stctr = (double*)(_locals + 72);
-        double* stctro = (double*)(_locals + 120);
-        double* stobs = (double*)(_locals + 168);
+        double* acc = (double*)__locals;
+        double* ssbobs = (double*)(__locals + 24);
+        double* stctr = (double*)(__locals + 72);
+        double* stctro = (double*)(__locals + 120);
+        double* stobs = (double*)(__locals + 168);
         double t = 0;
         int i = 0;
         int obsctr = 0;
         int refid = 0;
-        int* attblk = (int*)(_locals + 264);
-        int _i1 = 0;
-        double _d1 = 0;
+        int* attblk = (int*)(__locals + 264);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
 
@@ -469,7 +469,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
+        _CHKIN_core(__text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
 
         if (*pass1 != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -481,7 +481,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
+                _CHKOUT_core(__text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
                 return;
             }
 
@@ -512,10 +512,10 @@ public unsafe partial class SpiceLib
 
         if (refid == 0)
         {
-            SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-            _CHKOUT_core(_text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
+            SETMSG(__text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 110056 /* "SPICE(BADFRAME)" */, 15);
+            _CHKOUT_core(__text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
             return;
         }
 
@@ -543,11 +543,11 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
+            _CHKOUT_core(__text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
             return;
         }
 
-        VADDG(stctro, stctr, Arg(&_i1, 6), ssbobs);
+        VADDG(stctro, stctr, Arg(&__i1, 6), ssbobs);
 
         if (*usestl != 0)
         {
@@ -567,18 +567,18 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
+                    _CHKOUT_core(__text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
                     return;
                 }
 
-                VADDG(stctro, stctr, Arg(&_i1, 6), &stobs[i * 6 - 6]);
+                VADDG(stctro, stctr, Arg(&__i1, 6), &stobs[i * 6 - 6]);
             }
 
-            QDERIV(Arg(&_i1, 3), &stobs[3], &stobs[9], Arg(&_d1, delta), acc);
+            QDERIV(Arg(&__i1, 3), &stobs[3], &stobs[9], Arg(&__d1, delta), acc);
         }
         else
         {
-            CLEARD(Arg(&_i1, 3), acc);
+            CLEARD(Arg(&__i1, 3), acc);
         }
 
         //
@@ -588,7 +588,7 @@ public unsafe partial class SpiceLib
         _SPKAPS_core(targ, et, @ref, ref_len, abcorr, abcorr_len, ssbobs, acc, starg, lt, dlt);
         et_value = *et;
 
-        _CHKOUT_core(_text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
+        _CHKOUT_core(__text + 243824 /* RNAME = "ZZSPKFAO" */, 8);
         return;
     }
 
@@ -596,14 +596,14 @@ public unsafe partial class SpiceLib
     private void _ZZSPKFAO_scoped(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt, double* dlt)
     {
         // ZZSPKFAO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKFAO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt, dlt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

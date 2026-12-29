@@ -142,8 +142,8 @@ public unsafe partial class Support
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nline_value = *nline;
         int ncom_value = *ncom;
@@ -157,17 +157,17 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 38048 /* "LBUPD_1" */, 7);
+            _SpiceLib.CHKIN(__text + 38048 /* "LBUPD_1" */, 7);
 
             if (nline_value < 0 || ncom_value < 1 || (nline_value + ncom_value) * 2 > _SpiceLib.SIZEI(ptrs))
             {
-                _SpiceLib.SETMSG(_text + 38056 /* "Tried to store # lines, # holes." */, 32);
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, nline);
+                _SpiceLib.SETMSG(__text + 38056 /* "Tried to store # lines, # holes." */, 32);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, nline);
                 nline_value = *nline;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, ncom);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, ncom);
                 ncom_value = *ncom;
-                _SpiceLib.SIGERR(_text + 38096 /* "SPICE(LBCORRUPTED)" */, 18);
-                _SpiceLib.CHKOUT(_text + 38048 /* "LBUPD_1" */, 7);
+                _SpiceLib.SIGERR(__text + 38096 /* "SPICE(LBCORRUPTED)" */, 18);
+                _SpiceLib.CHKOUT(__text + 38048 /* "LBUPD_1" */, 7);
                 return;
             }
         }
@@ -178,9 +178,9 @@ public unsafe partial class Support
         //
         ptrs[3] = nline_value;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 2 * (nline_value + ncom_value)), ptrs);
+        _SpiceLib.SCARDI(Arg(&__i1, 2 * (nline_value + ncom_value)), ptrs);
 
-        _SpiceLib.CHKOUT(_text + 38048 /* "LBUPD_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 38048 /* "LBUPD_1" */, 7);
         return;
     }
 }

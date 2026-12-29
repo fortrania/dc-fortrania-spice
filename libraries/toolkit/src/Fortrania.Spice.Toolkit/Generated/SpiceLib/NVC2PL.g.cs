@@ -412,15 +412,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double mag = 0;
-        byte* _locals = _region.Start + 106064;
+        byte* __locals = _region.Start + 106064;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* tmpvec = (double*)_locals;
+        double* tmpvec = (double*)__locals;
 
         //
         // This routine checks in only if an error is discovered.
@@ -437,10 +437,10 @@ public unsafe partial class SpiceLib
         //
         if (mag == 0)
         {
-            _CHKIN_core(_text + 86304 /* "NVC2PL" */, 6);
-            SETMSG(_text + 86312 /* "Plane's normal must be non-zero." */, 32);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 86304 /* "NVC2PL" */, 6);
+            _CHKIN_core(__text + 86304 /* "NVC2PL" */, 6);
+            SETMSG(__text + 86312 /* "Plane's normal must be non-zero." */, 32);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 86304 /* "NVC2PL" */, 6);
             return;
         }
 
@@ -476,14 +476,14 @@ public unsafe partial class SpiceLib
     private void _NVC2PL_scoped(double* normal, double* konst, double* plane)
     {
         // NVC2PL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NVC2PL_core(normal, konst, plane);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

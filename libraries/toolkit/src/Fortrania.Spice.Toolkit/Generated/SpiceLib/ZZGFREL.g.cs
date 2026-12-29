@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFREL()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(568);
-        byte* cnames = _state + 0;
-        Assign(cnames, 80, _text + 1712 /* "<" */, 1);
-        Assign(cnames + 80, 80, _text + 1704 /* "=" */, 1);
-        Assign(cnames + 160, 80, _text + 1720 /* ">" */, 1);
-        Assign(cnames + 240, 80, _text + 68816 /* "LOCMIN" */, 6);
-        Assign(cnames + 320, 80, _text + 68800 /* "ABSMIN" */, 6);
-        Assign(cnames + 400, 80, _text + 68808 /* "LOCMAX" */, 6);
-        Assign(cnames + 480, 80, _text + 68792 /* "ABSMAX" */, 6);
-        _state_ZZGFREL = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(568);
+        byte* cnames = __state + 0;
+        Assign(cnames, 80, __text + 1712 /* "<" */, 1);
+        Assign(cnames + 80, 80, __text + 1704 /* "=" */, 1);
+        Assign(cnames + 160, 80, __text + 1720 /* ">" */, 1);
+        Assign(cnames + 240, 80, __text + 68816 /* "LOCMIN" */, 6);
+        Assign(cnames + 320, 80, __text + 68800 /* "ABSMIN" */, 6);
+        Assign(cnames + 400, 80, __text + 68808 /* "LOCMAX" */, 6);
+        Assign(cnames + 480, 80, __text + 68792 /* "ABSMAX" */, 6);
+        _state_ZZGFREL = __state;
+        return __state;
     }
 
     // $Procedure ZZGFREL ( Private --- GF, geometric relation finder )
@@ -584,7 +584,7 @@ public unsafe partial class SpiceLib
         // Set constant step parameter to .FALSE..
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwreq = 5;
         const int nc = 7;
         const int decres = 2;
@@ -595,24 +595,24 @@ public unsafe partial class SpiceLib
         const double addwin = 0.5;
         const int right = 2;
         const int left = 1;
-        byte* _state = _state_ZZGFREL;
-        if (_state == null)
+        byte* __state = _state_ZZGFREL;
+        if (__state == null)
         {
-            _state = _load_ZZGFREL();
+            __state = _load_ZZGFREL();
         }
-        byte* cnames = _state + 0;
-        int* cstep = (int*)(_state + 560);
-        byte* _locals = _region.Start;
+        byte* cnames = __state + 0;
+        int* cstep = (int*)(__state + 560);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[608];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[608];
+            __locals = __onStack;
         }
-        byte* contxt = _locals + 24;
-        byte* locrel = _locals + 524;
+        byte* contxt = __locals + 24;
+        byte* locrel = __locals + 524;
         double addl = 0;
         double addr = 0;
-        double* endpt = (double*)_locals;
+        double* endpt = (double*)__locals;
         double extrem = 0;
         double finish = 0;
         double refer2 = 0;
@@ -624,13 +624,13 @@ public unsafe partial class SpiceLib
         int i = 0;
         int maxat = 0;
         int minat = 0;
-        int* name = (int*)(_locals + 16);
+        int* name = (int*)(__locals + 16);
         int pass = 0;
         int qcnum = 0;
         int want = 0;
         int winsiz = 0;
         int need = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double adjust_value = *adjust;
         int rpt_value = *rpt;
@@ -644,18 +644,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 211256 /* "ZZGFREL" */, 7);
+        _CHKIN_core(__text + 211256 /* "ZZGFREL" */, 7);
 
         //
         // Make sure we have enough workspace windows.
         //
         if (*nw < nwreq)
         {
-            SETMSG(_text + 211264 /* "The number of workspace windows (#) is less than the minimum #." */, 63);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nw);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nwreq));
-            SIGERR(_text + 205776 /* "SPICE(TOOFEWWINDOWS)" */, 20);
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            SETMSG(__text + 211264 /* "The number of workspace windows (#) is less than the minimum #." */, 63);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nw);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nwreq));
+            SIGERR(__text + 205776 /* "SPICE(TOOFEWWINDOWS)" */, 20);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -664,10 +664,10 @@ public unsafe partial class SpiceLib
         //
         if (*mw < 2)
         {
-            SETMSG(_text + 68512 /* "Workspace window size was #; size must be at least 2." */, 53);
-            _ERRINT_core(_text + 992 /* "#" */, 1, mw);
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            SETMSG(__text + 68512 /* "Workspace window size was #; size must be at least 2." */, 53);
+            _ERRINT_core(__text + 992 /* "#" */, 1, mw);
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -676,10 +676,10 @@ public unsafe partial class SpiceLib
         //
         if (SIZED(result) < 2)
         {
-            SETMSG(_text + 68624 /* "Result window size was #; size must be at least 2." */, 50);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            SETMSG(__text + 68624 /* "Result window size was #; size must be at least 2." */, 50);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -689,14 +689,14 @@ public unsafe partial class SpiceLib
         LJUST(relate, relate_len, locrel, 80);
         UCASE(locrel, 80, locrel, 80);
 
-        qcnum = ISRCHC(locrel, 80, Arg(&_i1, nc), cnames, 80);
+        qcnum = ISRCHC(locrel, 80, Arg(&__i1, nc), cnames, 80);
 
         if (qcnum == 0)
         {
-            SETMSG(_text + 208216 /* "The comparison operator, # is not recognized.  Supported quantities are: <, =, >, LOCMIN, ABSMIN, LOCMAX, ABSMAX." */, 113);
-            _ERRCH_core(_text + 992 /* "#" */, 1, relate, relate_len);
-            SIGERR(_text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            SETMSG(__text + 208216 /* "The comparison operator, # is not recognized.  Supported quantities are: <, =, >, LOCMIN, ABSMIN, LOCMAX, ABSMAX." */, 113);
+            _ERRCH_core(__text + 992 /* "#" */, 1, relate, relate_len);
+            SIGERR(__text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -705,11 +705,11 @@ public unsafe partial class SpiceLib
         //
         if (adjust_value < 0.0)
         {
-            SETMSG(_text + 205880 /* "ADJUST was #; must be non-negative." */, 35);
-            _ERRDP_core(_text + 992 /* "#" */, 1, adjust);
+            SETMSG(__text + 205880 /* "ADJUST was #; must be non-negative." */, 35);
+            _ERRDP_core(__text + 992 /* "#" */, 1, adjust);
             adjust_value = *adjust;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -717,13 +717,13 @@ public unsafe partial class SpiceLib
         // Confirm ADJUST equals zero unless LOCREL (RELATE) has value
         // "ABSMAX" or "ABSMIN."
         //
-        if ((!IsEqual(locrel, 80, _text + 68800 /* "ABSMIN" */, 6)) && (!IsEqual(locrel, 80, _text + 68792 /* "ABSMAX" */, 6)))
+        if ((!IsEqual(locrel, 80, __text + 68800 /* "ABSMIN" */, 6)) && (!IsEqual(locrel, 80, __text + 68792 /* "ABSMAX" */, 6)))
         {
             if (adjust_value != 0.0)
             {
-                SETMSG(_text + 208336 /* "ADJUST should have value zero for all comparison operators except ABSMAX and ABSMIN" */, 83);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                SETMSG(__text + 208336 /* "ADJUST should have value zero for all comparison operators except ABSMAX and ABSMIN" */, 83);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                 return;
             }
         }
@@ -734,8 +734,8 @@ public unsafe partial class SpiceLib
         //
         if (CARDD(cnfine) == 0)
         {
-            SCARDD(Arg(&_i1, 0), result);
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            SCARDD(Arg(&__i1, 0), result);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -755,7 +755,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -766,7 +766,7 @@ public unsafe partial class SpiceLib
         // window. The expansion amount is ADDWIN. For other cases the
         // expansion amount is set to zero.
         //
-        if (IsEqual(relate, relate_len, _text + 1704 /* "=" */, 1))
+        if (IsEqual(relate, relate_len, __text + 1704 /* "=" */, 1))
         {
             addl = addwin;
             addr = addwin;
@@ -782,7 +782,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -816,8 +816,8 @@ public unsafe partial class SpiceLib
         // (expanded) CNFINE when the selected geometric quantity function
         // is decreasing, since this is how ZZGFSOLV is configured.
         //
-        int _last1 = count;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = count;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Locate the bounds for the I'th interval of the confinement
@@ -831,7 +831,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                 return;
             }
 
@@ -845,7 +845,7 @@ public unsafe partial class SpiceLib
                         _context.ResumeCallScope();
                     }
 
-                    _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                    _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                     return;
                 }
             }
@@ -883,7 +883,7 @@ public unsafe partial class SpiceLib
         // quantity, there is at most one time within each of the intervals
         // that the desired value is achieved.
         //
-        if (IsEqual(locrel, 80, _text + 68816 /* "LOCMIN" */, 6))
+        if (IsEqual(locrel, 80, __text + 68816 /* "LOCMIN" */, 6))
         {
             //
             // We are interested in only interior minima of the quantity.
@@ -892,25 +892,25 @@ public unsafe partial class SpiceLib
             // endpoints. Then find those that are contained in the initial
             // confinement schedule, excluding endpoints.
             //
-            WNEXTD(_text + 128 /* "R" */, 1, &work[(decres - 1) * (*mw - -5 + 1)]);
+            WNEXTD(__text + 128 /* "R" */, 1, &work[(decres - 1) * (*mw - -5 + 1)]);
 
-            _ZZGFWSTS_core(&work[(decres - 1) * (*mw - -5 + 1)], cnfine, _text + 211328 /* "()" */, 2, result);
+            _ZZGFWSTS_core(&work[(decres - 1) * (*mw - -5 + 1)], cnfine, __text + 211328 /* "()" */, 2, result);
 
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
-        else if (IsEqual(locrel, 80, _text + 68808 /* "LOCMAX" */, 6))
+        else if (IsEqual(locrel, 80, __text + 68808 /* "LOCMAX" */, 6))
         {
             //
             // We are interested in only interior maxima of the quantity.
             // These occur at right endpoints of the intervals in TEMPW
             // that are interior points of CNFINE.
             //
-            WNEXTD(_text + 104 /* "L" */, 1, &work[(decres - 1) * (*mw - -5 + 1)]);
+            WNEXTD(__text + 104 /* "L" */, 1, &work[(decres - 1) * (*mw - -5 + 1)]);
 
-            _ZZGFWSTS_core(&work[(decres - 1) * (*mw - -5 + 1)], cnfine, _text + 211328 /* "()" */, 2, result);
+            _ZZGFWSTS_core(&work[(decres - 1) * (*mw - -5 + 1)], cnfine, __text + 211328 /* "()" */, 2, result);
 
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -918,7 +918,7 @@ public unsafe partial class SpiceLib
         // We will need the intervals when the quantity of interest is
         // increasing in value.
         //
-        if ((IsEqual(locrel, 80, _text + 68800 /* "ABSMIN" */, 6)) || (IsEqual(locrel, 80, _text + 68792 /* "ABSMAX" */, 6)))
+        if ((IsEqual(locrel, 80, __text + 68800 /* "ABSMIN" */, 6)) || (IsEqual(locrel, 80, __text + 68792 /* "ABSMAX" */, 6)))
         {
             //
             // We need an absolute max or min over the schedule CNFINE.
@@ -959,19 +959,19 @@ public unsafe partial class SpiceLib
             //
             for (@case = 1; @case <= 2; @case += 1)
             {
-                if (IsEqual(locrel, 80, _text + 68800 /* "ABSMIN" */, 6))
+                if (IsEqual(locrel, 80, __text + 68800 /* "ABSMIN" */, 6))
                 {
                     want = minat;
                 }
-                else if (IsEqual(locrel, 80, _text + 68792 /* "ABSMAX" */, 6))
+                else if (IsEqual(locrel, 80, __text + 68792 /* "ABSMAX" */, 6))
                 {
                     want = maxat;
                 }
 
                 winsiz = WNCARD(&work[(name[@case - 1] - 1) * (*mw - -5 + 1)]);
 
-                int _last3 = winsiz;
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = winsiz;
+                for (i = 1; i <= __last3; i += 1)
                 {
                     WNFETD(&work[(name[@case - 1] - 1) * (*mw - -5 + 1)], &i, &endpt[0], &endpt[1]);
 
@@ -980,7 +980,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                        _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                         return;
                     }
 
@@ -999,7 +999,7 @@ public unsafe partial class SpiceLib
                     // Check to see if current VALUE is more extreme than
                     // EXTREM.
                     //
-                    if (IsEqual(locrel, 80, _text + 68800 /* "ABSMIN" */, 6))
+                    if (IsEqual(locrel, 80, __text + 68800 /* "ABSMIN" */, 6))
                     {
                         if ((adjust_value == 0.0) && (value <= extrem))
                         {
@@ -1008,9 +1008,9 @@ public unsafe partial class SpiceLib
                             // absolute min. Add this endpoint as a singleton
                             // interval to the RESULT window.
                             //
-                            SCARDD(Arg(&_i1, 0), result);
+                            SCARDD(Arg(&__i1, 0), result);
 
-                            Assign(contxt, 500, _text + 211336 /* "Saving current candidate epoch at which an absolute minimum may occur." */, 70);
+                            Assign(contxt, 500, __text + 211336 /* "Saving current candidate epoch at which an absolute minimum may occur." */, 70);
 
                             _ZZWNINSD_core(&endpt[want - 1], &endpt[want - 1], contxt, 500, result);
                         }
@@ -1026,9 +1026,9 @@ public unsafe partial class SpiceLib
                             // absolute max. Add this endpoint as a singleton
                             // interval to the RESULT window.
                             //
-                            SCARDD(Arg(&_i1, 0), result);
+                            SCARDD(Arg(&__i1, 0), result);
 
-                            Assign(contxt, 500, _text + 211408 /* "Saving current candidate epoch at which an absolute maximum may occur." */, 70);
+                            Assign(contxt, 500, __text + 211408 /* "Saving current candidate epoch at which an absolute maximum may occur." */, 70);
 
                             _ZZWNINSD_core(&endpt[want - 1], &endpt[want - 1], contxt, 500, result);
                         }
@@ -1039,7 +1039,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                    _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                     return;
                 }
 
@@ -1055,7 +1055,7 @@ public unsafe partial class SpiceLib
             //
             if (adjust_value == 0.0)
             {
-                _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                 return;
             }
 
@@ -1064,7 +1064,7 @@ public unsafe partial class SpiceLib
             // we need to find the epochs when the extreme value is achieved,
             // allowing for adjustment.
             //
-            if (IsEqual(locrel, 80, _text + 68800 /* "ABSMIN" */, 6))
+            if (IsEqual(locrel, 80, __text + 68800 /* "ABSMIN" */, 6))
             {
                 refer2 = extrem + adjust_value;
             }
@@ -1088,7 +1088,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+            _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
             return;
         }
 
@@ -1126,7 +1126,7 @@ public unsafe partial class SpiceLib
         // Find those intervals when the geometric quantity is less than
         // REFER2.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         for (@case = 1; @case <= 2; @case += 1)
         {
@@ -1136,8 +1136,8 @@ public unsafe partial class SpiceLib
             // Search each interval of the window identified by NAME(CASE) for
             // times when the quantity is less than the reference value.
             //
-            int _last5 = winsiz;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = winsiz;
+            for (i = 1; i <= __last5; i += 1)
             {
                 WNFETD(&work[(name[@case - 1] - 1) * (*mw - -5 + 1)], &i, &start, &finish);
 
@@ -1150,13 +1150,13 @@ public unsafe partial class SpiceLib
                 //
                 step = finish - start;
 
-                _ZZGFSOLV_core((delegate*<object, double*, int*, void>)udcond, udcond_target, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&_i1, 1), &step, &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, result);
+                _ZZGFSOLV_core((delegate*<object, double*, int*, void>)udcond, udcond_target, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&__i1, 1), &step, &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, result);
                 rpt_value = *rpt;
                 bail_value = *bail;
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                    _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                     return;
                 }
 
@@ -1164,7 +1164,7 @@ public unsafe partial class SpiceLib
                 {
                     if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
-                        _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                        _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                         return;
                     }
                 }
@@ -1185,7 +1185,7 @@ public unsafe partial class SpiceLib
         // over which the function of interest is less than the reference
         // value. We can use this window to get whatever was requested.
         //
-        if ((IsEqual(locrel, 80, _text + 1712 /* "<" */, 1)) || (IsEqual(locrel, 80, _text + 68800 /* "ABSMIN" */, 6)))
+        if ((IsEqual(locrel, 80, __text + 1712 /* "<" */, 1)) || (IsEqual(locrel, 80, __text + 68800 /* "ABSMIN" */, 6)))
         {
             //
             // We simply need to restrict our result to the original
@@ -1196,7 +1196,7 @@ public unsafe partial class SpiceLib
             _WNINTD_core(cnfine, result, &work[(tempw - 1) * (*mw - -5 + 1)]);
             COPYD(&work[(tempw - 1) * (*mw - -5 + 1)], result);
         }
-        else if ((IsEqual(locrel, 80, _text + 1720 /* ">" */, 1)) || (IsEqual(locrel, 80, _text + 68792 /* "ABSMAX" */, 6)))
+        else if ((IsEqual(locrel, 80, __text + 1720 /* ">" */, 1)) || (IsEqual(locrel, 80, __text + 68792 /* "ABSMAX" */, 6)))
         {
             //
             // Subtract from the confinement window the window where the
@@ -1215,18 +1215,18 @@ public unsafe partial class SpiceLib
             // Create a window of singleton intervals from the endpoints
             // of RESULT.
             //
-            SCARDD(Arg(&_i1, 0), &work[(tempw - 1) * (*mw - -5 + 1)]);
+            SCARDD(Arg(&__i1, 0), &work[(tempw - 1) * (*mw - -5 + 1)]);
 
-            int _last6 = CARDD(result);
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = CARDD(result);
+            for (i = 1; i <= __last6; i += 1)
             {
-                Assign(contxt, 500, _text + 211480 /* "Inserting endpoints of result window into workspace window WORK(B,TEMPW). These points are candidate epochs that may satisfy an equality constraint." */, 148);
+                Assign(contxt, 500, __text + 211480 /* "Inserting endpoints of result window into workspace window WORK(B,TEMPW). These points are candidate epochs that may satisfy an equality constraint." */, 148);
 
                 _ZZWNINSD_core(&result[i + 5], &result[i + 5], contxt, 500, &work[(tempw - 1) * (*mw - -5 + 1)]);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+                    _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
                     return;
                 }
             }
@@ -1246,7 +1246,7 @@ public unsafe partial class SpiceLib
             _WNINTD_core(cnfine, &work[(tempw - 1) * (*mw - -5 + 1)], result);
         }
 
-        _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
+        _CHKOUT_core(__text + 211256 /* "ZZGFREL" */, 7);
         return;
     }
 
@@ -1254,14 +1254,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFREL_scoped(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
     {
         // ZZGFREL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFREL_core(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

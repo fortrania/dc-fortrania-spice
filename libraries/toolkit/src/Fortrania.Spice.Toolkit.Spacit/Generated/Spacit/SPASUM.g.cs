@@ -33,9 +33,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPASUM()
     {
-        byte* _state = _stateMemory.Allocate(264);
-        _state_SPASUM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(264);
+        _state_SPASUM = __state;
+        return __state;
     }
 
     // $Procedure      SPASUM ( SPACIT, summarize binary file )
@@ -217,36 +217,36 @@ public unsafe partial class SpacitMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int stdout = 6;
-        byte* _state = _state_SPASUM;
-        if (_state == null)
+        byte* __state = _state_SPASUM;
+        if (__state == null)
         {
-            _state = _load_SPASUM();
+            __state = _load_SPASUM();
         }
-        byte* lpsfnm = _state + 0;
-        byte* sclfnm = _state + 128;
-        int* lpsldd = (int*)(_state + 256);
-        int* sclldd = (int*)(_state + 260);
-        byte* _locals = _region.Start;
+        byte* lpsfnm = __state + 0;
+        byte* sclfnm = __state + 128;
+        int* lpsldd = (int*)(__state + 256);
+        int* sclldd = (int*)(__state + 260);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[480];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[480];
+            __locals = __onStack;
         }
-        byte* arch = _locals;
-        byte* binfnm = _locals + 3;
-        byte* bfstat = _locals + 131;
-        byte* lfstat = _locals + 134;
-        byte* sfstat = _locals + 137;
-        byte* line = _locals + 140;
-        byte* prmpt = _locals + 395;
-        byte* type = _locals + 475;
+        byte* arch = __locals;
+        byte* binfnm = __locals + 3;
+        byte* bfstat = __locals + 131;
+        byte* lfstat = __locals + 134;
+        byte* sfstat = __locals + 137;
+        byte* line = __locals + 140;
+        byte* prmpt = __locals + 395;
+        byte* type = __locals + 475;
         int handle = 0;
         int fileok = 0;
         int ndlps = 0;
         int ndsclk = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int lpsldd_value = *lpsldd;
         int sclldd_value = *sclldd;
@@ -262,20 +262,20 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 3056 /* "SPASUM" */, 6);
+            _SpiceLib.CHKIN(__text + 3056 /* "SPASUM" */, 6);
         }
 
         //
         //
         //
-        Assign(bfstat, 3, _text + 1288 /* "OLD" */, 3);
+        Assign(bfstat, 3, __text + 1288 /* "OLD" */, 3);
 
         fileok = 0;
-        Assign(prmpt, 80, _text + 3064 /* "   Binary file     : " */, 21);
+        Assign(prmpt, 80, __text + 3064 /* "   Binary file     : " */, 21);
         _Support.GETFNM_1(prmpt, 80, bfstat, 3, binfnm, 128, &fileok);
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+            _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
             *lpsldd = lpsldd_value;
             *sclldd = sclldd_value;
             return;
@@ -284,39 +284,39 @@ public unsafe partial class SpacitMain
         _SpiceLib.GETFAT(binfnm, 128, arch, 3, type, 4);
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+            _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
             *lpsldd = lpsldd_value;
             *sclldd = sclldd_value;
             return;
         }
 
-        if ((IsEqual(arch, 3, _text + 1328 /* "?" */, 1)) || (IsEqual(type, 4, _text + 1328 /* "?" */, 1)))
+        if ((IsEqual(arch, 3, __text + 1328 /* "?" */, 1)) || (IsEqual(type, 4, __text + 1328 /* "?" */, 1)))
         {
-            _SpiceLib.SETMSG(_text + 1336 /* "The architecture and type of the file '#' could not be determined." */, 66);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, binfnm, 128);
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(BADFILEFORMAT)" */, 20);
-            _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+            _SpiceLib.SETMSG(__text + 1336 /* "The architecture and type of the file '#' could not be determined." */, 66);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, binfnm, 128);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(BADFILEFORMAT)" */, 20);
+            _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
             *lpsldd = lpsldd_value;
             *sclldd = sclldd_value;
             return;
         }
-        else if ((!IsEqual(arch, 3, _text + 1432 /* "DAF" */, 3)) && (!IsEqual(arch, 3, _text + 1440 /* "DAS" */, 3)))
+        else if ((!IsEqual(arch, 3, __text + 1432 /* "DAF" */, 3)) && (!IsEqual(arch, 3, __text + 1440 /* "DAS" */, 3)))
         {
-            _SpiceLib.SETMSG(_text + 3088 /* "The file '#' was not a binary SPICE file. In order to summarize a file it must be a binary CK, EK, PCK, or SPK file." */, 116);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, binfnm, 128);
-            _SpiceLib.SIGERR(_text + 1568 /* "SPICE(IMPROPERFILE)" */, 19);
-            _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+            _SpiceLib.SETMSG(__text + 3088 /* "The file '#' was not a binary SPICE file. In order to summarize a file it must be a binary CK, EK, PCK, or SPK file." */, 116);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, binfnm, 128);
+            _SpiceLib.SIGERR(__text + 1568 /* "SPICE(IMPROPERFILE)" */, 19);
+            _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
             *lpsldd = lpsldd_value;
             *sclldd = sclldd_value;
             return;
         }
 
-        if (IsEqual(type, 4, _text + 2960 /* "PRE" */, 3))
+        if (IsEqual(type, 4, __text + 2960 /* "PRE" */, 3))
         {
-            Assign(type, 4, _text + 2968 /* EKTYP = "EK" */, 2);
+            Assign(type, 4, __text + 2968 /* EKTYP = "EK" */, 2);
         }
 
-        if (lpsldd_value != 0 || (IsEqual(type, 4, _text + 2968 /* EKTYP = "EK" */, 2)))
+        if (lpsldd_value != 0 || (IsEqual(type, 4, __text + 2968 /* EKTYP = "EK" */, 2)))
         {
             ndlps = 0;
         }
@@ -327,20 +327,20 @@ public unsafe partial class SpacitMain
 
         ndsclk = 0;
 
-        if ((!(sclldd_value != 0)) && (IsEqual(type, 4, _text + 3000 /* CKTYP = "CK" */, 2)))
+        if ((!(sclldd_value != 0)) && (IsEqual(type, 4, __text + 3000 /* CKTYP = "CK" */, 2)))
         {
             ndsclk = 1;
         }
 
         if (ndlps != 0)
         {
-            Assign(lfstat, 3, _text + 1288 /* "OLD" */, 3);
+            Assign(lfstat, 3, __text + 1288 /* "OLD" */, 3);
             fileok = 0;
-            Assign(prmpt, 80, _text + 3208 /* "   Leapseconds file: " */, 21);
+            Assign(prmpt, 80, __text + 3208 /* "   Leapseconds file: " */, 21);
             _Support.GETFNM_1(prmpt, 80, lfstat, 3, lpsfnm, 128, &fileok);
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+                _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
                 *lpsldd = lpsldd_value;
                 *sclldd = sclldd_value;
                 return;
@@ -349,30 +349,30 @@ public unsafe partial class SpacitMain
 
         if (ndsclk != 0)
         {
-            Assign(sfstat, 3, _text + 1288 /* "OLD" */, 3);
+            Assign(sfstat, 3, __text + 1288 /* "OLD" */, 3);
             fileok = 0;
-            Assign(prmpt, 80, _text + 3232 /* "   SCLK file       : " */, 21);
+            Assign(prmpt, 80, __text + 3232 /* "   SCLK file       : " */, 21);
             _Support.GETFNM_1(prmpt, 80, sfstat, 3, sclfnm, 128, &fileok);
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+                _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
                 *lpsldd = lpsldd_value;
                 *sclldd = sclldd_value;
                 return;
             }
         }
 
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (ndlps != 0)
         {
-            Assign(line, 255, _text + 3256 /* "   Loading the Leapseconds kernel file. Please wait ..." */, 55);
-            _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+            Assign(line, 255, __text + 3256 /* "   Loading the Leapseconds kernel file. Please wait ..." */, 55);
+            _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
 
             _SpiceLib.FURNSH(lpsfnm, 128);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+                _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
                 *lpsldd = lpsldd_value;
                 *sclldd = sclldd_value;
                 return;
@@ -383,14 +383,14 @@ public unsafe partial class SpacitMain
 
         if (ndsclk != 0)
         {
-            Assign(line, 255, _text + 3312 /* "   Loading the SCLK kernel file. Please wait ..." */, 48);
-            _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
+            Assign(line, 255, __text + 3312 /* "   Loading the SCLK kernel file. Please wait ..." */, 48);
+            _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
 
             _SpiceLib.FURNSH(sclfnm, 128);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+                _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
                 *lpsldd = lpsldd_value;
                 *sclldd = sclldd_value;
                 return;
@@ -399,13 +399,13 @@ public unsafe partial class SpacitMain
             sclldd_value = 1;
         }
 
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
         if (*logfil != 0)
         {
-            _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+            _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         }
 
-        if (IsEqual(type, 4, _text + 3000 /* CKTYP = "CK" */, 2))
+        if (IsEqual(type, 4, __text + 3000 /* CKTYP = "CK" */, 2))
         {
             //
             // Summarize a binary CK file.
@@ -413,7 +413,7 @@ public unsafe partial class SpacitMain
             _SpiceLib.DAFOPR(binfnm, 128, &handle);
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+                _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
                 *lpsldd = lpsldd_value;
                 *sclldd = sclldd_value;
                 return;
@@ -422,7 +422,7 @@ public unsafe partial class SpacitMain
             SUMCK(&handle, binfnm, 128, lpsfnm, 128, sclfnm, 128, logfil, loglun);
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 664 /* SPKTYP = "SPK" */, 3))
+        else if (IsEqual(type, 4, __text + 664 /* SPKTYP = "SPK" */, 3))
         {
             //
             // Summarize a binary SPK file.
@@ -431,7 +431,7 @@ public unsafe partial class SpacitMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+                _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
                 *lpsldd = lpsldd_value;
                 *sclldd = sclldd_value;
                 return;
@@ -440,7 +440,7 @@ public unsafe partial class SpacitMain
             SUMSPK(&handle, binfnm, 128, lpsfnm, 128, logfil, loglun);
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 3008 /* PCKTYP = "PCK" */, 3))
+        else if (IsEqual(type, 4, __text + 3008 /* PCKTYP = "PCK" */, 3))
         {
             //
             // Summarize a binary PCK file.
@@ -449,7 +449,7 @@ public unsafe partial class SpacitMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+                _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
                 *lpsldd = lpsldd_value;
                 *sclldd = sclldd_value;
                 return;
@@ -458,7 +458,7 @@ public unsafe partial class SpacitMain
             SUMPCK(&handle, binfnm, 128, lpsfnm, 128, logfil, loglun);
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 2968 /* EKTYP = "EK" */, 2))
+        else if (IsEqual(type, 4, __text + 2968 /* EKTYP = "EK" */, 2))
         {
             //
             // Summarize a binary EK file.
@@ -469,17 +469,17 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 3368 /* "The specified file is not of a \"type\" that can be summarized. The types of files that can be summarized are: CK, EK, PCK, and SPK.  According to the type in the internal id-word of the file, this file has type: '#'.  You will need to get an upgrade of SPACIT to summarize this file. " */, 283);
+            _SpiceLib.SETMSG(__text + 3368 /* "The specified file is not of a \"type\" that can be summarized. The types of files that can be summarized are: CK, EK, PCK, and SPK.  According to the type in the internal id-word of the file, this file has type: '#'.  You will need to get an upgrade of SPACIT to summarize this file. " */, 283);
 
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, type, 4);
-            _SpiceLib.SIGERR(_text + 3656 /* "SPICE(UNKNOWNTYPE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, type, 4);
+            _SpiceLib.SIGERR(__text + 3656 /* "SPICE(UNKNOWNTYPE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
             *lpsldd = lpsldd_value;
             *sclldd = sclldd_value;
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 3056 /* "SPASUM" */, 6);
+        _SpiceLib.CHKOUT(__text + 3056 /* "SPASUM" */, 6);
         *lpsldd = lpsldd_value;
         *sclldd = sclldd_value;
         return;
@@ -489,14 +489,14 @@ public unsafe partial class SpacitMain
     private void _SPASUM_scoped(int* logfil, int* loglun)
     {
         // SPASUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPASUM_core(logfil, loglun);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

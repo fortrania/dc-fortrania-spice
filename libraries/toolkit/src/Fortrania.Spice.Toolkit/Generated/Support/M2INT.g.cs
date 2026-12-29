@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2INT()
     {
-        byte* _state = _stateMemory.Allocate(1072);
-        int* first = (int*)(_state + 1064);
+        byte* __state = _stateMemory.Allocate(1072);
+        int* first = (int*)(__state + 1064);
         first[0] = 1;
-        _state_M2INT = _state;
-        return _state;
+        _state_M2INT = __state;
+        return __state;
     }
 
     // $Procedure      M2INT ( Determine whether or not a word is an integer )
@@ -177,25 +177,25 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2INT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2INT;
+        if (__state == null)
         {
-            _state = _load_M2INT();
+            __state = _load_M2INT();
         }
-        int* end = (int*)(_state + 0);
-        int* factor = (int*)(_state + 4);
-        int* i = (int*)(_state + 8);
-        int* length = (int*)(_state + 12);
-        int* minus = (int*)(_state + 16);
-        int* plus = (int*)(_state + 20);
-        int* start = (int*)(_state + 24);
-        int* subseq = (int*)(_state + 28);
-        int* value = (int*)(_state + 32);
-        int* zero = (int*)(_state + 36);
-        int* bad = (int*)(_state + 40);
-        int* first = (int*)(_state + 1064);
-        int* usemin = (int*)(_state + 1068);
+        int* end = (int*)(__state + 0);
+        int* factor = (int*)(__state + 4);
+        int* i = (int*)(__state + 8);
+        int* length = (int*)(__state + 12);
+        int* minus = (int*)(__state + 16);
+        int* plus = (int*)(__state + 20);
+        int* start = (int*)(__state + 24);
+        int* subseq = (int*)(__state + 28);
+        int* value = (int*)(__state + 32);
+        int* zero = (int*)(__state + 36);
+        int* bad = (int*)(__state + 40);
+        int* first = (int*)(__state + 1064);
+        int* usemin = (int*)(__state + 1068);
         int m2int = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int end_value = *end;
@@ -219,20 +219,20 @@ public unsafe partial class Support
                 bad[i_value] = 1;
             }
 
-            minus_value = (int)(_text + 4976 /* "-" */)[0];
-            plus_value = (int)(_text + 48272 /* "+" */)[0];
-            zero_value = (int)(_text + 4968 /* "0" */)[0];
+            minus_value = (int)(__text + 4976 /* "-" */)[0];
+            plus_value = (int)(__text + 48272 /* "+" */)[0];
+            zero_value = (int)(__text + 4968 /* "0" */)[0];
 
-            bad[(int)(_text + 4968 /* "0" */)[0]] = 0;
-            bad[(int)(_text + 1768 /* "1" */)[0]] = 0;
-            bad[(int)(_text + 38152 /* "2" */)[0]] = 0;
-            bad[(int)(_text + 38160 /* "3" */)[0]] = 0;
-            bad[(int)(_text + 38168 /* "4" */)[0]] = 0;
-            bad[(int)(_text + 38176 /* "5" */)[0]] = 0;
-            bad[(int)(_text + 38184 /* "6" */)[0]] = 0;
-            bad[(int)(_text + 38192 /* "7" */)[0]] = 0;
-            bad[(int)(_text + 38200 /* "8" */)[0]] = 0;
-            bad[(int)(_text + 37296 /* "9" */)[0]] = 0;
+            bad[(int)(__text + 4968 /* "0" */)[0]] = 0;
+            bad[(int)(__text + 1768 /* "1" */)[0]] = 0;
+            bad[(int)(__text + 38152 /* "2" */)[0]] = 0;
+            bad[(int)(__text + 38160 /* "3" */)[0]] = 0;
+            bad[(int)(__text + 38168 /* "4" */)[0]] = 0;
+            bad[(int)(__text + 38176 /* "5" */)[0]] = 0;
+            bad[(int)(__text + 38184 /* "6" */)[0]] = 0;
+            bad[(int)(__text + 38192 /* "7" */)[0]] = 0;
+            bad[(int)(__text + 38200 /* "8" */)[0]] = 0;
+            bad[(int)(__text + 37296 /* "9" */)[0]] = 0;
         }
 
         start_value = _SpiceLib.LTRIM(word, word_len);
@@ -291,8 +291,8 @@ public unsafe partial class Support
         bad[minus_value] = 1;
         bad[plus_value] = 1;
 
-        int _last2 = end_value;
-        for (i_value = subseq_value; i_value <= _last2; i_value += 1)
+        int __last2 = end_value;
+        for (i_value = subseq_value; i_value <= __last2; i_value += 1)
         {
             if (bad[(int)(word + i_value - 1)[0]] != 0)
             {
@@ -382,14 +382,14 @@ public unsafe partial class Support
             value_value = _SpiceLib.INTMIN();
             factor_value = 1;
 
-            int _last3 = start_value + 1;
-            for (i_value = end_value; i_value >= _last3; i_value -= 1)
+            int __last3 = start_value + 1;
+            for (i_value = end_value; i_value >= __last3; i_value -= 1)
             {
                 value_value = value_value + ((int)(word + i_value - 1)[0] - zero_value) * factor_value;
                 factor_value = factor_value * 10;
             }
 
-            if ((int)(word + start_value - 1)[0] > (int)(_text + 38152 /* "2" */)[0])
+            if ((int)(word + start_value - 1)[0] > (int)(__text + 38152 /* "2" */)[0])
             {
                 m2int = 0;
             }
@@ -404,14 +404,14 @@ public unsafe partial class Support
         {
             value_value = _SpiceLib.INTMAX();
             factor_value = 1;
-            int _last4 = start_value + 1;
-            for (i_value = end_value; i_value >= _last4; i_value -= 1)
+            int __last4 = start_value + 1;
+            for (i_value = end_value; i_value >= __last4; i_value -= 1)
             {
                 value_value = value_value - ((int)(word + i_value - 1)[0] - zero_value) * factor_value;
                 factor_value = factor_value * 10;
             }
 
-            if ((int)(word + start_value - 1)[0] > (int)(_text + 38152 /* "2" */)[0])
+            if ((int)(word + start_value - 1)[0] > (int)(__text + 38152 /* "2" */)[0])
             {
                 m2int = 0;
             }

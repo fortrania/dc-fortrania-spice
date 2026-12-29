@@ -488,23 +488,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sun = 10;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[216];
+            __locals = __onStack;
         }
-        byte* amorpm = _locals + 72;
-        byte* bodnam = _locals + 76;
-        byte* frame = _locals + 112;
-        byte* h = _locals + 144;
-        byte* bpmkwd = _locals + 146;
-        byte* m = _locals + 178;
-        byte* mytype = _locals + 180;
-        byte* s = _locals + 212;
-        byte* kwtype = _locals + 214;
+        byte* amorpm = __locals + 72;
+        byte* bodnam = __locals + 76;
+        byte* frame = __locals + 112;
+        byte* h = __locals + 144;
+        byte* bpmkwd = __locals + 146;
+        byte* m = __locals + 178;
+        byte* mytype = __locals + 180;
+        byte* s = __locals + 212;
+        byte* kwtype = __locals + 214;
         double angle = 0;
         double hours = 0;
         double lat = 0;
@@ -517,20 +517,20 @@ public unsafe partial class SpiceLib
         double secnds = 0;
         double slat = 0;
         double slong = 0;
-        double* spoint = (double*)_locals;
-        double* state = (double*)(_locals + 24);
+        double* spoint = (double*)__locals;
+        double* state = (double*)(__locals + 24);
         double tmpang = 0;
         double tmpsec = 0;
         int frcode = 0;
         int hrampm = 0;
         int n = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
-        double _d4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
+        double __d4 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int hr_value = *hr;
         int mn_value = *mn;
@@ -547,12 +547,12 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 54992 /* "ET2LST" */, 6);
+        _CHKIN_core(__text + 54992 /* "ET2LST" */, 6);
 
         LJUST(type, type_len, mytype, 32);
         UCASE(mytype, 32, mytype, 32);
 
-        if (IsEqual(mytype, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+        if (IsEqual(mytype, 32, __text + 55000 /* "PLANETOGRAPHIC" */, 14))
         {
             //
             // Find planetocentric longitude corresponding to the input
@@ -582,7 +582,7 @@ public unsafe partial class SpiceLib
             //     Equatorial radius = 1
             //     Flattening factor = 0
             //
-            _PGRREC_core(bodnam, 36, lon, Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), Arg(&_d4, 0.0), spoint);
+            _PGRREC_core(bodnam, 36, lon, Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), Arg(&__d4, 0.0), spoint);
 
             //
             // The output MYLONG is planetocentric longitude.  The other
@@ -591,17 +591,17 @@ public unsafe partial class SpiceLib
             //
             RECLAT(spoint, &range, &mylong, &lat);
         }
-        else if (IsEqual(mytype, 32, _text + 55016 /* "PLANETOCENTRIC" */, 14))
+        else if (IsEqual(mytype, 32, __text + 55016 /* "PLANETOCENTRIC" */, 14))
         {
             mylong = *lon;
         }
         else
         {
-            SETMSG(_text + 55032 /* "The coordinate system '#' is not a recognized system of longitude.  The recognized systems are 'PLANETOCENTRIC' and 'PLANETOGRAPHIC'. " */, 134);
+            SETMSG(__text + 55032 /* "The coordinate system '#' is not a recognized system of longitude.  The recognized systems are 'PLANETOCENTRIC' and 'PLANETOGRAPHIC'. " */, 134);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, type, type_len);
-            SIGERR(_text + 55168 /* "SPICE(UNKNOWNSYSTEM)" */, 20);
-            _CHKOUT_core(_text + 54992 /* "ET2LST" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, type, type_len);
+            SIGERR(__text + 55168 /* "SPICE(UNKNOWNSYSTEM)" */, 20);
+            _CHKOUT_core(__text + 54992 /* "ET2LST" */, 6);
             *hr = hr_value;
             *mn = mn_value;
             *sc = sc_value;
@@ -617,10 +617,10 @@ public unsafe partial class SpiceLib
             mn_value = 0;
             sc_value = 0;
 
-            Assign(time, time_len, _text + 55192 /* "12:00:00" */, 8);
-            Assign(ampm, ampm_len, _text + 55208 /* "12:00:00 P.M." */, 13);
+            Assign(time, time_len, __text + 55192 /* "12:00:00" */, 8);
+            Assign(ampm, ampm_len, __text + 55208 /* "12:00:00 P.M." */, 13);
 
-            _CHKOUT_core(_text + 54992 /* "ET2LST" */, 6);
+            _CHKOUT_core(__text + 54992 /* "ET2LST" */, 6);
             *hr = hr_value;
             *mn = mn_value;
             *sc = sc_value;
@@ -634,17 +634,17 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 55224 /* "The body-fixed frame associated with body # could not be determined.  This information needs to be \"loaded\" via a frames definition kernel.  See frames.req for more details. " */, 174);
-            _ERRINT_core(_text + 992 /* "#" */, 1, body);
-            SIGERR(_text + 55400 /* "SPICE(CANTFINDFRAME)" */, 20);
-            _CHKOUT_core(_text + 54992 /* "ET2LST" */, 6);
+            SETMSG(__text + 55224 /* "The body-fixed frame associated with body # could not be determined.  This information needs to be \"loaded\" via a frames definition kernel.  See frames.req for more details. " */, 174);
+            _ERRINT_core(__text + 992 /* "#" */, 1, body);
+            SIGERR(__text + 55400 /* "SPICE(CANTFINDFRAME)" */, 20);
+            _CHKOUT_core(__text + 54992 /* "ET2LST" */, 6);
             *hr = hr_value;
             *mn = mn_value;
             *sc = sc_value;
             return;
         }
 
-        SPKEZ(Arg(&_i1, sun), et, frame, 32, _text + 55424 /* "LT+S" */, 4, body, state, &lt);
+        SPKEZ(Arg(&__i1, sun), et, frame, 32, __text + 55424 /* "LT+S" */, 4, body, state, &lt);
         RECLAT(state, &range, &slong, &slat);
 
         angle = mylong - slong;
@@ -652,7 +652,7 @@ public unsafe partial class SpiceLib
         //
         // Force the angle into the region from -PI to PI
         //
-        RMAIND(&angle, Arg(&_d1, TWOPI()), &q, &tmpang);
+        RMAIND(&angle, Arg(&__d1, TWOPI()), &q, &tmpang);
         angle = tmpang;
 
         if (angle > PI())
@@ -665,18 +665,18 @@ public unsafe partial class SpiceLib
         // rotation sense is retrograde. Use the BODY#_PM PCK keyword to
         // determine the sense of the body rotation.
         //
-        Assign(bpmkwd, 32, _text + 38944 /* "BODY#_PM" */, 8);
-        _REPMI_core(bpmkwd, 32, _text + 992 /* "#" */, 1, body, bpmkwd, 32);
+        Assign(bpmkwd, 32, __text + 38944 /* "BODY#_PM" */, 8);
+        _REPMI_core(bpmkwd, 32, __text + 992 /* "#" */, 1, body, bpmkwd, 32);
 
         DTPOOL(bpmkwd, 32, &found, &n, kwtype, 1);
 
         if (!(found != 0) || *kwtype != 'N' || n < 2)
         {
-            SETMSG(_text + 55432 /* "The rotation type for the body # could not be determined because the # keyword was either not found in the POOL or or it was not of the expected type and/or dimension. This keyword is usually provided via a planetary constants kernel. See pck.req for more details. " */, 265);
-            _ERRINT_core(_text + 992 /* "#" */, 1, body);
-            _ERRCH_core(_text + 992 /* "#" */, 1, bpmkwd, 32);
-            SIGERR(_text + 55704 /* "SPICE(CANTGETROTATIONTYPE)" */, 26);
-            _CHKOUT_core(_text + 54992 /* "ET2LST" */, 6);
+            SETMSG(__text + 55432 /* "The rotation type for the body # could not be determined because the # keyword was either not found in the POOL or or it was not of the expected type and/or dimension. This keyword is usually provided via a planetary constants kernel. See pck.req for more details. " */, 265);
+            _ERRINT_core(__text + 992 /* "#" */, 1, body);
+            _ERRCH_core(__text + 992 /* "#" */, 1, bpmkwd, 32);
+            SIGERR(__text + 55704 /* "SPICE(CANTGETROTATIONTYPE)" */, 26);
+            _CHKOUT_core(__text + 54992 /* "ET2LST" */, 6);
             *hr = hr_value;
             *mn = mn_value;
             *sc = sc_value;
@@ -687,7 +687,7 @@ public unsafe partial class SpiceLib
             //
             // If the rotation rate is negative, invert the angle.
             //
-            GDPOOL(bpmkwd, 32, Arg(&_i1, 2), Arg(&_i2, 1), &n, &rate, &found);
+            GDPOOL(bpmkwd, 32, Arg(&__i1, 2), Arg(&__i2, 1), &n, &rate, &found);
 
             if (rate < 0.0)
             {
@@ -699,13 +699,13 @@ public unsafe partial class SpiceLib
         // Convert the angle to "angle seconds" before or after local noon.
         //
         secnds = 86400.0 * angle / TWOPI();
-        secnds = BRCKTD(&secnds, Arg(&_d1, -43200.0), Arg(&_d2, 43200.0));
+        secnds = BRCKTD(&secnds, Arg(&__d1, -43200.0), Arg(&__d2, 43200.0));
 
         //
         // Get the hour, and minutes components of the local time.
         //
-        RMAIND(&secnds, Arg(&_d1, 3600.0), &hours, &tmpsec);
-        RMAIND(&tmpsec, Arg(&_d1, 60.0), &mins, &secnds);
+        RMAIND(&secnds, Arg(&__d1, 3600.0), &hours, &tmpsec);
+        RMAIND(&tmpsec, Arg(&__d1, 60.0), &mins, &secnds);
 
         //
         // Construct the integer components of the local time.
@@ -721,27 +721,27 @@ public unsafe partial class SpiceLib
         {
             hr_value = 0;
             hrampm = 12;
-            Assign(amorpm, 4, _text + 55736 /* "A.M." */, 4);
+            Assign(amorpm, 4, __text + 55736 /* "A.M." */, 4);
         }
         else if (hr_value > 12)
         {
             hrampm = hr_value - 12;
-            Assign(amorpm, 4, _text + 55744 /* "P.M." */, 4);
+            Assign(amorpm, 4, __text + 55744 /* "P.M." */, 4);
         }
         else if (hr_value == 12)
         {
             hrampm = 12;
-            Assign(amorpm, 4, _text + 55744 /* "P.M." */, 4);
+            Assign(amorpm, 4, __text + 55744 /* "P.M." */, 4);
         }
         else if (hr_value == 0)
         {
             hrampm = 12;
-            Assign(amorpm, 4, _text + 55736 /* "A.M." */, 4);
+            Assign(amorpm, 4, __text + 55736 /* "A.M." */, 4);
         }
         else
         {
             hrampm = hr_value;
-            Assign(amorpm, 4, _text + 55736 /* "A.M." */, 4);
+            Assign(amorpm, 4, __text + 55736 /* "A.M." */, 4);
         }
 
         //
@@ -751,19 +751,19 @@ public unsafe partial class SpiceLib
         mins = (double)mn_value;
         secnds = (double)sc_value;
 
-        _DPFMT_core(&hours, _text + 55752 /* "0x" */, 2, h, 2);
-        _DPFMT_core(&mins, _text + 55752 /* "0x" */, 2, m, 2);
-        _DPFMT_core(&secnds, _text + 55752 /* "0x" */, 2, s, 2);
+        _DPFMT_core(&hours, __text + 55752 /* "0x" */, 2, h, 2);
+        _DPFMT_core(&mins, __text + 55752 /* "0x" */, 2, m, 2);
+        _DPFMT_core(&secnds, __text + 55752 /* "0x" */, 2, s, 2);
 
-        Concat(time, time_len).Add(h, 2).Add(_text + 55760 /* ":" */, 1).Add(m, 2).Add(_text + 55760 /* ":" */, 1).Add(s, 2).Pad();
+        Concat(time, time_len).Add(h, 2).Add(__text + 55760 /* ":" */, 1).Add(m, 2).Add(__text + 55760 /* ":" */, 1).Add(s, 2).Pad();
 
         hours = (double)hrampm;
 
-        _DPFMT_core(&hours, _text + 55752 /* "0x" */, 2, h, 2);
+        _DPFMT_core(&hours, __text + 55752 /* "0x" */, 2, h, 2);
 
-        Concat(ampm, ampm_len).Add(h, 2).Add(_text + 55760 /* ":" */, 1).Add(m, 2).Add(_text + 55760 /* ":" */, 1).Add(s, 2).Add(_text + 488 /* " " */, 1).Add(amorpm, 4).Pad();
+        Concat(ampm, ampm_len).Add(h, 2).Add(__text + 55760 /* ":" */, 1).Add(m, 2).Add(__text + 55760 /* ":" */, 1).Add(s, 2).Add(__text + 488 /* " " */, 1).Add(amorpm, 4).Pad();
 
-        _CHKOUT_core(_text + 54992 /* "ET2LST" */, 6);
+        _CHKOUT_core(__text + 54992 /* "ET2LST" */, 6);
         *hr = hr_value;
         *mn = mn_value;
         *sc = sc_value;
@@ -774,14 +774,14 @@ public unsafe partial class SpiceLib
     private void _ET2LST_scoped(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
     {
         // ET2LST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ET2LST_core(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

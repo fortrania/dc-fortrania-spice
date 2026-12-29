@@ -232,16 +232,16 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start + 81152;
+        byte* __locals = _region.Start + 81152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* seg = (double*)_locals;
+        double* seg = (double*)__locals;
         double segdot = 0;
-        double* lnear = (double*)(_locals + 24);
-        double* offset = (double*)(_locals + 48);
+        double* lnear = (double*)(__locals + 24);
+        double* offset = (double*)(__locals + 48);
         double offdot = 0;
 
         //
@@ -339,14 +339,14 @@ public unsafe partial class SpiceLib
     private void _NPSGPT_scoped(double* ep1, double* ep2, double* point, double* pnear, double* dist)
     {
         // NPSGPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NPSGPT_core(ep1, ep2, point, pnear, dist);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -308,19 +308,19 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // At the current time only the TOOLKIT version number is
         // defined.
         //
-        if (EQSTR(item, item_len, _text + 87344 /* "TOOLKIT" */, 7))
+        if (EQSTR(item, item_len, __text + 87344 /* "TOOLKIT" */, 7))
         {
-            Assign(verstr, verstr_len, _text + 143192 /* "N0067" */, 5);
+            Assign(verstr, verstr_len, __text + 143192 /* "N0067" */, 5);
         }
         else
         {
-            Assign(verstr, verstr_len, _text + 143200 /* "No version found." */, 17);
+            Assign(verstr, verstr_len, __text + 143200 /* "No version found." */, 17);
         }
 
         return;
